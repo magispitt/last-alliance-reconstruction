@@ -1,0 +1,35 @@
+{
+  "count_sector_ids": 74,
+  "count_sector_records": 178,
+  "profiles": {
+    "NORWAY1835": 18,
+    "SWEDEN1835": 9,
+    "ENG1381": 16,
+    "ITALY1861": 16,
+    "MONGOLIA1992": 14,
+    "ARCTIC1937": 1
+  },
+  "preset_counts": {
+    "Central": 61,
+    "Maximal": 74,
+    "Minimal": 43
+  },
+  "Minimal": {
+    "grain_from_step3k": 2069839.92,
+    "grain_step3L": 2069839.92,
+    "total_value_tGVE": 13692567.388991235,
+    "unique_ids": 43
+  },
+  "Central": {
+    "grain_from_step3k": 3213055.5,
+    "grain_step3L": 3213055.5,
+    "total_value_tGVE": 20867017.697784606,
+    "unique_ids": 61
+  },
+  "Maximal": {
+    "grain_from_step3k": 3555774.44,
+    "grain_step3L": 3555774.44,
+    "total_value_tGVE": 23275829.00196154,
+    "unique_ids": 74
+  }
+}
