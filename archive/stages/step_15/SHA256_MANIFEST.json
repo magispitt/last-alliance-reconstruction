@@ -1,0 +1,86 @@
+{
+  "README_START_HERE.md": {
+    "size_bytes": 11904,
+    "sha256": "1a6fd785a5658909f2252b8a7702679871bdbbd0a13e43dda43df1eb8e7ef122"
+  },
+  "inputs/step3k/results/SA3429_74_Allocated_By_Preset.csv": {
+    "size_bytes": 50335,
+    "sha256": "51fd7476e38a1535387c7936efd65a981e599167b7f6abc5baa542698a81569d"
+  },
+  "inputs/step3k/results/SA3429_777_Cell_First_Shots_All_Presets.csv": {
+    "size_bytes": 232888,
+    "sha256": "6712bad97b7a89be0b11dc55e7e578fbe79448ebab86f77fcf079eb2cd6ea599"
+  },
+  "inputs/step3k/results/SA3429_All_74_FIRST_SHOT_Outputs.csv": {
+    "size_bytes": 83287,
+    "sha256": "ea9f5259a6322e335f07eb45f8dba5c9c729e3a48b4bbe9a756388139f4cdf84"
+  },
+  "inputs/step3k/results/SA3429_Central_Objections_Ranked_By_Proxy_Output.csv": {
+    "size_bytes": 21760,
+    "sha256": "c1c7e4e3fa97990d5bcd00195ac8429b098ab6f95148e3729bac363fc70409ad"
+  },
+  "inputs/step3k/results/SA3429_Faction_Outputs_All_Presets.csv": {
+    "size_bytes": 2743,
+    "sha256": "5534cea424ff425977aafe77e7f4788579026960d3fa44d487382fd317021895"
+  },
+  "outputs/74_Region_Specific_Objections.csv": {
+    "size_bytes": 56094,
+    "sha256": "183257579dcbd2063abf32887fad4fba21e09b9b8afffe1e7cc0605afb2a538a"
+  },
+  "outputs/Faction_All_Outputs_Min_Central_Max.csv": {
+    "size_bytes": 13483,
+    "sha256": "b86ea7850bfef9e9083078f9102d0e997c3cd655c2149c996fa009a6dae7e3e8"
+  },
+  "outputs/GOOD_EVIL_INDEPENDENT_All_Presets.csv": {
+    "size_bytes": 3516,
+    "sha256": "3847987d5dbb34ff792338919bcbffc400df3ce2c14de130c4b6877250a28d5c"
+  },
+  "outputs/Historical_Observed_Value_Added_Profiles.csv": {
+    "size_bytes": 4050,
+    "sha256": "90fdb14836ce8750c15d38fc5e3959cb33698a18c1cf4eb1e9c5a098dcc753d5"
+  },
+  "outputs/Last_Alliance_Step3L_Historical_Whole_Economy_EDITABLE.xlsx": {
+    "size_bytes": 70372,
+    "sha256": "12adb03cfdaa0b28b89ed6c89d2a5ea83fa9cc5a54e87b372368c0552758659b"
+  },
+  "outputs/MODEL_METHODS.json": {
+    "size_bytes": 1703,
+    "sha256": "12bb8c8caef2f74fa4f30a47823bf7cc152bc0dc25f105e1e1db251f10e8c311"
+  },
+  "outputs/Physical_Historical_Output_Benchmarks.csv": {
+    "size_bytes": 2332,
+    "sha256": "d605c8ff517298aa45e8f5f279888f4be3ea967edd36040733303c1b1dd7bd0a"
+  },
+  "outputs/QA_SUMMARY.json": {
+    "size_bytes": 748,
+    "sha256": "44b38ef454c52de599471fb94400831863764978fad4707cce0bea818b0210cc"
+  },
+  "outputs/README_START_HERE.md": {
+    "size_bytes": 11904,
+    "sha256": "1a6fd785a5658909f2252b8a7702679871bdbbd0a13e43dda43df1eb8e7ef122"
+  },
+  "outputs/SA3429_74_Sector_Economy_By_Preset.csv": {
+    "size_bytes": 190475,
+    "sha256": "52ebae349a5d542cffb43bff06bf246a059fb627efe810bbce31c00a30777231"
+  },
+  "outputs/SA3429_Step3L_All_Production_Explorer.html": {
+    "size_bytes": 57802,
+    "sha256": "8fde40ad0dc61645c98251903e0edd3bdfdbc5f54d97d4b6330b22a7c2a0b14d"
+  },
+  "scripts/build_last_alliance_step3L.py": {
+    "size_bytes": 21435,
+    "sha256": "2a6a7539573dcb2acb0fbaf734fc8795842bd4f5d21df5f61b199b2819638ed0"
+  },
+  "scripts/build_step3L_explorer.py": {
+    "size_bytes": 13409,
+    "sha256": "b98a6967aa674a105f00ea8922e56c8dd388abaa1e428f35157e5af7bdb4163e"
+  },
+  "scripts/build_step3L_workbook.py": {
+    "size_bytes": 13155,
+    "sha256": "0b3e315d846a2f86bc048546d92838d836bbdf4549b768daa571d9307495e682"
+  },
+  "source_previous_checkpoint/Last_Alliance_SA3429_Step3K_First_Historical_Shots_SELF_CONTAINED.zip": {
+    "size_bytes": 33453541,
+    "sha256": "0febec7e1412c53f767d2408a530e9ecbac0a9d4f8f6be7a47e158e479b30670"
+  }
+}
