@@ -1,0 +1,53 @@
+{
+  "version": "Step4D Round D evidence-bounded operational integration",
+  "faction_rows": 39,
+  "phase_rows": 21,
+  "route_rows": 5,
+  "objection_rows": 16,
+  "regions_carried_forward": "178 records in unmodified C2 archive",
+  "source_snapshots_sha256": {
+    "C2_factions": "ce9d53eb5563799be346b924b1e190ca75c305624872d547ed66099e271cb37f",
+    "C2_coalitions": "224b1b6b6c778eb927984598fac29fb2af900c590baa7ea37c59a87d4ce3e7d7",
+    "A2_factions": "39ddd97a1e435a2af31f9cb79b80fdc6e13bd81f2ec054b77af4876602b1d538",
+    "Step3Q_factions": "0c983fb5ed654b5256316a78ae3ecea5f3f4c235a07afcdd9767494b4ddd270f",
+    "Step3Q_phases": "d8b4f3e76162aab8b55b06e8245cf5c617f1e301682ee7e0bccf2aa24d5680b6",
+    "Step3P_routes": "cada3f60699972af2cdeafb9c978b74551e9431f888c717720e921eb1455a857",
+    "Step3P_route_legs": "8d0e302073b4fb2966ac10b7df579158e25d91ec01e1e1cd72c0fb6793f704b2"
+  },
+  "all_three_presets": true,
+  "maximum_90d_diff_C2_vs_D": 3.637978807091713e-12,
+  "maximum_good_evil_totals_diff_C2": 7.275957614183426e-12,
+  "central_values": {
+    "3429: Gondor versus Mordor": {
+      "good": 22179.584908934412,
+      "evil": 6038.294405046353
+    },
+    "3429: Gondor versus all aligned": {
+      "good": 22179.584908934412,
+      "evil": 17041.133179400567
+    },
+    "3434: Dagorlad, Roman comparator": {
+      "good": 38963.77295288965,
+      "evil": 17041.133179400567
+    },
+    "3434: pastoral 6-tent comparator": {
+      "good": 38963.77295288965,
+      "evil": 18351.562487550804
+    },
+    "3434: pastoral 3-tent comparator": {
+      "good": 38963.77295288965,
+      "evil": 22247.433403673138
+    },
+    "3434: pastoral 2-tent comparator": {
+      "good": 38963.77295288965,
+      "evil": 26143.304319795472
+    },
+    "3434-3441: year-round establishment": {
+      "good": 34591.03605096661,
+      "evil": 12933.29279242335
+    }
+  },
+  "no_fixed_attrition_applied": true,
+  "military_attendance_is_unknown": true,
+  "previous_zip_sha256": "b4e039988b83cd82833be00073111e11ccccb411a8219e3f87bbe707b78705c8"
+}
