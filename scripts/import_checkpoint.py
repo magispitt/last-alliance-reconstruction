@@ -12,12 +12,12 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ALLOWED={".md",".txt",".csv",".json",".py"}
-MAX_DEPTH=30
+MAX_DEPTH=64
 MAX_MEMBER_SIZE=15_000_000
 
 def descend(zfile, destination, prefix, depth=0):
     if depth>MAX_DEPTH:
-        raise RuntimeError("Excessive nested ZIP depth")
+        raise RuntimeError("Excessive nested ZIP depth; verify source archive before increasing limit")
     with ZipFile(zfile) as z:
         for item in z.infolist():
             if item.is_dir():
