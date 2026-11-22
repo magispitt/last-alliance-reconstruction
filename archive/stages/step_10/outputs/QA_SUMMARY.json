@@ -1,0 +1,25 @@
+{
+  "regions": 178,
+  "factions": 39,
+  "coalitions": 9,
+  "objections": 74,
+  "phase_scenarios": 12,
+  "access_sensitivities": 36,
+  "no_active_fixed_attrition": true,
+  "all_inherited_records_preserved": true,
+  "subregions": 74,
+  "central": {
+    "Evil": {
+      "90d": 16884.48577435144,
+      "365d": 12794.225252893844
+    },
+    "Good": {
+      "90d": 38786.773501208525,
+      "365d": 34433.90048759327
+    },
+    "Independent": {
+      "90d": 14616.422044960407,
+      "365d": 12545.477950313758
+    }
+  }
+}
