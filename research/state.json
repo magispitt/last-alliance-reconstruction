@@ -4,13 +4,16 @@
   "current_phase": "third-order evidence corrections",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
-  "reference_data_status": "Central faction and phase tables imported as short reference extracts; full nested archive NOT imported",
-  "full_archive_imported": false,
+  "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
+  "full_archive_imported": true,
   "active_run": null,
   "last_completed_run": null,
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
   "proposal_log": "research/proposals/",
   "queue": "research/queue.json",
-  "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet"
+  "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
+  "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
+  "next_milestone": "M0 repository integrity test, then M1 source evidence plus parallel M2–M4 playable campaign construction",
+  "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
 }
