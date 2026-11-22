@@ -1,0 +1,9 @@
+source_id,title,source_supported_claim,source_url,application_caveat
+LORE-01,"The Silmarillion, Of the Rings of Power and the Third Age",Many passes; Anduin; Durin Dwarves; Elves undivided,https://martijn.coppoolse.com/books/paragraph/56354,Tolkien text; narrator does not assign troop numbers
+LORE-02,"Return of the King, Appendix B: Tale of Years","3429, 3430, 3431, 3434, 3440, 3441 timeline",https://www.encyclopedia-of-arda.com/chronicle.html?endage=2&endyear=3441&startage=2&startyear=3429,Chronology corroborated by scholarly indexes
+LORE-03,"War of Last Alliance, Tolkien Gateway with underlying Tolkien refs","Assembly, military leaders, Oathbreakers, Sauron campaigns",https://tolkiengateway.net/wiki/War_of_the_Last_Alliance,Secondary compendium; citations refer to Tolkien books
+LORE-04,"Oropher narrative, Unfinished Tales: History of Galadriel and Celeborn",Greenwood troop losses over war; command problems,https://tolkiengateway.net/wiki/Oropher,Do not project losses as yearly percent
+LORE-05,"Amdir narrative, Unfinished Tales",More than half host lost at Dagorlad,https://www.tolkienfile.com/figures/amdir,Not all Elven hosts
+MODEL-01,C2: physical procurement benchmarks,"Erdkamp and Roth baggage cases, no supplies calculated",source_previous_checkpoint/Last_Alliance_Step4C2_Procurement_Logistics_CUMULATIVE.zip,Embedded prior archive
+MODEL-02,Round A2 census,Adopted Italian population denominator; narrow correction,https://www.istat.it/,Population shares and financing remain uncertain
+MODEL-03,A3 Central Asian households,Military recruitment per 2/3/6 tents and five per tent,https://brill.com/view/journals/jesh/60/6/article-p788_788.pdf,"Observed historical arrangements plus author household estimate, not Middle-earth rate"
