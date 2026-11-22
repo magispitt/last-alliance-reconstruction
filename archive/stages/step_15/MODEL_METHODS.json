@@ -1,0 +1,55 @@
+{
+  "method": "historical sector-value-added ratio multiplied by cereal anchor (grain-proxy), not direct local GDP observation",
+  "default_border_preset": "Central",
+  "alignment_good": [
+    "Arnor",
+    "Gondor",
+    "Greenwood",
+    "Imladris",
+    "Khazad-dum",
+    "Lindon",
+    "Lorinand"
+  ],
+  "alignment_evil": [
+    "Harad",
+    "Khand",
+    "Mordor",
+    "Rhun",
+    "Umbar"
+  ],
+  "independents": "Independent not assigned to Good or Evil; various people in the South/East are not intrinsically evil",
+  "scenarios": [
+    "Minimal",
+    "Central",
+    "Maximal"
+  ],
+  "source_step3k": "/mnt/data/LA_Step3K_First_Historical_Shots",
+  "categories": [
+    "cereal",
+    "other_field_crops",
+    "orchards_vineyards",
+    "livestock",
+    "forestry",
+    "fishing_hunting",
+    "mining",
+    "food_processing",
+    "textiles_leather",
+    "other_manufacturing",
+    "construction",
+    "trade_finance",
+    "transport_shipping",
+    "housing_domestic",
+    "public_other_services"
+  ],
+  "hunter_calorie_reference_kcal_per_t_wheat": 3400000,
+  "arctic_population_density_person_per_100km2": 0.5,
+  "arctic_intake_kcal_per_day": 2951.0,
+  "warnings": [
+    "Cereal first shots sometimes proxies garden land or all agricultural land, not physically observed barley/wheat",
+    "Cross-era mixes of value added vs gross farm output and country-level structures",
+    "Poor transferability of 1835/1861/1992 analogues to the Second Age",
+    "GDP proxy accounts not independently constrained by nonfarm labor estimates",
+    "No crowns or population/army desired values used in calibration",
+    "Good/Evil is geopolitical alliance shorthand; Haradrim/Easterling peoples not inherently evil"
+  ]
+}
