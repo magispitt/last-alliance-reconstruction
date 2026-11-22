@@ -1,0 +1,29 @@
+name: Verify cumulative checkpoint
+on:
+  push:
+    branches: [main]
+    paths:
+      - "checkpoints/**"
+      - "scripts/reassemble_checkpoint.py"
+      - ".github/workflows/checkpoint-integrity.yml"
+  pull_request:
+    paths:
+      - "checkpoints/**"
+      - "scripts/reassemble_checkpoint.py"
+      - ".github/workflows/checkpoint-integrity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: checkpoint-verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout historical repository
+        uses: actions/checkout@v4
+      - name: Reassemble and verify 18 archive parts, SHA-256, ZIP CRC
+        run: python3 scripts/reassemble_checkpoint.py --verify
