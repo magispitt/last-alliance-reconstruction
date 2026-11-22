@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ultimate_goal": "Historically researched playable Mighty Empires campaign of the Last Alliance, S.A. 3429–3441",
+  "active_milestone": "M0",
+  "milestones": [
+    {
+      "id": "M0",
+      "status": "in_progress",
+      "title": "Verified source model imported and validated",
+      "exit": "Reference Step3Q and Step4D plus source records, all 74 subregions accessible in GitHub, validations passing"
+    },
+    {
+      "id": "M1",
+      "status": "pending",
+      "title": "Bounded high-impact third-order evidence review",
+      "exit": "Eight major objections investigated with sourced findings or clearly recorded unidentifiability, numerical deltas tracked"
+    },
+    {
+      "id": "M2",
+      "status": "pending",
+      "title": "Factions and campaign phase armies",
+      "exit": "All faction army and participation cases documented for 3429,3434,3441 with historical-vs-gameplay distinction"
+    },
+    {
+      "id": "M3",
+      "status": "pending",
+      "title": "Mighty Empires strategic map",
+      "exit": "74 regions, political presets, terrain and routes/adjacencies with provenance; playable map specification"
+    },
+    {
+      "id": "M4",
+      "status": "pending",
+      "title": "Playable alpha",
+      "exit": "Complete working turn sequence, army recruitment/provisioning, movement, battles, victory and start scenario"
+    },
+    {
+      "id": "M5",
+      "status": "pending",
+      "title": "Playtest and correction",
+      "exit": "Reproducible sample campaigns, errors addressed, source and gameplay constraints differentiated"
+    },
+    {
+      "id": "M6",
+      "status": "pending",
+      "title": "Final playable release",
+      "exit": "Complete campaign book, army tables, map, sources, records/templates, verification and export"
+    }
+  ],
+  "hourly_mix": {
+    "research_cycles": 2,
+    "deliverable_cycles": 1
+  },
+  "guardrails": [
+    "Historical data and gameplay choices not conflated",
+    "No perpetual research loop or forced guesses",
+    "User review before baseline numeric adoption",
+    "No automated PR merging"
+  ]
+}
