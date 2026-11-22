@@ -1,0 +1,7 @@
+source_id,author_or_corpus,work,year_or_era,link_or_citation,what_it_supports,caveat
+S-001,J.R.R. Tolkien,The Silmarillion - Of the Rings of Power and the Third Age,publication 1977,The Silmarillion; Of the Rings of Power and the Third Age,Alliance many passes Anduin Dagorlad Durins people,No troop counts
+S-002,J.R.R. Tolkien,The Lord of the Rings Appendix B,publication 1955,The Lord of the Rings Appendix B: Tale of Years,S.A. 3429 3430 3431 3434 3440 3441 chronology,Not force totals
+S-003,J.R.R. Tolkien,Unfinished Tales - History of Galadriel and Celeborn,publication 1980,Unfinished Tales; History of Galadriel and Celeborn,Oropher Amdir Silvan armies and reported losses,Not prewar mobilization rates
+S-004,Etienne de la Vaissiere,Early Medieval Central Asian Population Estimates,2017,https://brill.com/view/journals/jesh/60/6/article-p788_788.pdf,Historical 2 3 6 tents per soldier and five people per tent illustration,Does not prove Khand Rhun organization
+S-005,Robert McC. Adams,Ur III Umma institutional records,historical scholarship,Step4A4 nested source notes,127 square km recorded institutional holdings / ~2000 square km province,Not all cultivated territory or settled population
+S-006,Step4D research archive,Second-order Last Alliance operational model,2026,See docs/IMPORT_FULL_CHECKPOINT.md,Reproducible inherited faction totals source history and objections,Archive not yet imported into GitHub
