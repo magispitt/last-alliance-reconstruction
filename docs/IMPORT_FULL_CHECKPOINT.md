@@ -1,19 +1,20 @@
-# Import the complete cumulative research checkpoint
+# Full research archive — imported into GitHub
 
-The full archival ZIP **is not yet in this GitHub repository**. This is a transfer limitation of the current GitHub connector, not a missing historical research result.
+**Status:** Successfully committed to the private repository on 2026-11-22 at commit `ed038f63c00085b5fcffbf83cd3dddba6fbc84b4`.
 
-**Exact existing local artifact:** `Last_Alliance_Step4D_GitHub_Hourly_Automation_Planning_CUMULATIVE.zip`. This ZIP contains `historical_research/Last_Alliance_Step4D_Round_D_Operational_Integration_CUMULATIVE.zip` and recursively all earlier research checkpoints.
+The complete cumulative ZIP (36,508,678 bytes) was split into 18 Git binary blobs under `checkpoints/parts/`. The method was necessary because the connected upload tool could not transfer the entire file in one GitHub API request. The parts reconstruct the complete ZIP byte-for-byte.
 
-SHA-256 of outer cumulative ZIP: `3963cb07d8e9f730dd747c941743c753ee35804345e09c2a24e5bebbfab52ffa`.
-SHA-256 of inner Step4D ZIP: `b0f8fa0f95e4dfeb619fb47835aab23632ee1f486fef08e21b6ed4bea8c38a38`.
+Use:
 
-## Upload with Git on your computer
-1. Download the cumulative ZIP from the ChatGPT thread and keep it somewhere private.
-2. Clone your private repository with Git on your computer.
-3. Copy the downloaded ZIP to a local `checkpoints/` directory. The ZIP is ~36 MB; GitHub's web upload limit can be lower, so prefer `git add` + `git commit` + `git push`.
-4. As a temporary import, commit it once (do not create a fresh nested ZIP in every hourly research run). Later extract the scripts and CSV tables to a structured, incremental dataset and remove the binary from working changes as appropriate.
-5. Mark `research/state.json` `full_archive_imported=true` only after a verified repository commit contains the archive and its checksum matches.
+```bash
+python3 scripts/reassemble_checkpoint.py --verify
+python3 scripts/import_checkpoint.py /tmp/last_alliance_reconstruction_cumulative.zip
+```
 
-Do **not** upload third-party copyrighted PDFs or restricted books to a public repo; keep private visibility and review any onward redistribution.
+The expected SHA-256 is `3aad084eedec7029876e5a131cc4c5f70588b6db176196817b776fcad4449e16`, declared in `checkpoints/MANIFEST.json`. Per-part hashes are verified by the reassembly script. The outer ZIP includes earlier research archives recursively.
 
-If a later execution environment has direct access to the archive and Git, it can perform steps 2–4. Do not falsely claim a ZIP is uploaded just because its name or checksum appears in these instructions.
+The actively useful Step3Q regional source CSVs, Step3L economic-sector tables and Step4D research tables/scripts have also been imported in readable form under `archive/stages/`; access those directly for ordinary hourly work, avoiding unnecessary 36.5MB archive decompression.
+
+The archive is private. Do not copy third-party copyrighted books into a public repository. Keep historical source quotations within relevant copyright limits. Do not overwrite earlier frozen baseline data.
+
+**No user upload is needed now.** The next step is running repository validation and continuing milestone-oriented research.
