@@ -1,0 +1,6 @@
+route,legs,center_miles,plus_minus_miles,status,center_km,normal_25kmday_rest_days,range_low_miles,range_high_miles
+Arnor Fornost to Rivendell assembly,R02+R03,423,65,map estimate plus Fonstad road section,680.752512,33,358,488
+Rivendell–Dagorlad via Moria–Lorien–Rauros–Marshes,R04+R05+R06+R07+R08-R09,977,200,"rough comparator through novel-era transit, not verified Last Alliance route",1572.3290880000002,76,777,1177
+Lórien–Dagorlad via Rauros–Marshes,R07+R08-R09,515,120,"Fellowship water + Frodo foot path, not navigable supply corridor",828.8121600000001,40,395,635
+Gondor Pelargir–Dagorlad via Minas Tirith,R12+R11,213,75,Gondorian staging route with derived leg estimates,342.790272,17,138,288
+Minas Tirith–Dagorlad,R11,98,35,derived from road to Morannon less battlefield approach,157.715712,8,63,133
