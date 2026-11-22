@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "selection_rule": "Highest impact × source accessibility × feasibility, never narrative balance",
+  "selection_rule": "Alternate roughly two evidence research cycles with one campaign construction or validation cycle until a playable alpha exists; advance milestone gates from docs/DELIVERY_ROADMAP.md. Prefer a bounded, high-impact complete artifact over repetitive source searches.",
   "status": "third-order research",
   "items": [
     {
@@ -109,6 +109,32 @@
       "question": "Can trade, mining and Elven demographics be bounded by attested lore and historical analogues without inventing population distributions?",
       "expected_impact": "high",
       "evidence_needed": "Tolkien primary text; historically consistent enclave and trade evidence"
+    },
+    {
+      "id": "LA-MAP-001",
+      "rank": 3.5,
+      "title": "Build grounded 74-region Mighty Empires province/route layer",
+      "regions": [],
+      "status": "open",
+      "workstream": "campaign_map",
+      "issue_number": 3,
+      "question": "What province adjacencies, terrain, traversable routes and political controls can be established from Tolkien and historical atlas mapping? Build source-labeled geographic data rather than inferred names.",
+      "expected_impact": "required final campaign deliverable",
+      "evidence_needed": "Tolkien geography, published Middle-earth maps, source Step3Q 74 region records",
+      "deliverable": "deliverables/03_provinces.csv; deliverables/03_routes.csv"
+    },
+    {
+      "id": "LA-GAME-001",
+      "rank": 4.5,
+      "title": "Build playable 3429 Mighty Empires campaign alpha",
+      "regions": [],
+      "status": "open",
+      "workstream": "campaign_rules",
+      "issue_number": 4,
+      "question": "How should historical conditional faction capacities and mapped territories become an executable turn sequence, army lists, logistics, scenario linking and victory conditions?",
+      "expected_impact": "directly necessary for playable goal",
+      "evidence_needed": "Tolkien chronology; existing SBG/WotR and Mighty Empires rules supplied by user; source model constraints; explicit labeled gameplay assumptions",
+      "deliverable": "deliverables/04_campaign_rules.md; deliverables/05_scenario_book.md; deliverables/06_playtest_report.md"
     }
   ]
 }
