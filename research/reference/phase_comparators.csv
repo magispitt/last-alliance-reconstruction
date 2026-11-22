@@ -1,0 +1,8 @@
+period,case,good_troops_conditional,evil_troops_conditional,good_grain_90_or_365_t,evil_grain_90_or_365_t,note
+3429,Gondor versus Mordor alone,22179.584909,6038.294405,1696.738246,461.929522,Attested opposing polities; actual troop counts UNKNOWN
+3429,Gondor versus all aligned,22179.584909,17041.133179,1696.738246,1303.646688,Maximal inclusion test only; actual attendance UNKNOWN
+3434,Dagorlad Roman-style financing,38963.772953,17041.133179,2980.728631,1303.646688,90-day institutional comparison only
+3434,Khand Rhun pastoral one soldier per six tents,38963.772953,18351.562488,2980.728631,1403.894530,Source-based alternate arrangement not established for Middle-earth
+3434,Khand Rhun pastoral one soldier per three tents,38963.772953,22247.433404,2980.728631,1701.928655,Source-based alternate arrangement not established for Middle-earth
+3434,Khand Rhun pastoral one soldier per two tents,38963.772953,26143.304320,2980.728631,1999.962780,Source-based alternate arrangement not established for Middle-earth
+3434-3441,Year-round military establishment,34591.036051,12933.292792,10731.868935,4012.554089,365-day demand per year not an active siege army
