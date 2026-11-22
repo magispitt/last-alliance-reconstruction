@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "selection_rule": "Highest impact × source accessibility × feasibility, never narrative balance",
+  "status": "third-order research",
+  "items": [
+    {
+      "id": "LA-R3-001",
+      "rank": 1,
+      "title": "Audit Ur III Umma institutional-land 6.35% transfer",
+      "regions": [
+        "MO05",
+        "KH02",
+        "RH01",
+        "RH02"
+      ],
+      "status": "open",
+      "question": "What exactly is the source denominator and which SA3429 land-use quantities can it support? Can another measured preindustrial irrigated-land comparison replace this extrapolation?",
+      "expected_impact": "very high",
+      "evidence_needed": "Robert McC. Adams, Ur III Umma original study and comparable archaeological irrigation surveys"
+    },
+    {
+      "id": "LA-R3-002",
+      "rank": 2,
+      "title": "Reconcile Khand and Rhûn pastoral population with crop area",
+      "regions": [
+        "KH01",
+        "KH02",
+        "RH01",
+        "RH02",
+        "RH03"
+      ],
+      "status": "open",
+      "question": "What internally consistent oasis/steppe population and grain observations exist for the same date and territory?",
+      "expected_impact": "very high",
+      "evidence_needed": "Historical same-period population, sown field area and crop yields; do not assume an oasis fraction"
+    },
+    {
+      "id": "LA-R3-003",
+      "rank": 3,
+      "title": "Mordor Orc, Men, slave and other population taxonomy",
+      "regions": [
+        "MO01",
+        "MO02",
+        "MO05",
+        "MO06"
+      ],
+      "status": "open",
+      "question": "What Second Age lore constrains population, reproduction, military composition, and Núrnen agriculture?",
+      "expected_impact": "very high",
+      "evidence_needed": "Primary Tolkien text, explicit date, no Third Age practices silently back-projected"
+    },
+    {
+      "id": "LA-R3-004",
+      "rank": 4,
+      "title": "Sauron's direct control vs allegiance of Harad, Khand, Rhûn and Umbar",
+      "regions": [
+        "HA01",
+        "KH01",
+        "RH01",
+        "UM01"
+      ],
+      "status": "open",
+      "question": "Which polities and contingents were demonstrably under Sauron's command in 3429/3434 and in what degree?",
+      "expected_impact": "very high",
+      "evidence_needed": "Tolkien texts distinguishing allegiance, coercion and historical participation"
+    },
+    {
+      "id": "LA-R3-005",
+      "rank": 5,
+      "title": "Evidence-based population and mobilization institutions",
+      "regions": [],
+      "status": "open",
+      "question": "Can comparable source-specific recruitment and finance examples be applied without mixing mutually incompatible institutions?",
+      "expected_impact": "very high",
+      "evidence_needed": "Matched-era, matched-region fiscal and muster data; sourced definitions"
+    },
+    {
+      "id": "LA-R3-006",
+      "rank": 6,
+      "title": "Net food available to military campaigns",
+      "regions": [],
+      "status": "open",
+      "question": "How can harvest, seed, fodder, civilian subsistence and imported grain be reconciled while preserving commodity units?",
+      "expected_impact": "high",
+      "evidence_needed": "Crop-specific documented budgets and precise available/nonavailable categorization"
+    },
+    {
+      "id": "LA-R3-007",
+      "rank": 7,
+      "title": "Second Age military assembly and supply routes",
+      "regions": [],
+      "status": "open",
+      "question": "What distances and pass choices are evidenced by Tolkien and atlas sources, rather than Third Age Fellowship routes?",
+      "expected_impact": "high",
+      "evidence_needed": "Primary Tolkien geography plus map-scale measured routes"
+    },
+    {
+      "id": "LA-R3-008",
+      "rank": 8,
+      "title": "Dwarven and Elven settlement and provisioning",
+      "regions": [
+        "KD01",
+        "KD02",
+        "IM01",
+        "LO01",
+        "GW01"
+      ],
+      "status": "open",
+      "question": "Can trade, mining and Elven demographics be bounded by attested lore and historical analogues without inventing population distributions?",
+      "expected_impact": "high",
+      "evidence_needed": "Tolkien primary text; historically consistent enclave and trade evidence"
+    }
+  ]
+}
