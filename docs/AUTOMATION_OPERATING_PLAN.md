@@ -28,3 +28,23 @@ Prefer a **research–build–test** cycle: implement a working research calcula
 Track novelty by checking the latest three run reports: **never redo the identical 178/74 cardinality test as the entire new run**. M0 should be closed after actual available validations and remaining gaps documented. Start M1 and M3 in parallel: historical evidence for the four contested eastern regions, and a sourced/explicitly uncertain province adjacency layer. Long-term gameplay alpha M4 must advance before every scholarly objection is settled.
 
 **Daily quality indicator**: count substantive files changed, newly validated source observations, reproduced numeric scenarios, tests executed, new playable campaign mechanics and milestone exit criteria satisfied. Number of commits, prose volume and seconds spent are **not** success metrics; do not create meaningless commits simply to meet quotas. Store one timestamped run report summarizing actual evidence, code and tests, plus the next specific task.
+
+## Efficient hourly execution — next iteration protocol (2026-11-22 revision)
+
+**Optimize useful artifact production, not the number of seconds or commits.** The ChatGPT task scheduler has no programmable way to keep the model executing for 50 minutes, so never idle to pad a run or claim a guaranteed runtime. Available execution time can be much shorter than the target.
+
+### Rapid start — avoid wasting the execution window
+1. Read `AGENTS.md` and **`research/NEXT_RUN.md` first**. These are the short entrypoints. Then read only task-relevant files, the last 1–2 run reports and the GitHub issue/PR touched by the selected task. Do not automatically reread eight long governance documents or the entire archive every hour.
+2. If `research/NEXT_RUN.md` identifies a ready-to-execute next work package, start it immediately instead of repeating project orientation or already passed 178/74 identity audits.
+3. Work in a **build → verify → commit → continue** loop. Commit the substantive result as soon as verified, then start the next ready subtask **within the same invocation** while real execution budget and tool access remain. Do not end immediately after a successful commit or a single test.
+4. A high-quality run should ordinarily create (a) a concrete source-evidence computation or playable component **and** (b) a related test, scenario, comparison, or additional meaningful module. In a generously provisioned invocation, keep going. If one workstream is blocked, switch to the next ready workstream.
+5. Consolidate routine changes: use a small number of coherent commits, not one commit per line or cosmetic change. Make a brief report at the end, never replace the actual deliverable with a long narrative.
+6. Update `research/NEXT_RUN.md` with next task, exact files and acceptance test **only when new information materially changes the plan**. Do not churn this document for timestamps. Write an append-only run log for real new research/build results.
+
+### Balance research and game construction
+The latest four recorded development runs focused on game-engine scaffolding. The **next run should prioritize substantive third-order historical source research**, while keeping runnable alpha development in rotation (approximately two research-focused sessions to one game-development session). Historical work must inspect original scholarly or Tolkien source content, not simply rewrite prior objection summaries. Where quantitative correction remains unsupported, document that rigorously and continue with a different identified issue. Do not pretend the fictional 4–5-province tutorial graph has verified Last Alliance geography. Stage M0 should not remain open solely because the runner cannot inspect CI status; record test limitations and advance parallel milestones.
+
+### Operating limit and honest reporting
+Keep a cooperative 45–50-minute upper *target*, but never assume that ChatGPT provides a minimum runtime or hard timeout. Stop and persist results near a known cutoff; otherwise finish a verified subtask and move to another. Check for conflict before writing shared files. Historical baseline modifications require a proposed PR and approval. Routine source notes and clearly labelled alpha deliverables may be committed to main when safe.
+
+Useful report metrics: **actual observed run duration if available**; number of original sources actually examined; new historical constraints; conditional calculations; meaningful game features; tests actually executed; milestones materially advanced. No elapsed-time padding, fake execution logs or file-count quotas.
