@@ -1,0 +1,81 @@
+{
+  "id": "alpha-tutorial-001",
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "historical_claim": "NONE: abstract fictional geography and token strengths",
+  "graph": {
+    "A": [
+      "B"
+    ],
+    "B": [
+      "A",
+      "C"
+    ],
+    "C": [
+      "B",
+      "D"
+    ],
+    "D": [
+      "C"
+    ]
+  },
+  "initial": {
+    "control": {
+      "A": "Good",
+      "B": "Good",
+      "C": "Evil",
+      "D": "Evil"
+    },
+    "depots": {
+      "Good": "A",
+      "Evil": "D"
+    },
+    "armies": {
+      "Good": {
+        "province": "B",
+        "strength": 3
+      },
+      "Evil": {
+        "province": "C",
+        "strength": 2
+      }
+    }
+  },
+  "turns": [
+    {
+      "orders": {
+        "Good": "MOVE:C",
+        "Evil": "HOLD"
+      },
+      "rolls": {
+        "Good": 4,
+        "Evil": 3
+      },
+      "expect_battle": "Good"
+    },
+    {
+      "orders": {
+        "Good": "HOLD",
+        "Evil": "HOLD"
+      },
+      "expect_battle": null
+    },
+    {
+      "orders": {
+        "Good": "MOVE:D",
+        "Evil": "HOLD"
+      },
+      "rolls": {
+        "Good": 6,
+        "Evil": 1
+      },
+      "expect_battle": "Good"
+    },
+    {
+      "orders": {
+        "Good": "HOLD"
+      },
+      "expect_battle": null
+    }
+  ],
+  "expected_winner": "Good"
+}
