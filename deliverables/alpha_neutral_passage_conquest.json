@@ -1,0 +1,99 @@
+{
+  "id": "neutral_passage_conquest_v1",
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "graph": {
+    "TUTORIAL_A": [
+      "TUTORIAL_N"
+    ],
+    "TUTORIAL_N": [
+      "TUTORIAL_A",
+      "TUTORIAL_D"
+    ],
+    "TUTORIAL_D": [
+      "TUTORIAL_N"
+    ]
+  },
+  "initial": {
+    "control": {
+      "TUTORIAL_A": "Good",
+      "TUTORIAL_N": "Independent",
+      "TUTORIAL_D": "Evil"
+    },
+    "armies": {
+      "Good": {
+        "province": "TUTORIAL_A",
+        "strength": 3
+      },
+      "Evil": {
+        "province": "TUTORIAL_D",
+        "strength": 2
+      }
+    },
+    "depots": {
+      "Good": "TUTORIAL_A",
+      "Evil": "TUTORIAL_D"
+    }
+  },
+  "neutral_policy": {
+    "garrisons": {
+      "TUTORIAL_N": 2
+    },
+    "passage": {
+      "TUTORIAL_N": [
+        "Good"
+      ]
+    }
+  },
+  "turns": [
+    {
+      "orders": {
+        "Good": "MOVE:TUTORIAL_N",
+        "Evil": "HOLD"
+      },
+      "neutral_actions": {
+        "Good": "PASS"
+      },
+      "expect_neutral_outcomes": {
+        "Good": "passage"
+      },
+      "expect_control": {
+        "TUTORIAL_A": "Good",
+        "TUTORIAL_N": "Independent",
+        "TUTORIAL_D": "Evil"
+      }
+    },
+    {
+      "orders": {
+        "Good": "MOVE:TUTORIAL_A",
+        "Evil": "HOLD"
+      },
+      "expect_neutral_outcomes": {},
+      "expect_control": {
+        "TUTORIAL_A": "Good",
+        "TUTORIAL_N": "Independent",
+        "TUTORIAL_D": "Evil"
+      }
+    },
+    {
+      "orders": {
+        "Good": "MOVE:TUTORIAL_N",
+        "Evil": "HOLD"
+      },
+      "neutral_actions": {
+        "Good": "ATTACK"
+      },
+      "neutral_rolls": {
+        "Good": 3
+      },
+      "expect_neutral_outcomes": {
+        "Good": "captured"
+      },
+      "expect_control": {
+        "TUTORIAL_A": "Good",
+        "TUTORIAL_N": "Good",
+        "TUTORIAL_D": "Evil"
+      }
+    }
+  ],
+  "expected_winner": null
+}
