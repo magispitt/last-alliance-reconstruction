@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 from alpha_engine import State, play_turn
 from province_graph import validate_graph, validate_provenance
+from neutral_policy import NeutralPolicy
+from neutral_turn import play_neutral_turn
 
 REQUIRED={'id','classification','graph','initial','turns','expected_winner'}
 SIDES={'Good','Evil'}
@@ -28,9 +30,27 @@ def replay(path):
     if any(not isinstance(strength,int) or isinstance(strength,bool) or strength<1 or province not in graph or init['control'][province]!=side for side,(province,strength) in armies.items()):
         raise ValueError('Invalid starting army')
     s=State(graph=graph,control=dict(init['control']),armies=armies,depots=dict(init['depots']))
+    neutral = None
+    if 'neutral_policy' in obj:
+        raw = obj['neutral_policy']
+        if set(raw) != {'garrisons','passage'}:
+            raise ValueError('Neutral policy requires garrisons and passage')
+        neutral = NeutralPolicy(raw['garrisons'],
+                                {p:frozenset(sides) for p,sides in raw['passage'].items()})
+        neutral.validate(s.control)
     trace=[]
     for i,step in enumerate(obj['turns'],1):
-        result=play_turn(s,step['orders'],step.get('rolls'))
+        if neutral is None:
+            if 'neutral_actions' in step or 'neutral_rolls' in step:
+                raise ValueError('Neutral actions require neutral_policy')
+            result=play_turn(s,step['orders'],step.get('rolls'))
+        else:
+            result,neutral=play_neutral_turn(s,neutral,step['orders'],step.get('rolls'),
+                                              step.get('neutral_actions'),step.get('neutral_rolls'))
+            if 'expect_neutral_outcomes' in step and result['neutral_outcomes']!=step['expect_neutral_outcomes']:
+                raise AssertionError(f'Turn {i} neutral outcome mismatch')
+            if 'expect_control' in step and result['control']!=step['expect_control']:
+                raise AssertionError(f'Turn {i} control mismatch')
         if result['turn']!=i: raise AssertionError('Turn mismatch')
         if 'expect_battle' in step and result['battle']!=step['expect_battle']:
             raise AssertionError(f'Turn {i} battle mismatch')
