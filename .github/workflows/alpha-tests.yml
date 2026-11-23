@@ -5,6 +5,7 @@ on:
       - 'scripts/alpha_*.py'
       - 'scripts/province_graph.py'
       - 'scripts/test_*.py'
+      - 'scripts/nine_sector_*.py'
       - 'deliverables/alpha_*.json'
       - '.github/workflows/alpha-tests.yml'
   pull_request:
@@ -38,6 +39,10 @@ jobs:
           python scripts/test_neutral_turn.py
       - name: Reproduce neutral passage and conquest
         run: python scripts/alpha_scenario.py deliverables/alpha_neutral_passage_conquest.json
+      - name: Nine-sector supply and siege replay
+        run: python scripts/nine_sector_replay_20261123.py
+      - name: Exhaustive nine-sector treaty and route matrix
+        run: python scripts/nine_sector_treaty_matrix_20261123.py
       - name: Reproduce tutorial
         run: python scripts/alpha_scenario.py deliverables/alpha_tutorial_scenario.json
       - name: Reproduce five-node scenario
