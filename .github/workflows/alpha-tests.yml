@@ -1,0 +1,34 @@
+name: Alpha campaign regression
+on:
+  push:
+    paths:
+      - 'scripts/alpha_*.py'
+      - 'scripts/province_graph.py'
+      - 'scripts/test_*.py'
+      - 'deliverables/alpha_*.json'
+      - '.github/workflows/alpha-tests.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile Python
+        run: python -m compileall -q scripts
+      - name: Engine regression
+        run: python scripts/test_alpha_engine.py
+      - name: Scenario regression
+        run: python scripts/test_alpha_scenario.py
+      - name: Province graph regression
+        run: python scripts/test_province_graph.py
+      - name: Reproduce tutorial
+        run: python scripts/alpha_scenario.py deliverables/alpha_tutorial_scenario.json
+      - name: Reproduce five-node scenario
+        run: python scripts/alpha_scenario.py deliverables/alpha_five_node_provenance_scenario.json
