@@ -37,6 +37,12 @@ def play_neutral_turn(state, policy, orders, rolls=None, neutral_actions=None, n
             raise ValueError('Neutral action requires movement')
     if len(targets) != len(set(targets.values())):
         raise ValueError('Simultaneous neutral entry requires separate battle procedure')
+    # A stationary visiting army and an incoming army require a three-party
+    # resolution that the two-army engine cannot represent faithfully.
+    for side, target in targets.items():
+        for other, (position, _) in candidate.armies.items():
+            if other != side and position == target:
+                raise ValueError('Neutral province already occupied by opposing army')
     revised = dict(orders)
     captures = []
     passages = []
@@ -53,6 +59,9 @@ def play_neutral_turn(state, policy, orders, rolls=None, neutral_actions=None, n
     result = play_turn(candidate, revised, rolls)
     # Passing or holding armies occupy without annexing. The underlying
     # two-side engine otherwise converts every occupied node to ownership.
+    # Restore Independent control for BOTH newly admitted passage armies and
+    # previously admitted armies holding position. The base engine annexes
+    # every destination unconditionally, including peaceful transit.
     for side, (node, _) in candidate.armies.items():
         if state.control.get(node) == 'Independent' and node not in captures:
             if side not in policy.passage.get(node, frozenset()):
