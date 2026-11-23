@@ -32,7 +32,7 @@ def siege_step(markers, besieger_at, control, depots, supply_treaties=(), interr
     """Markers reset on interruption; no marker without supply; gate transfers on second."""
     if interrupted:return 0,False
     if besieger_at!='NE13' or control['MO02']!='Evil':return markers,False
-    if not supplied('NE13','Good',control,depots,supply_treaties):return markers,False
+    if not supplied('NE13','Good',control,depots,supply_treaties):return 0,False
     markers+=1
     if markers>=2:return markers,True
     return markers,False
@@ -45,12 +45,14 @@ def test_all():
     depots={'Good':'IM01','Evil':'MO01'}
     assert not supplied('NE13','Good',control,depots)
     assert siege_step(0,'NE13',control,depots)==(0,False)
+    assert siege_step(1,'NE13',control,depots)==(0,False), 'loss of supply must erase siege progress'
     assert not supplied('NE13','Good',control,depots,supply_treaties=[('NE13','Good')])
     treaties=[('NE05','Good'),('NE13','Good')]
     assert supplied('NE13','Good',control,depots,treaties)
     assert siege_step(0,'NE13',control,depots,supply_treaties=treaties)==(1,False)
     assert siege_step(1,'NE13',control,depots,supply_treaties=treaties,interrupted=True)==(0,False)
     assert siege_step(1,'NE13',control,depots,supply_treaties=treaties)==(2,True)
+    assert siege_step(1,'NE13',control,depots,supply_treaties=[('NE13','Good')])==(0,False), 'broken transit treaty must reset progress'
     control['NE05']='Good';control['NE13']='Good'
     assert supplied('NE13','Good',control,depots)
     assert siege_step(0,'NE13',control,depots)==(1,False)
