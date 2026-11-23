@@ -1,0 +1,112 @@
+{
+  "id": "alpha-five-node-provenance-001",
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "historical_claim": "NONE; test of arbitrary graph and explicit route provenance",
+  "graph": {
+    "A": [
+      "B"
+    ],
+    "B": [
+      "A",
+      "C",
+      "X"
+    ],
+    "C": [
+      "B",
+      "D"
+    ],
+    "D": [
+      "C"
+    ],
+    "X": [
+      "B"
+    ]
+  },
+  "route_provenance": [
+    {
+      "from": "A",
+      "to": "B",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Fictional tutorial"
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Fictional tutorial"
+    },
+    {
+      "from": "B",
+      "to": "X",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Fictional tutorial"
+    },
+    {
+      "from": "C",
+      "to": "D",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Fictional tutorial"
+    }
+  ],
+  "initial": {
+    "control": {
+      "A": "Good",
+      "B": "Good",
+      "C": "Evil",
+      "D": "Evil",
+      "X": "Good"
+    },
+    "depots": {
+      "Good": "A",
+      "Evil": "D"
+    },
+    "armies": {
+      "Good": {
+        "province": "B",
+        "strength": 3
+      },
+      "Evil": {
+        "province": "C",
+        "strength": 2
+      }
+    }
+  },
+  "turns": [
+    {
+      "orders": {
+        "Good": "MOVE:C",
+        "Evil": "HOLD"
+      },
+      "rolls": {
+        "Good": 4,
+        "Evil": 3
+      },
+      "expect_battle": "Good"
+    },
+    {
+      "orders": {
+        "Good": "HOLD",
+        "Evil": "HOLD"
+      },
+      "expect_battle": null
+    },
+    {
+      "orders": {
+        "Good": "MOVE:D",
+        "Evil": "HOLD"
+      },
+      "rolls": {
+        "Good": 6,
+        "Evil": 1
+      },
+      "expect_battle": "Good"
+    },
+    {
+      "orders": {
+        "Good": "HOLD"
+      },
+      "expect_battle": null
+    }
+  ],
+  "expected_winner": "Good"
+}
