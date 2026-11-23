@@ -1,0 +1,26 @@
+# LA-R3-001 — Independent source triangulation: Potts and Rost (2026-11-23)
+**Status:** M1 source critique; no accepted historical numerical revision. Issue #1.
+
+## Sources actually examined
+1. Daniel T. Potts (2010), “The Size of the Cultivated Area of the Mesopotamian Alluvium as an Historical and Politico-Empirical Problem,” in G. Selz and K. Wagensonner (eds.), *The Empirical Dimension of Ancient Near Eastern Studies*, Wiener Offene Orientalistik 6, pp. 271–292, especially pp. 271–275 and **p. 287**. Full article text at https://www.academia.edu/1898200/Potts_2010_The_size_of_the_cultivated_area_of_the_Mesopotamian_alluvium_as_an_historical_and_politico_empirical_problem_WOO_6_ . This is an original scholarly critique, **not an independent ancient cultivated-area census**.
+2. Stephanie Rost (2020), “Insights into the Administration of Ancient Irrigation Systems in Third Millennium BCE Mesopotamia,” in *Mathematics, Administrative and Economic Activities in Ancient Worlds*, pp. 159–200, esp. **p. 197**. DOI https://doi.org/10.1007/978-3-030-48389-0_5 ; readable chapter text consulted at https://dokumen.pub/mathematics-administrative-and-economic-activities-in-ancient-worlds-1st-ed-9783030483883-9783030483890.html . Rost explicitly distinguishes documented institutional irrigation from potentially differently administered systems, including the royal sector. This is corroboration of a **sampling/scope limitation**, not a new measured area fraction.
+3. Rost (2015), *Watercourse Management and Political Centralization in Third-Millennium B.C. Southern Mesopotamia*, Stony Brook dissertation, catalog and abstract https://commons.library.stonybrook.edu/stony-brook-theses-and-dissertations-collection/3601/ ; institutional full-text and appendix links at https://repo.library.stonybrook.edu/xmlui/handle/11401/77834 . The dissertation's **full text was not systematically searched or verified in this run**, so no dissertation-derived quantitative claim is made.
+4. Prior direct original source: Robert McC. Adams (2008), *An Interdisciplinary Overview of a Mesopotamian City and its Hinterlands*, CDLJ 2008:1, §§5.1, 7.1–7.5, https://cdli.earth/articles/cdlj/2008-1 . Previously examined, not reaudited here.
+
+## New independent checks and implications
+**Potts p. 287** independently repeats Adams's Umma 127 km² / 2,000 km² as a fraction of land *recorded as in use*, including fallow; it does not independently verify 127 km². Potts observes that Adams's much broader estimated Ur III cultivated area (1.25–1.667 million ha, derived indirectly from a later 1978 estimate) has an unclear derivation. These **cannot** be divided by Umma's provincial denominator: different territorial scope and different evidentiary method.
+
+Potts also juxtaposes modern Iraq 2003 area **432,162 km²**, stated **13.12% arable**, and **35,250 km² irrigated**, with a conflicting 2007 report of **27% arable** and **16 million acres actually exploited**. He explicitly questions comparability and reliability. These are modern national data with different definitions, technologies and dates, **not** preindustrial ancient cultivated-land ratios. They must NOT be used as a historical replacement for Umma or S.A. 3429.
+
+**Arithmetic check:** 127 / 2,000 = 0.0635; 35,250 / 432,162 ≈ 0.08157 (modern *irrigated land / national land*, not ancient annually cropped area); 0.1312 × 432,162 = 56,699.6544 km² (modern *arable* estimate, not actual cultivated area). This deliberately shows why two numerically calculable shares are not definitionally exchangeable.
+
+**Rost p. 197** reinforces the institutional-coverage concern: institutional irrigation and other irrigation systems could have different management structures. It cannot resolve Adams's 127 km² vs literal 142.86 km² category sum; it provides no independently surveyed complete cultivated numerator and matched ancient denominator.
+
+## Decision and bounded conclusion
+The independent source triangulation **does not supply** an ancient/medieval, same-date, same-geography, total cultivated-area numerator with territorial denominator. Hence the Umma 6.35% -> MO05/KH02/RH01/RH02 cultivated-land transfer remains **HISTORICAL_TRANSFER CONTESTED / UNIDENTIFIABLE**, rather than a source-supported estimate. Neither 4.651%, 6.35%, 7.143%, 8.157% nor 13.12% is a defensible replacement crop fraction for Middle-earth. Do not adopt, interpolate or treat them as confidence bounds.
+
+Frozen Step3Q and Step4D remain unchanged. Approved ΔGood=ΔEvil=ΔIndependent=0 under Minimal, Central, Maximal. The previously computed Central exposure of 621,712.23 cereal t/year is an inherited model result, not observed S.A. harvest. No direct tGVE/population/army effect can be inferred from the new evidence.
+
+**Counterarguments:** Some portions of Khand/Rhûn may have river irrigation; Umma's irrigation institutions may be qualitatively informative. But neither establishes fraction cultivated over their whole allocated province. Potts's modern comparisons are deliberately incompatible and highlight uncertainty, not a calibration set.
+
+**Next:** rotate to LA-R3-002 (Khand/Rhûn population–cereal consistency) or M3 route ledger. Revisit Umma only with an independently measured matched numerator/denominator or the original Dahl land-account reconciliation.
