@@ -28,6 +28,10 @@ jobs:
         run: python scripts/test_alpha_scenario.py
       - name: Province graph regression
         run: python scripts/test_province_graph.py
+      - name: Independent political control regression
+        run: python scripts/test_independent_political_control.py
+      - name: Reproduce neutral political control
+        run: python scripts/alpha_scenario.py deliverables/alpha_independent_political_scenario.json
       - name: Reproduce tutorial
         run: python scripts/alpha_scenario.py deliverables/alpha_tutorial_scenario.json
       - name: Reproduce five-node scenario
