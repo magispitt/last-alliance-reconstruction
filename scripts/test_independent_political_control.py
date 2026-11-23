@@ -20,6 +20,15 @@ def test():
     assert trace[2]['battle']=='Good' and 'Evil' not in trace[2]['armies']
     assert all(t['control']['X']=='Independent' for t in trace)
     assert trace[-1]['control']['D']=='Good'
+    # Independent unoccupied province can be entered without a fabricated neutral army.
+    s=State(graph={'A':{'B'},'B':{'A','X'},'X':{'B'},'D':set()},
+            control={'A':'Good','B':'Good','X':'Independent','D':'Evil'},
+            armies={'Good':('B',3),'Evil':('D',2)},depots={'Good':'A','Evil':'D'})
+    first=play_turn(s,{'Good':'MOVE:X','Evil':'HOLD'})
+    assert first['battle'] is None and first['income']=={'Good':2,'Evil':1}
+    assert first['control']['X']=='Good'
+    second=play_turn(s,{'Good':'HOLD','Evil':'HOLD'})
+    assert second['income']=={'Good':3,'Evil':1}
     obj=json.loads(SCENARIO.read_text(encoding='utf-8'))
     with TemporaryDirectory() as d:
         path=Path(d)/'case.json'
