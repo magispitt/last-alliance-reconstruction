@@ -1,0 +1,5 @@
+from_id,to_id,mode,source_reference,evidence_grade,status,classification,notes
+GO02,GO01,land,deliverables/03_provinces_SOURCE_SEED.csv,UNVERIFIED,PROVISIONAL,GAMEPLAY_ASSUMPTION,"Minas Anor to Osgiliath abstract edge; no verified Second Age route"
+GO01,GO03,crossing,deliverables/03_provinces_SOURCE_SEED.csv,UNVERIFIED,PROVISIONAL,GAMEPLAY_ASSUMPTION,"Osgiliath to Minas Ithil crossing abstraction; not a verified historical crossing"
+GO03,NE13,land,deliverables/03_provinces_SOURCE_SEED.csv,UNVERIFIED,PROVISIONAL,GAMEPLAY_ASSUMPTION,"Ithilien to Dagorlad abstract edge; no verified distance"
+NE13,MO02,land,deliverables/03_provinces_SOURCE_SEED.csv,UNVERIFIED,PROVISIONAL,GAMEPLAY_ASSUMPTION,"Dagorlad to Morannon abstract edge; no verified distance"
