@@ -8,6 +8,7 @@ from province_graph import validate_graph, validate_provenance
 
 REQUIRED={'id','classification','graph','initial','turns','expected_winner'}
 SIDES={'Good','Evil'}
+POLITICAL_CONTROL=SIDES|{'Independent'}
 
 def replay(path):
     obj=json.loads(Path(path).read_text(encoding='utf-8'))
@@ -21,7 +22,7 @@ def replay(path):
     init=obj['initial']
     if set(init['depots'])!=SIDES or set(init['armies'])!=SIDES: raise ValueError('Two starting sides required')
     if set(init['control'])!=set(graph): raise ValueError('Every province needs an owner')
-    if set(init['control'].values())-SIDES: raise ValueError('Unsupported owner')
+    if set(init['control'].values())-POLITICAL_CONTROL: raise ValueError('Unsupported political controller')
     if any(p not in graph or init['control'][p]!=side for side,p in init['depots'].items()): raise ValueError('Depot ownership mismatch')
     armies={side:(a['province'],a['strength']) for side,a in init['armies'].items()}
     if any(not isinstance(strength,int) or isinstance(strength,bool) or strength<1 or province not in graph or init['control'][province]!=side for side,(province,strength) in armies.items()):
