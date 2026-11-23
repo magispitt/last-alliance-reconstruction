@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic four-province alpha engine. All numbers GAMEPLAY_ASSUMPTION."""
 from collections import deque
+from copy import deepcopy
 from dataclasses import dataclass, field
 
 GRAPH = {'A': {'B'}, 'B': {'A','C'}, 'C': {'B','D'}, 'D': {'C'}}
@@ -28,6 +29,20 @@ def income(s):
     return {side:sum(connected(s,side,n) for n in GRAPH) for side in s.depots}
 
 def play_turn(s, orders, rolls=None):
+    """Atomic turn: any invalid order or roll leaves the original state unchanged."""
+    candidate=deepcopy(s)
+    result=_apply_turn(candidate, orders, rolls)
+    # Commit only after all validation and resolution succeeded.
+    s.control=candidate.control
+    s.armies=candidate.armies
+    s.depots=candidate.depots
+    s.tokens=candidate.tokens
+    s.turn=candidate.turn
+    s.streak=candidate.streak
+    s.winner=candidate.winner
+    return result
+
+def _apply_turn(s, orders, rolls=None):
     """One army per side; orders HOLD, RECRUIT, MOVE:<adjacent>. Deterministic dice."""
     if s.winner is not None: raise ValueError('Game finished')
     if set(orders)!=set(s.armies): raise ValueError('Order required for each surviving army')
@@ -49,8 +64,8 @@ def play_turn(s, orders, rolls=None):
     conflict=g is not None and e is not None and (g==e or (g==previous['Evil'][0] and e==previous['Good'][0]))
     battle=None
     if conflict:
-        if not rolls or set(rolls)!={'Good','Evil'} or any(not 1<=r<=6 for r in rolls.values()):
-            raise ValueError('Both d6 rolls required')
+        if not rolls or set(rolls)!={'Good','Evil'} or any(type(r) is not int or not 1<=r<=6 for r in rolls.values()):
+            raise ValueError('Both integer d6 rolls required')
         scores={side:s.armies[side][1]+rolls[side] for side in rolls}
         if scores['Good']==scores['Evil']:
             destinations={side:previous[side][0] for side in orders}; battle='tie'
