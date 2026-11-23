@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Deterministic four-province alpha engine. All numbers GAMEPLAY_ASSUMPTION."""
+"""Deterministic configurable-graph alpha engine. All numbers GAMEPLAY_ASSUMPTION."""
 from collections import deque
 from copy import deepcopy
 from dataclasses import dataclass, field
+from province_graph import validate_graph
 
 GRAPH = {'A': {'B'}, 'B': {'A','C'}, 'C': {'B','D'}, 'D': {'C'}}
 
 @dataclass
 class State:
+    graph: dict = field(default_factory=lambda: {k:set(v) for k,v in GRAPH.items()})
     control: dict = field(default_factory=lambda: {'A':'Good','B':'Good','C':'Evil','D':'Evil'})
     armies: dict = field(default_factory=lambda: {'Good':('B',3),'Evil':('C',2)})
     depots: dict = field(default_factory=lambda: {'Good':'A','Evil':'D'})
@@ -21,18 +23,19 @@ def connected(s, side, node):
     if s.control.get(depot)!=side or s.control.get(node)!=side: return False
     seen={depot}; q=deque([depot])
     while q:
-        for n in GRAPH[q.popleft()]:
+        for n in s.graph[q.popleft()]:
             if n not in seen and s.control.get(n)==side: seen.add(n); q.append(n)
     return node in seen
 
 def income(s):
-    return {side:sum(connected(s,side,n) for n in GRAPH) for side in s.depots}
+    return {side:sum(connected(s,side,n) for n in s.graph) for side in s.depots}
 
 def play_turn(s, orders, rolls=None):
     """Atomic turn: any invalid order or roll leaves the original state unchanged."""
     candidate=deepcopy(s)
     result=_apply_turn(candidate, orders, rolls)
     # Commit only after all validation and resolution succeeded.
+    s.graph=candidate.graph
     s.control=candidate.control
     s.armies=candidate.armies
     s.depots=candidate.depots
@@ -45,6 +48,9 @@ def play_turn(s, orders, rolls=None):
 def _apply_turn(s, orders, rolls=None):
     """One army per side; orders HOLD, RECRUIT, MOVE:<adjacent>. Deterministic dice."""
     if s.winner is not None: raise ValueError('Game finished')
+    validate_graph({k:sorted(v) for k,v in s.graph.items()})
+    if set(s.control)!=set(s.graph): raise ValueError('Control must cover all provinces')
+    if any(p not in s.graph for p,_ in s.armies.values()): raise ValueError('Army outside graph')
     if set(orders)!=set(s.armies): raise ValueError('Order required for each surviving army')
     previous=dict(s.armies); gained=income(s)
     for side,value in gained.items(): s.tokens[side]+=value
@@ -57,7 +63,7 @@ def _apply_turn(s, orders, rolls=None):
             s.tokens[side]-=2; s.armies[side]=(pos,sp+1); destinations[side]=pos
         elif order.startswith('MOVE:'):
             dest=order[5:]
-            if dest not in GRAPH[pos]: raise ValueError('Nonadjacent move')
+            if dest not in s.graph[pos]: raise ValueError('Nonadjacent move')
             destinations[side]=dest
         else: raise ValueError('Unknown order')
     g,e=destinations.get('Good'),destinations.get('Evil')
@@ -74,7 +80,7 @@ def _apply_turn(s, orders, rolls=None):
             battle=victor; remaining=s.armies[loser][1]-1
             retreat=previous[loser][0]
             if retreat==destinations[victor] or s.control.get(retreat)!=loser:
-                choices=sorted(n for n in GRAPH[retreat] if s.control.get(n)==loser and n!=destinations[victor])
+                choices=sorted(n for n in s.graph[retreat] if s.control.get(n)==loser and n!=destinations[victor])
                 retreat=choices[0] if choices else None
             if remaining<=0 or retreat is None:
                 s.armies.pop(loser); destinations.pop(loser)
