@@ -29,7 +29,7 @@ Fetched `archive/stages/step_10/outputs/SA3429_178_Region_First_Order_Integrated
 | MO05 | 59,625.128 | 179,276.36 | 1,279,363.4731271744 |
 | RH01 | 45,494.513 | 136,789.49 | 1,102,582.6422916604 |
 | RH02 | 26,117.215 | 78,527.28 | 632,963.949747726 |
-| **Total** | **206,773.894** | **621,712.23** | **4,845,588.5580310625** |
+| **Total** | **206,773.894** | **621,712.23** | **4,845,588.5580310629** |
 
 All four appear in Central and Maximal; only MO05 and RH01 appear in Minimal. Model alignment for all four is Evil / Sauron-aligned. **No Good, Evil, Independent estimate is changed.**
 
