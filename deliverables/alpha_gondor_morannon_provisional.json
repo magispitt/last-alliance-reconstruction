@@ -1,0 +1,112 @@
+{
+  "id": "alpha-gondor-morannon-provisional-001",
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "historical_claim": "NONE: real archived sector IDs, hypothetical routes, armies, orders, strength, ownership override and outcomes.",
+  "graph": {
+    "GO02": [
+      "GO01"
+    ],
+    "GO01": [
+      "GO02",
+      "GO03"
+    ],
+    "GO03": [
+      "GO01",
+      "NE13"
+    ],
+    "NE13": [
+      "GO03",
+      "MO02"
+    ],
+    "MO02": [
+      "NE13"
+    ]
+  },
+  "route_provenance": [
+    {
+      "from": "GO02",
+      "to": "GO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Provisional tutorial link, no verified S.A.3429 route or distance"
+    },
+    {
+      "from": "GO01",
+      "to": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Provisional tutorial link, no verified S.A.3429 route or distance"
+    },
+    {
+      "from": "GO03",
+      "to": "NE13",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Provisional tutorial link, no verified S.A.3429 route or distance"
+    },
+    {
+      "from": "NE13",
+      "to": "MO02",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Provisional tutorial link, no verified S.A.3429 route or distance"
+    }
+  ],
+  "initial": {
+    "control": {
+      "GO02": "Good",
+      "GO01": "Good",
+      "GO03": "Good",
+      "NE13": "Evil",
+      "MO02": "Evil"
+    },
+    "depots": {
+      "Good": "GO02",
+      "Evil": "MO02"
+    },
+    "armies": {
+      "Good": {
+        "province": "GO01",
+        "strength": 3
+      },
+      "Evil": {
+        "province": "NE13",
+        "strength": 2
+      }
+    }
+  },
+  "turns": [
+    {
+      "orders": {
+        "Good": "MOVE:GO03",
+        "Evil": "HOLD"
+      },
+      "expect_battle": null
+    },
+    {
+      "orders": {
+        "Good": "MOVE:NE13",
+        "Evil": "HOLD"
+      },
+      "rolls": {
+        "Good": 4,
+        "Evil": 3
+      },
+      "expect_battle": "Good"
+    },
+    {
+      "orders": {
+        "Good": "MOVE:MO02",
+        "Evil": "HOLD"
+      },
+      "rolls": {
+        "Good": 6,
+        "Evil": 1
+      },
+      "expect_battle": "Good"
+    },
+    {
+      "orders": {
+        "Good": "HOLD"
+      },
+      "expect_battle": null
+    }
+  ],
+  "expected_winner": "Good"
+}
