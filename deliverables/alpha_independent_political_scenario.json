@@ -1,0 +1,112 @@
+{
+  "id": "alpha-independent-political-control-001",
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "historical_claim": "NONE; five fictional tutorial provinces; Independent is political control, not inferred army strength or automatic alliance",
+  "graph": {
+    "A": [
+      "B"
+    ],
+    "B": [
+      "A",
+      "C",
+      "X"
+    ],
+    "C": [
+      "B",
+      "D"
+    ],
+    "D": [
+      "C"
+    ],
+    "X": [
+      "B"
+    ]
+  },
+  "route_provenance": [
+    {
+      "from": "A",
+      "to": "B",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Fictional tutorial graph"
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Fictional tutorial graph"
+    },
+    {
+      "from": "B",
+      "to": "X",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Fictional tutorial graph"
+    },
+    {
+      "from": "C",
+      "to": "D",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "Fictional tutorial graph"
+    }
+  ],
+  "initial": {
+    "control": {
+      "A": "Good",
+      "B": "Good",
+      "C": "Independent",
+      "D": "Evil",
+      "X": "Independent"
+    },
+    "depots": {
+      "Good": "A",
+      "Evil": "D"
+    },
+    "armies": {
+      "Good": {
+        "province": "B",
+        "strength": 3
+      },
+      "Evil": {
+        "province": "D",
+        "strength": 2
+      }
+    }
+  },
+  "turns": [
+    {
+      "orders": {
+        "Good": "MOVE:C",
+        "Evil": "MOVE:C"
+      },
+      "rolls": {
+        "Good": 5,
+        "Evil": 2
+      },
+      "expect_battle": "Good"
+    },
+    {
+      "orders": {
+        "Good": "HOLD",
+        "Evil": "HOLD"
+      },
+      "expect_battle": null
+    },
+    {
+      "orders": {
+        "Good": "MOVE:D",
+        "Evil": "HOLD"
+      },
+      "rolls": {
+        "Good": 6,
+        "Evil": 1
+      },
+      "expect_battle": "Good"
+    },
+    {
+      "orders": {
+        "Good": "HOLD"
+      },
+      "expect_battle": null
+    }
+  ],
+  "expected_winner": "Good"
+}
