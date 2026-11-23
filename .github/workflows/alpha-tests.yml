@@ -39,6 +39,8 @@ jobs:
           python scripts/test_neutral_turn.py
       - name: Reproduce neutral passage and conquest
         run: python scripts/alpha_scenario.py deliverables/alpha_neutral_passage_conquest.json
+      - name: Nine-sector standalone supply contract regression
+        run: python scripts/test_nine_sector_supply_siege.py
       - name: Nine-sector supply and siege replay
         run: python scripts/nine_sector_replay_20261123.py
       - name: Exhaustive nine-sector treaty and route matrix
