@@ -32,6 +32,12 @@ jobs:
         run: python scripts/test_independent_political_control.py
       - name: Reproduce neutral political control
         run: python scripts/alpha_scenario.py deliverables/alpha_independent_political_scenario.json
+      - name: Neutral policy and atomic turn regression
+        run: |
+          python scripts/test_neutral_policy.py
+          python scripts/test_neutral_turn.py
+      - name: Reproduce neutral passage and conquest
+        run: python scripts/alpha_scenario.py deliverables/alpha_neutral_passage_conquest.json
       - name: Reproduce tutorial
         run: python scripts/alpha_scenario.py deliverables/alpha_tutorial_scenario.json
       - name: Reproduce five-node scenario
