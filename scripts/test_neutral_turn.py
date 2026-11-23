@@ -45,4 +45,29 @@ class NeutralTurnTests(unittest.TestCase):
             play_neutral_turn(s,p,{'Good':'MOVE:N','Evil':'MOVE:N'},neutral_actions={'Good':'PASS','Evil':'PASS'})
         self.assertEqual(repr(s),before)
 
+    def test_incoming_army_cannot_attack_occupied_neutral(self):
+        s=self.setup_state()
+        s.armies['Good']=('N',3)
+        p=NeutralPolicy({'N':2},{'N':frozenset({'Good','Evil'})})
+        before=repr(s)
+        with self.assertRaisesRegex(ValueError, 'already occupied'):
+            play_neutral_turn(s,p,{'Good':'HOLD','Evil':'MOVE:N'},
+                              neutral_actions={'Evil':'ATTACK'},neutral_rolls={'Evil':6})
+        self.assertEqual(repr(s),before)
+
+    def test_passage_then_capture_changes_income_next_turn(self):
+        s=self.setup_state()
+        p=NeutralPolicy({'N':2},{'N':frozenset({'Good'})})
+        first,p=play_neutral_turn(s,p,{'Good':'MOVE:N','Evil':'HOLD'},neutral_actions={'Good':'PASS'})
+        self.assertEqual(first['income']['Good'],1)
+        self.assertEqual(s.control['N'],'Independent')
+        _,p=play_neutral_turn(s,p,{'Good':'MOVE:A','Evil':'HOLD'})
+        third,p=play_neutral_turn(s,p,{'Good':'MOVE:N','Evil':'HOLD'},
+                                  neutral_actions={'Good':'ATTACK'},neutral_rolls={'Good':3})
+        self.assertEqual(third['income']['Good'],1)
+        self.assertEqual(s.control['N'],'Good')
+        self.assertNotIn('N',p.passage)
+        fourth,p=play_neutral_turn(s,p,{'Good':'HOLD','Evil':'HOLD'})
+        self.assertEqual(fourth['income']['Good'],2)
+
 if __name__=='__main__': unittest.main()
