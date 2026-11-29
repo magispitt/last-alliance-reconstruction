@@ -1,0 +1,25 @@
+name: Idraluna infrastructure candidates
+on:
+  push:
+    paths:
+      - 'scripts/build_idraluna_infrastructure.py'
+      - 'scripts/test_idraluna_infrastructure.py'
+      - '.github/workflows/idraluna-infrastructure.yml'
+      - 'scripts/build_idraluna_terrain.py'
+      - '12mi_middle_earth.png'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/test_idraluna_infrastructure.py
+      - run: python scripts/build_idraluna_infrastructure.py --out /tmp/idraluna-infrastructure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opening-infrastructure-candidates
+          path: /tmp/idraluna-infrastructure/
+          retention-days: 90
