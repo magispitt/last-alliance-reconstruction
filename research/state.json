@@ -6,7 +6,13 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": null,
+  "active_run": {
+    "id": "2026-11-29-LA-R3-ARMADA-ROSTER",
+    "issue_id": "LA-R3-GREAT-ARMAMENT",
+    "started_at_utc": "2026-11-29T21:49:21.831Z",
+    "expires_at_utc": "2026-11-29T22:34:21.831Z",
+    "status": "in_progress"
+  },
   "last_completed_run": {
     "id": "2026-11-29-LA-R3-GREAT-ARMAMENT",
     "issue_id": "LA-R3-GREAT-ARMAMENT",
