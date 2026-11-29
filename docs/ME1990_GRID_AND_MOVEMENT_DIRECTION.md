@@ -1,0 +1,18 @@
+# Existing grid and movement calibration — owner direction, 2026-11-29
+
+## Map
+Source author Idraluna, 18 June 2025, https://idraluna-archives.bearblog.dev/12-mile-middle-earth-hexmap/. Author directly confirms 12-mile map (original 6-mile design doubled after GIS scaling error), terrain binned in hexes, rivers on edges and roads on centres. Source mixes Tolkien maps, Fonstad, arda GIS and inferred geography, not canonical GIS. Prior research context reports flat-top 2048×1448 working raster `map/idraluna_TA3019_reference_12mi_as_labeled.png` and 22,347 indexed Hccc-rrr cells. Exact raster/index not reopened this turn; recover from full verified checkpoint ZIP if present, or original high-res source, then compare identity. No assumption about whether 12 miles is flat-to-flat or corner-to-corner. If flat-to-flat, area ~124.7 mi²; if corner-to-corner, adjacent centre distance ~10.39 mi and area ~93.53 mi². Do not treat either as verified. Separate frozen 777 CELL-xxxx economic cells from map index; actual spatial crosswalk needed. Existing 13-hex map retained as test fixture. Prior 15/20-mile preference withdrawn.
+
+## March calibration
+Original ME1990 p16,23–25 one adjacent scouted tile per monthly turn. Keep monthly campaigning and winter economy, replace movement scale after validation. Historical comparators (conditional transfers, not Tolkien army data):
+- John Haldon, The Organisation and Support of an Expeditionary Force: Manpower and Logistics in the Middle Byzantine Period, https://deremilitari.org/2014/05/the-organisation-and-support-of-an-expeditionary-force-manpower-and-logistics-in-the-middle-byzantine-period/ : mixed infantry/cavalry 12–14 miles per marching day in good conditions, explicitly optimistic compared with many recorded marches. Distinguish actual marching days from elapsed time.
+- Ramsey and Raaflaub, Histos 11 (2017), https://histos.org/documents/2017AA07Ramsey-RaaflaubChronologicalTables.pdf : standard Roman legion daily march 25 km (~16 mi); source search excerpt only, verify full source before formal adoption.
+- ROTK V.10 Cross-roads–Morannon ~100 miles by road; use text-based route calibration in subsequent run. Third Age reference does not prove Second Age road condition.
+
+If 12 mi centre spacing, 12–14 mi/day × 10/15/20 active march days per month implies 10–11.7 / 15–17.5 / 20–23.3 hex-equivalent miles per 12-mile step, respectively (distance/12, not rounded or adopted). Route geometry, terrain, stops, baggage, river crossings, scouting, combat and army size matter. No assumed fraction of marching days as historical fact. Proposed daily movement-time accounting with a monthly budget; apply route cost per traversed edge, scout sequentially, stop at hostile contact/fortification, charge time and logistics along route, do not let a long path teleport or bypass defenders. Test conservative, standard and rapid scenarios against actual campaign itineraries, including Last Alliance assembly/march dates where source permits. Keep WotR/SBG interrupts and persistent state. No fixed monthly allowance adopted.
+
+## Next practical steps
+1. Reassemble checkpoint and inspect exact original map/index; preserve stable grid IDs, source metadata and Second Age overrides.
+2. Extract opening Gondor/Mordor region from that grid, validate road/river/mountain edges and POIs; crosswalk economic sectors spatially without duplicating totals.
+3. Audit primary and specialist march-rate evidence, terrain and army composition; define time-cost model and monthly allowance sensitivities.
+4. Implement multi-edge movement in separate tested draft, including supply, scouting, interruption and rollback. Existing single-hex fixture remains until replacement passes.

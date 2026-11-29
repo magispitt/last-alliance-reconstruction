@@ -8,13 +8,11 @@
   "full_archive_imported": true,
   "active_run": null,
   "last_completed_run": {
-    "id": "2026-11-29-ME1990-CALIBRATION",
-    "issue_id": "LA-M3-M2-CALIBRATION",
-    "completed_at_utc": "2026-11-29T23:06:16.613Z",
-    "report": "research/runs/2026-11-29-ME1990-map-fiscal-calibration.md",
-    "status": "conditional_geographic_and_fiscal_crosswalk_verified",
-    "verified_commit": "86620330ff7cd6d76a08728dbb289506a4b119e9",
-    "ci_run": 46321387856
+    "id": "2026-11-29-ME1990-IDRALUNA-DIRECTION",
+    "issue_id": "LA-M3-MOVEMENT",
+    "completed_at_utc": "2026-11-29T23:12:05.526Z",
+    "report": "research/runs/2026-11-29-ME1990-idraluna-direction.md",
+    "status": "owner_grid_direction_recorded_source_page_verified"
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -22,6 +20,6 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M3 digitized fixed-scale opening map, explicit area coverage and local sites; M2 fiscal/supply conversion and M4 integrated opening scenario",
+  "next_milestone": "Restore existing Idraluna 12-mile grid and provenance; match Hccc-rrr identifiers; source-based march-day calibration; retain 13-hex fixture only",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
 }

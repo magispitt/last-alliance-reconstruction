@@ -29,5 +29,8 @@ Working core in `scripts/me1990_battles.py`; see `deliverables/04_ME1990_BATTLE_
 ## Rules intake
 Store only authorized source copies in private repository, with original filename, edition/year if established, file size, hash and page references. Never claim ingestion without verifying exact remote bytes; Git's normal per-file 100 MiB limit is not a guarantee that the current connector can transfer binary content. If the PDF is unavailable or transfer is blocked, record exact blocker and use a direct owner upload/checkout as appropriate. Do not recreate the source from general knowledge. Audit campaign turns, tiles, settlements, armies, movement, exploration, battles, winter/economy, sieges, diplomacy and victory only if the supplied rules actually contain them. This list is an audit checklist, not a statement of their contents.
 
+## Map and movement
+Owner-directed Idraluna nominal 12-mile grid supersedes independent scale search. Use original terrain and edge topology as a working source, correct Second Age content explicitly, distinguish existing economic cell IDs from map grid IDs, and calibrate march-days before adopting multi-edge movement. See `docs/ME1990_GRID_AND_MOVEMENT_DIRECTION.md`.
+
 ## Priorities
 Construction-first (~2 construction/validation sessions per targeted historical research session). Opening Gondor theatre before full map, then reusable rules, economy and actual campaign play. Great Armament comparisons retained as conditional external checks, not a hard cap or reason to delay alpha. All historical numeric baseline changes still require separate review; game-specific assumptions must be labelled.
