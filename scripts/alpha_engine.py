@@ -66,6 +66,7 @@ def _apply_turn(s, orders, rolls, preserve_neutral, siege_rolls):
     attempts={}
     for side,order in orders.items():
         pos,sp=previous[side]
+        if not isinstance(order,str): raise ValueError('Order must be a string')
         if order=='HOLD': destinations[side]=pos
         elif order=='RECRUIT':
             if s.control[pos]!=side or not start_supplied[side] or s.tokens[side]<2: raise ValueError('Recruit requires supply and two tokens')
@@ -88,6 +89,8 @@ def _apply_turn(s, orders, rolls, preserve_neutral, siege_rolls):
     g,e=destinations.get('Good'),destinations.get('Evil')
     conflict=g is not None and e is not None and (g==e or (g==previous['Evil'][0] and e==previous['Good'][0]))
     battle=None
+    if not conflict and rolls is not None:
+        raise ValueError('Unexpected battle rolls')
     if conflict:
         if not rolls or set(rolls)!={'Good','Evil'} or any(type(r) is not int or not 1<=r<=6 for r in rolls.values()):
             raise ValueError('Both integer d6 rolls required')

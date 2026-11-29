@@ -72,6 +72,13 @@ class SiegeTests(unittest.TestCase):
         r,p=self.step(s,p)
         self.assertEqual(r['siege_outcomes'],{'Good':'captured'})
 
+    def test_unexpected_battle_rolls_rollback(self):
+        s,p=self.setup_state()
+        before=deepcopy(s)
+        with self.assertRaisesRegex(ValueError,'Unexpected battle rolls'):
+            self.step(s,p,good='HOLD',rolls={'Good':6,'Evil':1})
+        self.assertEqual(s,before)
+
     def test_occupied_assault_tie_and_repulse(self):
         s,p=self.setup_state()
         s.supply_treaties={'N':{'Good'},'P':{'Good'}}

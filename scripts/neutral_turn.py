@@ -19,6 +19,14 @@ def play_neutral_turn(state, policy, orders, rolls=None, neutral_actions=None, n
     """
     candidate = deepcopy(state)
     policy.validate(candidate.control)
+    if set(orders)!=set(candidate.armies):
+        raise ValueError('Order required for each surviving army')
+    # Validate declared movement before a failed neutral attack can rewrite it as HOLD.
+    for side,order in orders.items():
+        if not isinstance(order,str):
+            raise ValueError('Order must be a string')
+        if order.startswith('MOVE:') and order[5:] not in candidate.graph[candidate.armies[side][0]]:
+            raise ValueError('Nonadjacent move')
     actions = neutral_actions or {}
     dice = neutral_rolls or {}
     if set(actions) - set(orders) or set(dice) - set(actions):

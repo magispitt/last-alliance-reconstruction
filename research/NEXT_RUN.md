@@ -2,6 +2,8 @@
 
 **Updated 2026-11-24 by an interactive ChatGPT repository-access test.** This is a *work queue*, not historical evidence, an assertion that CI has passed on the latest HEAD, or a completed deliverable. Governing historical safeguards: `AGENTS.md`, `docs/RESEARCH_PROTOCOL.md`, `docs/DELIVERY_ROADMAP.md`. Frozen Step3Q/Step4D numerical source models must not be silently modified.
 
+**2026-11-29 interactive progress:** Package A implementation is in [draft PR #5](https://github.com/magispitt/last-alliance-reconstruction/pull/5), head `a801ba6668f6ccc1bce55143ece88a0d90cc32f2`, verified successful CI [46306281626](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46306281626). Both successful and interrupted nine-sector JSON replays pass. **Do not duplicate package A while PR #5 awaits review**; proceed independently with B's phase-contingent choices or C's source-graded geography. See `research/runs/2026-11-29T2024Z-M4-integrated-siege-verified-draft.md`. Main engine is unchanged until review/merge.
+
 ## Fast start (hourly scheduled runs)
 
 1. Read this short queue and `AGENTS.md`, then inspect only the exact source files for the first unfinished work package and the most recent relevant run note. Check the latest commit to avoid duplicate work.
@@ -13,9 +15,7 @@
 
 **Already done; do not redo:** `scripts/nine_sector_replay_20261123.py` and `scripts/nine_sector_treaty_matrix_20261123.py` provide standalone 9-sector supply/siege examples and an exhaustive 32-case sensitivity test. `scripts/test_nine_sector_supply_siege.py` is another independent contract test. The recent commit `706f2d83e5688ee6b15b8d072d53d49ccb1f2c9b` documents CI success for the earlier `ed5d4c56` workflow state. That does **not** prove an integrated siege mechanic in `alpha_engine.py` or `alpha_scenario.py`.
 
-**2026-11-29 interactive draft:** branch `draft/la-m4-integrated-siege-20261129` implements the main-engine supply/fortification rules, neutral adapter preservation, and two actual JSON replays. Initial commit `173e8ea00ea966316403da27c8460637215b496c` passed all CI job steps (run 46306187568). Follow-up tests and interrupted replay need CI on their own SHA. Review the draft before integrating it into main; then progress to package B/C. Remaining limitations: simultaneous sieges/contested neutral entry unsupported, one army per side, legacy victory rules, optional branches inactive in these replays. No changes to historical baselines.
-
-**Unfinished work on main (check draft before duplicating):**
+**Unfinished work:**
 - Reconcile the standalone supply predicates with `scripts/alpha_engine.py` and the neutral-occupation handling in `scripts/neutral_turn.py`. A movement treaty **must not** automatically grant a supply treaty; the destination Independent province needs explicit authorization too.
 - Define and implement a coherent, atomic `BESIEGE` order in the central engine or a deliberately versioned adapter. Preserve two-sided turn resolution, enemy occupation, Independent control, valid adjacency and end-of-turn income. Handle successful siege, interrupted siege, lost supply, invalid order, and turn rollback; no unsupported numerical historicity.
 - Extend `scripts/alpha_scenario.py` to accept an actual JSON replay for a conditional, provenance-tagged route network. Include successful and interrupted siege examples, and test that invalid actions leave state unchanged.
