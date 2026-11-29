@@ -32,6 +32,9 @@ M5. **Automated validation and playtesting**, transparent balance and historical
 M6. **Release candidate and cumulative archive**, with final playable campaign.
 Keep improving evidence after M4 where warranted; integrate corrections by documented changes rather than resetting the project.
 
+## Progress reporting
+Maintain `docs/CAMPAIGN_PROGRESS.md` and show M0–M6 progress in each development response. Explicit acceptance gates govern completion, not maturity estimates.
+
 ## Hourly allocation
 Owner-approved priority until first alpha (2026-11-29): **roughly two construction/validation cycles per targeted historical research cycle**. Audit the exact Mighty Empires edition supplied by the owner before adopting edition-specific mechanics. First playable milestone: S.A. 3429 invasion of Gondor. Keep a reusable rules layer separate from period-specific map, faction, chronology and source data. See `docs/THREE_LAYER_CAMPAIGN_DESIGN.md`. This is a work-allocation policy, not a factual input or an assumption about Middle-earth.
 At each run: pick one bounded task that advances M1 *or* M2/M3/M4. Do not devote five consecutive runs to the same unresolvable evidence gap. Preserve one current "next milestone" in state.

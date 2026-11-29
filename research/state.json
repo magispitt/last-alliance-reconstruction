@@ -1,26 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-29T23:47:35.895Z",
+  "updated_at_utc": "2026-11-29T23:53:24.587Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-29-ME1990-MULTIHEX",
     "issue_id": "LA-M4-MOVEMENT",
-    "started_at_utc": "2026-11-29T23:51:03.236Z",
-    "expires_at_utc": "2026-11-30T00:36:03.236Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29-ME1990-INFRASTRUCTURE",
-    "issue_id": "LA-M3-INFRASTRUCTURE",
-    "completed_at_utc": "2026-11-29T23:47:35.895Z",
-    "report": "research/runs/2026-11-29-ME1990-idraluna-infrastructure-screen.md",
-    "status": "opening_infrastructure_signal_screen_verified",
-    "verified_commit": "132d756243f456e0f4e5d808a24b5630451d34d4",
-    "ci_run": 46325115070
+    "completed_at_utc": "2026-11-29T23:53:24.587Z",
+    "report": "research/runs/2026-11-29-ME1990-multi-edge-march.md",
+    "status": "multi_edge_march_adapter_verified_tracker_added",
+    "verified_commit": "f7209b42efc5cfb8ccdbb24ff3396dae610242bb",
+    "ci_run": 46325621567
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,6 +22,7 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "Implement multi-edge march-time and supply prototype on explicitly authorized fixture routes; validate candidate road/river gaps, bridge/pass POIs and SA3429 control separately",
-  "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
+  "next_milestone": "M3 source-grade a small connected real Idraluna opening theatre (sites, control, road/river/pass permissions); M4 integrate march adapter on that slice, then historical resource conversion and full 3429 replay",
+  "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign",
+  "progress_tracker": "docs/CAMPAIGN_PROGRESS.md"
 }
