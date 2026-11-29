@@ -4,6 +4,8 @@
 
 **2026-11-29 interactive progress:** Package A implementation is in [draft PR #5](https://github.com/magispitt/last-alliance-reconstruction/pull/5), head `a801ba6668f6ccc1bce55143ece88a0d90cc32f2`, verified successful CI [46306281626](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46306281626). Both successful and interrupted nine-sector JSON replays pass. **Do not duplicate package A while PR #5 awaits review**; proceed independently with B's phase-contingent choices or C's source-graded geography. See `research/runs/2026-11-29T2024Z-M4-integrated-siege-verified-draft.md`. Main engine is unchanged until review/merge.
 
+**2026-11-29 follow-up:** Package B gameplay budgets implemented and tested (`1b0acf8993f97b4c0de99d099b197f329688d2c6`, [CI 46306723087](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46306723087)); see `deliverables/02_phase_starting_contingents_GAMEPLAY.md` and the 234-row CSV. Package A PR #5 is now ready for review after rollback fixes and successful CI; do not repeat it. Next independent priority: Package C's expanded map, particularly the opening Gondor/Mordor theatre; rotate into D primary-source research, then implement multi-army placement/carryover. Do not apply later phase standalone budgets as automatic reinforcements. See `research/runs/2026-11-29-M2-M4-contingents-and-review.md`.
+
 ## Fast start (hourly scheduled runs)
 
 1. Read this short queue and `AGENTS.md`, then inspect only the exact source files for the first unfinished work package and the most recent relevant run note. Check the latest commit to avoid duplicate work.
@@ -27,7 +29,7 @@
 
 **Already done; do not redo:** `deliverables/02_faction_armies_CONDITIONAL.csv` contains 39 faction-preset rows. `deliverables/02_coalition_comparison_CONDITIONAL_20261123.csv` gives nine alignment/preset aggregates. `research/proposals/LA-M2-coalition-comparator-identifiability-20261123.md` explicitly distinguishes `field_muster_A2_reference`, `roman90_A2_not_deployment` and `roman365_A2_population_scaled_derived`; actual battle deployment remains `UNKNOWN`. **2026-11-29:** phase ledger built — `deliverables/02_phase_ledger_CONDITIONAL.csv` (117 rows, 3 presets × 3 phases × 13 factions) by `scripts/phase_ledger.py`, with all 21 Step4D cases reproduced exactly (`deliverables/02_phase_case_reconciliation_CONDITIONAL.csv`, test `scripts/test_phase_ledger.py`; report `research/runs/2026-11-29T0141Z-M2-phase-ledger.md`). The first three bullets below are done; the Lórinand/Greenwood `status3441` period inconsistency is flagged there.
 
-**Still open in B:** select explicitly labelled `GAMEPLAY_ASSUMPTION` per-phase contingents for the playable alpha, reading the flagged rows as war-wide or 3434 information.
+**B gameplay budget done (draft):** see phase-starting-contingents CSV and guide. Still open: actual army placement, multi-army engine integration, continuous-campaign carryover, WotR/SBG scale; actual historical troop deployments remain UNKNOWN.
 
 **Unfinished work:**
 - Open the actual archived Step4D phase table (21 phase/preset conditional cases), inspect headers/keys and join semantics rather than guessing mappings.

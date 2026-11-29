@@ -1,0 +1,14 @@
+# M2 phase contingent budgets and M4 siege review — 2026-11-29
+
+Interactive follow-up; issues #3/#4. Read repository instructions, existing phase ledger, faction comparators, M2 report, delivery roadmap, and siege/neutral engine sources. No new primary historical research, no changes to Step3Q or Step4D.
+
+## M4 review
+[PR #5](https://github.com/magispitt/last-alliance-reconstruction/pull/5) updated to `03d89b9772fa1509a8a31d913c81f83563e412d2`. Fixed invalid nonadjacent neutral attacks silently rewritten to HOLD on failure, unexpected field battle dice, and non-string orders. Added rollback checks, reconciled queue overlap. Actual CI success: [46306615249](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46306615249), [46306620523](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46306620523), [46306620470](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46306620470). Marked ready for review; not merged automatically. Still one army per side; disputed/occupied neutral entry and simultaneous sieges unsupported.
+
+## M2 gameplay budget
+`deliverables/02_phase_starting_contingents_GAMEPLAY.csv`: 234 rows (3 presets × 3 phases × 13 factions × 2 inclusion modes), three SP conversion scales per row. Core/expanded are gameplay selection switches; actual deployed numbers remain UNKNOWN. Roman90 comparator for 3429/3434 and Roman365 for 3441, not additive. Flagged Greenwood/Lórinand losses not converted into invented siege headcounts. Independent coalition allocations zero, not actual garrisons zero. All are standalone scenario budgets, not replenishments for a continuous campaign. Default Central/core/1000 yields Good:Evil 22:6, 42:6, 34:5. Expanded yields 22:16, 42:16, 37:15. The 42:6 matchup cannot be resolved competitively by a simple SP+d6 duel; preserve comparator inequality, use distributed objectives, multiple armies and eventually WotR/SBG resolution rather than tuning historical estimates.
+
+Reproducible Python generator, committed CSV, tests and separate workflow. Verified exact source commit `1b0acf8993f97b4c0de99d099b197f329688d2c6` [CI 46306723087](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46306723087): all three Python steps succeeded (phase-ledger regression, regenerated CSV byte equality, contingent selection/scale tests) on Python 3.11. No local checkout claimed. Publish the tested draft files to main via fast-forward, retaining all historical sources.
+
+## Next
+Package C: extend source-graded strategic map beyond nine sectors, especially the 3429 Gondor/Mordor theatre, before attempting army placement. In parallel, design multi-army resolution, coalition commitments and carryover, not a fresh single army for each phase. Resume package D primary-source work per research rotation. No scheduler change.
