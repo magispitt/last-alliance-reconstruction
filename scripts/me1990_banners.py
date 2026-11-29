@@ -1,6 +1,6 @@
 """ME1990 monthly turn and persistent banners, draft (pp.15–25,32).
 All transitions return a new state; input is unchanged on error.
-No combat, conquest, winter administration or historical scale implemented.
+Battle outcomes are applied by me1990_battles; no winter administration or historical scale.
 """
 from dataclasses import dataclass,field
 from copy import deepcopy
@@ -37,10 +37,18 @@ class State:
     scouted:set[tuple[str,str]]=field(default_factory=set)
     contacts:dict[str,str]=field(default_factory=dict)
     history:list=field(default_factory=list)
+    ownership:dict[str,str]=field(default_factory=dict)
+    settlements:dict[str,str]=field(default_factory=dict)
+    pending_battle:dict|None=None
+    battle_results:dict=field(default_factory=dict)
+    permanent_losses:dict[str,int]=field(default_factory=dict)
+    temporary_removals:dict[str,int]=field(default_factory=dict)
+    siege_contacts:dict[str,str]=field(default_factory=dict)
+    skirmished:set=field(default_factory=set)
 
     @property
     def actor(self): return self.order[self.actor_index] if self.order else None
-    def owned(self): return {k:b for k,b in self.banners.items() if self.controllers[b.faction]==self.actor}
+    def owned(self): return {k:b for k,b in self.banners.items() if self.controllers[b.faction]==self.actor and b.strength>0}
 
 def make_state(map_data,setup):
     if setup['classification']!='GAMEPLAY_ASSUMPTION': raise ValueError('Setup classification required')
@@ -58,7 +66,9 @@ def make_state(map_data,setup):
         units.update(b.units);banners[b.id]=b
     routes={edge(e['a'],e['b']):e['mode'] for e in map_data['routes']}
     if any(len(e)!=2 or not e<=set(control) for e in routes): raise ValueError('Invalid route')
-    return State(Calendar(map_data['year']),controllers,control,routes,forage,banners)
+    return State(Calendar(map_data['year']),controllers,control,routes,forage,banners,
+                 ownership={t['id']:t['owner'] for t in map_data['tiles']},
+                 settlements={t['id']:t['settlement'] for t in map_data['tiles']})
 
 def start_month(s,rolls):
     if s.calendar.season!='campaign' or s.calendar.phase!='subsistence' or s.order: raise ValueError('Not awaiting initiative')
@@ -76,7 +86,7 @@ def advance(n,event):
     if n.calendar.phase!='reorganisation':
         n.calendar=n.calendar.advance()
     else:
-        n.scouted.clear()
+        n.scouted.clear();n.skirmished.clear()
         if n.actor_index+1<len(n.order):
             n.actor_index+=1
             n.calendar=Calendar(n.calendar.year,'campaign',n.calendar.month)
@@ -125,7 +135,7 @@ def move(s,actor,orders,route_results=None):
         if mode is None or (b.tile,dest) not in s.scouted: raise ValueError('Move requires scouted adjacent route')
         if k in mountain and route_results[k]=='blocked': events[k]='blocked';continue
         owner=s.control[dest]
-        others=[x for x in s.banners.values() if x.tile==dest and x.faction!=b.faction]
+        others=[x for x in s.banners.values() if x.tile==dest and x.faction!=b.faction and x.strength>0]
         # This draft treats any differently controlled occupied tile as contested;
         # diplomacy/hostility distinctions and friendly allied stacking are deferred.
         if others or (owner!=b.faction and (b.faction,dest) not in s.passage):
@@ -138,6 +148,7 @@ def move(s,actor,orders,route_results=None):
 
 def cancel_contacts(s,actor,ids):
     require(s,actor,'battle')
+    if s.pending_battle: raise ValueError('Battle reserved')
     if set(ids)!=set(s.contacts) or len(ids)!=len(set(ids)): raise ValueError('All pending contacts must be explicitly withdrawn')
     n=deepcopy(s);n.contacts.clear()
     return advance(n,{'withdrawn':sorted(ids)})
@@ -145,5 +156,5 @@ def cancel_contacts(s,actor,ids):
 def skip_unimplemented(s,actor):
     phase=s.calendar.phase
     require(s,actor,phase)
-    if phase not in ('battle','siege','raze','reorganisation') or s.contacts: raise ValueError('Cannot skip action or pending contact')
+    if phase not in ('battle','siege','raze','reorganisation') or s.contacts or s.pending_battle or s.siege_contacts: raise ValueError('Cannot skip action or pending contact')
     return advance(deepcopy(s),{'deferred':'mechanic not implemented; no action taken'})
