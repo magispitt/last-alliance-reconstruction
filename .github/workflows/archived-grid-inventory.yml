@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/inspect_archived_grid_20261129.py'
       - '.github/workflows/archived-grid-inventory.yml'
+      - 'scripts/me1990_march_sensitivity_20261129.py'
+      - 'deliverables/03_ME1990_12MI_MARCH_SENSITIVITY_GAMEPLAY.csv'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,3 +16,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python scripts/reassemble_checkpoint.py --verify
       - run: python scripts/inspect_archived_grid_20261129.py
+      - run: python scripts/me1990_march_sensitivity_20261129.py
