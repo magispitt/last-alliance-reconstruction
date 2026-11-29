@@ -23,7 +23,9 @@
 
 ## Ready package B — campaign phases and factions, without invented deployment (M2)
 
-**Already done; do not redo:** `deliverables/02_faction_armies_CONDITIONAL.csv` contains 39 faction-preset rows. `deliverables/02_coalition_comparison_CONDITIONAL_20261123.csv` gives nine alignment/preset aggregates. `research/proposals/LA-M2-coalition-comparator-identifiability-20261123.md` explicitly distinguishes `field_muster_A2_reference`, `roman90_A2_not_deployment` and `roman365_A2_population_scaled_derived`; actual battle deployment remains `UNKNOWN`.
+**Already done; do not redo:** `deliverables/02_faction_armies_CONDITIONAL.csv` contains 39 faction-preset rows. `deliverables/02_coalition_comparison_CONDITIONAL_20261123.csv` gives nine alignment/preset aggregates. `research/proposals/LA-M2-coalition-comparator-identifiability-20261123.md` explicitly distinguishes `field_muster_A2_reference`, `roman90_A2_not_deployment` and `roman365_A2_population_scaled_derived`; actual battle deployment remains `UNKNOWN`. **2026-11-29:** phase ledger built — `deliverables/02_phase_ledger_CONDITIONAL.csv` (117 rows, 3 presets × 3 phases × 13 factions) by `scripts/phase_ledger.py`, with all 21 Step4D cases reproduced exactly (`deliverables/02_phase_case_reconciliation_CONDITIONAL.csv`, test `scripts/test_phase_ledger.py`; report `research/runs/2026-11-29T0141Z-M2-phase-ledger.md`). The first three bullets below are done; the Lórinand/Greenwood `status3441` period inconsistency is flagged there.
+
+**Still open in B:** select explicitly labelled `GAMEPLAY_ASSUMPTION` per-phase contingents for the playable alpha, reading the flagged rows as war-wide or 3434 information.
 
 **Unfinished work:**
 - Open the actual archived Step4D phase table (21 phase/preset conditional cases), inspect headers/keys and join semantics rather than guessing mappings.
