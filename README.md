@@ -5,7 +5,7 @@ Evidence-first reconstruction of Middle-earth in the War of the Last Alliance (S
 ## Current research stage
 - First-order regional economy/population/military model: **Step 3Q (frozen)**.
 - Second-order audits of history, demography, provisioning, operational attendance: **Rounds A–D complete as source audits**.
-- Next: **third-order corrections**, prioritizing eastern land use and population, Orc demography, Sauron's coalition commitments and army logistics.
+- Next: **construction-first playable Mighty Empires alpha**, with targeted third-order research where it affects play. Begin with the exact supplied rules and S.A. 3429 opening theatre. [Three-layer design](docs/THREE_LAYER_CAMPAIGN_DESIGN.md).
 - **Actual deployed troops at Dagorlad remain UNKNOWN.** The familiar 38,964 Good vs 17,041 Evil figures are *conditional Roman-style funded 90-day comparisons*, not historically demonstrated armies.
 
 ## Repository workflow

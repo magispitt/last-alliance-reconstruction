@@ -10,6 +10,18 @@
 
 **Great Armament roster follow-up:** 27 matched Portuguese/Castilian vessels and 63 inverse thresholds, tested in [CI 46314451961](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46314451961). See `research/runs/2026-11-29-LA-R3-armada-roster.md`. The next naval research increment is the remaining squadrons and a matched-date whole-fleet denominator, not repeating these 27 rows. No adopted cap; keep M3/M4 progressing.
 
+## Owner-approved construction-first priority — 2026-11-29
+
+The owner approved Mighty Empires strategic / War of the Ring mass-battle / SBG tactical layers with persistent shared state and reuse for other Middle-earth conflicts. The eight-battle fan-fiction PDF is excluded, not a scenario source. Great Armament work is parked unless a later proposed strength estimate makes it relevant. Prioritize approximately two construction/validation sessions per historical research session. See `docs/THREE_LAYER_CAMPAIGN_DESIGN.md`.
+
+1. **Rules intake and audit:** owner reports uploading Mighty Empires rules to project. Not visible in the current project snapshot (six prior files, ZIP contents checked); no exact file, edition, bytes, hash, or upload verified. When available, store authorized original privately under `research/reference/mighty_empires/`, record filename, edition, page count, SHA-256, and provenance; compare against Git blob limit and tool transport limit; verify remote bytes. Do not manufacture a rules audit or silently substitute another edition. If unavailable, continue #2.
+2. **S.A. 3429 opening theatre:** Package C, inspect Gondor/Mordor province seed rows and original map/text where available; define provisional routes, fortifications, independent passages, and validate connectivity. Do not equate seed regions with hexes by default.
+3. **Shared persistent state and multiple armies:** implement edition-independent invariants from design contract; review PR #5 (tested, unmerged), no automatic merge; apply edition-specific choices only after audit.
+4. **Economic/resource conversions and S.A. 3429 scenario:** label gameplay conversion factors, keep actual deployment unknown, use faction budgets as standalone assumptions, carry real campaign survivors forward.
+5. **Battle adapters:** WotR mass battles and SBG encounters (plus optional auto-resolution), reconcile identical underlying unit/hero records and avoid double-counted casualties.
+
+Acceptance for first milestone: a printable and reproducible opening-theatre setup, rules ledger, more than one army per side, legal movements and supply, and at least one complete strategic turn with a battle result applied once. No claim of full 74-region or published-rule compliance before tested.
+
 ## Fast start (hourly scheduled runs)
 
 1. Read this short queue and `AGENTS.md`, then inspect only the exact source files for the first unfinished work package and the most recent relevant run note. Check the latest commit to avoid duplicate work.

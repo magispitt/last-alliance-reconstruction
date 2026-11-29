@@ -1,20 +1,18 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-22",
-  "current_phase": "third-order evidence corrections",
+  "updated_at_utc": "2026-11-29",
+  "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
   "active_run": null,
   "last_completed_run": {
-    "id": "2026-11-29-LA-R3-ARMADA-ROSTER",
-    "issue_id": "LA-R3-GREAT-ARMAMENT",
-    "completed_at_utc": "2026-11-29T21:52:01.607Z",
-    "report": "research/runs/2026-11-29-LA-R3-armada-roster.md",
-    "status": "matched_roster_verified_no_hard_cap",
-    "verified_commit": "b430dc2414ee69492f842ac0216947c2555a701a",
-    "ci_run": 46314451961
+    "id": "2026-11-29-ME-design-direction",
+    "issue_id": "ME-RULES-INTAKE",
+    "completed_at_utc": "2026-11-29T22:00:15.014Z",
+    "status": "owner_direction_recorded_rules_file_not_visible",
+    "report": "research/runs/2026-11-29-ME-design-direction.md"
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -22,6 +20,6 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M0 repository integrity test, then M1 source evidence plus parallel M2–M4 playable campaign construction",
+  "next_milestone": "Mighty Empires exact rules intake/audit (blocked until source visible); parallel M3 3429 Gondor-Mordor opening theatre and reusable M4 state interfaces",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
 }

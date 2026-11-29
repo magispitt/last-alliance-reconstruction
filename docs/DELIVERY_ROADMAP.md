@@ -8,7 +8,7 @@ A. **Source-critical demographic/economic model** — frozen Step3Q baseline, A�
 B. **Army reconstruction** — per faction Good/Evil/Independent, populations, mobilization, types, equipment, food, logistics, movement, battle attendance in 3429, at Dagorlad in 3434, and siege through 3441. Use ranges and named alternatives if historical selection is underdetermined; DO NOT fabricate a single "true" number.
 C. **Strategic map and provinces** — 74 subregions, defensible ownership and border uncertainty, settlement centres, terrain, passes, river/sea links, route distances, adjacency, map provenance. Translate into Mighty Empires province tiles and any required changes to existing map conventions.
 D. **Play systems** — strategic turns, seasonal recruitment and manpower depletion, costs and supplies, recovery, naval/river trade, fortifications, diplomacy, attrition (combat from actual play; historical noncombat losses only if separately justified), victory and campaign progression. Translate tabletop resolution to WotR large battles and SBG special scenarios while keeping game-balance house rules separate from historical estimates.
-E. **Scenario/campaign book and tests** — setup for S.A. 3429; historical milestones; eight-battle WotR campaign as an optional source/inspiration, not a historical census; alternate paths, scripted or emergent campaigns, sample turns, sample army orders, source notes, playtesting and simulated sanity checks.
+E. **Scenario/campaign book and tests** — setup for S.A. 3429; historical milestones; exclude the owner’s earlier eight-battle fan-fiction campaign as a source or scenario baseline; alternate paths, scripted or emergent campaigns, sample turns, sample army orders, source notes, playtesting and simulated sanity checks.
 
 ## Deliverables and acceptance tests
 - `deliverables/01_historical_assumptions.md`: traceable accepted, rejected and unresolved inputs, evidence and confidence.
@@ -33,7 +33,7 @@ M6. **Release candidate and cumulative archive**, with final playable campaign.
 Keep improving evidence after M4 where warranted; integrate corrections by documented changes rather than resetting the project.
 
 ## Hourly allocation
-Default priority until first alpha: **roughly two cycles on high-impact sourced research for every one cycle devoted to construction/validation of campaign deliverables**, unless a critical source error blocks the model. This is a work-allocation policy, not a factual input or an assumption about Middle-earth.
+Owner-approved priority until first alpha (2026-11-29): **roughly two construction/validation cycles per targeted historical research cycle**. Audit the exact Mighty Empires edition supplied by the owner before adopting edition-specific mechanics. First playable milestone: S.A. 3429 invasion of Gondor. Keep a reusable rules layer separate from period-specific map, faction, chronology and source data. See `docs/THREE_LAYER_CAMPAIGN_DESIGN.md`. This is a work-allocation policy, not a factual input or an assumption about Middle-earth.
 At each run: pick one bounded task that advances M1 *or* M2/M3/M4. Do not devote five consecutive runs to the same unresolvable evidence gap. Preserve one current "next milestone" in state.
 After alpha: increase focus on playtesting and finishing deliverables.
 
