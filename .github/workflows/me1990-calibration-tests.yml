@@ -1,0 +1,23 @@
+name: ME1990 geography and fiscal crosswalk
+on:
+  push:
+    paths:
+      - 'scripts/me1990_calibration_20261129.py'
+      - 'research/proposals/LA-M3-opening-map-calibration-20261129.json'
+      - 'deliverables/03_ME1990_OPENING_FISCAL_CROSSWALK_GAMEPLAY.csv'
+      - 'deliverables/03_ME1990_3429_OPENING_HEX_GAMEPLAY.json'
+      - 'archive/stages/step_10/outputs/SA3429_178_Region_First_Order_Integrated.csv'
+      - '.github/workflows/me1990-calibration-tests.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/me1990_calibration_20261129.py

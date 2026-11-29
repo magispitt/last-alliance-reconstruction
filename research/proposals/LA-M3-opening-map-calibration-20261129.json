@@ -1,0 +1,83 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "image": "https://tolkiengateway.net/w/images/d/d9/Christopher_Tolkien_-_Map_of_Rohan,_Gondor,_and_Mordor.png",
+  "display_dimensions": [
+    1000,
+    806
+  ],
+  "scale_bar": {
+    "left_x": 129,
+    "right_x": 257,
+    "miles": 60,
+    "classification": "OBSERVATION_OF_HOSTED_REPRODUCTION_NOT_AUTHENTICATED_ORIGINAL_SCALE"
+  },
+  "coordinate_uncertainty_px": 8,
+  "anchors": {
+    "ANOR": [
+      609,
+      395
+    ],
+    "OSG": [
+      637,
+      344
+    ],
+    "ITHIL": [
+      695,
+      337
+    ],
+    "CROSSROADS": [
+      669,
+      341
+    ],
+    "GATE": [
+      695,
+      137
+    ],
+    "ORODRUIN": [
+      802,
+      285
+    ],
+    "BARAD": [
+      864,
+      288
+    ],
+    "PEL": [
+      488,
+      644
+    ]
+  },
+  "origin": "ANOR",
+  "candidate_center_spacings_miles": [
+    15,
+    20,
+    25,
+    30
+  ],
+  "links": [
+    [
+      "ANOR",
+      "OSG"
+    ],
+    [
+      "OSG",
+      "ITHIL"
+    ],
+    [
+      "CROSSROADS",
+      "GATE"
+    ],
+    [
+      "GATE",
+      "BARAD"
+    ],
+    [
+      "ANOR",
+      "PEL"
+    ],
+    [
+      "ORODRUIN",
+      "BARAD"
+    ]
+  ],
+  "notes": "Approximate visual readings from displayed reproduction, not automated pixel measurement. Red labels and scale bar visible, provenance of added scale not independently verified. Third Age map. No final grid or routes adopted."
+}
