@@ -6,7 +6,13 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": null,
+  "active_run": {
+    "id": "2026-11-29-ME1990-BANNERS",
+    "issue_id": "LA-M4-BANNERS",
+    "started_at_utc": "2026-11-29T22:39:07.391Z",
+    "expires_at_utc": "2026-11-29T23:24:07.391Z",
+    "status": "in_progress"
+  },
   "last_completed_run": {
     "id": "2026-11-29-ME1990-OPENING-MAP",
     "issue_id": "LA-M3-OPENING",
