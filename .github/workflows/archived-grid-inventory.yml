@@ -1,0 +1,16 @@
+name: Archived grid recovery inventory
+on:
+  push:
+    paths:
+      - 'scripts/inspect_archived_grid_20261129.py'
+      - '.github/workflows/archived-grid-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/reassemble_checkpoint.py --verify
+      - run: python scripts/inspect_archived_grid_20261129.py
