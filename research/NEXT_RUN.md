@@ -13,7 +13,9 @@
 
 **Already done; do not redo:** `scripts/nine_sector_replay_20261123.py` and `scripts/nine_sector_treaty_matrix_20261123.py` provide standalone 9-sector supply/siege examples and an exhaustive 32-case sensitivity test. `scripts/test_nine_sector_supply_siege.py` is another independent contract test. The recent commit `706f2d83e5688ee6b15b8d072d53d49ccb1f2c9b` documents CI success for the earlier `ed5d4c56` workflow state. That does **not** prove an integrated siege mechanic in `alpha_engine.py` or `alpha_scenario.py`.
 
-**Unfinished work:**
+**2026-11-29 interactive draft:** branch `draft/la-m4-integrated-siege-20261129` implements the main-engine supply/fortification rules, neutral adapter preservation, and two actual JSON replays. Initial commit `173e8ea00ea966316403da27c8460637215b496c` passed all CI job steps (run 46306187568). Follow-up tests and interrupted replay need CI on their own SHA. Review the draft before integrating it into main; then progress to package B/C. Remaining limitations: simultaneous sieges/contested neutral entry unsupported, one army per side, legacy victory rules, optional branches inactive in these replays. No changes to historical baselines.
+
+**Unfinished work on main (check draft before duplicating):**
 - Reconcile the standalone supply predicates with `scripts/alpha_engine.py` and the neutral-occupation handling in `scripts/neutral_turn.py`. A movement treaty **must not** automatically grant a supply treaty; the destination Independent province needs explicit authorization too.
 - Define and implement a coherent, atomic `BESIEGE` order in the central engine or a deliberately versioned adapter. Preserve two-sided turn resolution, enemy occupation, Independent control, valid adjacency and end-of-turn income. Handle successful siege, interrupted siege, lost supply, invalid order, and turn rollback; no unsupported numerical historicity.
 - Extend `scripts/alpha_scenario.py` to accept an actual JSON replay for a conditional, provenance-tagged route network. Include successful and interrupted siege examples, and test that invalid actions leave state unchanged.

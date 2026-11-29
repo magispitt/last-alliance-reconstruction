@@ -72,6 +72,26 @@ class SiegeTests(unittest.TestCase):
         r,p=self.step(s,p)
         self.assertEqual(r['siege_outcomes'],{'Good':'captured'})
 
+    def test_occupied_assault_tie_and_repulse(self):
+        s,p=self.setup_state()
+        s.supply_treaties={'N':{'Good'},'P':{'Good'}}
+        _,p=self.step(s,p)
+        r,p=self.step(s,p,siege_rolls={'Good':1,'Evil':2})
+        self.assertEqual(r['siege_outcomes'],{'Good':'tie'})
+        self.assertEqual(s.armies['Good'],('P',3))
+        _,p=self.step(s,p)
+        r,p=self.step(s,p,siege_rolls={'Good':1,'Evil':6})
+        self.assertEqual(r['siege_outcomes'],{'Good':'repelled'})
+        self.assertEqual(s.armies['Good'],('P',2))
+        self.assertEqual(s.control['G'],'Evil')
+        self.assertEqual(s.siege,{})
+
+    def test_interrupted_json(self):
+        trace=replay(Path(__file__).resolve().parents[1]/'deliverables/alpha_nine_sector_interrupted_siege.json')
+        self.assertEqual(trace[3]['siege_outcomes'],{'Good':'interrupted'})
+        self.assertEqual(trace[4]['siege'],{'Good':['MO02',1]})
+        self.assertEqual(trace[5]['control']['MO02'],'Good')
+
     def test_json(self):
         trace=replay(Path(__file__).resolve().parents[1]/'deliverables/alpha_nine_sector_siege.json')
         self.assertEqual(trace[-1]['winner'],'Good')
