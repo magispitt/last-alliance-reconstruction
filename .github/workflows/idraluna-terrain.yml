@@ -1,0 +1,18 @@
+name: Idraluna terrain diagnostic
+on:
+  push:
+    paths:
+      - 'scripts/idraluna_terrain_diagnostic.py'
+      - 'scripts/build_idraluna_terrain.py'
+      - 'research/reference/idraluna/IDRALUNA_TERRAIN_PALETTE.json'
+      - '.github/workflows/idraluna-terrain.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/idraluna_terrain_diagnostic.py
