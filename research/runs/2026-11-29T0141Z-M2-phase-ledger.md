@@ -33,3 +33,8 @@ The frozen Step4D row for Lórinand puts *"Dagorlad: Amdír and more than half h
 
 ## Next precise step
 Per the research/construction rotation (recent runs were mostly construction), the next run should take Package D (third-order primary-source research). Package A (BESIEGE in the main engine) stays the next construction package; it can now use this ledger's phase membership for scenario setup.
+
+## GitHub Actions results (observed)
+- `781d157` (ledger commit): **Validate research files — success** (run 46212539402); **Alpha campaign regression — failure** (run 46212539416) at the new step only. Cause: CI uses Python 3.11, the session 3.13; builtin `sum()` on floats changed in Python 3.12 (compensated summation), so the recomputed totals' last digits differed and the `--check` staleness gate correctly failed. Reproduced locally with `python3.11`.
+- Fix (same run): reconciliation sums use `math.fsum` (correctly rounded on every version). `test_phase_ledger.py` and `phase_ledger.py --check` pass under Python 3.11, 3.12 and 3.13 locally; the committed CSVs were unchanged by the fix. CI result for the fix commit is in that commit's checks and in the next run's preflight.
+- Lesson recorded in `docs/SCHEDULER.md`: run tests under CI's Python version (3.11) before pushing.

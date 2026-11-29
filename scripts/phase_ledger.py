@@ -15,7 +15,7 @@ Rules (AGENTS.md, docs/RESEARCH_PROTOCOL.md):
     comparators, never deployments, and field-muster and Roman values are never added together.
   * participation_class only classifies the archived qualitative status text; it adds no fact.
 """
-import csv, hashlib, os, sys
+import csv, hashlib, math, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCH = os.path.join(ROOT, 'archive', 'stages', 'step_00')
@@ -147,8 +147,9 @@ def build():
         phase, g, e, gk, ek = CASE_RULES[c['case']]
         p = c['preset']
         # Pastoral keys are not ledger columns; read them from the same archived faction row.
-        gsum = sum(float(lk[(p, phase, f)].get(gk) or by[(p, f)][gk]) for f in g)
-        esum = sum(float(lk[(p, phase, f)].get(ek) or by[(p, f)][ek]) for f in e)
+        # math.fsum is correctly rounded on every Python version (builtin sum changed in 3.12).
+        gsum = math.fsum(float(lk[(p, phase, f)].get(gk) or by[(p, f)][gk]) for f in g)
+        esum = math.fsum(float(lk[(p, phase, f)].get(ek) or by[(p, f)][ek]) for f in e)
         ga, ea = float(c['good_force_INSTITUTIONAL_COMPARATOR']), float(c['evil_force_INSTITUTIONAL_COMPARATOR'])
         recon.append({
             'preset': p, 'step4d_case': c['case'], 'step4d_year_or_period': c['year_or_period'],

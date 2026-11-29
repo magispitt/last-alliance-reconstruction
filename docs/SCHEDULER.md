@@ -29,6 +29,7 @@ The scheduler's prompt is kept here so it is portable. Any provider's scheduled 
 Verified in the 2026-11-28 setup session unless marked otherwise:
 
 - A full `git` checkout and Python 3 are available: run repository scripts and tests locally and record them as executed, with the command and result. (Earlier connector-only runs could not do this.)
+- Several Python versions are installed (3.11, 3.12, 3.13; `python3` is 3.13). `.github/workflows/alpha-tests.yml` runs Python 3.11 and `validate-research.yml` uses the runner default, so run new or changed tests with `python3.11` as well before pushing: numerical results can differ between versions (e.g. builtin float `sum()` changed in 3.12).
 - Lease and commits use native Git compare-and-swap: non-forced `git push`; a rejected push means another writer moved `main` — fetch and re-inspect, never force.
 - GitHub GraphQL is unavailable from these sessions, so `gh pr create` and other GraphQL-backed `gh` commands fail. Use REST through `gh api`: CI for a SHA via `gh api "repos/magispitt/last-alliance-reconstruction/actions/runs?head_sha=<SHA>"` and `.../commits/<SHA>/check-runs`; open a PR via `gh api repos/magispitt/last-alliance-reconstruction/pulls -f title=… -f head=<branch> -f base=main -f body=…`.
 - Branch protection and rulesets cannot be read on this private repository's GitHub plan; the protections in the governance documents are therefore policy, enforced by every run.
