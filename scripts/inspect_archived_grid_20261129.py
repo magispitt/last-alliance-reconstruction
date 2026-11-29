@@ -4,9 +4,11 @@ from zipfile import ZipFile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def inspect(z,prefix='',depth=0):
+    print('ARCHIVE',prefix or 'ROOT','MEMBERS',len(z.infolist()))
     for i in z.infolist():
         name=prefix+i.filename
         if i.is_dir():continue
+        print('MEMBER',name,i.file_size)
         if re.search(r'idraluna|hex.?index|hex.?grid|hex.?cell|map.*\\.(png|jpg|geojson|csv)|grid.*\\.(csv|json|geojson)|cell.*geometry',i.filename,re.I):
             print('GRID_MATCH',name,i.file_size)
             if i.filename.lower().endswith(('.csv','.json','.md','.txt')) and i.file_size<10000000:
