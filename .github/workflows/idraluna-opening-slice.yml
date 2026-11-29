@@ -1,0 +1,18 @@
+name: Idraluna opening corridor
+on:
+  push:
+    paths:
+      - 'scripts/idraluna_opening_inspect.py'
+      - 'scripts/build_me1990_opening_slice.py'
+      - 'deliverables/03_ME1990_REAL_OPENING_SLICE_GAMEPLAY.json'
+      - '.github/workflows/idraluna-opening-slice.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/idraluna_opening_inspect.py
