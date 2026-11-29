@@ -6,19 +6,15 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-29-ME1990-GRID-RECOVERY",
     "issue_id": "LA-M3-MOVEMENT",
-    "started_at_utc": "2026-11-29T23:15:08.260Z",
-    "expires_at_utc": "2026-11-30T00:00:08.260Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29-ME1990-IDRALUNA-DIRECTION",
-    "issue_id": "LA-M3-MOVEMENT",
-    "completed_at_utc": "2026-11-29T23:12:05.526Z",
-    "report": "research/runs/2026-11-29-ME1990-idraluna-direction.md",
-    "status": "owner_grid_direction_recorded_source_page_verified"
+    "completed_at_utc": "2026-11-29T23:19:31.452Z",
+    "report": "research/runs/2026-11-29-ME1990-grid-recovery-march.md",
+    "status": "archive_inventory_and_march_sensitivity_verified_map_bytes_missing",
+    "verified_commit": "11c126eec8430316ae22d4ce9696ecf3c06784c6",
+    "ci_run": 46322609566
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -26,6 +22,6 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "Restore existing Idraluna 12-mile grid and provenance; match Hccc-rrr identifiers; source-based march-day calibration; retain 13-hex fixture only",
+  "next_milestone": "Acquire exact Idraluna raster/index (owner upload or verified original), preserve grid IDs and crosswalk; prototype multi-edge movement with route time/supply/encounter interrupts independently",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
 }
