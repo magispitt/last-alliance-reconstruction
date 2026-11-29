@@ -6,21 +6,15 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-29-ME1990-SIEGES",
     "issue_id": "LA-M4-SIEGES",
-    "started_at_utc": "2026-11-29T22:54:50.651Z",
-    "expires_at_utc": "2026-11-29T23:39:50.651Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29-ME1990-BATTLE-TRANSACTION",
-    "issue_id": "LA-M4-BATTLE",
-    "completed_at_utc": "2026-11-29T22:53:04.671Z",
-    "report": "research/runs/2026-11-29-ME1990-battle-transaction.md",
-    "status": "battle_transaction_verified_siege_and_tactical_conversion_pending",
-    "verified_commit": "b95af28dab73a536450a8b24b6ce65cde290f1f2",
-    "ci_run": 46320149900
+    "completed_at_utc": "2026-11-29T22:57:49.494Z",
+    "report": "research/runs/2026-11-29-ME1990-persistent-siege.md",
+    "status": "persistent_siege_verified_winter_upkeep_pending",
+    "verified_commit": "2394419f589f36ae6363461979662dfe01388a0a",
+    "ci_run": 46320590643
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,6 +22,6 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M4 multi-month siege investment, garrison and relief; supply shortfall and recovery; M3 metric map calibration; WotR/SBG conversion",
+  "next_milestone": "M4 winter administration and supply stockpiles, recovery/reorganisation; M3 calibrated geography; WotR/SBG conversion and scenario",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
 }
