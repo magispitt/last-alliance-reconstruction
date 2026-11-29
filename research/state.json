@@ -6,22 +6,15 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-29-LA-R3-GREAT-ARMAMENT",
     "issue_id": "LA-R3-GREAT-ARMAMENT",
-    "started_at_utc": "2026-11-29T21:40:56.346Z",
-    "expires_at_utc": "2026-11-29T22:25:56.346Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29-M2-M4-review",
-    "issue_id": "LA-M2-M4",
-    "completed_at_utc": "2026-11-29T20:29:55.937Z",
-    "report": "research/runs/2026-11-29-M2-M4-contingents-and-review.md",
-    "status": "phase_budget_verified_siege_ready_for_review",
-    "verified_commit": "1b0acf8993f97b4c0de99d099b197f329688d2c6",
-    "ci_run": 46306723087,
-    "pr": 5
+    "completed_at_utc": "2026-11-29T21:44:28.560Z",
+    "report": "research/runs/2026-11-29-LA-R3-great-armament-benchmark.md",
+    "status": "conditional_benchmark_verified_no_hard_cap",
+    "verified_commit": "8fe31bb1156ee85bf08e6cf3e6c6b8d25a3eceba",
+    "ci_run": 46313752516
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",

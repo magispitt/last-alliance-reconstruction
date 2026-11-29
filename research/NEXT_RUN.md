@@ -6,6 +6,8 @@
 
 **2026-11-29 follow-up:** Package B gameplay budgets implemented and tested (`1b0acf8993f97b4c0de99d099b197f329688d2c6`, [CI 46306723087](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46306723087)); see `deliverables/02_phase_starting_contingents_GAMEPLAY.md` and the 234-row CSV. Package A PR #5 is now ready for review after rollback fixes and successful CI; do not repeat it. Next independent priority: Package C's expanded map, particularly the opening Gondor/Mordor theatre; rotate into D primary-source research, then implement multi-army placement/carryover. Do not apply later phase standalone budgets as automatic reinforcements. See `research/runs/2026-11-29-M2-M4-contingents-and-review.md`.
 
+**Great Armament research (owner-requested, 2026-11-29):** [source audit](proposals/LA-R3-great-armament-benchmark-20261129.md), 63 inverse fleet thresholds and Python validation verified in [CI 46313752516](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46313752516). No canonical numerical upper bound established; keep historical deployment UNKNOWN. Optional M1/M2 research package: original NoME p.339/PoME pp.144–145, archival fleet roster and actual upper capacity evidence, Eressëa geometry only if scale/spacing defensible. Do not promote simile to ship count or historical mean to maximum. Continue Package C/M4; no construction blockage. See `research/runs/2026-11-29-LA-R3-great-armament-benchmark.md`.
+
 ## Fast start (hourly scheduled runs)
 
 1. Read this short queue and `AGENTS.md`, then inspect only the exact source files for the first unfinished work package and the most recent relevant run note. Check the latest commit to avoid duplicate work.
