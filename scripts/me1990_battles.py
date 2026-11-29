@@ -3,7 +3,7 @@ Outcome inputs are campaign SP, not tabletop points or physical headcounts.
 No combat algorithm, hero outcomes, recovery schedule or siege capture yet.
 """
 from copy import deepcopy
-from me1990_banners import require,advance,integer,edge
+from me1990_banners import require,advance,integer,edge,reconcile_sieges
 
 FORTS={'capital','city','fortress'}
 
@@ -82,12 +82,13 @@ def resolve(s,actor,battle_id,outcomes,winner,retreats=None):
         if set(retreats)!=required: raise ValueError('Exact surviving defender retreat orders required')
         for k,d in retreats.items():
             f=n.banners[k].faction
-            if n.routes.get(edge(b['dest'],d)) not in ('land','river_crossing') or n.control.get(d)!=f: raise ValueError('Retreat requires friendly adjacent open route')
+            if d in n.sieges or n.routes.get(edge(b['dest'],d)) not in ('land','river_crossing') or n.control.get(d)!=f: raise ValueError('Retreat requires friendly adjacent open route')
             if any(x.tile==d and x.faction!=f and x.strength>0 for x in n.banners.values()): raise ValueError('Retreat into hostile occupied tile')
             n.banners[k].tile=d
         finish_contact(n,b,winner=='attacker')
     n.battle_results[battle_id]={'reservation':deepcopy(b),'outcomes':deepcopy(outcomes),'winner':winner,'retreats':deepcopy(retreats)}
     n.pending_battle=None
+    reconcile_sieges(n)
     n.history.append((n.calendar.year,n.calendar.month,actor,'battle',battle_id))
     return n
 

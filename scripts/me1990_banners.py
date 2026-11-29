@@ -45,6 +45,7 @@ class State:
     temporary_removals:dict[str,int]=field(default_factory=dict)
     siege_contacts:dict[str,str]=field(default_factory=dict)
     skirmished:set=field(default_factory=set)
+    sieges:dict=field(default_factory=dict)
 
     @property
     def actor(self): return self.order[self.actor_index] if self.order else None
@@ -94,13 +95,28 @@ def advance(n,event):
             n.calendar=n.calendar.advance();n.order=();n.actor_index=0;n.used_forage.clear()
     return n
 
-def subsist(s,actor,choices):
+def invested(s,k):
+    return any(k in x['besiegers'] for x in s.sieges.values())
+def restricted(s,k):
+    return invested(s,k) or s.banners[k].tile in s.sieges
+def reconcile_sieges(s):
+    # A defeated, destroyed or displaced besieger ceases investment.
+    for dest,x in list(s.sieges.items()):
+        x['besiegers']={k:p for k,p in x['besiegers'].items() if s.banners[k].strength>0 and s.banners[k].tile==p}
+        if not x['besiegers']:
+            del s.sieges[dest]
+            s.history.append((s.calendar.year,s.calendar.month,'siege_lifted',dest))
+
+def subsist(s,actor,choices,shortfalls=None):
     require(s,actor,'subsistence')
     if set(choices)!=set(s.owned()): raise ValueError('Every controlled banner must subsist')
+    shortfalls={} if shortfalls is None else shortfalls
+    if set(shortfalls)!={k for k,v in choices.items() if v=='shortfall'}: raise ValueError('Exact shortfall outcomes required')
     n=deepcopy(s)
     for k,choice in sorted(choices.items()):
         b=n.banners[k]
         if choice=='forage':
+            if restricted(n,k): raise ValueError('Siege requires carried baggage')
             if n.control[b.tile]!=b.faction and (b.faction,b.tile) not in n.supply: raise ValueError('No forage authorization')
             used=n.used_forage.get(b.tile,0)
             if used>=n.forage[b.tile]: raise ValueError('Forage exhausted')
@@ -108,8 +124,17 @@ def subsist(s,actor,choices):
         elif choice=='baggage':
             if b.baggage<1: raise ValueError('No baggage')
             b.baggage-=1
-        else: raise ValueError('Shortfall losses not implemented; choose supplied banner')
-    return advance(n,dict(choices))
+        elif choice=='shortfall':
+            allowed=(not restricted(n,k) and (n.control[b.tile]==b.faction or (b.faction,b.tile) in n.supply)
+                     and n.used_forage.get(b.tile,0)<n.forage[b.tile])
+            if b.baggage or allowed: raise ValueError('Available subsistence must be used')
+            losses=shortfalls[k]
+            if set(losses)!={u for u,v in b.units.items() if v>0} or any(not integer(v,0,b.units[u]) for u,v in losses.items()): raise ValueError('Invalid shortfall outcome')
+            for u,v in losses.items():
+                b.units[u]-=v;n.permanent_losses[u]=n.permanent_losses.get(u,0)+v
+        else: raise ValueError('Unknown subsistence choice')
+    reconcile_sieges(n)
+    return advance(n,{'choices':dict(choices),'shortfalls':deepcopy(shortfalls)})
 
 def scout(s,actor,choices):
     require(s,actor,'scouting')
@@ -118,6 +143,7 @@ def scout(s,actor,choices):
     n=deepcopy(s)
     for k,dest in choices.items():
         b=n.banners[k]
+        if restricted(n,k) or dest in n.sieges: raise ValueError('Siege movement restricted')
         if edge(b.tile,dest) not in n.routes: raise ValueError('No scouted route')
         n.scouted.add((b.tile,dest))
     return advance(n,dict(choices))
@@ -132,6 +158,7 @@ def move(s,actor,orders,route_results=None):
     for k,dest in sorted(orders.items()):
         b=s.banners[k];mode=s.routes.get(edge(b.tile,dest))
         if dest==b.tile: events[k]='hold';continue
+        if restricted(s,k) or dest in s.sieges: raise ValueError('Siege movement restricted')
         if mode is None or (b.tile,dest) not in s.scouted: raise ValueError('Move requires scouted adjacent route')
         if k in mountain and route_results[k]=='blocked': events[k]='blocked';continue
         owner=s.control[dest]
@@ -156,5 +183,5 @@ def cancel_contacts(s,actor,ids):
 def skip_unimplemented(s,actor):
     phase=s.calendar.phase
     require(s,actor,phase)
-    if phase not in ('battle','siege','raze','reorganisation') or s.contacts or s.pending_battle or s.siege_contacts: raise ValueError('Cannot skip action or pending contact')
+    if phase not in ('battle','siege','raze','reorganisation') or s.contacts or s.pending_battle or s.siege_contacts or (phase=='siege' and any(s.controllers[x['attacker']]==actor for x in s.sieges.values())): raise ValueError('Cannot skip action or pending contact')
     return advance(deepcopy(s),{'deferred':'mechanic not implemented; no action taken'})
