@@ -1,6 +1,6 @@
-# Hourly ChatGPT automation: operational contract
+# Scheduled AI automation: operational contract
 
-**Scheduler:** existing ChatGPT hourly automation, at minute 17 Calgary time. Do not turn on a second GitHub hourly research schedule unless specifically authorized; two schedulers can cause duplicate edits and costs.
+**Scheduler:** the single active scheduled automation recorded in `docs/SCHEDULER.md` (provider, cadence and minute 17 local time). This contract is provider-independent: it binds any AI provider that runs the schedule. Exactly one scheduler may be active at a time. Do not turn on a second scheduler (another AI provider's task or a GitHub hourly research schedule) unless specifically authorized; two schedulers can cause duplicate edits and costs.
 
 ## Source of truth and persistence
 Read GitHub README, AGENTS.md, docs/RESEARCH_PROTOCOL.md, docs/DELIVERY_ROADMAP.md, research/state.json, research/queue.json and recent `research/runs/` and deliverables before each iteration. The GitHub repository—not short-term chat memory—is the persistent research record.
@@ -8,7 +8,7 @@ Read GitHub README, AGENTS.md, docs/RESEARCH_PROTOCOL.md, docs/DELIVERY_ROADMAP.
 Every run: select a bounded source or campaign-construction task, execute with actual tools, and record exactly what worked. Commit new append-only research reports or explicitly draft campaign materials to main when tests pass and no concurrent edit exists; create a reviewable PR for changes to the approved historical numerical baseline. No automatic merging or silent elevation of tentative data. Do not claim repository edits unless the returned commit SHA or PR URL confirms.
 
 ## Scheduling and non-overlap
-Target active work of 45–50 minutes at most; stop well before next scheduled cycle. A ChatGPT scheduled task has **no guaranteed hard timeout**. Therefore do not promise a hard 60-minute cap. If unavailable, update GitHub Actions is the platform on which a hard `timeout-minutes` and `concurrency` could be enforced.
+Target active work of 45–50 minutes at most; stop well before next scheduled cycle. An AI provider's scheduled task (whichever provider is recorded in `docs/SCHEDULER.md`) has **no guaranteed hard timeout**. Therefore do not promise a hard 60-minute cap. If unavailable, update GitHub Actions is the platform on which a hard `timeout-minutes` and `concurrency` could be enforced.
 Use unique per-run paths and separate branches when modifying existing historical model tables; check open PRs/issues for duplicate work. Draft deliverables and append-only run notes can update main when it is safe. Do not overwrite previous run reports; do not modify baseline CSVs on speculative runs. Do not merge PRs automatically.
 As time remaining narrows, finish one verifiable result and record the next precise step rather than leaving partial uncommitted changes.
 
@@ -31,7 +31,7 @@ Track novelty by checking the latest three run reports: **never redo the identic
 
 ## Efficient hourly execution — next iteration protocol (2026-11-22 revision)
 
-**Optimize useful artifact production, not the number of seconds or commits.** The ChatGPT task scheduler has no programmable way to keep the model executing for 50 minutes, so never idle to pad a run or claim a guaranteed runtime. Available execution time can be much shorter than the target.
+**Optimize useful artifact production, not the number of seconds or commits.** The AI provider's task scheduler has no programmable way to keep the model executing for 50 minutes, so never idle to pad a run or claim a guaranteed runtime. Available execution time can be much shorter than the target.
 
 ### Rapid start — avoid wasting the execution window
 1. Read `AGENTS.md` and **`research/NEXT_RUN.md` first**. These are the short entrypoints. Then read only task-relevant files, the last 1–2 run reports and the GitHub issue/PR touched by the selected task. Do not automatically reread eight long governance documents or the entire archive every hour.
@@ -45,6 +45,6 @@ Track novelty by checking the latest three run reports: **never redo the identic
 The latest four recorded development runs focused on game-engine scaffolding. The **next run should prioritize substantive third-order historical source research**, while keeping runnable alpha development in rotation (approximately two research-focused sessions to one game-development session). Historical work must inspect original scholarly or Tolkien source content, not simply rewrite prior objection summaries. Where quantitative correction remains unsupported, document that rigorously and continue with a different identified issue. Do not pretend the fictional 4–5-province tutorial graph has verified Last Alliance geography. Stage M0 should not remain open solely because the runner cannot inspect CI status; record test limitations and advance parallel milestones.
 
 ### Operating limit and honest reporting
-Keep a cooperative 45–50-minute upper *target*, but never assume that ChatGPT provides a minimum runtime or hard timeout. Stop and persist results near a known cutoff; otherwise finish a verified subtask and move to another. Check for conflict before writing shared files. Historical baseline modifications require a proposed PR and approval. Routine source notes and clearly labelled alpha deliverables may be committed to main when safe.
+Keep a cooperative 45–50-minute upper *target*, but never assume that the AI provider's scheduler provides a minimum runtime or hard timeout. Stop and persist results near a known cutoff; otherwise finish a verified subtask and move to another. Check for conflict before writing shared files. Historical baseline modifications require a proposed PR and approval. Routine source notes and clearly labelled alpha deliverables may be committed to main when safe.
 
 Useful report metrics: **actual observed run duration if available**; number of original sources actually examined; new historical constraints; conditional calculations; meaningful game features; tests actually executed; milestones materially advanced. No elapsed-time padding, fake execution logs or file-count quotas.

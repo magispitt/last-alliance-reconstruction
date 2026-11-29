@@ -21,7 +21,7 @@
 - One bounded testable objection per run, and optionally a second if the first resolves rapidly.
 - Use an internal working budget of **45–50 minutes**, leaving time for validation, persisting work, and a useful summary.
 - Before writing, check any existing active run marker and GitHub issue/PR for duplicates. If overlap is detected, avoid conflicting writes; work on a separate independent question or skip safely.
-- Do not promise an enforceable runtime limit for ChatGPT scheduled tasks: only a platform-enforced GitHub Actions timeout could guarantee termination. Conserve the time budget, stop and publish partial source-verified results if necessary.
+- Do not promise an enforceable runtime limit for an AI provider's scheduled tasks (any provider): only a platform-enforced GitHub Actions timeout could guarantee termination. Conserve the time budget, stop and publish partial source-verified results if necessary.
 - Never change primary baseline on a speculative hourly run. Use immutable per-run notes and independent branches; pull requests remain reviewable.
 - End every run with: issue ID; new sources actually inspected; results and calculations; files/PR/issue actually changed; what remains unresolved; next precise step.
 - Include a succinct source-level explanation even if numerical totals do not change.

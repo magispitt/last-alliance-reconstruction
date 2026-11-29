@@ -2,7 +2,7 @@
 
 Goal: a **source-based, complete, playable Mighty Empires Last Alliance campaign**, not perpetual background research.
 
-**Scheduled hourly rapid-start:** read `research/NEXT_RUN.md` and this `AGENTS.md` first; consult the last 1–2 run notes and the exact source/model files needed for the selected work package. `docs/AUTOMATION_OPERATING_PLAN.md` and `docs/RESEARCH_PROTOCOL.md` govern all work. Do **not** reread every large guidance document every hour unless required by the task. For any ambiguous source/numeric rule, reopen the governing document.
+**Scheduled hourly rapid-start:** read `research/NEXT_RUN.md` and this `AGENTS.md` first; consult the last 1–2 run notes and the exact source/model files needed for the selected work package. `docs/AUTOMATION_OPERATING_PLAN.md` and `docs/RESEARCH_PROTOCOL.md` govern all work. Do **not** reread every large guidance document every hour unless required by the task. For any ambiguous source/numeric rule, reopen the governing document. The active scheduler and provider-specific execution notes are in `docs/SCHEDULER.md`; these instructions apply unchanged to every AI provider.
 
 ## Historical principles
 Treat Step3Q as immutable first-order baseline; Step4D as most recent second-order audit. Separate **source observations**, **conditional transfers**, **unknowns**, and **explicitly chosen gameplay parameters**. Do not invent numerical historical assumptions, lore citations, land-use percentages, demographic multipliers, recruitment percentages, transport capacities or noncombat death rates.
