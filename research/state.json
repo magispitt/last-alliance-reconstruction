@@ -6,7 +6,13 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": null,
+  "active_run": {
+    "id": "2026-11-29-ME1990-INFRASTRUCTURE",
+    "issue_id": "LA-M3-INFRASTRUCTURE",
+    "started_at_utc": "2026-11-29T23:45:30.160Z",
+    "expires_at_utc": "2026-11-30T00:30:30.160Z",
+    "status": "in_progress"
+  },
   "last_completed_run": {
     "id": "2026-11-29-ME1990-TERRAIN-SCREEN",
     "issue_id": "LA-M3-TERRAIN",
