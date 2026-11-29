@@ -1,0 +1,64 @@
+preset,step4d_case,scope,reference_ceiling_rounded_up_NOT_DEPLOYMENT,required_island_population_pct_if_15m,min_hulls_athenian_galleys_only,min_hulls_athenian_counted_hulls,min_hulls_spanish_19000_nominal130,min_hulls_spanish_21855_nominal130,classification
+Minimal,3429: Gondor versus Mordor,Good,15593,0.103953,332,651,107,93,CONDITIONAL_CASE
+Minimal,3429: Gondor versus Mordor,Evil,5696,0.037973,122,238,39,34,CONDITIONAL_CASE
+Minimal,3429: Gondor versus Mordor,Combined_optional_scope,21289,0.141927,453,889,146,127,CONDITIONAL_CASE
+Minimal,3429: Gondor versus all aligned,Good,15593,0.103953,332,651,107,93,CONDITIONAL_CASE
+Minimal,3429: Gondor versus all aligned,Evil,8785,0.058567,187,367,61,53,CONDITIONAL_CASE
+Minimal,3429: Gondor versus all aligned,Combined_optional_scope,24378,0.162520,519,1018,167,146,CONDITIONAL_CASE
+Minimal,"3434: Dagorlad, Roman comparator",Good,24870,0.165800,529,1038,171,148,CONDITIONAL_CASE
+Minimal,"3434: Dagorlad, Roman comparator",Evil,8785,0.058567,187,367,61,53,CONDITIONAL_CASE
+Minimal,"3434: Dagorlad, Roman comparator",Combined_optional_scope,33655,0.224367,716,1405,231,201,CONDITIONAL_CASE
+Minimal,3434: pastoral 6-tent comparator,Good,24870,0.165800,529,1038,171,148,CONDITIONAL_CASE
+Minimal,3434: pastoral 6-tent comparator,Evil,9277,0.061847,198,388,64,56,CONDITIONAL_CASE
+Minimal,3434: pastoral 6-tent comparator,Combined_optional_scope,34147,0.227647,726,1425,234,204,CONDITIONAL_CASE
+Minimal,3434: pastoral 3-tent comparator,Good,24870,0.165800,529,1038,171,148,CONDITIONAL_CASE
+Minimal,3434: pastoral 3-tent comparator,Evil,10737,0.071580,229,448,74,64,CONDITIONAL_CASE
+Minimal,3434: pastoral 3-tent comparator,Combined_optional_scope,35607,0.237380,757,1486,244,212,CONDITIONAL_CASE
+Minimal,3434: pastoral 2-tent comparator,Good,24870,0.165800,529,1038,171,148,CONDITIONAL_CASE
+Minimal,3434: pastoral 2-tent comparator,Evil,12198,0.081320,260,509,84,73,CONDITIONAL_CASE
+Minimal,3434: pastoral 2-tent comparator,Combined_optional_scope,37068,0.247120,788,1547,254,221,CONDITIONAL_CASE
+Minimal,3434-3441: year-round establishment,Good,22079,0.147193,470,922,152,132,CONDITIONAL_CASE
+Minimal,3434-3441: year-round establishment,Evil,6860,0.045733,146,287,47,41,CONDITIONAL_CASE
+Minimal,3434-3441: year-round establishment,Combined_optional_scope,28939,0.192927,615,1208,199,173,CONDITIONAL_CASE
+Central,3429: Gondor versus Mordor,Good,22180,0.147867,472,926,152,132,CONDITIONAL_CASE
+Central,3429: Gondor versus Mordor,Evil,6039,0.040260,129,252,42,36,CONDITIONAL_CASE
+Central,3429: Gondor versus Mordor,Combined_optional_scope,28219,0.188127,600,1178,194,168,CONDITIONAL_CASE
+Central,3429: Gondor versus all aligned,Good,22180,0.147867,472,926,152,132,CONDITIONAL_CASE
+Central,3429: Gondor versus all aligned,Evil,17042,0.113613,363,711,117,102,CONDITIONAL_CASE
+Central,3429: Gondor versus all aligned,Combined_optional_scope,39222,0.261480,834,1637,269,234,CONDITIONAL_CASE
+Central,"3434: Dagorlad, Roman comparator",Good,38964,0.259760,828,1626,267,232,CONDITIONAL_CASE
+Central,"3434: Dagorlad, Roman comparator",Evil,17042,0.113613,363,711,117,102,CONDITIONAL_CASE
+Central,"3434: Dagorlad, Roman comparator",Combined_optional_scope,56006,0.373373,1191,2337,384,334,CONDITIONAL_CASE
+Central,3434: pastoral 6-tent comparator,Good,38964,0.259760,828,1626,267,232,CONDITIONAL_CASE
+Central,3434: pastoral 6-tent comparator,Evil,18352,0.122347,390,766,126,110,CONDITIONAL_CASE
+Central,3434: pastoral 6-tent comparator,Combined_optional_scope,57316,0.382107,1218,2392,393,341,CONDITIONAL_CASE
+Central,3434: pastoral 3-tent comparator,Good,38964,0.259760,828,1626,267,232,CONDITIONAL_CASE
+Central,3434: pastoral 3-tent comparator,Evil,22248,0.148320,473,929,153,133,CONDITIONAL_CASE
+Central,3434: pastoral 3-tent comparator,Combined_optional_scope,61212,0.408080,1301,2554,419,365,CONDITIONAL_CASE
+Central,3434: pastoral 2-tent comparator,Good,38964,0.259760,828,1626,267,232,CONDITIONAL_CASE
+Central,3434: pastoral 2-tent comparator,Evil,26144,0.174293,556,1091,179,156,CONDITIONAL_CASE
+Central,3434: pastoral 2-tent comparator,Combined_optional_scope,65108,0.434053,1384,2717,446,388,CONDITIONAL_CASE
+Central,3434-3441: year-round establishment,Good,34592,0.230613,736,1444,237,206,CONDITIONAL_CASE
+Central,3434-3441: year-round establishment,Evil,12934,0.086227,275,540,89,77,CONDITIONAL_CASE
+Central,3434-3441: year-round establishment,Combined_optional_scope,47526,0.316840,1010,1983,326,283,CONDITIONAL_CASE
+Maximal,3429: Gondor versus Mordor,Good,22604,0.150693,481,944,155,135,CONDITIONAL_CASE
+Maximal,3429: Gondor versus Mordor,Evil,6085,0.040567,130,254,42,37,CONDITIONAL_CASE
+Maximal,3429: Gondor versus Mordor,Combined_optional_scope,28689,0.191260,610,1197,197,171,CONDITIONAL_CASE
+Maximal,3429: Gondor versus all aligned,Good,22604,0.150693,481,944,155,135,CONDITIONAL_CASE
+Maximal,3429: Gondor versus all aligned,Evil,23311,0.155407,496,973,160,139,CONDITIONAL_CASE
+Maximal,3429: Gondor versus all aligned,Combined_optional_scope,45915,0.306100,976,1916,315,274,CONDITIONAL_CASE
+Maximal,"3434: Dagorlad, Roman comparator",Good,40626,0.270840,864,1695,278,242,CONDITIONAL_CASE
+Maximal,"3434: Dagorlad, Roman comparator",Evil,23311,0.155407,496,973,160,139,CONDITIONAL_CASE
+Maximal,"3434: Dagorlad, Roman comparator",Combined_optional_scope,63937,0.426247,1359,2668,438,381,CONDITIONAL_CASE
+Maximal,3434: pastoral 6-tent comparator,Good,40626,0.270840,864,1695,278,242,CONDITIONAL_CASE
+Maximal,3434: pastoral 6-tent comparator,Evil,25344,0.168960,539,1058,174,151,CONDITIONAL_CASE
+Maximal,3434: pastoral 6-tent comparator,Combined_optional_scope,65970,0.439800,1402,2753,452,393,CONDITIONAL_CASE
+Maximal,3434: pastoral 3-tent comparator,Good,40626,0.270840,864,1695,278,242,CONDITIONAL_CASE
+Maximal,3434: pastoral 3-tent comparator,Evil,31389,0.209260,668,1310,215,187,CONDITIONAL_CASE
+Maximal,3434: pastoral 3-tent comparator,Combined_optional_scope,72015,0.480100,1531,3005,493,429,CONDITIONAL_CASE
+Maximal,3434: pastoral 2-tent comparator,Good,40626,0.270840,864,1695,278,242,CONDITIONAL_CASE
+Maximal,3434: pastoral 2-tent comparator,Evil,37435,0.249567,796,1562,257,223,CONDITIONAL_CASE
+Maximal,3434: pastoral 2-tent comparator,Combined_optional_scope,78061,0.520407,1659,3257,535,465,CONDITIONAL_CASE
+Maximal,3434-3441: year-round establishment,Good,36066,0.240440,767,1505,247,215,CONDITIONAL_CASE
+Maximal,3434-3441: year-round establishment,Evil,17555,0.117033,374,733,121,105,CONDITIONAL_CASE
+Maximal,3434-3441: year-round establishment,Combined_optional_scope,53621,0.357473,1140,2238,367,319,CONDITIONAL_CASE

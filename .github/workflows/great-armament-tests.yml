@@ -1,0 +1,23 @@
+name: Great Armament conditional benchmark
+on:
+  push:
+    paths:
+      - 'scripts/great_armament_inverse_20261129.py'
+      - 'research/proposals/LA-R3-great-armament-inverse-thresholds-20261129.csv'
+      - 'deliverables/02_phase_case_reconciliation_CONDITIONAL.csv'
+      - '.github/workflows/great-armament-tests.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/test_phase_ledger.py
+      - run: python scripts/great_armament_inverse_20261129.py
