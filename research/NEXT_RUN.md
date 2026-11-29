@@ -8,6 +8,8 @@
 
 **Great Armament research (owner-requested, 2026-11-29):** [source audit](proposals/LA-R3-great-armament-benchmark-20261129.md), 63 inverse fleet thresholds and Python validation verified in [CI 46313752516](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46313752516). No canonical numerical upper bound established; keep historical deployment UNKNOWN. Optional M1/M2 research package: original NoME p.339/PoME pp.144–145, archival fleet roster and actual upper capacity evidence, Eressëa geometry only if scale/spacing defensible. Do not promote simile to ship count or historical mean to maximum. Continue Package C/M4; no construction blockage. See `research/runs/2026-11-29-LA-R3-great-armament-benchmark.md`.
 
+**Great Armament roster follow-up:** 27 matched Portuguese/Castilian vessels and 63 inverse thresholds, tested in [CI 46314451961](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46314451961). See `research/runs/2026-11-29-LA-R3-armada-roster.md`. The next naval research increment is the remaining squadrons and a matched-date whole-fleet denominator, not repeating these 27 rows. No adopted cap; keep M3/M4 progressing.
+
 ## Fast start (hourly scheduled runs)
 
 1. Read this short queue and `AGENTS.md`, then inspect only the exact source files for the first unfinished work package and the most recent relevant run note. Check the latest commit to avoid duplicate work.
