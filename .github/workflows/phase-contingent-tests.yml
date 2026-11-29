@@ -1,0 +1,25 @@
+name: Phase contingent gameplay regression
+on:
+  push:
+    paths:
+      - 'scripts/phase_starting_contingents.py'
+      - 'scripts/test_phase_starting_contingents.py'
+      - 'deliverables/02_phase_starting_contingents_GAMEPLAY.csv'
+      - 'deliverables/02_phase_ledger_CONDITIONAL.csv'
+      - '.github/workflows/phase-contingent-tests.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/test_phase_ledger.py
+      - run: python scripts/phase_starting_contingents.py --check
+      - run: python scripts/test_phase_starting_contingents.py
