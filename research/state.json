@@ -6,7 +6,13 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": null,
+  "active_run": {
+    "id": "2026-11-29-ME1990-AUDIT",
+    "issue_id": "ME-RULES-INTAKE",
+    "started_at_utc": "2026-11-29T22:14:20.487Z",
+    "expires_at_utc": "2026-11-29T22:59:20.487Z",
+    "status": "in_progress"
+  },
   "last_completed_run": {
     "id": "2026-11-29-ME-design-direction",
     "issue_id": "ME-RULES-INTAKE",
