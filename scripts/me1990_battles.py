@@ -108,5 +108,8 @@ def close_battle_phase(s,actor):
 def withdraw_siege_contacts(s,actor):
     require(s,actor,'siege')
     if not s.siege_contacts: raise ValueError('No siege contacts')
+    now=(s.calendar.year,s.calendar.month)
+    if any(s.controllers[x['attacker']]==actor and x['last_action']!=now for x in s.sieges.values()):
+        raise ValueError('Resolve existing siege decisions before withdrawing new contacts')
     n=deepcopy(s);ids=sorted(n.siege_contacts);n.siege_contacts.clear()
     return advance(n,{'siege_withdrawn':ids})

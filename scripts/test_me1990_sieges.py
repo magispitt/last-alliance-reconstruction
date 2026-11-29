@@ -2,7 +2,7 @@ import unittest,copy
 from test_me1990_battles import contact,row
 from test_me1990_banners import finish
 from me1990_banners import *
-from me1990_battles import close_battle_phase,begin,resolve
+from me1990_battles import close_battle_phase,begin,resolve,withdraw_siege_contacts
 from me1990_sieges import *
 
 def start():
@@ -68,6 +68,11 @@ class SiegeTests(unittest.TestCase):
         s=tick(s,'Evil','ITHIL','hold');s=end_evil(s);s=good_turn(s)
         self.assertEqual(s.calendar,Calendar(3429,'winter',None))
         self.assertIn('ITHIL',s.sieges)
+    def test_new_contact_withdrawal_cannot_skip_existing_siege(self):
+        s=start();s.siege_contacts['M2']='OSG' # synthetic pending contact to test phase gate
+        before=copy.deepcopy(s)
+        with self.assertRaises(ValueError): withdraw_siege_contacts(s,'Evil')
+        self.assertEqual(s,before)
     def test_assault_atomic_and_phase_gate(self):
         s=start();before=copy.deepcopy(s)
         with self.assertRaises(ValueError): close_siege_phase(s,'Evil')
