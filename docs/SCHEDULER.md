@@ -9,6 +9,7 @@ This file records **which** scheduler currently runs this repository and the pro
 | Provider | Claude (Anthropic) — cloud scheduled task, Claude Code environment |
 | Cadence | Every 6 hours at minute 17, America/Regina (UTC−06:00, no DST): 00:17, 06:17, 12:17, 18:17. Intended to move to hourly at minute 17 once usage is understood; the owner changes this. |
 | Active since | 2026-11-28 (owner-authorized migration) |
+| Scheduled task ID | `trig_01NKH95zT8obQhMhEeskGnvh` ("Last Alliance — scheduled research run", automatic approval) |
 | Single-scheduler rule | Exactly one scheduler may be active (see the operating plan). |
 
 ## History
@@ -30,7 +31,7 @@ Verified in the 2026-11-28 setup session unless marked otherwise:
 
 - A full `git` checkout and Python 3 are available: run repository scripts and tests locally and record them as executed, with the command and result. (Earlier connector-only runs could not do this.)
 - Several Python versions are installed (3.11, 3.12, 3.13; `python3` is 3.13). `.github/workflows/alpha-tests.yml` runs Python 3.11 and `validate-research.yml` uses the runner default, so run new or changed tests with `python3.11` as well before pushing: numerical results can differ between versions (e.g. builtin float `sum()` changed in 3.12).
-- Lease and commits use native Git compare-and-swap: non-forced `git push`; a rejected push means another writer moved `main` — fetch and re-inspect, never force.
+- Lease and commits use native Git compare-and-swap: immediately before each write read the remote tip with `git ls-remote origin refs/heads/main` and require it to equal your commit's parent; then a non-forced `git push`. A rejected push means another writer moved `main`: fetch and re-inspect, never force. (A shallow `git fetch` without an explicit refspec can leave `origin/<branch>` stale in a clone of another branch.)
 - GitHub GraphQL is unavailable from these sessions, so `gh pr create` and other GraphQL-backed `gh` commands fail. Use REST through `gh api`: CI for a SHA via `gh api "repos/magispitt/last-alliance-reconstruction/actions/runs?head_sha=<SHA>"` and `.../commits/<SHA>/check-runs`; open a PR via `gh api repos/magispitt/last-alliance-reconstruction/pulls -f title=… -f head=<branch> -f base=main -f body=…`.
 - Branch protection and rulesets cannot be read on this private repository's GitHub plan; the protections in the governance documents are therefore policy, enforced by every run.
 - Web sources are read with the session's web search/fetch tools; the shell's network access may be restricted.
