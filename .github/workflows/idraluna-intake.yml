@@ -1,0 +1,20 @@
+name: Idraluna map intake
+on:
+  push:
+    paths:
+      - 'scripts/idraluna_intake_20261129.py'
+      - '.github/workflows/idraluna-intake.yml'
+      - '12mi_middle_earth.png'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install Pillow
+      - run: python scripts/idraluna_intake_20261129.py
