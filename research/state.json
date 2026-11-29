@@ -1,26 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-29",
+  "updated_at_utc": "2026-11-29T23:47:35.895Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-29-ME1990-INFRASTRUCTURE",
     "issue_id": "LA-M3-INFRASTRUCTURE",
-    "started_at_utc": "2026-11-29T23:45:30.160Z",
-    "expires_at_utc": "2026-11-30T00:30:30.160Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29-ME1990-TERRAIN-SCREEN",
-    "issue_id": "LA-M3-TERRAIN",
-    "completed_at_utc": "2026-11-29T23:39:01.886Z",
-    "report": "research/runs/2026-11-29-ME1990-idraluna-terrain-screen.md",
-    "status": "opening_artwork_terrain_and_contact_screen_verified",
-    "verified_commit": "81c7bce19d3bfb2006cf49e5d8a2760c3a79972c",
-    "ci_run": 46324389571
+    "completed_at_utc": "2026-11-29T23:47:35.895Z",
+    "report": "research/runs/2026-11-29-ME1990-idraluna-infrastructure-screen.md",
+    "status": "opening_infrastructure_signal_screen_verified",
+    "verified_commit": "132d756243f456e0f4e5d808a24b5630451d34d4",
+    "ci_run": 46325115070
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,6 +22,6 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "Validate artwork terrain screen against source features (especially beige/unlisted colors and mountain/desolation), digitize river/road edges and Second Age POIs; prototype multi-edge movement time and supply",
+  "next_milestone": "Implement multi-edge march-time and supply prototype on explicitly authorized fixture routes; validate candidate road/river gaps, bridge/pass POIs and SA3429 control separately",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
 }
