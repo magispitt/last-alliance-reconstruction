@@ -1,0 +1,28 @@
+squadron,ordinal,ship_short_label,role_group,reported_tonnage,tonnage_uncertain,soldiers_lisbon,soldiers_coruna,sailors_lisbon,sailors_coruna,appendix1_page,appendix2_page
+Portugal,1,San Martín,larger_hull,1000,NO,300,308,177,161,2,28
+Portugal,2,San Juan,larger_hull,1050,NO,321,366,179,156,2,28
+Portugal,3,San Marcos,larger_hull,790,NO,292,278,117,108,2,28
+Portugal,4,San Felipe,larger_hull,800,NO,415,331,117,108,3,28
+Portugal,5,San Luis,larger_hull,830,NO,376,339,116,100,3,28
+Portugal,6,San Mateo,larger_hull,750,NO,277,279,120,110,3,28
+Portugal,7,Santiago el menor,larger_hull,520,NO,300,307,93,80,3,28
+Portugal,8,San Cristóbal,larger_hull,352,NO,125,132,59,79,3,28
+Portugal,9,San Bernardo,larger_hull,352,NO,170,171,64,65,3,28
+Portugal,10,Augusta,small_auxiliary,166,NO,55,49,57,43,4,28
+Portugal,11,Julia,small_auxiliary,166,NO,44,87,72,48,4,28
+Castile,1,San Cristóbal capitana,larger_hull,700,NO,205,187,120,116,5,29
+Castile,2,San Juan Bautista almiranta,larger_hull,750,NO,207,206,136,90,5,29
+Castile,3,Santa Catalina,larger_hull,882,NO,190,186,159,134,5,29
+Castile,4,San Pedro,larger_hull,530,NO,141,184,131,90,5,29
+Castile,5,San Juan menor,larger_hull,530,NO,163,207,113,77,5,29
+Castile,6,Santiago mayor,larger_hull,530,NO,210,190,132,103,5,29
+Castile,7,San Felipe y Santiago,larger_hull,530,NO,151,153,116,81,5,29
+Castile,8,Asunción,larger_hull,530,NO,199,170,114,70,5,29
+Castile,9,Nuestra Señora del Barrio,larger_hull,530,NO,155,196,108,81,5,29
+Castile,10,San Medel y San Celedón,larger_hull,530,NO,160,197,101,75,6,30
+Castile,11,Santa Ana,larger_hull,250,NO,91,99,80,54,6,30
+Castile,12,Nuestra Señora de Begoña,larger_hull,750,NO,174,219,123,81,6,30
+Castile,13,Trinidad,larger_hull,872,NO,180,162,122,79,6,30
+Castile,14,San Juan Bautista Fernández,larger_hull,650,NO,192,183,93,57,6,30
+Castile,15,Nuestra Señora del Socorro/Rosario,small_auxiliary,75,NO,20,20,25,15,6,30
+Castile,16,San Antonio de Padua,small_auxiliary,75,YES,20,20,46,26,6,30

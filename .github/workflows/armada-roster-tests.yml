@@ -1,0 +1,23 @@
+name: Armada roster conditional benchmark
+on:
+  push:
+    paths:
+      - 'scripts/armada_roster_20261129.py'
+      - 'research/proposals/LA-R3-armada-*-20261129.csv'
+      - '.github/workflows/armada-roster-tests.yml'
+      - 'deliverables/02_phase_case_reconciliation_CONDITIONAL.csv'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/test_phase_ledger.py
+      - run: python scripts/armada_roster_20261129.py
