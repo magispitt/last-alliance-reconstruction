@@ -5,29 +5,18 @@ from PIL import Image,ImageDraw
 from build_idraluna_grid_20261129 import generate
 ROOT=Path(__file__).resolve().parents[1]
 M=ROOT/'research/reference/idraluna/IDRALUNA_12MI_GRID_MANIFEST.json'
-# Observed source legend preview 338 x 1600, original crop 510 x 2410.
-# Sample the solid swatch interior around its sides, excluding symbol at centre.
-SWATCHES={'open':820,'forest':872,'wetland':925,'mountain':979,'water':1030,'hills':1083,'tundra':1134,'desolation':1187}
+# Exact original-image swatch coordinates measured by scanning the source legend.
+SWATCHES={'open':(75,4170),'forest':(75,4234),'wetland':(75,4328),'mountain':(75,4403),'water':(75,4488),'hills':(75,4550),'tundra':(75,4645),'desolation':(75,4723)}
 # Bounding rectangle selected from visually inspected source crop; no political meaning.
 BOUNDS=(80,176,69,110)
 def main(out):
     m=json.loads(M.read_text());im=Image.open(ROOT/m['source_path']).convert('RGB')
     out.mkdir(parents=True,exist_ok=True);generate(out/'geometry')
     palette={}
-    for name,y in SWATCHES.items():
-        x0=round(43*510/338);y0=2550+round(y*2410/1600)
-        px=[im.getpixel((x0+dx,y0+dy)) for dx in (-17,-14,14,17) for dy in (-5,0,5)]
-        palette[name]=list(collections.Counter(px).most_common(1)[0][0])
-    print('RAW_PALETTE',json.dumps(palette))
-    for x in (45,55,65,75,85):
-        runs=[];start=3500;prev=im.getpixel((x,start))
-        for y in range(start+1,4950):
-            cur=im.getpixel((x,y))
-            if cur!=prev:
-                if y-start>=8 and max(prev)<250 and min(prev)>8: runs.append((start,y-1,prev))
-                start=y;prev=cur
-        print('LEGEND_SCAN',x,json.dumps(runs))
-    assert len({tuple(v) for v in palette.values()})==8
+    for name,(x,y) in SWATCHES.items():
+        palette[name]=list(im.getpixel((x,y)))
+    print('PALETTE',json.dumps(palette))
+    assert len({tuple(v) for v in palette.values()})==8 and all(v!=[255,255,255] for v in palette.values())
     print('PALETTE',json.dumps(palette))
     with (out/'geometry/idraluna_grid_index.csv').open() as f: nodes=list(csv.DictReader(f))
     q0,q1,r0,r1=BOUNDS
