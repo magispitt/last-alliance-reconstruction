@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "setting": "Last Alliance",
+  "year": 3429,
+  "scope": "pre-invasion opening theatre, schematic only",
+  "coordinate_system": "axial pointy-top",
+  "metric_scale_km": null,
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "source_map_status": "Catalogue located; original map image not directly inspected in this run; textual geography and secondary descriptions used",
+  "tiles": [
+    {
+      "id": "ANOR",
+      "q": 0,
+      "r": 0,
+      "label": "Minas Anor",
+      "sector": "GO02",
+      "owner": "Gondor",
+      "terrain": "highland",
+      "settlement": "city",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Gondor"
+    },
+    {
+      "id": "OSG",
+      "q": 1,
+      "r": 0,
+      "label": "Osgiliath",
+      "sector": "GO01",
+      "owner": "Gondor",
+      "terrain": "river_valley",
+      "settlement": "capital",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Gondor"
+    },
+    {
+      "id": "ITHIL",
+      "q": 2,
+      "r": 0,
+      "label": "Minas Ithil",
+      "sector": "GO03",
+      "owner": "Gondor",
+      "terrain": "highland",
+      "settlement": "fortress",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Gondor"
+    },
+    {
+      "id": "WESTPASS",
+      "q": 3,
+      "r": 0,
+      "label": "Western mountain corridor",
+      "sector": "MO03",
+      "owner": "Mordor",
+      "terrain": "highland",
+      "settlement": "none",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Mordor"
+    },
+    {
+      "id": "GORG",
+      "q": 4,
+      "r": -1,
+      "label": "Gorgoroth",
+      "sector": "MO01",
+      "owner": "Mordor",
+      "terrain": "lowland",
+      "settlement": "none",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Mordor"
+    },
+    {
+      "id": "BARAD",
+      "q": 5,
+      "r": -1,
+      "label": "Barad-dûr",
+      "sector": "MO01",
+      "owner": "Mordor",
+      "terrain": "highland",
+      "settlement": "fortress",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Mordor"
+    },
+    {
+      "id": "NURN",
+      "q": 4,
+      "r": 0,
+      "label": "Núrn",
+      "sector": "MO05",
+      "owner": "Mordor",
+      "terrain": "lowland",
+      "settlement": "none",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Mordor"
+    },
+    {
+      "id": "DAG",
+      "q": 2,
+      "r": -2,
+      "label": "Dagorlad",
+      "sector": "NE13",
+      "owner": "Independent",
+      "terrain": "lowland",
+      "settlement": "none",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Independent"
+    },
+    {
+      "id": "NITH",
+      "q": 2,
+      "r": -1,
+      "label": "North Ithilien",
+      "sector": "GO03",
+      "owner": "Gondor",
+      "terrain": "lowland",
+      "settlement": "none",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Gondor"
+    },
+    {
+      "id": "GATE",
+      "q": 3,
+      "r": -2,
+      "label": "Morannon",
+      "sector": "MO02",
+      "owner": "Mordor",
+      "terrain": "highland",
+      "settlement": "fortress",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Mordor"
+    },
+    {
+      "id": "UDUN",
+      "q": 3,
+      "r": -1,
+      "label": "Udûn",
+      "sector": "MO02",
+      "owner": "Mordor",
+      "terrain": "highland",
+      "settlement": "none",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Mordor"
+    },
+    {
+      "id": "PEL",
+      "q": 0,
+      "r": 1,
+      "label": "Pelargir",
+      "sector": "GO04",
+      "owner": "Gondor",
+      "terrain": "river_valley",
+      "settlement": "city",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Gondor"
+    },
+    {
+      "id": "SITH",
+      "q": 2,
+      "r": 1,
+      "label": "South Ithilien",
+      "sector": "GO03",
+      "owner": "Gondor",
+      "terrain": "lowland",
+      "settlement": "none",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "economic_allocation": "UNALLOCATED",
+      "initial_occupation": "Gondor"
+    }
+  ],
+  "routes": [
+    {
+      "a": "ANOR",
+      "b": "OSG",
+      "mode": "land",
+      "source": "J.R.R. Tolkien, The Silmarillion, Of the Rings of Power and the Third Age; https://martijn.coppoolse.com/books/paragraph/56346",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Capital/royal residences in same realm; exact hex adjacency chosen",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "OSG",
+      "b": "ITHIL",
+      "mode": "river_crossing",
+      "source": "J.R.R. Tolkien, The Silmarillion, Of the Rings of Power and the Third Age; https://martijn.coppoolse.com/books/paragraph/56346",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "City spans Anduin; abstract crossing assigned to eastern edge, no bridge count claimed",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "ITHIL",
+      "b": "WESTPASS",
+      "mode": "mountain_corridor",
+      "source": "J.R.R. Tolkien, The Silmarillion, Of the Rings of Power and the Third Age; https://martijn.coppoolse.com/books/paragraph/56352",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "3429 invasion reached Minas Ithil; exact route and ability of whole banner to traverse are provisional, not Cirith Ungol identified",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "WESTPASS",
+      "b": "GORG",
+      "mode": "mountain_corridor",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Plateau_of_Gorgoroth",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Western approach to interior; abstract route, scale and pass identity unresolved",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "GORG",
+      "b": "BARAD",
+      "mode": "land",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Mordor",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Interior approach to Barad-dur; source sector split",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "GORG",
+      "b": "NURN",
+      "mode": "land",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Mordor",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "North-south interior connection; intermediate ground omitted",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "DAG",
+      "b": "GATE",
+      "mode": "fortified_gateway",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Gate_of_Mordor",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Dagorlad outside Morannon; gate is not unconditional passage",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "GATE",
+      "b": "UDUN",
+      "mode": "fortified_gateway",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Gate_of_Mordor",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Gate leads into Udun; exact 3429 fortification configuration unknown",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "UDUN",
+      "b": "GORG",
+      "mode": "mountain_corridor",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Plateau_of_Gorgoroth",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Isenmouthe corridor; edge abstraction not a distance",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "NITH",
+      "b": "DAG",
+      "mode": "land",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Ithilien",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Abstract northern approach; marshes and intermediate areas omitted, exact path unverified",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "NITH",
+      "b": "ITHIL",
+      "mode": "land",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Ithilien",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Internal Ithilien link; chosen layout",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "ITHIL",
+      "b": "SITH",
+      "mode": "land",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Ithilien",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Internal Ithilien link; chosen layout",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "ANOR",
+      "b": "PEL",
+      "mode": "land",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Anduin",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Southern Gondor interior connection, abstract",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    },
+    {
+      "a": "OSG",
+      "b": "PEL",
+      "mode": "land",
+      "source": "Secondary geography: https://tolkiengateway.net/wiki/Pelargir",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "notes": "Anduin corridor, western-bank land movement assumed; not a river crossing",
+      "requires_scouting": true,
+      "passage": "conditional",
+      "supply": "separate_authorization"
+    }
+  ],
+  "blocked_contacts": [
+    {
+      "a": "OSG",
+      "b": "NITH",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "reason": "No approved movement route in schematic; not a historical assertion of impassability"
+    },
+    {
+      "a": "ITHIL",
+      "b": "UDUN",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "reason": "No approved movement route in schematic; not a historical assertion of impassability"
+    },
+    {
+      "a": "WESTPASS",
+      "b": "NURN",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "reason": "No approved movement route in schematic; not a historical assertion of impassability"
+    },
+    {
+      "a": "WESTPASS",
+      "b": "UDUN",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "reason": "No approved movement route in schematic; not a historical assertion of impassability"
+    },
+    {
+      "a": "WESTPASS",
+      "b": "SITH",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "reason": "No approved movement route in schematic; not a historical assertion of impassability"
+    },
+    {
+      "a": "BARAD",
+      "b": "NURN",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "reason": "No approved movement route in schematic; not a historical assertion of impassability"
+    },
+    {
+      "a": "NITH",
+      "b": "GATE",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "reason": "No approved movement route in schematic; not a historical assertion of impassability"
+    },
+    {
+      "a": "NITH",
+      "b": "UDUN",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "reason": "No approved movement route in schematic; not a historical assertion of impassability"
+    }
+  ],
+  "initial_treaties": [],
+  "excluded_sectors": "Other sectors off-map, not removed from historical totals",
+  "economy_policy": "No tile allocation yet; never duplicate sector totals across tiles",
+  "sources": {
+    "chronology": "J.R.R. Tolkien, The Silmarillion, Of the Rings of Power and the Third Age; https://martijn.coppoolse.com/books/paragraph/56352",
+    "capital": "J.R.R. Tolkien, The Silmarillion, Of the Rings of Power and the Third Age; https://martijn.coppoolse.com/books/paragraph/56346",
+    "ithilien": "Secondary geography: https://tolkiengateway.net/wiki/Ithilien",
+    "mordor": "Secondary geography: https://tolkiengateway.net/wiki/Mordor",
+    "gate": "Secondary geography: https://tolkiengateway.net/wiki/Gate_of_Mordor",
+    "gorg": "Secondary geography: https://tolkiengateway.net/wiki/Plateau_of_Gorgoroth",
+    "anduin": "Secondary geography: https://tolkiengateway.net/wiki/Anduin",
+    "pelargir": "Secondary geography: https://tolkiengateway.net/wiki/Pelargir",
+    "map_index": "Christopher Tolkien, published Return of the King map, catalogue only: https://tolkiengateway.net/wiki/File:Christopher_Tolkien_-_Map_of_Rohan%2C_Gondor%2C_and_Mordor.png"
+  }
+}

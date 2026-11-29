@@ -1,0 +1,35 @@
+name: ME1990 opening theatre and source integrity
+on:
+  push:
+    paths:
+      - 'scripts/me1990_opening_map.py'
+      - 'scripts/test_me1990_opening_map.py'
+      - 'deliverables/03_ME1990_3429_OPENING_HEX_GAMEPLAY.json'
+      - 'research/reference/mighty_empires/**'
+      - '.github/workflows/me1990-opening-tests.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify original source exact SHA-256
+        run: |
+          python - <<'PY'
+          import json, hashlib, pathlib
+          root=pathlib.Path('research/reference/mighty_empires')
+          m=json.loads((root/'ME1990_SOURCE_MANIFEST.json').read_text())
+          data=(root/m['pdf_filename']).read_bytes()
+          assert len(data)==m['size_bytes']
+          assert hashlib.sha256(data).hexdigest()==m['sha256']
+          print('Verified exact original PDF SHA-256',m['sha256'])
+          PY
+      - run: python scripts/test_me1990_calendar.py
+      - run: python scripts/me1990_opening_map.py
+      - run: python scripts/test_me1990_opening_map.py
