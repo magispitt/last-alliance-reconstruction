@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "source_path": "12mi_middle_earth.png",
+  "source_author": "Idraluna",
+  "source_url": "https://idraluna-archives.bearblog.dev/12-mile-middle-earth-hexmap/",
+  "source_date": "2025-06-18",
+  "source_epoch": "T.A. 3019",
+  "source_sha256": "e58a44be5e98683bb518d8afa6884667f8822681a0497f85d7c349b240e2865f",
+  "git_blob_sha": "ca075b472e8a3057127554af1a2f2596df6432e9",
+  "source_bytes": 15802059,
+  "source_size": [
+    7015,
+    4960
+  ],
+  "source_format": "PNG RGBA",
+  "classification": "RECONSTRUCTED_GRID_REGISTRATION_NOT_HISTORICAL_GEOGRAPHY",
+  "orientation": "flat-top",
+  "center_spacing_miles": 12,
+  "center_pitch_px": 42.47009278340972,
+  "column_pitch_px": 36.78017925151497,
+  "origin_x_px": 11.443858996821302,
+  "origin_y_px": 27.327187042341706,
+  "prior_scaled_pitch_px": 42.459931640625,
+  "prior_reported_center_count": 22347,
+  "reconstructed_center_count": 22347,
+  "id_scheme": "I2026-C%03d-R%03d",
+  "id_convention": "zero-based left-to-right columns and top-to-bottom visible centers within each column; odd columns begin at mathematical row -1; not a verified crosswalk to old Hccc-rrr or printed map labels",
+  "obscuration_rects_px": [
+    {
+      "label": "title",
+      "rect": [
+        4490,
+        0,
+        7015,
+        310
+      ]
+    },
+    {
+      "label": "legend",
+      "rect": [
+        0,
+        2550,
+        510,
+        4960
+      ]
+    }
+  ],
+  "obscuration_note": "Conservative analyst bounding rectangles from viewed map, not exact masks; mark overlapping tiles for review. Whole raster includes water, obscured and border-clipped cells.",
+  "fit_verification": "three ocean patches, local overlay inspected; no survey or global feature accuracy claimed",
+  "historical_status": "No Second Age terrain, politics, POIs, or legal movement inferred by this registration."
+}

@@ -6,6 +6,8 @@ on:
       - 'scripts/idraluna_grid_fit_20261129.py'
       - '.github/workflows/idraluna-intake.yml'
       - '12mi_middle_earth.png'
+      - 'scripts/build_idraluna_grid_20261129.py'
+      - 'research/reference/idraluna/IDRALUNA_12MI_GRID_MANIFEST.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,4 +20,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install Pillow numpy scipy
-      - run: python scripts/idraluna_grid_fit_20261129.py
+      - run: python scripts/build_idraluna_grid_20261129.py --out /tmp/idraluna-grid
+      - uses: actions/upload-artifact@v4
+        with:
+          name: idraluna-grid-index
+          path: /tmp/idraluna-grid/
+          retention-days: 90
