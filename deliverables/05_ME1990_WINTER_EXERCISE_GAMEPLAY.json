@@ -1,0 +1,50 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "description": "Synthetic winter exercise only; no tGVE or physical headcount conversion",
+  "treasury": {
+    "Gondor": 12,
+    "Mordor": 12
+  },
+  "manpower": {
+    "Gondor": 5,
+    "Mordor": 3
+  },
+  "seats": {
+    "Gondor": "OSG",
+    "Mordor": "BARAD"
+  },
+  "stockpiles": {
+    "ANOR": 4,
+    "OSG": 4,
+    "ITHIL": 4,
+    "WESTPASS": 4,
+    "GORG": 2,
+    "BARAD": 4,
+    "NURN": 4,
+    "DAG": 0,
+    "NITH": 0,
+    "GATE": 2,
+    "UDUN": 0,
+    "PEL": 2,
+    "SITH": 0
+  },
+  "revenue": {
+    "ANOR": 3,
+    "OSG": 4,
+    "ITHIL": 2,
+    "WESTPASS": 0,
+    "GORG": 0,
+    "BARAD": 4,
+    "NURN": 2,
+    "DAG": 0,
+    "NITH": 0,
+    "GATE": 1,
+    "UDUN": 0,
+    "PEL": 2,
+    "SITH": 0
+  },
+  "winter_rations": 3,
+  "siege_extra": 1,
+  "recruit_cost": 2,
+  "stockpile_cost": 1
+}

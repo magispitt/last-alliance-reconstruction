@@ -46,6 +46,12 @@ class State:
     siege_contacts:dict[str,str]=field(default_factory=dict)
     skirmished:set=field(default_factory=set)
     sieges:dict=field(default_factory=dict)
+    economy:dict=field(default_factory=dict)
+    treasury:dict[str,int]=field(default_factory=dict)
+    manpower:dict[str,int]=field(default_factory=dict)
+    stockpiles:dict[str,int]=field(default_factory=dict)
+    recruited_sp:int=0
+    winter_funded:set=field(default_factory=set)
 
     @property
     def actor(self): return self.order[self.actor_index] if self.order else None

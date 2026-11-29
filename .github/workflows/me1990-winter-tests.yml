@@ -1,0 +1,25 @@
+name: ME1990 winter administration
+on:
+  push:
+    paths:
+      - 'scripts/me1990_banners.py'
+      - 'scripts/me1990_winter.py'
+      - 'scripts/test_me1990_winter.py'
+      - 'deliverables/05_ME1990_WINTER_EXERCISE_GAMEPLAY.json'
+      - '.github/workflows/me1990-winter-tests.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/test_me1990_banners.py
+      - run: python scripts/test_me1990_battles.py
+      - run: python scripts/test_me1990_sieges.py
+      - run: python scripts/test_me1990_winter.py
