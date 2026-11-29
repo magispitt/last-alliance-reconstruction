@@ -6,7 +6,13 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": null,
+  "active_run": {
+    "id": "2026-11-29-ME1990-MULTIHEX",
+    "issue_id": "LA-M4-MOVEMENT",
+    "started_at_utc": "2026-11-29T23:51:03.236Z",
+    "expires_at_utc": "2026-11-30T00:36:03.236Z",
+    "status": "in_progress"
+  },
   "last_completed_run": {
     "id": "2026-11-29-ME1990-INFRASTRUCTURE",
     "issue_id": "LA-M3-INFRASTRUCTURE",
