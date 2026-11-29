@@ -6,21 +6,15 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-29-ME1990-CALIBRATION",
     "issue_id": "LA-M3-M2-CALIBRATION",
-    "started_at_utc": "2026-11-29T23:03:44.715Z",
-    "expires_at_utc": "2026-11-29T23:48:44.715Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29-ME1990-WINTER",
-    "issue_id": "LA-M4-WINTER",
-    "completed_at_utc": "2026-11-29T23:02:19.155Z",
-    "report": "research/runs/2026-11-29-ME1990-winter-administration.md",
-    "status": "winter_administration_verified_annual_loop",
-    "verified_commit": "ffd0d6e553bbdeeaf3ef6a585f413426a4bb6b14",
-    "ci_run": 46320980204
+    "completed_at_utc": "2026-11-29T23:06:16.613Z",
+    "report": "research/runs/2026-11-29-ME1990-map-fiscal-calibration.md",
+    "status": "conditional_geographic_and_fiscal_crosswalk_verified",
+    "verified_commit": "86620330ff7cd6d76a08728dbb289506a4b119e9",
+    "ci_run": 46321387856
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,6 +22,6 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M3 measured opening theatre geography and M2 historical economy to explicit gameplay resources; M4 reorganisation and complete 3429 scenario replay",
+  "next_milestone": "M3 digitized fixed-scale opening map, explicit area coverage and local sites; M2 fiscal/supply conversion and M4 integrated opening scenario",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
 }
