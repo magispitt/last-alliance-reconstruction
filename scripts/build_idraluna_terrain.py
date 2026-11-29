@@ -18,6 +18,15 @@ def main(out):
         x0=round(43*510/338);y0=2550+round(y*2410/1600)
         px=[im.getpixel((x0+dx,y0+dy)) for dx in (-17,-14,14,17) for dy in (-5,0,5)]
         palette[name]=list(collections.Counter(px).most_common(1)[0][0])
+    print('RAW_PALETTE',json.dumps(palette))
+    for x in (45,55,65,75,85):
+        runs=[];start=3500;prev=im.getpixel((x,start))
+        for y in range(start+1,4950):
+            cur=im.getpixel((x,y))
+            if cur!=prev:
+                if y-start>=8 and max(prev)<250 and min(prev)>8: runs.append((start,y-1,prev))
+                start=y;prev=cur
+        print('LEGEND_SCAN',x,json.dumps(runs))
     assert len({tuple(v) for v in palette.values()})==8
     print('PALETTE',json.dumps(palette))
     with (out/'geometry/idraluna_grid_index.csv').open() as f: nodes=list(csv.DictReader(f))
