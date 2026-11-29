@@ -6,19 +6,15 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-29-ME1990-AUDIT",
     "issue_id": "ME-RULES-INTAKE",
-    "started_at_utc": "2026-11-29T22:14:20.487Z",
-    "expires_at_utc": "2026-11-29T22:59:20.487Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29-ME-design-direction",
-    "issue_id": "ME-RULES-INTAKE",
-    "completed_at_utc": "2026-11-29T22:00:15.014Z",
-    "status": "owner_direction_recorded_rules_file_not_visible",
-    "report": "research/runs/2026-11-29-ME-design-direction.md"
+    "completed_at_utc": "2026-11-29T22:16:33.720Z",
+    "report": "research/runs/2026-11-29-ME1990-rules-audit-calendar.md",
+    "status": "original_rules_audited_calendar_verified_binary_upload_pending",
+    "verified_commit": "bb56b47bafd595a7133570c3219842ae3a1e1064",
+    "ci_run": 46316798587
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -26,6 +22,6 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "Mighty Empires exact rules intake/audit (blocked until source visible); parallel M3 3429 Gondor-Mordor opening theatre and reusable M4 state interfaces",
+  "next_milestone": "M3 fixed 3429 opening theatre hex/edge map and M4 persistent multiple banners with per-player turn sequencing; original ME1990 PDF manual upload pending",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
 }
