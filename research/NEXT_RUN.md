@@ -2,6 +2,8 @@
 
 **Updated 2026-11-24 by an interactive ChatGPT repository-access test.** This is a *work queue*, not historical evidence, an assertion that CI has passed on the latest HEAD, or a completed deliverable. Governing historical safeguards: `AGENTS.md`, `docs/RESEARCH_PROTOCOL.md`, `docs/DELIVERY_ROADMAP.md`. Frozen Step3Q/Step4D numerical source models must not be silently modified.
 
+**2026-11-29 interactive progress:** Package A implementation is in [draft PR #5](https://github.com/magispitt/last-alliance-reconstruction/pull/5), head `a801ba6668f6ccc1bce55143ece88a0d90cc32f2`, verified successful CI [46306281626](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46306281626). Both successful and interrupted nine-sector JSON replays pass. **Do not duplicate package A while PR #5 awaits review**; proceed independently with B's phase-contingent choices or C's source-graded geography. See `research/runs/2026-11-29T2024Z-M4-integrated-siege-verified-draft.md`. Main engine is unchanged until review/merge.
+
 ## Fast start (hourly scheduled runs)
 
 1. Read this short queue and `AGENTS.md`, then inspect only the exact source files for the first unfinished work package and the most recent relevant run note. Check the latest commit to avoid duplicate work.

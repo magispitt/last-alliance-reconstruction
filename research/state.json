@@ -6,19 +6,16 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-29T2019Z-LA-M4-SUPPLY",
     "issue_id": "LA-M4-SUPPLY",
-    "started_at_utc": "2026-11-29T20:19:51.540Z",
-    "expires_at_utc": "2026-11-29T21:09:51.540Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29T0141Z-LA-M2-PHASE-LEDGER",
-    "issue_id": "LA-M2-PHASE-LEDGER",
-    "completed_at_utc": "2026-11-29T01:45:12Z",
-    "report": "research/runs/2026-11-29T0141Z-M2-phase-ledger.md",
-    "status": "completed"
+    "completed_at_utc": "2026-11-29T20:24:53.664Z",
+    "report": "research/runs/2026-11-29T2024Z-M4-integrated-siege-verified-draft.md",
+    "status": "draft_verified_pending_review",
+    "pr": 5,
+    "verified_commit": "a801ba6668f6ccc1bce55143ece88a0d90cc32f2",
+    "ci_run": 46306281626
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
