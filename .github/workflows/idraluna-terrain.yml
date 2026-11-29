@@ -15,4 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install Pillow
-      - run: python scripts/idraluna_terrain_diagnostic.py
+      - run: python scripts/build_idraluna_terrain.py --out /tmp/idraluna-terrain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opening-terrain-screen
+          path: /tmp/idraluna-terrain/
+          retention-days: 90
