@@ -1,0 +1,67 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "controllers": {
+    "Gondor": "Good",
+    "Mordor": "Evil"
+  },
+  "forage": {
+    "I2026-C119-R086": 2,
+    "I2026-C120-R085": 0,
+    "I2026-C121-R085": 2,
+    "I2026-C122-R085": 0,
+    "I2026-C123-R085": 0,
+    "I2026-C124-R084": 0,
+    "I2026-C125-R084": 0,
+    "I2026-C126-R084": 2,
+    "I2026-C127-R084": 0,
+    "I2026-C128-R083": 0,
+    "I2026-C129-R084": 0,
+    "I2026-C130-R083": 0,
+    "I2026-C131-R084": 0,
+    "I2026-C132-R083": 0,
+    "I2026-C133-R083": 0,
+    "I2026-C134-R083": 0,
+    "I2026-C135-R083": 0,
+    "I2026-C136-R082": 0,
+    "I2026-C136-R081": 0,
+    "I2026-C136-R080": 2
+  },
+  "banners": [
+    {
+      "id": "G1",
+      "faction": "Gondor",
+      "tile": "I2026-C119-R086",
+      "units": {
+        "G1-u": 12
+      },
+      "baggage": 2
+    },
+    {
+      "id": "G2",
+      "faction": "Gondor",
+      "tile": "I2026-C126-R084",
+      "units": {
+        "G2-u": 10
+      },
+      "baggage": 2
+    },
+    {
+      "id": "M1",
+      "faction": "Mordor",
+      "tile": "I2026-C129-R084",
+      "units": {
+        "M1-u": 4
+      },
+      "baggage": 3
+    },
+    {
+      "id": "M2",
+      "faction": "Mordor",
+      "tile": "I2026-C136-R080",
+      "units": {
+        "M2-u": 2
+      },
+      "baggage": 2
+    }
+  ]
+}
