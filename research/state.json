@@ -6,21 +6,15 @@
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-29-ME1990-OPENING-MAP",
     "issue_id": "LA-M3-OPENING",
-    "started_at_utc": "2026-11-29T22:34:42.353Z",
-    "expires_at_utc": "2026-11-29T23:19:42.353Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29-ME1990-AUDIT",
-    "issue_id": "ME-RULES-INTAKE",
-    "completed_at_utc": "2026-11-29T22:16:33.720Z",
-    "report": "research/runs/2026-11-29-ME1990-rules-audit-calendar.md",
-    "status": "original_rules_audited_calendar_verified_binary_upload_pending",
-    "verified_commit": "bb56b47bafd595a7133570c3219842ae3a1e1064",
-    "ci_run": 46316798587
+    "completed_at_utc": "2026-11-29T22:37:22.477Z",
+    "report": "research/runs/2026-11-29-ME1990-opening-hex-map.md",
+    "status": "source_pdf_verified_opening_hex_schematic_tested",
+    "verified_commit": "23e3dd5d4f5d16a602b4791e582ca803b87a4bc9",
+    "ci_run": 46318745413
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,6 +22,6 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M3 fixed 3429 opening theatre hex/edge map and M4 persistent multiple banners with per-player turn sequencing; original ME1990 PDF manual upload pending",
+  "next_milestone": "M3 expand/calibrate opening hex geography and M4 multiple persistent banners, per-player turns, scouting and movement",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign"
 }

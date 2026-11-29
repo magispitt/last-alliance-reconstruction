@@ -1,6 +1,6 @@
 # Mighty Empires 1990 rules intake and adaptation audit (draft)
 
-Source: owner-supplied 64-page 1990 Games Workshop rules by Rick Priestley and Nigel Stillman. Directly inspected scanned pages including contents, campaign/winter turn sequences, supply, movement, sieges, navy, winter economy and tabletop recovery. See source manifest (exact SHA-256; PDF not yet in Git). This is an adaptation index and proposed design decisions, not a replacement copy of the published rulebook.
+Source: owner-supplied 64-page 1990 Games Workshop rules by Rick Priestley and Nigel Stillman. Directly inspected scanned pages including contents, campaign/winter turn sequences, supply, movement, sieges, navy, winter economy and tabletop recovery. See source manifest (original PDF now in Git and exact SHA-256 verified by CI 46318745413). This is an adaptation index and proposed design decisions, not a replacement copy of the published rulebook.
 
 ## Architectural implications
 - Original already supports strategic-to-tabletop combat or abstract resolution (pp.3,25–28,51–56). Add WotR and SBG adapters rather than invent a new game.
@@ -13,7 +13,7 @@ Source: owner-supplied 64-page 1990 Games Workshop rules by Rick Priestley and N
 - All dispositions in CSV are proposals, not an assertion of final adaptation or historical truth. Exact WotR/SBG editions, combat conversion, map scale, army size thresholds, recovery rates and economy calibration remain open. Marginal handwritten annotation p.39 is not adopted as printed rule text.
 
 ## Next acceptance gates
-1. Upload original privately using exact filename/hash (manual upload if connector cannot transfer). No need to delay independent development.
+1. Original privately uploaded by owner; exact SHA-256 verified. Completed.
 2. Open GO/MO source rows and Tolkien map/chronology; construct a small fixed hex opening theatre with edge crossings and explicit provisional geography. Keep sector/hex crosswalk.
 3. Implement persistent multi-banner state, actual per-player initiative and seven-phase sequencing; implement subsistence/baggage and scouting before movement, then integration of battles and siege methods. Test conservation and atomic resolution.
 4. Build complete S.A.3429 setup and one monthly turn, then winter phase and WotR/SBG outcome adapter. No fixed historical deployment or new historical numerical adjustment.

@@ -12,7 +12,13 @@
   "size_bytes": 17661498,
   "sha256": "bbda9f6cce35dbac96e36303291740a09fd55bed09e8d4eea08fde92a8375567",
   "provenance": "Owner-uploaded project PDF; original printed page images inspected; PDF metadata identifies 1990 rulebook and 2007 scan",
-  "repository_binary_status": "NOT_UPLOADED",
-  "reason": "GitHub connector accepts literal base64 or UTF-8 contents, cannot access local binary path; no verified exact-byte transport from mounted file to connector",
-  "intended_path": "research/reference/mighty_empires/m470850_Mighty_Empires_Original_Rules_1990.pdf"
+  "repository_binary_status": "UPLOADED_SHA256_VERIFIED",
+  "intended_path": "research/reference/mighty_empires/m470850_Mighty_Empires_Original_Rules_1990.pdf",
+  "upload_commit": "bd05ee7a45d4b228e9b5c8a88983af7b6a59cb8d",
+  "git_blob_sha": "87e0d471957bb1ffa0c6d41cc90173995755f3af",
+  "verification": {
+    "tested_commit": "23e3dd5d4f5d16a602b4791e582ca803b87a4bc9",
+    "ci_run": 46318745413,
+    "method": "GitHub Actions checked out exact commit, verified byte count and SHA-256 against original manifest"
+  }
 }
