@@ -9,7 +9,7 @@ from alpha_engine import play_turn
 from neutral_policy import NeutralPolicy, enter_neutral
 
 
-def play_neutral_turn(state, policy, orders, rolls=None, neutral_actions=None, neutral_rolls=None):
+def play_neutral_turn(state, policy, orders, rolls=None, neutral_actions=None, neutral_rolls=None, *, siege_rolls=None):
     """Return (turn_result, new_policy). On error neither input is modified.
 
     Neutral encounters are resolved before military movement; a failed attack
@@ -56,17 +56,11 @@ def play_neutral_turn(state, policy, orders, rolls=None, neutral_actions=None, n
             passages.append(target)
         else:
             captures.append(target)
-    result = play_turn(candidate, revised, rolls)
-    # Passing or holding armies occupy without annexing. The underlying
-    # two-side engine otherwise converts every occupied node to ownership.
-    # Restore Independent control for BOTH newly admitted passage armies and
-    # previously admitted armies holding position. The base engine annexes
-    # every destination unconditionally, including peaceful transit.
-    for side, (node, _) in candidate.armies.items():
-        if state.control.get(node) == 'Independent' and node not in captures:
-            if side not in policy.passage.get(node, frozenset()):
-                raise ValueError('Army lacks continuing neutral passage')
-            candidate.control[node] = 'Independent'
+    preserve = {n for n,c in candidate.control.items() if c=='Independent' and n not in captures}
+    for side,(node,_) in candidate.armies.items():
+        if node in preserve and side not in policy.passage.get(node, frozenset()):
+            raise ValueError('Army lacks continuing neutral passage')
+    result = play_turn(candidate, revised, rolls, preserve_neutral=preserve, siege_rolls=siege_rolls)
     new_policy = NeutralPolicy(
         {p:n for p,n in policy.garrisons.items() if p not in captures},
         {p:v for p,v in policy.passage.items() if p not in captures})
@@ -75,6 +69,5 @@ def play_neutral_turn(state, policy, orders, rolls=None, neutral_actions=None, n
     result['neutral_outcomes'] = {side: ('repelled' if revised[side]=='HOLD' else
                                   'passage' if targets[side] in passages else 'captured')
                                   for side in targets}
-    for field in ('graph','control','armies','depots','tokens','turn','streak','winner'):
-        setattr(state, field, getattr(candidate, field))
+    state.__dict__.update(candidate.__dict__)
     return result, new_policy
