@@ -1,0 +1,61 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "description": "Synthetic opening exercise using Central/core/1000 coalition budgets; placements and forage values are deliberately provisional, not historical deployment.",
+  "controllers": {
+    "Gondor": "Good",
+    "Mordor": "Evil"
+  },
+  "forage": {
+    "ANOR": 2,
+    "OSG": 3,
+    "ITHIL": 2,
+    "WESTPASS": 0,
+    "GORG": 0,
+    "BARAD": 2,
+    "NURN": 1,
+    "DAG": 0,
+    "NITH": 0,
+    "GATE": 2,
+    "UDUN": 0,
+    "PEL": 2,
+    "SITH": 0
+  },
+  "banners": [
+    {
+      "id": "G1",
+      "faction": "Gondor",
+      "tile": "ANOR",
+      "units": {
+        "G1-u": 12
+      },
+      "baggage": 2
+    },
+    {
+      "id": "G2",
+      "faction": "Gondor",
+      "tile": "OSG",
+      "units": {
+        "G2-u": 10
+      },
+      "baggage": 2
+    },
+    {
+      "id": "M1",
+      "faction": "Mordor",
+      "tile": "GORG",
+      "units": {
+        "M1-u": 4
+      },
+      "baggage": 2
+    },
+    {
+      "id": "M2",
+      "faction": "Mordor",
+      "tile": "BARAD",
+      "units": {
+        "M2-u": 2
+      },
+      "baggage": 2
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: ME1990 multi-banner monthly turn
+on:
+  push:
+    paths:
+      - 'scripts/me1990_banners.py'
+      - 'scripts/test_me1990_banners.py'
+      - 'deliverables/05_ME1990_3429_BANNER_EXERCISE_GAMEPLAY.json'
+      - 'deliverables/03_ME1990_3429_OPENING_HEX_GAMEPLAY.json'
+      - '.github/workflows/me1990-banner-tests.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/test_me1990_calendar.py
+      - run: python scripts/test_me1990_opening_map.py
+      - run: python scripts/test_me1990_banners.py
