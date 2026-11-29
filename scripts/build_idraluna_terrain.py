@@ -45,7 +45,7 @@ def main(out):
     with (out/'geometry/idraluna_geometric_contacts.csv').open() as f:
         for e in csv.DictReader(f):
             if e['a'] not in result or e['b'] not in result:continue
-            a,b=(result[k]['ta3019_artwork_screen'] for k in ('a','b'))
+            a,b=(result[e[k]]['ta3019_artwork_screen'] for k in ('a','b'))
             flag='REVIEW_TERRAIN' if 'review' in (a,b) else 'WATER_CONTACT' if 'water' in (a,b) else 'MOUNTAIN_CONTACT' if 'mountain' in (a,b) else 'OTHER_CONTACT'
             edges.append((e['a'],e['b'],a,b,flag,'UNKNOWN','UNKNOWN','NOT_AUTHORIZED'))
     with (out/'opening_edge_screen.csv').open('w',newline='') as f:
