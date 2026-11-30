@@ -19,9 +19,9 @@ def expanded(out):
     m=json.loads((out/'map/manoeuvre_map_GAMEPLAY.json').read_text())
     oldc,oldm,oldrows,oldt,oldf=build()
     c=copy.deepcopy(oldc);c['map_source']='generated map/manoeuvre_map_GAMEPLAY.json'
-    c['allocation_rule']+=' Added cells: west bank Anorien GO02; east bank columns <=122 Anduin heart GO01, remaining Ithilien GO03. Approximate exercise partition, not measured polygons.'
+    c['allocation_rule']+=' Added cells: west bank Anorien GO02; east bank columns <=122 Anduin heart GO01 except C122-R081 assigned Ithilien GO03 to fit source area, remaining Ithilien GO03. Approximate exercise partition, not measured polygons.'
     for t in m['tiles'][47:]:
-        sector='GO02' if t['bank_GAMEPLAY']=='west' else 'GO01' if t['column']<=122 else 'GO03'
+        sector='GO02' if t['bank_GAMEPLAY']=='west' else 'GO01' if t['column']<=122 and t['id']!='I2026-C122-R081' else 'GO03'
         c['cells'].append({'hex_id':t['id'],'sector_id':sector,'classification':'GAMEPLAY_ASSUMPTION','basis':'Provisional bank/column association with source sector description, no measured overlap'})
     print('SECTOR_COUNTS',dict(Counter(x['sector_id'] for x in c['cells'])))
     c,m,rows,tiles,f=build(c,m)
