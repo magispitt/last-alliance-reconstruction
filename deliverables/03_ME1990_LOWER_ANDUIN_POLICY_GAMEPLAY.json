@@ -1,0 +1,76 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "source_crop": [
+    3900,
+    3500,
+    4800,
+    4380
+  ],
+  "inspection_ci": 46339992666,
+  "bounds": [
+    112,
+    121,
+    86,
+    95
+  ],
+  "row_mask": {
+    "86": [
+      116,
+      119
+    ],
+    "87": [
+      115,
+      119
+    ],
+    "88": [
+      114,
+      119
+    ],
+    "89": [
+      113,
+      119
+    ],
+    "90": [
+      113,
+      119
+    ],
+    "91": [
+      113,
+      119
+    ],
+    "92": [
+      113,
+      119
+    ],
+    "93": [
+      113,
+      119
+    ],
+    "94": [
+      113,
+      116
+    ],
+    "95": [
+      112,
+      115
+    ]
+  },
+  "allowed_artwork": [
+    "open",
+    "hills",
+    "forest"
+  ],
+  "withheld": [],
+  "reviewed_site_tiles": [
+    "I2026-C115-R095"
+  ],
+  "sites": [
+    {
+      "id": "I2026-C115-R095",
+      "label": "Pelargir",
+      "epoch_ref": "PELARGIR",
+      "disposition": "Registered artwork port on western bank; city category trial, actual fortifications and garrison unknown"
+    }
+  ],
+  "rule": "Manually restricted western bank mask; no new main Anduin crossing, no strong tributary river signal accepted, weak signal remains unknown. No river transport authorized. All new cells provisional Gondor; no historical control or production inferred."
+}
