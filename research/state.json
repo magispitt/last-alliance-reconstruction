@@ -1,26 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T00:41:11.783Z",
+  "updated_at_utc": "2026-11-30T00:47:45.790Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-30-ME1990-WINTER-SIEGE",
     "issue_id": "LA-M4-M5-WINTER-SIEGE",
-    "started_at_utc": "2026-11-30T00:44:11.751Z",
-    "expires_at_utc": "2026-11-30T01:29:11.751Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-30-ME1990-RENEWAL",
-    "issue_id": "LA-M4-ANNUAL-RENEWAL",
-    "completed_at_utc": "2026-11-30T00:41:11.783Z",
-    "report": "research/runs/2026-11-30-ME1990-annual-renewal.md",
-    "status": "annual_renewal_and_two_year_noncombat_replay_verified",
-    "verified_commit": "17b8df834d7cbb8955c65295499e1805e3ab1646",
-    "ci_run": 46330269454
+    "completed_at_utc": "2026-11-30T00:47:45.790Z",
+    "report": "research/runs/2026-11-30-ME1990-winter-siege.md",
+    "status": "funded_cross_year_siege_and_two_year_combat_replay_verified",
+    "verified_commit": "fd1b80730667116fef5741847f20c078f44ef59f",
+    "ci_run": 46330914255
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,7 +22,7 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M4/M5 funded winter siege across actual year boundary, continued investment and blockade, explicit winter transport capacity policy, then seven-year siege stress test",
+  "next_milestone": "M4/M5 seven elapsed-year siege stress replay with explicit logistics, external outcomes and cumulative conservation; then shift to M3 geography, M2 factions and WOTR/SBG conversion",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign",
   "progress_tracker": "docs/CAMPAIGN_PROGRESS.md"
 }
