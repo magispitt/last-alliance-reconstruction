@@ -1,0 +1,23 @@
+name: ME1990 northern resource crosswalk
+on:
+  push:
+    paths:
+      - 'scripts/me1990_northern_resources.py'
+      - '.github/workflows/me1990-northern-resources.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/me1990_northern_resources.py --out /tmp/northern-resources
+      - run: python scripts/test_me1990_fiscal.py
+      - run: python scripts/test_me1990_physical_supply.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: northern-resource-ledgers
+          path: /tmp/northern-resources/*.csv
+          retention-days: 90
