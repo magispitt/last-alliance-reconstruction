@@ -1,26 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T02:14:35.186Z",
+  "updated_at_utc": "2026-11-30T02:23:06.900Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-30-ME1990-LOWER-ANDUIN",
     "issue_id": "LA-M3-LOWER-ANDUIN",
-    "started_at_utc": "2026-11-30T02:17:29.639Z",
-    "expires_at_utc": "2026-11-30T03:02:29.639Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-30-ME1990-MORDOR-RESOURCES",
-    "issue_id": "LA-M2-M3-MORDOR-RESOURCES",
-    "completed_at_utc": "2026-11-30T02:14:35.186Z",
-    "report": "research/runs/2026-11-30-ME1990-mordor-resources.md",
-    "status": "252_cell_resource_conservation_and_southern_delivery_verified",
-    "verified_commit": "cff7b77d72e449b2187e2b052bc386313460906b",
-    "ci_run": 46339473629
+    "completed_at_utc": "2026-11-30T02:23:06.900Z",
+    "report": "research/runs/2026-11-30-ME1990-lower-anduin.md",
+    "status": "301_cell_lower_anduin_map_and_pelargir_march_verified",
+    "verified_commit": "b104c9c1bdf79b7d2ff345c92a1dee13d21a12e7",
+    "ci_run": 46340363224
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,7 +22,7 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M3 wider Gondor/Pelargir and lower Anduin geography using epoch evidence; then northern Alliance corridor and phase/faction rosters, tactical converters",
+  "next_milestone": "M2/M3 conserved 301-cell crosswalk and Pelargir land supply exercise; bounded source audit and northern Alliance corridor, faction rosters, WOTR/SBG conversion",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign",
   "progress_tracker": "docs/CAMPAIGN_PROGRESS.md"
 }
