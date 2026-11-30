@@ -1,0 +1,22 @@
+name: ME1990 branching resources
+on:
+  push:
+    paths:
+      - 'scripts/me1990_branching_resources.py'
+      - 'deliverables/03_ME1990_BRANCHING_RESOURCE_CROSSWALK_GAMEPLAY.json'
+      - '.github/workflows/me1990-branching-resources.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/me1990_branching_resources.py --out /tmp/branching-resources
+      - run: python scripts/test_me1990_winter.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: branching-resource-ledgers
+          path: /tmp/branching-resources/
+          retention-days: 90

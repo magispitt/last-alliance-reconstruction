@@ -1,0 +1,305 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "map_source": "deliverables/03_ME1990_BRANCHING_OPENING_GAMEPLAY.json",
+  "source": "archive/stages/step_10/outputs/SA3429_178_Region_First_Order_Integrated.csv",
+  "source_blob": "b8f3e37c29af5b5a2e866e17e4211686cef8ba11",
+  "nominal_hex_area_km2": 323,
+  "fiscal_token_tGVE": 100,
+  "grain_access_pct_cases": [
+    0,
+    1,
+    5
+  ],
+  "nominal_people_per_sp": 1000,
+  "grain_kg_per_person_day": "0.85",
+  "demand_days": [
+    90,
+    180,
+    365
+  ],
+  "allocation_rule": "Provisional whole-hex area / source sector area, uniform economic density sensitivity only; no polygon overlap or population claim. All remaining source resources are off-map. No historical surplus adopted.",
+  "cells": [
+    {
+      "hex_id": "I2026-C119-R086",
+      "sector_id": "GO02",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Named-site association with existing sector description; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C120-R085",
+      "sector_id": "GO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C121-R085",
+      "sector_id": "GO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Named-site association with existing sector description; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C122-R085",
+      "sector_id": "GO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R085",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C124-R084",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C125-R084",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C126-R084",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Named-site association with existing sector description; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C127-R084",
+      "sector_id": "MO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C128-R083",
+      "sector_id": "MO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C129-R084",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C130-R083",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C131-R084",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C132-R083",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C133-R083",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C134-R083",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C135-R083",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C136-R082",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C136-R081",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C136-R080",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Named-site association with existing sector description; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R084",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R083",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R082",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R081",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R080",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R079",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R078",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R077",
+      "sector_id": "GO03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C123-R076",
+      "sector_id": "NE13",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C124-R075",
+      "sector_id": "NE13",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C125-R075",
+      "sector_id": "NE13",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C126-R075",
+      "sector_id": "MO02",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Named-site association with existing sector description; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C127-R076",
+      "sector_id": "MO02",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C127-R077",
+      "sector_id": "MO02",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C127-R078",
+      "sector_id": "MO02",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C128-R078",
+      "sector_id": "MO02",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C129-R079",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C130-R079",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C131-R080",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C132-R079",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C133-R080",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C134-R080",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C135-R080",
+      "sector_id": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C125-R074",
+      "sector_id": "NE13",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C126-R073",
+      "sector_id": "NE13",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C127-R073",
+      "sector_id": "NE13",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    },
+    {
+      "hex_id": "I2026-C128-R072",
+      "sector_id": "NE13",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "basis": "Provisional geographic association by corridor position; exact polygon unknown"
+    }
+  ]
+}
