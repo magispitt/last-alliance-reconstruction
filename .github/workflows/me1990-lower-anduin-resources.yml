@@ -1,0 +1,26 @@
+name: ME1990 Lower Anduin resource integration
+on:
+  push:
+    paths:
+      - 'scripts/me1990_lower_anduin_resources.py'
+      - 'scripts/me1990_mordor_resources.py'
+      - 'scripts/me1990_branching_resources.py'
+      - '.github/workflows/me1990-lower-anduin-resources.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/me1990_lower_anduin_resources.py --out /tmp/lower-anduin-resources
+      - run: python scripts/test_me1990_fiscal.py
+      - run: python scripts/test_me1990_annual.py
+      - run: python scripts/test_me1990_physical_supply.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-anduin-resource-ledgers
+          path: /tmp/lower-anduin-resources/
+          retention-days: 90
