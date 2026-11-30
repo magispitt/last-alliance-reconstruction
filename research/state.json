@@ -1,26 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T00:47:45.790Z",
+  "updated_at_utc": "2026-11-30T01:23:36.562Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-30-ME1990-SEVEN-YEAR",
     "issue_id": "LA-M4-M5-PROLONGED-SIEGE",
-    "started_at_utc": "2026-11-30T01:21:22.321Z",
-    "expires_at_utc": "2026-11-30T02:06:22.321Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-30-ME1990-WINTER-SIEGE",
-    "issue_id": "LA-M4-M5-WINTER-SIEGE",
-    "completed_at_utc": "2026-11-30T00:47:45.790Z",
-    "report": "research/runs/2026-11-30-ME1990-winter-siege.md",
-    "status": "funded_cross_year_siege_and_two_year_combat_replay_verified",
-    "verified_commit": "fd1b80730667116fef5741847f20c078f44ef59f",
-    "ci_run": 46330914255
+    "completed_at_utc": "2026-11-30T01:23:36.562Z",
+    "report": "research/runs/2026-11-30-ME1990-seven-year-siege.md",
+    "status": "seven_elapsed_year_siege_and_shortage_control_verified",
+    "verified_commit": "5c26c2e05be5c0d88843eeb5fd2b1d494d597994",
+    "ci_run": 46334465211
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,7 +22,7 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M4/M5 seven elapsed-year siege stress replay with explicit logistics, external outcomes and cumulative conservation; then shift to M3 geography, M2 factions and WOTR/SBG conversion",
+  "next_milestone": "M3 opening theatre local manoeuvre area and source-graded terrain/edge permissions, then expand strategic geography and M2 faction/phase rosters, WOTR/SBG converters",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign",
   "progress_tracker": "docs/CAMPAIGN_PROGRESS.md"
 }
