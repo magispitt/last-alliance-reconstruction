@@ -1,0 +1,32 @@
+name: ME1990 seven-year siege stress
+on:
+  push:
+    paths:
+      - 'scripts/me1990_seven_year_siege.py'
+      - '.github/workflows/me1990-seven-year.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/me1990_seven_year_siege.py --out /tmp/seven-year
+      - run: python scripts/me1990_winter_siege_replay.py --out /tmp/winter-siege
+      - run: python scripts/test_me1990_winter_siege.py
+      - run: python scripts/test_me1990_annual.py
+      - run: python scripts/me1990_invasion_replay.py --out /tmp/invasion
+      - run: python scripts/test_me1990_service.py
+      - run: python scripts/test_me1990_fiscal.py
+      - run: python scripts/test_me1990_physical_supply.py
+      - run: python scripts/test_me1990_winter.py
+      - run: python scripts/test_me1990_march.py
+      - run: python scripts/test_me1990_sieges.py
+      - run: python scripts/test_me1990_battles.py
+      - run: python scripts/test_me1990_banners.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seven-year-siege
+          path: /tmp/seven-year/
+          retention-days: 90
