@@ -1,0 +1,16 @@
+name: ME1990 western Vales inspection
+on:
+  push:
+    paths:
+      - 'scripts/idraluna_western_vales_inspect.py'
+      - '.github/workflows/me1990-western-vales-inspect.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/idraluna_western_vales_inspect.py
