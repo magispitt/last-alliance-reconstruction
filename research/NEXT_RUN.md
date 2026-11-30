@@ -74,6 +74,8 @@ The owner approved Mighty Empires strategic / War of the Ring mass-battle / SBG 
 
 Acceptance for first milestone: a printable and reproducible opening-theatre setup, rules ledger, more than one army per side, legal movements and supply, and at least one complete strategic turn with a battle result applied once. No claim of full 74-region or published-rule compliance before tested.
 
+**Lower Anduin resource integration (2026-11-30 UTC):** completed conserved 301-cell crosswalk and Pelargir local delivery, verified commit `2c8dbb2057dd96401ab48bcd52074d3c5064efe0`, [CI 46341641984](https://github.com/magispitt/last-alliance-reconstruction/actions/runs/46341641984), 19 regression tests plus builder replay. See `research/runs/2026-11-30-ME1990-lower-anduin-resources.md`. 49 new cells allocated GO04 as gameplay sensitivity; 178 source rows,903 hex rows,81 cases conserved. Nine local transfers 271.116t +34.884t existing stock fund Minas Anor month's 306t; tributary cut rejects port supply. Whole opening month 714t consumption and116/44 fiscal tokens. **Next:** bounded historical evidence audit for northern Alliance approach/staging; then northern corridor, faction rosters and WOTR/SBG conversion. No historic baseline change.
+
 ## Fast start (hourly scheduled runs)
 
 1. Read this short queue and `AGENTS.md`, then inspect only the exact source files for the first unfinished work package and the most recent relevant run note. Check the latest commit to avoid duplicate work.
