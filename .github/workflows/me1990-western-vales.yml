@@ -1,0 +1,22 @@
+name: ME1990 western Vales and High Pass
+on:
+  push:
+    paths:
+      - 'scripts/build_me1990_western_vales.py'
+      - '.github/workflows/me1990-western-vales.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/build_me1990_western_vales.py --out /tmp/western-vales
+      - run: python scripts/test_me1990_march.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: western-vales
+          path: /tmp/western-vales/
+          retention-days: 90
