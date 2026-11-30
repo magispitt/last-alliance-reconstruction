@@ -36,7 +36,7 @@ def replay(winter=WINTER):
         s=start_month(s,{'Good':6,'Evil':1})
         if month==1:s=change(s,'Good',{'G2-u':7})
         s=fund_all(s,'Good')
-        if month in (4,5):s=stock(s,315000)
+        if month in (4,5):s=stock(s,400000)
         s=subsist_physical(s,'Good');s=orders(s,'Good');s=no_action(s,'Good')
         if month==1:s=change(s,'Evil',{'M2-u':2})
         s=fund_all(s,'Evil');s=subsist_physical(s,'Evil')
