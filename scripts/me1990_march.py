@@ -41,7 +41,7 @@ def march(s,actor,orders,policy):
             cost=policy['edge_ticks'][mode]
             if spent+cost>policy['budget_ticks']: reason='time_exhausted';break
             interval=policy['ration_interval_ticks']
-            due=(spent+cost+interval-1)//interval-(spent+interval-1)//interval
+            due=0 if n.physical_supply else (spent+cost+interval-1)//interval-(spent+interval-1)//interval
             # Additional travel ration, independent of original monthly subsistence.
             if due:
                 if step['ration']=='baggage' and b.baggage>0:

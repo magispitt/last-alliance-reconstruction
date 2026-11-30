@@ -1,0 +1,24 @@
+name: ME1990 physical supply
+on:
+  push:
+    paths:
+      - 'scripts/me1990_physical_supply.py'
+      - 'scripts/test_me1990_physical_supply.py'
+      - 'scripts/me1990_banners.py'
+      - 'scripts/me1990_march.py'
+      - 'scripts/me1990_winter.py'
+      - '.github/workflows/me1990-physical-supply.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/test_me1990_physical_supply.py
+      - run: python scripts/test_me1990_march.py
+      - run: python scripts/test_me1990_winter.py
+      - run: python scripts/test_me1990_sieges.py
+      - run: python scripts/test_me1990_battles.py
+      - run: python scripts/test_me1990_banners.py

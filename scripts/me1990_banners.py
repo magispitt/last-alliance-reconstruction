@@ -52,6 +52,7 @@ class State:
     stockpiles:dict[str,int]=field(default_factory=dict)
     recruited_sp:int=0
     winter_funded:set=field(default_factory=set)
+    physical_supply:dict=field(default_factory=dict)
 
     @property
     def actor(self): return self.order[self.actor_index] if self.order else None
@@ -115,6 +116,7 @@ def reconcile_sieges(s):
 
 def subsist(s,actor,choices,shortfalls=None):
     require(s,actor,'subsistence')
+    if s.physical_supply: raise ValueError('Use physical subsistence')
     if set(choices)!=set(s.owned()): raise ValueError('Every controlled banner must subsist')
     shortfalls={} if shortfalls is None else shortfalls
     if set(shortfalls)!={k for k,v in choices.items() if v=='shortfall'}: raise ValueError('Exact shortfall outcomes required')
@@ -156,6 +158,7 @@ def scout(s,actor,choices):
 
 def move(s,actor,orders,route_results=None):
     require(s,actor,'movement')
+    if s.physical_supply: raise ValueError('Use multi-edge march for physical supply mode')
     if not set(orders)<=set(s.owned()): raise ValueError('Unknown or uncontrolled banner')
     route_results=route_results or {}
     mountain={k for k,d in orders.items() if d!=s.banners[k].tile and s.routes.get(edge(s.banners[k].tile,d))=='mountain_corridor'}

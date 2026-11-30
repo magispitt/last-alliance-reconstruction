@@ -38,6 +38,7 @@ def defer(s,reason):
 
 def quarters(s,plans):
     check(s,'winter_quarters')
+    if s.physical_supply: raise ValueError('Use physical winter quarters')
     active={k for k,b in s.banners.items() if b.strength>0}
     if set(plans)!=active: raise ValueError('Every active banner requires winter plan')
     n=deepcopy(s);n.winter_funded.clear()
@@ -116,7 +117,9 @@ def recover(s,orders):
     return step(n,{'recovered':orders})
 
 def baggage(s,purchases,loads):
-    check(s,'baggage');n=deepcopy(s)
+    check(s,'baggage')
+    if s.physical_supply and (purchases or loads): raise ValueError('Abstract baggage purchases unavailable in physical mode')
+    n=deepcopy(s)
     for t,v in sorted(purchases.items()):
         f=n.control.get(t)
         if f not in n.controllers or t not in connected(n,f) or n.settlements[t]=='none' or not integer(v,1): raise ValueError('Invalid stockpile purchase')
