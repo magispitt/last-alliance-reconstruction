@@ -6,6 +6,7 @@ from me1990_march import march
 P={'classification':'GAMEPLAY_ASSUMPTION','budget_ticks':30,'ration_interval_ticks':10,'edge_ticks':{'land':2,'river_crossing':4,'mountain_corridor':6,'fortified_gateway':4}}
 def st(to):return {'to':to,'scout':'clear','ration':None}
 from me1990_calendar import Calendar
+from me1990_winter import initialize,quarters
 
 A='I2026-C119-R086';B='I2026-C120-R085';C='I2026-C121-R085';I='I2026-C126-R084';M='I2026-C136-R080';F='I2026-C129-R084'
 def fixture():
@@ -70,6 +71,26 @@ class PhysicalTests(unittest.TestCase):
         before=copy.deepcopy(s)
         with self.assertRaises(ValueError):deliver(s,'Good','Gondor','GO04',path(s,C,I),1)
         self.assertEqual(s,before)
+    def test_winter_physical_quarters(self):
+        s=fixture()
+        # Smaller artificial banners solely to exercise winter transport within test limits.
+        for b in s.banners.values():
+            for u in b.units:b.units[u]=1
+        cfg={'classification':'GAMEPLAY_ASSUMPTION','treasury':dict.fromkeys(s.controllers,0),'manpower':dict.fromkeys(s.controllers,0),'stockpiles':dict.fromkeys(s.control,0),'revenue':dict.fromkeys(s.control,0),'seats':{'Gondor':C,'Mordor':M},'winter_rations':3,'siege_extra':1,'recruit_cost':1,'stockpile_cost':1}
+        s=initialize(s,cfg)
+        s.calendar=Calendar(3429,'winter',None,1)
+        before=copy.deepcopy(s)
+        with self.assertRaises(ValueError):quarters_physical(s)
+        with self.assertRaises(ValueError):quarters(s,{})
+        self.assertEqual(s,before)
+        need=157250
+        s=fund(s,'Good','Gondor','GO04',C,[(A,need),(I,need)])
+        s=fund(s,'Evil','Mordor','MO05',M,[(F,need),(M,need)])
+        n=quarters_physical(s)
+        self.assertEqual(n.calendar.phase,'events')
+        self.assertEqual(n.winter_funded,set(n.banners))
+        self.assertEqual(audit(n)['consumed_kg'],629000)
+        self.assertEqual(sum(n.stockpiles.values()),0)
     def test_no_automatic_replenishment(self):
         s=start();s=deliver(s,'Good','Gondor','GO04',[C],1000)
         a=s.physical_supply['reserves']['GO04']['kg']
