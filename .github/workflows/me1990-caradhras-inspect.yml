@@ -1,0 +1,16 @@
+name: ME1990 Caradhras inspection
+on:
+  push:
+    paths:
+      - 'scripts/idraluna_caradhras_inspect.py'
+      - '.github/workflows/me1990-caradhras-inspect.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/idraluna_caradhras_inspect.py
