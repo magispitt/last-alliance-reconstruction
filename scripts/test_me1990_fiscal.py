@@ -5,7 +5,7 @@ from me1990_fiscal import *
 from me1990_branching_resources import build,ROOT
 from test_me1990_physical_supply import fixture,fund,A,I,C,M,F
 from me1990_banners import start_month
-from me1990_physical_supply import subsist_physical,audit as grain_audit
+from me1990_physical_supply import subsist_physical,quarters_physical,audit as grain_audit
 from me1990_winter import initialize,revenue,recruit
 from me1990_calendar import Calendar
 
@@ -23,12 +23,12 @@ def policies():
                 local=s[case+'_on_map_tokens'];off=s[case+'_off_map_tokens'];sp=s['nominal_starting_sp']
                 results.append({'preset':preset,'case':case,'faction':fac,'local':local,'offmap':off,'sp':sp,'annual_rate':str(rate),'annual_charge':ceil(rate*sp),'90d_charge':ceil(rate*sp*90/365),'180d_charge':ceil(rate*sp*180/365),'annual_capacity_person_equiv':str(cap)})
     return results,tiles
-def setup(case='roman',pool=0):
+def setup(case='roman',pool=0,release=100):
     rows,tiles=policies();rr={x['faction']:x for x in rows if x['preset']=='Central' and x['case']==case}
     s=fixture()
     cfg={'classification':'GAMEPLAY_ASSUMPTION','treasury':dict.fromkeys(s.controllers,0),'manpower':dict.fromkeys(s.controllers,pool),'stockpiles':dict.fromkeys(s.control,0),'revenue':{t['hex_id']:t[case+'_fiscal_tokens'] for t in tiles if t['preset']=='Central'},'seats':{'Gondor':C,'Mordor':M},'winter_rations':3,'siege_extra':1,'recruit_cost':10,'stockpile_cost':1}
     s=initialize(s,cfg)
-    p={'classification':'GAMEPLAY_ASSUMPTION','case':case,'offmap_tokens':{f:x['offmap'] for f,x in rr.items()},'offmap_release_pct':dict.fromkeys(s.controllers,100),'annual_token_cost_per_sp':{f:x['annual_rate'] for f,x in rr.items()}}
+    p={'classification':'GAMEPLAY_ASSUMPTION','case':case,'offmap_tokens':{f:x['offmap'] for f,x in rr.items()},'offmap_release_pct':dict.fromkeys(s.controllers,release),'annual_token_cost_per_sp':{f:x['annual_rate'] for f,x in rr.items()}}
     return initialize_fiscal(s,p)
 class FiscalTests(unittest.TestCase):
     def test_diagnostics(self):
@@ -45,12 +45,8 @@ class FiscalTests(unittest.TestCase):
         self.assertEqual(grain_audit(n)['consumed_kg'],561000)
         audit(n)
     def test_shortfall_atomic(self):
-        s=setup()
-        # Artificial prior maintenance commitment reconciled before transaction.
-        s.fiscal['maintenance_paid']['Gondor']=s.treasury['Gondor']
-        s.treasury['Gondor']=0
-        # Match prior cumulative cost using a sufficiently high number of SP-days.
-        s.fiscal['sp_days']['Gondor']=7100
+        s=setup(release=0)
+        self.assertEqual(s.treasury['Gondor'],54)
         s=start_month(s,{'Good':6,'Evil':1})
         s=fund(s,'Good','Gondor','GO04',C,[(A,306000),(I,255000)])
         before=copy.deepcopy(s)
@@ -67,6 +63,19 @@ class FiscalTests(unittest.TestCase):
         n=recruit(s,{'G1':{'new':2}})
         self.assertEqual(n.fiscal['recruitment_paid']['Gondor'],20)
         self.assertEqual(n.manpower['Gondor'],0);self.assertEqual(n.treasury['Gondor'],1227)
+        audit(n)
+    def test_winter_joint_payment(self):
+        s=setup()
+        for b in s.banners.values():
+            for u in b.units:b.units[u]=1
+        s.calendar=Calendar(3429,'winter',None,1)
+        need=157250
+        s=fund(s,'Good','Gondor','GO04',C,[(A,need),(I,need)])
+        s=fund(s,'Evil','Mordor','MO05',M,[(F,need),(M,need)])
+        n=quarters_physical(s)
+        self.assertEqual(n.fiscal['maintenance_paid'],{'Gondor':65,'Mordor':90})
+        self.assertEqual(grain_audit(n)['consumed_kg'],629000)
+        self.assertEqual(n.calendar.phase,'events')
         audit(n)
     def test_duplicate_period_and_new_year(self):
         s=setup();charge(s,'Good',30)
