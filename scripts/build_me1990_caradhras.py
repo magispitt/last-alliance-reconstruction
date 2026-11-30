@@ -70,6 +70,7 @@ def main(out):
             if {e['a'],e['b']}&reach:reach.update((e['a'],e['b']))
         if len(reach)==n:break
     print('CARADHRAS_DIAGNOSTIC',json.dumps({'unreached_pass':[t for t in PASS if t not in reach],'sites':{t:rec[t] for t in (L,WEST,EAST,ATTACH)},'optional':next(x for x in review if edge(x['a'],x['b'])==FORD),'tributary':next(x for x in review if edge(x['a'],x['b'])==TRIBUTARY)}))
+    print('CONNECTIVITY_DIAGNOSTIC',json.dumps({'rows':{str(r):[(q,rec[k(q,r)]['artwork_screen'],k(q,r) in reach) for q in range(87,110) if k(q,r) in rec] for r in range(40,55)},'pass_start_edges':[e for e in review if k(88,51) in (e['a'],e['b'])],'west_link':[e for e in review if e['status']=='CANDIDATE' and ((e['a'] in reach)!=(e['b'] in reach))]}))
     assert set(PASS)|{L,WEST,EAST,ATTACH}<=reach
     for t,x in rec.items():
         if t in oldids or t not in reach:continue
