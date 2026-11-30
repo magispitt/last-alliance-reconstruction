@@ -9,13 +9,14 @@ from me1990_calendar import Calendar
 from me1990_winter import initialize,quarters
 
 A='I2026-C119-R086';B='I2026-C120-R085';C='I2026-C121-R085';I='I2026-C126-R084';M='I2026-C136-R080';F='I2026-C129-R084'
-def fixture():
+def fixture(winter_capacity=None):
     c,m,rows,tiles,_=build();d=json.loads(SETUP.read_text())
     d['forage'].update({t['id']:0 for t in m['tiles'] if t['id'] not in d['forage']})
     s=make_state(m,d)
     reserves={x['sector_id']:{'owner':x['source_owner'],'kg':x['grain_access_1pct_kg_GAMEPLAY_off_map']} for x in rows if x['preset']=='Central' and x['source_owner'] in s.controllers}
     stores={x['hex_id']:x['grain_access_1pct_kg_GAMEPLAY'] if x['initial_owner'] in s.controllers else 0 for x in tiles if x['preset']=='Central'}
     policy={'classification':'GAMEPLAY_ASSUMPTION','kg_per_sp_day':850,'month_days':30,'winter_days':185,'edge_capacity_kg':600000,'entry_capacity_kg':1000000,'entries':{'Gondor':C,'Mordor':M}}
+    if winter_capacity is not None:policy['winter_capacity']=winter_capacity
     return initialize_supply(s,reserves,stores,policy)
 def path(s,a,b):
     queue=[[a]];seen=set()

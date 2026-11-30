@@ -23,9 +23,9 @@ def policies():
                 local=s[case+'_on_map_tokens'];off=s[case+'_off_map_tokens'];sp=s['nominal_starting_sp']
                 results.append({'preset':preset,'case':case,'faction':fac,'local':local,'offmap':off,'sp':sp,'annual_rate':str(rate),'annual_charge':ceil(rate*sp),'90d_charge':ceil(rate*sp*90/365),'180d_charge':ceil(rate*sp*180/365),'annual_capacity_person_equiv':str(cap)})
     return results,tiles
-def setup(case='roman',pool=0,release=100):
+def setup(case='roman',pool=0,release=100,winter_capacity=None):
     rows,tiles=policies();rr={x['faction']:x for x in rows if x['preset']=='Central' and x['case']==case}
-    s=fixture()
+    s=fixture(winter_capacity)
     cfg={'classification':'GAMEPLAY_ASSUMPTION','treasury':dict.fromkeys(s.controllers,0),'manpower':dict.fromkeys(s.controllers,pool),'stockpiles':dict.fromkeys(s.control,0),'revenue':{t['hex_id']:t[case+'_fiscal_tokens'] for t in tiles if t['preset']=='Central'},'seats':{'Gondor':C,'Mordor':M},'winter_rations':3,'siege_extra':1,'recruit_cost':10,'stockpile_cost':1}
     s=initialize(s,cfg)
     p={'classification':'GAMEPLAY_ASSUMPTION','case':case,'offmap_tokens':{f:x['offmap'] for f,x in rr.items()},'offmap_release_pct':dict.fromkeys(s.controllers,release),'annual_token_cost_per_sp':{f:x['annual_rate'] for f,x in rr.items()}}

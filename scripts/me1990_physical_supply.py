@@ -11,6 +11,9 @@ def initialize_supply(s,sectors,tiles,policy):
     if policy.get('classification')!='GAMEPLAY_ASSUMPTION' or not all(integer(policy.get(k),1) for k in ('kg_per_sp_day','month_days','winter_days','edge_capacity_kg','entry_capacity_kg')):
         raise ValueError('Explicit positive policy required')
     if 6*policy['month_days']+policy['winter_days']!=365:raise ValueError('Period days must total 365')
+    winter=policy.get('winter_capacity')
+    if winter is not None and (set(winter)!={'edge_capacity_kg','entry_capacity_kg','provenance'} or not all(integer(winter[k]) for k in ('edge_capacity_kg','entry_capacity_kg')) or not isinstance(winter['provenance'],str) or not winter['provenance'].strip()):
+        raise ValueError('Invalid explicit winter capacity')
     if set(policy['entries'])!=set(s.controllers) or any(s.control.get(t)!=f for f,t in policy['entries'].items()):raise ValueError('Invalid entry')
     if set(tiles)!=set(s.control) or any(not integer(v) for v in tiles.values()):raise ValueError('Invalid local stock')
     if any(not isinstance(k,str) or set(v)!= {'owner','kg'} or v['owner'] not in s.controllers or not integer(v['kg']) for k,v in sectors.items()):raise ValueError('Invalid reserves')
@@ -40,6 +43,10 @@ def period(n):
 def open_tile(s,f,t):
     return s.control.get(t)==f and t not in s.sieges and not any(b.tile==t and b.strength>0 and b.faction!=f for b in s.banners.values())
 
+def capacity(s,key):
+    p=s.physical_supply['policy']
+    return p.get('winter_capacity',p)[key] if s.calendar.season=='winter' else p[key]
+
 def deliver(s,actor,faction,source,path,kg):
     """Source is an off-map sector ID or existing local depot ID; path includes entry/origin.
     Full transfer occurs only after every edge and entry has capacity and friendly access.
@@ -52,7 +59,7 @@ def deliver(s,actor,faction,source,path,kg):
         v=l['reserves'][source]
         if v['owner']!=faction or path[0]!=p['entries'][faction] or kg>v['kg']:raise ValueError('Invalid reserve draw')
         used=l['used_entries'].get(faction,0)
-        if used+kg>p['entry_capacity_kg']:raise ValueError('Entry capacity exceeded')
+        if used+kg>capacity(n,'entry_capacity_kg'):raise ValueError('Entry capacity exceeded')
         l['used_entries'][faction]=used+kg;v['kg']-=kg
     elif source in l['stores']:
         if path[0]!=source or len(path)<2 or l['stores'][source]<kg:raise ValueError('Invalid depot transfer')
@@ -62,7 +69,7 @@ def deliver(s,actor,faction,source,path,kg):
         e=edge(a,b)
         if e not in n.routes:raise ValueError('Unauthorized supply route')
         k=tuple(sorted(e));used=l['used_edges'].get(k,0)
-        if used+kg>p['edge_capacity_kg']:raise ValueError('Shared edge capacity exceeded')
+        if used+kg>capacity(n,'edge_capacity_kg'):raise ValueError('Shared edge capacity exceeded')
         l['used_edges'][k]=used+kg
     l['stores'][path[-1]]+=kg
     n.history.append((n.calendar.year,n.calendar.month,actor,'physical_delivery',{'faction':faction,'source':source,'path':list(path),'kg':kg}))

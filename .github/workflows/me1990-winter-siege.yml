@@ -1,0 +1,33 @@
+name: ME1990 winter siege
+on:
+  push:
+    paths:
+      - 'scripts/me1990_winter_siege_replay.py'
+      - 'scripts/test_me1990_winter_siege.py'
+      - 'scripts/me1990_physical_supply.py'
+      - '.github/workflows/me1990-winter-siege.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/me1990_winter_siege_replay.py --out /tmp/winter-siege
+      - run: python scripts/test_me1990_winter_siege.py
+      - run: python scripts/test_me1990_annual.py
+      - run: python scripts/me1990_invasion_replay.py --out /tmp/invasion
+      - run: python scripts/test_me1990_service.py
+      - run: python scripts/test_me1990_fiscal.py
+      - run: python scripts/test_me1990_physical_supply.py
+      - run: python scripts/test_me1990_winter.py
+      - run: python scripts/test_me1990_march.py
+      - run: python scripts/test_me1990_sieges.py
+      - run: python scripts/test_me1990_battles.py
+      - run: python scripts/test_me1990_banners.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winter-siege-replay
+          path: /tmp/winter-siege/
+          retention-days: 90
