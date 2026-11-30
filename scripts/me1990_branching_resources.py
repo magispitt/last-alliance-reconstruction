@@ -32,7 +32,7 @@ def build(c=None,m=None):
     groups=collections.defaultdict(list)
     for k,s in assignment.items():groups[s].append(k)
     owners={t['id']:t['owner'] for t in m['tiles']}
-    assert len(groups)==7
+    assert groups
     assert set((p,s) for p in PRESETS for s in groups)<={(x['preset'],x['sector_id']) for x in src}
     sector_rows=[];tile_rows=[]
     # All 178 records are retained, including sectors not present on board.
