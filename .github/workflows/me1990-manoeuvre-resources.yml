@@ -1,0 +1,25 @@
+name: ME1990 manoeuvre resources
+on:
+  push:
+    paths:
+      - 'scripts/me1990_manoeuvre_resources.py'
+      - 'scripts/me1990_branching_resources.py'
+      - '.github/workflows/me1990-manoeuvre-resources.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/me1990_manoeuvre_resources.py --out /tmp/manoeuvre-resources
+      - run: python scripts/test_me1990_fiscal.py
+      - run: python scripts/test_me1990_annual.py
+      - run: python scripts/me1990_invasion_replay.py --out /tmp/invasion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manoeuvre-resource-ledgers
+          path: /tmp/manoeuvre-resources/
+          retention-days: 90

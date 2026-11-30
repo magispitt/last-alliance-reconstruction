@@ -21,12 +21,13 @@ def split(total,n):
 def write(out,name,rows):
     with (out/name).open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-def build():
-    c=json.loads(CONFIG.read_text());m=json.loads((ROOT/c['map_source']).read_text())
+def build(c=None,m=None):
+    c=json.loads(CONFIG.read_text()) if c is None else c
+    m=json.loads((ROOT/c['map_source']).read_text()) if m is None else m
     with (ROOT/c['source']).open(newline='') as f:src=list(csv.DictReader(f))
     assert len(src)==178==len({(x['preset'],x['sector_id']) for x in src})
     assignment={x['hex_id']:x['sector_id'] for x in c['cells']}
-    assert len(assignment)==len(c['cells'])==len(m['tiles'])==47
+    assert len(assignment)==len(c['cells'])==len(m['tiles'])
     assert set(assignment)=={t['id'] for t in m['tiles']}
     groups=collections.defaultdict(list)
     for k,s in assignment.items():groups[s].append(k)
@@ -59,7 +60,7 @@ def build():
         for rate in c['grain_access_pct_cases']:
             allocate('grain_access_'+str(rate)+'pct_kg_GAMEPLAY',gross*rate//100)
         sector_rows.append(record);tile_rows.extend(trows)
-    assert len(tile_rows)==47*3
+    assert len(tile_rows)==len(m['tiles'])*len(PRESETS)
     # Resource ledger grouped by source owner; no transfers from independent territory.
     faction_rows=[]
     with BUDGET.open(newline='') as f:br=list(csv.DictReader(f))
