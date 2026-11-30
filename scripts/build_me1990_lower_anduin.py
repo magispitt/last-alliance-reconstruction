@@ -62,6 +62,7 @@ def main(out):
         assert {e['a'],e['b']}<=ids and abs(math.dist(xy(e['a']),xy(e['b']))-d)<.001
         assert all(allowed(t) or records[t]['status']=='EXERCISE_ONLY' for t in (e['a'],e['b']))
     sites=[{**x,'evidence_class':ev[x['epoch_ref']]['evidence_class'],'source_url':ev[x['epoch_ref']]['source_url'],'playable_tile':x['id'] in ids} for x in p['sites']]
+    print('PORT_DIAG',json.dumps({'cells':[(t,x['status'],x['artwork_screen']) for t,x in records.items() if x['inside_mask']], 'river_edges':[x for x in review if x['status']=='WITHHELD_RIVER_REVIEW']}))
     assert all(x['playable_tile'] for x in sites)
     port=sites[0]['id'];A=k(119,86);C=k(121,85);B=k(120,85)
     for t in m['tiles'][252:]:
