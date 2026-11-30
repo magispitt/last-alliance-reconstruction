@@ -1,0 +1,118 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "source_crop": [
+    4680,
+    3290,
+    5800,
+    4160
+  ],
+  "inspection_ci": 46337232828,
+  "bounds": [
+    128,
+    148,
+    78,
+    96
+  ],
+  "row_mask": {
+    "78": [
+      129,
+      140
+    ],
+    "79": [
+      129,
+      140
+    ],
+    "80": [
+      129,
+      140
+    ],
+    "81": [
+      129,
+      140
+    ],
+    "82": [
+      129,
+      140
+    ],
+    "83": [
+      129,
+      140
+    ],
+    "84": [
+      129,
+      143
+    ],
+    "85": [
+      129,
+      143
+    ],
+    "86": [
+      129,
+      143
+    ],
+    "87": [
+      129,
+      143
+    ],
+    "88": [
+      132,
+      145
+    ],
+    "89": [
+      132,
+      145
+    ],
+    "90": [
+      137,
+      146
+    ],
+    "91": [
+      141,
+      146
+    ],
+    "92": [
+      141,
+      146
+    ],
+    "93": [
+      141,
+      146
+    ],
+    "94": [
+      141,
+      146
+    ],
+    "95": [
+      141,
+      146
+    ],
+    "96": [
+      141,
+      146
+    ]
+  },
+  "allowed_artwork": [
+    "open",
+    "hills",
+    "desolation",
+    "forest"
+  ],
+  "withheld": [
+    "I2026-C134-R081"
+  ],
+  "sites": [
+    {
+      "id": "I2026-C134-R081",
+      "label": "Orodruin",
+      "epoch_ref": "ORODRUIN",
+      "disposition": "Registered volcano marker; not authorized movement tile"
+    },
+    {
+      "id": "I2026-C144-R094",
+      "label": "Northern Núrnen hinterland (representative cell)",
+      "epoch_ref": "NURN",
+      "disposition": "Exercise land endpoint, no settlement or production inferred"
+    }
+  ],
+  "rule": "Manual interior mask and conservative artwork class/river screening; all new cells provisional Mordor; no new pass, crossing, fortification, road or historical economic allocation. Negative river signal unknown."
+}

@@ -15,4 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install Pillow
-      - run: python scripts/idraluna_mordor_inspect.py
+      - run: python scripts/build_me1990_mordor.py --out /tmp/mordor
+      - run: python scripts/test_me1990_march.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mordor-interior-map
+          path: /tmp/mordor/
+          retention-days: 90
