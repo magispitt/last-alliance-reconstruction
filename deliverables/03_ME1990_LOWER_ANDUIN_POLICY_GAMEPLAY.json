@@ -72,5 +72,9 @@
       "disposition": "Registered artwork port on western bank; city category trial, actual fortifications and garrison unknown"
     }
   ],
-  "rule": "Manually restricted western bank mask; no new main Anduin crossing, no strong tributary river signal accepted, weak signal remains unknown. No river transport authorized. All new cells provisional Gondor; no historical control or production inferred."
+  "rule": "Manually restricted western bank mask; no new main Anduin crossing, no strong tributary river signal accepted, weak signal remains unknown. No river transport authorized. All new cells provisional Gondor; no historical control or production inferred. Explicit trial tributary crossing on visually reviewed Third Age road and river joint signal; SA existence and capacity unknown. No main-river crossing.",
+  "trial_tributary_crossing": [
+    "I2026-C117-R089",
+    "I2026-C118-R088"
+  ]
 }

@@ -31,11 +31,15 @@ def main(out):
         x=records[t]
         return x['inside_mask'] and (x['artwork_screen'] in p['allowed_artwork'] or t in p['reviewed_site_tiles']) and t not in p['withheld'] and (x['status']=='CANDIDATE' or (t in oldtiles and oldtiles[t]['owner']=='Gondor'))
     d=g['center_pitch_px'];review=[];proposed=[]
+    crossing=frozenset(p['trial_tributary_crossing'])
     for e in contacts:
         a,b=e['a'],e['b']
         if not {a,b}<=records.keys():continue
         river,road,rh,rr,dh,dr=classify(im,xy(a),xy(b),d,*[('open' if t in p['reviewed_site_tiles'] else records[t]['artwork_screen']) for t in (a,b)])
         status='PRESERVED' if frozenset((a,b)) in oldedges else 'WITHHELD_MASK_OR_TERRAIN' if not(allowed(a) and allowed(b)) else 'WITHHELD_RIVER_REVIEW' if river!='NO_STRONG_SIGNAL_UNKNOWN' else 'CANDIDATE'
+        if frozenset((a,b))==crossing:
+            assert status=='WITHHELD_RIVER_REVIEW' and road=='ROAD_INK_CANDIDATE'
+            status='CANDIDATE'
         x={'a':a,'b':b,'river_artwork_signal':river,'road_artwork_signal':road,'status':status,'sa3429_road':'UNKNOWN','sa3429_crossing':'UNKNOWN'}
         review.append(x)
         if status=='CANDIDATE':proposed.append(x)
@@ -54,7 +58,7 @@ def main(out):
         a,b=e['a'],e['b']
         if not {a,b}<=reached:e['status']='WITHHELD_DISCONNECTED';continue
         e['status']='EXERCISE_ONLY'
-        m['routes'].append({'a':a,'b':b,'mode':'land','source_artwork':'Manual interior mask and raster terrain/river screen; negative is unknown','sa3429_evidence':'UNKNOWN','classification':'GAMEPLAY_ASSUMPTION','permission':'EXERCISE_ONLY','notes':'Generic land cost; no dated road, historic passability or crossing established'})
+        m['routes'].append({'a':a,'b':b,'mode':'river_crossing' if frozenset((a,b))==crossing else 'land','source_artwork':'Visually reviewed tributary road/river contact; trial crossing only' if frozenset((a,b))==crossing else 'Manual west-bank mask and raster terrain/river screen; negative is unknown','sa3429_evidence':'UNKNOWN','classification':'GAMEPLAY_ASSUMPTION','permission':'EXERCISE_ONLY','notes':'Generic land cost; no dated road, historic passability or crossing established'})
     assert m['tiles'][:252]==old['tiles'] and m['routes'][:576]==old['routes']
     ids={t['id'] for t in m['tiles']};assert len(ids)==len(m['tiles'])
     assert len({frozenset((e['a'],e['b'])) for e in m['routes']})==len(m['routes'])
@@ -62,7 +66,6 @@ def main(out):
         assert {e['a'],e['b']}<=ids and abs(math.dist(xy(e['a']),xy(e['b']))-d)<.001
         assert all(allowed(t) or records[t]['status']=='EXERCISE_ONLY' for t in (e['a'],e['b']))
     sites=[{**x,'evidence_class':ev[x['epoch_ref']]['evidence_class'],'source_url':ev[x['epoch_ref']]['source_url'],'playable_tile':x['id'] in ids} for x in p['sites']]
-    print('PORT_DIAG',json.dumps({'cells':[(t,x['status'],x['artwork_screen']) for t,x in records.items() if x['inside_mask']], 'river_edges':[x for x in review if x['status']=='WITHHELD_RIVER_REVIEW']}))
     assert all(x['playable_tile'] for x in sites)
     port=sites[0]['id'];A=k(119,86);C=k(121,85);B=k(120,85)
     for t in m['tiles'][252:]:
@@ -72,6 +75,9 @@ def main(out):
     m['scope']='252-cell opening plus western-bank lower Anduin; new cells economically unallocated'
     m['lower_anduin_policy']=str(POLICY.relative_to(ROOT));m['source_crop']=p['source_crop']
     route=shortest(m,A,port);assert route
+    assert any(frozenset((a,b))==crossing for a,b in zip(route[1],route[1][1:]))
+    cut=copy.deepcopy(m);cut['routes']=[e for e in cut['routes'] if frozenset((e['a'],e['b']))!=crossing]
+    assert shortest(cut,A,port) is None
     assert all(shortest(m,A,t) for t in ids)
     assert shortest(m,A,C,[B]) is None
     assert shortest(m,A,k(136,80),[k(126,75),k(126,84)]) is None
@@ -88,7 +94,7 @@ def main(out):
         route_steps.append(st(b,'baggage' if due else None))
     s=scout(s,'Good',{'G1':route_steps[0]['to']});s=march(s,'Good',{'G1':route_steps},P)
     report=s.history[-1][-1]['multi_edge_march']['G1'];assert s.banners['G1'].tile==port and report['ticks']==spent
-    summary={'tiles':len(ids),'routes':len(m['routes']),'added_tiles':len(ids)-252,'added_routes':len(m['routes'])-576,'cell_review':dict(collections.Counter(x['status'] for x in records.values())),'edge_review':dict(collections.Counter(x['status'] for x in review)),'sites':sites,'port_route':{'ticks':route[0],'path':route[1]},'march':report,'water_route_candidates':m['water_route_candidates'],'bridge_cut_disconnects':True}
+    summary={'tiles':len(ids),'routes':len(m['routes']),'added_tiles':len(ids)-252,'added_routes':len(m['routes'])-576,'cell_review':dict(collections.Counter(x['status'] for x in records.values())),'edge_review':dict(collections.Counter(x['status'] for x in review)),'sites':sites,'port_route':{'ticks':route[0],'path':route[1]},'march':report,'water_route_candidates':m['water_route_candidates'],'bridge_cut_disconnects':True,'trial_tributary_crossing':p['trial_tributary_crossing'],'tributary_cut_disconnects_port':True}
     (out/'lower_anduin_map_GAMEPLAY.json').write_text(json.dumps(m,indent=2)+'\n')
     for name,rows in [('lower_anduin_cell_review.csv',list(records.values())),('lower_anduin_edge_review.csv',review)]:
         with (out/name).open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
