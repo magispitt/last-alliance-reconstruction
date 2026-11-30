@@ -1,26 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T00:16:23.499Z",
+  "updated_at_utc": "2026-11-30T00:21:36.406Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-30-ME1990-FISCAL",
     "issue_id": "LA-M2-M4-FISCAL",
-    "started_at_utc": "2026-11-30T00:18:27.145Z",
-    "expires_at_utc": "2026-11-30T01:03:27.145Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-30-ME1990-PHYSICAL-SUPPLY",
-    "issue_id": "LA-M2-M4-LOGISTICS",
-    "completed_at_utc": "2026-11-30T00:16:23.499Z",
-    "report": "research/runs/2026-11-30-ME1990-physical-supply.md",
-    "status": "physical_supply_monthly_and_winter_transactions_verified",
-    "verified_commit": "b487f12d84c6b0e3328e56478ccb8f050b95b3de",
-    "ci_run": 46327781152
+    "completed_at_utc": "2026-11-30T00:21:36.406Z",
+    "report": "research/runs/2026-11-30-ME1990-fiscal-maintenance.md",
+    "status": "annual_appropriation_and_sp_day_maintenance_verified",
+    "verified_commit": "4a14effbaa9bb51c9f6935c0ebd3e7233b7dbe93",
+    "ci_run": 46328293157
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,7 +22,7 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M2/M4 annual fiscal maintenance and recruitment constraints, then integrated 3429 invasion/siege/winter replay with physical supply; refine transport and harvest timing",
+  "next_milestone": "M2/M4 mobilization/demobilization and explicit physical/fiscal shortfall outcomes; integrated 3429 invasion/siege/winter replay with source-linked supply and maintenance; annual renewal",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign",
   "progress_tracker": "docs/CAMPAIGN_PROGRESS.md"
 }
