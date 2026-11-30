@@ -1,0 +1,18 @@
+name: ME1990 local manoeuvre map
+on:
+  push:
+    paths:
+      - 'scripts/idraluna_manoeuvre_inspect.py'
+      - 'scripts/build_me1990_manoeuvre.py'
+      - 'deliverables/03_ME1990_MANOEUVRE_POLICY_GAMEPLAY.json'
+      - '.github/workflows/me1990-manoeuvre.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/idraluna_manoeuvre_inspect.py
