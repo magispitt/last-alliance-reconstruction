@@ -48,7 +48,7 @@ def main(out):
     review=[];proposed=[]
     for pair in sorted(contacts,key=lambda x:sorted(x)):
         a,b=sorted(pair)
-        river,road,*_=classify(im,xy(a),xy(b),d,records[a]['artwork_screen'],records[b]['artwork_screen'])
+        river,road,*_=classify(im,xy(a),xy(b),d,*['open' if t==IM else records[t]['artwork_screen'] for t in (a,b)])
         status='WITHHELD';mode=''
         if pair in oldedges:status='PRESERVED'
         elif pair==CROSS:status='CANDIDATE';mode='river_crossing'
