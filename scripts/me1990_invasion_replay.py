@@ -44,7 +44,7 @@ def replay(branch):
         s=start_month(s,{'Good':6,'Evil':1})
         s=fund_all(s,'Good')
         if branch=='hold' and month in (1,2):
-            s=stock(s,229500 if month==1 else 459000)
+            s=stock(s,300000 if month==1 else 592500)
         if branch=='hold' and month==3:
             before=deepcopy(s)
             try:deliver(s,'Good','Gondor','GO04',path(s,C,I),1)
