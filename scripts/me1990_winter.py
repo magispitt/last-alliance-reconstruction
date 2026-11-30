@@ -86,6 +86,10 @@ def connected(s,f):
 
 def revenue(s):
     check(s,'revenue');n=deepcopy(s);income={}
+    if s.fiscal:
+        from me1990_fiscal import audit
+        audit(n)
+        return step(n,{'income':dict.fromkeys(n.controllers,0),'reason':'Already appropriated at year start; no duplicate fiscal credit'})
     for f in sorted(s.controllers):
         income[f]=sum(s.economy['revenue'][t] for t in connected(s,f));n.treasury[f]+=income[f]
     return step(n,{'income':income})
@@ -106,6 +110,10 @@ def recruit(s,orders):
         sp=sum(units.values());cost=sp*s.economy['recruit_cost']
         if sp>n.manpower[f] or cost>n.treasury[f]: raise ValueError('Recruitment exceeds budget')
         n.manpower[f]-=sp;n.treasury[f]-=cost;n.recruited_sp+=sp;b.units.update(units);used.update(units)
+    if n.fiscal:
+        from me1990_fiscal import audit
+        for f in n.controllers:n.fiscal['recruitment_paid'][f]+=s.treasury[f]-n.treasury[f]
+        audit(n)
     return step(n,{'recruits':orders})
 
 def recover(s,orders):

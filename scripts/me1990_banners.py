@@ -53,6 +53,7 @@ class State:
     recruited_sp:int=0
     winter_funded:set=field(default_factory=set)
     physical_supply:dict=field(default_factory=dict)
+    fiscal:dict=field(default_factory=dict)
 
     @property
     def actor(self): return self.order[self.actor_index] if self.order else None

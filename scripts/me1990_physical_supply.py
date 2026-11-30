@@ -79,6 +79,9 @@ def consume(n,ids,days):
 def subsist_physical(s,actor):
     require(s,actor,'subsistence');phase(s,actor)
     n=deepcopy(s);demands=consume(n,s.owned(),n.physical_supply['policy']['month_days'])
+    if n.fiscal:
+        from me1990_fiscal import charge
+        charge(n,actor,n.physical_supply['policy']['month_days'])
     return advance(n,{'physical_grain_kg':demands})
 
 def quarters_physical(s):
@@ -86,5 +89,8 @@ def quarters_physical(s):
     if not s.physical_supply:raise ValueError('Physical mode required')
     n=deepcopy(s);active={k for k,b in n.banners.items() if b.strength>0}
     demands=consume(n,active,n.physical_supply['policy']['winter_days'])
+    if n.fiscal:
+        from me1990_fiscal import charge
+        for actor in sorted(set(n.controllers.values())):charge(n,actor,n.physical_supply['policy']['winter_days'])
     n.winter_funded=active
     return step(n,{'physical_grain_kg':demands})
