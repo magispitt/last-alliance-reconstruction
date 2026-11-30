@@ -1,0 +1,60 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "scope": "Local Anorien/Ithilien manoeuvre area; not full Gondor or historical control",
+  "bounds": [
+    118,
+    125,
+    81,
+    88
+  ],
+  "bank_by_row": {
+    "81": {
+      "west_max": 120,
+      "east_min": 122
+    },
+    "82": {
+      "west_max": 121,
+      "east_min": 122
+    },
+    "83": {
+      "west_max": 121,
+      "east_min": 122
+    },
+    "84": {
+      "west_max": 121,
+      "east_min": 122
+    },
+    "85": {
+      "west_max": 120,
+      "east_min": 121
+    },
+    "86": {
+      "west_max": 120,
+      "east_min": 121
+    },
+    "87": {
+      "west_max": 119,
+      "east_min": 120
+    },
+    "88": {
+      "west_max": 119,
+      "east_min": 120
+    }
+  },
+  "manual_review_exclusions": [
+    "I2026-C121-R082"
+  ],
+  "adopt_artwork_classes": [
+    "open",
+    "hills",
+    "forest"
+  ],
+  "policy": "Same-bank adjacent nonmountain screened contacts only, no strong river ink candidate; not proof of dry route. Existing 47-node fixture unchanged. Cair Andros artwork vicinity withheld from new routes; no new Anduin crossing. New cells assigned Gondor only for exercise; no historical terrain/control/road adoption.",
+  "source_crop": [
+    4300,
+    3410,
+    4870,
+    3830
+  ],
+  "source_inspection_ci": 46335596189
+}
