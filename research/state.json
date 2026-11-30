@@ -1,26 +1,19 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T01:42:40.492Z",
+  "updated_at_utc": "2026-11-30T01:48:31.515Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-30-ME1990-EPOCH-GEOGRAPHY",
     "issue_id": "LA-M1-M3-EPOCH-GEOGRAPHY",
-    "started_at_utc": "2026-11-30T01:45:38.048Z",
-    "expires_at_utc": "2026-11-30T02:30:38.048Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-30-ME1990-MANOEUVRE-RESOURCES",
-    "issue_id": "LA-M2-M3-LOCAL-RESOURCES",
-    "completed_at_utc": "2026-11-30T01:42:40.492Z",
-    "report": "research/runs/2026-11-30-ME1990-manoeuvre-resources.md",
-    "status": "expanded_resource_conservation_and_opening_month_verified",
-    "verified_commit": "c7b979ce17e576b3ee9f464a0bca8490aaeb3585",
-    "ci_run": 46336346517
+    "completed_at_utc": "2026-11-30T01:48:31.515Z",
+    "report": "research/runs/2026-11-30-ME1990-epoch-geography.md",
+    "status": "source_graded_epoch_geography_ledger_validated",
+    "validation": "25 unique feature IDs; eight columns and source URL checks; no engine tests claimed"
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,7 +21,7 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M1/M3 targeted historical audit of Anduin crossings, Second Age settlements and river routes; then expand western Mordor and southern supply geography, M2 faction rosters and tactical converters",
+  "next_milestone": "M3 bounded western Mordor and southern Núrnen map expansion using epoch evidence ledger; then conserved regional allocation, faction rosters and tactical conversion",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign",
   "progress_tracker": "docs/CAMPAIGN_PROGRESS.md"
 }
