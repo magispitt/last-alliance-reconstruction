@@ -4,7 +4,7 @@ from test_me1990_physical_supply import fixture
 class WinterSiegeTests(unittest.TestCase):
     def test_capacity_options(self):
         for policy,expected in [(None,600000),(WINTER,3700000)]:
-            s=fixture(policy)
+            s=setup(winter_capacity=policy)
             self.assertEqual(capacity(s,'edge_capacity_kg'),600000)
             s.calendar=Calendar(3429,'winter',None,1)
             self.assertEqual(capacity(s,'edge_capacity_kg'),expected)
