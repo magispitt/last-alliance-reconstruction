@@ -1,26 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T00:27:25.053Z",
+  "updated_at_utc": "2026-11-30T00:32:08.042Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-30-ME1990-INVASION",
     "issue_id": "LA-M4-M5-3429",
-    "started_at_utc": "2026-11-30T00:28:54.106Z",
-    "expires_at_utc": "2026-11-30T01:13:54.106Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-30-ME1990-SERVICE",
-    "issue_id": "LA-M2-M4-SERVICE",
-    "completed_at_utc": "2026-11-30T00:27:25.053Z",
-    "report": "research/runs/2026-11-30-ME1990-seasonal-service.md",
-    "status": "seasonal_service_and_full_noncombat_year_verified",
-    "verified_commit": "34dd54fe15da8402872d76b74dcd624f3ae182e9",
-    "ci_run": 46328859456
+    "completed_at_utc": "2026-11-30T00:32:08.042Z",
+    "report": "research/runs/2026-11-30-ME1990-integrated-invasion.md",
+    "status": "two_integrated_combat_year_replays_verified",
+    "verified_commit": "270d6684855ea82e0a9bf8aff214631039ab9ebd",
+    "ci_run": 46329331052
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,7 +22,7 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M4/M5 integrated 3429 invasion, field combat and persistent siege replay using physical/fiscal ledgers and seasonal service; then annual appropriations, harvest renewal and recall; targeted historical logistics research",
+  "next_milestone": "M1 targeted source audit of seasonal service, prolonged siege and supply/annual renewal; then M4/M5 repeatable annual funding/harvest, carryover and recall, integrated multiyear replay",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign",
   "progress_tracker": "docs/CAMPAIGN_PROGRESS.md"
 }
