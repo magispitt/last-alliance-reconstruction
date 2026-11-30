@@ -1,26 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-29T23:58:07.581Z",
+  "updated_at_utc": "2026-11-30T00:03:09.209Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-30-ME1990-NORTHERN",
     "issue_id": "LA-M3-OPENING-SLICE",
-    "started_at_utc": "2026-11-29T23:59:41.958Z",
-    "expires_at_utc": "2026-11-30T00:44:41.958Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-29-ME1990-REAL-SLICE",
-    "issue_id": "LA-M3-OPENING-SLICE",
-    "completed_at_utc": "2026-11-29T23:58:07.581Z",
-    "report": "research/runs/2026-11-29-ME1990-real-opening-corridor.md",
-    "status": "real_grid_corridor_and_monthly_battle_replay_verified",
-    "verified_commit": "2d1563da3389059f78054e2be009e6466aac6d9c",
-    "ci_run": 46326039228
+    "completed_at_utc": "2026-11-30T00:03:09.209Z",
+    "report": "research/runs/2026-11-30-ME1990-branching-opening.md",
+    "status": "branching_actual_grid_gate_siege_verified",
+    "verified_commit": "3389a8909c31a369f4af9314790624b8cb674c6b",
+    "ci_run": 46326501184
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,7 +22,7 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M3 expand corridor to branching opening theatre (Morannon/Dagorlad, river approaches and local alternatives) and source-sector crosswalk; M2 calibrate resource budgets; M4 integrated 3429 invasion with siege and winter",
+  "next_milestone": "M3 expand actual-grid exercise into local maneuver areas and sector crosswalk; M2 calibrate fiscal/manpower/supply; M4 integrated 3429 invasion/siege/winter replay",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign",
   "progress_tracker": "docs/CAMPAIGN_PROGRESS.md"
 }
