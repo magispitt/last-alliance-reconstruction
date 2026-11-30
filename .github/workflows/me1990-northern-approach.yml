@@ -1,0 +1,22 @@
+name: ME1990 northern approach corridor
+on:
+  push:
+    paths:
+      - 'scripts/build_me1990_northern_approach.py'
+      - '.github/workflows/me1990-northern-approach.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/build_me1990_northern_approach.py --out /tmp/northern-approach
+      - run: python scripts/test_me1990_march.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: northern-approach
+          path: /tmp/northern-approach/
+          retention-days: 90
