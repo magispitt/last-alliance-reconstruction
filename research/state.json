@@ -1,26 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T00:03:09.209Z",
+  "updated_at_utc": "2026-11-30T00:09:13.618Z",
   "current_phase": "construction-first playable campaign alpha; targeted third-order evidence research",
   "latest_checkpoint": "Step4D (second-order operational audit)",
   "first_order_baseline": "Step3Q FROZEN",
   "reference_data_status": "Full historical ZIP imported as 18 GitHub binary parts (SHA256 verified locally); readable original Step3Q/Step3L/Step4D CSVs/scripts also in archive/stages/",
   "full_archive_imported": true,
-  "active_run": {
+  "active_run": null,
+  "last_completed_run": {
     "id": "2026-11-30-ME1990-RESOURCE-CROSSWALK",
     "issue_id": "LA-M2-M3-RESOURCE",
-    "started_at_utc": "2026-11-30T00:06:23.000Z",
-    "expires_at_utc": "2026-11-30T00:51:23.000Z",
-    "status": "in_progress"
-  },
-  "last_completed_run": {
-    "id": "2026-11-30-ME1990-NORTHERN",
-    "issue_id": "LA-M3-OPENING-SLICE",
-    "completed_at_utc": "2026-11-30T00:03:09.209Z",
-    "report": "research/runs/2026-11-30-ME1990-branching-opening.md",
-    "status": "branching_actual_grid_gate_siege_verified",
-    "verified_commit": "3389a8909c31a369f4af9314790624b8cb674c6b",
-    "ci_run": 46326501184
+    "completed_at_utc": "2026-11-30T00:09:13.618Z",
+    "report": "research/runs/2026-11-30-ME1990-branching-resources.md",
+    "status": "area_proxy_resource_ledger_and_revenue_replay_verified",
+    "verified_commit": "a8c4719087f6d249f2078778bcb9c80d3d419ba4",
+    "ci_run": 46327066512
   },
   "approved_numerical_adjustments_since_step4d": 0,
   "run_log": "research/runs/",
@@ -28,7 +22,7 @@
   "queue": "research/queue.json",
   "notes": "Source-derived numbers are conditional, never actual field armies; do not claim full model imported yet",
   "checkpoint_archive_manifest": "checkpoints/MANIFEST.json",
-  "next_milestone": "M3 expand actual-grid exercise into local maneuver areas and sector crosswalk; M2 calibrate fiscal/manpower/supply; M4 integrated 3429 invasion/siege/winter replay",
+  "next_milestone": "M2/M4 physical supply ledger with explicit finite off-map deliveries, strength-weighted consumption and fiscal maintenance; then full 3429 invasion/winter replay",
   "ultimate_goal": "Historically researched playable S.A.3429–3441 Mighty Empires campaign",
   "progress_tracker": "docs/CAMPAIGN_PROGRESS.md"
 }
