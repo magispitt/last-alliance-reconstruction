@@ -20,8 +20,9 @@ def initialize_supply(s,sectors,tiles,policy):
 def audit(s):
     l=s.physical_supply
     amounts=list(l['stores'].values())+[v['kg'] for v in l['reserves'].values()]+list(l['consumed'].values())+[l['lost']]
-    assert all(integer(x) for x in amounts) and sum(amounts)==l['initial_kg']
-    return {'reserve_kg':sum(v['kg'] for v in l['reserves'].values()),'store_kg':sum(l['stores'].values()),'consumed_kg':sum(l['consumed'].values()),'lost_kg':l['lost'],'initial_kg':l['initial_kg']}
+    produced=sum(x['kg'] for x in l.get('harvest_log',[]))
+    assert all(integer(x) for x in amounts) and sum(amounts)==l['initial_kg']+produced
+    return {'reserve_kg':sum(v['kg'] for v in l['reserves'].values()),'store_kg':sum(l['stores'].values()),'consumed_kg':sum(l['consumed'].values()),'lost_kg':l['lost'],'initial_kg':l['initial_kg'],**({'produced_kg':produced} if 'harvest_log' in l else {})}
 
 def phase(s,actor):
     if not s.physical_supply:raise ValueError('Physical mode required')

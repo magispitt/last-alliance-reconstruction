@@ -82,6 +82,7 @@ def make_state(map_data,setup):
 
 def start_month(s,rolls):
     if s.calendar.season!='campaign' or s.calendar.phase!='subsistence' or s.order: raise ValueError('Not awaiting initiative')
+    if s.fiscal and s.fiscal['year']!=s.calendar.year: raise ValueError('Annual renewal required before initiative')
     if set(rolls)!=set(s.controllers.values()) or any(not integer(v,1,6) for v in rolls.values()): raise ValueError('Invalid initiative rolls')
     if len(set(rolls.values()))!=len(rolls): raise ValueError('Initiative tie: reroll (draft convention)')
     n=deepcopy(s);n.order=tuple(sorted(rolls,key=rolls.get,reverse=True))

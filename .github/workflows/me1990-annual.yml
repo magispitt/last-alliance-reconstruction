@@ -1,0 +1,27 @@
+name: ME1990 annual renewal
+on:
+  push:
+    paths:
+      - 'scripts/me1990_annual.py'
+      - 'scripts/test_me1990_annual.py'
+      - 'scripts/me1990_banners.py'
+      - 'scripts/me1990_physical_supply.py'
+      - '.github/workflows/me1990-annual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/test_me1990_annual.py
+      - run: python scripts/me1990_invasion_replay.py --out /tmp/invasion
+      - run: python scripts/test_me1990_service.py
+      - run: python scripts/test_me1990_fiscal.py
+      - run: python scripts/test_me1990_physical_supply.py
+      - run: python scripts/test_me1990_winter.py
+      - run: python scripts/test_me1990_march.py
+      - run: python scripts/test_me1990_sieges.py
+      - run: python scripts/test_me1990_battles.py
+      - run: python scripts/test_me1990_banners.py
