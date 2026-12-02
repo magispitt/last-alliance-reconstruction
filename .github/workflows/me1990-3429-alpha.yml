@@ -1,0 +1,32 @@
+name: ME1990 integrated 3429 alpha
+on:
+  push:
+    paths:
+      - 'scripts/me1990_3429_alpha.py'
+      - 'scripts/me1990_invasion_replay.py'
+      - '.github/workflows/me1990-3429-alpha.yml'
+  pull_request:
+    paths:
+      - 'scripts/me1990_3429_alpha.py'
+      - 'scripts/me1990_invasion_replay.py'
+      - '.github/workflows/me1990-3429-alpha.yml'
+  workflow_dispatch:
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python scripts/check_me1990_northern_mobilisation.py
+      - run: python scripts/me1990_invasion_replay.py --out /tmp/legacy-invasion
+      - run: python scripts/me1990_3429_alpha.py --out /tmp/3429-alpha
+      - run: python scripts/test_me1990_fiscal.py
+      - run: python scripts/test_me1990_physical_supply.py
+      - run: python scripts/test_me1990_service.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: me1990-3429-alpha
+          path: |
+            /tmp/3429-alpha/summary.json
+            /tmp/3429-alpha/capture.json
+            /tmp/3429-alpha/hold.json
