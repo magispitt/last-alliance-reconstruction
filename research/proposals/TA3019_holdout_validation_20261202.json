@@ -1,0 +1,499 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "title": "Third Age holdout validation — first pass",
+  "date": "2026-12-02",
+  "scope": "Two independently published geographic area transfers plus retained Gondor source subset and frozen A2 controls. Neither area transfer has newly measured TA3019 population, land use, or fiscal inputs; no full Third Age reconstruction or historical calibration claimed.",
+  "sources": {
+    "sector": "archive/stages/step_10/outputs/SA3429_178_Region_First_Order_Integrated.csv",
+    "sector_blob": "b8f3e37c29af5b5a2e866e17e4211686cef8ba11",
+    "faction": "archive/stages/step_00/outputs/39_Faction_D_Operational_Evidence_and_Comparators.csv",
+    "faction_blob": "b9ceb6db993ca82d7acf522d85eac335adb1c17c",
+    "area": {
+      "author": "Karen Wynn Fonstad",
+      "title": "The Atlas of Middle-earth, revised edition",
+      "section": "Appendix, Political Decisions, sizes in square miles",
+      "url": "https://studylib.net/doc/27167549/karen-wynn-fonstad---atlas-of-middle-earth",
+      "Rohan_sq_mi": 52763,
+      "Harad_sq_mi": 486776,
+      "conversion": 2.589988110336,
+      "limitations": "Atlas macro territory boundaries not demonstrated as TA3019 controlled land; Harad uniform extrapolation is a geographic sensitivity only."
+    },
+    "benchmarks": [
+      {
+        "faction": "Rohan",
+        "value": 6000,
+        "kind": "approximate expedition",
+        "source": "The Return of the King V.3, V.5; Unfinished Tales III.II note 36",
+        "url": "https://www.encyclopedia-of-arda.com/f/fullmuster.php"
+      },
+      {
+        "faction": "Rohan",
+        "value": 12000,
+        "kind": "nominal full rider muster, pre-Saruman probably greater; excludes foot",
+        "source": "Unfinished Tales III.II note 36; reproduced extract",
+        "url": "https://marydrover.com/2019/12/25/an-adventure-in-tolkien-the-unfinished-tales-third-age/comment-page-1/"
+      },
+      {
+        "faction": "Harad",
+        "value": 18000,
+        "kind": "approximate inference, 3 times about 6000 Riders; not direct count, near+far origin uncertain",
+        "source": "Return of the King V.6",
+        "url": "https://ae-lib.org.ua/texts-c/tolkien__the_lord_of_the_rings_3__en.htm"
+      },
+      {
+        "faction": "Gondor",
+        "value": 5500,
+        "kind": "planned 2000 from Aragorn and 3500 from Imrahil, not total army",
+        "source": "Return of the King V.9",
+        "url": "https://ae-lib.org.ua/texts-c/tolkien__the_lord_of_the_rings_3__en.htm"
+      }
+    ]
+  },
+  "method": "Transfer archived per-area effective population, grain and military comparators unchanged; field = residents times archived reference fraction, exact 178-row check. For A2 use archived faction totals, no invented sector A2 adjustments. Retained Gondor subset excludes GO01/03/06/07, not zero population assertion. No overlap-resolved full coalition; no benchmark-based fitted factor.",
+  "cases": [
+    {
+      "preset": "Minimal",
+      "faction": "Rohan",
+      "scenario": "Calenardhon unchanged effective crop profile",
+      "source_sectors": [
+        "GO06"
+      ],
+      "source_area_km2": 39428.977,
+      "area_km2": 136655.54266565837,
+      "area_ratio": 3.4658657937196384,
+      "population": 871902.5005002865,
+      "field": 5357.0280751076925,
+      "roman90": 5357.0280751076925,
+      "roman365": 4755.831820910654,
+      "grain": 211164.5279446929,
+      "benchmark": 12000,
+      "field_to_benchmark": 0.4464190062589744,
+      "roman90_to_benchmark": 0.4464190062589744
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Rohan",
+      "scenario": "Northmen steppe density and muster profile",
+      "source_sectors": [
+        "NE04"
+      ],
+      "source_area_km2": 69314.47,
+      "area_km2": 136655.54266565837,
+      "area_ratio": 1.9715297926343283,
+      "population": 56571.89779925815,
+      "field": 5657.189779925816,
+      "roman90": 1251.4389513169226,
+      "roman365": 308.57398799595353,
+      "grain": 64373.7993301583,
+      "benchmark": 12000,
+      "field_to_benchmark": 0.4714324816604847,
+      "roman90_to_benchmark": 0.10428657927641022
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Harad",
+      "scenario": "Unchanged SA mask control",
+      "source_sectors": [
+        "HA01"
+      ],
+      "source_area_km2": 38775.5,
+      "area_km2": 38775.5,
+      "area_ratio": 1,
+      "population": 300453.5930828027,
+      "field": 1846.0072456358641,
+      "roman90": 1846.0072456358641,
+      "roman365": 1638.8377804516513,
+      "grain": 76045.96,
+      "benchmark": 18000,
+      "field_to_benchmark": 0.10255595809088135,
+      "roman90_to_benchmark": 0.10255595809088135
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Harad",
+      "scenario": "Fonstad macro-area uniform extrapolation",
+      "source_sectors": [
+        "HA01"
+      ],
+      "source_area_km2": 38775.5,
+      "area_km2": 1260744.0523969166,
+      "area_ratio": 32.51393411811367,
+      "population": 9768928.33104478,
+      "field": 60020.95796616496,
+      "roman90": 60020.95796616496,
+      "roman365": 53285.06362388062,
+      "grain": 2472553.3333887076,
+      "benchmark": 18000,
+      "field_to_benchmark": 3.334497664786942,
+      "roman90_to_benchmark": 3.334497664786942
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Gondor",
+      "scenario": "Retained western source-sector subset",
+      "source_sectors": [
+        "GO02",
+        "GO04",
+        "GO05"
+      ],
+      "source_area_km2": 51830.092,
+      "area_km2": 51830.092,
+      "area_ratio": 1,
+      "population": 1816003.4190891543,
+      "field": 11157.648125759637,
+      "roman90": 11157.648125759637,
+      "roman365": 9905.473195031751,
+      "grain": 459637.45,
+      "benchmark": null,
+      "field_to_benchmark": null,
+      "roman90_to_benchmark": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Mordor",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 868733.4228761982,
+      "field": 7441.033511112723,
+      "roman90": 5695.6329436157175,
+      "roman365": 4738.545942961081
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Umbar",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 40753.49452451614,
+      "field": 250.39223330740853,
+      "roman90": 250.39223330740853,
+      "roman365": 222.29178831554265
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Harad",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 304243.9307186166,
+      "field": 1869.2953370423475,
+      "roman90": 1869.2953370423475,
+      "roman365": 1659.5123493742724
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Khand",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 24988.736135611427,
+      "field": 2498.873613561143,
+      "roman90": 552.7811326968589,
+      "roman365": 136.30219710333506
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Rhûn",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 18833.56422768644,
+      "field": 1883.3564227686438,
+      "roman90": 416.62126927912425,
+      "roman365": 102.72853215101695
+    },
+    {
+      "preset": "Central",
+      "faction": "Rohan",
+      "scenario": "Calenardhon unchanged effective crop profile",
+      "source_sectors": [
+        "GO06"
+      ],
+      "source_area_km2": 39428.977,
+      "area_km2": 136655.54266565837,
+      "area_ratio": 3.4658657937196384,
+      "population": 871902.5005002865,
+      "field": 5357.0280751076925,
+      "roman90": 5357.0280751076925,
+      "roman365": 4755.831820910654,
+      "grain": 211164.5279446929,
+      "benchmark": 12000,
+      "field_to_benchmark": 0.4464190062589744,
+      "roman90_to_benchmark": 0.4464190062589744
+    },
+    {
+      "preset": "Central",
+      "faction": "Rohan",
+      "scenario": "Northmen steppe density and muster profile",
+      "source_sectors": [
+        "NE04"
+      ],
+      "source_area_km2": 69314.47,
+      "area_km2": 136655.54266565837,
+      "area_ratio": 1.9715297926343283,
+      "population": 56571.89779925815,
+      "field": 5657.189779925816,
+      "roman90": 1251.4389513169226,
+      "roman365": 308.57398799595353,
+      "grain": 64373.7993301583,
+      "benchmark": 12000,
+      "field_to_benchmark": 0.4714324816604847,
+      "roman90_to_benchmark": 0.10428657927641022
+    },
+    {
+      "preset": "Central",
+      "faction": "Harad",
+      "scenario": "Unchanged SA mask control",
+      "source_sectors": [
+        "HA01",
+        "HA02",
+        "HA03"
+      ],
+      "source_area_km2": 176038.50900000002,
+      "area_km2": 176038.50900000002,
+      "area_ratio": 1,
+      "population": 883957.6063336727,
+      "field": 5431.095462643329,
+      "roman90": 5431.095462643329,
+      "roman365": 4821.5869436382145,
+      "grain": 223733.07,
+      "benchmark": 18000,
+      "field_to_benchmark": 0.30172752570240713,
+      "roman90_to_benchmark": 0.30172752570240713
+    },
+    {
+      "preset": "Central",
+      "faction": "Harad",
+      "scenario": "Fonstad macro-area uniform extrapolation",
+      "source_sectors": [
+        "HA01",
+        "HA02",
+        "HA03"
+      ],
+      "source_area_km2": 176038.50900000002,
+      "area_km2": 1260744.0523969166,
+      "area_ratio": 7.16175148016572,
+      "population": 6330684.695563927,
+      "field": 38896.155968507184,
+      "roman90": 38896.155968507184,
+      "roman365": 34531.00743034869,
+      "grain": 1602320.6452345208,
+      "benchmark": 18000,
+      "field_to_benchmark": 2.1608975538059547,
+      "roman90_to_benchmark": 2.1608975538059547
+    },
+    {
+      "preset": "Central",
+      "faction": "Gondor",
+      "scenario": "Retained western source-sector subset",
+      "source_sectors": [
+        "GO02",
+        "GO04",
+        "GO05",
+        "GO08",
+        "GO09",
+        "GO10"
+      ],
+      "source_area_km2": 88564.95,
+      "area_km2": 88564.95,
+      "area_ratio": 1,
+      "population": 2888171.7252195342,
+      "field": 17745.122888001373,
+      "roman90": 17745.122888001373,
+      "roman365": 15753.663955742912,
+      "grain": 719303.9999999999,
+      "benchmark": null,
+      "field_to_benchmark": null,
+      "roman90_to_benchmark": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Mordor",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 884223.5985299118,
+      "field": 8990.051076484091,
+      "roman90": 6038.294405046353,
+      "roman365": 4823.037810163156
+    },
+    {
+      "preset": "Central",
+      "faction": "Umbar",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 474894.8810760988,
+      "field": 2917.7863455946745,
+      "roman90": 2917.7863455946745,
+      "roman365": 2590.3357149605395
+    },
+    {
+      "preset": "Central",
+      "faction": "Harad",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 895109.0715212668,
+      "field": 5499.610820787444,
+      "roman90": 5499.610820787444,
+      "roman365": 4882.413117388728
+    },
+    {
+      "preset": "Central",
+      "faction": "Khand",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 56259.13695828187,
+      "field": 5625.913695828187,
+      "roman90": 1244.5203024104778,
+      "roman365": 306.8680197724466
+    },
+    {
+      "preset": "Central",
+      "faction": "Rhûn",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 60616.990525388144,
+      "field": 6061.699052538815,
+      "roman90": 1340.9213055616165,
+      "roman365": 330.6381301384808
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Rohan",
+      "scenario": "Calenardhon unchanged effective crop profile",
+      "source_sectors": [
+        "GO06"
+      ],
+      "source_area_km2": 39428.977,
+      "area_km2": 136655.54266565837,
+      "area_ratio": 3.4658657937196384,
+      "population": 871902.5005002865,
+      "field": 5357.0280751076925,
+      "roman90": 5357.0280751076925,
+      "roman365": 4755.831820910654,
+      "grain": 211164.5279446929,
+      "benchmark": 12000,
+      "field_to_benchmark": 0.4464190062589744,
+      "roman90_to_benchmark": 0.4464190062589744
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Rohan",
+      "scenario": "Northmen steppe density and muster profile",
+      "source_sectors": [
+        "NE04"
+      ],
+      "source_area_km2": 69314.47,
+      "area_km2": 136655.54266565837,
+      "area_ratio": 1.9715297926343283,
+      "population": 56571.89779925815,
+      "field": 5657.189779925816,
+      "roman90": 1251.4389513169226,
+      "roman365": 308.57398799595353,
+      "grain": 64373.7993301583,
+      "benchmark": 12000,
+      "field_to_benchmark": 0.4714324816604847,
+      "roman90_to_benchmark": 0.10428657927641022
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Harad",
+      "scenario": "Unchanged SA mask control",
+      "source_sectors": [
+        "HA01",
+        "HA02",
+        "HA03",
+        "HA04",
+        "HA05"
+      ],
+      "source_area_km2": 260759.912,
+      "area_km2": 260759.912,
+      "area_ratio": 1,
+      "population": 1639682.036865379,
+      "field": 10074.317599384745,
+      "roman90": 10074.317599384745,
+      "roman365": 8943.720201083885,
+      "grain": 415009.83,
+      "benchmark": 18000,
+      "field_to_benchmark": 0.5596843110769303,
+      "roman90_to_benchmark": 0.5596843110769303
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Harad",
+      "scenario": "Fonstad macro-area uniform extrapolation",
+      "source_sectors": [
+        "HA01",
+        "HA02",
+        "HA03",
+        "HA04",
+        "HA05"
+      ],
+      "source_area_km2": 260759.912,
+      "area_km2": 1260744.0523969166,
+      "area_ratio": 4.834884483305534,
+      "population": 7927673.237595233,
+      "field": 48708.16184115716,
+      "roman90": 48708.16184115716,
+      "roman365": 43241.85402324673,
+      "grain": 2006524.5874862676,
+      "benchmark": 18000,
+      "field_to_benchmark": 2.706008991175398,
+      "roman90_to_benchmark": 2.706008991175398
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Gondor",
+      "scenario": "Retained western source-sector subset",
+      "source_sectors": [
+        "GO02",
+        "GO04",
+        "GO05",
+        "GO08",
+        "GO09",
+        "GO10"
+      ],
+      "source_area_km2": 88564.95,
+      "area_km2": 88564.95,
+      "area_ratio": 1,
+      "population": 2888171.7252195342,
+      "field": 17745.122888001373,
+      "roman90": 17745.122888001373,
+      "roman365": 15753.663955742912,
+      "grain": 719303.9999999999,
+      "benchmark": null,
+      "field_to_benchmark": null,
+      "roman90_to_benchmark": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Mordor",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 886302.9667444534,
+      "field": 9197.987897938254,
+      "roman90": 6084.292550398334,
+      "roman365": 4834.379818606109
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Umbar",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 490345.3575804301,
+      "field": 3012.715120727218,
+      "roman90": 3012.715120727218,
+      "roman365": 2674.611041347801
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Harad",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 1660367.2564073731,
+      "field": 10201.40899063852,
+      "roman90": 10201.40899063852,
+      "roman365": 9056.548671312943
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khand",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 72000.8144859742,
+      "field": 7200.081448597419,
+      "roman90": 1592.7452901442775,
+      "roman365": 392.73171537804103
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Rhûn",
+      "scenario": "A2 unchanged SA control, not TA reconstruction",
+      "population": 109357.12226002675,
+      "field": 10935.712226002675,
+      "roman90": 2419.1120984793797,
+      "roman365": 596.4933941456005
+    }
+  ]
+}
