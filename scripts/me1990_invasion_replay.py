@@ -36,13 +36,13 @@ def stock(s,kg):
             draw=min(kg,v['kg']);s=deliver(s,'Good','Gondor',src,path(s,C,I),draw);kg-=draw
     assert kg==0
     return s
-def replay(branch):
+def replay(branch, initial=None, fund=fund_all):
     assert branch in ('capture','hold')
-    s=initialize_service(setup(),{'classification':'GAMEPLAY_ASSUMPTION','levy_homes':{'G1-u':A,'G2-u':C if branch=='capture' else I,'M1-u':M,'M2-u':M}})
+    s=initialize_service(setup() if initial is None else initial,{'classification':'GAMEPLAY_ASSUMPTION','levy_homes':{'G1-u':A,'G2-u':C if branch=='capture' else I,'M1-u':M,'M2-u':M}})
     results=[snapshot(s,'opening')]
     for month in range(1,7):
         s=start_month(s,{'Good':6,'Evil':1})
-        s=fund_all(s,'Good')
+        s=fund(s,'Good')
         if branch=='hold' and month in (1,2):
             s=stock(s,300000 if month==1 else 592500)
         if branch=='hold' and month==3:
@@ -57,7 +57,7 @@ def replay(branch):
             assert s.banners['G2'].tile==C
         else:s=orders(s,'Good')
         s=no_action(s,'Good')
-        s=fund_all(s,'Evil');s=subsist_physical(s,'Evil')
+        s=fund(s,'Evil');s=subsist_physical(s,'Evil')
         if month==1:
             s=orders(s,'Evil','M1',[H,E,I])
             s=begin(s,'Evil','field-3429-1',I,'ABSTRACT')
@@ -94,7 +94,7 @@ def replay(branch):
     s=defer(s,'No autumn magic in exercise')
     s=change(s,'Good',{'G1-u':9,'G2-u':6 if branch=='capture' else 5})
     s=change(s,'Evil',{'M2-u':2} if branch=='capture' else {'M1-u':2,'M2-u':1})
-    for actor in ('Good','Evil'):s=fund_all(s,actor)
+    for actor in ('Good','Evil'):s=fund(s,actor)
     s=quarters_physical(s);results.append(snapshot(s,'winter quarters'))
     s=defer(s,'No random events in exercise');s=revenue(s);s=defer(s,'No diplomacy in exercise')
     s=recruit(s,{});s=recover(s,{'G2':{'G2-u':1}})
