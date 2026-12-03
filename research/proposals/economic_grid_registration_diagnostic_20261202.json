@@ -1,0 +1,806 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "status": "REGISTRATION_DIAGNOSTIC_ONLY_NO_ALLOCATIONS",
+  "source": {
+    "gis_ci": 47002201636,
+    "job": 143897591113,
+    "manifest_blob": "f3507e6f5071ce41549104b46b296735c66c46a8",
+    "point_source": "Cities/Citadels preferred over Combined_Placenames; source y negated to align south-positive raster axes",
+    "target": "Existing provisional artwork hex centers (not exact marker pixels); Caras Galadhon representative only, excluded from fit",
+    "nominal_hex_spacing_km": 19.312128
+  },
+  "points": [
+    {
+      "name": "Minas Tirith",
+      "layer": "Cities",
+      "source_km": [
+        1120.7377663898617,
+        -618.8765584593799
+      ],
+      "target_km": [
+        1995.454206341684,
+        1663.6132444729722
+      ],
+      "tile": "I2026-C119-R086",
+      "status": "PROVISIONAL_ARTWORK_SITE"
+    },
+    {
+      "name": "Osgiliath",
+      "layer": "Cities",
+      "source_km": [
+        1138.6002801964287,
+        -629.4577176358757
+      ],
+      "target_km": [
+        2028.9037932399578,
+        1644.3011164729721
+      ],
+      "tile": "I2026-C121-R085",
+      "status": "PROVISIONAL_ARTWORK_SITE"
+    },
+    {
+      "name": "Minas Morgul",
+      "layer": "Cities",
+      "source_km": [
+        1169.7354971619802,
+        -637.4265822034229
+      ],
+      "target_km": [
+        2112.5277604856415,
+        1634.645052472972
+      ],
+      "tile": "I2026-C126-R084",
+      "status": "PROVISIONAL_ARTWORK_SITE"
+    },
+    {
+      "name": "Pelargir",
+      "layer": "Cities",
+      "source_km": [
+        1076.3245466669414,
+        -529.8828366923792
+      ],
+      "target_km": [
+        1928.5550325451372,
+        1837.4223964729722
+      ],
+      "tile": "I2026-C115-R095",
+      "status": "PROVISIONAL_ARTWORK_SITE"
+    },
+    {
+      "name": "Morannon",
+      "layer": "Citadels",
+      "source_km": [
+        1181.5373119812643,
+        -723.1630000079465
+      ],
+      "target_km": [
+        2112.5277604856415,
+        1460.8359004729723
+      ],
+      "tile": "I2026-C126-R075",
+      "status": "PROVISIONAL_ARTWORK_SITE"
+    },
+    {
+      "name": "Rivendell",
+      "layer": "Cities",
+      "source_km": [
+        881.1050592001931,
+        -1054.419753114498
+      ],
+      "target_km": [
+        1543.8847832149916,
+        784.9114204729719
+      ],
+      "tile": "I2026-C092-R040",
+      "status": "PROVISIONAL_ARTWORK_SITE"
+    },
+    {
+      "name": "Caras Galadhon",
+      "layer": "Cities",
+      "source_km": [
+        969.2956418884165,
+        -921.7859769954863
+      ],
+      "target_km": [
+        1711.1327177063592,
+        1055.2812124729721
+      ],
+      "tile": "I2026-C102-R054",
+      "status": "REPRESENTATIVE_ONLY"
+    }
+  ],
+  "pair_distances": [
+    {
+      "a": "Minas Tirith",
+      "b": "Osgiliath",
+      "source_km": 20.761269927635404,
+      "target_nominal_km": 38.62425600000022,
+      "ratio": 1.8603994907164774
+    },
+    {
+      "a": "Minas Tirith",
+      "b": "Minas Morgul",
+      "source_km": 52.39161194047735,
+      "target_nominal_km": 120.60420070481372,
+      "ratio": 2.3019753780783345
+    },
+    {
+      "a": "Minas Tirith",
+      "b": "Pelargir",
+      "source_km": 99.46062839183519,
+      "target_nominal_km": 186.23941788359332,
+      "ratio": 1.8724938791848804
+    },
+    {
+      "a": "Minas Tirith",
+      "b": "Morannon",
+      "source_km": 120.71556086513307,
+      "target_nominal_km": 234.14710828791456,
+      "ratio": 1.9396596976384055
+    },
+    {
+      "a": "Minas Tirith",
+      "b": "Rivendell",
+      "source_km": 497.1133761682898,
+      "target_nominal_km": 987.9432369341374,
+      "ratio": 1.9873599953176175
+    },
+    {
+      "a": "Osgiliath",
+      "b": "Minas Morgul",
+      "source_km": 32.13883224368733,
+      "target_nominal_km": 84.17961433672205,
+      "ratio": 2.6192493149235845
+    },
+    {
+      "a": "Osgiliath",
+      "b": "Pelargir",
+      "source_km": 117.44540817565928,
+      "target_nominal_km": 217.63662964176044,
+      "ratio": 1.853087600634402
+    },
+    {
+      "a": "Osgiliath",
+      "b": "Morannon",
+      "source_km": 103.07409297646767,
+      "target_nominal_km": 201.62453565931344,
+      "ratio": 1.956112635454821
+    },
+    {
+      "a": "Osgiliath",
+      "b": "Rivendell",
+      "source_km": 496.8868285978549,
+      "target_nominal_km": 986.8100575473334,
+      "ratio": 1.985985541882793
+    },
+    {
+      "a": "Minas Morgul",
+      "b": "Pelargir",
+      "source_km": 142.4474038757138,
+      "target_nominal_km": 273.7966688357716,
+      "ratio": 1.9220895670001876
+    },
+    {
+      "a": "Minas Morgul",
+      "b": "Morannon",
+      "source_km": 86.54487951912874,
+      "target_nominal_km": 173.8091519999998,
+      "ratio": 2.008312368862716
+    },
+    {
+      "a": "Minas Morgul",
+      "b": "Rivendell",
+      "source_km": 507.1398567500746,
+      "target_nominal_km": 1022.4490603209241,
+      "ratio": 2.0161086664990737
+    },
+    {
+      "a": "Pelargir",
+      "b": "Morannon",
+      "source_km": 220.06123583307254,
+      "target_nominal_km": 419.122122531642,
+      "ratio": 1.904570429885103
+    },
+    {
+      "a": "Pelargir",
+      "b": "Rivendell",
+      "source_km": 559.6870777286222,
+      "target_nominal_km": 1120.6027642836643,
+      "ratio": 2.002195170971976
+    },
+    {
+      "a": "Morannon",
+      "b": "Rivendell",
+      "source_km": 447.20305789406706,
+      "target_nominal_km": 883.3055746809819,
+      "ratio": 1.9751778506179585
+    }
+  ],
+  "fits": [
+    {
+      "mode": "fixed1",
+      "model": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "offset": [
+          858.9688124527306,
+          2203.159263158556
+        ],
+        "det": 1,
+        "scale_equivalent": 1,
+        "rotation_deg": 0
+      },
+      "fit_stats": {
+        "rms_km": 194.80218526807326,
+        "max_km": 413.35340470722247
+      },
+      "fit_residuals": [
+        {
+          "name": "Minas Tirith",
+          "estimated_km": [
+            1979.7065788425923,
+            1584.282704699176
+          ],
+          "residual_km": 80.8784415814993
+        },
+        {
+          "name": "Osgiliath",
+          "estimated_km": [
+            1997.5690926491593,
+            1573.7015455226801
+          ],
+          "residual_km": 77.24094043627579
+        },
+        {
+          "name": "Minas Morgul",
+          "estimated_km": [
+            2028.7043096147108,
+            1565.732680955133
+          ],
+          "residual_km": 108.51398925541353
+        },
+        {
+          "name": "Pelargir",
+          "estimated_km": [
+            1935.293359119672,
+            1673.2764264661766
+          ],
+          "residual_km": 164.28421870190974
+        },
+        {
+          "name": "Morannon",
+          "estimated_km": [
+            2040.506124433995,
+            1479.9962631506094
+          ],
+          "residual_km": 74.52674390777055
+        },
+        {
+          "name": "Rivendell",
+          "estimated_km": [
+            1740.0738716529236,
+            1148.7395100440579
+          ],
+          "residual_km": 413.35340470722247
+        }
+      ],
+      "leave_one_out_stats": {
+        "rms_km": 233.76262232168799,
+        "max_km": 496.02408564866727
+      },
+      "leave_one_out": [
+        {
+          "name": "Minas Tirith",
+          "estimated_km": [
+            1976.557053342774,
+            1568.416596744417
+          ],
+          "residual_km": 97.0541298977991
+        },
+        {
+          "name": "Osgiliath",
+          "estimated_km": [
+            1991.3021525309996,
+            1559.5816313326218
+          ],
+          "residual_km": 92.6891285235309
+        },
+        {
+          "name": "Minas Morgul",
+          "estimated_km": [
+            2011.939619440525,
+            1551.9502066515654
+          ],
+          "residual_km": 130.21678710649596
+        },
+        {
+          "name": "Pelargir",
+          "estimated_km": [
+            1936.6410244345793,
+            1640.4472324648175
+          ],
+          "residual_km": 197.14106244229174
+        },
+        {
+          "name": "Morannon",
+          "estimated_km": [
+            2026.101797223666,
+            1483.8283356861368
+          ],
+          "residual_km": 89.43209268932442
+        },
+        {
+          "name": "Rivendell",
+          "estimated_km": [
+            1779.3116893405104,
+            1221.5051279582751
+          ],
+          "residual_km": 496.02408564866727
+        }
+      ],
+      "representative_check": {
+        "name": "Caras Galadhon",
+        "estimated_km": [
+          1828.264454341147,
+          1281.3732861630697
+        ],
+        "residual_km": 254.6320276645689
+      },
+      "north_holdout": {
+        "name": "Rivendell",
+        "estimated_km": [
+          1779.3116893405104,
+          1221.5051279582751
+        ],
+        "residual_km": 496.02408564866727
+      }
+    },
+    {
+      "mode": "fixed2",
+      "model": {
+        "matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "offset": [
+          -235.70459781338104,
+          2902.0303378441395
+        ],
+        "det": 4,
+        "scale_equivalent": 2,
+        "rotation_deg": 0
+      },
+      "fit_stats": {
+        "rms_km": 13.993103272335002,
+        "max_km": 19.25064721908437
+      },
+      "fit_residuals": [
+        {
+          "name": "Minas Tirith",
+          "estimated_km": [
+            2005.7709349663423,
+            1664.2772209253797
+          ],
+          "residual_km": 10.33807304308664
+        },
+        {
+          "name": "Osgiliath",
+          "estimated_km": [
+            2041.4959625794763,
+            1643.114902572388
+          ],
+          "residual_km": 12.64791809322974
+        },
+        {
+          "name": "Minas Morgul",
+          "estimated_km": [
+            2103.7663965105794,
+            1627.1771734372937
+          ],
+          "residual_km": 11.512198573471535
+        },
+        {
+          "name": "Pelargir",
+          "estimated_km": [
+            1916.9444955205017,
+            1842.264664459381
+          ],
+          "residual_km": 12.579830255318702
+        },
+        {
+          "name": "Morannon",
+          "estimated_km": [
+            2127.3700261491476,
+            1455.7043378282465
+          ],
+          "residual_km": 15.704323774134297
+        },
+        {
+          "name": "Rivendell",
+          "estimated_km": [
+            1526.505520587005,
+            793.1908316151435
+          ],
+          "residual_km": 19.25064721908437
+        }
+      ],
+      "leave_one_out_stats": {
+        "rms_km": 16.79172392680191,
+        "max_km": 23.100776662900937
+      },
+      "leave_one_out": [
+        {
+          "name": "Minas Tirith",
+          "estimated_km": [
+            2007.8342806912742,
+            1664.4100162158613
+          ],
+          "residual_km": 12.405687651704206
+        },
+        {
+          "name": "Osgiliath",
+          "estimated_km": [
+            2044.01439644738,
+            1642.877659792271
+          ],
+          "residual_km": 15.177501711875696
+        },
+        {
+          "name": "Minas Morgul",
+          "estimated_km": [
+            2102.014123715567,
+            1625.6835976301581
+          ],
+          "residual_km": 13.814638288165645
+        },
+        {
+          "name": "Pelargir",
+          "estimated_km": [
+            1914.6223881155752,
+            1843.233118056663
+          ],
+          "residual_km": 15.09579630638201
+        },
+        {
+          "name": "Morannon",
+          "estimated_km": [
+            2130.3384792818492,
+            1454.6780252993017
+          ],
+          "residual_km": 18.845188528961383
+        },
+        {
+          "name": "Rivendell",
+          "estimated_km": [
+            1523.029668061408,
+            794.8467138435776
+          ],
+          "residual_km": 23.100776662900937
+        }
+      ],
+      "representative_check": {
+        "name": "Caras Galadhon",
+        "estimated_km": [
+          1702.886685963452,
+          1058.4583838531669
+        ],
+        "residual_km": 8.83693710989064
+      },
+      "north_holdout": {
+        "name": "Rivendell",
+        "estimated_km": [
+          1523.029668061408,
+          794.8467138435776
+        ],
+        "residual_km": 23.100776662900937
+      }
+    },
+    {
+      "mode": "similarity",
+      "model": {
+        "matrix": [
+          [
+            1.987561020658468,
+            -0.034076865749722136
+          ],
+          [
+            0.034076865749722136,
+            1.987561020658468
+          ]
+        ],
+        "offset": [
+          -245.90331366578116,
+          2856.0340561423027
+        ],
+        "det": 3.951560043620255,
+        "scale_equivalent": 1.9878531242574877,
+        "rotation_deg": 0.9822437093452053
+      },
+      "fit_stats": {
+        "rms_km": 12.035746465399336,
+        "max_km": 17.270871045264787
+      },
+      "fit_residuals": [
+        {
+          "name": "Minas Tirith",
+          "estimated_km": [
+            2002.7207585888143,
+            1664.1703623550884
+          ],
+          "residual_km": 7.287877735997426
+        },
+        {
+          "name": "Osgiliath",
+          "estimated_km": [
+            2038.5841675024546,
+            1643.7483613074417
+          ],
+          "residual_km": 9.696142745186409
+        },
+        {
+          "name": "Minas Morgul",
+          "estimated_km": [
+            2100.738865040975,
+            1628.970747322702
+          ],
+          "residual_km": 13.083416783992789
+        },
+        {
+          "name": "Pelargir",
+          "estimated_km": [
+            1911.414147156376,
+            1839.537351496493
+          ],
+          "residual_km": 17.270871045264787
+        },
+        {
+          "name": "Morannon",
+          "estimated_km": [
+            2127.1173205482005,
+            1458.9665541027418
+          ],
+          "residual_km": 14.708831315604623
+        },
+        {
+          "name": "Rivendell",
+          "estimated_km": [
+            1541.2780774762325,
+            790.3357542533672
+          ],
+          "residual_km": 6.018165149745943
+        }
+      ],
+      "leave_one_out_stats": {
+        "rms_km": 30.662917791230164,
+        "max_km": 64.87121935252823
+      },
+      "leave_one_out": [
+        {
+          "name": "Minas Tirith",
+          "estimated_km": [
+            2004.5050291804905,
+            1664.3071602503417
+          ],
+          "residual_km": 9.07738470957039
+        },
+        {
+          "name": "Osgiliath",
+          "estimated_km": [
+            2040.939799991618,
+            1643.613853282114
+          ],
+          "residual_km": 12.055612353568636
+        },
+        {
+          "name": "Minas Morgul",
+          "estimated_km": [
+            2097.658280263641,
+            1627.487980921904
+          ],
+          "residual_km": 16.502276063003503
+        },
+        {
+          "name": "Pelargir",
+          "estimated_km": [
+            1904.377107939111,
+            1840.4056276155918
+          ],
+          "residual_km": 24.36127472660209
+        },
+        {
+          "name": "Morannon",
+          "estimated_km": [
+            2130.8032993868565,
+            1458.4942731612164
+          ],
+          "residual_km": 18.42494343538084
+        },
+        {
+          "name": "Rivendell",
+          "estimated_km": [
+            1515.7864882099643,
+            843.3815916553303
+          ],
+          "residual_km": 64.87121935252823
+        }
+      ],
+      "representative_check": {
+        "name": "Caras Galadhon",
+        "estimated_km": [
+          1712.0424986338164,
+          1056.9587363369133
+        ],
+        "residual_km": 1.908346836939457
+      },
+      "north_holdout": {
+        "name": "Rivendell",
+        "estimated_km": [
+          1515.7864882099643,
+          843.3815916553303
+        ],
+        "residual_km": 64.87121935252823
+      }
+    },
+    {
+      "mode": "affine",
+      "model": {
+        "matrix": [
+          [
+            1.8733303314721896,
+            0.030344733629461718
+          ],
+          [
+            0.07252264780443696,
+            1.980375943143974
+          ]
+        ],
+        "offset": [
+          -75.83562318609519,
+          2808.9270379458667
+        ],
+        "det": 3.7076976415797223,
+        "scale_equivalent": 1.9255382732056308,
+        "rotation_deg": 2.2169969676437846
+      },
+      "fit_stats": {
+        "rms_km": 8.985957680000642,
+        "max_km": 16.719887773922444
+      },
+      "fit_residuals": [
+        {
+          "name": "Minas Tirith",
+          "estimated_km": [
+            2004.896783902458,
+            1664.5976601101988
+          ],
+          "residual_km": 9.49375295328718
+        },
+        {
+          "name": "Osgiliath",
+          "estimated_km": [
+            2038.038090355939,
+            1644.9384238241848
+          ],
+          "residual_km": 9.15650285113975
+        },
+        {
+          "name": "Minas Morgul",
+          "estimated_km": [
+            2096.122823601843,
+            1631.4150845147497
+          ],
+          "residual_km": 16.719887773922444
+        },
+        {
+          "name": "Pelargir",
+          "estimated_km": [
+            1924.3966430588864,
+            1837.6177214965887
+          ],
+          "residual_km": 4.162974295406135
+        },
+        {
+          "name": "Morannon",
+          "estimated_km": [
+            2115.629872508603,
+            1462.4806441029225
+          ],
+          "residual_km": 3.5111651358579836
+        },
+        {
+          "name": "Rivendell",
+          "estimated_km": [
+            1542.7691228853234,
+            784.6795967891896
+          ],
+          "residual_km": 1.1394911985432643
+        }
+      ],
+      "leave_one_out_stats": {
+        "rms_km": 122.43117484452968,
+        "max_km": 297.9960382058717
+      },
+      "leave_one_out": [
+        {
+          "name": "Minas Tirith",
+          "estimated_km": [
+            2007.4056736147975,
+            1664.8592190170762
+          ],
+          "residual_km": 12.016239950369487
+        },
+        {
+          "name": "Osgiliath",
+          "estimated_km": [
+            2040.3241254206055,
+            1645.0979223530085
+          ],
+          "residual_km": 11.448095331835603
+        },
+        {
+          "name": "Minas Morgul",
+          "estimated_km": [
+            2089.8031044382733,
+            1630.1707950336079
+          ],
+          "residual_km": 23.16093633912267
+        },
+        {
+          "name": "Pelargir",
+          "estimated_km": [
+            1912.635528233676,
+            1838.17015652909
+          ],
+          "residual_km": 15.937056272227846
+        },
+        {
+          "name": "Morannon",
+          "estimated_km": [
+            2119.85862307491,
+            1464.7227328815022
+          ],
+          "residual_km": 8.297530504598209
+        },
+        {
+          "name": "Rivendell",
+          "estimated_km": [
+            1252.1209164562406,
+            724.2856434439132
+          ],
+          "residual_km": 297.9960382058717
+        }
+      ],
+      "representative_check": {
+        "name": "Caras Galadhon",
+        "estimated_km": [
+          1712.0039529919798,
+          1053.7401508315902
+        ],
+        "residual_km": 1.7702886503192148
+      },
+      "north_holdout": {
+        "name": "Rivendell",
+        "estimated_km": [
+          1252.1209164562406,
+          724.2856434439132
+        ],
+        "residual_km": 297.9960382058717
+      }
+    }
+  ],
+  "limitations": "Only six provisional target hex centers, mostly clustered lower Anduin; northern holdout Rivendell, no distant west/east controls. Source coordinate units fictional, not terrestrial UTM. Area factor is a diagnostic, not adopted historical correction. No actual polygon intersections or economic stock changes."
+}
