@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'scripts/recover_economic_geometry_20261202.py'
+      - 'scripts/inspect_economic_control_points_20261202.py'
       - '.github/workflows/recover-economic-geometry.yml'
   workflow_dispatch:
 jobs:
@@ -13,6 +14,7 @@ jobs:
       - run: pip install shapely rasterio
       - run: python scripts/reassemble_checkpoint.py --verify
       - run: python scripts/recover_economic_geometry_20261202.py
+      - run: python scripts/inspect_economic_control_points_20261202.py
       - uses: actions/upload-artifact@v4
         with:
           name: recovered-economic-geometry
