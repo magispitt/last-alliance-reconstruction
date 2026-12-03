@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path('/tmp/scale-source')
-WANTED={'scripts/measure_subareas.py','scripts/match_historical_systems.py','build_first_shots.py','scripts/build_last_alliance_step3L.py','Last_Alliance_Step3M_First_Shot_Population_Military/scripts/build_step3m.py','Last_Alliance_Step3N_First_Shot_Fiscal_Logistics/scripts/build_step3n.py','scripts/model_economy.py','sources/dem.jpg','sources/dem.wld','outputs/SA3429_Step2_Terrain_Classes_400m.tif','inputs/Step3_Preset_Allocated_Subareas.csv','inputs/Step3_Standalone_Subarea.csv','inputs/Step3J_74_Comparisons.csv','inputs/Historical_Numeric_Source_Library.csv'}
+WANTED={'inputs/SA3429_Custom_Claim_Cells.csv','scripts/measure_subareas.py','scripts/match_historical_systems.py','build_first_shots.py','scripts/build_last_alliance_step3L.py','Last_Alliance_Step3M_First_Shot_Population_Military/scripts/build_step3m.py','Last_Alliance_Step3N_First_Shot_Fiscal_Logistics/scripts/build_step3n.py','scripts/model_economy.py','sources/dem.jpg','sources/dem.wld','outputs/SA3429_Step2_Terrain_Classes_400m.tif','inputs/Step3_Preset_Allocated_Subareas.csv','inputs/Step3_Standalone_Subarea.csv','inputs/Step3J_74_Comparisons.csv','inputs/Historical_Numeric_Source_Library.csv'}
 def main():
     OUT.mkdir(exist_ok=True)
     seen={}
