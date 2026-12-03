@@ -10,7 +10,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: python scripts/reassemble_checkpoint.py --verify
       - run: python scripts/recover_scale_audit_sources.py
+      - run: python scripts/replay_scale_economy_20261203.py
       - uses: actions/upload-artifact@v4
         with:
           name: scale-audit-sources
-          path: /tmp/scale-source/
+          path: |
+            /tmp/scale-source/
+            /tmp/scale-rerun/
