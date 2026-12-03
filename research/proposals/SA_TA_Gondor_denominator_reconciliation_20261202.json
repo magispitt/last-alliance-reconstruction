@@ -1,0 +1,678 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "scope": "Consistent secondary area-source control, not same-polygon Idraluna spatial overlay, not historical population or actual deployments. Both age estimates use same frozen Step3Q per-area template rates; no new decline multiplier. Late TA expanded fiefs are not back-projected into SA sovereignty. All three presets retained; common source rows present in all presets. Secondary populations recorded for provenance/diagnostic only, not used in forward calculation.",
+  "sources": {
+    "archive": "archive/stages/step_10/outputs/SA3429_178_Region_First_Order_Integrated.csv",
+    "archive_blob": "b8f3e37c29af5b5a2e866e17e4211686cef8ba11",
+    "previous_transfer": "research/proposals/TA3019_regional_transfer_20261202.json",
+    "previous_transfer_blob": "2ab44f685f15678ba19f4ff3243afd03939c293a",
+    "area_author": "Thomas Morwinsky",
+    "title": "The Population of Gondor and Rohan, Other Minds 16, September 2016",
+    "SA3400": {
+      "table": 2,
+      "page": 81,
+      "url": "https://friendorfoe.com/d/Other%20Minds%20Magazine/Other%20Minds%20Magazine%20Issue%2016.pdf#page=81",
+      "gondor_area": 121300,
+      "belfalas_area": 51500,
+      "conagach_area": 148200,
+      "searagach_area": 68500
+    },
+    "TA3000": {
+      "table": 11,
+      "page": 107,
+      "url": "https://friendorfoe.com/d/Other%20Minds%20Magazine/Other%20Minds%20Magazine%20Issue%2016.pdf#page=107",
+      "gondor_area": 281600
+    },
+    "source_limit": "Both PDF text tables retrieved; both screenshot attempts failed. Author's polity classifications and populations are hypotheses, not Tolkien observations. No verified geometric intersection. Author distinguishes Belfalas and mountain kingdoms in SA3400. 29-year and 19-year offsets not numerically adjusted."
+  },
+  "cases": [
+    {
+      "preset": "Minimal",
+      "baseline": {
+        "area_km2": 108356.00699999998,
+        "population": 2509322.6079821032,
+        "field": 15417.448227008688,
+        "roman90": 15417.448227008688,
+        "roman365": 13687.214225356927,
+        "grain_t": 631508.12
+      },
+      "regions": [
+        {
+          "name": "Anorien",
+          "sa": 31300,
+          "ta": 31300,
+          "sa_pop_secondary": 220700,
+          "ta_pop_secondary": 284600,
+          "source": "GO02",
+          "note": "Named province match, polygon overlap unverified; GO01 Osgiliath and GO08 Lossarnach not allocated separately to avoid overlap",
+          "baseline": {
+            "area_km2": 9058.952,
+            "population": 386547.6225933411,
+            "field": 2374.9747998319685,
+            "roman90": 2374.9747998319685,
+            "roman365": 2108.4415777818604,
+            "grain_t": 97836.69
+          },
+          "SA3400_transfer": {
+            "area_km2": 31300,
+            "population": 1335578.3966149262,
+            "field": 8205.88421649001,
+            "roman90": 8205.88421649001,
+            "roman365": 7284.97307244505,
+            "grain_t": 338040.0290232248
+          },
+          "TA3000_transfer": {
+            "area_km2": 31300,
+            "population": 1335578.3966149262,
+            "field": 8205.88421649001,
+            "roman90": 8205.88421649001,
+            "roman365": 7284.97307244505,
+            "grain_t": 338040.0290232248
+          }
+        },
+        {
+          "name": "Lebennin",
+          "sa": 47900,
+          "ta": 47400,
+          "sa_pop_secondary": 413000,
+          "ta_pop_secondary": 543400,
+          "source": "GO04",
+          "note": "Named province match, exact coast delta not determined",
+          "baseline": {
+            "area_km2": 24229.002,
+            "population": 1033857.1458963332,
+            "field": 6352.088396396963,
+            "roman90": 6352.088396396963,
+            "roman365": 5639.22079579818,
+            "grain_t": 261673.22
+          },
+          "SA3400_transfer": {
+            "area_km2": 47900,
+            "population": 2043904.1314386104,
+            "field": 12557.885553330447,
+            "roman90": 12557.885553330447,
+            "roman365": 11148.567989665145,
+            "grain_t": 517319.9968368487
+          },
+          "TA3000_transfer": {
+            "area_km2": 47400,
+            "population": 2022569.015244053,
+            "field": 12426.80115298253,
+            "roman90": 12426.80115298253,
+            "roman365": 11032.194628603924,
+            "grain_t": 511919.9968698669
+          }
+        },
+        {
+          "name": "Belfalas",
+          "sa": 51500,
+          "ta": 51500,
+          "sa_pop_secondary": 395700,
+          "ta_pop_secondary": 475200,
+          "source": "GO05",
+          "note": "Morwinsky separates Belfalas under SA3400; our baseline assigns it to Gondor. Report core including and excluding separately.",
+          "baseline": {
+            "area_km2": 18542.138,
+            "population": 395598.65059948026,
+            "field": 2430.5849295307053,
+            "roman90": 2430.5849295307053,
+            "roman365": 2157.81082145171,
+            "grain_t": 100127.54
+          },
+          "SA3400_transfer": {
+            "area_km2": 51500,
+            "population": 1098758.4336754065,
+            "field": 6750.846308598897,
+            "roman90": 6750.846308598897,
+            "roman365": 5993.227820047671,
+            "grain_t": 278099.9855572211
+          },
+          "TA3000_transfer": {
+            "area_km2": 51500,
+            "population": 1098758.4336754065,
+            "field": 6750.846308598897,
+            "roman90": 6750.846308598897,
+            "roman365": 5993.227820047671,
+            "grain_t": 278099.9855572211
+          }
+        },
+        {
+          "name": "Ithilien",
+          "sa": 39500,
+          "ta": null,
+          "sa_pop_secondary": 266400,
+          "ta_pop_secondary": null,
+          "source": "GO03",
+          "note": "Not in late TA source's Gondor table; omitted from retained civilian model, not a zero population claim",
+          "baseline": {
+            "area_km2": 11341.457,
+            "population": 241971.31308219486,
+            "field": 1486.6881524117907,
+            "roman90": 1486.6881524117907,
+            "roman365": 1319.843525902881,
+            "grain_t": 61243.869999999995
+          },
+          "SA3400_transfer": {
+            "area_km2": 39500,
+            "population": 842737.1251107065,
+            "field": 5177.834031400527,
+            "roman90": 5177.834031400527,
+            "roman365": 4596.747955149308,
+            "grain_t": 213300.00766215485
+          },
+          "TA3000_transfer": null
+        },
+        {
+          "name": "Tolfalas",
+          "sa": 2600,
+          "ta": 2600,
+          "sa_pop_secondary": 4800,
+          "ta_pop_secondary": 800,
+          "source": null,
+          "note": "Unknown matched template; withheld from both predictions",
+          "baseline": null,
+          "SA3400_transfer": null,
+          "TA3000_transfer": null
+        }
+      ],
+      "common_core": {
+        "baseline": {
+          "area_km2": 51830.092,
+          "population": 1816003.4190891543,
+          "field": 11157.648125759637,
+          "roman90": 11157.648125759637,
+          "roman365": 9905.473195031751,
+          "grain_t": 459637.45
+        },
+        "SA3400": {
+          "area_km2": 130700,
+          "population": 4478240.9617289435,
+          "field": 27514.616078419356,
+          "roman90": 27514.616078419356,
+          "roman365": 24426.768882157867,
+          "grain_t": 1133460.0114172946
+        },
+        "TA3000": {
+          "area_km2": 130200,
+          "population": 4456905.845534386,
+          "field": 27383.531678071442,
+          "roman90": 27383.531678071442,
+          "roman365": 24310.395521096645,
+          "grain_t": 1128060.0114503128
+        },
+        "identical_area_control_both_epochs": {
+          "area_km2": 130700,
+          "population": 4478240.9617289435,
+          "field": 27514.616078419356,
+          "roman90": 27514.616078419356,
+          "roman365": 24426.768882157867,
+          "grain_t": 1133460.0114172946
+        }
+      },
+      "SA3400_modeled_including_Belfalas": {
+        "area_km2": 170200,
+        "population": 5320978.08683965,
+        "field": 32692.45010981988,
+        "roman90": 32692.45010981988,
+        "roman365": 29023.516837307176,
+        "grain_t": 1346760.0190794496
+      },
+      "SA3400_modeled_excluding_Belfalas": {
+        "area_km2": 118700,
+        "population": 4222219.653164243,
+        "field": 25941.603801220983,
+        "roman90": 25941.603801220983,
+        "roman365": 23030.289017259503,
+        "grain_t": 1068660.0335222282
+      },
+      "old_TA_transfer": {
+        "area_km2": 279000,
+        "population": 8034336.424164621,
+        "field": 49363.50769084196,
+        "roman90": 49363.50769084196,
+        "roman365": 43823.653222716115,
+        "grain_t": 1994471.610175984
+      },
+      "decomposition": {
+        "area_ratio": 2.5748457120609847,
+        "density_ratio": 1.2434900169161731,
+        "field_ratio": 3.2017949380472492,
+        "area_only_field": 39697.55045823555,
+        "area_effect": 24280.102231226865,
+        "density_effect": 9665.957232606408
+      }
+    },
+    {
+      "preset": "Central",
+      "baseline": {
+        "area_km2": 145090.86499999996,
+        "population": 3581490.9141124827,
+        "field": 22004.922989250426,
+        "roman90": 22004.922989250426,
+        "roman365": 19535.404986068093,
+        "grain_t": 891174.6699999999
+      },
+      "regions": [
+        {
+          "name": "Anorien",
+          "sa": 31300,
+          "ta": 31300,
+          "sa_pop_secondary": 220700,
+          "ta_pop_secondary": 284600,
+          "source": "GO02",
+          "note": "Named province match, polygon overlap unverified; GO01 Osgiliath and GO08 Lossarnach not allocated separately to avoid overlap",
+          "baseline": {
+            "area_km2": 9058.952,
+            "population": 386547.6225933411,
+            "field": 2374.9747998319685,
+            "roman90": 2374.9747998319685,
+            "roman365": 2108.4415777818604,
+            "grain_t": 97836.69
+          },
+          "SA3400_transfer": {
+            "area_km2": 31300,
+            "population": 1335578.3966149262,
+            "field": 8205.88421649001,
+            "roman90": 8205.88421649001,
+            "roman365": 7284.97307244505,
+            "grain_t": 338040.0290232248
+          },
+          "TA3000_transfer": {
+            "area_km2": 31300,
+            "population": 1335578.3966149262,
+            "field": 8205.88421649001,
+            "roman90": 8205.88421649001,
+            "roman365": 7284.97307244505,
+            "grain_t": 338040.0290232248
+          }
+        },
+        {
+          "name": "Lebennin",
+          "sa": 47900,
+          "ta": 47400,
+          "sa_pop_secondary": 413000,
+          "ta_pop_secondary": 543400,
+          "source": "GO04",
+          "note": "Named province match, exact coast delta not determined",
+          "baseline": {
+            "area_km2": 24229.002,
+            "population": 1033857.1458963332,
+            "field": 6352.088396396963,
+            "roman90": 6352.088396396963,
+            "roman365": 5639.22079579818,
+            "grain_t": 261673.22
+          },
+          "SA3400_transfer": {
+            "area_km2": 47900,
+            "population": 2043904.1314386104,
+            "field": 12557.885553330447,
+            "roman90": 12557.885553330447,
+            "roman365": 11148.567989665145,
+            "grain_t": 517319.9968368487
+          },
+          "TA3000_transfer": {
+            "area_km2": 47400,
+            "population": 2022569.015244053,
+            "field": 12426.80115298253,
+            "roman90": 12426.80115298253,
+            "roman365": 11032.194628603924,
+            "grain_t": 511919.9968698669
+          }
+        },
+        {
+          "name": "Belfalas",
+          "sa": 51500,
+          "ta": 51500,
+          "sa_pop_secondary": 395700,
+          "ta_pop_secondary": 475200,
+          "source": "GO05",
+          "note": "Morwinsky separates Belfalas under SA3400; our baseline assigns it to Gondor. Report core including and excluding separately.",
+          "baseline": {
+            "area_km2": 18542.138,
+            "population": 395598.65059948026,
+            "field": 2430.5849295307053,
+            "roman90": 2430.5849295307053,
+            "roman365": 2157.81082145171,
+            "grain_t": 100127.54
+          },
+          "SA3400_transfer": {
+            "area_km2": 51500,
+            "population": 1098758.4336754065,
+            "field": 6750.846308598897,
+            "roman90": 6750.846308598897,
+            "roman365": 5993.227820047671,
+            "grain_t": 278099.9855572211
+          },
+          "TA3000_transfer": {
+            "area_km2": 51500,
+            "population": 1098758.4336754065,
+            "field": 6750.846308598897,
+            "roman90": 6750.846308598897,
+            "roman365": 5993.227820047671,
+            "grain_t": 278099.9855572211
+          }
+        },
+        {
+          "name": "Ithilien",
+          "sa": 39500,
+          "ta": null,
+          "sa_pop_secondary": 266400,
+          "ta_pop_secondary": null,
+          "source": "GO03",
+          "note": "Not in late TA source's Gondor table; omitted from retained civilian model, not a zero population claim",
+          "baseline": {
+            "area_km2": 11341.457,
+            "population": 241971.31308219486,
+            "field": 1486.6881524117907,
+            "roman90": 1486.6881524117907,
+            "roman365": 1319.843525902881,
+            "grain_t": 61243.869999999995
+          },
+          "SA3400_transfer": {
+            "area_km2": 39500,
+            "population": 842737.1251107065,
+            "field": 5177.834031400527,
+            "roman90": 5177.834031400527,
+            "roman365": 4596.747955149308,
+            "grain_t": 213300.00766215485
+          },
+          "TA3000_transfer": null
+        },
+        {
+          "name": "Tolfalas",
+          "sa": 2600,
+          "ta": 2600,
+          "sa_pop_secondary": 4800,
+          "ta_pop_secondary": 800,
+          "source": null,
+          "note": "Unknown matched template; withheld from both predictions",
+          "baseline": null,
+          "SA3400_transfer": null,
+          "TA3000_transfer": null
+        }
+      ],
+      "common_core": {
+        "baseline": {
+          "area_km2": 51830.092,
+          "population": 1816003.4190891543,
+          "field": 11157.648125759637,
+          "roman90": 11157.648125759637,
+          "roman365": 9905.473195031751,
+          "grain_t": 459637.45
+        },
+        "SA3400": {
+          "area_km2": 130700,
+          "population": 4478240.9617289435,
+          "field": 27514.616078419356,
+          "roman90": 27514.616078419356,
+          "roman365": 24426.768882157867,
+          "grain_t": 1133460.0114172946
+        },
+        "TA3000": {
+          "area_km2": 130200,
+          "population": 4456905.845534386,
+          "field": 27383.531678071442,
+          "roman90": 27383.531678071442,
+          "roman365": 24310.395521096645,
+          "grain_t": 1128060.0114503128
+        },
+        "identical_area_control_both_epochs": {
+          "area_km2": 130700,
+          "population": 4478240.9617289435,
+          "field": 27514.616078419356,
+          "roman90": 27514.616078419356,
+          "roman365": 24426.768882157867,
+          "grain_t": 1133460.0114172946
+        }
+      },
+      "SA3400_modeled_including_Belfalas": {
+        "area_km2": 170200,
+        "population": 5320978.08683965,
+        "field": 32692.45010981988,
+        "roman90": 32692.45010981988,
+        "roman365": 29023.516837307176,
+        "grain_t": 1346760.0190794496
+      },
+      "SA3400_modeled_excluding_Belfalas": {
+        "area_km2": 118700,
+        "population": 4222219.653164243,
+        "field": 25941.603801220983,
+        "roman90": 25941.603801220983,
+        "roman365": 23030.289017259503,
+        "grain_t": 1068660.0335222282
+      },
+      "old_TA_transfer": {
+        "area_km2": 279000,
+        "population": 8034336.424164621,
+        "field": 49363.50769084196,
+        "roman90": 49363.50769084196,
+        "roman365": 43823.653222716115,
+        "grain_t": 1994471.610175984
+      },
+      "decomposition": {
+        "area_ratio": 1.922932915176983,
+        "density_ratio": 1.1666001447810588,
+        "field_ratio": 2.2432938172497314,
+        "area_only_field": 42313.99071196433,
+        "area_effect": 20309.067722713906,
+        "density_effect": 7049.516978877626
+      }
+    },
+    {
+      "preset": "Maximal",
+      "baseline": {
+        "area_km2": 163881.84699999995,
+        "population": 3649721.622233384,
+        "field": 22424.137085755963,
+        "roman90": 22424.137085755963,
+        "roman365": 19907.572484909375,
+        "grain_t": 908425.5599999999
+      },
+      "regions": [
+        {
+          "name": "Anorien",
+          "sa": 31300,
+          "ta": 31300,
+          "sa_pop_secondary": 220700,
+          "ta_pop_secondary": 284600,
+          "source": "GO02",
+          "note": "Named province match, polygon overlap unverified; GO01 Osgiliath and GO08 Lossarnach not allocated separately to avoid overlap",
+          "baseline": {
+            "area_km2": 9058.952,
+            "population": 386547.6225933411,
+            "field": 2374.9747998319685,
+            "roman90": 2374.9747998319685,
+            "roman365": 2108.4415777818604,
+            "grain_t": 97836.69
+          },
+          "SA3400_transfer": {
+            "area_km2": 31300,
+            "population": 1335578.3966149262,
+            "field": 8205.88421649001,
+            "roman90": 8205.88421649001,
+            "roman365": 7284.97307244505,
+            "grain_t": 338040.0290232248
+          },
+          "TA3000_transfer": {
+            "area_km2": 31300,
+            "population": 1335578.3966149262,
+            "field": 8205.88421649001,
+            "roman90": 8205.88421649001,
+            "roman365": 7284.97307244505,
+            "grain_t": 338040.0290232248
+          }
+        },
+        {
+          "name": "Lebennin",
+          "sa": 47900,
+          "ta": 47400,
+          "sa_pop_secondary": 413000,
+          "ta_pop_secondary": 543400,
+          "source": "GO04",
+          "note": "Named province match, exact coast delta not determined",
+          "baseline": {
+            "area_km2": 24229.002,
+            "population": 1033857.1458963332,
+            "field": 6352.088396396963,
+            "roman90": 6352.088396396963,
+            "roman365": 5639.22079579818,
+            "grain_t": 261673.22
+          },
+          "SA3400_transfer": {
+            "area_km2": 47900,
+            "population": 2043904.1314386104,
+            "field": 12557.885553330447,
+            "roman90": 12557.885553330447,
+            "roman365": 11148.567989665145,
+            "grain_t": 517319.9968368487
+          },
+          "TA3000_transfer": {
+            "area_km2": 47400,
+            "population": 2022569.015244053,
+            "field": 12426.80115298253,
+            "roman90": 12426.80115298253,
+            "roman365": 11032.194628603924,
+            "grain_t": 511919.9968698669
+          }
+        },
+        {
+          "name": "Belfalas",
+          "sa": 51500,
+          "ta": 51500,
+          "sa_pop_secondary": 395700,
+          "ta_pop_secondary": 475200,
+          "source": "GO05",
+          "note": "Morwinsky separates Belfalas under SA3400; our baseline assigns it to Gondor. Report core including and excluding separately.",
+          "baseline": {
+            "area_km2": 18542.138,
+            "population": 395598.65059948026,
+            "field": 2430.5849295307053,
+            "roman90": 2430.5849295307053,
+            "roman365": 2157.81082145171,
+            "grain_t": 100127.54
+          },
+          "SA3400_transfer": {
+            "area_km2": 51500,
+            "population": 1098758.4336754065,
+            "field": 6750.846308598897,
+            "roman90": 6750.846308598897,
+            "roman365": 5993.227820047671,
+            "grain_t": 278099.9855572211
+          },
+          "TA3000_transfer": {
+            "area_km2": 51500,
+            "population": 1098758.4336754065,
+            "field": 6750.846308598897,
+            "roman90": 6750.846308598897,
+            "roman365": 5993.227820047671,
+            "grain_t": 278099.9855572211
+          }
+        },
+        {
+          "name": "Ithilien",
+          "sa": 39500,
+          "ta": null,
+          "sa_pop_secondary": 266400,
+          "ta_pop_secondary": null,
+          "source": "GO03",
+          "note": "Not in late TA source's Gondor table; omitted from retained civilian model, not a zero population claim",
+          "baseline": {
+            "area_km2": 11341.457,
+            "population": 241971.31308219486,
+            "field": 1486.6881524117907,
+            "roman90": 1486.6881524117907,
+            "roman365": 1319.843525902881,
+            "grain_t": 61243.869999999995
+          },
+          "SA3400_transfer": {
+            "area_km2": 39500,
+            "population": 842737.1251107065,
+            "field": 5177.834031400527,
+            "roman90": 5177.834031400527,
+            "roman365": 4596.747955149308,
+            "grain_t": 213300.00766215485
+          },
+          "TA3000_transfer": null
+        },
+        {
+          "name": "Tolfalas",
+          "sa": 2600,
+          "ta": 2600,
+          "sa_pop_secondary": 4800,
+          "ta_pop_secondary": 800,
+          "source": null,
+          "note": "Unknown matched template; withheld from both predictions",
+          "baseline": null,
+          "SA3400_transfer": null,
+          "TA3000_transfer": null
+        }
+      ],
+      "common_core": {
+        "baseline": {
+          "area_km2": 51830.092,
+          "population": 1816003.4190891543,
+          "field": 11157.648125759637,
+          "roman90": 11157.648125759637,
+          "roman365": 9905.473195031751,
+          "grain_t": 459637.45
+        },
+        "SA3400": {
+          "area_km2": 130700,
+          "population": 4478240.9617289435,
+          "field": 27514.616078419356,
+          "roman90": 27514.616078419356,
+          "roman365": 24426.768882157867,
+          "grain_t": 1133460.0114172946
+        },
+        "TA3000": {
+          "area_km2": 130200,
+          "population": 4456905.845534386,
+          "field": 27383.531678071442,
+          "roman90": 27383.531678071442,
+          "roman365": 24310.395521096645,
+          "grain_t": 1128060.0114503128
+        },
+        "identical_area_control_both_epochs": {
+          "area_km2": 130700,
+          "population": 4478240.9617289435,
+          "field": 27514.616078419356,
+          "roman90": 27514.616078419356,
+          "roman365": 24426.768882157867,
+          "grain_t": 1133460.0114172946
+        }
+      },
+      "SA3400_modeled_including_Belfalas": {
+        "area_km2": 170200,
+        "population": 5320978.08683965,
+        "field": 32692.45010981988,
+        "roman90": 32692.45010981988,
+        "roman365": 29023.516837307176,
+        "grain_t": 1346760.0190794496
+      },
+      "SA3400_modeled_excluding_Belfalas": {
+        "area_km2": 118700,
+        "population": 4222219.653164243,
+        "field": 25941.603801220983,
+        "roman90": 25941.603801220983,
+        "roman365": 23030.289017259503,
+        "grain_t": 1068660.0335222282
+      },
+      "old_TA_transfer": {
+        "area_km2": 279000,
+        "population": 8034336.424164621,
+        "field": 49363.50769084196,
+        "roman90": 49363.50769084196,
+        "roman365": 43823.653222716115,
+        "grain_t": 1994471.610175984
+      },
+      "decomposition": {
+        "area_ratio": 1.702446031133638,
+        "density_ratio": 1.2930547658557157,
+        "field_ratio": 2.2013559541694985,
+        "area_only_field": 38175.883183241865,
+        "area_effect": 15751.7460974859,
+        "density_effect": 11187.624507600092
+      }
+    }
+  ]
+}
