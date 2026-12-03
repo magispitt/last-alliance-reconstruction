@@ -1,0 +1,19 @@
+name: Recover economic geometry
+on:
+  push:
+    paths:
+      - 'scripts/recover_economic_geometry_20261202.py'
+      - '.github/workflows/recover-economic-geometry.yml'
+  workflow_dispatch:
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install shapely rasterio
+      - run: python scripts/reassemble_checkpoint.py --verify
+      - run: python scripts/recover_economic_geometry_20261202.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovered-economic-geometry
+          path: /tmp/economic-geometry/
