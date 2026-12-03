@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/recover_economic_geometry_20261202.py'
       - 'scripts/inspect_economic_control_points_20261202.py'
+      - 'scripts/diagnose_economic_grid_overlap_20261202.py'
+      - 'research/proposals/economic_grid_registration_diagnostic_20261202.json'
       - '.github/workflows/recover-economic-geometry.yml'
   workflow_dispatch:
 jobs:
@@ -15,7 +17,10 @@ jobs:
       - run: python scripts/reassemble_checkpoint.py --verify
       - run: python scripts/recover_economic_geometry_20261202.py
       - run: python scripts/inspect_economic_control_points_20261202.py
+      - run: python scripts/diagnose_economic_grid_overlap_20261202.py
       - uses: actions/upload-artifact@v4
         with:
           name: recovered-economic-geometry
-          path: /tmp/economic-geometry/
+          path: |
+            /tmp/economic-geometry/
+            /tmp/economic-overlap/
