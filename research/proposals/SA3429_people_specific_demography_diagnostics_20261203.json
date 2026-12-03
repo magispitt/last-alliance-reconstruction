@@ -1,0 +1,1163 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "scope": "Inverse composition and provisioning diagnostics on draft corrected-scale Step3Q, not historical counts, no accepted numerical changes. All faction populations are mixed/unknown resident proxies; no claim they are species census. Elven faction population treated as all-Elven ONLY for conditional rate denominator; no inferred actual ethnic fractions. Target shares 1/4,1/3,1/2 are mathematical test targets, not lore. Equal recruitment across four realms is diagnostic only. Parity is comparison target, not required historical outcome.",
+  "source": {
+    "path": "research/proposals/SA3429_scale_economy_replay_20261203.json",
+    "ref": "1e5b2c183578299c39b027181cd4a169f250fb5b",
+    "blob": "45e15f3e9fa624e424e54349cb674249747e4bbd",
+    "roman_annual_per_resident": 0.005454545454545455,
+    "roman_90day_per_resident": 0.02212121212121212,
+    "grain_t_per_soldier_day": 0.00085,
+    "roman_method": "450m/20bn GDP military share divided by 450m/300k soldiers relative to 20bn/55m residents; budget cancellation gives 300k/55m. Unclipped capacity only where positive economic anchor. Not supply or standing army count."
+  },
+  "evidence": [
+    {
+      "people": "Elves",
+      "reference": "Morgoth's Ring, Laws and Customs among the Eldar; The Nature of Middle-earth part I",
+      "url": "https://tolkiengateway.net/wiki/Laws_and_Customs_among_the_Eldar",
+      "status": "secondary summary; alternative texts vary; no universal mature age adopted",
+      "observation": "LaCE maturation 50–100; no natural death, births concentrated in family-building years, women can fight but usually abstain. Birth cohorts, emigration, warfare and survival needed; human age pyramid unsuitable."
+    },
+    {
+      "people": "Elves",
+      "reference": "Unfinished Tales II.IV, Appendix B",
+      "url": "https://www.ebookscape.com/middle-earth/unfinished-tales-j-r-r-tolkien/",
+      "status": "primary text inspected",
+      "observation": "Oropher larger host than Lórien; barely one third returned after war; Malgalad and more than half following perish at Dagorlad. Return share is not exact permanent mortality."
+    },
+    {
+      "people": "Elves",
+      "reference": "Silmarillion, Of the Fifth Battle: Nirnaeth Arnoediad",
+      "url": "https://ae-lib.org.ua/texts-c/tolkien__the_silmarillion__en.htm",
+      "status": "primary search extract corroborated by secondary",
+      "observation": "Gondolin host 10000; no local census, no direct Second Age transfer."
+    },
+    {
+      "people": "Dúnedain",
+      "reference": "Unfinished Tales II.III, Line of Elros",
+      "url": "https://ebookscape.com/middle-earth/unfinished-tales-j-r-r-tolkien/",
+      "status": "primary text inspected",
+      "observation": "Númenóreans granted thrice ordinary span, decline under Shadow; kings exceptional; proportion of Dúnedain in successor kingdoms unknown."
+    },
+    {
+      "people": "Dwarves",
+      "reference": "Return of the King Appendix A III; Peoples of Middle-earth, Making of Appendix A",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8850221/",
+      "status": "secondary source with references; full primary draft not retrieved",
+      "observation": "Approx 250-year lifespan and late marriage; female share no more than a third (Gimli's report); not automatic military participation. Few Dwarves on either side at Dagorlad; Durin folk oppose Sauron."
+    },
+    {
+      "people": "Orcs",
+      "reference": "Morgoth's Ring, Myths Transformed X; Silmarillion, Of the Coming of the Elves",
+      "url": "https://tolkienessays.com/orcs.html",
+      "status": "secondary reproduction; primary draft page not inspected",
+      "observation": "Reproduce, subject to disease and death, described as short-lived relative to Edain; inconsistent origin drafts; no measured maturity, fecundity or population fraction."
+    },
+    {
+      "people": "Orcs",
+      "reference": "Return of the King VI.2",
+      "url": "https://ae-lib.org.ua/texts-c/tolkien__the_lord_of_the_rings_3__en.htm",
+      "status": "primary search extract; TA only",
+      "observation": "Nurn slave agriculture and tribute roads documented in TA3019, not proof of SA3429 quantities or institutions."
+    }
+  ],
+  "model": {
+    "demography": "Track age/cohort and residence by people, births, deaths, migration; adult stocks derived from surviving cohorts, not human age fractions. Distinguish long-lived and ordinary Men in Gondor/Arnor/Umbar, proportions UNKNOWN. Elven draft maturity alternatives must remain separate, no exponential continuation from early Awakening population. Dwarven settlement/food-import balance separate. Orc soldier stock separate from noncombatants and dependent workers; no automatic additional soldier population. All demographic inputs UNKNOWN pending sourced values.",
+    "deployment": "Muster <= equipped trained adult pool net of home defence; actual theatre force <= available muster, provisioning and transport. Keep standing, wartime, field and deployed numbers distinct. Require separate fiscal transfer policy; grain ration demand does not establish accessible surplus. No forced coalition parity, no automatic reinforcement, no historic rates adopted.",
+    "loss_constraints": "Only for actual departure contingents, not capacity: Greenwood returned about/under one third at war end (no inference all others dead); Lorinand > half perished at Dagorlad (integer min floor(N/2)+1), Oropher host > Lorinand host. Do not apply to other Elven factions."
+  },
+  "cases": [
+    {
+      "preset": "Minimal",
+      "elven_population_proxy": 2205588.8101172424,
+      "elven_field_original": 13551.28718080509,
+      "nonelven_field_fixed": 85219.99168981618,
+      "elven_gross_cereal_proxy_t": 518035.12,
+      "elven_roman90_unclipped": 48790.29792077536,
+      "elven_roman365_unclipped": 12030.484418821323,
+      "elven_max_share_roman90": 0.3640787439722032,
+      "elves": [
+        {
+          "faction": "Greenwood",
+          "population_proxy": 577235.931536725,
+          "field": 3546.576698001065,
+          "gross_cereal_proxy_t": 104717.26,
+          "roman90_unclipped": 12769.158485509372,
+          "roman365_unclipped": 3148.5596265639547
+        },
+        {
+          "faction": "Imladris",
+          "population_proxy": 120631.51336483959,
+          "field": 741.1681965212603,
+          "gross_cereal_proxy_t": 30532.3,
+          "roman90_unclipped": 2668.5152956464517,
+          "roman365_unclipped": 657.990072899125
+        },
+        {
+          "faction": "Lindon",
+          "population_proxy": 1457411.9972491714,
+          "field": 8954.438118691942,
+          "gross_cereal_proxy_t": 373658.86,
+          "roman90_unclipped": 32239.719939148337,
+          "roman365_unclipped": 7949.519984995481
+        },
+        {
+          "faction": "Lorinand",
+          "population_proxy": 50309.367966506245,
+          "field": 309.10416759082227,
+          "gross_cereal_proxy_t": 9126.7,
+          "roman90_unclipped": 1112.9042004711987,
+          "roman365_unclipped": 274.41473436276135
+        }
+      ],
+      "elven": [
+        {
+          "target_share": 0.25,
+          "field_target": 28406.66389660539,
+          "required_recruitment_fraction": 0.012879401530467223,
+          "coalition_field": 113626.65558642156,
+          "grain90_t": 2173.109788090312,
+          "grain365_t": 8813.167473921822,
+          "share_of_gross_cereal90": 0.004194908229562336,
+          "share_of_gross_cereal365": 0.01701268337544725,
+          "required_roman_budget_multiple90": 0.5822195212402991,
+          "required_roman_budget_multiple365": 2.3612236139189906,
+          "kingdoms": [
+            {
+              "faction": "Greenwood",
+              "population_proxy": 577235.931536725,
+              "field_target": 7434.45334007477,
+              "roman90_unclipped": 12769.158485509372,
+              "roman365_unclipped": 3148.5596265639547,
+              "grain90_t": 568.7356805157199,
+              "grain365_t": 2306.5391487581974
+            },
+            {
+              "faction": "Imladris",
+              "population_proxy": 120631.51336483959,
+              "field_target": 1553.6616978536922,
+              "roman90_unclipped": 2668.5152956464517,
+              "roman365_unclipped": 657.990072899125,
+              "grain90_t": 118.85511988580745,
+              "grain365_t": 482.02354175910796
+            },
+            {
+              "faction": "Lindon",
+              "population_proxy": 1457411.9972491714,
+              "field_target": 18770.59430789227,
+              "roman90_unclipped": 32239.719939148337,
+              "roman365_unclipped": 7949.519984995481,
+              "grain90_t": 1435.9504645537586,
+              "grain365_t": 5823.576884023576
+            },
+            {
+              "faction": "Lorinand",
+              "population_proxy": 50309.367966506245,
+              "field_target": 647.9545507846592,
+              "roman90_unclipped": 1112.9042004711987,
+              "roman365_unclipped": 274.41473436276135,
+              "grain90_t": 49.568523135026425,
+              "grain365_t": 201.0278993809405
+            }
+          ]
+        },
+        {
+          "target_share": 0.3333333333333333,
+          "field_target": 42609.99584490808,
+          "required_recruitment_fraction": 0.01931910229570083,
+          "coalition_field": 127829.98753472426,
+          "grain90_t": 3259.664682135468,
+          "grain365_t": 13219.75121088273,
+          "share_of_gross_cereal90": 0.0062923623443435035,
+          "share_of_gross_cereal365": 0.025519025063170872,
+          "required_roman_budget_multiple90": 0.8733292818604486,
+          "required_roman_budget_multiple365": 3.5418354208784852,
+          "kingdoms": [
+            {
+              "faction": "Greenwood",
+              "population_proxy": 577235.931536725,
+              "field_target": 11151.680010112152,
+              "roman90_unclipped": 12769.158485509372,
+              "roman365_unclipped": 3148.5596265639547,
+              "grain90_t": 853.1035207735796,
+              "grain365_t": 3459.808723137295
+            },
+            {
+              "faction": "Imladris",
+              "population_proxy": 120631.51336483959,
+              "field_target": 2330.492546780538,
+              "roman90_unclipped": 2668.5152956464517,
+              "roman365_unclipped": 657.990072899125,
+              "grain90_t": 178.28267982871114,
+              "grain365_t": 723.0353126386618
+            },
+            {
+              "faction": "Lindon",
+              "population_proxy": 1457411.9972491714,
+              "field_target": 28155.891461838397,
+              "roman90_unclipped": 32239.719939148337,
+              "roman365_unclipped": 7949.519984995481,
+              "grain90_t": 2153.925696830637,
+              "grain365_t": 8735.365326035362
+            },
+            {
+              "faction": "Lorinand",
+              "population_proxy": 50309.367966506245,
+              "field_target": 971.9318261769886,
+              "roman90_unclipped": 1112.9042004711987,
+              "roman365_unclipped": 274.41473436276135,
+              "grain90_t": 74.35278470253962,
+              "grain365_t": 301.5418490714107
+            }
+          ]
+        },
+        {
+          "target_share": 0.5,
+          "field_target": 85219.99168981618,
+          "required_recruitment_fraction": 0.038638204591401666,
+          "coalition_field": 170439.98337963235,
+          "grain90_t": 6519.329364270937,
+          "grain365_t": 26439.502421765465,
+          "share_of_gross_cereal90": 0.012584724688687009,
+          "share_of_gross_cereal365": 0.05103805012634175,
+          "required_roman_budget_multiple90": 1.7466585637208973,
+          "required_roman_budget_multiple365": 7.083670841756972,
+          "kingdoms": [
+            {
+              "faction": "Greenwood",
+              "population_proxy": 577235.931536725,
+              "field_target": 22303.360020224307,
+              "roman90_unclipped": 12769.158485509372,
+              "roman365_unclipped": 3148.5596265639547,
+              "grain90_t": 1706.2070415471594,
+              "grain365_t": 6919.617446274591
+            },
+            {
+              "faction": "Imladris",
+              "population_proxy": 120631.51336483959,
+              "field_target": 4660.985093561077,
+              "roman90_unclipped": 2668.5152956464517,
+              "roman365_unclipped": 657.990072899125,
+              "grain90_t": 356.56535965742233,
+              "grain365_t": 1446.0706252773239
+            },
+            {
+              "faction": "Lindon",
+              "population_proxy": 1457411.9972491714,
+              "field_target": 56311.78292367681,
+              "roman90_unclipped": 32239.719939148337,
+              "roman365_unclipped": 7949.519984995481,
+              "grain90_t": 4307.851393661275,
+              "grain365_t": 17470.730652070728
+            },
+            {
+              "faction": "Lorinand",
+              "population_proxy": 50309.367966506245,
+              "field_target": 1943.8636523539774,
+              "roman90_unclipped": 1112.9042004711987,
+              "roman365_unclipped": 274.41473436276135,
+              "grain90_t": 148.70556940507927,
+              "grain365_t": 603.0836981428215
+            }
+          ]
+        }
+      ],
+      "dwarves": {
+        "population_proxy": 34419.22549290782,
+        "field_original": 211.4740549352387,
+        "roman90_unclipped": 761.3949881764457,
+        "roman365_unclipped": 187.74122996131538
+      },
+      "mordor_population_proxy": 3439191.2476861044,
+      "mordor_gross_cereal_proxy_t": 944265.61,
+      "mordor_field_original": 29544.530046412343,
+      "mordor_roman90_original": 22562.92777642432,
+      "mordor": [
+        {
+          "elven_share": 0.25,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 25914.518422397698,
+          "good_field": 113626.65558642156,
+          "mordor_required_field_for_parity": 87712.13716402386,
+          "increment_vs_original_field": 58167.60711761152,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.025503710275791375,
+          "grain90_t": 6709.978493047825,
+          "grain365_t": 27212.690555138404,
+          "share_of_mordor_gross_cereal90": 0.007106028666073972,
+          "share_of_mordor_gross_cereal365": 0.028818894034633332
+        },
+        {
+          "elven_share": 0.25,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 12263.207981701958,
+          "good_field": 113626.65558642156,
+          "mordor_required_field_for_parity": 101363.44760471961,
+          "increment_vs_original_field": 71818.91755830726,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.029473047674483693,
+          "grain90_t": 7754.303741761049,
+          "grain365_t": 31448.009619364257,
+          "share_of_mordor_gross_cereal90": 0.008211994230904003,
+          "share_of_mordor_gross_cereal365": 0.033304198825332906
+        },
+        {
+          "elven_share": 0.25,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 113626.65558642156,
+          "mordor_required_field_for_parity": 113626.65558642156,
+          "increment_vs_original_field": 84082.12554000922,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.03303877202608893,
+          "grain90_t": 8692.439152361248,
+          "grain365_t": 35252.669895687286,
+          "share_of_mordor_gross_cereal90": 0.00920550220224715,
+          "share_of_mordor_gross_cereal365": 0.03733342559800233
+        },
+        {
+          "elven_share": 0.3333333333333333,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 25914.518422397698,
+          "good_field": 127829.98753472426,
+          "mordor_required_field_for_parity": 101915.46911232657,
+          "increment_vs_original_field": 72370.93906591422,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.029633556779052495,
+          "grain90_t": 7796.533387092982,
+          "grain365_t": 31619.274292099315,
+          "share_of_mordor_gross_cereal90": 0.008256716441354867,
+          "share_of_mordor_gross_cereal365": 0.03348557223438362
+        },
+        {
+          "elven_share": 0.3333333333333333,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 12263.207981701958,
+          "good_field": 127829.98753472426,
+          "mordor_required_field_for_parity": 115566.77955302231,
+          "increment_vs_original_field": 86022.24950660997,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.03360289417774481,
+          "grain90_t": 8840.858635806208,
+          "grain365_t": 35854.593356325175,
+          "share_of_mordor_gross_cereal90": 0.009362682006184899,
+          "share_of_mordor_gross_cereal365": 0.0379708770250832
+        },
+        {
+          "elven_share": 0.3333333333333333,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 127829.98753472426,
+          "mordor_required_field_for_parity": 127829.98753472426,
+          "increment_vs_original_field": 98285.45748831192,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.03716861852935005,
+          "grain90_t": 9778.994046406406,
+          "grain365_t": 39659.2536326482,
+          "share_of_mordor_gross_cereal90": 0.010356189977528045,
+          "share_of_mordor_gross_cereal365": 0.042000103797752625
+        },
+        {
+          "elven_share": 0.5,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 25914.518422397698,
+          "good_field": 170439.98337963235,
+          "mordor_required_field_for_parity": 144525.46495723465,
+          "increment_vs_original_field": 114980.93491082231,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.04202309628883585,
+          "grain90_t": 11056.19806922845,
+          "grain365_t": 44839.02550298205,
+          "share_of_mordor_gross_cereal90": 0.011708779767197548,
+          "share_of_mordor_gross_cereal365": 0.0474856068336345
+        },
+        {
+          "elven_share": 0.5,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 12263.207981701958,
+          "good_field": 170439.98337963235,
+          "mordor_required_field_for_parity": 158176.77539793038,
+          "increment_vs_original_field": 128632.24535151804,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.04599243368752816,
+          "grain90_t": 12100.523317941674,
+          "grain365_t": 49074.344567207896,
+          "share_of_mordor_gross_cereal90": 0.012814745332027578,
+          "share_of_mordor_gross_cereal365": 0.051970911624334065
+        },
+        {
+          "elven_share": 0.5,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 170439.98337963235,
+          "mordor_required_field_for_parity": 170439.98337963235,
+          "increment_vs_original_field": 140895.45333322,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.0495581580391334,
+          "grain90_t": 13038.658728541874,
+          "grain365_t": 52879.00484353093,
+          "share_of_mordor_gross_cereal90": 0.013808253303370726,
+          "share_of_mordor_gross_cereal365": 0.0560001383970035
+        },
+        {
+          "elven_share": null,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 25914.518422397698,
+          "good_field": 98771.27887062126,
+          "mordor_required_field_for_parity": 72856.76044822356,
+          "increment_vs_original_field": 43312.23040181122,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.0211842713013537,
+          "grain90_t": 5573.542174289102,
+          "grain365_t": 22603.80992906136,
+          "share_of_mordor_gross_cereal90": 0.005902515261875419,
+          "share_of_mordor_gross_cereal365": 0.02393797856205031
+        },
+        {
+          "elven_share": null,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 12263.207981701958,
+          "good_field": 98771.27887062126,
+          "mordor_required_field_for_parity": 86508.0708889193,
+          "increment_vs_original_field": 56963.54084250696,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.025153608700046015,
+          "grain90_t": 6617.867423002326,
+          "grain365_t": 26839.128993287213,
+          "share_of_mordor_gross_cereal90": 0.00700848082670545,
+          "share_of_mordor_gross_cereal365": 0.028423283352749882
+        },
+        {
+          "elven_share": null,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 98771.27887062126,
+          "mordor_required_field_for_parity": 98771.27887062126,
+          "increment_vs_original_field": 69226.74882420892,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.028719333051651256,
+          "grain90_t": 7556.002833602526,
+          "grain365_t": 30643.789269610243,
+          "share_of_mordor_gross_cereal90": 0.008001988798048598,
+          "share_of_mordor_gross_cereal365": 0.03245251012541931
+        }
+      ]
+    },
+    {
+      "preset": "Central",
+      "elven_population_proxy": 2643567.607722765,
+      "elven_field_original": 16242.258606771225,
+      "nonelven_field_fixed": 138904.83502013743,
+      "elven_gross_cereal_proxy_t": 564631.99,
+      "elven_roman90_unclipped": 58478.91980720055,
+      "elven_roman365_unclipped": 14419.459678487809,
+      "elven_max_share_roman90": 0.2962701761264759,
+      "elves": [
+        {
+          "faction": "Greenwood",
+          "population_proxy": 725910.5145532767,
+          "field": 4460.043415687505,
+          "gross_cereal_proxy_t": 131688.55,
+          "roman90_unclipped": 16058.020473451274,
+          "roman365_unclipped": 3959.5118975633277
+        },
+        {
+          "faction": "Imladris",
+          "population_proxy": 124948.140330983,
+          "field": 767.689845253921,
+          "gross_cereal_proxy_t": 30763.719999999998,
+          "roman90_unclipped": 2764.0043164126546,
+          "roman365_unclipped": 681.535310896271
+        },
+        {
+          "faction": "Lindon",
+          "population_proxy": 1717113.4519974473,
+          "field": 10550.061463543638,
+          "gross_cereal_proxy_t": 387581.87,
+          "roman90_unclipped": 37984.63090782232,
+          "roman365_unclipped": 9366.073374531532
+        },
+        {
+          "faction": "Lorinand",
+          "population_proxy": 75595.50084105806,
+          "field": 464.46388228616183,
+          "gross_cereal_proxy_t": 14597.85,
+          "roman90_unclipped": 1672.264109514315,
+          "roman365_unclipped": 412.3390954966804
+        }
+      ],
+      "elven": [
+        {
+          "target_share": 0.25,
+          "field_target": 46301.61167337914,
+          "required_recruitment_fraction": 0.01751482032769516,
+          "coalition_field": 185206.44669351657,
+          "grain90_t": 3542.073293013504,
+          "grain365_t": 14365.075021665878,
+          "share_of_gross_cereal90": 0.006273242316669844,
+          "share_of_gross_cereal365": 0.02544148272871659,
+          "required_roman_budget_multiple90": 0.7917658504300551,
+          "required_roman_budget_multiple365": 3.211050393410779,
+          "kingdoms": [
+            {
+              "faction": "Greenwood",
+              "population_proxy": 725910.5145532767,
+              "field_target": 12714.192236385385,
+              "roman90_unclipped": 16058.020473451274,
+              "roman365_unclipped": 3959.5118975633277,
+              "grain90_t": 972.6357060834819,
+              "grain365_t": 3944.5781413385657
+            },
+            {
+              "faction": "Imladris",
+              "population_proxy": 124948.140330983,
+              "field_target": 2188.4442281768083,
+              "roman90_unclipped": 2764.0043164126546,
+              "roman365_unclipped": 681.535310896271,
+              "grain90_t": 167.41598345552583,
+              "grain365_t": 678.9648217918548
+            },
+            {
+              "faction": "Lindon",
+              "population_proxy": 1717113.4519974473,
+              "field_target": 30074.933594003698,
+              "roman90_unclipped": 37984.63090782232,
+              "roman365_unclipped": 9366.073374531532,
+              "grain90_t": 2300.732419941283,
+              "grain365_t": 9330.748147539647
+            },
+            {
+              "faction": "Lorinand",
+              "population_proxy": 75595.50084105806,
+              "field_target": 1324.0416148132604,
+              "roman90_unclipped": 1672.264109514315,
+              "roman365_unclipped": 412.3390954966804,
+              "grain90_t": 101.28918353321443,
+              "grain365_t": 410.78391099581404
+            }
+          ]
+        },
+        {
+          "target_share": 0.3333333333333333,
+          "field_target": 69452.4175100687,
+          "required_recruitment_fraction": 0.02627223049154273,
+          "coalition_field": 208357.2525302061,
+          "grain90_t": 5313.1099395202555,
+          "grain365_t": 21547.612532498813,
+          "share_of_gross_cereal90": 0.009409863475004764,
+          "share_of_gross_cereal365": 0.038162224093074876,
+          "required_roman_budget_multiple90": 1.1876487756450824,
+          "required_roman_budget_multiple365": 4.816575590116168,
+          "kingdoms": [
+            {
+              "faction": "Greenwood",
+              "population_proxy": 725910.5145532767,
+              "field_target": 19071.288354578068,
+              "roman90_unclipped": 16058.020473451274,
+              "roman365_unclipped": 3959.5118975633277,
+              "grain90_t": 1458.953559125222,
+              "grain365_t": 5916.8672120078445
+            },
+            {
+              "faction": "Imladris",
+              "population_proxy": 124948.140330983,
+              "field_target": 3282.666342265212,
+              "roman90_unclipped": 2764.0043164126546,
+              "roman365_unclipped": 681.535310896271,
+              "grain90_t": 251.12397518328868,
+              "grain365_t": 1018.4472326877818
+            },
+            {
+              "faction": "Lindon",
+              "population_proxy": 1717113.4519974473,
+              "field_target": 45112.40039100553,
+              "roman90_unclipped": 37984.63090782232,
+              "roman365_unclipped": 9366.073374531532,
+              "grain90_t": 3451.098629911923,
+              "grain365_t": 13996.122221309466
+            },
+            {
+              "faction": "Lorinand",
+              "population_proxy": 75595.50084105806,
+              "field_target": 1986.0624222198899,
+              "roman90_unclipped": 1672.264109514315,
+              "roman365_unclipped": 412.3390954966804,
+              "grain90_t": 151.93377529982158,
+              "grain365_t": 616.1758664937208
+            }
+          ]
+        },
+        {
+          "target_share": 0.5,
+          "field_target": 138904.83502013743,
+          "required_recruitment_fraction": 0.052544460983085475,
+          "coalition_field": 277809.67004027485,
+          "grain90_t": 10626.219879040513,
+          "grain365_t": 43095.225064997634,
+          "share_of_gross_cereal90": 0.01881972695000953,
+          "share_of_gross_cereal365": 0.07632444818614977,
+          "required_roman_budget_multiple90": 2.3752975512901653,
+          "required_roman_budget_multiple365": 9.633151180232337,
+          "kingdoms": [
+            {
+              "faction": "Greenwood",
+              "population_proxy": 725910.5145532767,
+              "field_target": 38142.57670915615,
+              "roman90_unclipped": 16058.020473451274,
+              "roman365_unclipped": 3959.5118975633277,
+              "grain90_t": 2917.9071182504454,
+              "grain365_t": 11833.734424015694
+            },
+            {
+              "faction": "Imladris",
+              "population_proxy": 124948.140330983,
+              "field_target": 6565.3326845304255,
+              "roman90_unclipped": 2764.0043164126546,
+              "roman365_unclipped": 681.535310896271,
+              "grain90_t": 502.2479503665775,
+              "grain365_t": 2036.8944653755643
+            },
+            {
+              "faction": "Lindon",
+              "population_proxy": 1717113.4519974473,
+              "field_target": 90224.80078201108,
+              "roman90_unclipped": 37984.63090782232,
+              "roman365_unclipped": 9366.073374531532,
+              "grain90_t": 6902.197259823847,
+              "grain365_t": 27992.244442618936
+            },
+            {
+              "faction": "Lorinand",
+              "population_proxy": 75595.50084105806,
+              "field_target": 3972.1248444397806,
+              "roman90_unclipped": 1672.264109514315,
+              "roman365_unclipped": 412.3390954966804,
+              "grain90_t": 303.8675505996432,
+              "grain365_t": 1232.351732987442
+            }
+          ]
+        }
+      ],
+      "dwarves": {
+        "population_proxy": 97454.05709604178,
+        "field_original": 598.7643338527992,
+        "roman90_unclipped": 2155.801869094258,
+        "roman365_unclipped": 531.567584160228
+      },
+      "mordor_population_proxy": 3501151.951128908,
+      "mordor_gross_cereal_proxy_t": 1014771.3999999999,
+      "mordor_field_original": 35740.60039069269,
+      "mordor_roman90_original": 23933.57364046209,
+      "mordor": [
+        {
+          "elven_share": 0.25,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 80013.05478775641,
+          "good_field": 185206.44669351657,
+          "mordor_required_field_for_parity": 105193.39190576016,
+          "increment_vs_original_field": 69452.79151506747,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.030045366032126,
+          "grain90_t": 8047.2944807906515,
+          "grain365_t": 32636.249838762087,
+          "share_of_mordor_gross_cereal90": 0.007930154989380517,
+          "share_of_mordor_gross_cereal365": 0.032161184123598766
+        },
+        {
+          "elven_share": 0.25,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 43604.37022617678,
+          "good_field": 185206.44669351657,
+          "mordor_required_field_for_parity": 141602.0764673398,
+          "increment_vs_original_field": 105861.4760766471,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.04044442470475518,
+          "grain90_t": 10832.558849751495,
+          "grain365_t": 43932.04422399217,
+          "share_of_mordor_gross_cereal90": 0.010674875986602989,
+          "share_of_mordor_gross_cereal365": 0.043292552612334334
+        },
+        {
+          "elven_share": 0.25,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 185206.44669351657,
+          "mordor_required_field_for_parity": 185206.44669351657,
+          "increment_vs_original_field": 149465.84630282386,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.05289871713045725,
+          "grain90_t": 14168.293172054016,
+          "grain365_t": 57460.30008666351,
+          "share_of_mordor_gross_cereal90": 0.013962054086323302,
+          "share_of_mordor_gross_cereal365": 0.056623886016755616
+        },
+        {
+          "elven_share": 0.3333333333333333,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 80013.05478775641,
+          "good_field": 208357.2525302061,
+          "mordor_required_field_for_parity": 128344.1977424497,
+          "increment_vs_original_field": 92603.59735175701,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.03665770567343315,
+          "grain90_t": 9818.3311272974,
+          "grain365_t": 39818.78734959502,
+          "share_of_mordor_gross_cereal90": 0.009675411750170927,
+          "share_of_mordor_gross_cereal365": 0.03923916987569321
+        },
+        {
+          "elven_share": 0.3333333333333333,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 43604.37022617678,
+          "good_field": 208357.2525302061,
+          "mordor_required_field_for_parity": 164752.88230402934,
+          "increment_vs_original_field": 129012.28191333664,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.047056764346062326,
+          "grain90_t": 12603.595496258244,
+          "grain365_t": 51114.5817348251,
+          "share_of_mordor_gross_cereal90": 0.012420132747393398,
+          "share_of_mordor_gross_cereal365": 0.05037053836442878
+        },
+        {
+          "elven_share": 0.3333333333333333,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 208357.2525302061,
+          "mordor_required_field_for_parity": 208357.2525302061,
+          "increment_vs_original_field": 172616.6521395134,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.059511056771764395,
+          "grain90_t": 15939.329818560765,
+          "grain365_t": 64642.83759749644,
+          "share_of_mordor_gross_cereal90": 0.01570731084711371,
+          "share_of_mordor_gross_cereal365": 0.06370187176885005
+        },
+        {
+          "elven_share": 0.5,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 80013.05478775641,
+          "good_field": 277809.67004027485,
+          "mordor_required_field_for_parity": 197796.61525251844,
+          "increment_vs_original_field": 162056.01486182574,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.05649472459735462,
+          "grain90_t": 15131.44106681766,
+          "grain365_t": 61366.39988209385,
+          "share_of_mordor_gross_cereal90": 0.014911182032542169,
+          "share_of_mordor_gross_cereal365": 0.06047312713197658
+        },
+        {
+          "elven_share": 0.5,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 43604.37022617678,
+          "good_field": 277809.67004027485,
+          "mordor_required_field_for_parity": 234205.29981409808,
+          "increment_vs_original_field": 198464.6994234054,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.0668937832699838,
+          "grain90_t": 17916.705435778502,
+          "grain365_t": 72662.19426732392,
+          "share_of_mordor_gross_cereal90": 0.01765590302976464,
+          "share_of_mordor_gross_cereal365": 0.07160449562071214
+        },
+        {
+          "elven_share": 0.5,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 277809.67004027485,
+          "mordor_required_field_for_parity": 277809.67004027485,
+          "increment_vs_original_field": 242069.06964958215,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.07934807569568586,
+          "grain90_t": 21252.439758081026,
+          "grain365_t": 86190.45012999527,
+          "share_of_mordor_gross_cereal90": 0.020943081129484953,
+          "share_of_mordor_gross_cereal365": 0.08493582902513341
+        },
+        {
+          "elven_share": null,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 80013.05478775641,
+          "good_field": 155147.09362690864,
+          "mordor_required_field_for_parity": 75134.03883915223,
+          "increment_vs_original_field": 39393.438448459536,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.021459805197808133,
+          "grain90_t": 5747.753971195145,
+          "grain365_t": 23310.33554984698,
+          "share_of_mordor_gross_cereal90": 0.005664087469547472,
+          "share_of_mordor_gross_cereal365": 0.02297102140427586
+        },
+        {
+          "elven_share": null,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 43604.37022617678,
+          "good_field": 155147.09362690864,
+          "mordor_required_field_for_parity": 111542.72340073186,
+          "increment_vs_original_field": 75802.12301003917,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.031858863870437314,
+          "grain90_t": 8533.018340155986,
+          "grain365_t": 34606.12993507706,
+          "share_of_mordor_gross_cereal90": 0.00840880846676994,
+          "share_of_mordor_gross_cereal365": 0.03410238989301143
+        },
+        {
+          "elven_share": null,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 155147.09362690864,
+          "mordor_required_field_for_parity": 155147.09362690864,
+          "increment_vs_original_field": 119406.49323621595,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.044313156296139376,
+          "grain90_t": 11868.752662458512,
+          "grain365_t": 48134.38579774841,
+          "share_of_mordor_gross_cereal90": 0.011695986566490258,
+          "share_of_mordor_gross_cereal365": 0.047433723297432714
+        }
+      ]
+    },
+    {
+      "preset": "Maximal",
+      "elven_population_proxy": 3446416.440189534,
+      "elven_field_original": 21175.016263876376,
+      "nonelven_field_fixed": 140596.47981035348,
+      "elven_gross_cereal_proxy_t": 707861.82,
+      "elven_roman90_unclipped": 76238.90913146545,
+      "elven_roman365_unclipped": 18798.63512830655,
+      "elven_max_share_roman90": 0.35159809246783885,
+      "elves": [
+        {
+          "faction": "Greenwood",
+          "population_proxy": 1528759.3470200456,
+          "field": 9392.801072792654,
+          "gross_cereal_proxy_t": 274918.38,
+          "roman90_unclipped": 33818.009797716164,
+          "roman365_unclipped": 8338.687347382067
+        },
+        {
+          "faction": "Imladris",
+          "population_proxy": 124948.140330983,
+          "field": 767.689845253921,
+          "gross_cereal_proxy_t": 30763.719999999998,
+          "roman90_unclipped": 2764.0043164126546,
+          "roman365_unclipped": 681.535310896271
+        },
+        {
+          "faction": "Lindon",
+          "population_proxy": 1717113.4519974473,
+          "field": 10550.061463543638,
+          "gross_cereal_proxy_t": 387581.87,
+          "roman90_unclipped": 37984.63090782232,
+          "roman365_unclipped": 9366.073374531532
+        },
+        {
+          "faction": "Lorinand",
+          "population_proxy": 75595.50084105806,
+          "field": 464.46388228616183,
+          "gross_cereal_proxy_t": 14597.85,
+          "roman90_unclipped": 1672.264109514315,
+          "roman365_unclipped": 412.3390954966804
+        }
+      ],
+      "elven": [
+        {
+          "target_share": 0.25,
+          "field_target": 46865.493270117826,
+          "required_recruitment_fraction": 0.013598325705392841,
+          "coalition_field": 187461.9730804713,
+          "grain90_t": 3585.2102351640133,
+          "grain365_t": 14540.019287054054,
+          "share_of_gross_cereal90": 0.005064844767533886,
+          "share_of_gross_cereal365": 0.020540759334998538,
+          "required_roman_budget_multiple90": 0.6147188332574846,
+          "required_roman_budget_multiple365": 2.493026379322021,
+          "kingdoms": [
+            {
+              "faction": "Greenwood",
+              "population_proxy": 1528759.3470200456,
+              "field_target": 20788.56752594226,
+              "roman90_unclipped": 33818.009797716164,
+              "roman365_unclipped": 8338.687347382067,
+              "grain90_t": 1590.325415734583,
+              "grain365_t": 6449.653074923586
+            },
+            {
+              "faction": "Imladris",
+              "population_proxy": 124948.140330983,
+              "field_target": 1699.0855085038381,
+              "roman90_unclipped": 2764.0043164126546,
+              "roman365_unclipped": 681.535310896271,
+              "grain90_t": 129.9800414005436,
+              "grain365_t": 527.1412790133157
+            },
+            {
+              "faction": "Lindon",
+              "population_proxy": 1717113.4519974473,
+              "field_target": 23349.867993372725,
+              "roman90_unclipped": 37984.63090782232,
+              "roman365_unclipped": 9366.073374531532,
+              "grain90_t": 1786.2649014930134,
+              "grain365_t": 7244.296544943888
+            },
+            {
+              "faction": "Lorinand",
+              "population_proxy": 75595.50084105806,
+              "field_target": 1027.972242299006,
+              "roman90_unclipped": 1672.264109514315,
+              "roman365_unclipped": 412.3390954966804,
+              "grain90_t": 78.63987653587395,
+              "grain365_t": 318.9283881732666
+            }
+          ]
+        },
+        {
+          "target_share": 0.3333333333333333,
+          "field_target": 70298.23990517673,
+          "required_recruitment_fraction": 0.020397488558089257,
+          "coalition_field": 210894.71971553023,
+          "grain90_t": 5377.81535274602,
+          "grain365_t": 21810.02893058108,
+          "share_of_gross_cereal90": 0.007597267151300829,
+          "share_of_gross_cereal365": 0.030811139002497805,
+          "required_roman_budget_multiple90": 0.9220782498862267,
+          "required_roman_budget_multiple365": 3.7395395689830306,
+          "kingdoms": [
+            {
+              "faction": "Greenwood",
+              "population_proxy": 1528759.3470200456,
+              "field_target": 31182.851288913385,
+              "roman90_unclipped": 33818.009797716164,
+              "roman365_unclipped": 8338.687347382067,
+              "grain90_t": 2385.4881236018737,
+              "grain365_t": 9674.479612385378
+            },
+            {
+              "faction": "Imladris",
+              "population_proxy": 124948.140330983,
+              "field_target": 2548.6282627557566,
+              "roman90_unclipped": 2764.0043164126546,
+              "roman365_unclipped": 681.535310896271,
+              "grain90_t": 194.97006210081537,
+              "grain365_t": 790.7119185199734
+            },
+            {
+              "faction": "Lindon",
+              "population_proxy": 1717113.4519974473,
+              "field_target": 35024.80199005908,
+              "roman90_unclipped": 37984.63090782232,
+              "roman365_unclipped": 9366.073374531532,
+              "grain90_t": 2679.3973522395195,
+              "grain365_t": 10866.44481741583
+            },
+            {
+              "faction": "Lorinand",
+              "population_proxy": 75595.50084105806,
+              "field_target": 1541.9583634485086,
+              "roman90_unclipped": 1672.264109514315,
+              "roman365_unclipped": 412.3390954966804,
+              "grain90_t": 117.9598148038109,
+              "grain365_t": 478.3925822598997
+            }
+          ]
+        },
+        {
+          "target_share": 0.5,
+          "field_target": 140596.47981035348,
+          "required_recruitment_fraction": 0.04079497711617852,
+          "coalition_field": 281192.95962070697,
+          "grain90_t": 10755.630705492042,
+          "grain365_t": 43620.05786116217,
+          "share_of_gross_cereal90": 0.015194534302601662,
+          "share_of_gross_cereal365": 0.061622278004995625,
+          "required_roman_budget_multiple90": 1.8441564997724538,
+          "required_roman_budget_multiple365": 7.479079137966062,
+          "kingdoms": [
+            {
+              "faction": "Greenwood",
+              "population_proxy": 1528759.3470200456,
+              "field_target": 62365.70257782678,
+              "roman90_unclipped": 33818.009797716164,
+              "roman365_unclipped": 8338.687347382067,
+              "grain90_t": 4770.976247203748,
+              "grain365_t": 19348.959224770755
+            },
+            {
+              "faction": "Imladris",
+              "population_proxy": 124948.140330983,
+              "field_target": 5097.256525511514,
+              "roman90_unclipped": 2764.0043164126546,
+              "roman365_unclipped": 681.535310896271,
+              "grain90_t": 389.9401242016308,
+              "grain365_t": 1581.423837039947
+            },
+            {
+              "faction": "Lindon",
+              "population_proxy": 1717113.4519974473,
+              "field_target": 70049.60398011816,
+              "roman90_unclipped": 37984.63090782232,
+              "roman365_unclipped": 9366.073374531532,
+              "grain90_t": 5358.794704479039,
+              "grain365_t": 21732.88963483166
+            },
+            {
+              "faction": "Lorinand",
+              "population_proxy": 75595.50084105806,
+              "field_target": 3083.9167268970177,
+              "roman90_unclipped": 1672.264109514315,
+              "roman365_unclipped": 412.3390954966804,
+              "grain90_t": 235.91962960762183,
+              "grain365_t": 956.7851645197997
+            }
+          ]
+        }
+      ],
+      "dwarves": {
+        "population_proxy": 99860.95785537064,
+        "field_original": 613.5524952978282,
+        "roman90_unclipped": 2209.0454313460777,
+        "roman365_unclipped": 544.6961337565672
+      },
+      "mordor_population_proxy": 3509469.424401049,
+      "mordor_gross_cereal_proxy_t": 1024235.95,
+      "mordor_field_original": 36572.347717906785,
+      "mordor_roman90_original": 24117.566231027635,
+      "mordor": [
+        {
+          "elven_share": 0.25,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 124758.38328071494,
+          "good_field": 187461.9730804713,
+          "mordor_required_field_for_parity": 62703.58979975636,
+          "increment_vs_original_field": 26131.242081849574,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.017866971389972373,
+          "grain90_t": 4796.824619681362,
+          "grain365_t": 19453.78873537441,
+          "share_of_mordor_gross_cereal90": 0.004683319912449238,
+          "share_of_mordor_gross_cereal365": 0.018993464089377465
+        },
+        {
+          "elven_share": 0.25,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 68262.63804008972,
+          "good_field": 187461.9730804713,
+          "mordor_required_field_for_parity": 119199.33504038159,
+          "increment_vs_original_field": 82626.9873224748,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.033965058709900284,
+          "grain90_t": 9118.74913058919,
+          "grain365_t": 36981.59369627839,
+          "share_of_mordor_gross_cereal90": 0.00890297702457055,
+          "share_of_mordor_gross_cereal365": 0.03610651793298057
+        },
+        {
+          "elven_share": 0.25,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 187461.9730804713,
+          "mordor_required_field_for_parity": 187461.9730804713,
+          "increment_vs_original_field": 150889.62536256452,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.053416043968659135,
+          "grain90_t": 14340.840940656053,
+          "grain365_t": 58160.077148216216,
+          "share_of_mordor_gross_cereal90": 0.014001501256283822,
+          "share_of_mordor_gross_cereal365": 0.056783866206039944
+        },
+        {
+          "elven_share": 0.3333333333333333,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 124758.38328071494,
+          "good_field": 210894.71971553023,
+          "mordor_required_field_for_parity": 86136.33643481528,
+          "increment_vs_original_field": 49563.9887169085,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.02454397688605477,
+          "grain90_t": 6589.429737263369,
+          "grain365_t": 26723.79837890144,
+          "share_of_mordor_gross_cereal90": 0.006433507569484716,
+          "share_of_mordor_gross_cereal365": 0.02609144736513246
+        },
+        {
+          "elven_share": 0.3333333333333333,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 68262.63804008972,
+          "good_field": 210894.71971553023,
+          "mordor_required_field_for_parity": 142632.0816754405,
+          "increment_vs_original_field": 106059.73395753372,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.04064206420598268,
+          "grain90_t": 10911.354248171197,
+          "grain365_t": 44251.60333980541,
+          "share_of_mordor_gross_cereal90": 0.010653164681606028,
+          "share_of_mordor_gross_cereal365": 0.04320450120873556
+        },
+        {
+          "elven_share": 0.3333333333333333,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 210894.71971553023,
+          "mordor_required_field_for_parity": 210894.71971553023,
+          "increment_vs_original_field": 174322.37199762344,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.06009304946474153,
+          "grain90_t": 16133.446058238062,
+          "grain365_t": 65430.086791743255,
+          "share_of_mordor_gross_cereal90": 0.015751688913319302,
+          "share_of_mordor_gross_cereal365": 0.06388184948179496
+        },
+        {
+          "elven_share": 0.5,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 124758.38328071494,
+          "good_field": 281192.95962070697,
+          "mordor_required_field_for_parity": 156434.57633999203,
+          "increment_vs_original_field": 119862.22862208524,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.044574993374301944,
+          "grain90_t": 11967.24509000939,
+          "grain365_t": 48533.82730948253,
+          "share_of_mordor_gross_cereal90": 0.011684070540591151,
+          "share_of_mordor_gross_cereal365": 0.04738539719239745
+        },
+        {
+          "elven_share": 0.5,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 68262.63804008972,
+          "good_field": 281192.95962070697,
+          "mordor_required_field_for_parity": 212930.32158061725,
+          "increment_vs_original_field": 176357.97386271047,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.06067308069422986,
+          "grain90_t": 16289.16960091722,
+          "grain365_t": 66061.6322703865,
+          "share_of_mordor_gross_cereal90": 0.015903727652712463,
+          "share_of_mordor_gross_cereal365": 0.06449845103600055
+        },
+        {
+          "elven_share": 0.5,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 281192.95962070697,
+          "mordor_required_field_for_parity": 281192.95962070697,
+          "increment_vs_original_field": 244620.61190280018,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.08012406595298871,
+          "grain90_t": 21511.261410984083,
+          "grain365_t": 87240.11572232434,
+          "share_of_mordor_gross_cereal90": 0.021002251884425737,
+          "share_of_mordor_gross_cereal365": 0.08517579930905993
+        },
+        {
+          "elven_share": null,
+          "allied_capacity_mode": "expanded_field",
+          "other_evil_capacity": 124758.38328071494,
+          "good_field": 161771.49607422986,
+          "mordor_required_field_for_parity": 37013.11279351491,
+          "increment_vs_original_field": 440.7650756081275,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.010546640622131032,
+          "grain90_t": 2831.5031287038905,
+          "grain365_t": 11483.318244188002,
+          "share_of_mordor_gross_cereal90": 0.0027645027776108527,
+          "share_of_mordor_gross_cereal365": 0.01121159459808846
+        },
+        {
+          "elven_share": null,
+          "allied_capacity_mode": "expanded_roman90",
+          "other_evil_capacity": 68262.63804008972,
+          "good_field": 161771.49607422986,
+          "mordor_required_field_for_parity": 93508.85803414014,
+          "increment_vs_original_field": 56936.510316233354,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.02664472794205894,
+          "grain90_t": 7153.42763961172,
+          "grain365_t": 29011.12320509198,
+          "share_of_mordor_gross_cereal90": 0.006984159889732167,
+          "share_of_mordor_gross_cereal365": 0.028324648441691566
+        },
+        {
+          "elven_share": null,
+          "allied_capacity_mode": "core_only",
+          "other_evil_capacity": 0,
+          "good_field": 161771.49607422986,
+          "mordor_required_field_for_parity": 161771.49607422986,
+          "increment_vs_original_field": 125199.14835632307,
+          "ratio_to_resident_proxy_NOT_orc_fraction": 0.04609571320081779,
+          "grain90_t": 12375.519449678584,
+          "grain365_t": 50189.60665702981,
+          "share_of_mordor_gross_cereal90": 0.012082684121445439,
+          "share_of_mordor_gross_cereal365": 0.049001996714750945
+        }
+      ]
+    }
+  ]
+}
