@@ -10,6 +10,7 @@ from shapely.geometry import shape, Polygon, box
 from shapely.affinity import affine_transform
 from shapely.strtree import STRtree
 from shapely import set_precision, intersection, union_all
+from shapely.errors import GEOSException
 
 ROOT=Path(__file__).resolve().parents[1]
 D=ROOT/"research/proposals/economic_grid_registration_diagnostic_20261202.json"
@@ -48,7 +49,7 @@ def main(folder,out):
     assert abs(grid_excess_px2)<0.01,grid_excess_px2
     tree=STRtree(hexes)
     rows=[]; totals=defaultdict(lambda:defaultdict(float)); sector_totals=defaultdict(lambda:defaultdict(float))
-    source_total=0; max_rounding_error=0; max_cell_overlap_error=0
+    source_total=0; max_rounding_error=0; max_cell_overlap_error=0; withheld_geometry=[]
     for feature in json.loads(source.read_text())["features"]:
         props=feature["properties"];p=shape(feature["geometry"])
         assert p.is_valid and not p.is_empty
@@ -56,30 +57,37 @@ def main(folder,out):
         # Source coordinates metres; y points north, target pixels y south.
         mapped=affine_transform(p,[factor,0,0,-factor,offset[0]/km_per_px,offset[1]/km_per_px])
         assert math.isclose(mapped.area*km_per_px**2,4*old,rel_tol=1e-10)
-        snapped=set_precision(mapped,precision)
-        rounded_area=snapped.area*km_per_px**2/4
-        max_rounding_error=max(max_rounding_error,abs(rounded_area-old))
-        assert abs(rounded_area-old)<0.001,(cell,old,rounded_area)
-        covered=0
-        for idx in tree.query(snapped,predicate="intersects"):
-            idx=int(idx); pix=intersection(snapped,hexes[idx],grid_size=precision).area
-            if pix<=1e-8:continue
-            area=pix*km_per_px**2/4
-            covered+=area
-            rows.append({"source_cell":cell,"hex_id":ids[idx],"status":statuses[idx],"source_area_km2":area,"target_nominal_area_km2":4*area,"source_fraction":area/old})
-        expected=intersection(snapped,grid_union,grid_size=precision).area*km_per_px**2/4
-        max_cell_overlap_error=max(max_cell_overlap_error,abs(covered-expected))
-        assert abs(covered-expected)<0.001,(cell,covered,expected)
-        assert covered<=old+0.001,(cell,old,covered)
-        # Round-off reconciliation only (bounded and reported). Preserve source area exactly.
-        if covered>old:
-            delta=covered-old
-            last=rows[-1];assert last['source_cell']==cell and last['source_area_km2']>delta
-            last['source_area_km2']-=delta;last['target_nominal_area_km2']=4*last['source_area_km2'];last['source_fraction']=last['source_area_km2']/old
-            covered=old
-        remainder=max(0,old-covered)
-        if remainder>1e-8:rows.append({"source_cell":cell,"hex_id":"","status":"OUTSIDE_OR_UNCOVERED","source_area_km2":remainder,"target_nominal_area_km2":4*remainder,"source_fraction":remainder/old})
-        assert abs(covered+remainder-old)<1e-6
+        before=len(rows)
+        try:
+            snapped=set_precision(mapped,precision)
+            rounded_area=snapped.area*km_per_px**2/4
+            max_rounding_error=max(max_rounding_error,abs(rounded_area-old))
+            assert abs(rounded_area-old)<0.001,(cell,old,rounded_area)
+            covered=0
+            for idx in tree.query(snapped,predicate="intersects"):
+                idx=int(idx); pix=intersection(snapped,hexes[idx],grid_size=precision).area
+                if pix<=1e-8:continue
+                area=pix*km_per_px**2/4
+                covered+=area
+                rows.append({"source_cell":cell,"hex_id":ids[idx],"status":statuses[idx],"source_area_km2":area,"target_nominal_area_km2":4*area,"source_fraction":area/old})
+            expected=intersection(snapped,grid_union,grid_size=precision).area*km_per_px**2/4
+            max_cell_overlap_error=max(max_cell_overlap_error,abs(covered-expected))
+            assert abs(covered-expected)<0.001,(cell,covered,expected)
+            assert covered<=old+0.001,(cell,old,covered)
+            # Round-off reconciliation only (bounded and reported). Preserve source area exactly.
+            if covered>old:
+                delta=covered-old
+                last=rows[-1];assert last['source_cell']==cell and last['source_area_km2']>delta
+                last['source_area_km2']-=delta;last['target_nominal_area_km2']=4*last['source_area_km2'];last['source_fraction']=last['source_area_km2']/old
+                covered=old
+            remainder=max(0,old-covered)
+            if remainder>1e-8:rows.append({"source_cell":cell,"hex_id":"","status":"OUTSIDE_OR_UNCOVERED","source_area_km2":remainder,"target_nominal_area_km2":4*remainder,"source_fraction":remainder/old})
+            assert abs(covered+remainder-old)<1e-6
+        except (GEOSException, AssertionError) as exc:
+            # An invalid or nonconserving intersection is NOT repaired by inventing area.
+            del rows[before:]
+            rows.append({'source_cell':cell,'hex_id':'','status':'WITHHELD_GEOMETRY','source_area_km2':old,'target_nominal_area_km2':4*old,'source_fraction':1.0})
+            withheld_geometry.append({'source_cell':cell,'source_area_km2':old,'reason':str(exc)})
         # No redistribution: unassigned and water labels remain source labels.
         for preset in ("Minimal","Central","Maximal"):
             owner=props[preset+" owner"];sector=props[preset+" sector"]
@@ -88,7 +96,7 @@ def main(folder,out):
     assert len({r["source_cell"] for r in rows})==777
     assert math.isclose(sum(r["source_area_km2"] for r in rows),source_total,abs_tol=1e-4)
     assert len({(r["source_cell"],r["hex_id"]) for r in rows})==len(rows)
-    summary={"classification":"CONDITIONAL_CASE","registration_status":"NOT_ADOPTED","cells":777,"grid_cells":len(hexes),"intersections":len(rows),"source_area_km2":source_total,"nominal_transformed_area_km2":4*source_total,"source_area_by_status_km2":{},"gondor_source_area_by_preset":{p:v.get("Gondor",0) for p,v in totals.items()},"sector_source_area_by_preset":sector_totals,"precision_px":precision,"grid_excess_px2":grid_excess_px2,"max_rounding_error_source_km2":max_rounding_error,"max_cell_overlap_error_source_km2":max_cell_overlap_error,"offset_km":offset,"fit_rms_km":f["fit_stats"]["rms_km"],"holdout_rms_km":f["leave_one_out_stats"]["rms_km"]}
+    summary={"classification":"CONDITIONAL_CASE","registration_status":"NOT_ADOPTED","cells":777,"grid_cells":len(hexes),"intersections":len(rows),"source_area_km2":source_total,"nominal_transformed_area_km2":4*source_total,"source_area_by_status_km2":{},"gondor_source_area_by_preset":{p:v.get("Gondor",0) for p,v in totals.items()},"sector_source_area_by_preset":sector_totals,"withheld_geometry":withheld_geometry,"precision_px":precision,"grid_excess_px2":grid_excess_px2,"max_rounding_error_source_km2":max_rounding_error,"max_cell_overlap_error_source_km2":max_cell_overlap_error,"offset_km":offset,"fit_rms_km":f["fit_stats"]["rms_km"],"holdout_rms_km":f["leave_one_out_stats"]["rms_km"]}
     for row in rows:
         status=row["status"];summary["source_area_by_status_km2"][status]=summary["source_area_by_status_km2"].get(status,0)+row["source_area_km2"]
     with (out/"provisional_overlap.csv").open("w",newline="") as dest:
