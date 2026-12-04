@@ -1,0 +1,1276 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "date": "2026-12-04",
+  "source": {
+    "path": "research/proposals/SA3429_eastern_mixed_population_20261204.json",
+    "ref": "aad13647a292f3e1dd03944e325bd524da6fdf79",
+    "blob": "df4b8cabee21e18153ab0e04a170550f8bee908c"
+  },
+  "scope": "Owner asks average comparable Central Asian data and all-mixed profile if no defensible pastoral distinction. All mapped Khand/Rhun sectors mixed, no off-map additions. Average nonoverlapping 1897 provinces, core area weighted (aggregate of three provinces, not fourth observation), equal-weight sensitivity and broad five-province density only (occupational mix unknown, do not transfer core mix silently). Core approximate occupational share transferred from previous source; equal province density with same share explicitly conditional. Grain unchanged as consistency check, not calibration. No historical or gameplay adoption. Different military measures remain conditional. Dwarf anchor and historical town scale not adopted populations.",
+  "sources": [
+    {
+      "title": "Adeeb Khalid, The Politics of Muslim Cultural Reform (1998), Table 1 p16 and Table 7 p203",
+      "url": "https://djvu.online/file/DktuL4JdqT2q0"
+    },
+    {
+      "title": "Broadberry et al. 2010, English agricultural output / British Economic Growth Table 23 p58",
+      "url": "https://wrap.warwick.ac.uk/id/eprint/57581/1/WRAP_35.2010_broadberry.pdf#page=61"
+    },
+    {
+      "title": "Stephen Wheatcroft 1980, Grain production and utilization in Russia and USSR before collectivisation, appendix p105–106 and units p9",
+      "url": "https://etheses.bham.ac.uk/id/eprint/530/3/Wheatcroft80PhD3.pdf",
+      "note": "Text extraction; PDF screenshots unavailable, table volume units inferred from author's explicit source conversion, approximate, not used as new calibration."
+    },
+    {
+      "title": "A Re-Examination of Russian Harvest Statistics (2024), p8–9",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/09546545.2024.2351236"
+    },
+    {
+      "title": "The Hobbit ch16, Dain more than 500",
+      "url": "https://www.theonering.net/torwp/2013/08/29/77699-how-many-fought-at-the-battle-of-the-five-armies/"
+    },
+    {
+      "title": "Dwarf life history secondary synthesis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8850221/"
+    },
+    {
+      "title": "Kutna Hora archaeological demographic study",
+      "url": "https://www.jstage.jst.go.jp/article/ase/132/2/132_231017/_html/-char/en"
+    },
+    {
+      "title": "Erzgebirge mining landscape review",
+      "url": "https://www.mdpi.com/2076-3298/13/10/555"
+    }
+  ],
+  "prov": [
+    {
+      "name": "Syr Darya",
+      "mi2": 189150,
+      "pop": 1478398,
+      "settled": 214068,
+      "pastoral": 952061,
+      "area": 489896.25107005436,
+      "density": 3.0177777371653973
+    },
+    {
+      "name": "Samarqand",
+      "mi2": 33850,
+      "pop": 860021,
+      "settled": 756044,
+      "pastoral": 63091,
+      "area": 87671.0975348736,
+      "density": 9.809629674795653
+    },
+    {
+      "name": "Ferghana",
+      "mi2": 55210,
+      "pop": 1572214,
+      "settled": 1056850,
+      "pastoral": 201579,
+      "area": 142993.24357165056,
+      "density": 10.995022986608458
+    },
+    {
+      "name": "Transcaspia",
+      "mi2": 231238,
+      "pop": 382487,
+      "settled": null,
+      "pastoral": null,
+      "area": 598903.670657876,
+      "density": 0.6386452759253431
+    },
+    {
+      "name": "Semireche",
+      "mi2": 147510,
+      "pop": 997863,
+      "settled": null,
+      "pastoral": null,
+      "area": 382049.14615566336,
+      "density": 2.6118707764195013
+    }
+  ],
+  "profiles": [
+    {
+      "id": "core_area_weighted",
+      "density": 5.42720909588915,
+      "settledShare": 0.6410256410256411
+    },
+    {
+      "id": "core_equal_province",
+      "density": 7.940810132856503,
+      "settledShare": 0.6410256410256411
+    },
+    {
+      "id": "broad_area_weighted",
+      "density": 3.1095746716097317,
+      "settledShare": null
+    },
+    {
+      "id": "broad_equal_province",
+      "density": 5.41458929018287,
+      "settledShare": null
+    }
+  ],
+  "cases": [
+    {
+      "profile": "core_area_weighted",
+      "preset": "Central",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 1310410.4254941181,
+      "settled": 840006.6830090502,
+      "pastoral": 470403.7424850679,
+      "military": 75281.97824622485,
+      "cereal_per_person": 0.08679714216796769
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Central",
+      "sector": "KH02",
+      "faction": "Khand",
+      "area": 302148.152,
+      "grain": 908476.4,
+      "pop": 1639821.1988404975,
+      "settled": 1051167.4351541651,
+      "pastoral": 588653.7636863324,
+      "military": 94206.350481575,
+      "cereal_per_person": 0.5540094253217213
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Central",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 987632.9390665888,
+      "settled": 633098.037863198,
+      "pastoral": 354534.9012033908,
+      "military": 56738.68277263625,
+      "cereal_per_person": 0.55400942835819
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Central",
+      "sector": "RH02",
+      "faction": "Rhun",
+      "area": 104468.86,
+      "grain": 314109.12,
+      "pop": 566974.3472291703,
+      "settled": 363445.0943776733,
+      "pastoral": 203529.25285149697,
+      "military": 32572.2000099163,
+      "cereal_per_person": 0.5540094036618513
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Central",
+      "sector": "RH03",
+      "faction": "Rhun",
+      "area": 299260.696,
+      "grain": 140971.6,
+      "pop": 1624150.371373318,
+      "settled": 1041122.0329316141,
+      "pastoral": 583028.3384417038,
+      "military": 93306.07460652638,
+      "cereal_per_person": 0.08679713558837532
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 1310410.4254941181,
+      "settled": 840006.6830090502,
+      "pastoral": 470403.7424850679,
+      "military": 75281.97824622485,
+      "cereal_per_person": 0.08679714216796769
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "sector": "KH02",
+      "faction": "Khand",
+      "area": 302148.152,
+      "grain": 908476.4,
+      "pop": 1639821.1988404975,
+      "settled": 1051167.4351541651,
+      "pastoral": 588653.7636863324,
+      "military": 94206.350481575,
+      "cereal_per_person": 0.5540094253217213
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "sector": "KH03",
+      "faction": "Khand",
+      "area": 152102.904,
+      "grain": 71650.52,
+      "pop": 825494.2640999543,
+      "settled": 529162.989807663,
+      "pastoral": 296331.27429229126,
+      "military": 47423.95208655573,
+      "cereal_per_person": 0.08679711430596235
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 987632.9390665888,
+      "settled": 633098.037863198,
+      "pastoral": 354534.9012033908,
+      "military": 56738.68277263625,
+      "cereal_per_person": 0.55400942835819
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH02",
+      "faction": "Rhun",
+      "area": 104468.86,
+      "grain": 314109.12,
+      "pop": 566974.3472291703,
+      "settled": 363445.0943776733,
+      "pastoral": 203529.25285149697,
+      "military": 32572.2000099163,
+      "cereal_per_person": 0.5540094036618513
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH03",
+      "faction": "Rhun",
+      "area": 299260.696,
+      "grain": 140971.6,
+      "pop": 1624150.371373318,
+      "settled": 1041122.0329316141,
+      "pastoral": 583028.3384417038,
+      "military": 93306.07460652638,
+      "cereal_per_person": 0.08679713558837532
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH04",
+      "faction": "Rhun",
+      "area": 376360.852,
+      "grain": 177290.88,
+      "pop": 2042589.0393109904,
+      "settled": 1309351.948276276,
+      "pastoral": 733237.0910347144,
+      "military": 117345.02460586347,
+      "cereal_per_person": 0.08679713666719961
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH05",
+      "faction": "Rhun",
+      "area": 94587.404,
+      "grain": 44556.92,
+      "pop": 513345.61934534175,
+      "settled": 329067.70470855245,
+      "pastoral": 184277.9146367893,
+      "military": 29491.274639225092,
+      "cereal_per_person": 0.08679711742124623
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Minimal",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 1310410.4254941181,
+      "settled": 840006.6830090502,
+      "pastoral": 470403.7424850679,
+      "military": 75281.97824622485,
+      "cereal_per_person": 0.08679714216796769
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Minimal",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 987632.9390665888,
+      "settled": 633098.037863198,
+      "pastoral": 354534.9012033908,
+      "military": 56738.68277263625,
+      "cereal_per_person": 0.55400942835819
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Central",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 1917324.3929087468,
+      "settled": 1229054.0980184276,
+      "pastoral": 688270.2948903192,
+      "military": 110148.67588792733,
+      "cereal_per_person": 0.05932218899455338
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Central",
+      "sector": "KH02",
+      "faction": "Khand",
+      "area": 302148.152,
+      "grain": 908476.4,
+      "pop": 2399301.107025467,
+      "settled": 1538013.53014453,
+      "pastoral": 861287.5768809367,
+      "military": 137837.8332705391,
+      "cereal_per_person": 0.3786420959586367
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Central",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 1445053.1592790876,
+      "settled": 926316.1277430049,
+      "pastoral": 518737.0315360826,
+      "military": 83017.09020703688,
+      "cereal_per_person": 0.3786420980339351
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Central",
+      "sector": "RH02",
+      "faction": "Rhun",
+      "area": 104468.86,
+      "grain": 314109.12,
+      "pop": 829567.3820559673,
+      "settled": 531773.9628563893,
+      "pastoral": 297793.419199578,
+      "military": 47657.94929185365,
+      "cereal_per_person": 0.37864208115502834
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Central",
+      "sector": "RH03",
+      "faction": "Rhun",
+      "area": 299260.696,
+      "grain": 140971.6,
+      "pop": 2376372.3671624893,
+      "settled": 1523315.6199759548,
+      "pastoral": 853056.7471865346,
+      "military": 136520.59642474158,
+      "cereal_per_person": 0.059322184497679266
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 1917324.3929087468,
+      "settled": 1229054.0980184276,
+      "pastoral": 688270.2948903192,
+      "military": 110148.67588792733,
+      "cereal_per_person": 0.05932218899455338
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "sector": "KH02",
+      "faction": "Khand",
+      "area": 302148.152,
+      "grain": 908476.4,
+      "pop": 2399301.107025467,
+      "settled": 1538013.53014453,
+      "pastoral": 861287.5768809367,
+      "military": 137837.8332705391,
+      "cereal_per_person": 0.3786420959586367
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "sector": "KH03",
+      "faction": "Khand",
+      "area": 152102.904,
+      "grain": 71650.52,
+      "pop": 1207820.2813201,
+      "settled": 774243.7700769872,
+      "pastoral": 433576.51124311273,
+      "military": 69388.26063552033,
+      "cereal_per_person": 0.059322169952046845
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 1445053.1592790876,
+      "settled": 926316.1277430049,
+      "pastoral": 518737.0315360826,
+      "military": 83017.09020703688,
+      "cereal_per_person": 0.3786420980339351
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "sector": "RH02",
+      "faction": "Rhun",
+      "area": 104468.86,
+      "grain": 314109.12,
+      "pop": 829567.3820559673,
+      "settled": 531773.9628563893,
+      "pastoral": 297793.419199578,
+      "military": 47657.94929185365,
+      "cereal_per_person": 0.37864208115502834
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "sector": "RH03",
+      "faction": "Rhun",
+      "area": 299260.696,
+      "grain": 140971.6,
+      "pop": 2376372.3671624893,
+      "settled": 1523315.6199759548,
+      "pastoral": 853056.7471865346,
+      "military": 136520.59642474158,
+      "cereal_per_person": 0.059322184497679266
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "sector": "RH04",
+      "faction": "Rhun",
+      "area": 376360.852,
+      "grain": 177290.88,
+      "pop": 2988610.067172107,
+      "settled": 1915775.6840846841,
+      "pastoral": 1072834.3830874227,
+      "military": 171693.13803227906,
+      "cereal_per_person": 0.059322185235010205
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "sector": "RH05",
+      "faction": "Rhun",
+      "area": 94587.404,
+      "grain": 44556.92,
+      "pop": 751100.6161237917,
+      "settled": 481474.75392550754,
+      "pastoral": 269625.8621982841,
+      "military": 43150.09949835841,
+      "cereal_per_person": 0.0593221720812121
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Minimal",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 1917324.3929087468,
+      "settled": 1229054.0980184276,
+      "pastoral": 688270.2948903192,
+      "military": 110148.67588792733,
+      "cereal_per_person": 0.05932218899455338
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Minimal",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 1445053.1592790876,
+      "settled": 926316.1277430049,
+      "pastoral": 518737.0315360826,
+      "military": 83017.09020703688,
+      "cereal_per_person": 0.3786420980339351
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Central",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 750812.986294617,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.15148896206673867
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Central",
+      "sector": "KH02",
+      "faction": "Khand",
+      "area": 302148.152,
+      "grain": 908476.4,
+      "pop": 939552.2405328873,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.9669248401608175
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Central",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 565874.3412880787,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.9669248454604332
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Central",
+      "sector": "RH02",
+      "faction": "Rhun",
+      "area": 104468.86,
+      "grain": 314109.12,
+      "pop": 324853.721027943,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.96692480235737
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Central",
+      "sector": "RH03",
+      "faction": "Rhun",
+      "area": 299260.696,
+      "grain": 140971.6,
+      "pop": 930573.4804898998,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.15148895058323134
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 750812.986294617,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.15148896206673867
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "sector": "KH02",
+      "faction": "Khand",
+      "area": 302148.152,
+      "grain": 908476.4,
+      "pop": 939552.2405328873,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.9669248401608175
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "sector": "KH03",
+      "faction": "Khand",
+      "area": 152102.904,
+      "grain": 71650.52,
+      "pop": 472975.33775668655,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.15148891343856768
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 565874.3412880787,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.9669248454604332
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH02",
+      "faction": "Rhun",
+      "area": 104468.86,
+      "grain": 314109.12,
+      "pop": 324853.721027943,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.96692480235737
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH03",
+      "faction": "Rhun",
+      "area": 299260.696,
+      "grain": 140971.6,
+      "pop": 930573.4804898998,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.15148895058323134
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH04",
+      "faction": "Rhun",
+      "area": 376360.852,
+      "grain": 177290.88,
+      "pop": 1170322.172764659,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.1514889524661271
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "sector": "RH05",
+      "faction": "Rhun",
+      "area": 94587.404,
+      "grain": 44556.92,
+      "pop": 294126.595731717,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.15148891887574117
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Minimal",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 750812.986294617,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.15148896206673867
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Minimal",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 565874.3412880787,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.9669248454604332
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Central",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 1307363.3483181628,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.08699944062705972
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Central",
+      "sector": "KH02",
+      "faction": "Khand",
+      "area": 302148.152,
+      "grain": 908476.4,
+      "pop": 1636008.147867746,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5553006573861151
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Central",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 985336.4114075414,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5553006604296611
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Central",
+      "sector": "RH02",
+      "faction": "Rhun",
+      "area": 104468.86,
+      "grain": 314109.12,
+      "pop": 565655.9705136137,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5553006356757624
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Central",
+      "sector": "RH03",
+      "faction": "Rhun",
+      "area": 299260.696,
+      "grain": 140971.6,
+      "pop": 1620373.7595342717,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.08699943403213226
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 1307363.3483181628,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.08699944062705972
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "sector": "KH02",
+      "faction": "Khand",
+      "area": 302148.152,
+      "grain": 908476.4,
+      "pop": 1636008.147867746,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5553006573861151
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "sector": "KH03",
+      "faction": "Khand",
+      "area": 152102.904,
+      "grain": 71650.52,
+      "pop": 823574.7550041133,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.08699941270011627
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 985336.4114075414,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5553006604296611
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "sector": "RH02",
+      "faction": "Rhun",
+      "area": 104468.86,
+      "grain": 314109.12,
+      "pop": 565655.9705136137,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5553006356757624
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "sector": "RH03",
+      "faction": "Rhun",
+      "area": 299260.696,
+      "grain": 140971.6,
+      "pop": 1620373.7595342717,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.08699943403213226
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "sector": "RH04",
+      "faction": "Rhun",
+      "area": 376360.852,
+      "grain": 177290.88,
+      "pop": 2037839.4384833004,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.08699943511347097
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "sector": "RH05",
+      "faction": "Rhun",
+      "area": 94587.404,
+      "grain": 44556.92,
+      "pop": 512151.94468460034,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.08699941582266096
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Minimal",
+      "sector": "KH01",
+      "faction": "Khand",
+      "area": 241451.988,
+      "grain": 113739.88,
+      "pop": 1307363.3483181628,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.08699944062705972
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Minimal",
+      "sector": "RH01",
+      "faction": "Rhun",
+      "area": 181978.052,
+      "grain": 547157.96,
+      "pop": 985336.4114075414,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5553006604296611
+    }
+  ],
+  "totals": [
+    {
+      "profile": "core_area_weighted",
+      "preset": "Minimal",
+      "faction": "Khand",
+      "pop": 1310410.4254941181,
+      "grain": 113739.88,
+      "settled": 840006.6830090502,
+      "pastoral": 470403.7424850679,
+      "military": 75281.97824622485,
+      "cereal_per_person": 0.08679714216796769
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "pop": 987632.9390665888,
+      "grain": 547157.96,
+      "settled": 633098.037863198,
+      "pastoral": 354534.9012033908,
+      "military": 56738.68277263625,
+      "cereal_per_person": 0.55400942835819
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Central",
+      "faction": "Khand",
+      "pop": 2950231.6243346157,
+      "grain": 1022216.28,
+      "settled": 1891174.1181632155,
+      "pastoral": 1059057.5061714002,
+      "military": 169488.32872779988,
+      "cereal_per_person": 0.3464867882129583
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Central",
+      "faction": "Rhun",
+      "pop": 3178757.6576690767,
+      "grain": 1002238.6799999999,
+      "settled": 2037665.1651724852,
+      "pastoral": 1141092.4924965915,
+      "military": 182616.95738907892,
+      "cereal_per_person": 0.3152925727389117
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "faction": "Khand",
+      "pop": 3775725.88843457,
+      "grain": 1093866.8,
+      "settled": 2420337.1079708785,
+      "pastoral": 1355388.7804636913,
+      "military": 216912.2808143556,
+      "cereal_per_person": 0.28971033182006795
+    },
+    {
+      "profile": "core_area_weighted",
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "pop": 5734692.316325408,
+      "grain": 1224086.48,
+      "settled": 3676084.818157314,
+      "pastoral": 2058607.4981680952,
+      "military": 329453.2566341675,
+      "cereal_per_person": 0.21345286067315153
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Minimal",
+      "faction": "Khand",
+      "pop": 1917324.3929087468,
+      "grain": 113739.88,
+      "settled": 1229054.0980184276,
+      "pastoral": 688270.2948903192,
+      "military": 110148.67588792733,
+      "cereal_per_person": 0.05932218899455338
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "pop": 1445053.1592790876,
+      "grain": 547157.96,
+      "settled": 926316.1277430049,
+      "pastoral": 518737.0315360826,
+      "military": 83017.09020703688,
+      "cereal_per_person": 0.3786420980339351
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Central",
+      "faction": "Khand",
+      "pop": 4316625.499934213,
+      "grain": 1022216.28,
+      "settled": 2767067.6281629577,
+      "pastoral": 1549557.871771256,
+      "military": 247986.50915846642,
+      "cereal_per_person": 0.2368091186079448
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Central",
+      "faction": "Rhun",
+      "pop": 4650992.908497544,
+      "grain": 1002238.6799999999,
+      "settled": 2981405.710575349,
+      "pastoral": 1669587.1979221953,
+      "military": 267195.6359236321,
+      "cereal_per_person": 0.21548918687209156
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "faction": "Khand",
+      "pop": 5524445.781254313,
+      "grain": 1093866.8,
+      "settled": 3541311.398239945,
+      "pastoral": 1983134.3830143688,
+      "military": 317374.76979398675,
+      "cereal_per_person": 0.1980048032531582
+    },
+    {
+      "profile": "core_equal_province",
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "pop": 8390703.591793442,
+      "grain": 1224086.48,
+      "settled": 5378656.148585541,
+      "pastoral": 3012047.443207902,
+      "military": 482038.8734542696,
+      "cereal_per_person": 0.14588603525420946
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Minimal",
+      "faction": "Khand",
+      "pop": 750812.986294617,
+      "grain": 113739.88,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.15148896206673867
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "pop": 565874.3412880787,
+      "grain": 547157.96,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.9669248454604332
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Central",
+      "faction": "Khand",
+      "pop": 1690365.226827504,
+      "grain": 1022216.28,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.604731015390388
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Central",
+      "faction": "Rhun",
+      "pop": 1821301.5428059213,
+      "grain": 1002238.6799999999,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5502870647415901
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "faction": "Khand",
+      "pop": 2163340.5645841905,
+      "grain": 1093866.8,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5056378167670743
+    },
+    {
+      "profile": "broad_area_weighted",
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "pop": 3285750.3113022973,
+      "grain": 1224086.48,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.37254397444303583
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Minimal",
+      "faction": "Khand",
+      "pop": 1307363.3483181628,
+      "grain": 113739.88,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.08699944062705972
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "pop": 985336.4114075414,
+      "grain": 547157.96,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.5553006604296611
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Central",
+      "faction": "Khand",
+      "pop": 2943371.496185909,
+      "grain": 1022216.28,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.34729434640670137
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Central",
+      "faction": "Rhun",
+      "pop": 3171366.141455427,
+      "grain": 1002238.6799999999,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.3160274264453253
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "faction": "Khand",
+      "pop": 3766946.2511900226,
+      "grain": 1093866.8,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.29038556089151385
+    },
+    {
+      "profile": "broad_equal_province",
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "pop": 5721357.524623328,
+      "grain": 1224086.48,
+      "settled": null,
+      "pastoral": null,
+      "military": null,
+      "cereal_per_person": 0.21395035614044922
+    }
+  ],
+  "grain": [
+    {
+      "region": "England",
+      "period": "1300–09",
+      "basis": "arable net-of-seed kcal wheat equivalent",
+      "t": 0.24218823529411765
+    },
+    {
+      "region": "England",
+      "period": "1380–89",
+      "basis": "same",
+      "t": 0.38679264705882355
+    },
+    {
+      "region": "England",
+      "period": "1450–59",
+      "basis": "same",
+      "t": 0.3261382352941177
+    },
+    {
+      "region": "Italy",
+      "period": "1861–70",
+      "basis": "gross cereal / approximate 26m residents, inherited",
+      "t": 0.2531038461538462
+    },
+    {
+      "region": "Urals",
+      "period": "1802–11",
+      "basis": "net grain volume * approximate .126t/chetvert",
+      "t": 0.25074
+    },
+    {
+      "region": "Central Black Earth",
+      "period": "1802–11",
+      "basis": "same",
+      "t": 0.5241600000000001
+    },
+    {
+      "region": "Central Black Earth",
+      "period": "1841–50",
+      "basis": "same",
+      "t": 0.48006
+    },
+    {
+      "region": "Baltic provinces",
+      "period": "1841–50",
+      "basis": "same",
+      "t": 0.27216
+    },
+    {
+      "region": "European Russia",
+      "period": "1883–87",
+      "basis": "gross grain",
+      "t": 0.456
+    },
+    {
+      "region": "European Russia",
+      "period": "1909–13",
+      "basis": "gross grain",
+      "t": 0.515
+    }
+  ],
+  "dwarf": {
+    "minimum_iron_hills_departure": 501,
+    "illustrative_eligible_fraction": 0.56,
+    "minimum_if_uniform_ages_and_male_only": 894.6428571428571,
+    "population_inverse": [
+      {
+        "rate": 0.01,
+        "population": 50100
+      },
+      {
+        "rate": 0.03362068965517241,
+        "population": 14901.538461538463
+      },
+      {
+        "rate": 0.05,
+        "population": 10020
+      },
+      {
+        "rate": 0.1,
+        "population": 5010
+      }
+    ],
+    "mining_towns": [
+      {
+        "name": "Kutna Hora",
+        "period": "late 14th c",
+        "low": 8000,
+        "high": 10000
+      },
+      {
+        "name": "Kutna Hora",
+        "period": "c1500",
+        "pop": 18000
+      },
+      {
+        "name": "Freiberg",
+        "period": "1550",
+        "pop": 9200
+      },
+      {
+        "name": "Annaberg",
+        "period": "1550",
+        "pop": 12000
+      },
+      {
+        "name": "Jachymov",
+        "period": "1533",
+        "pop": 18000
+      }
+    ],
+    "scope": "No new Dwarf census. Inverse conditional population at 501 minimum, not estimate; uniform ages 0–250, males2/3, service30–239 based on later average and late senescence illustrative only, not source-derived age distribution; no extrapolation backward 3 millennia."
+  }
+}
