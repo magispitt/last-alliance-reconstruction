@@ -1,0 +1,172 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "source": {
+    "path": "research/proposals/SA3429_scale_economy_replay_20261203.json",
+    "ref": "1e5b2c183578299c39b027181cd4a169f250fb5b",
+    "blob": "45e15f3e9fa624e424e54349cb674249747e4bbd"
+  },
+  "scope": "Owner prefers lifetime training (age adjustments included), no accepted parameter changes. 25% long-lived Gondor/Arnor unsupported owner-approved. Observations are distinct training/enrollment proxies, not direct transfer; training sensitivities keep Falkirk field fixed. No off-map area or army adopted.",
+  "training_sources": [
+    {
+      "url": "https://history.state.gov/historicaldocuments/frus1864p4/d208",
+      "description": "1864 US diplomatic report, Prussia 1855 required annual recruits 55179 / 147614 twenty-year-old men; required intake not trained adult census."
+    },
+    {
+      "url": "https://www.cambridge.org/core/journals/central-european-history/article/abs/prussian-landwehr-and-its-critics-18131819/3AD3D0D610739EE46976E4B5AA22F6C7",
+      "description": "1830 Landwehr mobilization 45% active service, 44% shorter training, 11% none; selected registered reserve not all men."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/44443/MilitarySchools3.html",
+      "description": "Henry Barnard, Military Schools and Courses of Instruction, Swiss report pp690–692: 422k men20–44, 125126 federal armed and instructed 1853, approx150k Landwehr additional, 275k total; mixed reporting years and rounded figures. 29.65%/65.17% age-cohort ratios, not precisely same age band as model."
+    }
+  ],
+  "rows": [
+    {
+      "human_training_proxy": 0.25,
+      "h": 0.02252406578869213,
+      "training_elf": 0.9946060627786447,
+      "training_dunedain": 0.6770953799145465,
+      "mobilization_fixed_falkirk": 0.11716231559262669,
+      "elf_rate": 0.057565788391495405,
+      "elf_field": 152179.0535047804,
+      "good_field": 386571.8173475383,
+      "prussian_commitment_if_same_training": 0.6411188779515671
+    },
+    {
+      "human_training_proxy": 0.3738060075602585,
+      "h": 0.03825123266043472,
+      "training_elf": 0.9968238044009612,
+      "training_dunedain": 0.7967478139562428,
+      "mobilization_fixed_falkirk": 0.07835769973128362,
+      "elf_rate": 0.03858562036639753,
+      "elf_field": 102003.69612449632,
+      "good_field": 308690.3829357562,
+      "prussian_commitment_if_same_training": 0.4287778051883082
+    },
+    {
+      "human_training_proxy": 0.2965071090047393,
+      "h": 0.02794434334179388,
+      "training_elf": 0.995652308041457,
+      "training_dunedain": 0.7304130279758396,
+      "mobilization_fixed_falkirk": 0.09878541865816949,
+      "elf_rate": 0.048587657093475414,
+      "elf_field": 128444.75642745283,
+      "good_field": 351072.36858759035,
+      "prussian_commitment_if_same_training": 0.5405594490664637
+    },
+    {
+      "human_training_proxy": 0.6516587677725119,
+      "h": 0.10231958400684737,
+      "training_elf": 0.9988126085732937,
+      "training_dunedain": 0.9219312984993386,
+      "mobilization_fixed_falkirk": 0.04494772470917133,
+      "elf_rate": 0.0221777322802212,
+      "elf_field": 58628.334668740295,
+      "good_field": 230896.89120000642,
+      "prussian_commitment_if_same_training": 0.24595651499596485
+    }
+  ],
+  "east": [
+    {
+      "preset": "Minimal",
+      "faction": "Harad",
+      "area": 155102,
+      "pop": 1201814.4513501602,
+      "grain": 304183.86,
+      "field": 7384.029468041239,
+      "cereal_crosscheck": 1255981.1570970563,
+      "ratio": 1.0450707725190385
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Khand",
+      "area": 241451.986,
+      "pop": 99954.94371449688,
+      "grain": 113739.87,
+      "field": 9995.49437144969,
+      "cereal_crosscheck": 469634.1664237831,
+      "ratio": 4.698458615165726
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "area": 181978.051,
+      "pop": 75334.25649677134,
+      "grain": 547157.95,
+      "field": 7533.425649677134,
+      "cereal_crosscheck": 2259225.966676382,
+      "ratio": 29.989357720324847
+    },
+    {
+      "preset": "Central",
+      "faction": "Harad",
+      "area": 704154.035,
+      "pop": 3535830.4648441654,
+      "grain": 894932.29,
+      "field": 21724.3820933222,
+      "cereal_crosscheck": 3695193.0753910425,
+      "ratio": 1.0450707725190385
+    },
+    {
+      "preset": "Central",
+      "faction": "Khand",
+      "area": 543600.138,
+      "pop": 225036.54700517864,
+      "grain": 1022216.27,
+      "field": 22503.654700517865,
+      "cereal_crosscheck": 4220751.139123676,
+      "ratio": 18.755847418093143
+    },
+    {
+      "preset": "Central",
+      "faction": "Rhun",
+      "area": 585707.61,
+      "pop": 242467.9629295014,
+      "grain": 1002238.69,
+      "field": 24246.79629295014,
+      "cereal_crosscheck": 4138263.3173030214,
+      "ratio": 17.067258153631784
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Harad",
+      "area": 1043039.647,
+      "pop": 6558728.345008889,
+      "grain": 1660039.3699999999,
+      "field": 40297.27161128343,
+      "cereal_crosscheck": 6854335.298260953,
+      "ratio": 1.0450707725190382
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khand",
+      "area": 695703.044,
+      "pop": 288003.25794389675,
+      "grain": 1093866.81,
+      "field": 28800.325794389675,
+      "cereal_crosscheck": 4516597.631885747,
+      "ratio": 15.682453261572423
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "area": 1056655.867,
+      "pop": 437428.49028203025,
+      "grain": 1224086.5,
+      "field": 43742.849028203025,
+      "cereal_crosscheck": 5054277.300106869,
+      "ratio": 11.554522424563942
+    }
+  ],
+  "offmap": {
+    "primary_interview": "https://fanac.org/fanzines/Niekas/Niekas18.pdf#page=42",
+    "note": "Resnick Tolkien interview Niekas18 p41 (1967 publication), East analogized to Asia, south of Harad Africa; search extract only PDF unavailable; no exact geographic identity or boundaries. Letter131 uncharted eastern/southern realms; late Blue Wizard conception Peoples of Middle-earth Last Writings, and Nature of Middle-earth Note on Delay of Gil-galad and Númenóreans, https://beta.tolkiengateway.net/wiki/Blue_wizards, secondary quote inspected: East could have outnumbered West absent interference; not a troop ratio for actual battle. Khand Variag homeland; no extent. No whole-continent automatic allegiance.",
+    "fonstad": {
+      "area_mi2": 486776,
+      "area_km2": 1260744.0523969166,
+      "scope": "T.A.1050 tributary Harad, not all Harad or SA border; secondary cartographic reconstruction, https://anyflip.com/lgifl/nrqa/basic/201-228. PDF not accessible. No direct transfer."
+    },
+    "dorwinion": "NE10 independent, 3232235 proxy, not automatically Easterling; same area must not double count.",
+    "method": "Off-map contribution = additional disjoint area * region-specific density * institutional rate * allegiance fraction * deployment fraction; keep unknowns explicit. Use normalized 100000km² per scenario, not claim area."
+  }
+}
