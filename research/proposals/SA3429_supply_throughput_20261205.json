@@ -9749,6 +9749,13 @@
       "actualHistoricalDelivery": null
     }
   ],
+  "syntheticControls": {
+    "sharedBottleneck": 60,
+    "neutralTransitDenied": 10,
+    "hostileDemandDenied": 0,
+    "siegeLocalOnly": 10,
+    "invalidEntryRejected": true
+  },
   "test": "PASS",
   "sourceBlobs": {
     "map": "7d6451ec1df6220f3837d7f8bb7431487a247b88",
@@ -9756,5 +9763,5 @@
     "csv": "b8f3e37c29af5b5a2e866e17e4211686cef8ba11",
     "setup": "c5739eb713ad9b5ba20c5fd162231dfd1b7d679c"
   },
-  "modelCommit": "bb0bacf81480f3aedd4d8ae90fac83a9b4b01abc"
+  "modelCommit": "def81f751f78d1198db80933b2427a004c59c86d"
 }
