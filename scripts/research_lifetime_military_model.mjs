@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 export function calculate(input,options={}){
- const p=input.institutions.parameters;
+ const p=input.institutions.parameters,egypt=input.terrain.egypt;
  const presets=["Minimal","Central","Maximal"],good=["Gondor","Arnor","Lindon","Imladris","Greenwood","Lorinand","Khazad-dum"],evil=["Mordor","Umbar","Harad","Khand","Rhun"],men=["Gondor","Arnor","Umbar"],elves=["Lindon","Imladris","Greenwood","Lorinand","Khazad-dum"];
  const finite=(v,n)=>{if(typeof v!=="number"||!Number.isFinite(v)||v<0)throw Error(n+" must be finite nonnegative");return v};
  const fraction=(v,n)=>{finite(v,n);if(v>1)throw Error(n+" must be <=1");return v};
@@ -20,7 +20,7 @@ export function calculate(input,options={}){
    if(!Array.isArray(o.trainingCohorts))throw Error("trainingCohorts must be array");
    let n=0;training=0;
    for(const c of o.trainingCohorts){
-    const count=finite(c.eligibleCount,"eligibleCount"),years=finite(c.eligibleYears,"eligibleYears"),initial=fraction(c.initialTrainingFraction??o.initialTrainingFraction??0,"initialTrainingFraction"),hazard=finite(c.annualTrainingHazard??o.annualTrainingHazard??0,"annualTrainingHazard");
+    const count=finite(c.eligibleCount,"eligibleCount"),years=finite(c.eligibleYears,"eligibleYears"),initial=fraction(c.initialTrainingFraction??o.initialTrainingFraction,"initialTrainingFraction"),hazard=finite(c.annualTrainingHazard??o.annualTrainingHazard,"annualTrainingHazard");
     n+=count;training+=count*(1-(1-initial)*Math.exp(-hazard*years));
    }
    if(n>P+1e-8)throw Error("eligible cohorts exceed population");
@@ -68,7 +68,7 @@ export function calculate(input,options={}){
   const q=Q-(o.excludeCoreCereal===true?(coreExcluded??0):0);if(q<0)throw Error("negative adjusted cereal");
   const calorieNeed=(P-(pre??0))*p.edible_cereal_t_person_year+(pre??0)*p.edible_cereal_t_soldier_year;
   const food=[.55,.8].map(e=>({conversion:e,balance:q*e-calorieNeed}));
-  result.push({preset:f.preset,faction:f.faction,alignment:good.includes(f.faction)?"Good":evil.includes(f.faction)?"Evil":"Independent",method,population:P,netCereal:q,institution,land,naval,finance,institutionPreSupply,preDelivery:beforeDelivery,conditionalExpedition:pre,explicitTrainingPool:training,explicitReadyPool:ready,explicitReadinessFraction:readiness,explicitDomesticLand:domestic,deliveryCap,horse,nominalInstitutionCases:f.faction==="Mordor"?[P/15,P*.1]:f.faction==="Harad"?[P*24000/4200000,P*24000/4000000,Q/.4*24000/(3637000*.6368)]:null,foodDiagnostic:{basis:pre===null?"civilian_only":"conditional_expedition",edibleCerealDemand:calorieNeed,requiredConversion:q===0?null:calorieNeed/q,cases:food},transportGrainDemand:pre===null?null:pre*ration*days,actualDeployment:null,unresolved});
+  result.push({preset:f.preset,faction:f.faction,alignment:good.includes(f.faction)?"Good":evil.includes(f.faction)?"Evil":"Independent",method,population:P,netCereal:q,institution,land,naval,finance,institutionPreSupply,preDelivery:beforeDelivery,conditionalExpedition:pre,explicitTrainingPool:training,explicitReadyPool:ready,explicitReadinessFraction:readiness,explicitDomesticLand:domestic,deliveryCap,horse,nominalInstitutionCases:f.faction==="Mordor"?[P/15,P*.1]:f.faction==="Harad"?[...egypt.population_estimates.map(n=>P*egypt.quota/n).sort((a,b)=>a-b),Q/.4*egypt.quota/(egypt.feddans*egypt.ha_per_feddan_later_medieval)]:null,foodDiagnostic:{basis:pre===null?"civilian_only":"conditional_expedition",edibleCerealDemand:calorieNeed,requiredConversion:q===0?null:calorieNeed/q,cases:food},transportGrainDemand:pre===null?null:pre*ration*days,actualDeployment:null,unresolved});
  }
  const aggregates=presets.map(preset=>({preset,alignments:Object.fromEntries(["Good","Evil","Independent"].map(a=>{const rr=result.filter(x=>x.preset===preset&&x.alignment===a);const known=rr.filter(x=>x.conditionalExpedition!==null);return [a,{completeConditionalSum:known.length===rr.length?known.reduce((s,x)=>s+x.conditionalExpedition,0):null,knownConditionalSubtotal:known.reduce((s,x)=>s+x.conditionalExpedition,0),unknownFactions:rr.filter(x=>x.conditionalExpedition===null).map(x=>x.faction),actualDeployment:null}]}))}));
  return {classification:"CONDITIONAL_CASE",scope:"Not a historical deployment or adopted gameplay rule; no assumption that positive food balance is accessible grain. Training/domestic/delivery inputs absent = unresolved, not verified unlimited. Defaults reproduce prior cases. Horse adult-only case is an optional diagnostic, not actual serviceability. No automatic substitution of unmounted cavalry.",rows:result,aggregates};
@@ -88,6 +88,7 @@ export function selfTest(input){
  assert(eq(get("Mordor").conditionalExpedition,116705)&&eq(get("Mordor").netCereal,815290.8),"explicit commitment/core");
  assert(eq(get("Harad").conditionalExpedition,10500),"explicit Harad");
  let rejected=false;try{calculate(input,{rows:{"Central/Gondor":{commitment:1.2}}})}catch(e){rejected=true}assert(rejected,"invalid commitment");
+ rejected=false;try{calculate(input,{rows:{"Central/Lindon":{trainingCohorts:[{eligibleCount:12000,eligibleYears:50}]}}})}catch(e){rejected=true}assert(rejected,"unspecified training rates rejected");
  return {result:"PASS",replayRows:39,aggregateCases:3,explicitConstraintCases:7,invalidInputRejected:true};
 }
 const paths={
