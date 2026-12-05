@@ -1,0 +1,4931 @@
+{
+  "classification": "DRAFT_CAMPAIGN_ROSTERS / SOURCE-VERIFIED PROFILE COSTS / CONDITIONAL EPOCH ADAPTATIONS",
+  "date": "2026-12-05",
+  "source": {
+    "path": "research/proposals/EVS_LA_opening_point_budgets_and_roster_contract_20261205.json",
+    "blob": "c262c437e91230939a409fadae722b21e8dfe28e"
+  },
+  "rules": {
+    "source": "Games Workshop WotR 2009, local supplied 17 War of the Ring.pdf printed pp24–25,64,85–86 and profile pages listed in catalog, visually inspected",
+    "rarity": "Rare formation AND company counts each no greater than Common; single monster treated as one company per p24. Legendary and Epic separate; unique across entire campaign.",
+    "objective": "All selected eligible type counts within each rarity differ by at most one; at least one of each included type; max rare formation count under both rarity inequalities; maximize spend as tie-break; minimize nonuniform extra formation counts as final tie-break. Enumerate all remainder masks with binary search of feasible balanced rare blocks. Max size and all listed full command costs. Bow/melee variants only distinguished where included as separate role; no independent role ratios across profile alternatives not selected.",
+    "scale": "Unscaled 1:1 reference points, floor once per faction. No new tabletop representation scale."
+  },
+  "catalog": {
+    "he": {
+      "id": "he",
+      "name": "High Elf Regiment",
+      "page": 121,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 55,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 430,
+      "note": ""
+    },
+    "ha": {
+      "id": "ha",
+      "name": "High Elf Archer Regiment",
+      "page": 121,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 60,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 460,
+      "note": ""
+    },
+    "hc": {
+      "id": "hc",
+      "name": "High Elf Cohort",
+      "page": 122,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 60,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 340,
+      "note": ""
+    },
+    "wood": {
+      "id": "wood",
+      "name": "Wood Elf Warband (glaives)",
+      "page": 121,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 45,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 370,
+      "note": ""
+    },
+    "woodbow": {
+      "id": "woodbow",
+      "name": "Wood Elf Warband (longbows)",
+      "page": 121,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 45,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 370,
+      "note": ""
+    },
+    "sent": {
+      "id": "sent",
+      "name": "Mirkwood Sentinels",
+      "page": 122,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 50,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35
+      },
+      "fullCost": 285,
+      "note": ""
+    },
+    "gal": {
+      "id": "gal",
+      "name": "Galadhrim Regiment (shields)",
+      "page": 120,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 50,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15,
+        "Stormcaller": 100
+      },
+      "fullCost": 500,
+      "note": ""
+    },
+    "galbow": {
+      "id": "galbow",
+      "name": "Galadhrim Archer Regiment",
+      "page": 120,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 50,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15,
+        "Stormcaller": 100
+      },
+      "fullCost": 500,
+      "note": ""
+    },
+    "galk": {
+      "id": "galk",
+      "name": "Galadhrim Knight Regiment",
+      "page": 122,
+      "category": "Rare",
+      "maxCompanies": 6,
+      "companyPoints": 50,
+      "modelsPerCompany": 2,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 400,
+      "note": "Bow/shield exchange free; choose shields"
+    },
+    "galguard": {
+      "id": "galguard",
+      "name": "Guards of the Galadhrim Court",
+      "page": 123,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 70,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15,
+        "Stormcaller": 100
+      },
+      "fullCost": 480,
+      "note": "Second Age royal guard analogue, not proof of named Third Age formation"
+    },
+    "dw": {
+      "id": "dw",
+      "name": "Dwarf Warrior Kinband (shields)",
+      "page": 132,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 40,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15,
+        "Shieldbearer": 25
+      },
+      "fullCost": 365,
+      "note": ""
+    },
+    "dwa": {
+      "id": "dwa",
+      "name": "Dwarf Archer Kinband",
+      "page": 132,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 35,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15,
+        "Shieldbearer": 25
+      },
+      "fullCost": 335,
+      "note": ""
+    },
+    "dwr": {
+      "id": "dwr",
+      "name": "Dwarf Ranger Kinband (bows)",
+      "page": 133,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 40,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Horn": 15
+      },
+      "fullCost": 305,
+      "note": ""
+    },
+    "khaz": {
+      "id": "khaz",
+      "name": "Khazâd Guard Kinband",
+      "page": 133,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 50,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15,
+        "Shieldbearer": 25
+      },
+      "fullCost": 325,
+      "note": ""
+    },
+    "iron": {
+      "id": "iron",
+      "name": "Iron Guard Kinband",
+      "page": 133,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 50,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15,
+        "Shieldbearer": 25
+      },
+      "fullCost": 325,
+      "note": ""
+    },
+    "vault": {
+      "id": "vault",
+      "name": "Vault Warden Kinband",
+      "page": 134,
+      "category": "Rare",
+      "maxCompanies": 3,
+      "companyPoints": 70,
+      "modelsPerCompany": 8,
+      "command": {},
+      "fullCost": 210,
+      "note": ""
+    },
+    "dball": {
+      "id": "dball",
+      "name": "Dwarf Ballista",
+      "page": 134,
+      "category": "Rare",
+      "maxCompanies": 3,
+      "companyPoints": 60,
+      "modelsPerCompany": null,
+      "command": {},
+      "fullCost": 180,
+      "note": "Artillery: 3 engines per full formation; crew count not inferred"
+    },
+    "anc": {
+      "id": "anc",
+      "name": "Iron Guard Ancients",
+      "page": 135,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 60,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15,
+        "Shieldbearer": 25
+      },
+      "fullCost": 365,
+      "note": ""
+    },
+    "ered": {
+      "id": "ered",
+      "name": "Ered Luin Rangers",
+      "page": 135,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 60,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 340,
+      "note": ""
+    },
+    "king": {
+      "id": "king",
+      "name": "King's Champion",
+      "page": 135,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 175,
+      "modelsPerCompany": 1,
+      "command": {},
+      "fullCost": 175,
+      "note": ""
+    },
+    "num": {
+      "id": "num",
+      "name": "Númenórean Warriors",
+      "page": 95,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 25,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 250,
+      "note": ""
+    },
+    "numa": {
+      "id": "numa",
+      "name": "Númenórean Archers",
+      "page": 95,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 280,
+      "note": ""
+    },
+    "arn": {
+      "id": "arn",
+      "name": "Warriors of Arnor",
+      "page": 96,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 25,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 250,
+      "note": ""
+    },
+    "arna": {
+      "id": "arna",
+      "name": "Rangers of Arnor",
+      "page": 96,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50
+      },
+      "fullCost": 230,
+      "note": ""
+    },
+    "numk": {
+      "id": "numk",
+      "name": "Minas Tirith Knights (shields)",
+      "page": 94,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 2,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 280,
+      "note": "Generic Dúnedain cavalry analogue; not the later named formation"
+    },
+    "cit": {
+      "id": "cit",
+      "name": "Citadel Guards",
+      "page": 96,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 35,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 310,
+      "note": "Generic royal heavy infantry analogue"
+    },
+    "citbow": {
+      "id": "citbow",
+      "name": "Citadel Guards (longbows)",
+      "page": 96,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 40,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 340,
+      "note": "Generic elite archers analogue"
+    },
+    "fountain": {
+      "id": "fountain",
+      "name": "Guards of the Fountain Court",
+      "page": 98,
+      "category": "Rare",
+      "maxCompanies": 6,
+      "companyPoints": 35,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 310,
+      "note": "Generic royal guard analogue"
+    },
+    "avenger": {
+      "id": "avenger",
+      "name": "Avenger Bolt Thrower",
+      "page": 98,
+      "category": "Rare",
+      "maxCompanies": 6,
+      "companyPoints": 50,
+      "modelsPerCompany": null,
+      "command": {},
+      "fullCost": 300,
+      "note": "Generic siege artillery analogue; crew count not inferred"
+    },
+    "treb": {
+      "id": "treb",
+      "name": "Battlecry Trebuchet",
+      "page": 98,
+      "category": "Rare",
+      "maxCompanies": 3,
+      "companyPoints": 100,
+      "modelsPerCompany": null,
+      "command": {},
+      "fullCost": 300,
+      "note": "Generic siege engine analogue"
+    },
+    "mil": {
+      "id": "mil",
+      "name": "Oathsworn Militia",
+      "page": 110,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 20,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 280,
+      "note": "Native human levy analogue, not Rohirrim"
+    },
+    "milbow": {
+      "id": "milbow",
+      "name": "Oathsworn Bowmen",
+      "page": 111,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 20,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 280,
+      "note": "Native human archer analogue"
+    },
+    "rider": {
+      "id": "rider",
+      "name": "Riders of Rohan Éored",
+      "page": 110,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 30,
+      "modelsPerCompany": 2,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 370,
+      "note": "Northman cavalry analogue, not Rohan"
+    },
+    "out": {
+      "id": "out",
+      "name": "Outrider Éored",
+      "page": 111,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 35,
+      "modelsPerCompany": 2,
+      "command": {
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 260,
+      "note": "Northman scouts analogue"
+    },
+    "husc": {
+      "id": "husc",
+      "name": "Dunlending Huscarls",
+      "page": 172,
+      "category": "Rare",
+      "maxCompanies": 6,
+      "companyPoints": 25,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35
+      },
+      "fullCost": 235,
+      "note": "Native hostile elite analogue"
+    },
+    "wild": {
+      "id": "wild",
+      "name": "Wild Men of Dunland",
+      "page": 172,
+      "category": "Rare",
+      "maxCompanies": 9,
+      "companyPoints": 15,
+      "modelsPerCompany": 8,
+      "command": {},
+      "fullCost": 135,
+      "note": "Native hostile irregular analogue"
+    },
+    "orc": {
+      "id": "orc",
+      "name": "Mordor Orc Warband (shields)",
+      "page": 154,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 20,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Drummer": 15,
+        "Shaman": 100,
+        "Taskmaster": 25
+      },
+      "fullCost": 405,
+      "note": ""
+    },
+    "orcbow": {
+      "id": "orcbow",
+      "name": "Mordor Orc Warband (bows)",
+      "page": 154,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 20,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Drummer": 15,
+        "Shaman": 100,
+        "Taskmaster": 25
+      },
+      "fullCost": 405,
+      "note": ""
+    },
+    "mor": {
+      "id": "mor",
+      "name": "Morannon Orc Warband (shields)",
+      "page": 154,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 25,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Drummer": 15,
+        "Shaman": 100,
+        "Taskmaster": 25
+      },
+      "fullCost": 375,
+      "note": "Armoured Second Age Orc analogue, not a claim of distinct later breed"
+    },
+    "track": {
+      "id": "track",
+      "name": "Orc Tracker Warband",
+      "page": 154,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 8,
+      "command": {},
+      "fullCost": 180,
+      "note": ""
+    },
+    "warg": {
+      "id": "warg",
+      "name": "Warg Rider Warband (shields)",
+      "page": 155,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 25,
+      "modelsPerCompany": 2,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Drummer": 15,
+        "Shaman": 100,
+        "Taskmaster": 25
+      },
+      "fullCost": 450,
+      "note": ""
+    },
+    "stalk": {
+      "id": "stalk",
+      "name": "Morgul Stalker Warband",
+      "page": 155,
+      "category": "Rare",
+      "maxCompanies": 3,
+      "companyPoints": 35,
+      "modelsPerCompany": 8,
+      "command": {},
+      "fullCost": 105,
+      "note": "Generic stealth Orc analogue; Minas Morgul does not yet exist"
+    },
+    "troll": {
+      "id": "troll",
+      "name": "Mordor Troll",
+      "page": 156,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 100,
+      "modelsPerCompany": 1,
+      "command": {},
+      "fullCost": 100,
+      "note": ""
+    },
+    "tdrum": {
+      "id": "tdrum",
+      "name": "Mordor Troll Drummer",
+      "page": 156,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 150,
+      "modelsPerCompany": 1,
+      "command": {},
+      "fullCost": 150,
+      "note": ""
+    },
+    "tchief": {
+      "id": "tchief",
+      "name": "Mordor Troll Chieftain",
+      "page": 156,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 200,
+      "modelsPerCompany": 1,
+      "command": {},
+      "fullCost": 200,
+      "note": ""
+    },
+    "cat": {
+      "id": "cat",
+      "name": "War Catapult Battery",
+      "page": 157,
+      "category": "Rare",
+      "maxCompanies": 3,
+      "companyPoints": 100,
+      "modelsPerCompany": null,
+      "command": {},
+      "fullCost": 300,
+      "note": ""
+    },
+    "siege": {
+      "id": "siege",
+      "name": "Siege Bow Battery",
+      "page": 158,
+      "category": "Rare",
+      "maxCompanies": 3,
+      "companyPoints": 50,
+      "modelsPerCompany": null,
+      "command": {},
+      "fullCost": 150,
+      "note": ""
+    },
+    "ram": {
+      "id": "ram",
+      "name": "Mordor Battering Ram",
+      "page": 158,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 40,
+      "modelsPerCompany": null,
+      "command": {},
+      "fullCost": 40,
+      "note": "One ram model; crew count unknown"
+    },
+    "gob": {
+      "id": "gob",
+      "name": "Moria Goblin Warband (shields)",
+      "page": 182,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 20,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Drum": 75,
+        "Shaman": 100
+      },
+      "fullCost": 405,
+      "note": "Northern Orc analogue, not Moria occupation"
+    },
+    "gobbow": {
+      "id": "gobbow",
+      "name": "Moria Goblin Warband (shortbows)",
+      "page": 182,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 20,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Drum": 75,
+        "Shaman": 100
+      },
+      "fullCost": 405,
+      "note": "Northern Orc analogue"
+    },
+    "prowler": {
+      "id": "prowler",
+      "name": "Moria Prowler Warband",
+      "page": 183,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 20,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Drum": 75,
+        "Shaman": 100
+      },
+      "fullCost": 405,
+      "note": "Northern Orc analogue"
+    },
+    "pack": {
+      "id": "pack",
+      "name": "Warg Pack",
+      "page": 182,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 20,
+      "modelsPerCompany": 2,
+      "command": {
+        "Chieftain": 50
+      },
+      "fullCost": 230,
+      "note": ""
+    },
+    "spider": {
+      "id": "spider",
+      "name": "Giant Spider Brood",
+      "page": 183,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 35,
+      "modelsPerCompany": 2,
+      "command": {},
+      "fullCost": 315,
+      "note": "Conditional local beasts"
+    },
+    "bats": {
+      "id": "bats",
+      "name": "Cloud of Bats",
+      "page": 183,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 35,
+      "modelsPerCompany": 2,
+      "command": {},
+      "fullCost": 315,
+      "note": "Conditional local beasts"
+    },
+    "queen": {
+      "id": "queen",
+      "name": "Spider Queen",
+      "page": 184,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 145,
+      "modelsPerCompany": 1,
+      "command": {},
+      "fullCost": 145,
+      "note": "Conditional local beast"
+    },
+    "cave": {
+      "id": "cave",
+      "name": "Cave Troll",
+      "page": 184,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 75,
+      "modelsPerCompany": 1,
+      "command": {},
+      "fullCost": 75,
+      "note": ""
+    },
+    "giant": {
+      "id": "giant",
+      "name": "Stone Giant",
+      "page": 184,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 250,
+      "modelsPerCompany": 1,
+      "command": {},
+      "fullCost": 250,
+      "note": "Conditional alliance; no historical service established"
+    },
+    "brood": {
+      "id": "brood",
+      "name": "Spider Broodling Swarm",
+      "page": 185,
+      "category": "Rare",
+      "maxCompanies": 6,
+      "companyPoints": 40,
+      "modelsPerCompany": 2,
+      "command": {},
+      "fullCost": 240,
+      "note": "Conditional local beasts"
+    },
+    "blackshield": {
+      "id": "blackshield",
+      "name": "Gundabad Blackshields",
+      "page": 185,
+      "category": "Rare",
+      "maxCompanies": 9,
+      "companyPoints": 20,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Drum": 75,
+        "Shaman": 100
+      },
+      "fullCost": 405,
+      "note": "Generic northern elite Orcs"
+    },
+    "drake": {
+      "id": "drake",
+      "name": "Cave Drake",
+      "page": 185,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 160,
+      "modelsPerCompany": 1,
+      "command": {},
+      "fullCost": 160,
+      "note": "Conditional alliance"
+    },
+    "har": {
+      "id": "har",
+      "name": "Haradrim Warband",
+      "page": 192,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 25,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Hasharin": 50,
+        "Taskmaster": 25,
+        "Horn": 15
+      },
+      "fullCost": 400,
+      "note": ""
+    },
+    "harbow": {
+      "id": "harbow",
+      "name": "Haradrim Warband (bows)",
+      "page": 192,
+      "category": "Common",
+      "maxCompanies": 9,
+      "companyPoints": 30,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Hasharin": 50,
+        "Taskmaster": 25,
+        "Horn": 15
+      },
+      "fullCost": 445,
+      "note": ""
+    },
+    "harc": {
+      "id": "harc",
+      "name": "Haradrim Raider Warband",
+      "page": 192,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 25,
+      "modelsPerCompany": 2,
+      "command": {
+        "Captain": 50,
+        "Banner": 35
+      },
+      "fullCost": 235,
+      "note": ""
+    },
+    "serp": {
+      "id": "serp",
+      "name": "Serpent Guard Warband",
+      "page": 193,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Hasharin": 50,
+        "Horn": 15
+      },
+      "fullCost": 330,
+      "note": "Generic elite Haradrim, not Suladân's named retinue"
+    },
+    "serpc": {
+      "id": "serpc",
+      "name": "Serpent Rider Warband",
+      "page": 193,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 2,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 280,
+      "note": "Generic elite Haradrim cavalry"
+    },
+    "watch": {
+      "id": "watch",
+      "name": "Watcher Warband",
+      "page": 195,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 35,
+      "modelsPerCompany": 8,
+      "command": {},
+      "fullCost": 140,
+      "note": "Conditional southern specialists"
+    },
+    "half": {
+      "id": "half",
+      "name": "Half Troll Warband (two-handed weapons)",
+      "page": 196,
+      "category": "Rare",
+      "maxCompanies": 3,
+      "companyPoints": 100,
+      "modelsPerCompany": 8,
+      "command": {},
+      "fullCost": 300,
+      "note": "Conditional southern specialists"
+    },
+    "mah": {
+      "id": "mah",
+      "name": "Mahûd Warband",
+      "page": 196,
+      "category": "Rare",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 280,
+      "note": "Southern auxiliary analogue within Harad budget; no added population"
+    },
+    "mahc": {
+      "id": "mahc",
+      "name": "Mahûd Raider Warband",
+      "page": 196,
+      "category": "Rare",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 2,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 280,
+      "note": "Southern auxiliary analogue"
+    },
+    "mum": {
+      "id": "mum",
+      "name": "War Mûmak of Harad",
+      "page": 198,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 250,
+      "modelsPerCompany": 14,
+      "command": {},
+      "fullCost": 250,
+      "note": "One mûmak and thirteen crew per company"
+    },
+    "khand": {
+      "id": "khand",
+      "name": "Khandish Mercenary Warband (two-handed weapons)",
+      "page": 194,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 25,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 250,
+      "note": ""
+    },
+    "khandbow": {
+      "id": "khandbow",
+      "name": "Khandish Mercenary Warband (bows)",
+      "page": 194,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 25,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 250,
+      "note": ""
+    },
+    "khandc": {
+      "id": "khandc",
+      "name": "Khandish Mercenary Raiders",
+      "page": 194,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 25,
+      "modelsPerCompany": 2,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "Horn": 15
+      },
+      "fullCost": 250,
+      "note": ""
+    },
+    "chariot": {
+      "id": "chariot",
+      "name": "Khandish Charioteer",
+      "page": 198,
+      "category": "Rare",
+      "maxCompanies": 1,
+      "companyPoints": 100,
+      "modelsPerCompany": 1,
+      "command": {},
+      "fullCost": 100,
+      "note": "Optional +50 Khandish King upgrade is not a command purchase; no mass kings"
+    },
+    "east": {
+      "id": "east",
+      "name": "Easterling Cohort (pikes)",
+      "page": 194,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 35,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "WarPriest": 100,
+        "DragonKnight": 35,
+        "Drummer": 15
+      },
+      "fullCost": 445,
+      "note": ""
+    },
+    "eastbow": {
+      "id": "eastbow",
+      "name": "Easterling Archer Cohort",
+      "page": 195,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 35,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "WarPriest": 100,
+        "Drummer": 15
+      },
+      "fullCost": 410,
+      "note": ""
+    },
+    "eastc": {
+      "id": "eastc",
+      "name": "Easterling Kataphrakt Cohort",
+      "page": 195,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 35,
+      "modelsPerCompany": 2,
+      "command": {
+        "Captain": 50,
+        "Banner": 35,
+        "WarPriest": 100,
+        "DragonKnight": 35,
+        "Drummer": 15
+      },
+      "fullCost": 445,
+      "note": ""
+    },
+    "cors": {
+      "id": "cors",
+      "name": "Corsair Raiding Party (shields)",
+      "page": 193,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Bosun": 50
+      },
+      "fullCost": 280,
+      "note": "Generic Second Age marines, not later Corsair polity"
+    },
+    "corsbow": {
+      "id": "corsbow",
+      "name": "Corsair Raiding Party (bows)",
+      "page": 193,
+      "category": "Common",
+      "maxCompanies": 6,
+      "companyPoints": 30,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50,
+        "Bosun": 50
+      },
+      "fullCost": 280,
+      "note": "Generic maritime archers"
+    },
+    "arbal": {
+      "id": "arbal",
+      "name": "Corsair Arbalesters",
+      "page": 197,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 25,
+      "modelsPerCompany": 8,
+      "command": {
+        "Captain": 50
+      },
+      "fullCost": 150,
+      "note": "Conditional crossbow analogue, weapon availability not established"
+    },
+    "bn": {
+      "id": "bn",
+      "name": "Black Númenórean Regiment",
+      "page": 197,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 35,
+      "modelsPerCompany": 8,
+      "command": {
+        "Marshal": 50,
+        "Banner": 35
+      },
+      "fullCost": 225,
+      "note": ""
+    },
+    "mk": {
+      "id": "mk",
+      "name": "Morgul Knight Regiment",
+      "page": 197,
+      "category": "Rare",
+      "maxCompanies": 4,
+      "companyPoints": 35,
+      "modelsPerCompany": 2,
+      "command": {
+        "Commander": 50,
+        "Banner": 35
+      },
+      "fullCost": 225,
+      "note": "Black Númenórean heavy cavalry analogue, not Minas Morgul"
+    },
+    "gg": {
+      "id": "gg",
+      "name": "Gil-galad",
+      "page": 127,
+      "category": "Epic Hero",
+      "maxCompanies": 0,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 300,
+      "note": ""
+    },
+    "cird": {
+      "id": "cird",
+      "name": "Círdan",
+      "page": 127,
+      "category": "Epic Hero",
+      "maxCompanies": 0,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 75,
+      "note": ""
+    },
+    "elr": {
+      "id": "elr",
+      "name": "Elrond",
+      "page": 126,
+      "category": "Epic Hero",
+      "maxCompanies": 0,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 215,
+      "note": ""
+    },
+    "glor": {
+      "id": "glor",
+      "name": "Glorfindel",
+      "page": 124,
+      "category": "Legendary",
+      "maxCompanies": 1,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 250,
+      "note": "Late Second Age return chronology; conditional availability"
+    },
+    "galad": {
+      "id": "galad",
+      "name": "Galadriel (Lady)",
+      "page": 125,
+      "category": "Epic Hero",
+      "maxCompanies": 0,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 175,
+      "note": "One profile only; no duplicate Protectress"
+    },
+    "cel": {
+      "id": "cel",
+      "name": "Celeborn",
+      "page": 125,
+      "category": "Epic Hero",
+      "maxCompanies": 0,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 175,
+      "note": ""
+    },
+    "thran": {
+      "id": "thran",
+      "name": "Thranduil",
+      "page": 126,
+      "category": "Epic Hero",
+      "maxCompanies": 0,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 125,
+      "note": "Second Age prince; not crowned before Oropher's death; EVS age/attendance uncertain"
+    },
+    "elend": {
+      "id": "elend",
+      "name": "Elendil",
+      "page": 105,
+      "category": "Epic Hero",
+      "maxCompanies": 0,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 225,
+      "note": ""
+    },
+    "isil": {
+      "id": "isil",
+      "name": "Isildur",
+      "page": 105,
+      "category": "Epic Hero",
+      "maxCompanies": 0,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 85,
+      "note": ""
+    },
+    "sauron": {
+      "id": "sauron",
+      "name": "Sauron",
+      "page": 165,
+      "category": "Legendary",
+      "maxCompanies": 1,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 1,
+      "command": {},
+      "fullCost": 500,
+      "note": ""
+    },
+    "nine": {
+      "id": "nine",
+      "name": "The Nine are Abroad",
+      "page": 161,
+      "category": "Legendary",
+      "maxCompanies": 1,
+      "companyPoints": null,
+      "modelsPerCompany": null,
+      "models": 9,
+      "command": {},
+      "fullCost": 500,
+      "note": "LA only; mutually exclusive with individual Ringwraiths, Winged Nazgûl and Twilight Ringwraiths"
+    }
+  },
+  "groups": {
+    "high": [
+      "he",
+      "ha",
+      "hc"
+    ],
+    "wood": [
+      "wood",
+      "woodbow",
+      "sent"
+    ],
+    "gal": [
+      "gal",
+      "galbow",
+      "galk",
+      "galguard"
+    ],
+    "dwarf": [
+      "dw",
+      "dwa",
+      "dwr",
+      "khaz",
+      "iron",
+      "vault",
+      "dball",
+      "anc",
+      "king"
+    ],
+    "num": [
+      "num",
+      "numa",
+      "numk",
+      "fountain",
+      "avenger",
+      "treb"
+    ],
+    "gondor": [
+      "num",
+      "numa",
+      "numk",
+      "cit",
+      "citbow",
+      "fountain",
+      "avenger",
+      "treb"
+    ],
+    "arnor": [
+      "arn",
+      "arna",
+      "numk",
+      "fountain",
+      "avenger",
+      "treb"
+    ],
+    "native": [
+      "mil",
+      "milbow"
+    ],
+    "north": [
+      "mil",
+      "milbow",
+      "rider",
+      "out"
+    ],
+    "hostile": [
+      "mil",
+      "milbow",
+      "husc",
+      "wild"
+    ],
+    "mordor": [
+      "orc",
+      "orcbow",
+      "mor",
+      "track",
+      "warg",
+      "stalk",
+      "troll",
+      "tdrum",
+      "tchief",
+      "cat",
+      "siege",
+      "ram"
+    ],
+    "mountain": [
+      "gob",
+      "gobbow",
+      "prowler",
+      "pack",
+      "spider",
+      "bats",
+      "queen",
+      "cave",
+      "giant",
+      "brood",
+      "blackshield",
+      "drake"
+    ],
+    "harad": [
+      "har",
+      "harbow",
+      "harc",
+      "serp",
+      "serpc",
+      "watch",
+      "half",
+      "mah",
+      "mahc",
+      "mum"
+    ],
+    "khand": [
+      "khand",
+      "khandbow",
+      "khandc",
+      "chariot"
+    ],
+    "rhun": [
+      "east",
+      "eastbow",
+      "eastc"
+    ],
+    "umbar": [
+      "num",
+      "numa",
+      "cors",
+      "corsbow",
+      "arbal",
+      "bn",
+      "mk"
+    ]
+  },
+  "wars": [
+    {
+      "id": "EVS_expanded_playable",
+      "armies": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "group": "high",
+          "reference": 684552.0743317275,
+          "cap": 684552,
+          "spent": 684250,
+          "unspent": 302,
+          "fractionalResidue": 0.07433172746095806,
+          "common": {
+            "formations": 871,
+            "companies": 5226
+          },
+          "rare": {
+            "formations": 870,
+            "companies": 3480
+          },
+          "legends": [
+            "gg",
+            "cird",
+            "elr",
+            "glor"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "he",
+              "count": 435,
+              "formationPoints": 430,
+              "points": 187050,
+              "companies": 2610,
+              "models": 20880
+            },
+            {
+              "id": "ha",
+              "count": 436,
+              "formationPoints": 460,
+              "points": 200560,
+              "companies": 2616,
+              "models": 20928
+            },
+            {
+              "id": "hc",
+              "count": 870,
+              "formationPoints": 340,
+              "points": 295800,
+              "companies": 3480,
+              "models": 27840
+            },
+            {
+              "id": "gg",
+              "count": 1,
+              "formationPoints": 300,
+              "points": 300,
+              "companies": 0,
+              "models": 1
+            },
+            {
+              "id": "cird",
+              "count": 1,
+              "formationPoints": 75,
+              "points": 75,
+              "companies": 0,
+              "models": 1
+            },
+            {
+              "id": "elr",
+              "count": 1,
+              "formationPoints": 215,
+              "points": 215,
+              "companies": 0,
+              "models": 1
+            },
+            {
+              "id": "glor",
+              "count": 1,
+              "formationPoints": 250,
+              "points": 250,
+              "companies": 1,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 69652,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "group": "high",
+          "reference": 193243.5884454318,
+          "cap": 193243,
+          "spent": 192945,
+          "unspent": 298,
+          "fractionalResidue": 0.588445431785658,
+          "common": {
+            "formations": 246,
+            "companies": 1476
+          },
+          "rare": {
+            "formations": 245,
+            "companies": 980
+          },
+          "legends": [
+            "cel"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "he",
+              "count": 123,
+              "formationPoints": 430,
+              "points": 52890,
+              "companies": 738,
+              "models": 5904
+            },
+            {
+              "id": "ha",
+              "count": 123,
+              "formationPoints": 460,
+              "points": 56580,
+              "companies": 738,
+              "models": 5904
+            },
+            {
+              "id": "hc",
+              "count": 245,
+              "formationPoints": 340,
+              "points": 83300,
+              "companies": 980,
+              "models": 7840
+            },
+            {
+              "id": "cel",
+              "count": 1,
+              "formationPoints": 175,
+              "points": 175,
+              "companies": 0,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 19649,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "group": "gal",
+          "reference": 27397.489162405138,
+          "cap": 27397,
+          "spent": 27395,
+          "unspent": 2,
+          "fractionalResidue": 0.489162405137904,
+          "common": {
+            "formations": 29,
+            "companies": 174
+          },
+          "rare": {
+            "formations": 29,
+            "companies": 146
+          },
+          "legends": [
+            "galad"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "gal",
+              "count": 15,
+              "formationPoints": 500,
+              "points": 7500,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "galbow",
+              "count": 14,
+              "formationPoints": 500,
+              "points": 7000,
+              "companies": 84,
+              "models": 672
+            },
+            {
+              "id": "galk",
+              "count": 15,
+              "formationPoints": 400,
+              "points": 6000,
+              "companies": 90,
+              "models": 180
+            },
+            {
+              "id": "galguard",
+              "count": 14,
+              "formationPoints": 480,
+              "points": 6720,
+              "companies": 56,
+              "models": 448
+            },
+            {
+              "id": "galad",
+              "count": 1,
+              "formationPoints": 175,
+              "points": 175,
+              "companies": 0,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 2021,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "group": "dwarf",
+          "reference": 28255.61036014588,
+          "cap": 28255,
+          "spent": 28240,
+          "unspent": 15,
+          "fractionalResidue": 0.6103601458817138,
+          "common": {
+            "formations": 47,
+            "companies": 282
+          },
+          "rare": {
+            "formations": 47,
+            "companies": 151
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "dw",
+              "count": 16,
+              "formationPoints": 365,
+              "points": 5840,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwa",
+              "count": 16,
+              "formationPoints": 335,
+              "points": 5360,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwr",
+              "count": 15,
+              "formationPoints": 305,
+              "points": 4575,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "khaz",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "iron",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "vault",
+              "count": 8,
+              "formationPoints": 210,
+              "points": 1680,
+              "companies": 24,
+              "models": 192
+            },
+            {
+              "id": "dball",
+              "count": 8,
+              "formationPoints": 180,
+              "points": 1440,
+              "companies": 24,
+              "models": null
+            },
+            {
+              "id": "anc",
+              "count": 8,
+              "formationPoints": 365,
+              "points": 2920,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "king",
+              "count": 7,
+              "formationPoints": 175,
+              "points": 1225,
+              "companies": 7,
+              "models": 7
+            }
+          ],
+          "knownModelSlots": 3223,
+          "unquantifiedArtilleryAndRamCompanies": 24,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Mainland Numenoreans",
+          "side": "Good",
+          "group": "num",
+          "reference": 8593.75,
+          "cap": 8593,
+          "spent": 8580,
+          "unspent": 13,
+          "fractionalResidue": 0.75,
+          "common": {
+            "formations": 16,
+            "companies": 96
+          },
+          "rare": {
+            "formations": 14,
+            "companies": 72
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "num",
+              "count": 5,
+              "formationPoints": 250,
+              "points": 1250,
+              "companies": 30,
+              "models": 240
+            },
+            {
+              "id": "numa",
+              "count": 6,
+              "formationPoints": 280,
+              "points": 1680,
+              "companies": 36,
+              "models": 288
+            },
+            {
+              "id": "numk",
+              "count": 5,
+              "formationPoints": 280,
+              "points": 1400,
+              "companies": 30,
+              "models": 60
+            },
+            {
+              "id": "fountain",
+              "count": 5,
+              "formationPoints": 310,
+              "points": 1550,
+              "companies": 30,
+              "models": 240
+            },
+            {
+              "id": "avenger",
+              "count": 5,
+              "formationPoints": 300,
+              "points": 1500,
+              "companies": 30,
+              "models": null
+            },
+            {
+              "id": "treb",
+              "count": 4,
+              "formationPoints": 300,
+              "points": 1200,
+              "companies": 12,
+              "models": null
+            }
+          ],
+          "knownModelSlots": 828,
+          "unquantifiedArtilleryAndRamCompanies": 42,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "group": "native",
+          "reference": 152818.94922924967,
+          "cap": 152818,
+          "spent": 152600,
+          "unspent": 218,
+          "fractionalResidue": 0.9492292496724986,
+          "common": {
+            "formations": 545,
+            "companies": 4905
+          },
+          "rare": {
+            "formations": 0,
+            "companies": 0
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "mil",
+              "count": 273,
+              "formationPoints": 280,
+              "points": 76440,
+              "companies": 2457,
+              "models": 19656
+            },
+            {
+              "id": "milbow",
+              "count": 272,
+              "formationPoints": 280,
+              "points": 76160,
+              "companies": 2448,
+              "models": 19584
+            }
+          ],
+          "knownModelSlots": 39240,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Northmen",
+          "side": "Good",
+          "group": "north",
+          "reference": 18096.349070572865,
+          "cap": 18096,
+          "spent": 17850,
+          "unspent": 246,
+          "fractionalResidue": 0.3490705728654575,
+          "common": {
+            "formations": 60,
+            "companies": 495
+          },
+          "rare": {
+            "formations": 0,
+            "companies": 0
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "mil",
+              "count": 15,
+              "formationPoints": 280,
+              "points": 4200,
+              "companies": 135,
+              "models": 1080
+            },
+            {
+              "id": "milbow",
+              "count": 15,
+              "formationPoints": 280,
+              "points": 4200,
+              "companies": 135,
+              "models": 1080
+            },
+            {
+              "id": "rider",
+              "count": 15,
+              "formationPoints": 370,
+              "points": 5550,
+              "companies": 135,
+              "models": 270
+            },
+            {
+              "id": "out",
+              "count": 15,
+              "formationPoints": 260,
+              "points": 3900,
+              "companies": 90,
+              "models": 180
+            }
+          ],
+          "knownModelSlots": 2610,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "group": "mordor",
+          "reference": 381507.22363807436,
+          "cap": 381507,
+          "spent": 381505,
+          "unspent": 2,
+          "fractionalResidue": 0.22363807435613126,
+          "common": {
+            "formations": 744,
+            "companies": 5802
+          },
+          "rare": {
+            "formations": 744,
+            "companies": 1380
+          },
+          "legends": [
+            "sauron"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "orc",
+              "count": 149,
+              "formationPoints": 405,
+              "points": 60345,
+              "companies": 1341,
+              "models": 10728
+            },
+            {
+              "id": "orcbow",
+              "count": 149,
+              "formationPoints": 405,
+              "points": 60345,
+              "companies": 1341,
+              "models": 10728
+            },
+            {
+              "id": "mor",
+              "count": 149,
+              "formationPoints": 375,
+              "points": 55875,
+              "companies": 894,
+              "models": 7152
+            },
+            {
+              "id": "track",
+              "count": 149,
+              "formationPoints": 180,
+              "points": 26820,
+              "companies": 894,
+              "models": 7152
+            },
+            {
+              "id": "warg",
+              "count": 148,
+              "formationPoints": 450,
+              "points": 66600,
+              "companies": 1332,
+              "models": 2664
+            },
+            {
+              "id": "stalk",
+              "count": 106,
+              "formationPoints": 105,
+              "points": 11130,
+              "companies": 318,
+              "models": 2544
+            },
+            {
+              "id": "troll",
+              "count": 107,
+              "formationPoints": 100,
+              "points": 10700,
+              "companies": 107,
+              "models": 107
+            },
+            {
+              "id": "tdrum",
+              "count": 107,
+              "formationPoints": 150,
+              "points": 16050,
+              "companies": 107,
+              "models": 107
+            },
+            {
+              "id": "tchief",
+              "count": 106,
+              "formationPoints": 200,
+              "points": 21200,
+              "companies": 106,
+              "models": 106
+            },
+            {
+              "id": "cat",
+              "count": 106,
+              "formationPoints": 300,
+              "points": 31800,
+              "companies": 318,
+              "models": null
+            },
+            {
+              "id": "siege",
+              "count": 106,
+              "formationPoints": 150,
+              "points": 15900,
+              "companies": 318,
+              "models": null
+            },
+            {
+              "id": "ram",
+              "count": 106,
+              "formationPoints": 40,
+              "points": 4240,
+              "companies": 106,
+              "models": null
+            },
+            {
+              "id": "sauron",
+              "count": 1,
+              "formationPoints": 500,
+              "points": 500,
+              "companies": 1,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 41289,
+          "unquantifiedArtilleryAndRamCompanies": 742,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "group": "harad",
+          "reference": 316373.7194772424,
+          "cap": 316373,
+          "spent": 316370,
+          "unspent": 3,
+          "fractionalResidue": 0.7194772423827089,
+          "common": {
+            "formations": 538,
+            "companies": 3873
+          },
+          "rare": {
+            "formations": 538,
+            "companies": 2150
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "har",
+              "count": 107,
+              "formationPoints": 400,
+              "points": 42800,
+              "companies": 963,
+              "models": 7704
+            },
+            {
+              "id": "harbow",
+              "count": 108,
+              "formationPoints": 445,
+              "points": 48060,
+              "companies": 972,
+              "models": 7776
+            },
+            {
+              "id": "harc",
+              "count": 108,
+              "formationPoints": 235,
+              "points": 25380,
+              "companies": 648,
+              "models": 1296
+            },
+            {
+              "id": "serp",
+              "count": 107,
+              "formationPoints": 330,
+              "points": 35310,
+              "companies": 642,
+              "models": 5136
+            },
+            {
+              "id": "serpc",
+              "count": 108,
+              "formationPoints": 280,
+              "points": 30240,
+              "companies": 648,
+              "models": 1296
+            },
+            {
+              "id": "watch",
+              "count": 107,
+              "formationPoints": 140,
+              "points": 14980,
+              "companies": 428,
+              "models": 3424
+            },
+            {
+              "id": "half",
+              "count": 108,
+              "formationPoints": 300,
+              "points": 32400,
+              "companies": 324,
+              "models": 2592
+            },
+            {
+              "id": "mah",
+              "count": 108,
+              "formationPoints": 280,
+              "points": 30240,
+              "companies": 648,
+              "models": 5184
+            },
+            {
+              "id": "mahc",
+              "count": 107,
+              "formationPoints": 280,
+              "points": 29960,
+              "companies": 642,
+              "models": 1284
+            },
+            {
+              "id": "mum",
+              "count": 108,
+              "formationPoints": 250,
+              "points": 27000,
+              "companies": 108,
+              "models": 1512
+            }
+          ],
+          "knownModelSlots": 37204,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "group": "khand",
+          "reference": 263976.3863557335,
+          "cap": 263976,
+          "spent": 263900,
+          "unspent": 76,
+          "fractionalResidue": 0.38635573349893093,
+          "common": {
+            "formations": 754,
+            "companies": 4524
+          },
+          "rare": {
+            "formations": 754,
+            "companies": 754
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "khand",
+              "count": 252,
+              "formationPoints": 250,
+              "points": 63000,
+              "companies": 1512,
+              "models": 12096
+            },
+            {
+              "id": "khandbow",
+              "count": 251,
+              "formationPoints": 250,
+              "points": 62750,
+              "companies": 1506,
+              "models": 12048
+            },
+            {
+              "id": "khandc",
+              "count": 251,
+              "formationPoints": 250,
+              "points": 62750,
+              "companies": 1506,
+              "models": 3012
+            },
+            {
+              "id": "chariot",
+              "count": 754,
+              "formationPoints": 100,
+              "points": 75400,
+              "companies": 754,
+              "models": 754
+            }
+          ],
+          "knownModelSlots": 27910,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "group": "hostile",
+          "reference": 26078.90666391399,
+          "cap": 26078,
+          "spent": 26040,
+          "unspent": 38,
+          "fractionalResidue": 0.9066639139891777,
+          "common": {
+            "formations": 56,
+            "companies": 504
+          },
+          "rare": {
+            "formations": 56,
+            "companies": 420
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "mil",
+              "count": 28,
+              "formationPoints": 280,
+              "points": 7840,
+              "companies": 252,
+              "models": 2016
+            },
+            {
+              "id": "milbow",
+              "count": 28,
+              "formationPoints": 280,
+              "points": 7840,
+              "companies": 252,
+              "models": 2016
+            },
+            {
+              "id": "husc",
+              "count": 28,
+              "formationPoints": 235,
+              "points": 6580,
+              "companies": 168,
+              "models": 1344
+            },
+            {
+              "id": "wild",
+              "count": 28,
+              "formationPoints": 135,
+              "points": 3780,
+              "companies": 252,
+              "models": 2016
+            }
+          ],
+          "knownModelSlots": 7392,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Men of Eryn Vorn",
+          "side": "Evil",
+          "group": "hostile",
+          "reference": 9176.97934842232,
+          "cap": 9176,
+          "spent": 9165,
+          "unspent": 11,
+          "fractionalResidue": 0.9793484223191626,
+          "common": {
+            "formations": 20,
+            "companies": 180
+          },
+          "rare": {
+            "formations": 19,
+            "companies": 141
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "mil",
+              "count": 10,
+              "formationPoints": 280,
+              "points": 2800,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "milbow",
+              "count": 10,
+              "formationPoints": 280,
+              "points": 2800,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "husc",
+              "count": 10,
+              "formationPoints": 235,
+              "points": 2350,
+              "companies": 60,
+              "models": 480
+            },
+            {
+              "id": "wild",
+              "count": 9,
+              "formationPoints": 135,
+              "points": 1215,
+              "companies": 81,
+              "models": 648
+            }
+          ],
+          "knownModelSlots": 2568,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "group": "hostile",
+          "reference": 61814.313460285615,
+          "cap": 61814,
+          "spent": 61795,
+          "unspent": 19,
+          "fractionalResidue": 0.3134602856152924,
+          "common": {
+            "formations": 133,
+            "companies": 1197
+          },
+          "rare": {
+            "formations": 133,
+            "companies": 999
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "mil",
+              "count": 67,
+              "formationPoints": 280,
+              "points": 18760,
+              "companies": 603,
+              "models": 4824
+            },
+            {
+              "id": "milbow",
+              "count": 66,
+              "formationPoints": 280,
+              "points": 18480,
+              "companies": 594,
+              "models": 4752
+            },
+            {
+              "id": "husc",
+              "count": 66,
+              "formationPoints": 235,
+              "points": 15510,
+              "companies": 396,
+              "models": 3168
+            },
+            {
+              "id": "wild",
+              "count": 67,
+              "formationPoints": 135,
+              "points": 9045,
+              "companies": 603,
+              "models": 4824
+            }
+          ],
+          "knownModelSlots": 17568,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "group": "dwarf",
+          "reference": 28255.61036014588,
+          "cap": 28255,
+          "spent": 28240,
+          "unspent": 15,
+          "fractionalResidue": 0.6103601458817138,
+          "common": {
+            "formations": 47,
+            "companies": 282
+          },
+          "rare": {
+            "formations": 47,
+            "companies": 151
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "dw",
+              "count": 16,
+              "formationPoints": 365,
+              "points": 5840,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwa",
+              "count": 16,
+              "formationPoints": 335,
+              "points": 5360,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwr",
+              "count": 15,
+              "formationPoints": 305,
+              "points": 4575,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "khaz",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "iron",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "vault",
+              "count": 8,
+              "formationPoints": 210,
+              "points": 1680,
+              "companies": 24,
+              "models": 192
+            },
+            {
+              "id": "dball",
+              "count": 8,
+              "formationPoints": 180,
+              "points": 1440,
+              "companies": 24,
+              "models": null
+            },
+            {
+              "id": "anc",
+              "count": 8,
+              "formationPoints": 365,
+              "points": 2920,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "king",
+              "count": 7,
+              "formationPoints": 175,
+              "points": 1225,
+              "companies": 7,
+              "models": 7
+            }
+          ],
+          "knownModelSlots": 3223,
+          "unquantifiedArtilleryAndRamCompanies": 24,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "group": "dwarf",
+          "reference": 28255.61036014588,
+          "cap": 28255,
+          "spent": 28240,
+          "unspent": 15,
+          "fractionalResidue": 0.6103601458817138,
+          "common": {
+            "formations": 47,
+            "companies": 282
+          },
+          "rare": {
+            "formations": 47,
+            "companies": 151
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "dw",
+              "count": 16,
+              "formationPoints": 365,
+              "points": 5840,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwa",
+              "count": 16,
+              "formationPoints": 335,
+              "points": 5360,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwr",
+              "count": 15,
+              "formationPoints": 305,
+              "points": 4575,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "khaz",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "iron",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "vault",
+              "count": 8,
+              "formationPoints": 210,
+              "points": 1680,
+              "companies": 24,
+              "models": 192
+            },
+            {
+              "id": "dball",
+              "count": 8,
+              "formationPoints": 180,
+              "points": 1440,
+              "companies": 24,
+              "models": null
+            },
+            {
+              "id": "anc",
+              "count": 8,
+              "formationPoints": 365,
+              "points": 2920,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "king",
+              "count": 7,
+              "formationPoints": 175,
+              "points": 1225,
+              "companies": 7,
+              "models": 7
+            }
+          ],
+          "knownModelSlots": 3223,
+          "unquantifiedArtilleryAndRamCompanies": 24,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "group": "mountain",
+          "reference": 17276.540847152122,
+          "cap": 17276,
+          "spent": 17230,
+          "unspent": 46,
+          "fractionalResidue": 0.5408471521222964,
+          "common": {
+            "formations": 31,
+            "companies": 279
+          },
+          "rare": {
+            "formations": 31,
+            "companies": 96
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "gob",
+              "count": 6,
+              "formationPoints": 405,
+              "points": 2430,
+              "companies": 54,
+              "models": 432
+            },
+            {
+              "id": "gobbow",
+              "count": 5,
+              "formationPoints": 405,
+              "points": 2025,
+              "companies": 45,
+              "models": 360
+            },
+            {
+              "id": "prowler",
+              "count": 5,
+              "formationPoints": 405,
+              "points": 2025,
+              "companies": 45,
+              "models": 360
+            },
+            {
+              "id": "pack",
+              "count": 5,
+              "formationPoints": 230,
+              "points": 1150,
+              "companies": 45,
+              "models": 90
+            },
+            {
+              "id": "spider",
+              "count": 5,
+              "formationPoints": 315,
+              "points": 1575,
+              "companies": 45,
+              "models": 90
+            },
+            {
+              "id": "bats",
+              "count": 5,
+              "formationPoints": 315,
+              "points": 1575,
+              "companies": 45,
+              "models": 90
+            },
+            {
+              "id": "queen",
+              "count": 5,
+              "formationPoints": 145,
+              "points": 725,
+              "companies": 5,
+              "models": 5
+            },
+            {
+              "id": "cave",
+              "count": 6,
+              "formationPoints": 75,
+              "points": 450,
+              "companies": 6,
+              "models": 6
+            },
+            {
+              "id": "giant",
+              "count": 5,
+              "formationPoints": 250,
+              "points": 1250,
+              "companies": 5,
+              "models": 5
+            },
+            {
+              "id": "brood",
+              "count": 5,
+              "formationPoints": 240,
+              "points": 1200,
+              "companies": 30,
+              "models": 60
+            },
+            {
+              "id": "blackshield",
+              "count": 5,
+              "formationPoints": 405,
+              "points": 2025,
+              "companies": 45,
+              "models": 360
+            },
+            {
+              "id": "drake",
+              "count": 5,
+              "formationPoints": 160,
+              "points": 800,
+              "companies": 5,
+              "models": 5
+            }
+          ],
+          "knownModelSlots": 1863,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "group": "mountain",
+          "reference": 71965.21328922843,
+          "cap": 71965,
+          "spent": 71960,
+          "unspent": 5,
+          "fractionalResidue": 0.21328922842803877,
+          "common": {
+            "formations": 129,
+            "companies": 1161
+          },
+          "rare": {
+            "formations": 129,
+            "companies": 402
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "gob",
+              "count": 22,
+              "formationPoints": 405,
+              "points": 8910,
+              "companies": 198,
+              "models": 1584
+            },
+            {
+              "id": "gobbow",
+              "count": 22,
+              "formationPoints": 405,
+              "points": 8910,
+              "companies": 198,
+              "models": 1584
+            },
+            {
+              "id": "prowler",
+              "count": 21,
+              "formationPoints": 405,
+              "points": 8505,
+              "companies": 189,
+              "models": 1512
+            },
+            {
+              "id": "pack",
+              "count": 21,
+              "formationPoints": 230,
+              "points": 4830,
+              "companies": 189,
+              "models": 378
+            },
+            {
+              "id": "spider",
+              "count": 22,
+              "formationPoints": 315,
+              "points": 6930,
+              "companies": 198,
+              "models": 396
+            },
+            {
+              "id": "bats",
+              "count": 21,
+              "formationPoints": 315,
+              "points": 6615,
+              "companies": 189,
+              "models": 378
+            },
+            {
+              "id": "queen",
+              "count": 21,
+              "formationPoints": 145,
+              "points": 3045,
+              "companies": 21,
+              "models": 21
+            },
+            {
+              "id": "cave",
+              "count": 22,
+              "formationPoints": 75,
+              "points": 1650,
+              "companies": 22,
+              "models": 22
+            },
+            {
+              "id": "giant",
+              "count": 22,
+              "formationPoints": 250,
+              "points": 5500,
+              "companies": 22,
+              "models": 22
+            },
+            {
+              "id": "brood",
+              "count": 21,
+              "formationPoints": 240,
+              "points": 5040,
+              "companies": 126,
+              "models": 252
+            },
+            {
+              "id": "blackshield",
+              "count": 21,
+              "formationPoints": 405,
+              "points": 8505,
+              "companies": 189,
+              "models": 1512
+            },
+            {
+              "id": "drake",
+              "count": 22,
+              "formationPoints": 160,
+              "points": 3520,
+              "companies": 22,
+              "models": 22
+            }
+          ],
+          "knownModelSlots": 7683,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "group": "rhun",
+          "reference": 398193.7357204912,
+          "cap": 398193,
+          "spent": 397800,
+          "unspent": 393,
+          "fractionalResidue": 0.7357204912113957,
+          "common": {
+            "formations": 918,
+            "companies": 5508
+          },
+          "rare": {
+            "formations": 0,
+            "companies": 0
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "east",
+              "count": 306,
+              "formationPoints": 445,
+              "points": 136170,
+              "companies": 1836,
+              "models": 14688
+            },
+            {
+              "id": "eastbow",
+              "count": 306,
+              "formationPoints": 410,
+              "points": 125460,
+              "companies": 1836,
+              "models": 14688
+            },
+            {
+              "id": "eastc",
+              "count": 306,
+              "formationPoints": 445,
+              "points": 136170,
+              "companies": 1836,
+              "models": 3672
+            }
+          ],
+          "knownModelSlots": 33048,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "group": "wood",
+          "reference": 236777.4919480631,
+          "cap": 236777,
+          "spent": 236580,
+          "unspent": 197,
+          "fractionalResidue": 0.4919480631069746,
+          "common": {
+            "formations": 361,
+            "companies": 2166
+          },
+          "rare": {
+            "formations": 361,
+            "companies": 1444
+          },
+          "legends": [
+            "thran"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "wood",
+              "count": 181,
+              "formationPoints": 370,
+              "points": 66970,
+              "companies": 1086,
+              "models": 8688
+            },
+            {
+              "id": "woodbow",
+              "count": 180,
+              "formationPoints": 370,
+              "points": 66600,
+              "companies": 1080,
+              "models": 8640
+            },
+            {
+              "id": "sent",
+              "count": 361,
+              "formationPoints": 285,
+              "points": 102885,
+              "companies": 1444,
+              "models": 11552
+            },
+            {
+              "id": "thran",
+              "count": 1,
+              "formationPoints": 125,
+              "points": 125,
+              "companies": 0,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 28881,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "group": "dwarf",
+          "reference": 20421.78789607887,
+          "cap": 20421,
+          "spent": 20420,
+          "unspent": 1,
+          "fractionalResidue": 0.7878960788693803,
+          "common": {
+            "formations": 34,
+            "companies": 204
+          },
+          "rare": {
+            "formations": 33,
+            "companies": 110
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "dw",
+              "count": 11,
+              "formationPoints": 365,
+              "points": 4015,
+              "companies": 66,
+              "models": 528
+            },
+            {
+              "id": "dwa",
+              "count": 11,
+              "formationPoints": 335,
+              "points": 3685,
+              "companies": 66,
+              "models": 528
+            },
+            {
+              "id": "dwr",
+              "count": 12,
+              "formationPoints": 305,
+              "points": 3660,
+              "companies": 72,
+              "models": 576
+            },
+            {
+              "id": "khaz",
+              "count": 5,
+              "formationPoints": 325,
+              "points": 1625,
+              "companies": 20,
+              "models": 160
+            },
+            {
+              "id": "iron",
+              "count": 5,
+              "formationPoints": 325,
+              "points": 1625,
+              "companies": 20,
+              "models": 160
+            },
+            {
+              "id": "vault",
+              "count": 5,
+              "formationPoints": 210,
+              "points": 1050,
+              "companies": 15,
+              "models": 120
+            },
+            {
+              "id": "dball",
+              "count": 5,
+              "formationPoints": 180,
+              "points": 900,
+              "companies": 15,
+              "models": null
+            },
+            {
+              "id": "anc",
+              "count": 4,
+              "formationPoints": 365,
+              "points": 1460,
+              "companies": 16,
+              "models": 128
+            },
+            {
+              "id": "king",
+              "count": 4,
+              "formationPoints": 175,
+              "points": 700,
+              "companies": 4,
+              "models": 4
+            },
+            {
+              "id": "ered",
+              "count": 5,
+              "formationPoints": 340,
+              "points": 1700,
+              "companies": 20,
+              "models": 160
+            }
+          ],
+          "knownModelSlots": 2364,
+          "unquantifiedArtilleryAndRamCompanies": 15,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Calenardhon allies",
+          "side": "Good",
+          "group": "native",
+          "reference": 10321.491080892476,
+          "cap": 10321,
+          "spent": 10080,
+          "unspent": 241,
+          "fractionalResidue": 0.4910808924760204,
+          "common": {
+            "formations": 36,
+            "companies": 324
+          },
+          "rare": {
+            "formations": 0,
+            "companies": 0
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "mil",
+              "count": 18,
+              "formationPoints": 280,
+              "points": 5040,
+              "companies": 162,
+              "models": 1296
+            },
+            {
+              "id": "milbow",
+              "count": 18,
+              "formationPoints": 280,
+              "points": 5040,
+              "companies": 162,
+              "models": 1296
+            }
+          ],
+          "knownModelSlots": 2592,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        }
+      ],
+      "totals": {
+        "Good": {
+          "budget": 1436983,
+          "spent": 1435420,
+          "unspent": 1563,
+          "common": 2339,
+          "rare": 1693,
+          "knownModelSlots": 177506
+        },
+        "Evil": {
+          "budget": 1546358,
+          "spent": 1545765,
+          "unspent": 593,
+          "common": 3323,
+          "rare": 2404,
+          "knownModelSlots": 176525
+        }
+      }
+    },
+    {
+      "id": "LA_expanded_all_east_evil",
+      "armies": [
+        {
+          "faction": "Arnor",
+          "side": "Good",
+          "group": "arnor",
+          "reference": 206318.65505388664,
+          "cap": 206318,
+          "spent": 206225,
+          "unspent": 93,
+          "fractionalResidue": 0.6550538866431452,
+          "common": {
+            "formations": 370,
+            "companies": 2220
+          },
+          "rare": {
+            "formations": 370,
+            "companies": 1851
+          },
+          "legends": [
+            "elend"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "arn",
+              "count": 123,
+              "formationPoints": 250,
+              "points": 30750,
+              "companies": 738,
+              "models": 5904
+            },
+            {
+              "id": "arna",
+              "count": 123,
+              "formationPoints": 230,
+              "points": 28290,
+              "companies": 738,
+              "models": 5904
+            },
+            {
+              "id": "numk",
+              "count": 124,
+              "formationPoints": 280,
+              "points": 34720,
+              "companies": 744,
+              "models": 1488
+            },
+            {
+              "id": "fountain",
+              "count": 124,
+              "formationPoints": 310,
+              "points": 38440,
+              "companies": 744,
+              "models": 5952
+            },
+            {
+              "id": "avenger",
+              "count": 123,
+              "formationPoints": 300,
+              "points": 36900,
+              "companies": 738,
+              "models": null
+            },
+            {
+              "id": "treb",
+              "count": 123,
+              "formationPoints": 300,
+              "points": 36900,
+              "companies": 369,
+              "models": null
+            },
+            {
+              "id": "elend",
+              "count": 1,
+              "formationPoints": 225,
+              "points": 225,
+              "companies": 0,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 19249,
+          "unquantifiedArtilleryAndRamCompanies": 1107,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Gondor",
+          "side": "Good",
+          "group": "gondor",
+          "reference": 361133.6659974846,
+          "cap": 361133,
+          "spent": 361125,
+          "unspent": 8,
+          "fractionalResidue": 0.6659974845824763,
+          "common": {
+            "formations": 607,
+            "companies": 3642
+          },
+          "rare": {
+            "formations": 606,
+            "companies": 3030
+          },
+          "legends": [
+            "isil"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "num",
+              "count": 121,
+              "formationPoints": 250,
+              "points": 30250,
+              "companies": 726,
+              "models": 5808
+            },
+            {
+              "id": "numa",
+              "count": 122,
+              "formationPoints": 280,
+              "points": 34160,
+              "companies": 732,
+              "models": 5856
+            },
+            {
+              "id": "numk",
+              "count": 122,
+              "formationPoints": 280,
+              "points": 34160,
+              "companies": 732,
+              "models": 1464
+            },
+            {
+              "id": "cit",
+              "count": 121,
+              "formationPoints": 310,
+              "points": 37510,
+              "companies": 726,
+              "models": 5808
+            },
+            {
+              "id": "citbow",
+              "count": 121,
+              "formationPoints": 340,
+              "points": 41140,
+              "companies": 726,
+              "models": 5808
+            },
+            {
+              "id": "fountain",
+              "count": 202,
+              "formationPoints": 310,
+              "points": 62620,
+              "companies": 1212,
+              "models": 9696
+            },
+            {
+              "id": "avenger",
+              "count": 202,
+              "formationPoints": 300,
+              "points": 60600,
+              "companies": 1212,
+              "models": null
+            },
+            {
+              "id": "treb",
+              "count": 202,
+              "formationPoints": 300,
+              "points": 60600,
+              "companies": 606,
+              "models": null
+            },
+            {
+              "id": "isil",
+              "count": 1,
+              "formationPoints": 85,
+              "points": 85,
+              "companies": 0,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 34441,
+          "unquantifiedArtilleryAndRamCompanies": 1818,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "group": "wood",
+          "reference": 236777.48954198047,
+          "cap": 236777,
+          "spent": 236580,
+          "unspent": 197,
+          "fractionalResidue": 0.48954198046703823,
+          "common": {
+            "formations": 361,
+            "companies": 2166
+          },
+          "rare": {
+            "formations": 361,
+            "companies": 1444
+          },
+          "legends": [
+            "thran"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "wood",
+              "count": 181,
+              "formationPoints": 370,
+              "points": 66970,
+              "companies": 1086,
+              "models": 8688
+            },
+            {
+              "id": "woodbow",
+              "count": 180,
+              "formationPoints": 370,
+              "points": 66600,
+              "companies": 1080,
+              "models": 8640
+            },
+            {
+              "id": "sent",
+              "count": 361,
+              "formationPoints": 285,
+              "points": 102885,
+              "companies": 1444,
+              "models": 11552
+            },
+            {
+              "id": "thran",
+              "count": 1,
+              "formationPoints": 125,
+              "points": 125,
+              "companies": 0,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 28881,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "group": "harad",
+          "reference": 316373.7194772424,
+          "cap": 316373,
+          "spent": 316370,
+          "unspent": 3,
+          "fractionalResidue": 0.7194772423827089,
+          "common": {
+            "formations": 538,
+            "companies": 3873
+          },
+          "rare": {
+            "formations": 538,
+            "companies": 2150
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "har",
+              "count": 107,
+              "formationPoints": 400,
+              "points": 42800,
+              "companies": 963,
+              "models": 7704
+            },
+            {
+              "id": "harbow",
+              "count": 108,
+              "formationPoints": 445,
+              "points": 48060,
+              "companies": 972,
+              "models": 7776
+            },
+            {
+              "id": "harc",
+              "count": 108,
+              "formationPoints": 235,
+              "points": 25380,
+              "companies": 648,
+              "models": 1296
+            },
+            {
+              "id": "serp",
+              "count": 107,
+              "formationPoints": 330,
+              "points": 35310,
+              "companies": 642,
+              "models": 5136
+            },
+            {
+              "id": "serpc",
+              "count": 108,
+              "formationPoints": 280,
+              "points": 30240,
+              "companies": 648,
+              "models": 1296
+            },
+            {
+              "id": "watch",
+              "count": 107,
+              "formationPoints": 140,
+              "points": 14980,
+              "companies": 428,
+              "models": 3424
+            },
+            {
+              "id": "half",
+              "count": 108,
+              "formationPoints": 300,
+              "points": 32400,
+              "companies": 324,
+              "models": 2592
+            },
+            {
+              "id": "mah",
+              "count": 108,
+              "formationPoints": 280,
+              "points": 30240,
+              "companies": 648,
+              "models": 5184
+            },
+            {
+              "id": "mahc",
+              "count": 107,
+              "formationPoints": 280,
+              "points": 29960,
+              "companies": 642,
+              "models": 1284
+            },
+            {
+              "id": "mum",
+              "count": 108,
+              "formationPoints": 250,
+              "points": 27000,
+              "companies": 108,
+              "models": 1512
+            }
+          ],
+          "knownModelSlots": 37204,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Imladris",
+          "side": "Good",
+          "group": "high",
+          "reference": 49812.38050867786,
+          "cap": 49812,
+          "spent": 49595,
+          "unspent": 217,
+          "fractionalResidue": 0.38050867785932496,
+          "common": {
+            "formations": 63,
+            "companies": 378
+          },
+          "rare": {
+            "formations": 62,
+            "companies": 248
+          },
+          "legends": [
+            "elr",
+            "glor"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "he",
+              "count": 31,
+              "formationPoints": 430,
+              "points": 13330,
+              "companies": 186,
+              "models": 1488
+            },
+            {
+              "id": "ha",
+              "count": 32,
+              "formationPoints": 460,
+              "points": 14720,
+              "companies": 192,
+              "models": 1536
+            },
+            {
+              "id": "hc",
+              "count": 62,
+              "formationPoints": 340,
+              "points": 21080,
+              "companies": 248,
+              "models": 1984
+            },
+            {
+              "id": "elr",
+              "count": 1,
+              "formationPoints": 215,
+              "points": 215,
+              "companies": 0,
+              "models": 1
+            },
+            {
+              "id": "glor",
+              "count": 1,
+              "formationPoints": 250,
+              "points": 250,
+              "companies": 1,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 5010,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "group": "khand",
+          "reference": 263976.3863557335,
+          "cap": 263976,
+          "spent": 263900,
+          "unspent": 76,
+          "fractionalResidue": 0.38635573349893093,
+          "common": {
+            "formations": 754,
+            "companies": 4524
+          },
+          "rare": {
+            "formations": 754,
+            "companies": 754
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "khand",
+              "count": 252,
+              "formationPoints": 250,
+              "points": 63000,
+              "companies": 1512,
+              "models": 12096
+            },
+            {
+              "id": "khandbow",
+              "count": 251,
+              "formationPoints": 250,
+              "points": 62750,
+              "companies": 1506,
+              "models": 12048
+            },
+            {
+              "id": "khandc",
+              "count": 251,
+              "formationPoints": 250,
+              "points": 62750,
+              "companies": 1506,
+              "models": 3012
+            },
+            {
+              "id": "chariot",
+              "count": 754,
+              "formationPoints": 100,
+              "points": 75400,
+              "companies": 754,
+              "models": 754
+            }
+          ],
+          "knownModelSlots": 27910,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "group": "dwarf",
+          "reference": 28255.612499849358,
+          "cap": 28255,
+          "spent": 28240,
+          "unspent": 15,
+          "fractionalResidue": 0.612499849357846,
+          "common": {
+            "formations": 47,
+            "companies": 282
+          },
+          "rare": {
+            "formations": 47,
+            "companies": 151
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "dw",
+              "count": 16,
+              "formationPoints": 365,
+              "points": 5840,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwa",
+              "count": 16,
+              "formationPoints": 335,
+              "points": 5360,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwr",
+              "count": 15,
+              "formationPoints": 305,
+              "points": 4575,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "khaz",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "iron",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "vault",
+              "count": 8,
+              "formationPoints": 210,
+              "points": 1680,
+              "companies": 24,
+              "models": 192
+            },
+            {
+              "id": "dball",
+              "count": 8,
+              "formationPoints": 180,
+              "points": 1440,
+              "companies": 24,
+              "models": null
+            },
+            {
+              "id": "anc",
+              "count": 8,
+              "formationPoints": 365,
+              "points": 2920,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "king",
+              "count": 7,
+              "formationPoints": 175,
+              "points": 1225,
+              "companies": 7,
+              "models": 7
+            }
+          ],
+          "knownModelSlots": 3223,
+          "unquantifiedArtilleryAndRamCompanies": 24,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "group": "high",
+          "reference": 684552.0743317275,
+          "cap": 684552,
+          "spent": 684125,
+          "unspent": 427,
+          "fractionalResidue": 0.07433172746095806,
+          "common": {
+            "formations": 871,
+            "companies": 5226
+          },
+          "rare": {
+            "formations": 871,
+            "companies": 3484
+          },
+          "legends": [
+            "gg",
+            "cird"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "he",
+              "count": 435,
+              "formationPoints": 430,
+              "points": 187050,
+              "companies": 2610,
+              "models": 20880
+            },
+            {
+              "id": "ha",
+              "count": 436,
+              "formationPoints": 460,
+              "points": 200560,
+              "companies": 2616,
+              "models": 20928
+            },
+            {
+              "id": "hc",
+              "count": 871,
+              "formationPoints": 340,
+              "points": 296140,
+              "companies": 3484,
+              "models": 27872
+            },
+            {
+              "id": "gg",
+              "count": 1,
+              "formationPoints": 300,
+              "points": 300,
+              "companies": 0,
+              "models": 1
+            },
+            {
+              "id": "cird",
+              "count": 1,
+              "formationPoints": 75,
+              "points": 75,
+              "companies": 0,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 69682,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "group": "gal",
+          "reference": 27397.489162405138,
+          "cap": 27397,
+          "spent": 27170,
+          "unspent": 227,
+          "fractionalResidue": 0.489162405137904,
+          "common": {
+            "formations": 29,
+            "companies": 174
+          },
+          "rare": {
+            "formations": 28,
+            "companies": 140
+          },
+          "legends": [
+            "galad",
+            "cel"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "gal",
+              "count": 15,
+              "formationPoints": 500,
+              "points": 7500,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "galbow",
+              "count": 14,
+              "formationPoints": 500,
+              "points": 7000,
+              "companies": 84,
+              "models": 672
+            },
+            {
+              "id": "galk",
+              "count": 14,
+              "formationPoints": 400,
+              "points": 5600,
+              "companies": 84,
+              "models": 168
+            },
+            {
+              "id": "galguard",
+              "count": 14,
+              "formationPoints": 480,
+              "points": 6720,
+              "companies": 56,
+              "models": 448
+            },
+            {
+              "id": "galad",
+              "count": 1,
+              "formationPoints": 175,
+              "points": 175,
+              "companies": 0,
+              "models": 1
+            },
+            {
+              "id": "cel",
+              "count": 1,
+              "formationPoints": 175,
+              "points": 175,
+              "companies": 0,
+              "models": 1
+            }
+          ],
+          "knownModelSlots": 2010,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "group": "mordor",
+          "reference": 381507.22363807436,
+          "cap": 381507,
+          "spent": 381500,
+          "unspent": 7,
+          "fractionalResidue": 0.22363807435613126,
+          "common": {
+            "formations": 743,
+            "companies": 5793
+          },
+          "rare": {
+            "formations": 743,
+            "companies": 1379
+          },
+          "legends": [
+            "sauron",
+            "nine"
+          ],
+          "needsLeaderAdaptation": false,
+          "lines": [
+            {
+              "id": "orc",
+              "count": 149,
+              "formationPoints": 405,
+              "points": 60345,
+              "companies": 1341,
+              "models": 10728
+            },
+            {
+              "id": "orcbow",
+              "count": 148,
+              "formationPoints": 405,
+              "points": 59940,
+              "companies": 1332,
+              "models": 10656
+            },
+            {
+              "id": "mor",
+              "count": 149,
+              "formationPoints": 375,
+              "points": 55875,
+              "companies": 894,
+              "models": 7152
+            },
+            {
+              "id": "track",
+              "count": 149,
+              "formationPoints": 180,
+              "points": 26820,
+              "companies": 894,
+              "models": 7152
+            },
+            {
+              "id": "warg",
+              "count": 148,
+              "formationPoints": 450,
+              "points": 66600,
+              "companies": 1332,
+              "models": 2664
+            },
+            {
+              "id": "stalk",
+              "count": 106,
+              "formationPoints": 105,
+              "points": 11130,
+              "companies": 318,
+              "models": 2544
+            },
+            {
+              "id": "troll",
+              "count": 106,
+              "formationPoints": 100,
+              "points": 10600,
+              "companies": 106,
+              "models": 106
+            },
+            {
+              "id": "tdrum",
+              "count": 107,
+              "formationPoints": 150,
+              "points": 16050,
+              "companies": 107,
+              "models": 107
+            },
+            {
+              "id": "tchief",
+              "count": 106,
+              "formationPoints": 200,
+              "points": 21200,
+              "companies": 106,
+              "models": 106
+            },
+            {
+              "id": "cat",
+              "count": 106,
+              "formationPoints": 300,
+              "points": 31800,
+              "companies": 318,
+              "models": null
+            },
+            {
+              "id": "siege",
+              "count": 106,
+              "formationPoints": 150,
+              "points": 15900,
+              "companies": 318,
+              "models": null
+            },
+            {
+              "id": "ram",
+              "count": 106,
+              "formationPoints": 40,
+              "points": 4240,
+              "companies": 106,
+              "models": null
+            },
+            {
+              "id": "sauron",
+              "count": 1,
+              "formationPoints": 500,
+              "points": 500,
+              "companies": 1,
+              "models": 1
+            },
+            {
+              "id": "nine",
+              "count": 1,
+              "formationPoints": 500,
+              "points": 500,
+              "companies": 1,
+              "models": 9
+            }
+          ],
+          "knownModelSlots": 41225,
+          "unquantifiedArtilleryAndRamCompanies": 742,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "group": "rhun",
+          "reference": 398193.7357204912,
+          "cap": 398193,
+          "spent": 397800,
+          "unspent": 393,
+          "fractionalResidue": 0.7357204912113957,
+          "common": {
+            "formations": 918,
+            "companies": 5508
+          },
+          "rare": {
+            "formations": 0,
+            "companies": 0
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "east",
+              "count": 306,
+              "formationPoints": 445,
+              "points": 136170,
+              "companies": 1836,
+              "models": 14688
+            },
+            {
+              "id": "eastbow",
+              "count": 306,
+              "formationPoints": 410,
+              "points": 125460,
+              "companies": 1836,
+              "models": 14688
+            },
+            {
+              "id": "eastc",
+              "count": 306,
+              "formationPoints": 445,
+              "points": 136170,
+              "companies": 1836,
+              "models": 3672
+            }
+          ],
+          "knownModelSlots": 33048,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Umbar",
+          "side": "Evil",
+          "group": "umbar",
+          "reference": 66275.81069682578,
+          "cap": 66275,
+          "spent": 66200,
+          "unspent": 75,
+          "fractionalResidue": 0.8106968257779954,
+          "common": {
+            "formations": 140,
+            "companies": 840
+          },
+          "rare": {
+            "formations": 140,
+            "companies": 560
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "num",
+              "count": 35,
+              "formationPoints": 250,
+              "points": 8750,
+              "companies": 210,
+              "models": 1680
+            },
+            {
+              "id": "numa",
+              "count": 35,
+              "formationPoints": 280,
+              "points": 9800,
+              "companies": 210,
+              "models": 1680
+            },
+            {
+              "id": "cors",
+              "count": 35,
+              "formationPoints": 280,
+              "points": 9800,
+              "companies": 210,
+              "models": 1680
+            },
+            {
+              "id": "corsbow",
+              "count": 35,
+              "formationPoints": 280,
+              "points": 9800,
+              "companies": 210,
+              "models": 1680
+            },
+            {
+              "id": "arbal",
+              "count": 46,
+              "formationPoints": 150,
+              "points": 6900,
+              "companies": 184,
+              "models": 1472
+            },
+            {
+              "id": "bn",
+              "count": 47,
+              "formationPoints": 225,
+              "points": 10575,
+              "companies": 188,
+              "models": 1504
+            },
+            {
+              "id": "mk",
+              "count": 47,
+              "formationPoints": 225,
+              "points": 10575,
+              "companies": 188,
+              "models": 376
+            }
+          ],
+          "knownModelSlots": 10072,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "group": "north",
+          "reference": 15781.666107361918,
+          "cap": 15781,
+          "spent": 15750,
+          "unspent": 31,
+          "fractionalResidue": 0.666107361917966,
+          "common": {
+            "formations": 53,
+            "companies": 438
+          },
+          "rare": {
+            "formations": 0,
+            "companies": 0
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "mil",
+              "count": 14,
+              "formationPoints": 280,
+              "points": 3920,
+              "companies": 126,
+              "models": 1008
+            },
+            {
+              "id": "milbow",
+              "count": 13,
+              "formationPoints": 280,
+              "points": 3640,
+              "companies": 117,
+              "models": 936
+            },
+            {
+              "id": "rider",
+              "count": 13,
+              "formationPoints": 370,
+              "points": 4810,
+              "companies": 117,
+              "models": 234
+            },
+            {
+              "id": "out",
+              "count": 13,
+              "formationPoints": 260,
+              "points": 3380,
+              "companies": 78,
+              "models": 156
+            }
+          ],
+          "knownModelSlots": 2334,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "group": "north",
+          "reference": 2314.6829632109475,
+          "cap": 2314,
+          "spent": 2120,
+          "unspent": 194,
+          "fractionalResidue": 0.6829632109474915,
+          "common": {
+            "formations": 7,
+            "companies": 60
+          },
+          "rare": {
+            "formations": 0,
+            "companies": 0
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "mil",
+              "count": 2,
+              "formationPoints": 280,
+              "points": 560,
+              "companies": 18,
+              "models": 144
+            },
+            {
+              "id": "milbow",
+              "count": 2,
+              "formationPoints": 280,
+              "points": 560,
+              "companies": 18,
+              "models": 144
+            },
+            {
+              "id": "rider",
+              "count": 2,
+              "formationPoints": 370,
+              "points": 740,
+              "companies": 18,
+              "models": 36
+            },
+            {
+              "id": "out",
+              "count": 1,
+              "formationPoints": 260,
+              "points": 260,
+              "companies": 6,
+              "models": 12
+            }
+          ],
+          "knownModelSlots": 336,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": true
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "group": "dwarf",
+          "reference": 28255.61036014588,
+          "cap": 28255,
+          "spent": 28240,
+          "unspent": 15,
+          "fractionalResidue": 0.6103601458817138,
+          "common": {
+            "formations": 47,
+            "companies": 282
+          },
+          "rare": {
+            "formations": 47,
+            "companies": 151
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "dw",
+              "count": 16,
+              "formationPoints": 365,
+              "points": 5840,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwa",
+              "count": 16,
+              "formationPoints": 335,
+              "points": 5360,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwr",
+              "count": 15,
+              "formationPoints": 305,
+              "points": 4575,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "khaz",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "iron",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "vault",
+              "count": 8,
+              "formationPoints": 210,
+              "points": 1680,
+              "companies": 24,
+              "models": 192
+            },
+            {
+              "id": "dball",
+              "count": 8,
+              "formationPoints": 180,
+              "points": 1440,
+              "companies": 24,
+              "models": null
+            },
+            {
+              "id": "anc",
+              "count": 8,
+              "formationPoints": 365,
+              "points": 2920,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "king",
+              "count": 7,
+              "formationPoints": 175,
+              "points": 1225,
+              "companies": 7,
+              "models": 7
+            }
+          ],
+          "knownModelSlots": 3223,
+          "unquantifiedArtilleryAndRamCompanies": 24,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "group": "dwarf",
+          "reference": 28255.61036014588,
+          "cap": 28255,
+          "spent": 28240,
+          "unspent": 15,
+          "fractionalResidue": 0.6103601458817138,
+          "common": {
+            "formations": 47,
+            "companies": 282
+          },
+          "rare": {
+            "formations": 47,
+            "companies": 151
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "dw",
+              "count": 16,
+              "formationPoints": 365,
+              "points": 5840,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwa",
+              "count": 16,
+              "formationPoints": 335,
+              "points": 5360,
+              "companies": 96,
+              "models": 768
+            },
+            {
+              "id": "dwr",
+              "count": 15,
+              "formationPoints": 305,
+              "points": 4575,
+              "companies": 90,
+              "models": 720
+            },
+            {
+              "id": "khaz",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "iron",
+              "count": 8,
+              "formationPoints": 325,
+              "points": 2600,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "vault",
+              "count": 8,
+              "formationPoints": 210,
+              "points": 1680,
+              "companies": 24,
+              "models": 192
+            },
+            {
+              "id": "dball",
+              "count": 8,
+              "formationPoints": 180,
+              "points": 1440,
+              "companies": 24,
+              "models": null
+            },
+            {
+              "id": "anc",
+              "count": 8,
+              "formationPoints": 365,
+              "points": 2920,
+              "companies": 32,
+              "models": 256
+            },
+            {
+              "id": "king",
+              "count": 7,
+              "formationPoints": 175,
+              "points": 1225,
+              "companies": 7,
+              "models": 7
+            }
+          ],
+          "knownModelSlots": 3223,
+          "unquantifiedArtilleryAndRamCompanies": 24,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "group": "dwarf",
+          "reference": 20421.787896078866,
+          "cap": 20421,
+          "spent": 20420,
+          "unspent": 1,
+          "fractionalResidue": 0.7878960788657423,
+          "common": {
+            "formations": 34,
+            "companies": 204
+          },
+          "rare": {
+            "formations": 33,
+            "companies": 110
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "dw",
+              "count": 11,
+              "formationPoints": 365,
+              "points": 4015,
+              "companies": 66,
+              "models": 528
+            },
+            {
+              "id": "dwa",
+              "count": 11,
+              "formationPoints": 335,
+              "points": 3685,
+              "companies": 66,
+              "models": 528
+            },
+            {
+              "id": "dwr",
+              "count": 12,
+              "formationPoints": 305,
+              "points": 3660,
+              "companies": 72,
+              "models": 576
+            },
+            {
+              "id": "khaz",
+              "count": 5,
+              "formationPoints": 325,
+              "points": 1625,
+              "companies": 20,
+              "models": 160
+            },
+            {
+              "id": "iron",
+              "count": 5,
+              "formationPoints": 325,
+              "points": 1625,
+              "companies": 20,
+              "models": 160
+            },
+            {
+              "id": "vault",
+              "count": 5,
+              "formationPoints": 210,
+              "points": 1050,
+              "companies": 15,
+              "models": 120
+            },
+            {
+              "id": "dball",
+              "count": 5,
+              "formationPoints": 180,
+              "points": 900,
+              "companies": 15,
+              "models": null
+            },
+            {
+              "id": "anc",
+              "count": 4,
+              "formationPoints": 365,
+              "points": 1460,
+              "companies": 16,
+              "models": 128
+            },
+            {
+              "id": "king",
+              "count": 4,
+              "formationPoints": 175,
+              "points": 700,
+              "companies": 4,
+              "models": 4
+            },
+            {
+              "id": "ered",
+              "count": 5,
+              "formationPoints": 340,
+              "points": 1700,
+              "companies": 20,
+              "models": 160
+            }
+          ],
+          "knownModelSlots": 2364,
+          "unquantifiedArtilleryAndRamCompanies": 15,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "group": "mountain",
+          "reference": 17276.540847152122,
+          "cap": 17276,
+          "spent": 17230,
+          "unspent": 46,
+          "fractionalResidue": 0.5408471521222964,
+          "common": {
+            "formations": 31,
+            "companies": 279
+          },
+          "rare": {
+            "formations": 31,
+            "companies": 96
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "gob",
+              "count": 6,
+              "formationPoints": 405,
+              "points": 2430,
+              "companies": 54,
+              "models": 432
+            },
+            {
+              "id": "gobbow",
+              "count": 5,
+              "formationPoints": 405,
+              "points": 2025,
+              "companies": 45,
+              "models": 360
+            },
+            {
+              "id": "prowler",
+              "count": 5,
+              "formationPoints": 405,
+              "points": 2025,
+              "companies": 45,
+              "models": 360
+            },
+            {
+              "id": "pack",
+              "count": 5,
+              "formationPoints": 230,
+              "points": 1150,
+              "companies": 45,
+              "models": 90
+            },
+            {
+              "id": "spider",
+              "count": 5,
+              "formationPoints": 315,
+              "points": 1575,
+              "companies": 45,
+              "models": 90
+            },
+            {
+              "id": "bats",
+              "count": 5,
+              "formationPoints": 315,
+              "points": 1575,
+              "companies": 45,
+              "models": 90
+            },
+            {
+              "id": "queen",
+              "count": 5,
+              "formationPoints": 145,
+              "points": 725,
+              "companies": 5,
+              "models": 5
+            },
+            {
+              "id": "cave",
+              "count": 6,
+              "formationPoints": 75,
+              "points": 450,
+              "companies": 6,
+              "models": 6
+            },
+            {
+              "id": "giant",
+              "count": 5,
+              "formationPoints": 250,
+              "points": 1250,
+              "companies": 5,
+              "models": 5
+            },
+            {
+              "id": "brood",
+              "count": 5,
+              "formationPoints": 240,
+              "points": 1200,
+              "companies": 30,
+              "models": 60
+            },
+            {
+              "id": "blackshield",
+              "count": 5,
+              "formationPoints": 405,
+              "points": 2025,
+              "companies": 45,
+              "models": 360
+            },
+            {
+              "id": "drake",
+              "count": 5,
+              "formationPoints": 160,
+              "points": 800,
+              "companies": 5,
+              "models": 5
+            }
+          ],
+          "knownModelSlots": 1863,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "group": "mountain",
+          "reference": 71965.21328922843,
+          "cap": 71965,
+          "spent": 71960,
+          "unspent": 5,
+          "fractionalResidue": 0.21328922842803877,
+          "common": {
+            "formations": 129,
+            "companies": 1161
+          },
+          "rare": {
+            "formations": 129,
+            "companies": 402
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "gob",
+              "count": 22,
+              "formationPoints": 405,
+              "points": 8910,
+              "companies": 198,
+              "models": 1584
+            },
+            {
+              "id": "gobbow",
+              "count": 22,
+              "formationPoints": 405,
+              "points": 8910,
+              "companies": 198,
+              "models": 1584
+            },
+            {
+              "id": "prowler",
+              "count": 21,
+              "formationPoints": 405,
+              "points": 8505,
+              "companies": 189,
+              "models": 1512
+            },
+            {
+              "id": "pack",
+              "count": 21,
+              "formationPoints": 230,
+              "points": 4830,
+              "companies": 189,
+              "models": 378
+            },
+            {
+              "id": "spider",
+              "count": 22,
+              "formationPoints": 315,
+              "points": 6930,
+              "companies": 198,
+              "models": 396
+            },
+            {
+              "id": "bats",
+              "count": 21,
+              "formationPoints": 315,
+              "points": 6615,
+              "companies": 189,
+              "models": 378
+            },
+            {
+              "id": "queen",
+              "count": 21,
+              "formationPoints": 145,
+              "points": 3045,
+              "companies": 21,
+              "models": 21
+            },
+            {
+              "id": "cave",
+              "count": 22,
+              "formationPoints": 75,
+              "points": 1650,
+              "companies": 22,
+              "models": 22
+            },
+            {
+              "id": "giant",
+              "count": 22,
+              "formationPoints": 250,
+              "points": 5500,
+              "companies": 22,
+              "models": 22
+            },
+            {
+              "id": "brood",
+              "count": 21,
+              "formationPoints": 240,
+              "points": 5040,
+              "companies": 126,
+              "models": 252
+            },
+            {
+              "id": "blackshield",
+              "count": 21,
+              "formationPoints": 405,
+              "points": 8505,
+              "companies": 189,
+              "models": 1512
+            },
+            {
+              "id": "drake",
+              "count": 22,
+              "formationPoints": 160,
+              "points": 3520,
+              "companies": 22,
+              "models": 22
+            }
+          ],
+          "knownModelSlots": 7683,
+          "unquantifiedArtilleryAndRamCompanies": 0,
+          "commandCavalryPlacementReview": false
+        },
+        {
+          "faction": "Eastern Dwarves",
+          "side": "Evil",
+          "group": "dwarf",
+          "reference": 140251.49196868867,
+          "cap": 140251,
+          "spent": 140010,
+          "unspent": 241,
+          "fractionalResidue": 0.49196868867147714,
+          "common": {
+            "formations": 234,
+            "companies": 1404
+          },
+          "rare": {
+            "formations": 234,
+            "companies": 741
+          },
+          "legends": [],
+          "needsLeaderAdaptation": true,
+          "lines": [
+            {
+              "id": "dw",
+              "count": 78,
+              "formationPoints": 365,
+              "points": 28470,
+              "companies": 468,
+              "models": 3744
+            },
+            {
+              "id": "dwa",
+              "count": 78,
+              "formationPoints": 335,
+              "points": 26130,
+              "companies": 468,
+              "models": 3744
+            },
+            {
+              "id": "dwr",
+              "count": 78,
+              "formationPoints": 305,
+              "points": 23790,
+              "companies": 468,
+              "models": 3744
+            },
+            {
+              "id": "khaz",
+              "count": 39,
+              "formationPoints": 325,
+              "points": 12675,
+              "companies": 156,
+              "models": 1248
+            },
+            {
+              "id": "iron",
+              "count": 39,
+              "formationPoints": 325,
+              "points": 12675,
+              "companies": 156,
+              "models": 1248
+            },
+            {
+              "id": "vault",
+              "count": 39,
+              "formationPoints": 210,
+              "points": 8190,
+              "companies": 117,
+              "models": 936
+            },
+            {
+              "id": "dball",
+              "count": 39,
+              "formationPoints": 180,
+              "points": 7020,
+              "companies": 117,
+              "models": null
+            },
+            {
+              "id": "anc",
+              "count": 39,
+              "formationPoints": 365,
+              "points": 14235,
+              "companies": 156,
+              "models": 1248
+            },
+            {
+              "id": "king",
+              "count": 39,
+              "formationPoints": 175,
+              "points": 6825,
+              "companies": 39,
+              "models": 39
+            }
+          ],
+          "knownModelSlots": 15951,
+          "unquantifiedArtilleryAndRamCompanies": 117,
+          "commandCavalryPlacementReview": false
+        }
+      ],
+      "totals": {
+        "Good": {
+          "budget": 1689270,
+          "spent": 1687830,
+          "unspent": 1440,
+          "common": 2536,
+          "rare": 2472,
+          "knownModelSlots": 173976
+        },
+        "Evil": {
+          "budget": 1655816,
+          "spent": 1654970,
+          "unspent": 846,
+          "common": 3487,
+          "rare": 2569,
+          "knownModelSlots": 174956
+        }
+      }
+    }
+  ],
+  "availability": "First-pass selected eligibility catalog, not exhaustive of Battlehosts or every published army list. Generic renamed analogues explicitly noted; western and Eastern Dwarves same profile basis except region-specific Ered Luin. EVS Elrond in Lindon, Celeborn in Eregion, Galadriel in Lorinand; LA Celeborn with Lorinand, Elrond and Glorfindel in Imladris. Thranduil EVS and Glorfindel return conditional. Sauron both wars, Nine LA only (Appendix B first appear SA2251). No duplicate individual Nazgul. Erestor, Gildor, Haldir, Rumil uncertain SA participation/age, not included; Durin, Oropher, Celebrimbor, Anarion, Ciryatur, Herumor/Fuinur lack directly inspected published profile, no fabricated cost. No later named formations, Uruk-hai, Balrog, winged Nazgul or oathbreakers. Rhun no geographically specific Rare profile in selected catalog. Some factions have no eligible published Epic/Legendary leader; p85 requires one, so campaign leader adaptation pending. Local beast participation, advanced artillery, Serpent/Mahud, Morannon, Morgul, arbalesters and other analogues are conditional choices, not historic evidence. Some wargear options not separate entries; all full command list options charged; cavalry with more than two command roles needs physical placement/FAQ adjudication. No actual full legality certified. No legendary formation beyond inspected eligibility; Battlehosts not yet audited. No troop count for artillery/ram, Epic hero replacement vs additional slot not finalized, known model slots diagnostic only.",
+  "tests": "All faction point ceiling and exact spent plus unspent, rarity formations and companies, per-category balance <=1, hero uniqueness across each war passed. No CI; no frozen model changes."
+}
