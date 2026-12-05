@@ -1,0 +1,861 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "scope": "Step2 screen only, not used to cap Step3K; physical pixel size 400.2 ->800.4m; fixed physical 8km buffer and 1.0005km smoothing; native rasterization unchanged",
+  "cells": 777,
+  "max_native_cell_residual_km2": {
+    "Area km2": 0,
+    "C1 km2": 0,
+    "C2 km2": 0,
+    "C3 km2": 0,
+    "C4 km2": 0,
+    "C5 km2": 0,
+    "C6 km2": 0,
+    "C7 km2": 0,
+    "C8 km2": 0,
+    "C9 km2": 0,
+    "C10 km2": 0,
+    "Within 8km mapped river all land km2": 0,
+    "Tonal gradient <=3 all land km2": 0,
+    "Tonal gradient 3-6 all land km2": 0,
+    "Tonal gradient >6 all land km2": 0,
+    "Near river gentle tonal including forest km2": 0
+  },
+  "sum_abs_native_residual_km2": {
+    "Area km2": 0,
+    "C1 km2": 0,
+    "C2 km2": 0,
+    "C3 km2": 0,
+    "C4 km2": 0,
+    "C5 km2": 0,
+    "C6 km2": 0,
+    "C7 km2": 0,
+    "C8 km2": 0,
+    "C9 km2": 0,
+    "C10 km2": 0,
+    "Within 8km mapped river all land km2": 0,
+    "Tonal gradient <=3 all land km2": 0,
+    "Tonal gradient 3-6 all land km2": 0,
+    "Tonal gradient >6 all land km2": 0,
+    "Near river gentle tonal including forest km2": 0
+  },
+  "groups": [
+    {
+      "owner": "ALL",
+      "cells": 777,
+      "Area km2": {
+        "native": 2141911.500018,
+        "double": 8567646.000072
+      },
+      "C1 km2": {
+        "native": 21395.727815,
+        "double": 85582.911254
+      },
+      "C2 km2": {
+        "native": 7055.067841,
+        "double": 28220.271375
+      },
+      "C3 km2": {
+        "native": 122499.773464,
+        "double": 489999.093869
+      },
+      "C4 km2": {
+        "native": 4492.964137,
+        "double": 17971.856543
+      },
+      "C5 km2": {
+        "native": 639264.579424,
+        "double": 1516471.863297
+      },
+      "C6 km2": {
+        "native": 132808.931955,
+        "double": 184003.053888
+      },
+      "C7 km2": {
+        "native": 1089467.449051,
+        "double": 5767828.192755
+      },
+      "C8 km2": {
+        "native": 60285.873366,
+        "double": 287155.503252
+      },
+      "C9 km2": {
+        "native": 64638.929846,
+        "double": 190404.441341
+      },
+      "C10 km2": {
+        "native": 2.203123,
+        "double": 8.812492
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 824066.74736,
+        "double": 1820037.86172
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 1898430.67899,
+        "double": 7914950.57224
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 129459.236747,
+        "double": 403349.46853
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 114019.381156,
+        "double": 249337.146804
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 681064.804278,
+        "double": 1619272.48438
+      }
+    },
+    {
+      "owner": "Gondor",
+      "cells": 84,
+      "Area km2": {
+        "native": 145090.864248,
+        "double": 580363.456992
+      },
+      "C1 km2": {
+        "native": 6.887765,
+        "double": 27.551057999999998
+      },
+      "C2 km2": {
+        "native": 1721.994311,
+        "double": 6887.977242
+      },
+      "C3 km2": {
+        "native": 4807.011695,
+        "double": 19228.046771
+      },
+      "C4 km2": {
+        "native": 7.20406,
+        "double": 28.816242
+      },
+      "C5 km2": {
+        "native": 56552.045652,
+        "double": 148534.73772499998
+      },
+      "C6 km2": {
+        "native": 25659.817475,
+        "double": 42736.579079999996
+      },
+      "C7 km2": {
+        "native": 42064.558495,
+        "double": 297457.46084899997
+      },
+      "C8 km2": {
+        "native": 7944.016246,
+        "double": 40959.114633
+      },
+      "C9 km2": {
+        "native": 6327.313241,
+        "double": 24503.11214
+      },
+      "C10 km2": {
+        "native": 0.015311,
+        "double": 0.061244
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 87717.69588900001,
+        "double": 206425.151708
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 107493.700384,
+        "double": 474782.229411
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 19102.813987999998,
+        "double": 64377.836256
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 18494.334566999998,
+        "double": 41203.330077
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 60614.505505,
+        "double": 160877.039033
+      }
+    },
+    {
+      "owner": "Arnor",
+      "cells": 35,
+      "Area km2": {
+        "native": 137597.714196,
+        "double": 550390.856784
+      },
+      "C1 km2": {
+        "native": 13.933636,
+        "double": 55.734541
+      },
+      "C2 km2": {
+        "native": 1158.878099,
+        "double": 4635.512397
+      },
+      "C3 km2": {
+        "native": 6980.056759,
+        "double": 27920.227047
+      },
+      "C4 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C5 km2": {
+        "native": 54761.709286,
+        "double": 133879.918526
+      },
+      "C6 km2": {
+        "native": 8354.921889,
+        "double": 10808.946542
+      },
+      "C7 km2": {
+        "native": 59009.361861,
+        "double": 346365.126217
+      },
+      "C8 km2": {
+        "native": 4597.696727,
+        "double": 19185.186071
+      },
+      "C9 km2": {
+        "native": 2721.15594,
+        "double": 7540.205446999999
+      },
+      "C10 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 68375.426356,
+        "double": 157257.216726
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 122490.964804,
+        "double": 513313.299047
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 10007.739774,
+        "double": 27022.728583
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 5099.009618,
+        "double": 10054.829151
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 59526.529088999996,
+        "double": 145758.900079
+      }
+    },
+    {
+      "owner": "Mordor",
+      "cells": 41,
+      "Area km2": {
+        "native": 186161.518197,
+        "double": 744646.072788
+      },
+      "C1 km2": {
+        "native": 18.728438,
+        "double": 74.91374900000001
+      },
+      "C2 km2": {
+        "native": 76.647664,
+        "double": 306.59065400000003
+      },
+      "C3 km2": {
+        "native": 185.100593,
+        "double": 740.402372
+      },
+      "C4 km2": {
+        "native": 46.121032,
+        "double": 184.484128
+      },
+      "C5 km2": {
+        "native": 50536.180993,
+        "double": 115291.843129
+      },
+      "C6 km2": {
+        "native": 9873.1468,
+        "double": 12112.861447
+      },
+      "C7 km2": {
+        "native": 101871.6344,
+        "double": 547381.696019
+      },
+      "C8 km2": {
+        "native": 15503.20659,
+        "double": 54522.033509
+      },
+      "C9 km2": {
+        "native": 8050.751689,
+        "double": 14031.247775
+      },
+      "C10 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 60491.471144,
+        "double": 127568.074371
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 153482.723566,
+        "double": 665196.556587
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 21440.349081,
+        "double": 62945.975326
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 11238.44555,
+        "double": 16503.540876
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 50605.681595,
+        "double": 115437.274074
+      }
+    },
+    {
+      "owner": "Lindon",
+      "cells": 14,
+      "Area km2": {
+        "native": 74587.981879,
+        "double": 298351.927516
+      },
+      "C1 km2": {
+        "native": 3.5230479999999997,
+        "double": 14.092192
+      },
+      "C2 km2": {
+        "native": 280.74561,
+        "double": 1122.982442
+      },
+      "C3 km2": {
+        "native": 9225.100511999999,
+        "double": 36900.402051
+      },
+      "C4 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C5 km2": {
+        "native": 29257.449193,
+        "double": 65349.994515
+      },
+      "C6 km2": {
+        "native": 5234.784753,
+        "double": 7031.869307
+      },
+      "C7 km2": {
+        "native": 27028.36246,
+        "double": 171780.447538
+      },
+      "C8 km2": {
+        "native": 2054.331302,
+        "double": 10265.398524
+      },
+      "C9 km2": {
+        "native": 1503.684999,
+        "double": 5886.740946
+      },
+      "C10 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 41411.951261,
+        "double": 89134.34815
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 63813.404431,
+        "double": 269452.503932
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 6258.865208,
+        "double": 19009.351032
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 4515.712239,
+        "double": 9890.072553999998
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 34190.867152,
+        "double": 78700.595821
+      }
+    },
+    {
+      "owner": "Greenwood",
+      "cells": 14,
+      "Area km2": {
+        "native": 24601.969683,
+        "double": 98407.878732
+      },
+      "C1 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C2 km2": {
+        "native": 2.081379,
+        "double": 8.325516
+      },
+      "C3 km2": {
+        "native": 24426.577539,
+        "double": 97706.310156
+      },
+      "C4 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C5 km2": {
+        "native": 69.086729,
+        "double": 255.808837
+      },
+      "C6 km2": {
+        "native": 19.256486000000002,
+        "double": 13.477711
+      },
+      "C7 km2": {
+        "native": 66.515922,
+        "double": 379.672607
+      },
+      "C8 km2": {
+        "native": 15.884445,
+        "double": 44.283907
+      },
+      "C9 km2": {
+        "native": 2.567183,
+        "double": 0
+      },
+      "C10 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 4371.049086,
+        "double": 8238.429008
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 23950.255298,
+        "double": 97416.348493
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 568.441387,
+        "double": 982.545098
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 83.272998,
+        "double": 8.98514
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 4076.192983,
+        "double": 8000.309825
+      }
+    },
+    {
+      "owner": "Lorinand",
+      "cells": 8,
+      "Area km2": {
+        "native": 3418.2266999999997,
+        "double": 13672.906799999999
+      },
+      "C1 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C2 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C3 km2": {
+        "native": 1968.2624640000001,
+        "double": 7873.0498609999995
+      },
+      "C4 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C5 km2": {
+        "native": 759.493166,
+        "double": 1972.983769
+      },
+      "C6 km2": {
+        "native": 314.557571,
+        "double": 479.760547
+      },
+      "C7 km2": {
+        "native": 368.46681800000005,
+        "double": 3259.0373299999997
+      },
+      "C8 km2": {
+        "native": 7.366139,
+        "double": 66.615514
+      },
+      "C9 km2": {
+        "native": 0,
+        "double": 21.137615
+      },
+      "C10 km2": {
+        "native": 0.080541,
+        "double": 0.322164
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 2748.605774,
+        "double": 6537.774569
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 2982.0670729999997,
+        "double": 12797.723204
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 339.38004,
+        "double": 716.691222
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 96.69904700000001,
+        "double": 158.17021
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 2180.553431,
+        "double": 5598.749522
+      }
+    },
+    {
+      "owner": "Imladris",
+      "cells": 3,
+      "Area km2": {
+        "native": 2235.459634,
+        "double": 8941.838536
+      },
+      "C1 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C2 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C3 km2": {
+        "native": 279.975338,
+        "double": 1119.901353
+      },
+      "C4 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C5 km2": {
+        "native": 1117.817689,
+        "double": 3140.321026
+      },
+      "C6 km2": {
+        "native": 244.12451,
+        "double": 469.52716
+      },
+      "C7 km2": {
+        "native": 362.620597,
+        "double": 3233.2129689999997
+      },
+      "C8 km2": {
+        "native": 41.592482,
+        "double": 276.948706
+      },
+      "C9 km2": {
+        "native": 189.329016,
+        "double": 701.927324
+      },
+      "C10 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 1572.0438980000001,
+        "double": 3966.267849
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 1831.2691949999999,
+        "double": 7765.232816000001
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 173.012349,
+        "double": 454.311512
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 231.17809,
+        "double": 722.294209
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 1294.264654,
+        "double": 3456.9960499999997
+      }
+    },
+    {
+      "owner": "Harad",
+      "cells": 27,
+      "Area km2": {
+        "native": 176038.508643,
+        "double": 704154.034572
+      },
+      "C1 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C2 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C3 km2": {
+        "native": 10.577184,
+        "double": 42.308738
+      },
+      "C4 km2": {
+        "native": 1758.6818369999999,
+        "double": 7034.727345
+      },
+      "C5 km2": {
+        "native": 30029.983956,
+        "double": 63486.741927999996
+      },
+      "C6 km2": {
+        "native": 401.830436,
+        "double": 12.812961000000001
+      },
+      "C7 km2": {
+        "native": 143305.669366,
+        "double": 632457.55618
+      },
+      "C8 km2": {
+        "native": 407.96594699999997,
+        "double": 890.5452700000001
+      },
+      "C9 km2": {
+        "native": 123.799917,
+        "double": 229.342149
+      },
+      "C10 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 30431.814392,
+        "double": 63499.554889
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 175331.527423,
+        "double": 703032.865937
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 583.181303,
+        "double": 891.826486
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 123.799917,
+        "double": 229.342149
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 30029.983956,
+        "double": 63486.741927999996
+      }
+    },
+    {
+      "owner": "Khand",
+      "cells": 19,
+      "Area km2": {
+        "native": 135900.034701,
+        "double": 543600.138804
+      },
+      "C1 km2": {
+        "native": 11.211751,
+        "double": 44.847006
+      },
+      "C2 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C3 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C4 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C5 km2": {
+        "native": 33015.844614,
+        "double": 69427.276233
+      },
+      "C6 km2": {
+        "native": 1857.948295,
+        "double": 2446.090941
+      },
+      "C7 km2": {
+        "native": 86460.256294,
+        "double": 422487.087428
+      },
+      "C8 km2": {
+        "native": 5757.204852,
+        "double": 27085.199891
+      },
+      "C9 km2": {
+        "native": 8797.568894,
+        "double": 22109.637306
+      },
+      "C10 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 34877.796839,
+        "double": 71882.976902
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 119576.367938,
+        "double": 492089.26874800003
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 6303.864578000001,
+        "double": 27971.252321999997
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 10019.802186,
+        "double": 23539.617737
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 33019.848546,
+        "double": 69436.88596099999
+      }
+    },
+    {
+      "owner": "Rhun",
+      "cells": 12,
+      "Area km2": {
+        "native": 146426.902346,
+        "double": 585707.609384
+      },
+      "C1 km2": {
+        "native": 2.723224,
+        "double": 10.892896
+      },
+      "C2 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C3 km2": {
+        "native": 3884.919152,
+        "double": 15539.676607
+      },
+      "C4 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C5 km2": {
+        "native": 66984.705942,
+        "double": 166333.398429
+      },
+      "C6 km2": {
+        "native": 14300.011738000001,
+        "double": 16159.144937
+      },
+      "C7 km2": {
+        "native": 59570.873949,
+        "double": 381601.945954
+      },
+      "C8 km2": {
+        "native": 1203.176505,
+        "double": 3139.890743
+      },
+      "C9 km2": {
+        "native": 480.491835,
+        "double": 2922.6598190000004
+      },
+      "C10 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 82412.77312499999,
+        "double": 184041.256805
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 137368.330199,
+        "double": 572164.142762
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 7545.030708,
+        "double": 9033.912552
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 1513.541439,
+        "double": 4509.554069
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 67957.217248,
+        "double": 167756.52319100001
+      }
+    },
+    {
+      "owner": "Umbar",
+      "cells": 6,
+      "Area km2": {
+        "native": 31139.669005,
+        "double": 124558.67602
+      },
+      "C1 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C2 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C3 km2": {
+        "native": 648.4093349999999,
+        "double": 2593.637342
+      },
+      "C4 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C5 km2": {
+        "native": 1685.684004,
+        "double": 3130.599203
+      },
+      "C6 km2": {
+        "native": 112.01204399999999,
+        "double": 176.661946
+      },
+      "C7 km2": {
+        "native": 28561.600509,
+        "double": 118386.21661
+      },
+      "C8 km2": {
+        "native": 131.963112,
+        "double": 271.560921
+      },
+      "C9 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "C10 km2": {
+        "native": 0,
+        "double": 0
+      },
+      "Within 8km mapped river all land km2": {
+        "native": 1939.150325,
+        "double": 3554.961957
+      },
+      "Tonal gradient <=3 all land km2": {
+        "native": 30910.095691,
+        "double": 124125.175036
+      },
+      "Tonal gradient 3-6 all land km2": {
+        "native": 223.972598,
+        "double": 405.977465
+      },
+      "Tonal gradient >6 all land km2": {
+        "native": 5.600716,
+        "double": 27.52352
+      },
+      "Near river gentle tonal including forest km2": {
+        "native": 1827.138281,
+        "double": 3378.300011
+      }
+    }
+  ],
+  "tested_commit": "cc3e2c9ca101891259f9b7512211295efe77f59e",
+  "ci_run": 47188181332
+}
