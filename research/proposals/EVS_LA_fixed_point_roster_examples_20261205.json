@@ -1,0 +1,259 @@
+{
+  "classification": "DRAFT POINT-SPEND FIXTURE / NOT ADOPTED COMPOSITION",
+  "source": {
+    "path": "research/proposals/EVS_LA_opening_point_budgets_and_roster_contract_20261205.json",
+    "blob": "c262c437e91230939a409fadae722b21e8dfe28e"
+  },
+  "rulebook": "Games Workshop War of the Ring 2009, printed pp194–195, local page193.png/page194.png directly visually checked. Infantry 8/cavalry2 models per company inherited WotR conversion.",
+  "profiles": [
+    {
+      "id": "rhun_pikes",
+      "faction": "Rhun",
+      "profile": "Easterling Cohort",
+      "page": 194,
+      "base": 30,
+      "upgrade": 5,
+      "cost": 35,
+      "models": 8,
+      "min": 1,
+      "max": 6,
+      "classification": "Common",
+      "gear": "heavy armour, shields, hand weapons, pikes"
+    },
+    {
+      "id": "rhun_bows",
+      "faction": "Rhun",
+      "profile": "Easterling Archer Cohort",
+      "page": 195,
+      "cost": 35,
+      "models": 8,
+      "min": 1,
+      "max": 6,
+      "classification": "Common",
+      "gear": "heavy armour, hand weapons, bows"
+    },
+    {
+      "id": "rhun_cav",
+      "faction": "Rhun",
+      "profile": "Easterling Kataphrakt Cohort",
+      "page": 195,
+      "cost": 35,
+      "models": 2,
+      "min": 1,
+      "max": 6,
+      "classification": "Common",
+      "gear": "heavy armour, shields, hand weapons"
+    },
+    {
+      "id": "khand_foot",
+      "faction": "Khand",
+      "profile": "Khandish Mercenary Warband",
+      "page": 194,
+      "cost": 25,
+      "models": 8,
+      "min": 1,
+      "max": 6,
+      "classification": "Common",
+      "gear": "armour, two-handed weapons; exchange for bows free"
+    },
+    {
+      "id": "khand_cav",
+      "faction": "Khand",
+      "profile": "Khandish Mercenary Raiders",
+      "page": 194,
+      "cost": 25,
+      "models": 2,
+      "min": 1,
+      "max": 6,
+      "classification": "Common",
+      "gear": "armour, hand weapons, bows"
+    }
+  ],
+  "examples": [
+    {
+      "faction": "Rhun",
+      "source_points": 398193.7357204912,
+      "scale": 100,
+      "cap": 3981,
+      "fractional_residue": 0.9373572049121321,
+      "lines": [
+        {
+          "id": "rhun_pikes",
+          "count": 113,
+          "formations": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            5
+          ],
+          "spent": 3955,
+          "models": 904
+        }
+      ],
+      "spent": 3955,
+      "unspent": 26,
+      "models": 904
+    },
+    {
+      "faction": "Rhun",
+      "source_points": 398193.7357204912,
+      "scale": 100,
+      "cap": 3981,
+      "fractional_residue": 0.9373572049121321,
+      "lines": [
+        {
+          "id": "rhun_pikes",
+          "count": 59,
+          "formations": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            5
+          ],
+          "spent": 2065,
+          "models": 472
+        },
+        {
+          "id": "rhun_bows",
+          "count": 20,
+          "formations": [
+            6,
+            6,
+            6,
+            2
+          ],
+          "spent": 700,
+          "models": 160
+        },
+        {
+          "id": "rhun_cav",
+          "count": 34,
+          "formations": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            4
+          ],
+          "spent": 1190,
+          "models": 68
+        }
+      ],
+      "spent": 3955,
+      "unspent": 26,
+      "models": 700
+    },
+    {
+      "faction": "Khand",
+      "source_points": 263976.3863557335,
+      "scale": 100,
+      "cap": 2639,
+      "fractional_residue": 0.7638635573348438,
+      "lines": [
+        {
+          "id": "khand_foot",
+          "count": 105,
+          "formations": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3
+          ],
+          "spent": 2625,
+          "models": 840
+        }
+      ],
+      "spent": 2625,
+      "unspent": 14,
+      "models": 840
+    },
+    {
+      "faction": "Khand",
+      "source_points": 263976.3863557335,
+      "scale": 100,
+      "cap": 2639,
+      "fractional_residue": 0.7638635573348438,
+      "lines": [
+        {
+          "id": "khand_foot",
+          "count": 53,
+          "formations": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            5
+          ],
+          "spent": 1325,
+          "models": 424
+        },
+        {
+          "id": "khand_cav",
+          "count": 52,
+          "formations": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            4
+          ],
+          "spent": 1300,
+          "models": 104
+        }
+      ],
+      "spent": 2625,
+      "unspent": 14,
+      "models": 528
+    }
+  ],
+  "validation": {
+    "examples": 4,
+    "rejected_invalid_cases": 4,
+    "checks": "integer companies, faction ownership, min/max formation, spent<=cap, spent+unspent=cap; no command/hero purchases"
+  },
+  "limitations": "100:1 demonstration only; no final scale approved. Examples illustrate points not headcount preservation and use Common formations only. No claim final legal army, command, strategic deployment or horse capacity; no commander or monster catalog yet. All allocation shares illustrative. No CI."
+}
