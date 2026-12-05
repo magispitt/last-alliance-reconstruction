@@ -923,7 +923,7 @@
         "note": "Description of island early peace and archery, later steel bows; institutional change plausible but no numerical mobilisation rate"
       }
     ],
-    "growth": 0.0008814127112901863,
+    "growth": 0.0008810244952086859,
     "referenceChronology": [
       {
         "year": 1032,
@@ -935,68 +935,70 @@
       },
       {
         "year": 1693,
-        "population": 3581425.7765109898,
-        "landRegister": 57780.33586104397,
-        "navalRegister": 13609.417950741761,
-        "expedition": 28890.167930521984,
-        "points": 90281.7747828812
+        "population": 3580506.861777134,
+        "landRegister": 57765.51070333776,
+        "navalRegister": 13605.926074753108,
+        "expedition": 28882.75535166888,
+        "points": 90258.61047396525
       },
       {
         "year": 1700,
-        "population": 3603591.0843682038,
-        "landRegister": 58137.93616114035,
-        "navalRegister": 13693.646120599175,
-        "expedition": 29068.968080570176,
-        "points": 90840.5252517818
+        "population": 3602656.6922278744,
+        "landRegister": 58122.861301276374,
+        "navalRegister": 13690.095430465923,
+        "expedition": 29061.430650638187,
+        "points": 90816.97078324434
       },
       {
         "year": 3261,
-        "population": 14265101.700687312,
-        "landRegister": 230143.64077108863,
-        "navalRegister": 54207.38646261178,
-        "expedition": 115071.82038554431,
-        "points": 359599.438704826
+        "population": 14252762.967557285,
+        "landRegister": 229944.57587659085,
+        "navalRegister": 54160.49927671769,
+        "expedition": 114972.28793829543,
+        "points": 359288.39980717323
       },
       {
         "year": 3319,
-        "population": 15013323.666510483,
-        "landRegister": 242214.9551530358,
-        "navalRegister": 57050.62993273984,
-        "expedition": 121107.4775765179,
-        "points": 378460.8674266184
+        "population": 14999999.999999998,
+        "landRegister": 241999.99999999997,
+        "navalRegister": 56999.99999999999,
+        "expedition": 120999.99999999999,
+        "points": 378124.99999999994
       }
     ],
     "variants1700": [
       {
         "name": "Byzantine land half",
         "rate": 0.008066666666666666,
-        "manpower": 29068.968080570176,
-        "points25": 90840.5252517818,
-        "points35": 127176.73535249452
+        "manpower": 29061.430650638187,
+        "points25": 90816.97078324434,
+        "points35": 127143.75909654207
       },
       {
         "name": "Byzantine land five sixths",
         "rate": 0.013444444444444445,
-        "manpower": 48448.28013428363,
-        "points25": 151400.87541963634,
-        "points35": 211961.2255874909
+        "manpower": 48435.71775106365,
+        "points25": 151361.6179720739,
+        "points35": 211906.26516090345
       },
       {
         "name": "Eastern household",
         "rate": 0.02863247863247863,
-        "manpower": 103179.7447233631,
-        "points25": 322436.70226050966,
-        "points35": 451411.38316471357
+        "manpower": 103152.99076037075,
+        "points25": 322353.0961261586,
+        "points35": 451294.33457662206
       },
       {
         "name": "Dwarf/Elf Swiss proxy",
         "rate": 0.057987555042481646,
-        "manpower": 208963.43635539734,
-        "points25": 653010.7386106167,
-        "points35": 914215.0340548634
+        "manpower": 208909.2532397287,
+        "points25": 652841.4163741522,
+        "points35": 913977.9829238132
       }
     ],
-    "limitations": "Log-linear interpolation conditional, not Tolkien census or navy capacity. 25pt infantry quality reference not equal to all professional soldiers. Byzantine land register x half excludes navy; no automatic new recruitment rate. 3261 landing 1561yr after1700, submission 1562yr, late peak distinct from earlier expedition. No inference of victory threshold from desertion."
+    "limitations": "Log-linear interpolation conditional, not Tolkien census or navy capacity. 25pt infantry quality reference not equal to all professional soldiers. Byzantine land register x half excludes navy; no automatic new recruitment rate. 3261 landing 1561yr after1700, submission 1562yr, late peak distinct from earlier expedition. No inference of victory threshold from desertion.",
+    "inheritedGrowth": 0.0008814127112901863,
+    "correction": "Inherited effective-growth coefficient had small rounding/arithmetic mismatch with stated endpoints; exact ln(15/2)/2287 gives 15m at 3319 and reproduces existing 1693 and 1700 seed. Corrected audit only; no change to EVS baseline."
   },
   "validation": "Exact source arithmetic, verify all theatre sums and unchanged manpower for other factions, readback; no CI."
 }
