@@ -1,0 +1,191 @@
+{
+  "id": "nine-sector-interrupted-siege-v1",
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "graph": {
+    "IM01": [
+      "NE03"
+    ],
+    "NE03": [
+      "IM01",
+      "NE05"
+    ],
+    "NE05": [
+      "NE03",
+      "NE13"
+    ],
+    "NE13": [
+      "NE05",
+      "MO02"
+    ],
+    "MO02": [
+      "NE13",
+      "MO01"
+    ],
+    "MO01": [
+      "MO02"
+    ],
+    "KD02": [],
+    "GW01": [],
+    "LO01": []
+  },
+  "route_provenance": [
+    {
+      "from": "IM01",
+      "to": "NE03",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "03_routes_LAST_ALLIANCE_SOURCE_CANDIDATES.csv; provisional corridor only"
+    },
+    {
+      "from": "NE03",
+      "to": "NE05",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "03_routes_LAST_ALLIANCE_SOURCE_CANDIDATES.csv; provisional corridor only"
+    },
+    {
+      "from": "NE05",
+      "to": "NE13",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "03_routes_LAST_ALLIANCE_SOURCE_CANDIDATES.csv; provisional corridor only"
+    },
+    {
+      "from": "NE13",
+      "to": "MO02",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "03_routes_LAST_ALLIANCE_SOURCE_CANDIDATES.csv; provisional corridor only"
+    },
+    {
+      "from": "MO02",
+      "to": "MO01",
+      "classification": "GAMEPLAY_ASSUMPTION",
+      "source": "03_routes_LAST_ALLIANCE_SOURCE_CANDIDATES.csv; provisional corridor only"
+    }
+  ],
+  "initial": {
+    "control": {
+      "IM01": "Good",
+      "NE03": "Good",
+      "NE05": "Independent",
+      "NE13": "Independent",
+      "MO02": "Evil",
+      "MO01": "Evil",
+      "KD02": "Independent",
+      "GW01": "Independent",
+      "LO01": "Independent"
+    },
+    "armies": {
+      "Good": {
+        "province": "NE03",
+        "strength": 3
+      },
+      "Evil": {
+        "province": "MO02",
+        "strength": 2
+      }
+    },
+    "depots": {
+      "Good": "IM01",
+      "Evil": "MO01"
+    }
+  },
+  "neutral_policy": {
+    "garrisons": {
+      "NE05": 0,
+      "NE13": 0
+    },
+    "passage": {}
+  },
+  "supply_treaties": {},
+  "fortifications": {
+    "MO02": 2
+  },
+  "turns": [
+    {
+      "orders": {
+        "Good": "MOVE:NE05",
+        "Evil": "HOLD"
+      },
+      "neutral_actions": {
+        "Good": "ATTACK"
+      },
+      "neutral_rolls": {
+        "Good": 4
+      },
+      "expect_neutral_outcomes": {
+        "Good": "captured"
+      }
+    },
+    {
+      "orders": {
+        "Good": "MOVE:NE13",
+        "Evil": "HOLD"
+      },
+      "neutral_actions": {
+        "Good": "ATTACK"
+      },
+      "neutral_rolls": {
+        "Good": 4
+      },
+      "expect_neutral_outcomes": {
+        "Good": "captured"
+      }
+    },
+    {
+      "orders": {
+        "Good": "BESIEGE:MO02",
+        "Evil": "HOLD"
+      },
+      "expect_siege": {
+        "Good": [
+          "MO02",
+          1
+        ]
+      }
+    },
+    {
+      "orders": {
+        "Good": "BESIEGE:MO02",
+        "Evil": "MOVE:NE13"
+      },
+      "rolls": {
+        "Good": 6,
+        "Evil": 1
+      },
+      "expect_siege": {},
+      "expect_siege_outcomes": {
+        "Good": "interrupted"
+      },
+      "expect_battle": "Good"
+    },
+    {
+      "orders": {
+        "Good": "BESIEGE:MO02",
+        "Evil": "HOLD"
+      },
+      "expect_siege": {
+        "Good": [
+          "MO02",
+          1
+        ]
+      }
+    },
+    {
+      "orders": {
+        "Good": "BESIEGE:MO02",
+        "Evil": "HOLD"
+      },
+      "siege_rolls": {
+        "Good": 6,
+        "Evil": 1
+      },
+      "expect_siege": {},
+      "expect_siege_outcomes": {
+        "Good": "captured"
+      },
+      "expect_next_income": {
+        "Good": 5,
+        "Evil": 1
+      }
+    }
+  ],
+  "expected_winner": null
+}
