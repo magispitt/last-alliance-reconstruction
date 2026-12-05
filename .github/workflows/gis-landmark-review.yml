@@ -1,0 +1,17 @@
+name: GIS landmark review
+on:
+  push:
+    branches: ['research/gis-scale-correction-20261203']
+    paths:
+      - 'scripts/review_dispersed_landmark_crops_20261203.py'
+      - '.github/workflows/gis-landmark-review.yml'
+jobs:
+  landmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install shapely rasterio Pillow
+      - run: python scripts/reassemble_checkpoint.py --verify
+      - run: python scripts/recover_economic_geometry_20261202.py > /tmp/recovery.log
+      - run: python scripts/inspect_economic_control_points_20261202.py
+      - run: python scripts/review_dispersed_landmark_crops_20261203.py

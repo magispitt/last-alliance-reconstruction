@@ -1,0 +1,19 @@
+name: GIS scale audit
+on:
+  push:
+    branches: ['research/gis-scale-correction-20261203']
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/reassemble_checkpoint.py --verify
+      - run: python scripts/recover_scale_audit_sources.py
+      - run: python scripts/replay_scale_economy_20261203.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-audit-sources
+          path: |
+            /tmp/scale-source/
+            /tmp/scale-rerun/
