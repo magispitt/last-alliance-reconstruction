@@ -24352,7 +24352,7 @@
     }
   },
   "displayNameNote": "Original catalogue IDs, source titles, costs and effects retained. Renamed effects are explicit gameplay equivalents, not independent Tolkien-attested items. No new effect or literal historical production claimed.",
-  "validation": "All 41 budget, full-size/full listed command cost, max allowance, distinct choices, source rarity, ordinary balance <=1, unique hero and physical artefact caps checked. 31 changed armies reoptimized exactly for fixed thematic Fortune/Fate mix, no global optimization across all possible mixes. Target slot examples regenerated for revised armies using inherited targeting model; full tactical target adjudication and epoch eligibility not newly audited. No CI.",
+  "validation": "All 41 budget, full-size/full listed command cost, max allowance, distinct choices, source rarity, ordinary balance <=1, unique hero and physical artefact caps checked. 32 changed armies reoptimized exactly for fixed thematic Fortune/Fate mix, no global optimization across all possible mixes. Target slot examples regenerated for revised armies using inherited targeting model; full tactical target adjudication and epoch eligibility not newly audited. No CI.",
   "revisionChanges": {
     "equipmentVariants": [
       {
