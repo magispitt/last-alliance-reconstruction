@@ -34,6 +34,7 @@ export function solve(map,p){
  if(nodes.size!==map.tiles.length||[S,T,E].some(x=>nodes.has(x)))throw Error("duplicate or reserved node");
  const blocked=new Set(p.blockedTiles??[]),cuts=new Set((p.cutEdges??[]).map(x=>[...x].sort().join("|")));
  for(const id of blocked)if(!nodes.has(id))throw Error("unknown blocked tile");
+ if(!nodes.has(p.entry))throw Error("unknown entry tile");
  for(const id of nodes)if(typeof p.control[id]!=="string")throw Error("missing control");
  const friendly=id=>nodes.has(id)&&p.control[id]===p.faction,open=id=>friendly(id)&&!blocked.has(id);
  const adj=new Map([...nodes,S,T,E].map(x=>[x,[]])),edges=[],keys=new Set();
@@ -104,7 +105,12 @@ export function run(input){
   }
  }
  if(map.tiles.length!==47||map.routes.length!==47||cases.length!==108||stress.length!==12||cases.some(x=>x.access===0&&x.deliveredKg!==0)||open.deliveredKg!==561000||bridge.deliveredByTile["I2026-C119-R086"]>=306000||siege.deliveredByTile["I2026-C126-R084"]!==a.stocks["I2026-C126-R084"].kg)throw Error("fixture test");
- return {classification:"GAMEPLAY_ASSUMPTION",scope:"47-cell exact static map. One 30-day period with annual conditional extraction stock present at start. Max total flow not fairness, timing, or actual delivery; no state mutation. Area and crop x4, fixed hex size; no historical adoption.",cases,controls:{open,bridge,siege},stress,test:"PASS"};
+ const tiny={tiles:[{id:"a"},{id:"b"},{id:"c"},{id:"d"}],routes:[{a:"a",b:"b",permission:"EXERCISE_ONLY"},{a:"b",b:"c",permission:"EXERCISE_ONLY"},{a:"b",b:"d",permission:"EXERCISE_ONLY"}]};
+ const toy={classification:"GAMEPLAY_ASSUMPTION",faction:"F",control:{a:"F",b:"F",c:"F",d:"F"},stocks:{a:{owner:"F",kg:100},c:{owner:"F",kg:10},d:{owner:"Other",kg:1000}},reserves:{r:{owner:"F",kg:100},r2:{owner:"Other",kg:1000}},entry:"a",entryCapacityKg:100,edgeCapacityKg:50,demands:{c:100,d:100}};
+ const t=solve(tiny,toy),n=solve(tiny,{...toy,control:{...toy.control,b:"Independent"}}),h=solve(tiny,{...toy,control:{...toy.control,d:"Other"}}),blocked=solve(tiny,{...toy,blockedTiles:["c"]});
+ if(t.deliveredKg!==60||n.deliveredKg!==10||h.deliveredKg!==60||blocked.deliveredByTile.c!==10||t.offMapReserveKg!==100||t.localStockKg!==110)throw Error("shared bottleneck/access controls");
+ let invalid=false;try{solve(tiny,{...toy,entry:"missing"})}catch(e){invalid=true}if(!invalid)throw Error("invalid entry accepted");
+ return {classification:"GAMEPLAY_ASSUMPTION",scope:"47-cell exact static map. One 30-day period with annual conditional extraction stock present at start. Max total flow not fairness, timing, or actual delivery; no state mutation. Area and crop x4, fixed hex size; no historical adoption.",cases,controls:{open,bridge,siege},stress,syntheticControls:{sharedBottleneck:t.deliveredKg,neutralTransitDenied:n.deliveredKg,hostileDemandDenied:h.deliveredByTile.d,siegeLocalOnly:blocked.deliveredByTile.c,invalidEntryRejected:invalid},test:"PASS"};
 }
 const paths={
   "map": "deliverables/03_ME1990_BRANCHING_OPENING_GAMEPLAY.json",
