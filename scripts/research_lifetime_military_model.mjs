@@ -14,7 +14,25 @@ export function calculate(input,options={}){
  for(const f of input.institutions.rows){
   const key=f.preset+"/"+f.faction,o={...(options.defaults??{}),...(options.rows?.[key]??{})};
   const P=finite(o.population??f.population_proxy,"population"),Q=finite(o.netCereal??f.net_seed_cereal_t_year,"netCereal");
-  const training=optional(o.trainedPool,"trainedPool"),domestic=optional(o.domesticLand,"domesticLand"),delivered=optional(o.deliveredGrainTonnes,"deliveredGrainTonnes"),days=finite(o.days??365,"days");
+  let training=optional(o.trainedPool,"trainedPool");
+  if(o.trainingCohorts!==undefined){
+   if(training!==null)throw Error("provide trainedPool or trainingCohorts, not both");
+   if(!Array.isArray(o.trainingCohorts))throw Error("trainingCohorts must be array");
+   let n=0;training=0;
+   for(const c of o.trainingCohorts){
+    const count=finite(c.eligibleCount,"eligibleCount"),years=finite(c.eligibleYears,"eligibleYears"),initial=fraction(c.initialTrainingFraction??o.initialTrainingFraction??0,"initialTrainingFraction"),hazard=finite(c.annualTrainingHazard??o.annualTrainingHazard??0,"annualTrainingHazard");
+    n+=count;training+=count*(1-(1-initial)*Math.exp(-hazard*years));
+   }
+   if(n>P+1e-8)throw Error("eligible cohorts exceed population");
+  }
+  const ready=optional(o.readyPool,"readyPool");
+  if(ready!==null&&ready>P)throw Error("readyPool > population");
+  if(ready!==null&&training!==null&&ready>training+1e-8)throw Error("readyPool exceeds training");
+  const readiness=o.readinessFraction===undefined?null:fraction(o.readinessFraction,"readinessFraction");
+  if(readiness!==null&&training===null)throw Error("readinessFraction requires training");
+  if(readiness!==null&&ready!==null)throw Error("provide readyPool or readinessFraction, not both");
+  const available=Math.min(P,training??P,ready??P,readiness===null?P:training*readiness);
+  const domestic=optional(o.domesticLand,"domesticLand"),delivered=optional(o.deliveredGrainTonnes,"deliveredGrainTonnes"),days=finite(o.days??365,"days");
   if(!days)throw Error("days >0");if(training!==null&&training>P)throw Error("trainedPool > population");
   let institution=null,land=null,naval=null,pre=null,horse=null,finance=null,method="unassigned",coreExcluded=null;
   const unresolved=["equipment/readiness","complete domestic commitments","political attendance","validated supply routes","lifetime training inputs"];
@@ -22,24 +40,24 @@ export function calculate(input,options={}){
    method="Byzantine 959";land=P*p.land_personnel/p.byzantine_959_population_reference;naval=P*p.naval_personnel/p.byzantine_959_population_reference;institution=land+naval;
    const budget=fraction(o.budget??p.total_wartime_budget_ASSUMED,"budget"),base=p.routine_expenditure_nomismata/(p.byzantine_959_population_reference*p.annual_income_per_resident_ASSUMED),cost=finite(o.incrementalCost??p.incremental_cost_per_person_ASSUMED,"incrementalCost");
    if(!cost)throw Error("incrementalCost >0");
-   finance=Math.max(0,(budget-base)*P/cost);pre=Math.min(land*fraction(o.commitment??p.land_commitment_ASSUMED,"commitment"),finance,Math.max(0,land-(domestic??0)));
+   finance=Math.max(0,(budget-base)*P/cost);const readyLand=Math.min(land,available);pre=Math.min(readyLand*fraction(o.commitment??p.land_commitment_ASSUMED,"commitment"),finance,Math.max(0,readyLand-(domestic??0)));
   }else if(elves.includes(f.faction)){
-   method=f.faction==="Khazad-dum"?"Swiss clan analogy":"Swiss communal analogy";institution=P*p.swiss_register/p.swiss_denominator_OLD_ESTIMATE;land=institution;pre=Math.min(institution*fraction(o.commitment??p.swiss_commitment,"commitment"),Math.max(0,land-(domestic??0)));
+   method=f.faction==="Khazad-dum"?"Swiss clan analogy":"Swiss communal analogy";institution=P*p.swiss_register/p.swiss_denominator_OLD_ESTIMATE;land=institution;const readyLand=Math.min(land,available);pre=Math.min(readyLand*fraction(o.commitment??p.swiss_commitment,"commitment"),Math.max(0,readyLand-(domestic??0)));
   }else if(["Khand","Rhun"].includes(f.faction)){
    method="Mixed military households";const coverage=fraction(o.householdCoverage??p.household_coverage_ASSUMED,"coverage"),commit=fraction(o.commitment??p.east_commitment_ASSUMED,"commitment"),settled=fraction(o.settledShare??p.settled,"settledShare");
    const h1=finite(o.settledHouseholdSize??p.settled_household_size_ASSUMED,"settledHouseholdSize"),h2=finite(o.pastoralHouseholdSize??p.pastoral_household_size_ASSUMED,"pastoralHouseholdSize"),k1=finite(o.settledSupport??p.settled_households_per_obligation_CASE,"settledSupport"),k2=finite(o.pastoralSupport??p.pastoral_households_per_obligation_CASE,"pastoralSupport");if(!h1||!h2||!k1||!k2)throw Error("positive household divisors required");
    const settledArmy=P*settled*coverage/h1/k1,pastoralArmy=P*(1-settled)*coverage/h2/k2;
-   institution=settledArmy+pastoralArmy;land=institution;pre=Math.min(land*commit,Math.max(0,land-(domestic??0)));
+   institution=settledArmy+pastoralArmy;land=institution;const readyLand=Math.min(land,available);pre=Math.min(readyLand*commit,Math.max(0,readyLand-(domestic??0)));
    const mounted=land===0?0:pastoralArmy/land,mounts=finite(o.mountsPerRider??5,"mountsPerRider");if(!mounts)throw Error("mountsPerRider >0");
    const gross=input.evil.horse_reference_counts.map(n=>n/input.evil.mongolia_reference_area_km2*f.area_km2);
    const pool=optional(o.horsePool,"horsePool");let riders=pre*mounted,infantry=pre-riders;horse={intendedRiders:riders,intendedInfantry:infantry,grossHorseTransfers:gross,mountsPerRider:mounts,requiredHorses:riders*mounts,adultClassOnlyCases:gross.map(n=>{const adults=n*.333,cap=Math.min(riders,adults/mounts);return {adultClass:adults,riderCap:cap,expedition:infantry+cap}}),explicitHorsePool:pool};
    if(pool!==null)pre=infantry+Math.min(riders,pool/mounts);
   }else if(f.faction==="Mordor"){
-   method="Military establishment sensitivity";const cases=[P/15,P*.1];institution=o.establishment===undefined?null:finite(o.establishment,"establishment");if(institution!==null&&institution>P)throw Error("establishment > population");land=institution;if(land!==null&&o.commitment!==undefined)pre=Math.min(land*fraction(o.commitment,"commitment"),Math.max(0,land-(domestic??0)));
+   method="Military establishment sensitivity";institution=o.establishment===undefined?null:finite(o.establishment,"establishment");if(institution!==null&&institution>P)throw Error("establishment > population");land=institution;if(land!==null&&o.commitment!==undefined)pre=Math.min(Math.min(land,available)*fraction(o.commitment,"commitment"),Math.max(0,Math.min(land,available)-(domestic??0)));
    coreExcluded=input.evil.mordor.find(x=>x.preset===f.preset)?.core_cereal_removed_t??null;
    unresolved.push("Orc/non-Orc population composition and replacement","field commitment vs total establishment","core crop production");
   }else if(f.faction==="Harad"){
-   method="Egypt 1315 nominal quota sensitivity";institution=o.establishment===undefined?null:finite(o.establishment,"establishment");if(institution!==null&&institution>P)throw Error("establishment > population");land=institution;if(land!==null&&o.commitment!==undefined)pre=Math.min(land*fraction(o.commitment,"commitment"),Math.max(0,land-(domestic??0)));
+   method="Egypt 1315 nominal quota sensitivity";institution=o.establishment===undefined?null:finite(o.establishment,"establishment");if(institution!==null&&institution>P)throw Error("establishment > population");land=institution;if(land!==null&&o.commitment!==undefined)pre=Math.min(Math.min(land,available)*fraction(o.commitment,"commitment"),Math.max(0,Math.min(land,available)-(domestic??0)));
    unresolved.push("regional levies and allegiance");
   }
   const institutionPreSupply=pre;
@@ -50,7 +68,7 @@ export function calculate(input,options={}){
   const q=Q-(o.excludeCoreCereal===true?(coreExcluded??0):0);if(q<0)throw Error("negative adjusted cereal");
   const calorieNeed=(P-(pre??0))*p.edible_cereal_t_person_year+(pre??0)*p.edible_cereal_t_soldier_year;
   const food=[.55,.8].map(e=>({conversion:e,balance:q*e-calorieNeed}));
-  result.push({preset:f.preset,faction:f.faction,alignment:good.includes(f.faction)?"Good":evil.includes(f.faction)?"Evil":"Independent",method,population:P,netCereal:q,institution,land,naval,finance,institutionPreSupply,preDelivery:beforeDelivery,conditionalExpedition:pre,explicitTrainingPool:training,explicitDomesticLand:domestic,deliveryCap,horse,nominalInstitutionCases:f.faction==="Mordor"?[P/15,P*.1]:f.faction==="Harad"?[P*24000/4200000,P*24000/4000000,Q/.4*24000/(3637000*.6368)]:null,foodDiagnostic:{basis:pre===null?"civilian_only":"conditional_expedition",edibleCerealDemand:calorieNeed,requiredConversion:q===0?null:calorieNeed/q,cases:food},transportGrainDemand:pre===null?null:pre*ration*days,actualDeployment:null,unresolved});
+  result.push({preset:f.preset,faction:f.faction,alignment:good.includes(f.faction)?"Good":evil.includes(f.faction)?"Evil":"Independent",method,population:P,netCereal:q,institution,land,naval,finance,institutionPreSupply,preDelivery:beforeDelivery,conditionalExpedition:pre,explicitTrainingPool:training,explicitReadyPool:ready,explicitReadinessFraction:readiness,explicitDomesticLand:domestic,deliveryCap,horse,nominalInstitutionCases:f.faction==="Mordor"?[P/15,P*.1]:f.faction==="Harad"?[P*24000/4200000,P*24000/4000000,Q/.4*24000/(3637000*.6368)]:null,foodDiagnostic:{basis:pre===null?"civilian_only":"conditional_expedition",edibleCerealDemand:calorieNeed,requiredConversion:q===0?null:calorieNeed/q,cases:food},transportGrainDemand:pre===null?null:pre*ration*days,actualDeployment:null,unresolved});
  }
  const aggregates=presets.map(preset=>({preset,alignments:Object.fromEntries(["Good","Evil","Independent"].map(a=>{const rr=result.filter(x=>x.preset===preset&&x.alignment===a);const known=rr.filter(x=>x.conditionalExpedition!==null);return [a,{completeConditionalSum:known.length===rr.length?known.reduce((s,x)=>s+x.conditionalExpedition,0):null,knownConditionalSubtotal:known.reduce((s,x)=>s+x.conditionalExpedition,0),unknownFactions:rr.filter(x=>x.conditionalExpedition===null).map(x=>x.faction),actualDeployment:null}]}))}));
  return {classification:"CONDITIONAL_CASE",scope:"Not a historical deployment or adopted gameplay rule; no assumption that positive food balance is accessible grain. Training/domestic/delivery inputs absent = unresolved, not verified unlimited. Defaults reproduce prior cases. Horse adult-only case is an optional diagnostic, not actual serviceability. No automatic substitution of unmounted cavalry.",rows:result,aggregates};
@@ -64,11 +82,13 @@ export function selfTest(input){
  const get=n=>cases.rows.find(x=>x.preset==="Central"&&x.faction===n);
  assert(eq(get("Khand").conditionalExpedition,get("Khand").horse.intendedInfantry),"horse shortage no automatic conversion");
  assert(eq(get("Rhun").conditionalExpedition,get("Rhun").horse.intendedInfantry+20000),"horse pool");
- assert(eq(get("Gondor").conditionalExpedition,1000/(.00085*100)),"delivery cap");
+ assert(eq(get("Gondor").conditionalExpedition,10000),"trained institution capped before commitment");
+ const delivery=calculate(input,{rows:{"Central/Gondor":{deliveredGrainTonnes:1000,days:100}}}).rows.find(x=>x.preset==="Central"&&x.faction==="Gondor");assert(eq(delivery.conditionalExpedition,1000/(.00085*100)),"delivery cap");
+ const cohort=calculate(input,{rows:{"Central/Lindon":{trainingCohorts:[{eligibleCount:12000,eligibleYears:50,initialTrainingFraction:.5,annualTrainingHazard:0}],readinessFraction:.5}}}).rows.find(x=>x.preset==="Central"&&x.faction==="Lindon");assert(eq(cohort.explicitTrainingPool,6000)&&eq(cohort.conditionalExpedition,1000),"lifetime cohort then readiness then commitment");
  assert(eq(get("Mordor").conditionalExpedition,116705)&&eq(get("Mordor").netCereal,815290.8),"explicit commitment/core");
  assert(eq(get("Harad").conditionalExpedition,10500),"explicit Harad");
  let rejected=false;try{calculate(input,{rows:{"Central/Gondor":{commitment:1.2}}})}catch(e){rejected=true}assert(rejected,"invalid commitment");
- return {result:"PASS",replayRows:39,aggregateCases:3,explicitConstraintCases:5,invalidInputRejected:true};
+ return {result:"PASS",replayRows:39,aggregateCases:3,explicitConstraintCases:7,invalidInputRejected:true};
 }
 const paths={
   "institutions": "research/proposals/SA3429_lifetime_institutions_demographic_audit_20261204.json",
