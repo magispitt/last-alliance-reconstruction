@@ -1,0 +1,672 @@
+{
+  "classification": "OWNER_APPROVED_REFERENCE_BUDGETS / CONDITIONAL_CAMPAIGN_CONFIGURATIONS",
+  "date": "2026-12-05",
+  "sources": [
+    {
+      "path": "research/proposals/EVS_LA_equipped_melee_reference_comparison_20261205.json",
+      "blob": "5e0de2c6a0edd52b428ff60c8dc4b647ad89befc"
+    },
+    {
+      "path": "research/proposals/EVS_LA_continental_harad_and_numenor_capacity_20261205.json",
+      "blob": "4fd6fbdb72991ddc77801ab843ca723ff0827521"
+    }
+  ],
+  "decisions": [
+    "Harad ordinary melee warband25/company, retain 2.8632479% household expeditionary comparator; all other equipped melee references unchanged.",
+    "Lock faction reference points for composition stage, not historical censuses. Preserve original demographic reference manpower for provenance, do not require purchased model counts to equal it.",
+    "Spend faction points on actual formation companies, upgrades, heroes, monsters and other approved purchases; no extra points simply because unit type differs from reference.",
+    "No automatic increase/decrease based on subsequent roster model count. Campaign losses and replenishment remain separate transactions.",
+    "Do not freeze optional allegiance settings as historical fact. EVS ends before Ciryatur relief; LA static pending simulated EVS outcome. No new force scaling factor selected."
+  ],
+  "scenarios": [
+    {
+      "id": "EVS_original_including_island_capacity",
+      "status": "capacity comparator, not playable",
+      "factions": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "reference_manpower": 99571.21081188763,
+          "melee_company_cost": 55,
+          "opening_points": 684552.0743317275
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "reference_manpower": 28108.158319335533,
+          "melee_company_cost": 55,
+          "opening_points": 193243.5884454318
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "reference_manpower": 4383.598265984822,
+          "melee_company_cost": 50,
+          "opening_points": 27397.489162405138
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Numenor",
+          "side": "Good",
+          "reference_manpower": 28882.75535166888,
+          "melee_company_cost": 25,
+          "opening_points": 90258.61047396525
+        },
+        {
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "reference_manpower": 61127.57969169987,
+          "melee_company_cost": 20,
+          "opening_points": 152818.94922924967
+        },
+        {
+          "faction": "Northmen",
+          "side": "Good",
+          "reference_manpower": 7238.539628229146,
+          "melee_company_cost": 20,
+          "opening_points": 18096.349070572865
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "reference_manpower": 152602.88945522974,
+          "melee_company_cost": 20,
+          "opening_points": 381507.22363807436
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "reference_manpower": 101239.59023271756,
+          "melee_company_cost": 25,
+          "opening_points": 316373.7194772424
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "reference_manpower": 84472.44363383472,
+          "melee_company_cost": 25,
+          "opening_points": 263976.3863557335
+        },
+        {
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "reference_manpower": 8345.250132452476,
+          "melee_company_cost": 25,
+          "opening_points": 26078.90666391399
+        },
+        {
+          "faction": "Men of Eryn Vorn",
+          "side": "Evil",
+          "reference_manpower": 4894.388985825237,
+          "melee_company_cost": 15,
+          "opening_points": 9176.97934842232
+        },
+        {
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "reference_manpower": 37096.23027784265,
+          "melee_company_cost": 15,
+          "opening_points": 69555.43177095498
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "reference_manpower": 6910.616338860848,
+          "melee_company_cost": 20,
+          "opening_points": 17276.540847152122
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "reference_manpower": 28786.085315691373,
+          "melee_company_cost": 20,
+          "opening_points": 71965.21328922843
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "reference_manpower": 91015.71102182656,
+          "melee_company_cost": 35,
+          "opening_points": 398193.7357204912
+        }
+      ],
+      "totals": {
+        "Good": {
+          "reference_manpower": 246265.20828489345,
+          "opening_points": 1251133.8917937896
+        },
+        "Evil": {
+          "reference_manpower": 515363.20539428113,
+          "opening_points": 1554104.1371112135
+        }
+      }
+    },
+    {
+      "id": "EVS_expanded_playable",
+      "status": "composition workbench; optional coalition not adopted",
+      "factions": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "reference_manpower": 99571.21081188763,
+          "melee_company_cost": 55,
+          "opening_points": 684552.0743317275
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "reference_manpower": 28108.158319335533,
+          "melee_company_cost": 55,
+          "opening_points": 193243.5884454318
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "reference_manpower": 4383.598265984822,
+          "melee_company_cost": 50,
+          "opening_points": 27397.489162405138
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Mainland Numenoreans",
+          "side": "Good",
+          "reference_manpower": 2750,
+          "melee_company_cost": 25,
+          "opening_points": 8593.75
+        },
+        {
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "reference_manpower": 61127.57969169987,
+          "melee_company_cost": 20,
+          "opening_points": 152818.94922924967
+        },
+        {
+          "faction": "Northmen",
+          "side": "Good",
+          "reference_manpower": 7238.539628229146,
+          "melee_company_cost": 20,
+          "opening_points": 18096.349070572865
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "reference_manpower": 152602.88945522974,
+          "melee_company_cost": 20,
+          "opening_points": 381507.22363807436
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "reference_manpower": 101239.59023271756,
+          "melee_company_cost": 25,
+          "opening_points": 316373.7194772424
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "reference_manpower": 84472.44363383472,
+          "melee_company_cost": 25,
+          "opening_points": 263976.3863557335
+        },
+        {
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "reference_manpower": 8345.250132452476,
+          "melee_company_cost": 25,
+          "opening_points": 26078.90666391399
+        },
+        {
+          "faction": "Men of Eryn Vorn",
+          "side": "Evil",
+          "reference_manpower": 4894.388985825237,
+          "melee_company_cost": 15,
+          "opening_points": 9176.97934842232
+        },
+        {
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "reference_manpower": 32967.63384548566,
+          "melee_company_cost": 15,
+          "opening_points": 61814.313460285615
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "reference_manpower": 6910.616338860848,
+          "melee_company_cost": 20,
+          "opening_points": 17276.540847152122
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "reference_manpower": 28786.085315691373,
+          "melee_company_cost": 20,
+          "opening_points": 71965.21328922843
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "reference_manpower": 91015.71102182656,
+          "melee_company_cost": 35,
+          "opening_points": 398193.7357204912
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "reference_manpower": 42093.77634632233,
+          "melee_company_cost": 45,
+          "opening_points": 236777.4919480631
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "reference_manpower": 4084.357579215774,
+          "melee_company_cost": 40,
+          "opening_points": 20421.78789607887
+        },
+        {
+          "faction": "Calenardhon allies",
+          "side": "Good",
+          "reference_manpower": 4128.596432356991,
+          "melee_company_cost": 20,
+          "opening_points": 10321.491080892476
+        }
+      ],
+      "totals": {
+        "Good": {
+          "reference_manpower": 270439.18329111964,
+          "opening_points": 1436989.8022448586
+        },
+        "Evil": {
+          "reference_manpower": 511234.6089619241,
+          "opening_points": 1546363.018800544
+        }
+      }
+    },
+    {
+      "id": "LA_expanded_all_east_evil",
+      "status": "composition workbench; all Eastern Dwarves Evil hypothetical",
+      "factions": [
+        {
+          "faction": "Arnor",
+          "side": "Good",
+          "reference_manpower": 66021.96961724373,
+          "melee_company_cost": 25,
+          "opening_points": 206318.65505388664
+        },
+        {
+          "faction": "Gondor",
+          "side": "Good",
+          "reference_manpower": 115562.77311919506,
+          "melee_company_cost": 25,
+          "opening_points": 361133.6659974846
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "reference_manpower": 42093.775918574305,
+          "melee_company_cost": 45,
+          "opening_points": 236777.48954198047
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "reference_manpower": 101239.59023271756,
+          "melee_company_cost": 25,
+          "opening_points": 316373.7194772424
+        },
+        {
+          "faction": "Imladris",
+          "side": "Good",
+          "reference_manpower": 7245.437164898598,
+          "melee_company_cost": 55,
+          "opening_points": 49812.38050867786
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "reference_manpower": 84472.44363383472,
+          "melee_company_cost": 25,
+          "opening_points": 263976.3863557335
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "reference_manpower": 5651.122499969872,
+          "melee_company_cost": 40,
+          "opening_points": 28255.612499849358
+        },
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "reference_manpower": 99571.21081188763,
+          "melee_company_cost": 55,
+          "opening_points": 684552.0743317275
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "reference_manpower": 4383.598265984822,
+          "melee_company_cost": 50,
+          "opening_points": 27397.489162405138
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "reference_manpower": 152602.88945522974,
+          "melee_company_cost": 20,
+          "opening_points": 381507.22363807436
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "reference_manpower": 91015.71102182656,
+          "melee_company_cost": 35,
+          "opening_points": 398193.7357204912
+        },
+        {
+          "faction": "Umbar",
+          "side": "Evil",
+          "reference_manpower": 15148.756730703035,
+          "melee_company_cost": 35,
+          "opening_points": 66275.81069682578
+        },
+        {
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "reference_manpower": 6312.666442944767,
+          "melee_company_cost": 20,
+          "opening_points": 15781.666107361918
+        },
+        {
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "reference_manpower": 925.873185284379,
+          "melee_company_cost": 20,
+          "opening_points": 2314.6829632109475
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "reference_manpower": 4084.3575792157735,
+          "melee_company_cost": 40,
+          "opening_points": 20421.787896078866
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "reference_manpower": 6910.616338860848,
+          "melee_company_cost": 20,
+          "opening_points": 17276.540847152122
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "reference_manpower": 28786.085315691373,
+          "melee_company_cost": 20,
+          "opening_points": 71965.21328922843
+        },
+        {
+          "faction": "Eastern Dwarves",
+          "side": "Evil",
+          "reference_manpower": 28050.29839373774,
+          "melee_company_cost": 40,
+          "opening_points": 140251.49196868867
+        }
+      ],
+      "totals": {
+        "Good": {
+          "reference_manpower": 363155.02874925727,
+          "opening_points": 1689276.7247829547
+        },
+        "Evil": {
+          "reference_manpower": 508226.3911226016,
+          "opening_points": 1655820.1219934365
+        }
+      }
+    },
+    {
+      "id": "LA_expanded_without_east",
+      "status": "alternative without unquantified Eastern Dwarves",
+      "factions": [
+        {
+          "faction": "Arnor",
+          "side": "Good",
+          "reference_manpower": 66021.96961724373,
+          "melee_company_cost": 25,
+          "opening_points": 206318.65505388664
+        },
+        {
+          "faction": "Gondor",
+          "side": "Good",
+          "reference_manpower": 115562.77311919506,
+          "melee_company_cost": 25,
+          "opening_points": 361133.6659974846
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "reference_manpower": 42093.775918574305,
+          "melee_company_cost": 45,
+          "opening_points": 236777.48954198047
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "reference_manpower": 101239.59023271756,
+          "melee_company_cost": 25,
+          "opening_points": 316373.7194772424
+        },
+        {
+          "faction": "Imladris",
+          "side": "Good",
+          "reference_manpower": 7245.437164898598,
+          "melee_company_cost": 55,
+          "opening_points": 49812.38050867786
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "reference_manpower": 84472.44363383472,
+          "melee_company_cost": 25,
+          "opening_points": 263976.3863557335
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "reference_manpower": 5651.122499969872,
+          "melee_company_cost": 40,
+          "opening_points": 28255.612499849358
+        },
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "reference_manpower": 99571.21081188763,
+          "melee_company_cost": 55,
+          "opening_points": 684552.0743317275
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "reference_manpower": 4383.598265984822,
+          "melee_company_cost": 50,
+          "opening_points": 27397.489162405138
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "reference_manpower": 152602.88945522974,
+          "melee_company_cost": 20,
+          "opening_points": 381507.22363807436
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "reference_manpower": 91015.71102182656,
+          "melee_company_cost": 35,
+          "opening_points": 398193.7357204912
+        },
+        {
+          "faction": "Umbar",
+          "side": "Evil",
+          "reference_manpower": 15148.756730703035,
+          "melee_company_cost": 35,
+          "opening_points": 66275.81069682578
+        },
+        {
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "reference_manpower": 6312.666442944767,
+          "melee_company_cost": 20,
+          "opening_points": 15781.666107361918
+        },
+        {
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "reference_manpower": 925.873185284379,
+          "melee_company_cost": 20,
+          "opening_points": 2314.6829632109475
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "melee_company_cost": 40,
+          "opening_points": 28255.61036014588
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "reference_manpower": 4084.3575792157735,
+          "melee_company_cost": 40,
+          "opening_points": 20421.787896078866
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "reference_manpower": 6910.616338860848,
+          "melee_company_cost": 20,
+          "opening_points": 17276.540847152122
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "reference_manpower": 28786.085315691373,
+          "melee_company_cost": 20,
+          "opening_points": 71965.21328922843
+        }
+      ],
+      "totals": {
+        "Good": {
+          "reference_manpower": 363155.02874925727,
+          "opening_points": 1689276.7247829547
+        },
+        "Evil": {
+          "reference_manpower": 480176.0927288638,
+          "opening_points": 1515568.6300247477
+        }
+      }
+    }
+  ],
+  "EVS_expanded_configuration": {
+    "greenwood": true,
+    "blue_mountains": true,
+    "calenardhon_good_share": 0.5,
+    "rhun_north_share": 0.6,
+    "mainland_numenor_reference_manpower": 2750,
+    "mainland_origin": "drawn from island capacity, no duplication",
+    "remaining_island_relief_points_excluded": 81664.86047396525,
+    "theatres": {
+      "north": {
+        "Good": {
+          "manpower": 60634.56011860983,
+          "points": 311385.06173892773
+        },
+        "Evil": {
+          "manpower": 90306.12826764816,
+          "points": 328157.9955686753
+        }
+      },
+      "eriador": {
+        "Good": {
+          "manpower": 209804.6231725098,
+          "points": 1125604.7405059312
+        },
+        "Evil": {
+          "manpower": 420928.480694276,
+          "points": 1218205.0232318686
+        }
+      }
+    }
+  },
+  "composition_contract": {
+    "budget": "exact source opening_points divided by explicitly selected campaign scale; use floor to integer point ceiling once per faction, carry discarded fractional residue separately",
+    "purchases": "integer company/unit count times verified profile cost plus separately priced legal upgrades and command; each hero unique; no pooling across factions without declared transfer",
+    "validation": "spent + unspent = integer ceiling; actual purchased models recorded separately; reject overspend, negative counts, unavailable profiles, unverified cost and duplicates; formation size, Common/Rare ratio, hero uniqueness, epoch availability and campaign exceptions must be validated before playable roster status",
+    "source_requirements": "WotR 2009 source page, profile, equipment, formation classification, company size and min/max, command options and SA adaptation reason",
+    "next": "Build faction-specific legal candidate catalogs from supplied WotR scans, distinguish First/Second Age analogues and historical attendance, propose composition alternatives with fixed budgets; no uniform percentage prescribed."
+  },
+  "limitations": "Gondor Oathbreaker deduction unresolved; Eastern Dwarves hypothetical; expanded EVS optional configuration not formally adopted. No physical army sizes claimed. No CI."
+}
