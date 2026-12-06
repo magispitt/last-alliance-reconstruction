@@ -1,0 +1,917 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "scope": "Consolidates interactive 2026-12-04 lifetime-training/institution research; not adopted history or playable budget. No forced parity; closed mapped theatre; independent affiliations deferred. Training is lifetime acquisition/retention, not universal hazard. Institutions may be register or war-ready stock, not interchangeable. Combined Good is pre-supply mixed diagnostics, not validated deployment. No Evil total because Harad unknown and Mordor whole establishment. All 3 presets.",
+  "source": {
+    "path": "research/proposals/SA3429_scale_economy_replay_20261203.json",
+    "ref": "1e5b2c183578299c39b027181cd4a169f250fb5b",
+    "blob": "45e15f3e9fa624e424e54349cb674249747e4bbd"
+  },
+  "parameters": {
+    "numenorean_mix_APPROVED_WORKING_ASSUMPTION": 0.25,
+    "byzantine_959_population_reference": 9000000,
+    "land_personnel": 145200,
+    "naval_personnel": 34200,
+    "routine_expenditure_nomismata": 2414000,
+    "annual_income_per_resident_ASSUMED": 6,
+    "total_wartime_budget_ASSUMED": 0.06,
+    "incremental_cost_per_person_ASSUMED": 2,
+    "land_commitment_ASSUMED": 0.5,
+    "swiss_register": 13261,
+    "swiss_denominator_OLD_ESTIMATE": 76229,
+    "swiss_commitment": 0.3333333333333333,
+    "eastdensity": 5.42720909588915,
+    "settled": 0.6410256410256411,
+    "settled_household_size_ASSUMED": 5,
+    "pastoral_household_size_ASSUMED": 5,
+    "settled_households_per_obligation_CASE": 3,
+    "pastoral_households_per_obligation_CASE": 1,
+    "household_coverage_ASSUMED": 0.5,
+    "east_commitment_ASSUMED": 0.5,
+    "civilian_energy_kcal": 2256,
+    "soldier_energy_kcal": 3000,
+    "cereal_diet_share": 0.675,
+    "grain_energy_kcal_kg": 3400,
+    "edible_cereal_t_person_year": 0.16347705882352945,
+    "edible_cereal_t_soldier_year": 0.21738970588235298,
+    "transport_grain_t_soldier_year": 0.31025
+  },
+  "evidence": [
+    {
+      "source": "Tolkien, The Nature of Middle-earth, 2021, pp56,108,123,131; secondary transcription only",
+      "url": "https://tolkiengateway.net/wiki/Sundering_of_the_Elves",
+      "note": "Six incompatible early draft totals 15000, ~29000,32400,26244,48232 pre-loss (48168 post-loss),27000; one March scheme ~3000 Nandor at Atyamar. Not SA1 counts."
+    },
+    {
+      "source": "Hostetter, official NoMe errata p2 PDF image inspected",
+      "url": "https://elvish.org/errata/NoMe-Errata.pdf",
+      "note": "Finding 864 solar years in schemes 1-2; 2016 in later schemes; March 2232 in schemes 3,5,7. Do not splice chronologies."
+    },
+    {
+      "source": "Secondary demographic analysis, Tolkiendil",
+      "url": "https://www.tolkiendil.com/essais/peuples/demographie-elfique",
+      "note": "Early schemes use widely divergent fertility, chronology, maturation; no automatic extrapolation to late SA."
+    },
+    {
+      "source": "Tolkien, NoME p339, secondary only",
+      "url": "https://tolkiengateway.net/wiki/N%C3%BAmenor",
+      "note": "200000-350000 migrants over 50+ years, ~2m at millennium, possibly ~15m before Downfall; island only, not colonists or Dúnedain longevity census."
+    },
+    {
+      "source": "Tolkien, LOTR Appendix F Of Men, reproduced text",
+      "url": "https://www.zanotowane.pl/1108/8031/",
+      "note": "Dúnedain far fewer than other Men; preexisting full/partial Númenórean ancestry settlers. Does not measure long-lived fraction."
+    },
+    {
+      "source": "Treadgold, Byzantium and Its Army (1995), Table 12 p197, HTML reproduction rechecked",
+      "url": "https://dokumen.pub/byzantium-and-its-army-284-1081-9780804779302.html",
+      "note": "959 budget includes 1200 bodyguards,144000 soldiers,34200 oarsmen, expenditure 2.714m incl campaigns .3m, revenue 3.914m; 842 table uses 400+120000+14600, not earlier total155000. Keep 959 coherent case. Six nomismata per head borrowed from earlier research; not verified anew. Marginal deployment costs not observed."
+    },
+    {
+      "source": "Regula Schmid, Securing Troops and Organising War (2024), p125ff",
+      "url": "https://www.researchgate.net/publication/378799439_Securing_Troops_and_Organising_War_by_and_between_Communal_States_in_the_Swiss_Confederation_1350-1550",
+      "note": "13261 war-ready Zürich men 1529 including 923 city; about third of potential when towns mobilised principal contingents; emergency additional."
+    },
+    {
+      "source": "La Suisse géographique, industrielle et agricole, p66, cites Picot Statistique p148",
+      "url": "https://www.e-rara.ch/download/pdf/26811127.pdf",
+      "note": "1529 canton population 76229 old retrospective estimate; city denominator independent HLS ~5100 gives 923/5100=18.10%, supporting order of magnitude not proving territorial register."
+    },
+    {
+      "source": "Historical Dictionary of Switzerland, Zürich (Gemeinde)",
+      "url": "https://hls-dhs-dss.ch/de/articles/000171/2015-01-25/",
+      "note": "1529 city ~5100."
+    },
+    {
+      "source": "Yiming Ha, Taming the Army dissertation 2024 pp35-36",
+      "url": "https://escholarship.org/content/qt4p79j55k/qt4p79j55k_noSplash_586799fc4f8f1fcd67cfb95513e4296d.pdf",
+      "note": "Composite 2-5 households in settled Han army, primary household supplies soldier; 1235 register separates military/civilian; ayil military-capable unit not identical generic household. 50% coverage/commitment and 5-person household illustrative."
+    }
+  ],
+  "rows": [
+    {
+      "preset": "Minimal",
+      "faction": "Arnor",
+      "area_km2": 194135.509,
+      "population_proxy": 3798578.609249004,
+      "archived_population_proxy": 3798578.609249004,
+      "net_seed_cereal_t_year": 919971.0499999999,
+      "registered_or_war_ready_proxy": 75718.33361103015,
+      "conditional_expedition_pre_supply": 29052.091955922933,
+      "land_register": 61283.73489588393,
+      "naval_register": 14434.598715146216,
+      "conditional_fiscal_cap": 29052.091955922933,
+      "extensive_mobilisation_manpower": 51069.779079903274,
+      "conditional_training": 336730.87360977,
+      "edible_cereal_conversion_required": 0.6767025265957448,
+      "annual_grain_transport_t": 9013.41152932509,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Gondor",
+      "area_km2": 433424.029,
+      "population_proxy": 10037290.467876444,
+      "archived_population_proxy": 10037290.467876444,
+      "net_seed_cereal_t_year": 2526032.5100000002,
+      "registered_or_war_ready_proxy": 200076.65665967047,
+      "conditional_expedition_pre_supply": 76766.68450431427,
+      "land_register": 161934.95288173994,
+      "naval_register": 38141.70377793049,
+      "conditional_fiscal_cap": 76766.68450431427,
+      "extensive_mobilisation_manpower": 134945.7940681166,
+      "conditional_training": 889771.1316789797,
+      "edible_cereal_conversion_required": 0.6512210008783481,
+      "annual_grain_transport_t": 23816.863867463504,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Greenwood",
+      "area_km2": 78252.846,
+      "population_proxy": 577235.931536725,
+      "archived_population_proxy": 577235.931536725,
+      "net_seed_cereal_t_year": 104717.26,
+      "registered_or_war_ready_proxy": 100417.50105745203,
+      "conditional_expedition_pre_supply": 33472.50035248401,
+      "eligibility_adjusted_elf_expedition": 78828.90954191466,
+      "conditional_training": 283615.43828092475,
+      "edible_cereal_conversion_required": 0.9183722285377198,
+      "annual_grain_transport_t": 10384.843234358164,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Harad",
+      "area_km2": 155102,
+      "population_proxy": 1201814.4513501602,
+      "archived_population_proxy": 1201814.4513501602,
+      "net_seed_cereal_t_year": 304183.86,
+      "registered_or_war_ready_proxy": null,
+      "conditional_expedition_pre_supply": null,
+      "edible_cereal_conversion_required": null,
+      "annual_grain_transport_t": null,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Imladris",
+      "area_km2": 7772,
+      "population_proxy": 120631.51336483959,
+      "archived_population_proxy": 120631.51336483959,
+      "net_seed_cereal_t_year": 30532.3,
+      "registered_or_war_ready_proxy": 20985.379563304487,
+      "conditional_expedition_pre_supply": 6995.126521101495,
+      "eligibility_adjusted_elf_expedition": 16473.76771855757,
+      "conditional_training": 59270.32200226694,
+      "edible_cereal_conversion_required": 0.6582409708269348,
+      "annual_grain_transport_t": 2170.238003171739,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Independent",
+      "area_km2": 1779248.495,
+      "population_proxy": 9200017.12966642,
+      "archived_population_proxy": 9200017.12966642,
+      "net_seed_cereal_t_year": 2165567.26,
+      "registered_or_war_ready_proxy": null,
+      "conditional_expedition_pre_supply": null,
+      "edible_cereal_conversion_required": null,
+      "annual_grain_transport_t": null,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Khand",
+      "area_km2": 241451.986,
+      "population_proxy": 1310410.4146396997,
+      "archived_population_proxy": 99954.94371449688,
+      "net_seed_cereal_t_year": 113739.87,
+      "registered_or_war_ready_proxy": 75040.59639389733,
+      "conditional_expedition_pre_supply": 37520.298196948665,
+      "registered_4_5_settled": 78151.73223112359,
+      "expedition_4_5_settled": 39075.866115561796,
+      "edible_cereal_conversion_required": 1.901223019080765,
+      "annual_grain_transport_t": 11640.672515603324,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Khazad-dum",
+      "area_km2": 9327.866000000002,
+      "population_proxy": 34419.22549290782,
+      "archived_population_proxy": 34419.22549290782,
+      "net_seed_cereal_t_year": 1845.26,
+      "registered_or_war_ready_proxy": 5987.660198368739,
+      "conditional_expedition_pre_supply": 1995.8867327895796,
+      "eligibility_adjusted_elf_expedition": null,
+      "conditional_training": 15235.774752952644,
+      "edible_cereal_conversion_required": 3.107614800927072,
+      "annual_grain_transport_t": 619.2238588479671,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Lindon",
+      "area_km2": 227970.902,
+      "population_proxy": 1457411.9972491714,
+      "archived_population_proxy": 1457411.9972491714,
+      "net_seed_cereal_t_year": 373658.86,
+      "registered_or_war_ready_proxy": 253535.2752301783,
+      "conditional_expedition_pre_supply": 84511.75841005942,
+      "eligibility_adjusted_elf_expedition": 199028.1481449094,
+      "conditional_training": 716075.5590097975,
+      "edible_cereal_conversion_required": 0.6498164646969764,
+      "annual_grain_transport_t": 26219.77304672094,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Lorinand",
+      "area_km2": 6820.177,
+      "population_proxy": 50309.367966506245,
+      "archived_population_proxy": 50309.367966506245,
+      "net_seed_cereal_t_year": 9126.7,
+      "registered_or_war_ready_proxy": 8751.951732330732,
+      "conditional_expedition_pre_supply": 2917.317244110244,
+      "eligibility_adjusted_elf_expedition": 6870.384187596791,
+      "conditional_training": 24718.68549047382,
+      "edible_cereal_conversion_required": 0.9183722266948037,
+      "annual_grain_transport_t": 905.0976749852032,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Mordor",
+      "area_km2": 594973.287,
+      "population_proxy": 3439191.2476861044,
+      "archived_population_proxy": 3439191.2476861044,
+      "net_seed_cereal_t_year": 944265.61,
+      "registered_or_war_ready_proxy": null,
+      "conditional_expedition_pre_supply": null,
+      "military_establishment_cases": [
+        229279.41651240696,
+        343919.12476861046
+      ],
+      "field_unknown": true,
+      "edible_cereal_conversion_required": null,
+      "annual_grain_transport_t": null,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "area_km2": 181978.051,
+      "population_proxy": 987632.9336393797,
+      "archived_population_proxy": 75334.25649677134,
+      "net_seed_cereal_t_year": 547157.95,
+      "registered_or_war_ready_proxy": 56556.75773832345,
+      "conditional_expedition_pre_supply": 28278.378869161726,
+      "registered_4_5_settled": 58901.56527307982,
+      "expedition_4_5_settled": 29450.78263653991,
+      "edible_cereal_conversion_required": 0.2978662549780893,
+      "annual_grain_transport_t": 8773.367044157427,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Umbar",
+      "area_km2": 44178,
+      "population_proxy": 163013.97809806457,
+      "archived_population_proxy": 163013.97809806457,
+      "net_seed_cereal_t_year": 238561.2,
+      "registered_or_war_ready_proxy": 3249.4119634214208,
+      "conditional_expedition_pre_supply": 1246.7550547129752,
+      "land_register": 2629.958846648775,
+      "naval_register": 619.4531167726453,
+      "conditional_fiscal_cap": 1246.7550547129752,
+      "extensive_mobilisation_manpower": 2191.6323722073125,
+      "conditional_training": null,
+      "edible_cereal_conversion_required": 0.11198913130814393,
+      "annual_grain_transport_t": 386.8057557247006,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Arnor",
+      "area_km2": 550390.857,
+      "population_proxy": 8184541.688088064,
+      "archived_population_proxy": 8184541.688088064,
+      "net_seed_cereal_t_year": 1945323.9100000001,
+      "registered_or_war_ready_proxy": 163145.19764922207,
+      "conditional_expedition_pre_supply": 62596.58735519204,
+      "land_register": 132043.93923448742,
+      "naval_register": 31101.258414734642,
+      "conditional_fiscal_cap": 62596.58735519204,
+      "extensive_mobilisation_manpower": 110036.61602873953,
+      "conditional_training": 725531.3516521766,
+      "edible_cereal_conversion_required": 0.6895301825125711,
+      "annual_grain_transport_t": 19420.59122694833,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Gondor",
+      "area_km2": 580363.458,
+      "population_proxy": 14325963.609817568,
+      "archived_population_proxy": 14325963.609817568,
+      "net_seed_cereal_t_year": 3564698.69,
+      "registered_or_war_ready_proxy": 285564.20795569685,
+      "conditional_expedition_pre_supply": 109567.09205286398,
+      "land_register": 231125.5462383901,
+      "naval_register": 54438.66171730676,
+      "conditional_fiscal_cap": 109567.09205286398,
+      "extensive_mobilisation_manpower": 192604.62186532505,
+      "conditional_training": 1269947.1928499509,
+      "edible_cereal_conversion_required": 0.658645695439969,
+      "annual_grain_transport_t": 33993.190309401056,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Greenwood",
+      "area_km2": 98407.879,
+      "population_proxy": 725910.5145532767,
+      "archived_population_proxy": 725910.5145532767,
+      "net_seed_cereal_t_year": 131688.55,
+      "registered_or_war_ready_proxy": 126281.32775572292,
+      "conditional_expedition_pre_supply": 42093.775918574305,
+      "eligibility_adjusted_elf_expedition": 99132.31516081451,
+      "conditional_training": 356664.2641071637,
+      "edible_cereal_conversion_required": 0.9183721954013152,
+      "annual_grain_transport_t": 13059.59397873768,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Harad",
+      "area_km2": 704154.035,
+      "population_proxy": 3535830.4648441654,
+      "archived_population_proxy": 3535830.4648441654,
+      "net_seed_cereal_t_year": 894932.29,
+      "registered_or_war_ready_proxy": null,
+      "conditional_expedition_pre_supply": null,
+      "edible_cereal_conversion_required": null,
+      "annual_grain_transport_t": null,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Imladris",
+      "area_km2": 8941.838,
+      "population_proxy": 124948.140330983,
+      "archived_population_proxy": 124948.140330983,
+      "net_seed_cereal_t_year": 30763.719999999998,
+      "registered_or_war_ready_proxy": 21736.311494695794,
+      "conditional_expedition_pre_supply": 7245.437164898598,
+      "eligibility_adjusted_elf_expedition": 17063.25804313668,
+      "conditional_training": 61391.22609366468,
+      "edible_cereal_conversion_required": 0.6766663844111435,
+      "annual_grain_transport_t": 2247.8968804097904,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Independent",
+      "area_km2": 1779248.495,
+      "population_proxy": 9200017.12966642,
+      "archived_population_proxy": 9200017.12966642,
+      "net_seed_cereal_t_year": 2165567.26,
+      "registered_or_war_ready_proxy": null,
+      "conditional_expedition_pre_supply": null,
+      "edible_cereal_conversion_required": null,
+      "annual_grain_transport_t": null,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Khand",
+      "area_km2": 543600.138,
+      "population_proxy": 2950231.6134801977,
+      "archived_population_proxy": 225036.54700517864,
+      "net_seed_cereal_t_year": 1022216.27,
+      "registered_or_war_ready_proxy": 168944.88726766943,
+      "conditional_expedition_pre_supply": 84472.44363383472,
+      "registered_4_5_settled": 175949.2358276889,
+      "expedition_4_5_settled": 87974.61791384446,
+      "edible_cereal_conversion_required": 0.4762684124170375,
+      "annual_grain_transport_t": 26207.57563739722,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Khazad-dum",
+      "area_km2": 26410.774,
+      "population_proxy": 97454.05709604178,
+      "archived_population_proxy": 97454.05709604178,
+      "net_seed_cereal_t_year": 5224.66,
+      "registered_or_war_ready_proxy": 16953.367499909615,
+      "conditional_expedition_pre_supply": 5651.122499969872,
+      "eligibility_adjusted_elf_expedition": null,
+      "conditional_training": 43138.33450385523,
+      "edible_cereal_conversion_required": 3.1076030971026385,
+      "annual_grain_transport_t": 1753.260755615653,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Lindon",
+      "area_km2": 298351.927,
+      "population_proxy": 1717113.4519974473,
+      "archived_population_proxy": 1717113.4519974473,
+      "net_seed_cereal_t_year": 387581.87,
+      "registered_or_war_ready_proxy": 298713.6324356629,
+      "conditional_expedition_pre_supply": 99571.21081188763,
+      "eligibility_adjusted_elf_expedition": 234493.6854855159,
+      "conditional_training": 843675.6231889969,
+      "edible_cereal_conversion_required": 0.7381067755944863,
+      "annual_grain_transport_t": 30891.96815438814,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Lorinand",
+      "area_km2": 13672.907,
+      "population_proxy": 75595.50084105806,
+      "archived_population_proxy": 75595.50084105806,
+      "net_seed_cereal_t_year": 14597.85,
+      "registered_or_war_ready_proxy": 13150.794797954466,
+      "conditional_expedition_pre_supply": 4383.598265984822,
+      "eligibility_adjusted_elf_expedition": 10323.527299679832,
+      "conditional_training": 37142.6134995178,
+      "edible_cereal_conversion_required": 0.8627614014357957,
+      "annual_grain_transport_t": 1360.0113620217912,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Mordor",
+      "area_km2": 744646.073,
+      "population_proxy": 3501151.951128908,
+      "archived_population_proxy": 3501151.951128908,
+      "net_seed_cereal_t_year": 1014771.3999999999,
+      "registered_or_war_ready_proxy": null,
+      "conditional_expedition_pre_supply": null,
+      "military_establishment_cases": [
+        233410.13007526053,
+        350115.1951128908
+      ],
+      "field_unknown": true,
+      "edible_cereal_conversion_required": null,
+      "annual_grain_transport_t": null,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Rhun",
+      "area_km2": 585707.61,
+      "population_proxy": 3178757.668523495,
+      "archived_population_proxy": 242467.9629295014,
+      "net_seed_cereal_t_year": 1002238.69,
+      "registered_or_war_ready_proxy": 182031.42204365312,
+      "conditional_expedition_pre_supply": 91015.71102182656,
+      "registered_4_5_settled": 189578.33008858073,
+      "expedition_4_5_settled": 94789.16504429036,
+      "edible_cereal_conversion_required": 0.5233891462203363,
+      "annual_grain_transport_t": 28237.624344521693,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Umbar",
+      "area_km2": 124558.676,
+      "population_proxy": 1877945.0492607069,
+      "archived_population_proxy": 1877945.0492607069,
+      "net_seed_cereal_t_year": 672616.8500000001,
+      "registered_or_war_ready_proxy": 37433.70464859676,
+      "conditional_expedition_pre_supply": 14362.801950827255,
+      "land_register": 30297.51346140607,
+      "naval_register": 7136.191187190686,
+      "conditional_fiscal_cap": 14362.801950827255,
+      "extensive_mobilisation_manpower": 25247.927884505058,
+      "conditional_training": null,
+      "edible_cereal_conversion_required": 0.4575788875311393,
+      "annual_grain_transport_t": 4456.059305244156,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Arnor",
+      "area_km2": 624190.159,
+      "population_proxy": 8184541.688088064,
+      "archived_population_proxy": 8184541.688088064,
+      "net_seed_cereal_t_year": 1945323.9100000001,
+      "registered_or_war_ready_proxy": 163145.19764922207,
+      "conditional_expedition_pre_supply": 62596.58735519204,
+      "land_register": 132043.93923448742,
+      "naval_register": 31101.258414734642,
+      "conditional_fiscal_cap": 62596.58735519204,
+      "extensive_mobilisation_manpower": 110036.61602873953,
+      "conditional_training": 725531.3516521766,
+      "edible_cereal_conversion_required": 0.6895301825125711,
+      "annual_grain_transport_t": 19420.59122694833,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Gondor",
+      "area_km2": 655527.384,
+      "population_proxy": 14598886.481810648,
+      "archived_population_proxy": 14598886.481810648,
+      "net_seed_cereal_t_year": 3633702.2600000002,
+      "registered_or_war_ready_proxy": 291004.4705374256,
+      "conditional_expedition_pre_supply": 111654.44661088512,
+      "land_register": 235528.70190654512,
+      "naval_register": 55475.76863088046,
+      "conditional_fiscal_cap": 111654.44661088512,
+      "extensive_mobilisation_manpower": 196273.91825545428,
+      "conditional_training": 1294140.8627902148,
+      "edible_cereal_conversion_required": 0.658447621660028,
+      "annual_grain_transport_t": 34640.79206102711,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Greenwood",
+      "area_km2": 207245.88199999998,
+      "population_proxy": 1528759.3470200456,
+      "archived_population_proxy": 1528759.3470200456,
+      "net_seed_cereal_t_year": 274918.38,
+      "registered_or_war_ready_proxy": 265947.0503460996,
+      "conditional_expedition_pre_supply": 88649.0167820332,
+      "eligibility_adjusted_elf_expedition": 208771.53637469385,
+      "conditional_training": 751130.9129299503,
+      "edible_cereal_conversion_required": 0.9264436406678154,
+      "annual_grain_transport_t": 27503.357456625803,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Harad",
+      "area_km2": 1043039.647,
+      "population_proxy": 6558728.345008889,
+      "archived_population_proxy": 6558728.345008889,
+      "net_seed_cereal_t_year": 1660039.3699999999,
+      "registered_or_war_ready_proxy": null,
+      "conditional_expedition_pre_supply": null,
+      "edible_cereal_conversion_required": null,
+      "annual_grain_transport_t": null,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Imladris",
+      "area_km2": 8941.838,
+      "population_proxy": 124948.140330983,
+      "archived_population_proxy": 124948.140330983,
+      "net_seed_cereal_t_year": 30763.719999999998,
+      "registered_or_war_ready_proxy": 21736.311494695794,
+      "conditional_expedition_pre_supply": 7245.437164898598,
+      "eligibility_adjusted_elf_expedition": 17063.25804313668,
+      "conditional_training": 61391.22609366468,
+      "edible_cereal_conversion_required": 0.6766663844111435,
+      "annual_grain_transport_t": 2247.8968804097904,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Independent",
+      "area_km2": 1779248.495,
+      "population_proxy": 9200017.12966642,
+      "archived_population_proxy": 9200017.12966642,
+      "net_seed_cereal_t_year": 2165567.26,
+      "registered_or_war_ready_proxy": null,
+      "conditional_expedition_pre_supply": null,
+      "edible_cereal_conversion_required": null,
+      "annual_grain_transport_t": null,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khand",
+      "area_km2": 695703.044,
+      "population_proxy": 3775725.88843457,
+      "archived_population_proxy": 288003.25794389675,
+      "net_seed_cereal_t_year": 1093866.81,
+      "registered_or_war_ready_proxy": 216216.78164539844,
+      "conditional_expedition_pre_supply": 108108.39082269922,
+      "registered_4_5_settled": 225180.9931564017,
+      "expedition_4_5_settled": 112590.49657820085,
+      "edible_cereal_conversion_required": 0.5696058852756147,
+      "annual_grain_transport_t": 33540.628252742434,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khazad-dum",
+      "area_km2": 27063.062,
+      "population_proxy": 99860.95785537064,
+      "archived_population_proxy": 99860.95785537064,
+      "net_seed_cereal_t_year": 5353.7,
+      "registered_or_war_ready_proxy": 17372.078370699735,
+      "conditional_expedition_pre_supply": 5790.692790233245,
+      "eligibility_adjusted_elf_expedition": null,
+      "conditional_training": 44203.75643873872,
+      "edible_cereal_conversion_required": 3.1076017068797914,
+      "annual_grain_transport_t": 1796.5624381698644,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Lindon",
+      "area_km2": 298351.927,
+      "population_proxy": 1717113.4519974473,
+      "archived_population_proxy": 1717113.4519974473,
+      "net_seed_cereal_t_year": 387581.87,
+      "registered_or_war_ready_proxy": 298713.6324356629,
+      "conditional_expedition_pre_supply": 99571.21081188763,
+      "eligibility_adjusted_elf_expedition": 234493.6854855159,
+      "conditional_training": 843675.6231889969,
+      "edible_cereal_conversion_required": 0.7381067755944863,
+      "annual_grain_transport_t": 30891.96815438814,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Lorinand",
+      "area_km2": 13672.907,
+      "population_proxy": 75595.50084105806,
+      "archived_population_proxy": 75595.50084105806,
+      "net_seed_cereal_t_year": 14597.85,
+      "registered_or_war_ready_proxy": 13150.794797954466,
+      "conditional_expedition_pre_supply": 4383.598265984822,
+      "eligibility_adjusted_elf_expedition": 10323.527299679832,
+      "conditional_training": 37142.6134995178,
+      "edible_cereal_conversion_required": 0.8627614014357957,
+      "annual_grain_transport_t": 1360.0113620217912,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Mordor",
+      "area_km2": 764737.8300000001,
+      "population_proxy": 3509469.424401049,
+      "archived_population_proxy": 3509469.424401049,
+      "net_seed_cereal_t_year": 1024235.95,
+      "registered_or_war_ready_proxy": null,
+      "conditional_expedition_pre_supply": null,
+      "military_establishment_cases": [
+        233964.62829340328,
+        350946.9424401049
+      ],
+      "field_unknown": true,
+      "edible_cereal_conversion_required": null,
+      "annual_grain_transport_t": null,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "area_km2": 1056655.867,
+      "population_proxy": 5734692.332607036,
+      "archived_population_proxy": 437428.49028203025,
+      "net_seed_cereal_t_year": 1224086.5,
+      "registered_or_war_ready_proxy": 328396.91135442,
+      "conditional_expedition_pre_supply": 164198.45567721,
+      "registered_4_5_settled": 342012.0403492136,
+      "expedition_4_5_settled": 171006.0201746068,
+      "edible_cereal_conversion_required": 0.7731014182257324,
+      "annual_grain_transport_t": 50942.570873854405,
+      "actual_deployment": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Umbar",
+      "area_km2": 141307.454,
+      "population_proxy": 1939746.9626579033,
+      "archived_population_proxy": 1939746.9626579033,
+      "net_seed_cereal_t_year": 763060.25,
+      "registered_or_war_ready_proxy": 38665.62278898087,
+      "conditional_expedition_pre_supply": 14835.472140328036,
+      "land_register": 31294.58433088084,
+      "naval_register": 7371.038458100033,
+      "conditional_fiscal_cap": 14835.472140328036,
+      "extensive_mobilisation_manpower": 26078.820275734033,
+      "conditional_training": null,
+      "edible_cereal_conversion_required": 0.41661709922727747,
+      "annual_grain_transport_t": 4602.705231536774,
+      "actual_deployment": null
+    }
+  ],
+  "aggregate": [
+    {
+      "preset": "Minimal",
+      "good_conditional_expedition_pre_supply": 235711.36572078193,
+      "evil_combined": null,
+      "independent_combined": null,
+      "elf_population": 2205588.8101172424,
+      "silvan_population": 627545.2995032313,
+      "dunedain_population_25pct": 3458967.269281362,
+      "silvan_ratio_to_3000_march_anchor": 209.1817665010771,
+      "silvan_doublings": 7.708613293152573,
+      "inverse_SA1_elf_populations": [
+        {
+          "rate": 0,
+          "all": 2205588.8101172424,
+          "silvan": 627545.2995032313
+        },
+        {
+          "rate": 0.0005,
+          "all": 397493.3258030587,
+          "silvan": 113096.81435061153
+        },
+        {
+          "rate": 0.001,
+          "all": 71697.98503496252,
+          "silvan": 20399.87385053519
+        },
+        {
+          "rate": 0.002,
+          "all": 2338.703365909377,
+          "silvan": 665.4197271388949
+        }
+      ],
+      "inverse_SA3319_dunedain": [
+        {
+          "rate": 0,
+          "pop": 3458967.269281362
+        },
+        {
+          "rate": 0.0005,
+          "pop": 3273906.1485325326
+        },
+        {
+          "rate": 0.001,
+          "pop": 3098831.270196243
+        },
+        {
+          "rate": 0.002,
+          "pop": 2776496.2040734403
+        }
+      ],
+      "inverse_SA1_silvan_net_rates": [
+        {
+          "assumed_SA1_population": 3000,
+          "annual_net_rate": 0.0015599095521259773
+        },
+        {
+          "assumed_SA1_population": 10000,
+          "annual_net_rate": 0.0012082061799080926
+        },
+        {
+          "assumed_SA1_population": 30000,
+          "annual_net_rate": 0.000887388384626441
+        },
+        {
+          "assumed_SA1_population": 100000,
+          "annual_net_rate": 0.0005359211719834769
+        }
+      ]
+    },
+    {
+      "preset": "Central",
+      "good_conditional_expedition_pre_supply": 331108.8240693712,
+      "evil_combined": null,
+      "independent_combined": null,
+      "elf_population": 2643567.607722765,
+      "silvan_population": 801506.0153943348,
+      "dunedain_population_25pct": 5627626.324476408,
+      "silvan_ratio_to_3000_march_anchor": 267.1686717981116,
+      "silvan_doublings": 8.061607037065343,
+      "inverse_SA1_elf_populations": [
+        {
+          "rate": 0,
+          "all": 2643567.607722765,
+          "silvan": 801506.0153943348
+        },
+        {
+          "rate": 0.0005,
+          "all": 476426.28379271657,
+          "silvan": 144448.18102487392
+        },
+        {
+          "rate": 0.001,
+          "all": 85935.54243111308,
+          "silvan": 26054.886583379393
+        },
+        {
+          "rate": 0.002,
+          "all": 2803.115627822571,
+          "silvan": 849.8795457253441
+        }
+      ],
+      "inverse_SA3319_dunedain": [
+        {
+          "rate": 0,
+          "pop": 5627626.324476408
+        },
+        {
+          "rate": 0.0005,
+          "pop": 5326537.949338474
+        },
+        {
+          "rate": 0.001,
+          "pop": 5041696.863147883
+        },
+        {
+          "rate": 0.002,
+          "pop": 4517268.280222493
+        }
+      ],
+      "inverse_SA1_silvan_net_rates": [
+        {
+          "assumed_SA1_population": 3000,
+          "annual_net_rate": 0.0016313993530536048
+        },
+        {
+          "assumed_SA1_population": 10000,
+          "annual_net_rate": 0.0012796708767916927
+        },
+        {
+          "assumed_SA1_population": 30000,
+          "annual_net_rate": 0.0009588301820308388
+        },
+        {
+          "assumed_SA1_population": 100000,
+          "annual_net_rate": 0.0006073378822005534
+        }
+      ]
+    },
+    {
+      "preset": "Maximal",
+      "good_conditional_expedition_pre_supply": 379890.9897811146,
+      "evil_combined": null,
+      "independent_combined": null,
+      "elf_population": 3446416.440189534,
+      "silvan_population": 1604354.8478611037,
+      "dunedain_population_25pct": 5695857.042474678,
+      "silvan_ratio_to_3000_march_anchor": 534.7849492870346,
+      "silvan_doublings": 9.062815053309015,
+      "inverse_SA1_elf_populations": [
+        {
+          "rate": 0,
+          "all": 3446416.440189534,
+          "silvan": 1604354.8478611037
+        },
+        {
+          "rate": 0.0005,
+          "all": 621116.468595275,
+          "silvan": 289138.3658274323
+        },
+        {
+          "rate": 0.001,
+          "all": 112034.08052284364,
+          "silvan": 52153.424675109956
+        },
+        {
+          "rate": 0.002,
+          "all": 3654.419034057497,
+          "silvan": 1701.1829519602702
+        }
+      ],
+      "inverse_SA3319_dunedain": [
+        {
+          "rate": 0,
+          "pop": 5695857.042474678
+        },
+        {
+          "rate": 0.0005,
+          "pop": 5391118.19823448
+        },
+        {
+          "rate": 0.001,
+          "pop": 5102823.629046685
+        },
+        {
+          "rate": 0.002,
+          "pop": 4572036.74571386
+        }
+      ],
+      "inverse_SA1_silvan_net_rates": [
+        {
+          "assumed_SA1_population": 3000,
+          "annual_net_rate": 0.0018341960409199805
+        },
+        {
+          "assumed_SA1_population": 10000,
+          "annual_net_rate": 0.0014823963514652109
+        },
+        {
+          "assumed_SA1_population": 30000,
+          "annual_net_rate": 0.00116149069724894
+        },
+        {
+          "assumed_SA1_population": 100000,
+          "annual_net_rate": 0.0008099272320435855
+        }
+      ]
+    }
+  ],
+  "numenor_effective_growth": {
+    "first_millennium_200k_to_2m": 0.002305238077899672,
+    "first_millennium_350k_to_2m": 0.0017444891589490997,
+    "second_interval_2m_to_15m": 0.0008814127112901863,
+    "note": "Rough endpoints and 2287yr from SA1032 to3319; effective net island growth not biological fertility; colonisation/emigration unknown."
+  },
+  "validation": "Connector JS 39 unique faction-preset rows, all pre-supply expeditions nonnegative and <= institution and population, all actual_deployment null, inverse SA1 back-substitution tolerance 1e-6, alignment totals separated; no CI."
+}

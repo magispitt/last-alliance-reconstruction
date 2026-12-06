@@ -1,0 +1,725 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "scope": "Manpower only. No changes to previous reference scenario. Inverse minimum training pool to cover nominal land institution and disjoint auxiliary force; NOT actual trained share, and not all registered men necessarily already trained. No equipment, fiscal, horses or logistics. For Harad assume regular and auxiliary distinct and no other auxiliary reserves, minimum = nominal regular register plus field auxiliaries (one third of total field in prior scenario). Ordinary Men male20–49 Italian historical proxy; 25% long-lived Gondor/Arnor, age stretched5 and assumed .35 juvenile share. Umbar uses ordinary age proxy only for diagnostic, no new ancestry assumption. Elf uniform age distribution and Dwarf Third Age transferred ages remain conditional. No Orc age schedule so unknown; human equivalent separately illustrative. Training hazard h prior conditional Falkirk 25% calibration not adopted. Min hazard uses no initial instruction and ordinary Italian age weights, assumes fully retained training and perfect readiness. No actual mobilisation inferred. Lórinand high commitment tests not adopted, Tolkien's maximum muster is qualitative, not proof full nominal register.",
+  "sources": {
+    "manpower": "1bd096c044f03b509656bcf9e121fcfd07808712",
+    "institution": "2d8765ec2c8c27f31121a15aed24853e8daac21e",
+    "primary": [
+      {
+        "url": "https://ae-lib.org.ua/texts-c/tolkien__unfinished_tales__en.htm",
+        "location": "II.IV Amroth and Nimrodel; Appendix B; III.I Disaster of Gladden Fields; II.I Description of Numenor; III.II note36",
+        "observation": "Amdir mustered as large a force as he could; Oropher greater than Malgalad; barely third returned Greenwood; >half Lorinand lost at Dagorlad; Vales people allies in victory, majority Arnor army returned separately; archery popular in Numenor, not quantified professional training; Rohan 12000 nominal cavalry, possible 10000, actual6000 after war losses and urgency, prewar actual register probably >12000; not entire army or matched denominator."
+      },
+      {
+        "url": "https://martijn.coppoolse.com/books/part/1233/of-the-rings-of-power-and-the-third-age",
+        "observation": "Greatest since War of Wrath, few Dwarves on both sides, kindred of Durin opposed Sauron; diminished population of Arnor could not maintain places after war and Gladden. Qualitative only."
+      },
+      {
+        "url": "https://theallfreenovel.com/130/33/the_return_of_the_king.amp",
+        "observation": "Appendix A III Dwarf women probably no more than third, less than third males marry, monogamy. If exactly 2/3 male at birth and <1/3 ever marry, <2/9 couples per birth cohort, >4.5 surviving offspring per marriage needed to replace total cohort under same sex ratio and no migration; actual births higher with mortality. Living sex ratio need not equal birth ratio; no actual fertility estimate."
+      },
+      {
+        "url": "https://www.researchgate.net/publication/378799439_Securing_Troops_and_Organising_War_by_and_between_Communal_States_in_the_Swiss_Confederation_1350-1550",
+        "observation": "Schmid p129 full force about third potential, extra in crisis; 13261 war-ready Zurich 1529; variable attendance and autonomous commands. No numerical emergency rate."
+      },
+      {
+        "url": "https://hls-dhs-dss.ch/de/articles/008903/2009-11-12/",
+        "observation": "1531 Kappel circa 2000 Zurich contingent vs 7000 opposing, unexpected advance; different date/partial muster not matching 1529 register."
+      }
+    ]
+  },
+  "parameters": {
+    "ordinary": 0.20976259356201496,
+    "dun": 0.29133693550279854,
+    "mixed": 0.23015617904721086,
+    "elf": 0.4939982474882666,
+    "dwarf": 0.56,
+    "h": 0.02252406578869212,
+    "trainingOrdinary": 0.24999999999999994,
+    "weights": [
+      0.3997373029772329,
+      0.3436952714535902,
+      0.2565674255691769
+    ]
+  },
+  "rows": [
+    {
+      "preset": "Minimal",
+      "faction": "Arnor",
+      "population": 3798578.609249004,
+      "referenceManpower": 30641.867447941968,
+      "minimumDisjointLandTrainingPool": 61283.73489588393,
+      "eligibilityShare_CASE": 0.23015617904721086,
+      "eligiblePool_CASE": 874266.338515219,
+      "minimumTrainedFractionOfEligible_CASE": 0.07009732869272207,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.03504866434636104,
+      "illustrativeTrainedPool": 336730.87360977,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Gondor",
+      "population": 10037290.467876444,
+      "referenceManpower": 80967.47644086998,
+      "minimumDisjointLandTrainingPool": 161934.95288173994,
+      "eligibilityShare_CASE": 0.23015617904721086,
+      "eligiblePool_CASE": 2310144.4220734336,
+      "minimumTrainedFractionOfEligible_CASE": 0.07009732869272207,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.03504866434636104,
+      "illustrativeTrainedPool": 889771.1316789797,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Greenwood",
+      "population": 577235.931536725,
+      "referenceManpower": 33472.50035248401,
+      "minimumDisjointLandTrainingPool": 100417.50105745203,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 285153.5385663992,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766116,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220384,
+      "illustrativeTrainedPool": 283615.43828092475,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Harad",
+      "population": 1201814.4513501602,
+      "referenceManpower": 6867.511150572343,
+      "minimumDisjointLandTrainingPool": 9156.681534096457,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 252095.71629551964,
+      "minimumTrainedFractionOfEligible_CASE": 0.03632224168126094,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.027241681260945706,
+      "illustrativeTrainedPool": 63023.929073879895,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": 0.002746779530631076,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Imladris",
+      "population": 120631.51336483959,
+      "referenceManpower": 6995.126521101495,
+      "minimumDisjointLandTrainingPool": 20985.379563304487,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 59591.756194088164,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766115,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220384,
+      "illustrativeTrainedPool": 59270.32200226694,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Khand",
+      "population": 1310410.4146396997,
+      "referenceManpower": 37520.298196948665,
+      "minimumDisjointLandTrainingPool": 75040.59639389733,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 274875.0872054988,
+      "minimumTrainedFractionOfEligible_CASE": 0.27299889981588754,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.13649944990794377,
+      "illustrativeTrainedPool": 68718.77180137469,
+      "illustrativePoolCoversMinimum": false,
+      "minimumHumanHazard_CASE": 0.02514038758628105,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Khazad-dum",
+      "population": 34419.22549290782,
+      "referenceManpower": 1995.8867327895796,
+      "minimumDisjointLandTrainingPool": 5987.660198368739,
+      "eligibilityShare_CASE": 0.56,
+      "eligiblePool_CASE": 19274.766276028382,
+      "minimumTrainedFractionOfEligible_CASE": 0.3106476162990088,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.10354920543300292,
+      "illustrativeTrainedPool": 15235.774752952644,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Lindon",
+      "population": 1457411.9972491714,
+      "referenceManpower": 84511.75841005942,
+      "minimumDisjointLandTrainingPool": 253535.2752301783,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 719958.9725094651,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766115,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220383,
+      "illustrativeTrainedPool": 716075.5590097975,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Lorinand",
+      "population": 50309.367966506245,
+      "referenceManpower": 2917.317244110244,
+      "minimumDisjointLandTrainingPool": 8751.951732330732,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 24852.739607696425,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766115,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220384,
+      "illustrativeTrainedPool": 24718.68549047382,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Mordor",
+      "population": 3439191.2476861044,
+      "referenceManpower": 149902.24049453504,
+      "minimumDisjointLandTrainingPool": 229279.41651240696,
+      "eligibilityShare_CASE": null,
+      "eligiblePool_CASE": null,
+      "minimumTrainedFractionOfEligible_CASE": null,
+      "minimumFieldTrainedFractionOfEligible_CASE": null,
+      "illustrativeTrainedPool": null,
+      "illustrativePoolCoversMinimum": null,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "population": 987632.9336393797,
+      "referenceManpower": 28278.378869161726,
+      "minimumDisjointLandTrainingPool": 56556.75773832345,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 207168.4456474577,
+      "minimumTrainedFractionOfEligible_CASE": 0.27299889981588754,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.13649944990794377,
+      "illustrativeTrainedPool": 51792.11141186441,
+      "illustrativePoolCoversMinimum": false,
+      "minimumHumanHazard_CASE": 0.02514038758628105,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Umbar",
+      "population": 163013.97809806457,
+      "referenceManpower": 1314.9794233243877,
+      "minimumDisjointLandTrainingPool": 2629.958846648775,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 34194.234832711525,
+      "minimumTrainedFractionOfEligible_CASE": 0.07691234676007005,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.038456173380035034,
+      "illustrativeTrainedPool": 8548.55870817788,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": 0.005993199473090368,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Arnor",
+      "population": 8184541.688088064,
+      "referenceManpower": 66021.96961724373,
+      "minimumDisjointLandTrainingPool": 132043.93923448742,
+      "eligibilityShare_CASE": 0.23015617904721086,
+      "eligiblePool_CASE": 1883722.842182958,
+      "minimumTrainedFractionOfEligible_CASE": 0.07009732869272206,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.03504866434636104,
+      "illustrativeTrainedPool": 725531.3516521766,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Gondor",
+      "population": 14325963.609817568,
+      "referenceManpower": 115562.77311919506,
+      "minimumDisjointLandTrainingPool": 231125.5462383901,
+      "eligibilityShare_CASE": 0.23015617904721086,
+      "eligiblePool_CASE": 3297209.0456049996,
+      "minimumTrainedFractionOfEligible_CASE": 0.07009732869272207,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.03504866434636104,
+      "illustrativeTrainedPool": 1269947.1928499509,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Greenwood",
+      "population": 725910.5145532767,
+      "referenceManpower": 42093.775918574305,
+      "minimumDisjointLandTrainingPool": 126281.32775572292,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 358598.52202262456,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766115,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220383,
+      "illustrativeTrainedPool": 356664.2641071637,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Harad",
+      "population": 3535830.4648441654,
+      "referenceManpower": 20204.745513395228,
+      "minimumDisjointLandTrainingPool": 26939.66068452697,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 741684.9687012971,
+      "minimumTrainedFractionOfEligible_CASE": 0.03632224168126094,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.027241681260945706,
+      "illustrativeTrainedPool": 185421.24217532424,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": 0.002746779530631076,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Imladris",
+      "population": 124948.140330983,
+      "referenceManpower": 7245.437164898598,
+      "minimumDisjointLandTrainingPool": 21736.311494695794,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 61724.162350423605,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766116,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220386,
+      "illustrativeTrainedPool": 61391.22609366468,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Khand",
+      "population": 2950231.6134801977,
+      "referenceManpower": 84472.44363383472,
+      "minimumDisjointLandTrainingPool": 168944.88726766943,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 618848.2348522543,
+      "minimumTrainedFractionOfEligible_CASE": 0.2729988998158876,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.1364994499079438,
+      "illustrativeTrainedPool": 154712.05871306354,
+      "illustrativePoolCoversMinimum": false,
+      "minimumHumanHazard_CASE": 0.02514038758628105,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Khazad-dum",
+      "population": 97454.05709604178,
+      "referenceManpower": 5651.122499969872,
+      "minimumDisjointLandTrainingPool": 16953.367499909615,
+      "eligibilityShare_CASE": 0.56,
+      "eligiblePool_CASE": 54574.271973783405,
+      "minimumTrainedFractionOfEligible_CASE": 0.3106476162990088,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.10354920543300292,
+      "illustrativeTrainedPool": 43138.33450385523,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Lindon",
+      "population": 1717113.4519974473,
+      "referenceManpower": 99571.21081188763,
+      "minimumDisjointLandTrainingPool": 298713.6324356629,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 848251.0360252667,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766115,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220384,
+      "illustrativeTrainedPool": 843675.6231889969,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Lorinand",
+      "population": 75595.50084105806,
+      "referenceManpower": 4383.598265984822,
+      "minimumDisjointLandTrainingPool": 13150.794797954466,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 37344.044933480465,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766116,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220386,
+      "illustrativeTrainedPool": 37142.6134995178,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Mordor",
+      "population": 3501151.951128908,
+      "referenceManpower": 152602.88945522974,
+      "minimumDisjointLandTrainingPool": 233410.13007526053,
+      "eligibilityShare_CASE": null,
+      "eligiblePool_CASE": null,
+      "minimumTrainedFractionOfEligible_CASE": null,
+      "minimumFieldTrainedFractionOfEligible_CASE": null,
+      "illustrativeTrainedPool": null,
+      "illustrativePoolCoversMinimum": null,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Rhun",
+      "population": 3178757.668523495,
+      "referenceManpower": 91015.71102182656,
+      "minimumDisjointLandTrainingPool": 182031.42204365312,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 666784.4528546322,
+      "minimumTrainedFractionOfEligible_CASE": 0.27299889981588754,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.13649944990794377,
+      "illustrativeTrainedPool": 166696.113213658,
+      "illustrativePoolCoversMinimum": false,
+      "minimumHumanHazard_CASE": 0.02514038758628105,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Central",
+      "faction": "Umbar",
+      "population": 1877945.0492607069,
+      "referenceManpower": 15148.756730703035,
+      "minimumDisjointLandTrainingPool": 30297.51346140607,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 393922.62409987184,
+      "minimumTrainedFractionOfEligible_CASE": 0.07691234676007005,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.03845617338003503,
+      "illustrativeTrainedPool": 98480.65602496793,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": 0.005993199473090368,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Arnor",
+      "population": 8184541.688088064,
+      "referenceManpower": 66021.96961724373,
+      "minimumDisjointLandTrainingPool": 132043.93923448742,
+      "eligibilityShare_CASE": 0.23015617904721086,
+      "eligiblePool_CASE": 1883722.842182958,
+      "minimumTrainedFractionOfEligible_CASE": 0.07009732869272206,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.03504866434636104,
+      "illustrativeTrainedPool": 725531.3516521766,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Gondor",
+      "population": 14598886.481810648,
+      "referenceManpower": 117764.35095327256,
+      "minimumDisjointLandTrainingPool": 235528.70190654512,
+      "eligibilityShare_CASE": 0.23015617904721086,
+      "eligiblePool_CASE": 3360023.930997518,
+      "minimumTrainedFractionOfEligible_CASE": 0.07009732869272207,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.03504866434636104,
+      "illustrativeTrainedPool": 1294140.8627902148,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Greenwood",
+      "population": 1528759.3470200456,
+      "referenceManpower": 88649.0167820332,
+      "minimumDisjointLandTrainingPool": 265947.0503460996,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 755204.4382592094,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766115,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220384,
+      "illustrativeTrainedPool": 751130.9129299503,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Harad",
+      "population": 6558728.345008889,
+      "referenceManpower": 37478.44768576507,
+      "minimumDisjointLandTrainingPool": 49971.2635810201,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 1375775.8681177667,
+      "minimumTrainedFractionOfEligible_CASE": 0.03632224168126094,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.027241681260945703,
+      "illustrativeTrainedPool": 343943.9670294416,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": 0.002746779530631076,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Imladris",
+      "population": 124948.140330983,
+      "referenceManpower": 7245.437164898598,
+      "minimumDisjointLandTrainingPool": 21736.311494695794,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 61724.162350423605,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766116,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220386,
+      "illustrativeTrainedPool": 61391.22609366468,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khand",
+      "population": 3775725.88843457,
+      "referenceManpower": 108108.39082269922,
+      "minimumDisjointLandTrainingPool": 216216.78164539844,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 792006.0549372785,
+      "minimumTrainedFractionOfEligible_CASE": 0.2729988998158876,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.1364994499079438,
+      "illustrativeTrainedPool": 198001.51373431957,
+      "illustrativePoolCoversMinimum": false,
+      "minimumHumanHazard_CASE": 0.02514038758628105,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khazad-dum",
+      "population": 99860.95785537064,
+      "referenceManpower": 5790.692790233245,
+      "minimumDisjointLandTrainingPool": 17372.078370699735,
+      "eligibilityShare_CASE": 0.56,
+      "eligiblePool_CASE": 55922.13639900756,
+      "minimumTrainedFractionOfEligible_CASE": 0.31064761629900883,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.10354920543300294,
+      "illustrativeTrainedPool": 44203.75643873872,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Lindon",
+      "population": 1717113.4519974473,
+      "referenceManpower": 99571.21081188763,
+      "minimumDisjointLandTrainingPool": 298713.6324356629,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 848251.0360252667,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766115,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220384,
+      "illustrativeTrainedPool": 843675.6231889969,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Lorinand",
+      "population": 75595.50084105806,
+      "referenceManpower": 4383.598265984822,
+      "minimumDisjointLandTrainingPool": 13150.794797954466,
+      "eligibilityShare_CASE": 0.4939982474882666,
+      "eligiblePool_CASE": 37344.044933480465,
+      "minimumTrainedFractionOfEligible_CASE": 0.3521523932766116,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.11738413109220386,
+      "illustrativeTrainedPool": 37142.6134995178,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Mordor",
+      "population": 3509469.424401049,
+      "referenceManpower": 152965.41883756235,
+      "minimumDisjointLandTrainingPool": 233964.62829340328,
+      "eligibilityShare_CASE": null,
+      "eligiblePool_CASE": null,
+      "minimumTrainedFractionOfEligible_CASE": null,
+      "minimumFieldTrainedFractionOfEligible_CASE": null,
+      "illustrativeTrainedPool": null,
+      "illustrativePoolCoversMinimum": null,
+      "minimumHumanHazard_CASE": null,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "population": 5734692.332607036,
+      "referenceManpower": 164198.45567721,
+      "minimumDisjointLandTrainingPool": 328396.91135442,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 1202923.9369678532,
+      "minimumTrainedFractionOfEligible_CASE": 0.27299889981588754,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.13649944990794377,
+      "illustrativeTrainedPool": 300730.98424196325,
+      "illustrativePoolCoversMinimum": false,
+      "minimumHumanHazard_CASE": 0.02514038758628105,
+      "actualTrainingUnknown": true
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Umbar",
+      "population": 1939746.9626579033,
+      "referenceManpower": 15647.29216544042,
+      "minimumDisjointLandTrainingPool": 31294.58433088084,
+      "eligibilityShare_CASE": 0.20976259356201496,
+      "eligiblePool_CASE": 406886.3537411628,
+      "minimumTrainedFractionOfEligible_CASE": 0.07691234676007005,
+      "minimumFieldTrainedFractionOfEligible_CASE": 0.03845617338003503,
+      "illustrativeTrainedPool": 101721.58843529067,
+      "illustrativePoolCoversMinimum": true,
+      "minimumHumanHazard_CASE": 0.005993199473090368,
+      "actualTrainingUnknown": true
+    }
+  ],
+  "mobilization": [
+    {
+      "preset": "Minimal",
+      "cases": [
+        {
+          "lorinand_commitment_CASE": 0.3333333333333333,
+          "lorinand": 2917.317244110244,
+          "greenwood": 33472.50035248401,
+          "greenwood_larger": true,
+          "Good": 241501.93314935672
+        },
+        {
+          "lorinand_commitment_CASE": 0.6666666666666666,
+          "lorinand": 5834.634488220488,
+          "greenwood": 33472.50035248401,
+          "greenwood_larger": true,
+          "Good": 244419.25039346697
+        },
+        {
+          "lorinand_commitment_CASE": 1,
+          "lorinand": 8751.951732330732,
+          "greenwood": 33472.50035248401,
+          "greenwood_larger": true,
+          "Good": 247336.5676375772
+        }
+      ],
+      "dwarfShareOfGood": 0.008264475181468733,
+      "alternativeDwarfCommitment_CASES": [
+        {
+          "commitment": 0.1,
+          "manpower": 598.7660198368739
+        },
+        {
+          "commitment": 0.3333333333333333,
+          "manpower": 1995.8867327895796
+        },
+        {
+          "commitment": 1,
+          "manpower": 5987.660198368739
+        }
+      ]
+    },
+    {
+      "preset": "Central",
+      "cases": [
+        {
+          "lorinand_commitment_CASE": 0.3333333333333333,
+          "lorinand": 4383.598265984821,
+          "greenwood": 42093.775918574305,
+          "greenwood_larger": true,
+          "Good": 340529.887397754
+        },
+        {
+          "lorinand_commitment_CASE": 0.6666666666666666,
+          "lorinand": 8767.196531969643,
+          "greenwood": 42093.775918574305,
+          "greenwood_larger": true,
+          "Good": 344913.48566373886
+        },
+        {
+          "lorinand_commitment_CASE": 1,
+          "lorinand": 13150.794797954466,
+          "greenwood": 42093.775918574305,
+          "greenwood_larger": true,
+          "Good": 349297.08392972365
+        }
+      ],
+      "dwarfShareOfGood": 0.01659508521602719,
+      "alternativeDwarfCommitment_CASES": [
+        {
+          "commitment": 0.1,
+          "manpower": 1695.3367499909616
+        },
+        {
+          "commitment": 0.3333333333333333,
+          "manpower": 5651.122499969872
+        },
+        {
+          "commitment": 1,
+          "manpower": 16953.367499909615
+        }
+      ]
+    },
+    {
+      "preset": "Maximal",
+      "cases": [
+        {
+          "lorinand_commitment_CASE": 0.3333333333333333,
+          "lorinand": 4383.598265984821,
+          "greenwood": 88649.0167820332,
+          "greenwood_larger": true,
+          "Good": 389426.27638555376
+        },
+        {
+          "lorinand_commitment_CASE": 0.6666666666666666,
+          "lorinand": 8767.196531969643,
+          "greenwood": 88649.0167820332,
+          "greenwood_larger": true,
+          "Good": 393809.8746515386
+        },
+        {
+          "lorinand_commitment_CASE": 1,
+          "lorinand": 13150.794797954466,
+          "greenwood": 88649.0167820332,
+          "greenwood_larger": true,
+          "Good": 398193.4729175234
+        }
+      ],
+      "dwarfShareOfGood": 0.014869804996158338,
+      "alternativeDwarfCommitment_CASES": [
+        {
+          "commitment": 0.1,
+          "manpower": 1737.2078370699737
+        },
+        {
+          "commitment": 0.3333333333333333,
+          "manpower": 5790.6927902332445
+        },
+        {
+          "commitment": 1,
+          "manpower": 17372.078370699735
+        }
+      ]
+    }
+  ],
+  "orcHumanEquivalentDiagnostic": [
+    {
+      "establishmentFraction": 0.06666666666666667,
+      "requiredTrainingAmongEligible": 0.31781961471103326,
+      "minimumHazard": 0.030609784394778725
+    },
+    {
+      "establishmentFraction": 0.1,
+      "requiredTrainingAmongEligible": 0.47672942206654995,
+      "minimumHazard": 0.05546389380536172
+    }
+  ],
+  "validation": "36 named faction rows; minimum stock >= expedition; each specified training threshold <=1; all Lórinand tests retain Greenwood > Lórinand; no change adopted. Connector arithmetic."
+}

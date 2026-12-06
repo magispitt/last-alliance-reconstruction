@@ -1,0 +1,618 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION / CONDITIONAL_CASE",
+  "date": "2026-12-05",
+  "scope": "Owner requested full expeditionary power, Central EVS, 50% Rhun north and 50% Eriador, 1 person per infantry model. Compare independent LA reference across all presets. Not actual historical deployments, no balance adjustments, no historical baseline adoption.",
+  "sources": {
+    "seed": {
+      "path": "research/proposals/SA1693_political_sector_and_manpower_seed_20261205.json",
+      "blob": "6963ddcc16ce1046c0f89d7f9a58db0474d2545d"
+    },
+    "LA": {
+      "path": "research/proposals/SA3429_wotr_points_reference_conversion_20261205.json",
+      "blob": "24f41dd5eb108d63656cf0648d442e875210cd42"
+    },
+    "additional_profiles": "Inherited from prior interactive full-power calculation, not independently re-inspected this run; historical equivalents are discretionary."
+  },
+  "rates": {
+    "human": 0.008066666666666668,
+    "dwarf": 0.05798755504248165,
+    "orc": 0.043586479988686186
+  },
+  "EVS": [
+    {
+      "faction": "Lindon",
+      "side": "Good",
+      "theatre": "Eriador",
+      "manpower": 99571.21081188763,
+      "company_cost": 55,
+      "profile": "High Elf Regiment",
+      "method": "SA1693 inherited conditional capacity",
+      "points": 684552.0743317275
+    },
+    {
+      "faction": "Eregion",
+      "side": "Good",
+      "theatre": "Eriador",
+      "manpower": 28108.158319335533,
+      "company_cost": 55,
+      "profile": "High Elf Regiment",
+      "method": "SA1693 inherited conditional capacity",
+      "points": 193243.5884454318
+    },
+    {
+      "faction": "Lorinand",
+      "side": "Good",
+      "theatre": "Eriador",
+      "manpower": 4383.598265984822,
+      "company_cost": 45,
+      "profile": "Galadhrim Regiment",
+      "method": "SA1693 inherited conditional capacity",
+      "points": 24657.740246164627
+    },
+    {
+      "faction": "Khazad-dum",
+      "side": "Good",
+      "theatre": "Eriador",
+      "manpower": 5651.122072029177,
+      "company_cost": 40,
+      "profile": "Dwarf Warrior Kinband",
+      "method": "SA1693 inherited conditional capacity",
+      "points": 28255.61036014588
+    },
+    {
+      "faction": "Numenor",
+      "side": "Good",
+      "theatre": "Eriador intervention",
+      "manpower": 28882.75535166888,
+      "company_cost": 25,
+      "profile": "Numenorean Warriors",
+      "method": "Full island reference counted once; pre-fleet mainland pool unknown and excluded from numeric subtotal",
+      "points": 90258.61047396525
+    },
+    {
+      "faction": "Native Eriador Men",
+      "side": "Good",
+      "theatre": "Eriador",
+      "manpower": 61127.57969169987,
+      "company_cost": 20,
+      "profile": "Oathsworn Militia",
+      "method": "Full regional inherited proxy x Arnor land comparator; not actual allegiance",
+      "points": 152818.94922924967
+    },
+    {
+      "faction": "Northmen",
+      "side": "Good",
+      "theatre": "North",
+      "manpower": 7238.539628229146,
+      "company_cost": 20,
+      "profile": "Oathsworn Militia",
+      "method": "Full regional inherited proxy x Arnor land comparator",
+      "points": 18096.349070572865
+    },
+    {
+      "faction": "Iron Hills",
+      "side": "Good",
+      "theatre": "North",
+      "manpower": 14845.022231693012,
+      "company_cost": 40,
+      "profile": "Dwarf Warrior Kinband",
+      "method": "Full regional inherited proxy x Dwarf comparator",
+      "points": 74225.11115846506
+    },
+    {
+      "faction": "Northern Longbeards",
+      "side": "Good",
+      "theatre": "North",
+      "manpower": 21974.098691894487,
+      "company_cost": 40,
+      "profile": "Dwarf Warrior Kinband",
+      "method": "50% of shared NE12 proxy x Dwarf comparator",
+      "points": 109870.49345947243
+    },
+    {
+      "faction": "Mordor",
+      "side": "Evil",
+      "theatre": "Eriador",
+      "manpower": 152602.88945522974,
+      "company_cost": 15,
+      "profile": "Mordor Orc Warband",
+      "method": "Full inherited reference, no northern diversion",
+      "points": 286130.41772855574
+    },
+    {
+      "faction": "Harad",
+      "side": "Evil",
+      "theatre": "Eriador",
+      "manpower": 20204.745513395228,
+      "company_cost": 25,
+      "profile": "Haradrim Warband",
+      "method": "Full inherited late capacity; Rhun split 50/50, Khand optional",
+      "points": 63139.829729360084
+    },
+    {
+      "faction": "Khand",
+      "side": "Evil",
+      "theatre": "Eriador",
+      "manpower": 84472.44363383472,
+      "company_cost": 25,
+      "profile": "Khandish Mercenary Warband",
+      "method": "Full inherited late capacity; Rhun split 50/50, Khand optional",
+      "points": 263976.3863557335
+    },
+    {
+      "faction": "Rhun",
+      "side": "Evil",
+      "theatre": "Eriador",
+      "manpower": 45507.85551091328,
+      "company_cost": 30,
+      "profile": "Easterling Cohort",
+      "method": "Full inherited late capacity; Rhun split 50/50, Khand optional",
+      "points": 170654.4581659248
+    },
+    {
+      "faction": "Rhun",
+      "side": "Evil",
+      "theatre": "North",
+      "manpower": 45507.85551091328,
+      "company_cost": 30,
+      "profile": "Easterling Cohort",
+      "method": "Other half of same pool, no duplicate",
+      "points": 170654.4581659248
+    },
+    {
+      "faction": "Dunlending ancestors",
+      "side": "Evil",
+      "theatre": "Eriador",
+      "manpower": 8345.250132452476,
+      "company_cost": 25,
+      "profile": "Dunlending Huscarls",
+      "method": "Full regional proxy, hypothetical allegiance",
+      "points": 26078.90666391399
+    },
+    {
+      "faction": "Men of Eryn Vorn",
+      "side": "Evil",
+      "theatre": "Eriador",
+      "manpower": 4894.388985825237,
+      "company_cost": 15,
+      "profile": "Wild Men of Dunland",
+      "method": "Full regional proxy, hypothetical allegiance",
+      "points": 9176.97934842232
+    },
+    {
+      "faction": "White Mountains and Calenardhon",
+      "side": "Evil",
+      "theatre": "Eriador",
+      "manpower": 37096.23027784265,
+      "company_cost": 15,
+      "profile": "Wild Men of Dunland",
+      "method": "Broad regional proxy, hypothetical allegiance",
+      "points": 69555.43177095498
+    },
+    {
+      "faction": "Northern Orcs",
+      "side": "Evil",
+      "theatre": "North",
+      "manpower": 16516.88215173083,
+      "company_cost": 15,
+      "profile": "Moria Goblin Warband",
+      "method": "Other 50% of shared NE12 proxy x Mordor comparator",
+      "points": 30969.15403449531
+    }
+  ],
+  "LA": [
+    {
+      "preset": "Minimal",
+      "faction": "Arnor",
+      "side": "Good",
+      "manpower": 30641.867447941968,
+      "company_cost": 25,
+      "profile": "Warriors of Arnor",
+      "points": 95755.83577481865
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Gondor",
+      "side": "Good",
+      "manpower": 80967.47644086998,
+      "company_cost": 25,
+      "profile": "Númenórean Warriors",
+      "points": 253023.36387771872
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Greenwood",
+      "side": "Good",
+      "manpower": 33472.50035248401,
+      "company_cost": 40,
+      "profile": "Wood Elf Warband",
+      "points": 167362.50176242003
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Harad",
+      "side": "Evil",
+      "manpower": 6867.511150572343,
+      "company_cost": 25,
+      "profile": "Haradrim Warband",
+      "points": 21460.972345538572
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Imladris",
+      "side": "Good",
+      "manpower": 6995.126521101495,
+      "company_cost": 55,
+      "profile": "High Elf Regiment",
+      "points": 48091.49483257278
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Khand",
+      "side": "Evil",
+      "manpower": 37520.298196948665,
+      "company_cost": 25,
+      "profile": "Khandish Mercenary Warband",
+      "points": 117250.93186546458
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Khazad-dum",
+      "side": "Good",
+      "manpower": 1995.8867327895796,
+      "company_cost": 40,
+      "profile": "Dwarf Warrior Kinband",
+      "points": 9979.433663947897
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Lindon",
+      "side": "Good",
+      "manpower": 84511.75841005942,
+      "company_cost": 55,
+      "profile": "High Elf Regiment",
+      "points": 581018.3390691585
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Lorinand",
+      "side": "Good",
+      "manpower": 2917.317244110244,
+      "company_cost": 45,
+      "profile": "Galadhrim Regiment",
+      "points": 16409.90949812012
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Mordor",
+      "side": "Evil",
+      "manpower": 149902.24049453504,
+      "company_cost": 15,
+      "profile": "Mordor Orc Warband",
+      "points": 281066.70092725323
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "side": "Evil",
+      "manpower": 28278.378869161726,
+      "company_cost": 30,
+      "profile": "Easterling Cohort",
+      "points": 106043.92075935648
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Umbar",
+      "side": "Evil",
+      "manpower": 1314.9794233243877,
+      "company_cost": 25,
+      "profile": "Corsair Raiding Party",
+      "points": 4109.310697888712
+    },
+    {
+      "preset": "Central",
+      "faction": "Arnor",
+      "side": "Good",
+      "manpower": 66021.96961724373,
+      "company_cost": 25,
+      "profile": "Warriors of Arnor",
+      "points": 206318.65505388664
+    },
+    {
+      "preset": "Central",
+      "faction": "Gondor",
+      "side": "Good",
+      "manpower": 115562.77311919506,
+      "company_cost": 25,
+      "profile": "Númenórean Warriors",
+      "points": 361133.6659974846
+    },
+    {
+      "preset": "Central",
+      "faction": "Greenwood",
+      "side": "Good",
+      "manpower": 42093.775918574305,
+      "company_cost": 40,
+      "profile": "Wood Elf Warband",
+      "points": 210468.87959287153
+    },
+    {
+      "preset": "Central",
+      "faction": "Harad",
+      "side": "Evil",
+      "manpower": 20204.745513395228,
+      "company_cost": 25,
+      "profile": "Haradrim Warband",
+      "points": 63139.829729360084
+    },
+    {
+      "preset": "Central",
+      "faction": "Imladris",
+      "side": "Good",
+      "manpower": 7245.437164898598,
+      "company_cost": 55,
+      "profile": "High Elf Regiment",
+      "points": 49812.38050867786
+    },
+    {
+      "preset": "Central",
+      "faction": "Khand",
+      "side": "Evil",
+      "manpower": 84472.44363383472,
+      "company_cost": 25,
+      "profile": "Khandish Mercenary Warband",
+      "points": 263976.3863557335
+    },
+    {
+      "preset": "Central",
+      "faction": "Khazad-dum",
+      "side": "Good",
+      "manpower": 5651.122499969872,
+      "company_cost": 40,
+      "profile": "Dwarf Warrior Kinband",
+      "points": 28255.612499849358
+    },
+    {
+      "preset": "Central",
+      "faction": "Lindon",
+      "side": "Good",
+      "manpower": 99571.21081188763,
+      "company_cost": 55,
+      "profile": "High Elf Regiment",
+      "points": 684552.0743317275
+    },
+    {
+      "preset": "Central",
+      "faction": "Lorinand",
+      "side": "Good",
+      "manpower": 4383.598265984822,
+      "company_cost": 45,
+      "profile": "Galadhrim Regiment",
+      "points": 24657.740246164627
+    },
+    {
+      "preset": "Central",
+      "faction": "Mordor",
+      "side": "Evil",
+      "manpower": 152602.88945522974,
+      "company_cost": 15,
+      "profile": "Mordor Orc Warband",
+      "points": 286130.41772855574
+    },
+    {
+      "preset": "Central",
+      "faction": "Rhun",
+      "side": "Evil",
+      "manpower": 91015.71102182656,
+      "company_cost": 30,
+      "profile": "Easterling Cohort",
+      "points": 341308.9163318496
+    },
+    {
+      "preset": "Central",
+      "faction": "Umbar",
+      "side": "Evil",
+      "manpower": 15148.756730703035,
+      "company_cost": 25,
+      "profile": "Corsair Raiding Party",
+      "points": 47339.86478344698
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Arnor",
+      "side": "Good",
+      "manpower": 66021.96961724373,
+      "company_cost": 25,
+      "profile": "Warriors of Arnor",
+      "points": 206318.65505388664
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Gondor",
+      "side": "Good",
+      "manpower": 117764.35095327256,
+      "company_cost": 25,
+      "profile": "Númenórean Warriors",
+      "points": 368013.59672897676
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Greenwood",
+      "side": "Good",
+      "manpower": 88649.0167820332,
+      "company_cost": 40,
+      "profile": "Wood Elf Warband",
+      "points": 443245.083910166
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Harad",
+      "side": "Evil",
+      "manpower": 37478.44768576507,
+      "company_cost": 25,
+      "profile": "Haradrim Warband",
+      "points": 117120.14901801586
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Imladris",
+      "side": "Good",
+      "manpower": 7245.437164898598,
+      "company_cost": 55,
+      "profile": "High Elf Regiment",
+      "points": 49812.38050867786
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khand",
+      "side": "Evil",
+      "manpower": 108108.39082269922,
+      "company_cost": 25,
+      "profile": "Khandish Mercenary Warband",
+      "points": 337838.72132093506
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khazad-dum",
+      "side": "Good",
+      "manpower": 5790.692790233245,
+      "company_cost": 40,
+      "profile": "Dwarf Warrior Kinband",
+      "points": 28953.463951166228
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Lindon",
+      "side": "Good",
+      "manpower": 99571.21081188763,
+      "company_cost": 55,
+      "profile": "High Elf Regiment",
+      "points": 684552.0743317275
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Lorinand",
+      "side": "Good",
+      "manpower": 4383.598265984822,
+      "company_cost": 45,
+      "profile": "Galadhrim Regiment",
+      "points": 24657.740246164627
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Mordor",
+      "side": "Evil",
+      "manpower": 152965.41883756235,
+      "company_cost": 15,
+      "profile": "Mordor Orc Warband",
+      "points": 286810.1603204294
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "side": "Evil",
+      "manpower": 164198.45567721,
+      "company_cost": 30,
+      "profile": "Easterling Cohort",
+      "points": 615744.2087895375
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Umbar",
+      "side": "Evil",
+      "manpower": 15647.29216544042,
+      "company_cost": 25,
+      "profile": "Corsair Raiding Party",
+      "points": 48897.78801700131
+    }
+  ],
+  "totals": {
+    "EVS": {
+      "Good": {
+        "all": {
+          "manpower": 271782.0850644226,
+          "points": 1375978.526775195
+        },
+        "eriadorPreFleet": {
+          "manpower": 198841.66916093705,
+          "points": 1083527.9626127195
+        },
+        "eriadorIncludingIsland": {
+          "manpower": 227724.42451260594,
+          "points": 1173786.5730866848
+        },
+        "north": {
+          "manpower": 44057.66055181665,
+          "points": 202191.95368851034
+        }
+      },
+      "Evil": {
+        "all": {
+          "manpower": 415148.5411721375,
+          "points": 1090336.0219632855
+        },
+        "eriadorPreFleet": {
+          "manpower": 353123.80350949336,
+          "points": 888712.4097628654
+        },
+        "eriadorIncludingIsland": {
+          "manpower": 353123.80350949336,
+          "points": 888712.4097628654
+        },
+        "north": {
+          "manpower": 62024.73766264411,
+          "points": 201623.61220042012
+        }
+      }
+    },
+    "LA": {
+      "Minimal": {
+        "Good": {
+          "manpower": 241501.93314935672,
+          "points": 1171640.8784787566
+        },
+        "Evil": {
+          "manpower": 223883.40813454217,
+          "points": 529931.8365955016
+        }
+      },
+      "Central": {
+        "Good": {
+          "manpower": 340529.887397754,
+          "points": 1565199.008230662
+        },
+        "Evil": {
+          "manpower": 363444.5463549893,
+          "points": 1001895.414928946
+        }
+      },
+      "Maximal": {
+        "Good": {
+          "manpower": 389426.27638555376,
+          "points": 1805552.9947307655
+        },
+        "Evil": {
+          "manpower": 478398.005188677,
+          "points": 1406411.0274659193
+        }
+      }
+    }
+  },
+  "excluded": {
+    "EVS": [
+      "Imladris as separate opening pool (transfers only)",
+      "Greenwood (participation unestablished)",
+      "Umbar (not separate Black Numenorean faction)",
+      "mainland Numenoreans unknown separately",
+      "other Independent groups unknown"
+    ],
+    "LA": "Independent populations remain unassigned; not yet recomputed from simulated EVS outcomes."
+  },
+  "limitations": [
+    "Full native allegiance and equal NE12 composition are speculative gameplay sensitivities, not historically supported percentages.",
+    "All EVS rows are capacities, not simultaneous deployment. Island capacity is not measured fleet strength; mainland assistance before 1700 not quantified. Eriador pre-fleet subtotal excludes unknown mainland assistance.",
+    "LA and EVS not yet linked demographically; LA independent factions excluded.",
+    "No command/hero premiums or roster legality assumed. No equipment, supply or fiscal cap."
+  ],
+  "validation": "Recomputed from exact source proxies and rates; all 36 LA rows and 6 faction/preset sums reconcile with original points at 100x; Rhun and theatre conservation checked in JS. No CI."
+}

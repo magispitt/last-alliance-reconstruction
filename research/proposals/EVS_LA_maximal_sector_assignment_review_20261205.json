@@ -1,0 +1,197 @@
+{
+  "classification": "CONDITIONAL_MAXIMAL_GEOGRAPHY_ASSIGNMENT / SEPARATE FROM CENTRAL ROSTERS",
+  "date": "2026-12-05",
+  "source": {
+    "path": "research/proposals/SA1693_political_sector_and_manpower_seed_20261205.json",
+    "ref": "25ea28477aef7c2af73cdc7062e3702f939ebdac",
+    "blob": "6963ddcc16ce1046c0f89d7f9a58db0474d2545d"
+  },
+  "geometry": {
+    "source": "research/proposals/economic_geometry_recovery_20261202.json",
+    "registration": "WITHHELD_NO_CONTROL_POINT_FIT",
+    "note": "Project has 74 editorial claim polygons and 777 atomic cells; hand-traced study domain, fictional coordinate grid. RH04/05 are modeled sectors, no independent exact overlay with Christopher Tolkien map."
+  },
+  "rows": [
+    {
+      "sector": "AR08",
+      "name": "Northern kingdom marches",
+      "area": 73799.3,
+      "residentProxy": 0,
+      "EVS": "Unresolved northern Men",
+      "LA": "Arnor (proposed)",
+      "note": "Arnorian not Anorien; hay-only proxy zero residents not literal uninhabited",
+      "rate": null,
+      "cost": null,
+      "incrementalReferenceManpower": null,
+      "incrementalReferencePoints": null
+    },
+    {
+      "sector": "GO11",
+      "name": "Andrast outer coastal claims",
+      "area": 2043.644,
+      "residentProxy": 6802.972894199941,
+      "EVS": "Independent Druedain (proposed)",
+      "LA": "Independent Druedain (proposed)",
+      "note": "Unfinished Tales Drúedain evidence; no permanent Numenorean settlements; await owner approval",
+      "rate": 0.008066666666666668,
+      "cost": 20,
+      "incrementalReferenceManpower": 54.87731467987953,
+      "incrementalReferencePoints": 137.19328669969883
+    },
+    {
+      "sector": "GO12",
+      "name": "Harondor Poros-Harnen borderland claim",
+      "area": 73120.284,
+      "residentProxy": 266119.85958940536,
+      "EVS": "Unresolved southern Men",
+      "LA": "Gondor",
+      "note": "Owner approved LA claim; Second Age exact border uncertain; Gondor not founded during EVS",
+      "rate": 0.008066666666666668,
+      "cost": 25,
+      "incrementalReferenceManpower": 2146.70020068787,
+      "incrementalReferencePoints": 6708.438127149594
+    },
+    {
+      "sector": "GW03",
+      "name": "Central forest communities",
+      "area": 86015.24,
+      "residentProxy": 634495.6091150342,
+      "EVS": "Greenwood",
+      "LA": "Greenwood",
+      "note": "Owner approved; LA conditional extent north of ancient Dwarf-road",
+      "rate": 0.05798755504248165,
+      "cost": 45,
+      "incrementalReferenceManpower": 36792.849057770974,
+      "incrementalReferencePoints": 206959.77594996174
+    },
+    {
+      "sector": "GW04",
+      "name": "Southern former Oropher settlements",
+      "area": 22822.76,
+      "residentProxy": 168353.20122208854,
+      "EVS": "Greenwood (conditional)",
+      "LA": "Unresolved Silvan migration / Lorinand",
+      "note": "Oropher originally at Amon Lanc, three northward migrations; competing Lorinand traditions. No independent extra LA army until migration accounting.",
+      "rate": 0.05798755504248165,
+      "cost": 45,
+      "incrementalReferenceManpower": 9762.39052244385,
+      "incrementalReferencePoints": 54913.446688746655
+    },
+    {
+      "sector": "HA04",
+      "name": "Far Harad western mapped edge",
+      "area": 122839.856,
+      "residentProxy": 2620802.528606379,
+      "EVS": "Harad",
+      "LA": "Harad",
+      "note": "Owner approved regional attribution, allegiance conditional",
+      "rate": 0.02863247863247863,
+      "cost": 25,
+      "incrementalReferenceManpower": 75040.07240026811,
+      "incrementalReferencePoints": 234500.22625083785
+    },
+    {
+      "sector": "HA05",
+      "name": "Far Harad eastern mapped edge",
+      "area": 216045.756,
+      "residentProxy": 402095.1935204461,
+      "EVS": "Harad",
+      "LA": "Harad",
+      "note": "Owner approved regional attribution, allegiance conditional",
+      "rate": 0.02863247863247863,
+      "cost": 25,
+      "incrementalReferenceManpower": 11512.982036696532,
+      "incrementalReferencePoints": 35978.068864676665
+    },
+    {
+      "sector": "KD04",
+      "name": "Iron Hills distant Dwarven affiliate",
+      "area": 652.288,
+      "residentProxy": 2406.9007593288593,
+      "EVS": "Iron Hills (proposed, within cap)",
+      "LA": "Iron Hills (proposed, within cap)",
+      "note": "Distant affiliate = Iron Hills sliver, do not add separate Khazad-dum army or exceed existing Dwarf ceiling",
+      "rate": null,
+      "cost": null,
+      "incrementalReferenceManpower": null,
+      "incrementalReferencePoints": null
+    },
+    {
+      "sector": "KH03",
+      "name": "Southern Khand hinterland",
+      "area": 152102.904,
+      "residentProxy": 62966.71011076929,
+      "EVS": "Khand",
+      "LA": "Khand",
+      "note": "Owner approved; raw archived population proxy, mixed settlement sensitivity pending",
+      "rate": 0.02863247863247863,
+      "cost": 25,
+      "incrementalReferenceManpower": 1802.8929818040779,
+      "incrementalReferencePoints": 5634.040568137743
+    },
+    {
+      "sector": "MO07",
+      "name": "Eastern marches toward Khand",
+      "area": 20091.756,
+      "residentProxy": 8317.472858166531,
+      "EVS": "Mordor",
+      "LA": "Mordor",
+      "note": "Owner approved regional allocation; existing Orc rate",
+      "rate": 0.043586479988686186,
+      "cost": 20,
+      "incrementalReferenceManpower": 362.529364288916,
+      "incrementalReferencePoints": 906.32341072229
+    },
+    {
+      "sector": "RH04",
+      "name": "Northern eastern hinterland",
+      "area": 376360.852,
+      "residentProxy": 155803.76206969816,
+      "EVS": "Rhun (conditional)",
+      "LA": "Rhun (conditional)",
+      "note": "Owner approves if mapped; present in fictional project geometry, exact Tolkien map registration unverified",
+      "rate": 0.02863247863247863,
+      "cost": 35,
+      "incrementalReferenceManpower": 4461.047888320417,
+      "incrementalReferencePoints": 19517.084511401823
+    },
+    {
+      "sector": "RH05",
+      "name": "Southeastern march toward Khand",
+      "area": 94587.404,
+      "residentProxy": 39156.76486885628,
+      "EVS": "Rhun (conditional)",
+      "LA": "Rhun (conditional)",
+      "note": "Same caveat; not named Tolkien provinces",
+      "rate": 0.02863247863247863,
+      "cost": 35,
+      "incrementalReferenceManpower": 1121.1552334245173,
+      "incrementalReferencePoints": 4905.0541462322635
+    },
+    {
+      "sector": "UM03",
+      "name": "Hypothetical northern King-men havens",
+      "area": 16748.776,
+      "residentProxy": 61801.90601732514,
+      "EVS": "Unresolved coastal peoples",
+      "LA": "Unresolved coastal peoples",
+      "note": "Hypothetical northern King's Men havens are editorial claim, no attested named colonies",
+      "rate": null,
+      "cost": null,
+      "incrementalReferenceManpower": null,
+      "incrementalReferencePoints": null
+    }
+  ],
+  "notes": [
+    "No central demographic or roster budgets modified. Raw archived extra-sector proxy, not a new census or a mixed eastern density recalculation. GW04 LA withheld to avoid double counting migrants. GO11, AR08, UM03 and KD04 not owner-approved assignments. Dorwinion remains unresolved separately.",
+    "The existing AR08 zero is hay-only output, not evidence of zero population. No automatic faction participation for independent or disputed peoples."
+  ],
+  "lore": [
+    "https://tolkiengateway.net/wiki/Oropher",
+    "https://tolkiengateway.net/wiki/Lothl%C3%B3rien",
+    "https://www.encyclopedia-of-arda.com/s/southgondor.html",
+    "https://tolkiengateway.net/wiki/Dr%C3%BAwaith_Iaur",
+    "https://tolkiengateway.net/wiki/Black_N%C3%BAmen%C3%B3reans"
+  ],
+  "validation": "13 unique Maximal-only sector records, original source areas and population proxies retained; calculated incremental manpower and points where comparator selected. No CI, merge, map registration or new armies."
+}

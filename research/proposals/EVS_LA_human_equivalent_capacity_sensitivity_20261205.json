@@ -1,0 +1,2132 @@
+{
+  "classification": "UNADOPTED_GAMEPLAY_SENSITIVITY / HUMAN_EQUIVALENT_CAPACITY_TEST",
+  "date": "2026-12-05",
+  "sources": [
+    {
+      "path": "research/proposals/EVS_LA_capped_northern_monster_rosters_20261205.json",
+      "blob": "63b9ae948b5cf2a2146e826e87dcd773eec61388",
+      "ref": "f9c312bed1930e99bebc86a1a48d2046a8f86eca"
+    },
+    {
+      "path": "research/proposals/EVS_LA_opening_point_budgets_and_roster_contract_20261205.json",
+      "blob": "c262c437e91230939a409fadae722b21e8dfe28e",
+      "ref": "f9c312bed1930e99bebc86a1a48d2046a8f86eca"
+    },
+    {
+      "path": "research/proposals/SA1693_political_sector_and_manpower_seed_20261205.json",
+      "blob": "6963ddcc16ce1046c0f89d7f9a58db0474d2545d",
+      "ref": "f9c312bed1930e99bebc86a1a48d2046a8f86eca"
+    },
+    {
+      "path": "research/proposals/EVS_LA_equality_ceiling_orc_allocation_20261205.json",
+      "blob": "86d507eb3d6e6ee301f29b6315e40bd19ce5785c",
+      "ref": "f9c312bed1930e99bebc86a1a48d2046a8f86eca"
+    },
+    {
+      "path": "research/proposals/SA3429_manpower_first_complete_scenario_20261205.json",
+      "blob": "1bd096c044f03b509656bcf9e121fcfd07808712",
+      "ref": "f9c312bed1930e99bebc86a1a48d2046a8f86eca"
+    },
+    {
+      "path": "research/proposals/EVS_LA_continental_harad_and_numenor_capacity_20261205.json",
+      "blob": "4fd6fbdb72991ddc77801ab843ca723ff0827521",
+      "ref": "f9c312bed1930e99bebc86a1a48d2046a8f86eca"
+    }
+  ],
+  "assumptions": {
+    "humanRate": 0.008066666666666668,
+    "standardProfile": "Oathsworn Militia (WotR p110) 20 per 8, 2.5 per reference combatant",
+    "uniformPrice": "Preserve all current demographic reference manpower and change conversion price only.",
+    "uniformHumanRateAndPrice": "Infer inherited resident proxies using original mobilisation rate and exact reference manpower, then apply common human rate and cost. Not revised historical populations. Special mainland deployment kept 2750; no fleet double count.",
+    "projectedModels": "Linear scaling of existing model/engine mix by alternative points/original integer cap; fractional estimates, NOT legally regenerated rosters. Named hero/host/fortune counts and rarity cannot be assumed legal. Global monster caps not represented by scaling. Points comparison is exact to inherited assumptions.",
+    "entProfile": "Generic Ent 125 pts, single model; count as points-equivalent combat capacity; Entwives use same cost as hypothetical analogue, no attested military mobilization.",
+    "eagleProfile": "Generic Great Eagle 140 pts, single model; mountain presence Second Age conditional.",
+    "eaglePool": "Split only NE12 residual Orc-assigned population/points after existing Dwarf ceiling; no new mountain land or double count; NE09 not assigned to Eagles in this test; equal split is one sensitivity, not historical claim.",
+    "entPool": "NE02 Fangorn and NE05 gardens distinct independent regions. NE13 Dagorlad separate excluded. Use current inherited proxy values in both epochs, not true early garden productivity or Ent counts; NE05 available pre-destruction only.",
+    "allies": "All creature allocations potential and politically conditional, not unconditional opening armies. Eastern Dwarf reserve retained and separately subtracted.",
+    "sourceNotes": [
+      "https://www.encyclopedia-of-arda.com/b/brownlands.php",
+      "https://tolkiengateway.net/wiki/Great_Eagles",
+      "https://pt.scribd.com/document/356444324/35586326-1841543314-War-of-the-Ring-Rulebook-pdf"
+    ]
+  },
+  "wars": [
+    {
+      "id": "EVS_expanded_playable",
+      "rows": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "group": "high",
+          "manpower": 99571.21081188763,
+          "originalCompanyCost": 55,
+          "originalPoints": 684552.0743317275,
+          "originalIntegerCap": 684552,
+          "originalModels": 51604,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 1717113.451997447,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 99571.21081188763,
+            "points": 248928.0270297191,
+            "integerCap": 248928,
+            "projectedModels": 18765.09294668867,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 13851.381846112743,
+            "points": 34628.45461528186,
+            "integerCap": 34628,
+            "projectedModels": 2610.4178674037985,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "group": "high",
+          "manpower": 28108.158319335533,
+          "originalCompanyCost": 55,
+          "originalPoints": 193243.5884454318,
+          "originalIntegerCap": 193243,
+          "originalModels": 14589,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 484727.42640629545,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 28108.158319335533,
+            "points": 70270.39579833884,
+            "integerCap": 70270,
+            "projectedModels": 5305.107063655425,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 3910.134573010784,
+            "points": 9775.336432526961,
+            "integerCap": 9775,
+            "projectedModels": 737.995079843181,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "group": "gal",
+          "manpower": 4383.598265984822,
+          "originalCompanyCost": 50,
+          "originalPoints": 27397.489162405138,
+          "originalIntegerCap": 27397,
+          "originalModels": 1989,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 75595.50084105806,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 4383.598265984822,
+            "points": 10958.995664962056,
+            "integerCap": 10958,
+            "projectedModels": 795.6142051176964,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 609.8037067845352,
+            "points": 1524.509266961338,
+            "integerCap": 1524,
+            "projectedModels": 110.67813745979858,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "group": "dwarf",
+          "manpower": 5651.122072029177,
+          "originalCompanyCost": 40,
+          "originalPoints": 28255.61036014588,
+          "originalIntegerCap": 28255,
+          "originalModels": 3031,
+          "originalEngines": 24,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 97454.04971617044,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 5651.122072029177,
+            "points": 14127.80518007294,
+            "integerCap": 14127,
+            "projectedModels": 1515.5327375969239,
+            "projectedEngines": 12.000259222146543
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 786.1293343771084,
+            "points": 1965.323335942771,
+            "integerCap": 1965,
+            "projectedModels": 210.82622655255847,
+            "projectedEngines": 1.6693597615511062
+          }
+        },
+        {
+          "faction": "Mainland Numenoreans",
+          "side": "Good",
+          "group": "num",
+          "manpower": 2750,
+          "originalCompanyCost": 25,
+          "originalPoints": 8593.75,
+          "originalIntegerCap": 8593,
+          "originalModels": 912,
+          "originalEngines": 42,
+          "originalMobilisationRate": null,
+          "derivedResidentProxy": null,
+          "residentProxyMethod": "Fixed 2750 mainland deployment reference retained; no island population reallocated",
+          "uniformPrice": {
+            "manpower": 2750,
+            "points": 6875,
+            "integerCap": 6875,
+            "projectedModels": 729.6636797393227,
+            "projectedEngines": 33.60293261957407
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 2750,
+            "points": 6875,
+            "integerCap": 6875,
+            "projectedModels": 729.6636797393227,
+            "projectedEngines": 33.60293261957407
+          }
+        },
+        {
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "group": "native",
+          "manpower": 61127.57969169987,
+          "originalCompanyCost": 20,
+          "originalPoints": 152818.94922924967,
+          "originalIntegerCap": 152818,
+          "originalModels": 32760,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 7577799.135334694,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 61127.57969169987,
+            "points": 152818.94922924967,
+            "integerCap": 152818,
+            "projectedModels": 32760.203488792024,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 61127.57969169987,
+            "points": 152818.94922924967,
+            "integerCap": 152818,
+            "projectedModels": 32760.203488792024,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Northmen",
+          "side": "Good",
+          "group": "north",
+          "manpower": 7238.539628229146,
+          "originalCompanyCost": 20,
+          "originalPoints": 18096.349070572865,
+          "originalIntegerCap": 18096,
+          "originalModels": 2904,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 897339.6233341915,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 7238.539628229146,
+            "points": 18096.349070572865,
+            "integerCap": 18096,
+            "projectedModels": 2904.0560179566537,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 7238.539628229146,
+            "points": 18096.349070572865,
+            "integerCap": 18096,
+            "projectedModels": 2904.0560179566537,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "group": "mordor",
+          "manpower": 152602.88945522974,
+          "originalCompanyCost": 20,
+          "originalPoints": 381507.22363807436,
+          "originalIntegerCap": 381507,
+          "originalModels": 35339,
+          "originalEngines": 665,
+          "originalMobilisationRate": 0.043586479988686186,
+          "derivedResidentProxy": 3501151.951128908,
+          "residentProxyMethod": "Inherited Orc frontier comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 152602.88945522974,
+            "points": 381507.22363807436,
+            "integerCap": 381507,
+            "projectedModels": 35339.020715598694,
+            "projectedEngines": 665.0003898206834
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 28242.62573910653,
+            "points": 70606.56434776633,
+            "integerCap": 70606,
+            "projectedModels": 6540.287275163271,
+            "projectedEngines": 123.0734043969432
+          }
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "group": "harad",
+          "manpower": 101239.59023271756,
+          "originalCompanyCost": 25,
+          "originalPoints": 316373.7194772424,
+          "originalIntegerCap": 316373,
+          "originalModels": 30966,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.02863247863247863,
+          "derivedResidentProxy": 3535830.4648441654,
+          "residentProxyMethod": "Inherited continental eastern household comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 101239.59023271756,
+            "points": 253098.9755817939,
+            "integerCap": 253098,
+            "projectedModels": 24772.856336873974,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 28522.365749742938,
+            "points": 71305.91437435735,
+            "integerCap": 71305,
+            "projectedModels": 6979.290092758705,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "group": "khand",
+          "manpower": 84472.44363383472,
+          "originalCompanyCost": 25,
+          "originalPoints": 263976.3863557335,
+          "originalIntegerCap": 263976,
+          "originalModels": 24247,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.02863247863247863,
+          "derivedResidentProxy": 2950231.6134801977,
+          "residentProxyMethod": "Inherited continental eastern household comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 84472.44363383472,
+            "points": 211181.1090845868,
+            "integerCap": 211181,
+            "projectedModels": 19397.628390361155,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 23798.53501540693,
+            "points": 59496.33753851733,
+            "integerCap": 59496,
+            "projectedModels": 5464.919902932197,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "group": "hostile",
+          "manpower": 8345.250132452476,
+          "originalCompanyCost": 25,
+          "originalPoints": 26078.90666391399,
+          "originalIntegerCap": 26078,
+          "originalModels": 6240,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 1034535.1403866705,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 8345.250132452476,
+            "points": 20863.125331131192,
+            "integerCap": 20863,
+            "projectedModels": 4992.173558795101,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 8345.250132452476,
+            "points": 20863.125331131192,
+            "integerCap": 20863,
+            "projectedModels": 4992.173558795101,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Men of Eryn Vorn",
+          "side": "Evil",
+          "group": "hostile",
+          "manpower": 4894.388985825237,
+          "originalCompanyCost": 15,
+          "originalPoints": 9176.97934842232,
+          "originalIntegerCap": 9176,
+          "originalModels": 2136,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 606742.4362593268,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 4894.388985825237,
+            "points": 12235.972464563092,
+            "integerCap": 12235,
+            "projectedModels": 2848.303965159848,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 4894.388985825237,
+            "points": 12235.972464563092,
+            "integerCap": 12235,
+            "projectedModels": 2848.303965159848,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "group": "hostile",
+          "manpower": 32967.63384548566,
+          "originalCompanyCost": 15,
+          "originalPoints": 61814.313460285615,
+          "originalIntegerCap": 61814,
+          "originalModels": 14832,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 4086896.757704833,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 32967.63384548566,
+            "points": 82419.08461371415,
+            "integerCap": 82419,
+            "projectedModels": 19776.100284573207,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 32967.63384548566,
+            "points": 82419.08461371415,
+            "integerCap": 82419,
+            "projectedModels": 19776.100284573207,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "group": "dwarf",
+          "manpower": 5651.122072029177,
+          "originalCompanyCost": 40,
+          "originalPoints": 28255.61036014588,
+          "originalIntegerCap": 28255,
+          "originalModels": 3031,
+          "originalEngines": 24,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 97454.04971617044,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 5651.122072029177,
+            "points": 14127.80518007294,
+            "integerCap": 14127,
+            "projectedModels": 1515.5327375969239,
+            "projectedEngines": 12.000259222146543
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 786.1293343771084,
+            "points": 1965.323335942771,
+            "integerCap": 1965,
+            "projectedModels": 210.82622655255847,
+            "projectedEngines": 1.6693597615511062
+          }
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "group": "dwarf",
+          "manpower": 5651.122072029177,
+          "originalCompanyCost": 40,
+          "originalPoints": 28255.61036014588,
+          "originalIntegerCap": 28255,
+          "originalModels": 3031,
+          "originalEngines": 24,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 97454.04971617044,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 5651.122072029177,
+            "points": 14127.80518007294,
+            "integerCap": 14127,
+            "projectedModels": 1515.5327375969239,
+            "projectedEngines": 12.000259222146543
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 786.1293343771084,
+            "points": 1965.323335942771,
+            "integerCap": 1965,
+            "projectedModels": 210.82622655255847,
+            "projectedEngines": 1.6693597615511062
+          }
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "group": "mountain",
+          "manpower": 6910.616338860848,
+          "originalCompanyCost": 20,
+          "originalPoints": 17276.540847152122,
+          "originalIntegerCap": 17276,
+          "originalModels": 1531,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.043586479988686186,
+          "derivedResidentProxy": 158549.53968878993,
+          "residentProxyMethod": "Inherited Orc frontier comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 6910.616338860848,
+            "points": 17276.540847152122,
+            "integerCap": 17276,
+            "projectedModels": 1531.0479299021706,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 1278.9662868229057,
+            "points": 3197.4157170572644,
+            "integerCap": 3197,
+            "projectedModels": 283.3551437146719,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "group": "mountain",
+          "manpower": 28786.085315691373,
+          "originalCompanyCost": 20,
+          "originalPoints": 71965.21328922843,
+          "originalIntegerCap": 71965,
+          "originalModels": 6442,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.043586479988686186,
+          "derivedResidentProxy": 660436.1105361897,
+          "residentProxyMethod": "Inherited Orc frontier comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 28786.085315691373,
+            "points": 71965.21328922843,
+            "integerCap": 71965,
+            "projectedModels": 6442.019092742437,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 5327.517958325265,
+            "points": 13318.794895813162,
+            "integerCap": 13318,
+            "projectedModels": 1192.2417386066616,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "group": "rhun",
+          "manpower": 91015.71102182656,
+          "originalCompanyCost": 35,
+          "originalPoints": 398193.7357204912,
+          "originalIntegerCap": 398193,
+          "originalModels": 33288,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.02863247863247863,
+          "derivedResidentProxy": 3178757.668523495,
+          "residentProxyMethod": "Inherited continental eastern household comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 91015.71102182656,
+            "points": 227539.2775545664,
+            "integerCap": 227539,
+            "projectedModels": 19021.749431146218,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 25641.978526089533,
+            "points": 64104.94631522383,
+            "integerCap": 64104,
+            "projectedModels": 5359.023018840539,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "group": "wood",
+          "manpower": 42093.77634632233,
+          "originalCompanyCost": 45,
+          "originalPoints": 236777.4919480631,
+          "originalIntegerCap": 236777,
+          "originalModels": 27474,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 725910.5219298253,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 42093.77634632233,
+            "points": 105234.44086580582,
+            "integerCap": 105234,
+            "projectedModels": 12210.6920365878,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 5855.678210233925,
+            "points": 14639.195525584812,
+            "integerCap": 14639,
+            "projectedModels": 1698.6331352703899,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "group": "dwarf",
+          "manpower": 4084.357579215774,
+          "originalCompanyCost": 40,
+          "originalPoints": 20421.78789607887,
+          "originalIntegerCap": 20421,
+          "originalModels": 2205,
+          "originalEngines": 15,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 70435.07139115584,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 4084.357579215774,
+            "points": 10210.893948039435,
+            "integerCap": 10210,
+            "projectedModels": 1102.5425373599212,
+            "projectedEngines": 7.500289369795382
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 568.1762425553239,
+            "points": 1420.4406063883098,
+            "integerCap": 1420,
+            "projectedModels": 153.3750324218316,
+            "projectedEngines": 1.043367567495453
+          }
+        },
+        {
+          "faction": "Calenardhon allies",
+          "side": "Good",
+          "group": "native",
+          "manpower": 4128.596432356991,
+          "originalCompanyCost": 20,
+          "originalPoints": 10321.491080892476,
+          "originalIntegerCap": 10321,
+          "originalModels": 2232,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 511809.4750855772,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 4128.596432356991,
+            "points": 10321.491080892476,
+            "integerCap": 10321,
+            "projectedModels": 2232.1062002278854,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 4128.596432356991,
+            "points": 10321.491080892476,
+            "integerCap": 10321,
+            "projectedModels": 2232.1062002278854,
+            "projectedEngines": 0
+          }
+        }
+      ],
+      "totals": {
+        "Good": {
+          "original": {
+            "points": 1436989.8022448586,
+            "integerCap": 1436983,
+            "models": 145762,
+            "engines": 129
+          },
+          "uniformPrice": {
+            "points": 676097.958227799,
+            "integerCap": 676091,
+            "projectedModels": 81351.67638891618,
+            "projectedEngines": 77.10399965580908
+          },
+          "uniformHumanRateAndPrice": {
+            "points": 255995.69583528663,
+            "integerCap": 255991,
+            "projectedModels": 44569.607318772556,
+            "projectedEngines": 39.65437947172284
+          }
+        },
+        "Evil": {
+          "original": {
+            "points": 1546363.018800544,
+            "integerCap": 1546358,
+            "models": 155021,
+            "engines": 665
+          },
+          "uniformPrice": {
+            "points": 1278086.5224048104,
+            "integerCap": 1278083,
+            "projectedModels": 134120.89970515278,
+            "projectedEngines": 665.0003898206834
+          },
+          "uniformHumanRateAndPrice": {
+            "points": 397548.15559814364,
+            "integerCap": 397543,
+            "projectedModels": 53435.694980544205,
+            "projectedEngines": 123.0734043969432
+          }
+        }
+      }
+    },
+    {
+      "id": "LA_expanded_all_east_evil",
+      "rows": [
+        {
+          "faction": "Arnor",
+          "side": "Good",
+          "group": "arnor",
+          "manpower": 66021.96961724373,
+          "originalCompanyCost": 25,
+          "originalPoints": 206318.65505388664,
+          "originalIntegerCap": 206318,
+          "originalModels": 22513,
+          "originalEngines": 1050,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 8184541.688088063,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 66021.96961724373,
+            "points": 165054.92404310932,
+            "integerCap": 165054,
+            "projectedModels": 18010.457182516893,
+            "projectedEngines": 840.0026669765352
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 66021.96961724373,
+            "points": 165054.92404310932,
+            "integerCap": 165054,
+            "projectedModels": 18010.457182516893,
+            "projectedEngines": 840.0026669765352
+          }
+        },
+        {
+          "faction": "Gondor",
+          "side": "Good",
+          "group": "gondor",
+          "manpower": 115562.77311919506,
+          "originalCompanyCost": 25,
+          "originalPoints": 361133.6659974846,
+          "originalIntegerCap": 361133,
+          "originalModels": 45314,
+          "originalEngines": 1059,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 14325963.609817566,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 115562.77311919506,
+            "points": 288906.93279798765,
+            "integerCap": 288906,
+            "projectedModels": 36251.26685406211,
+            "projectedEngines": 847.2015623968701
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 115562.77311919506,
+            "points": 288906.93279798765,
+            "integerCap": 288906,
+            "projectedModels": 36251.26685406211,
+            "projectedEngines": 847.2015623968701
+          }
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "group": "wood",
+          "manpower": 42093.775918574305,
+          "originalCompanyCost": 45,
+          "originalPoints": 236777.48954198047,
+          "originalIntegerCap": 236777,
+          "originalModels": 27474,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 725910.5145532766,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 42093.775918574305,
+            "points": 105234.43979643576,
+            "integerCap": 105234,
+            "projectedModels": 12210.691912505337,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 5855.678150729766,
+            "points": 14639.195376824413,
+            "integerCap": 14639,
+            "projectedModels": 1698.6331180092404,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "group": "harad",
+          "manpower": 101239.59023271756,
+          "originalCompanyCost": 25,
+          "originalPoints": 316373.7194772424,
+          "originalIntegerCap": 316373,
+          "originalModels": 30966,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.02863247863247863,
+          "derivedResidentProxy": 3535830.4648441654,
+          "residentProxyMethod": "Inherited continental eastern household comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 101239.59023271756,
+            "points": 253098.9755817939,
+            "integerCap": 253098,
+            "projectedModels": 24772.856336873974,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 28522.365749742938,
+            "points": 71305.91437435735,
+            "integerCap": 71305,
+            "projectedModels": 6979.290092758705,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Imladris",
+          "side": "Good",
+          "group": "high",
+          "manpower": 7245.437164898598,
+          "originalCompanyCost": 55,
+          "originalPoints": 49812.38050867786,
+          "originalIntegerCap": 49812,
+          "originalModels": 3710,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 124948.14033098299,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 7245.437164898598,
+            "points": 18113.592912246495,
+            "integerCap": 18113,
+            "projectedModels": 1349.1012146557957,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 1007.9149986699297,
+            "points": 2519.787496674824,
+            "integerCap": 2519,
+            "projectedModels": 187.67388606487586,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "group": "khand",
+          "manpower": 84472.44363383472,
+          "originalCompanyCost": 25,
+          "originalPoints": 263976.3863557335,
+          "originalIntegerCap": 263976,
+          "originalModels": 24247,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.02863247863247863,
+          "derivedResidentProxy": 2950231.6134801977,
+          "residentProxyMethod": "Inherited continental eastern household comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 84472.44363383472,
+            "points": 211181.1090845868,
+            "integerCap": 211181,
+            "projectedModels": 19397.628390361155,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 23798.53501540693,
+            "points": 59496.33753851733,
+            "integerCap": 59496,
+            "projectedModels": 5464.919902932197,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "group": "dwarf",
+          "manpower": 5651.122499969872,
+          "originalCompanyCost": 40,
+          "originalPoints": 28255.612499849358,
+          "originalIntegerCap": 28255,
+          "originalModels": 3031,
+          "originalEngines": 24,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 97454.05709604177,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 5651.122499969872,
+            "points": 14127.806249924679,
+            "integerCap": 14127,
+            "projectedModels": 1515.532852363182,
+            "projectedEngines": 12.000260130886296
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 786.1293939080704,
+            "points": 1965.323484770176,
+            "integerCap": 1965,
+            "projectedModels": 210.82624251772796,
+            "projectedEngines": 1.6693598879661733
+          }
+        },
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "group": "high",
+          "manpower": 99571.21081188763,
+          "originalCompanyCost": 55,
+          "originalPoints": 684552.0743317275,
+          "originalIntegerCap": 684552,
+          "originalModels": 51650,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 1717113.451997447,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 99571.21081188763,
+            "points": 248928.0270297191,
+            "integerCap": 248928,
+            "projectedModels": 18781.82022123227,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 13851.381846112743,
+            "points": 34628.45461528186,
+            "integerCap": 34628,
+            "projectedModels": 2612.744803724637,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "group": "gal",
+          "manpower": 4383.598265984822,
+          "originalCompanyCost": 50,
+          "originalPoints": 27397.489162405138,
+          "originalIntegerCap": 27397,
+          "originalModels": 1995,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 75595.50084105806,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 4383.598265984822,
+            "points": 10958.995664962056,
+            "integerCap": 10958,
+            "projectedModels": 798.0142479687303,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 609.8037067845352,
+            "points": 1524.509266961338,
+            "integerCap": 1524,
+            "projectedModels": 111.01200816103476,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "group": "mordor",
+          "manpower": 152602.88945522974,
+          "originalCompanyCost": 20,
+          "originalPoints": 381507.22363807436,
+          "originalIntegerCap": 381507,
+          "originalModels": 35276,
+          "originalEngines": 665,
+          "originalMobilisationRate": 0.043586479988686186,
+          "derivedResidentProxy": 3501151.951128908,
+          "residentProxyMethod": "Inherited Orc frontier comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 152602.88945522974,
+            "points": 381507.22363807436,
+            "integerCap": 381507,
+            "projectedModels": 35276.02067866831,
+            "projectedEngines": 665.0003898206834
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 28242.62573910653,
+            "points": 70606.56434776633,
+            "integerCap": 70606,
+            "projectedModels": 6528.62768948356,
+            "projectedEngines": 123.0734043969432
+          }
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "group": "rhun",
+          "manpower": 91015.71102182656,
+          "originalCompanyCost": 35,
+          "originalPoints": 398193.7357204912,
+          "originalIntegerCap": 398193,
+          "originalModels": 33288,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.02863247863247863,
+          "derivedResidentProxy": 3178757.668523495,
+          "residentProxyMethod": "Inherited continental eastern household comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 91015.71102182656,
+            "points": 227539.2775545664,
+            "integerCap": 227539,
+            "projectedModels": 19021.749431146218,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 25641.978526089533,
+            "points": 64104.94631522383,
+            "integerCap": 64104,
+            "projectedModels": 5359.023018840539,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Umbar",
+          "side": "Evil",
+          "group": "umbar",
+          "manpower": 15148.756730703035,
+          "originalCompanyCost": 35,
+          "originalPoints": 66275.81069682578,
+          "originalIntegerCap": 66275,
+          "originalModels": 9416,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 1877945.0492607064,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 15148.756730703035,
+            "points": 37871.89182675759,
+            "integerCap": 37871,
+            "projectedModels": 5380.637245428132,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 15148.756730703035,
+            "points": 37871.89182675759,
+            "integerCap": 37871,
+            "projectedModels": 5380.637245428132,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "group": "north",
+          "manpower": 6312.666442944767,
+          "originalCompanyCost": 20,
+          "originalPoints": 15781.666107361918,
+          "originalIntegerCap": 15781,
+          "originalModels": 2514,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 782561.9557369545,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 6312.666442944767,
+            "points": 15781.666107361918,
+            "integerCap": 15781,
+            "projectedModels": 2514.106114562313,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 6312.666442944767,
+            "points": 15781.666107361918,
+            "integerCap": 15781,
+            "projectedModels": 2514.106114562313,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "group": "north",
+          "manpower": 925.873185284379,
+          "originalCompanyCost": 20,
+          "originalPoints": 2314.6829632109475,
+          "originalIntegerCap": 2314,
+          "originalModels": 366,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.008066666666666668,
+          "derivedResidentProxy": 114777.66759723704,
+          "residentProxyMethod": "Inherited human land-rate reference",
+          "uniformPrice": {
+            "manpower": 925.873185284379,
+            "points": 2314.6829632109475,
+            "integerCap": 2314,
+            "projectedModels": 366.10802270320085,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 925.873185284379,
+            "points": 2314.6829632109475,
+            "integerCap": 2314,
+            "projectedModels": 366.10802270320085,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "group": "dwarf",
+          "manpower": 5651.122072029177,
+          "originalCompanyCost": 40,
+          "originalPoints": 28255.61036014588,
+          "originalIntegerCap": 28255,
+          "originalModels": 3031,
+          "originalEngines": 24,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 97454.04971617044,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 5651.122072029177,
+            "points": 14127.80518007294,
+            "integerCap": 14127,
+            "projectedModels": 1515.5327375969239,
+            "projectedEngines": 12.000259222146543
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 786.1293343771084,
+            "points": 1965.323335942771,
+            "integerCap": 1965,
+            "projectedModels": 210.82622655255847,
+            "projectedEngines": 1.6693597615511062
+          }
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "group": "dwarf",
+          "manpower": 5651.122072029177,
+          "originalCompanyCost": 40,
+          "originalPoints": 28255.61036014588,
+          "originalIntegerCap": 28255,
+          "originalModels": 3031,
+          "originalEngines": 24,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 97454.04971617044,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 5651.122072029177,
+            "points": 14127.80518007294,
+            "integerCap": 14127,
+            "projectedModels": 1515.5327375969239,
+            "projectedEngines": 12.000259222146543
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 786.1293343771084,
+            "points": 1965.323335942771,
+            "integerCap": 1965,
+            "projectedModels": 210.82622655255847,
+            "projectedEngines": 1.6693597615511062
+          }
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "group": "dwarf",
+          "manpower": 4084.3575792157735,
+          "originalCompanyCost": 40,
+          "originalPoints": 20421.787896078866,
+          "originalIntegerCap": 20421,
+          "originalModels": 2205,
+          "originalEngines": 15,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 70435.07139115583,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 4084.3575792157735,
+            "points": 10210.893948039433,
+            "integerCap": 10210,
+            "projectedModels": 1102.5425373599212,
+            "projectedEngines": 7.500289369795381
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 568.1762425553238,
+            "points": 1420.4406063883096,
+            "integerCap": 1420,
+            "projectedModels": 153.37503242183158,
+            "projectedEngines": 1.0433675674954528
+          }
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "group": "mountain",
+          "manpower": 6910.616338860848,
+          "originalCompanyCost": 20,
+          "originalPoints": 17276.540847152122,
+          "originalIntegerCap": 17276,
+          "originalModels": 1531,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.043586479988686186,
+          "derivedResidentProxy": 158549.53968878993,
+          "residentProxyMethod": "Inherited Orc frontier comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 6910.616338860848,
+            "points": 17276.540847152122,
+            "integerCap": 17276,
+            "projectedModels": 1531.0479299021706,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 1278.9662868229057,
+            "points": 3197.4157170572644,
+            "integerCap": 3197,
+            "projectedModels": 283.3551437146719,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "group": "mountain",
+          "manpower": 28786.085315691373,
+          "originalCompanyCost": 20,
+          "originalPoints": 71965.21328922843,
+          "originalIntegerCap": 71965,
+          "originalModels": 6442,
+          "originalEngines": 0,
+          "originalMobilisationRate": 0.043586479988686186,
+          "derivedResidentProxy": 660436.1105361897,
+          "residentProxyMethod": "Inherited Orc frontier comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 28786.085315691373,
+            "points": 71965.21328922843,
+            "integerCap": 71965,
+            "projectedModels": 6442.019092742437,
+            "projectedEngines": 0
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 5327.517958325265,
+            "points": 13318.794895813162,
+            "integerCap": 13318,
+            "projectedModels": 1192.2417386066616,
+            "projectedEngines": 0
+          }
+        },
+        {
+          "faction": "Eastern Dwarves",
+          "side": "Evil",
+          "group": "dwarf",
+          "manpower": 28050.29839373774,
+          "originalCompanyCost": 40,
+          "originalPoints": 140251.49196868867,
+          "originalIntegerCap": 140251,
+          "originalModels": 15149,
+          "originalEngines": 111,
+          "originalMobilisationRate": 0.05798755504248165,
+          "derivedResidentProxy": 483729.6273862229,
+          "residentProxyMethod": "Inherited Elf/Dwarf Swiss comparator; inferred original resident base from exact manpower/rate",
+          "uniformPrice": {
+            "manpower": 28050.29839373774,
+            "points": 70125.74598434435,
+            "integerCap": 70125,
+            "projectedModels": 7574.526569627543,
+            "projectedEngines": 55.500194681408495
+          },
+          "uniformHumanRateAndPrice": {
+            "manpower": 3902.085660915532,
+            "points": 9755.21415228883,
+            "integerCap": 9755,
+            "projectedModels": 1053.6947272605792,
+            "projectedEngines": 7.72064919967815
+          }
+        }
+      ],
+      "totals": {
+        "Good": {
+          "original": {
+            "points": 1689276.7247829547,
+            "integerCap": 1689270,
+            "models": 166834,
+            "engines": 2196
+          },
+          "uniformPrice": {
+            "points": 907887.5718731432,
+            "integerCap": 907879,
+            "projectedModels": 95930.7066351236,
+            "projectedEngines": 1730.70529731838
+          },
+          "uniformHumanRateAndPrice": {
+            "points": 532686.5634304564,
+            "integerCap": 532680,
+            "projectedModels": 62537.85571784898,
+            "projectedEngines": 1693.255676351969
+          }
+        },
+        "Evil": {
+          "original": {
+            "points": 1655820.1219934365,
+            "integerCap": 1655816,
+            "models": 156315,
+            "engines": 776
+          },
+          "uniformPrice": {
+            "points": 1270565.9778065041,
+            "integerCap": 1270562,
+            "projectedModels": 119396.48567474996,
+            "projectedEngines": 720.5005845020919
+          },
+          "uniformHumanRateAndPrice": {
+            "points": 329657.0791677817,
+            "integerCap": 329652,
+            "projectedModels": 32241.789559025045,
+            "projectedEngines": 130.79405359662135
+          }
+        }
+      }
+    }
+  ],
+  "independent": [
+    {
+      "sector": "NE02",
+      "name": "Fangorn Ent forest",
+      "residentProxy": 154719.50979071375,
+      "area": 20974.512,
+      "humanEquivalentManpower": 1248.070712311758,
+      "points": 3120.176780779395,
+      "entModelEquivalent": 24,
+      "eligibleForEntScenario": true,
+      "scenarios": [
+        {
+          "share": 0.1,
+          "points": 312.01767807793954,
+          "models": 2,
+          "unspent": 62.017678077939536
+        },
+        {
+          "share": 0.25,
+          "points": 780.0441951948487,
+          "models": 6,
+          "unspent": 30.044195194848726
+        },
+        {
+          "share": 0.5,
+          "points": 1560.0883903896975,
+          "models": 12,
+          "unspent": 60.08839038969745
+        },
+        {
+          "share": 1,
+          "points": 3120.176780779395,
+          "models": 24,
+          "unspent": 120.1767807793949
+        }
+      ]
+    },
+    {
+      "sector": "NE05",
+      "name": "Entwives garden lands Brown Lands",
+      "residentProxy": 1975610.910693391,
+      "area": 127283.884,
+      "humanEquivalentManpower": 15936.594679593358,
+      "points": 39841.4866989834,
+      "entModelEquivalent": 318,
+      "eligibleForEntScenario": true,
+      "scenarios": [
+        {
+          "share": 0.1,
+          "points": 3984.14866989834,
+          "models": 31,
+          "unspent": 109.1486698983399
+        },
+        {
+          "share": 0.25,
+          "points": 9960.37167474585,
+          "models": 79,
+          "unspent": 85.3716747458493
+        },
+        {
+          "share": 0.5,
+          "points": 19920.7433494917,
+          "models": 159,
+          "unspent": 45.74334949169861
+        },
+        {
+          "share": 1,
+          "points": 39841.4866989834,
+          "models": 318,
+          "unspent": 91.48669898339722
+        }
+      ]
+    },
+    {
+      "sector": "NE13",
+      "name": "Dagorlad contested battle approach",
+      "residentProxy": 6655.734862754425,
+      "area": 16077.648,
+      "humanEquivalentManpower": 53.689594559552376,
+      "points": 134.22398639888092,
+      "entModelEquivalent": 1,
+      "eligibleForEntScenario": false,
+      "scenarios": [
+        {
+          "share": 0.1,
+          "points": 13.422398639888094,
+          "models": 0,
+          "unspent": 13.422398639888094
+        },
+        {
+          "share": 0.25,
+          "points": 33.55599659972023,
+          "models": 0,
+          "unspent": 33.55599659972023
+        },
+        {
+          "share": 0.5,
+          "points": 67.11199319944046,
+          "models": 0,
+          "unspent": 67.11199319944046
+        },
+        {
+          "share": 1,
+          "points": 134.22398639888092,
+          "models": 1,
+          "unspent": 9.223986398880925
+        }
+      ]
+    }
+  ],
+  "eagleCases": [
+    {
+      "mode": "original",
+      "share": 0,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 0,
+      "orcRemainingPoints": 71965.21328922843,
+      "eagles": 0,
+      "unspent": 0,
+      "conservationError": 0
+    },
+    {
+      "mode": "original",
+      "share": 0.1,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 7196.521328922843,
+      "orcRemainingPoints": 64768.69196030559,
+      "eagles": 51,
+      "unspent": 56.52132892284317,
+      "conservationError": 0
+    },
+    {
+      "mode": "original",
+      "share": 0.25,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 17991.303322307107,
+      "orcRemainingPoints": 53973.90996692132,
+      "eagles": 128,
+      "unspent": 71.30332230710701,
+      "conservationError": 0
+    },
+    {
+      "mode": "original",
+      "share": 0.5,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 35982.606644614214,
+      "orcRemainingPoints": 35982.606644614214,
+      "eagles": 257,
+      "unspent": 2.6066446142140194,
+      "conservationError": 0
+    },
+    {
+      "mode": "original",
+      "share": 0.75,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 53973.90996692132,
+      "orcRemainingPoints": 17991.30332230711,
+      "eagles": 385,
+      "unspent": 73.90996692131739,
+      "conservationError": 0
+    },
+    {
+      "mode": "original",
+      "share": 1,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 71965.21328922843,
+      "orcRemainingPoints": 0,
+      "eagles": 514,
+      "unspent": 5.213289228428039,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformPrice",
+      "share": 0,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 0,
+      "orcRemainingPoints": 71965.21328922843,
+      "eagles": 0,
+      "unspent": 0,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformPrice",
+      "share": 0.1,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 7196.521328922843,
+      "orcRemainingPoints": 64768.69196030559,
+      "eagles": 51,
+      "unspent": 56.52132892284317,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformPrice",
+      "share": 0.25,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 17991.303322307107,
+      "orcRemainingPoints": 53973.90996692132,
+      "eagles": 128,
+      "unspent": 71.30332230710701,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformPrice",
+      "share": 0.5,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 35982.606644614214,
+      "orcRemainingPoints": 35982.606644614214,
+      "eagles": 257,
+      "unspent": 2.6066446142140194,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformPrice",
+      "share": 0.75,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 53973.90996692132,
+      "orcRemainingPoints": 17991.30332230711,
+      "eagles": 385,
+      "unspent": 73.90996692131739,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformPrice",
+      "share": 1,
+      "northernPool": 71965.21328922843,
+      "eaglePoints": 71965.21328922843,
+      "orcRemainingPoints": 0,
+      "eagles": 514,
+      "unspent": 5.213289228428039,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0,
+      "northernPool": 13318.794895813162,
+      "eaglePoints": 0,
+      "orcRemainingPoints": 13318.794895813162,
+      "eagles": 0,
+      "unspent": 0,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.1,
+      "northernPool": 13318.794895813162,
+      "eaglePoints": 1331.8794895813162,
+      "orcRemainingPoints": 11986.915406231845,
+      "eagles": 9,
+      "unspent": 71.8794895813162,
+      "conservationError": -1.8189894035458565e-12
+    },
+    {
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.25,
+      "northernPool": 13318.794895813162,
+      "eaglePoints": 3329.6987239532905,
+      "orcRemainingPoints": 9989.096171859872,
+      "eagles": 23,
+      "unspent": 109.69872395329048,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.5,
+      "northernPool": 13318.794895813162,
+      "eaglePoints": 6659.397447906581,
+      "orcRemainingPoints": 6659.397447906581,
+      "eagles": 47,
+      "unspent": 79.39744790658096,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.75,
+      "northernPool": 13318.794895813162,
+      "eaglePoints": 9989.096171859872,
+      "orcRemainingPoints": 3329.69872395329,
+      "eagles": 71,
+      "unspent": 49.0961718598719,
+      "conservationError": 0
+    },
+    {
+      "mode": "uniformHumanRateAndPrice",
+      "share": 1,
+      "northernPool": 13318.794895813162,
+      "eaglePoints": 13318.794895813162,
+      "orcRemainingPoints": 0,
+      "eagles": 95,
+      "unspent": 18.79489581316193,
+      "conservationError": 0
+    }
+  ],
+  "coalitionCases": [
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "original",
+      "share": 0,
+      "ents": "none",
+      "good": 1436989.8022448586,
+      "evil": 1546363.018800544,
+      "evilWithoutEasternReserve": 1546363.018800544,
+      "goodEvilRatio": 0.9292706723932637
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "original",
+      "share": 0,
+      "ents": "fangorn",
+      "good": 1440109.979025638,
+      "evil": 1546363.018800544,
+      "evilWithoutEasternReserve": 1546363.018800544,
+      "goodEvilRatio": 0.9312884242037017
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "original",
+      "share": 0,
+      "ents": "fangorn_and_gardens",
+      "good": 1479951.4657246214,
+      "evil": 1546363.018800544,
+      "evilWithoutEasternReserve": 1546363.018800544,
+      "goodEvilRatio": 0.9570530643396816
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "original",
+      "share": 0.25,
+      "ents": "none",
+      "good": 1454981.1055671657,
+      "evil": 1528371.715478237,
+      "evilWithoutEasternReserve": 1528371.715478237,
+      "goodEvilRatio": 0.9519811776364188
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "original",
+      "share": 0.25,
+      "ents": "fangorn",
+      "good": 1458101.282347945,
+      "evil": 1528371.715478237,
+      "evilWithoutEasternReserve": 1528371.715478237,
+      "goodEvilRatio": 0.9540226815121975
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "original",
+      "share": 0.25,
+      "ents": "fangorn_and_gardens",
+      "good": 1497942.7690469285,
+      "evil": 1528371.715478237,
+      "evilWithoutEasternReserve": 1528371.715478237,
+      "goodEvilRatio": 0.9800906113852106
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "original",
+      "share": 0.5,
+      "ents": "none",
+      "good": 1472972.4088894727,
+      "evil": 1510380.41215593,
+      "evilWithoutEasternReserve": 1510380.41215593,
+      "goodEvilRatio": 0.9752327274868053
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "original",
+      "share": 0.5,
+      "ents": "fangorn",
+      "good": 1476092.585670252,
+      "evil": 1510380.41215593,
+      "evilWithoutEasternReserve": 1510380.41215593,
+      "goodEvilRatio": 0.9772985492861794
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "original",
+      "share": 0.5,
+      "ents": "fangorn_and_gardens",
+      "good": 1515934.0723692356,
+      "evil": 1510380.41215593,
+      "evilWithoutEasternReserve": 1510380.41215593,
+      "goodEvilRatio": 1.0036769943311026
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformPrice",
+      "share": 0,
+      "ents": "none",
+      "good": 676097.958227799,
+      "evil": 1278086.5224048104,
+      "evilWithoutEasternReserve": 1278086.5224048104,
+      "goodEvilRatio": 0.5289923228011769
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformPrice",
+      "share": 0,
+      "ents": "fangorn",
+      "good": 679218.1350085784,
+      "evil": 1278086.5224048104,
+      "evilWithoutEasternReserve": 1278086.5224048104,
+      "goodEvilRatio": 0.5314336104026677
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformPrice",
+      "share": 0,
+      "ents": "fangorn_and_gardens",
+      "good": 719059.6217075619,
+      "evil": 1278086.5224048104,
+      "evilWithoutEasternReserve": 1278086.5224048104,
+      "goodEvilRatio": 0.5626063721840993
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformPrice",
+      "share": 0.25,
+      "ents": "none",
+      "good": 694089.2615501061,
+      "evil": 1260095.2190825033,
+      "evilWithoutEasternReserve": 1260095.2190825033,
+      "goodEvilRatio": 0.5508228672238629
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformPrice",
+      "share": 0.25,
+      "ents": "fangorn",
+      "good": 697209.4383308855,
+      "evil": 1260095.2190825033,
+      "evilWithoutEasternReserve": 1260095.2190825033,
+      "goodEvilRatio": 0.5532990108783489
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformPrice",
+      "share": 0.25,
+      "ents": "fangorn_and_gardens",
+      "good": 737050.925029869,
+      "evil": 1260095.2190825033,
+      "evilWithoutEasternReserve": 1260095.2190825033,
+      "goodEvilRatio": 0.58491684903505
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformPrice",
+      "share": 0.5,
+      "ents": "none",
+      "good": 712080.5648724133,
+      "evil": 1242103.9157601963,
+      "evilWithoutEasternReserve": 1242103.9157601963,
+      "goodEvilRatio": 0.5732858224157545
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformPrice",
+      "share": 0.5,
+      "ents": "fangorn",
+      "good": 715200.7416531927,
+      "evil": 1242103.9157601963,
+      "evilWithoutEasternReserve": 1242103.9157601963,
+      "goodEvilRatio": 0.5757978318709939
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformPrice",
+      "share": 0.5,
+      "ents": "fangorn_and_gardens",
+      "good": 755042.228352176,
+      "evil": 1242103.9157601963,
+      "evilWithoutEasternReserve": 1242103.9157601963,
+      "goodEvilRatio": 0.6078736398557062
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0,
+      "ents": "none",
+      "good": 255995.69583528663,
+      "evil": 397548.15559814364,
+      "evilWithoutEasternReserve": 397548.15559814364,
+      "goodEvilRatio": 0.6439363187338153
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0,
+      "ents": "fangorn",
+      "good": 259115.87261606602,
+      "evil": 397548.15559814364,
+      "evilWithoutEasternReserve": 397548.15559814364,
+      "goodEvilRatio": 0.6517848692473621
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0,
+      "ents": "fangorn_and_gardens",
+      "good": 298957.3593150494,
+      "evil": 397548.15559814364,
+      "evilWithoutEasternReserve": 397548.15559814364,
+      "goodEvilRatio": 0.7520028834374636
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.25,
+      "ents": "none",
+      "good": 259325.39455923994,
+      "evil": 394218.45687419036,
+      "evilWithoutEasternReserve": 394218.45687419036,
+      "goodEvilRatio": 0.657821545483854
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.25,
+      "ents": "fangorn",
+      "good": 262445.57134001935,
+      "evil": 394218.45687419036,
+      "evilWithoutEasternReserve": 394218.45687419036,
+      "goodEvilRatio": 0.6657363874360033
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.25,
+      "ents": "fangorn_and_gardens",
+      "good": 302287.0580390027,
+      "evil": 394218.45687419036,
+      "evilWithoutEasternReserve": 394218.45687419036,
+      "goodEvilRatio": 0.7668008759302551
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.5,
+      "ents": "none",
+      "good": 262655.09328319324,
+      "evil": 390888.75815023703,
+      "evilWithoutEasternReserve": 390888.75815023703,
+      "goodEvilRatio": 0.6719433286496371
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.5,
+      "ents": "fangorn",
+      "good": 265775.2700639726,
+      "evil": 390888.75815023703,
+      "evilWithoutEasternReserve": 390888.75815023703,
+      "goodEvilRatio": 0.6799255914180643
+    },
+    {
+      "war": "EVS_expanded_playable",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.5,
+      "ents": "fangorn_and_gardens",
+      "good": 305616.75676295604,
+      "evil": 390888.75815023703,
+      "evilWithoutEasternReserve": 390888.75815023703,
+      "goodEvilRatio": 0.7818509752216846
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "original",
+      "share": 0,
+      "ents": "none",
+      "good": 1689276.7247829547,
+      "evil": 1655820.1219934365,
+      "evilWithoutEasternReserve": 1515568.630024748,
+      "goodEvilRatio": 1.0202054573109305
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "original",
+      "share": 0,
+      "ents": "fangorn",
+      "good": 1692396.901563734,
+      "evil": 1655820.1219934365,
+      "evilWithoutEasternReserve": 1515568.630024748,
+      "goodEvilRatio": 1.0220898267175682
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "original",
+      "share": 0,
+      "ents": "fangorn_and_gardens",
+      "good": 1732238.3882627175,
+      "evil": 1655820.1219934365,
+      "evilWithoutEasternReserve": 1515568.630024748,
+      "goodEvilRatio": 1.0461513091031176
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "original",
+      "share": 0.25,
+      "ents": "none",
+      "good": 1707268.0281052617,
+      "evil": 1637828.8186711294,
+      "evilWithoutEasternReserve": 1497577.3267024406,
+      "goodEvilRatio": 1.0423971105176135
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "original",
+      "share": 0.25,
+      "ents": "fangorn",
+      "good": 1710388.204886041,
+      "evil": 1637828.8186711294,
+      "evilWithoutEasternReserve": 1497577.3267024406,
+      "goodEvilRatio": 1.0443021794388645
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "original",
+      "share": 0.25,
+      "ents": "fangorn_and_gardens",
+      "good": 1750229.6915850246,
+      "evil": 1637828.8186711294,
+      "evilWithoutEasternReserve": 1497577.3267024406,
+      "goodEvilRatio": 1.0686279735907278
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "original",
+      "share": 0.5,
+      "ents": "none",
+      "good": 1725259.3314275688,
+      "evil": 1619837.5153488223,
+      "evilWithoutEasternReserve": 1479586.0233801338,
+      "goodEvilRatio": 1.0650817227529419
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "original",
+      "share": 0.5,
+      "ents": "fangorn",
+      "good": 1728379.5082083482,
+      "evil": 1619837.5153488223,
+      "evilWithoutEasternReserve": 1479586.0233801338,
+      "goodEvilRatio": 1.0670079510018953
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "original",
+      "share": 0.5,
+      "ents": "fangorn_and_gardens",
+      "good": 1768220.9949073317,
+      "evil": 1619837.5153488223,
+      "evilWithoutEasternReserve": 1479586.0233801338,
+      "goodEvilRatio": 1.0916039282659507
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformPrice",
+      "share": 0,
+      "ents": "none",
+      "good": 907887.5718731432,
+      "evil": 1270565.9778065041,
+      "evilWithoutEasternReserve": 1200440.2318221598,
+      "goodEvilRatio": 0.714553661700051
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformPrice",
+      "share": 0,
+      "ents": "fangorn",
+      "good": 911007.7486539226,
+      "evil": 1270565.9778065041,
+      "evilWithoutEasternReserve": 1200440.2318221598,
+      "goodEvilRatio": 0.7170093994069319
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformPrice",
+      "share": 0,
+      "ents": "fangorn_and_gardens",
+      "good": 950849.2353529059,
+      "evil": 1270565.9778065041,
+      "evilWithoutEasternReserve": 1200440.2318221598,
+      "goodEvilRatio": 0.7483666743496824
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformPrice",
+      "share": 0.25,
+      "ents": "none",
+      "good": 925878.8751954503,
+      "evil": 1252574.674484197,
+      "evilWithoutEasternReserve": 1182448.9284998528,
+      "goodEvilRatio": 0.739180580652185
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformPrice",
+      "share": 0.25,
+      "ents": "fangorn",
+      "good": 928999.0519762296,
+      "evil": 1252574.674484197,
+      "evilWithoutEasternReserve": 1182448.9284998528,
+      "goodEvilRatio": 0.7416715912436805
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformPrice",
+      "share": 0.25,
+      "ents": "fangorn_and_gardens",
+      "good": 968840.538675213,
+      "evil": 1252574.674484197,
+      "evilWithoutEasternReserve": 1182448.9284998528,
+      "goodEvilRatio": 0.7734792650778892
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformPrice",
+      "share": 0.5,
+      "ents": "none",
+      "good": 943870.1785177574,
+      "evil": 1234583.37116189,
+      "evilWithoutEasternReserve": 1164457.6251775457,
+      "goodEvilRatio": 0.7645252646076572
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformPrice",
+      "share": 0.5,
+      "ents": "fangorn",
+      "good": 946990.3552985368,
+      "evil": 1234583.37116189,
+      "evilWithoutEasternReserve": 1164457.6251775457,
+      "goodEvilRatio": 0.7670525761312548
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformPrice",
+      "share": 0.5,
+      "ents": "fangorn_and_gardens",
+      "good": 986831.8419975203,
+      "evil": 1234583.37116189,
+      "evilWithoutEasternReserve": 1164457.6251775457,
+      "goodEvilRatio": 0.7993237759786073
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0,
+      "ents": "none",
+      "good": 532686.5634304564,
+      "evil": 329657.0791677817,
+      "evilWithoutEasternReserve": 319901.86501549283,
+      "goodEvilRatio": 1.6158808564803828
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0,
+      "ents": "fangorn",
+      "good": 535806.7402112358,
+      "evil": 329657.0791677817,
+      "evilWithoutEasternReserve": 319901.86501549283,
+      "goodEvilRatio": 1.6253457731406173
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0,
+      "ents": "fangorn_and_gardens",
+      "good": 575648.2269102193,
+      "evil": 329657.0791677817,
+      "evilWithoutEasternReserve": 319901.86501549283,
+      "goodEvilRatio": 1.7462031404374556
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.25,
+      "ents": "none",
+      "good": 536016.2621544098,
+      "evil": 326327.3804438284,
+      "evilWithoutEasternReserve": 316572.16629153956,
+      "goodEvilRatio": 1.6425721354591503
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.25,
+      "ents": "fangorn",
+      "good": 539136.4389351892,
+      "evil": 326327.3804438284,
+      "evilWithoutEasternReserve": 316572.16629153956,
+      "goodEvilRatio": 1.652133627898233
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.25,
+      "ents": "fangorn_and_gardens",
+      "good": 578977.9256341725,
+      "evil": 326327.3804438284,
+      "evilWithoutEasternReserve": 316572.16629153956,
+      "goodEvilRatio": 1.7742241697485557
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.5,
+      "ents": "none",
+      "good": 539345.960878363,
+      "evil": 322997.6817198751,
+      "evilWithoutEasternReserve": 313242.4675675862,
+      "goodEvilRatio": 1.669813721282741
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.5,
+      "ents": "fangorn",
+      "good": 542466.1376591424,
+      "evil": 322997.6817198751,
+      "evilWithoutEasternReserve": 313242.4675675862,
+      "goodEvilRatio": 1.6794737806496234
+    },
+    {
+      "war": "LA_expanded_all_east_evil",
+      "mode": "uniformHumanRateAndPrice",
+      "share": 0.5,
+      "ents": "fangorn_and_gardens",
+      "good": 582307.6243581257,
+      "evil": 322997.6817198751,
+      "evilWithoutEasternReserve": 313242.4675675862,
+      "goodEvilRatio": 1.8028229220020884
+    }
+  ],
+  "validation": "All 41 integer caps match original source; arithmetic and NE12 source reconciliation checked; transfer conserves pool. No historical adoption; no complete integer roster reoptimization, CI or main merge."
+}

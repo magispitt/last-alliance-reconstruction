@@ -1,0 +1,184 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "scope": "Chronological hooks for a historical-reference campaign. Dates on 1700 subevents are scheduling placeholders, not exact separately dated battles. Alternate outcomes permitted; don't force losses or chronology after divergence.",
+  "source": "https://ae-lib.org.ua/texts-c/tolkien__unfinished_tales__en.htm, II.IV lines2852–2868, Appendix D; Appendix B via https://valarguild.org/tolkien/encyc/events/timeline/Second_Age.htm",
+  "events": [
+    {
+      "id": "pre1693",
+      "year": null,
+      "description": "Preparations and Númenórean staging",
+      "place": "Lindon / Grey Havens",
+      "mechanic": "Resident island reserve, existing overseas troops and future fleet kept disjoint",
+      "source": "UT II.IV; Aldarion and Erendis",
+      "precision": "early staging before invasion, exact count unknown",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1693",
+      "year": 1693,
+      "description": "War begins; Three Rings hidden",
+      "place": "Eregion / Lindon / Lorinand",
+      "mechanic": "No automatic casualty or forced troop commitment",
+      "source": "Appendix B",
+      "precision": "dated",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1695",
+      "year": 1695,
+      "description": "Sauron invades Eriador; Elrond sent",
+      "place": "Calenardhon / Eregion",
+      "mechanic": "Mobilise and detach from Lindon and Mordor; relief not new manpower",
+      "source": "UT II.IV; Appendix B",
+      "precision": "dated",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1697a",
+      "year": 1697,
+      "description": "Celeborn sortie and junction with Elrond; siege and fall of Eregion",
+      "place": "Eregion / Ost-in-Edhil",
+      "mechanic": "Separate field/defender detachments; record actual combat and civilian losses; no fixed percentage",
+      "source": "UT II.IV; Appendix B",
+      "precision": "sequence within invasion, exact sortie date unrecorded",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1697b",
+      "year": 1697,
+      "description": "Khazad-dum and Lorinand relief; Elrond withdraws",
+      "place": "Eregion / Moria approaches",
+      "mechanic": "Commit Durin and Amroth forces, survivor transfer not new cohorts",
+      "source": "UT II.IV",
+      "precision": "dated broadly by foundation",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1697c",
+      "year": 1697,
+      "description": "Imladris founded; Moria shut",
+      "place": "Bruinen valley / Khazad-dum",
+      "mechanic": "Create new faction from transferred living population; trace origins; siege state separate",
+      "source": "UT II.IV; Appendix B",
+      "precision": "dated",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1699",
+      "year": 1699,
+      "description": "Eriador overrun",
+      "place": "Eriador",
+      "mechanic": "Displacement of civilians, local Men and Elves; explicit losses; do not convert all inhabitants to Sauron",
+      "source": "UT II.IV; Appendix B",
+      "precision": "dated",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1700a",
+      "year": 1700,
+      "description": "Lhun defence and arrival of Ciryatur",
+      "place": "Lhun / Grey Havens",
+      "mechanic": "Activate only previously detached island expedition; no second population credit",
+      "source": "UT II.IV; Appendix B",
+      "precision": "dated",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1700b",
+      "year": 1700,
+      "description": "Sarn Ford and Tharbad",
+      "place": "Baranduin / Gwathlo",
+      "mechanic": "Persist retreat and reinforcement from southeast; commitment unknown",
+      "source": "UT II.IV",
+      "precision": "sequence within 1700–1701, exact dates not separately stated",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1700c",
+      "year": 1700,
+      "description": "Landing at Gwathlo and decisive defeat",
+      "place": "Lond Daer / Gwathlo",
+      "mechanic": "Split Ciryatur expedition into landing force and other forces; no clone",
+      "source": "UT II.IV and App D",
+      "precision": "sequence within 1700–1701",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1700d",
+      "year": 1700,
+      "description": "Retreat through Calenardhon",
+      "place": "East Calenardhon",
+      "mechanic": "Track retreat/remnants; no numeric loss from narrative",
+      "source": "UT II.IV",
+      "precision": "sequence within 1700–1701",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    },
+    {
+      "id": "1701",
+      "year": 1701,
+      "description": "Sauron expelled; besiegers destroyed; Council",
+      "place": "Imladris / Eriador",
+      "mechanic": "Reconcile actual survivors, captures, return, deaths, emigration, settlement; no resurrection or forced zero based solely on wording",
+      "source": "UT II.IV; Appendix B",
+      "precision": "war end dated, council after defeat; individual event dates uncertain",
+      "classification": "canonical chronology with proposed game event hooks",
+      "actual_manpower": null,
+      "actual_casualties": null
+    }
+  ],
+  "objections": [
+    "UT early outline contains divergent Galadriel/Celeborn tradition; use event spine rather than harmonize variants",
+    "No verified quantitative muster/attrition",
+    "Do not treat reference points as actual count after exchanges; actual roster counts feed demographic ledger",
+    "Númenor king's reign chronologies differ; use Ciryatur and dated relief, no fixed king identity-dependent rule",
+    "Do not invent full-region allegiance for early natives or eastern forces"
+  ],
+  "constraints": [
+    {
+      "id": "Eregion",
+      "constraint": "Sauron able to contain combined Elrond/Celeborn while investing Eregion",
+      "model": "distinct simultaneous force allocations, not global Good/Evil point ratio",
+      "numerical": null
+    },
+    {
+      "id": "Imladris",
+      "constraint": "Sauron leaves strong detachment",
+      "model": "allocate from existing field pool",
+      "numerical": null
+    },
+    {
+      "id": "Gwathlo",
+      "constraint": "Ciryatur lands separate contingent south",
+      "model": "split existing arriving force, not new reinforcement",
+      "numerical": null
+    },
+    {
+      "id": "postwar",
+      "constraint": "new Imladris population originates in refugees, relief survivors and later migrants",
+      "model": "conserve individual cohorts",
+      "numerical": null
+    }
+  ]
+}
