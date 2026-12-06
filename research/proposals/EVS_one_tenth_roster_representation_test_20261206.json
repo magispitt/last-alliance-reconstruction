@@ -1,0 +1,6839 @@
+{
+  "classification": "PROVISIONAL EVS 1:10 REPRESENTATION TEST NOT ADOPTED",
+  "source": {
+    "ref": "283eedcc618064e5d231fc1a8ada1dff8072d162",
+    "inventory": "research/proposals/EVS_LA_final_opening_army_inventory_20261205.json",
+    "catalog": "research/proposals/EVS_LA_near_complete_geography_rosters_20261205.json"
+  },
+  "method": "Floor each faction's ordinary identical fully equipped formation count and each Fortune/Fate ID count independently. Full formation companies, cost and command remain unchanged. No army column scale applied; assign groups to existing operational columns later. Unique standalone heroes and indivisible Battlehosts remain separate literal special pool; alternative include them once in WotR at full cost and resolve casualties literally, not x10. Drúedain/Forodwaith literal special pools, Eagles grouped by existing separate regional inventories; Ents/Entwives individual counts divided by10. No Fortune/Fate remainder interpreted as troops or SBG upgrade. Remainder ordinary formations can be literal SBG detachments if compatible profiles, but not counted as already deployed WotR representatives. Tenfold weighted ordinary and Fate points plus remainder plus specials exactly reconcile original. Model counts exclude unknown engine crew and count engines separately. Roster legality and Fortune/Fate targets not validated, rare formations may disappear, Battlehosts cannot automatically be assigned whole without distortions. No change to strategic strength, campaign orders or LA; no actual tabletop roster adoption.",
+  "totals": {
+    "Good": {
+      "originalPoints": 1730385,
+      "originalModels": 180403,
+      "wotrPoints": 154630,
+      "wotrModels": 16071,
+      "remainderPoints": 179290,
+      "remainderModels": 19330,
+      "specialPoints": 4795,
+      "specialModels": 363,
+      "retainingSpecialPoints": 159425,
+      "retainingSpecialModels": 16434,
+      "engineWotr": 0,
+      "engineRemainder": 129
+    },
+    "Evil": {
+      "originalPoints": 2515735,
+      "originalModels": 251123,
+      "wotrPoints": 233645,
+      "wotrModels": 22973,
+      "remainderPoints": 167665,
+      "remainderModels": 20103,
+      "specialPoints": 11620,
+      "specialModels": 1290,
+      "retainingSpecialPoints": 245265,
+      "retainingSpecialModels": 24263,
+      "engineWotr": 63,
+      "engineRemainder": 36
+    },
+    "Neutral": {
+      "originalPoints": 404270,
+      "originalModels": 62442,
+      "wotrPoints": 36595,
+      "wotrModels": 5580,
+      "remainderPoints": 38175,
+      "remainderModels": 6618,
+      "specialPoints": 145,
+      "specialModels": 24,
+      "retainingSpecialPoints": 36740,
+      "retainingSpecialModels": 5604,
+      "engineWotr": 0,
+      "engineRemainder": 0
+    },
+    "Delayed": {
+      "originalPoints": 81485,
+      "originalModels": 8545,
+      "wotrPoints": 7170,
+      "wotrModels": 768,
+      "remainderPoints": 9660,
+      "remainderModels": 864,
+      "specialPoints": 125,
+      "specialModels": 1,
+      "retainingSpecialPoints": 7295,
+      "retainingSpecialModels": 769,
+      "engineWotr": 36,
+      "engineRemainder": 36
+    }
+  },
+  "rows": [
+    {
+      "faction": "Lindon",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 691130,
+      "originalModels": 52112,
+      "wotrPoints": 68550,
+      "wotrModels": 5200,
+      "remainderPoints": 4790,
+      "remainderModels": 108,
+      "specialPoints": 840,
+      "specialModels": 4,
+      "retainingSpecialPoints": 69390,
+      "retainingSpecialModels": 5204,
+      "ordinary": [
+        {
+          "id": "he",
+          "formation": "High Elf Regiment",
+          "original": 391,
+          "wotr": 39,
+          "remainder": 1,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 430,
+          "wotrModels": 1872,
+          "remainderModels": 48,
+          "wotrPoints": 16770,
+          "remainderPoints": 430
+        },
+        {
+          "id": "ha",
+          "formation": "High Elf Archer Regiment",
+          "original": 391,
+          "wotr": 39,
+          "remainder": 1,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 460,
+          "wotrModels": 1872,
+          "remainderModels": 48,
+          "wotrPoints": 17940,
+          "remainderPoints": 460
+        },
+        {
+          "id": "hc",
+          "formation": "High Elf Cohort",
+          "original": 260,
+          "wotr": 26,
+          "remainder": 0,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 340,
+          "wotrModels": 832,
+          "remainderModels": 0,
+          "wotrPoints": 8840,
+          "remainderPoints": 0
+        },
+        {
+          "id": "westknight",
+          "formation": "Galadhrim Knight Regiment",
+          "original": 261,
+          "wotr": 26,
+          "remainder": 1,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 400,
+          "wotrModels": 312,
+          "remainderModels": 12,
+          "wotrPoints": 10400,
+          "remainderPoints": 400
+        },
+        {
+          "id": "westknightbow",
+          "formation": "Galadhrim Knight Regiment (longbows)",
+          "original": 260,
+          "wotr": 26,
+          "remainder": 0,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 400,
+          "wotrModels": 312,
+          "remainderModels": 0,
+          "wotrPoints": 10400,
+          "remainderPoints": 0
+        }
+      ],
+      "heroes": [
+        {
+          "id": "gg",
+          "name": "Gil-galad",
+          "points": 300,
+          "models": 1
+        },
+        {
+          "id": "cird",
+          "name": "Círdan",
+          "points": 75,
+          "models": 1
+        },
+        {
+          "id": "elr",
+          "name": "Elrond",
+          "points": 215,
+          "models": 1
+        },
+        {
+          "id": "glor",
+          "name": "Glorfindel",
+          "points": 250,
+          "models": 1
+        }
+      ],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 85,
+          "wotr": 8,
+          "remainder": 5,
+          "unitPoints": 50
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "inner",
+          "name": "Inner Glory",
+          "original": 85,
+          "wotr": 8,
+          "remainder": 5,
+          "unitPoints": 50
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 84,
+          "wotr": 8,
+          "remainder": 4,
+          "unitPoints": 50
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 85,
+          "wotr": 8,
+          "remainder": 5,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 85,
+          "wotr": 8,
+          "remainder": 5,
+          "unitPoints": 75
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 85,
+          "wotr": 8,
+          "remainder": 5,
+          "unitPoints": 75
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 86,
+          "wotr": 8,
+          "remainder": 6,
+          "unitPoints": 75
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 86,
+          "wotr": 8,
+          "remainder": 6,
+          "unitPoints": 100
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "athelas",
+          "name": "Athelas",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Eregion",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 193080,
+      "originalModels": 14522,
+      "wotrPoints": 17930,
+      "wotrModels": 1352,
+      "remainderPoints": 13390,
+      "remainderModels": 1000,
+      "specialPoints": 390,
+      "specialModels": 2,
+      "retainingSpecialPoints": 18320,
+      "retainingSpecialModels": 1354,
+      "ordinary": [
+        {
+          "id": "he",
+          "formation": "High Elf Regiment",
+          "original": 109,
+          "wotr": 10,
+          "remainder": 9,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 430,
+          "wotrModels": 480,
+          "remainderModels": 432,
+          "wotrPoints": 4300,
+          "remainderPoints": 3870
+        },
+        {
+          "id": "ha",
+          "formation": "High Elf Archer Regiment",
+          "original": 109,
+          "wotr": 10,
+          "remainder": 9,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 460,
+          "wotrModels": 480,
+          "remainderModels": 432,
+          "wotrPoints": 4600,
+          "remainderPoints": 4140
+        },
+        {
+          "id": "hc",
+          "formation": "High Elf Cohort",
+          "original": 72,
+          "wotr": 7,
+          "remainder": 2,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 340,
+          "wotrModels": 224,
+          "remainderModels": 64,
+          "wotrPoints": 2380,
+          "remainderPoints": 680
+        },
+        {
+          "id": "westknight",
+          "formation": "Galadhrim Knight Regiment",
+          "original": 73,
+          "wotr": 7,
+          "remainder": 3,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 400,
+          "wotrModels": 84,
+          "remainderModels": 36,
+          "wotrPoints": 2800,
+          "remainderPoints": 1200
+        },
+        {
+          "id": "westknightbow",
+          "formation": "Galadhrim Knight Regiment (longbows)",
+          "original": 73,
+          "wotr": 7,
+          "remainder": 3,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 400,
+          "wotrModels": 84,
+          "remainderModels": 36,
+          "wotrPoints": 2800,
+          "remainderPoints": 1200
+        }
+      ],
+      "heroes": [
+        {
+          "id": "cel",
+          "name": "Celeborn",
+          "points": 175,
+          "models": 1
+        },
+        {
+          "id": "celebrimbor",
+          "name": "Elrond",
+          "points": 215,
+          "models": 1
+        }
+      ],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 23,
+          "wotr": 2,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "inner",
+          "name": "Inner Glory",
+          "original": 22,
+          "wotr": 2,
+          "remainder": 2,
+          "unitPoints": 50
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 22,
+          "wotr": 2,
+          "remainder": 2,
+          "unitPoints": 50
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 23,
+          "wotr": 2,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 23,
+          "wotr": 2,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 23,
+          "wotr": 2,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 24,
+          "wotr": 2,
+          "remainder": 4,
+          "unitPoints": 75
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 23,
+          "wotr": 2,
+          "remainder": 3,
+          "unitPoints": 100
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "athelas",
+          "name": "Athelas",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Lorinand",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 27320,
+      "originalModels": 1970,
+      "wotrPoints": 800,
+      "wotrModels": 24,
+      "remainderPoints": 19070,
+      "remainderModels": 1728,
+      "specialPoints": 250,
+      "specialModels": 2,
+      "retainingSpecialPoints": 1050,
+      "retainingSpecialModels": 26,
+      "ordinary": [
+        {
+          "id": "gal",
+          "formation": "Galadhrim Regiment (shields)",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 500,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 2500
+        },
+        {
+          "id": "galbow",
+          "formation": "Galadhrim Archer Regiment",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 500,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 2500
+        },
+        {
+          "id": "galbase",
+          "formation": "Galadhrim Regiment (glaives, no shields)",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 470,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 2350
+        },
+        {
+          "id": "wood",
+          "formation": "Wood Elf Warband (glaives)",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 370,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 1850
+        },
+        {
+          "id": "woodbow",
+          "formation": "Wood Elf Warband (longbows)",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 370,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 1850
+        },
+        {
+          "id": "woodbase",
+          "formation": "Wood Elf Warband (hand and thrown weapons)",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 340,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 1700
+        },
+        {
+          "id": "galk",
+          "formation": "Galadhrim Knight Regiment",
+          "original": 10,
+          "wotr": 1,
+          "remainder": 0,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 400,
+          "wotrModels": 12,
+          "remainderModels": 0,
+          "wotrPoints": 400,
+          "remainderPoints": 0
+        },
+        {
+          "id": "galguard",
+          "formation": "Guards of the Galadhrim Court",
+          "original": 9,
+          "wotr": 0,
+          "remainder": 9,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 480,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 4320
+        },
+        {
+          "id": "galkbow",
+          "formation": "Galadhrim Knight Regiment (longbows)",
+          "original": 10,
+          "wotr": 1,
+          "remainder": 0,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 400,
+          "wotrModels": 12,
+          "remainderModels": 0,
+          "wotrPoints": 400,
+          "remainderPoints": 0
+        }
+      ],
+      "heroes": [
+        {
+          "id": "galad",
+          "name": "Galadriel (Lady)",
+          "points": 175,
+          "models": 1
+        },
+        {
+          "id": "amroth",
+          "name": "Haldir, Guardian of Lórien",
+          "points": 75,
+          "models": 1
+        }
+      ],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 50
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "inner",
+          "name": "Inner Glory",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 75
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 100
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "steeds",
+          "name": "Steeds of Pure Blood",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 100
+        },
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "athelas",
+          "name": "Athelas",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Khazad-dum",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 28255,
+      "originalModels": 2993,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 28055,
+      "remainderModels": 2992,
+      "specialPoints": 200,
+      "specialModels": 1,
+      "retainingSpecialPoints": 200,
+      "retainingSpecialModels": 1,
+      "ordinary": [
+        {
+          "id": "dw",
+          "formation": "Dwarf Warrior Kinband (shields)",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 384,
+          "wotrPoints": 0,
+          "remainderPoints": 2920
+        },
+        {
+          "id": "dwa",
+          "formation": "Dwarf Archer Kinband",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 335,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 2345
+        },
+        {
+          "id": "dwr",
+          "formation": "Dwarf Ranger Kinband (bows)",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 305,
+          "wotrModels": 0,
+          "remainderModels": 384,
+          "wotrPoints": 0,
+          "remainderPoints": 2440
+        },
+        {
+          "id": "dw2h",
+          "formation": "Dwarf Warrior Kinband (two-handed weapons)",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 2555
+        },
+        {
+          "id": "dwrbase",
+          "formation": "Dwarf Ranger Kinband (hand and thrown weapons)",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 275,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 1925
+        },
+        {
+          "id": "dwr2h",
+          "formation": "Dwarf Ranger Kinband (two-handed weapons)",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 305,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 2135
+        },
+        {
+          "id": "khaz",
+          "formation": "Khazâd Guard Kinband",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 325,
+          "wotrModels": 0,
+          "remainderModels": 256,
+          "wotrPoints": 0,
+          "remainderPoints": 2600
+        },
+        {
+          "id": "iron",
+          "formation": "Iron Guard Kinband",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 325,
+          "wotrModels": 0,
+          "remainderModels": 224,
+          "wotrPoints": 0,
+          "remainderPoints": 2275
+        },
+        {
+          "id": "vault",
+          "formation": "Vault Warden Kinband",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 24,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 210,
+          "wotrModels": 0,
+          "remainderModels": 168,
+          "wotrPoints": 0,
+          "remainderPoints": 1470
+        },
+        {
+          "id": "dball",
+          "formation": "Dwarf Ballista",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 3,
+          "pointsPerFormation": 180,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 0,
+          "remainderPoints": 1260
+        },
+        {
+          "id": "anc",
+          "formation": "Iron Guard Ancients",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 224,
+          "wotrPoints": 0,
+          "remainderPoints": 2555
+        },
+        {
+          "id": "king",
+          "formation": "King's Champion",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 175,
+          "wotrModels": 0,
+          "remainderModels": 8,
+          "wotrPoints": 0,
+          "remainderPoints": 1400
+        }
+      ],
+      "heroes": [
+        {
+          "id": "durin3",
+          "name": "Dáin Ironfoot",
+          "points": 200,
+          "models": 1
+        }
+      ],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 100
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 100
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 150
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 21,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Mainland Numenoreans",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 10005,
+      "originalModels": 1104,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 10005,
+      "remainderModels": 1104,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 0,
+      "retainingSpecialModels": 0,
+      "ordinary": [
+        {
+          "id": "num",
+          "formation": "Númenórean Warriors",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 250,
+          "wotrModels": 0,
+          "remainderModels": 384,
+          "wotrPoints": 0,
+          "remainderPoints": 2000
+        },
+        {
+          "id": "numa",
+          "formation": "Númenórean Archers",
+          "original": 9,
+          "wotr": 0,
+          "remainder": 9,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 0,
+          "remainderModels": 432,
+          "wotrPoints": 0,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "fountain",
+          "formation": "Guards of the Fountain Court",
+          "original": 6,
+          "wotr": 0,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 310,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 1860
+        },
+        {
+          "id": "avenger",
+          "formation": "Avenger Bolt Thrower",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 6,
+          "pointsPerFormation": 300,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 0,
+          "remainderPoints": 1500
+        },
+        {
+          "id": "treb",
+          "formation": "Battlecry Trebuchet",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 3,
+          "pointsPerFormation": 300,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 0,
+          "remainderPoints": 1500
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 50
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 75
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        }
+      ],
+      "engineRemainder": 45,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Native Eriador Men",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 161040,
+      "originalModels": 34584,
+      "wotrPoints": 15310,
+      "wotrModels": 3312,
+      "remainderPoints": 7940,
+      "remainderModels": 1464,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 15310,
+      "retainingSpecialModels": 3312,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 145,
+          "wotr": 14,
+          "remainder": 5,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 1008,
+          "remainderModels": 360,
+          "wotrPoints": 3920,
+          "remainderPoints": 1400
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 144,
+          "wotr": 14,
+          "remainder": 4,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 1008,
+          "remainderModels": 288,
+          "wotrPoints": 3920,
+          "remainderPoints": 1120
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 96,
+          "wotr": 9,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 432,
+          "remainderModels": 288,
+          "wotrPoints": 2115,
+          "remainderPoints": 1410
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 96,
+          "wotr": 9,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 432,
+          "remainderModels": 288,
+          "wotrPoints": 2115,
+          "remainderPoints": 1410
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 95,
+          "wotr": 9,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 432,
+          "remainderModels": 240,
+          "wotrPoints": 2115,
+          "remainderPoints": 1175
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 31,
+          "wotr": 3,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 30,
+          "wotr": 3,
+          "remainder": 0,
+          "unitPoints": 50
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 30,
+          "wotr": 3,
+          "remainder": 0,
+          "unitPoints": 150
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 30,
+          "wotr": 3,
+          "remainder": 0,
+          "unitPoints": 50
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 29,
+          "wotr": 2,
+          "remainder": 9,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Northmen",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 23710,
+      "originalModels": 3798,
+      "wotrPoints": 1895,
+      "wotrModels": 318,
+      "remainderPoints": 4760,
+      "remainderModels": 618,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 1895,
+      "retainingSpecialModels": 318,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 11,
+          "wotr": 1,
+          "remainder": 1,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 72,
+          "remainderModels": 72,
+          "wotrPoints": 280,
+          "remainderPoints": 280
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 10,
+          "wotr": 1,
+          "remainder": 0,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 72,
+          "remainderModels": 0,
+          "wotrPoints": 280,
+          "remainderPoints": 0
+        },
+        {
+          "id": "rider",
+          "formation": "Riders of Rohan Éored",
+          "original": 11,
+          "wotr": 1,
+          "remainder": 1,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 370,
+          "wotrModels": 18,
+          "remainderModels": 18,
+          "wotrPoints": 370,
+          "remainderPoints": 370
+        },
+        {
+          "id": "out",
+          "formation": "Outrider Éored",
+          "original": 10,
+          "wotr": 1,
+          "remainder": 0,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 260,
+          "wotrModels": 12,
+          "remainderModels": 0,
+          "wotrPoints": 260,
+          "remainderPoints": 0
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 14,
+          "wotr": 1,
+          "remainder": 4,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 48,
+          "remainderModels": 192,
+          "wotrPoints": 235,
+          "remainderPoints": 940
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 14,
+          "wotr": 1,
+          "remainder": 4,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 48,
+          "remainderModels": 192,
+          "wotrPoints": 235,
+          "remainderPoints": 940
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 13,
+          "wotr": 1,
+          "remainder": 3,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 48,
+          "remainderModels": 144,
+          "wotrPoints": 235,
+          "remainderPoints": 705
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "steeds",
+          "name": "Steeds of Pure Blood",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 100
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Mordor",
+      "side": "Evil",
+      "delayed": false,
+      "originalPoints": 383025,
+      "originalModels": 35526,
+      "wotrPoints": 34535,
+      "wotrModels": 3159,
+      "remainderPoints": 33480,
+      "remainderModels": 3496,
+      "specialPoints": 4195,
+      "specialModels": 440,
+      "retainingSpecialPoints": 38730,
+      "retainingSpecialModels": 3599,
+      "ordinary": [
+        {
+          "id": "orc",
+          "formation": "Mordor Orc Warband (shields)",
+          "original": 67,
+          "wotr": 6,
+          "remainder": 7,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 432,
+          "remainderModels": 504,
+          "wotrPoints": 2430,
+          "remainderPoints": 2835
+        },
+        {
+          "id": "orcbow",
+          "formation": "Mordor Orc Warband (bows)",
+          "original": 67,
+          "wotr": 6,
+          "remainder": 7,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 432,
+          "remainderModels": 504,
+          "wotrPoints": 2430,
+          "remainderPoints": 2835
+        },
+        {
+          "id": "mor",
+          "formation": "Morannon Orc Warband (shields)",
+          "original": 66,
+          "wotr": 6,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 375,
+          "wotrModels": 288,
+          "remainderModels": 288,
+          "wotrPoints": 2250,
+          "remainderPoints": 2250
+        },
+        {
+          "id": "track",
+          "formation": "Orc Tracker Warband",
+          "original": 67,
+          "wotr": 6,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 180,
+          "wotrModels": 288,
+          "remainderModels": 336,
+          "wotrPoints": 1080,
+          "remainderPoints": 1260
+        },
+        {
+          "id": "warg",
+          "formation": "Warg Rider Warband (shields)",
+          "original": 67,
+          "wotr": 6,
+          "remainder": 7,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 450,
+          "wotrModels": 108,
+          "remainderModels": 126,
+          "wotrPoints": 2700,
+          "remainderPoints": 3150
+        },
+        {
+          "id": "orcbase",
+          "formation": "Mordor Orc Warband (hand weapons only)",
+          "original": 67,
+          "wotr": 6,
+          "remainder": 7,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 360,
+          "wotrModels": 432,
+          "remainderModels": 504,
+          "wotrPoints": 2160,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "orc2h",
+          "formation": "Mordor Orc Warband (two-handed weapons)",
+          "original": 67,
+          "wotr": 6,
+          "remainder": 7,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 432,
+          "remainderModels": 504,
+          "wotrPoints": 2430,
+          "remainderPoints": 2835
+        },
+        {
+          "id": "morbase",
+          "formation": "Morannon Orc Warband (no shields)",
+          "original": 67,
+          "wotr": 6,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 345,
+          "wotrModels": 288,
+          "remainderModels": 336,
+          "wotrPoints": 2070,
+          "remainderPoints": 2415
+        },
+        {
+          "id": "wargbase",
+          "formation": "Warg Rider Warband (hand and thrown weapons)",
+          "original": 67,
+          "wotr": 6,
+          "remainder": 7,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 108,
+          "remainderModels": 126,
+          "wotrPoints": 2430,
+          "remainderPoints": 2835
+        },
+        {
+          "id": "wargbow",
+          "formation": "Warg Rider Warband (bows)",
+          "original": 66,
+          "wotr": 6,
+          "remainder": 6,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 450,
+          "wotrModels": 108,
+          "remainderModels": 108,
+          "wotrPoints": 2700,
+          "remainderPoints": 2700
+        },
+        {
+          "id": "stalk",
+          "formation": "Morgul Stalker Warband",
+          "original": 96,
+          "wotr": 9,
+          "remainder": 6,
+          "modelsPerFormation": 24,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 105,
+          "wotrModels": 216,
+          "remainderModels": 144,
+          "wotrPoints": 945,
+          "remainderPoints": 630
+        },
+        {
+          "id": "troll",
+          "formation": "Mordor Troll",
+          "original": 95,
+          "wotr": 9,
+          "remainder": 5,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 100,
+          "wotrModels": 9,
+          "remainderModels": 5,
+          "wotrPoints": 900,
+          "remainderPoints": 500
+        },
+        {
+          "id": "tdrum",
+          "formation": "Mordor Troll Drummer",
+          "original": 96,
+          "wotr": 9,
+          "remainder": 6,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 150,
+          "wotrModels": 9,
+          "remainderModels": 6,
+          "wotrPoints": 1350,
+          "remainderPoints": 900
+        },
+        {
+          "id": "tchief",
+          "formation": "Mordor Troll Chieftain",
+          "original": 95,
+          "wotr": 9,
+          "remainder": 5,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 200,
+          "wotrModels": 9,
+          "remainderModels": 5,
+          "wotrPoints": 1800,
+          "remainderPoints": 1000
+        },
+        {
+          "id": "cat",
+          "formation": "War Catapult Battery",
+          "original": 95,
+          "wotr": 9,
+          "remainder": 5,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 3,
+          "pointsPerFormation": 300,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 2700,
+          "remainderPoints": 1500
+        },
+        {
+          "id": "siege",
+          "formation": "Siege Bow Battery",
+          "original": 95,
+          "wotr": 9,
+          "remainder": 5,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 3,
+          "pointsPerFormation": 150,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 1350,
+          "remainderPoints": 750
+        },
+        {
+          "id": "ram",
+          "formation": "Mordor Battering Ram",
+          "original": 96,
+          "wotr": 9,
+          "remainder": 6,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 1,
+          "pointsPerFormation": 40,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 360,
+          "remainderPoints": 240
+        }
+      ],
+      "heroes": [
+        {
+          "id": "sauron",
+          "name": "Sauron",
+          "points": 500,
+          "models": 1
+        }
+      ],
+      "hosts": [
+        {
+          "id": "gorgoroth",
+          "name": "Gorgoroth Orc Horde",
+          "models": 144,
+          "engines": 0,
+          "points": 570,
+          "heroIds": [],
+          "members": [
+            {
+              "id": "gorgoroth",
+              "count": 1,
+              "points": 495,
+              "companies": 18
+            }
+          ]
+        },
+        {
+          "id": "black",
+          "name": "The Black Legion of Mordor",
+          "models": 295,
+          "engines": 0,
+          "points": 3125,
+          "heroIds": [],
+          "members": [
+            {
+              "id": "tchief",
+              "count": 1,
+              "points": 200,
+              "companies": 1
+            },
+            {
+              "id": "mor",
+              "count": 6,
+              "points": 2250,
+              "companies": 36
+            },
+            {
+              "id": "troll",
+              "count": 6,
+              "points": 600,
+              "companies": 6
+            }
+          ]
+        }
+      ],
+      "fates": [
+        {
+          "id": "blasted",
+          "name": "Blasted Stronghold",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "heads",
+          "name": "Severed Heads",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "despoil",
+          "name": "Despoilers of Cities",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "doom",
+          "name": "Doom and Despair",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "enamoured",
+          "name": "Enamoured of Evil Knowledge",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "spells",
+          "name": "Morgul-spells",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "eye",
+          "name": "The Eye of Sauron",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "death",
+          "name": "Death! Death! Death!",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "darkbanner",
+          "name": "Banner of Barad-dûr",
+          "original": 74,
+          "wotr": 7,
+          "remainder": 4,
+          "unitPoints": 50
+        },
+        {
+          "id": "nerve",
+          "name": "Faltering Nerve",
+          "original": 74,
+          "wotr": 7,
+          "remainder": 4,
+          "unitPoints": 50
+        },
+        {
+          "id": "sigil",
+          "name": "Sigil of Fallen Kings",
+          "original": 74,
+          "wotr": 7,
+          "remainder": 4,
+          "unitPoints": 50
+        },
+        {
+          "id": "armour",
+          "name": "Cursed Armour of Udûn",
+          "original": 74,
+          "wotr": 7,
+          "remainder": 4,
+          "unitPoints": 75
+        },
+        {
+          "id": "shrine",
+          "name": "Dark Shrine",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "dwarfbane",
+          "name": "Dwarfbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "greed",
+          "name": "Greed for Glory",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "morgul",
+          "name": "Morgul Blades",
+          "original": 76,
+          "wotr": 7,
+          "remainder": 6,
+          "unitPoints": 125
+        }
+      ],
+      "engineRemainder": 36,
+      "engineWotr": 63
+    },
+    {
+      "faction": "Harad",
+      "side": "Evil",
+      "delayed": false,
+      "originalPoints": 682340,
+      "originalModels": 66640,
+      "wotrPoints": 64640,
+      "wotrModels": 6306,
+      "remainderPoints": 28515,
+      "remainderModels": 2730,
+      "specialPoints": 7425,
+      "specialModels": 850,
+      "retainingSpecialPoints": 72065,
+      "retainingSpecialModels": 7156,
+      "ordinary": [
+        {
+          "id": "har",
+          "formation": "Haradrim Warband",
+          "original": 152,
+          "wotr": 15,
+          "remainder": 2,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 400,
+          "wotrModels": 1080,
+          "remainderModels": 144,
+          "wotrPoints": 6000,
+          "remainderPoints": 800
+        },
+        {
+          "id": "harbow",
+          "formation": "Haradrim Warband (bows)",
+          "original": 152,
+          "wotr": 15,
+          "remainder": 2,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 445,
+          "wotrModels": 1080,
+          "remainderModels": 144,
+          "wotrPoints": 6675,
+          "remainderPoints": 890
+        },
+        {
+          "id": "harc",
+          "formation": "Haradrim Raider Warband (lances, no bows)",
+          "original": 153,
+          "wotr": 15,
+          "remainder": 3,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 180,
+          "remainderModels": 36,
+          "wotrPoints": 3525,
+          "remainderPoints": 705
+        },
+        {
+          "id": "serp",
+          "formation": "Serpent Guard Warband",
+          "original": 153,
+          "wotr": 15,
+          "remainder": 3,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 330,
+          "wotrModels": 720,
+          "remainderModels": 144,
+          "wotrPoints": 4950,
+          "remainderPoints": 990
+        },
+        {
+          "id": "serpc",
+          "formation": "Serpent Rider Warband (lances, no bows)",
+          "original": 153,
+          "wotr": 15,
+          "remainder": 3,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 180,
+          "remainderModels": 36,
+          "wotrPoints": 4200,
+          "remainderPoints": 840
+        },
+        {
+          "id": "harcbow",
+          "formation": "Haradrim Raider Warband (bows and lances)",
+          "original": 153,
+          "wotr": 15,
+          "remainder": 3,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 265,
+          "wotrModels": 180,
+          "remainderModels": 36,
+          "wotrPoints": 3975,
+          "remainderPoints": 795
+        },
+        {
+          "id": "serpcbow",
+          "formation": "Serpent Rider Warband (bows and lances)",
+          "original": 153,
+          "wotr": 15,
+          "remainder": 3,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 310,
+          "wotrModels": 180,
+          "remainderModels": 36,
+          "wotrPoints": 4650,
+          "remainderPoints": 930
+        },
+        {
+          "id": "watch",
+          "formation": "Watcher Warband (hand weapons, no bows)",
+          "original": 119,
+          "wotr": 11,
+          "remainder": 9,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 140,
+          "wotrModels": 352,
+          "remainderModels": 288,
+          "wotrPoints": 1540,
+          "remainderPoints": 1260
+        },
+        {
+          "id": "half",
+          "formation": "Half Troll Warband (two-handed weapons)",
+          "original": 119,
+          "wotr": 11,
+          "remainder": 9,
+          "modelsPerFormation": 24,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 300,
+          "wotrModels": 264,
+          "remainderModels": 216,
+          "wotrPoints": 3300,
+          "remainderPoints": 2700
+        },
+        {
+          "id": "mah",
+          "formation": "Mahûd Warband (shields, no blowpipes)",
+          "original": 119,
+          "wotr": 11,
+          "remainder": 9,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 528,
+          "remainderModels": 432,
+          "wotrPoints": 3080,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "mahc",
+          "formation": "Mahûd Raider Warband (shields, no blowpipes)",
+          "original": 119,
+          "wotr": 11,
+          "remainder": 9,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 132,
+          "remainderModels": 108,
+          "wotrPoints": 3080,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "mum",
+          "formation": "War Mûmak of Harad",
+          "original": 119,
+          "wotr": 11,
+          "remainder": 9,
+          "modelsPerFormation": 14,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 250,
+          "wotrModels": 154,
+          "remainderModels": 126,
+          "wotrPoints": 2750,
+          "remainderPoints": 2250
+        },
+        {
+          "id": "watchbow",
+          "formation": "Watcher Warband (bows)",
+          "original": 119,
+          "wotr": 11,
+          "remainder": 9,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 160,
+          "wotrModels": 352,
+          "remainderModels": 288,
+          "wotrPoints": 1760,
+          "remainderPoints": 1440
+        },
+        {
+          "id": "halfbase",
+          "formation": "Half Troll Warband (hand weapons)",
+          "original": 119,
+          "wotr": 11,
+          "remainder": 9,
+          "modelsPerFormation": 24,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 285,
+          "wotrModels": 264,
+          "remainderModels": 216,
+          "wotrPoints": 3135,
+          "remainderPoints": 2565
+        },
+        {
+          "id": "mahblow",
+          "formation": "Mahûd Warband (blowpipes)",
+          "original": 118,
+          "wotr": 11,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 310,
+          "wotrModels": 528,
+          "remainderModels": 384,
+          "wotrPoints": 3410,
+          "remainderPoints": 2480
+        },
+        {
+          "id": "mahcblow",
+          "formation": "Mahûd Raider Warband (blowpipes)",
+          "original": 118,
+          "wotr": 11,
+          "remainder": 8,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 310,
+          "wotrModels": 132,
+          "remainderModels": 96,
+          "wotrPoints": 3410,
+          "remainderPoints": 2480
+        }
+      ],
+      "heroes": [],
+      "hosts": [
+        {
+          "id": "mahud",
+          "name": "Mahûd Wartribe",
+          "models": 278,
+          "engines": 0,
+          "points": 2605,
+          "heroIds": [],
+          "members": [
+            {
+              "id": "mah",
+              "count": 4,
+              "points": 1120,
+              "companies": 24
+            },
+            {
+              "id": "mahc",
+              "count": 2,
+              "points": 560,
+              "companies": 12
+            },
+            {
+              "id": "mum",
+              "count": 1,
+              "points": 250,
+              "companies": 1
+            },
+            {
+              "id": "half",
+              "count": 2,
+              "points": 600,
+              "companies": 6,
+              "profileReference": "Half Troll Warband (two-handed weapons) (WotR, p. 196)",
+              "displayLabel": "Far Haradrim Champions (two-handed weapons) [Half Troll Warband (two-handed weapons) (WotR, p. 196)]"
+            }
+          ]
+        },
+        {
+          "id": "mumak",
+          "name": "Mûmak War Herd",
+          "models": 84,
+          "engines": 0,
+          "points": 1600,
+          "heroIds": [],
+          "members": [
+            {
+              "id": "mum",
+              "count": 6,
+              "points": 1500,
+              "companies": 6
+            }
+          ]
+        },
+        {
+          "id": "karna",
+          "name": "The Host of Kârna",
+          "models": 488,
+          "engines": 0,
+          "points": 3220,
+          "heroIds": [],
+          "members": [
+            {
+              "id": "watch",
+              "count": 1,
+              "points": 140,
+              "companies": 4
+            },
+            {
+              "id": "har",
+              "count": 3,
+              "points": 1200,
+              "companies": 27
+            },
+            {
+              "id": "harbow",
+              "count": 3,
+              "points": 1335,
+              "companies": 27
+            },
+            {
+              "id": "harc",
+              "count": 2,
+              "points": 470,
+              "companies": 12
+            }
+          ]
+        }
+      ],
+      "fates": [
+        {
+          "id": "halls",
+          "name": "Unhallowed Halls",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "scorpion",
+          "name": "Black Scorpion Venom",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "fear",
+          "name": "Fear and Doubt",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "beastmaster",
+          "name": "Mahûd Beastmaster",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "tusk",
+          "name": "Tusk Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "pride",
+          "name": "Warrior Pride",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "serpentbanner",
+          "name": "Banner of the Serpent Lord",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "poison",
+          "name": "Poisoned Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "darkbanner",
+          "name": "Banner of Barad-dûr",
+          "original": 134,
+          "wotr": 13,
+          "remainder": 4,
+          "unitPoints": 50
+        },
+        {
+          "id": "nerve",
+          "name": "Faltering Nerve",
+          "original": 134,
+          "wotr": 13,
+          "remainder": 4,
+          "unitPoints": 50
+        },
+        {
+          "id": "sigil",
+          "name": "Sigil of Fallen Kings",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "armour",
+          "name": "Cursed Armour of Udûn",
+          "original": 135,
+          "wotr": 13,
+          "remainder": 5,
+          "unitPoints": 75
+        },
+        {
+          "id": "shrine",
+          "name": "Dark Shrine",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "dwarfbane",
+          "name": "Dwarfbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "greed",
+          "name": "Greed for Glory",
+          "original": 134,
+          "wotr": 13,
+          "remainder": 4,
+          "unitPoints": 100
+        },
+        {
+          "id": "morgul",
+          "name": "Morgul Blades",
+          "original": 134,
+          "wotr": 13,
+          "remainder": 4,
+          "unitPoints": 125
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Khand",
+      "side": "Evil",
+      "delayed": false,
+      "originalPoints": 375625,
+      "originalModels": 34520,
+      "wotrPoints": 37225,
+      "wotrModels": 3440,
+      "remainderPoints": 3375,
+      "remainderModels": 120,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 37225,
+      "retainingSpecialModels": 3440,
+      "ordinary": [
+        {
+          "id": "khand",
+          "formation": "Khandish Mercenary Warband (two-handed weapons)",
+          "original": 311,
+          "wotr": 31,
+          "remainder": 1,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 250,
+          "wotrModels": 1488,
+          "remainderModels": 48,
+          "wotrPoints": 7750,
+          "remainderPoints": 250
+        },
+        {
+          "id": "khandbow",
+          "formation": "Khandish Mercenary Warband (bows)",
+          "original": 311,
+          "wotr": 31,
+          "remainder": 1,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 250,
+          "wotrModels": 1488,
+          "remainderModels": 48,
+          "wotrPoints": 7750,
+          "remainderPoints": 250
+        },
+        {
+          "id": "khandc",
+          "formation": "Khandish Mercenary Raiders",
+          "original": 311,
+          "wotr": 31,
+          "remainder": 1,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 250,
+          "wotrModels": 372,
+          "remainderModels": 12,
+          "wotrPoints": 7750,
+          "remainderPoints": 250
+        },
+        {
+          "id": "chariot",
+          "formation": "Khandish Charioteer",
+          "original": 466,
+          "wotr": 46,
+          "remainder": 6,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 100,
+          "wotrModels": 46,
+          "remainderModels": 6,
+          "wotrPoints": 4600,
+          "remainderPoints": 600
+        },
+        {
+          "id": "chariotking",
+          "formation": "Khandish King on chariot",
+          "original": 466,
+          "wotr": 46,
+          "remainder": 6,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 150,
+          "wotrModels": 46,
+          "remainderModels": 6,
+          "wotrPoints": 6900,
+          "remainderPoints": 900
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "darkbanner",
+          "name": "Banner of Barad-dûr",
+          "original": 94,
+          "wotr": 9,
+          "remainder": 4,
+          "unitPoints": 50
+        },
+        {
+          "id": "nerve",
+          "name": "Faltering Nerve",
+          "original": 91,
+          "wotr": 9,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "sigil",
+          "name": "Sigil of Fallen Kings",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "armour",
+          "name": "Cursed Armour of Udûn",
+          "original": 94,
+          "wotr": 9,
+          "remainder": 4,
+          "unitPoints": 75
+        },
+        {
+          "id": "shrine",
+          "name": "Dark Shrine",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "dwarfbane",
+          "name": "Dwarfbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "greed",
+          "name": "Greed for Glory",
+          "original": 92,
+          "wotr": 9,
+          "remainder": 2,
+          "unitPoints": 100
+        },
+        {
+          "id": "morgul",
+          "name": "Morgul Blades",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 125
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Dunlending ancestors",
+      "side": "Evil",
+      "delayed": false,
+      "originalPoints": 83035,
+      "originalModels": 19848,
+      "wotrPoints": 7075,
+      "wotrModels": 1704,
+      "remainderPoints": 12285,
+      "remainderModels": 2808,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 7075,
+      "retainingSpecialModels": 1704,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 79,
+          "wotr": 7,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 504,
+          "remainderModels": 648,
+          "wotrPoints": 1960,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 79,
+          "wotr": 7,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 504,
+          "remainderModels": 648,
+          "wotrPoints": 1960,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 40,
+          "wotr": 4,
+          "remainder": 0,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 192,
+          "remainderModels": 0,
+          "wotrPoints": 940,
+          "remainderPoints": 0
+        },
+        {
+          "id": "wild",
+          "formation": "Wild Men of Dunland",
+          "original": 39,
+          "wotr": 3,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 135,
+          "wotrModels": 216,
+          "remainderModels": 648,
+          "wotrPoints": 405,
+          "remainderPoints": 1215
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 39,
+          "wotr": 3,
+          "remainder": 9,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 144,
+          "remainderModels": 432,
+          "wotrPoints": 705,
+          "remainderPoints": 2115
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 39,
+          "wotr": 3,
+          "remainder": 9,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 144,
+          "remainderModels": 432,
+          "wotrPoints": 705,
+          "remainderPoints": 2115
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "greed",
+          "name": "Greed for Glory",
+          "original": 19,
+          "wotr": 1,
+          "remainder": 9,
+          "unitPoints": 100
+        },
+        {
+          "id": "nerve",
+          "name": "Faltering Nerve",
+          "original": 19,
+          "wotr": 1,
+          "remainder": 9,
+          "unitPoints": 50
+        },
+        {
+          "id": "armour",
+          "name": "Cursed Armour of Udûn",
+          "original": 21,
+          "wotr": 2,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "darkbanner",
+          "name": "Banner of Barad-dûr",
+          "original": 20,
+          "wotr": 2,
+          "remainder": 0,
+          "unitPoints": 50
+        },
+        {
+          "id": "morgul",
+          "name": "Morgul Blades",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 125
+        },
+        {
+          "id": "sigil",
+          "name": "Sigil of Fallen Kings",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "shrine",
+          "name": "Dark Shrine",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "dwarfbane",
+          "name": "Dwarfbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Men of Eryn Vorn",
+      "side": "Evil",
+      "delayed": false,
+      "originalPoints": 9105,
+      "originalModels": 2136,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 9105,
+      "remainderModels": 2136,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 0,
+      "retainingSpecialModels": 0,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 9,
+          "wotr": 0,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 0,
+          "remainderModels": 648,
+          "wotrPoints": 0,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 0,
+          "remainderModels": 576,
+          "wotrPoints": 0,
+          "remainderPoints": 2240
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 1175
+        },
+        {
+          "id": "wild",
+          "formation": "Wild Men of Dunland",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 135,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 540
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 192,
+          "wotrPoints": 0,
+          "remainderPoints": 940
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 192,
+          "wotrPoints": 0,
+          "remainderPoints": 940
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "greed",
+          "name": "Greed for Glory",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 100
+        },
+        {
+          "id": "nerve",
+          "name": "Faltering Nerve",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "armour",
+          "name": "Cursed Armour of Udûn",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "darkbanner",
+          "name": "Banner of Barad-dûr",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "morgul",
+          "name": "Morgul Blades",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 125
+        },
+        {
+          "id": "sigil",
+          "name": "Sigil of Fallen Kings",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "shrine",
+          "name": "Dark Shrine",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "dwarfbane",
+          "name": "Dwarfbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "White Mountains and Calenardhon",
+      "side": "Evil",
+      "delayed": false,
+      "originalPoints": 61810,
+      "originalModels": 14832,
+      "wotrPoints": 4890,
+      "wotrModels": 1224,
+      "remainderPoints": 12910,
+      "remainderModels": 2592,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 4890,
+      "retainingSpecialModels": 1224,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 59,
+          "wotr": 5,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 360,
+          "remainderModels": 648,
+          "wotrPoints": 1400,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 59,
+          "wotr": 5,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 360,
+          "remainderModels": 648,
+          "wotrPoints": 1400,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 29,
+          "wotr": 2,
+          "remainder": 9,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 96,
+          "remainderModels": 432,
+          "wotrPoints": 470,
+          "remainderPoints": 2115
+        },
+        {
+          "id": "wild",
+          "formation": "Wild Men of Dunland",
+          "original": 30,
+          "wotr": 3,
+          "remainder": 0,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 135,
+          "wotrModels": 216,
+          "remainderModels": 0,
+          "wotrPoints": 405,
+          "remainderPoints": 0
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 29,
+          "wotr": 2,
+          "remainder": 9,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 96,
+          "remainderModels": 432,
+          "wotrPoints": 470,
+          "remainderPoints": 2115
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 29,
+          "wotr": 2,
+          "remainder": 9,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 96,
+          "remainderModels": 432,
+          "wotrPoints": 470,
+          "remainderPoints": 2115
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "greed",
+          "name": "Greed for Glory",
+          "original": 14,
+          "wotr": 1,
+          "remainder": 4,
+          "unitPoints": 100
+        },
+        {
+          "id": "nerve",
+          "name": "Faltering Nerve",
+          "original": 14,
+          "wotr": 1,
+          "remainder": 4,
+          "unitPoints": 50
+        },
+        {
+          "id": "armour",
+          "name": "Cursed Armour of Udûn",
+          "original": 14,
+          "wotr": 1,
+          "remainder": 4,
+          "unitPoints": 75
+        },
+        {
+          "id": "darkbanner",
+          "name": "Banner of Barad-dûr",
+          "original": 15,
+          "wotr": 1,
+          "remainder": 5,
+          "unitPoints": 50
+        },
+        {
+          "id": "morgul",
+          "name": "Morgul Blades",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 125
+        },
+        {
+          "id": "sigil",
+          "name": "Sigil of Fallen Kings",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "shrine",
+          "name": "Dark Shrine",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "dwarfbane",
+          "name": "Dwarfbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Iron Hills",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 28250,
+      "originalModels": 3031,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 28250,
+      "remainderModels": 3031,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 0,
+      "retainingSpecialModels": 0,
+      "ordinary": [
+        {
+          "id": "dw",
+          "formation": "Dwarf Warrior Kinband (shields)",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 384,
+          "wotrPoints": 0,
+          "remainderPoints": 2920
+        },
+        {
+          "id": "dwa",
+          "formation": "Dwarf Archer Kinband",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 335,
+          "wotrModels": 0,
+          "remainderModels": 384,
+          "wotrPoints": 0,
+          "remainderPoints": 2680
+        },
+        {
+          "id": "dwr",
+          "formation": "Dwarf Ranger Kinband (bows)",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 305,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 2135
+        },
+        {
+          "id": "dw2h",
+          "formation": "Dwarf Warrior Kinband (two-handed weapons)",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 2555
+        },
+        {
+          "id": "dwrbase",
+          "formation": "Dwarf Ranger Kinband (hand and thrown weapons)",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 275,
+          "wotrModels": 0,
+          "remainderModels": 384,
+          "wotrPoints": 0,
+          "remainderPoints": 2200
+        },
+        {
+          "id": "dwr2h",
+          "formation": "Dwarf Ranger Kinband (two-handed weapons)",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 305,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 2135
+        },
+        {
+          "id": "khaz",
+          "formation": "Khazâd Guard Kinband",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 325,
+          "wotrModels": 0,
+          "remainderModels": 224,
+          "wotrPoints": 0,
+          "remainderPoints": 2275
+        },
+        {
+          "id": "iron",
+          "formation": "Iron Guard Kinband",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 325,
+          "wotrModels": 0,
+          "remainderModels": 224,
+          "wotrPoints": 0,
+          "remainderPoints": 2275
+        },
+        {
+          "id": "vault",
+          "formation": "Vault Warden Kinband",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 24,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 210,
+          "wotrModels": 0,
+          "remainderModels": 192,
+          "wotrPoints": 0,
+          "remainderPoints": 1680
+        },
+        {
+          "id": "dball",
+          "formation": "Dwarf Ballista",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 3,
+          "pointsPerFormation": 180,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 0,
+          "remainderPoints": 1440
+        },
+        {
+          "id": "anc",
+          "formation": "Iron Guard Ancients",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 224,
+          "wotrPoints": 0,
+          "remainderPoints": 2555
+        },
+        {
+          "id": "king",
+          "formation": "King's Champion",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 175,
+          "wotrModels": 0,
+          "remainderModels": 7,
+          "wotrPoints": 0,
+          "remainderPoints": 1225
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 100
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 100
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 150
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 24,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Northern Longbeards",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 28250,
+      "originalModels": 3031,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 28250,
+      "remainderModels": 3031,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 0,
+      "retainingSpecialModels": 0,
+      "ordinary": [
+        {
+          "id": "dw",
+          "formation": "Dwarf Warrior Kinband (shields)",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 384,
+          "wotrPoints": 0,
+          "remainderPoints": 2920
+        },
+        {
+          "id": "dwa",
+          "formation": "Dwarf Archer Kinband",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 335,
+          "wotrModels": 0,
+          "remainderModels": 384,
+          "wotrPoints": 0,
+          "remainderPoints": 2680
+        },
+        {
+          "id": "dwr",
+          "formation": "Dwarf Ranger Kinband (bows)",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 305,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 2135
+        },
+        {
+          "id": "dw2h",
+          "formation": "Dwarf Warrior Kinband (two-handed weapons)",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 2555
+        },
+        {
+          "id": "dwrbase",
+          "formation": "Dwarf Ranger Kinband (hand and thrown weapons)",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 275,
+          "wotrModels": 0,
+          "remainderModels": 384,
+          "wotrPoints": 0,
+          "remainderPoints": 2200
+        },
+        {
+          "id": "dwr2h",
+          "formation": "Dwarf Ranger Kinband (two-handed weapons)",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 305,
+          "wotrModels": 0,
+          "remainderModels": 336,
+          "wotrPoints": 0,
+          "remainderPoints": 2135
+        },
+        {
+          "id": "khaz",
+          "formation": "Khazâd Guard Kinband",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 325,
+          "wotrModels": 0,
+          "remainderModels": 224,
+          "wotrPoints": 0,
+          "remainderPoints": 2275
+        },
+        {
+          "id": "iron",
+          "formation": "Iron Guard Kinband",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 325,
+          "wotrModels": 0,
+          "remainderModels": 224,
+          "wotrPoints": 0,
+          "remainderPoints": 2275
+        },
+        {
+          "id": "vault",
+          "formation": "Vault Warden Kinband",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 24,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 210,
+          "wotrModels": 0,
+          "remainderModels": 192,
+          "wotrPoints": 0,
+          "remainderPoints": 1680
+        },
+        {
+          "id": "dball",
+          "formation": "Dwarf Ballista",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 3,
+          "pointsPerFormation": 180,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 0,
+          "remainderPoints": 1440
+        },
+        {
+          "id": "anc",
+          "formation": "Iron Guard Ancients",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 224,
+          "wotrPoints": 0,
+          "remainderPoints": 2555
+        },
+        {
+          "id": "king",
+          "formation": "King's Champion",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 175,
+          "wotrModels": 0,
+          "remainderModels": 7,
+          "wotrPoints": 0,
+          "remainderPoints": 1225
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 100
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 100
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 150
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 24,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Iron Hills Orcs",
+      "side": "Evil",
+      "delayed": false,
+      "originalPoints": 17115,
+      "originalModels": 1406,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 17115,
+      "remainderModels": 1406,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 0,
+      "retainingSpecialModels": 0,
+      "ordinary": [
+        {
+          "id": "gob",
+          "formation": "Moria Goblin Warband (shields)",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 1620
+        },
+        {
+          "id": "gobbow",
+          "formation": "Moria Goblin Warband (shortbows)",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 1620
+        },
+        {
+          "id": "prowler",
+          "formation": "Moria Prowler Warband",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 0,
+          "remainderModels": 216,
+          "wotrPoints": 0,
+          "remainderPoints": 1215
+        },
+        {
+          "id": "pack",
+          "formation": "Warg Pack",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 230,
+          "wotrModels": 0,
+          "remainderModels": 54,
+          "wotrPoints": 0,
+          "remainderPoints": 690
+        },
+        {
+          "id": "spider",
+          "formation": "Giant Spider Brood",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 315,
+          "wotrModels": 0,
+          "remainderModels": 72,
+          "wotrPoints": 0,
+          "remainderPoints": 1260
+        },
+        {
+          "id": "bats",
+          "formation": "Cloud of Bats",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 315,
+          "wotrModels": 0,
+          "remainderModels": 72,
+          "wotrPoints": 0,
+          "remainderPoints": 1260
+        },
+        {
+          "id": "gobbase",
+          "formation": "Moria Goblin Warband (hand weapons, no shields)",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 360,
+          "wotrModels": 0,
+          "remainderModels": 216,
+          "wotrPoints": 0,
+          "remainderPoints": 1080
+        },
+        {
+          "id": "queen",
+          "formation": "Spider Queen",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 145,
+          "wotrModels": 0,
+          "remainderModels": 3,
+          "wotrPoints": 0,
+          "remainderPoints": 435
+        },
+        {
+          "id": "cave",
+          "formation": "Cave Troll",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 75,
+          "wotrModels": 0,
+          "remainderModels": 3,
+          "wotrPoints": 0,
+          "remainderPoints": 225
+        },
+        {
+          "id": "giant",
+          "formation": "Stone Giant",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 250,
+          "wotrModels": 0,
+          "remainderModels": 3,
+          "wotrPoints": 0,
+          "remainderPoints": 750
+        },
+        {
+          "id": "brood",
+          "formation": "Spider Broodling Swarm",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 240,
+          "wotrModels": 0,
+          "remainderModels": 36,
+          "wotrPoints": 0,
+          "remainderPoints": 720
+        },
+        {
+          "id": "blackshield",
+          "formation": "Gundabad Blackshields",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 0,
+          "remainderModels": 144,
+          "wotrPoints": 0,
+          "remainderPoints": 810
+        },
+        {
+          "id": "drake",
+          "formation": "Cave Drake",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 160,
+          "wotrModels": 0,
+          "remainderModels": 3,
+          "wotrPoints": 0,
+          "remainderPoints": 480
+        },
+        {
+          "id": "dragon",
+          "formation": "Dragon of Ancient Times",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 400,
+          "wotrModels": 0,
+          "remainderModels": 3,
+          "wotrPoints": 0,
+          "remainderPoints": 1200
+        },
+        {
+          "id": "dragonmagic",
+          "formation": "Dragon of Ancient Times (magic upgrade)",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 475,
+          "wotrModels": 0,
+          "remainderModels": 3,
+          "wotrPoints": 0,
+          "remainderPoints": 1425
+        },
+        {
+          "id": "balrog",
+          "formation": "Balrog of Morgoth",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 500,
+          "wotrModels": 0,
+          "remainderModels": 2,
+          "wotrPoints": 0,
+          "remainderPoints": 1000
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "dwarfbane",
+          "name": "Dwarfbane Weapons",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "unitPoints": 100
+        },
+        {
+          "id": "armour",
+          "name": "Cursed Armour of Udûn",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "unitPoints": 75
+        },
+        {
+          "id": "nerve",
+          "name": "Faltering Nerve",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "greed",
+          "name": "Greed for Glory",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "sigil",
+          "name": "Sigil of Fallen Kings",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "morgul",
+          "name": "Morgul Blades",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 125
+        },
+        {
+          "id": "shrine",
+          "name": "Dark Shrine",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Northern mountain Orcs",
+      "side": "Evil",
+      "delayed": false,
+      "originalPoints": 87545,
+      "originalModels": 7935,
+      "wotrPoints": 5135,
+      "wotrModels": 432,
+      "remainderPoints": 36195,
+      "remainderModels": 3615,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 5135,
+      "retainingSpecialModels": 432,
+      "ordinary": [
+        {
+          "id": "gob",
+          "formation": "Moria Goblin Warband (shields)",
+          "original": 19,
+          "wotr": 1,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 72,
+          "remainderModels": 648,
+          "wotrPoints": 405,
+          "remainderPoints": 3645
+        },
+        {
+          "id": "gobbow",
+          "formation": "Moria Goblin Warband (shortbows)",
+          "original": 19,
+          "wotr": 1,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 72,
+          "remainderModels": 648,
+          "wotrPoints": 405,
+          "remainderPoints": 3645
+        },
+        {
+          "id": "prowler",
+          "formation": "Moria Prowler Warband",
+          "original": 19,
+          "wotr": 1,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 72,
+          "remainderModels": 648,
+          "wotrPoints": 405,
+          "remainderPoints": 3645
+        },
+        {
+          "id": "pack",
+          "formation": "Warg Pack",
+          "original": 18,
+          "wotr": 1,
+          "remainder": 8,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 230,
+          "wotrModels": 18,
+          "remainderModels": 144,
+          "wotrPoints": 230,
+          "remainderPoints": 1840
+        },
+        {
+          "id": "spider",
+          "formation": "Giant Spider Brood",
+          "original": 19,
+          "wotr": 1,
+          "remainder": 9,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 315,
+          "wotrModels": 18,
+          "remainderModels": 162,
+          "wotrPoints": 315,
+          "remainderPoints": 2835
+        },
+        {
+          "id": "bats",
+          "formation": "Cloud of Bats",
+          "original": 19,
+          "wotr": 1,
+          "remainder": 9,
+          "modelsPerFormation": 18,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 315,
+          "wotrModels": 18,
+          "remainderModels": 162,
+          "wotrPoints": 315,
+          "remainderPoints": 2835
+        },
+        {
+          "id": "gobbase",
+          "formation": "Moria Goblin Warband (hand weapons, no shields)",
+          "original": 19,
+          "wotr": 1,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 360,
+          "wotrModels": 72,
+          "remainderModels": 648,
+          "wotrPoints": 360,
+          "remainderPoints": 3240
+        },
+        {
+          "id": "queen",
+          "formation": "Spider Queen",
+          "original": 17,
+          "wotr": 1,
+          "remainder": 7,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 145,
+          "wotrModels": 1,
+          "remainderModels": 7,
+          "wotrPoints": 145,
+          "remainderPoints": 1015
+        },
+        {
+          "id": "cave",
+          "formation": "Cave Troll",
+          "original": 17,
+          "wotr": 1,
+          "remainder": 7,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 75,
+          "wotrModels": 1,
+          "remainderModels": 7,
+          "wotrPoints": 75,
+          "remainderPoints": 525
+        },
+        {
+          "id": "giant",
+          "formation": "Stone Giant",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 250,
+          "wotrModels": 1,
+          "remainderModels": 6,
+          "wotrPoints": 250,
+          "remainderPoints": 1500
+        },
+        {
+          "id": "brood",
+          "formation": "Spider Broodling Swarm",
+          "original": 17,
+          "wotr": 1,
+          "remainder": 7,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 240,
+          "wotrModels": 12,
+          "remainderModels": 84,
+          "wotrPoints": 240,
+          "remainderPoints": 1680
+        },
+        {
+          "id": "blackshield",
+          "formation": "Gundabad Blackshields",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 405,
+          "wotrModels": 72,
+          "remainderModels": 432,
+          "wotrPoints": 405,
+          "remainderPoints": 2430
+        },
+        {
+          "id": "drake",
+          "formation": "Cave Drake",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 160,
+          "wotrModels": 1,
+          "remainderModels": 6,
+          "wotrPoints": 160,
+          "remainderPoints": 960
+        },
+        {
+          "id": "dragon",
+          "formation": "Dragon of Ancient Times",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 400,
+          "wotrModels": 1,
+          "remainderModels": 6,
+          "wotrPoints": 400,
+          "remainderPoints": 2400
+        },
+        {
+          "id": "dragonmagic",
+          "formation": "Dragon of Ancient Times (magic upgrade)",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 475,
+          "wotrModels": 1,
+          "remainderModels": 6,
+          "wotrPoints": 475,
+          "remainderPoints": 2850
+        },
+        {
+          "id": "balrog",
+          "formation": "Balrog of Morgoth",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 500,
+          "wotrModels": 0,
+          "remainderModels": 1,
+          "wotrPoints": 0,
+          "remainderPoints": 500
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "dwarfbane",
+          "name": "Dwarfbane Weapons",
+          "original": 22,
+          "wotr": 2,
+          "remainder": 2,
+          "unitPoints": 100
+        },
+        {
+          "id": "armour",
+          "name": "Cursed Armour of Udûn",
+          "original": 21,
+          "wotr": 2,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "nerve",
+          "name": "Faltering Nerve",
+          "original": 21,
+          "wotr": 2,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "greed",
+          "name": "Greed for Glory",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "sigil",
+          "name": "Sigil of Fallen Kings",
+          "original": 20,
+          "wotr": 2,
+          "remainder": 0,
+          "unitPoints": 50
+        },
+        {
+          "id": "morgul",
+          "name": "Morgul Blades",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 125
+        },
+        {
+          "id": "shrine",
+          "name": "Dark Shrine",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Rhun",
+      "side": "Evil",
+      "delayed": false,
+      "originalPoints": 816135,
+      "originalModels": 68280,
+      "wotrPoints": 80145,
+      "wotrModels": 6708,
+      "remainderPoints": 14685,
+      "remainderModels": 1200,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 80145,
+      "retainingSpecialModels": 6708,
+      "ordinary": [
+        {
+          "id": "east",
+          "formation": "Easterling Cohort (pikes)",
+          "original": 438,
+          "wotr": 43,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 445,
+          "wotrModels": 2064,
+          "remainderModels": 384,
+          "wotrPoints": 19135,
+          "remainderPoints": 3560
+        },
+        {
+          "id": "eastbow",
+          "formation": "Easterling Archer Cohort",
+          "original": 437,
+          "wotr": 43,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 410,
+          "wotrModels": 2064,
+          "remainderModels": 336,
+          "wotrPoints": 17630,
+          "remainderPoints": 2870
+        },
+        {
+          "id": "eastc",
+          "formation": "Easterling Kataphrakt Cohort",
+          "original": 438,
+          "wotr": 43,
+          "remainder": 8,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 445,
+          "wotrModels": 516,
+          "remainderModels": 96,
+          "wotrPoints": 19135,
+          "remainderPoints": 3560
+        },
+        {
+          "id": "eastbase",
+          "formation": "Easterling Cohort (hand weapons and shields)",
+          "original": 438,
+          "wotr": 43,
+          "remainder": 8,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 415,
+          "wotrModels": 2064,
+          "remainderModels": 384,
+          "wotrPoints": 17845,
+          "remainderPoints": 3320
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "darkbanner",
+          "name": "Banner of Barad-dûr",
+          "original": 163,
+          "wotr": 16,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "nerve",
+          "name": "Faltering Nerve",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "sigil",
+          "name": "Sigil of Fallen Kings",
+          "original": 161,
+          "wotr": 16,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "armour",
+          "name": "Cursed Armour of Udûn",
+          "original": 163,
+          "wotr": 16,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "shrine",
+          "name": "Dark Shrine",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "dwarfbane",
+          "name": "Dwarfbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "greed",
+          "name": "Greed for Glory",
+          "original": 162,
+          "wotr": 16,
+          "remainder": 2,
+          "unitPoints": 100
+        },
+        {
+          "id": "morgul",
+          "name": "Morgul Blades",
+          "original": 164,
+          "wotr": 16,
+          "remainder": 4,
+          "unitPoints": 125
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Greenwood",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 506170,
+      "originalModels": 58802,
+      "wotrPoints": 49725,
+      "wotrModels": 5792,
+      "remainderPoints": 5805,
+      "remainderModels": 528,
+      "specialPoints": 3115,
+      "specialModels": 354,
+      "retainingSpecialPoints": 52840,
+      "retainingSpecialModels": 6146,
+      "ordinary": [
+        {
+          "id": "wood",
+          "formation": "Wood Elf Warband (glaives)",
+          "original": 244,
+          "wotr": 24,
+          "remainder": 4,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 370,
+          "wotrModels": 1152,
+          "remainderModels": 192,
+          "wotrPoints": 8880,
+          "remainderPoints": 1480
+        },
+        {
+          "id": "woodbow",
+          "formation": "Wood Elf Warband (longbows)",
+          "original": 244,
+          "wotr": 24,
+          "remainder": 4,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 370,
+          "wotrModels": 1152,
+          "remainderModels": 192,
+          "wotrPoints": 8880,
+          "remainderPoints": 1480
+        },
+        {
+          "id": "woodbase",
+          "formation": "Wood Elf Warband (hand and thrown weapons)",
+          "original": 243,
+          "wotr": 24,
+          "remainder": 3,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 340,
+          "wotrModels": 1152,
+          "remainderModels": 144,
+          "wotrPoints": 8160,
+          "remainderPoints": 1020
+        },
+        {
+          "id": "sent",
+          "formation": "Mirkwood Sentinels",
+          "original": 730,
+          "wotr": 73,
+          "remainder": 0,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 285,
+          "wotrModels": 2336,
+          "remainderModels": 0,
+          "wotrPoints": 20805,
+          "remainderPoints": 0
+        }
+      ],
+      "heroes": [
+        {
+          "id": "thran",
+          "name": "Thranduil",
+          "points": 125,
+          "models": 1
+        }
+      ],
+      "hosts": [
+        {
+          "id": "thranduil",
+          "name": "Thranduil’s Host",
+          "models": 353,
+          "engines": 0,
+          "points": 2990,
+          "heroIds": [
+            "oropher"
+          ],
+          "members": [
+            {
+              "id": "wood",
+              "count": 3,
+              "points": 1110,
+              "companies": 18
+            },
+            {
+              "id": "woodbow",
+              "count": 3,
+              "points": 1110,
+              "companies": 18
+            },
+            {
+              "id": "sent",
+              "count": 2,
+              "points": 570,
+              "companies": 8,
+              "profileReference": "Mirkwood Sentinels (WotR, p. 122)",
+              "displayLabel": "Greenwood Sentinels [Mirkwood Sentinels (WotR, p. 122)]"
+            }
+          ]
+        }
+      ],
+      "fates": [
+        {
+          "id": "haven",
+          "name": "Sacred Haven",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "spiderbane",
+          "name": "Spiderbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 80,
+          "wotr": 8,
+          "remainder": 0,
+          "unitPoints": 25
+        },
+        {
+          "id": "firstborn",
+          "name": "Wisdom of the Firstborn",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "stone",
+          "name": "Enchanted Stone",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "cloaks",
+          "name": "Galadhrim Cloaks",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 82,
+          "wotr": 8,
+          "remainder": 2,
+          "unitPoints": 75
+        },
+        {
+          "id": "star",
+          "name": "Star-glass",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 125
+        },
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 81,
+          "wotr": 8,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "inner",
+          "name": "Inner Glory",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 80,
+          "wotr": 8,
+          "remainder": 0,
+          "unitPoints": 50
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 83,
+          "wotr": 8,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 82,
+          "wotr": 8,
+          "remainder": 2,
+          "unitPoints": 100
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        },
+        {
+          "id": "athelas",
+          "name": "Athelas",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Blue Mountains Dwarves",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 20415,
+      "originalModels": 2205,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 20415,
+      "remainderModels": 2205,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 0,
+      "retainingSpecialModels": 0,
+      "ordinary": [
+        {
+          "id": "dw",
+          "formation": "Dwarf Warrior Kinband (shields)",
+          "original": 6,
+          "wotr": 0,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 2190
+        },
+        {
+          "id": "dwa",
+          "formation": "Dwarf Archer Kinband",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 335,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 1675
+        },
+        {
+          "id": "dwr",
+          "formation": "Dwarf Ranger Kinband (bows)",
+          "original": 6,
+          "wotr": 0,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 305,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 1830
+        },
+        {
+          "id": "dw2h",
+          "formation": "Dwarf Warrior Kinband (two-handed weapons)",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 1825
+        },
+        {
+          "id": "dwrbase",
+          "formation": "Dwarf Ranger Kinband (hand and thrown weapons)",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 275,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 1375
+        },
+        {
+          "id": "dwr2h",
+          "formation": "Dwarf Ranger Kinband (two-handed weapons)",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 305,
+          "wotrModels": 0,
+          "remainderModels": 240,
+          "wotrPoints": 0,
+          "remainderPoints": 1525
+        },
+        {
+          "id": "khaz",
+          "formation": "Khazâd Guard Kinband",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 325,
+          "wotrModels": 0,
+          "remainderModels": 160,
+          "wotrPoints": 0,
+          "remainderPoints": 1625
+        },
+        {
+          "id": "iron",
+          "formation": "Iron Guard Kinband",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 325,
+          "wotrModels": 0,
+          "remainderModels": 128,
+          "wotrPoints": 0,
+          "remainderPoints": 1300
+        },
+        {
+          "id": "vault",
+          "formation": "Vault Warden Kinband",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 24,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 210,
+          "wotrModels": 0,
+          "remainderModels": 120,
+          "wotrPoints": 0,
+          "remainderPoints": 1050
+        },
+        {
+          "id": "dball",
+          "formation": "Dwarf Ballista",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 3,
+          "pointsPerFormation": 180,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 0,
+          "remainderPoints": 900
+        },
+        {
+          "id": "anc",
+          "formation": "Iron Guard Ancients",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 365,
+          "wotrModels": 0,
+          "remainderModels": 128,
+          "wotrPoints": 0,
+          "remainderPoints": 1460
+        },
+        {
+          "id": "king",
+          "formation": "King's Champion",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 1,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 175,
+          "wotrModels": 0,
+          "remainderModels": 5,
+          "wotrPoints": 0,
+          "remainderPoints": 875
+        },
+        {
+          "id": "ered",
+          "formation": "Ered Luin Rangers",
+          "original": 4,
+          "wotr": 0,
+          "remainder": 4,
+          "modelsPerFormation": 32,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 340,
+          "wotrModels": 0,
+          "remainderModels": 128,
+          "wotrPoints": 0,
+          "remainderPoints": 1360
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "trollbane",
+          "name": "Trollbane Weapons",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 100
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 100
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 75
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "unitPoints": 75
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "longbows",
+          "name": "Galadhrim Longbows",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "seat",
+          "name": "Seat of Ancient Power",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 100
+        }
+      ],
+      "engineRemainder": 15,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Calenardhon allies",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 10100,
+      "originalModels": 2232,
+      "wotrPoints": 280,
+      "wotrModels": 72,
+      "remainderPoints": 7300,
+      "remainderModels": 1512,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 280,
+      "retainingSpecialModels": 72,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 10,
+          "wotr": 1,
+          "remainder": 0,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 72,
+          "remainderModels": 0,
+          "wotrPoints": 280,
+          "remainderPoints": 0
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 9,
+          "wotr": 0,
+          "remainder": 9,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 0,
+          "remainderModels": 648,
+          "wotrPoints": 0,
+          "remainderPoints": 2520
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 6,
+          "wotr": 0,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 1410
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 6,
+          "wotr": 0,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 1410
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 6,
+          "wotr": 0,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 288,
+          "wotrPoints": 0,
+          "remainderPoints": 1410
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        },
+        {
+          "id": "fort",
+          "name": "Forgotten Fortifications",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "desperate",
+          "name": "Desperate Heroics",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "lore",
+          "name": "Ancient Lore",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "counter",
+          "name": "Counterspell",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 25
+        },
+        {
+          "id": "blessing",
+          "name": "The Blessing of Galadriel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Dorwinion",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 114055,
+      "originalModels": 9564,
+      "wotrPoints": 11090,
+      "wotrModels": 936,
+      "remainderPoints": 3155,
+      "remainderModels": 204,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 11090,
+      "retainingSpecialModels": 936,
+      "ordinary": [
+        {
+          "id": "east",
+          "formation": "Easterling Cohort (pikes)",
+          "original": 61,
+          "wotr": 6,
+          "remainder": 1,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 445,
+          "wotrModels": 288,
+          "remainderModels": 48,
+          "wotrPoints": 2670,
+          "remainderPoints": 445
+        },
+        {
+          "id": "eastbow",
+          "formation": "Easterling Archer Cohort",
+          "original": 61,
+          "wotr": 6,
+          "remainder": 1,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 410,
+          "wotrModels": 288,
+          "remainderModels": 48,
+          "wotrPoints": 2460,
+          "remainderPoints": 410
+        },
+        {
+          "id": "eastc",
+          "formation": "Easterling Kataphrakt Cohort",
+          "original": 61,
+          "wotr": 6,
+          "remainder": 1,
+          "modelsPerFormation": 12,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 445,
+          "wotrModels": 72,
+          "remainderModels": 12,
+          "wotrPoints": 2670,
+          "remainderPoints": 445
+        },
+        {
+          "id": "eastbase",
+          "formation": "Easterling Cohort (hand weapons and shields)",
+          "original": 62,
+          "wotr": 6,
+          "remainder": 2,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 415,
+          "wotrModels": 288,
+          "remainderModels": 96,
+          "wotrPoints": 2490,
+          "remainderPoints": 830
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 23,
+          "wotr": 2,
+          "remainder": 3,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 23,
+          "wotr": 2,
+          "remainder": 3,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 22,
+          "wotr": 2,
+          "remainder": 2,
+          "unitPoints": 75
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 24,
+          "wotr": 2,
+          "remainder": 4,
+          "unitPoints": 50
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 22,
+          "wotr": 2,
+          "remainder": 2,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Lower Anduin Men",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 104040,
+      "originalModels": 22320,
+      "wotrPoints": 10070,
+      "wotrModels": 2160,
+      "remainderPoints": 3340,
+      "remainderModels": 720,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 10070,
+      "retainingSpecialModels": 2160,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 93,
+          "wotr": 9,
+          "remainder": 3,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 648,
+          "remainderModels": 216,
+          "wotrPoints": 2520,
+          "remainderPoints": 840
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 93,
+          "wotr": 9,
+          "remainder": 3,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 648,
+          "remainderModels": 216,
+          "wotrPoints": 2520,
+          "remainderPoints": 840
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 62,
+          "wotr": 6,
+          "remainder": 2,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 288,
+          "remainderModels": 96,
+          "wotrPoints": 1410,
+          "remainderPoints": 470
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 62,
+          "wotr": 6,
+          "remainder": 2,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 288,
+          "remainderModels": 96,
+          "wotrPoints": 1410,
+          "remainderPoints": 470
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 62,
+          "wotr": 6,
+          "remainder": 2,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 288,
+          "remainderModels": 96,
+          "wotrPoints": 1410,
+          "remainderPoints": 470
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 21,
+          "wotr": 2,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 21,
+          "wotr": 2,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 21,
+          "wotr": 2,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 21,
+          "wotr": 2,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 20,
+          "wotr": 2,
+          "remainder": 0,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Men of Anorien and Ithilien",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 53125,
+      "originalModels": 11400,
+      "wotrPoints": 4755,
+      "wotrModels": 1008,
+      "remainderPoints": 5575,
+      "remainderModels": 1320,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 4755,
+      "retainingSpecialModels": 1008,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 48,
+          "wotr": 4,
+          "remainder": 8,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 288,
+          "remainderModels": 576,
+          "wotrPoints": 1120,
+          "remainderPoints": 2240
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 47,
+          "wotr": 4,
+          "remainder": 7,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 288,
+          "remainderModels": 504,
+          "wotrPoints": 1120,
+          "remainderPoints": 1960
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 32,
+          "wotr": 3,
+          "remainder": 2,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 144,
+          "remainderModels": 96,
+          "wotrPoints": 705,
+          "remainderPoints": 470
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 32,
+          "wotr": 3,
+          "remainder": 2,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 144,
+          "remainderModels": 96,
+          "wotrPoints": 705,
+          "remainderPoints": 470
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 31,
+          "wotr": 3,
+          "remainder": 1,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 144,
+          "remainderModels": 48,
+          "wotrPoints": 705,
+          "remainderPoints": 235
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 11,
+          "wotr": 1,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 11,
+          "wotr": 1,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 11,
+          "wotr": 1,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 10,
+          "wotr": 1,
+          "remainder": 0,
+          "unitPoints": 50
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 10,
+          "wotr": 1,
+          "remainder": 0,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Western coastal Men",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 41385,
+      "originalModels": 8880,
+      "wotrPoints": 3090,
+      "wotrModels": 720,
+      "remainderPoints": 10485,
+      "remainderModels": 1680,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 3090,
+      "retainingSpecialModels": 720,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 37,
+          "wotr": 3,
+          "remainder": 7,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 216,
+          "remainderModels": 504,
+          "wotrPoints": 840,
+          "remainderPoints": 1960
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 37,
+          "wotr": 3,
+          "remainder": 7,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 216,
+          "remainderModels": 504,
+          "wotrPoints": 840,
+          "remainderPoints": 1960
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 25,
+          "wotr": 2,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 96,
+          "remainderModels": 240,
+          "wotrPoints": 470,
+          "remainderPoints": 1175
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 25,
+          "wotr": 2,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 96,
+          "remainderModels": 240,
+          "wotrPoints": 470,
+          "remainderPoints": 1175
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 24,
+          "wotr": 2,
+          "remainder": 4,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 96,
+          "remainderModels": 192,
+          "wotrPoints": 470,
+          "remainderPoints": 940
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 9,
+          "wotr": 0,
+          "remainder": 9,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "unitPoints": 75
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "unitPoints": 50
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Harondor Men",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 5315,
+      "originalModels": 1152,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 5315,
+      "remainderModels": 1152,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 0,
+      "retainingSpecialModels": 0,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 0,
+          "remainderModels": 360,
+          "wotrPoints": 0,
+          "remainderPoints": 1400
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 5,
+          "wotr": 0,
+          "remainder": 5,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 0,
+          "remainderModels": 360,
+          "wotrPoints": 0,
+          "remainderPoints": 1400
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 144,
+          "wotrPoints": 0,
+          "remainderPoints": 705
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 144,
+          "wotrPoints": 0,
+          "remainderPoints": 705
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 144,
+          "wotrPoints": 0,
+          "remainderPoints": 705
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Central Anduin frontier Men",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 280,
+      "originalModels": 72,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 280,
+      "remainderModels": 72,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 0,
+      "retainingSpecialModels": 0,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 0,
+          "remainderModels": 72,
+          "wotrPoints": 0,
+          "remainderPoints": 280
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Native coastal Men of future Umbar",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 37710,
+      "originalModels": 8112,
+      "wotrPoints": 3090,
+      "wotrModels": 720,
+      "remainderPoints": 6810,
+      "remainderModels": 912,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 3090,
+      "retainingSpecialModels": 720,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 34,
+          "wotr": 3,
+          "remainder": 4,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 216,
+          "remainderModels": 288,
+          "wotrPoints": 840,
+          "remainderPoints": 1120
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 34,
+          "wotr": 3,
+          "remainder": 4,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 216,
+          "remainderModels": 288,
+          "wotrPoints": 840,
+          "remainderPoints": 1120
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 23,
+          "wotr": 2,
+          "remainder": 3,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 96,
+          "remainderModels": 144,
+          "wotrPoints": 470,
+          "remainderPoints": 705
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 22,
+          "wotr": 2,
+          "remainder": 2,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 96,
+          "remainderModels": 96,
+          "wotrPoints": 470,
+          "remainderPoints": 470
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 22,
+          "wotr": 2,
+          "remainder": 2,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 96,
+          "remainderModels": 96,
+          "wotrPoints": 470,
+          "remainderPoints": 470
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 8,
+          "wotr": 0,
+          "remainder": 8,
+          "unitPoints": 50
+        },
+        {
+          "id": "smiles",
+          "name": "Fate Smiles Upon You",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "unitPoints": 75
+        },
+        {
+          "id": "counsel",
+          "name": "Wise Counsel",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "unitPoints": 50
+        },
+        {
+          "id": "defiance",
+          "name": "Indomitable Defiance",
+          "original": 7,
+          "wotr": 0,
+          "remainder": 7,
+          "unitPoints": 150
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Bruinen valley local inhabitants",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 2465,
+      "originalModels": 552,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 2465,
+      "remainderModels": 552,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 0,
+      "retainingSpecialModels": 0,
+      "ordinary": [
+        {
+          "id": "mil",
+          "formation": "Oathsworn Militia",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 0,
+          "remainderModels": 216,
+          "wotrPoints": 0,
+          "remainderPoints": 840
+        },
+        {
+          "id": "milbow",
+          "formation": "Oathsworn Bowmen",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "modelsPerFormation": 72,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 0,
+          "remainderModels": 144,
+          "wotrPoints": 0,
+          "remainderPoints": 560
+        },
+        {
+          "id": "husc",
+          "formation": "Dunlending Huscarls (two-handed weapons)",
+          "original": 2,
+          "wotr": 0,
+          "remainder": 2,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 96,
+          "wotrPoints": 0,
+          "remainderPoints": 470
+        },
+        {
+          "id": "huscshield",
+          "formation": "Dunlending Huscarls (shields)",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 48,
+          "wotrPoints": 0,
+          "remainderPoints": 235
+        },
+        {
+          "id": "huscbow",
+          "formation": "Dunlending Huscarls (bows)",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 235,
+          "wotrModels": 0,
+          "remainderModels": 48,
+          "wotrPoints": 0,
+          "remainderPoints": 235
+        }
+      ],
+      "heroes": [],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 75
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 50
+        }
+      ],
+      "engineRemainder": 0,
+      "engineWotr": 0
+    },
+    {
+      "faction": "Numenorean relief expedition",
+      "side": "Good",
+      "delayed": true,
+      "originalPoints": 81485,
+      "originalModels": 8545,
+      "wotrPoints": 7170,
+      "wotrModels": 768,
+      "remainderPoints": 9660,
+      "remainderModels": 864,
+      "specialPoints": 125,
+      "specialModels": 1,
+      "retainingSpecialPoints": 7295,
+      "retainingSpecialModels": 769,
+      "ordinary": [
+        {
+          "id": "num",
+          "formation": "Númenórean Warriors",
+          "original": 66,
+          "wotr": 6,
+          "remainder": 6,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 250,
+          "wotrModels": 288,
+          "remainderModels": 288,
+          "wotrPoints": 1500,
+          "remainderPoints": 1500
+        },
+        {
+          "id": "numa",
+          "formation": "Númenórean Archers",
+          "original": 67,
+          "wotr": 6,
+          "remainder": 7,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 280,
+          "wotrModels": 288,
+          "remainderModels": 336,
+          "wotrPoints": 1680,
+          "remainderPoints": 1960
+        },
+        {
+          "id": "fountain",
+          "formation": "Guards of the Fountain Court",
+          "original": 45,
+          "wotr": 4,
+          "remainder": 5,
+          "modelsPerFormation": 48,
+          "enginePerFormation": 0,
+          "pointsPerFormation": 310,
+          "wotrModels": 192,
+          "remainderModels": 240,
+          "wotrPoints": 1240,
+          "remainderPoints": 1550
+        },
+        {
+          "id": "avenger",
+          "formation": "Avenger Bolt Thrower",
+          "original": 44,
+          "wotr": 4,
+          "remainder": 4,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 6,
+          "pointsPerFormation": 300,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 1200,
+          "remainderPoints": 1200
+        },
+        {
+          "id": "treb",
+          "formation": "Battlecry Trebuchet",
+          "original": 44,
+          "wotr": 4,
+          "remainder": 4,
+          "modelsPerFormation": 0,
+          "enginePerFormation": 3,
+          "pointsPerFormation": 300,
+          "wotrModels": 0,
+          "remainderModels": 0,
+          "wotrPoints": 1200,
+          "remainderPoints": 1200
+        }
+      ],
+      "heroes": [
+        {
+          "id": "ciryatur",
+          "name": "Prince Imrahil",
+          "points": 125,
+          "models": 1
+        }
+      ],
+      "hosts": [],
+      "fates": [
+        {
+          "id": "athelas",
+          "name": "Athelas",
+          "original": 1,
+          "wotr": 0,
+          "remainder": 1,
+          "unitPoints": 150
+        },
+        {
+          "id": "freebanner",
+          "name": "Banner of the Free Peoples",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "unitPoints": 50
+        },
+        {
+          "id": "hour",
+          "name": "Hero of the Hour",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "unitPoints": 75
+        },
+        {
+          "id": "mithril",
+          "name": "Mithril Coat",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "unitPoints": 75
+        },
+        {
+          "id": "orcbane",
+          "name": "Orcbane Weapons",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "unitPoints": 100
+        },
+        {
+          "id": "song",
+          "name": "Song of Elbereth",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "unitPoints": 50
+        }
+      ],
+      "engineRemainder": 36,
+      "engineWotr": 36
+    },
+    {
+      "faction": "Great Eagles of the Northern Mountains",
+      "side": "Good",
+      "delayed": false,
+      "originalPoints": 2660,
+      "originalModels": 19,
+      "wotrPoints": 140,
+      "wotrModels": 1,
+      "remainderPoints": 1260,
+      "remainderModels": 9,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 140,
+      "retainingSpecialModels": 1,
+      "detail": [
+        {
+          "group": "northern",
+          "original": 16,
+          "wotr": 1,
+          "remainder": 6,
+          "unitPoints": 140
+        },
+        {
+          "group": "ironHills",
+          "original": 3,
+          "wotr": 0,
+          "remainder": 3,
+          "unitPoints": 140
+        }
+      ],
+      "engineWotr": 0,
+      "engineRemainder": 0
+    },
+    {
+      "faction": "Fangorn Ents",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 3000,
+      "originalModels": 24,
+      "wotrPoints": 250,
+      "wotrModels": 2,
+      "remainderPoints": 500,
+      "remainderModels": 4,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 250,
+      "retainingSpecialModels": 2,
+      "detail": [
+        {
+          "group": null,
+          "original": 24,
+          "wotr": 2,
+          "remainder": 4,
+          "unitPoints": 125
+        }
+      ],
+      "engineWotr": 0,
+      "engineRemainder": 0
+    },
+    {
+      "faction": "Entwives of the gardens and Dagorlad",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 42750,
+      "originalModels": 342,
+      "wotrPoints": 4250,
+      "wotrModels": 34,
+      "remainderPoints": 250,
+      "remainderModels": 2,
+      "specialPoints": 0,
+      "specialModels": 0,
+      "retainingSpecialPoints": 4250,
+      "retainingSpecialModels": 34,
+      "detail": [
+        {
+          "group": null,
+          "original": 342,
+          "wotr": 34,
+          "remainder": 2,
+          "unitPoints": 125
+        }
+      ],
+      "engineWotr": 0,
+      "engineRemainder": 0
+    },
+    {
+      "faction": "Druedain",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 125,
+      "originalModels": 16,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 0,
+      "remainderModels": 0,
+      "specialPoints": 125,
+      "specialModels": 16,
+      "retainingSpecialPoints": 125,
+      "retainingSpecialModels": 16,
+      "detail": [
+        {
+          "group": null,
+          "original": 16,
+          "wotr": 0,
+          "remainder": 0,
+          "special": 16
+        }
+      ],
+      "engineWotr": 0,
+      "engineRemainder": 0
+    },
+    {
+      "faction": "Forodwaith",
+      "side": "Neutral",
+      "delayed": false,
+      "originalPoints": 20,
+      "originalModels": 8,
+      "wotrPoints": 0,
+      "wotrModels": 0,
+      "remainderPoints": 0,
+      "remainderModels": 0,
+      "specialPoints": 20,
+      "specialModels": 8,
+      "retainingSpecialPoints": 20,
+      "retainingSpecialModels": 8,
+      "detail": [
+        {
+          "group": null,
+          "original": 8,
+          "wotr": 0,
+          "remainder": 0,
+          "special": 8
+        }
+      ],
+      "engineWotr": 0,
+      "engineRemainder": 0
+    }
+  ]
+}
