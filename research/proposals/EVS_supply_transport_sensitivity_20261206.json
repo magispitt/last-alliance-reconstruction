@@ -1,0 +1,1486 @@
+{
+  "classification": "PROPOSED PLAYTEST LOGISTICS / CONDITIONAL REQUIREMENTS NOT AVAILABLE STOCK",
+  "date": "2026-12-06",
+  "source": {
+    "audit": "5a3fe09fb78d7df0e7e2c0fa6e85aacc4d51e995",
+    "path": "research/runs/2026-12-06-EVS-supply-corridors-audit.md"
+  },
+  "assumptions": {
+    "personGrainKgDay": 0.85,
+    "horseHardKgDay": 2.5,
+    "horseRoughageKgDay": 6,
+    "mulePayloadKg": 114,
+    "nonFoodCargoFraction": 0.25,
+    "packHandlersPerAnimal": 0.2,
+    "personalGrainDays": 7,
+    "convoyHandlingDays": 2,
+    "types": {
+      "mule": {
+        "payload": 114,
+        "miDay": 12,
+        "animals": 1,
+        "handlers": 0.2
+      },
+      "cart": {
+        "payload": 500,
+        "miDay": 10,
+        "animals": 2,
+        "handlers": 1
+      },
+      "wagon": {
+        "payload": 650,
+        "miDay": 10,
+        "animals": 2,
+        "handlers": 1
+      }
+    },
+    "calendarDays": 30,
+    "notes": "Transport requirements are not proven inventories. 25% baggage capacity for equipment and one handler per five animals are scenario choices. Personal grain excludes handlers, who eat from pooled stock. No spare animals, actual loading efficiency, non-grain food, water, monster diets, draft/crew needs, spoilage or convoy combat. Convoy grazing availability is independent of army grazing. No extra mobilisation cut. Steady-state relay is not same-day delivery: distinct assets, stocks, travel delay and allocation required. Relay upstream requirement = downstream delivered plus round-trip carrier food; fully occupied count overstates actual feed if idle, conservative planning."
+  },
+  "baseline": {
+    "infantry": {
+      "light": {
+        "animals": 125,
+        "handlers": 25,
+        "netCargoSpace_kg": 10687.5,
+        "initialHumanGrain_kg": 5950,
+        "daysWithGrazing": 14.055,
+        "daysWithoutGrazing": 8.604,
+        "additionalMonthlyGrain_t": 10.013,
+        "additionalMonthlyRoughage_t": 22.5
+      },
+      "standard": {
+        "animals": 250,
+        "handlers": 50,
+        "netCargoSpace_kg": 21375,
+        "initialHumanGrain_kg": 5950,
+        "daysWithGrazing": 18.007,
+        "daysWithoutGrazing": 9.056,
+        "additionalMonthlyGrain_t": 20.025,
+        "additionalMonthlyRoughage_t": 45
+      },
+      "heavy": {
+        "animals": 500,
+        "handlers": 100,
+        "netCargoSpace_kg": 42750,
+        "initialHumanGrain_kg": 5950,
+        "daysWithGrazing": 22.288,
+        "daysWithoutGrazing": 9.392,
+        "additionalMonthlyGrain_t": 40.05,
+        "additionalMonthlyRoughage_t": 90
+      }
+    },
+    "cavalry": {
+      "light": {
+        "animals": 125,
+        "handlers": 25,
+        "netCargoSpace_kg": 10687.5,
+        "initialHumanGrain_kg": 5950,
+        "daysWithGrazing": 4.516,
+        "daysWithoutGrazing": 1.595,
+        "additionalMonthlyGrain_t": 10.013,
+        "additionalMonthlyRoughage_t": 22.5
+      },
+      "standard": {
+        "animals": 250,
+        "handlers": 50,
+        "netCargoSpace_kg": 21375,
+        "initialHumanGrain_kg": 5950,
+        "daysWithGrazing": 6.801,
+        "daysWithoutGrazing": 2.372,
+        "additionalMonthlyGrain_t": 20.025,
+        "additionalMonthlyRoughage_t": 45
+      },
+      "heavy": {
+        "animals": 500,
+        "handlers": 100,
+        "netCargoSpace_kg": 42750,
+        "initialHumanGrain_kg": 5950,
+        "daysWithGrazing": 10.395,
+        "daysWithoutGrazing": 3.559,
+        "additionalMonthlyGrain_t": 40.05,
+        "additionalMonthlyRoughage_t": 90
+      }
+    }
+  },
+  "factions": [
+    {
+      "faction": "Lindon",
+      "persons": 52112,
+      "horses": 6252,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 1797.756,
+      "roughage_t": 1125.36,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 6514,
+          "handlers": 1303,
+          "netCargoSpace_kg": 556947,
+          "initialHumanGrain_kg": 310066.39999999997,
+          "daysWithGrazing": 11.214,
+          "daysWithoutGrazing": 5.633,
+          "additionalMonthlyGrain_t": 521.777,
+          "additionalMonthlyRoughage_t": 1172.52
+        },
+        "standard": {
+          "animals": 13028,
+          "handlers": 2606,
+          "netCargoSpace_kg": 1113894,
+          "initialHumanGrain_kg": 310066.39999999997,
+          "daysWithGrazing": 15.035,
+          "daysWithoutGrazing": 6.768,
+          "additionalMonthlyGrain_t": 1043.553,
+          "additionalMonthlyRoughage_t": 2345.04
+        },
+        "heavy": {
+          "animals": 26056,
+          "handlers": 5212,
+          "netCargoSpace_kg": 2227788,
+          "initialHumanGrain_kg": 310066.39999999997,
+          "daysWithGrazing": 19.598,
+          "daysWithoutGrazing": 7.849,
+          "additionalMonthlyGrain_t": 2087.106,
+          "additionalMonthlyRoughage_t": 4690.08
+        }
+      }
+    },
+    {
+      "faction": "Eregion",
+      "persons": 14522,
+      "horses": 1752,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 501.711,
+      "roughage_t": 315.36,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 1816,
+          "handlers": 364,
+          "netCargoSpace_kg": 155268,
+          "initialHumanGrain_kg": 86405.9,
+          "daysWithGrazing": 11.203,
+          "daysWithoutGrazing": 5.623,
+          "additionalMonthlyGrain_t": 145.482,
+          "additionalMonthlyRoughage_t": 326.88
+        },
+        "standard": {
+          "animals": 3631,
+          "handlers": 727,
+          "netCargoSpace_kg": 310450.5,
+          "initialHumanGrain_kg": 86405.9,
+          "daysWithGrazing": 15.022,
+          "daysWithoutGrazing": 6.759,
+          "additionalMonthlyGrain_t": 290.864,
+          "additionalMonthlyRoughage_t": 653.58
+        },
+        "heavy": {
+          "animals": 7261,
+          "handlers": 1453,
+          "netCargoSpace_kg": 620815.5,
+          "initialHumanGrain_kg": 86405.9,
+          "daysWithGrazing": 19.585,
+          "daysWithoutGrazing": 7.842,
+          "additionalMonthlyGrain_t": 581.627,
+          "additionalMonthlyRoughage_t": 1306.98
+        }
+      }
+    },
+    {
+      "faction": "Lorinand",
+      "persons": 1970,
+      "horses": 240,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 68.235,
+      "roughage_t": 43.2,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 247,
+          "handlers": 50,
+          "netCargoSpace_kg": 21118.5,
+          "initialHumanGrain_kg": 11721.5,
+          "daysWithGrazing": 11.191,
+          "daysWithoutGrazing": 5.607,
+          "additionalMonthlyGrain_t": 19.8,
+          "additionalMonthlyRoughage_t": 44.46
+        },
+        "standard": {
+          "animals": 493,
+          "handlers": 99,
+          "netCargoSpace_kg": 42151.5,
+          "initialHumanGrain_kg": 11721.5,
+          "daysWithGrazing": 15.002,
+          "daysWithoutGrazing": 6.743,
+          "additionalMonthlyGrain_t": 39.5,
+          "additionalMonthlyRoughage_t": 88.74
+        },
+        "heavy": {
+          "animals": 985,
+          "handlers": 197,
+          "netCargoSpace_kg": 84217.5,
+          "initialHumanGrain_kg": 11721.5,
+          "daysWithGrazing": 19.562,
+          "daysWithoutGrazing": 7.829,
+          "additionalMonthlyGrain_t": 78.899,
+          "additionalMonthlyRoughage_t": 177.3
+        }
+      }
+    },
+    {
+      "faction": "Khazad-dum",
+      "persons": 2993,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 76.3215,
+      "roughage_t": 0,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 375,
+          "handlers": 75,
+          "netCargoSpace_kg": 32062.5,
+          "initialHumanGrain_kg": 17808.35,
+          "daysWithGrazing": 14.067,
+          "daysWithoutGrazing": 8.605,
+          "additionalMonthlyGrain_t": 30.038,
+          "additionalMonthlyRoughage_t": 67.5
+        },
+        "standard": {
+          "animals": 749,
+          "handlers": 150,
+          "netCargoSpace_kg": 64039.5,
+          "initialHumanGrain_kg": 17808.35,
+          "daysWithGrazing": 18.012,
+          "daysWithoutGrazing": 9.056,
+          "additionalMonthlyGrain_t": 60,
+          "additionalMonthlyRoughage_t": 134.82
+        },
+        "heavy": {
+          "animals": 1497,
+          "handlers": 300,
+          "netCargoSpace_kg": 127993.5,
+          "initialHumanGrain_kg": 17808.35,
+          "daysWithGrazing": 22.289,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 119.925,
+          "additionalMonthlyRoughage_t": 269.46
+        }
+      }
+    },
+    {
+      "faction": "Mainland Numenoreans",
+      "persons": 1104,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 28.152,
+      "roughage_t": 0,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 138,
+          "handlers": 28,
+          "netCargoSpace_kg": 11799,
+          "initialHumanGrain_kg": 6568.8,
+          "daysWithGrazing": 14.051,
+          "daysWithoutGrazing": 8.602,
+          "additionalMonthlyGrain_t": 11.064,
+          "additionalMonthlyRoughage_t": 24.84
+        },
+        "standard": {
+          "animals": 276,
+          "handlers": 56,
+          "netCargoSpace_kg": 23598,
+          "initialHumanGrain_kg": 6568.8,
+          "daysWithGrazing": 17.999,
+          "daysWithoutGrazing": 9.054,
+          "additionalMonthlyGrain_t": 22.128,
+          "additionalMonthlyRoughage_t": 49.68
+        },
+        "heavy": {
+          "animals": 552,
+          "handlers": 111,
+          "netCargoSpace_kg": 47196,
+          "initialHumanGrain_kg": 6568.8,
+          "daysWithGrazing": 22.284,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 44.231,
+          "additionalMonthlyRoughage_t": 99.36
+        }
+      }
+    },
+    {
+      "faction": "Native Eriador Men",
+      "persons": 34584,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 881.892,
+      "roughage_t": 0,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 4323,
+          "handlers": 865,
+          "netCargoSpace_kg": 369616.5,
+          "initialHumanGrain_kg": 205774.8,
+          "daysWithGrazing": 14.055,
+          "daysWithoutGrazing": 8.604,
+          "additionalMonthlyGrain_t": 346.283,
+          "additionalMonthlyRoughage_t": 778.14
+        },
+        "standard": {
+          "animals": 8646,
+          "handlers": 1730,
+          "netCargoSpace_kg": 739233,
+          "initialHumanGrain_kg": 205774.8,
+          "daysWithGrazing": 18.006,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 692.565,
+          "additionalMonthlyRoughage_t": 1556.28
+        },
+        "heavy": {
+          "animals": 17292,
+          "handlers": 3459,
+          "netCargoSpace_kg": 1478466,
+          "initialHumanGrain_kg": 205774.8,
+          "daysWithGrazing": 22.288,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 1385.105,
+          "additionalMonthlyRoughage_t": 3112.56
+        }
+      }
+    },
+    {
+      "faction": "Northmen",
+      "persons": 3798,
+      "horses": 318,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 120.699,
+      "roughage_t": 57.24,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 475,
+          "handlers": 95,
+          "netCargoSpace_kg": 40612.5,
+          "initialHumanGrain_kg": 22598.1,
+          "daysWithGrazing": 11.946,
+          "daysWithoutGrazing": 6.29,
+          "additionalMonthlyGrain_t": 38.048,
+          "additionalMonthlyRoughage_t": 85.5
+        },
+        "standard": {
+          "animals": 950,
+          "handlers": 190,
+          "netCargoSpace_kg": 81225,
+          "initialHumanGrain_kg": 22598.1,
+          "daysWithGrazing": 15.827,
+          "daysWithoutGrazing": 7.328,
+          "additionalMonthlyGrain_t": 76.095,
+          "additionalMonthlyRoughage_t": 171
+        },
+        "heavy": {
+          "animals": 1899,
+          "handlers": 380,
+          "netCargoSpace_kg": 162364.5,
+          "initialHumanGrain_kg": 22598.1,
+          "daysWithGrazing": 20.339,
+          "daysWithoutGrazing": 8.259,
+          "additionalMonthlyGrain_t": 152.115,
+          "additionalMonthlyRoughage_t": 341.82
+        }
+      }
+    },
+    {
+      "faction": "Greenwood",
+      "persons": 58802,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 1499.451,
+      "roughage_t": 0,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 7351,
+          "handlers": 1471,
+          "netCargoSpace_kg": 628510.5,
+          "initialHumanGrain_kg": 349871.89999999997,
+          "daysWithGrazing": 14.055,
+          "daysWithoutGrazing": 8.604,
+          "additionalMonthlyGrain_t": 588.836,
+          "additionalMonthlyRoughage_t": 1323.18
+        },
+        "standard": {
+          "animals": 14701,
+          "handlers": 2941,
+          "netCargoSpace_kg": 1256935.5,
+          "initialHumanGrain_kg": 349871.89999999997,
+          "daysWithGrazing": 18.007,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 1177.571,
+          "additionalMonthlyRoughage_t": 2646.18
+        },
+        "heavy": {
+          "animals": 29401,
+          "handlers": 5881,
+          "netCargoSpace_kg": 2513785.5,
+          "initialHumanGrain_kg": 349871.89999999997,
+          "daysWithGrazing": 22.288,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 2355.041,
+          "additionalMonthlyRoughage_t": 5292.18
+        }
+      }
+    },
+    {
+      "faction": "Iron Hills",
+      "persons": 3031,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 77.2905,
+      "roughage_t": 0,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 379,
+          "handlers": 76,
+          "netCargoSpace_kg": 32404.5,
+          "initialHumanGrain_kg": 18034.45,
+          "daysWithGrazing": 14.056,
+          "daysWithoutGrazing": 8.604,
+          "additionalMonthlyGrain_t": 30.363,
+          "additionalMonthlyRoughage_t": 68.22
+        },
+        "standard": {
+          "animals": 758,
+          "handlers": 152,
+          "netCargoSpace_kg": 64809,
+          "initialHumanGrain_kg": 18034.45,
+          "daysWithGrazing": 18.007,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 60.726,
+          "additionalMonthlyRoughage_t": 136.44
+        },
+        "heavy": {
+          "animals": 1516,
+          "handlers": 304,
+          "netCargoSpace_kg": 129618,
+          "initialHumanGrain_kg": 18034.45,
+          "daysWithGrazing": 22.288,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 121.452,
+          "additionalMonthlyRoughage_t": 272.88
+        }
+      }
+    },
+    {
+      "faction": "Northern Longbeards",
+      "persons": 3031,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 77.2905,
+      "roughage_t": 0,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 379,
+          "handlers": 76,
+          "netCargoSpace_kg": 32404.5,
+          "initialHumanGrain_kg": 18034.45,
+          "daysWithGrazing": 14.056,
+          "daysWithoutGrazing": 8.604,
+          "additionalMonthlyGrain_t": 30.363,
+          "additionalMonthlyRoughage_t": 68.22
+        },
+        "standard": {
+          "animals": 758,
+          "handlers": 152,
+          "netCargoSpace_kg": 64809,
+          "initialHumanGrain_kg": 18034.45,
+          "daysWithGrazing": 18.007,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 60.726,
+          "additionalMonthlyRoughage_t": 136.44
+        },
+        "heavy": {
+          "animals": 1516,
+          "handlers": 304,
+          "netCargoSpace_kg": 129618,
+          "initialHumanGrain_kg": 18034.45,
+          "daysWithGrazing": 22.288,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 121.452,
+          "additionalMonthlyRoughage_t": 272.88
+        }
+      }
+    },
+    {
+      "faction": "Blue Mountains",
+      "persons": 2205,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 56.2275,
+      "roughage_t": 0,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 276,
+          "handlers": 56,
+          "netCargoSpace_kg": 23598,
+          "initialHumanGrain_kg": 13119.75,
+          "daysWithGrazing": 14.058,
+          "daysWithoutGrazing": 8.603,
+          "additionalMonthlyGrain_t": 22.128,
+          "additionalMonthlyRoughage_t": 49.68
+        },
+        "standard": {
+          "animals": 552,
+          "handlers": 111,
+          "netCargoSpace_kg": 47196,
+          "initialHumanGrain_kg": 13119.75,
+          "daysWithGrazing": 18.012,
+          "daysWithoutGrazing": 9.056,
+          "additionalMonthlyGrain_t": 44.231,
+          "additionalMonthlyRoughage_t": 99.36
+        },
+        "heavy": {
+          "animals": 1103,
+          "handlers": 221,
+          "netCargoSpace_kg": 94306.5,
+          "initialHumanGrain_kg": 13119.75,
+          "daysWithGrazing": 22.289,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 88.361,
+          "additionalMonthlyRoughage_t": 198.54
+        }
+      }
+    },
+    {
+      "faction": "Calenardhon allies",
+      "persons": 2232,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 56.916,
+      "roughage_t": 0,
+      "side": "Good",
+      "baggage": {
+        "light": {
+          "animals": 279,
+          "handlers": 56,
+          "netCargoSpace_kg": 23854.5,
+          "initialHumanGrain_kg": 13280.4,
+          "daysWithGrazing": 14.054,
+          "daysWithoutGrazing": 8.603,
+          "additionalMonthlyGrain_t": 22.353,
+          "additionalMonthlyRoughage_t": 50.22
+        },
+        "standard": {
+          "animals": 558,
+          "handlers": 112,
+          "netCargoSpace_kg": 47709,
+          "initialHumanGrain_kg": 13280.4,
+          "daysWithGrazing": 18.005,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 44.706,
+          "additionalMonthlyRoughage_t": 100.44
+        },
+        "heavy": {
+          "animals": 1116,
+          "handlers": 224,
+          "netCargoSpace_kg": 95418,
+          "initialHumanGrain_kg": 13280.4,
+          "daysWithGrazing": 22.285,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 89.412,
+          "additionalMonthlyRoughage_t": 200.88
+        }
+      }
+    },
+    {
+      "faction": "Mordor",
+      "persons": 35233,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 3600,
+      "mumak": 0,
+      "grain_t": 898.4415,
+      "roughage_t": 0,
+      "side": "Evil",
+      "baggage": {
+        "light": {
+          "animals": 4405,
+          "handlers": 881,
+          "netCargoSpace_kg": 376627.5,
+          "initialHumanGrain_kg": 209636.35,
+          "daysWithGrazing": 14.056,
+          "daysWithoutGrazing": 8.604,
+          "additionalMonthlyGrain_t": 352.841,
+          "additionalMonthlyRoughage_t": 792.9
+        },
+        "standard": {
+          "animals": 8809,
+          "handlers": 1762,
+          "netCargoSpace_kg": 753169.5,
+          "initialHumanGrain_kg": 209636.35,
+          "daysWithGrazing": 18.007,
+          "daysWithoutGrazing": 9.056,
+          "additionalMonthlyGrain_t": 705.606,
+          "additionalMonthlyRoughage_t": 1585.62
+        },
+        "heavy": {
+          "animals": 17617,
+          "handlers": 3524,
+          "netCargoSpace_kg": 1506253.5,
+          "initialHumanGrain_kg": 209636.35,
+          "daysWithGrazing": 22.288,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 1411.137,
+          "additionalMonthlyRoughage_t": 3171.06
+        }
+      }
+    },
+    {
+      "faction": "Harad",
+      "persons": 66514,
+      "horses": 7368,
+      "camels": 2868,
+      "wargs": 0,
+      "mumak": 126,
+      "grain_t": 2463.807,
+      "roughage_t": 2220.48,
+      "side": "Evil",
+      "baggage": {
+        "light": {
+          "animals": 8315,
+          "handlers": 1663,
+          "netCargoSpace_kg": 710932.5,
+          "initialHumanGrain_kg": 395758.3,
+          "daysWithGrazing": 10.608,
+          "daysWithoutGrazing": 4.849,
+          "additionalMonthlyGrain_t": 666.032,
+          "additionalMonthlyRoughage_t": 1496.7
+        },
+        "standard": {
+          "animals": 16629,
+          "handlers": 3326,
+          "netCargoSpace_kg": 1421779.5,
+          "initialHumanGrain_kg": 395758.3,
+          "daysWithGrazing": 14.365,
+          "daysWithoutGrazing": 6.052,
+          "additionalMonthlyGrain_t": 1331.988,
+          "additionalMonthlyRoughage_t": 2993.22
+        },
+        "heavy": {
+          "animals": 33257,
+          "handlers": 6652,
+          "netCargoSpace_kg": 2843473.5,
+          "initialHumanGrain_kg": 395758.3,
+          "daysWithGrazing": 18.951,
+          "daysWithoutGrazing": 7.288,
+          "additionalMonthlyGrain_t": 2663.901,
+          "additionalMonthlyRoughage_t": 5986.26
+        }
+      }
+    },
+    {
+      "faction": "Khand",
+      "persons": 34520,
+      "horses": 5596,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 1299.96,
+      "roughage_t": 1007.28,
+      "side": "Evil",
+      "baggage": {
+        "light": {
+          "animals": 4315,
+          "handlers": 863,
+          "netCargoSpace_kg": 368932.5,
+          "initialHumanGrain_kg": 205394,
+          "daysWithGrazing": 10.47,
+          "daysWithoutGrazing": 5.024,
+          "additionalMonthlyGrain_t": 345.632,
+          "additionalMonthlyRoughage_t": 776.7
+        },
+        "standard": {
+          "animals": 8630,
+          "handlers": 1726,
+          "netCargoSpace_kg": 737865,
+          "initialHumanGrain_kg": 205394,
+          "daysWithGrazing": 14.211,
+          "daysWithoutGrazing": 6.217,
+          "additionalMonthlyGrain_t": 691.263,
+          "additionalMonthlyRoughage_t": 1553.4
+        },
+        "heavy": {
+          "animals": 17260,
+          "handlers": 3452,
+          "netCargoSpace_kg": 1475730,
+          "initialHumanGrain_kg": 205394,
+          "daysWithGrazing": 18.801,
+          "daysWithoutGrazing": 7.42,
+          "additionalMonthlyGrain_t": 1382.526,
+          "additionalMonthlyRoughage_t": 3106.8
+        }
+      }
+    },
+    {
+      "faction": "Rhun",
+      "persons": 68280,
+      "horses": 5256,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 2135.34,
+      "roughage_t": 946.08,
+      "side": "Evil",
+      "baggage": {
+        "light": {
+          "animals": 8535,
+          "handlers": 1707,
+          "netCargoSpace_kg": 729742.5,
+          "initialHumanGrain_kg": 406266,
+          "daysWithGrazing": 12.09,
+          "daysWithoutGrazing": 6.429,
+          "additionalMonthlyGrain_t": 683.654,
+          "additionalMonthlyRoughage_t": 1536.3
+        },
+        "standard": {
+          "animals": 17070,
+          "handlers": 3414,
+          "netCargoSpace_kg": 1459485,
+          "initialHumanGrain_kg": 406266,
+          "daysWithGrazing": 15.98,
+          "daysWithoutGrazing": 7.442,
+          "additionalMonthlyGrain_t": 1367.307,
+          "additionalMonthlyRoughage_t": 3072.6
+        },
+        "heavy": {
+          "animals": 34140,
+          "handlers": 6828,
+          "netCargoSpace_kg": 2918970,
+          "initialHumanGrain_kg": 406266,
+          "daysWithGrazing": 20.484,
+          "daysWithoutGrazing": 8.34,
+          "additionalMonthlyGrain_t": 2734.614,
+          "additionalMonthlyRoughage_t": 6145.2
+        }
+      }
+    },
+    {
+      "faction": "Dunland",
+      "persons": 19848,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 506.124,
+      "roughage_t": 0,
+      "side": "Evil",
+      "baggage": {
+        "light": {
+          "animals": 2481,
+          "handlers": 497,
+          "netCargoSpace_kg": 212125.5,
+          "initialHumanGrain_kg": 118095.59999999999,
+          "daysWithGrazing": 14.055,
+          "daysWithoutGrazing": 8.604,
+          "additionalMonthlyGrain_t": 198.749,
+          "additionalMonthlyRoughage_t": 446.58
+        },
+        "standard": {
+          "animals": 4962,
+          "handlers": 993,
+          "netCargoSpace_kg": 424251,
+          "initialHumanGrain_kg": 118095.59999999999,
+          "daysWithGrazing": 18.006,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 397.472,
+          "additionalMonthlyRoughage_t": 893.16
+        },
+        "heavy": {
+          "animals": 9924,
+          "handlers": 1985,
+          "netCargoSpace_kg": 848502,
+          "initialHumanGrain_kg": 118095.59999999999,
+          "daysWithGrazing": 22.288,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 794.918,
+          "additionalMonthlyRoughage_t": 1786.32
+        }
+      }
+    },
+    {
+      "faction": "Eryn Vorn",
+      "persons": 2136,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 54.468,
+      "roughage_t": 0,
+      "side": "Evil",
+      "baggage": {
+        "light": {
+          "animals": 267,
+          "handlers": 54,
+          "netCargoSpace_kg": 22828.5,
+          "initialHumanGrain_kg": 12709.199999999999,
+          "daysWithGrazing": 14.052,
+          "daysWithoutGrazing": 8.603,
+          "additionalMonthlyGrain_t": 21.402,
+          "additionalMonthlyRoughage_t": 48.06
+        },
+        "standard": {
+          "animals": 534,
+          "handlers": 107,
+          "netCargoSpace_kg": 45657,
+          "initialHumanGrain_kg": 12709.199999999999,
+          "daysWithGrazing": 18.006,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 42.779,
+          "additionalMonthlyRoughage_t": 96.12
+        },
+        "heavy": {
+          "animals": 1068,
+          "handlers": 214,
+          "netCargoSpace_kg": 91314,
+          "initialHumanGrain_kg": 12709.199999999999,
+          "daysWithGrazing": 22.287,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 85.557,
+          "additionalMonthlyRoughage_t": 192.24
+        }
+      }
+    },
+    {
+      "faction": "White Mountains/Calenardhon",
+      "persons": 14832,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 378.216,
+      "roughage_t": 0,
+      "side": "Evil",
+      "baggage": {
+        "light": {
+          "animals": 1854,
+          "handlers": 371,
+          "netCargoSpace_kg": 158517,
+          "initialHumanGrain_kg": 88250.4,
+          "daysWithGrazing": 14.055,
+          "daysWithoutGrazing": 8.604,
+          "additionalMonthlyGrain_t": 148.511,
+          "additionalMonthlyRoughage_t": 333.72
+        },
+        "standard": {
+          "animals": 3708,
+          "handlers": 742,
+          "netCargoSpace_kg": 317034,
+          "initialHumanGrain_kg": 88250.4,
+          "daysWithGrazing": 18.006,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 297.021,
+          "additionalMonthlyRoughage_t": 667.44
+        },
+        "heavy": {
+          "animals": 7416,
+          "handlers": 1484,
+          "netCargoSpace_kg": 634068,
+          "initialHumanGrain_kg": 88250.4,
+          "daysWithGrazing": 22.288,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 594.042,
+          "additionalMonthlyRoughage_t": 1334.88
+        }
+      }
+    },
+    {
+      "faction": "Iron Hills Orcs",
+      "persons": 1152,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 29.376,
+      "roughage_t": 0,
+      "side": "Evil",
+      "baggage": {
+        "light": {
+          "animals": 144,
+          "handlers": 29,
+          "netCargoSpace_kg": 12312,
+          "initialHumanGrain_kg": 6854.4,
+          "daysWithGrazing": 14.053,
+          "daysWithoutGrazing": 8.603,
+          "additionalMonthlyGrain_t": 11.54,
+          "additionalMonthlyRoughage_t": 25.92
+        },
+        "standard": {
+          "animals": 288,
+          "handlers": 58,
+          "netCargoSpace_kg": 24624,
+          "initialHumanGrain_kg": 6854.4,
+          "daysWithGrazing": 18.003,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 23.079,
+          "additionalMonthlyRoughage_t": 51.84
+        },
+        "heavy": {
+          "animals": 576,
+          "handlers": 116,
+          "netCargoSpace_kg": 49248,
+          "initialHumanGrain_kg": 6854.4,
+          "daysWithGrazing": 22.282,
+          "daysWithoutGrazing": 9.391,
+          "additionalMonthlyGrain_t": 46.158,
+          "additionalMonthlyRoughage_t": 103.68
+        }
+      }
+    },
+    {
+      "faction": "Northern mountain Orcs",
+      "persons": 6624,
+      "horses": 0,
+      "camels": 0,
+      "wargs": 0,
+      "mumak": 0,
+      "grain_t": 168.912,
+      "roughage_t": 0,
+      "side": "Evil",
+      "baggage": {
+        "light": {
+          "animals": 828,
+          "handlers": 166,
+          "netCargoSpace_kg": 70794,
+          "initialHumanGrain_kg": 39412.799999999996,
+          "daysWithGrazing": 14.054,
+          "daysWithoutGrazing": 8.604,
+          "additionalMonthlyGrain_t": 66.333,
+          "additionalMonthlyRoughage_t": 149.04
+        },
+        "standard": {
+          "animals": 1656,
+          "handlers": 332,
+          "netCargoSpace_kg": 141588,
+          "initialHumanGrain_kg": 39412.799999999996,
+          "daysWithGrazing": 18.005,
+          "daysWithoutGrazing": 9.055,
+          "additionalMonthlyGrain_t": 132.666,
+          "additionalMonthlyRoughage_t": 298.08
+        },
+        "heavy": {
+          "animals": 3312,
+          "handlers": 663,
+          "netCargoSpace_kg": 283176,
+          "initialHumanGrain_kg": 39412.799999999996,
+          "daysWithGrazing": 22.288,
+          "daysWithoutGrazing": 9.392,
+          "additionalMonthlyGrain_t": 265.307,
+          "additionalMonthlyRoughage_t": 596.16
+        }
+      }
+    }
+  ],
+  "coalitionBaggage": {
+    "Good": {
+      "light": {
+        "animals": 22552,
+        "handlers": 4515,
+        "additionalMonthlyGrain_t": 1806.535,
+        "additionalMonthlyRoughage_t": 4059.36
+      },
+      "standard": {
+        "animals": 45100,
+        "handlers": 9026,
+        "additionalMonthlyGrain_t": 3612.665,
+        "additionalMonthlyRoughage_t": 8118
+      },
+      "heavy": {
+        "animals": 90194,
+        "handlers": 18046,
+        "additionalMonthlyGrain_t": 7224.726,
+        "additionalMonthlyRoughage_t": 16234.92
+      }
+    },
+    "Evil": {
+      "light": {
+        "animals": 31144,
+        "handlers": 6231,
+        "additionalMonthlyGrain_t": 2494.694,
+        "additionalMonthlyRoughage_t": 5605.92
+      },
+      "standard": {
+        "animals": 62286,
+        "handlers": 12460,
+        "additionalMonthlyGrain_t": 4989.181,
+        "additionalMonthlyRoughage_t": 11211.48
+      },
+      "heavy": {
+        "animals": 124570,
+        "handlers": 24918,
+        "additionalMonthlyGrain_t": 9978.16,
+        "additionalMonthlyRoughage_t": 22422.6
+      }
+    }
+  },
+  "convoyProfiles": [
+    {
+      "type": "mule",
+      "distance": 12,
+      "grazing": {
+        "cycle_days": 4,
+        "food_kg_per_day": 2.67,
+        "net_kg_per_trip": 103.32,
+        "t_per_100_units_month": 77.49,
+        "kgPerUnitMonth": 774.9
+      },
+      "noGrazing": {
+        "cycle_days": 4,
+        "food_kg_per_day": 8.67,
+        "net_kg_per_trip": 79.32,
+        "t_per_100_units_month": 59.49,
+        "kgPerUnitMonth": 594.9
+      }
+    },
+    {
+      "type": "mule",
+      "distance": 24,
+      "grazing": {
+        "cycle_days": 6,
+        "food_kg_per_day": 2.67,
+        "net_kg_per_trip": 97.98,
+        "t_per_100_units_month": 48.99,
+        "kgPerUnitMonth": 489.90000000000003
+      },
+      "noGrazing": {
+        "cycle_days": 6,
+        "food_kg_per_day": 8.67,
+        "net_kg_per_trip": 61.98,
+        "t_per_100_units_month": 30.99,
+        "kgPerUnitMonth": 309.90000000000003
+      }
+    },
+    {
+      "type": "mule",
+      "distance": 48,
+      "grazing": {
+        "cycle_days": 10,
+        "food_kg_per_day": 2.67,
+        "net_kg_per_trip": 87.3,
+        "t_per_100_units_month": 26.19,
+        "kgPerUnitMonth": 261.9
+      },
+      "noGrazing": {
+        "cycle_days": 10,
+        "food_kg_per_day": 8.67,
+        "net_kg_per_trip": 27.3,
+        "t_per_100_units_month": 8.19,
+        "kgPerUnitMonth": 81.89999999999999
+      }
+    },
+    {
+      "type": "mule",
+      "distance": 72,
+      "grazing": {
+        "cycle_days": 14,
+        "food_kg_per_day": 2.67,
+        "net_kg_per_trip": 76.62,
+        "t_per_100_units_month": 16.419,
+        "kgPerUnitMonth": 164.1857142857143
+      },
+      "noGrazing": {
+        "cycle_days": 14,
+        "food_kg_per_day": 8.67,
+        "net_kg_per_trip": 0,
+        "t_per_100_units_month": 0,
+        "kgPerUnitMonth": 0
+      }
+    },
+    {
+      "type": "mule",
+      "distance": 96,
+      "grazing": {
+        "cycle_days": 18,
+        "food_kg_per_day": 2.67,
+        "net_kg_per_trip": 65.94,
+        "t_per_100_units_month": 10.99,
+        "kgPerUnitMonth": 109.89999999999999
+      },
+      "noGrazing": {
+        "cycle_days": 18,
+        "food_kg_per_day": 8.67,
+        "net_kg_per_trip": 0,
+        "t_per_100_units_month": 0,
+        "kgPerUnitMonth": 0
+      }
+    },
+    {
+      "type": "mule",
+      "distance": 144,
+      "grazing": {
+        "cycle_days": 26,
+        "food_kg_per_day": 2.67,
+        "net_kg_per_trip": 44.58,
+        "t_per_100_units_month": 5.144,
+        "kgPerUnitMonth": 51.43846153846153
+      },
+      "noGrazing": {
+        "cycle_days": 26,
+        "food_kg_per_day": 8.67,
+        "net_kg_per_trip": 0,
+        "t_per_100_units_month": 0,
+        "kgPerUnitMonth": 0
+      }
+    },
+    {
+      "type": "cart",
+      "distance": 12,
+      "grazing": {
+        "cycle_days": 4.4,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 474.26,
+        "t_per_100_units_month": 323.359,
+        "kgPerUnitMonth": 3233.5909090909086
+      },
+      "noGrazing": {
+        "cycle_days": 4.4,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 421.46,
+        "t_per_100_units_month": 287.359,
+        "kgPerUnitMonth": 2873.5909090909086
+      }
+    },
+    {
+      "type": "cart",
+      "distance": 24,
+      "grazing": {
+        "cycle_days": 6.8,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 460.22,
+        "t_per_100_units_month": 203.038,
+        "kgPerUnitMonth": 2030.3823529411766
+      },
+      "noGrazing": {
+        "cycle_days": 6.8,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 378.62,
+        "t_per_100_units_month": 167.038,
+        "kgPerUnitMonth": 1670.3823529411766
+      }
+    },
+    {
+      "type": "cart",
+      "distance": 48,
+      "grazing": {
+        "cycle_days": 11.6,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 432.14,
+        "t_per_100_units_month": 111.76,
+        "kgPerUnitMonth": 1117.603448275862
+      },
+      "noGrazing": {
+        "cycle_days": 11.6,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 292.94,
+        "t_per_100_units_month": 75.76,
+        "kgPerUnitMonth": 757.6034482758622
+      }
+    },
+    {
+      "type": "cart",
+      "distance": 72,
+      "grazing": {
+        "cycle_days": 16.4,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 404.06,
+        "t_per_100_units_month": 73.913,
+        "kgPerUnitMonth": 739.1341463414634
+      },
+      "noGrazing": {
+        "cycle_days": 16.4,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 207.26,
+        "t_per_100_units_month": 37.913,
+        "kgPerUnitMonth": 379.1341463414634
+      }
+    },
+    {
+      "type": "cart",
+      "distance": 96,
+      "grazing": {
+        "cycle_days": 21.2,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 375.98,
+        "t_per_100_units_month": 53.205,
+        "kgPerUnitMonth": 532.0471698113208
+      },
+      "noGrazing": {
+        "cycle_days": 21.2,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 121.58,
+        "t_per_100_units_month": 17.205,
+        "kgPerUnitMonth": 172.04716981132074
+      }
+    },
+    {
+      "type": "cart",
+      "distance": 144,
+      "grazing": {
+        "cycle_days": 30.8,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 319.82,
+        "t_per_100_units_month": 31.151,
+        "kgPerUnitMonth": 311.512987012987
+      },
+      "noGrazing": {
+        "cycle_days": 30.8,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 0,
+        "t_per_100_units_month": 0,
+        "kgPerUnitMonth": 0
+      }
+    },
+    {
+      "type": "wagon",
+      "distance": 12,
+      "grazing": {
+        "cycle_days": 4.4,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 624.26,
+        "t_per_100_units_month": 425.632,
+        "kgPerUnitMonth": 4256.318181818181
+      },
+      "noGrazing": {
+        "cycle_days": 4.4,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 571.46,
+        "t_per_100_units_month": 389.632,
+        "kgPerUnitMonth": 3896.318181818182
+      }
+    },
+    {
+      "type": "wagon",
+      "distance": 24,
+      "grazing": {
+        "cycle_days": 6.8,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 610.22,
+        "t_per_100_units_month": 269.215,
+        "kgPerUnitMonth": 2692.1470588235297
+      },
+      "noGrazing": {
+        "cycle_days": 6.8,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 528.62,
+        "t_per_100_units_month": 233.215,
+        "kgPerUnitMonth": 2332.1470588235297
+      }
+    },
+    {
+      "type": "wagon",
+      "distance": 48,
+      "grazing": {
+        "cycle_days": 11.6,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 582.14,
+        "t_per_100_units_month": 150.553,
+        "kgPerUnitMonth": 1505.5344827586207
+      },
+      "noGrazing": {
+        "cycle_days": 11.6,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 442.94,
+        "t_per_100_units_month": 114.553,
+        "kgPerUnitMonth": 1145.5344827586207
+      }
+    },
+    {
+      "type": "wagon",
+      "distance": 72,
+      "grazing": {
+        "cycle_days": 16.4,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 554.06,
+        "t_per_100_units_month": 101.352,
+        "kgPerUnitMonth": 1013.5243902439028
+      },
+      "noGrazing": {
+        "cycle_days": 16.4,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 357.26,
+        "t_per_100_units_month": 65.352,
+        "kgPerUnitMonth": 653.5243902439024
+      }
+    },
+    {
+      "type": "wagon",
+      "distance": 96,
+      "grazing": {
+        "cycle_days": 21.2,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 525.98,
+        "t_per_100_units_month": 74.431,
+        "kgPerUnitMonth": 744.311320754717
+      },
+      "noGrazing": {
+        "cycle_days": 21.2,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 271.58,
+        "t_per_100_units_month": 38.431,
+        "kgPerUnitMonth": 384.311320754717
+      }
+    },
+    {
+      "type": "wagon",
+      "distance": 144,
+      "grazing": {
+        "cycle_days": 30.8,
+        "food_kg_per_day": 5.85,
+        "net_kg_per_trip": 469.82,
+        "t_per_100_units_month": 45.762,
+        "kgPerUnitMonth": 457.6168831168831
+      },
+      "noGrazing": {
+        "cycle_days": 30.8,
+        "food_kg_per_day": 17.85,
+        "net_kg_per_trip": 100.22,
+        "t_per_100_units_month": 9.762,
+        "kgPerUnitMonth": 97.61688311688303
+      }
+    }
+  ],
+  "frontRequirements": [
+    {
+      "name": "Evil all Isen-route columns",
+      "grain": 5486.6085,
+      "roughage": 3223.44,
+      "grainOnly": {
+        "mule": 20950,
+        "cart": 4910,
+        "wagon": 3645
+      },
+      "allFood": {
+        "mule": 33258,
+        "cart": 7794,
+        "wagon": 5786
+      },
+      "depot14dayGrain": 2560.417,
+      "depot14dayRoughage": 1504.272
+    },
+    {
+      "name": "Good Eregion focus",
+      "grain": 2340.315,
+      "roughage": 1483.92,
+      "grainOnly": {
+        "mule": 8936,
+        "cart": 2095,
+        "wagon": 1555
+      },
+      "allFood": {
+        "mule": 14602,
+        "cart": 3422,
+        "wagon": 2541
+      },
+      "depot14dayGrain": 1092.147,
+      "depot14dayRoughage": 692.496
+    },
+    {
+      "name": "Northern Rhun",
+      "grain": 1265.076,
+      "roughage": 946.08,
+      "grainOnly": {
+        "mule": 4831,
+        "cart": 1132,
+        "wagon": 841
+      },
+      "allFood": {
+        "mule": 8443,
+        "cart": 1979,
+        "wagon": 1469
+      },
+      "depot14dayGrain": 590.369,
+      "depot14dayRoughage": 441.504
+    },
+    {
+      "name": "10000 infantry",
+      "grain": 255,
+      "roughage": 0,
+      "grainOnly": {
+        "mule": 974,
+        "cart": 229,
+        "wagon": 170
+      },
+      "allFood": {
+        "mule": 974,
+        "cart": 229,
+        "wagon": 170
+      },
+      "depot14dayGrain": 119,
+      "depot14dayRoughage": 0
+    }
+  ],
+  "relayStress": [
+    {
+      "legFromFront": 1,
+      "delivered_t": 5486.609,
+      "mules": 20950,
+      "ownCarriedHardFood_t": 1678.095,
+      "upstreamRequired_t": 7164.704
+    },
+    {
+      "legFromFront": 2,
+      "delivered_t": 7164.704,
+      "mules": 27357,
+      "ownCarriedHardFood_t": 2191.296,
+      "upstreamRequired_t": 9355.999
+    },
+    {
+      "legFromFront": 3,
+      "delivered_t": 9355.999,
+      "mules": 35724,
+      "ownCarriedHardFood_t": 2861.492,
+      "upstreamRequired_t": 12217.492
+    },
+    {
+      "legFromFront": 4,
+      "delivered_t": 12217.492,
+      "mules": 46650,
+      "ownCarriedHardFood_t": 3736.665,
+      "upstreamRequired_t": 15954.157
+    },
+    {
+      "legFromFront": 5,
+      "delivered_t": 15954.157,
+      "mules": 60917,
+      "ownCarriedHardFood_t": 4879.452,
+      "upstreamRequired_t": 20833.608
+    }
+  ]
+}
