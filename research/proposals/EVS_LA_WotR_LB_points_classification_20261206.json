@@ -1,0 +1,5941 @@
+{
+  "date": "2026-12-06",
+  "classification": "PROVISIONAL POINT-BASED CLASSIFICATION, NOT DEPLOYABLE COUNTERS",
+  "source": "283eedcc618064e5d231fc1a8ada1dff8072d162",
+  "method": "Purchased points retained exactly. Role mapping manually proposed from profile equipment/name, not all LB subtypes verified. Quality provisional nearest of nominal LB relative FV/person ratios 1/3,1,8/3 with arithmetic thresholds 2/3 and11/6, using base company points/person vs Numenorean foot 25/8 or Haradrim lance horse 25/2; separate troop families to avoid charging mounted premium twice. Ordinary exact point target FV=P/D with common scenario divisor D. Strict FV at M=1 diagnostic only; variable point-sized counter proposal would modify LB troop ratios, not change ledger. Special and artillery excluded pending rules, CH/EL separate. Fate and host premium excluded from ordinary target; commanders separate. No adopted quality thresholds, no rounded unit allocation, no simulation.",
+  "profileMapping": {
+    "he": {
+      "name": "High Elf Regiment",
+      "baseCompanyPoints": 55,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 2.2
+    },
+    "hc": {
+      "name": "High Elf Cohort",
+      "baseCompanyPoints": 60,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 2.4
+    },
+    "gal": {
+      "name": "Galadhrim Regiment (shields)",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 2
+    },
+    "galbase": {
+      "name": "Galadhrim Regiment (glaives, no shields)",
+      "baseCompanyPoints": 45,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.8
+    },
+    "galguard": {
+      "name": "Guards of the Galadhrim Court",
+      "baseCompanyPoints": 70,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 2.8
+    },
+    "dw": {
+      "name": "Dwarf Warrior Kinband (shields)",
+      "baseCompanyPoints": 40,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.6
+    },
+    "dw2h": {
+      "name": "Dwarf Warrior Kinband (two-handed weapons)",
+      "baseCompanyPoints": 40,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.6
+    },
+    "khaz": {
+      "name": "Khazâd Guard Kinband",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 2
+    },
+    "iron": {
+      "name": "Iron Guard Kinband",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 2
+    },
+    "vault": {
+      "name": "Vault Warden Kinband",
+      "baseCompanyPoints": 70,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 2.8
+    },
+    "anc": {
+      "name": "Iron Guard Ancients",
+      "baseCompanyPoints": 60,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 2.4
+    },
+    "num": {
+      "name": "Númenórean Warriors",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1
+    },
+    "arn": {
+      "name": "Warriors of Arnor",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1
+    },
+    "cit": {
+      "name": "Citadel Guards",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "fountain": {
+      "name": "Guards of the Fountain Court",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "belffoot": {
+      "name": "Foot Knights of Dol Amroth",
+      "baseCompanyPoints": 45,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.8
+    },
+    "belfmen": {
+      "name": "Men-at-arms of Dol Amroth",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "lossarnach": {
+      "name": "Axemen of Lossarnach",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1
+    },
+    "husc": {
+      "name": "Dunlending Huscarls (two-handed weapons)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1
+    },
+    "huscshield": {
+      "name": "Dunlending Huscarls (shields)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1
+    },
+    "orc": {
+      "name": "Mordor Orc Warband (shields)",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "orc2h": {
+      "name": "Mordor Orc Warband (two-handed weapons)",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "orcbase": {
+      "name": "Mordor Orc Warband (hand weapons only)",
+      "baseCompanyPoints": 15,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "L",
+      "ratio": 0.6
+    },
+    "mor": {
+      "name": "Morannon Orc Warband (shields)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1
+    },
+    "morbase": {
+      "name": "Morannon Orc Warband (no shields)",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "gob": {
+      "name": "Moria Goblin Warband (shields)",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "gobbase": {
+      "name": "Moria Goblin Warband (hand weapons, no shields)",
+      "baseCompanyPoints": 15,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "L",
+      "ratio": 0.6
+    },
+    "blackshield": {
+      "name": "Gundabad Blackshields",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "gorgoroth": {
+      "name": "Gorgoroth Orc Horde (Mordor Orc Warband)",
+      "baseCompanyPoints": 15,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "L",
+      "ratio": 0.6
+    },
+    "serp": {
+      "name": "Serpent Guard Warband",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "eastbase": {
+      "name": "Easterling Cohort (hand weapons and shields)",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "bn": {
+      "name": "Black Númenórean Regiment",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "mah": {
+      "name": "Mahûd Warband (shields, no blowpipes)",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "half": {
+      "name": "Half Troll Warband (two-handed weapons)",
+      "baseCompanyPoints": 100,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 4
+    },
+    "halfbase": {
+      "name": "Half Troll Warband (hand weapons)",
+      "baseCompanyPoints": 95,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "V",
+      "ratio": 3.8
+    },
+    "khand": {
+      "name": "Khandish Mercenary Warband (two-handed weapons)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "HI",
+      "q": "A",
+      "ratio": 1
+    },
+    "east": {
+      "name": "Easterling Cohort (pikes)",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "PH",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "ha": {
+      "name": "High Elf Archer Regiment",
+      "baseCompanyPoints": 60,
+      "modelsPerCompany": 8,
+      "r": "HA",
+      "q": "V",
+      "ratio": 2.4
+    },
+    "galbow": {
+      "name": "Galadhrim Archer Regiment",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": 8,
+      "r": "HA",
+      "q": "V",
+      "ratio": 2
+    },
+    "dwa": {
+      "name": "Dwarf Archer Kinband",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "HA",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "citbow": {
+      "name": "Citadel Guards (longbows)",
+      "baseCompanyPoints": 40,
+      "modelsPerCompany": 8,
+      "r": "HA",
+      "q": "A",
+      "ratio": 1.6
+    },
+    "eastbow": {
+      "name": "Easterling Archer Cohort",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "HA",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "numa": {
+      "name": "Númenórean Archers",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "HA",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "wood": {
+      "name": "Wood Elf Warband (glaives)",
+      "baseCompanyPoints": 45,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.8
+    },
+    "woodbase": {
+      "name": "Wood Elf Warband (hand and thrown weapons)",
+      "baseCompanyPoints": 40,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.6
+    },
+    "sent": {
+      "name": "Mirkwood Sentinels",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "V",
+      "ratio": 2
+    },
+    "dwrbase": {
+      "name": "Dwarf Ranger Kinband (hand and thrown weapons)",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "dwr2h": {
+      "name": "Dwarf Ranger Kinband (two-handed weapons)",
+      "baseCompanyPoints": 40,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.6
+    },
+    "ered": {
+      "name": "Ered Luin Rangers",
+      "baseCompanyPoints": 60,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "V",
+      "ratio": 2.4
+    },
+    "arna": {
+      "name": "Rangers of Arnor",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "gondranger": {
+      "name": "Rangers of Gondor",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "mil": {
+      "name": "Oathsworn Militia",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "wild": {
+      "name": "Wild Men of Dunland",
+      "baseCompanyPoints": 15,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "L",
+      "ratio": 0.6
+    },
+    "lamedon": {
+      "name": "Clansmen of Lamedon",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "har": {
+      "name": "Haradrim Warband",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1
+    },
+    "watch": {
+      "name": "Watcher Warband (hand weapons, no bows)",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "cors": {
+      "name": "Corsair Raiding Party (shields)",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "corsbase": {
+      "name": "Corsair Raiding Party (hand weapons only)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1
+    },
+    "stalk": {
+      "name": "Morgul Stalker Warband",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "prowler": {
+      "name": "Moria Prowler Warband",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "LI",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "woodbow": {
+      "name": "Wood Elf Warband (longbows)",
+      "baseCompanyPoints": 45,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1.8
+    },
+    "dwr": {
+      "name": "Dwarf Ranger Kinband (bows)",
+      "baseCompanyPoints": 40,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1.6
+    },
+    "milbow": {
+      "name": "Oathsworn Bowmen",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "huscbow": {
+      "name": "Dunlending Huscarls (bows)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1
+    },
+    "orcbow": {
+      "name": "Mordor Orc Warband (bows)",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "gobbow": {
+      "name": "Moria Goblin Warband (shortbows)",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "track": {
+      "name": "Orc Tracker Warband",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "harbow": {
+      "name": "Haradrim Warband (bows)",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "watchbow": {
+      "name": "Watcher Warband (bows)",
+      "baseCompanyPoints": 40,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1.6
+    },
+    "mahblow": {
+      "name": "Mahûd Warband (blowpipes)",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "khandbow": {
+      "name": "Khandish Mercenary Warband (bows)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1
+    },
+    "corsbow": {
+      "name": "Corsair Raiding Party (bows)",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "arbal": {
+      "name": "Corsair Arbalesters",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 8,
+      "r": "LA",
+      "q": "A",
+      "ratio": 1
+    },
+    "galk": {
+      "name": "Galadhrim Knight Regiment",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "V",
+      "ratio": 2
+    },
+    "westknight": {
+      "name": "Galadhrim Knight Regiment",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "V",
+      "ratio": 2
+    },
+    "eastc": {
+      "name": "Easterling Kataphrakt Cohort",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "mk": {
+      "name": "Morgul Knight Regiment",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "harc": {
+      "name": "Haradrim Raider Warband (lances, no bows)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "A",
+      "ratio": 1
+    },
+    "serpc": {
+      "name": "Serpent Rider Warband (lances, no bows)",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "mahc": {
+      "name": "Mahûd Raider Warband (shields, no blowpipes)",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "warg": {
+      "name": "Warg Rider Warband (shields)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "A",
+      "ratio": 1
+    },
+    "wargbase": {
+      "name": "Warg Rider Warband (hand and thrown weapons)",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "A",
+      "ratio": 0.8
+    },
+    "khandc": {
+      "name": "Khandish Mercenary Raiders",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 2,
+      "r": "HC",
+      "q": "A",
+      "ratio": 1
+    },
+    "galkbow": {
+      "name": "Galadhrim Knight Regiment (longbows)",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": 2,
+      "r": "LC",
+      "q": "V",
+      "ratio": 2
+    },
+    "westknightbow": {
+      "name": "Galadhrim Knight Regiment (longbows)",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": 2,
+      "r": "LC",
+      "q": "V",
+      "ratio": 2
+    },
+    "rider": {
+      "name": "Riders of Rohan Éored",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 2,
+      "r": "LC",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "out": {
+      "name": "Outrider Éored",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 2,
+      "r": "LC",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "harcbow": {
+      "name": "Haradrim Raider Warband (bows and lances)",
+      "baseCompanyPoints": 30,
+      "modelsPerCompany": 2,
+      "r": "LC",
+      "q": "A",
+      "ratio": 1.2
+    },
+    "serpcbow": {
+      "name": "Serpent Rider Warband (bows and lances)",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 2,
+      "r": "LC",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "mahcblow": {
+      "name": "Mahûd Raider Warband (blowpipes)",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 2,
+      "r": "LC",
+      "q": "A",
+      "ratio": 1.4
+    },
+    "wargbow": {
+      "name": "Warg Rider Warband (bows)",
+      "baseCompanyPoints": 25,
+      "modelsPerCompany": 2,
+      "r": "LC",
+      "q": "A",
+      "ratio": 1
+    },
+    "chariot": {
+      "name": "Khandish Charioteer",
+      "baseCompanyPoints": 100,
+      "modelsPerCompany": 1,
+      "r": "CH",
+      "q": null,
+      "ratio": null
+    },
+    "chariotking": {
+      "name": "Khandish King on chariot",
+      "baseCompanyPoints": 150,
+      "modelsPerCompany": 1,
+      "r": "CH",
+      "q": null,
+      "ratio": null
+    },
+    "mum": {
+      "name": "War Mûmak of Harad",
+      "baseCompanyPoints": 250,
+      "modelsPerCompany": 14,
+      "r": "EL",
+      "q": null,
+      "ratio": null
+    },
+    "king": {
+      "name": "King's Champion",
+      "baseCompanyPoints": 175,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "balrog": {
+      "name": "Balrog of Morgoth",
+      "baseCompanyPoints": 500,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "bats": {
+      "name": "Cloud of Bats",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 2,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "brood": {
+      "name": "Spider Broodling Swarm",
+      "baseCompanyPoints": 40,
+      "modelsPerCompany": 2,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "cave": {
+      "name": "Cave Troll",
+      "baseCompanyPoints": 75,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "dragon": {
+      "name": "Dragon of Ancient Times",
+      "baseCompanyPoints": 400,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "dragonmagic": {
+      "name": "Dragon of Ancient Times (magic upgrade)",
+      "baseCompanyPoints": 475,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "drake": {
+      "name": "Cave Drake",
+      "baseCompanyPoints": 160,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "giant": {
+      "name": "Stone Giant",
+      "baseCompanyPoints": 250,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "pack": {
+      "name": "Warg Pack",
+      "baseCompanyPoints": 20,
+      "modelsPerCompany": 2,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "queen": {
+      "name": "Spider Queen",
+      "baseCompanyPoints": 145,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "spider": {
+      "name": "Giant Spider Brood",
+      "baseCompanyPoints": 35,
+      "modelsPerCompany": 2,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "tchief": {
+      "name": "Mordor Troll Chieftain",
+      "baseCompanyPoints": 200,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "tdrum": {
+      "name": "Mordor Troll Drummer",
+      "baseCompanyPoints": 150,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "troll": {
+      "name": "Mordor Troll",
+      "baseCompanyPoints": 100,
+      "modelsPerCompany": 1,
+      "r": "SP",
+      "q": null,
+      "ratio": null
+    },
+    "avenger": {
+      "name": "Avenger Bolt Thrower",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": null,
+      "r": "ART",
+      "q": null,
+      "ratio": null
+    },
+    "treb": {
+      "name": "Battlecry Trebuchet",
+      "baseCompanyPoints": 100,
+      "modelsPerCompany": null,
+      "r": "ART",
+      "q": null,
+      "ratio": null
+    },
+    "dball": {
+      "name": "Dwarf Ballista",
+      "baseCompanyPoints": 60,
+      "modelsPerCompany": null,
+      "r": "ART",
+      "q": null,
+      "ratio": null
+    },
+    "cat": {
+      "name": "War Catapult Battery",
+      "baseCompanyPoints": 100,
+      "modelsPerCompany": null,
+      "r": "ART",
+      "q": null,
+      "ratio": null
+    },
+    "siege": {
+      "name": "Siege Bow Battery",
+      "baseCompanyPoints": 50,
+      "modelsPerCompany": null,
+      "r": "ART",
+      "q": null,
+      "ratio": null
+    },
+    "ram": {
+      "name": "Mordor Battering Ram",
+      "baseCompanyPoints": 40,
+      "modelsPerCompany": null,
+      "r": "ART",
+      "q": null,
+      "ratio": null
+    }
+  },
+  "wars": [
+    {
+      "id": "EVS_expanded_playable",
+      "f": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "models": 52112,
+          "ordinary": 644790,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 840,
+          "heroIds": [
+            "gg",
+            "cird",
+            "elr",
+            "glor"
+          ],
+          "premium": 0,
+          "fates": 45500,
+          "strict": 933.7600000000001,
+          "g": {
+            "HIV": {
+              "m": 27088,
+              "p": 256530,
+              "engines": 0,
+              "ids": {
+                "he": {
+                  "m": 18768,
+                  "p": 168130,
+                  "companies": 2346
+                },
+                "hc": {
+                  "m": 8320,
+                  "p": 88400,
+                  "companies": 1040
+                }
+              }
+            },
+            "HAV": {
+              "m": 18768,
+              "p": 179860,
+              "engines": 0,
+              "ids": {
+                "ha": {
+                  "m": 18768,
+                  "p": 179860,
+                  "companies": 2346
+                }
+              }
+            },
+            "HCV": {
+              "m": 3132,
+              "p": 104400,
+              "engines": 0,
+              "ids": {
+                "westknight": {
+                  "m": 3132,
+                  "p": 104400,
+                  "companies": 1566
+                }
+              }
+            },
+            "LCV": {
+              "m": 3120,
+              "p": 104000,
+              "engines": 0,
+              "ids": {
+                "westknightbow": {
+                  "m": 3120,
+                  "p": 104000,
+                  "companies": 1560
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "models": 14522,
+          "ordinary": 179890,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 390,
+          "heroIds": [
+            "cel",
+            "celebrimbor"
+          ],
+          "premium": 0,
+          "fates": 12800,
+          "strict": 260.35200000000003,
+          "g": {
+            "HIV": {
+              "m": 7536,
+              "p": 71350,
+              "engines": 0,
+              "ids": {
+                "he": {
+                  "m": 5232,
+                  "p": 46870,
+                  "companies": 654
+                },
+                "hc": {
+                  "m": 2304,
+                  "p": 24480,
+                  "companies": 288
+                }
+              }
+            },
+            "HAV": {
+              "m": 5232,
+              "p": 50140,
+              "engines": 0,
+              "ids": {
+                "ha": {
+                  "m": 5232,
+                  "p": 50140,
+                  "companies": 654
+                }
+              }
+            },
+            "HCV": {
+              "m": 876,
+              "p": 29200,
+              "engines": 0,
+              "ids": {
+                "westknight": {
+                  "m": 876,
+                  "p": 29200,
+                  "companies": 438
+                }
+              }
+            },
+            "LCV": {
+              "m": 876,
+              "p": 29200,
+              "engines": 0,
+              "ids": {
+                "westknightbow": {
+                  "m": 876,
+                  "p": 29200,
+                  "companies": 438
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "models": 1970,
+          "ordinary": 25070,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 250,
+          "heroIds": [
+            "galad",
+            "amroth"
+          ],
+          "premium": 0,
+          "fates": 2000,
+          "strict": 25.727999999999998,
+          "g": {
+            "HIV": {
+              "m": 528,
+              "p": 6820,
+              "engines": 0,
+              "ids": {
+                "gal": {
+                  "m": 240,
+                  "p": 2500,
+                  "companies": 30
+                },
+                "galguard": {
+                  "m": 288,
+                  "p": 4320,
+                  "companies": 36
+                }
+              }
+            },
+            "HAV": {
+              "m": 240,
+              "p": 2500,
+              "engines": 0,
+              "ids": {
+                "galbow": {
+                  "m": 240,
+                  "p": 2500,
+                  "companies": 30
+                }
+              }
+            },
+            "HIA": {
+              "m": 240,
+              "p": 2350,
+              "engines": 0,
+              "ids": {
+                "galbase": {
+                  "m": 240,
+                  "p": 2350,
+                  "companies": 30
+                }
+              }
+            },
+            "LIA": {
+              "m": 480,
+              "p": 3550,
+              "engines": 0,
+              "ids": {
+                "wood": {
+                  "m": 240,
+                  "p": 1850,
+                  "companies": 30
+                },
+                "woodbase": {
+                  "m": 240,
+                  "p": 1700,
+                  "companies": 30
+                }
+              }
+            },
+            "LAA": {
+              "m": 240,
+              "p": 1850,
+              "engines": 0,
+              "ids": {
+                "woodbow": {
+                  "m": 240,
+                  "p": 1850,
+                  "companies": 30
+                }
+              }
+            },
+            "HCV": {
+              "m": 120,
+              "p": 4000,
+              "engines": 0,
+              "ids": {
+                "galk": {
+                  "m": 120,
+                  "p": 4000,
+                  "companies": 60
+                }
+              }
+            },
+            "LCV": {
+              "m": 120,
+              "p": 4000,
+              "engines": 0,
+              "ids": {
+                "galkbow": {
+                  "m": 120,
+                  "p": 4000,
+                  "companies": 60
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "models": 2993,
+          "ordinary": 23220,
+          "sp": 1400,
+          "art": 1260,
+          "el": 0,
+          "ch": 0,
+          "heroes": 200,
+          "heroIds": [
+            "durin3"
+          ],
+          "premium": 0,
+          "fates": 2175,
+          "strict": 26.624,
+          "g": {
+            "HIA": {
+              "m": 720,
+              "p": 5475,
+              "engines": 0,
+              "ids": {
+                "dw": {
+                  "m": 384,
+                  "p": 2920,
+                  "companies": 48
+                },
+                "dw2h": {
+                  "m": 336,
+                  "p": 2555,
+                  "companies": 42
+                }
+              }
+            },
+            "HAA": {
+              "m": 336,
+              "p": 2345,
+              "engines": 0,
+              "ids": {
+                "dwa": {
+                  "m": 336,
+                  "p": 2345,
+                  "companies": 42
+                }
+              }
+            },
+            "LAA": {
+              "m": 384,
+              "p": 2440,
+              "engines": 0,
+              "ids": {
+                "dwr": {
+                  "m": 384,
+                  "p": 2440,
+                  "companies": 48
+                }
+              }
+            },
+            "LIA": {
+              "m": 672,
+              "p": 4060,
+              "engines": 0,
+              "ids": {
+                "dwrbase": {
+                  "m": 336,
+                  "p": 1925,
+                  "companies": 42
+                },
+                "dwr2h": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "HIV": {
+              "m": 872,
+              "p": 8900,
+              "engines": 0,
+              "ids": {
+                "khaz": {
+                  "m": 256,
+                  "p": 2600,
+                  "companies": 32
+                },
+                "iron": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "vault": {
+                  "m": 168,
+                  "p": 1470,
+                  "companies": 21
+                },
+                "anc": {
+                  "m": 224,
+                  "p": 2555,
+                  "companies": 28
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 1260,
+              "engines": 21,
+              "ids": {
+                "dball": {
+                  "m": 0,
+                  "p": 1260,
+                  "companies": 21
+                }
+              }
+            },
+            "SP": {
+              "m": 8,
+              "p": 1400,
+              "engines": 0,
+              "ids": {
+                "king": {
+                  "m": 8,
+                  "p": 1400,
+                  "companies": 8
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Mainland Numenoreans",
+          "side": "Good",
+          "models": 1104,
+          "ordinary": 6380,
+          "sp": 0,
+          "art": 3000,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 625,
+          "strict": 6.6240000000000006,
+          "g": {
+            "HIA": {
+              "m": 672,
+              "p": 3860,
+              "engines": 0,
+              "ids": {
+                "num": {
+                  "m": 384,
+                  "p": 2000,
+                  "companies": 48
+                },
+                "fountain": {
+                  "m": 288,
+                  "p": 1860,
+                  "companies": 36
+                }
+              }
+            },
+            "HAA": {
+              "m": 432,
+              "p": 2520,
+              "engines": 0,
+              "ids": {
+                "numa": {
+                  "m": 432,
+                  "p": 2520,
+                  "companies": 54
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 3000,
+              "engines": 45,
+              "ids": {
+                "avenger": {
+                  "m": 0,
+                  "p": 1500,
+                  "companies": 30
+                },
+                "treb": {
+                  "m": 0,
+                  "p": 1500,
+                  "companies": 15
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "models": 34584,
+          "ordinary": 148365,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 12675,
+          "strict": 207.50400000000002,
+          "g": {
+            "LIA": {
+              "m": 10440,
+              "p": 40600,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 10440,
+                  "p": 40600,
+                  "companies": 1305
+                }
+              }
+            },
+            "LAA": {
+              "m": 14928,
+              "p": 62645,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 10368,
+                  "p": 40320,
+                  "companies": 1296
+                },
+                "huscbow": {
+                  "m": 4560,
+                  "p": 22325,
+                  "companies": 570
+                }
+              }
+            },
+            "HIA": {
+              "m": 9216,
+              "p": 45120,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 4608,
+                  "p": 22560,
+                  "companies": 576
+                },
+                "huscshield": {
+                  "m": 4608,
+                  "p": 22560,
+                  "companies": 576
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Northmen",
+          "side": "Good",
+          "models": 3798,
+          "ordinary": 22185,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 1525,
+          "strict": 24.695999999999998,
+          "g": {
+            "LIA": {
+              "m": 792,
+              "p": 3080,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 792,
+                  "p": 3080,
+                  "companies": 99
+                }
+              }
+            },
+            "LAA": {
+              "m": 1344,
+              "p": 5855,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 720,
+                  "p": 2800,
+                  "companies": 90
+                },
+                "huscbow": {
+                  "m": 624,
+                  "p": 3055,
+                  "companies": 78
+                }
+              }
+            },
+            "LCA": {
+              "m": 318,
+              "p": 6670,
+              "engines": 0,
+              "ids": {
+                "rider": {
+                  "m": 198,
+                  "p": 4070,
+                  "companies": 99
+                },
+                "out": {
+                  "m": 120,
+                  "p": 2600,
+                  "companies": 60
+                }
+              }
+            },
+            "HIA": {
+              "m": 1344,
+              "p": 6580,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 672,
+                  "p": 3290,
+                  "companies": 84
+                },
+                "huscshield": {
+                  "m": 672,
+                  "p": 3290,
+                  "companies": 84
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "models": 35526,
+          "ordinary": 265260,
+          "sp": 43700,
+          "art": 46590,
+          "el": 0,
+          "ch": 0,
+          "heroes": 500,
+          "heroIds": [
+            "sauron"
+          ],
+          "premium": 150,
+          "fates": 26825,
+          "strict": 213.12000000000003,
+          "g": {
+            "HIA": {
+              "m": 16320,
+              "p": 104385,
+              "engines": 0,
+              "ids": {
+                "orc": {
+                  "m": 4824,
+                  "p": 27135,
+                  "companies": 603
+                },
+                "mor": {
+                  "m": 3456,
+                  "p": 27000,
+                  "companies": 432
+                },
+                "orc2h": {
+                  "m": 4824,
+                  "p": 27135,
+                  "companies": 603
+                },
+                "morbase": {
+                  "m": 3216,
+                  "p": 23115,
+                  "companies": 402
+                }
+              }
+            },
+            "LAA": {
+              "m": 8040,
+              "p": 39195,
+              "engines": 0,
+              "ids": {
+                "orcbow": {
+                  "m": 4824,
+                  "p": 27135,
+                  "companies": 603
+                },
+                "track": {
+                  "m": 3216,
+                  "p": 12060,
+                  "companies": 402
+                }
+              }
+            },
+            "HCA": {
+              "m": 2412,
+              "p": 57285,
+              "engines": 0,
+              "ids": {
+                "warg": {
+                  "m": 1206,
+                  "p": 30150,
+                  "companies": 603
+                },
+                "wargbase": {
+                  "m": 1206,
+                  "p": 27135,
+                  "companies": 603
+                }
+              }
+            },
+            "HIL": {
+              "m": 4968,
+              "p": 24615,
+              "engines": 0,
+              "ids": {
+                "orcbase": {
+                  "m": 4824,
+                  "p": 24120,
+                  "companies": 603
+                },
+                "gorgoroth": {
+                  "m": 144,
+                  "p": 495,
+                  "companies": 18
+                }
+              }
+            },
+            "LCA": {
+              "m": 1188,
+              "p": 29700,
+              "engines": 0,
+              "ids": {
+                "wargbow": {
+                  "m": 1188,
+                  "p": 29700,
+                  "companies": 594
+                }
+              }
+            },
+            "LIA": {
+              "m": 2304,
+              "p": 10080,
+              "engines": 0,
+              "ids": {
+                "stalk": {
+                  "m": 2304,
+                  "p": 10080,
+                  "companies": 288
+                }
+              }
+            },
+            "SP": {
+              "m": 293,
+              "p": 43700,
+              "engines": 0,
+              "ids": {
+                "troll": {
+                  "m": 101,
+                  "p": 10100,
+                  "companies": 101
+                },
+                "tdrum": {
+                  "m": 96,
+                  "p": 14400,
+                  "companies": 96
+                },
+                "tchief": {
+                  "m": 96,
+                  "p": 19200,
+                  "companies": 96
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 46590,
+              "engines": 666,
+              "ids": {
+                "cat": {
+                  "m": 0,
+                  "p": 28500,
+                  "companies": 285
+                },
+                "siege": {
+                  "m": 0,
+                  "p": 14250,
+                  "companies": 285
+                },
+                "ram": {
+                  "m": 0,
+                  "p": 3840,
+                  "companies": 96
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "models": 66640,
+          "ordinary": 596240,
+          "sp": 0,
+          "art": 0,
+          "el": 31500,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 250,
+          "fates": 54350,
+          "strict": 508.27200000000005,
+          "g": {
+            "LIA": {
+              "m": 15000,
+              "p": 78800,
+              "engines": 0,
+              "ids": {
+                "har": {
+                  "m": 11160,
+                  "p": 62000,
+                  "companies": 1395
+                },
+                "watch": {
+                  "m": 3840,
+                  "p": 16800,
+                  "companies": 480
+                }
+              }
+            },
+            "LAA": {
+              "m": 20632,
+              "p": 124595,
+              "engines": 0,
+              "ids": {
+                "harbow": {
+                  "m": 11160,
+                  "p": 68975,
+                  "companies": 1395
+                },
+                "watchbow": {
+                  "m": 3808,
+                  "p": 19040,
+                  "companies": 476
+                },
+                "mahblow": {
+                  "m": 5664,
+                  "p": 36580,
+                  "companies": 708
+                }
+              }
+            },
+            "HCA": {
+              "m": 5148,
+              "p": 113145,
+              "engines": 0,
+              "ids": {
+                "harc": {
+                  "m": 1860,
+                  "p": 36425,
+                  "companies": 930
+                },
+                "serpc": {
+                  "m": 1836,
+                  "p": 42840,
+                  "companies": 918
+                },
+                "mahc": {
+                  "m": 1452,
+                  "p": 33880,
+                  "companies": 726
+                }
+              }
+            },
+            "HIA": {
+              "m": 13248,
+              "p": 84930,
+              "engines": 0,
+              "ids": {
+                "serp": {
+                  "m": 7344,
+                  "p": 50490,
+                  "companies": 918
+                },
+                "mah": {
+                  "m": 5904,
+                  "p": 34440,
+                  "companies": 738
+                }
+              }
+            },
+            "LCA": {
+              "m": 5088,
+              "p": 124555,
+              "engines": 0,
+              "ids": {
+                "harcbow": {
+                  "m": 1836,
+                  "p": 40545,
+                  "companies": 918
+                },
+                "serpcbow": {
+                  "m": 1836,
+                  "p": 47430,
+                  "companies": 918
+                },
+                "mahcblow": {
+                  "m": 1416,
+                  "p": 36580,
+                  "companies": 708
+                }
+              }
+            },
+            "HIV": {
+              "m": 5760,
+              "p": 70215,
+              "engines": 0,
+              "ids": {
+                "half": {
+                  "m": 2904,
+                  "p": 36300,
+                  "companies": 363
+                },
+                "halfbase": {
+                  "m": 2856,
+                  "p": 33915,
+                  "companies": 357
+                }
+              }
+            },
+            "EL": {
+              "m": 1764,
+              "p": 31500,
+              "engines": 0,
+              "ids": {
+                "mum": {
+                  "m": 1764,
+                  "p": 31500,
+                  "companies": 126
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "models": 34520,
+          "ordinary": 233250,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 116500,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 25875,
+          "strict": 223.92,
+          "g": {
+            "HIA": {
+              "m": 14928,
+              "p": 77750,
+              "engines": 0,
+              "ids": {
+                "khand": {
+                  "m": 14928,
+                  "p": 77750,
+                  "companies": 1866
+                }
+              }
+            },
+            "LAA": {
+              "m": 14928,
+              "p": 77750,
+              "engines": 0,
+              "ids": {
+                "khandbow": {
+                  "m": 14928,
+                  "p": 77750,
+                  "companies": 1866
+                }
+              }
+            },
+            "HCA": {
+              "m": 3732,
+              "p": 77750,
+              "engines": 0,
+              "ids": {
+                "khandc": {
+                  "m": 3732,
+                  "p": 77750,
+                  "companies": 1866
+                }
+              }
+            },
+            "CH": {
+              "m": 932,
+              "p": 116500,
+              "engines": 0,
+              "ids": {
+                "chariot": {
+                  "m": 466,
+                  "p": 46600,
+                  "companies": 466
+                },
+                "chariotking": {
+                  "m": 466,
+                  "p": 69900,
+                  "companies": 466
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "models": 19848,
+          "ordinary": 77235,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 5800,
+          "strict": 107.856,
+          "g": {
+            "LIA": {
+              "m": 5688,
+              "p": 22120,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 5688,
+                  "p": 22120,
+                  "companies": 711
+                }
+              }
+            },
+            "LAA": {
+              "m": 7560,
+              "p": 31285,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 5688,
+                  "p": 22120,
+                  "companies": 711
+                },
+                "huscbow": {
+                  "m": 1872,
+                  "p": 9165,
+                  "companies": 234
+                }
+              }
+            },
+            "HIA": {
+              "m": 3792,
+              "p": 18565,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 1920,
+                  "p": 9400,
+                  "companies": 240
+                },
+                "huscshield": {
+                  "m": 1872,
+                  "p": 9165,
+                  "companies": 234
+                }
+              }
+            },
+            "LIL": {
+              "m": 2808,
+              "p": 5265,
+              "engines": 0,
+              "ids": {
+                "wild": {
+                  "m": 2808,
+                  "p": 5265,
+                  "companies": 351
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Men of Eryn Vorn",
+          "side": "Evil",
+          "models": 2136,
+          "ordinary": 8355,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 750,
+          "strict": 11.664000000000001,
+          "g": {
+            "LIA": {
+              "m": 648,
+              "p": 2520,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 648,
+                  "p": 2520,
+                  "companies": 81
+                }
+              }
+            },
+            "LAA": {
+              "m": 768,
+              "p": 3180,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 576,
+                  "p": 2240,
+                  "companies": 72
+                },
+                "huscbow": {
+                  "m": 192,
+                  "p": 940,
+                  "companies": 24
+                }
+              }
+            },
+            "HIA": {
+              "m": 432,
+              "p": 2115,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 240,
+                  "p": 1175,
+                  "companies": 30
+                },
+                "huscshield": {
+                  "m": 192,
+                  "p": 940,
+                  "companies": 24
+                }
+              }
+            },
+            "LIL": {
+              "m": 288,
+              "p": 540,
+              "engines": 0,
+              "ids": {
+                "wild": {
+                  "m": 288,
+                  "p": 540,
+                  "companies": 36
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "models": 14832,
+          "ordinary": 57535,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 4275,
+          "strict": 80.352,
+          "g": {
+            "LIA": {
+              "m": 4248,
+              "p": 16520,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 4248,
+                  "p": 16520,
+                  "companies": 531
+                }
+              }
+            },
+            "LAA": {
+              "m": 5640,
+              "p": 23335,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 4248,
+                  "p": 16520,
+                  "companies": 531
+                },
+                "huscbow": {
+                  "m": 1392,
+                  "p": 6815,
+                  "companies": 174
+                }
+              }
+            },
+            "HIA": {
+              "m": 2784,
+              "p": 13630,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 1392,
+                  "p": 6815,
+                  "companies": 174
+                },
+                "huscshield": {
+                  "m": 1392,
+                  "p": 6815,
+                  "companies": 174
+                }
+              }
+            },
+            "LIL": {
+              "m": 2160,
+              "p": 4050,
+              "engines": 0,
+              "ids": {
+                "wild": {
+                  "m": 2160,
+                  "p": 4050,
+                  "companies": 270
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "models": 3031,
+          "ordinary": 23410,
+          "sp": 1225,
+          "art": 1440,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 2175,
+          "strict": 26.784,
+          "g": {
+            "HIA": {
+              "m": 720,
+              "p": 5475,
+              "engines": 0,
+              "ids": {
+                "dw": {
+                  "m": 384,
+                  "p": 2920,
+                  "companies": 48
+                },
+                "dw2h": {
+                  "m": 336,
+                  "p": 2555,
+                  "companies": 42
+                }
+              }
+            },
+            "HAA": {
+              "m": 384,
+              "p": 2680,
+              "engines": 0,
+              "ids": {
+                "dwa": {
+                  "m": 384,
+                  "p": 2680,
+                  "companies": 48
+                }
+              }
+            },
+            "LAA": {
+              "m": 336,
+              "p": 2135,
+              "engines": 0,
+              "ids": {
+                "dwr": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "LIA": {
+              "m": 720,
+              "p": 4335,
+              "engines": 0,
+              "ids": {
+                "dwrbase": {
+                  "m": 384,
+                  "p": 2200,
+                  "companies": 48
+                },
+                "dwr2h": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "HIV": {
+              "m": 864,
+              "p": 8785,
+              "engines": 0,
+              "ids": {
+                "khaz": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "iron": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "vault": {
+                  "m": 192,
+                  "p": 1680,
+                  "companies": 24
+                },
+                "anc": {
+                  "m": 224,
+                  "p": 2555,
+                  "companies": 28
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 1440,
+              "engines": 24,
+              "ids": {
+                "dball": {
+                  "m": 0,
+                  "p": 1440,
+                  "companies": 24
+                }
+              }
+            },
+            "SP": {
+              "m": 7,
+              "p": 1225,
+              "engines": 0,
+              "ids": {
+                "king": {
+                  "m": 7,
+                  "p": 1225,
+                  "companies": 7
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "models": 3031,
+          "ordinary": 23410,
+          "sp": 1225,
+          "art": 1440,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 2175,
+          "strict": 26.784,
+          "g": {
+            "HIA": {
+              "m": 720,
+              "p": 5475,
+              "engines": 0,
+              "ids": {
+                "dw": {
+                  "m": 384,
+                  "p": 2920,
+                  "companies": 48
+                },
+                "dw2h": {
+                  "m": 336,
+                  "p": 2555,
+                  "companies": 42
+                }
+              }
+            },
+            "HAA": {
+              "m": 384,
+              "p": 2680,
+              "engines": 0,
+              "ids": {
+                "dwa": {
+                  "m": 384,
+                  "p": 2680,
+                  "companies": 48
+                }
+              }
+            },
+            "LAA": {
+              "m": 336,
+              "p": 2135,
+              "engines": 0,
+              "ids": {
+                "dwr": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "LIA": {
+              "m": 720,
+              "p": 4335,
+              "engines": 0,
+              "ids": {
+                "dwrbase": {
+                  "m": 384,
+                  "p": 2200,
+                  "companies": 48
+                },
+                "dwr2h": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "HIV": {
+              "m": 864,
+              "p": 8785,
+              "engines": 0,
+              "ids": {
+                "khaz": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "iron": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "vault": {
+                  "m": 192,
+                  "p": 1680,
+                  "companies": 24
+                },
+                "anc": {
+                  "m": 224,
+                  "p": 2555,
+                  "companies": 28
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 1440,
+              "engines": 24,
+              "ids": {
+                "dball": {
+                  "m": 0,
+                  "p": 1440,
+                  "companies": 24
+                }
+              }
+            },
+            "SP": {
+              "m": 7,
+              "p": 1225,
+              "engines": 0,
+              "ids": {
+                "king": {
+                  "m": 7,
+                  "p": 1225,
+                  "companies": 7
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "models": 1406,
+          "ordinary": 6345,
+          "sp": 9445,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 1325,
+          "strict": 6.048,
+          "g": {
+            "HIA": {
+              "m": 432,
+              "p": 2430,
+              "engines": 0,
+              "ids": {
+                "gob": {
+                  "m": 288,
+                  "p": 1620,
+                  "companies": 36
+                },
+                "blackshield": {
+                  "m": 144,
+                  "p": 810,
+                  "companies": 18
+                }
+              }
+            },
+            "LAA": {
+              "m": 288,
+              "p": 1620,
+              "engines": 0,
+              "ids": {
+                "gobbow": {
+                  "m": 288,
+                  "p": 1620,
+                  "companies": 36
+                }
+              }
+            },
+            "LIA": {
+              "m": 216,
+              "p": 1215,
+              "engines": 0,
+              "ids": {
+                "prowler": {
+                  "m": 216,
+                  "p": 1215,
+                  "companies": 27
+                }
+              }
+            },
+            "SP": {
+              "m": 254,
+              "p": 9445,
+              "engines": 0,
+              "ids": {
+                "pack": {
+                  "m": 54,
+                  "p": 690,
+                  "companies": 27
+                },
+                "spider": {
+                  "m": 72,
+                  "p": 1260,
+                  "companies": 36
+                },
+                "bats": {
+                  "m": 72,
+                  "p": 1260,
+                  "companies": 36
+                },
+                "queen": {
+                  "m": 3,
+                  "p": 435,
+                  "companies": 3
+                },
+                "cave": {
+                  "m": 3,
+                  "p": 225,
+                  "companies": 3
+                },
+                "giant": {
+                  "m": 3,
+                  "p": 750,
+                  "companies": 3
+                },
+                "brood": {
+                  "m": 36,
+                  "p": 720,
+                  "companies": 18
+                },
+                "drake": {
+                  "m": 3,
+                  "p": 480,
+                  "companies": 3
+                },
+                "dragon": {
+                  "m": 3,
+                  "p": 1200,
+                  "companies": 3
+                },
+                "dragonmagic": {
+                  "m": 3,
+                  "p": 1425,
+                  "companies": 3
+                },
+                "balrog": {
+                  "m": 2,
+                  "p": 1000,
+                  "companies": 2
+                }
+              }
+            },
+            "HIL": {
+              "m": 216,
+              "p": 1080,
+              "engines": 0,
+              "ids": {
+                "gobbase": {
+                  "m": 216,
+                  "p": 1080,
+                  "companies": 27
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "models": 7935,
+          "ordinary": 36405,
+          "sp": 44990,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 6150,
+          "strict": 34.272000000000006,
+          "g": {
+            "HIA": {
+              "m": 2520,
+              "p": 14175,
+              "engines": 0,
+              "ids": {
+                "gob": {
+                  "m": 1368,
+                  "p": 7695,
+                  "companies": 171
+                },
+                "blackshield": {
+                  "m": 1152,
+                  "p": 6480,
+                  "companies": 144
+                }
+              }
+            },
+            "LAA": {
+              "m": 1368,
+              "p": 7695,
+              "engines": 0,
+              "ids": {
+                "gobbow": {
+                  "m": 1368,
+                  "p": 7695,
+                  "companies": 171
+                }
+              }
+            },
+            "LIA": {
+              "m": 1368,
+              "p": 7695,
+              "engines": 0,
+              "ids": {
+                "prowler": {
+                  "m": 1368,
+                  "p": 7695,
+                  "companies": 171
+                }
+              }
+            },
+            "SP": {
+              "m": 1311,
+              "p": 44990,
+              "engines": 0,
+              "ids": {
+                "pack": {
+                  "m": 324,
+                  "p": 4140,
+                  "companies": 162
+                },
+                "spider": {
+                  "m": 342,
+                  "p": 5985,
+                  "companies": 171
+                },
+                "bats": {
+                  "m": 342,
+                  "p": 5985,
+                  "companies": 171
+                },
+                "queen": {
+                  "m": 17,
+                  "p": 2465,
+                  "companies": 17
+                },
+                "cave": {
+                  "m": 17,
+                  "p": 1275,
+                  "companies": 17
+                },
+                "giant": {
+                  "m": 16,
+                  "p": 4000,
+                  "companies": 16
+                },
+                "brood": {
+                  "m": 204,
+                  "p": 4080,
+                  "companies": 102
+                },
+                "drake": {
+                  "m": 16,
+                  "p": 2560,
+                  "companies": 16
+                },
+                "dragon": {
+                  "m": 16,
+                  "p": 6400,
+                  "companies": 16
+                },
+                "dragonmagic": {
+                  "m": 16,
+                  "p": 7600,
+                  "companies": 16
+                },
+                "balrog": {
+                  "m": 1,
+                  "p": 500,
+                  "companies": 1
+                }
+              }
+            },
+            "HIL": {
+              "m": 1368,
+              "p": 6840,
+              "engines": 0,
+              "ids": {
+                "gobbase": {
+                  "m": 1368,
+                  "p": 6840,
+                  "companies": 171
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "models": 68280,
+          "ordinary": 750760,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 65375,
+          "strict": 441.216,
+          "g": {
+            "PHA": {
+              "m": 21024,
+              "p": 194910,
+              "engines": 0,
+              "ids": {
+                "east": {
+                  "m": 21024,
+                  "p": 194910,
+                  "companies": 2628
+                }
+              }
+            },
+            "HAA": {
+              "m": 20976,
+              "p": 179170,
+              "engines": 0,
+              "ids": {
+                "eastbow": {
+                  "m": 20976,
+                  "p": 179170,
+                  "companies": 2622
+                }
+              }
+            },
+            "HCA": {
+              "m": 5256,
+              "p": 194910,
+              "engines": 0,
+              "ids": {
+                "eastc": {
+                  "m": 5256,
+                  "p": 194910,
+                  "companies": 2628
+                }
+              }
+            },
+            "HIA": {
+              "m": 21024,
+              "p": 181770,
+              "engines": 0,
+              "ids": {
+                "eastbase": {
+                  "m": 21024,
+                  "p": 181770,
+                  "companies": 2628
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "models": 58802,
+          "ordinary": 474020,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 250,
+          "heroIds": [
+            "thran",
+            "oropher"
+          ],
+          "premium": 75,
+          "fates": 31825,
+          "strict": 587.0400000000001,
+          "g": {
+            "LIA": {
+              "m": 23520,
+              "p": 174010,
+              "engines": 0,
+              "ids": {
+                "wood": {
+                  "m": 11856,
+                  "p": 91390,
+                  "companies": 1482
+                },
+                "woodbase": {
+                  "m": 11664,
+                  "p": 82620,
+                  "companies": 1458
+                }
+              }
+            },
+            "LAA": {
+              "m": 11856,
+              "p": 91390,
+              "engines": 0,
+              "ids": {
+                "woodbow": {
+                  "m": 11856,
+                  "p": 91390,
+                  "companies": 1482
+                }
+              }
+            },
+            "LIV": {
+              "m": 23424,
+              "p": 208620,
+              "engines": 0,
+              "ids": {
+                "sent": {
+                  "m": 23424,
+                  "p": 208620,
+                  "companies": 2928
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "models": 2205,
+          "ordinary": 17215,
+          "sp": 875,
+          "art": 900,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 1425,
+          "strict": 19.840000000000003,
+          "g": {
+            "HIA": {
+              "m": 528,
+              "p": 4015,
+              "engines": 0,
+              "ids": {
+                "dw": {
+                  "m": 288,
+                  "p": 2190,
+                  "companies": 36
+                },
+                "dw2h": {
+                  "m": 240,
+                  "p": 1825,
+                  "companies": 30
+                }
+              }
+            },
+            "HAA": {
+              "m": 240,
+              "p": 1675,
+              "engines": 0,
+              "ids": {
+                "dwa": {
+                  "m": 240,
+                  "p": 1675,
+                  "companies": 30
+                }
+              }
+            },
+            "LAA": {
+              "m": 288,
+              "p": 1830,
+              "engines": 0,
+              "ids": {
+                "dwr": {
+                  "m": 288,
+                  "p": 1830,
+                  "companies": 36
+                }
+              }
+            },
+            "LIA": {
+              "m": 480,
+              "p": 2900,
+              "engines": 0,
+              "ids": {
+                "dwrbase": {
+                  "m": 240,
+                  "p": 1375,
+                  "companies": 30
+                },
+                "dwr2h": {
+                  "m": 240,
+                  "p": 1525,
+                  "companies": 30
+                }
+              }
+            },
+            "HIV": {
+              "m": 536,
+              "p": 5435,
+              "engines": 0,
+              "ids": {
+                "khaz": {
+                  "m": 160,
+                  "p": 1625,
+                  "companies": 20
+                },
+                "iron": {
+                  "m": 128,
+                  "p": 1300,
+                  "companies": 16
+                },
+                "vault": {
+                  "m": 120,
+                  "p": 1050,
+                  "companies": 15
+                },
+                "anc": {
+                  "m": 128,
+                  "p": 1460,
+                  "companies": 16
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 900,
+              "engines": 15,
+              "ids": {
+                "dball": {
+                  "m": 0,
+                  "p": 900,
+                  "companies": 15
+                }
+              }
+            },
+            "SP": {
+              "m": 5,
+              "p": 875,
+              "engines": 0,
+              "ids": {
+                "king": {
+                  "m": 5,
+                  "p": 875,
+                  "companies": 5
+                }
+              }
+            },
+            "LIV": {
+              "m": 128,
+              "p": 1360,
+              "engines": 0,
+              "ids": {
+                "ered": {
+                  "m": 128,
+                  "p": 1360,
+                  "companies": 16
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Calenardhon allies",
+          "side": "Good",
+          "models": 2232,
+          "ordinary": 9550,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 550,
+          "strict": 13.392,
+          "g": {
+            "LIA": {
+              "m": 720,
+              "p": 2800,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 720,
+                  "p": 2800,
+                  "companies": 90
+                }
+              }
+            },
+            "LAA": {
+              "m": 936,
+              "p": 3930,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 648,
+                  "p": 2520,
+                  "companies": 81
+                },
+                "huscbow": {
+                  "m": 288,
+                  "p": 1410,
+                  "companies": 36
+                }
+              }
+            },
+            "HIA": {
+              "m": 576,
+              "p": 2820,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 288,
+                  "p": 1410,
+                  "companies": 36
+                },
+                "huscshield": {
+                  "m": 288,
+                  "p": 1410,
+                  "companies": 36
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Dorwinion",
+          "side": "Neutral",
+          "models": 9564,
+          "ordinary": 105030,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 9025,
+          "strict": 61.776,
+          "g": {
+            "PHA": {
+              "m": 2928,
+              "p": 27145,
+              "engines": 0,
+              "ids": {
+                "east": {
+                  "m": 2928,
+                  "p": 27145,
+                  "companies": 366
+                }
+              }
+            },
+            "HAA": {
+              "m": 2928,
+              "p": 25010,
+              "engines": 0,
+              "ids": {
+                "eastbow": {
+                  "m": 2928,
+                  "p": 25010,
+                  "companies": 366
+                }
+              }
+            },
+            "HCA": {
+              "m": 732,
+              "p": 27145,
+              "engines": 0,
+              "ids": {
+                "eastc": {
+                  "m": 732,
+                  "p": 27145,
+                  "companies": 366
+                }
+              }
+            },
+            "HIA": {
+              "m": 2976,
+              "p": 25730,
+              "engines": 0,
+              "ids": {
+                "eastbase": {
+                  "m": 2976,
+                  "p": 25730,
+                  "companies": 372
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Lower Anduin Men",
+          "side": "Neutral",
+          "models": 22320,
+          "ordinary": 95790,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 8250,
+          "strict": 133.92,
+          "g": {
+            "LIA": {
+              "m": 6696,
+              "p": 26040,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 6696,
+                  "p": 26040,
+                  "companies": 837
+                }
+              }
+            },
+            "LAA": {
+              "m": 9672,
+              "p": 40610,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 6696,
+                  "p": 26040,
+                  "companies": 837
+                },
+                "huscbow": {
+                  "m": 2976,
+                  "p": 14570,
+                  "companies": 372
+                }
+              }
+            },
+            "HIA": {
+              "m": 5952,
+              "p": 29140,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 2976,
+                  "p": 14570,
+                  "companies": 372
+                },
+                "huscshield": {
+                  "m": 2976,
+                  "p": 14570,
+                  "companies": 372
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Men of Anorien and Ithilien",
+          "side": "Neutral",
+          "models": 11400,
+          "ordinary": 48925,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 4200,
+          "strict": 68.4,
+          "g": {
+            "LIA": {
+              "m": 3456,
+              "p": 13440,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 3456,
+                  "p": 13440,
+                  "companies": 432
+                }
+              }
+            },
+            "LAA": {
+              "m": 4872,
+              "p": 20445,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 3384,
+                  "p": 13160,
+                  "companies": 423
+                },
+                "huscbow": {
+                  "m": 1488,
+                  "p": 7285,
+                  "companies": 186
+                }
+              }
+            },
+            "HIA": {
+              "m": 3072,
+              "p": 15040,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 1536,
+                  "p": 7520,
+                  "companies": 192
+                },
+                "huscshield": {
+                  "m": 1536,
+                  "p": 7520,
+                  "companies": 192
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Western coastal Men",
+          "side": "Neutral",
+          "models": 8880,
+          "ordinary": 38110,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 3275,
+          "strict": 53.28,
+          "g": {
+            "LIA": {
+              "m": 2664,
+              "p": 10360,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 2664,
+                  "p": 10360,
+                  "companies": 333
+                }
+              }
+            },
+            "LAA": {
+              "m": 3816,
+              "p": 16000,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 2664,
+                  "p": 10360,
+                  "companies": 333
+                },
+                "huscbow": {
+                  "m": 1152,
+                  "p": 5640,
+                  "companies": 144
+                }
+              }
+            },
+            "HIA": {
+              "m": 2400,
+              "p": 11750,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 1200,
+                  "p": 5875,
+                  "companies": 150
+                },
+                "huscshield": {
+                  "m": 1200,
+                  "p": 5875,
+                  "companies": 150
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Harondor Men",
+          "side": "Neutral",
+          "models": 1152,
+          "ordinary": 4915,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 400,
+          "strict": 6.912,
+          "g": {
+            "LIA": {
+              "m": 360,
+              "p": 1400,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 360,
+                  "p": 1400,
+                  "companies": 45
+                }
+              }
+            },
+            "LAA": {
+              "m": 504,
+              "p": 2105,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 360,
+                  "p": 1400,
+                  "companies": 45
+                },
+                "huscbow": {
+                  "m": 144,
+                  "p": 705,
+                  "companies": 18
+                }
+              }
+            },
+            "HIA": {
+              "m": 288,
+              "p": 1410,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 144,
+                  "p": 705,
+                  "companies": 18
+                },
+                "huscshield": {
+                  "m": 144,
+                  "p": 705,
+                  "companies": 18
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Central Anduin frontier Men",
+          "side": "Neutral",
+          "models": 72,
+          "ordinary": 280,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 0,
+          "strict": 0.432,
+          "g": {
+            "LIA": {
+              "m": 72,
+              "p": 280,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 72,
+                  "p": 280,
+                  "companies": 9
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Native coastal Men of future Umbar",
+          "side": "Neutral",
+          "models": 8112,
+          "ordinary": 34785,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 2925,
+          "strict": 48.672,
+          "g": {
+            "LIA": {
+              "m": 2448,
+              "p": 9520,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 2448,
+                  "p": 9520,
+                  "companies": 306
+                }
+              }
+            },
+            "LAA": {
+              "m": 3504,
+              "p": 14690,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 2448,
+                  "p": 9520,
+                  "companies": 306
+                },
+                "huscbow": {
+                  "m": 1056,
+                  "p": 5170,
+                  "companies": 132
+                }
+              }
+            },
+            "HIA": {
+              "m": 2160,
+              "p": 10575,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 1104,
+                  "p": 5405,
+                  "companies": 138
+                },
+                "huscshield": {
+                  "m": 1056,
+                  "p": 5170,
+                  "companies": 132
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Bruinen valley local inhabitants",
+          "side": "Neutral",
+          "models": 552,
+          "ordinary": 2340,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 125,
+          "strict": 3.3120000000000003,
+          "g": {
+            "LIA": {
+              "m": 216,
+              "p": 840,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 216,
+                  "p": 840,
+                  "companies": 27
+                }
+              }
+            },
+            "LAA": {
+              "m": 192,
+              "p": 795,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 144,
+                  "p": 560,
+                  "companies": 18
+                },
+                "huscbow": {
+                  "m": 48,
+                  "p": 235,
+                  "companies": 6
+                }
+              }
+            },
+            "HIA": {
+              "m": 144,
+              "p": 705,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 96,
+                  "p": 470,
+                  "companies": 12
+                },
+                "huscshield": {
+                  "m": 48,
+                  "p": 235,
+                  "companies": 6
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Numenorean relief expedition",
+          "side": "Good",
+          "models": 8545,
+          "ordinary": 49210,
+          "sp": 0,
+          "art": 26400,
+          "el": 0,
+          "ch": 0,
+          "heroes": 125,
+          "heroIds": [
+            "ciryatur"
+          ],
+          "premium": 0,
+          "fates": 5750,
+          "strict": 51.264,
+          "g": {
+            "HIA": {
+              "m": 5328,
+              "p": 30450,
+              "engines": 0,
+              "ids": {
+                "num": {
+                  "m": 3168,
+                  "p": 16500,
+                  "companies": 396
+                },
+                "fountain": {
+                  "m": 2160,
+                  "p": 13950,
+                  "companies": 270
+                }
+              }
+            },
+            "HAA": {
+              "m": 3216,
+              "p": 18760,
+              "engines": 0,
+              "ids": {
+                "numa": {
+                  "m": 3216,
+                  "p": 18760,
+                  "companies": 402
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 26400,
+              "engines": 396,
+              "ids": {
+                "avenger": {
+                  "m": 0,
+                  "p": 13200,
+                  "companies": 264
+                },
+                "treb": {
+                  "m": 0,
+                  "p": 13200,
+                  "companies": 132
+                }
+              }
+            }
+          }
+        }
+      ],
+      "independentAssets": [
+        {
+          "faction": "Great Eagles of the Northern Mountains",
+          "side": "Good",
+          "sector": "NE12",
+          "models": 19,
+          "cap": 2660,
+          "spent": 2660,
+          "unspent": 0,
+          "profile": "Great Eagle (WotR, p. 143)",
+          "status": "Independent Good, conditional; transfer 420 from Iron Hills Orcs; no claimed colony",
+          "sectors": [
+            "NE12",
+            "NE09/KD04"
+          ],
+          "regionalAllocation": {
+            "northern": 16,
+            "ironHills": 3
+          }
+        },
+        {
+          "faction": "Fangorn Ents",
+          "side": "Neutral",
+          "sector": "NE02",
+          "models": 24,
+          "cap": 3120,
+          "spent": 3000,
+          "unspent": 120,
+          "profile": "Ent (WotR, p. 142)",
+          "status": "Independent; may respond to threats."
+        },
+        {
+          "faction": "Entwives of the gardens and Dagorlad",
+          "side": "Neutral",
+          "sectors": [
+            "NE05",
+            "NE13",
+            "CELL-0346"
+          ],
+          "models": 342,
+          "cap": 42868,
+          "spent": 42750,
+          "unspent": 118,
+          "profile": "Ent (WotR, p. 142)",
+          "status": "Conditional territorial military-equivalent capacity, not census; Men known to have learned agriculture from Entwives, exact residential share unknown; Dagorlad assignment provisional, garden boundary unproven. Threatened by Sauron during LA; no predetermined destruction. Nindalf and later Dead Marshes conditional extension; no forced mobilisation."
+        },
+        {
+          "faction": "Druedain",
+          "side": "Neutral",
+          "sectors": [
+            "NE07",
+            "NE08",
+            "GO11"
+          ],
+          "populationProxy": 6875.053360000002,
+          "reference": 138.64690942666672,
+          "cap": 138,
+          "models": 16,
+          "spent": 125,
+          "unspent": 13,
+          "profile": "Drúedain Warband [Woses Warband (WotR, p. 149)]",
+          "category": "Legendary",
+          "formations": 1,
+          "companies": 2,
+          "command": "Unnamed Second Age chieftain using embedded Ghân-buri-Ghân mechanics; not the Third Age character.",
+          "status": "One Legendary formation, 75+25/company; exception to full size due cap. Neutral anti-Orc."
+        },
+        {
+          "faction": "Forodwaith",
+          "side": "Neutral",
+          "sector": "NE11",
+          "populationProxy": 1965.77952,
+          "reference": 39.64322032000001,
+          "cap": 39,
+          "models": 8,
+          "spent": 20,
+          "unspent": 19,
+          "profile": "Northern Hunters [Oathsworn Bowmen (WotR, p. 111)]",
+          "category": "Common",
+          "formations": 1,
+          "companies": 1,
+          "command": "No optional paid upgrades",
+          "status": "Local scout company; small-cap exception."
+        }
+      ]
+    },
+    {
+      "id": "LA_expanded_all_east_evil",
+      "f": [
+        {
+          "faction": "Arnor",
+          "side": "Good",
+          "models": 23665,
+          "ordinary": 126930,
+          "sp": 0,
+          "art": 73500,
+          "el": 0,
+          "ch": 0,
+          "heroes": 225,
+          "heroIds": [
+            "elend"
+          ],
+          "premium": 0,
+          "fates": 16125,
+          "strict": 141.984,
+          "g": {
+            "HIA": {
+              "m": 14784,
+              "p": 84380,
+              "engines": 0,
+              "ids": {
+                "arn": {
+                  "m": 8880,
+                  "p": 46250,
+                  "companies": 1110
+                },
+                "fountain": {
+                  "m": 5904,
+                  "p": 38130,
+                  "companies": 738
+                }
+              }
+            },
+            "LIA": {
+              "m": 8880,
+              "p": 42550,
+              "engines": 0,
+              "ids": {
+                "arna": {
+                  "m": 8880,
+                  "p": 42550,
+                  "companies": 1110
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 73500,
+              "engines": 1104,
+              "ids": {
+                "avenger": {
+                  "m": 0,
+                  "p": 36900,
+                  "companies": 738
+                },
+                "treb": {
+                  "m": 0,
+                  "p": 36600,
+                  "companies": 366
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Gondor",
+          "side": "Good",
+          "models": 46661,
+          "ordinary": 271090,
+          "sp": 0,
+          "art": 72600,
+          "el": 0,
+          "ch": 0,
+          "heroes": 430,
+          "heroIds": [
+            "isil",
+            "anarion",
+            "elendur",
+            "aratan",
+            "ciryon"
+          ],
+          "premium": 0,
+          "fates": 27750,
+          "strict": 279.936,
+          "g": {
+            "HIA": {
+              "m": 28320,
+              "p": 169420,
+              "engines": 0,
+              "ids": {
+                "num": {
+                  "m": 4176,
+                  "p": 21750,
+                  "companies": 522
+                },
+                "cit": {
+                  "m": 4176,
+                  "p": 26970,
+                  "companies": 522
+                },
+                "belfmen": {
+                  "m": 4176,
+                  "p": 26970,
+                  "companies": 522
+                },
+                "belffoot": {
+                  "m": 4128,
+                  "p": 31820,
+                  "companies": 516
+                },
+                "fountain": {
+                  "m": 5808,
+                  "p": 37510,
+                  "companies": 726
+                },
+                "lossarnach": {
+                  "m": 5856,
+                  "p": 24400,
+                  "companies": 732
+                }
+              }
+            },
+            "HAA": {
+              "m": 8304,
+              "p": 53600,
+              "engines": 0,
+              "ids": {
+                "numa": {
+                  "m": 4176,
+                  "p": 24360,
+                  "companies": 522
+                },
+                "citbow": {
+                  "m": 4128,
+                  "p": 29240,
+                  "companies": 516
+                }
+              }
+            },
+            "LIA": {
+              "m": 10032,
+              "p": 48070,
+              "engines": 0,
+              "ids": {
+                "gondranger": {
+                  "m": 4176,
+                  "p": 20010,
+                  "companies": 522
+                },
+                "lamedon": {
+                  "m": 5856,
+                  "p": 28060,
+                  "companies": 732
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 72600,
+              "engines": 1089,
+              "ids": {
+                "avenger": {
+                  "m": 0,
+                  "p": 36300,
+                  "companies": 726
+                },
+                "treb": {
+                  "m": 0,
+                  "p": 36300,
+                  "companies": 363
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "models": 52274,
+          "ordinary": 421405,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 250,
+          "heroIds": [
+            "thran",
+            "oropher"
+          ],
+          "premium": 75,
+          "fates": 28275,
+          "strict": 521.9520000000001,
+          "g": {
+            "LIA": {
+              "m": 20928,
+              "p": 154840,
+              "engines": 0,
+              "ids": {
+                "wood": {
+                  "m": 10560,
+                  "p": 81400,
+                  "companies": 1320
+                },
+                "woodbase": {
+                  "m": 10368,
+                  "p": 73440,
+                  "companies": 1296
+                }
+              }
+            },
+            "LAA": {
+              "m": 10512,
+              "p": 81030,
+              "engines": 0,
+              "ids": {
+                "woodbow": {
+                  "m": 10512,
+                  "p": 81030,
+                  "companies": 1314
+                }
+              }
+            },
+            "LIV": {
+              "m": 20832,
+              "p": 185535,
+              "engines": 0,
+              "ids": {
+                "sent": {
+                  "m": 20832,
+                  "p": 185535,
+                  "companies": 2604
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "models": 66602,
+          "ordinary": 595995,
+          "sp": 0,
+          "art": 0,
+          "el": 31500,
+          "ch": 0,
+          "heroes": 250,
+          "heroIds": [
+            "herumor",
+            "fuinur"
+          ],
+          "premium": 250,
+          "fates": 54350,
+          "strict": 507.7920000000001,
+          "g": {
+            "LIA": {
+              "m": 14968,
+              "p": 78660,
+              "engines": 0,
+              "ids": {
+                "har": {
+                  "m": 11160,
+                  "p": 62000,
+                  "companies": 1395
+                },
+                "watch": {
+                  "m": 3808,
+                  "p": 16660,
+                  "companies": 476
+                }
+              }
+            },
+            "LAA": {
+              "m": 20648,
+              "p": 124745,
+              "engines": 0,
+              "ids": {
+                "harbow": {
+                  "m": 11160,
+                  "p": 68975,
+                  "companies": 1395
+                },
+                "watchbow": {
+                  "m": 3776,
+                  "p": 18880,
+                  "companies": 472
+                },
+                "mahblow": {
+                  "m": 5712,
+                  "p": 36890,
+                  "companies": 714
+                }
+              }
+            },
+            "HCA": {
+              "m": 5136,
+              "p": 112865,
+              "engines": 0,
+              "ids": {
+                "harc": {
+                  "m": 1860,
+                  "p": 36425,
+                  "companies": 930
+                },
+                "serpc": {
+                  "m": 1824,
+                  "p": 42560,
+                  "companies": 912
+                },
+                "mahc": {
+                  "m": 1452,
+                  "p": 33880,
+                  "companies": 726
+                }
+              }
+            },
+            "HIA": {
+              "m": 13248,
+              "p": 84930,
+              "engines": 0,
+              "ids": {
+                "serp": {
+                  "m": 7344,
+                  "p": 50490,
+                  "companies": 918
+                },
+                "mah": {
+                  "m": 5904,
+                  "p": 34440,
+                  "companies": 738
+                }
+              }
+            },
+            "LCA": {
+              "m": 5100,
+              "p": 124865,
+              "engines": 0,
+              "ids": {
+                "harcbow": {
+                  "m": 1836,
+                  "p": 40545,
+                  "companies": 918
+                },
+                "serpcbow": {
+                  "m": 1836,
+                  "p": 47430,
+                  "companies": 918
+                },
+                "mahcblow": {
+                  "m": 1428,
+                  "p": 36890,
+                  "companies": 714
+                }
+              }
+            },
+            "HIV": {
+              "m": 5736,
+              "p": 69930,
+              "engines": 0,
+              "ids": {
+                "half": {
+                  "m": 2904,
+                  "p": 36300,
+                  "companies": 363
+                },
+                "halfbase": {
+                  "m": 2832,
+                  "p": 33630,
+                  "companies": 354
+                }
+              }
+            },
+            "EL": {
+              "m": 1764,
+              "p": 31500,
+              "engines": 0,
+              "ids": {
+                "mum": {
+                  "m": 1764,
+                  "p": 31500,
+                  "companies": 126
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Imladris",
+          "side": "Good",
+          "models": 3710,
+          "ordinary": 45840,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 465,
+          "heroIds": [
+            "elr",
+            "glor"
+          ],
+          "premium": 0,
+          "fates": 3350,
+          "strict": 66.432,
+          "g": {
+            "HIV": {
+              "m": 1920,
+              "p": 18160,
+              "engines": 0,
+              "ids": {
+                "he": {
+                  "m": 1344,
+                  "p": 12040,
+                  "companies": 168
+                },
+                "hc": {
+                  "m": 576,
+                  "p": 6120,
+                  "companies": 72
+                }
+              }
+            },
+            "HAV": {
+              "m": 1344,
+              "p": 12880,
+              "engines": 0,
+              "ids": {
+                "ha": {
+                  "m": 1344,
+                  "p": 12880,
+                  "companies": 168
+                }
+              }
+            },
+            "HCV": {
+              "m": 228,
+              "p": 7600,
+              "engines": 0,
+              "ids": {
+                "westknight": {
+                  "m": 228,
+                  "p": 7600,
+                  "companies": 114
+                }
+              }
+            },
+            "LCV": {
+              "m": 216,
+              "p": 7200,
+              "engines": 0,
+              "ids": {
+                "westknightbow": {
+                  "m": 216,
+                  "p": 7200,
+                  "companies": 108
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "models": 34520,
+          "ordinary": 233250,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 116500,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 25875,
+          "strict": 223.92,
+          "g": {
+            "HIA": {
+              "m": 14928,
+              "p": 77750,
+              "engines": 0,
+              "ids": {
+                "khand": {
+                  "m": 14928,
+                  "p": 77750,
+                  "companies": 1866
+                }
+              }
+            },
+            "LAA": {
+              "m": 14928,
+              "p": 77750,
+              "engines": 0,
+              "ids": {
+                "khandbow": {
+                  "m": 14928,
+                  "p": 77750,
+                  "companies": 1866
+                }
+              }
+            },
+            "HCA": {
+              "m": 3732,
+              "p": 77750,
+              "engines": 0,
+              "ids": {
+                "khandc": {
+                  "m": 3732,
+                  "p": 77750,
+                  "companies": 1866
+                }
+              }
+            },
+            "CH": {
+              "m": 932,
+              "p": 116500,
+              "engines": 0,
+              "ids": {
+                "chariot": {
+                  "m": 466,
+                  "p": 46600,
+                  "companies": 466
+                },
+                "chariotking": {
+                  "m": 466,
+                  "p": 69900,
+                  "companies": 466
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "models": 2993,
+          "ordinary": 23220,
+          "sp": 1400,
+          "art": 1260,
+          "el": 0,
+          "ch": 0,
+          "heroes": 200,
+          "heroIds": [
+            "durin4"
+          ],
+          "premium": 0,
+          "fates": 2175,
+          "strict": 26.624,
+          "g": {
+            "HIA": {
+              "m": 720,
+              "p": 5475,
+              "engines": 0,
+              "ids": {
+                "dw": {
+                  "m": 384,
+                  "p": 2920,
+                  "companies": 48
+                },
+                "dw2h": {
+                  "m": 336,
+                  "p": 2555,
+                  "companies": 42
+                }
+              }
+            },
+            "HAA": {
+              "m": 336,
+              "p": 2345,
+              "engines": 0,
+              "ids": {
+                "dwa": {
+                  "m": 336,
+                  "p": 2345,
+                  "companies": 42
+                }
+              }
+            },
+            "LAA": {
+              "m": 384,
+              "p": 2440,
+              "engines": 0,
+              "ids": {
+                "dwr": {
+                  "m": 384,
+                  "p": 2440,
+                  "companies": 48
+                }
+              }
+            },
+            "LIA": {
+              "m": 672,
+              "p": 4060,
+              "engines": 0,
+              "ids": {
+                "dwrbase": {
+                  "m": 336,
+                  "p": 1925,
+                  "companies": 42
+                },
+                "dwr2h": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "HIV": {
+              "m": 872,
+              "p": 8900,
+              "engines": 0,
+              "ids": {
+                "khaz": {
+                  "m": 256,
+                  "p": 2600,
+                  "companies": 32
+                },
+                "iron": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "vault": {
+                  "m": 168,
+                  "p": 1470,
+                  "companies": 21
+                },
+                "anc": {
+                  "m": 224,
+                  "p": 2555,
+                  "companies": 28
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 1260,
+              "engines": 21,
+              "ids": {
+                "dball": {
+                  "m": 0,
+                  "p": 1260,
+                  "companies": 21
+                }
+              }
+            },
+            "SP": {
+              "m": 8,
+              "p": 1400,
+              "engines": 0,
+              "ids": {
+                "king": {
+                  "m": 8,
+                  "p": 1400,
+                  "companies": 8
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "models": 52122,
+          "ordinary": 645190,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 375,
+          "heroIds": [
+            "gg",
+            "cird"
+          ],
+          "premium": 0,
+          "fates": 45500,
+          "strict": 934.1440000000001,
+          "g": {
+            "HIV": {
+              "m": 27088,
+              "p": 256530,
+              "engines": 0,
+              "ids": {
+                "he": {
+                  "m": 18768,
+                  "p": 168130,
+                  "companies": 2346
+                },
+                "hc": {
+                  "m": 8320,
+                  "p": 88400,
+                  "companies": 1040
+                }
+              }
+            },
+            "HAV": {
+              "m": 18768,
+              "p": 179860,
+              "engines": 0,
+              "ids": {
+                "ha": {
+                  "m": 18768,
+                  "p": 179860,
+                  "companies": 2346
+                }
+              }
+            },
+            "HCV": {
+              "m": 3132,
+              "p": 104400,
+              "engines": 0,
+              "ids": {
+                "westknight": {
+                  "m": 3132,
+                  "p": 104400,
+                  "companies": 1566
+                }
+              }
+            },
+            "LCV": {
+              "m": 3132,
+              "p": 104400,
+              "engines": 0,
+              "ids": {
+                "westknightbow": {
+                  "m": 3132,
+                  "p": 104400,
+                  "companies": 1566
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "models": 6488,
+          "ordinary": 82520,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 600,
+          "heroIds": [
+            "galad",
+            "cel",
+            "amdir",
+            "amroth"
+          ],
+          "premium": 75,
+          "fates": 6350,
+          "strict": 86.08,
+          "g": {
+            "HIV": {
+              "m": 1936,
+              "p": 24860,
+              "engines": 0,
+              "ids": {
+                "gal": {
+                  "m": 912,
+                  "p": 9500,
+                  "companies": 114
+                },
+                "galguard": {
+                  "m": 1024,
+                  "p": 15360,
+                  "companies": 128
+                }
+              }
+            },
+            "HAV": {
+              "m": 816,
+              "p": 8500,
+              "engines": 0,
+              "ids": {
+                "galbow": {
+                  "m": 816,
+                  "p": 8500,
+                  "companies": 102
+                }
+              }
+            },
+            "HIA": {
+              "m": 720,
+              "p": 7050,
+              "engines": 0,
+              "ids": {
+                "galbase": {
+                  "m": 720,
+                  "p": 7050,
+                  "companies": 90
+                }
+              }
+            },
+            "LIA": {
+              "m": 1536,
+              "p": 11360,
+              "engines": 0,
+              "ids": {
+                "wood": {
+                  "m": 768,
+                  "p": 5920,
+                  "companies": 96
+                },
+                "woodbase": {
+                  "m": 768,
+                  "p": 5440,
+                  "companies": 96
+                }
+              }
+            },
+            "LAA": {
+              "m": 720,
+              "p": 5550,
+              "engines": 0,
+              "ids": {
+                "woodbow": {
+                  "m": 720,
+                  "p": 5550,
+                  "companies": 90
+                }
+              }
+            },
+            "HCV": {
+              "m": 396,
+              "p": 13200,
+              "engines": 0,
+              "ids": {
+                "galk": {
+                  "m": 396,
+                  "p": 13200,
+                  "companies": 198
+                }
+              }
+            },
+            "LCV": {
+              "m": 360,
+              "p": 12000,
+              "engines": 0,
+              "ids": {
+                "galkbow": {
+                  "m": 360,
+                  "p": 12000,
+                  "companies": 180
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "models": 35494,
+          "ordinary": 264705,
+          "sp": 43850,
+          "art": 46550,
+          "el": 0,
+          "ch": 0,
+          "heroes": 950,
+          "heroIds": [
+            "sauron",
+            "twilight"
+          ],
+          "premium": 150,
+          "fates": 26825,
+          "strict": 212.76000000000002,
+          "g": {
+            "HIA": {
+              "m": 16320,
+              "p": 104385,
+              "engines": 0,
+              "ids": {
+                "orc": {
+                  "m": 4824,
+                  "p": 27135,
+                  "companies": 603
+                },
+                "mor": {
+                  "m": 3456,
+                  "p": 27000,
+                  "companies": 432
+                },
+                "orc2h": {
+                  "m": 4824,
+                  "p": 27135,
+                  "companies": 603
+                },
+                "morbase": {
+                  "m": 3216,
+                  "p": 23115,
+                  "companies": 402
+                }
+              }
+            },
+            "LAA": {
+              "m": 8040,
+              "p": 39195,
+              "engines": 0,
+              "ids": {
+                "orcbow": {
+                  "m": 4824,
+                  "p": 27135,
+                  "companies": 603
+                },
+                "track": {
+                  "m": 3216,
+                  "p": 12060,
+                  "companies": 402
+                }
+              }
+            },
+            "HCA": {
+              "m": 2394,
+              "p": 56835,
+              "engines": 0,
+              "ids": {
+                "warg": {
+                  "m": 1188,
+                  "p": 29700,
+                  "companies": 594
+                },
+                "wargbase": {
+                  "m": 1206,
+                  "p": 27135,
+                  "companies": 603
+                }
+              }
+            },
+            "HIL": {
+              "m": 4968,
+              "p": 24615,
+              "engines": 0,
+              "ids": {
+                "orcbase": {
+                  "m": 4824,
+                  "p": 24120,
+                  "companies": 603
+                },
+                "gorgoroth": {
+                  "m": 144,
+                  "p": 495,
+                  "companies": 18
+                }
+              }
+            },
+            "LCA": {
+              "m": 1188,
+              "p": 29700,
+              "engines": 0,
+              "ids": {
+                "wargbow": {
+                  "m": 1188,
+                  "p": 29700,
+                  "companies": 594
+                }
+              }
+            },
+            "LIA": {
+              "m": 2280,
+              "p": 9975,
+              "engines": 0,
+              "ids": {
+                "stalk": {
+                  "m": 2280,
+                  "p": 9975,
+                  "companies": 285
+                }
+              }
+            },
+            "SP": {
+              "m": 294,
+              "p": 43850,
+              "engines": 0,
+              "ids": {
+                "troll": {
+                  "m": 102,
+                  "p": 10200,
+                  "companies": 102
+                },
+                "tdrum": {
+                  "m": 95,
+                  "p": 14250,
+                  "companies": 95
+                },
+                "tchief": {
+                  "m": 97,
+                  "p": 19400,
+                  "companies": 97
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 46550,
+              "engines": 665,
+              "ids": {
+                "cat": {
+                  "m": 0,
+                  "p": 28500,
+                  "companies": 285
+                },
+                "siege": {
+                  "m": 0,
+                  "p": 14250,
+                  "companies": 285
+                },
+                "ram": {
+                  "m": 0,
+                  "p": 3800,
+                  "companies": 95
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "models": 68280,
+          "ordinary": 750760,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 65375,
+          "strict": 441.216,
+          "g": {
+            "PHA": {
+              "m": 21024,
+              "p": 194910,
+              "engines": 0,
+              "ids": {
+                "east": {
+                  "m": 21024,
+                  "p": 194910,
+                  "companies": 2628
+                }
+              }
+            },
+            "HAA": {
+              "m": 20976,
+              "p": 179170,
+              "engines": 0,
+              "ids": {
+                "eastbow": {
+                  "m": 20976,
+                  "p": 179170,
+                  "companies": 2622
+                }
+              }
+            },
+            "HCA": {
+              "m": 5256,
+              "p": 194910,
+              "engines": 0,
+              "ids": {
+                "eastc": {
+                  "m": 5256,
+                  "p": 194910,
+                  "companies": 2628
+                }
+              }
+            },
+            "HIA": {
+              "m": 21024,
+              "p": 181770,
+              "engines": 0,
+              "ids": {
+                "eastbase": {
+                  "m": 21024,
+                  "p": 181770,
+                  "companies": 2628
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Umbar",
+          "side": "Evil",
+          "models": 9720,
+          "ordinary": 63180,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 5150,
+          "strict": 60.48,
+          "g": {
+            "HIA": {
+              "m": 2736,
+              "p": 16875,
+              "engines": 0,
+              "ids": {
+                "num": {
+                  "m": 1296,
+                  "p": 6750,
+                  "companies": 162
+                },
+                "bn": {
+                  "m": 1440,
+                  "p": 10125,
+                  "companies": 180
+                }
+              }
+            },
+            "HAA": {
+              "m": 1296,
+              "p": 7560,
+              "engines": 0,
+              "ids": {
+                "numa": {
+                  "m": 1296,
+                  "p": 7560,
+                  "companies": 162
+                }
+              }
+            },
+            "LIA": {
+              "m": 2592,
+              "p": 14310,
+              "engines": 0,
+              "ids": {
+                "cors": {
+                  "m": 1296,
+                  "p": 7560,
+                  "companies": 162
+                },
+                "corsbase": {
+                  "m": 1296,
+                  "p": 6750,
+                  "companies": 162
+                }
+              }
+            },
+            "LAA": {
+              "m": 2736,
+              "p": 14310,
+              "engines": 0,
+              "ids": {
+                "corsbow": {
+                  "m": 1296,
+                  "p": 7560,
+                  "companies": 162
+                },
+                "arbal": {
+                  "m": 1440,
+                  "p": 6750,
+                  "companies": 180
+                }
+              }
+            },
+            "HCA": {
+              "m": 360,
+              "p": 10125,
+              "engines": 0,
+              "ids": {
+                "mk": {
+                  "m": 360,
+                  "p": 10125,
+                  "companies": 180
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "models": 2748,
+          "ordinary": 16030,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 1150,
+          "strict": 17.855999999999998,
+          "g": {
+            "LIA": {
+              "m": 576,
+              "p": 2240,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 576,
+                  "p": 2240,
+                  "companies": 72
+                }
+              }
+            },
+            "LAA": {
+              "m": 984,
+              "p": 4310,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 504,
+                  "p": 1960,
+                  "companies": 63
+                },
+                "huscbow": {
+                  "m": 480,
+                  "p": 2350,
+                  "companies": 60
+                }
+              }
+            },
+            "LCA": {
+              "m": 228,
+              "p": 4780,
+              "engines": 0,
+              "ids": {
+                "rider": {
+                  "m": 144,
+                  "p": 2960,
+                  "companies": 72
+                },
+                "out": {
+                  "m": 84,
+                  "p": 1820,
+                  "companies": 42
+                }
+              }
+            },
+            "HIA": {
+              "m": 960,
+              "p": 4700,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 480,
+                  "p": 2350,
+                  "companies": 60
+                },
+                "huscshield": {
+                  "m": 480,
+                  "p": 2350,
+                  "companies": 60
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "models": 1038,
+          "ordinary": 5895,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 450,
+          "strict": 6.696000000000001,
+          "g": {
+            "LIA": {
+              "m": 216,
+              "p": 840,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 216,
+                  "p": 840,
+                  "companies": 27
+                }
+              }
+            },
+            "LAA": {
+              "m": 360,
+              "p": 1545,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 216,
+                  "p": 840,
+                  "companies": 27
+                },
+                "huscbow": {
+                  "m": 144,
+                  "p": 705,
+                  "companies": 18
+                }
+              }
+            },
+            "LCA": {
+              "m": 78,
+              "p": 1630,
+              "engines": 0,
+              "ids": {
+                "rider": {
+                  "m": 54,
+                  "p": 1110,
+                  "companies": 27
+                },
+                "out": {
+                  "m": 24,
+                  "p": 520,
+                  "companies": 12
+                }
+              }
+            },
+            "HIA": {
+              "m": 384,
+              "p": 1880,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 192,
+                  "p": 940,
+                  "companies": 24
+                },
+                "huscshield": {
+                  "m": 192,
+                  "p": 940,
+                  "companies": 24
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "models": 3031,
+          "ordinary": 23410,
+          "sp": 1225,
+          "art": 1440,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 2175,
+          "strict": 26.784,
+          "g": {
+            "HIA": {
+              "m": 720,
+              "p": 5475,
+              "engines": 0,
+              "ids": {
+                "dw": {
+                  "m": 384,
+                  "p": 2920,
+                  "companies": 48
+                },
+                "dw2h": {
+                  "m": 336,
+                  "p": 2555,
+                  "companies": 42
+                }
+              }
+            },
+            "HAA": {
+              "m": 384,
+              "p": 2680,
+              "engines": 0,
+              "ids": {
+                "dwa": {
+                  "m": 384,
+                  "p": 2680,
+                  "companies": 48
+                }
+              }
+            },
+            "LAA": {
+              "m": 336,
+              "p": 2135,
+              "engines": 0,
+              "ids": {
+                "dwr": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "LIA": {
+              "m": 720,
+              "p": 4335,
+              "engines": 0,
+              "ids": {
+                "dwrbase": {
+                  "m": 384,
+                  "p": 2200,
+                  "companies": 48
+                },
+                "dwr2h": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "HIV": {
+              "m": 864,
+              "p": 8785,
+              "engines": 0,
+              "ids": {
+                "khaz": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "iron": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "vault": {
+                  "m": 192,
+                  "p": 1680,
+                  "companies": 24
+                },
+                "anc": {
+                  "m": 224,
+                  "p": 2555,
+                  "companies": 28
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 1440,
+              "engines": 24,
+              "ids": {
+                "dball": {
+                  "m": 0,
+                  "p": 1440,
+                  "companies": 24
+                }
+              }
+            },
+            "SP": {
+              "m": 7,
+              "p": 1225,
+              "engines": 0,
+              "ids": {
+                "king": {
+                  "m": 7,
+                  "p": 1225,
+                  "companies": 7
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "models": 3031,
+          "ordinary": 23410,
+          "sp": 1225,
+          "art": 1440,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 2175,
+          "strict": 26.784,
+          "g": {
+            "HIA": {
+              "m": 720,
+              "p": 5475,
+              "engines": 0,
+              "ids": {
+                "dw": {
+                  "m": 384,
+                  "p": 2920,
+                  "companies": 48
+                },
+                "dw2h": {
+                  "m": 336,
+                  "p": 2555,
+                  "companies": 42
+                }
+              }
+            },
+            "HAA": {
+              "m": 384,
+              "p": 2680,
+              "engines": 0,
+              "ids": {
+                "dwa": {
+                  "m": 384,
+                  "p": 2680,
+                  "companies": 48
+                }
+              }
+            },
+            "LAA": {
+              "m": 336,
+              "p": 2135,
+              "engines": 0,
+              "ids": {
+                "dwr": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "LIA": {
+              "m": 720,
+              "p": 4335,
+              "engines": 0,
+              "ids": {
+                "dwrbase": {
+                  "m": 384,
+                  "p": 2200,
+                  "companies": 48
+                },
+                "dwr2h": {
+                  "m": 336,
+                  "p": 2135,
+                  "companies": 42
+                }
+              }
+            },
+            "HIV": {
+              "m": 864,
+              "p": 8785,
+              "engines": 0,
+              "ids": {
+                "khaz": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "iron": {
+                  "m": 224,
+                  "p": 2275,
+                  "companies": 28
+                },
+                "vault": {
+                  "m": 192,
+                  "p": 1680,
+                  "companies": 24
+                },
+                "anc": {
+                  "m": 224,
+                  "p": 2555,
+                  "companies": 28
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 1440,
+              "engines": 24,
+              "ids": {
+                "dball": {
+                  "m": 0,
+                  "p": 1440,
+                  "companies": 24
+                }
+              }
+            },
+            "SP": {
+              "m": 7,
+              "p": 1225,
+              "engines": 0,
+              "ids": {
+                "king": {
+                  "m": 7,
+                  "p": 1225,
+                  "companies": 7
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "models": 2205,
+          "ordinary": 17215,
+          "sp": 875,
+          "art": 900,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 1425,
+          "strict": 19.840000000000003,
+          "g": {
+            "HIA": {
+              "m": 528,
+              "p": 4015,
+              "engines": 0,
+              "ids": {
+                "dw": {
+                  "m": 288,
+                  "p": 2190,
+                  "companies": 36
+                },
+                "dw2h": {
+                  "m": 240,
+                  "p": 1825,
+                  "companies": 30
+                }
+              }
+            },
+            "HAA": {
+              "m": 240,
+              "p": 1675,
+              "engines": 0,
+              "ids": {
+                "dwa": {
+                  "m": 240,
+                  "p": 1675,
+                  "companies": 30
+                }
+              }
+            },
+            "LAA": {
+              "m": 288,
+              "p": 1830,
+              "engines": 0,
+              "ids": {
+                "dwr": {
+                  "m": 288,
+                  "p": 1830,
+                  "companies": 36
+                }
+              }
+            },
+            "LIA": {
+              "m": 480,
+              "p": 2900,
+              "engines": 0,
+              "ids": {
+                "dwrbase": {
+                  "m": 240,
+                  "p": 1375,
+                  "companies": 30
+                },
+                "dwr2h": {
+                  "m": 240,
+                  "p": 1525,
+                  "companies": 30
+                }
+              }
+            },
+            "HIV": {
+              "m": 536,
+              "p": 5435,
+              "engines": 0,
+              "ids": {
+                "khaz": {
+                  "m": 160,
+                  "p": 1625,
+                  "companies": 20
+                },
+                "iron": {
+                  "m": 128,
+                  "p": 1300,
+                  "companies": 16
+                },
+                "vault": {
+                  "m": 120,
+                  "p": 1050,
+                  "companies": 15
+                },
+                "anc": {
+                  "m": 128,
+                  "p": 1460,
+                  "companies": 16
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 900,
+              "engines": 15,
+              "ids": {
+                "dball": {
+                  "m": 0,
+                  "p": 900,
+                  "companies": 15
+                }
+              }
+            },
+            "SP": {
+              "m": 5,
+              "p": 875,
+              "engines": 0,
+              "ids": {
+                "king": {
+                  "m": 5,
+                  "p": 875,
+                  "companies": 5
+                }
+              }
+            },
+            "LIV": {
+              "m": 128,
+              "p": 1360,
+              "engines": 0,
+              "ids": {
+                "ered": {
+                  "m": 128,
+                  "p": 1360,
+                  "companies": 16
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "models": 1406,
+          "ordinary": 6345,
+          "sp": 9445,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 1325,
+          "strict": 6.048,
+          "g": {
+            "HIA": {
+              "m": 432,
+              "p": 2430,
+              "engines": 0,
+              "ids": {
+                "gob": {
+                  "m": 288,
+                  "p": 1620,
+                  "companies": 36
+                },
+                "blackshield": {
+                  "m": 144,
+                  "p": 810,
+                  "companies": 18
+                }
+              }
+            },
+            "LAA": {
+              "m": 288,
+              "p": 1620,
+              "engines": 0,
+              "ids": {
+                "gobbow": {
+                  "m": 288,
+                  "p": 1620,
+                  "companies": 36
+                }
+              }
+            },
+            "LIA": {
+              "m": 216,
+              "p": 1215,
+              "engines": 0,
+              "ids": {
+                "prowler": {
+                  "m": 216,
+                  "p": 1215,
+                  "companies": 27
+                }
+              }
+            },
+            "SP": {
+              "m": 254,
+              "p": 9445,
+              "engines": 0,
+              "ids": {
+                "pack": {
+                  "m": 54,
+                  "p": 690,
+                  "companies": 27
+                },
+                "spider": {
+                  "m": 72,
+                  "p": 1260,
+                  "companies": 36
+                },
+                "bats": {
+                  "m": 72,
+                  "p": 1260,
+                  "companies": 36
+                },
+                "queen": {
+                  "m": 3,
+                  "p": 435,
+                  "companies": 3
+                },
+                "cave": {
+                  "m": 3,
+                  "p": 225,
+                  "companies": 3
+                },
+                "giant": {
+                  "m": 3,
+                  "p": 750,
+                  "companies": 3
+                },
+                "brood": {
+                  "m": 36,
+                  "p": 720,
+                  "companies": 18
+                },
+                "drake": {
+                  "m": 3,
+                  "p": 480,
+                  "companies": 3
+                },
+                "dragon": {
+                  "m": 3,
+                  "p": 1200,
+                  "companies": 3
+                },
+                "dragonmagic": {
+                  "m": 3,
+                  "p": 1425,
+                  "companies": 3
+                },
+                "balrog": {
+                  "m": 2,
+                  "p": 1000,
+                  "companies": 2
+                }
+              }
+            },
+            "HIL": {
+              "m": 216,
+              "p": 1080,
+              "engines": 0,
+              "ids": {
+                "gobbase": {
+                  "m": 216,
+                  "p": 1080,
+                  "companies": 27
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "models": 7935,
+          "ordinary": 36405,
+          "sp": 44990,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 6150,
+          "strict": 34.272000000000006,
+          "g": {
+            "HIA": {
+              "m": 2520,
+              "p": 14175,
+              "engines": 0,
+              "ids": {
+                "gob": {
+                  "m": 1368,
+                  "p": 7695,
+                  "companies": 171
+                },
+                "blackshield": {
+                  "m": 1152,
+                  "p": 6480,
+                  "companies": 144
+                }
+              }
+            },
+            "LAA": {
+              "m": 1368,
+              "p": 7695,
+              "engines": 0,
+              "ids": {
+                "gobbow": {
+                  "m": 1368,
+                  "p": 7695,
+                  "companies": 171
+                }
+              }
+            },
+            "LIA": {
+              "m": 1368,
+              "p": 7695,
+              "engines": 0,
+              "ids": {
+                "prowler": {
+                  "m": 1368,
+                  "p": 7695,
+                  "companies": 171
+                }
+              }
+            },
+            "SP": {
+              "m": 1311,
+              "p": 44990,
+              "engines": 0,
+              "ids": {
+                "pack": {
+                  "m": 324,
+                  "p": 4140,
+                  "companies": 162
+                },
+                "spider": {
+                  "m": 342,
+                  "p": 5985,
+                  "companies": 171
+                },
+                "bats": {
+                  "m": 342,
+                  "p": 5985,
+                  "companies": 171
+                },
+                "queen": {
+                  "m": 17,
+                  "p": 2465,
+                  "companies": 17
+                },
+                "cave": {
+                  "m": 17,
+                  "p": 1275,
+                  "companies": 17
+                },
+                "giant": {
+                  "m": 16,
+                  "p": 4000,
+                  "companies": 16
+                },
+                "brood": {
+                  "m": 204,
+                  "p": 4080,
+                  "companies": 102
+                },
+                "drake": {
+                  "m": 16,
+                  "p": 2560,
+                  "companies": 16
+                },
+                "dragon": {
+                  "m": 16,
+                  "p": 6400,
+                  "companies": 16
+                },
+                "dragonmagic": {
+                  "m": 16,
+                  "p": 7600,
+                  "companies": 16
+                },
+                "balrog": {
+                  "m": 1,
+                  "p": 500,
+                  "companies": 1
+                }
+              }
+            },
+            "HIL": {
+              "m": 1368,
+              "p": 6840,
+              "engines": 0,
+              "ids": {
+                "gobbase": {
+                  "m": 1368,
+                  "p": 6840,
+                  "companies": 171
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Eastern Dwarves",
+          "side": "Evil",
+          "models": 15149,
+          "ordinary": 117385,
+          "sp": 6475,
+          "art": 6660,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 9725,
+          "strict": 134.752,
+          "g": {
+            "HIA": {
+              "m": 3552,
+              "p": 27010,
+              "engines": 0,
+              "ids": {
+                "dw": {
+                  "m": 1776,
+                  "p": 13505,
+                  "companies": 222
+                },
+                "dw2h": {
+                  "m": 1776,
+                  "p": 13505,
+                  "companies": 222
+                }
+              }
+            },
+            "HAA": {
+              "m": 1776,
+              "p": 12395,
+              "engines": 0,
+              "ids": {
+                "dwa": {
+                  "m": 1776,
+                  "p": 12395,
+                  "companies": 222
+                }
+              }
+            },
+            "LAA": {
+              "m": 1776,
+              "p": 11285,
+              "engines": 0,
+              "ids": {
+                "dwr": {
+                  "m": 1776,
+                  "p": 11285,
+                  "companies": 222
+                }
+              }
+            },
+            "LIA": {
+              "m": 3600,
+              "p": 21735,
+              "engines": 0,
+              "ids": {
+                "dwrbase": {
+                  "m": 1824,
+                  "p": 10450,
+                  "companies": 228
+                },
+                "dwr2h": {
+                  "m": 1776,
+                  "p": 11285,
+                  "companies": 222
+                }
+              }
+            },
+            "HIV": {
+              "m": 4408,
+              "p": 44960,
+              "engines": 0,
+              "ids": {
+                "khaz": {
+                  "m": 1184,
+                  "p": 12025,
+                  "companies": 148
+                },
+                "iron": {
+                  "m": 1184,
+                  "p": 12025,
+                  "companies": 148
+                },
+                "vault": {
+                  "m": 888,
+                  "p": 7770,
+                  "companies": 111
+                },
+                "anc": {
+                  "m": 1152,
+                  "p": 13140,
+                  "companies": 144
+                }
+              }
+            },
+            "ART": {
+              "m": 0,
+              "p": 6660,
+              "engines": 111,
+              "ids": {
+                "dball": {
+                  "m": 0,
+                  "p": 6660,
+                  "companies": 111
+                }
+              }
+            },
+            "SP": {
+              "m": 37,
+              "p": 6475,
+              "engines": 0,
+              "ids": {
+                "king": {
+                  "m": 37,
+                  "p": 6475,
+                  "companies": 37
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Dorwinion",
+          "side": "Neutral",
+          "models": 9564,
+          "ordinary": 105030,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 9025,
+          "strict": 61.776,
+          "g": {
+            "PHA": {
+              "m": 2928,
+              "p": 27145,
+              "engines": 0,
+              "ids": {
+                "east": {
+                  "m": 2928,
+                  "p": 27145,
+                  "companies": 366
+                }
+              }
+            },
+            "HAA": {
+              "m": 2928,
+              "p": 25010,
+              "engines": 0,
+              "ids": {
+                "eastbow": {
+                  "m": 2928,
+                  "p": 25010,
+                  "companies": 366
+                }
+              }
+            },
+            "HCA": {
+              "m": 732,
+              "p": 27145,
+              "engines": 0,
+              "ids": {
+                "eastc": {
+                  "m": 732,
+                  "p": 27145,
+                  "companies": 366
+                }
+              }
+            },
+            "HIA": {
+              "m": 2976,
+              "p": 25730,
+              "engines": 0,
+              "ids": {
+                "eastbase": {
+                  "m": 2976,
+                  "p": 25730,
+                  "companies": 372
+                }
+              }
+            }
+          }
+        },
+        {
+          "faction": "Dunland and western Enedwaith",
+          "side": "Neutral",
+          "models": 19656,
+          "ordinary": 76440,
+          "sp": 0,
+          "art": 0,
+          "el": 0,
+          "ch": 0,
+          "heroes": 0,
+          "heroIds": [],
+          "premium": 0,
+          "fates": 6600,
+          "strict": 106.704,
+          "g": {
+            "LIA": {
+              "m": 5616,
+              "p": 21840,
+              "engines": 0,
+              "ids": {
+                "mil": {
+                  "m": 5616,
+                  "p": 21840,
+                  "companies": 702
+                }
+              }
+            },
+            "LAA": {
+              "m": 7488,
+              "p": 31005,
+              "engines": 0,
+              "ids": {
+                "milbow": {
+                  "m": 5616,
+                  "p": 21840,
+                  "companies": 702
+                },
+                "huscbow": {
+                  "m": 1872,
+                  "p": 9165,
+                  "companies": 234
+                }
+              }
+            },
+            "HIA": {
+              "m": 3744,
+              "p": 18330,
+              "engines": 0,
+              "ids": {
+                "husc": {
+                  "m": 1872,
+                  "p": 9165,
+                  "companies": 234
+                },
+                "huscshield": {
+                  "m": 1872,
+                  "p": 9165,
+                  "companies": 234
+                }
+              }
+            },
+            "LIL": {
+              "m": 2808,
+              "p": 5265,
+              "engines": 0,
+              "ids": {
+                "wild": {
+                  "m": 2808,
+                  "p": 5265,
+                  "companies": 351
+                }
+              }
+            }
+          }
+        }
+      ],
+      "independentAssets": [
+        {
+          "faction": "Great Eagles of the Northern Mountains",
+          "side": "Good",
+          "sector": "NE12",
+          "models": 19,
+          "cap": 2660,
+          "spent": 2660,
+          "unspent": 0,
+          "profile": "Great Eagle (WotR, p. 143)",
+          "status": "Independent Good, conditional; transfer 420 from Iron Hills Orcs; no claimed colony",
+          "sectors": [
+            "NE12",
+            "NE09/KD04"
+          ],
+          "regionalAllocation": {
+            "northern": 16,
+            "ironHills": 3
+          }
+        },
+        {
+          "faction": "Fangorn Ents",
+          "side": "Neutral",
+          "sector": "NE02",
+          "models": 24,
+          "cap": 3120,
+          "spent": 3000,
+          "unspent": 120,
+          "profile": "Ent (WotR, p. 142)",
+          "status": "Independent; may respond to threats."
+        },
+        {
+          "faction": "Entwives of the gardens and Dagorlad",
+          "side": "Neutral",
+          "sectors": [
+            "NE05",
+            "NE13",
+            "CELL-0346"
+          ],
+          "models": 342,
+          "cap": 42868,
+          "spent": 42750,
+          "unspent": 118,
+          "profile": "Ent (WotR, p. 142)",
+          "status": "Conditional territorial military-equivalent capacity, not census; Men known to have learned agriculture from Entwives, exact residential share unknown; Dagorlad assignment provisional, garden boundary unproven. Threatened by Sauron during LA; no predetermined destruction. Nindalf and later Dead Marshes conditional extension; no forced mobilisation."
+        },
+        {
+          "faction": "Druedain",
+          "side": "Neutral",
+          "sectors": [
+            "NE07",
+            "NE08",
+            "GO11"
+          ],
+          "populationProxy": 6875.053360000002,
+          "reference": 138.64690942666672,
+          "cap": 138,
+          "models": 16,
+          "spent": 125,
+          "unspent": 13,
+          "profile": "Drúedain Warband [Woses Warband (WotR, p. 149)]",
+          "category": "Legendary",
+          "formations": 1,
+          "companies": 2,
+          "command": "Unnamed Second Age chieftain using embedded Ghân-buri-Ghân mechanics; not the Third Age character.",
+          "status": "One Legendary formation, 75+25/company; exception to full size due cap. Neutral anti-Orc."
+        },
+        {
+          "faction": "Forodwaith",
+          "side": "Neutral",
+          "sector": "NE11",
+          "populationProxy": 1965.77952,
+          "reference": 39.64322032000001,
+          "cap": 39,
+          "models": 8,
+          "spent": 20,
+          "unspent": 19,
+          "profile": "Northern Hunters [Oathsworn Bowmen (WotR, p. 111)]",
+          "category": "Common",
+          "formations": 1,
+          "companies": 1,
+          "command": "No optional paid upgrades",
+          "status": "Local scout company; small-cap exception."
+        }
+      ]
+    }
+  ]
+}
