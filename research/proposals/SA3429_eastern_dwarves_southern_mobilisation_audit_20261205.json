@@ -1,0 +1,138 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "sources": [
+    {
+      "path": "research/proposals/SA3429_manpower_first_complete_scenario_20261205.json",
+      "blob": "1bd096c044f03b509656bcf9e121fcfd07808712"
+    },
+    {
+      "path": "research/proposals/SA3429_eastern_dwarves_all_evil_sensitivity_20261205.json",
+      "blob": "45141e229906db02438fb38bf456e2b22a1427fb"
+    },
+    {
+      "path": "research/proposals/SA3429_lifetime_institutions_demographic_audit_20261204.json",
+      "blob": "2d8765ec2c8c27f31121a15aed24853e8daac21e"
+    },
+    {
+      "path": "research/proposals/EVS_LA_equality_ceiling_orc_allocation_20261205.json",
+      "blob": "86d507eb3d6e6ee301f29b6315e40bd19ce5785c"
+    }
+  ],
+  "lore": [
+    {
+      "url": "https://martijn.coppoolse.com/books/paragraph/56354",
+      "observation": "Silmarillion Dagorlad: peoples divided, Elves exception, few Dwarves either side, Durin's kindred against Sauron. No equal division requirement; field participation distinct from allegiance and capacity."
+    },
+    {
+      "url": "https://greenbookofthewhitedowns.blogspot.com/2023/07/migrations-and-monuments-part-6.html",
+      "observation": "Secondary quotation PoME X p323 n28: tentative far eastern and possibly nearer Dwarves came under Morgoth's Shadow, no precise SA allegiance or attendance."
+    },
+    {
+      "url": "https://martijn.coppoolse.com/books/paragraph/56351",
+      "observation": "Sauron recruited substantial forces from south and east including Black Numenoreans; Herumor and Fuinur among Haradrim. Does not quantify or assign all southern colonies to Umbar."
+    }
+  ],
+  "cases": [
+    {
+      "evil_eastern_commitment": 0,
+      "manpower": 0,
+      "points": 0,
+      "LA_evil_points": 1068826.7305312315
+    },
+    {
+      "evil_eastern_commitment": 0.1,
+      "manpower": 2805.029839373774,
+      "points": 14025.149196868868,
+      "LA_evil_points": 1082851.8797281003
+    },
+    {
+      "evil_eastern_commitment": 0.25,
+      "manpower": 7012.574598434435,
+      "points": 35062.87299217217,
+      "LA_evil_points": 1103889.6035234036
+    },
+    {
+      "evil_eastern_commitment": 0.5,
+      "manpower": 14025.14919686887,
+      "points": 70125.74598434434,
+      "LA_evil_points": 1138952.4765155758
+    },
+    {
+      "evil_eastern_commitment": 1,
+      "manpower": 28050.29839373774,
+      "points": 140251.49196868867,
+      "LA_evil_points": 1209078.22249992
+    }
+  ],
+  "south": [
+    {
+      "faction": "Harad",
+      "population": 3535830.4648441654,
+      "manpower": 20204.745513395228,
+      "rate": 0.005714285714285713,
+      "points": 63139.829729360084,
+      "rateToEqualEasternPoints": 0.01269305128631454,
+      "alternatives": [
+        {
+          "case": "regular only, auxiliary unknown; not total",
+          "manpower": 13469.830342263485,
+          "points": 42093.219819573394
+        },
+        {
+          "case": "4m Egyptian population, same aux",
+          "manpower": 21214.98278906499,
+          "points": 66296.8212158281
+        },
+        {
+          "case": "Gibb possible equal auxiliary, 4.2m denominator",
+          "manpower": 26939.66068452697,
+          "points": 84186.43963914679
+        },
+        {
+          "case": "Gibb possible equal auxiliary, 4m denominator",
+          "manpower": 28286.64371875332,
+          "points": 88395.76162110412
+        }
+      ],
+      "sameByzantineLandRate": {
+        "manpower": 28522.365749742934,
+        "points": 89132.39296794667
+      },
+      "sameEasternHouseholdRate": {
+        "manpower": 101239.59023271754,
+        "points": 316373.7194772423
+      }
+    },
+    {
+      "faction": "Umbar",
+      "population": 1877945.0492607069,
+      "manpower": 15148.756730703035,
+      "rate": 0.008066666666666666,
+      "points": 47339.86478344698,
+      "rateToEqualEasternPoints": 0.023898717083148162,
+      "alternatives": [
+        {
+          "case": "previous fiscal-limited",
+          "manpower": 14362.801950827255,
+          "points": 44883.75609633517
+        },
+        {
+          "case": "extensive 5/6 commitment sensitivity",
+          "manpower": 25247.927884505058,
+          "points": 78899.7746390783
+        }
+      ],
+      "sameByzantineLandRate": {
+        "manpower": 15148.756730703035,
+        "points": 47339.86478344698
+      },
+      "sameEasternHouseholdRate": {
+        "manpower": 53770.22149592622,
+        "points": 168031.94217476944
+      }
+    }
+  ],
+  "combinedSouthernPoints": 110479.69451280707,
+  "dwarfRate": 0.05798755504248165,
+  "limitations": "All-Evil eastern case is upper sensitivity, not recommended historical field muster. 50% of Eastern capacity not half of all Dwarves or participating Dwarves. Harad model crosses 1315–16 Mamluk quota and 1187 Ayyubid muster with speculative auxiliary multiplier; Umbar Byzantine land half commitment excludes navy, fixed 25pt Corsair equivalent. No Far Harad or off-map colonies included. Do not add alternative cases together or adopt new rates to force balance. No primary PoME page access; previous historical sources from repo notes not independently re-read today. No new historical numerical adoption."
+}

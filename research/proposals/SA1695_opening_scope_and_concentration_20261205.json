@@ -1,0 +1,875 @@
+{
+  "classification": "GAMEPLAY_ASSUMPTION",
+  "source": {
+    "path": "research/proposals/SA1693_political_sector_and_manpower_seed_20261205.json",
+    "blob": "6963ddcc16ce1046c0f89d7f9a58db0474d2545d",
+    "commit": "23dee5637bbaa829fa9b4c9dc3368c0a4b6cd2aa"
+  },
+  "scope": "Owner-approved participating factions and 1695–pre-fleet1700 main campaign; optional 1700–1701 epilogue. Keep 1693 prewar ledger and 3429 reference independent. No fixed historical deployment or casualty, no forced parity. Greenwood and unassigned regions not playable. Imladris emerges from survivors, no initial budget; Lindon and Eregion troop ownership retained by cohort origin unless explicit transfer. Numenor island capacity not deployable; unknown mainland and fleet cannot be assumed zero historically or added to island capacity. No early Khand/Rhun/Harad/Umbar full allegiance. Phases are optional reference events not constraints on alternate outcomes. Point parity diagnostic only, not prediction of victory, terrain, siege ratio, quality beyond published prices or actual army allocation.",
+  "primary_text": "Unfinished Tales II.IV Concerning Galadriel and Celeborn, https://ebookscape.com/middle-earth/unfinished-tales-j-r-r-tolkien/ lines2612–2627; NoME Note on Delay of Gil-galad secondary excerpt https://tolkiengateway.net/wiki/Alatar (not primary page)",
+  "phases": [
+    {
+      "id": "opening",
+      "year": 1695,
+      "description": "Invasion and Elrond's dispatch; player-selected allocations",
+      "eligible": [
+        "Lindon",
+        "Eregion",
+        "Mordor",
+        "Numenor-mainland"
+      ]
+    },
+    {
+      "id": "relief",
+      "year": 1697,
+      "description": "Conditional relief and refuge; not forced destruction",
+      "eligible": [
+        "Lindon",
+        "Eregion",
+        "Mordor",
+        "Khazad-dum",
+        "Lorinand",
+        "Imladris",
+        "Numenor-mainland"
+      ]
+    },
+    {
+      "id": "western",
+      "year": 1699,
+      "description": "Campaign towards Lhun; retain distinct Imladris detachment if present",
+      "eligible": [
+        "Lindon",
+        "Eregion",
+        "Mordor",
+        "Khazad-dum",
+        "Lorinand",
+        "Imladris",
+        "Numenor-mainland",
+        "Sauron-support"
+      ]
+    },
+    {
+      "id": "deadline",
+      "year": 1700,
+      "description": "Evaluate pre-fleet outcome, stop main playable campaign before intervention; no automatic casualties",
+      "eligible": []
+    },
+    {
+      "id": "epilogue",
+      "year": 1701,
+      "description": "Optional adjudicated or playable relief and settlement; fleet separately authorised",
+      "eligible": [
+        "Lindon",
+        "Eregion",
+        "Mordor",
+        "Khazad-dum",
+        "Lorinand",
+        "Imladris",
+        "Numenor-mainland",
+        "Sauron-support",
+        "Numenor-fleet"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "preset": "Minimal",
+      "pools": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "reference_manpower": 84511.75841005944,
+          "raw_points": 581018.3390691587,
+          "integer_points_floor": 581018,
+          "infantry_company_cost": 55,
+          "full_reference_companies": 10563,
+          "infantry_models": 84504,
+          "unspent_reference_points": 53,
+          "available_in_theatre": true,
+          "role": "Opening capacity, players allocate"
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "reference_manpower": 28108.158319335533,
+          "raw_points": 193243.5884454318,
+          "integer_points_floor": 193243,
+          "infantry_company_cost": 55,
+          "full_reference_companies": 3513,
+          "infantry_models": 28104,
+          "unspent_reference_points": 28,
+          "available_in_theatre": true,
+          "role": "Opening capacity, players allocate"
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "reference_manpower": 2917.317244110244,
+          "raw_points": 16409.90949812012,
+          "integer_points_floor": 16409,
+          "infantry_company_cost": 45,
+          "full_reference_companies": 364,
+          "infantry_models": 2912,
+          "unspent_reference_points": 29,
+          "available_in_theatre": true,
+          "role": "Relief potential, no automatic arrival"
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "reference_manpower": 1995.886304848884,
+          "raw_points": 9979.43152424442,
+          "integer_points_floor": 9979,
+          "infantry_company_cost": 40,
+          "full_reference_companies": 249,
+          "infantry_models": 1992,
+          "unspent_reference_points": 19,
+          "available_in_theatre": true,
+          "role": "Relief potential, no automatic arrival"
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "reference_manpower": 149902.24049453507,
+          "raw_points": 281066.70092725323,
+          "integer_points_floor": 281066,
+          "infantry_company_cost": 15,
+          "full_reference_companies": 18737,
+          "infantry_models": 149896,
+          "unspent_reference_points": 11,
+          "available_in_theatre": true,
+          "role": "Opening capacity, players allocate"
+        },
+        {
+          "faction": "Numenor",
+          "side": "Good",
+          "reference_manpower": 28882.75535166888,
+          "raw_points": 90258.61047396525,
+          "integer_points_floor": 90258,
+          "infantry_company_cost": 25,
+          "full_reference_companies": 3610,
+          "infantry_models": 28880,
+          "unspent_reference_points": 8,
+          "available_in_theatre": null,
+          "role": "Island capacity comparison only, not deployable; mainland/fleet must be specified and disjoint"
+        }
+      ],
+      "unknownPools": [
+        {
+          "faction": "Numenor-mainland",
+          "side": "Good",
+          "points": null,
+          "manpower": null,
+          "source": "existing mainland staging attested, number unknown"
+        },
+        {
+          "faction": "Numenor-fleet",
+          "side": "Good",
+          "points": null,
+          "manpower": null,
+          "source": "1700 fleet attested, size unknown; not additive to island capacity by default"
+        },
+        {
+          "faction": "Sauron-support",
+          "side": "Evil",
+          "points": null,
+          "manpower": null,
+          "source": "southeast reinforcements attested; ethnicity and strength unknown; local spies/guides not quantified army"
+        }
+      ],
+      "tests": [
+        {
+          "mordor_commitment_CASE": 0.5,
+          "available_points": 140533.35046362662,
+          "eregion_full_points": 193243.5884454318,
+          "extra_lindon_points_at_parity": 0,
+          "eregion_alone_parity_feasible": false,
+          "relief_max_inf_equivalent": null,
+          "relief_max_share": null,
+          "headcount_ratio_mordor_to_both_full": 0.6655227816174056
+        },
+        {
+          "mordor_commitment_CASE": 0.75,
+          "available_points": 210800.02569543992,
+          "eregion_full_points": 193243.5884454318,
+          "extra_lindon_points_at_parity": 17556.437250008137,
+          "eregion_alone_parity_feasible": true,
+          "relief_max_inf_equivalent": 2553.6636000011836,
+          "relief_max_share": 0.03021666627276354,
+          "headcount_ratio_mordor_to_both_full": 0.9982841724261085
+        },
+        {
+          "mordor_commitment_CASE": 1,
+          "available_points": 281066.70092725323,
+          "eregion_full_points": 193243.5884454318,
+          "extra_lindon_points_at_parity": 87823.11248182144,
+          "eregion_alone_parity_feasible": true,
+          "relief_max_inf_equivalent": 12774.270906446756,
+          "relief_max_share": 0.1511537701589964,
+          "headcount_ratio_mordor_to_both_full": 1.3310455632348113
+        }
+      ],
+      "testsCompanies": [
+        {
+          "fraction": 0.5,
+          "mordorCompanies": 9368,
+          "bySplit": [
+            {
+              "sortieCompanies": 0,
+              "garrisonCompanies": 3513,
+              "minimumOrcSiegeCompanies": 12881,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 878,
+              "garrisonCompanies": 2635,
+              "minimumOrcSiegeCompanies": 9662,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 1756,
+              "garrisonCompanies": 1757,
+              "minimumOrcSiegeCompanies": 6443,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 2634,
+              "garrisonCompanies": 879,
+              "minimumOrcSiegeCompanies": 3223,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 3513,
+              "garrisonCompanies": 0,
+              "minimumOrcSiegeCompanies": 0,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            }
+          ]
+        },
+        {
+          "fraction": 0.75,
+          "mordorCompanies": 14052,
+          "bySplit": [
+            {
+              "sortieCompanies": 0,
+              "garrisonCompanies": 3513,
+              "minimumOrcSiegeCompanies": 12881,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 319,
+              "maximumReliefModels": 2552
+            },
+            {
+              "sortieCompanies": 878,
+              "garrisonCompanies": 2635,
+              "minimumOrcSiegeCompanies": 9662,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 319,
+              "maximumReliefModels": 2552
+            },
+            {
+              "sortieCompanies": 1756,
+              "garrisonCompanies": 1757,
+              "minimumOrcSiegeCompanies": 6443,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 319,
+              "maximumReliefModels": 2552
+            },
+            {
+              "sortieCompanies": 2634,
+              "garrisonCompanies": 879,
+              "minimumOrcSiegeCompanies": 3223,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 319,
+              "maximumReliefModels": 2552
+            },
+            {
+              "sortieCompanies": 3513,
+              "garrisonCompanies": 0,
+              "minimumOrcSiegeCompanies": 0,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 319,
+              "maximumReliefModels": 2552
+            }
+          ]
+        },
+        {
+          "fraction": 1,
+          "mordorCompanies": 18737,
+          "bySplit": [
+            {
+              "sortieCompanies": 0,
+              "garrisonCompanies": 3513,
+              "minimumOrcSiegeCompanies": 12881,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1597,
+              "maximumReliefModels": 12776
+            },
+            {
+              "sortieCompanies": 878,
+              "garrisonCompanies": 2635,
+              "minimumOrcSiegeCompanies": 9662,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1597,
+              "maximumReliefModels": 12776
+            },
+            {
+              "sortieCompanies": 1756,
+              "garrisonCompanies": 1757,
+              "minimumOrcSiegeCompanies": 6443,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1596,
+              "maximumReliefModels": 12768
+            },
+            {
+              "sortieCompanies": 2634,
+              "garrisonCompanies": 879,
+              "minimumOrcSiegeCompanies": 3223,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1597,
+              "maximumReliefModels": 12776
+            },
+            {
+              "sortieCompanies": 3513,
+              "garrisonCompanies": 0,
+              "minimumOrcSiegeCompanies": 0,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1597,
+              "maximumReliefModels": 12776
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "Central",
+      "pools": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "reference_manpower": 99571.21081188763,
+          "raw_points": 684552.0743317275,
+          "integer_points_floor": 684552,
+          "infantry_company_cost": 55,
+          "full_reference_companies": 12446,
+          "infantry_models": 99568,
+          "unspent_reference_points": 22,
+          "available_in_theatre": true,
+          "role": "Opening capacity, players allocate"
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "reference_manpower": 28108.158319335533,
+          "raw_points": 193243.5884454318,
+          "integer_points_floor": 193243,
+          "infantry_company_cost": 55,
+          "full_reference_companies": 3513,
+          "infantry_models": 28104,
+          "unspent_reference_points": 28,
+          "available_in_theatre": true,
+          "role": "Opening capacity, players allocate"
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "reference_manpower": 4383.598265984822,
+          "raw_points": 24657.740246164627,
+          "integer_points_floor": 24657,
+          "infantry_company_cost": 45,
+          "full_reference_companies": 547,
+          "infantry_models": 4376,
+          "unspent_reference_points": 42,
+          "available_in_theatre": true,
+          "role": "Relief potential, no automatic arrival"
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "raw_points": 28255.61036014588,
+          "integer_points_floor": 28255,
+          "infantry_company_cost": 40,
+          "full_reference_companies": 706,
+          "infantry_models": 5648,
+          "unspent_reference_points": 15,
+          "available_in_theatre": true,
+          "role": "Relief potential, no automatic arrival"
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "reference_manpower": 152602.88945522974,
+          "raw_points": 286130.41772855574,
+          "integer_points_floor": 286130,
+          "infantry_company_cost": 15,
+          "full_reference_companies": 19075,
+          "infantry_models": 152600,
+          "unspent_reference_points": 5,
+          "available_in_theatre": true,
+          "role": "Opening capacity, players allocate"
+        },
+        {
+          "faction": "Numenor",
+          "side": "Good",
+          "reference_manpower": 28882.75535166888,
+          "raw_points": 90258.61047396525,
+          "integer_points_floor": 90258,
+          "infantry_company_cost": 25,
+          "full_reference_companies": 3610,
+          "infantry_models": 28880,
+          "unspent_reference_points": 8,
+          "available_in_theatre": null,
+          "role": "Island capacity comparison only, not deployable; mainland/fleet must be specified and disjoint"
+        }
+      ],
+      "unknownPools": [
+        {
+          "faction": "Numenor-mainland",
+          "side": "Good",
+          "points": null,
+          "manpower": null,
+          "source": "existing mainland staging attested, number unknown"
+        },
+        {
+          "faction": "Numenor-fleet",
+          "side": "Good",
+          "points": null,
+          "manpower": null,
+          "source": "1700 fleet attested, size unknown; not additive to island capacity by default"
+        },
+        {
+          "faction": "Sauron-support",
+          "side": "Evil",
+          "points": null,
+          "manpower": null,
+          "source": "southeast reinforcements attested; ethnicity and strength unknown; local spies/guides not quantified army"
+        }
+      ],
+      "tests": [
+        {
+          "mordor_commitment_CASE": 0.5,
+          "available_points": 143065.20886427787,
+          "eregion_full_points": 193243.5884454318,
+          "extra_lindon_points_at_parity": 0,
+          "eregion_alone_parity_feasible": false,
+          "relief_max_inf_equivalent": null,
+          "relief_max_share": null,
+          "headcount_ratio_mordor_to_both_full": 0.5976019872810904
+        },
+        {
+          "mordor_commitment_CASE": 0.75,
+          "available_points": 214597.8132964168,
+          "eregion_full_points": 193243.5884454318,
+          "extra_lindon_points_at_parity": 21354.224850985018,
+          "eregion_alone_parity_feasible": true,
+          "relief_max_inf_equivalent": 3106.0690692341846,
+          "relief_max_share": 0.03119444911744868,
+          "headcount_ratio_mordor_to_both_full": 0.8964029809216356
+        },
+        {
+          "mordor_commitment_CASE": 1,
+          "available_points": 286130.41772855574,
+          "eregion_full_points": 193243.5884454318,
+          "extra_lindon_points_at_parity": 92886.82928312395,
+          "eregion_alone_parity_feasible": true,
+          "relief_max_inf_equivalent": 13510.811532090756,
+          "relief_max_share": 0.1356899391091639,
+          "headcount_ratio_mordor_to_both_full": 1.1952039745621807
+        }
+      ],
+      "testsCompanies": [
+        {
+          "fraction": 0.5,
+          "mordorCompanies": 9537,
+          "bySplit": [
+            {
+              "sortieCompanies": 0,
+              "garrisonCompanies": 3513,
+              "minimumOrcSiegeCompanies": 12881,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 878,
+              "garrisonCompanies": 2635,
+              "minimumOrcSiegeCompanies": 9662,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 1756,
+              "garrisonCompanies": 1757,
+              "minimumOrcSiegeCompanies": 6443,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 2634,
+              "garrisonCompanies": 879,
+              "minimumOrcSiegeCompanies": 3223,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 3513,
+              "garrisonCompanies": 0,
+              "minimumOrcSiegeCompanies": 0,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            }
+          ]
+        },
+        {
+          "fraction": 0.75,
+          "mordorCompanies": 14306,
+          "bySplit": [
+            {
+              "sortieCompanies": 0,
+              "garrisonCompanies": 3513,
+              "minimumOrcSiegeCompanies": 12881,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 388,
+              "maximumReliefModels": 3104
+            },
+            {
+              "sortieCompanies": 878,
+              "garrisonCompanies": 2635,
+              "minimumOrcSiegeCompanies": 9662,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 388,
+              "maximumReliefModels": 3104
+            },
+            {
+              "sortieCompanies": 1756,
+              "garrisonCompanies": 1757,
+              "minimumOrcSiegeCompanies": 6443,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 388,
+              "maximumReliefModels": 3104
+            },
+            {
+              "sortieCompanies": 2634,
+              "garrisonCompanies": 879,
+              "minimumOrcSiegeCompanies": 3223,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 388,
+              "maximumReliefModels": 3104
+            },
+            {
+              "sortieCompanies": 3513,
+              "garrisonCompanies": 0,
+              "minimumOrcSiegeCompanies": 0,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 388,
+              "maximumReliefModels": 3104
+            }
+          ]
+        },
+        {
+          "fraction": 1,
+          "mordorCompanies": 19075,
+          "bySplit": [
+            {
+              "sortieCompanies": 0,
+              "garrisonCompanies": 3513,
+              "minimumOrcSiegeCompanies": 12881,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1689,
+              "maximumReliefModels": 13512
+            },
+            {
+              "sortieCompanies": 878,
+              "garrisonCompanies": 2635,
+              "minimumOrcSiegeCompanies": 9662,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1689,
+              "maximumReliefModels": 13512
+            },
+            {
+              "sortieCompanies": 1756,
+              "garrisonCompanies": 1757,
+              "minimumOrcSiegeCompanies": 6443,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1689,
+              "maximumReliefModels": 13512
+            },
+            {
+              "sortieCompanies": 2634,
+              "garrisonCompanies": 879,
+              "minimumOrcSiegeCompanies": 3223,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1689,
+              "maximumReliefModels": 13512
+            },
+            {
+              "sortieCompanies": 3513,
+              "garrisonCompanies": 0,
+              "minimumOrcSiegeCompanies": 0,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1689,
+              "maximumReliefModels": 13512
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "Maximal",
+      "pools": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "reference_manpower": 99571.21081188763,
+          "raw_points": 684552.0743317275,
+          "integer_points_floor": 684552,
+          "infantry_company_cost": 55,
+          "full_reference_companies": 12446,
+          "infantry_models": 99568,
+          "unspent_reference_points": 22,
+          "available_in_theatre": true,
+          "role": "Opening capacity, players allocate"
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "reference_manpower": 28108.158319335533,
+          "raw_points": 193243.5884454318,
+          "integer_points_floor": 193243,
+          "infantry_company_cost": 55,
+          "full_reference_companies": 3513,
+          "infantry_models": 28104,
+          "unspent_reference_points": 28,
+          "available_in_theatre": true,
+          "role": "Opening capacity, players allocate"
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "reference_manpower": 4383.598265984822,
+          "raw_points": 24657.740246164627,
+          "integer_points_floor": 24657,
+          "infantry_company_cost": 45,
+          "full_reference_companies": 547,
+          "infantry_models": 4376,
+          "unspent_reference_points": 42,
+          "available_in_theatre": true,
+          "role": "Relief potential, no automatic arrival"
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "reference_manpower": 5651.122072029177,
+          "raw_points": 28255.61036014588,
+          "integer_points_floor": 28255,
+          "infantry_company_cost": 40,
+          "full_reference_companies": 706,
+          "infantry_models": 5648,
+          "unspent_reference_points": 15,
+          "available_in_theatre": true,
+          "role": "Relief potential, no automatic arrival"
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "reference_manpower": 152965.41883756235,
+          "raw_points": 286810.1603204294,
+          "integer_points_floor": 286810,
+          "infantry_company_cost": 15,
+          "full_reference_companies": 19120,
+          "infantry_models": 152960,
+          "unspent_reference_points": 10,
+          "available_in_theatre": true,
+          "role": "Opening capacity, players allocate"
+        },
+        {
+          "faction": "Numenor",
+          "side": "Good",
+          "reference_manpower": 28882.75535166888,
+          "raw_points": 90258.61047396525,
+          "integer_points_floor": 90258,
+          "infantry_company_cost": 25,
+          "full_reference_companies": 3610,
+          "infantry_models": 28880,
+          "unspent_reference_points": 8,
+          "available_in_theatre": null,
+          "role": "Island capacity comparison only, not deployable; mainland/fleet must be specified and disjoint"
+        }
+      ],
+      "unknownPools": [
+        {
+          "faction": "Numenor-mainland",
+          "side": "Good",
+          "points": null,
+          "manpower": null,
+          "source": "existing mainland staging attested, number unknown"
+        },
+        {
+          "faction": "Numenor-fleet",
+          "side": "Good",
+          "points": null,
+          "manpower": null,
+          "source": "1700 fleet attested, size unknown; not additive to island capacity by default"
+        },
+        {
+          "faction": "Sauron-support",
+          "side": "Evil",
+          "points": null,
+          "manpower": null,
+          "source": "southeast reinforcements attested; ethnicity and strength unknown; local spies/guides not quantified army"
+        }
+      ],
+      "tests": [
+        {
+          "mordor_commitment_CASE": 0.5,
+          "available_points": 143405.0801602147,
+          "eregion_full_points": 193243.5884454318,
+          "extra_lindon_points_at_parity": 0,
+          "eregion_alone_parity_feasible": false,
+          "relief_max_inf_equivalent": null,
+          "relief_max_share": null,
+          "headcount_ratio_mordor_to_both_full": 0.5990216738945167
+        },
+        {
+          "mordor_commitment_CASE": 0.75,
+          "available_points": 215107.62024032208,
+          "eregion_full_points": 193243.5884454318,
+          "extra_lindon_points_at_parity": 21864.031794890296,
+          "eregion_alone_parity_feasible": true,
+          "relief_max_inf_equivalent": 3180.2228065294976,
+          "relief_max_share": 0.031939179815113954,
+          "headcount_ratio_mordor_to_both_full": 0.898532510841775
+        },
+        {
+          "mordor_commitment_CASE": 1,
+          "available_points": 286810.1603204294,
+          "eregion_full_points": 193243.5884454318,
+          "extra_lindon_points_at_parity": 93566.57187499764,
+          "eregion_alone_parity_feasible": true,
+          "relief_max_inf_equivalent": 13609.683181817838,
+          "relief_max_share": 0.1366829133727176,
+          "headcount_ratio_mordor_to_both_full": 1.1980433477890333
+        }
+      ],
+      "testsCompanies": [
+        {
+          "fraction": 0.5,
+          "mordorCompanies": 9560,
+          "bySplit": [
+            {
+              "sortieCompanies": 0,
+              "garrisonCompanies": 3513,
+              "minimumOrcSiegeCompanies": 12881,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 878,
+              "garrisonCompanies": 2635,
+              "minimumOrcSiegeCompanies": 9662,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 1756,
+              "garrisonCompanies": 1757,
+              "minimumOrcSiegeCompanies": 6443,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 2634,
+              "garrisonCompanies": 879,
+              "minimumOrcSiegeCompanies": 3223,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            },
+            {
+              "sortieCompanies": 3513,
+              "garrisonCompanies": 0,
+              "minimumOrcSiegeCompanies": 0,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": null,
+              "maximumReliefModels": null
+            }
+          ]
+        },
+        {
+          "fraction": 0.75,
+          "mordorCompanies": 14340,
+          "bySplit": [
+            {
+              "sortieCompanies": 0,
+              "garrisonCompanies": 3513,
+              "minimumOrcSiegeCompanies": 12881,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 397,
+              "maximumReliefModels": 3176
+            },
+            {
+              "sortieCompanies": 878,
+              "garrisonCompanies": 2635,
+              "minimumOrcSiegeCompanies": 9662,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 397,
+              "maximumReliefModels": 3176
+            },
+            {
+              "sortieCompanies": 1756,
+              "garrisonCompanies": 1757,
+              "minimumOrcSiegeCompanies": 6443,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 397,
+              "maximumReliefModels": 3176
+            },
+            {
+              "sortieCompanies": 2634,
+              "garrisonCompanies": 879,
+              "minimumOrcSiegeCompanies": 3223,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 397,
+              "maximumReliefModels": 3176
+            },
+            {
+              "sortieCompanies": 3513,
+              "garrisonCompanies": 0,
+              "minimumOrcSiegeCompanies": 0,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 397,
+              "maximumReliefModels": 3176
+            }
+          ]
+        },
+        {
+          "fraction": 1,
+          "mordorCompanies": 19120,
+          "bySplit": [
+            {
+              "sortieCompanies": 0,
+              "garrisonCompanies": 3513,
+              "minimumOrcSiegeCompanies": 12881,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1701,
+              "maximumReliefModels": 13608
+            },
+            {
+              "sortieCompanies": 878,
+              "garrisonCompanies": 2635,
+              "minimumOrcSiegeCompanies": 9662,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1701,
+              "maximumReliefModels": 13608
+            },
+            {
+              "sortieCompanies": 1756,
+              "garrisonCompanies": 1757,
+              "minimumOrcSiegeCompanies": 6443,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1701,
+              "maximumReliefModels": 13608
+            },
+            {
+              "sortieCompanies": 2634,
+              "garrisonCompanies": 879,
+              "minimumOrcSiegeCompanies": 3223,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1701,
+              "maximumReliefModels": 13608
+            },
+            {
+              "sortieCompanies": 3513,
+              "garrisonCompanies": 0,
+              "minimumOrcSiegeCompanies": 0,
+              "maximumLindonReliefCompaniesAtSeparatePointParity": 1701,
+              "maximumReliefModels": 13608
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "objective_records": [
+    "Eregion held or lost, population evacuated or killed separately",
+    "House of Mirdain and recoverable Rings tracked separately from control",
+    "Three Rings location and control; no forced historical loss",
+    "Imladris optional founding with transferred survivors",
+    "Lhun/Grey Havens held at deadline or lost",
+    "Living, killed, displaced and trained cohorts by origin",
+    "Evil forces remaining, detached, withdrawn; no automatic destruction on fleet arrival"
+  ],
+  "validation": "3 presets, 18 reference pool rows, 9 unknown records, 9 continuous capacity tests and45 integer company split tests. Whole company floor and residual exact; no numerical unknown instantiated."
+}
