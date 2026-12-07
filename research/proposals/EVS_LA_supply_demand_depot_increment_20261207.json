@@ -1,0 +1,1503 @@
+{
+ "status": "Provisional demand sensitivity; owner exemptions adopted, all other coefficients trial. Unknown demand not zero. No actual annual surplus adopted.",
+ "source": "91a7b6d68b69717149cdecaf2d22bc0d7bca54c0",
+ "wars": [
+  {
+   "id": "EVS_expanded_playable",
+   "rows": [
+    {
+     "faction": "Lindon",
+     "side": "Good",
+     "staged": false,
+     "models": 52112,
+     "engines": 0,
+     "knownTrialDaily": 120884,
+     "lbDaily": 120416,
+     "wotrDaily": 468,
+     "unknown": {}
+    },
+    {
+     "faction": "Eregion",
+     "side": "Good",
+     "staged": false,
+     "models": 14522,
+     "engines": 0,
+     "knownTrialDaily": 33794,
+     "lbDaily": 32880,
+     "wotrDaily": 914,
+     "unknown": {}
+    },
+    {
+     "faction": "Lorinand",
+     "side": "Good",
+     "staged": false,
+     "models": 1970,
+     "engines": 0,
+     "knownTrialDaily": 4610,
+     "lbDaily": 3632,
+     "wotrDaily": 978,
+     "unknown": {}
+    },
+    {
+     "faction": "Khazad-dum",
+     "side": "Good",
+     "staged": false,
+     "models": 2993,
+     "engines": 21,
+     "knownTrialDaily": 2993,
+     "lbDaily": 2296,
+     "wotrDaily": 697,
+     "unknown": {
+      "dball": {
+       "models": 0,
+       "engines": 21,
+       "formations": 7,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Mainland Numenoreans",
+     "side": "Good",
+     "staged": false,
+     "models": 1104,
+     "engines": 45,
+     "knownTrialDaily": 1104,
+     "lbDaily": 576,
+     "wotrDaily": 528,
+     "unknown": {
+      "avenger": {
+       "models": 0,
+       "engines": 30,
+       "formations": 5,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "treb": {
+       "models": 0,
+       "engines": 15,
+       "formations": 5,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Native Eriador Men",
+     "side": "Good",
+     "staged": false,
+     "models": 34584,
+     "engines": 0,
+     "knownTrialDaily": 34584,
+     "lbDaily": 33912,
+     "wotrDaily": 672,
+     "unknown": {}
+    },
+    {
+     "faction": "Northmen",
+     "side": "Good",
+     "staged": false,
+     "models": 3798,
+     "engines": 0,
+     "knownTrialDaily": 7296,
+     "lbDaily": 6192,
+     "wotrDaily": 1104,
+     "unknown": {}
+    },
+    {
+     "faction": "Mordor",
+     "side": "Evil",
+     "staged": false,
+     "models": 35526,
+     "engines": 666,
+     "knownTrialDaily": 51097,
+     "lbDaily": 48922,
+     "wotrDaily": 2175,
+     "unknown": {
+      "cat": {
+       "models": 0,
+       "engines": 285,
+       "formations": 95,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "siege": {
+       "models": 0,
+       "engines": 285,
+       "formations": 95,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "ram": {
+       "models": 0,
+       "engines": 96,
+       "formations": 96,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "sauron": {
+       "models": 1,
+       "engines": 0,
+       "formations": 1,
+       "note": "Consumption/physical constituent count unresolved."
+      }
+     }
+    },
+    {
+     "faction": "Harad",
+     "side": "Evil",
+     "staged": false,
+     "models": 66640,
+     "engines": 0,
+     "knownTrialDaily": 203770,
+     "lbDaily": 197760,
+     "wotrDaily": 6010,
+     "unknown": {}
+    },
+    {
+     "faction": "Khand",
+     "side": "Evil",
+     "staged": false,
+     "models": 34520,
+     "engines": 0,
+     "knownTrialDaily": 96076,
+     "lbDaily": 92953,
+     "wotrDaily": 3123,
+     "unknown": {}
+    },
+    {
+     "faction": "Dunlending ancestors",
+     "side": "Evil",
+     "staged": false,
+     "models": 19848,
+     "engines": 0,
+     "knownTrialDaily": 19848,
+     "lbDaily": 18888,
+     "wotrDaily": 960,
+     "unknown": {}
+    },
+    {
+     "faction": "Men of Eryn Vorn",
+     "side": "Evil",
+     "staged": false,
+     "models": 2136,
+     "engines": 0,
+     "knownTrialDaily": 2136,
+     "lbDaily": 768,
+     "wotrDaily": 1368,
+     "unknown": {}
+    },
+    {
+     "faction": "White Mountains and Calenardhon",
+     "side": "Evil",
+     "staged": false,
+     "models": 14832,
+     "engines": 0,
+     "knownTrialDaily": 14832,
+     "lbDaily": 13824,
+     "wotrDaily": 1008,
+     "unknown": {}
+    },
+    {
+     "faction": "Iron Hills",
+     "side": "Good",
+     "staged": false,
+     "models": 3031,
+     "engines": 24,
+     "knownTrialDaily": 3031,
+     "lbDaily": 2288,
+     "wotrDaily": 743,
+     "unknown": {
+      "dball": {
+       "models": 0,
+       "engines": 24,
+       "formations": 8,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Northern Longbeards",
+     "side": "Good",
+     "staged": false,
+     "models": 3031,
+     "engines": 24,
+     "knownTrialDaily": 3031,
+     "lbDaily": 2288,
+     "wotrDaily": 743,
+     "unknown": {
+      "dball": {
+       "models": 0,
+       "engines": 24,
+       "formations": 8,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Iron Hills Orcs",
+     "side": "Evil",
+     "staged": false,
+     "models": 1406,
+     "engines": 0,
+     "knownTrialDaily": 1869,
+     "lbDaily": 0,
+     "wotrDaily": 1869,
+     "unknown": {
+      "bats": {
+       "models": 72,
+       "engines": 0,
+       "formations": 4,
+       "note": "Consumption/physical constituent count unresolved."
+      },
+      "brood": {
+       "models": 36,
+       "engines": 0,
+       "formations": 3,
+       "note": "Consumption/physical constituent count unresolved."
+      }
+     }
+    },
+    {
+     "faction": "Northern mountain Orcs",
+     "side": "Evil",
+     "staged": false,
+     "models": 7935,
+     "engines": 0,
+     "knownTrialDaily": 10433,
+     "lbDaily": 9010,
+     "wotrDaily": 1423,
+     "unknown": {
+      "bats": {
+       "models": 342,
+       "engines": 0,
+       "formations": 19,
+       "note": "Consumption/physical constituent count unresolved."
+      },
+      "brood": {
+       "models": 204,
+       "engines": 0,
+       "formations": 17,
+       "note": "Consumption/physical constituent count unresolved."
+      }
+     }
+    },
+    {
+     "faction": "Rhun",
+     "side": "Evil",
+     "staged": false,
+     "models": 68280,
+     "engines": 0,
+     "knownTrialDaily": 126096,
+     "lbDaily": 124800,
+     "wotrDaily": 1296,
+     "unknown": {}
+    },
+    {
+     "faction": "Greenwood",
+     "side": "Good",
+     "staged": false,
+     "models": 58802,
+     "engines": 0,
+     "knownTrialDaily": 58802,
+     "lbDaily": 58032,
+     "wotrDaily": 770,
+     "unknown": {}
+    },
+    {
+     "faction": "Blue Mountains Dwarves",
+     "side": "Good",
+     "staged": false,
+     "models": 2205,
+     "engines": 15,
+     "knownTrialDaily": 2205,
+     "lbDaily": 1352,
+     "wotrDaily": 853,
+     "unknown": {
+      "dball": {
+       "models": 0,
+       "engines": 15,
+       "formations": 5,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Calenardhon allies",
+     "side": "Good",
+     "staged": false,
+     "models": 2232,
+     "engines": 0,
+     "knownTrialDaily": 2232,
+     "lbDaily": 1584,
+     "wotrDaily": 648,
+     "unknown": {}
+    },
+    {
+     "faction": "Dorwinion",
+     "side": "Neutral",
+     "staged": false,
+     "models": 9564,
+     "engines": 0,
+     "knownTrialDaily": 17616,
+     "lbDaily": 16128,
+     "wotrDaily": 1488,
+     "unknown": {}
+    },
+    {
+     "faction": "Lower Anduin Men",
+     "side": "Neutral",
+     "staged": false,
+     "models": 22320,
+     "engines": 0,
+     "knownTrialDaily": 22320,
+     "lbDaily": 21648,
+     "wotrDaily": 672,
+     "unknown": {}
+    },
+    {
+     "faction": "Men of Anorien and Ithilien",
+     "side": "Neutral",
+     "staged": false,
+     "models": 11400,
+     "engines": 0,
+     "knownTrialDaily": 11400,
+     "lbDaily": 10104,
+     "wotrDaily": 1296,
+     "unknown": {}
+    },
+    {
+     "faction": "Western coastal Men",
+     "side": "Neutral",
+     "staged": false,
+     "models": 8880,
+     "engines": 0,
+     "knownTrialDaily": 8880,
+     "lbDaily": 7968,
+     "wotrDaily": 912,
+     "unknown": {}
+    },
+    {
+     "faction": "Harondor Men",
+     "side": "Neutral",
+     "staged": false,
+     "models": 1152,
+     "engines": 0,
+     "knownTrialDaily": 1152,
+     "lbDaily": 792,
+     "wotrDaily": 360,
+     "unknown": {}
+    },
+    {
+     "faction": "Central Anduin frontier Men",
+     "side": "Neutral",
+     "staged": false,
+     "models": 72,
+     "engines": 0,
+     "knownTrialDaily": 72,
+     "lbDaily": 0,
+     "wotrDaily": 72,
+     "unknown": {}
+    },
+    {
+     "faction": "Native coastal Men of future Umbar",
+     "side": "Neutral",
+     "staged": false,
+     "models": 8112,
+     "engines": 0,
+     "knownTrialDaily": 8112,
+     "lbDaily": 7248,
+     "wotrDaily": 864,
+     "unknown": {}
+    },
+    {
+     "faction": "Bruinen valley local inhabitants",
+     "side": "Neutral",
+     "staged": false,
+     "models": 552,
+     "engines": 0,
+     "knownTrialDaily": 552,
+     "lbDaily": 0,
+     "wotrDaily": 552,
+     "unknown": {}
+    },
+    {
+     "faction": "Numenorean relief expedition",
+     "side": "Good",
+     "staged": true,
+     "models": 8545,
+     "engines": 396,
+     "knownTrialDaily": 8545,
+     "lbDaily": 8496,
+     "wotrDaily": 49,
+     "unknown": {
+      "avenger": {
+       "models": 0,
+       "engines": 264,
+       "formations": 44,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "treb": {
+       "models": 0,
+       "engines": 132,
+       "formations": 44,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Great Eagles of the Northern Mountains",
+     "side": "Good",
+     "staged": false,
+     "models": 19,
+     "engines": 0,
+     "knownTrialDaily": 152,
+     "lbDaily": 0,
+     "wotrDaily": 152,
+     "unknown": {}
+    },
+    {
+     "faction": "Fangorn Ents",
+     "side": "Neutral",
+     "staged": false,
+     "models": 24,
+     "engines": 0,
+     "knownTrialDaily": 0,
+     "lbDaily": 0,
+     "wotrDaily": 0,
+     "unknown": {}
+    },
+    {
+     "faction": "Entwives of the gardens and Dagorlad",
+     "side": "Neutral",
+     "staged": false,
+     "models": 342,
+     "engines": 0,
+     "knownTrialDaily": 0,
+     "lbDaily": 0,
+     "wotrDaily": 0,
+     "unknown": {}
+    },
+    {
+     "faction": "Druedain",
+     "side": "Neutral",
+     "staged": false,
+     "models": 16,
+     "engines": 0,
+     "knownTrialDaily": 16,
+     "lbDaily": 0,
+     "wotrDaily": 16,
+     "unknown": {}
+    },
+    {
+     "faction": "Forodwaith",
+     "side": "Neutral",
+     "staged": false,
+     "models": 8,
+     "engines": 0,
+     "knownTrialDaily": 8,
+     "lbDaily": 0,
+     "wotrDaily": 8,
+     "unknown": {}
+    }
+   ]
+  },
+  {
+   "id": "LA_expanded_all_east_evil",
+   "rows": [
+    {
+     "faction": "Arnor",
+     "side": "Good",
+     "staged": false,
+     "models": 23665,
+     "engines": 1104,
+     "knownTrialDaily": 23665,
+     "lbDaily": 23328,
+     "wotrDaily": 337,
+     "unknown": {
+      "avenger": {
+       "models": 0,
+       "engines": 738,
+       "formations": 123,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "treb": {
+       "models": 0,
+       "engines": 366,
+       "formations": 122,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Gondor",
+     "side": "Good",
+     "staged": false,
+     "models": 46661,
+     "engines": 1089,
+     "knownTrialDaily": 46661,
+     "lbDaily": 45600,
+     "wotrDaily": 1061,
+     "unknown": {
+      "avenger": {
+       "models": 0,
+       "engines": 726,
+       "formations": 121,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "treb": {
+       "models": 0,
+       "engines": 363,
+       "formations": 121,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Greenwood",
+     "side": "Good",
+     "staged": false,
+     "models": 52274,
+     "engines": 0,
+     "knownTrialDaily": 52274,
+     "lbDaily": 51744,
+     "wotrDaily": 530,
+     "unknown": {}
+    },
+    {
+     "faction": "Harad",
+     "side": "Evil",
+     "staged": false,
+     "models": 66602,
+     "engines": 0,
+     "knownTrialDaily": 203708,
+     "lbDaily": 197032,
+     "wotrDaily": 6676,
+     "unknown": {}
+    },
+    {
+     "faction": "Imladris",
+     "side": "Good",
+     "staged": false,
+     "models": 3710,
+     "engines": 0,
+     "knownTrialDaily": 8594,
+     "lbDaily": 5936,
+     "wotrDaily": 2658,
+     "unknown": {}
+    },
+    {
+     "faction": "Khand",
+     "side": "Evil",
+     "staged": false,
+     "models": 34520,
+     "engines": 0,
+     "knownTrialDaily": 96076,
+     "lbDaily": 92953,
+     "wotrDaily": 3123,
+     "unknown": {}
+    },
+    {
+     "faction": "Khazad-dum",
+     "side": "Good",
+     "staged": false,
+     "models": 2993,
+     "engines": 21,
+     "knownTrialDaily": 2993,
+     "lbDaily": 2296,
+     "wotrDaily": 697,
+     "unknown": {
+      "dball": {
+       "models": 0,
+       "engines": 21,
+       "formations": 7,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Lindon",
+     "side": "Good",
+     "staged": false,
+     "models": 52122,
+     "engines": 0,
+     "knownTrialDaily": 121026,
+     "lbDaily": 120416,
+     "wotrDaily": 610,
+     "unknown": {}
+    },
+    {
+     "faction": "Lorinand",
+     "side": "Good",
+     "staged": false,
+     "models": 6488,
+     "engines": 0,
+     "knownTrialDaily": 14804,
+     "lbDaily": 13536,
+     "wotrDaily": 1268,
+     "unknown": {}
+    },
+    {
+     "faction": "Mordor",
+     "side": "Evil",
+     "staged": false,
+     "models": 35494,
+     "engines": 665,
+     "knownTrialDaily": 50988,
+     "lbDaily": 48292,
+     "wotrDaily": 2696,
+     "unknown": {
+      "cat": {
+       "models": 0,
+       "engines": 285,
+       "formations": 95,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "siege": {
+       "models": 0,
+       "engines": 285,
+       "formations": 95,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "ram": {
+       "models": 0,
+       "engines": 95,
+       "formations": 95,
+       "note": "Engine crews and draft animals unquantified."
+      },
+      "sauron": {
+       "models": 1,
+       "engines": 0,
+       "formations": 1,
+       "note": "Consumption/physical constituent count unresolved."
+      },
+      "twilight": {
+       "models": 9,
+       "engines": 0,
+       "formations": 1,
+       "note": "Consumption/physical constituent count unresolved."
+      }
+     }
+    },
+    {
+     "faction": "Rhun",
+     "side": "Evil",
+     "staged": false,
+     "models": 68280,
+     "engines": 0,
+     "knownTrialDaily": 126096,
+     "lbDaily": 124800,
+     "wotrDaily": 1296,
+     "unknown": {}
+    },
+    {
+     "faction": "Umbar",
+     "side": "Evil",
+     "staged": false,
+     "models": 9720,
+     "engines": 0,
+     "knownTrialDaily": 13680,
+     "lbDaily": 12688,
+     "wotrDaily": 992,
+     "unknown": {}
+    },
+    {
+     "faction": "Anduin Vales Men",
+     "side": "Good",
+     "staged": false,
+     "models": 2748,
+     "engines": 0,
+     "knownTrialDaily": 5256,
+     "lbDaily": 3840,
+     "wotrDaily": 1416,
+     "unknown": {}
+    },
+    {
+     "faction": "Other Rhovanion Northmen",
+     "side": "Good",
+     "staged": false,
+     "models": 1038,
+     "engines": 0,
+     "knownTrialDaily": 1896,
+     "lbDaily": 0,
+     "wotrDaily": 1896,
+     "unknown": {}
+    },
+    {
+     "faction": "Iron Hills",
+     "side": "Good",
+     "staged": false,
+     "models": 3031,
+     "engines": 24,
+     "knownTrialDaily": 3031,
+     "lbDaily": 2288,
+     "wotrDaily": 743,
+     "unknown": {
+      "dball": {
+       "models": 0,
+       "engines": 24,
+       "formations": 8,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Northern Longbeards",
+     "side": "Good",
+     "staged": false,
+     "models": 3031,
+     "engines": 24,
+     "knownTrialDaily": 3031,
+     "lbDaily": 2288,
+     "wotrDaily": 743,
+     "unknown": {
+      "dball": {
+       "models": 0,
+       "engines": 24,
+       "formations": 8,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Blue Mountains Dwarves",
+     "side": "Good",
+     "staged": false,
+     "models": 2205,
+     "engines": 15,
+     "knownTrialDaily": 2205,
+     "lbDaily": 1352,
+     "wotrDaily": 853,
+     "unknown": {
+      "dball": {
+       "models": 0,
+       "engines": 15,
+       "formations": 5,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Iron Hills Orcs",
+     "side": "Evil",
+     "staged": false,
+     "models": 1406,
+     "engines": 0,
+     "knownTrialDaily": 1869,
+     "lbDaily": 0,
+     "wotrDaily": 1869,
+     "unknown": {
+      "bats": {
+       "models": 72,
+       "engines": 0,
+       "formations": 4,
+       "note": "Consumption/physical constituent count unresolved."
+      },
+      "brood": {
+       "models": 36,
+       "engines": 0,
+       "formations": 3,
+       "note": "Consumption/physical constituent count unresolved."
+      }
+     }
+    },
+    {
+     "faction": "Northern mountain Orcs",
+     "side": "Evil",
+     "staged": false,
+     "models": 7935,
+     "engines": 0,
+     "knownTrialDaily": 10433,
+     "lbDaily": 9010,
+     "wotrDaily": 1423,
+     "unknown": {
+      "bats": {
+       "models": 342,
+       "engines": 0,
+       "formations": 19,
+       "note": "Consumption/physical constituent count unresolved."
+      },
+      "brood": {
+       "models": 204,
+       "engines": 0,
+       "formations": 17,
+       "note": "Consumption/physical constituent count unresolved."
+      }
+     }
+    },
+    {
+     "faction": "Eastern Dwarves",
+     "side": "Evil",
+     "staged": false,
+     "models": 15149,
+     "engines": 111,
+     "knownTrialDaily": 15149,
+     "lbDaily": 14488,
+     "wotrDaily": 661,
+     "unknown": {
+      "dball": {
+       "models": 0,
+       "engines": 111,
+       "formations": 37,
+       "note": "Engine crews and draft animals unquantified."
+      }
+     }
+    },
+    {
+     "faction": "Dorwinion",
+     "side": "Neutral",
+     "staged": false,
+     "models": 9564,
+     "engines": 0,
+     "knownTrialDaily": 17616,
+     "lbDaily": 16128,
+     "wotrDaily": 1488,
+     "unknown": {}
+    },
+    {
+     "faction": "Dunland and western Enedwaith",
+     "side": "Neutral",
+     "staged": false,
+     "models": 19656,
+     "engines": 0,
+     "knownTrialDaily": 19656,
+     "lbDaily": 18936,
+     "wotrDaily": 720,
+     "unknown": {}
+    },
+    {
+     "faction": "Great Eagles of the Northern Mountains",
+     "side": "Good",
+     "staged": false,
+     "models": 19,
+     "engines": 0,
+     "knownTrialDaily": 152,
+     "lbDaily": 0,
+     "wotrDaily": 152,
+     "unknown": {}
+    },
+    {
+     "faction": "Fangorn Ents",
+     "side": "Neutral",
+     "staged": false,
+     "models": 24,
+     "engines": 0,
+     "knownTrialDaily": 0,
+     "lbDaily": 0,
+     "wotrDaily": 0,
+     "unknown": {}
+    },
+    {
+     "faction": "Entwives of the gardens and Dagorlad",
+     "side": "Neutral",
+     "staged": false,
+     "models": 342,
+     "engines": 0,
+     "knownTrialDaily": 0,
+     "lbDaily": 0,
+     "wotrDaily": 0,
+     "unknown": {}
+    },
+    {
+     "faction": "Druedain",
+     "side": "Neutral",
+     "staged": false,
+     "models": 16,
+     "engines": 0,
+     "knownTrialDaily": 16,
+     "lbDaily": 0,
+     "wotrDaily": 16,
+     "unknown": {}
+    },
+    {
+     "faction": "Forodwaith",
+     "side": "Neutral",
+     "staged": false,
+     "models": 8,
+     "engines": 0,
+     "knownTrialDaily": 8,
+     "lbDaily": 0,
+     "wotrDaily": 8,
+     "unknown": {}
+    }
+   ]
+  }
+ ],
+ "profileRules": {
+  "he": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "hc": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "ha": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "westknight": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "westknightbow": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "gg": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "cird": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "elr": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "glor": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "cel": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "celebrimbor": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "galguard": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "gal": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "wood": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "woodbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "woodbase": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "galk": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "galkbow": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "galbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "galbase": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "galad": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "amroth": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "dw": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "dw2h": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "dwr": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "dwr2h": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "dwrbase": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "khaz": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "anc": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "iron": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "vault": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "dwa": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "dball": {
+   "rate": null,
+   "note": "Engine crews and draft animals unquantified."
+  },
+  "king": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "durin3": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "num": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "fountain": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "numa": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "avenger": {
+   "rate": null,
+   "note": "Engine crews and draft animals unquantified."
+  },
+  "treb": {
+   "rate": null,
+   "note": "Engine crews and draft animals unquantified."
+  },
+  "mil": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "milbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "huscbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "husc": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "huscshield": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "rider": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "out": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "orc": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "orc2h": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "morbase": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "mor": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "orcbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "stalk": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "track": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "warg": {
+   "rate": 5,
+   "note": "Provisional creature coefficient."
+  },
+  "wargbase": {
+   "rate": 5,
+   "note": "Provisional creature coefficient."
+  },
+  "orcbase": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "wargbow": {
+   "rate": 5,
+   "note": "Provisional creature coefficient."
+  },
+  "troll": {
+   "rate": 5,
+   "note": "Provisional creature coefficient."
+  },
+  "cat": {
+   "rate": null,
+   "note": "Engine crews and draft animals unquantified."
+  },
+  "siege": {
+   "rate": null,
+   "note": "Engine crews and draft animals unquantified."
+  },
+  "tdrum": {
+   "rate": 5,
+   "note": "Provisional creature coefficient."
+  },
+  "tchief": {
+   "rate": 5,
+   "note": "Provisional creature coefficient."
+  },
+  "ram": {
+   "rate": null,
+   "note": "Engine crews and draft animals unquantified."
+  },
+  "gorgoroth": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "sauron": {
+   "rate": null,
+   "note": "Consumption/physical constituent count unresolved."
+  },
+  "harbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "mahblow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "watch": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "har": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "watchbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "serpc": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "harc": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "mahc": {
+   "rate": 12,
+   "note": "Camel rider: trial same total as horse, not calibrated."
+  },
+  "serp": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "mah": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "serpcbow": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "harcbow": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "mahcblow": {
+   "rate": 12,
+   "note": "Camel rider: trial same total as horse, not calibrated."
+  },
+  "half": {
+   "rate": 2,
+   "note": "Provisional creature coefficient."
+  },
+  "halfbase": {
+   "rate": 2,
+   "note": "Provisional creature coefficient."
+  },
+  "mum": {
+   "rate": 11.642857142857142,
+   "note": "One Mûmak 150 plus 13 crew per 14 models."
+  },
+  "khand": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "khandbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "khandc": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "chariotking": {
+   "rate": 23,
+   "note": "One driver + two horses as trial; crew/team size unverified."
+  },
+  "chariot": {
+   "rate": 23,
+   "note": "One driver + two horses as trial; crew/team size unverified."
+  },
+  "wild": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "gob": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "gobbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "prowler": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "pack": {
+   "rate": 4,
+   "note": "Provisional creature coefficient."
+  },
+  "spider": {
+   "rate": 4,
+   "note": "Provisional creature coefficient."
+  },
+  "bats": {
+   "rate": null,
+   "note": "Consumption/physical constituent count unresolved."
+  },
+  "gobbase": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "queen": {
+   "rate": 4,
+   "note": "Provisional creature coefficient."
+  },
+  "cave": {
+   "rate": 5,
+   "note": "Provisional creature coefficient."
+  },
+  "giant": {
+   "rate": 12,
+   "note": "Provisional creature coefficient."
+  },
+  "brood": {
+   "rate": null,
+   "note": "Consumption/physical constituent count unresolved."
+  },
+  "blackshield": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "drake": {
+   "rate": 10,
+   "note": "Provisional creature coefficient."
+  },
+  "dragon": {
+   "rate": 20,
+   "note": "Provisional creature coefficient."
+  },
+  "dragonmagic": {
+   "rate": 20,
+   "note": "Provisional creature coefficient."
+  },
+  "balrog": {
+   "rate": 0,
+   "note": "Owner-approved zero."
+  },
+  "east": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "eastbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "eastc": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  },
+  "eastbase": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "sent": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "thran": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "oropher": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "ered": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "ciryatur": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "Great Eagles of the Northern Mountains": {
+   "rate": 8,
+   "note": "Provisional flying predator."
+  },
+  "Fangorn Ents": {
+   "rate": 0,
+   "note": "Owner-approved local subsistence; no transported RD, suitable land/water required."
+  },
+  "Ent (WotR, p. 142)": {
+   "rate": 0,
+   "note": "Owner-approved local subsistence; no transported RD, suitable land/water required."
+  },
+  "Entwives of the gardens and Dagorlad": {
+   "rate": 0,
+   "note": "Owner-approved local subsistence; no transported RD, suitable land/water required."
+  },
+  "Druedain": {
+   "rate": 1,
+   "note": "Humanoid."
+  },
+  "Forodwaith": {
+   "rate": 1,
+   "note": "Humanoid."
+  },
+  "arn": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "arna": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "elend": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "lossarnach": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "belffoot": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "belfmen": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "cit": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "citbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "lamedon": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "gondranger": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "isil": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "anarion": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "elendur": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "aratan": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "ciryon": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "herumor": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "fuinur": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "durin4": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "amdir": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "twilight": {
+   "rate": null,
+   "note": "Consumption/physical constituent count unresolved."
+  },
+  "bn": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "cors": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "corsbow": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "arbal": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "corsbase": {
+   "rate": 1,
+   "note": "Humanoid; named hero mounts not counted unless explicit profile."
+  },
+  "mk": {
+   "rate": 12,
+   "note": "Rider 1 + horse 11."
+  }
+ }
+}
