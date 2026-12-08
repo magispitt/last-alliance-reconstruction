@@ -194,6 +194,8 @@ def apply(s,x):
         a=s['armies'][args['k']]; purpose=args.get('purpose','march')
         path,_=shortest(s,a['faction'],a['hex'],args['destination'],kind='transit',metric='movement',invasion=purpose in ('march','withdraw'))
         check(path is not None,'No legal route'); return core.order(s,args['k'],path,purpose)
+    if action=='muster' and args.get('activate',True):
+        a=s['armies'][args['k']]; check(not a.get('setup_issues'),'Unresolved setup issues'); core.demand(s,a)
     actions={k:getattr(core,k) for k in ('order','muster','dispatch','procure','transfer','build_depot','load_baggage','resolve')}
     check(action in actions,'Unknown action'); return actions[action](s,**args)
 
