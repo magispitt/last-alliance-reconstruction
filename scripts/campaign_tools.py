@@ -33,8 +33,8 @@ def shortest(s, faction, start, end, kind='supply', metric='fee', invasion=False
             try: core.route(s, [a,b], faction, kind, invasion=invasion, allow_origin=(kind=='transit'))
             except ValueError: continue
             e = s['edges'][core.edge(a,b)]; w = core.factor(s,a,b)
-            if metric == 'fee': delta = F(str(e['fee']))
-            elif metric == 'time': delta = math.ceil(F(str(e['days']))/w)
+            if metric == 'fee': delta = F(str(core.edge_field(s,a,b,'fee')))
+            elif metric == 'time': delta = math.ceil(F(str(core.edge_field(s,a,b,'days')))/w)
             else: delta = F(e['mp'])/w
             heapq.heappush(todo,(cost+delta,path+(b,)))
     return None, None
@@ -46,7 +46,7 @@ def destination_room(s, depot):
 
 
 def route_days(s,path):
-    return sum(math.ceil(F(str(s['edges'][core.edge(a,b)]['days']))/core.factor(s,a,b)) for a,b in zip(path,path[1:]))
+    return sum(math.ceil(F(str(core.edge_field(s,a,b,'days')))/core.factor(s,a,b)) for a,b in zip(path,path[1:]))
 
 
 def auto_supply(s,faction,dst,target,max_days=30,reserve=None):
@@ -72,7 +72,7 @@ def auto_supply(s,faction,dst,target,max_days=30,reserve=None):
             path,_=shortest(s,faction,p['hex'],d['hex'],metric='time')
             eta=route_days(s,path)
             if eta>max_days: continue
-            cost=sum((F(str(s['edges'][core.edge(a,b)]['fee'])) for a,b in zip(path,path[1:])),F(0))
+            cost=sum((F(str(core.edge_field(s,a,b,'fee'))) for a,b in zip(path,path[1:])),F(0))
         choices.append((cost,eta,key,path))
     dispatched=[]
     for cost,eta,key,path in sorted(choices):
