@@ -199,6 +199,50 @@ def block_supply(s,faction,a,b,blocked=True):
     e['blocked_for']=sorted(current)
 
 
+def occupy(s, army, hex_id, reason):
+    """Referee confirms secured unfortified ground; ownership is unchanged.
+    Explicit occupation, never automatic on transit. Hostile depot stock transfers
+    intact; ongoing projects are not completed, and markets require re-adjudication.
+    Fortified locations require the separate siege outcome workflow (not yet implemented).
+    """
+    check(s['phase']=='orders' and army in s['armies'] and hex_id in s['hexes'],'Invalid occupation order')
+    check(isinstance(reason,str) and reason.strip(),'Referee reason required')
+    a=s['armies'][army];f=a['faction'];old=s['hexes'][hex_id]['controller']
+    check(a['status']=='active' and core.count(a)>0 and a['hex']==hex_id,'Active occupying army must be present')
+    check(old in s['factions'] and core.hostile(s,f,old),'Hostile controlled land required')
+    check(not any(x['hex']==hex_id for x in s.get('fortresses',{}).values()),'Fortress requires external siege outcome')
+    check(not any(x['hex']==hex_id and x['status']!='inactive' and core.count(x) and core.hostile(s,f,x['faction']) for x in s['armies'].values()),'Hostile active troops still present')
+    s['hexes'][hex_id].setdefault('owner',old);s['hexes'][hex_id]['controller']=f
+    captured=[]
+    for k,p in s['depots'].items():
+        if p['hex']==hex_id and core.hostile(s,f,p['owner']):
+            p['owner']=f;p['market']=0;p['market_left']=0;p.pop('building',None);captured.append(k)
+            s.get('supply_policies',{}).pop(k,None)
+    # Armies, including inactive models, remain accounted for. No automatic deaths,
+    # treasury transfer, legal annexation or increased tax income.
+    s.setdefault('occupations',[]).append(dict(hex=hex_id,army=army,old_controller=old,new_controller=f,depots=captured,reason=reason,year=s['year'],month=s['month']))
+
+
+def found_depot(s, faction, depot, hex_id, modules, source=None):
+    """Commission empty storage; no market, stock or throughput until completion.
+    Optional source identifies an allied procurement site and charges freight on
+    construction resources, separately from food. No source means local procurement.
+    """
+    check(s['phase']=='orders' and faction in s['factions'] and isinstance(depot,str) and depot and depot not in s['depots'] and depot not in s.get('projects',{}) and depot not in s.get('fortresses',{}),'Invalid or duplicate depot')
+    check(hex_id in s['hexes'] and s['hexes'][hex_id]['controller']==faction and s['hexes'][hex_id].get('terrain') not in ('water','mountain'),'Depot requires controlled suitable land')
+    check(core.integer(modules) and modules>0,'Invalid module count')
+    price=15000*modules; freight=0
+    if source is not None:
+        check(source in s['depots'],'Unknown construction source')
+        p=s['depots'][source];check(core.access(s,faction,p['owner'],'supply'),'Construction source permission')
+        path,_=shortest(s,faction,p['hex'],hex_id)
+        check(path is not None,'No legal construction supply route')
+        freight=core.fee(s,path,price)
+        check(route_days(s,path)<=30,'Construction resource transit exceeds one turn; use local procurement or staged sourcing')
+    core.debit(s,faction,price+freight)
+    s['depots'][depot]=dict(owner=faction,hex=hex_id,modules=0,stock=0,market=0,used=0,market_left=0,building=modules,construction_cost=price,construction_freight=freight)
+
+
 def build_fort(s,faction,fort_id,hex_id,grade,capacity,months,access_points,defences):
     """Approved reference packages, locally procured; unpriced grades deliberately excluded."""
     check(s['phase']=='orders' and grade in FORT_GRADES and isinstance(fort_id,str) and fort_id,'Invalid fort order')
@@ -232,6 +276,8 @@ def apply(s,x):
     if action=='resolve_lb': return resolve_lb(s,**args)
     if action=='block_supply': return block_supply(s,**args)
     if action=='build_fort': return build_fort(s,**args)
+    if action=='found_depot': return found_depot(s,**args)
+    if action=='occupy': return occupy(s,**args)
     if action=='move_to':
         a=s['armies'][args['k']]; purpose=args.get('purpose','march')
         path,_=shortest(s,a['faction'],a['hex'],args['destination'],kind='transit',metric='movement',invasion=purpose in ('march','withdraw'))
