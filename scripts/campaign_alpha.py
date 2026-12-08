@@ -42,14 +42,18 @@ def route(s, path, f, kind, invasion=False, allow_origin=False):
         owner = s['hexes'][h]['controller']
         check(access(s, f, owner, kind) or (invasion and owner in s['factions'] and hostile(s, f, owner)), 'Access denied: '+h)
     for a, b in zip(path, path[1:]):
-        check(edge(a,b) in s['edges'] and s['edges'][edge(a,b)]['winter' if s['month'] in (12,1,2) else 'summer'] > 0, 'Closed or unverified edge')
+        check(edge(a,b) in s['edges'] and factor(s,a,b)>0, 'Closed or unverified edge')
+        check(kind!='supply' or f not in s['edges'][edge(a,b)].get('blocked_for',[]), 'Supply interdicted: '+edge(a,b))
+
+def edge_field(s,a,b,key):
+    e=s['edges'][edge(a,b)]
+    return e.get('directions',{}).get(a+'>'+b,{}).get(key,e[key])
 
 def factor(s, a, b):
-    e = s['edges'][edge(a,b)]
-    return F(str(e['winter' if s['month'] in (12,1,2) else 'summer']))
+    return F(str(edge_field(s,a,b,'winter' if s['month'] in (12,1,2) else 'summer')))
 
 def fee(s, path, q):
-    return math.ceil(q * sum((F(str(s['edges'][edge(a,b)]['fee'])) for a,b in zip(path,path[1:])), F(0)))
+    return math.ceil(q * sum((F(str(edge_field(s,a,b,'fee'))) for a,b in zip(path,path[1:])), F(0)))
 
 def adjacency(s):
     adj = {}
@@ -59,16 +63,19 @@ def adjacency(s):
 
 def nearby(s, start, f, adj):
     """Legal local supply paths: <=4 edges; minimize total freight, then length."""
+    if not access(s,f,s['hexes'][start]['controller'],'supply'): return {}
     todo=[(F(0),0,(start,))]; best={}; result={}
     while todo:
         cost,n,p=heapq.heappop(todo); h=p[-1]
         if (h,n) in best: continue
         best[h,n]=cost
-        if h not in result: result[h]=list(p)
+        if h not in result: result[h]=list(reversed(p))
         if n==4: continue
         for b in sorted(adj.get(h,[])):
-            if b in p or not factor(s,h,b) or not access(s,f,s['hexes'][b]['controller'],'supply'): continue
-            heapq.heappush(todo,(cost+F(str(s['edges'][edge(h,b)]['fee'])),n+1,p+(b,)))
+            if b in p: continue
+            try: route(s,[b,h],f,'supply')
+            except ValueError: continue
+            heapq.heappush(todo,(cost+F(str(edge_field(s,b,h,'fee'))),n+1,p+(b,)))
     return result
 
 def debit(s,f,q):
@@ -117,7 +124,7 @@ def shipments(s):
             except ValueError: continue # held, no teleport or silent destruction
             e=s['edges'][edge(p[i],p[i+1])]
             x['progress']+=float(factor(s,p[i],p[i+1]))
-            if x['progress']>=e['days']:
+            if x['progress']>=edge_field(s,p[i],p[i+1],'days'):
                 x['index']+=1; x['progress']=0
         if x['index']==len(p)-1 and access(s,f,dst['owner'],'supply') and access(s,f,s['hexes'][dst['hex']]['controller'],'supply') and dst['stock']+x['q']<=dst['modules']*MODULE:
             dst['stock']+=x['q']; s['shipments'].remove(x)
@@ -162,6 +169,11 @@ def validate(s):
         if a['status']!='inactive': demand(s,a)
     for k,e in s['edges'].items():
         a,b=k.split('|'); check(a!=b and a in s['hexes'] and b in s['hexes'] and k==edge(a,b) and integer(e['mp']) and e['mp']>0 and 0<=e['winter']<=1 and 0<=e['summer']<=1 and e['fee']>=0 and e['days']>=1,'Invalid edge '+k)
+        check(set(e.get('blocked_for',[]))<=set(s['factions']),'Unknown interdicted faction')
+        for direction,values in e.get('directions',{}).items():
+            check(direction in (a+'>'+b,b+'>'+a) and set(values)<= {'fee','days','summer','winter'},'Invalid direction')
+            for key,value in values.items():
+                check(type(value) in (int,float) and (value>=0 if key=='fee' else value>=1 if key=='days' else 0<=value<=1),'Invalid directional value')
 
 def begin(s):
     validate(s)
@@ -221,7 +233,8 @@ def advance(s):
             a['units'][k]-=lost; a['lost'][k]=a['lost'].get(k,0)+lost
         if a['status']=='assembling': a['status']='active'
         if a['status']=='releasing': a['status']='inactive'
-    for p in s['depots'].values(): p['modules']+=p.pop('building',0)
+    for p in s['depots'].values():
+        if s['hexes'][p['hex']]['controller']==p['owner']: p['modules']+=p.pop('building',0)
     s['phase']='closed'; s['month']+=1
     if s['month']==13: s['month']=1; s['year']+=1
     return None
