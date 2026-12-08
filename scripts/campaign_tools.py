@@ -98,7 +98,7 @@ def forecast(s, orders=()):
     trial=copy.deepcopy(s)
     if trial['phase']=='closed': core.begin(trial)
     for x in orders: apply(trial,x)
-    if not trial.get('pending'): core.advance(trial)
+    if not trial.get('pending'): advance(trial)
     return report(trial)
 
 
@@ -186,10 +186,51 @@ def reconnaissance(size,distance,dice,modifier=0):
     return {'outcome':'false intelligence' if total<=2 else 'none' if total<=5 else 'marginal' if total<=8 else 'success' if total<=11 else 'major','total':total,'range':reach,'size_modifier':sm,'distance_modifier':dm}
 
 
+FORT_GRADES={'basic':(100,500,300000,6,12),'substantial':(500,1500,850000,12,36),'major':(2000,5000,10000000,36,60)}
+
+
+def block_supply(s,faction,a,b,blocked=True):
+    """Referee records an established interdiction, not an automatic siege victory."""
+    check(s['phase']=='orders' and faction in s['factions'] and type(blocked) is bool,'Invalid blockade order')
+    e=s['edges'][core.edge(a,b)]; current=set(e.get('blocked_for',[]))
+    if blocked: current.add(faction)
+    else: current.discard(faction)
+    e['blocked_for']=sorted(current)
+
+
+def build_fort(s,faction,fort_id,hex_id,grade,capacity,months,access_points,defences):
+    """Approved reference packages, locally procured; unpriced grades deliberately excluded."""
+    check(s['phase']=='orders' and grade in FORT_GRADES and isinstance(fort_id,str) and fort_id,'Invalid fort order')
+    lo,hi,struct,tlo,thi=FORT_GRADES[grade]
+    check(core.integer(capacity) and lo<=capacity<=hi and core.integer(months) and tlo<=months<=thi,'Outside reference size/time range')
+    check(s['hexes'][hex_id]['controller']==faction,'Construction requires controlled site')
+    check(isinstance(access_points,list) and access_points and isinstance(defences,list) and defences,'Specify physical access/defences')
+    check(fort_id not in s.get('fortresses',{}) and fort_id not in s.get('projects',{}) and fort_id not in s['depots'],'Duplicate fort ID')
+    modules=math.ceil(360*capacity/core.MODULE); price=struct+15000*modules
+    core.debit(s,faction,price)
+    s.setdefault('projects',{})[fort_id]=dict(owner=faction,hex=hex_id,grade=grade,capacity=capacity,storage_target=360*capacity,modules=modules,remaining=months,cost=price,access_points=access_points,defences=defences)
+
+
+def advance(s):
+    """Process elapsed construction only when a full monthly turn closes."""
+    result=core.advance(s)
+    if s['phase']!='closed': return result
+    for k,p in list(s.get('projects',{}).items()):
+        if s['hexes'][p['hex']]['controller']!=p['owner']: continue
+        p['remaining']-=1
+        if not p['remaining']:
+            s.setdefault('fortresses',{})[k]=p
+            s['depots'][k]=dict(owner=p['owner'],hex=p['hex'],modules=p['modules'],stock=0,market=0,used=0)
+            del s['projects'][k]
+    return result
+
+
 def apply(s,x):
     action=x['action']; args=x['args']
     if action=='auto_supply': return auto_supply(s,**args)
     if action=='resolve_lb': return resolve_lb(s,**args)
+    if action=='block_supply': return block_supply(s,**args)
+    if action=='build_fort': return build_fort(s,**args)
     if action=='move_to':
         a=s['armies'][args['k']]; purpose=args.get('purpose','march')
         path,_=shortest(s,a['faction'],a['hex'],args['destination'],kind='transit',metric='movement',invasion=purpose in ('march','withdraw'))
@@ -227,6 +268,18 @@ def selftest():
     for j,initial in b['participants'].items():
         a=s['armies'][j]; assert core.count(a)+sum(a['lost'].values())+sum(a['captured'].values())+sum(a['regroup'].values())==sum(initial.values())
     core.advance(s); assert s['phase']=='closed'
+    s=core.demo(); e=s['edges']['a|b']; e['directions']={'a>b':{'fee':.01,'days':2},'b>a':{'fee':.02,'days':3}}
+    core.begin(s); assert core.fee(s,['a','b'],1000)==10 and core.fee(s,['b','a'],1000)==20
+    assert route_days(s,['a','b'])==2 and route_days(s,['b','a'])==3
+    core.dispatch(s,'A','A0','A1',20000,['a','b','c']); block_supply(s,'A','b','c'); assert shortest(s,'A','a','c')[0] is None
+    advance(s); assert len(s['shipments'])==1 and s['shipments'][0]['index']==1 and s['depots']['A1']['stock']==0
+    core.begin(s); block_supply(s,'A','b','c',False); advance(s); assert not s['shipments']
+    s=core.demo(); core.begin(s); build_fort(s,'A','F','a','basic',500,6,['gate'],['stone wall']); assert s['factions']['A']['cash']==670000
+    for a in s['armies'].values(): a['status']='inactive'
+    for i in range(6):
+        if i: core.begin(s)
+        advance(s)
+    assert s['fortresses']['F']['capacity']==500 and s['depots']['F']['modules']==2 and s['depots']['F']['stock']==0
     print('PASS v0.2: legal routing, reserved capacity, treasury/stock conservation, non-mutating forecast, LB disposition, encounter and reconnaissance')
 
 
@@ -238,7 +291,7 @@ def main():
     else:
         if s['phase']=='closed': core.begin(s)
         for x in orders: apply(s,x)
-        if not s.get('pending'): core.advance(s)
+        if not s.get('pending'): advance(s)
     raw=json.dumps(s,indent=2)+'\n'
     if a.out: a.out.write_text(raw)
     else: print(raw,end='')
