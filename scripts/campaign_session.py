@@ -6,6 +6,8 @@ import copy
 import json
 from pathlib import Path
 import campaign_tools as tools
+import campaign_aftermath as aftermath
+import campaign_relays as relays
 core = tools.core
 check = core.check
 
@@ -74,6 +76,7 @@ def plan(s):
         q=min(max(0,buy_target-depot['stock']),tools.destination_room(s,d),depot['market_left'],s['factions'][f]['cash'])
         if q: core.procure(s,f,d,q)
         notes.append(dict(depot=d,procured=q,target=targets[d],reserved=reserve[d],throughput_warning=demand>depot['modules']*core.MODULE))
+    notes.extend(relays.plan(s,reserve))
     for d in ordered:
         if d not in targets: continue
         p=policies[d]
@@ -86,7 +89,13 @@ def plan(s):
             notes.append(dict(army=k,warning='Shortage: ordinary march suspended; order resupply or withdrawal')); continue
         # Manual orders take precedence over standing orders.
         if a.get('path'): continue
-        try: tools.apply(s,dict(action='move_to',args=dict(k=k,**p)))
+        try:
+            if p.get('safe_only'):
+                options=aftermath.retreat_options(s,k)
+                route=next((r['path'] for r in options if r['destination']==p['destination']),None)
+                check(route is not None,'Withdrawal route no longer accessible')
+                core.order(s,k,route,'withdraw')
+            else: tools.apply(s,dict(action='move_to',args=dict(k=k,**p)))
         except ValueError as exc: notes.append(dict(army=k,warning=str(exc)))
     s['planned_turn']=stamp; s['planning_report']=notes
     return notes
@@ -94,6 +103,9 @@ def plan(s):
 
 def apply(s,x):
     action=x['action']; args=x['args']
+    if action in relays.ACTIONS: return relays.ACTIONS[action](s,**args)
+    if action in aftermath.ACTIONS: return aftermath.ACTIONS[action](s,**args)
+    if action=='resolve_lb': return aftermath.record_battle(s,reason='External Lost Battles result',**args)
     if action=='supply_policy': return policy(s,**args)
     if action=='standing_march': return march(s,**args)
     if action=='cancel_march':
@@ -107,7 +119,7 @@ def apply(s,x):
 def step(s,orders=()):
     """Atomic turn transaction; pause at an external battle, resume without replanning."""
     trial=copy.deepcopy(s); audit(trial)
-    if trial['phase']=='closed': core.begin(trial)
+    if trial['phase']=='closed': aftermath.begin(trial)
     for x in orders: apply(trial,x)
     if trial['phase']=='orders' and not trial.get('pending'): plan(trial)
     if not trial.get('pending'): tools.advance(trial)
