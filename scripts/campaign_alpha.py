@@ -44,6 +44,12 @@ def route(s, path, f, kind, invasion=False, allow_origin=False):
     for a, b in zip(path, path[1:]):
         check(edge(a,b) in s['edges'] and factor(s,a,b)>0, 'Closed or unverified edge')
         check(kind!='supply' or f not in s['edges'][edge(a,b)].get('blocked_for',[]), 'Supply interdicted: '+edge(a,b))
+        if kind=='supply':
+            for fort_id, investment in s.get('fort_blockades',{}).items():
+                if edge(a,b) not in investment['edges']: continue
+                h=investment['hex']; owner=s['hexes'][h]['controller']
+                present=any(x and x['status']=='active' and count(x)>0 and hostile(s,x['faction'],owner) and (x['hex']==h or edge(x['hex'],h) in s['edges']) for x in (s['armies'].get(k) for k in investment['besiegers']))
+                check(not present,'Fortress blockade: '+fort_id)
 
 def edge_field(s,a,b,key):
     e=s['edges'][edge(a,b)]
