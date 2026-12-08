@@ -61,6 +61,7 @@ def auto_supply(s,faction,dst,target,max_days=30,reserve=None):
     check(core.access(s,faction,d['owner'],'supply') and core.access(s,faction,s['hexes'][d['hex']]['controller'],'supply'),'Destination not accessible')
     incoming=sum(x['q'] for x in s['shipments'] if x['dst']==dst)
     missing=max(0,target-d['stock']-incoming); remaining=min(missing,destination_room(s,dst))
+    if not remaining: return {'dispatches':[], 'unfilled':missing, 'already_incoming':incoming}
     choices=[]
     for key,p in s['depots'].items():
         if key==dst or not core.access(s,faction,p['owner'],'supply'): continue
