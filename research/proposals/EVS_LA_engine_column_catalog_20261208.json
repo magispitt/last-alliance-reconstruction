@@ -1,0 +1,6657 @@
+{
+  "classification": "Exact source-ledger reconciliation, not canonical force sizes or legal opening deployments",
+  "date": "2026-12-08",
+  "sources": [
+    "EVS_LA_mobility_armies_and_objectives_20261205.json",
+    "EVS_LA_final_opening_army_inventory_20261205.json",
+    "EVS_LA_upkeep_transport_opening_sensitivity_20261207.json"
+  ],
+  "method": "ordinary formation count times source models per formation; host-only residual per profile allocated by host member companies; source hero models counted once using assigned hero IDs; independent and relief from exact inventory. All columns, faction/profile model and engine totals, and known food sums checked. Unknown rates/crews retained; fractional composite rates require explicit engine representation.",
+  "wars": [
+    {
+      "id": "EVS_expanded_playable",
+      "factions": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "annual_income": 57972072,
+          "models": 52112,
+          "known_monthly_food": 3626520
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "annual_income": 14420172,
+          "models": 14522,
+          "known_monthly_food": 1013820
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "annual_income": 2045787,
+          "models": 1970,
+          "known_monthly_food": 138300
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "annual_income": 940516,
+          "models": 2993,
+          "known_monthly_food": 89790
+        },
+        {
+          "faction": "Mainland Numenoreans",
+          "side": "Good",
+          "annual_income": 16281215,
+          "models": 1104,
+          "known_monthly_food": 33120
+        },
+        {
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "annual_income": 236736221,
+          "models": 34584,
+          "known_monthly_food": 1037520
+        },
+        {
+          "faction": "Northmen",
+          "side": "Good",
+          "annual_income": 111952954,
+          "models": 3798,
+          "known_monthly_food": 218880
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "annual_income": 200190500,
+          "models": 35526,
+          "known_monthly_food": 1532910
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "annual_income": 364611204,
+          "models": 66640,
+          "known_monthly_food": 6113100
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "annual_income": 241213991,
+          "models": 34520,
+          "known_monthly_food": 2882280
+        },
+        {
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "annual_income": 98070676,
+          "models": 19848,
+          "known_monthly_food": 595440
+        },
+        {
+          "faction": "Men of Eryn Vorn",
+          "side": "Evil",
+          "annual_income": 12794591,
+          "models": 2136,
+          "known_monthly_food": 64080
+        },
+        {
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "annual_income": 121406921,
+          "models": 14832,
+          "known_monthly_food": 444960
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "annual_income": 940521,
+          "models": 3031,
+          "known_monthly_food": 90930
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "annual_income": 940520,
+          "models": 3031,
+          "known_monthly_food": 90930
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "annual_income": 1553377,
+          "models": 1406,
+          "known_monthly_food": 56070
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "annual_income": 7954401,
+          "models": 7935,
+          "known_monthly_food": 312990
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "annual_income": 283824224,
+          "models": 68280,
+          "known_monthly_food": 3782880
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "annual_income": 32442968,
+          "models": 58802,
+          "known_monthly_food": 1764060
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "annual_income": 679760,
+          "models": 2205,
+          "known_monthly_food": 66150
+        },
+        {
+          "faction": "Calenardhon allies",
+          "side": "Good",
+          "annual_income": 15051532,
+          "models": 2232,
+          "known_monthly_food": 66960
+        },
+        {
+          "faction": "Dorwinion",
+          "side": "Neutral",
+          "annual_income": 154538314,
+          "models": 9564,
+          "known_monthly_food": 528480
+        },
+        {
+          "faction": "Lower Anduin Men",
+          "side": "Neutral",
+          "annual_income": 242321013,
+          "models": 22320,
+          "known_monthly_food": 669600
+        },
+        {
+          "faction": "Men of Anorien and Ithilien",
+          "side": "Neutral",
+          "annual_income": 126456068,
+          "models": 11400,
+          "known_monthly_food": 342000
+        },
+        {
+          "faction": "Western coastal Men",
+          "side": "Neutral",
+          "annual_income": 90029710,
+          "models": 8880,
+          "known_monthly_food": 266400
+        },
+        {
+          "faction": "Harondor Men",
+          "side": "Neutral",
+          "annual_income": 12723615,
+          "models": 1152,
+          "known_monthly_food": 34560
+        },
+        {
+          "faction": "Central Anduin frontier Men",
+          "side": "Neutral",
+          "annual_income": 516162,
+          "models": 72,
+          "known_monthly_food": 2160
+        },
+        {
+          "faction": "Native coastal Men of future Umbar",
+          "side": "Neutral",
+          "annual_income": 124938309,
+          "models": 8112,
+          "known_monthly_food": 243360
+        },
+        {
+          "faction": "Bruinen valley local inhabitants",
+          "side": "Neutral",
+          "annual_income": 5809251,
+          "models": 552,
+          "known_monthly_food": 16560
+        },
+        {
+          "faction": "Numenorean relief expedition",
+          "side": "Good",
+          "annual_income": null,
+          "models": 8545,
+          "known_monthly_food": 256350
+        },
+        {
+          "faction": "Great Eagles of the Northern Mountains",
+          "side": "Good",
+          "annual_income": null,
+          "models": 19,
+          "known_monthly_food": 4560
+        },
+        {
+          "faction": "Fangorn Ents",
+          "side": "Neutral",
+          "annual_income": null,
+          "models": 24,
+          "known_monthly_food": 0
+        },
+        {
+          "faction": "Entwives of the gardens and Dagorlad",
+          "side": "Neutral",
+          "annual_income": null,
+          "models": 342,
+          "known_monthly_food": 0
+        },
+        {
+          "faction": "Druedain",
+          "side": "Neutral",
+          "annual_income": null,
+          "models": 16,
+          "known_monthly_food": 480
+        },
+        {
+          "faction": "Forodwaith",
+          "side": "Neutral",
+          "annual_income": null,
+          "models": 8,
+          "known_monthly_food": 240
+        }
+      ],
+      "columns": [
+        {
+          "id": "EVS-Lindon-01",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9169,
+          "engines": 0,
+          "units": {
+            "ha": 3792,
+            "he": 3744,
+            "hc": 1632,
+            "cird": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "cird"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 79,
+            "he": 78,
+            "hc": 51
+          },
+          "objective": "Círdan: protect Lhûn supply and reinforcement corridor against Eryn Vorn",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1,
+            "cird": 1
+          },
+          "known_daily_food": 9169,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lindon-02",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9169,
+          "engines": 0,
+          "units": {
+            "ha": 3744,
+            "he": 3792,
+            "hc": 1632,
+            "elr": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "elr"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 78,
+            "he": 79,
+            "hc": 51
+          },
+          "objective": "Elrond: relieve Eregion and preserve retreat corridor",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1,
+            "elr": 1
+          },
+          "known_daily_food": 9169,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lindon-03",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9185,
+          "engines": 0,
+          "units": {
+            "ha": 3744,
+            "he": 3744,
+            "hc": 1696,
+            "glor": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "glor"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 78,
+            "he": 78,
+            "hc": 53
+          },
+          "objective": "Secure Lhûn–Eriador communications against Eryn Vorn and Dunland",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1,
+            "glor": 1
+          },
+          "known_daily_food": 9185,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lindon-04",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9184,
+          "engines": 0,
+          "units": {
+            "ha": 3744,
+            "he": 3744,
+            "hc": 1696
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 78,
+            "he": 78,
+            "hc": 53
+          },
+          "objective": "Relieve Eregion via Eriador",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1
+          },
+          "known_daily_food": 9184,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lindon-05",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9153,
+          "engines": 0,
+          "units": {
+            "ha": 3744,
+            "he": 3744,
+            "hc": 1664,
+            "gg": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "gg"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 78,
+            "he": 78,
+            "hc": 52
+          },
+          "objective": "Gil-galad: counterattack Sauron in Eriador",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1,
+            "gg": 1
+          },
+          "known_daily_food": 9153,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lindon-06",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 12,
+          "models": 6252,
+          "engines": 0,
+          "units": {
+            "westknight": 3132,
+            "westknightbow": 3120
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "westknight": 261,
+            "westknightbow": 260
+          },
+          "objective": "Mounted vanguard: intercept Dunland and relieve Eregion",
+          "food_rates": {
+            "westknight": 12,
+            "westknightbow": 12
+          },
+          "known_daily_food": 75024,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Eregion-01",
+          "faction": "Eregion",
+          "side": "Good",
+          "move": 8,
+          "models": 6385,
+          "engines": 0,
+          "units": {
+            "ha": 2640,
+            "he": 2592,
+            "hc": 1152,
+            "cel": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "cel"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 55,
+            "he": 54,
+            "hc": 36
+          },
+          "objective": "Celeborn: counterattack Mordor's covering force; preserve retreat corridor",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1,
+            "cel": 1
+          },
+          "known_daily_food": 6385,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Eregion-02",
+          "faction": "Eregion",
+          "side": "Good",
+          "move": 8,
+          "models": 6385,
+          "engines": 0,
+          "units": {
+            "ha": 2592,
+            "he": 2640,
+            "hc": 1152,
+            "celebrimbor": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "celebrimbor"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 54,
+            "he": 55,
+            "hc": 36
+          },
+          "objective": "Celebrimbor: defend Ost-in-Edhil and break Mordor's siege",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1,
+            "celebrimbor": 1
+          },
+          "known_daily_food": 6385,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Eregion-03",
+          "faction": "Eregion",
+          "side": "Good",
+          "move": 12,
+          "models": 1752,
+          "engines": 0,
+          "units": {
+            "westknight": 876,
+            "westknightbow": 876
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "westknight": 73,
+            "westknightbow": 73
+          },
+          "objective": "Counterattack Mordor's covering force; preserve retreat corridor",
+          "food_rates": {
+            "westknight": 12,
+            "westknightbow": 12
+          },
+          "known_daily_food": 21024,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lorinand-01",
+          "faction": "Lorinand",
+          "side": "Good",
+          "move": 8,
+          "models": 1730,
+          "engines": 0,
+          "units": {
+            "gal": 240,
+            "galbase": 240,
+            "galbow": 240,
+            "wood": 240,
+            "woodbase": 240,
+            "woodbow": 240,
+            "galguard": 288,
+            "galad": 1,
+            "amroth": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "galad",
+            "amroth"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "gal": 5,
+            "galbase": 5,
+            "galbow": 5,
+            "wood": 5,
+            "woodbase": 5,
+            "woodbow": 5,
+            "galguard": 9
+          },
+          "objective": "Relieve Eregion via Khazad-dûm if passage open; otherwise Anduin flank",
+          "food_rates": {
+            "gal": 1,
+            "galbase": 1,
+            "galbow": 1,
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "galguard": 1,
+            "galad": 1,
+            "amroth": 1
+          },
+          "known_daily_food": 1730,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lorinand-02",
+          "faction": "Lorinand",
+          "side": "Good",
+          "move": 12,
+          "models": 240,
+          "engines": 0,
+          "units": {
+            "galk": 120,
+            "galkbow": 120
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "galk": 10,
+            "galkbow": 10
+          },
+          "objective": "Relieve Eregion via Khazad-dûm if passage open; otherwise Anduin flank",
+          "food_rates": {
+            "galk": 12,
+            "galkbow": 12
+          },
+          "known_daily_food": 2880,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Khazad-dum-01",
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "move": 5,
+          "models": 2993,
+          "engines": 21,
+          "units": {
+            "dw": 384,
+            "dw2h": 336,
+            "dwa": 336,
+            "dwr": 384,
+            "dwr2h": 336,
+            "dwrbase": 336,
+            "anc": 224,
+            "iron": 224,
+            "khaz": 256,
+            "vault": 168,
+            "king": 8,
+            "durin3": 1
+          },
+          "engine_profiles": {
+            "dball": 21
+          },
+          "heroes": [
+            "durin3"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 8,
+            "dw2h": 7,
+            "dwa": 7,
+            "dwr": 8,
+            "dwr2h": 7,
+            "dwrbase": 7,
+            "anc": 7,
+            "iron": 7,
+            "khaz": 8,
+            "vault": 7,
+            "king": 8,
+            "dball": 7
+          },
+          "objective": "Defend Moria gateways and relieve Eregion",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1,
+            "durin3": 1
+          },
+          "known_daily_food": 2993,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "EVS-Mainland-Numenoreans-01",
+          "faction": "Mainland Numenoreans",
+          "side": "Good",
+          "move": 6,
+          "models": 1104,
+          "engines": 45,
+          "units": {
+            "fountain": 288,
+            "num": 384,
+            "numa": 432
+          },
+          "engine_profiles": {
+            "avenger": 30,
+            "treb": 15
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "fountain": 6,
+            "num": 8,
+            "numa": 9,
+            "avenger": 5,
+            "treb": 5
+          },
+          "objective": "Protect mainland havens; oppose Harad and Eryn Vorn; support Eriador",
+          "food_rates": {
+            "fountain": 1,
+            "num": 1,
+            "numa": 1
+          },
+          "known_daily_food": 1104,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "EVS-Native-Eriador-Men-01",
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "move": 6,
+          "models": 8664,
+          "engines": 0,
+          "units": {
+            "mil": 2664,
+            "milbow": 2592,
+            "husc": 1104,
+            "huscbow": 1152,
+            "huscshield": 1152
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 37,
+            "milbow": 36,
+            "husc": 23,
+            "huscbow": 24,
+            "huscshield": 24
+          },
+          "objective": "Oppose Dunlending incursions and secure Tharbad",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 8664,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Native-Eriador-Men-02",
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "move": 6,
+          "models": 8640,
+          "engines": 0,
+          "units": {
+            "mil": 2592,
+            "milbow": 2592,
+            "husc": 1200,
+            "huscbow": 1104,
+            "huscshield": 1152
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 36,
+            "milbow": 36,
+            "husc": 25,
+            "huscbow": 23,
+            "huscshield": 24
+          },
+          "objective": "Oppose Eryn Vorn and protect western supply routes",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 8640,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Native-Eriador-Men-03",
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "move": 6,
+          "models": 8640,
+          "engines": 0,
+          "units": {
+            "mil": 2592,
+            "milbow": 2592,
+            "husc": 1152,
+            "huscbow": 1152,
+            "huscshield": 1152
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 36,
+            "milbow": 36,
+            "husc": 24,
+            "huscbow": 24,
+            "huscshield": 24
+          },
+          "objective": "Reinforce Eregion",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 8640,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Native-Eriador-Men-04",
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "move": 6,
+          "models": 8640,
+          "engines": 0,
+          "units": {
+            "mil": 2592,
+            "milbow": 2592,
+            "husc": 1152,
+            "huscbow": 1152,
+            "huscshield": 1152
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 36,
+            "milbow": 36,
+            "husc": 24,
+            "huscbow": 24,
+            "huscshield": 24
+          },
+          "objective": "Reinforce Eregion",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 8640,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Northmen-01",
+          "faction": "Northmen",
+          "side": "Good",
+          "move": 6,
+          "models": 3480,
+          "engines": 0,
+          "units": {
+            "mil": 792,
+            "milbow": 720,
+            "husc": 672,
+            "huscbow": 624,
+            "huscshield": 672
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 11,
+            "milbow": 10,
+            "husc": 14,
+            "huscbow": 13,
+            "huscshield": 14
+          },
+          "objective": "Oppose northern Orcs and Rhûn; link Greenwood and Dwarves",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 3480,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Northmen-02",
+          "faction": "Northmen",
+          "side": "Good",
+          "move": 12,
+          "models": 318,
+          "engines": 0,
+          "units": {
+            "rider": 198,
+            "out": 120
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "rider": 11,
+            "out": 10
+          },
+          "objective": "Oppose northern Orcs and Rhûn; link Greenwood and Dwarves",
+          "food_rates": {
+            "rider": 12,
+            "out": 12
+          },
+          "known_daily_food": 3816,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Mordor-01",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 6,
+          "models": 7903,
+          "engines": 174,
+          "units": {
+            "orc": 1008,
+            "orc2h": 1224,
+            "orcbase": 1152,
+            "orcbow": 1224,
+            "mor": 1104,
+            "morbase": 816,
+            "track": 816,
+            "stalk": 552,
+            "tchief": 1,
+            "troll": 6
+          },
+          "engine_profiles": {
+            "cat": 78,
+            "siege": 72,
+            "ram": 24
+          },
+          "heroes": [],
+          "hosts": [
+            "black"
+          ],
+          "ordinary_formations": {
+            "orc": 14,
+            "orc2h": 17,
+            "orcbase": 16,
+            "orcbow": 17,
+            "mor": 17,
+            "morbase": 17,
+            "track": 17,
+            "stalk": 23,
+            "cat": 26,
+            "siege": 24,
+            "ram": 24
+          },
+          "objective": "Screen siege against Lindon relief",
+          "food_rates": {
+            "orc": 1,
+            "orc2h": 1,
+            "orcbase": 1,
+            "orcbow": 1,
+            "mor": 1,
+            "morbase": 1,
+            "track": 1,
+            "stalk": 1,
+            "tchief": 5,
+            "troll": 5
+          },
+          "known_daily_food": 7931,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "EVS-Mordor-02",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 6,
+          "models": 7920,
+          "engines": 156,
+          "units": {
+            "orc": 1224,
+            "orc2h": 1152,
+            "orcbase": 1224,
+            "orcbow": 1224,
+            "mor": 768,
+            "morbase": 816,
+            "track": 768,
+            "stalk": 600,
+            "gorgoroth": 144
+          },
+          "engine_profiles": {
+            "cat": 63,
+            "siege": 69,
+            "ram": 24
+          },
+          "heroes": [],
+          "hosts": [
+            "gorgoroth"
+          ],
+          "ordinary_formations": {
+            "orc": 17,
+            "orc2h": 16,
+            "orcbase": 17,
+            "orcbow": 17,
+            "mor": 16,
+            "morbase": 17,
+            "track": 16,
+            "stalk": 25,
+            "cat": 21,
+            "siege": 23,
+            "ram": 24
+          },
+          "objective": "Secure Anduin–Calenardhon–Eregion approach",
+          "food_rates": {
+            "orc": 1,
+            "orc2h": 1,
+            "orcbase": 1,
+            "orcbow": 1,
+            "mor": 1,
+            "morbase": 1,
+            "track": 1,
+            "stalk": 1,
+            "gorgoroth": 1
+          },
+          "known_daily_food": 7920,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "EVS-Mordor-03",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 6,
+          "models": 7920,
+          "engines": 156,
+          "units": {
+            "orc": 1296,
+            "orc2h": 1224,
+            "orcbase": 1224,
+            "orcbow": 1224,
+            "mor": 768,
+            "morbase": 768,
+            "track": 816,
+            "stalk": 600
+          },
+          "engine_profiles": {
+            "cat": 60,
+            "siege": 72,
+            "ram": 24
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "orc": 18,
+            "orc2h": 17,
+            "orcbase": 17,
+            "orcbow": 17,
+            "mor": 16,
+            "morbase": 16,
+            "track": 17,
+            "stalk": 25,
+            "cat": 20,
+            "siege": 24,
+            "ram": 24
+          },
+          "objective": "Invest Eregion under Sauron",
+          "food_rates": {
+            "orc": 1,
+            "orc2h": 1,
+            "orcbase": 1,
+            "orcbow": 1,
+            "mor": 1,
+            "morbase": 1,
+            "track": 1,
+            "stalk": 1
+          },
+          "known_daily_food": 7920,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "EVS-Mordor-04",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 6,
+          "models": 7896,
+          "engines": 180,
+          "units": {
+            "orc": 1296,
+            "orc2h": 1224,
+            "orcbase": 1224,
+            "orcbow": 1152,
+            "mor": 816,
+            "morbase": 816,
+            "track": 816,
+            "stalk": 552
+          },
+          "engine_profiles": {
+            "cat": 84,
+            "siege": 72,
+            "ram": 24
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "orc": 18,
+            "orc2h": 17,
+            "orcbase": 17,
+            "orcbow": 16,
+            "mor": 17,
+            "morbase": 17,
+            "track": 17,
+            "stalk": 23,
+            "cat": 28,
+            "siege": 24,
+            "ram": 24
+          },
+          "objective": "Invest Eregion under Sauron",
+          "food_rates": {
+            "orc": 1,
+            "orc2h": 1,
+            "orcbase": 1,
+            "orcbow": 1,
+            "mor": 1,
+            "morbase": 1,
+            "track": 1,
+            "stalk": 1
+          },
+          "known_daily_food": 7896,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "EVS-Mordor-05",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 8,
+          "models": 287,
+          "engines": 0,
+          "units": {
+            "tchief": 95,
+            "tdrum": 96,
+            "troll": 95,
+            "sauron": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "sauron"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "tchief": 95,
+            "tdrum": 96,
+            "troll": 95
+          },
+          "objective": "Invest Eregion under Sauron",
+          "food_rates": {
+            "tchief": 5,
+            "tdrum": 5,
+            "troll": 5,
+            "sauron": null
+          },
+          "known_daily_food": 1430,
+          "unknown_profiles": [
+            "sauron"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Mordor-06",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 10,
+          "models": 3600,
+          "engines": 0,
+          "units": {
+            "warg": 1206,
+            "wargbase": 1206,
+            "wargbow": 1188
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "warg": 67,
+            "wargbase": 67,
+            "wargbow": 66
+          },
+          "objective": "Warg reconnaissance and interception of Eregion relief",
+          "food_rates": {
+            "warg": 5,
+            "wargbase": 5,
+            "wargbow": 5
+          },
+          "known_daily_food": 18000,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Harad-01",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9120,
+          "engines": 0,
+          "units": {
+            "har": 1728,
+            "harbow": 2016,
+            "mah": 912,
+            "mahblow": 960,
+            "serp": 1200,
+            "watch": 704,
+            "watchbow": 640,
+            "half": 456,
+            "halfbase": 480,
+            "harc": 24
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [
+            "karna"
+          ],
+          "ordinary_formations": {
+            "har": 21,
+            "harbow": 25,
+            "mah": 19,
+            "mahblow": 20,
+            "serp": 25,
+            "watch": 21,
+            "watchbow": 20,
+            "half": 19,
+            "halfbase": 20
+          },
+          "objective": "Attack Númenórean mainland havens and secure southern staging",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2,
+            "harc": 12
+          },
+          "known_daily_food": 10320,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Harad-02",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9118,
+          "engines": 0,
+          "units": {
+            "har": 1656,
+            "harbow": 1872,
+            "mah": 1104,
+            "mahblow": 960,
+            "serp": 1200,
+            "watch": 672,
+            "watchbow": 608,
+            "half": 528,
+            "halfbase": 480,
+            "mahc": 24,
+            "mum": 14
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [
+            "mahud"
+          ],
+          "ordinary_formations": {
+            "har": 23,
+            "harbow": 26,
+            "mah": 19,
+            "mahblow": 20,
+            "serp": 25,
+            "watch": 21,
+            "watchbow": 19,
+            "half": 20,
+            "halfbase": 20
+          },
+          "objective": "March toward Eregion via Calenardhon, engage opposing forces",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2,
+            "mahc": 12,
+            "mum": 11.642857142857142
+          },
+          "known_daily_food": 10539,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Harad-03",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9104,
+          "engines": 0,
+          "units": {
+            "har": 1944,
+            "harbow": 1872,
+            "mah": 912,
+            "mahblow": 960,
+            "serp": 1200,
+            "watch": 640,
+            "watchbow": 640,
+            "half": 480,
+            "halfbase": 456
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "har": 27,
+            "harbow": 26,
+            "mah": 19,
+            "mahblow": 20,
+            "serp": 25,
+            "watch": 20,
+            "watchbow": 20,
+            "half": 20,
+            "halfbase": 19
+          },
+          "objective": "March toward Eregion via Calenardhon, engage opposing forces",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2
+          },
+          "known_daily_food": 10040,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Harad-04",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9120,
+          "engines": 0,
+          "units": {
+            "har": 1944,
+            "harbow": 1800,
+            "mah": 1008,
+            "mahblow": 912,
+            "serp": 1248,
+            "watch": 608,
+            "watchbow": 640,
+            "half": 480,
+            "halfbase": 480
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "har": 27,
+            "harbow": 25,
+            "mah": 21,
+            "mahblow": 19,
+            "serp": 26,
+            "watch": 19,
+            "watchbow": 20,
+            "half": 20,
+            "halfbase": 20
+          },
+          "objective": "March toward Eregion via Calenardhon, engage opposing forces",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2
+          },
+          "known_daily_food": 10080,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Harad-05",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9120,
+          "engines": 0,
+          "units": {
+            "har": 1944,
+            "harbow": 1800,
+            "mah": 1008,
+            "mahblow": 912,
+            "serp": 1248,
+            "watch": 608,
+            "watchbow": 640,
+            "half": 480,
+            "halfbase": 480
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "har": 27,
+            "harbow": 25,
+            "mah": 21,
+            "mahblow": 19,
+            "serp": 26,
+            "watch": 19,
+            "watchbow": 20,
+            "half": 20,
+            "halfbase": 20
+          },
+          "objective": "March toward Eregion via Calenardhon, engage opposing forces",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2
+          },
+          "known_daily_food": 10080,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Harad-06",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9120,
+          "engines": 0,
+          "units": {
+            "har": 1944,
+            "harbow": 1800,
+            "mah": 960,
+            "mahblow": 960,
+            "serp": 1248,
+            "watch": 608,
+            "watchbow": 640,
+            "half": 480,
+            "halfbase": 480
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "har": 27,
+            "harbow": 25,
+            "mah": 20,
+            "mahblow": 20,
+            "serp": 26,
+            "watch": 19,
+            "watchbow": 20,
+            "half": 20,
+            "halfbase": 20
+          },
+          "objective": "March toward Eregion via Calenardhon, engage opposing forces",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2
+          },
+          "known_daily_food": 10080,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Harad-07",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 10,
+          "models": 5970,
+          "engines": 0,
+          "units": {
+            "mum": 882,
+            "harc": 912,
+            "harcbow": 912,
+            "mahc": 720,
+            "mahcblow": 708,
+            "serpc": 912,
+            "serpcbow": 924
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [
+            "mumak"
+          ],
+          "ordinary_formations": {
+            "mum": 57,
+            "harc": 76,
+            "harcbow": 76,
+            "mahc": 60,
+            "mahcblow": 59,
+            "serpc": 76,
+            "serpcbow": 77
+          },
+          "objective": "Mounted/Mûmak advance through southern approaches, support westward offensive; screen supply routes",
+          "food_rates": {
+            "mum": 11.642857142857142,
+            "harc": 12,
+            "harcbow": 12,
+            "mahc": 12,
+            "mahcblow": 12,
+            "serpc": 12,
+            "serpcbow": 12
+          },
+          "known_daily_food": 71325,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Harad-08",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 10,
+          "models": 5968,
+          "engines": 0,
+          "units": {
+            "mum": 868,
+            "harc": 924,
+            "harcbow": 924,
+            "mahc": 708,
+            "mahcblow": 708,
+            "serpc": 924,
+            "serpcbow": 912
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mum": 62,
+            "harc": 77,
+            "harcbow": 77,
+            "mahc": 59,
+            "mahcblow": 59,
+            "serpc": 77,
+            "serpcbow": 76
+          },
+          "objective": "Mounted/Mûmak advance through southern approaches, support westward offensive; screen supply routes",
+          "food_rates": {
+            "mum": 11.642857142857142,
+            "harc": 12,
+            "harcbow": 12,
+            "mahc": 12,
+            "mahcblow": 12,
+            "serpc": 12,
+            "serpcbow": 12
+          },
+          "known_daily_food": 71306,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Khand-01",
+          "faction": "Khand",
+          "side": "Evil",
+          "move": 6,
+          "models": 9984,
+          "engines": 0,
+          "units": {
+            "khand": 4992,
+            "khandbow": 4992
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "khand": 104,
+            "khandbow": 104
+          },
+          "objective": "Reinforce Mordor's Eregion expedition via southern Anduin approaches",
+          "food_rates": {
+            "khand": 1,
+            "khandbow": 1
+          },
+          "known_daily_food": 9984,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Khand-02",
+          "faction": "Khand",
+          "side": "Evil",
+          "move": 6,
+          "models": 9936,
+          "engines": 0,
+          "units": {
+            "khand": 4992,
+            "khandbow": 4944
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "khand": 104,
+            "khandbow": 103
+          },
+          "objective": "Reinforce Mordor's Eregion expedition via southern Anduin approaches",
+          "food_rates": {
+            "khand": 1,
+            "khandbow": 1
+          },
+          "known_daily_food": 9936,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Khand-03",
+          "faction": "Khand",
+          "side": "Evil",
+          "move": 6,
+          "models": 9936,
+          "engines": 0,
+          "units": {
+            "khand": 4944,
+            "khandbow": 4992
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "khand": 103,
+            "khandbow": 104
+          },
+          "objective": "Reinforce Mordor's Eregion expedition via southern Anduin approaches",
+          "food_rates": {
+            "khand": 1,
+            "khandbow": 1
+          },
+          "known_daily_food": 9936,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Khand-04",
+          "faction": "Khand",
+          "side": "Evil",
+          "move": 10,
+          "models": 4664,
+          "engines": 0,
+          "units": {
+            "khandc": 3732,
+            "chariot": 466,
+            "chariotking": 466
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "khandc": 311,
+            "chariot": 466,
+            "chariotking": 466
+          },
+          "objective": "Mounted/chariot vanguard via Mordor toward Eregion",
+          "food_rates": {
+            "khandc": 12,
+            "chariot": 23,
+            "chariotking": 23
+          },
+          "known_daily_food": 66220,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Dunlending-ancestors-01",
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "move": 6,
+          "models": 9912,
+          "engines": 0,
+          "units": {
+            "mil": 2880,
+            "milbow": 2808,
+            "wild": 1440,
+            "husc": 912,
+            "huscbow": 960,
+            "huscshield": 912
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 40,
+            "milbow": 39,
+            "wild": 20,
+            "husc": 19,
+            "huscbow": 20,
+            "huscshield": 19
+          },
+          "objective": "Attack Eregion's southern approaches",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "wild": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 9912,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Dunlending-ancestors-02",
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "move": 6,
+          "models": 9936,
+          "engines": 0,
+          "units": {
+            "mil": 2808,
+            "milbow": 2880,
+            "wild": 1368,
+            "husc": 1008,
+            "huscbow": 912,
+            "huscshield": 960
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 39,
+            "milbow": 40,
+            "wild": 19,
+            "husc": 21,
+            "huscbow": 19,
+            "huscshield": 20
+          },
+          "objective": "Interdict Lindon relief at Eriador crossings",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "wild": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 9936,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Men-of-Eryn-Vorn-01",
+          "faction": "Men of Eryn Vorn",
+          "side": "Evil",
+          "move": 6,
+          "models": 2136,
+          "engines": 0,
+          "units": {
+            "mil": 648,
+            "milbow": 576,
+            "wild": 288,
+            "husc": 240,
+            "huscbow": 192,
+            "huscshield": 192
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 9,
+            "milbow": 8,
+            "wild": 4,
+            "husc": 5,
+            "huscbow": 4,
+            "huscshield": 4
+          },
+          "objective": "Attack western Eriador communications and Númenórean havens",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "wild": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 2136,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-White-Mountains-and-Calenardhon-01",
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "move": 6,
+          "models": 7440,
+          "engines": 0,
+          "units": {
+            "mil": 2160,
+            "milbow": 2088,
+            "wild": 1080,
+            "husc": 720,
+            "huscbow": 672,
+            "huscshield": 720
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 30,
+            "milbow": 29,
+            "wild": 15,
+            "husc": 15,
+            "huscbow": 14,
+            "huscshield": 15
+          },
+          "objective": "Defeat friendly Calenardhon forces; open western corridor",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "wild": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 7440,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-White-Mountains-and-Calenardhon-02",
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "move": 6,
+          "models": 7392,
+          "engines": 0,
+          "units": {
+            "mil": 2088,
+            "milbow": 2160,
+            "wild": 1080,
+            "husc": 672,
+            "huscbow": 720,
+            "huscshield": 672
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 29,
+            "milbow": 30,
+            "wild": 15,
+            "husc": 14,
+            "huscbow": 15,
+            "huscshield": 14
+          },
+          "objective": "Support Eregion offensive via Gap of Isen",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "wild": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 7392,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Iron-Hills-01",
+          "faction": "Iron Hills",
+          "side": "Good",
+          "move": 5,
+          "models": 3031,
+          "engines": 24,
+          "units": {
+            "dw": 384,
+            "dw2h": 336,
+            "dwa": 384,
+            "dwr": 336,
+            "dwr2h": 336,
+            "dwrbase": 384,
+            "anc": 224,
+            "iron": 224,
+            "khaz": 224,
+            "vault": 192,
+            "king": 7
+          },
+          "engine_profiles": {
+            "dball": 24
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 8,
+            "dw2h": 7,
+            "dwa": 8,
+            "dwr": 7,
+            "dwr2h": 7,
+            "dwrbase": 8,
+            "anc": 7,
+            "iron": 7,
+            "khaz": 7,
+            "vault": 8,
+            "king": 7,
+            "dball": 8
+          },
+          "objective": "Defeat local Iron Hills Orcs; then oppose Rhûn",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1
+          },
+          "known_daily_food": 3031,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "EVS-Northern-Longbeards-01",
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "move": 5,
+          "models": 3031,
+          "engines": 24,
+          "units": {
+            "dw": 384,
+            "dw2h": 336,
+            "dwa": 384,
+            "dwr": 336,
+            "dwr2h": 336,
+            "dwrbase": 384,
+            "anc": 224,
+            "iron": 224,
+            "khaz": 224,
+            "vault": 192,
+            "king": 7
+          },
+          "engine_profiles": {
+            "dball": 24
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 8,
+            "dw2h": 7,
+            "dwa": 8,
+            "dwr": 7,
+            "dwr2h": 7,
+            "dwrbase": 8,
+            "anc": 7,
+            "iron": 7,
+            "khaz": 7,
+            "vault": 8,
+            "king": 7,
+            "dball": 8
+          },
+          "objective": "Defeat local northern Orcs; coordinate Greenwood",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1
+          },
+          "known_daily_food": 3031,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "EVS-Iron-Hills-Orcs-01",
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "move": 8,
+          "models": 1194,
+          "engines": 0,
+          "units": {
+            "blackshield": 144,
+            "gob": 288,
+            "gobbase": 216,
+            "gobbow": 288,
+            "prowler": 216,
+            "brood": 36,
+            "cave": 3,
+            "queen": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "blackshield": 2,
+            "gob": 4,
+            "gobbase": 3,
+            "gobbow": 4,
+            "prowler": 3,
+            "brood": 3,
+            "cave": 3,
+            "queen": 3
+          },
+          "objective": "Attack Iron Hills Dwarves; cooperate with Rhûn",
+          "food_rates": {
+            "blackshield": 1,
+            "gob": 1,
+            "gobbase": 1,
+            "gobbow": 1,
+            "prowler": 1,
+            "brood": null,
+            "cave": 5,
+            "queen": 4
+          },
+          "known_daily_food": 1179,
+          "unknown_profiles": [
+            "brood"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Iron-Hills-Orcs-02",
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "move": 10,
+          "models": 5,
+          "engines": 0,
+          "units": {
+            "balrog": 2,
+            "giant": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "balrog": 2,
+            "giant": 3
+          },
+          "objective": "Attack Iron Hills Dwarves; cooperate with Rhûn",
+          "food_rates": {
+            "balrog": 0,
+            "giant": 12
+          },
+          "known_daily_food": 36,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Iron-Hills-Orcs-03",
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "move": 12,
+          "models": 78,
+          "engines": 0,
+          "units": {
+            "bats": 72,
+            "dragon": 3,
+            "dragonmagic": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "bats": 4,
+            "dragon": 3,
+            "dragonmagic": 3
+          },
+          "objective": "Support local northern offensive; aerial capability conditional, no flight route assumed",
+          "food_rates": {
+            "bats": null,
+            "dragon": 20,
+            "dragonmagic": 20
+          },
+          "known_daily_food": 120,
+          "unknown_profiles": [
+            "bats"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Iron-Hills-Orcs-04",
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "move": 12,
+          "models": 129,
+          "engines": 0,
+          "units": {
+            "pack": 54,
+            "spider": 72,
+            "drake": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "pack": 3,
+            "spider": 4,
+            "drake": 3
+          },
+          "objective": "Attack Iron Hills Dwarves; cooperate with Rhûn",
+          "food_rates": {
+            "pack": 4,
+            "spider": 4,
+            "drake": 10
+          },
+          "known_daily_food": 534,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Northern-mountain-Orcs-01",
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "move": 8,
+          "models": 6862,
+          "engines": 0,
+          "units": {
+            "blackshield": 1152,
+            "gob": 1368,
+            "gobbase": 1368,
+            "gobbow": 1368,
+            "prowler": 1368,
+            "brood": 204,
+            "cave": 17,
+            "queen": 17
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "blackshield": 16,
+            "gob": 19,
+            "gobbase": 19,
+            "gobbow": 19,
+            "prowler": 19,
+            "brood": 17,
+            "cave": 17,
+            "queen": 17
+          },
+          "objective": "Attack northern Longbeards and Greenwood; cooperate with Rhûn",
+          "food_rates": {
+            "blackshield": 1,
+            "gob": 1,
+            "gobbase": 1,
+            "gobbow": 1,
+            "prowler": 1,
+            "brood": null,
+            "cave": 5,
+            "queen": 4
+          },
+          "known_daily_food": 6777,
+          "unknown_profiles": [
+            "brood"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Northern-mountain-Orcs-02",
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "move": 10,
+          "models": 17,
+          "engines": 0,
+          "units": {
+            "balrog": 1,
+            "giant": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "balrog": 1,
+            "giant": 16
+          },
+          "objective": "Attack northern Longbeards and Greenwood; cooperate with Rhûn",
+          "food_rates": {
+            "balrog": 0,
+            "giant": 12
+          },
+          "known_daily_food": 192,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Northern-mountain-Orcs-03",
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "move": 12,
+          "models": 374,
+          "engines": 0,
+          "units": {
+            "bats": 342,
+            "dragon": 16,
+            "dragonmagic": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "bats": 19,
+            "dragon": 16,
+            "dragonmagic": 16
+          },
+          "objective": "Support local northern offensive; aerial capability conditional, no flight route assumed",
+          "food_rates": {
+            "bats": null,
+            "dragon": 20,
+            "dragonmagic": 20
+          },
+          "known_daily_food": 640,
+          "unknown_profiles": [
+            "bats"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Northern-mountain-Orcs-04",
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "move": 12,
+          "models": 682,
+          "engines": 0,
+          "units": {
+            "pack": 324,
+            "spider": 342,
+            "drake": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "pack": 18,
+            "spider": 19,
+            "drake": 16
+          },
+          "objective": "Attack northern Longbeards and Greenwood; cooperate with Rhûn",
+          "food_rates": {
+            "pack": 4,
+            "spider": 4,
+            "drake": 10
+          },
+          "known_daily_food": 2824,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Rhun-01",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 9648,
+          "engines": 0,
+          "units": {
+            "east": 3552,
+            "eastbase": 3072,
+            "eastbow": 3024
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 74,
+            "eastbase": 64,
+            "eastbow": 63
+          },
+          "objective": "Northern theatre: attack Iron Hills / Greenwood with northern Orc allies",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 9648,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Rhun-02",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 9648,
+          "engines": 0,
+          "units": {
+            "east": 3552,
+            "eastbase": 3072,
+            "eastbow": 3024
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 74,
+            "eastbase": 64,
+            "eastbow": 63
+          },
+          "objective": "Northern theatre: attack Iron Hills / Greenwood with northern Orc allies",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 9648,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Rhun-03",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 9600,
+          "engines": 0,
+          "units": {
+            "east": 3552,
+            "eastbase": 3024,
+            "eastbow": 3024
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 74,
+            "eastbase": 63,
+            "eastbow": 63
+          },
+          "objective": "Northern theatre: attack Iron Hills / Greenwood with northern Orc allies",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 9600,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Rhun-04",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 8496,
+          "engines": 0,
+          "units": {
+            "east": 2592,
+            "eastbase": 2928,
+            "eastbow": 2976
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 54,
+            "eastbase": 61,
+            "eastbow": 62
+          },
+          "objective": "Eriador theatre: march via Mordor and Anduin to support Eregion offensive",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 8496,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Rhun-05",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 8544,
+          "engines": 0,
+          "units": {
+            "east": 2592,
+            "eastbase": 2976,
+            "eastbow": 2976
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 54,
+            "eastbase": 62,
+            "eastbow": 62
+          },
+          "objective": "Eriador theatre: march via Mordor and Anduin to support Eregion offensive",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 8544,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Rhun-06",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 8544,
+          "engines": 0,
+          "units": {
+            "east": 2592,
+            "eastbase": 2976,
+            "eastbow": 2976
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 54,
+            "eastbase": 62,
+            "eastbow": 62
+          },
+          "objective": "Eriador theatre: march via Mordor and Anduin to support Eregion offensive",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 8544,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Rhun-07",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 8544,
+          "engines": 0,
+          "units": {
+            "east": 2592,
+            "eastbase": 2976,
+            "eastbow": 2976
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 54,
+            "eastbase": 62,
+            "eastbow": 62
+          },
+          "objective": "Eriador theatre: march via Mordor and Anduin to support Eregion offensive",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 8544,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Rhun-08",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 10,
+          "models": 5256,
+          "engines": 0,
+          "units": {
+            "eastc": 5256
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "eastc": 438
+          },
+          "objective": "Northern theatre: attack Iron Hills / Greenwood with northern Orc allies",
+          "food_rates": {
+            "eastc": 12
+          },
+          "known_daily_food": 63072,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Greenwood-01",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 9793,
+          "engines": 0,
+          "units": {
+            "wood": 1776,
+            "woodbase": 1968,
+            "woodbow": 2112,
+            "sent": 3936,
+            "oropher": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "oropher"
+          ],
+          "hosts": [
+            "thranduil"
+          ],
+          "ordinary_formations": {
+            "wood": 34,
+            "woodbase": 41,
+            "woodbow": 41,
+            "sent": 121
+          },
+          "objective": "Intercept Rhûn in northern Rhovanion",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1,
+            "oropher": 1
+          },
+          "known_daily_food": 9793,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Greenwood-02",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 9808,
+          "engines": 0,
+          "units": {
+            "wood": 2016,
+            "woodbase": 1968,
+            "woodbow": 1920,
+            "sent": 3904
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 42,
+            "woodbase": 41,
+            "woodbow": 40,
+            "sent": 122
+          },
+          "objective": "Intercept Rhûn in northern Rhovanion",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1
+          },
+          "known_daily_food": 9808,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Greenwood-03",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 9808,
+          "engines": 0,
+          "units": {
+            "wood": 2016,
+            "woodbase": 1968,
+            "woodbow": 1920,
+            "sent": 3904
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 42,
+            "woodbase": 41,
+            "woodbow": 40,
+            "sent": 122
+          },
+          "objective": "Oppose northern mountain Orcs",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1
+          },
+          "known_daily_food": 9808,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Greenwood-04",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 9808,
+          "engines": 0,
+          "units": {
+            "wood": 2016,
+            "woodbase": 1920,
+            "woodbow": 1968,
+            "sent": 3904
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 42,
+            "woodbase": 40,
+            "woodbow": 41,
+            "sent": 122
+          },
+          "objective": "Relieve Iron Hills allies against Rhûn and Orcs",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1
+          },
+          "known_daily_food": 9808,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Greenwood-05",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 9808,
+          "engines": 0,
+          "units": {
+            "wood": 2016,
+            "woodbase": 1920,
+            "woodbow": 1968,
+            "sent": 3904
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 42,
+            "woodbase": 40,
+            "woodbow": 41,
+            "sent": 122
+          },
+          "objective": "Intercept Rhûn in northern Rhovanion",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1
+          },
+          "known_daily_food": 9808,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Greenwood-06",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 9777,
+          "engines": 0,
+          "units": {
+            "wood": 2016,
+            "woodbase": 1920,
+            "woodbow": 1968,
+            "sent": 3872,
+            "thran": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "thran"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 42,
+            "woodbase": 40,
+            "woodbow": 41,
+            "sent": 121
+          },
+          "objective": "Oppose northern mountain Orcs",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1,
+            "thran": 1
+          },
+          "known_daily_food": 9777,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Blue-Mountains-Dwarves-01",
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "move": 5,
+          "models": 2205,
+          "engines": 15,
+          "units": {
+            "dw": 288,
+            "dw2h": 240,
+            "dwa": 240,
+            "dwr": 288,
+            "dwr2h": 240,
+            "dwrbase": 240,
+            "anc": 128,
+            "ered": 128,
+            "iron": 128,
+            "khaz": 160,
+            "vault": 120,
+            "king": 5
+          },
+          "engine_profiles": {
+            "dball": 15
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 6,
+            "dw2h": 5,
+            "dwa": 5,
+            "dwr": 6,
+            "dwr2h": 5,
+            "dwrbase": 5,
+            "anc": 4,
+            "ered": 4,
+            "iron": 4,
+            "khaz": 5,
+            "vault": 5,
+            "king": 5,
+            "dball": 5
+          },
+          "objective": "Join Lindon against Dunland and Eryn Vorn",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "ered": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1
+          },
+          "known_daily_food": 2205,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "EVS-Calenardhon-allies-01",
+          "faction": "Calenardhon allies",
+          "side": "Good",
+          "move": 6,
+          "models": 2232,
+          "engines": 0,
+          "units": {
+            "mil": 720,
+            "milbow": 648,
+            "husc": 288,
+            "huscbow": 288,
+            "huscshield": 288
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 10,
+            "milbow": 9,
+            "husc": 6,
+            "huscbow": 6,
+            "huscshield": 6
+          },
+          "objective": "Fight hostile Calenardhon and secure western Anduin passage",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 2232,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Dorwinion-01",
+          "faction": "Dorwinion",
+          "side": "Neutral",
+          "move": 6,
+          "models": 8832,
+          "engines": 0,
+          "units": {
+            "east": 2928,
+            "eastbase": 2976,
+            "eastbow": 2928
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 61,
+            "eastbase": 62,
+            "eastbow": 61
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 8832,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Dorwinion-02",
+          "faction": "Dorwinion",
+          "side": "Neutral",
+          "move": 10,
+          "models": 732,
+          "engines": 0,
+          "units": {
+            "eastc": 732
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "eastc": 61
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "eastc": 12
+          },
+          "known_daily_food": 8784,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lower-Anduin-Men-01",
+          "faction": "Lower Anduin Men",
+          "side": "Neutral",
+          "move": 6,
+          "models": 7440,
+          "engines": 0,
+          "units": {
+            "mil": 2232,
+            "milbow": 2232,
+            "husc": 1008,
+            "huscbow": 1008,
+            "huscshield": 960
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 31,
+            "milbow": 31,
+            "husc": 21,
+            "huscbow": 21,
+            "huscshield": 20
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 7440,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lower-Anduin-Men-02",
+          "faction": "Lower Anduin Men",
+          "side": "Neutral",
+          "move": 6,
+          "models": 7440,
+          "engines": 0,
+          "units": {
+            "mil": 2232,
+            "milbow": 2232,
+            "husc": 1008,
+            "huscbow": 960,
+            "huscshield": 1008
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 31,
+            "milbow": 31,
+            "husc": 21,
+            "huscbow": 20,
+            "huscshield": 21
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 7440,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Lower-Anduin-Men-03",
+          "faction": "Lower Anduin Men",
+          "side": "Neutral",
+          "move": 6,
+          "models": 7440,
+          "engines": 0,
+          "units": {
+            "mil": 2232,
+            "milbow": 2232,
+            "husc": 960,
+            "huscbow": 1008,
+            "huscshield": 1008
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 31,
+            "milbow": 31,
+            "husc": 20,
+            "huscbow": 21,
+            "huscshield": 21
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 7440,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Men-of-Anorien-and-Ithilien-01",
+          "faction": "Men of Anorien and Ithilien",
+          "side": "Neutral",
+          "move": 6,
+          "models": 5712,
+          "engines": 0,
+          "units": {
+            "mil": 1728,
+            "milbow": 1728,
+            "husc": 720,
+            "huscbow": 768,
+            "huscshield": 768
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 24,
+            "milbow": 24,
+            "husc": 15,
+            "huscbow": 16,
+            "huscshield": 16
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 5712,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Men-of-Anorien-and-Ithilien-02",
+          "faction": "Men of Anorien and Ithilien",
+          "side": "Neutral",
+          "move": 6,
+          "models": 5688,
+          "engines": 0,
+          "units": {
+            "mil": 1728,
+            "milbow": 1656,
+            "husc": 816,
+            "huscbow": 720,
+            "huscshield": 768
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 24,
+            "milbow": 23,
+            "husc": 17,
+            "huscbow": 15,
+            "huscshield": 16
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 5688,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Western-coastal-Men-01",
+          "faction": "Western coastal Men",
+          "side": "Neutral",
+          "move": 6,
+          "models": 8880,
+          "engines": 0,
+          "units": {
+            "mil": 2664,
+            "milbow": 2664,
+            "husc": 1200,
+            "huscbow": 1152,
+            "huscshield": 1200
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 37,
+            "milbow": 37,
+            "husc": 25,
+            "huscbow": 24,
+            "huscshield": 25
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 8880,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Harondor-Men-01",
+          "faction": "Harondor Men",
+          "side": "Neutral",
+          "move": 6,
+          "models": 1152,
+          "engines": 0,
+          "units": {
+            "mil": 360,
+            "milbow": 360,
+            "husc": 144,
+            "huscbow": 144,
+            "huscshield": 144
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 5,
+            "milbow": 5,
+            "husc": 3,
+            "huscbow": 3,
+            "huscshield": 3
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 1152,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Central-Anduin-frontier-Men-01",
+          "faction": "Central Anduin frontier Men",
+          "side": "Neutral",
+          "move": 6,
+          "models": 72,
+          "engines": 0,
+          "units": {
+            "mil": 72
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 1
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1
+          },
+          "known_daily_food": 72,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Native-coastal-Men-of-future-Umbar-01",
+          "faction": "Native coastal Men of future Umbar",
+          "side": "Neutral",
+          "move": 6,
+          "models": 8112,
+          "engines": 0,
+          "units": {
+            "mil": 2448,
+            "milbow": 2448,
+            "husc": 1104,
+            "huscbow": 1056,
+            "huscshield": 1056
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 34,
+            "milbow": 34,
+            "husc": 23,
+            "huscbow": 22,
+            "huscshield": 22
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 8112,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Bruinen-valley-local-inhabitants-01",
+          "faction": "Bruinen valley local inhabitants",
+          "side": "Neutral",
+          "move": 6,
+          "models": 552,
+          "engines": 0,
+          "units": {
+            "mil": 216,
+            "milbow": 144,
+            "husc": 96,
+            "huscbow": 48,
+            "huscshield": 48
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 3,
+            "milbow": 2,
+            "husc": 2,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 552,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Eagles-north",
+          "faction": "Great Eagles of the Northern Mountains",
+          "side": "Good",
+          "move": 12,
+          "models": 16,
+          "engines": 0,
+          "units": {
+            "Great Eagles of the Northern Mountains": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Northern air-capable force: reconnaissance and support northern Dwarves/Greenwood",
+          "conditional": true,
+          "food_rates": {
+            "Great Eagles of the Northern Mountains": 8
+          },
+          "known_daily_food": 128,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Eagles-iron",
+          "faction": "Great Eagles of the Northern Mountains",
+          "side": "Good",
+          "move": 12,
+          "models": 3,
+          "engines": 0,
+          "units": {
+            "Great Eagles of the Northern Mountains": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Iron Hills air-capable force: reconnaissance and support Dwarves against local Orcs/Rhûn",
+          "conditional": true,
+          "food_rates": {
+            "Great Eagles of the Northern Mountains": 8
+          },
+          "known_daily_food": 24,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Fangorn Ents",
+          "faction": "Fangorn Ents",
+          "side": "Neutral",
+          "move": 8,
+          "models": 24,
+          "engines": 0,
+          "units": {
+            "Fangorn Ents": 24
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Independent; defend local region if threatened; no automatic allegiance",
+          "conditional": true,
+          "food_rates": {
+            "Fangorn Ents": 0
+          },
+          "known_daily_food": 0,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Entwives of the gardens and Dagorlad",
+          "faction": "Entwives of the gardens and Dagorlad",
+          "side": "Neutral",
+          "move": 8,
+          "models": 342,
+          "engines": 0,
+          "units": {
+            "Ent (WotR, p. 142)": 320,
+            "Entwives of the gardens and Dagorlad": 22
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Independent; defend local region if threatened; no automatic allegiance",
+          "conditional": true,
+          "food_rates": {
+            "Ent (WotR, p. 142)": 0,
+            "Entwives of the gardens and Dagorlad": 0
+          },
+          "known_daily_food": 0,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Druedain",
+          "faction": "Druedain",
+          "side": "Neutral",
+          "move": 5,
+          "models": 16,
+          "engines": 0,
+          "units": {
+            "Druedain": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Independent; defend local region if threatened; no automatic allegiance",
+          "conditional": true,
+          "food_rates": {
+            "Druedain": 1
+          },
+          "known_daily_food": 16,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Forodwaith",
+          "faction": "Forodwaith",
+          "side": "Neutral",
+          "move": 6,
+          "models": 8,
+          "engines": 0,
+          "units": {
+            "Forodwaith": 8
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Independent; defend local region if threatened; no automatic allegiance",
+          "conditional": true,
+          "food_rates": {
+            "Forodwaith": 1
+          },
+          "known_daily_food": 8,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "EVS-Numenorean-relief-expedition-01",
+          "faction": "Numenorean relief expedition",
+          "side": "Good",
+          "move": 6,
+          "models": 8545,
+          "engines": 396,
+          "units": {
+            "num": 3168,
+            "fountain": 2160,
+            "numa": 3216,
+            "ciryatur": 1
+          },
+          "engine_profiles": {
+            "avenger": 264,
+            "treb": 132
+          },
+          "heroes": [
+            "ciryatur"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "fountain": 45,
+            "num": 66,
+            "numa": 67,
+            "avenger": 44,
+            "treb": 44
+          },
+          "objective": "SA1700 delayed relief: land at Lhûn/Gwathló as naval lift permits; expel Sauron's forces",
+          "off_map_delayed": true,
+          "food_rates": {
+            "num": 1,
+            "fountain": 1,
+            "numa": 1,
+            "ciryatur": 1
+          },
+          "known_daily_food": 8545,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        }
+      ]
+    },
+    {
+      "id": "LA_expanded_all_east_evil",
+      "factions": [
+        {
+          "faction": "Arnor",
+          "side": "Good",
+          "annual_income": 249530812,
+          "models": 23665,
+          "known_monthly_food": 709950
+        },
+        {
+          "faction": "Gondor",
+          "side": "Good",
+          "annual_income": 608505024,
+          "models": 46661,
+          "known_monthly_food": 1399830
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "annual_income": 29112822,
+          "models": 52274,
+          "known_monthly_food": 1568220
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "annual_income": 364611204,
+          "models": 66602,
+          "known_monthly_food": 6111240
+        },
+        {
+          "faction": "Imladris",
+          "side": "Good",
+          "annual_income": 5809251,
+          "models": 3710,
+          "known_monthly_food": 257820
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "annual_income": 241213991,
+          "models": 34520,
+          "known_monthly_food": 2882280
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "annual_income": 940516,
+          "models": 2993,
+          "known_monthly_food": 89790
+        },
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "annual_income": 57972072,
+          "models": 52122,
+          "known_monthly_food": 3630780
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "annual_income": 5375933,
+          "models": 6488,
+          "known_monthly_food": 444120
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "annual_income": 200190500,
+          "models": 35494,
+          "known_monthly_food": 1529640
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "annual_income": 283824224,
+          "models": 68280,
+          "known_monthly_food": 3782880
+        },
+        {
+          "faction": "Umbar",
+          "side": "Evil",
+          "annual_income": 141219524,
+          "models": 9720,
+          "known_monthly_food": 410400
+        },
+        {
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "annual_income": 33356493,
+          "models": 2748,
+          "known_monthly_food": 157680
+        },
+        {
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "annual_income": 78596461,
+          "models": 1038,
+          "known_monthly_food": 56880
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "annual_income": 940521,
+          "models": 3031,
+          "known_monthly_food": 90930
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "annual_income": 940520,
+          "models": 3031,
+          "known_monthly_food": 90930
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "annual_income": 679760,
+          "models": 2205,
+          "known_monthly_food": 66150
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "annual_income": 1553377,
+          "models": 1406,
+          "known_monthly_food": 56070
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "annual_income": 7954401,
+          "models": 7935,
+          "known_monthly_food": 312990
+        },
+        {
+          "faction": "Eastern Dwarves",
+          "side": "Evil",
+          "annual_income": 4668424,
+          "models": 15149,
+          "known_monthly_food": 454470
+        },
+        {
+          "faction": "Dorwinion",
+          "side": "Neutral",
+          "annual_income": 154538314,
+          "models": 9564,
+          "known_monthly_food": 528480
+        },
+        {
+          "faction": "Dunland and western Enedwaith",
+          "side": "Neutral",
+          "annual_income": 98070676,
+          "models": 19656,
+          "known_monthly_food": 589680
+        },
+        {
+          "faction": "Great Eagles of the Northern Mountains",
+          "side": "Good",
+          "annual_income": null,
+          "models": 19,
+          "known_monthly_food": 4560
+        },
+        {
+          "faction": "Fangorn Ents",
+          "side": "Neutral",
+          "annual_income": null,
+          "models": 24,
+          "known_monthly_food": 0
+        },
+        {
+          "faction": "Entwives of the gardens and Dagorlad",
+          "side": "Neutral",
+          "annual_income": null,
+          "models": 342,
+          "known_monthly_food": 0
+        },
+        {
+          "faction": "Druedain",
+          "side": "Neutral",
+          "annual_income": null,
+          "models": 16,
+          "known_monthly_food": 480
+        },
+        {
+          "faction": "Forodwaith",
+          "side": "Neutral",
+          "annual_income": null,
+          "models": 8,
+          "known_monthly_food": 240
+        }
+      ],
+      "columns": [
+        {
+          "id": "LA-Arnor-01",
+          "faction": "Arnor",
+          "side": "Good",
+          "move": 6,
+          "models": 7920,
+          "engines": 336,
+          "units": {
+            "arn": 2976,
+            "arna": 2976,
+            "fountain": 1968
+          },
+          "engine_profiles": {
+            "avenger": 216,
+            "treb": 120
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "arn": 62,
+            "arna": 62,
+            "fountain": 41,
+            "avenger": 36,
+            "treb": 40
+          },
+          "objective": "Rendezvous at Imladris; march to Dagorlad",
+          "food_rates": {
+            "arn": 1,
+            "arna": 1,
+            "fountain": 1
+          },
+          "known_daily_food": 7920,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Arnor-02",
+          "faction": "Arnor",
+          "side": "Good",
+          "move": 6,
+          "models": 7873,
+          "engines": 384,
+          "units": {
+            "arn": 2976,
+            "arna": 2928,
+            "fountain": 1968,
+            "elend": 1
+          },
+          "engine_profiles": {
+            "avenger": 264,
+            "treb": 120
+          },
+          "heroes": [
+            "elend"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "arn": 62,
+            "arna": 61,
+            "fountain": 41,
+            "avenger": 44,
+            "treb": 40
+          },
+          "objective": "Rendezvous at Imladris; march to Dagorlad",
+          "food_rates": {
+            "arn": 1,
+            "arna": 1,
+            "fountain": 1,
+            "elend": 1
+          },
+          "known_daily_food": 7873,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Arnor-03",
+          "faction": "Arnor",
+          "side": "Good",
+          "move": 6,
+          "models": 7872,
+          "engines": 384,
+          "units": {
+            "arn": 2928,
+            "arna": 2976,
+            "fountain": 1968
+          },
+          "engine_profiles": {
+            "avenger": 258,
+            "treb": 126
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "arn": 61,
+            "arna": 62,
+            "fountain": 41,
+            "avenger": 43,
+            "treb": 42
+          },
+          "objective": "Rendezvous at Imladris; march to Dagorlad",
+          "food_rates": {
+            "arn": 1,
+            "arna": 1,
+            "fountain": 1
+          },
+          "known_daily_food": 7872,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Gondor-01",
+          "faction": "Gondor",
+          "side": "Good",
+          "move": 6,
+          "models": 9362,
+          "engines": 189,
+          "units": {
+            "belffoot": 864,
+            "belfmen": 816,
+            "cit": 816,
+            "citbow": 864,
+            "fountain": 1152,
+            "gondranger": 816,
+            "lamedon": 1200,
+            "lossarnach": 1152,
+            "num": 816,
+            "numa": 864,
+            "aratan": 1,
+            "ciryon": 1
+          },
+          "engine_profiles": {
+            "avenger": 120,
+            "treb": 69
+          },
+          "heroes": [
+            "aratan",
+            "ciryon"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "belffoot": 18,
+            "belfmen": 17,
+            "cit": 17,
+            "citbow": 18,
+            "fountain": 24,
+            "gondranger": 17,
+            "lamedon": 25,
+            "lossarnach": 24,
+            "num": 17,
+            "numa": 18,
+            "avenger": 20,
+            "treb": 23
+          },
+          "objective": "Guard or recapture Minas Ithil; deny Sauron's escape",
+          "food_rates": {
+            "belffoot": 1,
+            "belfmen": 1,
+            "cit": 1,
+            "citbow": 1,
+            "fountain": 1,
+            "gondranger": 1,
+            "lamedon": 1,
+            "lossarnach": 1,
+            "num": 1,
+            "numa": 1,
+            "aratan": 1,
+            "ciryon": 1
+          },
+          "known_daily_food": 9362,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Gondor-02",
+          "faction": "Gondor",
+          "side": "Good",
+          "move": 6,
+          "models": 9360,
+          "engines": 189,
+          "units": {
+            "belffoot": 816,
+            "belfmen": 864,
+            "cit": 816,
+            "citbow": 816,
+            "fountain": 1200,
+            "gondranger": 816,
+            "lamedon": 1152,
+            "lossarnach": 1200,
+            "num": 816,
+            "numa": 864
+          },
+          "engine_profiles": {
+            "avenger": 120,
+            "treb": 69
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "belffoot": 17,
+            "belfmen": 18,
+            "cit": 17,
+            "citbow": 17,
+            "fountain": 25,
+            "gondranger": 17,
+            "lamedon": 24,
+            "lossarnach": 25,
+            "num": 17,
+            "numa": 18,
+            "avenger": 20,
+            "treb": 23
+          },
+          "objective": "Defend southern Gondor against Harad",
+          "food_rates": {
+            "belffoot": 1,
+            "belfmen": 1,
+            "cit": 1,
+            "citbow": 1,
+            "fountain": 1,
+            "gondranger": 1,
+            "lamedon": 1,
+            "lossarnach": 1,
+            "num": 1,
+            "numa": 1
+          },
+          "known_daily_food": 9360,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Gondor-03",
+          "faction": "Gondor",
+          "side": "Good",
+          "move": 6,
+          "models": 9314,
+          "engines": 237,
+          "units": {
+            "belffoot": 816,
+            "belfmen": 864,
+            "cit": 816,
+            "citbow": 816,
+            "fountain": 1152,
+            "gondranger": 864,
+            "lamedon": 1152,
+            "lossarnach": 1200,
+            "num": 816,
+            "numa": 816,
+            "isil": 1,
+            "elendur": 1
+          },
+          "engine_profiles": {
+            "avenger": 162,
+            "treb": 75
+          },
+          "heroes": [
+            "isil",
+            "elendur"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "belffoot": 17,
+            "belfmen": 18,
+            "cit": 17,
+            "citbow": 17,
+            "fountain": 24,
+            "gondranger": 18,
+            "lamedon": 24,
+            "lossarnach": 25,
+            "num": 17,
+            "numa": 17,
+            "avenger": 27,
+            "treb": 25
+          },
+          "objective": "Isildur: assemble Alliance field force and march to Dagorlad",
+          "food_rates": {
+            "belffoot": 1,
+            "belfmen": 1,
+            "cit": 1,
+            "citbow": 1,
+            "fountain": 1,
+            "gondranger": 1,
+            "lamedon": 1,
+            "lossarnach": 1,
+            "num": 1,
+            "numa": 1,
+            "isil": 1,
+            "elendur": 1
+          },
+          "known_daily_food": 9314,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Gondor-04",
+          "faction": "Gondor",
+          "side": "Good",
+          "move": 6,
+          "models": 9313,
+          "engines": 237,
+          "units": {
+            "belffoot": 816,
+            "belfmen": 816,
+            "cit": 864,
+            "citbow": 816,
+            "fountain": 1152,
+            "gondranger": 864,
+            "lamedon": 1152,
+            "lossarnach": 1152,
+            "num": 864,
+            "numa": 816,
+            "anarion": 1
+          },
+          "engine_profiles": {
+            "avenger": 162,
+            "treb": 75
+          },
+          "heroes": [
+            "anarion"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "belffoot": 17,
+            "belfmen": 17,
+            "cit": 18,
+            "citbow": 17,
+            "fountain": 24,
+            "gondranger": 18,
+            "lamedon": 24,
+            "lossarnach": 24,
+            "num": 18,
+            "numa": 17,
+            "avenger": 27,
+            "treb": 25
+          },
+          "objective": "Anárion: defend Osgiliath and Minas Anor; counterattack Mordor",
+          "food_rates": {
+            "belffoot": 1,
+            "belfmen": 1,
+            "cit": 1,
+            "citbow": 1,
+            "fountain": 1,
+            "gondranger": 1,
+            "lamedon": 1,
+            "lossarnach": 1,
+            "num": 1,
+            "numa": 1,
+            "anarion": 1
+          },
+          "known_daily_food": 9313,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Gondor-05",
+          "faction": "Gondor",
+          "side": "Good",
+          "move": 6,
+          "models": 9312,
+          "engines": 237,
+          "units": {
+            "belffoot": 816,
+            "belfmen": 816,
+            "cit": 864,
+            "citbow": 816,
+            "fountain": 1152,
+            "gondranger": 816,
+            "lamedon": 1200,
+            "lossarnach": 1152,
+            "num": 864,
+            "numa": 816
+          },
+          "engine_profiles": {
+            "avenger": 162,
+            "treb": 75
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "belffoot": 17,
+            "belfmen": 17,
+            "cit": 18,
+            "citbow": 17,
+            "fountain": 24,
+            "gondranger": 17,
+            "lamedon": 25,
+            "lossarnach": 24,
+            "num": 18,
+            "numa": 17,
+            "avenger": 27,
+            "treb": 25
+          },
+          "objective": "Defend coastal Gondor and Pelargir against Umbar",
+          "food_rates": {
+            "belffoot": 1,
+            "belfmen": 1,
+            "cit": 1,
+            "citbow": 1,
+            "fountain": 1,
+            "gondranger": 1,
+            "lamedon": 1,
+            "lossarnach": 1,
+            "num": 1,
+            "numa": 1
+          },
+          "known_daily_food": 9312,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Greenwood-01",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 8705,
+          "engines": 0,
+          "units": {
+            "wood": 1584,
+            "woodbase": 1728,
+            "woodbow": 1872,
+            "sent": 3520,
+            "oropher": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "oropher"
+          ],
+          "hosts": [
+            "thranduil"
+          ],
+          "ordinary_formations": {
+            "wood": 30,
+            "woodbase": 36,
+            "woodbow": 36,
+            "sent": 108
+          },
+          "objective": "Join Amdír and march to Dagorlad",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1,
+            "oropher": 1
+          },
+          "known_daily_food": 8705,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Greenwood-02",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 8705,
+          "engines": 0,
+          "units": {
+            "wood": 1824,
+            "woodbase": 1728,
+            "woodbow": 1728,
+            "sent": 3424,
+            "thran": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "thran"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 38,
+            "woodbase": 36,
+            "woodbow": 36,
+            "sent": 107
+          },
+          "objective": "Join Amdír and march to Dagorlad",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1,
+            "thran": 1
+          },
+          "known_daily_food": 8705,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Greenwood-03",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 8704,
+          "engines": 0,
+          "units": {
+            "wood": 1824,
+            "woodbase": 1728,
+            "woodbow": 1728,
+            "sent": 3424
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 38,
+            "woodbase": 36,
+            "woodbow": 36,
+            "sent": 107
+          },
+          "objective": "Join Amdír and march to Dagorlad",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1
+          },
+          "known_daily_food": 8704,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Greenwood-04",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 8720,
+          "engines": 0,
+          "units": {
+            "wood": 1776,
+            "woodbase": 1728,
+            "woodbow": 1728,
+            "sent": 3488
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 37,
+            "woodbase": 36,
+            "woodbow": 36,
+            "sent": 109
+          },
+          "objective": "Join Amdír and march to Dagorlad",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1
+          },
+          "known_daily_food": 8720,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Greenwood-05",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 8720,
+          "engines": 0,
+          "units": {
+            "wood": 1776,
+            "woodbase": 1728,
+            "woodbow": 1728,
+            "sent": 3488
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 37,
+            "woodbase": 36,
+            "woodbow": 36,
+            "sent": 109
+          },
+          "objective": "Join Amdír and march to Dagorlad",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1
+          },
+          "known_daily_food": 8720,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Greenwood-06",
+          "faction": "Greenwood",
+          "side": "Good",
+          "move": 8,
+          "models": 8720,
+          "engines": 0,
+          "units": {
+            "wood": 1776,
+            "woodbase": 1728,
+            "woodbow": 1728,
+            "sent": 3488
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "wood": 37,
+            "woodbase": 36,
+            "woodbow": 36,
+            "sent": 109
+          },
+          "objective": "Fight northern Orcs and screen against Rhûn",
+          "food_rates": {
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "sent": 1
+          },
+          "known_daily_food": 8720,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Harad-01",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9105,
+          "engines": 0,
+          "units": {
+            "har": 1728,
+            "harbow": 2016,
+            "mah": 912,
+            "mahblow": 960,
+            "serp": 1248,
+            "watch": 640,
+            "watchbow": 640,
+            "half": 480,
+            "halfbase": 456,
+            "harc": 24,
+            "fuinur": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "fuinur"
+          ],
+          "hosts": [
+            "karna"
+          ],
+          "ordinary_formations": {
+            "har": 21,
+            "harbow": 25,
+            "mah": 19,
+            "mahblow": 20,
+            "serp": 26,
+            "watch": 19,
+            "watchbow": 20,
+            "half": 20,
+            "halfbase": 19
+          },
+          "objective": "Attack southern Gondor via Harondor",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2,
+            "harc": 12,
+            "fuinur": 1
+          },
+          "known_daily_food": 10305,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Harad-02",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9118,
+          "engines": 0,
+          "units": {
+            "har": 1656,
+            "harbow": 1872,
+            "mah": 1104,
+            "mahblow": 960,
+            "serp": 1200,
+            "watch": 672,
+            "watchbow": 608,
+            "half": 528,
+            "halfbase": 480,
+            "mahc": 24,
+            "mum": 14
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [
+            "mahud"
+          ],
+          "ordinary_formations": {
+            "har": 23,
+            "harbow": 26,
+            "mah": 19,
+            "mahblow": 20,
+            "serp": 25,
+            "watch": 21,
+            "watchbow": 19,
+            "half": 20,
+            "halfbase": 20
+          },
+          "objective": "Attack southern Gondor via Harondor",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2,
+            "mahc": 12,
+            "mum": 11.642857142857142
+          },
+          "known_daily_food": 10539,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Harad-03",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9104,
+          "engines": 0,
+          "units": {
+            "har": 1944,
+            "harbow": 1872,
+            "mah": 912,
+            "mahblow": 960,
+            "serp": 1200,
+            "watch": 640,
+            "watchbow": 640,
+            "half": 456,
+            "halfbase": 480
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "har": 27,
+            "harbow": 26,
+            "mah": 19,
+            "mahblow": 20,
+            "serp": 25,
+            "watch": 20,
+            "watchbow": 20,
+            "half": 19,
+            "halfbase": 20
+          },
+          "objective": "Attack southern Gondor via Harondor",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2
+          },
+          "known_daily_food": 10040,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Harad-04",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9120,
+          "engines": 0,
+          "units": {
+            "har": 1944,
+            "harbow": 1800,
+            "mah": 1008,
+            "mahblow": 960,
+            "serp": 1200,
+            "watch": 640,
+            "watchbow": 608,
+            "half": 480,
+            "halfbase": 480
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "har": 27,
+            "harbow": 25,
+            "mah": 21,
+            "mahblow": 20,
+            "serp": 25,
+            "watch": 20,
+            "watchbow": 19,
+            "half": 20,
+            "halfbase": 20
+          },
+          "objective": "Attack southern Gondor via Harondor",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2
+          },
+          "known_daily_food": 10080,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Harad-05",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9120,
+          "engines": 0,
+          "units": {
+            "har": 1944,
+            "harbow": 1800,
+            "mah": 1008,
+            "mahblow": 912,
+            "serp": 1248,
+            "watch": 608,
+            "watchbow": 640,
+            "half": 480,
+            "halfbase": 480
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "har": 27,
+            "harbow": 25,
+            "mah": 21,
+            "mahblow": 19,
+            "serp": 26,
+            "watch": 19,
+            "watchbow": 20,
+            "half": 20,
+            "halfbase": 20
+          },
+          "objective": "Support Mordor via Ithilien and southern approaches",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2
+          },
+          "known_daily_food": 10080,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Harad-06",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 6,
+          "models": 9097,
+          "engines": 0,
+          "units": {
+            "har": 1944,
+            "harbow": 1800,
+            "mah": 960,
+            "mahblow": 960,
+            "serp": 1248,
+            "watch": 608,
+            "watchbow": 640,
+            "half": 480,
+            "halfbase": 456,
+            "herumor": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "herumor"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "har": 27,
+            "harbow": 25,
+            "mah": 20,
+            "mahblow": 20,
+            "serp": 26,
+            "watch": 19,
+            "watchbow": 20,
+            "half": 20,
+            "halfbase": 19
+          },
+          "objective": "Support Mordor via Ithilien and southern approaches",
+          "food_rates": {
+            "har": 1,
+            "harbow": 1,
+            "mah": 1,
+            "mahblow": 1,
+            "serp": 1,
+            "watch": 1,
+            "watchbow": 1,
+            "half": 2,
+            "halfbase": 2,
+            "herumor": 1
+          },
+          "known_daily_food": 10033,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Harad-07",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 10,
+          "models": 5970,
+          "engines": 0,
+          "units": {
+            "mum": 882,
+            "harc": 912,
+            "harcbow": 912,
+            "mahc": 720,
+            "mahcblow": 708,
+            "serpc": 912,
+            "serpcbow": 924
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [
+            "mumak"
+          ],
+          "ordinary_formations": {
+            "mum": 57,
+            "harc": 76,
+            "harcbow": 76,
+            "mahc": 60,
+            "mahcblow": 59,
+            "serpc": 76,
+            "serpcbow": 77
+          },
+          "objective": "Mounted/Mûmak offensive against southern Gondor; support Mordor",
+          "food_rates": {
+            "mum": 11.642857142857142,
+            "harc": 12,
+            "harcbow": 12,
+            "mahc": 12,
+            "mahcblow": 12,
+            "serpc": 12,
+            "serpcbow": 12
+          },
+          "known_daily_food": 71325,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Harad-08",
+          "faction": "Harad",
+          "side": "Evil",
+          "move": 10,
+          "models": 5968,
+          "engines": 0,
+          "units": {
+            "mum": 868,
+            "harc": 924,
+            "harcbow": 924,
+            "mahc": 708,
+            "mahcblow": 720,
+            "serpc": 912,
+            "serpcbow": 912
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mum": 62,
+            "harc": 77,
+            "harcbow": 77,
+            "mahc": 59,
+            "mahcblow": 60,
+            "serpc": 76,
+            "serpcbow": 76
+          },
+          "objective": "Mounted/Mûmak offensive against southern Gondor; support Mordor",
+          "food_rates": {
+            "mum": 11.642857142857142,
+            "harc": 12,
+            "harcbow": 12,
+            "mahc": 12,
+            "mahcblow": 12,
+            "serpc": 12,
+            "serpcbow": 12
+          },
+          "known_daily_food": 71306,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Imladris-01",
+          "faction": "Imladris",
+          "side": "Good",
+          "move": 8,
+          "models": 3266,
+          "engines": 0,
+          "units": {
+            "ha": 1344,
+            "he": 1344,
+            "hc": 576,
+            "elr": 1,
+            "glor": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "elr",
+            "glor"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 28,
+            "he": 28,
+            "hc": 18
+          },
+          "objective": "Join Gil-galad and Elendil at Imladris; march to Dagorlad",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1,
+            "elr": 1,
+            "glor": 1
+          },
+          "known_daily_food": 3266,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Imladris-02",
+          "faction": "Imladris",
+          "side": "Good",
+          "move": 12,
+          "models": 444,
+          "engines": 0,
+          "units": {
+            "westknight": 228,
+            "westknightbow": 216
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "westknight": 19,
+            "westknightbow": 18
+          },
+          "objective": "Join Gil-galad and Elendil at Imladris; march to Dagorlad",
+          "food_rates": {
+            "westknight": 12,
+            "westknightbow": 12
+          },
+          "known_daily_food": 5328,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Khand-01",
+          "faction": "Khand",
+          "side": "Evil",
+          "move": 6,
+          "models": 9984,
+          "engines": 0,
+          "units": {
+            "khand": 4992,
+            "khandbow": 4992
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "khand": 104,
+            "khandbow": 104
+          },
+          "objective": "Reinforce Mordor against Gondor/Dagorlad",
+          "food_rates": {
+            "khand": 1,
+            "khandbow": 1
+          },
+          "known_daily_food": 9984,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Khand-02",
+          "faction": "Khand",
+          "side": "Evil",
+          "move": 6,
+          "models": 9936,
+          "engines": 0,
+          "units": {
+            "khand": 4992,
+            "khandbow": 4944
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "khand": 104,
+            "khandbow": 103
+          },
+          "objective": "Reinforce Mordor against Gondor/Dagorlad",
+          "food_rates": {
+            "khand": 1,
+            "khandbow": 1
+          },
+          "known_daily_food": 9936,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Khand-03",
+          "faction": "Khand",
+          "side": "Evil",
+          "move": 6,
+          "models": 9936,
+          "engines": 0,
+          "units": {
+            "khand": 4944,
+            "khandbow": 4992
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "khand": 103,
+            "khandbow": 104
+          },
+          "objective": "Reinforce Mordor against Gondor/Dagorlad",
+          "food_rates": {
+            "khand": 1,
+            "khandbow": 1
+          },
+          "known_daily_food": 9936,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Khand-04",
+          "faction": "Khand",
+          "side": "Evil",
+          "move": 10,
+          "models": 4664,
+          "engines": 0,
+          "units": {
+            "khandc": 3732,
+            "chariot": 466,
+            "chariotking": 466
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "khandc": 311,
+            "chariot": 466,
+            "chariotking": 466
+          },
+          "objective": "Mounted/chariot vanguard reinforce Mordor at Dagorlad",
+          "food_rates": {
+            "khandc": 12,
+            "chariot": 23,
+            "chariotking": 23
+          },
+          "known_daily_food": 66220,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Khazad-dum-01",
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "move": 5,
+          "models": 2993,
+          "engines": 21,
+          "units": {
+            "dw": 384,
+            "dw2h": 336,
+            "dwa": 336,
+            "dwr": 384,
+            "dwr2h": 336,
+            "dwrbase": 336,
+            "anc": 224,
+            "iron": 224,
+            "khaz": 256,
+            "vault": 168,
+            "king": 8,
+            "durin4": 1
+          },
+          "engine_profiles": {
+            "dball": 21
+          },
+          "heroes": [
+            "durin4"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 8,
+            "dw2h": 7,
+            "dwa": 7,
+            "dwr": 8,
+            "dwr2h": 7,
+            "dwrbase": 7,
+            "anc": 7,
+            "iron": 7,
+            "khaz": 8,
+            "vault": 7,
+            "king": 8,
+            "dball": 7
+          },
+          "objective": "Join Alliance expedition against Mordor via Anduin",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1,
+            "durin4": 1
+          },
+          "known_daily_food": 2993,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Lindon-01",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9169,
+          "engines": 0,
+          "units": {
+            "ha": 3792,
+            "he": 3744,
+            "hc": 1632,
+            "cird": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "cird"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 79,
+            "he": 78,
+            "hc": 51
+          },
+          "objective": "Join Elendil at Imladris; march to Dagorlad",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1,
+            "cird": 1
+          },
+          "known_daily_food": 9169,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Lindon-02",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9168,
+          "engines": 0,
+          "units": {
+            "ha": 3744,
+            "he": 3792,
+            "hc": 1632
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 78,
+            "he": 79,
+            "hc": 51
+          },
+          "objective": "Join Elendil at Imladris; march to Dagorlad",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1
+          },
+          "known_daily_food": 9168,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Lindon-03",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9184,
+          "engines": 0,
+          "units": {
+            "ha": 3744,
+            "he": 3744,
+            "hc": 1696
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 78,
+            "he": 78,
+            "hc": 53
+          },
+          "objective": "Join Elendil at Imladris; march to Dagorlad",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1
+          },
+          "known_daily_food": 9184,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Lindon-04",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9184,
+          "engines": 0,
+          "units": {
+            "ha": 3744,
+            "he": 3744,
+            "hc": 1696
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 78,
+            "he": 78,
+            "hc": 53
+          },
+          "objective": "Join Elendil at Imladris; march to Dagorlad",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1
+          },
+          "known_daily_food": 9184,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Lindon-05",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 8,
+          "models": 9153,
+          "engines": 0,
+          "units": {
+            "ha": 3744,
+            "he": 3744,
+            "hc": 1664,
+            "gg": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "gg"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "ha": 78,
+            "he": 78,
+            "hc": 52
+          },
+          "objective": "Join Elendil at Imladris; march to Dagorlad",
+          "food_rates": {
+            "ha": 1,
+            "he": 1,
+            "hc": 1,
+            "gg": 1
+          },
+          "known_daily_food": 9153,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Lindon-06",
+          "faction": "Lindon",
+          "side": "Good",
+          "move": 12,
+          "models": 6264,
+          "engines": 0,
+          "units": {
+            "westknight": 3132,
+            "westknightbow": 3132
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "westknight": 261,
+            "westknightbow": 261
+          },
+          "objective": "Join Elendil at Imladris; march to Dagorlad",
+          "food_rates": {
+            "westknight": 12,
+            "westknightbow": 12
+          },
+          "known_daily_food": 75168,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Lorinand-01",
+          "faction": "Lorinand",
+          "side": "Good",
+          "move": 8,
+          "models": 5756,
+          "engines": 0,
+          "units": {
+            "gal": 912,
+            "galbase": 720,
+            "galbow": 816,
+            "wood": 768,
+            "woodbase": 768,
+            "woodbow": 720,
+            "galguard": 1024,
+            "galk": 24,
+            "galad": 1,
+            "amdir": 1,
+            "cel": 1,
+            "amroth": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "galad",
+            "amdir",
+            "cel",
+            "amroth"
+          ],
+          "hosts": [
+            "lorien"
+          ],
+          "ordinary_formations": {
+            "gal": 15,
+            "galbase": 15,
+            "galbow": 15,
+            "wood": 16,
+            "woodbase": 16,
+            "woodbow": 15,
+            "galguard": 30
+          },
+          "objective": "Join Oropher; march to Dagorlad",
+          "food_rates": {
+            "gal": 1,
+            "galbase": 1,
+            "galbow": 1,
+            "wood": 1,
+            "woodbase": 1,
+            "woodbow": 1,
+            "galguard": 1,
+            "galk": 12,
+            "galad": 1,
+            "amdir": 1,
+            "cel": 1,
+            "amroth": 1
+          },
+          "known_daily_food": 6020,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Lorinand-02",
+          "faction": "Lorinand",
+          "side": "Good",
+          "move": 12,
+          "models": 732,
+          "engines": 0,
+          "units": {
+            "galk": 372,
+            "galkbow": 360
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "galk": 31,
+            "galkbow": 30
+          },
+          "objective": "Join Oropher; march to Dagorlad",
+          "food_rates": {
+            "galk": 12,
+            "galkbow": 12
+          },
+          "known_daily_food": 8784,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Mordor-01",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 6,
+          "models": 7903,
+          "engines": 167,
+          "units": {
+            "orc": 1008,
+            "orc2h": 1224,
+            "orcbase": 1152,
+            "orcbow": 1224,
+            "mor": 1104,
+            "morbase": 816,
+            "track": 816,
+            "stalk": 552,
+            "tchief": 1,
+            "troll": 6
+          },
+          "engine_profiles": {
+            "cat": 72,
+            "siege": 72,
+            "ram": 23
+          },
+          "heroes": [],
+          "hosts": [
+            "black"
+          ],
+          "ordinary_formations": {
+            "orc": 14,
+            "orc2h": 17,
+            "orcbase": 16,
+            "orcbow": 17,
+            "mor": 17,
+            "morbase": 17,
+            "track": 17,
+            "stalk": 23,
+            "cat": 24,
+            "siege": 24,
+            "ram": 23
+          },
+          "objective": "Attack Gondor and secure Minas Ithil",
+          "food_rates": {
+            "orc": 1,
+            "orc2h": 1,
+            "orcbase": 1,
+            "orcbow": 1,
+            "mor": 1,
+            "morbase": 1,
+            "track": 1,
+            "stalk": 1,
+            "tchief": 5,
+            "troll": 5
+          },
+          "known_daily_food": 7931,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Mordor-02",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 6,
+          "models": 7920,
+          "engines": 150,
+          "units": {
+            "orc": 1224,
+            "orc2h": 1152,
+            "orcbase": 1224,
+            "orcbow": 1224,
+            "mor": 768,
+            "morbase": 816,
+            "track": 768,
+            "stalk": 600,
+            "gorgoroth": 144
+          },
+          "engine_profiles": {
+            "cat": 57,
+            "siege": 69,
+            "ram": 24
+          },
+          "heroes": [],
+          "hosts": [
+            "gorgoroth"
+          ],
+          "ordinary_formations": {
+            "orc": 17,
+            "orc2h": 16,
+            "orcbase": 17,
+            "orcbow": 17,
+            "mor": 16,
+            "morbase": 17,
+            "track": 16,
+            "stalk": 25,
+            "cat": 19,
+            "siege": 23,
+            "ram": 24
+          },
+          "objective": "Defend Morannon and Dagorlad approach",
+          "food_rates": {
+            "orc": 1,
+            "orc2h": 1,
+            "orcbase": 1,
+            "orcbow": 1,
+            "mor": 1,
+            "morbase": 1,
+            "track": 1,
+            "stalk": 1,
+            "gorgoroth": 1
+          },
+          "known_daily_food": 7920,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Mordor-03",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 6,
+          "models": 7905,
+          "engines": 174,
+          "units": {
+            "orc": 1296,
+            "orc2h": 1224,
+            "orcbase": 1224,
+            "orcbow": 1224,
+            "mor": 768,
+            "morbase": 768,
+            "track": 816,
+            "stalk": 576,
+            "twilight": 9
+          },
+          "engine_profiles": {
+            "cat": 78,
+            "siege": 72,
+            "ram": 24
+          },
+          "heroes": [
+            "twilight"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "orc": 18,
+            "orc2h": 17,
+            "orcbase": 17,
+            "orcbow": 17,
+            "mor": 16,
+            "morbase": 16,
+            "track": 17,
+            "stalk": 24,
+            "cat": 26,
+            "siege": 24,
+            "ram": 24
+          },
+          "objective": "Counterattack Alliance Anduin approach",
+          "food_rates": {
+            "orc": 1,
+            "orc2h": 1,
+            "orcbase": 1,
+            "orcbow": 1,
+            "mor": 1,
+            "morbase": 1,
+            "track": 1,
+            "stalk": 1,
+            "twilight": null
+          },
+          "known_daily_food": 7896,
+          "unknown_profiles": [
+            "twilight"
+          ],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Mordor-04",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 6,
+          "models": 7896,
+          "engines": 174,
+          "units": {
+            "orc": 1296,
+            "orc2h": 1224,
+            "orcbase": 1224,
+            "orcbow": 1152,
+            "mor": 816,
+            "morbase": 816,
+            "track": 816,
+            "stalk": 552
+          },
+          "engine_profiles": {
+            "cat": 78,
+            "siege": 72,
+            "ram": 24
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "orc": 18,
+            "orc2h": 17,
+            "orcbase": 17,
+            "orcbow": 16,
+            "mor": 17,
+            "morbase": 17,
+            "track": 17,
+            "stalk": 23,
+            "cat": 26,
+            "siege": 24,
+            "ram": 24
+          },
+          "objective": "Counterattack Alliance Anduin approach",
+          "food_rates": {
+            "orc": 1,
+            "orc2h": 1,
+            "orcbase": 1,
+            "orcbow": 1,
+            "mor": 1,
+            "morbase": 1,
+            "track": 1,
+            "stalk": 1
+          },
+          "known_daily_food": 7896,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Mordor-05",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 8,
+          "models": 288,
+          "engines": 0,
+          "units": {
+            "tchief": 96,
+            "tdrum": 95,
+            "troll": 96,
+            "sauron": 1
+          },
+          "engine_profiles": {},
+          "heroes": [
+            "sauron"
+          ],
+          "hosts": [],
+          "ordinary_formations": {
+            "tchief": 96,
+            "tdrum": 95,
+            "troll": 96
+          },
+          "objective": "Attack Gondor under Sauron; subsequently withdraw/redeploy to Dagorlad as events require",
+          "food_rates": {
+            "tchief": 5,
+            "tdrum": 5,
+            "troll": 5,
+            "sauron": null
+          },
+          "known_daily_food": 1435,
+          "unknown_profiles": [
+            "sauron"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Mordor-06",
+          "faction": "Mordor",
+          "side": "Evil",
+          "move": 10,
+          "models": 3582,
+          "engines": 0,
+          "units": {
+            "warg": 1188,
+            "wargbase": 1206,
+            "wargbow": 1188
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "warg": 66,
+            "wargbase": 67,
+            "wargbow": 66
+          },
+          "objective": "Warg reconnaissance and interception of Alliance approach",
+          "food_rates": {
+            "warg": 5,
+            "wargbase": 5,
+            "wargbow": 5
+          },
+          "known_daily_food": 17910,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Rhun-01",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 9024,
+          "engines": 0,
+          "units": {
+            "east": 3024,
+            "eastbase": 3024,
+            "eastbow": 2976
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 63,
+            "eastbase": 63,
+            "eastbow": 62
+          },
+          "objective": "Reinforce Mordor toward Dagorlad",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 9024,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Rhun-02",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 9024,
+          "engines": 0,
+          "units": {
+            "east": 3024,
+            "eastbase": 2976,
+            "eastbow": 3024
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 63,
+            "eastbase": 62,
+            "eastbow": 63
+          },
+          "objective": "Reinforce Mordor toward Dagorlad",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 9024,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Rhun-03",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 9024,
+          "engines": 0,
+          "units": {
+            "east": 3024,
+            "eastbase": 2976,
+            "eastbow": 3024
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 63,
+            "eastbase": 62,
+            "eastbow": 63
+          },
+          "objective": "Reinforce Mordor toward Dagorlad",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 9024,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Rhun-04",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 9024,
+          "engines": 0,
+          "units": {
+            "east": 3024,
+            "eastbase": 2976,
+            "eastbow": 3024
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 63,
+            "eastbase": 62,
+            "eastbow": 63
+          },
+          "objective": "Attack Greenwood's eastern flank",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 9024,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Rhun-05",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 8976,
+          "engines": 0,
+          "units": {
+            "east": 2976,
+            "eastbase": 3024,
+            "eastbow": 2976
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 62,
+            "eastbase": 63,
+            "eastbow": 62
+          },
+          "objective": "Attack Greenwood's eastern flank",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 8976,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Rhun-06",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 8976,
+          "engines": 0,
+          "units": {
+            "east": 2976,
+            "eastbase": 3024,
+            "eastbow": 2976
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 62,
+            "eastbase": 63,
+            "eastbow": 62
+          },
+          "objective": "Attack Iron Hills and northern Rhovanion",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 8976,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Rhun-07",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 6,
+          "models": 8976,
+          "engines": 0,
+          "units": {
+            "east": 2976,
+            "eastbase": 3024,
+            "eastbow": 2976
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 62,
+            "eastbase": 63,
+            "eastbow": 62
+          },
+          "objective": "Reinforce Mordor toward Dagorlad",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 8976,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Rhun-08",
+          "faction": "Rhun",
+          "side": "Evil",
+          "move": 10,
+          "models": 5256,
+          "engines": 0,
+          "units": {
+            "eastc": 5256
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "eastc": 438
+          },
+          "objective": "Reinforce Mordor toward Dagorlad",
+          "food_rates": {
+            "eastc": 12
+          },
+          "known_daily_food": 63072,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Umbar-01",
+          "faction": "Umbar",
+          "side": "Evil",
+          "move": 6,
+          "models": 9360,
+          "engines": 0,
+          "units": {
+            "cors": 1296,
+            "corsbase": 1296,
+            "corsbow": 1296,
+            "num": 1296,
+            "numa": 1296,
+            "arbal": 1440,
+            "bn": 1440
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "cors": 27,
+            "corsbase": 27,
+            "corsbow": 27,
+            "num": 27,
+            "numa": 27,
+            "arbal": 45,
+            "bn": 45
+          },
+          "objective": "Attack Gondor's coast and Pelargir by land; sea transport conditional",
+          "food_rates": {
+            "cors": 1,
+            "corsbase": 1,
+            "corsbow": 1,
+            "num": 1,
+            "numa": 1,
+            "arbal": 1,
+            "bn": 1
+          },
+          "known_daily_food": 9360,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Umbar-02",
+          "faction": "Umbar",
+          "side": "Evil",
+          "move": 10,
+          "models": 360,
+          "engines": 0,
+          "units": {
+            "mk": 360
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mk": 45
+          },
+          "objective": "Attack Gondor's coast and Pelargir by land; sea transport conditional",
+          "food_rates": {
+            "mk": 12
+          },
+          "known_daily_food": 4320,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Anduin-Vales-Men-01",
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "move": 6,
+          "models": 2520,
+          "engines": 0,
+          "units": {
+            "mil": 576,
+            "milbow": 504,
+            "husc": 480,
+            "huscbow": 480,
+            "huscshield": 480
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 8,
+            "milbow": 7,
+            "husc": 10,
+            "huscbow": 10,
+            "huscshield": 10
+          },
+          "objective": "Secure upper Anduin crossings; join Alliance against Mordor",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 2520,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Anduin-Vales-Men-02",
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "move": 12,
+          "models": 228,
+          "engines": 0,
+          "units": {
+            "rider": 144,
+            "out": 84
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "rider": 8,
+            "out": 7
+          },
+          "objective": "Secure upper Anduin crossings; join Alliance against Mordor",
+          "food_rates": {
+            "rider": 12,
+            "out": 12
+          },
+          "known_daily_food": 2736,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Other-Rhovanion-Northmen-01",
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "move": 6,
+          "models": 960,
+          "engines": 0,
+          "units": {
+            "mil": 216,
+            "milbow": 216,
+            "husc": 192,
+            "huscbow": 144,
+            "huscshield": 192
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 3,
+            "milbow": 3,
+            "husc": 4,
+            "huscbow": 3,
+            "huscshield": 4
+          },
+          "objective": "Screen Greenwood against Rhûn and Iron Hills Orcs",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 960,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Other-Rhovanion-Northmen-02",
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "move": 12,
+          "models": 78,
+          "engines": 0,
+          "units": {
+            "rider": 54,
+            "out": 24
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "rider": 3,
+            "out": 2
+          },
+          "objective": "Screen Greenwood against Rhûn and Iron Hills Orcs",
+          "food_rates": {
+            "rider": 12,
+            "out": 12
+          },
+          "known_daily_food": 936,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Iron-Hills-01",
+          "faction": "Iron Hills",
+          "side": "Good",
+          "move": 5,
+          "models": 3031,
+          "engines": 24,
+          "units": {
+            "dw": 384,
+            "dw2h": 336,
+            "dwa": 384,
+            "dwr": 336,
+            "dwr2h": 336,
+            "dwrbase": 384,
+            "anc": 224,
+            "iron": 224,
+            "khaz": 224,
+            "vault": 192,
+            "king": 7
+          },
+          "engine_profiles": {
+            "dball": 24
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 8,
+            "dw2h": 7,
+            "dwa": 8,
+            "dwr": 7,
+            "dwr2h": 7,
+            "dwrbase": 8,
+            "anc": 7,
+            "iron": 7,
+            "khaz": 7,
+            "vault": 8,
+            "king": 7,
+            "dball": 8
+          },
+          "objective": "Defeat Iron Hills Orcs; block Rhûn's northern incursions",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1
+          },
+          "known_daily_food": 3031,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Northern-Longbeards-01",
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "move": 5,
+          "models": 3031,
+          "engines": 24,
+          "units": {
+            "dw": 384,
+            "dw2h": 336,
+            "dwa": 384,
+            "dwr": 336,
+            "dwr2h": 336,
+            "dwrbase": 384,
+            "anc": 224,
+            "iron": 224,
+            "khaz": 224,
+            "vault": 192,
+            "king": 7
+          },
+          "engine_profiles": {
+            "dball": 24
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 8,
+            "dw2h": 7,
+            "dwa": 8,
+            "dwr": 7,
+            "dwr2h": 7,
+            "dwrbase": 8,
+            "anc": 7,
+            "iron": 7,
+            "khaz": 7,
+            "vault": 8,
+            "king": 7,
+            "dball": 8
+          },
+          "objective": "Defeat northern Orcs; secure northern passes",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1
+          },
+          "known_daily_food": 3031,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Blue-Mountains-Dwarves-01",
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "move": 5,
+          "models": 2205,
+          "engines": 15,
+          "units": {
+            "dw": 288,
+            "dw2h": 240,
+            "dwa": 240,
+            "dwr": 288,
+            "dwr2h": 240,
+            "dwrbase": 240,
+            "anc": 128,
+            "ered": 128,
+            "iron": 128,
+            "khaz": 160,
+            "vault": 120,
+            "king": 5
+          },
+          "engine_profiles": {
+            "dball": 15
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 6,
+            "dw2h": 5,
+            "dwa": 5,
+            "dwr": 6,
+            "dwr2h": 5,
+            "dwrbase": 5,
+            "anc": 4,
+            "ered": 4,
+            "iron": 4,
+            "khaz": 5,
+            "vault": 5,
+            "king": 5,
+            "dball": 5
+          },
+          "objective": "Join western Alliance march; engage northern Orcs threatening its communications",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "ered": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1
+          },
+          "known_daily_food": 2205,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Iron-Hills-Orcs-01",
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "move": 8,
+          "models": 1194,
+          "engines": 0,
+          "units": {
+            "blackshield": 144,
+            "gob": 288,
+            "gobbase": 216,
+            "gobbow": 288,
+            "prowler": 216,
+            "brood": 36,
+            "cave": 3,
+            "queen": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "blackshield": 2,
+            "gob": 4,
+            "gobbase": 3,
+            "gobbow": 4,
+            "prowler": 3,
+            "brood": 3,
+            "cave": 3,
+            "queen": 3
+          },
+          "objective": "Attack Iron Hills Dwarves; cooperate with Rhûn",
+          "food_rates": {
+            "blackshield": 1,
+            "gob": 1,
+            "gobbase": 1,
+            "gobbow": 1,
+            "prowler": 1,
+            "brood": null,
+            "cave": 5,
+            "queen": 4
+          },
+          "known_daily_food": 1179,
+          "unknown_profiles": [
+            "brood"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Iron-Hills-Orcs-02",
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "move": 10,
+          "models": 5,
+          "engines": 0,
+          "units": {
+            "balrog": 2,
+            "giant": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "balrog": 2,
+            "giant": 3
+          },
+          "objective": "Attack Iron Hills Dwarves; cooperate with Rhûn",
+          "food_rates": {
+            "balrog": 0,
+            "giant": 12
+          },
+          "known_daily_food": 36,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Iron-Hills-Orcs-03",
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "move": 12,
+          "models": 78,
+          "engines": 0,
+          "units": {
+            "bats": 72,
+            "dragon": 3,
+            "dragonmagic": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "bats": 4,
+            "dragon": 3,
+            "dragonmagic": 3
+          },
+          "objective": "Support local northern offensive; aerial capability conditional, no flight route assumed",
+          "food_rates": {
+            "bats": null,
+            "dragon": 20,
+            "dragonmagic": 20
+          },
+          "known_daily_food": 120,
+          "unknown_profiles": [
+            "bats"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Iron-Hills-Orcs-04",
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "move": 12,
+          "models": 129,
+          "engines": 0,
+          "units": {
+            "pack": 54,
+            "spider": 72,
+            "drake": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "pack": 3,
+            "spider": 4,
+            "drake": 3
+          },
+          "objective": "Attack Iron Hills Dwarves; cooperate with Rhûn",
+          "food_rates": {
+            "pack": 4,
+            "spider": 4,
+            "drake": 10
+          },
+          "known_daily_food": 534,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Northern-mountain-Orcs-01",
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "move": 8,
+          "models": 6862,
+          "engines": 0,
+          "units": {
+            "blackshield": 1152,
+            "gob": 1368,
+            "gobbase": 1368,
+            "gobbow": 1368,
+            "prowler": 1368,
+            "brood": 204,
+            "cave": 17,
+            "queen": 17
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "blackshield": 16,
+            "gob": 19,
+            "gobbase": 19,
+            "gobbow": 19,
+            "prowler": 19,
+            "brood": 17,
+            "cave": 17,
+            "queen": 17
+          },
+          "objective": "Attack northern Longbeards and disrupt Alliance northern passage",
+          "food_rates": {
+            "blackshield": 1,
+            "gob": 1,
+            "gobbase": 1,
+            "gobbow": 1,
+            "prowler": 1,
+            "brood": null,
+            "cave": 5,
+            "queen": 4
+          },
+          "known_daily_food": 6777,
+          "unknown_profiles": [
+            "brood"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Northern-mountain-Orcs-02",
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "move": 10,
+          "models": 17,
+          "engines": 0,
+          "units": {
+            "balrog": 1,
+            "giant": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "balrog": 1,
+            "giant": 16
+          },
+          "objective": "Attack northern Longbeards and disrupt Alliance northern passage",
+          "food_rates": {
+            "balrog": 0,
+            "giant": 12
+          },
+          "known_daily_food": 192,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Northern-mountain-Orcs-03",
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "move": 12,
+          "models": 374,
+          "engines": 0,
+          "units": {
+            "bats": 342,
+            "dragon": 16,
+            "dragonmagic": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "bats": 19,
+            "dragon": 16,
+            "dragonmagic": 16
+          },
+          "objective": "Support local northern offensive; aerial capability conditional, no flight route assumed",
+          "food_rates": {
+            "bats": null,
+            "dragon": 20,
+            "dragonmagic": 20
+          },
+          "known_daily_food": 640,
+          "unknown_profiles": [
+            "bats"
+          ],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Northern-mountain-Orcs-04",
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "move": 12,
+          "models": 682,
+          "engines": 0,
+          "units": {
+            "pack": 324,
+            "spider": 342,
+            "drake": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "pack": 18,
+            "spider": 19,
+            "drake": 16
+          },
+          "objective": "Attack northern Longbeards and disrupt Alliance northern passage",
+          "food_rates": {
+            "pack": 4,
+            "spider": 4,
+            "drake": 10
+          },
+          "known_daily_food": 2824,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Eastern-Dwarves-01",
+          "faction": "Eastern Dwarves",
+          "side": "Evil",
+          "move": 5,
+          "models": 7575,
+          "engines": 54,
+          "units": {
+            "dw": 912,
+            "dw2h": 864,
+            "dwa": 912,
+            "dwr": 864,
+            "dwr2h": 912,
+            "dwrbase": 912,
+            "anc": 544,
+            "iron": 608,
+            "khaz": 576,
+            "vault": 456,
+            "king": 15
+          },
+          "engine_profiles": {
+            "dball": 54
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 19,
+            "dw2h": 18,
+            "dwa": 19,
+            "dwr": 18,
+            "dwr2h": 19,
+            "dwrbase": 19,
+            "anc": 17,
+            "iron": 19,
+            "khaz": 18,
+            "vault": 19,
+            "king": 15,
+            "dball": 18
+          },
+          "objective": "Reinforce Rhûn against northern Dwarves, conditional on entry geography",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1
+          },
+          "known_daily_food": 7575,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Eastern-Dwarves-02",
+          "faction": "Eastern Dwarves",
+          "side": "Evil",
+          "move": 5,
+          "models": 7574,
+          "engines": 57,
+          "units": {
+            "dw": 864,
+            "dw2h": 912,
+            "dwa": 864,
+            "dwr": 912,
+            "dwr2h": 864,
+            "dwrbase": 912,
+            "anc": 608,
+            "iron": 576,
+            "khaz": 608,
+            "vault": 432,
+            "king": 22
+          },
+          "engine_profiles": {
+            "dball": 57
+          },
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "dw": 18,
+            "dw2h": 19,
+            "dwa": 18,
+            "dwr": 19,
+            "dwr2h": 18,
+            "dwrbase": 19,
+            "anc": 19,
+            "iron": 18,
+            "khaz": 19,
+            "vault": 18,
+            "king": 22,
+            "dball": 19
+          },
+          "objective": "Reinforce Mordor via Rhûn, conditional on entry geography",
+          "food_rates": {
+            "dw": 1,
+            "dw2h": 1,
+            "dwa": 1,
+            "dwr": 1,
+            "dwr2h": 1,
+            "dwrbase": 1,
+            "anc": 1,
+            "iron": 1,
+            "khaz": 1,
+            "vault": 1,
+            "king": 1
+          },
+          "known_daily_food": 7574,
+          "unknown_profiles": [],
+          "unknown_engine_crews": true
+        },
+        {
+          "id": "LA-Dorwinion-01",
+          "faction": "Dorwinion",
+          "side": "Neutral",
+          "move": 6,
+          "models": 8832,
+          "engines": 0,
+          "units": {
+            "east": 2928,
+            "eastbase": 2976,
+            "eastbow": 2928
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "east": 61,
+            "eastbase": 62,
+            "eastbow": 61
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "east": 1,
+            "eastbase": 1,
+            "eastbow": 1
+          },
+          "known_daily_food": 8832,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Dorwinion-02",
+          "faction": "Dorwinion",
+          "side": "Neutral",
+          "move": 10,
+          "models": 732,
+          "engines": 0,
+          "units": {
+            "eastc": 732
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "eastc": 61
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "eastc": 12
+          },
+          "known_daily_food": 8784,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Dunland-and-western-Enedwaith-01",
+          "faction": "Dunland and western Enedwaith",
+          "side": "Neutral",
+          "move": 6,
+          "models": 9840,
+          "engines": 0,
+          "units": {
+            "mil": 2808,
+            "milbow": 2808,
+            "wild": 1440,
+            "husc": 912,
+            "huscbow": 912,
+            "huscshield": 960
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 39,
+            "milbow": 39,
+            "wild": 20,
+            "husc": 19,
+            "huscbow": 19,
+            "huscshield": 20
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "wild": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 9840,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Dunland-and-western-Enedwaith-02",
+          "faction": "Dunland and western Enedwaith",
+          "side": "Neutral",
+          "move": 6,
+          "models": 9816,
+          "engines": 0,
+          "units": {
+            "mil": 2808,
+            "milbow": 2808,
+            "wild": 1368,
+            "husc": 960,
+            "huscbow": 960,
+            "huscshield": 912
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "ordinary_formations": {
+            "mil": 39,
+            "milbow": 39,
+            "wild": 19,
+            "husc": 20,
+            "huscbow": 20,
+            "huscshield": 19
+          },
+          "objective": "Uncommitted independent force; defend region if attacked; no automatic allegiance",
+          "food_rates": {
+            "mil": 1,
+            "milbow": 1,
+            "wild": 1,
+            "husc": 1,
+            "huscbow": 1,
+            "huscshield": 1
+          },
+          "known_daily_food": 9816,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Eagles-north",
+          "faction": "Great Eagles of the Northern Mountains",
+          "side": "Good",
+          "move": 12,
+          "models": 16,
+          "engines": 0,
+          "units": {
+            "Great Eagles of the Northern Mountains": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Northern air-capable force: reconnaissance and support northern Dwarves/Greenwood",
+          "conditional": true,
+          "food_rates": {
+            "Great Eagles of the Northern Mountains": 8
+          },
+          "known_daily_food": 128,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Eagles-iron",
+          "faction": "Great Eagles of the Northern Mountains",
+          "side": "Good",
+          "move": 12,
+          "models": 3,
+          "engines": 0,
+          "units": {
+            "Great Eagles of the Northern Mountains": 3
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Iron Hills air-capable force: reconnaissance and support Dwarves against local Orcs/Rhûn",
+          "conditional": true,
+          "food_rates": {
+            "Great Eagles of the Northern Mountains": 8
+          },
+          "known_daily_food": 24,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Fangorn Ents",
+          "faction": "Fangorn Ents",
+          "side": "Neutral",
+          "move": 8,
+          "models": 24,
+          "engines": 0,
+          "units": {
+            "Fangorn Ents": 24
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Independent; defend local region if threatened; no automatic allegiance",
+          "conditional": true,
+          "food_rates": {
+            "Fangorn Ents": 0
+          },
+          "known_daily_food": 0,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Entwives of the gardens and Dagorlad",
+          "faction": "Entwives of the gardens and Dagorlad",
+          "side": "Neutral",
+          "move": 8,
+          "models": 342,
+          "engines": 0,
+          "units": {
+            "Ent (WotR, p. 142)": 320,
+            "Entwives of the gardens and Dagorlad": 22
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Independent; defend local region if threatened; no automatic allegiance",
+          "conditional": true,
+          "food_rates": {
+            "Ent (WotR, p. 142)": 0,
+            "Entwives of the gardens and Dagorlad": 0
+          },
+          "known_daily_food": 0,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Druedain",
+          "faction": "Druedain",
+          "side": "Neutral",
+          "move": 5,
+          "models": 16,
+          "engines": 0,
+          "units": {
+            "Druedain": 16
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Independent; defend local region if threatened; no automatic allegiance",
+          "conditional": true,
+          "food_rates": {
+            "Druedain": 1
+          },
+          "known_daily_food": 16,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        },
+        {
+          "id": "LA-Forodwaith",
+          "faction": "Forodwaith",
+          "side": "Neutral",
+          "move": 6,
+          "models": 8,
+          "engines": 0,
+          "units": {
+            "Forodwaith": 8
+          },
+          "engine_profiles": {},
+          "heroes": [],
+          "hosts": [],
+          "objective": "Independent; defend local region if threatened; no automatic allegiance",
+          "conditional": true,
+          "food_rates": {
+            "Forodwaith": 1
+          },
+          "known_daily_food": 8,
+          "unknown_profiles": [],
+          "unknown_engine_crews": false
+        }
+      ]
+    }
+  ]
+}
