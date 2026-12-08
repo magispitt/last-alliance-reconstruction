@@ -34,20 +34,20 @@ def audit(s):
     return snapshot
 
 
-def policy(s, depot, faction, target=0, armies=None, reserve=0, buy_to=0, priority=0, max_days=30):
+def policy(s, depot, faction, target=0, armies=None, reserve=0, buy_to=0, priority=0, max_days=30, buy_assigned=False):
     """Target = fixed minimum or assigned active demand for a month, whichever greater.
     Explicit buy_to allows local market purchases; reserve protects source stock.
     Assignment plans inventory; it does not guarantee physical access by an army.
     """
     check(s['phase']=='orders' and depot in s['depots'] and faction in s['factions'],'Invalid supply policy')
-    check(all(core.integer(x) for x in (target,reserve,buy_to,priority,max_days)),'Invalid policy quantity')
+    check(all(core.integer(x) for x in (target,reserve,buy_to,priority,max_days)) and type(buy_assigned) is bool,'Invalid policy quantity')
     check(core.access(s,faction,s['depots'][depot]['owner'],'supply'),'Depot permission denied')
     armies=list(armies or [])
     check(len(set(armies))==len(armies) and all(k in s['armies'] for k in armies),'Invalid assigned armies')
     other={a for d,p in s.get('supply_policies',{}).items() if d!=depot for a in p['armies']}
     check(not other.intersection(armies),'Army assigned to two policies')
     check(all(core.access(s,faction,s['armies'][k]['faction'],'supply') for k in armies),'Army permission denied')
-    s.setdefault('supply_policies',{})[depot]=dict(faction=faction,target=target,armies=armies,reserve=reserve,buy_to=buy_to,priority=priority,max_days=max_days)
+    s.setdefault('supply_policies',{})[depot]=dict(faction=faction,target=target,armies=armies,reserve=reserve,buy_to=buy_to,priority=priority,max_days=max_days,buy_assigned=buy_assigned)
 
 
 def march(s,k,destination,purpose='march'):
@@ -70,7 +70,8 @@ def plan(s):
         targets[d]=max(p['target'],demand)
         reserve[d]=max(p['reserve'],demand)
         # Purchase only from the explicitly finite monthly local market.
-        q=min(max(0,p['buy_to']-depot['stock']),tools.destination_room(s,d),depot['market_left'],s['factions'][f]['cash'])
+        buy_target=max(p['buy_to'],demand if p.get('buy_assigned',False) else 0)
+        q=min(max(0,buy_target-depot['stock']),tools.destination_room(s,d),depot['market_left'],s['factions'][f]['cash'])
         if q: core.procure(s,f,d,q)
         notes.append(dict(depot=d,procured=q,target=targets[d],reserved=reserve[d],throughput_warning=demand>depot['modules']*core.MODULE))
     for d in ordered:
