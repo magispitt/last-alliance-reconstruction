@@ -1,0 +1,32 @@
+{
+  "base_sha256": {
+    "territorial_claims.json": "6270603ae48062e6464377c80b5dc8d38560fba0c914f700b5485d272b02ce56",
+    "geography_campaign_state.json": "159fc3891fabe54a572e5149e6fd0c7fca23d0fbeac99c7872571e225797265b",
+    "extended_board.json": "6c3dd8f5207b724cd9ebb1ca55a1043528c863560c24f7c914a05129bc0a1f67",
+    "extended_geometry.json": "3c64eddc22bb6c833a4a9ae4ddc28fe109c008cd7486a6dd546944bbb167e38a",
+    "economic_view.json": "bff98faac3328733a8a47cab84cdb103952f0a5cbd02ac91c41567311c862ef2",
+    "economic_review/hex_economy.csv": "bc79638d92a879d896af0deb47604b3f193a512dfa96ce54e5978906dda25a08",
+    "refine_geography.py": "f7b5d4429858de18579f43499d69ca110bf9bec759486efd17e4c6c40eae3770",
+    "refine_frontiers.py": "a4a4245711c3eb1622788d709c9953ca27cf88bd6feecfabe1e10f4a6f256c55",
+    "refine_northern_frontiers.py": "48cf99e5142a9d051bc60ee465c88fb91139fb0ea469c7bb77b1f8d262f13811"
+  },
+  "overlay_files": [
+    "complete_affiliations_v19.py",
+    "render_territories_v19.py",
+    "test_affiliations_v19.py",
+    "play.py",
+    "play.html",
+    "README.md",
+    "README_V19.md",
+    "START HERE.txt"
+  ],
+  "generated_sha256": {
+    "territorial_claims.json": "b97ff09d0acb5cd42b241794a3cf4f495432318c55a2049e55f882046004be50",
+    "geography_campaign_state.json": "3f687e8a565c528d76029f91334dc2ffcfe6e8c1614d9e60b5146180ec5bc9fa",
+    "economic_view.json": "22aa6e88e7ff94862296ce03f8878825fc7381557a64adc8ab0798de45a62910",
+    "territory_changes_v19.csv": "7f57390900ea76aefd1442edcacbe264eb5ce737cd19efe05985ddb80026d607",
+    "v19_revision_summary.json": "4fd7fc7a40c935126c700b47aaf571e891d52d98a389e7d697cbc007143f24d6",
+    "economic_review/affiliation_economy_v19.csv": "dd97b7f875f0b759637209ba880c6709c244c1d84adf44591db9c523adeec8aa"
+  },
+  "notes": "v19 generated files deterministic from restored v18 plus overlay. Map preview generated locally with Pillow."
+}
