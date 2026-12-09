@@ -1,3 +1,11 @@
+# Current owner priority — EVS v0.19 (2026-12-09)
+
+
+## Current playable EVS baseline — v0.19 (2026-12-09)
+Preserve the immutable v0.18 checkpoint. Restore with `python scripts/restore_evs_v18.py`, then run `python scripts/build_evs_v19.py --out campaigns/evs/v0.19-built --test`. The build generates exact checked v19 claims, opening state and fiscal layer from the v18 base and tracked v19 overlay; all six generated SHA-256 hashes were verified in an independent local build. All 80 ordinary columns mobilise at 100% provisions. See `campaigns/evs/v0.19/README_V19.md`, change log, economic comparison and preview. 25,497 classified land hexes have faction affiliation, including 491 disputed, 40 actors; 4,914 gaps assigned and 65 Mordor exterior hexes released. No change to original faction treasuries, incomes, armies, terrain, movement edges or population associations. Umbar coastal registration remains outstanding (do not invent shoreline). v19 fiscal potential is not adopted tax or manpower. For future work prioritise integrated engine functionality and multi-year playtest; avoid repeating historical research. No CI required.
+
+Prior queue retained below.
+
 # Current owner priority (2026-12-09)
 
 **Restore the committed EVS v0.18 snapshot, verify locally, then complete the campaign-level engine.** Actual source/data are in `checkpoints/evs-v18/` (89 original files, two excluded rights-review assets). Run `python scripts/restore_evs_v18.py --verify-only` and then `python scripts/restore_evs_v18.py`. See `docs/EVS_V18_RECOVERY_20261209.md`. Do not duplicate territorial or economic work from LA10. Do not initiate CI unnecessarily. Older queue follows for historical context.
