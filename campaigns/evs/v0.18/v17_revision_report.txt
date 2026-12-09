@@ -1,0 +1,85 @@
+{
+  "mordor_removed": 426,
+  "orc_expanded": 93,
+  "holes": [
+    {
+      "faction": "Native coastal Men of future Umbar",
+      "hexes": [
+        "EXT-Q+093-R+149",
+        "EXT-Q+094-R+149"
+      ]
+    },
+    {
+      "faction": "Forodwaith",
+      "hexes": [
+        "I2026-C044-R015"
+      ]
+    },
+    {
+      "faction": "Druedain",
+      "hexes": [
+        "I2026-C065-R082",
+        "I2026-C065-R083",
+        "I2026-C066-R082"
+      ]
+    },
+    {
+      "faction": "Druedain",
+      "hexes": [
+        "I2026-C066-R088",
+        "I2026-C067-R088"
+      ]
+    },
+    {
+      "faction": "Native Eriador Men",
+      "hexes": [
+        "I2026-C067-R033",
+        "I2026-C067-R034",
+        "I2026-C068-R032",
+        "I2026-C068-R033",
+        "I2026-C068-R031",
+        "I2026-C069-R032",
+        "I2026-C069-R033",
+        "I2026-C069-R034",
+        "I2026-C068-R030",
+        "I2026-C069-R031",
+        "I2026-C068-R029",
+        "I2026-C069-R030",
+        "I2026-C068-R028",
+        "I2026-C069-R029",
+        "I2026-C068-R027",
+        "I2026-C069-R028",
+        "I2026-C068-R026"
+      ]
+    },
+    {
+      "faction": "Greenwood",
+      "hexes": [
+        "I2026-C134-R037",
+        "I2026-C135-R037",
+        "I2026-C135-R038",
+        "I2026-C136-R037"
+      ]
+    },
+    {
+      "faction": "Northmen",
+      "hexes": [
+        "I2026-C158-R025"
+      ]
+    }
+  ],
+  "skipped_holes": [],
+  "changed_unique": 550,
+  "mordor_destinations": {
+    "Entwives of the gardens and Dagorlad": 176,
+    "population_unknown": 244,
+    "population_associated": 6
+  },
+  "orc_terrain": {
+    "mountain": 7,
+    "hills": 3,
+    "tundra": 80,
+    "forest": 3
+  }
+}
+{'population_unknown': 2758, 'claim': 18567, 'local_authority': 1482, 'anchored': 43, 'population_associated': 2156, 'disputed': 491}

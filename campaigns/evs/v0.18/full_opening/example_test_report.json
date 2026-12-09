@@ -1,0 +1,11 @@
+{
+  "army": "EVS-Rhun-04",
+  "origin": "EXT-Q+196-R+055",
+  "destination": "EXT-Q+194-R+054",
+  "models": 8496,
+  "turns": 2,
+  "first": "muster",
+  "second": "24-mile move",
+  "food": 509760,
+  "coverage": 100
+}

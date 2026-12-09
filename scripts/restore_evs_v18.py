@@ -36,7 +36,7 @@ def main():
         if bundle.stat().st_size != m["size_bytes"] or digest(bundle.read_bytes()) != m["bundle_sha256"]:
             raise ValueError("Bundle integrity failure")
         repo = tmp / "snapshot"
-        git("clone", "--quiet", "--branch", "evs-v18-import", bundle, repo)
+        git("-c", "core.autocrlf=false", "clone", "--quiet", "--branch", "evs-v18-import", bundle, repo)
         if git("rev-parse", "HEAD", cwd=repo).decode().strip() != m["snapshot_commit"]:
             raise ValueError("Unexpected snapshot commit")
         source = repo / "campaigns" / "evs" / "v0.18"

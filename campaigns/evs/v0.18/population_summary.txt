@@ -1,0 +1,172 @@
+{
+  "status": {
+    "population_unknown": 2586,
+    "claim": 18876,
+    "local_authority": 1300,
+    "anchored": 43,
+    "population_associated": 2201,
+    "disputed": 491
+  },
+  "old_control": {
+    "Lindon": 714,
+    "Blue Mountains Dwarves": 11,
+    "Native Eriador Men": 1597,
+    "Men of Eryn Vorn": 248,
+    "Dunlending ancestors": 294,
+    "Eregion": 251,
+    "Western coastal Men": 257,
+    "White Mountains and Calenardhon": 129,
+    "Bruinen valley local inhabitants": 23,
+    "Khazad-dum": 11,
+    "Northmen": 1265,
+    "Lorinand": 36,
+    "Lower Anduin Men": 333,
+    "Mainland Numenoreans": 49,
+    "Harad": 3234,
+    "Men of Anorien and Ithilien": 156,
+    "Greenwood": 604,
+    "Harondor Men": 223,
+    "Mordor": 1992,
+    "Dorwinion": 456,
+    "Khand": 2155,
+    "Rhun": 3255,
+    "Native coastal Men of future Umbar": 396,
+    "Central Anduin frontier Men": 7,
+    "Northern Longbeards": 7,
+    "Iron Hills": 11,
+    "Iron Hills Orcs": 19,
+    "Northern mountain Orcs": 19,
+    "Calenardhon allies": 19
+  },
+  "claims": {
+    "Lindon": 704,
+    "Blue Mountains Dwarves": 76,
+    "Forodwaith": 877,
+    "Men of Eryn Vorn": 189,
+    "Native Eriador Men": 1960,
+    "Mainland Numenoreans": 24,
+    "Dunlending ancestors": 274,
+    "Druedain": 192,
+    "Western coastal Men": 247,
+    "Eregion": 219,
+    "White Mountains and Calenardhon": 103,
+    "Fangorn Ents": 67,
+    "Khazad-dum": 107,
+    "Bruinen valley local inhabitants": 24,
+    "Northern Longbeards": 20,
+    "Lower Anduin Men": 377,
+    "Lorinand": 32,
+    "Northmen": 981,
+    "Harad": 3524,
+    "Calenardhon allies": 37,
+    "Harondor Men": 400,
+    "Central Anduin frontier Men": 25,
+    "Men of Anorien and Ithilien": 139,
+    "Greenwood": 1003,
+    "Entwives of the gardens and Dagorlad": 164,
+    "Mordor": 1863,
+    "Northern mountain Orcs": 31,
+    "Iron Hills Orcs": 47,
+    "Iron Hills": 30,
+    "Dorwinion": 485,
+    "Rhun": 3181,
+    "Khand": 2774,
+    "Native coastal Men of future Umbar": 534
+  },
+  "protected": 43,
+  "seeds": 83,
+  "factions": 33,
+  "terrain_overrides": 729,
+  "affected_edges": 2361
+}
+{
+  "Blue Mountains Dwarves": {
+    "claim": 20,
+    "population_associated": 4
+  },
+  "Bruinen valley local inhabitants": {
+    "claim": 7,
+    "population_associated": 5
+  },
+  "Calenardhon local communities": {
+    "population_associated": 423
+  },
+  "Dorwinion": {
+    "claim": 1
+  },
+  "Druedain": {
+    "local_authority": 192,
+    "population_associated": 91
+  },
+  "Dunlending ancestors": {
+    "claim": 21
+  },
+  "Entwives of the gardens and Dagorlad": {
+    "local_authority": 164
+  },
+  "Eregion": {
+    "claim": 81,
+    "population_associated": 23
+  },
+  "Fangorn Ents": {
+    "local_authority": 67,
+    "population_associated": 1
+  },
+  "Forodwaith": {
+    "local_authority": 877,
+    "population_associated": 97
+  },
+  "Iron Hills peoples (Dwarves / Orcs)": {
+    "population_associated": 164
+  },
+  "Khazad-dum": {
+    "claim": 29,
+    "population_associated": 4
+  },
+  "Lindon": {
+    "claim": 156,
+    "population_associated": 158
+  },
+  "Lorinand": {
+    "claim": 10,
+    "population_associated": 4
+  },
+  "Lower Anduin Men": {
+    "population_associated": 15
+  },
+  "Men of Anorien and Ithilien": {
+    "claim": 6,
+    "population_associated": 17
+  },
+  "Men of Eryn Vorn": {
+    "claim": 7
+  },
+  "Mordor": {
+    "population_associated": 59
+  },
+  "Mountain peoples (affiliation uncertain)": {
+    "population_associated": 4
+  },
+  "Native Eriador Men": {
+    "claim": 480,
+    "population_associated": 50
+  },
+  "Northern mountain peoples (Dwarves / Orcs)": {
+    "population_associated": 597
+  },
+  "Northmen": {
+    "claim": 111,
+    "population_associated": 231
+  },
+  "Western coastal Men": {
+    "claim": 23,
+    "population_associated": 63
+  },
+  "White Mountains and Calenardhon": {
+    "claim": 25,
+    "population_associated": 182
+  },
+  "White Mountains local communities": {
+    "population_associated": 9
+  }
+}

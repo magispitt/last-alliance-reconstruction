@@ -1,0 +1,1 @@
+PASS deterministic v0.17 reproduction, geography, unchanged fiscal/roster/edge ledgers, protected sites, 80 columns mobilised with 100% provisions in 6.94 s

@@ -1,0 +1,52 @@
+MIDDLE-EARTH CAMPAIGN — Full EVS playtest v0.17
+
+1. Extract the entire ZIP into its own folder.
+2. Install Python 3.10+ if needed (https://www.python.org/downloads/).
+3. Double-click Start Campaign.bat on Windows. Keep its window open.
+   On Mac/Linux, run python3 play.py from the extracted folder.
+4. The original full March SA1693 campaign opens on first launch.
+   For the revised geographical boundaries (including expanded inhabited territories and four local neutral authorities), click Geography-based start (this replaces
+   the current scenario after confirmation and backs up any existing save).
+   Select Current military control to see the boundaries used by the game.
+   Geographical claims and Population associations are reference layers; they do not change old saves. See TERRITORY_RATIONALE.md for every change.
+   The optional tutorial is NOT required. Choose any faction from Command.
+5. Select an army, find it on the map, click Mobilise, Preview, then End turn.
+6. When active, select a destination, Check march route and March to selected hex.
+   Preview before committing. An authorised route is not a guarantee of food.
+7. Use Logistics to buy or ship provisions, found depots and set recurring relays.
+8. Campaign overview shows objective control and the conditional reserve pool.
+   Diplomacy and construction includes labelled referee controls. These apply
+   only after agreement, and never replace external tabletop battle outcomes.
+9. Every resolution autosaves; Undo last resolution restores the prior state.
+
+FULL CAMPAIGN
+31,128 map cells; 23,633 scenario land cells and 67,990 provisional edges.
+29 original factions (33 political actors in the geography-based start), 80 ordinary columns, 493,559 models and 795 engines.
+7 conditional/delayed columns, 8,954 additional models and 396 engines; the
+whole source inventory is tracked (502,513 models). No free reserve treasury.
+The optional broader map permits travel/freight through unassigned ordinary
+land; new river crossings are hypotheses, not historical facts. No free
+provisions, automatic control or automatic access through neutral-owned land. The four new local authorities have zero cash and income, and their existing special-force rosters remain conditional.
+Use Strict map start to retain the more conservative old board. The strict
+start does not have the new reserve pool or full-campaign adjudication metadata.
+
+All 80 ordinary columns now have approved upkeep. Spider broods 4 SP/day,
+bat swarms 1, Sauron and Balrogs 0; siege engines require 3 SP/day for
+three crew. No manual crew entries needed for relief arrivals. Crew rations
+are extra demand, not new combat models. Opening trial market limits have
+been adjusted and one extra Mordor depot module paid from its treasury.
+No extra food granted. Record mountain route decisions only on registered
+review links.
+
+The game is a local referee-controlled sandbox, not automatic AI opponents.
+All battles require external resolution. Ordinary model outcome entry has a
+button; exact Lost Battles counter partitions still use advanced referee JSON.
+The referee may record conditional arrivals and a final campaign verdict.
+The proposed objectives track control, not a fixed automatic victory algorithm.
+
+SAVES
+Autosave campaign-save.json; one-resolution backup campaign-save-undo.json.
+New full campaign / Load save creates previous-campaign.json if a save existed.
+New campaign does not migrate old saves automatically; keep a separate backup.
+The game is local and not published online. Windows launcher/browser interaction
+not tested on Windows; local HTTP integration and JavaScript syntax tested.
