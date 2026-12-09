@@ -1,3 +1,7 @@
+# Current owner priority (2026-12-09)
+
+**Preserve and import the recovered full EVS v0.18 campaign, then complete the campaign-level engine.** See `docs/EVS_V18_RECOVERY_20261209.md` and `scripts/import_evs_v18.py`. Do not duplicate territorial or economic work from LA10; exact archive verified locally, bytes not yet committed. Do not initiate CI unnecessarily. Older queue follows for historical context.
+
 # Last Alliance — next productive work packages
 
 **Updated 2026-11-24 by an interactive ChatGPT repository-access test.** This is a *work queue*, not historical evidence, an assertion that CI has passed on the latest HEAD, or a completed deliverable. Governing historical safeguards: `AGENTS.md`, `docs/RESEARCH_PROTOCOL.md`, `docs/DELIVERY_ROADMAP.md`. Frozen Step3Q/Step4D numerical source models must not be silently modified.
