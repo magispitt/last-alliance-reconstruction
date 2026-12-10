@@ -1,0 +1,117 @@
+Policy,Method,Region,Unrepresented target pct,Prior horse ceiling,Prior engine ceiling,Points,Personnel,Riders,Horse requirement,Engines,Vehicles,Annual SP,Strategic cards,Candidate bundles,Ordinary formations assigned,Banner cards assigned,Solver status
+integrated,B,Lindon,0,5610,0,616395,54616,2724,3405,0,0,30871700,616,334,1365,76,0
+integrated,C,Lindon,0,5610,0,1011720,89696,4476,5595,0,0,50710180,1011,549,2242,126,0
+continuity,B,Lindon,0,5610,0,616395,54616,2724,3405,0,0,30871700,616,334,1365,76,0
+continuity,C,Lindon,0,5610,0,1011720,89696,4476,5595,0,0,50710180,1011,549,2242,126,0
+integrated,B,Eregion,0,1755,0,192745,17766,516,645,0,0,8556330,192,106,431,23,0
+integrated,C,Eregion,0,1755,0,305625,28082,864,1080,0,0,13718890,305,167,684,37,0
+continuity,B,Eregion,0,1755,0,192745,17766,516,645,0,0,8556330,192,106,431,23,0
+continuity,C,Eregion,0,1755,0,304565,28082,816,1020,0,0,13526170,304,167,682,37,0
+integrated,B,Lórinand,0,90,0,27020,2978,48,60,0,0,1279690,26,14,66,2,0
+integrated,C,Lórinand,0,90,0,39710,4378,72,90,0,0,1887050,39,20,97,4,0
+continuity,B,Lórinand,0,90,0,27020,2978,48,60,0,0,1279690,26,14,66,2,0
+continuity,C,Lórinand,0,90,0,39710,4378,72,90,0,0,1887050,39,20,97,4,0
+integrated,B,Khazad-dûm,0,0,9,27855,3381,0,0,6,0,1234065,27,14,77,3,0
+integrated,C,Khazad-dûm,0,0,9,46815,5577,0,0,0,0,2035605,46,24,127,6,0
+continuity,B,Khazad-dûm,0,0,9,27855,3381,0,0,6,0,1234065,27,14,77,3,0
+continuity,C,Khazad-dûm,0,0,9,46815,5577,0,0,0,0,2035605,46,24,127,6,0
+integrated,B,Mainland Númenóreans,0,0,27,8080,1392,0,0,0,0,508080,8,4,29,1,0
+integrated,C,Mainland Númenóreans,0,0,27,15720,2673,0,0,15,0,975645,15,8,56,2,0
+continuity,B,Mainland Númenóreans,0,0,27,8080,1392,0,0,0,0,508080,8,4,29,1,0
+continuity,C,Mainland Númenóreans,0,0,27,15720,2673,0,0,15,0,975645,15,8,56,2,0
+integrated,B,Native Eriador Men,5,0,0,160185,36528,0,0,0,0,13332720,160,78,546,30,0
+integrated,C,Native Eriador Men,5,0,0,281495,64128,0,0,0,0,23406720,281,137,959,54,0
+continuity,B,Native Eriador Men,5,0,0,160185,36528,0,0,0,0,13332720,160,78,546,30,0
+continuity,C,Native Eriador Men,5,0,0,281495,64128,0,0,0,0,23406720,281,137,959,54,0
+integrated,B,Northmen,0,4725,0,23670,2250,786,983,0,0,3977040,23,12,67,2,0
+integrated,C,Northmen,0,4725,0,101290,9498,3354,4193,0,0,16933080,101,51,286,15,0
+continuity,B,Northmen,0,4725,0,23670,2250,786,983,0,0,3977040,23,12,67,2,0
+continuity,C,Northmen,0,4725,0,100425,9498,3306,4133,0,0,16740360,100,51,284,15,0
+integrated,B,Mordor,0,0,213,380340,65983,3258,0,91,0,29051810,380,184,1320,74,0
+integrated,C,Mordor,0,0,213,876615,152200,7578,0,210,0,67101965,876,427,3066,174,0
+continuity,B,Mordor,0,0,213,380340,65983,3258,0,91,0,29051810,380,184,1320,74,0
+continuity,C,Mordor,0,0,213,876615,152200,7578,0,210,0,67101965,876,427,3066,174,0
+integrated,B,Harad,0,25245,0,309835,29629,7308,7995,0,29,41971715,309,146,976,60,0
+integrated,C,Harad,0,25245,0,1035680,99148,24480,26775,0,92,140284100,1035,494,3321,206,0
+continuity,B,Harad,0,25245,0,309835,29629,7308,7995,0,29,41971715,309,146,976,60,0
+continuity,C,Harad,0,25245,0,1043920,99149,24468,25245,0,93,140291035,1043,502,3321,208,0
+integrated,B,Khand,0,46371,0,374675,32666,9612,12653,0,319,53076840,374,175,1587,2,0
+integrated,C,Khand,0,46371,0,1375425,119908,35292,46459,0,1172,194874960,1375,641,5827,2,0
+continuity,B,Khand,0,46371,0,374675,32666,9612,12653,0,319,53076840,374,175,1587,2,0
+continuity,C,Khand,0,46371,0,1373775,119900,35184,46328,0,1174,194454480,1373,640,5822,3,0
+integrated,B,Dunlending ancestors,2,0,0,70795,18672,0,0,0,0,6815280,70,34,272,14,0
+integrated,C,Dunlending ancestors,2,0,0,86125,22704,0,0,0,0,8286960,86,42,331,16,0
+continuity,B,Dunlending ancestors,2,0,0,70795,18672,0,0,0,0,6815280,70,34,272,14,0
+continuity,C,Dunlending ancestors,2,0,0,86125,22704,0,0,0,0,8286960,86,42,331,16,0
+integrated,B,Men of Eryn Vorn,2,0,0,8930,2328,0,0,0,0,849720,8,5,34,1,0
+integrated,C,Men of Eryn Vorn,2,0,0,18280,4776,0,0,0,0,1743240,18,9,70,3,0
+continuity,B,Men of Eryn Vorn,2,0,0,8930,2328,0,0,0,0,849720,8,5,34,1,0
+continuity,C,Men of Eryn Vorn,2,0,0,18280,4776,0,0,0,0,1743240,18,9,70,3,0
+integrated,B,Hostile Mountain Men,2,0,0,33700,9528,0,0,0,0,3477720,33,17,139,8,0
+integrated,C,Hostile Mountain Men,2,0,0,63455,17976,0,0,0,0,6561240,63,31,262,17,0
+continuity,B,Hostile Mountain Men,2,0,0,33700,9528,0,0,0,0,3477720,33,17,139,8,0
+continuity,C,Hostile Mountain Men,2,0,0,63455,17976,0,0,0,0,6561240,63,31,262,17,0
+integrated,B,Iron Hills,0,0,9,27895,3364,0,0,6,0,1227860,27,14,77,2,0
+integrated,C,Iron Hills,0,0,9,47325,5646,0,0,3,0,2060790,47,24,129,6,0
+continuity,B,Iron Hills,0,0,9,27895,3364,0,0,6,0,1227860,27,14,77,2,0
+continuity,C,Iron Hills,0,0,9,47325,5646,0,0,3,0,2060790,47,24,129,6,0
+integrated,B,Northern Longbeards,0,0,9,27785,3380,0,0,6,0,1233700,27,14,77,2,0
+integrated,C,Northern Longbeards,0,0,9,46580,5642,0,0,9,0,2059330,46,23,128,6,0
+continuity,B,Northern Longbeards,0,0,9,27785,3380,0,0,6,0,1233700,27,14,77,2,0
+continuity,C,Northern Longbeards,0,0,9,46580,5642,0,0,9,0,2059330,46,23,128,6,0
+integrated,B,Iron Hills Orcs,5,0,0,4350,936,0,0,0,0,345290,4,3,15,0,0
+integrated,C,Iron Hills Orcs,5,0,0,8320,1728,0,0,0,0,664300,8,4,29,0,0
+continuity,B,Iron Hills Orcs,5,0,0,4350,936,0,0,0,0,345290,4,3,15,0,0
+continuity,C,Iron Hills Orcs,5,0,0,8320,1728,0,0,0,0,664300,8,4,29,0,0
+integrated,B,Northern mountain Orcs,5,0,0,22130,4608,0,0,0,0,1777185,22,11,76,0,0
+integrated,C,Northern mountain Orcs,5,0,0,43455,9072,0,0,0,0,3501810,43,22,150,0,0
+continuity,B,Northern mountain Orcs,5,0,0,22130,4608,0,0,0,0,1777185,22,11,76,0,0
+continuity,C,Northern mountain Orcs,5,0,0,43455,9072,0,0,0,0,3501810,43,22,150,0,0
+integrated,B,Rhûn,0,46575,0,815100,61740,21612,27015,0,0,109307280,815,392,2637,163,0
+integrated,C,Rhûn,0,46575,0,2459680,186324,65220,81525,0,0,329866560,2459,1183,7958,493,0
+continuity,B,Rhûn,0,46575,0,815100,61740,21612,27015,0,0,109307280,815,392,2637,163,0
+continuity,C,Rhûn,0,46575,0,1851810,186336,37248,46560,0,0,217563360,1851,878,6210,324,0
+integrated,B,Greenwood,2,0,0,497495,61234,0,0,0,0,22350410,497,254,1293,80,0
+integrated,C,Greenwood,2,0,0,718955,88514,0,0,0,0,32307610,718,368,1873,117,0
+continuity,B,Greenwood,2,0,0,497495,61234,0,0,0,0,22350410,497,254,1293,80,0
+continuity,C,Greenwood,2,0,0,718955,88514,0,0,0,0,32307610,718,368,1873,117,0
+integrated,B,Blue Mountains Dwarves,0,0,6,20195,2462,0,0,3,0,898630,20,11,56,1,0
+integrated,C,Blue Mountains Dwarves,0,0,6,34120,4081,0,0,0,0,1489565,34,17,94,1,0
+continuity,B,Blue Mountains Dwarves,0,0,6,20195,2462,0,0,3,0,898630,20,11,56,1,0
+continuity,C,Blue Mountains Dwarves,0,0,6,34120,4081,0,0,0,0,1489565,34,17,94,1,0
+integrated,B,Calenardhon allies,15,0,0,9895,2304,0,0,0,0,840960,9,5,35,1,0
+integrated,C,Calenardhon allies,15,0,0,17835,4104,0,0,0,0,1497960,17,9,62,3,0
+continuity,B,Calenardhon allies,15,0,0,9895,2304,0,0,0,0,840960,9,5,35,1,0
+continuity,C,Calenardhon allies,15,0,0,17835,4104,0,0,0,0,1497960,17,9,62,3,0
+integrated,B,Dorwinion,0,1590,0,111365,12540,1260,1575,0,0,9636000,111,55,340,22,0
+integrated,C,Dorwinion,0,1590,0,225660,25476,2532,3165,0,0,19464720,225,111,689,45,0
+continuity,B,Dorwinion,0,1590,0,111365,12540,1260,1575,0,0,9636000,111,55,340,22,0
+continuity,C,Dorwinion,0,1590,0,197570,25476,1236,1545,0,0,14261280,197,97,608,39,0
+integrated,B,Lower Anduin Men,5,0,0,96175,21912,0,0,0,0,7997880,96,47,327,19,0
+integrated,C,Lower Anduin Men,5,0,0,169265,38544,0,0,0,0,14068560,169,83,576,34,0
+continuity,B,Lower Anduin Men,5,0,0,96175,21912,0,0,0,0,7997880,96,47,327,19,0
+continuity,C,Lower Anduin Men,5,0,0,169265,38544,0,0,0,0,14068560,169,83,576,34,0
+integrated,B,Men of Anórien and Ithilien,5,0,0,53170,12120,0,0,0,0,4423800,53,26,181,11,0
+integrated,C,Men of Anórien and Ithilien,5,0,0,93470,21312,0,0,0,0,7778880,93,46,318,19,0
+continuity,B,Men of Anórien and Ithilien,5,0,0,53170,12120,0,0,0,0,4423800,53,26,181,11,0
+continuity,C,Men of Anórien and Ithilien,5,0,0,93470,21312,0,0,0,0,7778880,93,46,318,19,0
+integrated,B,Western coastal Men,5,0,0,34845,7968,0,0,0,0,2908320,34,17,119,7,0
+integrated,C,Western coastal Men,5,0,0,61080,13944,0,0,0,0,5089560,61,30,208,13,0
+continuity,B,Western coastal Men,5,0,0,34845,7968,0,0,0,0,2908320,34,17,119,7,0
+continuity,C,Western coastal Men,5,0,0,61080,13944,0,0,0,0,5089560,61,30,208,13,0
+integrated,B,Harondor Men,5,0,0,5305,1224,0,0,0,0,446760,5,3,18,1,0
+integrated,C,Harondor Men,5,0,0,9205,2112,0,0,0,0,770880,9,5,31,2,0
+continuity,B,Harondor Men,5,0,0,5305,1224,0,0,0,0,446760,5,3,18,1,0
+continuity,C,Harondor Men,5,0,0,9205,2112,0,0,0,0,770880,9,5,31,2,0
+integrated,B,Central Anduin frontier Men,35,0,0,280,72,0,0,0,0,26280,0,1,1,0,0
+integrated,C,Central Anduin frontier Men,35,0,0,280,72,0,0,0,0,26280,0,1,1,0,0
+continuity,B,Central Anduin frontier Men,35,0,0,280,72,0,0,0,0,26280,0,1,1,0,0
+continuity,C,Central Anduin frontier Men,35,0,0,280,72,0,0,0,0,26280,0,1,1,0,0
+integrated,B,Native peoples of future Umbar,5,0,0,34050,7776,0,0,0,0,2838240,34,17,116,7,0
+integrated,C,Native peoples of future Umbar,5,0,0,60145,13704,0,0,0,0,5001960,60,30,205,12,0
+continuity,B,Native peoples of future Umbar,5,0,0,34050,7776,0,0,0,0,2838240,34,17,116,7,0
+continuity,C,Native peoples of future Umbar,5,0,0,60145,13704,0,0,0,0,5001960,60,30,205,12,0
+integrated,B,Bruinen valley local inhabitants,5,0,0,2320,552,0,0,0,0,201480,2,2,8,1,0
+integrated,C,Bruinen valley local inhabitants,5,0,0,4270,984,0,0,0,0,359160,4,3,15,2,0
+continuity,B,Bruinen valley local inhabitants,5,0,0,2320,552,0,0,0,0,201480,2,2,8,1,0
+continuity,C,Bruinen valley local inhabitants,5,0,0,4270,984,0,0,0,0,359160,4,3,15,2,0
