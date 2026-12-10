@@ -1,5 +1,14 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
+## Latest checkpoint — v0.43d (2026-12-10)
+Read [institutions, rules, Rhun and horses](runs/2026-12-10-v43d-institutions-rules-horses.md) first. Direct printed WotR pp60,86–90,132,194–195 and Battlehosts pp4–5 audit: command models replace ordinary soldiers; Battlehost rarity exemption verified; printed F/F exact-thousand allowance discrepancies found; duplicate card reserves are strategic house rule, not printed tabletop legality. Rhun candidate Khandish Mercenary Raiders analogue verified and tested in 12 successful B/C solves (settled/mixed/pastoral, full or no paid priest/Dragon Knight). No profile approval or new accepted parameters. Horse counts/90-day feed sensitivities calculated for A/B/C v42 and v43b. Full command counts quantified for Rhun/Khand/Dorwinion and selected Dwarf profiles.
+- [Rhun full-command analogue data](reference/v43d_rhun_analogue.csv)
+- [Rhun regular-command analogue data](reference/v43d_rhun_regular_command.csv)
+- [Horse demand scenarios](reference/v43d_horse_demand.csv)
+- [Tested Rhun solver wrapper](scripts/v43d_rhun.py)
+Next: verify remaining profile command options and source-based institution counts; ask approval for light cavalry analogue before adopting; develop independent horse supply and siege assets, explicit tabletop partition F/F legality; integrate selected scenarios and validate. No roster promotion, main/live state untouched, original ZIP not uploaded. Prior sections are historical checkpoints.
+
+
 ## Latest checkpoint — v0.43b/c (2026-12-10)
 Read [all-region replay and sensitivity](runs/2026-12-10-v43b-formation-sensitivity.md) and [targeted resource and institution tests](runs/2026-12-10-v43c-targeted-sensitivity.md) first. v42 reproduced exactly across six CSVs (2115 rows) using the included workbook and current state's ZIP member. The previous replay blocker is resolved locally. 58 B/C regional re-solves and 22 independent targeted B/C solves completed. All conditional, no approval/promotion. Main and live campaign unchanged. 
 Repository-native data for continuation:
