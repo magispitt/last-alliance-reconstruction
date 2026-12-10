@@ -1,0 +1,4 @@
+Policy,Active proxy people,Monthly military demand SP,Annual military purchases SP,Annual civilian dispatch and public purchase transfer,Annual freight SP,Annual delivered rations,Annual civilian shortfall rations
+baseline,285745,13320450,150262125,18304581,22508400,16050330,451273861
+two_fixed,309572,15999150,179349975,13011327,9427985,11978587,66842695
+two_coupled,285347,13325670,150324765,18332483,22465863,16079885,237332795
