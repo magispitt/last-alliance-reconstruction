@@ -1,5 +1,16 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
+## Latest checkpoint — v0.43b/c (2026-12-10)
+Read [all-region replay and sensitivity](runs/2026-12-10-v43b-formation-sensitivity.md) and [targeted resource and institution tests](runs/2026-12-10-v43c-targeted-sensitivity.md) first. v42 reproduced exactly across six CSVs (2115 rows) using the included workbook and current state's ZIP member. The previous replay blocker is resolved locally. 58 B/C regional re-solves and 22 independent targeted B/C solves completed. All conditional, no approval/promotion. Main and live campaign unchanged. 
+Repository-native data for continuation:
+- [v42/v43b formation counts](reference/v42_v43b_formation_counts.csv): 232 regional/profile rows (A/B/C original and B/C test).
+- [Original ordinary profile inputs](reference/v42_ordinary_profile_inputs.csv): 222 rows, costs, company sizes, personnel, mounts, assets, provision rates, weights and host counts.
+- [Regional differences](reference/v43b_regional_diffs.csv): all 58 B/C cases, points, personnel, mounted and provisions.
+- [Targeted cases](reference/v43c_targeted_sensitivity.csv): 22 solves, crew sensitivity, vehicle caps, champion cap, Rhun 15% heavy.
+- [Broad-role wrapper](scripts/v43b_sensitivity.py) and [targeted wrapper](scripts/v43c_targeted.py); require original v42 optimizer and source workbook/state. Original full ZIP still not uploaded due public repo/third-party content. Readbacks and aggregate checks passed.
+Prior research is also in branch research/lb-full-fv-conversion-20261206, especially research/proposals/EVS_LA_*; do not overwrite it. Continue from PR #9 and append dated records. The section below is preserved historical intake context, not the latest status.
+
+
 ## START HERE for subsequent chats
 This is the War of the Elves and Sauron (SA 1693–1701) project, not the separate SA 3429–3441 Last Alliance Step 3Q reconstruction on main. Keep them distinct. User explicitly requests that findings and handoffs be persisted in GitHub continuously so they need not manually transfer chat outputs. At each substantive research pass, read this branch and prior notes, append a dated evidence/run record and commit before reporting completion; use reviewable PRs for substantive baseline changes. Do not overwrite accepted values or run unrelated workflows. No automatic merge. The current branch is research/evs-v43-composition.
 
