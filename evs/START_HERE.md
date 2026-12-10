@@ -1,5 +1,12 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
+## Latest checkpoint — v0.43e (2026-12-10)
+Read [command and resource audit](runs/2026-12-10-v43e-command-and-resource-audit.md) first. Verified 99/100 ordinary profile prices from printed WotR. All 174 command-policy solves passed tested constraints with fixed host command preserved and corrected numerical F/F ceiling. 604 horse-stock thresholds and siege staffing sensitivities recorded. Independent experiments only, no baseline promotion.
+- [Command costs](reference/v43e_command_costs.csv) and [174 regional results](reference/v43e_command_results.csv)
+- [Horse-stock thresholds](reference/v43e_horse_stock_thresholds.csv) and [siege staffing](reference/v43e_siege_crew_sensitivity.csv)
+- [Command solver wrapper](scripts/v43e_command.py)
+Next: select defensible institutional constraints, integrate approved role and resource changes, validate legal tactical partition and operational mobilization. Original archive needed for full replay; main/live state unchanged.
+
 ## Latest checkpoint — v0.43d (2026-12-10)
 Read [institutions, rules, Rhun and horses](runs/2026-12-10-v43d-institutions-rules-horses.md) first. Direct printed WotR pp60,86–90,132,194–195 and Battlehosts pp4–5 audit: command models replace ordinary soldiers; Battlehost rarity exemption verified; printed F/F exact-thousand allowance discrepancies found; duplicate card reserves are strategic house rule, not printed tabletop legality. Rhun candidate Khandish Mercenary Raiders analogue verified and tested in 12 successful B/C solves (settled/mixed/pastoral, full or no paid priest/Dragon Knight). No profile approval or new accepted parameters. Horse counts/90-day feed sensitivities calculated for A/B/C v42 and v43b. Full command counts quantified for Rhun/Khand/Dorwinion and selected Dwarf profiles.
 - [Rhun full-command analogue data](reference/v43d_rhun_analogue.csv)
