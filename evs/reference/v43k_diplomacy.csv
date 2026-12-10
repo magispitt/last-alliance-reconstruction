@@ -1,0 +1,4 @@
+Year,Month,Action,Path cell,Mordor models,SP required to date,SP consumed to date,Efficiency,Cell controller
+1693,4,march to first enemy cell,2,713,21600,10800,50,Northmen
+1693,5,confirm occupation and resupply,2,713,21390,21390,100,Mordor
+1693,6,advance halts at pending encounter,3,713,2139,2139,100,Northmen
