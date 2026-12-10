@@ -1,0 +1,112 @@
+{
+  "actors_before": 35,
+  "actors_after": 29,
+  "components_before": {
+    "Longbeard Dwarves": [
+      358,
+      62,
+      26,
+      13,
+      3,
+      2
+    ],
+    "Northern Orcs": [
+      198,
+      9
+    ],
+    "Northmen": [
+      1050,
+      361,
+      10,
+      5,
+      2,
+      1
+    ]
+  },
+  "components_after": {
+    "Longbeard Dwarves": [
+      390,
+      73,
+      13
+    ],
+    "Northern Orcs": [
+      203
+    ],
+    "Northmen": [
+      1052,
+      314
+    ]
+  },
+  "changed_primary_claims": 1209,
+  "ridge_corridor_hexes": [
+    "I2026-C100-R018"
+  ],
+  "orc_relocation": {
+    "from": "I2026-C161-R018",
+    "to": "I2026-C135-R017",
+    "armies": [
+      "EVS-Iron-Hills-Orcs-01",
+      "EVS-Iron-Hills-Orcs-02",
+      "EVS-Iron-Hills-Orcs-03",
+      "EVS-Iron-Hills-Orcs-04"
+    ],
+    "depot": "home-16"
+  },
+  "central_allocations": {
+    "cash": {
+      "Independent Calenardhon communities": 148801,
+      "Men of Anorien and Ithilien": 366281
+    },
+    "income": {
+      "Independent Calenardhon communities": 149113,
+      "Men of Anorien and Ithilien": 367049
+    }
+  },
+  "central_hexes": {
+    "Men of Anorien and Ithilien": 32,
+    "Independent Calenardhon communities": 13
+  },
+  "disputes": 491,
+  "land_affiliations": 25944,
+  "playable_land": 23528,
+  "mergers": {
+    "Khazad-dum": "Longbeard Dwarves",
+    "Northern Longbeards": "Longbeard Dwarves",
+    "Iron Hills": "Longbeard Dwarves",
+    "Northern mountain Orcs": "Northern Orcs",
+    "Iron Hills Orcs": "Northern Orcs",
+    "Independent Rhovanion Men": "Northmen",
+    "Bruinen valley local inhabitants": "Native Eriador Men"
+  },
+  "alignments": {
+    "Greenwood": "Good",
+    "Northmen": "Good",
+    "Rhun": "Evil",
+    "Longbeard Dwarves": "Good",
+    "Northern Orcs": "Evil",
+    "Lindon": "Good",
+    "Eregion": "Good",
+    "Lorinand": "Good",
+    "Mainland Numenoreans": "Good",
+    "Native Eriador Men": "Good",
+    "Mordor": "Evil",
+    "Harad": "Evil",
+    "Khand": "Evil",
+    "Dunlending ancestors": "Evil",
+    "Men of Eryn Vorn": "Evil",
+    "White Mountains and Calenardhon": "Evil",
+    "Blue Mountains Dwarves": "Good",
+    "Calenardhon allies": "Good",
+    "Dorwinion": "Neutral",
+    "Lower Anduin Men": "Neutral",
+    "Men of Anorien and Ithilien": "Neutral",
+    "Western coastal Men": "Neutral",
+    "Harondor Men": "Neutral",
+    "Native coastal Men of future Umbar": "Neutral",
+    "Forodwaith": "Neutral",
+    "Druedain": "Neutral",
+    "Fangorn Ents": "Neutral",
+    "Entwives of the gardens and Dagorlad": "Neutral",
+    "Independent Calenardhon communities": "Neutral"
+  }
+}

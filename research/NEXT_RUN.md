@@ -1,3 +1,11 @@
+# Current owner priority — EVS v0.23
+
+
+## Current playable EVS baseline — v0.23 (2026-12-09)
+Restore v0.18 and build v0.19 through v0.22 as documented, then run `python scripts/build_evs_v23.py --base campaigns/evs/v0.22-built --out campaigns/evs/v0.23-built --test`. See `campaigns/evs/v0.23/README_V23.md` and BUILD_MANIFEST_V23.json. Owner-approved actual playable faction mergers: 35 to 29 actors (10 Good, 8 Evil, 11 Neutral), 1209 primary claim changes. Longbeards (Khazad-dum, Gundabad, Iron Hills) Good; northern and Iron Hills Orcs Evil; regional army and depot IDs preserved. Independent Rhovanion and Bruinen local groups join existing Good Northmen/Eriador commands as scenario assumptions. Central Anduin retired, 13 northern cells to neutral Calenardhon and 32 southern cells including 72-model militia to Anorien/Ithilien; cash and annual income split 13:32 by territory count (integer remainder south), all stocks preserved. Eastern Orc enclave retired; four columns and home-16 depot moved to existing Withered Heath anchor I2026-C135-R017, no new routes. Removed unanchored Dwarf/Northmen pockets, one mapped ridge connector, 46-hex cold northern pocket reassigned to Forodwaith. Components Longbeards [390,73,13], Orcs [203], Northmen [1052,314]; no fabricated farmland corridor. Gundabad remains Dwarven. All 31,128 IDs, 25,944 affiliated land, 23,528 playable land, 491 disputed cells, source populations, original model/engine/stock/income/cash totals and terrain/edges conserved. Eight generated dataset hashes and full 80-column mobilisation passed independent rebuild. Existing saves not migrated; older scenarios/orders retained. New default policies opening_orders_v23.json. Browser JS syntax checked, graphical playtest pending. No new historical census; next audit remaining faction identities then economy/manpower reconciliation and campaign playtest. Keep all development in Git, no unnecessary CI.
+
+Earlier queue follows.
+
 # Current owner priority — EVS v0.22
 
 

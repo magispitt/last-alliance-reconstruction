@@ -1,0 +1,36 @@
+{
+  "base_sha256": {
+    "geography_campaign_state.json": "600a091a316038cfde2c82d358de3172e3479daa175ac6a802cfd4429d37d93c",
+    "territorial_claims.json": "878aa6522603d81a545df4f3146245a3f7f3d74ec23236eea73eddb0272bee70",
+    "economic_view.json": "cb316302d7cc578618735d45c7cfc505573aaeb29424478abe94aaa10984ac90",
+    "extended_board.json": "6c3dd8f5207b724cd9ebb1ca55a1043528c863560c24f7c914a05129bc0a1f67",
+    "extended_geometry.json": "3c64eddc22bb6c833a4a9ae4ddc28fe109c008cd7486a6dd546944bbb167e38a",
+    "economic_review/hex_economy.csv": "bc79638d92a879d896af0deb47604b3f193a512dfa96ce54e5978906dda25a08",
+    "full_opening/opening_orders.json": "5c5135a21f06e1b63e467d8e0e7efef35bb92a685a3a9d9fc092bd2849c1073e",
+    "evs_catalog_runtime.json": "43c638c3d0241ca13e7ac141baf1e7f84650991e05799b12123be1c5e5ebbfd4",
+    "map_rivers.json": "ff83ef82ab620e67550a62f3d0629626af97462b8d0a7e740cb224d283a89152",
+    "v21_river_review.json": "aff21d932990508bfe80b57bd57207e6b7ebed248f8250fd7e70c9d8f223fa25"
+  },
+  "generated_sha256": {
+    "geography_campaign_state.json": "fd12aa032278e1ea2ad0d41a4f9a79e3046d621624db1e1d0cd65f90533d10d3",
+    "territorial_claims.json": "735f3446dc13c6c85207eb96d46dd11bef1e12805b4316a86b1bbd8f581905f8",
+    "economic_view.json": "bc91f624fca6b3d8aef8c7ba5c8be6abccf1eedbd9804daf4128155b0fea5b40",
+    "v23_geography_summary.json": "e34faa4ec6b1cd0088414d04afee28b716b6aed95560a911197d5915ee8d9ce3",
+    "geography_changes_v23.csv": "f1c4fa10d41ab4222f577e03f4ce5662fc321a5f16a032a9e86591bd7ead128c",
+    "opening_orders_v23.json": "dc69318072ccb8f916cca1c3ebf12a4666532b8ad7a0ae2b5ea6fe8bb1eefcf4",
+    "economic_review/affiliation_economy_v23.csv": "809e672aecf67cc3f74df104ea7d48c4d1e642ac9d3be270c8dedfd0ea02d4c8",
+    "economic_review/geographic_economy_v23.csv": "8615c51b5d9afa8182101f563f81f036c539098602c203b024c221cf24d17880"
+  },
+  "overlay_files": [
+    "refine_geography_v23.py",
+    "test_geography_v23.py",
+    "render_geography_v23.py",
+    "README.md",
+    "README_V23.md",
+    "START HERE.txt",
+    "play.py",
+    "play.html",
+    "territory_preview.png",
+    "BUILD_MANIFEST_V23.json"
+  ]
+}
