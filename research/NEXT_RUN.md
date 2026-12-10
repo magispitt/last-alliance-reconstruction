@@ -1,3 +1,11 @@
+# Current owner priority — EVS v0.24
+
+
+## Current playable EVS baseline — v0.24 (2026-12-09)
+Restore v0.18 and build v0.19 through v0.23 as documented, then run `python scripts/build_evs_v24.py --base campaigns/evs/v0.23-built --out campaigns/evs/v0.24-built --test`. See `campaigns/evs/v0.24/README_V24.md` and BUILD_MANIFEST_V24.json. Owner-approved changes: 29 to 24 actors (10 Good, 7 Evil, 7 Neutral), 2791 primary claim changes. Merge Eryn Vorn and Dunlending ancestors into Evil Men of Minhiriath and Enedwaith (21,984 models); Lower Anduin, Anorien/Ithilien, Western coastal, Harondor and independent Calenardhon into neutral Native Men of the Southern Westlands (43,824 models). Neutral coalition is a gameplay proxy, not a canonical kingdom. Retain Dorwinion and separate friendly/hostile Calenardhon groups; Harondor neutrality preserved. Six detached Anorien cells to Northmen; two hostile mountain enclave cells to neutral south. 79 Eriador, 25 Eregion, 35 neutral Calenardhon highland cells to explicitly uncertain Longbeard ranges; no terrain edits. Eriador/Forodwaith boundary provisional piecewise trace, 108 changes (103 to Eriador, 5 reverse). All 31,128 IDs, 25,944 affiliated land, 23,528 playable land, 491 disputed cells, original economic/population sources, model/engine/cash/income/stock totals, army/depot/fortress positions, terrain/edges conserved. Independent eight-file build hash check and full 80-column mobilisation passed; JS syntax checked; graphical playtest pending. Default claims display distinguishes political actors. Existing saves not migrated. Next reconcile economic and military ledgers with accepted geography, not arbitrary new census. Preserve subsequent changes in Git, no unnecessary CI.
+
+Earlier queue follows.
+
 # Current owner priority — EVS v0.23
 
 

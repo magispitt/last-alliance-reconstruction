@@ -1,0 +1,271 @@
+{
+  "actors_before": 29,
+  "actors_after": 24,
+  "mergers": {
+    "Men of Anorien and Ithilien": "Native Men of the Southern Westlands",
+    "Lower Anduin Men": "Native Men of the Southern Westlands",
+    "Western coastal Men": "Native Men of the Southern Westlands",
+    "Harondor Men": "Native Men of the Southern Westlands",
+    "Independent Calenardhon communities": "Native Men of the Southern Westlands",
+    "Dunlending ancestors": "Men of Minhiriath and Enedwaith",
+    "Men of Eryn Vorn": "Men of Minhiriath and Enedwaith"
+  },
+  "alignments": {
+    "Greenwood": "Good",
+    "Northmen": "Good",
+    "Rhun": "Evil",
+    "Longbeard Dwarves": "Good",
+    "Northern Orcs": "Evil",
+    "Lindon": "Good",
+    "Eregion": "Good",
+    "Lorinand": "Good",
+    "Mainland Numenoreans": "Good",
+    "Native Eriador Men": "Good",
+    "Mordor": "Evil",
+    "Harad": "Evil",
+    "Khand": "Evil",
+    "Men of Minhiriath and Enedwaith": "Evil",
+    "White Mountains and Calenardhon": "Evil",
+    "Blue Mountains Dwarves": "Good",
+    "Calenardhon allies": "Good",
+    "Dorwinion": "Neutral",
+    "Native Men of the Southern Westlands": "Neutral",
+    "Native coastal Men of future Umbar": "Neutral",
+    "Forodwaith": "Neutral",
+    "Druedain": "Neutral",
+    "Fangorn Ents": "Neutral",
+    "Entwives of the gardens and Dagorlad": "Neutral"
+  },
+  "changed_primary_claims": 2791,
+  "anorien_enclave_hexes": 6,
+  "white_mountain_enclave_hexes": 2,
+  "mountain_audit": [
+    {
+      "faction": "Native Eriador Men",
+      "hexes": 72,
+      "centroid": [
+        737.1,
+        258.6
+      ],
+      "longbeard_mountain_contacts": 33,
+      "decision": "reaffiliate as uncertain Longbeard range"
+    },
+    {
+      "faction": "Native Eriador Men",
+      "hexes": 7,
+      "centroid": [
+        767.1,
+        430.3
+      ],
+      "longbeard_mountain_contacts": 11,
+      "decision": "reaffiliate as uncertain Longbeard range"
+    },
+    {
+      "faction": "Native Eriador Men",
+      "hexes": 5,
+      "centroid": [
+        268.2,
+        494.8
+      ],
+      "longbeard_mountain_contacts": 0,
+      "decision": "retain; isolated/foothill or insufficient connection"
+    },
+    {
+      "faction": "Native Eriador Men",
+      "hexes": 1,
+      "centroid": [
+        289.0,
+        473.0
+      ],
+      "longbeard_mountain_contacts": 0,
+      "decision": "retain; isolated/foothill or insufficient connection"
+    },
+    {
+      "faction": "Native Eriador Men",
+      "hexes": 1,
+      "centroid": [
+        547.0,
+        399.0
+      ],
+      "longbeard_mountain_contacts": 0,
+      "decision": "retain; isolated/foothill or insufficient connection"
+    },
+    {
+      "faction": "Eregion",
+      "hexes": 19,
+      "centroid": [
+        696.2,
+        567.4
+      ],
+      "longbeard_mountain_contacts": 11,
+      "decision": "reaffiliate as uncertain Longbeard range"
+    },
+    {
+      "faction": "Eregion",
+      "hexes": 5,
+      "centroid": [
+        680.8,
+        500.4
+      ],
+      "longbeard_mountain_contacts": 2,
+      "decision": "reaffiliate as uncertain Longbeard range"
+    },
+    {
+      "faction": "Eregion",
+      "hexes": 1,
+      "centroid": [
+        732.0,
+        469.0
+      ],
+      "longbeard_mountain_contacts": 3,
+      "decision": "reaffiliate as uncertain Longbeard range"
+    },
+    {
+      "faction": "Independent Calenardhon communities",
+      "hexes": 35,
+      "centroid": [
+        679.2,
+        608.7
+      ],
+      "longbeard_mountain_contacts": 15,
+      "decision": "reaffiliate as uncertain Longbeard range"
+    },
+    {
+      "faction": "Independent Calenardhon communities",
+      "hexes": 21,
+      "centroid": [
+        661.9,
+        702.7
+      ],
+      "longbeard_mountain_contacts": 0,
+      "decision": "retain; isolated/foothill or insufficient connection"
+    },
+    {
+      "faction": "Independent Calenardhon communities",
+      "hexes": 6,
+      "centroid": [
+        732.0,
+        726.2
+      ],
+      "longbeard_mountain_contacts": 0,
+      "decision": "retain; isolated/foothill or insufficient connection"
+    },
+    {
+      "faction": "Independent Calenardhon communities",
+      "hexes": 4,
+      "centroid": [
+        636.0,
+        747.8
+      ],
+      "longbeard_mountain_contacts": 0,
+      "decision": "retain; isolated/foothill or insufficient connection"
+    },
+    {
+      "faction": "Independent Calenardhon communities",
+      "hexes": 1,
+      "centroid": [
+        765.0,
+        729.0
+      ],
+      "longbeard_mountain_contacts": 0,
+      "decision": "retain; isolated/foothill or insufficient connection"
+    }
+  ],
+  "frontier_trace_display_px": [
+    [
+      330,
+      165
+    ],
+    [
+      385,
+      155
+    ],
+    [
+      440,
+      150
+    ],
+    [
+      490,
+      146
+    ],
+    [
+      540,
+      149
+    ],
+    [
+      580,
+      157
+    ],
+    [
+      620,
+      165
+    ],
+    [
+      660,
+      178
+    ],
+    [
+      700,
+      190
+    ],
+    [
+      740,
+      210
+    ],
+    [
+      770,
+      222
+    ]
+  ],
+  "frontier_changed_hexes": 108,
+  "frontier_transfers": {
+    "Forodwaith → Native Eriador Men": 103,
+    "Native Eriador Men → Forodwaith": 5
+  },
+  "disputes": 491,
+  "land_affiliations": 25944,
+  "playable_land": 23528,
+  "components": {
+    "Longbeard Dwarves": [
+      529,
+      73,
+      13
+    ],
+    "Native Eriador Men": [
+      2091
+    ],
+    "Forodwaith": [
+      3555,
+      14
+    ],
+    "Men of Minhiriath and Enedwaith": [
+      629
+    ],
+    "Native Men of the Southern Westlands": [
+      1854,
+      14,
+      4,
+      1,
+      1,
+      1,
+      1
+    ],
+    "Dorwinion": [
+      453
+    ]
+  },
+  "consolidated_ledgers": {
+    "Men of Minhiriath and Enedwaith": {
+      "income": 110865267,
+      "cash": 110535507,
+      "models": 21984,
+      "annual_upkeep": 7914240
+    },
+    "Native Men of the Southern Westlands": {
+      "income": 472046568,
+      "cash": 471389208,
+      "models": 43824,
+      "annual_upkeep": 15776640
+    }
+  }
+}

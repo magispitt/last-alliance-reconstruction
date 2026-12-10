@@ -1,0 +1,628 @@
+[
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-00",
+      "faction": "Blue Mountains Dwarves",
+      "target": 0,
+      "armies": [
+        "EVS-Blue-Mountains-Dwarves-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-01",
+      "faction": "Native Eriador Men",
+      "target": 0,
+      "armies": [
+        "EVS-Bruinen-valley-local-inhabitants-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-02",
+      "faction": "Calenardhon allies",
+      "target": 0,
+      "armies": [
+        "EVS-Calenardhon-allies-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-03",
+      "faction": "Native Men of the Southern Westlands",
+      "target": 0,
+      "armies": [
+        "EVS-Central-Anduin-frontier-Men-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-04",
+      "faction": "Dorwinion",
+      "target": 0,
+      "armies": [
+        "EVS-Dorwinion-01",
+        "EVS-Dorwinion-02"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-05",
+      "faction": "Men of Minhiriath and Enedwaith",
+      "target": 0,
+      "armies": [
+        "EVS-Dunlending-ancestors-01",
+        "EVS-Dunlending-ancestors-02"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-06",
+      "faction": "Eregion",
+      "target": 0,
+      "armies": [
+        "EVS-Eregion-01",
+        "EVS-Eregion-02"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-07",
+      "faction": "Eregion",
+      "target": 0,
+      "armies": [
+        "EVS-Eregion-03"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-08",
+      "faction": "Greenwood",
+      "target": 0,
+      "armies": [
+        "EVS-Greenwood-03",
+        "EVS-Greenwood-06"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-09",
+      "faction": "Greenwood",
+      "target": 0,
+      "armies": [
+        "EVS-Greenwood-01",
+        "EVS-Greenwood-02",
+        "EVS-Greenwood-05"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-10",
+      "faction": "Greenwood",
+      "target": 0,
+      "armies": [
+        "EVS-Greenwood-04"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-11",
+      "faction": "Harad",
+      "target": 0,
+      "armies": [
+        "EVS-Harad-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-12",
+      "faction": "Harad",
+      "target": 0,
+      "armies": [
+        "EVS-Harad-04",
+        "EVS-Harad-05",
+        "EVS-Harad-06",
+        "EVS-Harad-07",
+        "EVS-Harad-08"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-13",
+      "faction": "Harad",
+      "target": 0,
+      "armies": [
+        "EVS-Harad-02",
+        "EVS-Harad-03"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-14",
+      "faction": "Native Men of the Southern Westlands",
+      "target": 0,
+      "armies": [
+        "EVS-Harondor-Men-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-15",
+      "faction": "Longbeard Dwarves",
+      "target": 0,
+      "armies": [
+        "EVS-Iron-Hills-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-16",
+      "faction": "Northern Orcs",
+      "target": 0,
+      "armies": [
+        "EVS-Iron-Hills-Orcs-01",
+        "EVS-Iron-Hills-Orcs-02",
+        "EVS-Iron-Hills-Orcs-03",
+        "EVS-Iron-Hills-Orcs-04"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-17",
+      "faction": "Khand",
+      "target": 0,
+      "armies": [
+        "EVS-Khand-01",
+        "EVS-Khand-02",
+        "EVS-Khand-03",
+        "EVS-Khand-04"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-18",
+      "faction": "Longbeard Dwarves",
+      "target": 0,
+      "armies": [
+        "EVS-Khazad-dum-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-19",
+      "faction": "Lindon",
+      "target": 0,
+      "armies": [
+        "EVS-Lindon-03"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-20",
+      "faction": "Lindon",
+      "target": 0,
+      "armies": [
+        "EVS-Lindon-01",
+        "EVS-Lindon-02",
+        "EVS-Lindon-04",
+        "EVS-Lindon-05",
+        "EVS-Lindon-06"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-21",
+      "faction": "Lorinand",
+      "target": 0,
+      "armies": [
+        "EVS-Lorinand-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-22",
+      "faction": "Lorinand",
+      "target": 0,
+      "armies": [
+        "EVS-Lorinand-02"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-23",
+      "faction": "Native Men of the Southern Westlands",
+      "target": 0,
+      "armies": [
+        "EVS-Lower-Anduin-Men-01",
+        "EVS-Lower-Anduin-Men-02",
+        "EVS-Lower-Anduin-Men-03"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-24",
+      "faction": "Mainland Numenoreans",
+      "target": 0,
+      "armies": [
+        "EVS-Mainland-Numenoreans-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-25",
+      "faction": "Native Men of the Southern Westlands",
+      "target": 0,
+      "armies": [
+        "EVS-Men-of-Anorien-and-Ithilien-01",
+        "EVS-Men-of-Anorien-and-Ithilien-02"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-26",
+      "faction": "Men of Minhiriath and Enedwaith",
+      "target": 0,
+      "armies": [
+        "EVS-Men-of-Eryn-Vorn-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-27",
+      "faction": "Mordor",
+      "target": 0,
+      "armies": [
+        "EVS-Mordor-02",
+        "EVS-Mordor-06"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-28",
+      "faction": "Mordor",
+      "target": 0,
+      "armies": [
+        "EVS-Mordor-01",
+        "EVS-Mordor-03",
+        "EVS-Mordor-04",
+        "EVS-Mordor-05"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-29",
+      "faction": "Native Eriador Men",
+      "target": 0,
+      "armies": [
+        "EVS-Native-Eriador-Men-02"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-30",
+      "faction": "Native Eriador Men",
+      "target": 0,
+      "armies": [
+        "EVS-Native-Eriador-Men-03",
+        "EVS-Native-Eriador-Men-04"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-31",
+      "faction": "Native Eriador Men",
+      "target": 0,
+      "armies": [
+        "EVS-Native-Eriador-Men-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-32",
+      "faction": "Native coastal Men of future Umbar",
+      "target": 0,
+      "armies": [
+        "EVS-Native-coastal-Men-of-future-Umbar-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-33",
+      "faction": "Longbeard Dwarves",
+      "target": 0,
+      "armies": [
+        "EVS-Northern-Longbeards-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-34",
+      "faction": "Northern Orcs",
+      "target": 0,
+      "armies": [
+        "EVS-Northern-mountain-Orcs-01",
+        "EVS-Northern-mountain-Orcs-02",
+        "EVS-Northern-mountain-Orcs-03",
+        "EVS-Northern-mountain-Orcs-04"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-35",
+      "faction": "Northmen",
+      "target": 0,
+      "armies": [
+        "EVS-Northmen-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-36",
+      "faction": "Northmen",
+      "target": 0,
+      "armies": [
+        "EVS-Northmen-02"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-37",
+      "faction": "Rhun",
+      "target": 0,
+      "armies": [
+        "EVS-Rhun-04",
+        "EVS-Rhun-05",
+        "EVS-Rhun-06",
+        "EVS-Rhun-07"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-38",
+      "faction": "Rhun",
+      "target": 0,
+      "armies": [
+        "EVS-Rhun-01",
+        "EVS-Rhun-02",
+        "EVS-Rhun-03",
+        "EVS-Rhun-08"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-39",
+      "faction": "Native Men of the Southern Westlands",
+      "target": 0,
+      "armies": [
+        "EVS-Western-coastal-Men-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-40",
+      "faction": "White Mountains and Calenardhon",
+      "target": 0,
+      "armies": [
+        "EVS-White-Mountains-and-Calenardhon-01"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  },
+  {
+    "action": "supply_policy",
+    "args": {
+      "depot": "home-41",
+      "faction": "White Mountains and Calenardhon",
+      "target": 0,
+      "armies": [
+        "EVS-White-Mountains-and-Calenardhon-02"
+      ],
+      "reserve": 0,
+      "buy_to": 0,
+      "buy_assigned": true
+    }
+  }
+]

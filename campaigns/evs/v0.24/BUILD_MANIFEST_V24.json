@@ -1,0 +1,37 @@
+{
+  "base_sha256": {
+    "geography_campaign_state.json": "fd12aa032278e1ea2ad0d41a4f9a79e3046d621624db1e1d0cd65f90533d10d3",
+    "territorial_claims.json": "735f3446dc13c6c85207eb96d46dd11bef1e12805b4316a86b1bbd8f581905f8",
+    "economic_view.json": "bc91f624fca6b3d8aef8c7ba5c8be6abccf1eedbd9804daf4128155b0fea5b40",
+    "extended_board.json": "6c3dd8f5207b724cd9ebb1ca55a1043528c863560c24f7c914a05129bc0a1f67",
+    "extended_geometry.json": "3c64eddc22bb6c833a4a9ae4ddc28fe109c008cd7486a6dd546944bbb167e38a",
+    "economic_review/hex_economy.csv": "bc79638d92a879d896af0deb47604b3f193a512dfa96ce54e5978906dda25a08",
+    "full_opening/opening_orders.json": "5c5135a21f06e1b63e467d8e0e7efef35bb92a685a3a9d9fc092bd2849c1073e",
+    "evs_catalog_runtime.json": "43c638c3d0241ca13e7ac141baf1e7f84650991e05799b12123be1c5e5ebbfd4",
+    "map_rivers.json": "ff83ef82ab620e67550a62f3d0629626af97462b8d0a7e740cb224d283a89152",
+    "v21_river_review.json": "aff21d932990508bfe80b57bd57207e6b7ebed248f8250fd7e70c9d8f223fa25",
+    "opening_orders_v23.json": "dc69318072ccb8f916cca1c3ebf12a4666532b8ad7a0ae2b5ea6fe8bb1eefcf4"
+  },
+  "generated_sha256": {
+    "geography_campaign_state.json": "60179df8239ab3a84c28e024f54ee7fdbfcea7467e57a06e406e2969d9a39761",
+    "territorial_claims.json": "c7a40719eb10972d45784ee3d8b83572d550a78f545ee51a91df1fd49d5b5d7b",
+    "economic_view.json": "4609daa0ed801097cd9688b96a5939ee67273faf50f255af921821ba909bb72f",
+    "v24_geography_summary.json": "c08d4d971955bf018d0af5f63e0c9f36a70c95582f8ac3c4f29d0d134405c01c",
+    "geography_changes_v24.csv": "26646a9f365516203b0a6e6dd104f46d1ec925a20e0b6213c916153adc61ede6",
+    "opening_orders_v24.json": "af5aa376e811d64020d8b104b9003c81e3ba6649a89602a42d83296fb134f6c1",
+    "economic_review/affiliation_economy_v24.csv": "192f76babc666ca429605d0a646311d42f5c5ce6cbc7c5247cbaf36a84e81018",
+    "economic_review/geographic_economy_v24.csv": "98607d47bea823a4f159ca221d9038f4b95b4a1bc999261d394b0df1a2370848"
+  },
+  "overlay_files": [
+    "refine_geography_v24.py",
+    "test_geography_v24.py",
+    "render_geography_v24.py",
+    "README.md",
+    "README_V24.md",
+    "START HERE.txt",
+    "play.py",
+    "play.html",
+    "territory_preview.png",
+    "BUILD_MANIFEST_V24.json"
+  ]
+}
