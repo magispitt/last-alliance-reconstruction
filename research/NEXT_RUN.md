@@ -1,3 +1,11 @@
+# Current owner priority — EVS v0.20 (2026-12-09)
+
+
+## Current playable EVS baseline — v0.20 (2026-12-09)
+Use the immutable v0.18 checkpoint and tracked v0.19/v0.20 overlays. Restore with `python scripts/restore_evs_v18.py`; build with `python scripts/build_evs_v19.py --out campaigns/evs/v0.19-built --test`, then `python scripts/build_evs_v20.py --base campaigns/evs/v0.19-built --out campaigns/evs/v0.20-built --test`. Independent rights-screened rebuild reproduced seven generated data hashes and passed the 80-column mobilisation regression. See `campaigns/evs/v0.20/README_V20.md` and BUILD_MANIFEST_V20.json. Umbar locally traced provisional harbor: 46 land cells converted to water, 171 land edges removed; 163 surviving woodland candidate hexes restored, 570 edge movement costs revised; 552 former northern title-mask cells displayed as provisional tundra, non-routable. 31,128 original geometry IDs retained, 26,003 affiliated land cells including 491 disputed, 23,587 playable land cells, 40 political actors. Lond Daer and Mithlond now accessible coastal objectives; all seven objectives playable. Army/depot/fortress and original fiscal/population source inventories conserved; displaced source estimates in explicit review bucket, not a demographic loss. Major named rivers now shown. Harbor local fit, pre-Downfall Lindon coast, eastern/southern extensions and title-mask recovery remain provisional. Do not publish third-party source imagery or invent missing geographic evidence. Prioritize integrated engine and multi-year campaign validation; no unnecessary CI.
+
+Prior queue retained below.
+
 # Current owner priority — EVS v0.19 (2026-12-09)
 
 
