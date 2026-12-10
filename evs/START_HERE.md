@@ -1,5 +1,13 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
+## Latest checkpoint — v0.43f (2026-12-10)
+Read [integrated candidates, tactical partition and opening readiness](runs/2026-12-10-v43f-integrated-candidates-and-opening.md) first. All seven development priorities advanced; 116 final integrated regional B/C solves, corrected internal cavalry ratios, provisional 2000-point partitions, 720 fiscal thresholds, 80 inactive column reserve proposals and 42 home-depot diagnostics. Continuity C final: 8,692,520 points, 1,042,004 persons, 113,004 mounted riders, 130,516 horses, 237 engines, 1,267 vehicles (mumak+chariots), 830,679,775 annual SP. 34/42 home sites lack enough local supply for full 30-day mobilisation; do not activate all reserves.
+- [116 regional cases](reference/v43f_integrated_partition_results.csv) and [223 profile count rows](reference/v43f_integrated_formation_counts.csv)
+- [Fiscal deployment thresholds](reference/v43f_mobilization_thresholds.csv)
+- [80 reserve column assignments](reference/v43f_opening_reserve_candidates.csv) and [42 home-depot supply tests](reference/v43f_home_depot_readiness.csv)
+- Reproduction: [integrated optimizer](scripts/v43f_integrated.py), [partition](scripts/v43f_partition.py), [opening placements](scripts/v43f_opening_candidate.py), [mobilization diagnostics](scripts/v43f_mobilization_diagnostics.py); run in order with original v42 archive extracted. Original archive and full local detailed outputs are not uploaded.
+All new choices are conditional research scenarios, not adopted historical quantities. Main and live state unchanged. Next: route-aware monthly muster/stock-flow optimisation, independent pasture and command/engineering constraints, approved profile analogues and full tactical/host/card eligibility, relief sizing and transport, runtime smoke test. Prior sections below are historical checkpoints.
+
 ## Latest checkpoint — v0.43e (2026-12-10)
 Read [command and resource audit](runs/2026-12-10-v43e-command-and-resource-audit.md) first. Verified 99/100 ordinary profile prices from printed WotR. All 174 command-policy solves passed tested constraints with fixed host command preserved and corrected numerical F/F ceiling. 604 horse-stock thresholds and siege staffing sensitivities recorded. Independent experiments only, no baseline promotion.
 - [Command costs](reference/v43e_command_costs.csv) and [174 regional results](reference/v43e_command_results.csv)
