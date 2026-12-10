@@ -1,0 +1,428 @@
+{
+  "land_affiliations": 25944,
+  "actors": 35,
+  "disputes": 491,
+  "changed_affiliations": 617,
+  "geographic_identity_overrides": 35,
+  "uncertain_mountain_hexes": 204,
+  "reasons": {
+    "Detached Rhovanion fallback pocket assigned to adjacent established regional people": 35,
+    "Narrow eastern frontier tip returned to adjacent Rhun": 1,
+    "Generic northern mountain authority consolidated by terrain, existing holds and regional ranges": 340,
+    "High mountain ridge assigned to regional mountain people rather than human lowland authority": 241,
+    "Small disconnected new lowland pocket consolidated with surrounding regional affiliation": 4
+  },
+  "before": {
+    "Blue Mountains Dwarves": {
+      "hexes": 80,
+      "components": 1,
+      "largest": 80,
+      "small_components": 0
+    },
+    "Bruinen valley local inhabitants": {
+      "hexes": 31,
+      "components": 3,
+      "largest": 24,
+      "small_components": 2
+    },
+    "Central Anduin frontier Men": {
+      "hexes": 43,
+      "components": 2,
+      "largest": 30,
+      "small_components": 0
+    },
+    "Dorwinion": {
+      "hexes": 453,
+      "components": 1,
+      "largest": 453,
+      "small_components": 0
+    },
+    "Druedain": {
+      "hexes": 544,
+      "components": 13,
+      "largest": 413,
+      "small_components": 8
+    },
+    "Dunlending ancestors": {
+      "hexes": 415,
+      "components": 1,
+      "largest": 415,
+      "small_components": 0
+    },
+    "Entwives of the gardens and Dagorlad": {
+      "hexes": 340,
+      "components": 1,
+      "largest": 340,
+      "small_components": 0
+    },
+    "Eregion": {
+      "hexes": 233,
+      "components": 1,
+      "largest": 233,
+      "small_components": 0
+    },
+    "Fangorn Ents": {
+      "hexes": 68,
+      "components": 1,
+      "largest": 68,
+      "small_components": 0
+    },
+    "Forodwaith": {
+      "hexes": 3474,
+      "components": 3,
+      "largest": 3454,
+      "small_components": 1
+    },
+    "Greenwood": {
+      "hexes": 991,
+      "components": 1,
+      "largest": 991,
+      "small_components": 0
+    },
+    "Harad": {
+      "hexes": 3489,
+      "components": 3,
+      "largest": 3487,
+      "small_components": 2
+    },
+    "Harondor Men": {
+      "hexes": 417,
+      "components": 1,
+      "largest": 417,
+      "small_components": 0
+    },
+    "Independent Rhovanion Men": {
+      "hexes": 429,
+      "components": 6,
+      "largest": 394,
+      "small_components": 3
+    },
+    "Independent mountain communities": {
+      "hexes": 12,
+      "components": 1,
+      "largest": 12,
+      "small_components": 0
+    },
+    "Iron Hills": {
+      "hexes": 28,
+      "components": 1,
+      "largest": 28,
+      "small_components": 0
+    },
+    "Iron Hills Orcs": {
+      "hexes": 47,
+      "components": 2,
+      "largest": 40,
+      "small_components": 1
+    },
+    "Iron Hills communities": {
+      "hexes": 218,
+      "components": 6,
+      "largest": 166,
+      "small_components": 4
+    },
+    "Khand": {
+      "hexes": 2712,
+      "components": 1,
+      "largest": 2712,
+      "small_components": 0
+    },
+    "Khazad-dum": {
+      "hexes": 111,
+      "components": 1,
+      "largest": 111,
+      "small_components": 0
+    },
+    "Lindon": {
+      "hexes": 968,
+      "components": 1,
+      "largest": 968,
+      "small_components": 0
+    },
+    "Lorinand": {
+      "hexes": 36,
+      "components": 1,
+      "largest": 36,
+      "small_components": 0
+    },
+    "Lower Anduin Men": {
+      "hexes": 402,
+      "components": 2,
+      "largest": 398,
+      "small_components": 1
+    },
+    "Mainland Numenoreans": {
+      "hexes": 20,
+      "components": 1,
+      "largest": 20,
+      "small_components": 0
+    },
+    "Men of Anorien and Ithilien": {
+      "hexes": 119,
+      "components": 5,
+      "largest": 113,
+      "small_components": 4
+    },
+    "Men of Calenardhon": {
+      "hexes": 492,
+      "components": 1,
+      "largest": 492,
+      "small_components": 0
+    },
+    "Men of Eryn Vorn": {
+      "hexes": 214,
+      "components": 1,
+      "largest": 214,
+      "small_components": 0
+    },
+    "Mordor": {
+      "hexes": 1369,
+      "components": 1,
+      "largest": 1369,
+      "small_components": 0
+    },
+    "Native Eriador Men": {
+      "hexes": 2041,
+      "components": 1,
+      "largest": 2041,
+      "small_components": 0
+    },
+    "Native coastal Men of future Umbar": {
+      "hexes": 451,
+      "components": 2,
+      "largest": 313,
+      "small_components": 0
+    },
+    "Northern Longbeards": {
+      "hexes": 20,
+      "components": 1,
+      "largest": 20,
+      "small_components": 0
+    },
+    "Northern mountain Orcs": {
+      "hexes": 122,
+      "components": 1,
+      "largest": 122,
+      "small_components": 0
+    },
+    "Northern mountain communities": {
+      "hexes": 110,
+      "components": 10,
+      "largest": 71,
+      "small_components": 8
+    },
+    "Northmen": {
+      "hexes": 1178,
+      "components": 2,
+      "largest": 610,
+      "small_components": 0
+    },
+    "Rhun": {
+      "hexes": 3081,
+      "components": 1,
+      "largest": 3081,
+      "small_components": 0
+    },
+    "Western coastal Men": {
+      "hexes": 474,
+      "components": 6,
+      "largest": 453,
+      "small_components": 4
+    },
+    "White Mountains and Calenardhon": {
+      "hexes": 221,
+      "components": 5,
+      "largest": 184,
+      "small_components": 3
+    }
+  },
+  "after": {
+    "Blue Mountains Dwarves": {
+      "hexes": 80,
+      "components": 1,
+      "largest": 80,
+      "small_components": 0
+    },
+    "Central Anduin frontier Men": {
+      "hexes": 45,
+      "components": 2,
+      "largest": 32,
+      "small_components": 0
+    },
+    "Dorwinion": {
+      "hexes": 453,
+      "components": 1,
+      "largest": 453,
+      "small_components": 0
+    },
+    "Druedain": {
+      "hexes": 544,
+      "components": 13,
+      "largest": 413,
+      "small_components": 8
+    },
+    "Entwives of the gardens and Dagorlad": {
+      "hexes": 340,
+      "components": 1,
+      "largest": 340,
+      "small_components": 0
+    },
+    "Eregion": {
+      "hexes": 233,
+      "components": 1,
+      "largest": 233,
+      "small_components": 0
+    },
+    "Fangorn Ents": {
+      "hexes": 68,
+      "components": 1,
+      "largest": 68,
+      "small_components": 0
+    },
+    "Forodwaith": {
+      "hexes": 3613,
+      "components": 2,
+      "largest": 3599,
+      "small_components": 0
+    },
+    "Greenwood": {
+      "hexes": 991,
+      "components": 1,
+      "largest": 991,
+      "small_components": 0
+    },
+    "Harad": {
+      "hexes": 3489,
+      "components": 3,
+      "largest": 3487,
+      "small_components": 2
+    },
+    "Harondor Men": {
+      "hexes": 417,
+      "components": 1,
+      "largest": 417,
+      "small_components": 0
+    },
+    "Khand": {
+      "hexes": 2712,
+      "components": 1,
+      "largest": 2712,
+      "small_components": 0
+    },
+    "Lindon": {
+      "hexes": 968,
+      "components": 1,
+      "largest": 968,
+      "small_components": 0
+    },
+    "Longbeard Dwarves": {
+      "hexes": 464,
+      "components": 6,
+      "largest": 358,
+      "small_components": 2
+    },
+    "Lorinand": {
+      "hexes": 36,
+      "components": 1,
+      "largest": 36,
+      "small_components": 0
+    },
+    "Lower Anduin Men": {
+      "hexes": 402,
+      "components": 2,
+      "largest": 398,
+      "small_components": 1
+    },
+    "Mainland Numenoreans": {
+      "hexes": 20,
+      "components": 1,
+      "largest": 20,
+      "small_components": 0
+    },
+    "Men of Anorien and Ithilien": {
+      "hexes": 122,
+      "components": 5,
+      "largest": 116,
+      "small_components": 4
+    },
+    "Men of Calenardhon": {
+      "hexes": 494,
+      "components": 1,
+      "largest": 494,
+      "small_components": 0
+    },
+    "Men of Enedwaith and Dunland": {
+      "hexes": 448,
+      "components": 1,
+      "largest": 448,
+      "small_components": 0
+    },
+    "Men of Eryn Vorn": {
+      "hexes": 214,
+      "components": 1,
+      "largest": 214,
+      "small_components": 0
+    },
+    "Men of the White Mountains": {
+      "hexes": 186,
+      "components": 3,
+      "largest": 184,
+      "small_components": 2
+    },
+    "Mordor": {
+      "hexes": 1369,
+      "components": 1,
+      "largest": 1369,
+      "small_components": 0
+    },
+    "Native Eriador Men": {
+      "hexes": 2072,
+      "components": 1,
+      "largest": 2072,
+      "small_components": 0
+    },
+    "Native coastal Men of future Umbar": {
+      "hexes": 451,
+      "components": 2,
+      "largest": 313,
+      "small_components": 0
+    },
+    "Northern Orcs": {
+      "hexes": 207,
+      "components": 2,
+      "largest": 198,
+      "small_components": 0
+    },
+    "Northmen": {
+      "hexes": 1429,
+      "components": 6,
+      "largest": 1050,
+      "small_components": 3
+    },
+    "Rhun": {
+      "hexes": 3112,
+      "components": 2,
+      "largest": 3106,
+      "small_components": 1
+    },
+    "Western coastal Men": {
+      "hexes": 474,
+      "components": 6,
+      "largest": 453,
+      "small_components": 4
+    }
+  },
+  "northmen_high_mountain_before": 243,
+  "northmen_high_mountain_after": 2,
+  "rhovanion_components_before": [
+    394,
+    15,
+    9,
+    6,
+    4,
+    1
+  ],
+  "rhovanion_components_after": [
+    393
+  ]
+}

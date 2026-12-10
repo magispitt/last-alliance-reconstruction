@@ -1,3 +1,11 @@
+# Current owner priority — EVS v0.22
+
+
+## Current playable EVS baseline — v0.22 (2026-12-09)
+Restore v0.18 and build v0.19, v0.20 and v0.21 as documented, then run `python scripts/build_evs_v22.py --base campaigns/evs/v0.21-built --out campaigns/evs/v0.22-built --test`. See `campaigns/evs/v0.22/README_V22.md` and BUILD_MANIFEST_V22.json. Owner-approved consolidation: 37 to 29 geographic identities, 38 to 35 political actors, 92 to 70 connected geographic components, 617 primary affiliation changes. Independent Rhovanion Men and Northmen share geographic identity; Bruinen and Eriador likewise; regional Longbeard and Orc commands retain independent control and economic/military accounts. All 5 detached Rhovanion pockets reassigned; all 3 generic mountain authorities removed after zero-resource checks. 241 high mountain Northmen cells reassigned, two disputed retained; 204 remote mountain range claims explicitly uncertain. Gundabad remains Northern Longbeard. Calenardhon, Enedwaith/Dunland and White Mountains geographical identities separated from original political commands. All 31,128 geometry IDs, 25,944 affiliated land, 23,528 playable land, 491 disputes, terrain, edges, source population, original resource-bearing commands and armies preserved. Independent seven-file rebuild and 80-column full provision mobilisation passed; browser interaction not tested. Geographical claims are hypotheses; economy sensitivity is not adopted revenue. Prioritize economy/manpower reconciliation and actual campaign playtest, no unnecessary CI.
+
+Earlier queue follows.
+
 # Current owner priority — EVS v0.21
 
 
