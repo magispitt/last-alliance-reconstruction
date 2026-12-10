@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Harnen",
+    "kind": "Review connection",
+    "points": [
+      [
+        988.48,
+        1106.65
+      ],
+      [
+        970,
+        1104
+      ],
+      [
+        952,
+        1098
+      ],
+      [
+        925,
+        1094
+      ],
+      [
+        912.3913,
+        1087.0652
+      ]
+    ],
+    "basis": "Clip approximate outlet at first coastal water; no crossing back onto land"
+  },
+  {
+    "name": "Glanduin",
+    "kind": "Review connection",
+    "points": [
+      [
+        553.9,
+        546.71
+      ],
+      [
+        526.01,
+        545.01
+      ]
+    ],
+    "basis": "Connect through Swanfleet to mapped Mitheithel/Gwathlo junction; approximate display only"
+  }
+]

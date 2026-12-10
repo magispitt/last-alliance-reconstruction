@@ -1,0 +1,38 @@
+{
+  "base_sha256": {
+    "territorial_claims.json": "4cccb4614ba275c2ef2bc2f64780ec01697b9e32430b512428e6ad999aadee61",
+    "geography_campaign_state.json": "37f89d9e79e4366a31f122f3966f17daed4d50a0d154767dc9dac69eccef2fb6",
+    "economic_view.json": "39628f541c391db80e65516fd924d807225a694df9d3eacfdf7c6042b250f055",
+    "extended_board.json": "6c3dd8f5207b724cd9ebb1ca55a1043528c863560c24f7c914a05129bc0a1f67",
+    "extended_geometry.json": "3c64eddc22bb6c833a4a9ae4ddc28fe109c008cd7486a6dd546944bbb167e38a",
+    "map_rivers.json": "ff83ef82ab620e67550a62f3d0629626af97462b8d0a7e740cb224d283a89152",
+    "v20_river_review.json": "c1d47ee3691957d3cda453556cd4bd59c35aa1116e6c09dafdf0a6dc9050b29b",
+    "economic_review/hex_economy.csv": "bc79638d92a879d896af0deb47604b3f193a512dfa96ce54e5978906dda25a08",
+    "play.py": "7971ebea2bdcbf6e005a431a92af71f97c2b950fc28becd7388ed84e8cd1d907",
+    "play.html": "d3dca87ccff537095f7550e5d9d4e453f5a63220c3fc07f737177b124d0efc4d"
+  },
+  "overlay_files": [
+    "refine_geography_v21.py",
+    "render_geography_v21.py",
+    "test_geography_v21.py",
+    "play.py",
+    "play.html",
+    "README.md",
+    "README_V21.md",
+    "START HERE.txt",
+    "territory_preview.png",
+    "terrain_preview_v21.png",
+    "population_preview.png",
+    "BUILD_MANIFEST_V21.json"
+  ],
+  "generated_sha256": {
+    "territorial_claims.json": "e45669c8d3a6af12ae09c9ffb3941e01bf105b6270022d5acc9a66d03c278ad6",
+    "geography_campaign_state.json": "77a9177a0df5e672ef5c515613526d46e4dbb666f09ce48ca66d5789f3b970fb",
+    "economic_view.json": "0a1bd0c0f726a1a925f2ffb9a56e209f18592ea09d0f915df44b9b1050d6eff4",
+    "geography_changes_v21.csv": "42f2969c7e3b4e9f723cb385c49d36312eb92a0311c8eb7ce84430341af456b5",
+    "v21_geography_summary.json": "4ee5d36ae0618e538f97e6b6cf29c211f5d302b052d386dc0524d718b7c58ed9",
+    "v21_river_review.json": "aff21d932990508bfe80b57bd57207e6b7ebed248f8250fd7e70c9d8f223fa25",
+    "economic_review/affiliation_economy_v21.csv": "0b3936b9ba4ce22869dd788b2168892cc4916696ad7643580c923d89c865c079"
+  },
+  "notes": "Seven exact generated files from verified v20. No third-party input required to regenerate v21."
+}

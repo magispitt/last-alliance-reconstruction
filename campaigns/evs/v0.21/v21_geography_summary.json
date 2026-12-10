@@ -1,0 +1,31 @@
+{
+  "reasons": {
+    "Unsupported northern seam strip removed; coastline still approximate": 59,
+    "Northern fallback climate strip corrected": 100,
+    "Harad fallback replaced by continuous coastal and Harnen proximity model": 585,
+    "Swanfleet localized marsh proxy": 2,
+    "Northern Waste and Forodwaith unified as sparse local ranges": 2497,
+    "Misplaced southern Misty Mountains local authority merged into neighboring Men": 9,
+    "Western Druedain open lowland fringe returned to neighboring Men; population association retained": 175,
+    "Provisional Druedain eastern forest or scattered White Mountains range": 123
+  },
+  "retired_land": 59,
+  "land_affiliations": 25944,
+  "playable_hexes": 23528,
+  "actors": 38,
+  "disputes": 491,
+  "changed_mp_edges": 1546,
+  "removed_edges": 99,
+  "druedain_before": 596,
+  "druedain_after": 544,
+  "forodwaith_after": 3474,
+  "north_water_review": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "river_mouth": [
+    912.3913,
+    1087.0652
+  ]
+}

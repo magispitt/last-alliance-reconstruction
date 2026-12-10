@@ -1,3 +1,11 @@
+# Current owner priority — EVS v0.21
+
+
+## Current playable EVS baseline — v0.21 (2026-12-09)
+Restore v0.18 and build v0.19 and v0.20 as documented below/above, then run `python scripts/build_evs_v21.py --base campaigns/evs/v0.20-built --out campaigns/evs/v0.21-built --test`. See `campaigns/evs/v0.21/README_V21.md` and BUILD_MANIFEST_V21.json. All nine owner-approved refinements implemented: Harnen first-water outlet, Glanduin/Swanfleet connection, 585 southern fallback terrain changes, 100 northern open-to-tundra corrections, 59 unsupported coastal-strip hexes retired, Drúedain west/central/east ranges, shared geographic Calenardhon identity with distinct political actors, 9 misplaced local-authority hexes reassigned, Northern Waste merged into Forodwaith. 31,128 original grid IDs, 25,944 land affiliations, 23,528 playable land, 38 actors, 491 unchanged disputes. All original armies, resources, fiscal source proxies and population associations conserved; 80-column mobilisation and independent seven-data-file rebuild passed. No new ford permissions; climate, coast and local ranges remain provisional. Current control preserves separate Calenardhon actors. Prioritize full campaign engine playtest; no unnecessary CI; preserve subsequent changes in Git.
+
+Earlier queue follows.
+
 # Current owner priority — EVS v0.20 (2026-12-09)
 
 
