@@ -1,0 +1,37 @@
+{
+  "base_sha256": {
+    "territorial_claims.json": "b97ff09d0acb5cd42b241794a3cf4f495432318c55a2049e55f882046004be50",
+    "geography_campaign_state.json": "3f687e8a565c528d76029f91334dc2ffcfe6e8c1614d9e60b5146180ec5bc9fa",
+    "extended_board.json": "6c3dd8f5207b724cd9ebb1ca55a1043528c863560c24f7c914a05129bc0a1f67",
+    "extended_geometry.json": "3c64eddc22bb6c833a4a9ae4ddc28fe109c008cd7486a6dd546944bbb167e38a",
+    "economic_view.json": "22aa6e88e7ff94862296ce03f8878825fc7381557a64adc8ab0798de45a62910",
+    "economic_review/terrain_review.csv": "518585c20ef2665e9fec161eb0fc133af6641c62ea47e8ea9b89a7ba7fb1cdae",
+    "economic_review/hex_economy.csv": "bc79638d92a879d896af0deb47604b3f193a512dfa96ce54e5978906dda25a08",
+    "map_rivers.json": "ff83ef82ab620e67550a62f3d0629626af97462b8d0a7e740cb224d283a89152",
+    "play.py": "d943287074e439fbeb3205cabf86752664d90e539db961d96eb4c1cfd701fa03",
+    "play.html": "ba86ab6f40900aa34f002018de81804addaff1c83b30452c185e67fa9c338c56"
+  },
+  "overlay_files": [
+    "audit_geography_v20.py",
+    "render_geography_v20.py",
+    "test_geography_v20.py",
+    "play.py",
+    "play.html",
+    "README.md",
+    "README_V20.md",
+    "START HERE.txt",
+    "territory_preview.png",
+    "terrain_preview_v20.png",
+    "BUILD_MANIFEST_V20.json"
+  ],
+  "generated_sha256": {
+    "territorial_claims.json": "4cccb4614ba275c2ef2bc2f64780ec01697b9e32430b512428e6ad999aadee61",
+    "geography_campaign_state.json": "37f89d9e79e4366a31f122f3966f17daed4d50a0d154767dc9dac69eccef2fb6",
+    "economic_view.json": "39628f541c391db80e65516fd924d807225a694df9d3eacfdf7c6042b250f055",
+    "geography_changes_v20.csv": "c212a432da59ad5b31694c61a576e427a1cdb9cfc8642e600ad2f11cecd49d14",
+    "v20_geography_summary.json": "7efb1e839196d0899a6873f23148f05daa1dce87a0d380e2d75639c02ecc9157",
+    "v20_river_review.json": "c1d47ee3691957d3cda453556cd4bd59c35aa1116e6c09dafdf0a6dc9050b29b",
+    "economic_review/affiliation_economy_v20.csv": "8eb06cc935860cf56fa477d77063b0f704e204637b6f5f6784a5d74b8465a211"
+  },
+  "notes": "Seven deterministic generated data files from exact v19 base plus v20 overlay. Preview PNGs tracked separately; build does not require Pillow. No original third-party artwork added to Git."
+}
