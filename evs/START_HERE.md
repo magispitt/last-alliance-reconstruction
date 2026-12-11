@@ -1,7 +1,7 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## CURRENT — v43x historical/lore-only composition decisions
-**Start with [the living decision register](reference/COMPOSITION_DECISIONS.md).** User explicitly rejects miniature box, Battle Companies and tabletop scenario distributions as quantitative evidence; game profiles establish roles/equipment only. Artillery 336 siege bows/60 catapults and Prowlers 118/22 accepted, do not reopen. Withdraw v43w GW-derived ranger, Orc weapon and heavy shield, Mahud blowpipe ratios and Elf mixed alternative; retain historical proposals only. Three royal courts, Khand, broad Rhun, accepted creature and specialist rates remain. Update register and pointer each research turn. No main/live/baseline changes or CI requested.
+## CURRENT — v43y historical/lore-only composition decisions
+**Start with [the living decision register](reference/COMPOSITION_DECISIONS.md).** User accepts all Morannon Orcs shielded and ordinary Mahud infantry 30% ranged/70% melee pending more specific historical evidence. Ranger nonbow split proposal now based on Livy's 171 BC Macedonian muster, Plutarch and modern scholarship; equal nonbow roles, preserve 50% bow, no GW distributions. All prior accepted decisions remain, including artillery 336 siege bows/60 catapults and Prowlers 118/22. No game packaging or scenario quantities as evidence. Update register and pointer each research turn. No main/live/baseline changes or CI requested.
 
 
 ## Latest checkpoint — v43s: Far Harad geography and Vault Wardens
