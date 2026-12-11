@@ -1,6 +1,9 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## CURRENT — v44f creature mass and owner decisions
+## CURRENT — v44g Eagle approval and Dragon/Drake ratios
+[Report](runs/2026-12-11-v44g-dragon-drake-ratio.md) and [decision register](reference/COMPOSITION_DECISIONS.md). Owner accepts56 Northern Great Eagles incl28 breeders at300kg mass. Prior3:26 dragon ratio unsupported as originally proposed; comparison of observed coexisting tiger/dhole densities gives5+14, carnivore abundance allometry at equal prey productivity gives4+20 recommended candidate, fixed prey biomass gives3+26 sensitivity. Hill-inclusive shared budget43.0449 unchanged; all mixtures conditional, not approved or recruited. Kruger elephant/rhino counts demonstrate mass alone cannot determine ratio. No live/main/baseline changes. Next review dragon mixture, neutral/Warg decisions, printed catalogue, legal repack, field commitments.
+
+## Previous checkpoint — v44f creature mass and owner decisions
 Start with [living decision register](reference/COMPOSITION_DECISIONS.md) and [v44f report](runs/2026-12-11-v44f-creature-mass-and-decisions.md). Owner approves conditional working spider, giant and bat stocks; not actual SA occupancy/allegiance. Eagle300kg illustrative payload model ->56 northern total incl28 breeders, sensitivity45–65; previous16 possible intervention not guaranteed. Owner directs hills included for Grey Mountains/Withered Heath: 48,125.711km2, shared 43.0449 drake equivalents; provisional3 great (10t)+26 lesser (1t) uses99.594% reference budget, exact split pending. Low productivity budget8.1785. Balrog cap3 incl hidden1 still prior proposal. No live/main/baseline changes; no GW quantitative distributions or points ceiling. Next review revised Eagle and dragon numbers, resolve neutral/Warg approvals, printed profile audit, conserved legal repack and field commitments. Keep updating existing research branch at each checkpoint with [skip ci].
 
 ## Previous checkpoint — v44e measured creature habitat and population proposals
