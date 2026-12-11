@@ -164,7 +164,7 @@ Rhûn,east,Easterling pikes,characteristic,318,960,1320,0,63360,63360,0,0,0,4092
 Rhûn,eastbow,Easterling archers,characteristic,322,1553,971,0,46608,46608,0,0,0,301010,Restore inherited 25 percent total foot missile target under retained mounted cap; scenario not evidence
 Rhûn,eastc,Easterling Kataphrakts,plausible specialist,772,1330,1330,0,15960,15960,15960,0,0,412300,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
 Rhûn,eastbase,Easterling hand weapons and shields,characteristic,196,593,815,0,39120,39120,0,0,0,228200,Ordinary regional military role; quantity is a working allocation not attested count
-Rhûn,rhun_light_candidate,Rh unic light horse (Khandish Raiders analogue),plausible conditional analogue,1029,1774,1774,0,21288,21288,21288,0,0,443500,Unapproved regional light-horse profile analogue; retained as explicit conditional candidate
+Rhûn,rhun_light_candidate,Rhûnic light horse (Khandish Raiders analogue),plausible conditional analogue,1029,1774,1774,0,21288,21288,21288,0,0,443500,Unapproved regional light-horse profile analogue; retained as explicit conditional candidate
 Greenwood,wood,Wood Elf glaives,characteristic,519,751,751,3,36192,36192,0,0,0,278980,Ordinary regional military role; quantity is a working allocation not attested count
 Greenwood,woodbow,Wood Elf longbows,characteristic,402,582,582,3,28080,28080,0,0,0,216450,Ordinary regional military role; quantity is a working allocation not attested count
 Greenwood,woodbase,Wood Elf hand and thrown weapons,characteristic,298,431,431,0,20688,20688,0,0,0,146540,Ordinary regional military role; quantity is a working allocation not attested count
