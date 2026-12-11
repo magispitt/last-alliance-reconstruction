@@ -2675,7 +2675,7 @@
           "pOne": 0.3333333333333333,
           "pTwo": 0.08333333333333333,
           "expectedHits": 0.5,
-          "attackerSpentByChoice": 0.19444444444444445
+          "attackerSpentByChoice": 0.1388888888888889
         },
         "withOneBonus": {
           "a": "AHI",
@@ -2759,7 +2759,462 @@
           "attackerSpentByChoice": 0
         }
       }
-    ]
+    ],
+    "correction": "Against elephants, a differential of +3 already inflicts two hits, so do not spend an attacker for no additional hit. Expected hits unchanged."
   },
-  "next": "Implement movement, activation, morale, generals and turn sequence before battle simulations; calibrate fantasy effects with controlled native baseline; no CI run."
+  "next": "Implement movement, activation, morale, generals and turn sequence before battle simulations; calibrate fantasy effects with controlled native baseline; no CI run.",
+  "moraleChecks": {
+    "scope": "single shatter event; one die; common army modifier externally specified; no adjacent general, distance, encirclement, or other unit modifiers. Conditional zero morale flight assumes eligible same-zone trigger and does not apply to a single LI loss triggering non-LI.",
+    "source": "Appendix 1 pp238–239, §§7.1–7.3",
+    "tests": [
+      {
+        "armyMod": 0,
+        "code": "VHI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": 0,
+        "code": "VHI",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": 0,
+        "code": "AHI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": 0,
+        "code": "AHI",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": 0,
+        "code": "LHI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": 0,
+        "code": "LHI",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": 0,
+        "code": "VLI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": 0,
+        "code": "VLI",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": 0,
+        "code": "ALI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": 0,
+        "code": "ALI",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": 0,
+        "code": "LLI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": 0,
+        "code": "LLI",
+        "spent": true,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": 0,
+        "code": "IEL",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": 0,
+        "code": "IEL",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": -1,
+        "code": "VHI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": -1,
+        "code": "VHI",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": -1,
+        "code": "AHI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": -1,
+        "code": "AHI",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -1,
+        "code": "LHI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -1,
+        "code": "LHI",
+        "spent": true,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -1,
+        "code": "VLI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": -1,
+        "code": "VLI",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -1,
+        "code": "ALI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -1,
+        "code": "ALI",
+        "spent": true,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -1,
+        "code": "LLI",
+        "spent": false,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -1,
+        "code": "LLI",
+        "spent": true,
+        "unconditionalFlight": 0.6666666666666666,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -1,
+        "code": "IEL",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": -1,
+        "code": "IEL",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -2,
+        "code": "VHI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 0
+      },
+      {
+        "armyMod": -2,
+        "code": "VHI",
+        "spent": true,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -2,
+        "code": "AHI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -2,
+        "code": "AHI",
+        "spent": true,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -2,
+        "code": "LHI",
+        "spent": false,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -2,
+        "code": "LHI",
+        "spent": true,
+        "unconditionalFlight": 0.6666666666666666,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -2,
+        "code": "VLI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -2,
+        "code": "VLI",
+        "spent": true,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -2,
+        "code": "ALI",
+        "spent": false,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -2,
+        "code": "ALI",
+        "spent": true,
+        "unconditionalFlight": 0.6666666666666666,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -2,
+        "code": "LLI",
+        "spent": false,
+        "unconditionalFlight": 0.6666666666666666,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -2,
+        "code": "LLI",
+        "spent": true,
+        "unconditionalFlight": 1,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -2,
+        "code": "IEL",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -2,
+        "code": "IEL",
+        "spent": true,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -3,
+        "code": "VHI",
+        "spent": false,
+        "unconditionalFlight": 0,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.3333333333333333
+      },
+      {
+        "armyMod": -3,
+        "code": "VHI",
+        "spent": true,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -3,
+        "code": "AHI",
+        "spent": false,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -3,
+        "code": "AHI",
+        "spent": true,
+        "unconditionalFlight": 0.6666666666666666,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -3,
+        "code": "LHI",
+        "spent": false,
+        "unconditionalFlight": 0.6666666666666666,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -3,
+        "code": "LHI",
+        "spent": true,
+        "unconditionalFlight": 1,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -3,
+        "code": "VLI",
+        "spent": false,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -3,
+        "code": "VLI",
+        "spent": true,
+        "unconditionalFlight": 0.6666666666666666,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -3,
+        "code": "ALI",
+        "spent": false,
+        "unconditionalFlight": 0.6666666666666666,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -3,
+        "code": "ALI",
+        "spent": true,
+        "unconditionalFlight": 1,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -3,
+        "code": "LLI",
+        "spent": false,
+        "unconditionalFlight": 1,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -3,
+        "code": "LLI",
+        "spent": true,
+        "unconditionalFlight": 1,
+        "zeroMoraleConditionalFlight": 0,
+        "flightIfTriggered": 1
+      },
+      {
+        "armyMod": -3,
+        "code": "IEL",
+        "spent": false,
+        "unconditionalFlight": 0.3333333333333333,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 0.6666666666666666
+      },
+      {
+        "armyMod": -3,
+        "code": "IEL",
+        "spent": true,
+        "unconditionalFlight": 0.6666666666666666,
+        "zeroMoraleConditionalFlight": 0.3333333333333333,
+        "flightIfTriggered": 1
+      }
+    ]
+  }
 }
