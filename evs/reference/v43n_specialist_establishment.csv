@@ -1,0 +1,86 @@
+Region,Profile ID,Upgrade,Eligible ordinary formations,Previously included upgrades,Recommended upgrades,Points per upgrade,Recommended upgrade points,Change in points,One per N eligible formations assumption,Printed reference page
+Lórinand,gal,Stormcaller,15,0,1,100,100,100,20,120
+Lórinand,galbow,Stormcaller,12,0,1,100,100,100,20,120
+Lórinand,galbase,Stormcaller,8,0,0,100,0,0,20,120
+Lórinand,galguard,Stormcaller,4,0,0,100,0,0,20,120
+Khazad-dûm,dwa,Shieldbearer,11,11,3,25,75,-200,4,132
+Khazad-dûm,dw,Shieldbearer,38,38,10,25,250,-700,4,132
+Khazad-dûm,dw2h,Shieldbearer,26,26,6,25,150,-500,4,132
+Khazad-dûm,khaz,Shieldbearer,12,12,3,25,75,-225,4,132
+Khazad-dûm,iron,Shieldbearer,8,8,2,25,50,-150,4,132
+Khazad-dûm,anc,Shieldbearer,4,4,1,25,25,-75,4,132
+Mordor,wargbase,Taskmaster,105,105,35,25,875,-1750,3,154
+Mordor,wargbow,Taskmaster,105,105,35,25,875,-1750,3,154
+Mordor,mor,Taskmaster,408,408,136,25,3400,-6800,3,154
+Mordor,orcbow,Taskmaster,512,512,171,25,4275,-8525,3,154
+Mordor,morbase,Taskmaster,118,118,40,25,1000,-1950,3,154
+Mordor,orc2h,Taskmaster,118,118,39,25,975,-1975,3,154
+Mordor,warg,Taskmaster,211,211,70,25,1750,-3525,3,154
+Mordor,orcbase,Taskmaster,217,217,72,25,1800,-3625,3,154
+Mordor,orc,Taskmaster,631,631,210,25,5250,-10525,3,154
+Mordor,morbase,Orc Shaman,118,0,6,100,600,600,20,154
+Mordor,orc2h,Orc Shaman,118,0,6,100,600,600,20,154
+Mordor,orcbase,Orc Shaman,217,0,11,100,1100,1100,20,154
+Mordor,orcbow,Orc Shaman,512,0,26,100,2600,2600,20,154
+Mordor,warg,Orc Shaman,211,0,11,100,1100,1100,20,154
+Mordor,orc,Orc Shaman,631,0,31,100,3100,3100,20,154
+Mordor,mor,Orc Shaman,408,0,20,100,2000,2000,20,154
+Mordor,wargbase,Orc Shaman,105,0,5,100,500,500,20,154
+Mordor,wargbow,Orc Shaman,105,0,5,100,500,500,20,154
+Harad,har,Taskmaster,500,500,167,25,4175,-8325,3,154
+Harad,harbow,Taskmaster,316,316,105,25,2625,-5275,3,154
+Harad,har,Hasharin,500,0,25,50,1250,1250,20,192
+Harad,harbow,Hasharin,316,0,16,50,800,800,20,192
+Harad,serp,Hasharin,111,0,5,50,250,250,20,192
+Iron Hills,anc,Shieldbearer,4,4,1,25,25,-75,4,132
+Iron Hills,dwa,Shieldbearer,8,8,2,25,50,-150,4,132
+Iron Hills,iron,Shieldbearer,8,8,2,25,50,-150,4,132
+Iron Hills,khaz,Shieldbearer,12,12,3,25,75,-225,4,132
+Iron Hills,dw2h,Shieldbearer,28,28,7,25,175,-525,4,132
+Iron Hills,dw,Shieldbearer,41,41,10,25,250,-775,4,132
+Northern Longbeards,dwa,Shieldbearer,15,15,4,25,100,-275,4,132
+Northern Longbeards,khaz,Shieldbearer,11,11,3,25,75,-200,4,132
+Northern Longbeards,iron,Shieldbearer,7,7,2,25,50,-125,4,132
+Northern Longbeards,dw,Shieldbearer,37,37,9,25,225,-700,4,132
+Northern Longbeards,dw2h,Shieldbearer,24,24,6,25,150,-450,4,132
+Northern Longbeards,anc,Shieldbearer,4,4,1,25,25,-75,4,132
+Iron Hills Orcs,blackshield,Goblin drum,1,1,1,75,75,0,4,182
+Iron Hills Orcs,gob,Goblin drum,9,9,2,75,150,-525,4,182
+Iron Hills Orcs,gobbow,Goblin drum,9,9,2,75,150,-525,4,182
+Iron Hills Orcs,prowler,Goblin drum,1,1,0,75,0,-75,4,182
+Iron Hills Orcs,gobbase,Goblin drum,4,4,1,75,75,-225,4,182
+Iron Hills Orcs,gob,Orc Shaman,9,0,1,100,100,100,20,154
+Iron Hills Orcs,gobbow,Orc Shaman,9,0,0,100,0,0,20,154
+Iron Hills Orcs,gobbase,Orc Shaman,4,0,0,100,0,0,20,154
+Iron Hills Orcs,blackshield,Orc Shaman,1,0,0,100,0,0,20,154
+Iron Hills Orcs,prowler,Orc Shaman,1,0,0,100,0,0,20,154
+Northern mountain Orcs,gobbow,Goblin drum,47,47,12,75,900,-2625,4,182
+Northern mountain Orcs,gobbase,Goblin drum,19,19,5,75,375,-1050,4,182
+Northern mountain Orcs,blackshield,Goblin drum,6,6,2,75,150,-300,4,182
+Northern mountain Orcs,gob,Goblin drum,45,45,11,75,825,-2550,4,182
+Northern mountain Orcs,prowler,Goblin drum,9,9,2,75,150,-525,4,182
+Northern mountain Orcs,gobbase,Orc Shaman,19,0,1,100,100,100,20,154
+Northern mountain Orcs,prowler,Orc Shaman,9,0,1,100,100,100,20,154
+Northern mountain Orcs,blackshield,Orc Shaman,6,0,0,100,0,0,20,154
+Northern mountain Orcs,gobbow,Orc Shaman,47,0,2,100,200,200,20,154
+Northern mountain Orcs,gob,Orc Shaman,45,0,2,100,200,200,20,154
+Rhûn,eastbase,War Priest,815,0,41,100,4100,4100,20,194
+Rhûn,eastbow,War Priest,971,0,49,100,4900,4900,20,194
+Rhûn,eastc,War Priest,1330,0,66,100,6600,6600,20,194
+Rhûn,east,War Priest,1320,0,66,100,6600,6600,20,194
+Rhûn,eastbase,Dragon Knight,815,0,82,35,2870,2870,10,194
+Rhûn,eastc,Dragon Knight,1330,0,133,35,4655,4655,10,194
+Rhûn,east,Dragon Knight,1320,0,132,35,4620,4620,10,194
+Blue Mountains Dwarves,khaz,Shieldbearer,7,7,2,25,50,-125,4,132
+Blue Mountains Dwarves,anc,Shieldbearer,2,2,1,25,25,-25,4,132
+Blue Mountains Dwarves,dw,Shieldbearer,26,26,7,25,175,-475,4,132
+Blue Mountains Dwarves,dw2h,Shieldbearer,18,18,4,25,100,-350,4,132
+Blue Mountains Dwarves,dwa,Shieldbearer,10,10,2,25,50,-200,4,132
+Blue Mountains Dwarves,iron,Shieldbearer,5,5,1,25,25,-100,4,132
+Dorwinion,eastbase,War Priest,222,0,11,100,1100,1100,20,194
+Dorwinion,eastbow,War Priest,160,0,8,100,800,800,20,194
+Dorwinion,eastc,War Priest,103,0,5,100,500,500,20,194
+Dorwinion,east,War Priest,123,0,6,100,600,600,20,194
+Dorwinion,east,Dragon Knight,123,0,13,35,455,455,10,194
+Dorwinion,eastc,Dragon Knight,103,0,10,35,350,350,10,194
+Dorwinion,eastbase,Dragon Knight,222,0,22,35,770,770,10,194
