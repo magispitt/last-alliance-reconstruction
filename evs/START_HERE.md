@@ -1,6 +1,9 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## CURRENT — v44h Dragon approval and model justification closure audit
+## CURRENT — v44i outstanding model justifications
+[Consolidated justification packet](runs/2026-12-11-v44i-remaining-justifications.md) covers all 13 v44h point-2 entries, distinguishes inherited evidence from new lore and demographic/naval comparisons. No new owner approvals; pending Warg, Wardens, neutral templates, Ent/Entwife and minor peoples, Balrog cap, naval stocks. Dorwinion 960 mounted conditional Athens alternative vs 1236 inherited; no invented regional census for independent peoples. No main/live/frozen changes. Continue draft PR #9 and [skip ci].
+
+## Previous checkpoint — v44h Dragon approval and model justification closure audit
 [Closure audit](runs/2026-12-11-v44h-composition-closure-audit.md) and [decision register](reference/COMPOSITION_DECISIONS.md). Owner accepts4 Great Dragons+20 Lesser Drakes, conditional hill-inclusive reference stock; Eagle56 accepted previously. Prior v43o audit235 regional entries/104 profile IDs/29 regions/2781 regional exclusions not a final integrated catalogue. Remaining Warg subtype approval, neutral exact targets and local horse stocks, Far Harad allocation, fleet/crew quantities, Ent/Entwife/minor people counts, Balrog cap and Vault Warden status, named/profile eligibility and complete printed WotR/SBG audit. Then unified per-profile ledger, conserved legal repack, actual field commitments. No main/live/frozen baseline changes. Continue existing draft PR #9 and [skip ci].
 
 ## Previous checkpoint — v44g Eagle approval and Dragon/Drake ratios
