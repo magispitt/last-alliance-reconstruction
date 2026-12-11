@@ -283,6 +283,28 @@
         661,
         480
       ]
+    ],
+    "iron_hills": [
+      [
+        757,
+        145
+      ],
+      [
+        883,
+        146
+      ],
+      [
+        890,
+        189
+      ],
+      [
+        852,
+        199
+      ],
+      [
+        777,
+        189
+      ]
     ]
   },
   "misty_split_y": 280,
@@ -315,22 +337,28 @@
       "wetland": 9,
       "desolation": 38
     },
-    "greenwood": {
-      "forest": 751,
-      "open": 359,
-      "review": 7,
-      "hills": 8,
+    "greenwood_north": {
+      "forest": 408,
+      "open": 121,
+      "review": 6,
       "mountain": 40,
       "wetland": 6,
-      "water": 4
+      "water": 3
     },
-    "ephel": {
+    "greenwood_south": {
+      "open": 238,
+      "forest": 343,
+      "review": 1,
+      "hills": 8,
+      "water": 1
+    },
+    "ephel_west": {
       "desolation": 52,
-      "open": 190,
+      "open": 39,
       "forest": 12,
-      "mountain": 295,
+      "mountain": 122,
       "review": 8,
-      "hills": 69,
+      "hills": 17,
       "water": 1
     },
     "eredlithui": {
@@ -338,7 +366,70 @@
       "open": 158,
       "mountain": 123,
       "hills": 14
+    },
+    "ephel_south_east": {
+      "mountain": 173,
+      "hills": 52,
+      "open": 151
+    },
+    "iron_hills": {
+      "open": 115,
+      "mountain": 52,
+      "forest": 2,
+      "hills": 9
     }
   },
-  "hex_area_km2": 322.99135186329073
+  "hex_area_km2": 322.99135186329073,
+  "split_rules": {
+    "misty": "y<280 north; otherwise south",
+    "greenwood": "y<260 north; otherwise south",
+    "ephel": "x<715 and y<620 west; otherwise south/east"
+  },
+  "areas": {
+    "misty_south": {
+      "mountain": 52970.58170557968,
+      "mountainHills": 55231.52116862271,
+      "forest": 13888.628130121502
+    },
+    "misty_north": {
+      "mountain": 88499.63041054166,
+      "mountainHills": 99804.32772575684,
+      "forest": 3229.913518632907
+    },
+    "grey": {
+      "mountain": 36498.02276055185,
+      "mountainHills": 48125.71142763032,
+      "forest": 14211.619481984791
+    },
+    "greenwood_north": {
+      "mountain": 12919.654074531629,
+      "mountainHills": 12919.654074531629,
+      "forest": 131780.47156022262
+    },
+    "greenwood_south": {
+      "mountain": 0,
+      "mountainHills": 2583.930814906326,
+      "forest": 110786.03368910872
+    },
+    "ephel_west": {
+      "mountain": 39404.94492732147,
+      "mountainHills": 44895.79790899741,
+      "forest": 3875.896222359489
+    },
+    "eredlithui": {
+      "mountain": 39727.93627918476,
+      "mountainHills": 44249.81520527083,
+      "forest": 0
+    },
+    "ephel_south_east": {
+      "mountain": 55877.5038723493,
+      "mountainHills": 72673.05416924041,
+      "forest": 0
+    },
+    "iron_hills": {
+      "mountain": 16795.550296891117,
+      "mountainHills": 19702.472463660735,
+      "forest": 645.9827037265815
+    }
+  }
 }
