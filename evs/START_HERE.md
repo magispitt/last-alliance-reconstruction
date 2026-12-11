@@ -1,6 +1,9 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## CURRENT — v44i outstanding model justifications
+## CURRENT — v44j approvals and independent population/fleet follow-up
+[Research](runs/2026-12-11-v44j-independent-populations-and-fleets.md) and [decision register](reference/COMPOSITION_DECISIONS.md). Owner approves v44i1–4,6–7 and two additional Balrogs besides Durin's Bane. New conditional proposals: Dunlendings15% mounted3406 (direct UT horsemen plus Gaelic ratio), Ents60 and Entwives60 paired-cohort conservative scenario not census, Druedain600 in two hypothetical homeland groups, Forodwaith~640 in measured coarse NW tundra sector397 cells at Polar Inuit density, Ciryatur229 transport+43 escort hulls and ~5815 crew under historical transfers and prior30-day stores model. All pending owner review; additional Balrog refuges northern Ered Luin/Grey Mountains speculative. No automatic recruitment, actual fleet inventory and SA habitat boundaries still open. No main/live/baseline changes. Continue draft PR #9, [skip ci].
+
+## Previous checkpoint — v44i outstanding model justifications
 [Consolidated justification packet](runs/2026-12-11-v44i-remaining-justifications.md) covers all 13 v44h point-2 entries, distinguishes inherited evidence from new lore and demographic/naval comparisons. No new owner approvals; pending Warg, Wardens, neutral templates, Ent/Entwife and minor peoples, Balrog cap, naval stocks. Dorwinion 960 mounted conditional Athens alternative vs 1236 inherited; no invented regional census for independent peoples. No main/live/frozen changes. Continue draft PR #9 and [skip ci].
 
 ## Previous checkpoint — v44h Dragon approval and model justification closure audit
