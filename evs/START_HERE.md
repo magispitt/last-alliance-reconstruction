@@ -1,7 +1,7 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## CURRENT — v44a remaining composition proposals
-**Start with [the living decision register](reference/COMPOSITION_DECISIONS.md)** and [v44a research report](runs/2026-12-10-v44a-remaining-composition-proposals.md). New historical candidates for Mordor ordinary melee, Ered Luin Ranger specialization, rams, neutral settled/forest/Northmen foot templates, mounted sensitivity and Far Harad role mapping. No new approvals assumed; historical analogues combined explicitly, no GW sample quantities. Far Harad geographic boundary still blocked by raw archive; actual horse and naval capacity and simultaneous siege commitments unresolved. Prior accepted values preserved. Update register and pointer each research turn; no main/live/baseline changes or CI requested.
+## CURRENT — v44b accepted principal composition and ram implementation
+**Start with [the living decision register](reference/COMPOSITION_DECISIONS.md)** and [v44b Mordor personnel targets](reference/v44b_mordor_personnel_targets.csv). Owner accepts v44a Mordor ordinary melee, Ered Luin Rangers64, High Elf cavalry100% shields, Far Harad Mahud role mapping. Rhodes 2 rams/~40000 soldiers applied to152199 ordinary campaign personnel gives8 rams, replacing30; 66 personnel returned to foot, total141057 foot +7578 riders +3564 support =152199, 404 engines,393 Trolls. Fixed hosts included, no legal formation repack yet. Neutral proposals not accepted by implication, Far Harad geography still blocked, full printed audit and local horse/naval supply pending. Historical/lore proportions only; no main/live/baseline changes or CI requested. Update register and pointer each research turn.
 
 
 ## Latest checkpoint — v43s: Far Harad geography and Vault Wardens
