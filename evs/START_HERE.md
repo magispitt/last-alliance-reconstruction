@@ -1,6 +1,9 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## CURRENT — v44n catalogue-gap justification proposals
+## CURRENT — v44o accepted decisions, refined catalogue gaps and naming crosswalk
+[Research](runs/2026-12-11-v44o-creature-and-specialist-refinements.md), [decision register](reference/COMPOSITION_DECISIONS.md), [WotR/SBG model aliases](reference/v44o_wotr_sbg_model_aliases.csv). Owner accepts Fell Beasts, wild Trolls, Dwarf equipment, named treatments except Blue Wizards off-map, Entwife stand-in. Refined proposals pending:460 Queen candidates within adult stock,313 active broods, Great Beasts~3680 incl2260 work adults conditional full logistics, Werewolves24, Watcher-type2+other Nameless4 encounter inventory, Hunter Orc1133/~72/~14, ~47 admin Scribes, no standing triple-rider Wargs without payload, Merchant Guard25/caravan, Arbalesters36, Reavers6 per coastal inventory, supernatural shared service slots9 incl1 vampire. 73 provisional cross-system name mappings; not rule equivalence. No main/live/frozen changes, full catalogue review still incomplete. Continue PR #9, [skip ci].
+
+## Previous checkpoint — v44n catalogue-gap justification proposals
 [Report](runs/2026-12-11-v44n-catalogue-gap-justifications.md) and [decision register](reference/COMPOSITION_DECISIONS.md). All known v44m candidate groups treated: spider brood-role candidates313 within accepted adult stocks; Great Beasts 8–32 conditional draft slots not confirmed separate stock; Fell Beasts25 reference/5 poor habitat; werewolf10 conditional host substitutions; Watcher1/nameless encounter2; wild trolls20; Dwarf spear variant69% shield pool and Iron Hills mattocks; optional13 Warg Marauders and2 HQ scribes; conditional36 coastal crossbow/12 bow within48 missile marines; Blue Wizards2, Gildor1 conditional, Eagle identities within56; remaining elite/spirits variants and literal exclusions documented. No owner approval inferred, no main/live/frozen change. All-edition catalogue and exact option audit incomplete. Continue PR #9 [skip ci].
 
 ## Previous checkpoint — v44m printed catalogue screening checkpoint (not exhaustive)
