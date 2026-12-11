@@ -1,6 +1,9 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## CURRENT — v44g Eagle approval and Dragon/Drake ratios
+## CURRENT — v44h Dragon approval and model justification closure audit
+[Closure audit](runs/2026-12-11-v44h-composition-closure-audit.md) and [decision register](reference/COMPOSITION_DECISIONS.md). Owner accepts4 Great Dragons+20 Lesser Drakes, conditional hill-inclusive reference stock; Eagle56 accepted previously. Prior v43o audit235 regional entries/104 profile IDs/29 regions/2781 regional exclusions not a final integrated catalogue. Remaining Warg subtype approval, neutral exact targets and local horse stocks, Far Harad allocation, fleet/crew quantities, Ent/Entwife/minor people counts, Balrog cap and Vault Warden status, named/profile eligibility and complete printed WotR/SBG audit. Then unified per-profile ledger, conserved legal repack, actual field commitments. No main/live/frozen baseline changes. Continue existing draft PR #9 and [skip ci].
+
+## Previous checkpoint — v44g Eagle approval and Dragon/Drake ratios
 [Report](runs/2026-12-11-v44g-dragon-drake-ratio.md) and [decision register](reference/COMPOSITION_DECISIONS.md). Owner accepts56 Northern Great Eagles incl28 breeders at300kg mass. Prior3:26 dragon ratio unsupported as originally proposed; comparison of observed coexisting tiger/dhole densities gives5+14, carnivore abundance allometry at equal prey productivity gives4+20 recommended candidate, fixed prey biomass gives3+26 sensitivity. Hill-inclusive shared budget43.0449 unchanged; all mixtures conditional, not approved or recruited. Kruger elephant/rhino counts demonstrate mass alone cannot determine ratio. No live/main/baseline changes. Next review dragon mixture, neutral/Warg decisions, printed catalogue, legal repack, field commitments.
 
 ## Previous checkpoint — v44f creature mass and owner decisions
