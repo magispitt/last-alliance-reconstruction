@@ -1,4 +1,4 @@
-# EVS v44p — current composition decision register (2026-12-11)
+# EVS v44q — current composition decision register (2026-12-11)
 Read this first; supersedes conflicting earlier research suggestions, not accepted baseline data. Status A=owner accepted working decision, P=evidence-backed proposal awaiting acceptance, O=open, I=implementation pending. Do not reopen A without material evidence or owner request. Every new research turn must update this register and START_HERE pointer; record sources, denominator, confidence and changes. Never silently merge to main or trigger CI; no points cap/forced parity. Historical analogues are not canonical censuses.
 
 | Topic | Status | Current working decision / source |
@@ -88,3 +88,6 @@ Owner accepts v44o spider Queen size-distribution proposal (460 within5950 condi
 
 ### v44p remaining proposals
 [Research](../runs/2026-12-11-v44p-remaining-creatures-and-caravans.md). v44p proposes 2 Watcher-type +4 Nameless Things (shared cave resource proxy), 13 Fell Wargs as secondary pack guides and 2 exceptional northern Marauders within existing126 Wargs (6 existing Goblins), ~250 Merchant Guards in ten concurrent 100-camel escort teams (25 annual departure equivalents; one Tripoli-scale corridor), 9 supernatural role slots (3 vampire-form agents,4 Castellan-like guardians,2 Shades; not a census). All pending owner approval; cave mass/food, load, trade intensity and supernatural availability conditional. 2025 SBG Werewolf profile confirmed via secondary catalogue; crosswalk corrected. Full printed catalogue audit still incomplete. No main/live/frozen changes.
+
+## v44q owner decisions and remaining questions
+Owner responds positively to v44p 5 (one Watcher and two Nameless Things in each of two cave regions),8 Marauder justification,9 caravan justification; treat as working approvals of 2 Watcher-type/4 Nameless, 2 exceptional northern Warg Marauders from existing126 with 6 Goblin riders, 250 Merchant Guard candidates/10 concurrent escort units/1000 civilian pack camels under one corridor scenario. 8 Chieftain:Fell split needs stronger justification. Last point labeled10 but likely refers to v44p11 supernatural establishment, since v44p10 named characters previously accepted/off-map Blue Wizards; no reversal of named decisions or supernatural approval inferred. No main/live/frozen changes.
