@@ -1,7 +1,7 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## CURRENT — v43z historical/lore-only composition decisions
-**Start with [the living decision register](reference/COMPOSITION_DECISIONS.md).** Owner accepts ordinary Dwarf Ranger 50% bow/25% thrown/25% two-handed within 20% Ranger pool. Ered Luin specialist share remains separate. Outstanding: Elf shields proposal, Mordor ordinary melee split and rams, Harad map and Mahud-vs-other Far Harad allocation; neutral roster research including Northmen closure, printed profile audit and conserved implementation. Preserve all previous accepted quantities, including Morannon all shielded, Mahud 30% ranged, artillery and Prowlers. Historical or Tolkien lore only for proportions, not GW distributions. Update register and pointer each research turn. No main/live/baseline changes or CI requested.
+## CURRENT — v44a remaining composition proposals
+**Start with [the living decision register](reference/COMPOSITION_DECISIONS.md)** and [v44a research report](runs/2026-12-10-v44a-remaining-composition-proposals.md). New historical candidates for Mordor ordinary melee, Ered Luin Ranger specialization, rams, neutral settled/forest/Northmen foot templates, mounted sensitivity and Far Harad role mapping. No new approvals assumed; historical analogues combined explicitly, no GW sample quantities. Far Harad geographic boundary still blocked by raw archive; actual horse and naval capacity and simultaneous siege commitments unresolved. Prior accepted values preserved. Update register and pointer each research turn; no main/live/baseline changes or CI requested.
 
 
 ## Latest checkpoint — v43s: Far Harad geography and Vault Wardens
