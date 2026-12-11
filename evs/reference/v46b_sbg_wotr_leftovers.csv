@@ -121,7 +121,7 @@
 "Dorwinion","eastbase","Dorwinion shield infantry","2","infantry personnel","Easterling Warrior","Shield","10","20","priced",""
 "Khand","khand","Khandish axe infantry","2","infantry personnel","Khandish Warrior","","8","16","priced",""
 "Khand","khandbow","Khandish bow infantry","6","infantry personnel","Khandish Warrior","Swap Axe for Bow","8","48","priced",""
-"Near Harad","har","Ordinary melee (after Hasharin substitution)","2","infantry personnel","Hasharin","","80","160","priced",""
+"Near Harad","har","Ordinary melee (after Hasharin substitution)","2","infantry personnel","Haradrim Warrior","Spear","7","14","priced","Ordinary equipped Haradrim Warrior; Hasharin separate"
 "Near Harad","har","Released ordinary host member","3","infantry personnel","Haradrim Warrior","Spear","7","21","priced",""
 "Near Harad","harbow","Released ordinary host member","2","infantry personnel","Haradrim Warrior","Bow with Poisoned Arrows","7","14","priced",""
 "Near Harad","merchant","Merchant Guard","4","infantry personnel","Abrakhan Merchant Guard","","9","36","priced",""
