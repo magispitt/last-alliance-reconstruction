@@ -1,0 +1,2765 @@
+{
+  "version": "EVS v0.47d prototype",
+  "status": "illustrative integer allocation and exact isolated attack probability checks, not battle simulations; no actual deployments or adoption of fantasy effects",
+  "source": {
+    "ledger": "evs/reference/v47a_lb_reconstruction.json",
+    "sha": "86fe28c0704e5ade96d6d24785cf32ae1676ad32",
+    "ruleSource": "Lost Battles Appendix 1 pp227–228, 233,235–237; chapter 3–4. Native combat table and limited clear-terrain front-facing modifiers verified in supplied PDF."
+  },
+  "scale": {
+    "allowedMultipliers": [
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      64,
+      80,
+      96
+    ],
+    "publishedRange": "1–8; values above 8 extrapolated; 1.5 and 2.5 appear in published scenarios",
+    "selection": "nearest to 20 counters for larger establishment; no multiplier below 1; same M for both sides; 400*sqrt(M) m approximate zone width rounded to 100 m, AL4 illustrative; native 5x4 grid; actual geography and terrain can override",
+    "rounding": "Enumerate floor/ceil candidates for each group; minimize normalized squared unit rounding error plus both total FV errors, FV ratio error and weak largest-side counter count penalty; source profiles assigned sequentially to equal-sized bins. Reserve every zero-counter group, report exact allocation; no representation of reserve FV as active."
+  },
+  "examples": [
+    {
+      "name": "Lindon vs Rhûn",
+      "scenarioType": "hypothetical full establishments, not historical deployment",
+      "M": 24,
+      "extrapolation": true,
+      "zoneWidthMetresIllustrative": 2000,
+      "attackLimit": 4,
+      "sides": [
+        {
+          "faction": "Lindon",
+          "targetFV": 62.77866666666666,
+          "roundedFV": 60,
+          "units": 15,
+          "counters": [
+            {
+              "code": "VHI",
+              "id": "VHI-1",
+              "capacity": 5834,
+              "members": [
+                {
+                  "profile": "he",
+                  "quantity": 5834
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-2",
+              "capacity": 5834,
+              "members": [
+                {
+                  "profile": "he",
+                  "quantity": 5834
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-3",
+              "capacity": 5834,
+              "members": [
+                {
+                  "profile": "he",
+                  "quantity": 5834
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-4",
+              "capacity": 5834,
+              "members": [
+                {
+                  "profile": "he",
+                  "quantity": 5834
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-5",
+              "capacity": 5834,
+              "members": [
+                {
+                  "profile": "he",
+                  "quantity": 5834
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-6",
+              "capacity": 5834,
+              "members": [
+                {
+                  "profile": "he",
+                  "quantity": 5834
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-7",
+              "capacity": 5833,
+              "members": [
+                {
+                  "profile": "he",
+                  "quantity": 5833
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-8",
+              "capacity": 5833,
+              "members": [
+                {
+                  "profile": "he",
+                  "quantity": 5833
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-9",
+              "capacity": 5833,
+              "members": [
+                {
+                  "profile": "he",
+                  "quantity": 2674
+                },
+                {
+                  "profile": "hc",
+                  "quantity": 3159
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-10",
+              "capacity": 5833,
+              "members": [
+                {
+                  "profile": "hc",
+                  "quantity": 5833
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-1",
+              "capacity": 6720,
+              "members": [
+                {
+                  "profile": "ha",
+                  "quantity": 6720
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-2",
+              "capacity": 6720,
+              "members": [
+                {
+                  "profile": "ha",
+                  "quantity": 6720
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-3",
+              "capacity": 6720,
+              "members": [
+                {
+                  "profile": "ha",
+                  "quantity": 6720
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-4",
+              "capacity": 6720,
+              "members": [
+                {
+                  "profile": "ha",
+                  "quantity": 6720
+                }
+              ]
+            },
+            {
+              "code": "VHC",
+              "id": "VHC-1",
+              "capacity": 4476,
+              "members": [
+                {
+                  "profile": "westknight",
+                  "quantity": 4476
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "nonNativeAssets": [],
+          "audit": {
+            "inputNativeQuantity": 89692,
+            "allocatedQuantity": 89692,
+            "reserveQuantity": 0
+          }
+        },
+        {
+          "faction": "Rhûn",
+          "targetFV": 55.895999999999994,
+          "roundedFV": 54,
+          "units": 18,
+          "counters": [
+            {
+              "code": "AAR",
+              "id": "AAR-1",
+              "capacity": 11652,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 11652
+                }
+              ]
+            },
+            {
+              "code": "AAR",
+              "id": "AAR-2",
+              "capacity": 11652,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 11652
+                }
+              ]
+            },
+            {
+              "code": "AAR",
+              "id": "AAR-3",
+              "capacity": 11652,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 11652
+                }
+              ]
+            },
+            {
+              "code": "AAR",
+              "id": "AAR-4",
+              "capacity": 11652,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 11652
+                }
+              ]
+            },
+            {
+              "code": "APH",
+              "id": "APH-1",
+              "capacity": 12298,
+              "members": [
+                {
+                  "profile": "east",
+                  "quantity": 12298
+                }
+              ]
+            },
+            {
+              "code": "APH",
+              "id": "APH-2",
+              "capacity": 12298,
+              "members": [
+                {
+                  "profile": "east",
+                  "quantity": 12298
+                }
+              ]
+            },
+            {
+              "code": "APH",
+              "id": "APH-3",
+              "capacity": 12298,
+              "members": [
+                {
+                  "profile": "east",
+                  "quantity": 12298
+                }
+              ]
+            },
+            {
+              "code": "APH",
+              "id": "APH-4",
+              "capacity": 12297,
+              "members": [
+                {
+                  "profile": "east",
+                  "quantity": 12297
+                }
+              ]
+            },
+            {
+              "code": "APH",
+              "id": "APH-5",
+              "capacity": 12297,
+              "members": [
+                {
+                  "profile": "east",
+                  "quantity": 12297
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-1",
+              "capacity": 13664,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 13664
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-2",
+              "capacity": 13664,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 13664
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-3",
+              "capacity": 13664,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 13664
+                }
+              ]
+            },
+            {
+              "code": "ACA",
+              "id": "ACA-1",
+              "capacity": 5588,
+              "members": [
+                {
+                  "profile": "eastc",
+                  "quantity": 5588
+                }
+              ]
+            },
+            {
+              "code": "ACA",
+              "id": "ACA-2",
+              "capacity": 5588,
+              "members": [
+                {
+                  "profile": "eastc",
+                  "quantity": 5588
+                }
+              ]
+            },
+            {
+              "code": "ACA",
+              "id": "ACA-3",
+              "capacity": 5588,
+              "members": [
+                {
+                  "profile": "eastc",
+                  "quantity": 5588
+                }
+              ]
+            },
+            {
+              "code": "ALC",
+              "id": "ALC-1",
+              "capacity": 6828,
+              "members": [
+                {
+                  "profile": "rhun_light_candidate",
+                  "quantity": 6828
+                }
+              ]
+            },
+            {
+              "code": "ALC",
+              "id": "ALC-2",
+              "capacity": 6828,
+              "members": [
+                {
+                  "profile": "rhun_light_candidate",
+                  "quantity": 6828
+                }
+              ]
+            },
+            {
+              "code": "ALC",
+              "id": "ALC-3",
+              "capacity": 6828,
+              "members": [
+                {
+                  "profile": "rhun_light_candidate",
+                  "quantity": 6828
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "nonNativeAssets": [],
+          "audit": {
+            "inputNativeQuantity": 186336,
+            "allocatedQuantity": 186336,
+            "reserveQuantity": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Khazad-dûm vs Northern mountain Orcs",
+      "scenarioType": "hypothetical full establishments, not historical deployment",
+      "M": 1,
+      "extrapolation": false,
+      "zoneWidthMetresIllustrative": 400,
+      "attackLimit": 4,
+      "sides": [
+        {
+          "faction": "Khazad-dûm",
+          "targetFV": 59.83800000000001,
+          "roundedFV": 62,
+          "units": 17,
+          "counters": [
+            {
+              "code": "AHI",
+              "id": "AHI-1",
+              "capacity": 514,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 514
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-2",
+              "capacity": 514,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 258
+                },
+                {
+                  "profile": "dw2h",
+                  "quantity": 256
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-3",
+              "capacity": 513,
+              "members": [
+                {
+                  "profile": "dw2h",
+                  "quantity": 513
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-1",
+              "capacity": 257,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 257
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-2",
+              "capacity": 257,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 257
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-3",
+              "capacity": 257,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 257
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-4",
+              "capacity": 257,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 1
+                },
+                {
+                  "profile": "dw2h",
+                  "quantity": 256
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-5",
+              "capacity": 257,
+              "members": [
+                {
+                  "profile": "dw2h",
+                  "quantity": 257
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-6",
+              "capacity": 257,
+              "members": [
+                {
+                  "profile": "dw2h",
+                  "quantity": 255
+                },
+                {
+                  "profile": "khaz",
+                  "quantity": 2
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-7",
+              "capacity": 257,
+              "members": [
+                {
+                  "profile": "khaz",
+                  "quantity": 233
+                },
+                {
+                  "profile": "iron",
+                  "quantity": 24
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-8",
+              "capacity": 257,
+              "members": [
+                {
+                  "profile": "iron",
+                  "quantity": 239
+                },
+                {
+                  "profile": "anc",
+                  "quantity": 18
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-9",
+              "capacity": 257,
+              "members": [
+                {
+                  "profile": "anc",
+                  "quantity": 113
+                },
+                {
+                  "profile": "vault",
+                  "quantity": 144
+                }
+              ]
+            },
+            {
+              "code": "AAR",
+              "id": "AAR-1",
+              "capacity": 381,
+              "members": [
+                {
+                  "profile": "dwa",
+                  "quantity": 381
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-1",
+              "capacity": 127,
+              "members": [
+                {
+                  "profile": "dwa",
+                  "quantity": 127
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-1",
+              "capacity": 410,
+              "members": [
+                {
+                  "profile": "dwr",
+                  "quantity": 409
+                },
+                {
+                  "profile": "dwrbase",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-2",
+              "capacity": 409,
+              "members": [
+                {
+                  "profile": "dwrbase",
+                  "quantity": 204
+                },
+                {
+                  "profile": "dwr2h",
+                  "quantity": 205
+                }
+              ]
+            },
+            {
+              "code": "VLI",
+              "id": "VLI-1",
+              "capacity": 272,
+              "members": [
+                {
+                  "profile": "dwr",
+                  "quantity": 136
+                },
+                {
+                  "profile": "dwrbase",
+                  "quantity": 68
+                },
+                {
+                  "profile": "dwr2h",
+                  "quantity": 68
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "nonNativeAssets": [
+            {
+              "id": "dball",
+              "quantity": 12,
+              "unit": "engine"
+            }
+          ],
+          "audit": {
+            "inputNativeQuantity": 5453,
+            "allocatedQuantity": 5453,
+            "reserveQuantity": 0
+          }
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "targetFV": 27.804000000000002,
+          "roundedFV": 27,
+          "units": 11,
+          "counters": [
+            {
+              "code": "AHI",
+              "id": "AHI-1",
+              "capacity": 509,
+              "members": [
+                {
+                  "profile": "gob",
+                  "quantity": 509
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-2",
+              "capacity": 509,
+              "members": [
+                {
+                  "profile": "gob",
+                  "quantity": 398
+                },
+                {
+                  "profile": "gobbase",
+                  "quantity": 111
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-3",
+              "capacity": 509,
+              "members": [
+                {
+                  "profile": "gobbase",
+                  "quantity": 55
+                },
+                {
+                  "profile": "blackshield",
+                  "quantity": 454
+                }
+              ]
+            },
+            {
+              "code": "LHI",
+              "id": "LHI-1",
+              "capacity": 1053,
+              "members": [
+                {
+                  "profile": "gob",
+                  "quantity": 1053
+                }
+              ]
+            },
+            {
+              "code": "LHI",
+              "id": "LHI-2",
+              "capacity": 1053,
+              "members": [
+                {
+                  "profile": "gob",
+                  "quantity": 1053
+                }
+              ]
+            },
+            {
+              "code": "LHI",
+              "id": "LHI-3",
+              "capacity": 1052,
+              "members": [
+                {
+                  "profile": "gob",
+                  "quantity": 614
+                },
+                {
+                  "profile": "gobbase",
+                  "quantity": 438
+                }
+              ]
+            },
+            {
+              "code": "LHI",
+              "id": "LHI-4",
+              "capacity": 1052,
+              "members": [
+                {
+                  "profile": "gobbase",
+                  "quantity": 1052
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-1",
+              "capacity": 456,
+              "members": [
+                {
+                  "profile": "gobbow",
+                  "quantity": 456
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-2",
+              "capacity": 455,
+              "members": [
+                {
+                  "profile": "gobbow",
+                  "quantity": 337
+                },
+                {
+                  "profile": "prowler",
+                  "quantity": 118
+                }
+              ]
+            },
+            {
+              "code": "LLI",
+              "id": "LLI-1",
+              "capacity": 1189,
+              "members": [
+                {
+                  "profile": "gobbow",
+                  "quantity": 1189
+                }
+              ]
+            },
+            {
+              "code": "LLI",
+              "id": "LLI-2",
+              "capacity": 1189,
+              "members": [
+                {
+                  "profile": "gobbow",
+                  "quantity": 1189
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "nonNativeAssets": [
+            {
+              "id": "pack",
+              "quantity": 11,
+              "unit": "animals"
+            },
+            {
+              "id": "pack",
+              "quantity": 84,
+              "unit": "animals"
+            },
+            {
+              "id": "pack",
+              "quantity": 11,
+              "unit": "animals"
+            },
+            {
+              "id": "cave",
+              "quantity": 32,
+              "unit": "animal"
+            },
+            {
+              "id": "marauder",
+              "quantity": 2,
+              "unit": "animals"
+            }
+          ],
+          "audit": {
+            "inputNativeQuantity": 9026,
+            "allocatedQuantity": 9026,
+            "reserveQuantity": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Greenwood vs Mordor",
+      "scenarioType": "hypothetical full establishments, not historical deployment",
+      "M": 12,
+      "extrapolation": true,
+      "zoneWidthMetresIllustrative": 1400,
+      "attackLimit": 4,
+      "sides": [
+        {
+          "faction": "Greenwood",
+          "targetFV": 63.80183333333334,
+          "roundedFV": 65,
+          "units": 19,
+          "counters": [
+            {
+              "code": "AHI",
+              "id": "AHI-1",
+              "capacity": 6108,
+              "members": [
+                {
+                  "profile": "wood",
+                  "quantity": 6108
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-2",
+              "capacity": 6108,
+              "members": [
+                {
+                  "profile": "wood",
+                  "quantity": 6108
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-3",
+              "capacity": 6107,
+              "members": [
+                {
+                  "profile": "wood",
+                  "quantity": 6107
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-4",
+              "capacity": 6107,
+              "members": [
+                {
+                  "profile": "wood",
+                  "quantity": 6107
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-5",
+              "capacity": 6107,
+              "members": [
+                {
+                  "profile": "wood",
+                  "quantity": 6107
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-1",
+              "capacity": 3393,
+              "members": [
+                {
+                  "profile": "wood",
+                  "quantity": 3393
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-2",
+              "capacity": 3393,
+              "members": [
+                {
+                  "profile": "wood",
+                  "quantity": 3393
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-3",
+              "capacity": 3393,
+              "members": [
+                {
+                  "profile": "wood",
+                  "quantity": 3393
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-1",
+              "capacity": 5754,
+              "members": [
+                {
+                  "profile": "woodbow",
+                  "quantity": 5754
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-2",
+              "capacity": 5754,
+              "members": [
+                {
+                  "profile": "woodbow",
+                  "quantity": 5754
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-3",
+              "capacity": 5753,
+              "members": [
+                {
+                  "profile": "woodbow",
+                  "quantity": 5753
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-4",
+              "capacity": 5753,
+              "members": [
+                {
+                  "profile": "woodbow",
+                  "quantity": 3982
+                },
+                {
+                  "profile": "woodbase",
+                  "quantity": 1771
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-5",
+              "capacity": 5753,
+              "members": [
+                {
+                  "profile": "woodbase",
+                  "quantity": 5753
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-6",
+              "capacity": 5753,
+              "members": [
+                {
+                  "profile": "woodbase",
+                  "quantity": 5753
+                }
+              ]
+            },
+            {
+              "code": "VLI",
+              "id": "VLI-1",
+              "capacity": 2656,
+              "members": [
+                {
+                  "profile": "woodbow",
+                  "quantity": 2656
+                }
+              ]
+            },
+            {
+              "code": "VLI",
+              "id": "VLI-2",
+              "capacity": 2655,
+              "members": [
+                {
+                  "profile": "woodbow",
+                  "quantity": 2655
+                }
+              ]
+            },
+            {
+              "code": "VLI",
+              "id": "VLI-3",
+              "capacity": 2655,
+              "members": [
+                {
+                  "profile": "woodbow",
+                  "quantity": 1770
+                },
+                {
+                  "profile": "woodbase",
+                  "quantity": 885
+                }
+              ]
+            },
+            {
+              "code": "VLI",
+              "id": "VLI-4",
+              "capacity": 2655,
+              "members": [
+                {
+                  "profile": "woodbase",
+                  "quantity": 2655
+                }
+              ]
+            },
+            {
+              "code": "VLI",
+              "id": "VLI-5",
+              "capacity": 2655,
+              "members": [
+                {
+                  "profile": "woodbase",
+                  "quantity": 885
+                },
+                {
+                  "profile": "sent",
+                  "quantity": 1770
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "nonNativeAssets": [],
+          "audit": {
+            "inputNativeQuantity": 88512,
+            "allocatedQuantity": 88512,
+            "reserveQuantity": 0
+          }
+        },
+        {
+          "faction": "Mordor",
+          "targetFV": 46.82183333333333,
+          "roundedFV": 46,
+          "units": 18,
+          "counters": [
+            {
+              "code": "ALI",
+              "id": "ALI-1",
+              "capacity": 6336,
+              "members": [
+                {
+                  "profile": "orcbow",
+                  "quantity": 6336
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-2",
+              "capacity": 6336,
+              "members": [
+                {
+                  "profile": "orcbow",
+                  "quantity": 6336
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-3",
+              "capacity": 6336,
+              "members": [
+                {
+                  "profile": "orcbow",
+                  "quantity": 4502
+                },
+                {
+                  "profile": "track",
+                  "quantity": 1834
+                }
+              ]
+            },
+            {
+              "code": "LLI",
+              "id": "LLI-1",
+              "capacity": 12881,
+              "members": [
+                {
+                  "profile": "orcbow",
+                  "quantity": 12881
+                }
+              ]
+            },
+            {
+              "code": "LLI",
+              "id": "LLI-2",
+              "capacity": 12880,
+              "members": [
+                {
+                  "profile": "orcbow",
+                  "quantity": 12880
+                }
+              ]
+            },
+            {
+              "code": "LLI",
+              "id": "LLI-3",
+              "capacity": 12880,
+              "members": [
+                {
+                  "profile": "orcbow",
+                  "quantity": 12880
+                }
+              ]
+            },
+            {
+              "code": "LLI",
+              "id": "LLI-4",
+              "capacity": 12880,
+              "members": [
+                {
+                  "profile": "orcbow",
+                  "quantity": 12880
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-1",
+              "capacity": 6215,
+              "members": [
+                {
+                  "profile": "orc",
+                  "quantity": 4978
+                },
+                {
+                  "profile": "gorgoroth",
+                  "quantity": 36
+                },
+                {
+                  "profile": "orcbase",
+                  "quantity": 1003
+                },
+                {
+                  "profile": "orc2h",
+                  "quantity": 198
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-2",
+              "capacity": 6215,
+              "members": [
+                {
+                  "profile": "orc2h",
+                  "quantity": 2861
+                },
+                {
+                  "profile": "mor",
+                  "quantity": 3354
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-3",
+              "capacity": 6215,
+              "members": [
+                {
+                  "profile": "mor",
+                  "quantity": 6215
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-4",
+              "capacity": 6214,
+              "members": [
+                {
+                  "profile": "mor",
+                  "quantity": 6214
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-5",
+              "capacity": 6214,
+              "members": [
+                {
+                  "profile": "mor",
+                  "quantity": 6214
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-6",
+              "capacity": 6214,
+              "members": [
+                {
+                  "profile": "mor",
+                  "quantity": 6214
+                }
+              ]
+            },
+            {
+              "code": "LHI",
+              "id": "LHI-1",
+              "capacity": 11081,
+              "members": [
+                {
+                  "profile": "orc",
+                  "quantity": 11081
+                }
+              ]
+            },
+            {
+              "code": "LHI",
+              "id": "LHI-2",
+              "capacity": 11080,
+              "members": [
+                {
+                  "profile": "orc",
+                  "quantity": 3851
+                },
+                {
+                  "profile": "gorgoroth",
+                  "quantity": 108
+                },
+                {
+                  "profile": "orcbase",
+                  "quantity": 7121
+                }
+              ]
+            },
+            {
+              "code": "LHI",
+              "id": "LHI-3",
+              "capacity": 11080,
+              "members": [
+                {
+                  "profile": "orcbase",
+                  "quantity": 1903
+                },
+                {
+                  "profile": "orc2h",
+                  "quantity": 9177
+                }
+              ]
+            },
+            {
+              "code": "AHC",
+              "id": "AHC-1",
+              "capacity": 1895,
+              "members": [
+                {
+                  "profile": "warg",
+                  "quantity": 1137
+                },
+                {
+                  "profile": "wargbase",
+                  "quantity": 758
+                }
+              ]
+            },
+            {
+              "code": "LHC",
+              "id": "LHC-1",
+              "capacity": 3409,
+              "members": [
+                {
+                  "profile": "warg",
+                  "quantity": 1137
+                },
+                {
+                  "profile": "wargbase",
+                  "quantity": 2272
+                }
+              ]
+            }
+          ],
+          "reserve": [
+            {
+              "code": "ALC",
+              "quantity": 1137,
+              "sources": [
+                {
+                  "profile": "wargbow",
+                  "quantity": 1137
+                }
+              ]
+            },
+            {
+              "code": "LLC",
+              "quantity": 1137,
+              "sources": [
+                {
+                  "profile": "wargbow",
+                  "quantity": 1137
+                }
+              ]
+            }
+          ],
+          "nonNativeAssets": [
+            {
+              "id": "werewolf",
+              "quantity": 24,
+              "unit": "animals"
+            },
+            {
+              "id": "siege",
+              "quantity": 336,
+              "unit": "engine"
+            },
+            {
+              "id": "cat",
+              "quantity": 60,
+              "unit": "engine"
+            },
+            {
+              "id": "ram",
+              "quantity": 8,
+              "unit": "engine"
+            },
+            {
+              "id": "troll",
+              "quantity": 6,
+              "unit": "animal"
+            },
+            {
+              "id": "troll",
+              "quantity": 344,
+              "unit": "animal"
+            },
+            {
+              "id": "tchief",
+              "quantity": 1,
+              "unit": "animal"
+            },
+            {
+              "id": "tchief",
+              "quantity": 38,
+              "unit": "animal"
+            },
+            {
+              "id": "tdrum",
+              "quantity": 4,
+              "unit": "animal"
+            }
+          ],
+          "audit": {
+            "inputNativeQuantity": 148635,
+            "allocatedQuantity": 146361,
+            "reserveQuantity": 2274
+          }
+        }
+      ]
+    },
+    {
+      "name": "Númenórean relief (1700) vs Dorwinion",
+      "scenarioType": "hypothetical full establishments, not historical deployment",
+      "M": 2.5,
+      "extrapolation": false,
+      "zoneWidthMetresIllustrative": 600,
+      "attackLimit": 4,
+      "sides": [
+        {
+          "faction": "Númenórean relief (1700)",
+          "targetFV": 60.5184,
+          "roundedFV": 60,
+          "units": 15,
+          "counters": [
+            {
+              "code": "VHI",
+              "id": "VHI-1",
+              "capacity": 631,
+              "members": [
+                {
+                  "profile": "num",
+                  "quantity": 631
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-2",
+              "capacity": 631,
+              "members": [
+                {
+                  "profile": "num",
+                  "quantity": 631
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-3",
+              "capacity": 631,
+              "members": [
+                {
+                  "profile": "num",
+                  "quantity": 631
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-4",
+              "capacity": 631,
+              "members": [
+                {
+                  "profile": "num",
+                  "quantity": 631
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-5",
+              "capacity": 630,
+              "members": [
+                {
+                  "profile": "num",
+                  "quantity": 630
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-6",
+              "capacity": 630,
+              "members": [
+                {
+                  "profile": "num",
+                  "quantity": 630
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-7",
+              "capacity": 630,
+              "members": [
+                {
+                  "profile": "num",
+                  "quantity": 630
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-8",
+              "capacity": 630,
+              "members": [
+                {
+                  "profile": "num",
+                  "quantity": 630
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-9",
+              "capacity": 630,
+              "members": [
+                {
+                  "profile": "num",
+                  "quantity": 157
+                },
+                {
+                  "profile": "fountain",
+                  "quantity": 473
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-1",
+              "capacity": 631,
+              "members": [
+                {
+                  "profile": "numa",
+                  "quantity": 631
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-2",
+              "capacity": 631,
+              "members": [
+                {
+                  "profile": "numa",
+                  "quantity": 631
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-3",
+              "capacity": 630,
+              "members": [
+                {
+                  "profile": "numa",
+                  "quantity": 630
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-4",
+              "capacity": 630,
+              "members": [
+                {
+                  "profile": "numa",
+                  "quantity": 630
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-5",
+              "capacity": 630,
+              "members": [
+                {
+                  "profile": "numa",
+                  "quantity": 630
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "id": "VAR-6",
+              "capacity": 630,
+              "members": [
+                {
+                  "profile": "numa",
+                  "quantity": 630
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "nonNativeAssets": [
+            {
+              "id": "avenger",
+              "quantity": 24,
+              "unit": "engine"
+            },
+            {
+              "id": "treb",
+              "quantity": 12,
+              "unit": "engine"
+            }
+          ],
+          "audit": {
+            "inputNativeQuantity": 9456,
+            "allocatedQuantity": 9456,
+            "reserveQuantity": 0
+          }
+        },
+        {
+          "faction": "Dorwinion",
+          "targetFV": 63.446400000000004,
+          "roundedFV": 63,
+          "units": 21,
+          "counters": [
+            {
+              "code": "AAR",
+              "id": "AAR-1",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AAR",
+              "id": "AAR-2",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AAR",
+              "id": "AAR-3",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AAR",
+              "id": "AAR-4",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AAR",
+              "id": "AAR-5",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AAR",
+              "id": "AAR-6",
+              "capacity": 1225,
+              "members": [
+                {
+                  "profile": "eastbow",
+                  "quantity": 1225
+                }
+              ]
+            },
+            {
+              "code": "APH",
+              "id": "APH-1",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "east",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "APH",
+              "id": "APH-2",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "east",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "APH",
+              "id": "APH-3",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "east",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "APH",
+              "id": "APH-4",
+              "capacity": 1225,
+              "members": [
+                {
+                  "profile": "east",
+                  "quantity": 1225
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-1",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-2",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-3",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-4",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-5",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-6",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-7",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-8",
+              "capacity": 1226,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1226
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-9",
+              "capacity": 1225,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1225
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-10",
+              "capacity": 1225,
+              "members": [
+                {
+                  "profile": "eastbase",
+                  "quantity": 1225
+                }
+              ]
+            },
+            {
+              "code": "ACA",
+              "id": "ACA-1",
+              "capacity": 960,
+              "members": [
+                {
+                  "profile": "eastc",
+                  "quantity": 960
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "nonNativeAssets": [],
+          "audit": {
+            "inputNativeQuantity": 25476,
+            "allocatedQuantity": 25476,
+            "reserveQuantity": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Iron Hills vs Iron Hills Orcs",
+      "scenarioType": "hypothetical full establishments, not historical deployment",
+      "M": 1,
+      "extrapolation": false,
+      "zoneWidthMetresIllustrative": 400,
+      "attackLimit": 4,
+      "sides": [
+        {
+          "faction": "Iron Hills",
+          "targetFV": 62.656000000000006,
+          "roundedFV": 62,
+          "units": 17,
+          "counters": [
+            {
+              "code": "AHI",
+              "id": "AHI-1",
+              "capacity": 446,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 446
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-2",
+              "capacity": 446,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 446
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-3",
+              "capacity": 446,
+              "members": [
+                {
+                  "profile": "dw2h",
+                  "quantity": 446
+                }
+              ]
+            },
+            {
+              "code": "AHI",
+              "id": "AHI-4",
+              "capacity": 446,
+              "members": [
+                {
+                  "profile": "dw2h",
+                  "quantity": 446
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-1",
+              "capacity": 259,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 259
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-2",
+              "capacity": 259,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 259
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-3",
+              "capacity": 259,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 259
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-4",
+              "capacity": 259,
+              "members": [
+                {
+                  "profile": "dw",
+                  "quantity": 114
+                },
+                {
+                  "profile": "dw2h",
+                  "quantity": 145
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-5",
+              "capacity": 259,
+              "members": [
+                {
+                  "profile": "dw2h",
+                  "quantity": 259
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-6",
+              "capacity": 258,
+              "members": [
+                {
+                  "profile": "dw2h",
+                  "quantity": 258
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-7",
+              "capacity": 258,
+              "members": [
+                {
+                  "profile": "dw2h",
+                  "quantity": 229
+                },
+                {
+                  "profile": "khaz",
+                  "quantity": 29
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-8",
+              "capacity": 258,
+              "members": [
+                {
+                  "profile": "khaz",
+                  "quantity": 212
+                },
+                {
+                  "profile": "iron",
+                  "quantity": 46
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-9",
+              "capacity": 258,
+              "members": [
+                {
+                  "profile": "iron",
+                  "quantity": 233
+                },
+                {
+                  "profile": "anc",
+                  "quantity": 25
+                }
+              ]
+            },
+            {
+              "code": "VHI",
+              "id": "VHI-10",
+              "capacity": 258,
+              "members": [
+                {
+                  "profile": "anc",
+                  "quantity": 114
+                },
+                {
+                  "profile": "vault",
+                  "quantity": 144
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-1",
+              "capacity": 422,
+              "members": [
+                {
+                  "profile": "dwr",
+                  "quantity": 421
+                },
+                {
+                  "profile": "dwrbase",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "id": "ALI-2",
+              "capacity": 421,
+              "members": [
+                {
+                  "profile": "dwrbase",
+                  "quantity": 210
+                },
+                {
+                  "profile": "dwr2h",
+                  "quantity": 211
+                }
+              ]
+            },
+            {
+              "code": "VLI",
+              "id": "VLI-1",
+              "capacity": 280,
+              "members": [
+                {
+                  "profile": "dwr",
+                  "quantity": 140
+                },
+                {
+                  "profile": "dwrbase",
+                  "quantity": 70
+                },
+                {
+                  "profile": "dwr2h",
+                  "quantity": 70
+                }
+              ]
+            }
+          ],
+          "reserve": [
+            {
+              "code": "AAR",
+              "quantity": 93,
+              "sources": [
+                {
+                  "profile": "dwa",
+                  "quantity": 93
+                }
+              ]
+            },
+            {
+              "code": "VAR",
+              "quantity": 31,
+              "sources": [
+                {
+                  "profile": "dwa",
+                  "quantity": 31
+                }
+              ]
+            }
+          ],
+          "nonNativeAssets": [
+            {
+              "id": "dball",
+              "quantity": 3,
+              "unit": "engine"
+            }
+          ],
+          "audit": {
+            "inputNativeQuantity": 5616,
+            "allocatedQuantity": 5492,
+            "reserveQuantity": 124
+          }
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "targetFV": 5.295999999999999,
+          "roundedFV": 5,
+          "units": 2,
+          "counters": [
+            {
+              "code": "AHI",
+              "id": "AHI-1",
+              "capacity": 291,
+              "members": [
+                {
+                  "profile": "gob",
+                  "quantity": 173
+                },
+                {
+                  "profile": "gobbase",
+                  "quantity": 32
+                },
+                {
+                  "profile": "blackshield",
+                  "quantity": 86
+                }
+              ]
+            },
+            {
+              "code": "LHI",
+              "id": "LHI-1",
+              "capacity": 802,
+              "members": [
+                {
+                  "profile": "gob",
+                  "quantity": 518
+                },
+                {
+                  "profile": "gobbase",
+                  "quantity": 284
+                }
+              ]
+            }
+          ],
+          "reserve": [
+            {
+              "code": "LLI",
+              "quantity": 454,
+              "sources": [
+                {
+                  "profile": "gobbow",
+                  "quantity": 454
+                }
+              ]
+            },
+            {
+              "code": "ALI",
+              "quantity": 173,
+              "sources": [
+                {
+                  "profile": "gobbow",
+                  "quantity": 151
+                },
+                {
+                  "profile": "prowler",
+                  "quantity": 22
+                }
+              ]
+            }
+          ],
+          "nonNativeAssets": [
+            {
+              "id": "pack",
+              "quantity": 2,
+              "unit": "animals"
+            },
+            {
+              "id": "pack",
+              "quantity": 14,
+              "unit": "animals"
+            },
+            {
+              "id": "pack",
+              "quantity": 2,
+              "unit": "animals"
+            },
+            {
+              "id": "cave",
+              "quantity": 6,
+              "unit": "animal"
+            }
+          ],
+          "audit": {
+            "inputNativeQuantity": 1720,
+            "allocatedQuantity": 1093,
+            "reserveQuantity": 627
+          }
+        }
+      ]
+    }
+  ],
+  "attackChecks": {
+    "scope": "one lead attack, front-facing clear open zone, no other adjacent forces, no fatigue/weather, all fresh, no command bonus unless stated. Double hit denotes zone hits, not necessarily loss of same unit. No morale/rally/command/stacking simulation. No automatically forced hoplite all-out in these test cases.",
+    "method": "Enumerate all 36 ordered dice outcomes; modifiers from 6.5; 6.6 and 6.7 hit/all-out logic. Native unit subtypes only. Not WotR comparison, no battle win prediction.",
+    "tests": [
+      {
+        "ordinary": {
+          "a": "VHI",
+          "d": "LHI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "VHI",
+          "d": "LHI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.4166666666666667,
+          "pOne": 0.4166666666666667,
+          "pTwo": 0.16666666666666666,
+          "expectedHits": 0.75,
+          "attackerSpentByChoice": 0.25
+        },
+        "withOneBonus": {
+          "a": "VHI",
+          "d": "LHI",
+          "threshold": 9,
+          "modifier": 3,
+          "pNoHit": 0.4166666666666667,
+          "pOne": 0.4166666666666667,
+          "pTwo": 0.16666666666666666,
+          "expectedHits": 0.75,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "LHI",
+          "d": "VHI",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "LHI",
+          "d": "VHI",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0.19444444444444445
+        },
+        "withOneBonus": {
+          "a": "LHI",
+          "d": "VHI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "VHI",
+          "d": "AHI",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "VHI",
+          "d": "AHI",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0.19444444444444445
+        },
+        "withOneBonus": {
+          "a": "VHI",
+          "d": "AHI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "AHI",
+          "d": "VHI",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "AHI",
+          "d": "VHI",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0.19444444444444445
+        },
+        "withOneBonus": {
+          "a": "AHI",
+          "d": "VHI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "VAR",
+          "d": "ALI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "VAR",
+          "d": "ALI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.4166666666666667,
+          "pOne": 0.4166666666666667,
+          "pTwo": 0.16666666666666666,
+          "expectedHits": 0.75,
+          "attackerSpentByChoice": 0.25
+        },
+        "withOneBonus": {
+          "a": "VAR",
+          "d": "ALI",
+          "threshold": 9,
+          "modifier": 3,
+          "pNoHit": 0.4166666666666667,
+          "pOne": 0.4166666666666667,
+          "pTwo": 0.16666666666666666,
+          "expectedHits": 0.75,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "ALI",
+          "d": "VAR",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "ALI",
+          "d": "VAR",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0.19444444444444445
+        },
+        "withOneBonus": {
+          "a": "ALI",
+          "d": "VAR",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "APH",
+          "d": "VHI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "APH",
+          "d": "VHI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.4166666666666667,
+          "pOne": 0.4166666666666667,
+          "pTwo": 0.16666666666666666,
+          "expectedHits": 0.75,
+          "attackerSpentByChoice": 0.25
+        },
+        "withOneBonus": {
+          "a": "APH",
+          "d": "VHI",
+          "threshold": 9,
+          "modifier": 3,
+          "pNoHit": 0.4166666666666667,
+          "pOne": 0.4166666666666667,
+          "pTwo": 0.16666666666666666,
+          "expectedHits": 0.75,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "VHI",
+          "d": "APH",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "VHI",
+          "d": "APH",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0.19444444444444445
+        },
+        "withOneBonus": {
+          "a": "VHI",
+          "d": "APH",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "ALC",
+          "d": "AHI",
+          "threshold": 10,
+          "modifier": 1,
+          "pNoHit": 0.8333333333333334,
+          "pOne": 0.16666666666666666,
+          "pTwo": 0,
+          "expectedHits": 0.16666666666666666,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "ALC",
+          "d": "AHI",
+          "threshold": 10,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0.1388888888888889
+        },
+        "withOneBonus": {
+          "a": "ALC",
+          "d": "AHI",
+          "threshold": 10,
+          "modifier": 2,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "AHI",
+          "d": "ALC",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "AHI",
+          "d": "ALC",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        },
+        "withOneBonus": {
+          "a": "AHI",
+          "d": "ALC",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "IEL",
+          "d": "AHI",
+          "threshold": 8,
+          "modifier": 1,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "IEL",
+          "d": "AHI",
+          "threshold": 8,
+          "modifier": 1,
+          "pNoHit": 0.4166666666666667,
+          "pOne": 0.4166666666666667,
+          "pTwo": 0.16666666666666666,
+          "expectedHits": 0.75,
+          "attackerSpentByChoice": 0.25
+        },
+        "withOneBonus": {
+          "a": "IEL",
+          "d": "AHI",
+          "threshold": 8,
+          "modifier": 2,
+          "pNoHit": 0.4166666666666667,
+          "pOne": 0.4166666666666667,
+          "pTwo": 0.16666666666666666,
+          "expectedHits": 0.75,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "AHI",
+          "d": "IEL",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.19444444444444445,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.3611111111111111,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "AHI",
+          "d": "IEL",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0.19444444444444445
+        },
+        "withOneBonus": {
+          "a": "AHI",
+          "d": "IEL",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.25,
+          "pTwo": 0.16666666666666666,
+          "expectedHits": 0.5833333333333334,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "ACA",
+          "d": "AHI",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "ACA",
+          "d": "AHI",
+          "threshold": 9,
+          "modifier": 1,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0.19444444444444445
+        },
+        "withOneBonus": {
+          "a": "ACA",
+          "d": "AHI",
+          "threshold": 9,
+          "modifier": 2,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        }
+      },
+      {
+        "ordinary": {
+          "a": "AHI",
+          "d": "ACA",
+          "threshold": 8,
+          "modifier": 0,
+          "pNoHit": 0.7222222222222222,
+          "pOne": 0.25,
+          "pTwo": 0.027777777777777776,
+          "expectedHits": 0.3055555555555556,
+          "attackerSpentByChoice": 0
+        },
+        "withAllOut": {
+          "a": "AHI",
+          "d": "ACA",
+          "threshold": 8,
+          "modifier": 0,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0.19444444444444445
+        },
+        "withOneBonus": {
+          "a": "AHI",
+          "d": "ACA",
+          "threshold": 8,
+          "modifier": 1,
+          "pNoHit": 0.5833333333333334,
+          "pOne": 0.3333333333333333,
+          "pTwo": 0.08333333333333333,
+          "expectedHits": 0.5,
+          "attackerSpentByChoice": 0
+        }
+      }
+    ]
+  },
+  "next": "Implement movement, activation, morale, generals and turn sequence before battle simulations; calibrate fantasy effects with controlled native baseline; no CI run."
+}
