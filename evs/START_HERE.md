@@ -1,7 +1,7 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## CURRENT — v43w consolidated composition decisions
-**Start with [the living decision register](reference/COMPOSITION_DECISIONS.md).** It supersedes contradictory earlier suggestions. v43t–v43v reports were committed but not linked here previously; v43w corrects the continuity gap. Three Dwarf royal courts accepted; 3 Champions and 18 Shieldbearers. GW Ranger and Orc equipment comparisons, Elf cavalry shield proposal, zero Morgul Stalkers, 396 siege projectile engines candidate, clarified scout denominator, 50% Mahud foot blowpipe candidate, Khand and Rhun closed for broad composition. Update register and this pointer on every subsequent research turn, keeping accepted decisions separate from proposed and implemented quantities. No baseline/main/live changes or CI requested.
+## CURRENT — v43x historical/lore-only composition decisions
+**Start with [the living decision register](reference/COMPOSITION_DECISIONS.md).** User explicitly rejects miniature box, Battle Companies and tabletop scenario distributions as quantitative evidence; game profiles establish roles/equipment only. Artillery 336 siege bows/60 catapults and Prowlers 118/22 accepted, do not reopen. Withdraw v43w GW-derived ranger, Orc weapon and heavy shield, Mahud blowpipe ratios and Elf mixed alternative; retain historical proposals only. Three royal courts, Khand, broad Rhun, accepted creature and specialist rates remain. Update register and pointer each research turn. No main/live/baseline changes or CI requested.
 
 
 ## Latest checkpoint — v43s: Far Harad geography and Vault Wardens
