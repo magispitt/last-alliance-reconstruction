@@ -172,7 +172,11 @@
       ],
       "reason": "Synthetic exchange",
       "day": 0,
-      "settingId": "EVS-SA1693-1701"
+      "settingId": "EVS-SA1693-1701",
+      "monthBounds": [
+        0,
+        29
+      ]
     },
     "prepared": {
       "battleId": "EVS-SYNTHETIC-01",
@@ -557,12 +561,14 @@
     ]
   },
   "checks": [
-    "counter slices retain two source strategic units",
-    "3000 total slices conserved",
-    "wrong epoch rejected",
-    "relief before 1700 rejected",
-    "1700 relief without arrival rejected",
-    "1700 confirmed arrival accepted",
-    "wrong location binding rejected"
+    "exact 3000 personnel",
+    "same first counter split",
+    "wrong epoch",
+    "relief too early",
+    "dated relief requires confirmation",
+    "dated and confirmed relief permitted",
+    "chronological day inconsistent with year",
+    "wrong origin",
+    "binding tamper"
   ]
 }
