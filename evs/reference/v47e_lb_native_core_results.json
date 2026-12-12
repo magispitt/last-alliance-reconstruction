@@ -1,0 +1,582 @@
+{
+  "status": "Restricted lane-policy tests only, not historical battle reconstructions, full LB simulations or predictions. General/terrain/deployment omitted. Fixed first player and simplified advance/lead/command policies. Historical roster FV verified against printed pages.",
+  "source": "Lost Battles pp95,101,114; Appendix 1 pp227–246",
+  "checks": [
+    "Marathon Athenians FV",
+    "Marathon Persians FV",
+    "Delium Thebans FV",
+    "Delium Athenians FV",
+    "Nemea Allies FV",
+    "Nemea Spartans FV",
+    "average legionary command FV",
+    "cataphract movement and attack weight",
+    "fresh light infantry lead screen weight",
+    "two veterans one activation",
+    "equal roll no hit unless all-out",
+    "hoplite mandatory all-out",
+    "elephant +3 automatic second hit",
+    "screen caps double hit",
+    "command bonus cost",
+    "morale levy disadvantage",
+    "army morale lowest die",
+    "victory handicap",
+    "break threshold levy weighting"
+  ],
+  "results": [
+    {
+      "scenario": {
+        "name": "Lindon vs Rhûn",
+        "M": 24,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Lindon",
+            "units": {
+              "VHI": 10,
+              "VAR": 4,
+              "VHC": 1
+            }
+          },
+          {
+            "name": "Rhûn",
+            "units": {
+              "AAR": 4,
+              "APH": 5,
+              "AHI": 3,
+              "ACA": 3,
+              "ALC": 3
+            }
+          }
+        ]
+      },
+      "ordinary": {
+        "field": [
+          61,
+          23,
+          116
+        ],
+        "vp": [
+          84,
+          112,
+          4
+        ],
+        "turns": 8.87,
+        "damage": [
+          6.9,
+          7.87
+        ],
+        "meanVP": [
+          65.88,
+          78.07
+        ],
+        "N": 200
+      },
+      "aggressive": {
+        "field": [
+          16,
+          0,
+          184
+        ],
+        "vp": [
+          48,
+          147,
+          5
+        ],
+        "turns": 9.755,
+        "damage": [
+          5.93,
+          7.505
+        ],
+        "meanVP": [
+          69.17,
+          80.275
+        ],
+        "N": 200
+      }
+    },
+    {
+      "scenario": {
+        "name": "Khazad-dûm vs Northern mountain Orcs",
+        "M": 1,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Khazad-dûm",
+            "units": {
+              "AHI": 3,
+              "VHI": 9,
+              "AAR": 1,
+              "VAR": 1,
+              "ALI": 2,
+              "VLI": 1
+            }
+          },
+          {
+            "name": "Northern mountain Orcs",
+            "units": {
+              "AHI": 3,
+              "LHI": 4,
+              "ALI": 2,
+              "LLI": 2
+            }
+          }
+        ]
+      },
+      "ordinary": {
+        "field": [
+          199,
+          0,
+          1
+        ],
+        "vp": [
+          0,
+          200,
+          0
+        ],
+        "turns": 3.93,
+        "damage": [
+          1.04,
+          4.66
+        ],
+        "meanVP": [
+          40.295,
+          82.915
+        ],
+        "N": 200
+      },
+      "aggressive": {
+        "field": [
+          200,
+          0,
+          0
+        ],
+        "vp": [
+          0,
+          200,
+          0
+        ],
+        "turns": 4.155,
+        "damage": [
+          1.695,
+          4.76
+        ],
+        "meanVP": [
+          41.07,
+          98.45
+        ],
+        "N": 200
+      }
+    },
+    {
+      "scenario": {
+        "name": "Greenwood vs Mordor",
+        "M": 12,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Greenwood",
+            "units": {
+              "AHI": 5,
+              "VHI": 3,
+              "ALI": 6,
+              "VLI": 5
+            }
+          },
+          {
+            "name": "Mordor",
+            "units": {
+              "ALI": 3,
+              "LLI": 4,
+              "AHI": 6,
+              "LHI": 3,
+              "AHC": 1,
+              "LHC": 1
+            }
+          }
+        ]
+      },
+      "ordinary": {
+        "field": [
+          155,
+          4,
+          41
+        ],
+        "vp": [
+          86,
+          107,
+          7
+        ],
+        "turns": 7.255,
+        "damage": [
+          4.18,
+          6.585
+        ],
+        "meanVP": [
+          65.635,
+          77.725
+        ],
+        "N": 200
+      },
+      "aggressive": {
+        "field": [
+          168,
+          3,
+          29
+        ],
+        "vp": [
+          15,
+          182,
+          3
+        ],
+        "turns": 7.195,
+        "damage": [
+          4.22,
+          7.06
+        ],
+        "meanVP": [
+          66.495,
+          88.555
+        ],
+        "N": 200
+      }
+    },
+    {
+      "scenario": {
+        "name": "Númenórean relief (1700) vs Dorwinion",
+        "M": 2.5,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Númenórean relief (1700)",
+            "units": {
+              "VHI": 9,
+              "VAR": 6
+            }
+          },
+          {
+            "name": "Dorwinion",
+            "units": {
+              "AAR": 6,
+              "APH": 4,
+              "AHI": 10,
+              "ACA": 1
+            }
+          }
+        ]
+      },
+      "ordinary": {
+        "field": [
+          13,
+          91,
+          96
+        ],
+        "vp": [
+          42,
+          158,
+          0
+        ],
+        "turns": 8.775,
+        "damage": [
+          9.155,
+          7.345
+        ],
+        "meanVP": [
+          63.19,
+          89.42
+        ],
+        "N": 200
+      },
+      "aggressive": {
+        "field": [
+          2,
+          16,
+          182
+        ],
+        "vp": [
+          56,
+          142,
+          2
+        ],
+        "turns": 9.75,
+        "damage": [
+          7.81,
+          7.34
+        ],
+        "meanVP": [
+          72.815,
+          85.145
+        ],
+        "N": 200
+      }
+    },
+    {
+      "scenario": {
+        "name": "Iron Hills vs Iron Hills Orcs",
+        "M": 1,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Iron Hills",
+            "units": {
+              "AHI": 4,
+              "VHI": 10,
+              "ALI": 2,
+              "VLI": 1
+            }
+          },
+          {
+            "name": "Iron Hills Orcs",
+            "units": {
+              "AHI": 1,
+              "LHI": 1
+            }
+          }
+        ]
+      },
+      "ordinary": {
+        "field": [
+          200,
+          0,
+          0
+        ],
+        "vp": [
+          0,
+          200,
+          0
+        ],
+        "turns": 1,
+        "damage": [
+          0,
+          0
+        ],
+        "meanVP": [
+          5,
+          114
+        ],
+        "N": 200
+      },
+      "aggressive": {
+        "field": [
+          200,
+          0,
+          0
+        ],
+        "vp": [
+          0,
+          200,
+          0
+        ],
+        "turns": 1,
+        "damage": [
+          0,
+          0
+        ],
+        "meanVP": [
+          5,
+          114
+        ],
+        "N": 200
+      }
+    }
+  ],
+  "historical": [
+    {
+      "scenario": {
+        "name": "Marathon",
+        "page": 95,
+        "M": 1,
+        "AL": 5,
+        "sides": [
+          {
+            "name": "Athenians",
+            "units": {
+              "AHO": 20
+            },
+            "generals": [
+              "UL"
+            ],
+            "expectedFV": 63
+          },
+          {
+            "name": "Persians",
+            "units": {
+              "AAR": 6,
+              "LAR": 13,
+              "LHO": 2,
+              "AHC": 1,
+              "LHC": 1
+            },
+            "generals": [
+              "UC",
+              "UC"
+            ],
+            "expectedFV": 59
+          }
+        ]
+      },
+      "rosterAudit": [
+        {
+          "units": 20,
+          "FV": 63
+        },
+        {
+          "units": 23,
+          "FV": 59
+        }
+      ],
+      "syntheticNoGenerals": {
+        "field": [
+          181,
+          1,
+          18
+        ],
+        "vp": [
+          182,
+          16,
+          2
+        ],
+        "turns": 3.885,
+        "damage": [
+          1.985,
+          7.06
+        ],
+        "meanVP": [
+          72.42,
+          49.9
+        ],
+        "N": 200
+      }
+    },
+    {
+      "scenario": {
+        "name": "Delium",
+        "page": 101,
+        "M": 1,
+        "AL": 3,
+        "sides": [
+          {
+            "name": "Thebans",
+            "units": {
+              "AHO": 14,
+              "ALI": 1,
+              "LLI": 1,
+              "AHC": 4
+            },
+            "generals": [
+              "AL"
+            ],
+            "expectedFV": 65
+          },
+          {
+            "name": "Athenians",
+            "units": {
+              "AHO": 14,
+              "AHC": 3
+            },
+            "generals": [
+              "UL"
+            ],
+            "expectedFV": 54
+          }
+        ]
+      },
+      "rosterAudit": [
+        {
+          "units": 20,
+          "FV": 65
+        },
+        {
+          "units": 17,
+          "FV": 54
+        }
+      ],
+      "syntheticNoGenerals": {
+        "field": [
+          115,
+          26,
+          59
+        ],
+        "vp": [
+          124,
+          75,
+          1
+        ],
+        "turns": 6.045,
+        "damage": [
+          3.88,
+          5.77
+        ],
+        "meanVP": [
+          67.41,
+          67.655
+        ],
+        "N": 200
+      }
+    },
+    {
+      "scenario": {
+        "name": "Nemea",
+        "page": 114,
+        "M": 3,
+        "AL": 3,
+        "sides": [
+          {
+            "name": "Allies",
+            "units": {
+              "AHO": 16,
+              "ALI": 1,
+              "AHC": 2
+            },
+            "generals": [],
+            "expectedFV": 57
+          },
+          {
+            "name": "Spartans",
+            "units": {
+              "VHO": 6,
+              "AHO": 10,
+              "ALI": 1,
+              "AHC": 1
+            },
+            "generals": [
+              "UL"
+            ],
+            "expectedFV": 63
+          }
+        ]
+      },
+      "rosterAudit": [
+        {
+          "units": 19,
+          "FV": 57
+        },
+        {
+          "units": 18,
+          "FV": 63
+        }
+      ],
+      "syntheticNoGenerals": {
+        "field": [
+          75,
+          47,
+          78
+        ],
+        "vp": [
+          131,
+          66,
+          3
+        ],
+        "turns": 6.49,
+        "damage": [
+          4.75,
+          5.605
+        ],
+        "meanVP": [
+          80.615,
+          61.615
+        ],
+        "N": 200
+      }
+    }
+  ]
+}
