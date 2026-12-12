@@ -1,7 +1,19 @@
 # Lost Battles research implementation
 Sabin-first EVS manual-play alpha candidate, **not a complete or historically validated automated simulator**.
 
-## Current: v51a common battle conversion, casualties and recovery (2026-12-12)
+## Current: v52a persistent unified military roster (2026-12-12)
+[Report and workflow](../runs/2026-12-12-v52a-unified-roster.md), [verification](../reference/v52a_unified_roster_verification.json). Step 5 functional alpha met: persistent source/profile/quality/role cohorts and separately conserved mounts, crew, heroes, creatures and hardware. 1,211 cohorts; 1,051,733 faction personnel, 120,329 faction animals, 485 engines and 1,174 chariots conserved; independent conditional/nonfield pools separate. Explicit baseline and activation, exact multi-battle ready-stock reservations, owner/custody and captured hardware appropriation, source-checked LB/WotR/SBG settlement replay, one-time posting, dated recovery and save replay. 709 checks (646 prior rerun + 63 new). Continuous synthetic SBG -> WotR -> LB test. One Dunlending musician profile alias corrected, no source quantity change. Provisional role-quality split, manual muster and source-compatible tabletop packing, not a legal army-list builder. No opening geography or deployment inferred. Step 6 next: hex geography, military groups, movement, supply, recruitment, sieges.
+
+```sh
+node evs/lb/unified_roster_cli.cjs init evs/reference/v52a_roster_demo_init.json --out campaign0.json
+node evs/lb/unified_roster_cli.cjs inspect campaign0.json Lindon
+node evs/lb/unified_roster_cli.cjs apply campaign0.json evs/reference/v52a_roster_demo_reserve.json --out campaign1.json
+node evs/lb/unified_roster_cli.cjs manifest campaign1.json demo-sbg --out manifest.json
+node evs/lb/verify_v52a.cjs
+```
+Demo explicitly artificial, not actual S.A. 1693 mobilisation. CLI uses exclusive output paths and replays input snapshots. See report for event schemas, tests for representative cases. No CI manually invoked.
+
+## Previous: v51a common battle conversion, casualties and recovery (2026-12-12)
 [Development report and use](../runs/2026-12-12-v51a-common-battle-fates.md), [verification](../reference/v51a_battle_fates_verification.json), [balanced fatality diagnostic](../reference/v51a_fatality_balanced.json), [aggressive diagnostic](../reference/v51a_fatality_aggressive.json). Step 4 functional alpha gate met: exact ordinary/special/crew/mount membership, source-backed selected SBG model and WotR company/item packing, terminal LB journal replay and manual tabletop results, disjoint physical fates, explicit optional estimates, dated recovery and matched-package muster, battle-local settlement export. 646 checks (585 rerun + 61 new), 160 historical self-play diagnostics, no errors; source Cannae 59/44 unchanged. No universal casualty/recovery rates adopted; no automated legal tabletop lists or campaign-wide availability claim. Step 5 must apply each settlement exactly once, conserve persistent physical stocks, track cross-battle readiness, global role/equipment membership and capture custody.
 
 ```sh
