@@ -1,0 +1,160 @@
+{
+  "version": "v55b",
+  "scope": "Historical-opening provisional alpha integration; disposable test branches, not live campaign",
+  "checks": {
+    "progression": 36,
+    "relief": 4,
+    "priorSuiteRerun": false
+  },
+  "opening": {
+    "hexes": 20679,
+    "sites": 72,
+    "groups": 31,
+    "cohorts": 1211,
+    "lots": 1865,
+    "orders": 135,
+    "active": 185475,
+    "food": 26830644
+  },
+  "originalRoute": {
+    "edges": 67,
+    "cost": 211
+  },
+  "months": [
+    {
+      "date": "1693-04",
+      "hex": "124,21",
+      "stock": 672000,
+      "deficit": 0,
+      "food": 5564250
+    },
+    {
+      "date": "1693-05",
+      "hex": "116,28",
+      "stock": 624000,
+      "deficit": 0,
+      "food": 11128500
+    },
+    {
+      "date": "1693-06",
+      "hex": "112,27",
+      "stock": 576000,
+      "deficit": 0,
+      "food": 16692750
+    },
+    {
+      "date": "1693-07",
+      "hex": "107,25",
+      "stock": 528000,
+      "deficit": 0,
+      "food": 22257000
+    },
+    {
+      "date": "1693-08",
+      "hex": "93,24",
+      "stock": 480000,
+      "deficit": 0,
+      "food": 27821250
+    },
+    {
+      "date": "1693-09",
+      "hex": "88,18",
+      "stock": 432000,
+      "deficit": 0,
+      "food": 33385500
+    },
+    {
+      "date": "1693-10",
+      "hex": "81,18",
+      "stock": 384000,
+      "deficit": 0,
+      "food": 38949750
+    },
+    {
+      "date": "1693-11",
+      "hex": "76,19",
+      "stock": 336000,
+      "deficit": 0,
+      "food": 44514000
+    },
+    {
+      "date": "1693-12",
+      "hex": "76,19",
+      "stock": 297810,
+      "deficit": 67140,
+      "food": 49998330
+    }
+  ],
+  "battles": [
+    {
+      "system": "SBG",
+      "day": 240,
+      "physicalCommitted": 16,
+      "dead": 2,
+      "wounded": 2
+    },
+    {
+      "system": "WotR",
+      "day": 240,
+      "physicalCommitted": 16,
+      "dead": 2,
+      "wounded": 2
+    },
+    {
+      "system": "LB",
+      "day": 240,
+      "physicalCommitted": 2500,
+      "nativeActions": 35,
+      "fieldLoser": 1,
+      "estimate": "explicit diagnostic medium; not adopted campaign rate"
+    }
+  ],
+  "final": {
+    "turn": 9,
+    "date": "1693-12",
+    "food": {
+      "initial": 26830644,
+      "produced": 71720884,
+      "consumed": 49998330,
+      "discarded": 0
+    },
+    "site": "Mordor"
+  },
+  "relief": {
+    "checks": [
+      "relief still blocked in February1700",
+      "March1700 release date reached after 84 months",
+      "1000 existing relief personnel mobilized with conserved sponsor food",
+      "released contingent supplied one complete month"
+    ],
+    "turn": 85,
+    "date": "1700-04",
+    "food": {
+      "initial": 26830644,
+      "produced": 494379964,
+      "consumed": 472991250,
+      "discarded": 0
+    },
+    "group": {
+      "id": "relief-test-force",
+      "owner": "Númenórean relief (1700)",
+      "hex": "21,36",
+      "capacity": 30000,
+      "stock": 0,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+        "need": 30000,
+        "deficit": 0,
+        "ratio": 0
+      }
+    }
+  },
+  "limitations": [
+    "V8 connector execution, exact native troop ratio module text and v55b test body reused inline to meet tool limits",
+    "Manual tabletop packing recipes in this run; full reference packing tested separately if available",
+    "Deliberately excessive invasion baggage for stress test; independently adjudicated capture not inferred from LB result",
+    "No actual local OS terminal or CI run; no full prior-suite rerun"
+  ]
+}
