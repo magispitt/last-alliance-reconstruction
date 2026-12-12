@@ -65,7 +65,7 @@ function buildPilot(core,board,game,campaign){
      }}
     }
     if(!best)break;let p=game.activate(s,best.ids,best.acts,best.opt);actions++;
-    if(p.attack&&!s.ended){let group=best.ids.map(id=>s.units.find(u=>u.id===id));let cur=s.leads[p.attack.from],old=group.find(u=>u.id===cur),eligible=group.filter(u=>core.type(u)!=="LI"||u.status==="fresh");let first=old&&eligible.includes(old)?old:eligible[0]??group[0];let ordered=[first,...group.filter(u=>u!==first)].sort((a,b)=>a===first?-1:b===first?1:(a.status==="fresh"?0:1)-(b.status==="fresh"?0:1));let limit=s.AL,used=0,orders=[],remaining=s.commands;let g=s.generals.find(g=>g.id===s.pending.general),ex=g?.attackLeft??0;
+    if(p.attack&&!s.ended){let group=best.ids.map(id=>s.units.find(u=>u.id===id));let cur=s.pending.initialLead,old=group.find(u=>u.id===cur),eligible=group.filter(u=>core.type(u)!=="LI"||u.status==="fresh");let first=old&&eligible.includes(old)?old:eligible[0]??group[0];let ordered=[first,...group.filter(u=>u!==first)].sort((a,b)=>a===first?-1:b===first?1:(a.status==="fresh"?0:1)-(b.status==="fresh"?0:1));let limit=s.AL,used=0,orders=[],remaining=s.commands;let g=s.generals.find(g=>g.id===s.pending.general),ex=g?.attackLeft??0;
      // conservative base AL; rivers can halve it.
      let tags=z=>s.terrain[z]??[];if(tags(p.attack.from).some(t=>["stream","river","shoreline"].includes(t))&&tags(p.attack.to).some(t=>["stream","river","shoreline"].includes(t)))limit=Math.ceil(limit/2);
      for(let u of ordered){if(p.attack.discount&&orders.length)break;let lead=orders.length===0,w=core.weight(u,lead&&u.id===cur),half=false;if(used+w>limit){if(used+w/2>limit)continue;half=true;w/=2}
