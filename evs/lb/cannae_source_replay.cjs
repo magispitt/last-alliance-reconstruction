@@ -3,7 +3,7 @@ function cannae(){
  let units=[];function add(side,prefix,code,n){for(let i=1;i<=n;i++)units.push({id:prefix+i,side,code,zone:null,facing:null})}
  add(0,"R-leg-","ALE",12);add(0,"R-sk-","ALI",1);add(0,"R-lev-","LLI",2);add(0,"R-horse-","AHC",3);
  add(1,"C-vhi-","VHI",4);add(1,"C-hi-","AHI",6);add(1,"C-li-","ALI",2);add(1,"C-vhc-","VHC",2);add(1,"C-hc-","AHC",2);add(1,"C-lc-","ALC",2);
- return {name:"Cannae",M:8,AL:3,zoneWidth:800,expected:[70,84],historicalWinner:1,source:"Lost Battles pp77–81 and Fig33 (PDF zero-based 107–111,259). Roman side north, river flank west. Exact individual general guard choice inferred from map symbols, not named by counter. No camps on board.",config:{startTurn:1,order:[0,1],AL:3,keyZones:[7,12],campZones:[null,null],terrain:{0:["river"],5:["river"],10:["river"],15:["river"],19:["hill"]},units,generals:[{id:"Paullus",side:0,code:"UC",zone:null},{id:"Varro",side:0,code:"UL",guardId:"R-horse-2"},{id:"Hannibal",side:1,code:"BC",zone:null},{id:"Hasdrubal",side:1,code:"AL",guardId:"C-vhc-1"}]}}
+ return {name:"Cannae",M:8,AL:3,zoneWidth:800,expected:[70,84],historicalWinner:1,source:"Lost Battles pp77–83, Figs3–4 and 33 (PDF zero-based 107–113,82–83,259). Roman side north, river flank west. Exact individual general guard choice inferred from map symbols, not named by counter. No camps on board.",config:{startTurn:1,order:[0,1],AL:3,keyZones:[7,12],campZones:[null,null],terrain:{0:["river"],5:["river"],10:["river"],15:["river"],19:["hill"]},units,generals:[{id:"Paullus",side:0,code:"UC",zone:null},{id:"Varro",side:0,code:"UL",guardId:"R-horse-2"},{id:"Hannibal",side:1,code:"BC",zone:null},{id:"Hasdrubal",side:1,code:"AL",guardId:"C-vhc-1"}]}}
 }
 function replay(G){
  let f=cannae(),s=G.create(f.config),checks=[],steps=[];
@@ -78,7 +78,7 @@ function replay(G){
  let leftOrders=["C-hi-2","C-hi-3","C-vhi-1","C-vhi-2"];
  queue=[5,5,2,2,3,4,3,3];
  let left=G.attack(s,x=>({id:leftOrders[x.performed.length],bonus:x.performed.length===0}),{die,chooseAllOut:()=>false,chooseDefender:us=>us.find(u=>u.id==="R-lev-1")?.id??us[0].id});
- ok("p83 left centre screened double hit, compulsory spent LI lead "+JSON.stringify({left,lead:s.leads[6]}),left.length===4&&left[0].delta===4&&left[0].hits===1&&s.leads[6]==="R-lev-1"&&s.units.find(u=>u.id==="R-lev-1").status==="spent"&&queue.length===0);
+ ok("p83 left centre screened double hit, compulsory spent LI lead ",left.length===4&&left[0].delta===4&&left[0].hits===1&&s.leads[6]==="R-lev-1"&&s.units.find(u=>u.id==="R-lev-1").status==="spent"&&queue.length===0);
  ok("p83 six commands remaining",s.commands===6);
  act("Punic right centre attacks",["C-li-2","C-hi-6","C-vhi-3","C-vhi-4"],[A]);
  let rightOrders=["C-li-2","C-hi-6","C-vhi-3","C-vhi-4"];
