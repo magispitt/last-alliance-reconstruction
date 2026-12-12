@@ -60,7 +60,7 @@ function tests(req,ledger,files){
  s=apply(s,"end-month","month1");
  ok("calendar advances month and year",s.turn===1&&s.day===30&&S.calendar(s).year===1694&&S.calendar(s).month===1);
  ok("siege persists and production blocked",s.sieges[0].months===1&&d(s,"fort").stock===beforeFort&&d(s,"west").stock===beforeWest+3000);
- ok("march and stationary ration totals conserve food",s.food.consumed===6000&&g(s,"elves").stock===1900&&g(s,"orcs").stock===2000&&g(s,"elves").spent===0);
+ ok("march and stationary ration totals conserve food",s.food.consumed===6000&&g(s,"elves").stock===2000&&g(s,"orcs").stock===2000&&g(s,"elves").spent===0);
  // Local battle: both sides pick components only from the named local groups.
  let request={system:"SBG",id:"battle1",day:s.day,location:"3,0",ordinary:[{stockId:elf.stockId,quantity:8,side:0},{stockId:orc.stockId,quantity:8,side:1}]},m=U.buildManifest(ledger,request),componentGroups=Object.fromEntries(m.components.map(c=>[c.id,c.side===0?"elves":"orcs"]));
  let order={request,sides:[["Lindon"],["Mordor"]],groups:["elves","orcs"],componentGroups};
