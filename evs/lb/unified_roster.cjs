@@ -19,7 +19,7 @@ function partition(ledger,options){
    let a=candidates.map(c=>{let exact=role.quantity*left.get(c.id)/n;return {stockId:c.id,quantity:Math.floor(exact),frac:exact-Math.floor(exact)}});
    let rem=role.quantity-sum(a,x=>x.quantity);a.sort((a,b)=>b.frac-a.frac||a.stockId.localeCompare(b.stockId));for(let i=0;i<rem;i++)a[i].quantity++;allocation=a.filter(x=>x.quantity);
   }
-  for(let a of allocation){let p=ordinary.find(x=>x.id===a.stockId);left.set(p.id,left.get(p.id)-a.quantity);out.push({id:cid(p.id,role.id),stockId:p.id,roleStockId:role.id,faction:p.faction,profile:p.profile,code:p.code,label:role.label,kind:role.kind,domain:"personnel",quantity:a.quantity,conditional:false,sourceRows:cp(p.sourceRows),roleSourceRow:role.sourceRow})}
+  for(let a of allocation){let p=ordinary.find(x=>x.id===a.stockId);left.set(p.id,left.get(p.id)-a.quantity);out.push({id:cid(p.id,role.id),stockId:p.id,roleStockId:role.id,faction:p.faction,profile:p.profile,code:p.code,label:role.label,kind:role.kind,domain:"personnel",quantity:a.quantity,conditional:false,sourceRows:cp(p.sourceRows),roleSourceRow:role.sourceRow,sourceRolePool:ledger.factions.find(f=>f.faction===role.faction)?.attachments.find(a=>("personnel:"+role.faction+":"+(a.source??"main")+":"+a.row)===role.id)?.pool??(role.faction==="Dunlending ancestors"&&role.id.endsWith(":remainder:8")?"rider":role.profile)})}
  }
  ok(Object.keys(overrides).every(k=>seen.has(k)),"unknown role override");
  for(let p of ordinary)if(left.get(p.id))out.push({id:cid(p.id),stockId:p.id,roleStockId:null,faction:p.faction,profile:p.profile,code:p.code,label:"ordinary remainder",kind:"ordinary",domain:"personnel",quantity:left.get(p.id),conditional:false,sourceRows:cp(p.sourceRows)});
@@ -104,12 +104,12 @@ function cancel(s,e){
  for(let a of b.allocations){let l=lot(t,a.lotId);l.status="ready";delete l.battleId}b.status="cancelled";b.closedDay=e.day;return finish(t)
 }
 function validateRosterRoles(s,m,roster,refs){
- const normalized=x=>(x??"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ 
  for(let line of roster.lines){
   let ref=line.reference&&refs.find(r=>r.table===line.reference.table&&r.line===line.reference.line&&r.system===roster.system);
   if(!ref||roster.system!=="SBG")continue;
-  let known=s.cohorts.filter(c=>c.roleStockId&&c.faction===ref.faction&&c.profile===ref.pool&&normalized(c.label)===normalized(ref.role));
-  if(known.length)for(let part of line.members){let c=m.components.find(c=>c.id===part.componentId);if(c.origin==="ordinary"&&c.faction===ref.faction&&c.profile===ref.pool)ok(c.roleStockId&&known.some(x=>x.roleStockId===c.roleStockId),"ordinary remainder cannot replace scarce command/specialist role")}
+  let known=s.cohorts.filter(c=>c.roleStockId&&c.faction===ref.faction&&(c.profile===ref.pool||c.sourceRolePool===ref.pool)&&P.roleMatch(c.label,ref.role));
+  if(known.length)for(let part of line.members){let c=m.components.find(c=>c.id===part.componentId);if(c.origin==="ordinary"&&c.faction===ref.faction&&(c.profile===ref.pool||c.sourceRolePool===ref.pool))ok(c.roleStockId&&known.some(x=>x.roleStockId===c.roleStockId),"ordinary remainder cannot replace scarce command/specialist role")}
  }
 }
 function replayFates(s,b,doc,refs){
