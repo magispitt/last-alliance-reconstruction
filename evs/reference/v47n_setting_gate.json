@@ -1,0 +1,242 @@
+{
+  "schema": "EVS strategic setting gate v1",
+  "settingId": "EVS-SA1693-1701",
+  "classification": "RESEARCH_SETTING_NOT_HISTORICAL_DEPLOYMENT",
+  "startYear": 1693,
+  "endYear": 1701,
+  "source": {
+    "ledger": "evs/reference/v47a_lb_reconstruction.json",
+    "valuation": "evs/runs/2026-12-11-v46a-wotr-points-valuation.md",
+    "strategicEngine": "scripts/me1990_banners.py"
+  },
+  "notes": [
+    "Opening year 1693 and end year 1701 are campaign scope labels, not verified troop deployment dates. Delayed relief not eligible before 1700, even in an all-ready accounting baseline; actual arrival requires explicit scenario confirmation.",
+    "The existing S.A.3429–3441 Gondor/Mordor map and budgets belong to a different setting. Do not use them as EVS geography or force commitments.",
+    "All 31 stock envelopes retained; opening forces are only conditional military establishments, not ready-to-march or geographically assembled troops. No faction allegiance or route is inferred."
+  ],
+  "factions": [
+    {
+      "faction": "Lindon",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 89692,
+      "grossPeople": 89696
+    },
+    {
+      "faction": "Eregion",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 28080,
+      "grossPeople": 28082
+    },
+    {
+      "faction": "Greenwood",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 88512,
+      "grossPeople": 88514
+    },
+    {
+      "faction": "Lórinand",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 4376,
+      "grossPeople": 4378
+    },
+    {
+      "faction": "Khazad-dûm",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 5453,
+      "grossPeople": 5575
+    },
+    {
+      "faction": "Northern Longbeards",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 5552,
+      "grossPeople": 5642
+    },
+    {
+      "faction": "Iron Hills",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 5616,
+      "grossPeople": 5646
+    },
+    {
+      "faction": "Blue Mountains Dwarves",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 4017,
+      "grossPeople": 4079
+    },
+    {
+      "faction": "Mainland Númenóreans",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 2544,
+      "grossPeople": 2673
+    },
+    {
+      "faction": "Númenórean relief (1700)",
+      "classification": "dated conditional relief",
+      "earliestYear": 1700,
+      "ordinaryPeople": 9456,
+      "grossPeople": 9733
+    },
+    {
+      "faction": "Native Eriador Men",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 64128,
+      "grossPeople": 64128
+    },
+    {
+      "faction": "Bruinen valley local inhabitants",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 984,
+      "grossPeople": 984
+    },
+    {
+      "faction": "Calenardhon allies",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 4104,
+      "grossPeople": 4104
+    },
+    {
+      "faction": "Lower Anduin Men",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 38544,
+      "grossPeople": 38544
+    },
+    {
+      "faction": "Men of Anórien and Ithilien",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 21312,
+      "grossPeople": 21312
+    },
+    {
+      "faction": "Western coastal Men",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 13944,
+      "grossPeople": 13944
+    },
+    {
+      "faction": "Harondor Men",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 2112,
+      "grossPeople": 2112
+    },
+    {
+      "faction": "Central Anduin frontier Men",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 72,
+      "grossPeople": 72
+    },
+    {
+      "faction": "Native peoples of future Umbar",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 13704,
+      "grossPeople": 13704
+    },
+    {
+      "faction": "Northmen",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 9498,
+      "grossPeople": 9498
+    },
+    {
+      "faction": "Dunlending ancestors",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 22704,
+      "grossPeople": 22704
+    },
+    {
+      "faction": "Men of Eryn Vorn",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 4776,
+      "grossPeople": 4776
+    },
+    {
+      "faction": "Hostile Mountain Men",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 17976,
+      "grossPeople": 17976
+    },
+    {
+      "faction": "Dorwinion",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 25476,
+      "grossPeople": 25476
+    },
+    {
+      "faction": "Rhûn",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 186336,
+      "grossPeople": 186336
+    },
+    {
+      "faction": "Khand",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 117552,
+      "grossPeople": 119900
+    },
+    {
+      "faction": "Near Harad",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 44028,
+      "grossPeople": 44028
+    },
+    {
+      "faction": "Far Harad",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 54168,
+      "grossPeople": 55117
+    },
+    {
+      "faction": "Mordor",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 148635,
+      "grossPeople": 152200
+    },
+    {
+      "faction": "Northern mountain Orcs",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 9026,
+      "grossPeople": 9072
+    },
+    {
+      "faction": "Iron Hills Orcs",
+      "classification": "opening establishment; attendance not inferred",
+      "earliestYear": 1693,
+      "ordinaryPeople": 1720,
+      "grossPeople": 1728
+    }
+  ],
+  "checks": {
+    "openingGross": 1042000,
+    "delayedGross": 9733,
+    "openingOrdinary": 1034641,
+    "delayedOrdinary": 9456
+  }
+}
