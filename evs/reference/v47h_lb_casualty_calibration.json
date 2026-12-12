@@ -1,0 +1,697 @@
+{
+  "observations": [
+    {
+      "scenario": "Marathon",
+      "side": 0,
+      "winner": true,
+      "N": 69,
+      "shares": {
+        "fresh": 0.4746376811594203,
+        "spent": 0.36666666666666664,
+        "withdrawn": 0.010869565217391304,
+        "routed": 0.03188405797101449,
+        "shattered": 0.11594202898550725
+      },
+      "modelPeople": 10000,
+      "observedDeaths": 192,
+      "observedRateModel": 0.0192,
+      "observedRateReference": 0.021333333333333333,
+      "denominatorScope": "Athenians only, excludes Plataeans; use 9,000 Athenian hoplites vs 10,000 whole model as lower-bound proxy"
+    },
+    {
+      "scenario": "Marathon",
+      "side": 1,
+      "winner": false,
+      "N": 69,
+      "shares": {
+        "fresh": 0,
+        "spent": 0,
+        "withdrawn": 0.4678260869565217,
+        "routed": 0.34705314009661836,
+        "shattered": 0.1851207729468599
+      },
+      "modelPeople": 18750,
+      "observedDeaths": 6400,
+      "observedRateModel": 0.3413333333333333,
+      "observedRateReference": 0.3413333333333333,
+      "denominatorScope": "Persian nominal model, not independently established headcount"
+    },
+    {
+      "scenario": "Delium",
+      "side": 0,
+      "winner": true,
+      "N": 45,
+      "shares": {
+        "fresh": 0.34502923976608185,
+        "spent": 0.5011695906432748,
+        "withdrawn": 0,
+        "routed": 0.056140350877192984,
+        "shattered": 0.0976608187134503
+      },
+      "modelPeople": 9500,
+      "observedDeaths": 500,
+      "observedRateModel": 0.05263157894736842,
+      "observedRateReference": 0.07142857142857142,
+      "denominatorScope": "near 500 Boeotian dead, rounded; 7,000 hoplite denominator per Krentz"
+    },
+    {
+      "scenario": "Delium",
+      "side": 1,
+      "winner": false,
+      "N": 45,
+      "shares": {
+        "fresh": 0,
+        "spent": 0,
+        "withdrawn": 0.11612903225806452,
+        "routed": 0.6050179211469534,
+        "shattered": 0.27885304659498206
+      },
+      "modelPeople": 7750,
+      "observedDeaths": 1000,
+      "observedRateModel": 0.12903225806451613,
+      "observedRateReference": 0.14285714285714285,
+      "denominatorScope": "near 1,000 Athenians plus uncounted light troops and camp followers; 7,000 hoplite denominator per Krentz"
+    },
+    {
+      "scenario": "Nemea",
+      "side": 0,
+      "winner": false,
+      "N": 44,
+      "shares": {
+        "fresh": 0,
+        "spent": 0,
+        "withdrawn": 0.22537878787878787,
+        "routed": 0.4917929292929293,
+        "shattered": 0.2828282828282828
+      },
+      "modelPeople": 27000,
+      "observedDeaths": 2800,
+      "observedRateModel": 0.1037037037037037,
+      "observedRateReference": 0.11666666666666667,
+      "denominatorScope": "Krentz estimates 24,000; Diodorus and Xenophon differ on army sizes"
+    },
+    {
+      "scenario": "Nemea",
+      "side": 1,
+      "winner": true,
+      "N": 44,
+      "shares": {
+        "fresh": 0.30956112852664575,
+        "spent": 0.44200626959247646,
+        "withdrawn": 0,
+        "routed": 0.10501567398119123,
+        "shattered": 0.14341692789968652
+      },
+      "modelPeople": 21750,
+      "observedDeaths": 1100,
+      "observedRateModel": 0.05057471264367816,
+      "observedRateReference": 0.04888888888888889,
+      "denominatorScope": "Krentz estimates 22,500; Diodorus and Xenophon differ on army sizes"
+    }
+  ],
+  "fit": {
+    "rates": {
+      "fresh": 0,
+      "spent": 0.02,
+      "withdrawn": 0.005,
+      "routed": 0.08,
+      "shattered": 0.26
+    },
+    "score": 0.10385022468666197,
+    "mse": 0.0946335580199953,
+    "prior": 0.009216666666666672,
+    "nearFitGridCount": 447,
+    "nearFitRange": {
+      "fresh": [
+        0,
+        0
+      ],
+      "spent": [
+        0.005,
+        0.03
+      ],
+      "withdrawn": [
+        0,
+        0.01
+      ],
+      "routed": [
+        0.04,
+        0.14
+      ],
+      "shattered": [
+        0.16,
+        0.36
+      ]
+    },
+    "excluded": null,
+    "reference": false,
+    "ratio": 10,
+    "predictions": [
+      {
+        "scenario": "Marathon",
+        "side": 0,
+        "observedRate": 0.0192,
+        "predictedRate": 0.04008333333333333,
+        "predictedDeaths": 400.8333333333333
+      },
+      {
+        "scenario": "Marathon",
+        "side": 1,
+        "observedRate": 0.3413333333333333,
+        "predictedRate": 0.07823478260869565,
+        "predictedDeaths": 1466.9021739130435
+      },
+      {
+        "scenario": "Delium",
+        "side": 0,
+        "observedRate": 0.05263157894736842,
+        "predictedRate": 0.039906432748538015,
+        "predictedDeaths": 379.11111111111114
+      },
+      {
+        "scenario": "Delium",
+        "side": 1,
+        "observedRate": 0.12903225806451613,
+        "predictedRate": 0.12148387096774194,
+        "predictedDeaths": 941.5
+      },
+      {
+        "scenario": "Nemea",
+        "side": 0,
+        "observedRate": 0.1037037037037037,
+        "predictedRate": 0.11400568181818183,
+        "predictedDeaths": 3078.1534090909095
+      },
+      {
+        "scenario": "Nemea",
+        "side": 1,
+        "observedRate": 0.05057471264367816,
+        "predictedRate": 0.054529780564263323,
+        "predictedDeaths": 1186.0227272727273
+      }
+    ]
+  },
+  "referenceDenominatorSensitivity": {
+    "rates": {
+      "fresh": 0,
+      "spent": 0.025,
+      "withdrawn": 0.005,
+      "routed": 0.1,
+      "shattered": 0.26
+    },
+    "score": 0.30863313296696937,
+    "mse": 0.2818164663003027,
+    "prior": 0.02681666666666668,
+    "nearFitGridCount": 521,
+    "nearFitRange": {
+      "fresh": [
+        0,
+        0
+      ],
+      "spent": [
+        0.005,
+        0.03
+      ],
+      "withdrawn": [
+        0,
+        0.01
+      ],
+      "routed": [
+        0.04,
+        0.14
+      ],
+      "shattered": [
+        0.18,
+        0.4
+      ]
+    },
+    "excluded": null,
+    "reference": true,
+    "ratio": 10,
+    "predictions": [
+      {
+        "scenario": "Marathon",
+        "side": 0,
+        "observedRate": 0.021333333333333333,
+        "predictedRate": 0.042554347826086955,
+        "predictedDeaths": 425.54347826086956
+      },
+      {
+        "scenario": "Marathon",
+        "side": 1,
+        "observedRate": 0.3413333333333333,
+        "predictedRate": 0.08517584541062803,
+        "predictedDeaths": 1597.0471014492755
+      },
+      {
+        "scenario": "Delium",
+        "side": 0,
+        "observedRate": 0.07142857142857142,
+        "predictedRate": 0.043535087719298246,
+        "predictedDeaths": 413.5833333333333
+      },
+      {
+        "scenario": "Delium",
+        "side": 1,
+        "observedRate": 0.14285714285714285,
+        "predictedRate": 0.133584229390681,
+        "predictedDeaths": 1035.2777777777776
+      },
+      {
+        "scenario": "Nemea",
+        "side": 0,
+        "observedRate": 0.11666666666666667,
+        "predictedRate": 0.12384154040404041,
+        "predictedDeaths": 3343.721590909091
+      },
+      {
+        "scenario": "Nemea",
+        "side": 1,
+        "observedRate": 0.04888888888888889,
+        "predictedRate": 0.05884012539184953,
+        "predictedDeaths": 1279.7727272727273
+      }
+    ]
+  },
+  "leaveOneBattleOut": [
+    {
+      "rates": {
+        "fresh": 0,
+        "spent": 0.015,
+        "withdrawn": 0.005,
+        "routed": 0.06,
+        "shattered": 0.26
+      },
+      "score": 0.009940827275338187,
+      "mse": 0.00019082727533818316,
+      "prior": 0.009750000000000003,
+      "nearFitGridCount": 423,
+      "nearFitRange": {
+        "fresh": [
+          0,
+          0
+        ],
+        "spent": [
+          0.005,
+          0.03
+        ],
+        "withdrawn": [
+          0,
+          0.01
+        ],
+        "routed": [
+          0.04,
+          0.14
+        ],
+        "shattered": [
+          0.14,
+          0.34
+        ]
+      },
+      "excluded": "Delium",
+      "reference": false,
+      "ratio": 10,
+      "predictions": [
+        {
+          "scenario": "Marathon",
+          "side": 0,
+          "observedRate": 0.0192,
+          "predictedRate": 0.03761231884057971,
+          "predictedDeaths": 376.12318840579707
+        },
+        {
+          "scenario": "Marathon",
+          "side": 1,
+          "observedRate": 0.3413333333333333,
+          "predictedRate": 0.07129371980676329,
+          "predictedDeaths": 1336.7572463768117
+        },
+        {
+          "scenario": "Delium",
+          "side": 0,
+          "observedRate": 0.05263157894736842,
+          "predictedRate": 0.03627777777777778,
+          "predictedDeaths": 344.63888888888886
+        },
+        {
+          "scenario": "Delium",
+          "side": 1,
+          "observedRate": 0.12903225806451613,
+          "predictedRate": 0.10938351254480286,
+          "predictedDeaths": 847.7222222222222
+        },
+        {
+          "scenario": "Nemea",
+          "side": 0,
+          "observedRate": 0.1037037037037037,
+          "predictedRate": 0.10416982323232324,
+          "predictedDeaths": 2812.5852272727275
+        },
+        {
+          "scenario": "Nemea",
+          "side": 1,
+          "observedRate": 0.05057471264367816,
+          "predictedRate": 0.050219435736677115,
+          "predictedDeaths": 1092.2727272727273
+        }
+      ]
+    },
+    {
+      "rates": {
+        "fresh": 0,
+        "spent": 0.02,
+        "withdrawn": 0.005,
+        "routed": 0.06,
+        "shattered": 0.34
+      },
+      "score": 0.05258067472076089,
+      "mse": 0.02416400805409421,
+      "prior": 0.028416666666666677,
+      "nearFitGridCount": 457,
+      "nearFitRange": {
+        "fresh": [
+          0,
+          0
+        ],
+        "spent": [
+          0.005,
+          0.03
+        ],
+        "withdrawn": [
+          0,
+          0.01
+        ],
+        "routed": [
+          0.04,
+          0.12
+        ],
+        "shattered": [
+          0.2,
+          0.42
+        ]
+      },
+      "excluded": "Nemea",
+      "reference": false,
+      "ratio": 10,
+      "predictions": [
+        {
+          "scenario": "Marathon",
+          "side": 0,
+          "observedRate": 0.0192,
+          "predictedRate": 0.04872101449275363,
+          "predictedDeaths": 487.2101449275363
+        },
+        {
+          "scenario": "Marathon",
+          "side": 1,
+          "observedRate": 0.3413333333333333,
+          "predictedRate": 0.08610338164251208,
+          "predictedDeaths": 1614.4384057971015
+        },
+        {
+          "scenario": "Delium",
+          "side": 0,
+          "observedRate": 0.05263157894736842,
+          "predictedRate": 0.04659649122807018,
+          "predictedDeaths": 442.6666666666667
+        },
+        {
+          "scenario": "Delium",
+          "side": 1,
+          "observedRate": 0.12903225806451613,
+          "predictedRate": 0.13169175627240143,
+          "predictedDeaths": 1020.6111111111111
+        },
+        {
+          "scenario": "Nemea",
+          "side": 0,
+          "observedRate": 0.1037037037037037,
+          "predictedRate": 0.12679608585858587,
+          "predictedDeaths": 3423.4943181818185
+        },
+        {
+          "scenario": "Nemea",
+          "side": 1,
+          "observedRate": 0.05057471264367816,
+          "predictedRate": 0.06390282131661443,
+          "predictedDeaths": 1389.8863636363637
+        }
+      ]
+    }
+  ],
+  "withoutRatioConstraint": {
+    "rates": {
+      "fresh": 0,
+      "spent": 0.02,
+      "withdrawn": 0.005,
+      "routed": 0.08,
+      "shattered": 0.26
+    },
+    "score": 0.10385022468666197,
+    "mse": 0.0946335580199953,
+    "prior": 0.009216666666666672,
+    "nearFitGridCount": 641,
+    "nearFitRange": {
+      "fresh": [
+        0,
+        0
+      ],
+      "spent": [
+        0.005,
+        0.03
+      ],
+      "withdrawn": [
+        0,
+        0.01
+      ],
+      "routed": [
+        0.04,
+        0.14
+      ],
+      "shattered": [
+        0.14,
+        0.36
+      ]
+    },
+    "excluded": null,
+    "reference": false,
+    "ratio": 0,
+    "predictions": [
+      {
+        "scenario": "Marathon",
+        "side": 0,
+        "observedRate": 0.0192,
+        "predictedRate": 0.04008333333333333,
+        "predictedDeaths": 400.8333333333333
+      },
+      {
+        "scenario": "Marathon",
+        "side": 1,
+        "observedRate": 0.3413333333333333,
+        "predictedRate": 0.07823478260869565,
+        "predictedDeaths": 1466.9021739130435
+      },
+      {
+        "scenario": "Delium",
+        "side": 0,
+        "observedRate": 0.05263157894736842,
+        "predictedRate": 0.039906432748538015,
+        "predictedDeaths": 379.11111111111114
+      },
+      {
+        "scenario": "Delium",
+        "side": 1,
+        "observedRate": 0.12903225806451613,
+        "predictedRate": 0.12148387096774194,
+        "predictedDeaths": 941.5
+      },
+      {
+        "scenario": "Nemea",
+        "side": 0,
+        "observedRate": 0.1037037037037037,
+        "predictedRate": 0.11400568181818183,
+        "predictedDeaths": 3078.1534090909095
+      },
+      {
+        "scenario": "Nemea",
+        "side": 1,
+        "observedRate": 0.05057471264367816,
+        "predictedRate": 0.054529780564263323,
+        "predictedDeaths": 1186.0227272727273
+      }
+    ]
+  },
+  "pursuitSensitivity": [
+    {
+      "scenario": "Marathon",
+      "side": 0,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.02373550724637681
+        },
+        {
+          "p": 1,
+          "rate": 0.04008333333333333
+        },
+        {
+          "p": 1.5,
+          "rate": 0.05643115942028985
+        },
+        {
+          "p": 2,
+          "rate": 0.07277898550724637
+        }
+      ]
+    },
+    {
+      "scenario": "Marathon",
+      "side": 1,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.04028695652173914
+        },
+        {
+          "p": 1,
+          "rate": 0.07823478260869565
+        },
+        {
+          "p": 1.5,
+          "rate": 0.11618260869565217
+        },
+        {
+          "p": 2,
+          "rate": 0.1541304347826087
+        }
+      ]
+    },
+    {
+      "scenario": "Delium",
+      "side": 0,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.024964912280701752
+        },
+        {
+          "p": 1,
+          "rate": 0.039906432748538015
+        },
+        {
+          "p": 1.5,
+          "rate": 0.05484795321637427
+        },
+        {
+          "p": 2,
+          "rate": 0.06978947368421053
+        }
+      ]
+    },
+    {
+      "scenario": "Delium",
+      "side": 1,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.06103225806451612
+        },
+        {
+          "p": 1,
+          "rate": 0.12148387096774194
+        },
+        {
+          "p": 1.5,
+          "rate": 0.18193548387096772
+        },
+        {
+          "p": 2,
+          "rate": 0.2423870967741935
+        }
+      ]
+    },
+    {
+      "scenario": "Nemea",
+      "side": 0,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.057566287878787877
+        },
+        {
+          "p": 1,
+          "rate": 0.11400568181818183
+        },
+        {
+          "p": 1.5,
+          "rate": 0.17044507575757575
+        },
+        {
+          "p": 2,
+          "rate": 0.22688446969696968
+        }
+      ]
+    },
+    {
+      "scenario": "Nemea",
+      "side": 1,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.03168495297805643
+        },
+        {
+          "p": 1,
+          "rate": 0.054529780564263323
+        },
+        {
+          "p": 1.5,
+          "rate": 0.07737460815047022
+        },
+        {
+          "p": 2,
+          "rate": 0.10021943573667712
+        }
+      ]
+    }
+  ],
+  "oldPolicyComparison": [
+    {
+      "scenario": "Marathon",
+      "side": 0,
+      "oldMediumFatalityRate": 0.03080797101449275
+    },
+    {
+      "scenario": "Marathon",
+      "side": 1,
+      "oldMediumFatalityRate": 0.06342512077294686
+    },
+    {
+      "scenario": "Delium",
+      "side": 0,
+      "oldMediumFatalityRate": 0.03209356725146199
+    },
+    {
+      "scenario": "Delium",
+      "side": 1,
+      "oldMediumFatalityRate": 0.09917562724014337
+    },
+    {
+      "scenario": "Nemea",
+      "side": 0,
+      "oldMediumFatalityRate": 0.09137941919191919
+    },
+    {
+      "scenario": "Nemea",
+      "side": 1,
+      "oldMediumFatalityRate": 0.0430564263322884
+    }
+  ],
+  "notes": [
+    "Marathon held entirely out of fitting; non-hoplite opposition and asymmetric fatalities, denominator uncertain.",
+    "Two battles/four rows do not identify status-specific rates; grid ranges, prior and fatality-ratio constraint are subjective. Near-fit grid is sensitivity, not confidence interval.",
+    "Reference denominators sensitivity changes target rates but simulator denominators remain nominal whole armies; neither is exact exposure matching.",
+    "The historical observations are deaths, not permanent disability, wounded or missing. Policy first component is historical fatality proxy only; do not relabel disability estimates as observed.",
+    "Pursuit is external scenario input, not inferred from victor or cavalry count. No automatic pursuit penalty on uncommitted reserves. Terminal-state model cannot measure combat exposure or distinguish exhaustion from injury."
+  ]
+}
