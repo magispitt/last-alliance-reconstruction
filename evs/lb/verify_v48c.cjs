@@ -1,0 +1,14 @@
+"use strict";
+function verify(C,B,G,manual,audit,seq,edge,move,deploy,combat,bench,scale,pilot,fixtures,elephants,compare,bagradas,N=40){
+ let a=audit(C,B,G,manual);
+ let checks={manual:a.manualChecks,audit:a.checks,sequential:seq(G),edge:edge(G),movementMorale:move(C,B,G),deploymentGeneral:deploy(C,B,G),combatMorale:combat(C,B,G),benchmark:bench(C,B,scale,200).checks};
+ let roster=[...fixtures,...elephants].map(f=>{let s=G.create(f.config),expected=f.expected?.map(x=>typeof x==="number"?x:x.FV)??C.historical.find(x=>x.name===f.name)?.sides.map(x=>x.expectedFV);if(s.initial.join(",")!==expected?.join(","))throw Error("FV mismatch "+f.name);return{name:f.name,FV:s.initial,units:[0,1].map(i=>s.units.filter(u=>u.side===i).length)}});
+ let earlier=compare(pilot,fixtures,N),newBattle=bagradas(pilot,elephants[0],N);
+ let failures=[...earlier.results.flatMap(r=>r.cases.flatMap(c=>c.errors)),...newBattle.flatMap(c=>c.errors)];
+ if(failures.length)throw Error("historical trials failed "+JSON.stringify(failures.slice(0,5)));
+ let summary=[];for(let i=0;i<earlier.results.length;i+=2){let a=earlier.results[i],b=earlier.results[i+1],winner=["Marathon","Delium","Cynoscephalae"].includes(a.scenario)?0:1;summary.push({scenario:a.scenario,variants:[0,1].map(k=>{let field=a.cases[k].field.map((v,l)=>v+b.cases[k].field[l]);return{wins:field[winner],losses:field[1-winner],unresolved:field[2],meanAttacks:(a.cases[k].meanAttacks+b.cases[k].meanAttacks)/2}})})}
+ summary.push({scenario:"Bagradas",variants:[false,true].map(seq=>{let cs=newBattle.filter(c=>c.sequential===seq);return{wins:cs.reduce((n,c)=>n+c.field[0],0),losses:cs.reduce((n,c)=>n+c.field[1],0),unresolved:cs.reduce((n,c)=>n+c.field[2],0),meanAttacks:cs.reduce((n,c)=>n+c.meanAttacks,0)/cs.length}})});
+ return{status:"Native representative verification and comparative diagnostics, not full compliance or historical validation",checks,roster,N,summary,earlier,newBattle}
+}
+if(require.main===module){let n=Number(process.argv[2]??40);if(!Number.isInteger(n)||n<1)throw Error("positive sample size required");process.stdout.write(JSON.stringify(verify(require("./native_core.cjs"),require("./native_board.cjs"),require("./native_game.cjs"),require("./manual_tests.cjs"),require("./native_audit_tests.cjs"),require("./sequential_tests.cjs"),require("./edge_tests_v48b.cjs"),require("./movement_morale_tests.cjs"),require("./deployment_general_tests.cjs"),require("./combat_morale_tests.cjs"),require("./benchmark.cjs"),require("../reference/v47d_lb_scale_rounding_attack_checks.json"),require("./historical_pilot.cjs"),[...require("./historical_fixtures.cjs"),...require("./historical_holdouts.cjs"),...require("./historical_mixed_arms.cjs")],require("./historical_elephants.cjs"),require("./sequential_historical_trials.cjs"),require("./bagradas_trials.cjs"),n),null,2)+"\n");}
+module.exports=verify;
