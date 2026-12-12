@@ -60,6 +60,17 @@ function finish(t){t.lots=t.lots.filter(l=>l.quantity);validate(t);return t}
 function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}
 function held(s,id){return sum(s.plans.filter(p=>p.status==="pending"&&p.lotId===id),p=>p.quantity)}
 function debit(t,l,n){ok(pos(n)&&n<=l.quantity-held(t,l.id),"lot unavailable or scheduled");l.quantity-=n}
+// Physical location is optional for the standalone roster. Strategic mode
+// uses this same property on every lot, not a parallel inventory.
+function place(s,e){
+ let t=begin(s,e,"place");ok(Array.isArray(e.moves)&&e.moves.length,"placement moves required");
+ for(let [i,m] of e.moves.entries()){
+  let l=lot(t,m.lotId);ok(l&&l.status!=="committed"&&txt(m.place)&&m.place!==l.place,"invalid placement");
+  // Whole-lot relocation preserves pending recovery identity.
+  if(m.quantity===l.quantity){l.place=m.place;continue}
+  debit(t,l,m.quantity);add(t,{...l,id:key(e.id,i),place:m.place,quantity:m.quantity,origin:e.id});
+ }return finish(t)
+}
 function registerDraft(s,e){
  let t=begin(s,e,"draft");ok(txt(e.stockId)&&!t.cohorts.some(c=>c.stockId===e.stockId)&&txt(e.faction)&&pos(e.quantity)&&txt(e.evidence),"explicit external draft stock required");
  let c={id:cid(e.stockId),stockId:e.stockId,roleStockId:null,faction:e.faction,profile:"draft horse",label:"external draft team",kind:"draft",domain:"creature",quantity:e.quantity,conditional:false,external:true,evidence:e.evidence};t.cohorts.push(c);add(t,{id:key(e.id,c.id),cohortId:c.id,owner:c.faction,custodian:c.faction,status:"inactive",quantity:c.quantity,origin:e.id});return finish(t)
@@ -82,7 +93,7 @@ function buildManifest(ledger,request){
 function reserve(s,ledger,e){
  let t=begin(s,e,"reserve"),m=buildManifest(ledger,e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
  ok(Array.isArray(e.sides)&&e.sides.length===2&&e.sides.every(a=>Array.isArray(a)&&a.length&&a.every(txt))&&new Set(e.sides.flat()).size===e.sides.flat().length,"explicit disjoint side owners required");
- let overrides=e.owners??{},usedOwners=new Set(),allocations=[];
+ let overrides=e.owners??{},locations=e.locations??{},usedLocations=new Set(),usedOwners=new Set(),allocations=[];
  // A current muster attests exact selected physical package and rider pairing;
  // no stale per-battle readiness certificate is reusable.
  let packages=(m.specialAssignments??[]).filter(a=>a.parts.some(p=>p.crewPer||p.kind==="marauder")||a.packageParts?.length||a.escort||a.draught).map(a=>a.id);
@@ -91,11 +102,13 @@ function reserve(s,ledger,e){
   let id=componentCohort(c),p=cohort(t,id);ok(p&&p.domain===c.domain&&p.faction===c.faction&&p.profile===c.profile,"unknown or incompatible physical cohort "+c.stockId);
   let owner=overrides[c.id]??p.faction;if(Object.hasOwn(overrides,c.id))usedOwners.add(c.id);
   ok(e.sides[c.side].includes(owner)&&p.kind!=="nonfield"&&p.kind!=="administrative","owner/side or nonfield commitment mismatch");
-  let eligible=t.lots.filter(l=>l.cohortId===id&&l.owner===owner&&l.custodian===owner&&l.status==="ready"),left=c.quantity,sources=[];
+  let location=locations[c.id];if(Object.hasOwn(locations,c.id)){ok(txt(location),"invalid commitment location");usedLocations.add(c.id)}
+  let eligible=t.lots.filter(l=>(location===undefined||l.place===location)&&l.cohortId===id&&l.owner===owner&&l.custodian===owner&&l.status==="ready"),left=c.quantity,sources=[];
   for(let l of eligible){let n=Math.min(left,l.quantity-held(t,l.id));if(n){debit(t,l,n);sources.push({lotId:l.id,quantity:n,prior:cp(l)});left-=n}if(!left)break}
   ok(left===0,"insufficient ready stock "+c.stockId+(c.roleStockId?" / "+c.roleStockId:""));
-  let lid=key("commitment",m.battleId,c.id);add(t,{id:lid,cohortId:id,owner,custodian:owner,status:"committed",quantity:c.quantity,origin:e.id,battleId:m.battleId});allocations.push({componentId:c.id,lotId:lid,owner,sources});
+  let lid=key("commitment",m.battleId,c.id);add(t,{id:lid,cohortId:id,owner,custodian:owner,status:"committed",quantity:c.quantity,origin:e.id,battleId:m.battleId,...(location!==undefined?{place:location}:{})});allocations.push({componentId:c.id,lotId:lid,owner,sources});
  }
+ ok(Object.keys(locations).every(k=>usedLocations.has(k)),"unused commitment location");
  ok(Object.keys(overrides).every(k=>usedOwners.has(k)),"unused ownership override");
  t.battles.push({id:m.battleId,status:"reserved",manifest:m,sides:cp(e.sides),allocations,musterEvidence:e.musterEvidence??null});return finish(t)
 }
@@ -145,7 +158,7 @@ function settle(s,e,refs){
   let a=b.allocations.find(a=>a.componentId===c.id),l=lot(t,a.lotId);l.quantity=0;
   let out={};for(let [status,n] of Object.entries(c.counts)){if(!n)continue;
    let custodian=l.owner;if(status==="captured"){custodian=custody[c.id];ok(txt(custodian)&&custodian!==l.owner&&(custodian==="unknown"||b.sides[1-c.side].includes(custodian)),"captured stock needs explicit opposing custody or unknown");used.add(c.id)}
-   let lid=key("fate",b.id,c.id,status);add(t,{id:lid,cohortId:l.cohortId,owner:l.owner,custodian,status,quantity:n,origin:e.id,battleId:b.id,componentId:c.id});out[status]=lid;
+   let lid=key("fate",b.id,c.id,status);add(t,{id:lid,cohortId:l.cohortId,owner:l.owner,custodian,status,quantity:n,origin:e.id,battleId:b.id,componentId:c.id,...(l.place!==undefined?{place:l.place}:{})});out[status]=lid;
   }lotsByComponent.set(c.id,out)
  }
  ok(Object.keys(custody).every(k=>used.has(k)),"unused capture custody");
@@ -175,6 +188,6 @@ function advance(s,e){
 }
 function availability(s){validate(s);return s.cohorts.map(c=>({...cp(c),owners:[...new Set(s.lots.filter(l=>l.cohortId===c.id).map(l=>l.owner))].map(owner=>({owner,counts:Object.fromEntries(["inactive","committed",...B.statuses].map(k=>[k,sum(s.lots.filter(l=>l.cohortId===c.id&&l.owner===owner&&l.status===k),l=>l.quantity)]))}))}))}
 function inspect(s){validate(s);let out=new Map();for(let l of s.lots){let c=cohort(s,l.cohortId),k=key(l.owner,c.domain,l.status),x=out.get(k)??{owner:l.owner,domain:c.domain,status:l.status,quantity:0};x.quantity+=l.quantity;out.set(k,x)}return [...out.values()]}
-function apply(s,ledger,refs,kind,e){switch(kind){case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
+function apply(s,ledger,refs,kind,e){switch(kind){case "place":return place(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
 function replay(ledger,refs,document){let s=create(ledger,document.genesis);for(let event of document.events)s=apply(s,ledger,refs,event.kind,event.input);ok(same(s,document),"campaign snapshot/journal mismatch");return s}
-module.exports={create,validate,partition,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort};
+module.exports={create,validate,partition,place,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort};
