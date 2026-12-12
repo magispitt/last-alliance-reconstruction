@@ -14,14 +14,15 @@ const effects={
  unique:{perM:null,offense:true,defense:false,cost:1,range:0,chargesPerAsset:1},
  dragon:{perM:null,offense:true,defense:false,cost:1,range:1,chargesPerAsset:1},
  magicDragon:{perM:null,offense:true,defense:true,cost:1,range:1,chargesPerAsset:2},
- heroMagic:{perM:null,offense:true,defense:true,cost:1,range:0,chargesPerAsset:1}
+ heroMagic:{perM:null,offense:true,defense:true,cost:1,range:0,chargesPerAsset:1},
+ heroCombat:{perM:null,offense:true,defense:false,cost:1,range:0,chargesPerAsset:1}
 };
 const codeOf={giant:"AHI",beast:"ALC"};
 const crewPer={dball:10,avenger:10,treb:3,siege:10,cat:3,ram:3,mum:13,chariot:2,chariotking:2};
 function special(r){
  if(["troll","tchief","tdrum","cave"].includes(r.id))return{kind:"giant",modes:["counter","support","encounter"]};
  if(["pack","werewolf"].includes(r.id))return{kind:"beast",modes:["counter","support","encounter"]};
- if(r.id==="marauder")return{kind:"marauder",modes:["support","encounter"],effect:"eliteBeast"};
+ if(r.id==="marauder")return{kind:"marauder",modes:["encounter"]};
  if(r.id==="mumcrew")return{kind:"crew",modes:["package"]};
  if(r.unit==="engine")return r.id==="ram"?{kind:"ram",modes:["siege","encounter"],crewPer:crewPer[r.id]}:{kind:"artillery",modes:["support","siege","encounter"],crewPer:crewPer[r.id],requiresTroll:r.id==="cat"};
  throw Error("unclassified special asset "+r.id);
@@ -53,8 +54,8 @@ function catalog(ledger){
    add({id:"crew:"+f.faction+":"+r.row,sourceRow:r.row,faction:f.faction,profile:r.id,label:r.role+" existing support crew",quantity:r.quantity*crewPer[r.id],kind:"crew",modes:["package"],conditional:false,derived:true});
   }
   for(let r of f.heroes){
-   let name=r.role.split(" (")[0],g=ledger.generals.find(g=>g[0]===name),magic=["Sauron","Galadriel","Elrond","Celebrimbor","Glorfindel"].includes(name);
-   add({id:"hero:"+f.faction+":"+r.row,sourceRow:r.row,faction:f.faction,profile:r.id,label:r.role,quantity:r.quantity,kind:"hero",generalCode:g?.[1]??null,generalNote:g?.[3]??null,magic,modes:[...(g?["general"]:[]),...(magic?["support"]:[]),"encounter"],conditional:false});
+   let name=r.role.split(" (")[0],g=ledger.generals.find(g=>g[0]===name),magic=["Sauron","Galadriel","Elrond","Celebrimbor"].includes(name);
+   add({id:"hero:"+f.faction+":"+r.row,sourceRow:r.row,faction:f.faction,profile:r.id,label:r.role,quantity:r.quantity,kind:"hero",generalCode:g?.[1]??null,generalNote:g?.[3]??null,magic,modes:[...(g?["general"]:[]),"support","encounter"],conditional:false});
   }
   for(let r of f.attachments){
    let administrative=/Scribe/i.test(r.role),marauder=/Marauder/i.test(r.role),magic=/Stormcaller|Shaman|War Priest/i.test(r.role);
@@ -69,7 +70,7 @@ function catalog(ledger){
 function budget(kind,quantity,M){let e=effects[kind];ok(e&&integer(quantity)&&quantity>0&&Number.isFinite(M)&&M>=1,"invalid support budget");return Math.min(4,e.perM===null?quantity*e.chargesPerAsset:Math.floor(4*quantity/(e.perM*M)))}
 function prepare(ledger,config,request){
  let M=request.M,rows=catalog(ledger),index=new Map(rows.map(r=>[r.id,r])),committed=new Map(),used=new Map(),units=clone(config.units),generals=clone(config.generals??[]),supports=[],packets=[],assignments=[],targets=new Set();
- ok(Number.isFinite(M)&&M>=1&&Array.isArray(request.commitments)&&Array.isArray(request.allocations),"invalid tactical request");
+ ok(Number.isFinite(M)&&M>=1&&Array.isArray(request.commitments)&&Array.isArray(request.allocations)&&Number.isFinite(request.maxDistortion??0)&&(request.maxDistortion??0)>=0&&(request.maxDistortion??0)<=.25,"invalid tactical request");
  ok(!config.evsTactical&&!config.experimentalSupport?.length&&!units.some(u=>u.experimentalCreature||u.evsAsset),"scenario already adapted");
  for(let c of request.commitments){
   let r=index.get(c.stockId);ok(r&&!committed.has(r.id)&&integer(c.quantity)&&c.quantity>0&&c.quantity<=r.quantity&&[0,1].includes(c.side)&&typeof c.locationEvidence==="string"&&c.locationEvidence.trim(),"invalid or duplicate commitment");
@@ -120,7 +121,7 @@ function prepare(ledger,config,request){
    u.evsAsset={id:a.id,kind,quantity:q};u.experimentalCreature={kind,quantity:q,stockId:a.id};packets.push(record);
   }else if(a.mode==="support"){
    let u=target(a.target,a.side),effect=kind;
-   if(kind==="hero"){ok(p.every(x=>x.magic)&&q===1,"only one eligible named hero as support");effect="heroMagic"}
+   if(kind==="hero"){ok(p.length===1&&q===1,"one named hero/champion per support");effect=p[0].magic?"heroMagic":"heroCombat"}
    if(["giant","artillery"].includes(kind))ok(C.type(u)==="HI","giants and artillery support require a heavy-infantry host");
    if(kind==="magic"){ok(a.includedInHost===true&&p.every(x=>x.includedInOrdinary),"embedded specialists must already belong to host manpower")}
    if(kind==="artillery"){
@@ -137,7 +138,8 @@ function prepare(ledger,config,request){
    let g=generals.find(g=>g.id===a.target);ok(g&&g.side===a.side&&!assignments.some(x=>x.mode==="general"&&x.target===g.id),"invalid/reused general");
    ok(g.code===p[0].generalCode||p[0].label==="Sauron"&&g.code==="IC","general grade not in prior proposal");record.target=g.id;
    if(a.magicHost!==undefined){ok(p[0].magic,"hero has no magic proposal");let u=target(a.magicHost,a.side);support(a.id+":magic","heroMagic",u,p,1,g.id,a.id);record.magicHost=u.id}
-   if(a.mountParts){let t=take(a.mountParts,a.side,"package");ok(t.length===1&&t[0].kind==="mount"&&t[0].quantity===1&&a.riderEligibleConfirmed===true&&typeof a.mountEvidence==="string"&&a.mountEvidence.trim(),"conditional mount requires explicit eligible rider evidence");record.packageParts=t;ok(a.magicHost===undefined,"one exceptional support mode per general");let u=target(a.flightHost,a.side);support(a.id+":flight","mountedFlight",u,t,1,g.id,a.id);record.flightHost=u.id;record.mountEvidence=a.mountEvidence;}
+   if(a.heroicHost!==undefined){ok(!p[0].magic&&a.magicHost===undefined,"heroic rather than magical intervention");let u=target(a.heroicHost,a.side);support(a.id+":heroic","heroCombat",u,p,1,g.id,a.id);record.heroicHost=u.id}
+   if(a.mountParts){let t=take(a.mountParts,a.side,"package");ok(t.length===1&&t[0].kind==="mount"&&t[0].quantity===1&&a.riderEligibleConfirmed===true&&typeof a.mountEvidence==="string"&&a.mountEvidence.trim(),"conditional mount requires explicit eligible rider evidence");record.packageParts=t;ok(a.magicHost===undefined&&a.heroicHost===undefined,"one exceptional support mode per general");let u=target(a.flightHost,a.side);support(a.id+":flight","mountedFlight",u,t,1,g.id,a.id);record.flightHost=u.id;record.mountEvidence=a.mountEvidence;}
   }else if(a.mode==="embedded"){ok(a.includedInHost===true,"embedded asset already included, not a second unit");let u=target(a.target,a.side);if(kind==="pairedMount"){ok(["HC","LC"].includes(C.type(u)),"mounts require mounted counter");ok(!assignments.some(x=>x.mode==="embedded"&&x.target===u.id&&x.parts[0].kind==="pairedMount"),"duplicate mount allocation to counter");let nominal=R.ratio(u.code,M,{allowExtrapolation:true}).riders;ok(q<=nominal*(1+(request.maxDistortion??0)),"too many mounts for counter");}record.target=u.id;}
   else if(a.mode==="encounter"||a.mode==="siege"){ok(["SBG","WotR"].includes(a.system)&&typeof a.reason==="string"&&a.reason.trim(),"explicit encounter/siege handoff");record.system=a.system;record.reason=a.reason;
    if(kind==="ram"||kind==="artillery"||kind==="mumak"||kind==="chariot"){
@@ -160,7 +162,7 @@ function prepare(ledger,config,request){
 }
 function disposition(state){
  ok(state.ended&&state.evsTactical,"completed adapted battle required");let m=state.evsTactical;
- return {assignments:m.assignments.map(a=>({...clone(a),tacticalStatus:a.target?(a.mode==="general"?state.generals.find(g=>g.id===a.target)?.status:state.units.find(u=>u.id===a.target)?.status)??null:null,assetFate:"unassessed",supportUsed:m.supports.filter(s=>s.allocationId===a.id).reduce((n,s)=>n+s.used,0)})),audit:clone(m.audit),note:"No deaths, injuries, crew losses, mount losses or campaign availability inferred."};
+ return {assignments:m.assignments.map(a=>({...clone(a),tacticalStatus:a.target?(a.mode==="general"?state.generals.find(g=>g.id===a.target)?.status:state.units.find(u=>u.id===a.target)?.status)??null:null,assetFate:"unassessed",supportUsed:m.supports.filter(s=>s.allocationId===a.id).reduce((n,s)=>n+s.used,0)})),audit:clone(m.audit),pendingHandoffs:m.assignments.filter(a=>["encounter","siege"].includes(a.mode)).map(a=>clone(a)),note:"No deaths, injuries, crew losses, mount losses or campaign availability inferred."};
 }
 module.exports={catalog,effects,budget,prepare,disposition};
 if(require.main===module){const fs=require("node:fs"),ledger=require("../reference/v47a_lb_reconstruction.json");if(!process.argv[2])process.stdout.write(JSON.stringify(catalog(ledger),null,2)+"\n");else{let x=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));process.stdout.write(JSON.stringify(prepare(ledger,x.config,x.request),null,2)+"\n")}}
