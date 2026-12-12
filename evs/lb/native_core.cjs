@@ -5,6 +5,8 @@ const BASE={HI:"HI",AR:"HI",HO:"HI",PH:"HI",LE:"HI",LI:"LI",HC:"HC",CA:"HC",LC:"
 const TYPES=["HI","LI","HC","LC","EL","CH"];
 const TABLE=[[9,9,8,9,9,8],[9,9,8,8,8,8],[9,7,7,8,9,8],[10,9,9,9,9,9],[8,8,7,8,8,7],[9,8,7,9,9,8]];
 const subtype=u=>u.code.slice(1), quality=u=>u.code[0], type=u=>BASE[subtype(u)], fresh=u=>u.status==="fresh", alive=u=>["fresh","spent"].includes(u.status), levy=u=>quality(u)==="L", veteran=u=>quality(u)==="V", scythed=u=>subtype(u)==="SCH", indian=u=>u.code==="IEL";
+function validCode(code){return typeof code==="string"&&(/^[VAL](HI|LI|HC|LC|AR|HO|PH|LE|CA)$/.test(code)||/^(AEL|IEL|ACH|ASCH)$/.test(code))}
+function victoryLevel(vp){if(!Array.isArray(vp)||vp.length!==2||vp.some(n=>!Number.isFinite(n)))throw Error("invalid score");let d=Math.abs(vp[0]-vp[1]);return{winner:d===0?null:vp[0]>vp[1]?0:1,difference:d,level:d===0?"draw":d<25?"narrow":d<50?"clear":d<75?"major":d<100?"resounding":"stunning"}}
 function value(u,score=false){if(scythed(u))return 1;if(u.code==="ALE"&&!score)return 4;return ({L:2,A:3,V:4,I:4})[quality(u)]}
 function generalValue(g){return ({U:3,T:3,A:6,I:12,B:18})[g.code[0]]}
 function moveAllowance(u){return ["HC","LC","CH"].includes(type(u))&&subtype(u)!=="CA"?2:1}
@@ -35,7 +37,7 @@ function commandCount(units,generals,roll,c={}){return Math.floor((units.filter(
 function victoryPoints(enemyUnits,enemyGenerals,initialOwn,initialEnemy,c={}){return enemyUnits.reduce((s,u)=>s+(u.status==="shattered"?2*value(u,true):["spent","withdrawn","routed"].includes(u.status)?value(u,true)+(u.status==="routed"?1:0):0),0)+enemyGenerals.reduce((s,g)=>s+(g.status==="killed"?2*generalValue(g):g.status==="lost"?generalValue(g):0),0)+2*Math.max(0,initialEnemy-initialOwn)+(c.fatigued?20:0)+(c.surprised?30:0)+(c.campOccupied&&c.enemyRemains?5:0)}
 function breakWeight(units){return units.filter(alive).reduce((s,u)=>s+(levy(u)||scythed(u)?.5:1),0)}
 function rng(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return 1+Math.floor(x/4294967296*6)}}
-function unitsFrom(counts,side){let units=[];for(const [code,n] of Object.entries(counts)){if(!BASE[code.slice(1)]||!Number.isInteger(n)||n<0)throw Error("bad roster");for(let i=0;i<n;i++)units.push({id:side+"-"+code+"-"+i,code,status:"fresh",zone:null,side})}return units}
+function unitsFrom(counts,side){let units=[];for(const [code,n] of Object.entries(counts)){if(!validCode(code)||!Number.isInteger(n)||n<0)throw Error("bad roster");for(let i=0;i<n;i++)units.push({id:side+"-"+code+"-"+i,code,status:"fresh",zone:null,side})}return units}
 function validateRoster(roster){return {units:unitsFrom(roster.units,0).length,FV:unitsFrom(roster.units,0).reduce((s,u)=>s+value(u),0)+(roster.generals??[]).reduce((s,code)=>s+generalValue({code}),0)}}
 const historical=[
 {name:"Marathon",page:95,M:1,AL:5,sides:[{name:"Athenians",units:{AHO:20},generals:["UL"],expectedFV:63},{name:"Persians",units:{AAR:6,LAR:13,LHO:2,AHC:1,LHC:1},generals:["UC","UC"],expectedFV:59}]},
@@ -81,6 +83,6 @@ for(let z of new Set(U[s].filter(alive).map(u=>u.zone)))current(z,s);trace.push(
 let vp=[victoryPoints(U[1],[],initial[0],initial[1]),victoryPoints(U[0],[],initial[1],initial[0])];
 return {turns:Math.min(turn-1,10),fieldLoser:ended,vp,initialFV:initial,statuses:U.map(us=>Object.fromEntries(["fresh","spent","shattered","withdrawn","routed"].map(k=>[k,us.filter(u=>u.status===k).length]))),trace}
 }
-return {type,value,generalValue,moveAllowance,weight,groupCost,bonusCost,threshold,modifiers,attackResult,moraleBase,unitMorale,commandCount,victoryPoints,breakWeight,validateRoster,historical,laneBattle,unitsFrom};
+return {validCode,victoryLevel,type,value,generalValue,moveAllowance,weight,groupCost,bonusCost,threshold,modifiers,attackResult,moraleBase,unitMorale,commandCount,victoryPoints,breakWeight,validateRoster,historical,laneBattle,unitsFrom};
 }
 module.exports=build();
