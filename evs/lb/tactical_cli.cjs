@@ -2,7 +2,7 @@
 // Existing JSON manual commands, plus auto/hint. Human defense decisions remain interactive.
 function consolePlay(S,T,A,session,io,opt={}){
  const show=()=>io.write(JSON.stringify(S.view(session),null,2));
- const help='Use {"kind":"auto"} (or press Enter) to play AI actions until your turn; AI still asks for your defending decisions. {"kind":"hint"} suggests a legal activation during an acting turn. Other commands: begin (roll, weatherRoll, options), activate (ids, actions, options), attack, commander (id,zone), finish, preview (activation), show, save (path), quit. Facing 0=north,1=east,2=south,3=west. AI sides: '+(opt.aiSides??[1]).join(",")+'. A manual command can override the acting side; prompted decisions still follow the configured controllers.';
+ const help='Use {"kind":"auto"} (or press Enter) to play AI actions until your turn; AI still asks for your defending decisions. {"kind":"hint"} suggests a legal activation during an acting turn. Other commands: begin (roll, weatherRoll, options), activate (ids, actions, options), attack, commander (id,zone), finish, preview (activation), show, save (path), quit. Facing 0=north,1=east,2=south,3=west. AI sides: '+(opt.aiSides??[1]).join(",")+'. Adapted support prompt: enter an eligible ID string or null to decline before dice. A manual command can override the acting side; prompted decisions still follow the configured controllers.';
  const config={...opt,die:()=>io.die(),human:(p,s,side)=>{
   io.write(JSON.stringify({side,...p},null,2));let a=io.read(p.kind+"> ");if(a===null)throw Error("input ended during decision");return JSON.parse(a);
  }};
