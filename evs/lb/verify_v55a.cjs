@@ -1,6 +1,6 @@
 "use strict";
 // Disposable actual-opening progression. Artificial orders and battle outcomes, not a historical prediction.
-function verify(req,ledger,refs,source){
+function verify(req,ledger,refs,source,extra){
  const S=req("./strategic_campaign.cjs"),O=req("./evs_opening_v55a.cjs"),U=req("./unified_roster.cjs"),P=req("./tabletop_roster.cjs"),F=req("./battle_fates.cjs");
  let s=O.opening(ledger,refs,source),i=0,checks=[],months=[],battles=[],sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),check=(n,v)=>{if(!v)throw Error(n);checks.push(n)},bad=(n,f)=>{let pass=false;try{f()}catch{pass=true}check(n,pass)},go=(kind,x={})=>{s=S.apply(s,ledger,refs,{kind,id:"diagnostic-"+(++i),turn:s.turn,reason:"Disposable v55a progression, not live historical orders",...x})};
  let start=s,co=new Map(s.roster.cohorts.map(c=>[c.id,c])),g=id=>s.groups.find(g=>g.id===id),d=id=>s.sites.find(d=>d.id===id),lots=(p,profile,code,status="ready")=>s.roster.lots.filter(l=>l.place===p&&l.status===status&&(!profile||co.get(l.cohortId).profile===profile)&&(!code||co.get(l.cohortId).code===code)&&co.get(l.cohortId).kind==="ordinary");
@@ -45,6 +45,7 @@ function verify(req,ledger,refs,source){
   bad(system+" duplicate settlement rejected",()=>S.apply(s,ledger,refs,{kind:"settle",id:"double-"+id,turn:s.turn,reason:"test",battleId:id,settlement}));
   battles.push({system,day,physicalCommitted:sum(manifest.components,c=>c.quantity),dead:sum(s.roster.lots.filter(l=>l.battleId===id&&l.status==="dead"),l=>l.quantity),wounded:sum(s.roster.lots.filter(l=>l.battleId===id&&l.status==="wounded"),l=>l.quantity)})
  }
+ if(extra){let outcome=extra({s,go,get:()=>s,site,elf,orc,co,check,bad,groups:["army-home-06","diagnostic-invasion"]});if(outcome)battles.push(outcome)}
  let defender=g("army-home-06"),h=s.hexes.find(h=>h.id===defender.hex),adj=s.hexes.find(x=>S.dist(x,h)===1&&x.owner==="Eregion"&&!["water","review"].includes(x.terrain)&&!s.groups.some(g=>g.hex===x.id&&g.owner==="Mordor"));
  check("defender has retreat route",!!adj);go("retreat",{group:defender.id,to:adj.id});
  check("contact cleared by physical retreat",!S.contacts(s).some(c=>c.hex===site.hex));
@@ -52,7 +53,7 @@ function verify(req,ledger,refs,source){
  check("capture changes settlement control without creating or transferring reserve troops",d(site.id).owner==="Mordor"&&s.sieges[0].status==="captured"&&s.roster.lots.some(l=>l.place==="site:"+site.id&&l.owner==="Eregion"&&l.status==="inactive"));
  end();
  check("campaign still conserved after conquest",S.validate(s)&&domain(s,"personnel")===1051733);
- check("all diagnostic casualties retained",sum(s.roster.lots.filter(l=>l.status==="dead"),l=>l.quantity)===4&&sum(s.roster.lots.filter(l=>l.status==="wounded"),l=>l.quantity)===4);
+ check("all diagnostic casualties retained",sum(s.roster.lots.filter(l=>l.status==="dead"),l=>l.quantity)>=4&&sum(s.roster.lots.filter(l=>l.status==="wounded"),l=>l.quantity)>=4);
  // Full deterministic replay from genesis, including strategic and manual battle journals.
  check("opening exact save/replay",JSON.stringify(S.replay(ledger,refs,start))===JSON.stringify(start));
  check("progressed campaign exact save/replay",JSON.stringify(S.replay(ledger,refs,s))===JSON.stringify(s));
