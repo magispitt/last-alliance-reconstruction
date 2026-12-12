@@ -1,0 +1,236 @@
+{
+  "status": "Illustrative conditional alternatives, no refit, no historically calibrated replacement rates; default remains v47h research candidate, no pursuit surcharge",
+  "rates": {
+    "fresh": 0,
+    "spent": 0.02,
+    "withdrawn": 0.005,
+    "routed": 0.08,
+    "shattered": 0.26
+  },
+  "alternatives": {
+    "baseline": {},
+    "voluntaryExitOnly": {
+      "voluntaryRouted": 0.025
+    },
+    "exhaustionOnly": {
+      "allOutOnlySpent": 0.005
+    },
+    "combined": {
+      "voluntaryRouted": 0.025,
+      "allOutOnlySpent": 0.005,
+      "blockedDeployment": 0
+    }
+  },
+  "cases": [
+    {
+      "label": "mixed-arms reinforcement",
+      "matching": 10,
+      "predictions": [
+        {
+          "label": "baseline",
+          "expectedDeaths": [
+            1405.5,
+            3286
+          ]
+        },
+        {
+          "label": "voluntaryExitOnly",
+          "expectedDeaths": [
+            1405.5,
+            3286
+          ]
+        },
+        {
+          "label": "exhaustionOnly",
+          "expectedDeaths": [
+            1348.5,
+            3286
+          ]
+        },
+        {
+          "label": "combined",
+          "expectedDeaths": [
+            1348.5,
+            3286
+          ]
+        }
+      ]
+    },
+    {
+      "label": "mixed-arms reinforcement and advance",
+      "matching": 5,
+      "predictions": [
+        {
+          "label": "baseline",
+          "expectedDeaths": [
+            2165,
+            3283
+          ]
+        },
+        {
+          "label": "voluntaryExitOnly",
+          "expectedDeaths": [
+            2165,
+            3283
+          ]
+        },
+        {
+          "label": "exhaustionOnly",
+          "expectedDeaths": [
+            2132,
+            3283
+          ]
+        },
+        {
+          "label": "combined",
+          "expectedDeaths": [
+            2132,
+            3283
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Coronea unchanged",
+      "matching": 28,
+      "predictions": [
+        {
+          "label": "baseline",
+          "expectedDeaths": [
+            2722.65625,
+            701.3392857142857
+          ]
+        },
+        {
+          "label": "voluntaryExitOnly",
+          "expectedDeaths": [
+            2722.65625,
+            701.3392857142857
+          ]
+        },
+        {
+          "label": "exhaustionOnly",
+          "expectedDeaths": [
+            2722.65625,
+            643.4151785714286
+          ]
+        },
+        {
+          "label": "combined",
+          "expectedDeaths": [
+            2722.65625,
+            643.4151785714286
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Coronea exploratory withdrawal turn 4",
+      "matching": 40,
+      "predictions": [
+        {
+          "label": "baseline",
+          "expectedDeaths": [
+            2297.5,
+            135.625
+          ]
+        },
+        {
+          "label": "voluntaryExitOnly",
+          "expectedDeaths": [
+            2192.65625,
+            135.625
+          ]
+        },
+        {
+          "label": "exhaustionOnly",
+          "expectedDeaths": [
+            2297.5,
+            70.703125
+          ]
+        },
+        {
+          "label": "combined",
+          "expectedDeaths": [
+            2192.65625,
+            70.703125
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Coronea exploratory withdrawal turn 6",
+      "matching": 40,
+      "predictions": [
+        {
+          "label": "baseline",
+          "expectedDeaths": [
+            2665.46875,
+            577.1875
+          ]
+        },
+        {
+          "label": "voluntaryExitOnly",
+          "expectedDeaths": [
+            2553.75,
+            577.1875
+          ]
+        },
+        {
+          "label": "exhaustionOnly",
+          "expectedDeaths": [
+            2665.46875,
+            521.171875
+          ]
+        },
+        {
+          "label": "combined",
+          "expectedDeaths": [
+            2553.75,
+            521.171875
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Coronea exploratory withdrawal turn 8",
+      "matching": 32,
+      "predictions": [
+        {
+          "label": "baseline",
+          "expectedDeaths": [
+            2717.96875,
+            722.265625
+          ]
+        },
+        {
+          "label": "voluntaryExitOnly",
+          "expectedDeaths": [
+            2681.4453125,
+            722.265625
+          ]
+        },
+        {
+          "label": "exhaustionOnly",
+          "expectedDeaths": [
+            2717.96875,
+            667.1875
+          ]
+        },
+        {
+          "label": "combined",
+          "expectedDeaths": [
+            2681.4453125,
+            667.1875
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Voluntary spent exit treated as spent plus fresh withdrawal rather than panic rout. This 2.5% alternative is arithmetic, not observed retreat risk.",
+    "All-out-only spent means no unnegated recorded hit, not absence of injury. 0.5% alternative illustrative.",
+    "Deployment-blocked ordinary units assumed not exposed to fighting; offboard losses, captivity and supplies unknown.",
+    "Alternatives replace disjoint portions of total fatality estimate, never add pursuit on top of it."
+  ]
+}
