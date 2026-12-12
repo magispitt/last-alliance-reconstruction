@@ -1,0 +1,6033 @@
+{
+  "status": "Post-audit diagnostics only, not historical validation or casualty calibration. Earlier saved outputs refer to pre-audit source.",
+  "N": 20,
+  "results": [
+    {
+      "scenario": "Marathon",
+      "policy": "cautious",
+      "initialFV": [
+        63,
+        59
+      ],
+      "field": [
+        19,
+        1,
+        0
+      ],
+      "previous": [
+        19,
+        1,
+        0
+      ],
+      "changedOutcome": 2,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 18,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 22,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 12,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 13,
+              "routed": 8,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 15,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 20,
+              "routed": 2,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 15,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9,
+              "routed": 11,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": 1,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6,
+              "routed": 10,
+              "shattered": 4
+            },
+            {
+              "fresh": 6,
+              "spent": 17,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 11,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14,
+              "routed": 5,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 12,
+              "routed": 9,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 13,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 19,
+              "routed": 3,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 16,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 19,
+              "routed": 2,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8,
+              "routed": 11,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 8,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 13,
+              "routed": 8,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 14,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 15,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10,
+              "routed": 9,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 10,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11,
+              "routed": 8,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 13,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 15,
+              "routed": 5,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 12,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 15,
+              "routed": 4,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 15,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10,
+              "routed": 8,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 18,
+              "spent": 1,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 19,
+              "routed": 3,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 12,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 17,
+              "routed": 5,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 16,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7,
+              "routed": 12,
+              "shattered": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Marathon",
+      "policy": "aggressive",
+      "initialFV": [
+        63,
+        59
+      ],
+      "field": [
+        18,
+        1,
+        1
+      ],
+      "previous": [
+        18,
+        0,
+        2
+      ],
+      "changedOutcome": 3,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 6
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 12,
+              "shattered": 9
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 2,
+              "spent": 5,
+              "withdrawn": 2,
+              "routed": 7,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 14,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 10,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7,
+              "routed": 11,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 6,
+              "withdrawn": 5,
+              "routed": 3,
+              "shattered": 5
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9,
+              "routed": 10,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 17,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 20,
+              "routed": 1,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 11,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 15,
+              "routed": 3,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 2,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 8,
+              "shattered": 5
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 14,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 12,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 5
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7,
+              "routed": 9,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 12,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 13,
+              "routed": 6,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 6
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 10,
+              "shattered": 9
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": null,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 8,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 5
+            },
+            {
+              "fresh": 6,
+              "spent": 2,
+              "withdrawn": 4,
+              "routed": 7,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 11,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 13,
+              "routed": 7,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 4,
+              "withdrawn": 5,
+              "routed": 3,
+              "shattered": 5
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9,
+              "routed": 9,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 11,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 17,
+              "routed": 3,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 12,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 15,
+              "routed": 2,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 10,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 5
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 13,
+              "routed": 6,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 10,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 5
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8,
+              "routed": 7,
+              "shattered": 8
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 4,
+              "withdrawn": 1,
+              "routed": 6,
+              "shattered": 6
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11,
+              "routed": 8,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": 1,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 14,
+              "shattered": 6
+            },
+            {
+              "fresh": 10,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 0,
+          "initialFV": [
+            63,
+            59
+          ],
+          "states": [
+            {
+              "fresh": 6,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 13,
+              "shattered": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Delium",
+      "policy": "cautious",
+      "initialFV": [
+        65,
+        54
+      ],
+      "field": [
+        11,
+        5,
+        4
+      ],
+      "previous": [
+        12,
+        8,
+        0
+      ],
+      "changedOutcome": 7,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 16,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 8,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 8,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 11,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 14,
+              "shattered": 4
+            },
+            {
+              "fresh": 3,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7,
+              "routed": 11,
+              "shattered": 2
+            },
+            {
+              "fresh": 6,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 13,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8,
+              "routed": 8,
+              "shattered": 4
+            },
+            {
+              "fresh": 1,
+              "spent": 15,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 9,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": null,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 7
+            },
+            {
+              "fresh": 0,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": null,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 7,
+              "shattered": 5
+            },
+            {
+              "fresh": 0,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 8
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 10,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 7,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": null,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 5,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 7
+            },
+            {
+              "fresh": 3,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 1,
+              "withdrawn": 0,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 13,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 1,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 6
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 11,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": null,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 6
+            },
+            {
+              "fresh": 0,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 8
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 16,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 10,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 7,
+              "shattered": 8
+            },
+            {
+              "fresh": 3,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 5,
+              "spent": 14,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 9,
+              "shattered": 8
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 13,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 14,
+              "shattered": 3
+            },
+            {
+              "fresh": 2,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Delium",
+      "policy": "aggressive",
+      "initialFV": [
+        65,
+        54
+      ],
+      "field": [
+        14,
+        5,
+        1
+      ],
+      "previous": [
+        13,
+        7,
+        0
+      ],
+      "changedOutcome": 6,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 9,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10,
+              "routed": 4,
+              "shattered": 6
+            },
+            {
+              "fresh": 6,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": null,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 5
+            },
+            {
+              "fresh": 3,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8,
+              "routed": 7,
+              "shattered": 5
+            },
+            {
+              "fresh": 6,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 10,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 10,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 12,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6,
+              "routed": 9,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 3,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 8,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 11,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 5,
+              "spent": 1,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 8
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 13,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 10,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 8,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 8,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 15,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9,
+              "routed": 6,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 10,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 6,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 12,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6,
+              "routed": 9,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 5,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 9,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 10,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 10,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": 0,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 9,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7,
+              "routed": 7,
+              "shattered": 6
+            },
+            {
+              "fresh": 4,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 1,
+          "initialFV": [
+            65,
+            54
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7,
+              "routed": 9,
+              "shattered": 4
+            },
+            {
+              "fresh": 4,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Nemea",
+      "policy": "cautious",
+      "initialFV": [
+        57,
+        63
+      ],
+      "field": [
+        1,
+        10,
+        9
+      ],
+      "previous": [
+        2,
+        9,
+        9
+      ],
+      "changedOutcome": 5,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 4
+            },
+            {
+              "fresh": 3,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9,
+              "routed": 6,
+              "shattered": 4
+            },
+            {
+              "fresh": 5,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 14,
+              "shattered": 5
+            },
+            {
+              "fresh": 1,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8,
+              "routed": 6,
+              "shattered": 5
+            },
+            {
+              "fresh": 7,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8,
+              "routed": 7,
+              "shattered": 4
+            },
+            {
+              "fresh": 9,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 4
+            },
+            {
+              "fresh": 3,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 7,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 0,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 2,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 10,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 4
+            },
+            {
+              "fresh": 5,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 7,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 6,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 4
+            },
+            {
+              "fresh": 3,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 8
+            },
+            {
+              "fresh": 7,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 2
+            },
+            {
+              "fresh": 6,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 5
+            },
+            {
+              "fresh": 3,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 12,
+              "shattered": 4
+            },
+            {
+              "fresh": 7,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 6
+            },
+            {
+              "fresh": 6,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 7,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 12,
+              "shattered": 5
+            },
+            {
+              "fresh": 6,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8,
+              "routed": 7,
+              "shattered": 4
+            },
+            {
+              "fresh": 4,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 10,
+              "shattered": 5
+            },
+            {
+              "fresh": 7,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 6
+            },
+            {
+              "fresh": 5,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 2,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 4
+            },
+            {
+              "fresh": 2,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 11,
+              "shattered": 4
+            },
+            {
+              "fresh": 8,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Nemea",
+      "policy": "aggressive",
+      "initialFV": [
+        57,
+        63
+      ],
+      "field": [
+        2,
+        12,
+        6
+      ],
+      "previous": [
+        0,
+        14,
+        6
+      ],
+      "changedOutcome": 3,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 6,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 8
+            },
+            {
+              "fresh": 0,
+              "spent": 7,
+              "withdrawn": 2,
+              "routed": 4,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": 0,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 12,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 5,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 6
+            },
+            {
+              "fresh": 0,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 11,
+              "shattered": 6
+            },
+            {
+              "fresh": 5,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9,
+              "routed": 6,
+              "shattered": 4
+            },
+            {
+              "fresh": 10,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 12,
+              "shattered": 5
+            },
+            {
+              "fresh": 6,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 0,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 8,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 11,
+              "shattered": 6
+            },
+            {
+              "fresh": 3,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 5
+            },
+            {
+              "fresh": 1,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9,
+              "routed": 6,
+              "shattered": 4
+            },
+            {
+              "fresh": 8,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 10,
+              "shattered": 4
+            },
+            {
+              "fresh": 10,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9,
+              "routed": 5,
+              "shattered": 5
+            },
+            {
+              "fresh": 6,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9,
+              "routed": 4,
+              "shattered": 6
+            },
+            {
+              "fresh": 6,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 12,
+              "shattered": 5
+            },
+            {
+              "fresh": 4,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 5
+            },
+            {
+              "fresh": 3,
+              "spent": 5,
+              "withdrawn": 2,
+              "routed": 4,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 3
+            },
+            {
+              "fresh": 3,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 14,
+              "shattered": 3
+            },
+            {
+              "fresh": 8,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8,
+              "routed": 7,
+              "shattered": 4
+            },
+            {
+              "fresh": 11,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": null,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 4
+            },
+            {
+              "fresh": 3,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 1,
+          "initialFV": [
+            57,
+            63
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 11,
+              "shattered": 4
+            },
+            {
+              "fresh": 7,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "1st Mantinea",
+      "policy": "cautious",
+      "initialFV": [
+        51,
+        64
+      ],
+      "field": [
+        0,
+        18,
+        2
+      ],
+      "previous": [
+        0,
+        19,
+        1
+      ],
+      "changedOutcome": 1,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 11,
+              "shattered": 5
+            },
+            {
+              "fresh": 6,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 12,
+              "shattered": 4
+            },
+            {
+              "fresh": 6,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 10,
+              "shattered": 5
+            },
+            {
+              "fresh": 4,
+              "spent": 14,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 8,
+              "shattered": 4
+            },
+            {
+              "fresh": 7,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 11,
+              "shattered": 5
+            },
+            {
+              "fresh": 4,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 11,
+              "shattered": 5
+            },
+            {
+              "fresh": 2,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 9,
+              "shattered": 7
+            },
+            {
+              "fresh": 6,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 11,
+              "shattered": 5
+            },
+            {
+              "fresh": 5,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 9,
+              "shattered": 7
+            },
+            {
+              "fresh": 2,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 7,
+              "shattered": 5
+            },
+            {
+              "fresh": 11,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 10,
+              "shattered": 6
+            },
+            {
+              "fresh": 8,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 10,
+              "shattered": 6
+            },
+            {
+              "fresh": 1,
+              "spent": 14,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 12,
+              "shattered": 4
+            },
+            {
+              "fresh": 7,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 11,
+              "shattered": 5
+            },
+            {
+              "fresh": 4,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 4
+            },
+            {
+              "fresh": 4,
+              "spent": 1,
+              "withdrawn": 0,
+              "routed": 9,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 2,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 4
+            },
+            {
+              "fresh": 3,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 8,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 9,
+              "shattered": 7
+            },
+            {
+              "fresh": 6,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 8,
+              "shattered": 5
+            },
+            {
+              "fresh": 3,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 7,
+              "shattered": 5
+            },
+            {
+              "fresh": 3,
+              "spent": 14,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 5
+            },
+            {
+              "fresh": 6,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "1st Mantinea",
+      "policy": "aggressive",
+      "initialFV": [
+        51,
+        64
+      ],
+      "field": [
+        2,
+        15,
+        3
+      ],
+      "previous": [
+        1,
+        16,
+        3
+      ],
+      "changedOutcome": 2,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 5,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 9
+            },
+            {
+              "fresh": 4,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 8,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 7
+            },
+            {
+              "fresh": 6,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 10,
+              "shattered": 5
+            },
+            {
+              "fresh": 9,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 10,
+              "shattered": 6
+            },
+            {
+              "fresh": 8,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 5,
+              "shattered": 6
+            },
+            {
+              "fresh": 1,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 5,
+              "shattered": 6
+            },
+            {
+              "fresh": 7,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 7,
+              "shattered": 9
+            },
+            {
+              "fresh": 2,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 10,
+              "shattered": 6
+            },
+            {
+              "fresh": 9,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 7,
+              "shattered": 9
+            },
+            {
+              "fresh": 8,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 5
+            },
+            {
+              "fresh": 5,
+              "spent": 1,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 8
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 11,
+              "shattered": 5
+            },
+            {
+              "fresh": 6,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 10,
+              "shattered": 6
+            },
+            {
+              "fresh": 4,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 7,
+              "shattered": 6
+            },
+            {
+              "fresh": 8,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 3,
+              "shattered": 8
+            },
+            {
+              "fresh": 7,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": 0,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 5,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 8,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": 0,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 7,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 11,
+              "shattered": 5
+            },
+            {
+              "fresh": 11,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 5,
+              "shattered": 6
+            },
+            {
+              "fresh": 7,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 9,
+              "shattered": 7
+            },
+            {
+              "fresh": 1,
+              "spent": 4,
+              "withdrawn": 1,
+              "routed": 6,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 8,
+              "shattered": 8
+            },
+            {
+              "fresh": 6,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "2nd Coronea",
+      "policy": "cautious",
+      "initialFV": [
+        51,
+        64
+      ],
+      "field": [
+        5,
+        9,
+        6
+      ],
+      "previous": [
+        4,
+        11,
+        5
+      ],
+      "changedOutcome": 7,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": 0,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 6,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 3
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 11,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": 0,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 11,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6,
+              "routed": 7,
+              "shattered": 4
+            },
+            {
+              "fresh": 7,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 7,
+              "shattered": 5
+            },
+            {
+              "fresh": 11,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 2,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 5
+            },
+            {
+              "fresh": 5,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 6
+            },
+            {
+              "fresh": 4,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 8,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 0,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 9,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 9,
+              "shattered": 4
+            },
+            {
+              "fresh": 9,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 7,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 8,
+              "shattered": 7
+            },
+            {
+              "fresh": 7,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 9,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 12,
+              "shattered": 3
+            },
+            {
+              "fresh": 6,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 2,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 3
+            },
+            {
+              "fresh": 1,
+              "spent": 6,
+              "withdrawn": 4,
+              "routed": 5,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 4
+            },
+            {
+              "fresh": 4,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 6
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 5
+            },
+            {
+              "fresh": 4,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 11,
+              "shattered": 4
+            },
+            {
+              "fresh": 5,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6,
+              "routed": 7,
+              "shattered": 4
+            },
+            {
+              "fresh": 6,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": null,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 6
+            },
+            {
+              "fresh": 2,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 7,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": 0,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 12,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 0,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 4
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 10,
+              "shattered": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "2nd Coronea",
+      "policy": "aggressive",
+      "initialFV": [
+        51,
+        64
+      ],
+      "field": [
+        1,
+        19,
+        0
+      ],
+      "previous": [
+        0,
+        17,
+        3
+      ],
+      "changedOutcome": 4,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 6,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 10,
+              "shattered": 5
+            },
+            {
+              "fresh": 9,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6,
+              "routed": 7,
+              "shattered": 4
+            },
+            {
+              "fresh": 8,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 7,
+              "shattered": 7
+            },
+            {
+              "fresh": 10,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 4,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 10,
+              "shattered": 5
+            },
+            {
+              "fresh": 8,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 6,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 10,
+              "shattered": 5
+            },
+            {
+              "fresh": 11,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 5,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 7,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 9,
+              "shattered": 6
+            },
+            {
+              "fresh": 7,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 8,
+              "shattered": 7
+            },
+            {
+              "fresh": 5,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 9,
+              "shattered": 5
+            },
+            {
+              "fresh": 9,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 6,
+              "shattered": 6
+            },
+            {
+              "fresh": 5,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": 0,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 3
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 13,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 11,
+              "shattered": 4
+            },
+            {
+              "fresh": 5,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 10,
+              "shattered": 5
+            },
+            {
+              "fresh": 3,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 10,
+              "shattered": 5
+            },
+            {
+              "fresh": 5,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 7,
+              "shattered": 7
+            },
+            {
+              "fresh": 6,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": 1,
+          "initialFV": [
+            51,
+            64
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2,
+              "routed": 8,
+              "shattered": 7
+            },
+            {
+              "fresh": 7,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Cynoscephalae",
+      "policy": "cautious",
+      "initialFV": [
+        65,
+        53
+      ],
+      "field": [
+        0,
+        0,
+        20
+      ],
+      "previous": null,
+      "changedOutcome": null,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 8,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 2,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 5,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 7,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 10,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 7,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 4,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 6,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 6,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 7,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 7,
+              "withdrawn": 1,
+              "routed": 6,
+              "shattered": 2
+            },
+            {
+              "fresh": 3,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 9,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 5,
+              "spent": 4,
+              "withdrawn": 2,
+              "routed": 1,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 7,
+              "spent": 4,
+              "withdrawn": 2,
+              "routed": 1,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 11,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 8,
+              "spent": 7,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 8,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 9,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 2,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 9,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 9,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 9,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 6,
+              "spent": 4,
+              "withdrawn": 2,
+              "routed": 2,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 10,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 2,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 7,
+              "shattered": 3
+            },
+            {
+              "fresh": 8,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 8,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 9,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 2
+            },
+            {
+              "fresh": 7,
+              "spent": 4,
+              "withdrawn": 1,
+              "routed": 1,
+              "shattered": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Cynoscephalae",
+      "policy": "aggressive",
+      "initialFV": [
+        65,
+        53
+      ],
+      "field": [
+        7,
+        3,
+        10
+      ],
+      "previous": null,
+      "changedOutcome": null,
+      "errors": [],
+      "runs": [
+        {
+          "seed": 1,
+          "field": 0,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 13,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 8,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 1,
+              "withdrawn": 1,
+              "routed": 8,
+              "shattered": 4
+            },
+            {
+              "fresh": 1,
+              "spent": 6,
+              "withdrawn": 0,
+              "routed": 5,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "field": 0,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 6,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 10,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 2,
+              "spent": 2,
+              "withdrawn": 2,
+              "routed": 4,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 6
+            },
+            {
+              "fresh": 0,
+              "spent": 3,
+              "withdrawn": 0,
+              "routed": 8,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 6
+            },
+            {
+              "fresh": 4,
+              "spent": 2,
+              "withdrawn": 0,
+              "routed": 4,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 5
+            },
+            {
+              "fresh": 3,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 7,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "field": 0,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 6,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 5,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 1,
+              "spent": 3,
+              "withdrawn": 3,
+              "routed": 6,
+              "shattered": 4
+            },
+            {
+              "fresh": 4,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 3,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 10,
+          "field": 1,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 8,
+              "shattered": 6
+            },
+            {
+              "fresh": 0,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 11,
+          "field": 0,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 8,
+              "shattered": 7
+            }
+          ]
+        },
+        {
+          "seed": 12,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 10,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3
+            },
+            {
+              "fresh": 4,
+              "spent": 4,
+              "withdrawn": 1,
+              "routed": 3,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 13,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 4,
+              "withdrawn": 1,
+              "routed": 5,
+              "shattered": 4
+            },
+            {
+              "fresh": 4,
+              "spent": 0,
+              "withdrawn": 1,
+              "routed": 6,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 14,
+          "field": 0,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 11,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 5,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 15,
+          "field": 0,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 4,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4,
+              "routed": 7,
+              "shattered": 4
+            }
+          ]
+        },
+        {
+          "seed": 16,
+          "field": 0,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 6,
+              "shattered": 3
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5,
+              "routed": 5,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 12,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2
+            },
+            {
+              "fresh": 1,
+              "spent": 5,
+              "withdrawn": 0,
+              "routed": 7,
+              "shattered": 2
+            }
+          ]
+        },
+        {
+          "seed": 18,
+          "field": 1,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 8,
+              "shattered": 6
+            },
+            {
+              "fresh": 4,
+              "spent": 4,
+              "withdrawn": 0,
+              "routed": 2,
+              "shattered": 5
+            }
+          ]
+        },
+        {
+          "seed": 19,
+          "field": 1,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 12,
+              "shattered": 5
+            },
+            {
+              "fresh": 3,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 3
+            }
+          ]
+        },
+        {
+          "seed": 20,
+          "field": null,
+          "initialFV": [
+            65,
+            53
+          ],
+          "states": [
+            {
+              "fresh": 3,
+              "spent": 0,
+              "withdrawn": 3,
+              "routed": 6,
+              "shattered": 5
+            },
+            {
+              "fresh": 2,
+              "spent": 8,
+              "withdrawn": 0,
+              "routed": 1,
+              "shattered": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceBlobs": {
+    "native_core.cjs": "3ecf9ada6993951a41baa728861945d6f2eb5b56",
+    "native_board.cjs": "562175c89a50af2df5a1ea31128a1748f83a6f5a",
+    "native_game.cjs": "ea7c16316aa0de2a3aca782d82d23b4b5403a305",
+    "campaign_outcome.cjs": "af0864861b59f8253e44fdae1ba5dc0433b6ae56",
+    "historical_pilot.cjs": "e9d04a82c949ea2e7ae07f80f8dcf06ff92f422d",
+    "historical_fixtures.cjs": "c8be153cc73f888039153afbaceb7c188ba3b166",
+    "historical_holdouts.cjs": "bae11891467a7172b9ee8a67570b933c4ee8970f",
+    "historical_mixed_arms.cjs": "3a467a02c46a295f6c98c537511a5e68fdff9f1c",
+    "manual_tests.cjs": "151511d7ed78d1f3448da15d191686b6b0bfeb07"
+  }
+}
