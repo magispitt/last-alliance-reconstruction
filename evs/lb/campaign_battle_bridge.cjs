@@ -9,6 +9,7 @@ function bridge(commitment){
  }
  function settlement(state,prepared,outcome,{eventId,day,reason,assessments,reserveAssessments}){
   let a=commitment.allocate(state,prepared.battleId,prepared.scale);ok(JSON.stringify(a)===JSON.stringify(prepared.allocation),"allocation changed");
+  ok(!outcome?.evsAdapted,"adapted battle requires unified special asset settlement (Step 4)");
   ok(outcome&&Array.isArray(outcome.sides)&&outcome.sides.length===2&&[0,1,null].includes(outcome.fieldPossession),"invalid terminal outcome");
   let seen=new Set(),unitStatus={};
   for(let side of outcome.sides){ok([0,1].includes(side.side),"invalid outcome side");for(let k of ["fresh","spent","withdrawn","routed","shattered"]){ok(Array.isArray(side.states[k]),"missing terminal status");for(let id of side.states[k]){ok(!seen.has(id)&&a.units.some(u=>u.id===id&&u.side===side.side),"outcome counter mismatch");seen.add(id);unitStatus[id]=k}}}
