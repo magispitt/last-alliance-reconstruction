@@ -16,6 +16,10 @@ function tests(req,ledger,files){
  ok("all 560 source role quotas partitioned without extra people",cat.filter(x=>x.includedInOrdinary).every(x=>sum(initial.cohorts.filter(c=>c.roleStockId===x.id),c=>c.quantity)===x.quantity));
  ok("Dunlending remainder musician linked to actual parent",initial.cohorts.some(x=>x.faction==="Dunlending ancestors"&&x.profile==="dunhorse"&&x.roleStockId?.includes(":remainder:8")&&x.quantity===68));
  ok("mounts partitioned by rider profile",mount.quantity===4476&&initial.cohorts.filter(x=>x.kind==="pairedMount").every(x=>sum(initial.cohorts.filter(y=>y.code&&["HC","LC","CA"].includes(y.code.slice(1))&&y.faction===x.faction&&y.profile===x.profile),y=>y.quantity)===x.quantity));
+ let orcCaptain=cat.find(x=>x.includedInOrdinary&&x.faction==="Mordor"&&x.profile==="orc"&&x.label==="Captain");
+ let explicit=U.create(ledger,{...opts,roleQuality:{[orcCaptain.id]:[{stockId:o.stockId,quantity:orcCaptain.quantity}]}});
+ ok("explicit role-quality override honored before proportional allocation",explicit.cohorts.filter(x=>x.roleStockId===orcCaptain.id).length===1&&explicit.cohorts.find(x=>x.roleStockId===orcCaptain.id).stockId===o.stockId);
+ bad("role-quality override cannot exceed source role quota",()=>U.create(ledger,{...opts,roleQuality:{[orcCaptain.id]:[{stockId:o.stockId,quantity:orcCaptain.quantity+1}]}}));
  bad("baseline assumption mandatory",()=>U.create(ledger,{}));
  let inactive=U.create(ledger,{baseline:"inactive",assumption:"No mobilisation assumed"});ok("inactive baseline does not deploy anyone",!inactive.lots.some(l=>l.status==="ready"));
  bad("cannot activate nonfield population",()=>U.activate(inactive,ev("x",0,{evidence:"test",moves:[{lotId:inactive.lots.find(l=>l.cohortId===nonfield.id).id,quantity:1}]})));
@@ -89,6 +93,15 @@ function tests(req,ledger,files){
  let ls=reserve(initial,"lb-reserve",{system:"LB",reservation:kr,scale:{M:1},config:cfg}),lm=ls.battles[0].manifest,session=S.create(lm.config);Q.auto(session,{aiSides:[0,1],die:A.dice(1234)});
  let lf=F.recordLB(F.start(lm),S.exportSession(session),ev("lb-result",0,{estimatePolicy:F.policy("medium"),acceptEstimatedFates:true}));lf=F.finalize(F.assessReserves(lf,ev("lb-reserves")),ev("lb-final"));
  ls=U.settle(ls,ev("lb-settle",0,{battleId:"lb",settlement:F.exportSettlement(lf)}),refs);ok("native LB estimated settlement replay and global conservation",ls.battles[0].status==="settled"&&total(ls,e,"committed")===0&&total(ls,e,null)===e.quantity&&U.validate(ls));
+ // Adapted LB uses the same source-linked crew, hero and hardware reserve.
+ let adaptedCfg={...cfg,generals:[{id:"Elrond",side:0,code:"IC",zone:7}]},elfHost=cfg.units.find(u=>u.side===0).id,orcHost=cfg.units.find(u=>u.side===1).id;
+ let specialRequest={M:1,commitments:[sp(hero,1,0),sp(catapult,10,1),sp(crew,30,1),sp(troll,10,1)],allocations:[{id:"hero",mode:"general",side:0,target:"Elrond",parts:[part(hero,1)],magicHost:elfHost},{id:"cat",mode:"support",side:1,target:orcHost,parts:[part(catapult,10)],crewParts:[part(crew,30)],crewConfirmed:30,crewEvidence:"synthetic",trollParts:[part(troll,10)]}]};
+ let ak={...kr,id:"adapted-lb"},as=reserve(initial,"adapted-reserve",{system:"LB",reservation:ak,scale:{M:1},config:adaptedCfg,specialRequest},{musterEvidence:"explicit synthetic catapult crew muster"}),am=as.battles[0].manifest;
+ const G=req("./native_game.cjs").withExperiment(req("./evs_tactical_rules.cjs")),AG=A.withGame(G),SG=S.withGame(G),QG=Q.withSession(AG,SG),aps=SG.create(am.config);QG.auto(aps,{aiSides:[0,1],die:AG.dice(1234)});
+ let ar=am.components.filter(x=>x.assignment==="cat").map(x=>({componentId:x.id,counts:x.stockId===catapult.stockId?{ready:8,damaged:2}:x.stockId===crew.stockId?{ready:24,wounded:6}:{ready:8,dead:2},evidence:"synthetic special asset fate"}));
+ let af=F.recordLB(F.start(am),SG.exportSession(aps),ev("adapted-result",0,{estimatePolicy:F.policy("medium"),acceptEstimatedFates:true,reports:ar}));af=F.finalize(F.assessReserves(af,ev("adapted-reserves")),ev("adapted-final"));
+ as=U.settle(as,ev("adapted-settle",0,{battleId:"adapted-lb",settlement:F.exportSettlement(af)}),refs);
+ ok("adapted LB journal settles conventional and special assets together",total(as,catapult,"damaged")===2&&total(as,crew,"wounded")===6&&total(as,troll,"dead")===2&&total(as,hero,null)===1&&U.validate(as));
  // WotR source-backed company packing and persistent settlement.
  let wr={...rr("wotr",[c(e,8,0),c(o,8,1)]),system:"WotR"},ws=reserve(initial,"wotr-reserve",wr),wm=ws.battles[0].manifest;
  let wp=P.pack(wm,"main",refs,wm.components.map((x,i)=>({id:"company"+i,items:1,reference:{table:"WotR",line:refs.find(r=>r.system==="WotR"&&r.faction===x.faction&&r.pool===x.profile&&r.size===8).line},members:[{componentId:x.id,quantity:8}]})));
