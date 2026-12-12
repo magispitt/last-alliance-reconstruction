@@ -17,8 +17,23 @@ function manualTests(game){
  game.finish(t);game.begin(t,6);game.finish(t);check("turn sequence",t.turn===3&&t.orderIndex===0);
  let d=game.create({units:[...Array.from({length:3},(_,i)=>unit("l"+i,"AHI",0,null,null)),...Array.from({length:3},(_,i)=>unit("r"+i,"AHI",1,null,null))],terrain:{2:["camp"]}});
  game.begin(d,6);game.activate(d,["l0","l1","l2"],[{kind:"deploy",zone:2,facing:2},{kind:"move"}]);check("deploy and advance from camp",d.units.filter(u=>u.side===0).every(u=>u.zone===7));
- reject("unsupported generals explicit",()=>game.create({...cfg,generals:[{code:"IC"}]}));
+ reject("invalid general rejected",()=>game.create({...cfg,generals:[{id:"bad",code:"IC"}]}));
  reject("unsupported scythed chariot explicit",()=>game.create({...cfg,units:cfg.units.map((u,i)=>i===0?{...u,code:"ASCH"}:u)}));
+
+ let x=game.create({...cfg,generals:[{id:"G",side:0,code:"IC",zone:7}]});
+ check("general FV",x.initial[0]===25);game.begin(x,1);let start=x.commands;
+ game.activate(x,["a","b"],[{kind:"attack"}],{commander:"G"});check("activation exemption",x.commands===start);
+ game.attack(x,[{id:"a"},{id:"b"}],{die:()=>1});check("separate mandatory attack exemption",x.generals[0].attackLeft===1&&x.commands===start);
+ let y=game.create({...cfg,generals:[{id:"L",side:1,code:"IL",guardId:"e"}]});game.begin(y,6);game.activate(y,["a","b"],[{kind:"attack"}]);
+ let ds=[6,6,6,6,6,6];game.attack(y,[{id:"a"}],{die:()=>ds.shift()??6});check("mandatory successful rally twice",y.units.find(u=>u.id==="e").status==="fresh"&&y.history.filter(e=>e.event==="rally").length===2);
+ let z=game.create({...cfg,generals:[{id:"L",side:1,code:"AL",guardId:"e"}]});game.begin(z,6);game.activate(z,["a","b"],[{kind:"attack"}]);ds=[6,6,1,1,6];game.attack(z,[{id:"a"}],{die:()=>ds.shift()??6});
+ check("rally death triggers morale",z.generals[0].status==="killed"&&z.history.some(e=>e.event==="morale"));
+ let q=game.create({...cfg,generals:[{id:"C",side:0,code:"AC",zone:7}]});game.begin(q,6);game.moveCommander(q,"C",6);check("commander redeploy",q.generals[0].zone===6);
+ let prior=JSON.stringify(q);reject("commander cannot reactivate",()=>game.moveCommander(q,"C",7));check("failed action restores state",JSON.stringify(q)===prior);
+ let rev=game.create({...cfg,generals:[{id:"B",side:1,code:"BC",zone:12}]});game.begin(rev,6,undefined,{reverse:true});check("initiative reversal",rev.side===1&&rev.reversed);
+ let close=game.create({...cfg,generals:[{id:"L",side:1,code:"IL",guardId:"e"}]});game.begin(close,6);game.activate(close,["a","b"],[{kind:"attack"}]);ds=[6,6,1,2,6];game.attack(close,[{id:"a"}],{die:()=>ds.shift()??6});check("close shave recorded",close.generals[0].closeShave&&close.generals[0].shavePending);game.finish(close);game.begin(close,6);check("close shave suppresses exemption",close.generals[0].activationLeft===0);game.finish(close);check("close shave bonuses restored, rally ban persists",!close.generals[0].shavePending&&close.generals[0].closeShave);
+ let adj=game.create({...cfg,generals:[{id:"G",side:0,code:"IC",zone:7},{id:"H",side:0,code:"AC",zone:6}]});game.begin(adj,6,undefined,{exemptionGeneral:"H"});check("adjacent generals single exemption",adj.generals[0].activationLeft===0&&adj.generals[1].activationLeft===2);
+ let gg=game.create({...cfg,generals:[{id:"L",side:0,code:"AL",guardId:"a"}]});game.begin(gg,6);game.activate(gg,["a","b"],[{kind:"attack"}]);game.attack(gg,[{id:"a"}],{die:()=>1});check("guard double exemption",gg.generals[0].attackLeft===0);
  return {checks,scriptedCombat:{hits,finalScore:game.score(s),fieldLoser:s.fieldLoser,history:s.history},scope:"Scripted action/regression cases, not historical playthrough."};
 }
 if(require.main===module){process.stdout.write(JSON.stringify(manualTests(require("./native_game.cjs")),null,2)+"\n");}
