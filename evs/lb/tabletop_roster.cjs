@@ -57,6 +57,20 @@ function pack(manifest,scope,refs,plan){
     ok(sum(main,x=>x.quantity)===ref.size*g.items,"WotR incomplete company/item");
     if(ref.unit==="mounted")ok(dims.creature===g.items*ref.size&&dims.personnel===g.items*ref.size&&dims.hardware===0,"mounted company must contain matching mounts");
     if(ref.unit==="foot")ok(dims.personnel===g.items*ref.size&&dims.creature===0&&dims.hardware===0,"foot company physical mismatch");
+    if(["engine","chariot","animal"].includes(ref.unit)){
+     let assignments=new Set(main.filter(x=>x.part==="primary").map(x=>x.assignment));
+     for(let id of assignments){let a=manifest.specialAssignments.find(x=>x.id===id);ok(a,"missing special package assignment");
+      let selected=main.filter(x=>x.assignment===id&&x.part==="primary"),q=sum(selected,x=>x.quantity),companions=members.filter(x=>x.assignment===id&&x.part==="companion");
+      for(let x of selected){let p=a.parts.find(p=>p.id===x.stockId);if(p.crewPer){
+       let expected=sum(selected.filter(y=>y.faction===x.faction&&(p.kind==="mumak"||y.sourceRow===x.sourceRow)),y=>y.quantity*p.crewPer);
+       let actual=sum(companions.filter(y=>y.kind==="crew"&&y.faction===x.faction&&(p.kind==="mumak"?y.profile==="mumcrew":y.sourceRow===x.sourceRow)),y=>y.quantity);
+       ok(actual===expected,"incomplete WotR source-matched crew package");
+      }}
+      let trolls=sum(selected.filter(x=>a.parts.some(p=>p.id===x.stockId&&p.requiresTroll)),x=>x.quantity);
+      if(trolls)ok(sum(companions.filter(x=>x.kind==="giant"),x=>x.quantity)===trolls,"missing WotR catapult Troll operators");
+      if(a.draught)ok(sum(members.filter(x=>x.assignment===id&&x.kind==="draft"),x=>x.quantity)===q*a.draught/a.quantity,"missing WotR draft teams");
+     }
+    }
     if(main.some(x=>x.kind==="embedded"||x.kind==="magic"))ok(txt(g.roleEvidence),"explicit WotR command/role representation required");
     // WotR points are base-company/item only; role upgrades and battlehost legality not inferred.
    }
@@ -72,6 +86,7 @@ function pack(manifest,scope,refs,plan){
    ok(txt(g.profile)&&txt(g.reason)&&Array.isArray(g.perItem)&&g.perItem.length&&new Set(g.perItem.map(x=>x.componentId)).size===g.perItem.length,"manual profile requires explicit per-item recipe and provenance");
    ok(g.perItem.length===members.length&&g.perItem.every(x=>pos(x.quantity)&&members.some(y=>y.componentId===x.componentId&&y.quantity===g.items*x.quantity)),"manual recipe mismatch");
   }
+  // Manual/unpriced support groups may separately track non-fighting retained mounts; they are not extra riders or priced fighting units.
   lines.push({id:g.id,side,items:g.items,profile:ref?.profile??g.profile,options:ref?.options??g.options??null,reference:g.reference??null,points:ref?ref.points*g.items:null,pointScope:ref?(system==="WotR"?"base only; upgrades/hosts excluded":"reference valuation"):"manual/unpriced",roleEvidence:g.roleEvidence??null,reason:g.reason??null,members:members.map(x=>({componentId:x.componentId,quantity:x.quantity})),dimensions:dims});
  }
  let residuals=components.filter(x=>remaining.get(x.id)>0).map(x=>({componentId:x.id,quantity:remaining.get(x.id)}));
