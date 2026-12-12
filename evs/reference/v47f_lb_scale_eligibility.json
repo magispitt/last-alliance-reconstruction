@@ -1,0 +1,441 @@
+{
+  "version": "v47f",
+  "source": "v47a LB ledger, v46a WotR valuation",
+  "method": "M=1 lower reference, weighted units = sum of nominal fractional counter equivalents, levy half. Below three nominal weighted units flags forces requiring upward distortion, not categorical prohibition; rounding and actual deployments may vary. No assumption that every faction fights alone. Special units and generals excluded as in conventional ledger; general FV does not add combat units.",
+  "rows": [
+    {
+      "faction": "Lindon",
+      "people": 89696,
+      "wotrPoints": 848450,
+      "sbgPoints": 1148548,
+      "M1": {
+        "units": 376.67199999999997,
+        "weightedUnits": 376.67199999999997,
+        "nearestWeighted": 377,
+        "maxMultiplierBeforeNominalBreak": 125.55733333333332,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Eregion",
+      "people": 28082,
+      "wotrPoints": 255320,
+      "sbgPoints": 353023,
+      "M1": {
+        "units": 115.58400000000002,
+        "weightedUnits": 115.58400000000002,
+        "nearestWeighted": 116,
+        "maxMultiplierBeforeNominalBreak": 38.528000000000006,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Greenwood",
+      "people": 88514,
+      "wotrPoints": 608920,
+      "sbgPoints": 1086831,
+      "M1": {
+        "units": 223.93399999999997,
+        "weightedUnits": 223.93399999999997,
+        "nearestWeighted": 224,
+        "maxMultiplierBeforeNominalBreak": 74.64466666666665,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Lórinand",
+      "people": 4378,
+      "wotrPoints": 33750,
+      "sbgPoints": 51190,
+      "M1": {
+        "units": 14.754000000000001,
+        "weightedUnits": 14.754000000000001,
+        "nearestWeighted": 14,
+        "maxMultiplierBeforeNominalBreak": 4.918,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Khazad-dûm",
+      "people": 5575,
+      "wotrPoints": 36085,
+      "sbgPoints": 61390,
+      "M1": {
+        "units": 16.33,
+        "weightedUnits": 16.33,
+        "nearestWeighted": 17,
+        "maxMultiplierBeforeNominalBreak": 5.4433333333333325,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Northern Longbeards",
+      "people": 5642,
+      "wotrPoints": 35965,
+      "sbgPoints": 61871,
+      "M1": {
+        "units": 16.674,
+        "weightedUnits": 16.674,
+        "nearestWeighted": 17,
+        "maxMultiplierBeforeNominalBreak": 5.558,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Iron Hills",
+      "people": 5646,
+      "wotrPoints": 36265,
+      "sbgPoints": 69080,
+      "M1": {
+        "units": 17.024,
+        "weightedUnits": 17.024,
+        "nearestWeighted": 17,
+        "maxMultiplierBeforeNominalBreak": 5.674666666666667,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Blue Mountains Dwarves",
+      "people": 4079,
+      "wotrPoints": 26785,
+      "sbgPoints": 45323,
+      "M1": {
+        "units": 12.114,
+        "weightedUnits": 12.114,
+        "nearestWeighted": 12,
+        "maxMultiplierBeforeNominalBreak": 4.038,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Mainland Númenóreans",
+      "people": 2673,
+      "wotrPoints": 12860,
+      "sbgPoints": 26542,
+      "M1": {
+        "units": 10.176,
+        "weightedUnits": 10.176,
+        "nearestWeighted": 10,
+        "maxMultiplierBeforeNominalBreak": 3.392,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Númenórean relief (1700)",
+      "people": 9733,
+      "wotrPoints": 47900,
+      "sbgPoints": 97841,
+      "M1": {
+        "units": 37.824,
+        "weightedUnits": 37.824,
+        "nearestWeighted": 38,
+        "maxMultiplierBeforeNominalBreak": 12.607999999999999,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Native Eriador Men",
+      "people": 64128,
+      "wotrPoints": 272035,
+      "sbgPoints": 514198,
+      "M1": {
+        "units": 90.91600000000001,
+        "weightedUnits": 70.81700000000001,
+        "nearestWeighted": 71,
+        "maxMultiplierBeforeNominalBreak": 23.605666666666668,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Bruinen valley local inhabitants",
+      "people": 984,
+      "wotrPoints": 4160,
+      "sbgPoints": 7908,
+      "M1": {
+        "units": 1.3940000000000001,
+        "weightedUnits": 1.085,
+        "nearestWeighted": 1.5,
+        "maxMultiplierBeforeNominalBreak": 0.36166666666666664,
+        "belowThreshold": true
+      },
+      "recommendation": "WotR or SBG for stand-alone establishment; can join other LB forces; no forced rounding"
+    },
+    {
+      "faction": "Calenardhon allies",
+      "people": 4104,
+      "wotrPoints": 17320,
+      "sbgPoints": 32916,
+      "M1": {
+        "units": 5.811000000000001,
+        "weightedUnits": 4.5215000000000005,
+        "nearestWeighted": 4.5,
+        "maxMultiplierBeforeNominalBreak": 1.5071666666666668,
+        "belowThreshold": false
+      },
+      "recommendation": "marginal LB army; check actual shared M and rounding; WotR may be preferable"
+    },
+    {
+      "faction": "Lower Anduin Men",
+      "people": 38544,
+      "wotrPoints": 163455,
+      "sbgPoints": 309101,
+      "M1": {
+        "units": 54.688,
+        "weightedUnits": 42.629000000000005,
+        "nearestWeighted": 42,
+        "maxMultiplierBeforeNominalBreak": 14.209666666666669,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Men of Anórien and Ithilien",
+      "people": 21312,
+      "wotrPoints": 90410,
+      "sbgPoints": 170837,
+      "M1": {
+        "units": 30.179,
+        "weightedUnits": 23.481499999999997,
+        "nearestWeighted": 23.5,
+        "maxMultiplierBeforeNominalBreak": 7.827166666666666,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Western coastal Men",
+      "people": 13944,
+      "wotrPoints": 59160,
+      "sbgPoints": 111960,
+      "M1": {
+        "units": 19.855,
+        "weightedUnits": 15.5275,
+        "nearestWeighted": 15.5,
+        "maxMultiplierBeforeNominalBreak": 5.175833333333333,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Harondor Men",
+      "people": 2112,
+      "wotrPoints": 8930,
+      "sbgPoints": 16957,
+      "M1": {
+        "units": 2.991,
+        "weightedUnits": 2.3275,
+        "nearestWeighted": 1.5,
+        "maxMultiplierBeforeNominalBreak": 0.7758333333333334,
+        "belowThreshold": true
+      },
+      "recommendation": "WotR or SBG for stand-alone establishment; can join other LB forces; no forced rounding"
+    },
+    {
+      "faction": "Central Anduin frontier Men",
+      "people": 72,
+      "wotrPoints": 270,
+      "sbgPoints": 587,
+      "M1": {
+        "units": 0.10300000000000001,
+        "weightedUnits": 0.08049999999999999,
+        "nearestWeighted": 0,
+        "maxMultiplierBeforeNominalBreak": 0.02683333333333333,
+        "belowThreshold": true
+      },
+      "recommendation": "WotR or SBG for stand-alone establishment; can join other LB forces; no forced rounding"
+    },
+    {
+      "faction": "Native peoples of future Umbar",
+      "people": 13704,
+      "wotrPoints": 58020,
+      "sbgPoints": 109976,
+      "M1": {
+        "units": 19.511999999999997,
+        "weightedUnits": 15.259,
+        "nearestWeighted": 15.5,
+        "maxMultiplierBeforeNominalBreak": 5.086333333333333,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Northmen",
+      "people": 9498,
+      "wotrPoints": 82870,
+      "sbgPoints": 102623,
+      "M1": {
+        "units": 21.628,
+        "weightedUnits": 19.638,
+        "nearestWeighted": 19,
+        "maxMultiplierBeforeNominalBreak": 6.546,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Dunlending ancestors",
+      "people": 22704,
+      "wotrPoints": 106540,
+      "sbgPoints": 185777,
+      "M1": {
+        "units": 39.241,
+        "weightedUnits": 32.7515,
+        "nearestWeighted": 32.5,
+        "maxMultiplierBeforeNominalBreak": 10.917166666666667,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Men of Eryn Vorn",
+      "people": 4776,
+      "wotrPoints": 16080,
+      "sbgPoints": 34512,
+      "M1": {
+        "units": 6.34,
+        "weightedUnits": 4.734,
+        "nearestWeighted": 5.5,
+        "maxMultiplierBeforeNominalBreak": 1.578,
+        "belowThreshold": false
+      },
+      "recommendation": "marginal LB army; check actual shared M and rounding; WotR may be preferable"
+    },
+    {
+      "faction": "Hostile Mountain Men",
+      "people": 17976,
+      "wotrPoints": 60565,
+      "sbgPoints": 129855,
+      "M1": {
+        "units": 23.863999999999997,
+        "weightedUnits": 17.82,
+        "nearestWeighted": 18,
+        "maxMultiplierBeforeNominalBreak": 5.94,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Dorwinion",
+      "people": 25476,
+      "wotrPoints": 155450,
+      "sbgPoints": 244327,
+      "M1": {
+        "units": 52.872,
+        "weightedUnits": 52.872,
+        "nearestWeighted": 54,
+        "maxMultiplierBeforeNominalBreak": 17.624,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Rhûn",
+      "people": 186336,
+      "wotrPoints": 1499590,
+      "sbgPoints": 2000666,
+      "M1": {
+        "units": 447.168,
+        "weightedUnits": 447.168,
+        "nearestWeighted": 447,
+        "maxMultiplierBeforeNominalBreak": 149.056,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Khand",
+      "people": 119900,
+      "wotrPoints": 1021230,
+      "sbgPoints": 1268351,
+      "M1": {
+        "units": 317.212,
+        "weightedUnits": 317.212,
+        "nearestWeighted": 317,
+        "maxMultiplierBeforeNominalBreak": 105.73733333333332,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Near Harad",
+      "people": 44028,
+      "wotrPoints": 340580,
+      "sbgPoints": 453168,
+      "M1": {
+        "units": 121.63000000000001,
+        "weightedUnits": 121.63000000000001,
+        "nearestWeighted": 121,
+        "maxMultiplierBeforeNominalBreak": 40.54333333333334,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Far Harad",
+      "people": 55117,
+      "wotrPoints": 457930,
+      "sbgPoints": 637305,
+      "M1": {
+        "units": 147.73000000000002,
+        "weightedUnits": 147.73000000000002,
+        "nearestWeighted": 147,
+        "maxMultiplierBeforeNominalBreak": 49.24333333333334,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Mordor",
+      "people": 152200,
+      "wotrPoints": 800490,
+      "sbgPoints": 1327976,
+      "M1": {
+        "units": 218.572,
+        "weightedUnits": 171.645,
+        "nearestWeighted": 173,
+        "maxMultiplierBeforeNominalBreak": 57.215,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Northern mountain Orcs",
+      "people": 9072,
+      "wotrPoints": 36120,
+      "sbgPoints": 58538,
+      "M1": {
+        "units": 11.463999999999999,
+        "weightedUnits": 8.17,
+        "nearestWeighted": 8,
+        "maxMultiplierBeforeNominalBreak": 2.723333333333333,
+        "belowThreshold": false
+      },
+      "recommendation": "LB candidate; check actual deployed contingent and shared M"
+    },
+    {
+      "faction": "Iron Hills Orcs",
+      "people": 1728,
+      "wotrPoints": 6850,
+      "sbgPoints": 11162,
+      "M1": {
+        "units": 2.1839999999999997,
+        "weightedUnits": 1.556,
+        "nearestWeighted": 1.5,
+        "maxMultiplierBeforeNominalBreak": 0.5186666666666667,
+        "belowThreshold": true
+      },
+      "recommendation": "WotR or SBG for stand-alone establishment; can join other LB forces; no forced rounding"
+    }
+  ]
+}

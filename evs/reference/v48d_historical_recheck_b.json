@@ -1,0 +1,136 @@
+{
+  "status": "Current-engine recheck of archived outputs",
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "cd860f6ce9811981b8d592597325eab7c079f989",
+    "campaign_outcome.cjs": "af0864861b59f8253e44fdae1ba5dc0433b6ae56",
+    "historical_pilot.cjs": "c07d4718018e61e535d85c3751658a3be84858dc",
+    "historical_holdouts.cjs": "bae11891467a7172b9ee8a67570b933c4ee8970f",
+    "historical_mixed_arms.cjs": "3a467a02c46a295f6c98c537511a5e68fdff9f1c",
+    "sequential_historical_trials.cjs": "f9eb403576853730f24000f899218db38fee20e0"
+  },
+  "runs": 480,
+  "exact": true,
+  "rosters": [
+    {
+      "name": "1st Mantinea",
+      "FV": [
+        51,
+        64
+      ]
+    },
+    {
+      "name": "2nd Coronea",
+      "FV": [
+        51,
+        64
+      ]
+    },
+    {
+      "name": "Cynoscephalae",
+      "FV": [
+        65,
+        53
+      ]
+    }
+  ],
+  "summary": [
+    [
+      "1st Mantinea",
+      "cautious",
+      [
+        [
+          5,
+          29,
+          6
+        ],
+        [
+          6,
+          28,
+          6
+        ]
+      ]
+    ],
+    [
+      "1st Mantinea",
+      "aggressive",
+      [
+        [
+          4,
+          26,
+          10
+        ],
+        [
+          3,
+          25,
+          12
+        ]
+      ]
+    ],
+    [
+      "2nd Coronea",
+      "cautious",
+      [
+        [
+          8,
+          22,
+          10
+        ],
+        [
+          10,
+          23,
+          7
+        ]
+      ]
+    ],
+    [
+      "2nd Coronea",
+      "aggressive",
+      [
+        [
+          2,
+          37,
+          1
+        ],
+        [
+          6,
+          31,
+          3
+        ]
+      ]
+    ],
+    [
+      "Cynoscephalae",
+      "cautious",
+      [
+        [
+          1,
+          4,
+          35
+        ],
+        [
+          1,
+          3,
+          36
+        ]
+      ]
+    ],
+    [
+      "Cynoscephalae",
+      "aggressive",
+      [
+        [
+          15,
+          6,
+          19
+        ],
+        [
+          13,
+          5,
+          22
+        ]
+      ]
+    ]
+  ]
+}

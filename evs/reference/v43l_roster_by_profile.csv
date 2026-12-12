@@ -1,0 +1,224 @@
+Region,Profile ID,B ordinary formations,C ordinary formations,Fixed host formations,C total formations,C model slots excl heroes,C personnel proxy excl heroes,Mounted riders,Creatures,Engines,Formation points incl fixed host members
+Lindon,he,626,1028,0,1028,49344,49344,0,0,0,442040
+Lindon,ha,341,560,0,560,26880,26880,0,0,0,257600
+Lindon,hc,171,281,0,281,8992,8992,0,0,0,95540
+Lindon,westknight,136,224,0,224,2688,2688,2688,0,0,89600
+Lindon,westknightbow,91,149,0,149,1788,1788,1788,0,0,59600
+Eregion,he,191,301,0,301,14448,14448,0,0,0,129430
+Eregion,ha,111,175,0,175,8400,8400,0,0,0,80500
+Eregion,hc,86,138,0,138,4416,4416,0,0,0,46920
+Eregion,westknight,26,40,0,40,480,480,480,0,0,16000
+Eregion,westknightbow,17,28,0,28,336,336,336,0,0,11200
+Lórinand,gal,10,15,0,15,720,720,0,0,0,6000
+Lórinand,galbow,8,12,0,12,576,576,0,0,0,4800
+Lórinand,galbase,5,8,0,8,384,384,0,0,0,2960
+Lórinand,wood,14,20,0,20,960,960,0,0,0,7400
+Lórinand,woodbow,14,20,0,20,960,960,0,0,0,7400
+Lórinand,woodbase,8,12,0,12,576,576,0,0,0,4080
+Lórinand,galk,2,2,0,2,24,24,24,0,0,800
+Lórinand,galguard,3,4,0,4,128,128,0,0,0,1520
+Lórinand,galkbow,2,4,0,4,48,48,48,0,0,1600
+Khazad-dûm,dw,23,38,0,38,1824,1824,0,0,0,13870
+Khazad-dûm,dwa,7,11,0,11,528,528,0,0,0,3685
+Khazad-dûm,dwr,4,6,0,6,288,288,0,0,0,1830
+Khazad-dûm,dw2h,15,26,0,26,1248,1248,0,0,0,9490
+Khazad-dûm,dwrbase,5,8,0,8,384,384,0,0,0,2200
+Khazad-dûm,dwr2h,5,8,0,8,384,384,0,0,0,2440
+Khazad-dûm,khaz,7,12,0,12,384,384,0,0,0,3900
+Khazad-dûm,iron,4,8,0,8,256,256,0,0,0,2600
+Khazad-dûm,vault,3,5,0,5,120,120,0,0,0,1050
+Khazad-dûm,dball,2,0,0,0,0,0,0,0,0,0
+Khazad-dûm,anc,2,5,0,5,160,160,0,0,0,1825
+Khazad-dûm,king,0,0,0,0,0,0,0,0,0,0
+Mainland Númenóreans,num,20,37,0,37,1776,1776,0,0,0,9250
+Mainland Númenóreans,numa,7,13,0,13,624,624,0,0,0,3640
+Mainland Númenóreans,fountain,2,3,0,3,144,144,0,0,0,930
+Mainland Númenóreans,avenger,0,2,0,2,0,120,0,0,12,600
+Mainland Númenóreans,treb,0,1,0,1,0,9,0,0,3,300
+Native Eriador Men,mil,312,547,0,547,39384,39384,0,0,0,153160
+Native Eriador Men,milbow,118,207,0,207,14904,14904,0,0,0,57960
+Native Eriador Men,husc,42,75,0,75,3600,3600,0,0,0,17625
+Native Eriador Men,huscshield,51,89,0,89,4272,4272,0,0,0,20915
+Native Eriador Men,huscbow,23,41,0,41,1968,1968,0,0,0,9635
+Northmen,mil,11,46,0,46,3312,3312,0,0,0,12880
+Northmen,milbow,6,24,0,24,1728,1728,0,0,0,6720
+Northmen,rider,41,171,0,171,3078,3078,3078,0,0,63270
+Northmen,out,4,19,0,19,228,228,228,0,0,4940
+Northmen,husc,2,11,0,11,528,528,0,0,0,2585
+Northmen,huscshield,2,10,0,10,480,480,0,0,0,2350
+Northmen,huscbow,1,3,0,3,144,144,0,0,0,705
+Mordor,orc,273,631,0,631,45432,45432,0,0,0,192455
+Mordor,orcbow,222,512,0,512,36864,36864,0,0,0,156160
+Mordor,mor,173,408,6,414,19872,19872,0,0,0,114450
+Mordor,track,76,173,0,173,8304,8304,0,0,0,31140
+Mordor,warg,91,211,0,211,3798,3798,3798,0,0,73850
+Mordor,orcbase,94,217,0,217,15624,15624,0,0,0,56420
+Mordor,orc2h,51,118,0,118,8496,8496,0,0,0,35990
+Mordor,morbase,51,118,0,118,5664,5664,0,0,0,28910
+Mordor,wargbase,45,105,0,105,1890,1890,1890,0,0,32025
+Mordor,wargbow,45,105,0,105,1890,1890,1890,0,0,36750
+Mordor,stalk,51,119,0,119,2856,2856,0,0,0,12495
+Mordor,troll,93,222,6,228,228,0,0,228,0,22800
+Mordor,tdrum,7,15,0,15,15,0,0,15,0,2250
+Mordor,tchief,9,22,1,23,23,0,0,23,0,4600
+Mordor,cat,11,25,0,25,0,225,0,0,75,7500
+Mordor,siege,15,35,0,35,0,1050,0,0,105,5250
+Mordor,ram,13,30,0,30,0,90,0,0,30,1200
+Mordor,gorgoroth,0,0,1,1,144,144,0,0,0,495
+Harad,har,143,486,3,489,35208,35208,0,0,0,171300
+Harad,harbow,90,308,3,311,22392,22392,0,0,0,122995
+Harad,harc,252,847,2,849,10188,10188,10188,0,0,199515
+Harad,serp,33,111,0,111,5328,5328,0,0,0,31080
+Harad,serpc,76,255,0,255,3060,3060,3060,0,0,71400
+Harad,harcbow,152,510,0,510,6120,6120,6120,0,0,135150
+Harad,serpcbow,51,69,0,69,828,828,828,0,0,21390
+Harad,watch,19,66,1,67,2144,2144,0,0,0,9380
+Harad,half,11,42,2,44,1056,1056,0,0,0,13200
+Harad,mah,16,63,4,67,3216,3216,0,0,0,18760
+Harad,mahc,49,168,2,170,2040,2040,2040,0,0,47600
+Harad,mum,22,86,7,93,1302,1209,0,93,0,23250
+Harad,watchbow,14,91,0,91,2912,2912,0,0,0,14560
+Harad,halfbase,13,44,0,44,1056,1056,0,0,0,12540
+Harad,mahblow,10,32,0,32,1536,1536,0,0,0,9920
+Harad,mahcblow,25,71,0,71,852,852,852,0,0,22010
+Khand,khand,300,1103,0,1103,52944,52944,0,0,0,275750
+Khand,khandbow,167,613,0,613,29424,29424,0,0,0,153250
+Khand,khandc,801,2932,0,2932,35184,35184,35184,0,0,733000
+Khand,chariot,319,1173,0,1173,1173,2346,0,0,0,117300
+Khand,chariotking,0,1,0,1,1,2,0,0,0,150
+Dunlending ancestors,mil,83,101,0,101,7272,7272,0,0,0,28280
+Dunlending ancestors,milbow,92,111,0,111,7992,7992,0,0,0,31080
+Dunlending ancestors,husc,14,18,0,18,864,864,0,0,0,4230
+Dunlending ancestors,wild,59,72,0,72,5184,5184,0,0,0,9720
+Dunlending ancestors,huscshield,10,12,0,12,576,576,0,0,0,2820
+Dunlending ancestors,huscbow,14,17,0,17,816,816,0,0,0,3995
+Men of Eryn Vorn,mil,10,21,0,21,1512,1512,0,0,0,5880
+Men of Eryn Vorn,milbow,12,23,0,23,1656,1656,0,0,0,6440
+Men of Eryn Vorn,husc,2,4,0,4,192,192,0,0,0,940
+Men of Eryn Vorn,wild,7,15,0,15,1080,1080,0,0,0,2025
+Men of Eryn Vorn,huscshield,1,3,0,3,144,144,0,0,0,705
+Men of Eryn Vorn,huscbow,2,4,0,4,192,192,0,0,0,940
+Hostile Mountain Men,mil,33,61,0,61,4392,4392,0,0,0,17080
+Hostile Mountain Men,milbow,40,77,0,77,5544,5544,0,0,0,21560
+Hostile Mountain Men,husc,8,15,0,15,720,720,0,0,0,3525
+Hostile Mountain Men,wild,46,87,0,87,6264,6264,0,0,0,11745
+Hostile Mountain Men,huscshield,6,11,0,11,528,528,0,0,0,2585
+Hostile Mountain Men,huscbow,6,11,0,11,528,528,0,0,0,2585
+Iron Hills,dw,25,41,0,41,1968,1968,0,0,0,14965
+Iron Hills,dwa,5,8,0,8,384,384,0,0,0,2680
+Iron Hills,dwr,2,4,0,4,192,192,0,0,0,1220
+Iron Hills,dw2h,16,28,0,28,1344,1344,0,0,0,10220
+Iron Hills,dwrbase,5,9,0,9,432,432,0,0,0,2475
+Iron Hills,dwr2h,5,8,0,8,384,384,0,0,0,2440
+Iron Hills,khaz,7,12,0,12,384,384,0,0,0,3900
+Iron Hills,iron,5,8,0,8,256,256,0,0,0,2600
+Iron Hills,vault,3,6,0,6,144,144,0,0,0,1260
+Iron Hills,dball,2,1,0,1,0,30,0,0,3,180
+Iron Hills,anc,2,4,0,4,128,128,0,0,0,1460
+Iron Hills,king,0,0,0,0,0,0,0,0,0,0
+Northern Longbeards,dw,22,37,0,37,1776,1776,0,0,0,13505
+Northern Longbeards,dwa,9,15,0,15,720,720,0,0,0,5025
+Northern Longbeards,dwr,5,8,0,8,384,384,0,0,0,2440
+Northern Longbeards,dw2h,15,24,0,24,1152,1152,0,0,0,8760
+Northern Longbeards,dwrbase,4,8,0,8,384,384,0,0,0,2200
+Northern Longbeards,dwr2h,4,7,0,7,336,336,0,0,0,2135
+Northern Longbeards,khaz,7,11,0,11,352,352,0,0,0,3575
+Northern Longbeards,iron,4,7,0,7,224,224,0,0,0,2275
+Northern Longbeards,vault,3,4,0,4,96,96,0,0,0,840
+Northern Longbeards,dball,2,3,0,3,0,90,0,0,9,540
+Northern Longbeards,anc,2,4,0,4,128,128,0,0,0,1460
+Northern Longbeards,king,0,0,0,0,0,0,0,0,0,0
+Iron Hills Orcs,gob,5,9,0,9,648,648,0,0,0,2745
+Iron Hills Orcs,gobbow,5,9,0,9,648,648,0,0,0,2745
+Iron Hills Orcs,prowler,1,1,0,1,72,72,0,0,0,305
+Iron Hills Orcs,pack,0,1,0,1,18,0,0,18,0,230
+Iron Hills Orcs,spider,0,0,0,0,0,0,0,0,0,0
+Iron Hills Orcs,bats,0,0,0,0,0,0,0,0,0,0
+Iron Hills Orcs,gobbase,2,4,0,4,288,288,0,0,0,1040
+Iron Hills Orcs,queen,0,0,0,0,0,0,0,0,0,0
+Iron Hills Orcs,cave,2,4,0,4,4,0,0,4,0,300
+Iron Hills Orcs,giant,0,0,0,0,0,0,0,0,0,0
+Iron Hills Orcs,brood,0,0,0,0,0,0,0,0,0,0
+Iron Hills Orcs,blackshield,0,1,0,1,72,72,0,0,0,305
+Iron Hills Orcs,drake,0,0,0,0,0,0,0,0,0,0
+Iron Hills Orcs,dragon,0,0,0,0,0,0,0,0,0,0
+Iron Hills Orcs,dragonmagic,0,0,0,0,0,0,0,0,0,0
+Iron Hills Orcs,balrog,0,0,0,0,0,0,0,0,0,0
+Northern mountain Orcs,gob,24,45,0,45,3240,3240,0,0,0,13725
+Northern mountain Orcs,gobbow,24,47,0,47,3384,3384,0,0,0,14335
+Northern mountain Orcs,prowler,4,9,0,9,648,648,0,0,0,2745
+Northern mountain Orcs,pack,3,6,0,6,108,0,0,108,0,1380
+Northern mountain Orcs,spider,0,0,0,0,0,0,0,0,0,0
+Northern mountain Orcs,bats,0,0,0,0,0,0,0,0,0,0
+Northern mountain Orcs,gobbase,9,19,0,19,1368,1368,0,0,0,4940
+Northern mountain Orcs,queen,0,0,0,0,0,0,0,0,0,0
+Northern mountain Orcs,cave,9,18,0,18,18,0,0,18,0,1350
+Northern mountain Orcs,giant,0,0,0,0,0,0,0,0,0,0
+Northern mountain Orcs,brood,0,0,0,0,0,0,0,0,0,0
+Northern mountain Orcs,blackshield,3,6,0,6,432,432,0,0,0,1830
+Northern mountain Orcs,drake,0,0,0,0,0,0,0,0,0,0
+Northern mountain Orcs,dragon,0,0,0,0,0,0,0,0,0,0
+Northern mountain Orcs,dragonmagic,0,0,0,0,0,0,0,0,0,0
+Northern mountain Orcs,balrog,0,0,0,0,0,0,0,0,0,0
+Rhûn,east,318,960,0,960,46080,46080,0,0,0,297600
+Rhûn,eastbow,322,1553,0,1553,74544,74544,0,0,0,481430
+Rhûn,eastc,772,1330,0,1330,15960,15960,15960,0,0,412300
+Rhûn,eastbase,196,593,0,593,28464,28464,0,0,0,166040
+Rhûn,rhun_light_candidate,1029,1774,0,1774,21288,21288,21288,0,0,443500
+Greenwood,wood,519,751,3,754,36192,36192,0,0,0,278980
+Greenwood,woodbow,402,582,3,585,28080,28080,0,0,0,216450
+Greenwood,woodbase,298,431,0,431,20688,20688,0,0,0,146540
+Greenwood,sent,74,109,2,111,3552,3552,0,0,0,31635
+Blue Mountains Dwarves,dw,16,26,0,26,1248,1248,0,0,0,9490
+Blue Mountains Dwarves,dwa,6,10,0,10,480,480,0,0,0,3350
+Blue Mountains Dwarves,dwr,3,5,0,5,240,240,0,0,0,1525
+Blue Mountains Dwarves,dw2h,11,18,0,18,864,864,0,0,0,6570
+Blue Mountains Dwarves,dwrbase,3,6,0,6,288,288,0,0,0,1650
+Blue Mountains Dwarves,dwr2h,4,6,0,6,288,288,0,0,0,1830
+Blue Mountains Dwarves,khaz,4,7,0,7,224,224,0,0,0,2275
+Blue Mountains Dwarves,iron,3,5,0,5,160,160,0,0,0,1625
+Blue Mountains Dwarves,vault,2,4,0,4,96,96,0,0,0,840
+Blue Mountains Dwarves,dball,1,0,0,0,0,0,0,0,0,0
+Blue Mountains Dwarves,anc,2,3,0,3,96,96,0,0,0,1095
+Blue Mountains Dwarves,king,0,1,0,1,1,1,0,0,0,175
+Blue Mountains Dwarves,ered,1,3,0,3,96,96,0,0,0,1020
+Calenardhon allies,mil,18,33,0,33,2376,2376,0,0,0,9240
+Calenardhon allies,milbow,8,14,0,14,1008,1008,0,0,0,3920
+Calenardhon allies,husc,3,5,0,5,240,240,0,0,0,1175
+Calenardhon allies,huscshield,4,6,0,6,288,288,0,0,0,1410
+Calenardhon allies,huscbow,2,4,0,4,192,192,0,0,0,940
+Dorwinion,east,60,123,0,123,5904,5904,0,0,0,38130
+Dorwinion,eastbow,78,160,0,160,7680,7680,0,0,0,49600
+Dorwinion,eastc,105,103,0,103,1236,1236,1236,0,0,31930
+Dorwinion,eastbase,97,222,0,222,10656,10656,0,0,0,62160
+Lower Anduin Men,mil,174,305,0,305,21960,21960,0,0,0,85400
+Lower Anduin Men,milbow,85,149,0,149,10728,10728,0,0,0,41720
+Lower Anduin Men,husc,23,42,0,42,2016,2016,0,0,0,9870
+Lower Anduin Men,huscshield,28,50,0,50,2400,2400,0,0,0,11750
+Lower Anduin Men,huscbow,17,30,0,30,1440,1440,0,0,0,7050
+Men of Anórien and Ithilien,mil,96,169,0,169,12168,12168,0,0,0,47320
+Men of Anórien and Ithilien,milbow,47,83,0,83,5976,5976,0,0,0,23240
+Men of Anórien and Ithilien,husc,13,23,0,23,1104,1104,0,0,0,5405
+Men of Anórien and Ithilien,huscshield,16,28,0,28,1344,1344,0,0,0,6580
+Men of Anórien and Ithilien,huscbow,9,15,0,15,720,720,0,0,0,3525
+Western coastal Men,mil,63,111,0,111,7992,7992,0,0,0,31080
+Western coastal Men,milbow,31,54,0,54,3888,3888,0,0,0,15120
+Western coastal Men,husc,9,15,0,15,720,720,0,0,0,3525
+Western coastal Men,huscshield,10,18,0,18,864,864,0,0,0,4230
+Western coastal Men,huscbow,6,10,0,10,480,480,0,0,0,2350
+Harondor Men,mil,10,17,0,17,1224,1224,0,0,0,4760
+Harondor Men,milbow,5,9,0,9,648,648,0,0,0,2520
+Harondor Men,husc,1,0,0,0,0,0,0,0,0,0
+Harondor Men,huscshield,1,3,0,3,144,144,0,0,0,705
+Harondor Men,huscbow,1,2,0,2,96,96,0,0,0,470
+Central Anduin frontier Men,mil,1,1,0,1,72,72,0,0,0,280
+Native peoples of future Umbar,mil,62,108,0,108,7776,7776,0,0,0,30240
+Native peoples of future Umbar,milbow,30,53,0,53,3816,3816,0,0,0,14840
+Native peoples of future Umbar,husc,9,16,0,16,768,768,0,0,0,3760
+Native peoples of future Umbar,huscshield,9,17,0,17,816,816,0,0,0,3995
+Native peoples of future Umbar,huscbow,6,11,0,11,528,528,0,0,0,2585
+Bruinen valley local inhabitants,mil,5,8,0,8,576,576,0,0,0,2240
+Bruinen valley local inhabitants,milbow,2,3,0,3,216,216,0,0,0,840
+Bruinen valley local inhabitants,husc,0,1,0,1,48,48,0,0,0,235
+Bruinen valley local inhabitants,huscshield,1,2,0,2,96,96,0,0,0,470
+Bruinen valley local inhabitants,huscbow,0,1,0,1,48,48,0,0,0,235

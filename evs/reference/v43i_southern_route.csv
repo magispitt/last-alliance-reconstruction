@@ -1,0 +1,11 @@
+Start index,End index,Controller,Supply access transit only,Supply access transit and neutral supply
+0,1,Mordor,1,1
+2,4,Northmen,0,0
+5,26,Native Men of the Southern Westlands,0,1
+27,27,Calenardhon allies,0,0
+28,47,Native Men of the Southern Westlands,0,1
+48,54,White Mountains and Calenardhon,1,1
+55,55,Unassigned,1,1
+56,60,Men of Minhiriath and Enedwaith,1,1
+61,61,Unassigned,1,1
+62,66,Eregion,0,0

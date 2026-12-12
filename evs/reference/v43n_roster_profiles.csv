@@ -1,0 +1,236 @@
+Region,Profile ID,Profile name,Inclusion class,Old C ordinary formations,Recommended ordinary formations,Fixed host formations,Model slots excl named heroes,Personnel excl named heroes,Mounted riders,Creature slots,Engines,Inherited ordinary points per formation,Inherited points incl host members,Ordinary specialist adjustment points,Recommended formation points,Provisional specialist assignments by profile,Reason
+Lindon,he,High Elf Regiment,characteristic,1028,1028,0,49344,49344,0,0,0,430,442040,0,442040,,Ordinary regional military role; quantity is a working allocation not attested count
+Lindon,ha,High Elf Archer Regiment,characteristic,560,560,0,26880,26880,0,0,0,460,257600,0,257600,,Ordinary regional military role; quantity is a working allocation not attested count
+Lindon,hc,High Elf Cohort,plausible specialist,281,281,0,8992,8992,0,0,0,340,95540,0,95540,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Lindon,westknight,Western Elf cavalry shields (Galadhrim Knight analogue),plausible conditional analogue,224,224,0,2688,2688,2688,0,0,400,89600,0,89600,,Limited armoured cavalry analogue; exact Second Age equipment and share uncertain
+Lindon,westknightbow,Western Elf cavalry bows (Galadhrim Knight analogue),plausible conditional analogue,149,149,0,1788,1788,1788,0,0,400,59600,0,59600,,Mounted bow analogue; precise role and equipment uncertain
+Eregion,he,High Elf Regiment,characteristic,301,301,0,14448,14448,0,0,0,430,129430,0,129430,,Ordinary regional military role; quantity is a working allocation not attested count
+Eregion,ha,High Elf Archer Regiment,characteristic,175,175,0,8400,8400,0,0,0,460,80500,0,80500,,Ordinary regional military role; quantity is a working allocation not attested count
+Eregion,hc,High Elf Cohort,plausible specialist,138,138,0,4416,4416,0,0,0,340,46920,0,46920,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Eregion,westknight,Western Elf cavalry shields (Galadhrim Knight analogue),plausible conditional analogue,40,40,0,480,480,480,0,0,400,16000,0,16000,,Limited armoured cavalry analogue; exact Second Age equipment and share uncertain
+Eregion,westknightbow,Western Elf cavalry bows (Galadhrim Knight analogue),plausible conditional analogue,28,28,0,336,336,336,0,0,400,11200,0,11200,,Mounted bow analogue; precise role and equipment uncertain
+Lórinand,gal,Galadhrim shields,characteristic,15,15,0,720,720,0,0,0,400,6000,100,6100,Stormcaller:1,Ordinary regional military role; quantity is a working allocation not attested count
+Lórinand,galbow,Galadhrim archers,characteristic,12,12,0,576,576,0,0,0,400,4800,100,4900,Stormcaller:1,Ordinary regional military role; quantity is a working allocation not attested count
+Lórinand,galbase,Galadhrim glaives,characteristic,8,8,0,384,384,0,0,0,370,2960,0,2960,,Ordinary regional military role; quantity is a working allocation not attested count
+Lórinand,wood,Wood Elf glaives,characteristic,20,20,0,960,960,0,0,0,370,7400,0,7400,,Ordinary regional military role; quantity is a working allocation not attested count
+Lórinand,woodbow,Wood Elf longbows,characteristic,20,20,0,960,960,0,0,0,370,7400,0,7400,,Ordinary regional military role; quantity is a working allocation not attested count
+Lórinand,woodbase,Wood Elf hand and thrown weapons,characteristic,12,12,0,576,576,0,0,0,340,4080,0,4080,,Ordinary regional military role; quantity is a working allocation not attested count
+Lórinand,galk,Galadhrim mounted shields,plausible conditional analogue,2,2,0,24,24,24,0,0,400,800,0,800,,Limited Galadhrim cavalry analogue; no secure wartime count
+Lórinand,galguard,Guards of the Galadhrim Court,plausible specialist,4,4,0,128,128,0,0,0,380,1520,0,1520,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Lórinand,galkbow,Galadhrim mounted bows,plausible conditional analogue,4,4,0,48,48,48,0,0,400,1600,0,1600,,Limited mounted bow analogue; no secure wartime count
+Khazad-dûm,dw,Dwarf warriors shields,characteristic,38,38,0,1824,1824,0,0,0,365,13870,-700,13170,Shieldbearer:10,Ordinary regional military role; quantity is a working allocation not attested count
+Khazad-dûm,dwa,Dwarf archers,characteristic,11,11,0,528,528,0,0,0,335,3685,-200,3485,Shieldbearer:3,Ordinary regional military role; quantity is a working allocation not attested count
+Khazad-dûm,dwr,Dwarf ranger bows,plausible specialist,6,6,0,288,288,0,0,0,305,1830,0,1830,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Khazad-dûm,dw2h,Dwarf warriors two-handed,characteristic,26,26,0,1248,1248,0,0,0,365,9490,-500,8990,Shieldbearer:6,Ordinary regional military role; quantity is a working allocation not attested count
+Khazad-dûm,dwrbase,Dwarf ranger hand and thrown,plausible specialist,8,8,0,384,384,0,0,0,275,2200,0,2200,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Khazad-dûm,dwr2h,Dwarf ranger two-handed,plausible specialist,8,8,0,384,384,0,0,0,305,2440,0,2440,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Khazad-dûm,khaz,Khazad Guard,plausible specialist,12,12,0,384,384,0,0,0,325,3900,-225,3675,Shieldbearer:3,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Khazad-dûm,iron,Iron Guard,plausible specialist,8,8,0,256,256,0,0,0,325,2600,-150,2450,Shieldbearer:2,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Khazad-dûm,vault,Vault Wardens,exceptional,5,5,0,120,120,0,0,0,210,1050,0,1050,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Khazad-dûm,dball,Dwarf Ballista,plausible conditional analogue,0,1,0,0,30,0,0,3,180,180,0,180,,Engineering diversity; three engines per formation with ten support personnel per engine; independent supply unverified
+Khazad-dûm,anc,Iron Guard Ancients,exceptional,5,4,0,128,128,0,0,0,365,1460,-75,1385,Shieldbearer:1,Veteran bodyguard analogue; avoid deleting artillery merely to fill manpower exactly
+Khazad-dûm,king,King's Champion,exceptional,0,0,0,0,0,0,0,0,175,0,0,0,,Generic champion only; no named Third Age hero or mandatory one per realm
+Mainland Númenóreans,num,Numenorean Warriors,characteristic,37,37,0,1776,1776,0,0,0,250,9250,0,9250,,Ordinary regional military role; quantity is a working allocation not attested count
+Mainland Númenóreans,numa,Numenorean Archers,characteristic,13,13,0,624,624,0,0,0,280,3640,0,3640,,Ordinary regional military role; quantity is a working allocation not attested count
+Mainland Númenóreans,fountain,Guards of the Fountain Court analogue,plausible conditional analogue,3,3,0,144,144,0,0,0,310,930,0,930,,Elite Numenorean guard not literal later Gondor order
+Mainland Númenóreans,avenger,Avenger Bolt Thrower,plausible conditional analogue,2,2,0,0,120,0,0,12,300,600,0,600,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mainland Númenóreans,treb,Battlecry Trebuchet analogue,plausible conditional analogue,1,1,0,0,9,0,0,3,300,300,0,300,,Siege stone engine analogue; exact technology unresolved
+Native Eriador Men,mil,Oathsworn Militia analogue,characteristic,547,545,0,39240,39240,0,0,0,280,152600,0,152600,,Ordinary regional military role; quantity is a working allocation not attested count
+Native Eriador Men,milbow,Oathsworn Bowmen analogue,characteristic,207,207,0,14904,14904,0,0,0,280,57960,0,57960,,Ordinary regional military role; quantity is a working allocation not attested count
+Native Eriador Men,husc,Huscarls two-handed analogue,plausible specialist,75,75,0,3600,3600,0,0,0,235,17625,0,17625,,Generic household retainers; printed Isengard allegiance not historical identity
+Native Eriador Men,huscshield,Huscarls shields analogue,plausible specialist,89,89,0,4272,4272,0,0,0,235,20915,0,20915,,Generic shield retainers; regional rules needed
+Native Eriador Men,huscbow,Huscarls bows analogue,plausible specialist,41,41,0,1968,1968,0,0,0,235,9635,0,9635,,Generic retainer archers; regional rules needed
+Northmen,mil,Oathsworn Militia analogue,characteristic,46,46,0,3312,3312,0,0,0,280,12880,0,12880,,Ordinary regional military role; quantity is a working allocation not attested count
+Northmen,milbow,Oathsworn Bowmen analogue,characteristic,24,24,0,1728,1728,0,0,0,280,6720,0,6720,,Ordinary regional military role; quantity is a working allocation not attested count
+Northmen,rider,Riders of Rohan analogue,plausible specialist,171,171,0,3078,3078,3078,0,0,370,63270,0,63270,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northmen,out,Outrider analogue,plausible specialist,19,19,0,228,228,228,0,0,260,4940,0,4940,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northmen,husc,Huscarls two-handed analogue,plausible specialist,11,11,0,528,528,0,0,0,235,2585,0,2585,,Generic household retainers; printed Isengard allegiance not historical identity
+Northmen,huscshield,Huscarls shields analogue,plausible specialist,10,10,0,480,480,0,0,0,235,2350,0,2350,,Generic shield retainers; regional rules needed
+Northmen,huscbow,Huscarls bows analogue,plausible specialist,3,3,0,144,144,0,0,0,235,705,0,705,,Generic retainer archers; regional rules needed
+Mordor,orc,Mordor Orc shields,characteristic,631,631,0,45432,45432,0,0,0,305,192455,-7425,185030,Taskmaster:210;Orc Shaman:31,Ordinary regional military role; quantity is a working allocation not attested count
+Mordor,orcbow,Mordor Orc bows,characteristic,512,512,0,36864,36864,0,0,0,305,156160,-5925,150235,Taskmaster:171;Orc Shaman:26,Ordinary regional military role; quantity is a working allocation not attested count
+Mordor,mor,Morannon Orc shields analogue,plausible specialist,408,408,6,19872,19872,0,0,0,275,114450,-4800,109650,Taskmaster:136;Orc Shaman:20,Heavy armoured Orcs not literal later Morannon institution
+Mordor,track,Orc Trackers,plausible specialist,173,173,0,8304,8304,0,0,0,180,31140,0,31140,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,warg,Warg Riders shields,plausible specialist,211,211,0,3798,3798,3798,0,0,350,73850,-2425,71425,Taskmaster:70;Orc Shaman:11,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,orcbase,Mordor Orc hand weapons,characteristic,217,217,0,15624,15624,0,0,0,260,56420,-2525,53895,Taskmaster:72;Orc Shaman:11,Ordinary regional military role; quantity is a working allocation not attested count
+Mordor,orc2h,Mordor Orc two-handed,characteristic,118,118,0,8496,8496,0,0,0,305,35990,-1375,34615,Taskmaster:39;Orc Shaman:6,Ordinary regional military role; quantity is a working allocation not attested count
+Mordor,morbase,Morannon Orc unshielded analogue,plausible specialist,118,118,0,5664,5664,0,0,0,245,28910,-1350,27560,Taskmaster:40;Orc Shaman:6,Heavy Orcs unshielded variant not literal later institution
+Mordor,wargbase,Warg Riders hand and thrown,plausible specialist,105,105,0,1890,1890,1890,0,0,305,32025,-1250,30775,Taskmaster:35;Orc Shaman:5,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,wargbow,Warg Riders bows,plausible specialist,105,105,0,1890,1890,1890,0,0,350,36750,-1250,35500,Taskmaster:35;Orc Shaman:5,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,stalk,Morgul Stalker analogue,plausible specialist,119,119,0,2856,2856,0,0,0,105,12495,0,12495,,Specialist stealth infantry not literal Morgul institution before its founding
+Mordor,troll,Mordor Troll,plausible specialist,222,222,6,228,0,0,228,0,100,22800,0,22800,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,tdrum,Mordor Troll Drummer,exceptional,15,15,0,15,0,0,15,0,150,2250,0,2250,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,tchief,Mordor Troll Chieftain,exceptional,22,22,1,23,0,0,23,0,200,4600,0,4600,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,cat,War Catapult Battery,plausible conditional analogue,25,25,0,0,225,0,0,75,300,7500,0,7500,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,siege,Siege Bow Battery,plausible conditional analogue,35,35,0,0,1050,0,0,105,150,5250,0,5250,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,ram,Battering Ram,plausible conditional analogue,30,30,0,0,90,0,0,30,40,1200,0,1200,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Mordor,gorgoroth,Gorgoroth Orc Horde analogue,exceptional,0,0,1,144,144,0,0,0,495,495,0,495,,Fixed host package; printed identity and requirements conditional
+Harad,har,Haradrim infantry,characteristic,486,500,3,36216,36216,0,0,0,350,176200,-7075,169125,Taskmaster:167;Hasharin:25,Ordinary regional military role; quantity is a working allocation not attested count
+Harad,harbow,Haradrim bowmen,characteristic,308,316,3,22968,22968,0,0,0,395,126155,-4475,121680,Taskmaster:105;Hasharin:16,Ordinary regional military role; quantity is a working allocation not attested count
+Harad,harc,Haradrim lance cavalry,plausible specialist,847,847,2,10188,10188,10188,0,0,235,199515,0,199515,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,serp,Serpent Guard analogue,plausible specialist,111,111,0,5328,5328,0,0,0,280,31080,250,31330,Hasharin:5,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,serpc,Serpent riders lance analogue,plausible specialist,255,255,0,3060,3060,3060,0,0,280,71400,0,71400,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,harcbow,Haradrim bow cavalry,plausible specialist,510,510,0,6120,6120,6120,0,0,265,135150,0,135150,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,serpcbow,Serpent riders bow analogue,plausible specialist,69,69,0,828,828,828,0,0,310,21390,0,21390,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,watch,Watcher hand weapons analogue,plausible specialist,66,66,1,2144,2144,0,0,0,140,9380,0,9380,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,half,Half Troll two-handed profile,plausible conditional analogue,42,10,2,288,288,0,0,0,300,3600,0,3600,,Far Harad formidable infantry analogue only; no literal hybrid census or secure SA attestation
+Harad,mah,Mahud infantry,plausible conditional analogue,63,63,4,3216,3216,0,0,0,280,18760,0,18760,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,mahc,Mahud camel riders,plausible conditional analogue,168,168,2,2040,2040,2040,0,0,280,47600,0,47600,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,mum,War Mumak,exceptional,86,86,7,1302,1209,0,93,0,250,23250,0,23250,,Distinct beast plus 13 crew; inherited animal stock scenario not proven
+Harad,watchbow,Watcher bows analogue,plausible specialist,91,91,0,2912,2912,0,0,0,160,14560,0,14560,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,halfbase,Half Troll hand weapon profile,plausible conditional analogue,44,10,0,240,240,0,0,0,285,2850,0,2850,,Far Harad formidable infantry analogue only; no literal hybrid census or secure SA attestation
+Harad,mahblow,Mahud blowpipe infantry,plausible conditional analogue,32,32,0,1536,1536,0,0,0,310,9920,0,9920,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Harad,mahcblow,Mahud camel blowpipe riders,plausible conditional analogue,71,71,0,852,852,852,0,0,310,22010,0,22010,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Khand,khand,Khandish axe infantry,characteristic,1103,1103,0,52944,52944,0,0,0,250,275750,0,275750,,Ordinary regional military role; quantity is a working allocation not attested count
+Khand,khandbow,Khandish bow infantry,characteristic,613,613,0,29424,29424,0,0,0,250,153250,0,153250,,Ordinary regional military role; quantity is a working allocation not attested count
+Khand,khandc,Khandish Raiders,plausible specialist,2932,2932,0,35184,35184,35184,0,0,250,733000,0,733000,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Khand,chariot,Khandish Charioteer,plausible conditional analogue,1173,1173,0,1173,2346,0,0,0,100,117300,0,117300,,Retain prior conditional ten-per-thousand vehicle scenario; no SA Khand count
+Khand,chariotking,Khandish King on chariot,plausible conditional analogue,1,1,0,1,2,0,0,0,150,150,0,150,,Single generic command chariot not named Third Age king
+Dunlending ancestors,mil,Oathsworn Militia analogue,characteristic,101,101,0,7272,7272,0,0,0,280,28280,0,28280,,Ordinary regional military role; quantity is a working allocation not attested count
+Dunlending ancestors,milbow,Oathsworn Bowmen analogue,characteristic,111,111,0,7992,7992,0,0,0,280,31080,0,31080,,Ordinary regional military role; quantity is a working allocation not attested count
+Dunlending ancestors,husc,Huscarls two-handed analogue,plausible specialist,18,18,0,864,864,0,0,0,235,4230,0,4230,,Generic household retainers; printed Isengard allegiance not historical identity
+Dunlending ancestors,wild,Wild Men analogue,plausible specialist,72,72,0,5184,5184,0,0,0,135,9720,0,9720,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Dunlending ancestors,huscshield,Huscarls shields analogue,plausible specialist,12,12,0,576,576,0,0,0,235,2820,0,2820,,Generic shield retainers; regional rules needed
+Dunlending ancestors,huscbow,Huscarls bows analogue,plausible specialist,17,17,0,816,816,0,0,0,235,3995,0,3995,,Generic retainer archers; regional rules needed
+Men of Eryn Vorn,mil,Oathsworn Militia analogue,characteristic,21,21,0,1512,1512,0,0,0,280,5880,0,5880,,Ordinary regional military role; quantity is a working allocation not attested count
+Men of Eryn Vorn,milbow,Oathsworn Bowmen analogue,characteristic,23,23,0,1656,1656,0,0,0,280,6440,0,6440,,Ordinary regional military role; quantity is a working allocation not attested count
+Men of Eryn Vorn,husc,Huscarls two-handed analogue,plausible specialist,4,4,0,192,192,0,0,0,235,940,0,940,,Generic household retainers; printed Isengard allegiance not historical identity
+Men of Eryn Vorn,wild,Wild Men analogue,plausible specialist,15,15,0,1080,1080,0,0,0,135,2025,0,2025,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Men of Eryn Vorn,huscshield,Huscarls shields analogue,plausible specialist,3,3,0,144,144,0,0,0,235,705,0,705,,Generic shield retainers; regional rules needed
+Men of Eryn Vorn,huscbow,Huscarls bows analogue,plausible specialist,4,4,0,192,192,0,0,0,235,940,0,940,,Generic retainer archers; regional rules needed
+Hostile Mountain Men,mil,Oathsworn Militia analogue,characteristic,61,61,0,4392,4392,0,0,0,280,17080,0,17080,,Ordinary regional military role; quantity is a working allocation not attested count
+Hostile Mountain Men,milbow,Oathsworn Bowmen analogue,characteristic,77,77,0,5544,5544,0,0,0,280,21560,0,21560,,Ordinary regional military role; quantity is a working allocation not attested count
+Hostile Mountain Men,husc,Huscarls two-handed analogue,plausible specialist,15,15,0,720,720,0,0,0,235,3525,0,3525,,Generic household retainers; printed Isengard allegiance not historical identity
+Hostile Mountain Men,wild,Wild Men analogue,plausible specialist,87,87,0,6264,6264,0,0,0,135,11745,0,11745,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Hostile Mountain Men,huscshield,Huscarls shields analogue,plausible specialist,11,11,0,528,528,0,0,0,235,2585,0,2585,,Generic shield retainers; regional rules needed
+Hostile Mountain Men,huscbow,Huscarls bows analogue,plausible specialist,11,11,0,528,528,0,0,0,235,2585,0,2585,,Generic retainer archers; regional rules needed
+Iron Hills,dw,Dwarf warriors shields,characteristic,41,41,0,1968,1968,0,0,0,365,14965,-775,14190,Shieldbearer:10,Ordinary regional military role; quantity is a working allocation not attested count
+Iron Hills,dwa,Dwarf archers,characteristic,8,8,0,384,384,0,0,0,335,2680,-150,2530,Shieldbearer:2,Ordinary regional military role; quantity is a working allocation not attested count
+Iron Hills,dwr,Dwarf ranger bows,plausible specialist,4,4,0,192,192,0,0,0,305,1220,0,1220,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Iron Hills,dw2h,Dwarf warriors two-handed,characteristic,28,28,0,1344,1344,0,0,0,365,10220,-525,9695,Shieldbearer:7,Ordinary regional military role; quantity is a working allocation not attested count
+Iron Hills,dwrbase,Dwarf ranger hand and thrown,plausible specialist,9,9,0,432,432,0,0,0,275,2475,0,2475,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Iron Hills,dwr2h,Dwarf ranger two-handed,plausible specialist,8,8,0,384,384,0,0,0,305,2440,0,2440,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Iron Hills,khaz,Khazad Guard,plausible specialist,12,12,0,384,384,0,0,0,325,3900,-225,3675,Shieldbearer:3,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Iron Hills,iron,Iron Guard,plausible specialist,8,8,0,256,256,0,0,0,325,2600,-150,2450,Shieldbearer:2,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Iron Hills,vault,Vault Wardens,exceptional,6,6,0,144,144,0,0,0,210,1260,0,1260,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Iron Hills,dball,Dwarf Ballista,plausible conditional analogue,1,1,0,0,30,0,0,3,180,180,0,180,,Engineering diversity; three engines per formation with ten support personnel per engine; independent supply unverified
+Iron Hills,anc,Iron Guard Ancients,exceptional,4,4,0,128,128,0,0,0,365,1460,-75,1385,Shieldbearer:1,Veteran bodyguard analogue; avoid deleting artillery merely to fill manpower exactly
+Iron Hills,king,King's Champion,exceptional,0,0,0,0,0,0,0,0,175,0,0,0,,Generic champion only; no named Third Age hero or mandatory one per realm
+Northern Longbeards,dw,Dwarf warriors shields,characteristic,37,37,0,1776,1776,0,0,0,365,13505,-700,12805,Shieldbearer:9,Ordinary regional military role; quantity is a working allocation not attested count
+Northern Longbeards,dwa,Dwarf archers,characteristic,15,15,0,720,720,0,0,0,335,5025,-275,4750,Shieldbearer:4,Ordinary regional military role; quantity is a working allocation not attested count
+Northern Longbeards,dwr,Dwarf ranger bows,plausible specialist,8,8,0,384,384,0,0,0,305,2440,0,2440,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northern Longbeards,dw2h,Dwarf warriors two-handed,characteristic,24,24,0,1152,1152,0,0,0,365,8760,-450,8310,Shieldbearer:6,Ordinary regional military role; quantity is a working allocation not attested count
+Northern Longbeards,dwrbase,Dwarf ranger hand and thrown,plausible specialist,8,8,0,384,384,0,0,0,275,2200,0,2200,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northern Longbeards,dwr2h,Dwarf ranger two-handed,plausible specialist,7,7,0,336,336,0,0,0,305,2135,0,2135,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northern Longbeards,khaz,Khazad Guard,plausible specialist,11,11,0,352,352,0,0,0,325,3575,-200,3375,Shieldbearer:3,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northern Longbeards,iron,Iron Guard,plausible specialist,7,7,0,224,224,0,0,0,325,2275,-125,2150,Shieldbearer:2,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northern Longbeards,vault,Vault Wardens,exceptional,4,4,0,96,96,0,0,0,210,840,0,840,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northern Longbeards,dball,Dwarf Ballista,plausible conditional analogue,3,3,0,0,90,0,0,9,180,540,0,540,,Engineering diversity; three engines per formation with ten support personnel per engine; independent supply unverified
+Northern Longbeards,anc,Iron Guard Ancients,exceptional,4,4,0,128,128,0,0,0,365,1460,-75,1385,Shieldbearer:1,Veteran bodyguard analogue; avoid deleting artillery merely to fill manpower exactly
+Northern Longbeards,king,King's Champion,exceptional,0,0,0,0,0,0,0,0,175,0,0,0,,Generic champion only; no named Third Age hero or mandatory one per realm
+Iron Hills Orcs,gob,Goblin shields,characteristic,9,9,0,648,648,0,0,0,305,2745,-425,2320,Goblin drum:2;Orc Shaman:1,Ordinary regional military role; quantity is a working allocation not attested count
+Iron Hills Orcs,gobbow,Goblin shortbows,characteristic,9,9,0,648,648,0,0,0,305,2745,-525,2220,Goblin drum:2,Ordinary regional military role; quantity is a working allocation not attested count
+Iron Hills Orcs,prowler,Goblin Prowlers,plausible specialist,1,1,0,72,72,0,0,0,305,305,-75,230,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Iron Hills Orcs,pack,Warg Pack,plausible specialist,1,1,0,18,0,0,18,0,230,230,0,230,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Iron Hills Orcs,spider,Giant Spider Brood,conditional independent,0,0,0,0,0,0,0,0,315,0,0,0,,Possible independent ecological encounter; no proven SA military alliance
+Iron Hills Orcs,bats,Cloud of Bats,conditional independent,0,0,0,0,0,0,0,0,315,0,0,0,,Later Third Age military association; optional scenario swarms only
+Iron Hills Orcs,gobbase,Goblin unshielded,characteristic,4,4,0,288,288,0,0,0,260,1040,-225,815,Goblin drum:1,Ordinary regional military role; quantity is a working allocation not attested count
+Iron Hills Orcs,queen,Spider Queen,conditional independent,0,0,0,0,0,0,0,0,145,0,0,0,,Independent exceptional creature; not automatically allied
+Iron Hills Orcs,cave,Cave Troll,plausible specialist,4,4,0,4,0,0,4,0,75,300,0,300,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Iron Hills Orcs,giant,Stone Giant,conditional independent,0,0,0,0,0,0,0,0,250,0,0,0,,Independent possible encounter; not recruited Orc troops
+Iron Hills Orcs,brood,Spider Broodling Swarm,conditional independent,0,0,0,0,0,0,0,0,240,0,0,0,,Ecological encounter only; no automatic recruitment
+Iron Hills Orcs,blackshield,Gundabad Blackshield analogue,plausible conditional analogue,1,1,0,72,72,0,0,0,305,305,0,305,Goblin drum:1,Elite armoured mountain Orc analogue; not a claim of a named Gundabad force before capture
+Iron Hills Orcs,drake,Cave Drake,conditional independent,0,0,0,0,0,0,0,0,160,0,0,0,,Independent possible encounter; no assigned military stock
+Iron Hills Orcs,dragon,Dragon of Ancient Times,conditional independent,0,0,0,0,0,0,0,0,400,0,0,0,,Independent possible encounter only; no evidence of obedient field service in EVS
+Iron Hills Orcs,dragonmagic,Dragon of Ancient Times magic variant,conditional independent,0,0,0,0,0,0,0,0,475,0,0,0,,Alternative profile for same dragon; never duplicate
+Iron Hills Orcs,balrog,Balrog of Morgoth,excluded,0,0,0,0,0,0,0,0,500,0,0,0,,Excluded as controllable field formation; Durin's Bane awakening in TA1980 not this war
+Northern mountain Orcs,gob,Goblin shields,characteristic,45,45,0,3240,3240,0,0,0,305,13725,-2350,11375,Goblin drum:11;Orc Shaman:2,Ordinary regional military role; quantity is a working allocation not attested count
+Northern mountain Orcs,gobbow,Goblin shortbows,characteristic,47,47,0,3384,3384,0,0,0,305,14335,-2425,11910,Goblin drum:12;Orc Shaman:2,Ordinary regional military role; quantity is a working allocation not attested count
+Northern mountain Orcs,prowler,Goblin Prowlers,plausible specialist,9,9,0,648,648,0,0,0,305,2745,-425,2320,Goblin drum:2;Orc Shaman:1,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northern mountain Orcs,pack,Warg Pack,plausible specialist,6,6,0,108,0,0,108,0,230,1380,0,1380,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northern mountain Orcs,spider,Giant Spider Brood,conditional independent,0,0,0,0,0,0,0,0,315,0,0,0,,Possible independent ecological encounter; no proven SA military alliance
+Northern mountain Orcs,bats,Cloud of Bats,conditional independent,0,0,0,0,0,0,0,0,315,0,0,0,,Later Third Age military association; optional scenario swarms only
+Northern mountain Orcs,gobbase,Goblin unshielded,characteristic,19,19,0,1368,1368,0,0,0,260,4940,-950,3990,Goblin drum:5;Orc Shaman:1,Ordinary regional military role; quantity is a working allocation not attested count
+Northern mountain Orcs,queen,Spider Queen,conditional independent,0,0,0,0,0,0,0,0,145,0,0,0,,Independent exceptional creature; not automatically allied
+Northern mountain Orcs,cave,Cave Troll,plausible specialist,18,18,0,18,0,0,18,0,75,1350,0,1350,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Northern mountain Orcs,giant,Stone Giant,conditional independent,0,0,0,0,0,0,0,0,250,0,0,0,,Independent possible encounter; not recruited Orc troops
+Northern mountain Orcs,brood,Spider Broodling Swarm,conditional independent,0,0,0,0,0,0,0,0,240,0,0,0,,Ecological encounter only; no automatic recruitment
+Northern mountain Orcs,blackshield,Gundabad Blackshield analogue,plausible conditional analogue,6,6,0,432,432,0,0,0,305,1830,-300,1530,Goblin drum:2,Elite armoured mountain Orc analogue; not a claim of a named Gundabad force before capture
+Northern mountain Orcs,drake,Cave Drake,conditional independent,0,0,0,0,0,0,0,0,160,0,0,0,,Independent possible encounter; no assigned military stock
+Northern mountain Orcs,dragon,Dragon of Ancient Times,conditional independent,0,0,0,0,0,0,0,0,400,0,0,0,,Independent possible encounter only; no evidence of obedient field service in EVS
+Northern mountain Orcs,dragonmagic,Dragon of Ancient Times magic variant,conditional independent,0,0,0,0,0,0,0,0,475,0,0,0,,Alternative profile for same dragon; never duplicate
+Northern mountain Orcs,balrog,Balrog of Morgoth,excluded,0,0,0,0,0,0,0,0,500,0,0,0,,Excluded as controllable field formation; Durin's Bane awakening in TA1980 not this war
+Rhûn,east,Easterling pikes,characteristic,960,1320,0,63360,63360,0,0,0,310,409200,11220,420420,War Priest:66;Dragon Knight:132,Ordinary regional military role; quantity is a working allocation not attested count
+Rhûn,eastbow,Easterling archers,characteristic,1553,971,0,46608,46608,0,0,0,310,301010,4900,305910,War Priest:49,Restore inherited 25 percent total foot missile target under retained mounted cap; scenario not evidence
+Rhûn,eastc,Easterling Kataphrakts,plausible specialist,1330,1330,0,15960,15960,15960,0,0,310,412300,11255,423555,War Priest:66;Dragon Knight:133,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Rhûn,eastbase,Easterling hand weapons and shields,characteristic,593,815,0,39120,39120,0,0,0,280,228200,6970,235170,War Priest:41;Dragon Knight:82,Ordinary regional military role; quantity is a working allocation not attested count
+Rhûn,rhun_light_candidate,Rhûnic light horse (Khandish Raiders analogue),plausible conditional analogue,1774,1774,0,21288,21288,21288,0,0,250,443500,0,443500,,Unapproved regional light-horse profile analogue; retained as explicit conditional candidate
+Greenwood,wood,Wood Elf glaives,characteristic,751,751,3,36192,36192,0,0,0,370,278980,0,278980,,Ordinary regional military role; quantity is a working allocation not attested count
+Greenwood,woodbow,Wood Elf longbows,characteristic,582,582,3,28080,28080,0,0,0,370,216450,0,216450,,Ordinary regional military role; quantity is a working allocation not attested count
+Greenwood,woodbase,Wood Elf hand and thrown weapons,characteristic,431,431,0,20688,20688,0,0,0,340,146540,0,146540,,Ordinary regional military role; quantity is a working allocation not attested count
+Greenwood,sent,Mirkwood Sentinels,plausible specialist,109,109,2,3552,3552,0,0,0,285,31635,0,31635,,Woodland scout/sentinel role; precise equipment is analogue
+Blue Mountains Dwarves,dw,Dwarf warriors shields,characteristic,26,26,0,1248,1248,0,0,0,365,9490,-475,9015,Shieldbearer:7,Ordinary regional military role; quantity is a working allocation not attested count
+Blue Mountains Dwarves,dwa,Dwarf archers,characteristic,10,10,0,480,480,0,0,0,335,3350,-200,3150,Shieldbearer:2,Ordinary regional military role; quantity is a working allocation not attested count
+Blue Mountains Dwarves,dwr,Dwarf ranger bows,plausible specialist,5,5,0,240,240,0,0,0,305,1525,0,1525,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Blue Mountains Dwarves,dw2h,Dwarf warriors two-handed,characteristic,18,18,0,864,864,0,0,0,365,6570,-350,6220,Shieldbearer:4,Ordinary regional military role; quantity is a working allocation not attested count
+Blue Mountains Dwarves,dwrbase,Dwarf ranger hand and thrown,plausible specialist,6,6,0,288,288,0,0,0,275,1650,0,1650,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Blue Mountains Dwarves,dwr2h,Dwarf ranger two-handed,plausible specialist,6,6,0,288,288,0,0,0,305,1830,0,1830,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Blue Mountains Dwarves,khaz,Khazad Guard,plausible specialist,7,7,0,224,224,0,0,0,325,2275,-125,2150,Shieldbearer:2,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Blue Mountains Dwarves,iron,Iron Guard,plausible specialist,5,5,0,160,160,0,0,0,325,1625,-100,1525,Shieldbearer:1,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Blue Mountains Dwarves,vault,Vault Wardens,exceptional,4,4,0,96,96,0,0,0,210,840,0,840,,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Blue Mountains Dwarves,dball,Dwarf Ballista,plausible conditional analogue,0,1,0,0,30,0,0,3,180,180,0,180,,Engineering diversity; three engines per formation with ten support personnel per engine; independent supply unverified
+Blue Mountains Dwarves,anc,Iron Guard Ancients,exceptional,3,2,0,64,64,0,0,0,365,730,-25,705,Shieldbearer:1,Veteran bodyguard analogue; avoid deleting artillery merely to fill manpower exactly
+Blue Mountains Dwarves,king,King's Champion,exceptional,1,1,0,1,1,0,0,0,175,175,0,175,,Generic champion only; no named Third Age hero or mandatory one per realm
+Blue Mountains Dwarves,ered,Ered Luin Rangers,plausible specialist,3,3,0,96,96,0,0,0,340,1020,0,1020,,Regional Blue Mountains ranger analogue
+Calenardhon allies,mil,Oathsworn Militia analogue,characteristic,33,32,0,2304,2304,0,0,0,280,8960,0,8960,,Ordinary regional military role; quantity is a working allocation not attested count
+Calenardhon allies,milbow,Oathsworn Bowmen analogue,characteristic,14,14,0,1008,1008,0,0,0,280,3920,0,3920,,Ordinary regional military role; quantity is a working allocation not attested count
+Calenardhon allies,husc,Huscarls two-handed analogue,plausible specialist,5,5,0,240,240,0,0,0,235,1175,0,1175,,Generic household retainers; printed Isengard allegiance not historical identity
+Calenardhon allies,huscshield,Huscarls shields analogue,plausible specialist,6,6,0,288,288,0,0,0,235,1410,0,1410,,Generic shield retainers; regional rules needed
+Calenardhon allies,huscbow,Huscarls bows analogue,plausible specialist,4,4,0,192,192,0,0,0,235,940,0,940,,Generic retainer archers; regional rules needed
+Dorwinion,east,Easterling pikes,characteristic,123,123,0,5904,5904,0,0,0,310,38130,1055,39185,War Priest:6;Dragon Knight:13,Ordinary regional military role; quantity is a working allocation not attested count
+Dorwinion,eastbow,Easterling archers,characteristic,160,160,0,7680,7680,0,0,0,310,49600,800,50400,War Priest:8,Restore inherited 25 percent total foot missile target under retained mounted cap; scenario not evidence
+Dorwinion,eastc,Easterling Kataphrakts,plausible specialist,103,103,0,1236,1236,1236,0,0,310,31930,850,32780,War Priest:5;Dragon Knight:10,Plausible regional role via inherited profile; exact equipment and prevalence uncertain
+Dorwinion,eastbase,Easterling hand weapons and shields,characteristic,222,222,0,10656,10656,0,0,0,280,62160,1870,64030,War Priest:11;Dragon Knight:22,Ordinary regional military role; quantity is a working allocation not attested count
+Lower Anduin Men,mil,Oathsworn Militia analogue,characteristic,305,303,0,21816,21816,0,0,0,280,84840,0,84840,,Ordinary regional military role; quantity is a working allocation not attested count
+Lower Anduin Men,milbow,Oathsworn Bowmen analogue,characteristic,149,149,0,10728,10728,0,0,0,280,41720,0,41720,,Ordinary regional military role; quantity is a working allocation not attested count
+Lower Anduin Men,husc,Huscarls two-handed analogue,plausible specialist,42,42,0,2016,2016,0,0,0,235,9870,0,9870,,Generic household retainers; printed Isengard allegiance not historical identity
+Lower Anduin Men,huscshield,Huscarls shields analogue,plausible specialist,50,50,0,2400,2400,0,0,0,235,11750,0,11750,,Generic shield retainers; regional rules needed
+Lower Anduin Men,huscbow,Huscarls bows analogue,plausible specialist,30,30,0,1440,1440,0,0,0,235,7050,0,7050,,Generic retainer archers; regional rules needed
+Men of Anórien and Ithilien,mil,Oathsworn Militia analogue,characteristic,169,169,0,12168,12168,0,0,0,280,47320,0,47320,,Ordinary regional military role; quantity is a working allocation not attested count
+Men of Anórien and Ithilien,milbow,Oathsworn Bowmen analogue,characteristic,83,83,0,5976,5976,0,0,0,280,23240,0,23240,,Ordinary regional military role; quantity is a working allocation not attested count
+Men of Anórien and Ithilien,husc,Huscarls two-handed analogue,plausible specialist,23,23,0,1104,1104,0,0,0,235,5405,0,5405,,Generic household retainers; printed Isengard allegiance not historical identity
+Men of Anórien and Ithilien,huscshield,Huscarls shields analogue,plausible specialist,28,28,0,1344,1344,0,0,0,235,6580,0,6580,,Generic shield retainers; regional rules needed
+Men of Anórien and Ithilien,huscbow,Huscarls bows analogue,plausible specialist,15,15,0,720,720,0,0,0,235,3525,0,3525,,Generic retainer archers; regional rules needed
+Western coastal Men,mil,Oathsworn Militia analogue,characteristic,111,109,0,7848,7848,0,0,0,280,30520,0,30520,,Ordinary regional military role; quantity is a working allocation not attested count
+Western coastal Men,milbow,Oathsworn Bowmen analogue,characteristic,54,54,0,3888,3888,0,0,0,280,15120,0,15120,,Ordinary regional military role; quantity is a working allocation not attested count
+Western coastal Men,husc,Huscarls two-handed analogue,plausible specialist,15,15,0,720,720,0,0,0,235,3525,0,3525,,Generic household retainers; printed Isengard allegiance not historical identity
+Western coastal Men,huscshield,Huscarls shields analogue,plausible specialist,18,18,0,864,864,0,0,0,235,4230,0,4230,,Generic shield retainers; regional rules needed
+Western coastal Men,huscbow,Huscarls bows analogue,plausible specialist,10,10,0,480,480,0,0,0,235,2350,0,2350,,Generic retainer archers; regional rules needed
+Harondor Men,mil,Oathsworn Militia analogue,characteristic,17,17,0,1224,1224,0,0,0,280,4760,0,4760,,Ordinary regional military role; quantity is a working allocation not attested count
+Harondor Men,milbow,Oathsworn Bowmen analogue,characteristic,9,9,0,648,648,0,0,0,280,2520,0,2520,,Ordinary regional military role; quantity is a working allocation not attested count
+Harondor Men,husc,Huscarls two-handed analogue,plausible specialist,0,1,0,48,48,0,0,0,235,235,0,235,,Generic household retainers; printed Isengard allegiance not historical identity
+Harondor Men,huscshield,Huscarls shields analogue,plausible specialist,3,2,0,96,96,0,0,0,235,470,0,470,,Generic shield retainers; regional rules needed
+Harondor Men,huscbow,Huscarls bows analogue,plausible specialist,2,2,0,96,96,0,0,0,235,470,0,470,,Generic retainer archers; regional rules needed
+Central Anduin frontier Men,mil,Oathsworn Militia analogue,characteristic,1,1,0,72,72,0,0,0,280,280,0,280,,Ordinary regional military role; quantity is a working allocation not attested count
+Native peoples of future Umbar,mil,Oathsworn Militia analogue,characteristic,108,106,0,7632,7632,0,0,0,280,29680,0,29680,,Ordinary regional military role; quantity is a working allocation not attested count
+Native peoples of future Umbar,milbow,Oathsworn Bowmen analogue,characteristic,53,53,0,3816,3816,0,0,0,280,14840,0,14840,,Ordinary regional military role; quantity is a working allocation not attested count
+Native peoples of future Umbar,husc,Huscarls two-handed analogue,plausible specialist,16,16,0,768,768,0,0,0,235,3760,0,3760,,Generic household retainers; printed Isengard allegiance not historical identity
+Native peoples of future Umbar,huscshield,Huscarls shields analogue,plausible specialist,17,17,0,816,816,0,0,0,235,3995,0,3995,,Generic shield retainers; regional rules needed
+Native peoples of future Umbar,huscbow,Huscarls bows analogue,plausible specialist,11,11,0,528,528,0,0,0,235,2585,0,2585,,Generic retainer archers; regional rules needed
+Bruinen valley local inhabitants,mil,Oathsworn Militia analogue,characteristic,8,8,0,576,576,0,0,0,280,2240,0,2240,,Ordinary regional military role; quantity is a working allocation not attested count
+Bruinen valley local inhabitants,milbow,Oathsworn Bowmen analogue,characteristic,3,3,0,216,216,0,0,0,280,840,0,840,,Ordinary regional military role; quantity is a working allocation not attested count
+Bruinen valley local inhabitants,husc,Huscarls two-handed analogue,plausible specialist,1,1,0,48,48,0,0,0,235,235,0,235,,Generic household retainers; printed Isengard allegiance not historical identity
+Bruinen valley local inhabitants,huscshield,Huscarls shields analogue,plausible specialist,2,2,0,96,96,0,0,0,235,470,0,470,,Generic shield retainers; regional rules needed
+Bruinen valley local inhabitants,huscbow,Huscarls bows analogue,plausible specialist,1,1,0,48,48,0,0,0,235,235,0,235,,Generic retainer archers; regional rules needed
+Native Eriador Men,rider,Mounted retainers (Riders of Rohan analogue),plausible conditional analogue,0,4,0,72,72,72,0,0,370,1480,0,1480,,Small regional mounted establishment; inferred role not historical Rohirrim identity
+Native Eriador Men,out,Mounted scouts (Outrider analogue),plausible conditional analogue,0,6,0,72,72,72,0,0,260,1560,0,1560,,Small regional mounted establishment; inferred role not historical Rohirrim identity
+Calenardhon allies,rider,Mounted retainers (Riders of Rohan analogue),plausible conditional analogue,0,2,0,36,36,36,0,0,370,740,0,740,,Small regional mounted establishment; inferred role not historical Rohirrim identity
+Calenardhon allies,out,Mounted scouts (Outrider analogue),plausible conditional analogue,0,3,0,36,36,36,0,0,260,780,0,780,,Small regional mounted establishment; inferred role not historical Rohirrim identity
+Lower Anduin Men,rider,Mounted retainers (Riders of Rohan analogue),plausible conditional analogue,0,4,0,72,72,72,0,0,370,1480,0,1480,,Small regional mounted establishment; inferred role not historical Rohirrim identity
+Lower Anduin Men,out,Mounted scouts (Outrider analogue),plausible conditional analogue,0,6,0,72,72,72,0,0,260,1560,0,1560,,Small regional mounted establishment; inferred role not historical Rohirrim identity
+Native peoples of future Umbar,coast_hand,Coastal boarding infantry (Corsair Raiding Party analogue),plausible conditional analogue,0,1,0,48,48,0,0,0,250,250,0,250,,Small coastal maritime infantry specialization; not literal later Corsairs of Umbar
+Native peoples of future Umbar,coast_shield,Coastal shield infantry (Corsair Raiding Party analogue),plausible conditional analogue,0,1,0,48,48,0,0,0,280,280,0,280,,Small coastal maritime infantry specialization; not literal later Corsairs of Umbar
+Native peoples of future Umbar,coast_bow,Coastal bow infantry (Corsair Raiding Party analogue),plausible conditional analogue,0,1,0,48,48,0,0,0,280,280,0,280,,Small coastal maritime infantry specialization; not literal later Corsairs of Umbar
+Western coastal Men,coast_hand,Coastal boarding infantry (Corsair Raiding Party analogue),plausible conditional analogue,0,1,0,48,48,0,0,0,250,250,0,250,,Small coastal maritime infantry specialization; not literal later Corsairs of Umbar
+Western coastal Men,coast_shield,Coastal shield infantry (Corsair Raiding Party analogue),plausible conditional analogue,0,1,0,48,48,0,0,0,280,280,0,280,,Small coastal maritime infantry specialization; not literal later Corsairs of Umbar
+Western coastal Men,coast_bow,Coastal bow infantry (Corsair Raiding Party analogue),plausible conditional analogue,0,1,0,48,48,0,0,0,280,280,0,280,,Small coastal maritime infantry specialization; not literal later Corsairs of Umbar

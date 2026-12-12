@@ -1,0 +1,477 @@
+{
+  "status": "Actual synthetic LB pilot output; assessments/SP independent invented fixtures. Receipt in JS check mocked, Python adapter must generate actual receipt.",
+  "seed": 123456789,
+  "policy": "aggressive",
+  "outcome": {
+    "fieldPossession": 1,
+    "fieldStatus": "one army broke",
+    "sides": [
+      {
+        "side": 0,
+        "states": {
+          "fresh": [],
+          "spent": [],
+          "withdrawn": [],
+          "routed": [
+            "0:VHI:3",
+            "0:VHI:4"
+          ],
+          "shattered": [
+            "0:VHI:1",
+            "0:VHI:2"
+          ]
+        },
+        "exposure": [
+          {
+            "id": "0:VHI:1",
+            "status": "shattered",
+            "attacks": 2,
+            "allOut": 1,
+            "hitsReceived": 1,
+            "hitsNegated": 0
+          },
+          {
+            "id": "0:VHI:2",
+            "status": "shattered",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 2,
+            "hitsNegated": 0
+          },
+          {
+            "id": "0:VHI:3",
+            "status": "routed",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 1,
+            "hitsNegated": 0
+          },
+          {
+            "id": "0:VHI:4",
+            "status": "routed",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 1,
+            "hitsNegated": 0
+          }
+        ],
+        "departures": [
+          {
+            "id": "0:VHI:1",
+            "status": "shattered",
+            "cause": "combat-shatter",
+            "turn": 3,
+            "actingSide": 1,
+            "serial": 4,
+            "zone": 7,
+            "wasSpent": true,
+            "encircled": false,
+            "adjacentEnemyMounted": []
+          },
+          {
+            "id": "0:VHI:2",
+            "status": "shattered",
+            "cause": "combat-shatter",
+            "turn": 3,
+            "actingSide": 1,
+            "serial": 4,
+            "zone": 7,
+            "wasSpent": true,
+            "encircled": false,
+            "adjacentEnemyMounted": []
+          },
+          {
+            "id": "0:VHI:3",
+            "status": "routed",
+            "cause": "army-break",
+            "turn": 3,
+            "actingSide": 1,
+            "serial": 4,
+            "zone": 7,
+            "wasSpent": true,
+            "encircled": false,
+            "adjacentEnemyMounted": []
+          },
+          {
+            "id": "0:VHI:4",
+            "status": "routed",
+            "cause": "army-break",
+            "turn": 3,
+            "actingSide": 1,
+            "serial": 4,
+            "zone": 7,
+            "wasSpent": true,
+            "encircled": false,
+            "adjacentEnemyMounted": []
+          }
+        ],
+        "occupiedZones": [],
+        "undeployed": [],
+        "generals": [],
+        "armyBroke": true
+      },
+      {
+        "side": 1,
+        "states": {
+          "fresh": [
+            "1:AHI:2"
+          ],
+          "spent": [
+            "1:AHI:1",
+            "1:AHI:3",
+            "1:AHI:4"
+          ],
+          "withdrawn": [],
+          "routed": [],
+          "shattered": []
+        },
+        "exposure": [
+          {
+            "id": "1:AHI:1",
+            "status": "spent",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 1,
+            "hitsNegated": 0
+          },
+          {
+            "id": "1:AHI:2",
+            "status": "fresh",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 0,
+            "hitsNegated": 0
+          },
+          {
+            "id": "1:AHI:3",
+            "status": "spent",
+            "attacks": 2,
+            "allOut": 1,
+            "hitsReceived": 0,
+            "hitsNegated": 0
+          },
+          {
+            "id": "1:AHI:4",
+            "status": "spent",
+            "attacks": 2,
+            "allOut": 1,
+            "hitsReceived": 0,
+            "hitsNegated": 0
+          }
+        ],
+        "departures": [],
+        "occupiedZones": [
+          12
+        ],
+        "undeployed": [],
+        "generals": [],
+        "armyBroke": false
+      }
+    ],
+    "turn": 3
+  },
+  "request": {
+    "eventId": "EVS-SYNTHETIC-01-settlement",
+    "day": 1,
+    "reason": "Invented assessments for interface test only",
+    "assessments": [
+      {
+        "id": "slice-1",
+        "counts": {
+          "regrouping": 120,
+          "dead": 5
+        }
+      },
+      {
+        "id": "slice-2",
+        "counts": {
+          "regrouping": 125
+        }
+      },
+      {
+        "id": "slice-3",
+        "counts": {
+          "regrouping": 250
+        }
+      },
+      {
+        "id": "slice-4",
+        "counts": {
+          "regrouping": 250
+        }
+      },
+      {
+        "id": "slice-5",
+        "counts": {
+          "regrouping": 250
+        }
+      },
+      {
+        "id": "slice-6",
+        "counts": {
+          "ready": 490,
+          "wounded": 10
+        }
+      },
+      {
+        "id": "slice-7",
+        "counts": {
+          "ready": 490,
+          "wounded": 10
+        }
+      },
+      {
+        "id": "slice-8",
+        "counts": {
+          "ready": 490,
+          "wounded": 10
+        }
+      },
+      {
+        "id": "slice-9",
+        "counts": {
+          "ready": 490,
+          "wounded": 10
+        }
+      }
+    ],
+    "strategicWinner": "defender",
+    "spOutcomes": {
+      "L1": {
+        "survivors": 0,
+        "permanent": 1,
+        "temporary": 1
+      },
+      "L2": {
+        "survivors": 0,
+        "permanent": 0,
+        "temporary": 3
+      },
+      "M1": {
+        "survivors": 7,
+        "permanent": 0,
+        "temporary": 1
+      }
+    },
+    "retreats": {},
+    "spReason": "Invented independent referee SP dispositions, not a conversion"
+  },
+  "strategic": {
+    "schema": "ME1990-LB-result-v1",
+    "snapshot": {
+      "schema": "ME1990-LB-contact-v1",
+      "settingId": "EVS-SA1693-1701",
+      "year": 1693,
+      "month": 1,
+      "battleId": "EVS-SYNTHETIC-01",
+      "actor": "Good-test",
+      "destination": "TEST-B",
+      "resolver": "LB",
+      "units": [
+        {
+          "unitId": "L1",
+          "bannerId": "Lindon-A",
+          "faction": "Lindon",
+          "tile": "TEST-A",
+          "side": 0,
+          "sp": 2
+        },
+        {
+          "unitId": "L2",
+          "bannerId": "Lindon-A",
+          "faction": "Lindon",
+          "tile": "TEST-A",
+          "side": 0,
+          "sp": 3
+        },
+        {
+          "unitId": "M1",
+          "bannerId": "Mordor-B",
+          "faction": "Mordor",
+          "tile": "TEST-B",
+          "side": 1,
+          "sp": 8
+        }
+      ]
+    },
+    "winner": "defender",
+    "outcomes": {
+      "L1": {
+        "survivors": 0,
+        "permanent": 1,
+        "temporary": 1
+      },
+      "L2": {
+        "survivors": 0,
+        "permanent": 0,
+        "temporary": 3
+      },
+      "M1": {
+        "survivors": 7,
+        "permanent": 0,
+        "temporary": 1
+      }
+    },
+    "retreats": {},
+    "spReason": "Invented independent referee SP dispositions, not a conversion",
+    "unresolvedReason": null,
+    "readyByUnit": {
+      "L1": 0,
+      "L2": 0,
+      "M1": 1960
+    }
+  },
+  "personnelRecord": {
+    "battleId": "EVS-SYNTHETIC-01",
+    "eventId": "EVS-SYNTHETIC-01-settlement",
+    "day": 1,
+    "fieldPossession": 1,
+    "fieldStatus": "one army broke",
+    "details": [
+      {
+        "counter": "0:VHI:1",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "kind": "counter",
+        "terminalStatus": "shattered",
+        "counts": {
+          "regrouping": 245,
+          "dead": 5
+        },
+        "unassessed": 0
+      },
+      {
+        "counter": "0:VHI:2",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "kind": "counter",
+        "terminalStatus": "shattered",
+        "counts": {
+          "regrouping": 250
+        },
+        "unassessed": 0
+      },
+      {
+        "counter": "0:VHI:3",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "kind": "counter",
+        "terminalStatus": "routed",
+        "counts": {
+          "regrouping": 250
+        },
+        "unassessed": 0
+      },
+      {
+        "counter": "0:VHI:4",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "kind": "counter",
+        "terminalStatus": "routed",
+        "counts": {
+          "regrouping": 250
+        },
+        "unassessed": 0
+      },
+      {
+        "counter": "1:AHI:1",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "kind": "counter",
+        "terminalStatus": "spent",
+        "counts": {
+          "ready": 490,
+          "wounded": 10
+        },
+        "unassessed": 0
+      },
+      {
+        "counter": "1:AHI:2",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "kind": "counter",
+        "terminalStatus": "fresh",
+        "counts": {
+          "ready": 490,
+          "wounded": 10
+        },
+        "unassessed": 0
+      },
+      {
+        "counter": "1:AHI:3",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "kind": "counter",
+        "terminalStatus": "spent",
+        "counts": {
+          "ready": 490,
+          "wounded": 10
+        },
+        "unassessed": 0
+      },
+      {
+        "counter": "1:AHI:4",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "kind": "counter",
+        "terminalStatus": "spent",
+        "counts": {
+          "ready": 490,
+          "wounded": 10
+        },
+        "unassessed": 0
+      }
+    ],
+    "reports": [
+      {
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "counts": {
+          "regrouping": 995,
+          "dead": 5
+        }
+      },
+      {
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "counts": {
+          "ready": 1960,
+          "wounded": 40
+        }
+      }
+    ],
+    "notes": [
+      "Assessments supplied explicitly; no tactical terminal status implies a medical disposition.",
+      "Field possession does not itself change strategic territory."
+    ]
+  },
+  "byUnit": {
+    "L1": {
+      "input": 125,
+      "ready": 0,
+      "unassessed": 0
+    },
+    "L2": {
+      "input": 875,
+      "ready": 0,
+      "unassessed": 0
+    },
+    "M1": {
+      "input": 2000,
+      "ready": 1960,
+      "unassessed": 0
+    }
+  },
+  "checks": [
+    "resolved field",
+    "unit readiness derived from slice assessment",
+    "physical counts conserved",
+    "contradictory field winner",
+    "unresolved field requires explicit decision reason",
+    "SP and people are not interchangeable",
+    "no active SP without ready troops",
+    "no receipt",
+    "matching synthetic receipt releases reservation",
+    "no replay after settlement",
+    "wrong receipt",
+    "no overwrite of intervening event"
+  ]
+}

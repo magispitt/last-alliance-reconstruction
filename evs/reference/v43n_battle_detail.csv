@@ -1,0 +1,50 @@
+Front,Side,Phase,Variant,Region,Home hex,Profile,Assigned ordinary formations,Available ordinary formations,Inherited cost,Specialist adjustment,Revised cost,Specialists
+Eregion,Good,Initial garrison,same,Eregion,I2026-C076-R057,he,6,265,2580,0,2580,
+Eregion,Good,Initial garrison,same,Eregion,I2026-C076-R057,ha,4,154,1840,0,1840,
+Eregion,Good,Initial garrison,same,Eregion,I2026-C076-R057,hc,3,122,1020,0,1020,
+Eregion,Good,Initial garrison,same,Eregion,I2026-C076-R057,westknight,1,35,400,0,400,
+Eregion,Good,Initial garrison,same,Eregion,I2026-C076-R057,westknightbow,1,24,400,0,400,
+Eregion,Good,Relief,same,Lindon,I2026-C030-R041,he,4,847,1720,0,1720,
+Eregion,Good,Relief,same,Lindon,I2026-C030-R041,ha,2,461,920,0,920,
+Eregion,Good,Relief,same,Lindon,I2026-C030-R041,hc,1,231,340,0,340,
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,orc,8,205,2440,-125,2315,Taskmaster:3
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,orcbow,6,166,1830,-100,1730,Taskmaster:2
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,mor,5,132,1375,25,1400,Taskmaster:2;Orc Shaman:1
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,orcbase,3,71,780,-50,730,Taskmaster:1
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,orc2h,2,39,610,-25,585,Taskmaster:1
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,track,2,57,360,0,360,
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,warg,1,68,350,-25,325,
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,wargbow,1,35,350,-25,325,
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,troll,2,73,200,0,200,
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,tchief,1,7,200,0,200,
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,cat,1,8,300,0,300,
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,ram,1,10,40,0,40,
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,siege,1,11,150,0,150,
+Eregion,Evil,Invasion detachment,same,Mordor,I2026-C126-R076,stalk,1,39,105,0,105,
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,dw,8,37,2920,-150,2770,Shieldbearer:2
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,dw2h,4,24,1460,-75,1385,Shieldbearer:1
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,dwa,3,15,1005,-50,955,Shieldbearer:1
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,dwr,2,8,610,0,610,
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,dwrbase,1,8,275,0,275,
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,dwr2h,1,7,305,0,305,
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,khaz,2,11,650,-25,625,Shieldbearer:1
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,iron,1,7,325,-25,300,
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,vault,1,4,210,0,210,
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,anc,1,4,365,-25,340,
+Gundabad,Good,Initial garrison,same,Northern Longbeards,I2026-C098-R020,dball,1,3,180,0,180,
+Gundabad,Good,Delayed relief,same,Iron Hills,I2026-C150-R025,dw,3,41,1095,-50,1045,Shieldbearer:1
+Gundabad,Good,Delayed relief,same,Iron Hills,I2026-C150-R025,dwr,1,4,305,0,305,
+Gundabad,Evil,Northern Orc assault,same,Northern mountain Orcs,I2026-C124-R016,gob,12,45,3660,-575,3085,Goblin drum:3;Orc Shaman:1
+Gundabad,Evil,Northern Orc assault,same,Northern mountain Orcs,I2026-C124-R016,gobbow,9,47,2745,-525,2220,Goblin drum:2
+Gundabad,Evil,Northern Orc assault,same,Northern mountain Orcs,I2026-C124-R016,gobbase,5,19,1300,-300,1000,Goblin drum:1
+Gundabad,Evil,Northern Orc assault,same,Northern mountain Orcs,I2026-C124-R016,prowler,2,9,610,-75,535,Goblin drum:1
+Gundabad,Evil,Northern Orc assault,same,Northern mountain Orcs,I2026-C124-R016,blackshield,2,6,610,-75,535,Goblin drum:1
+Gundabad,Evil,Northern Orc assault,same,Northern mountain Orcs,I2026-C124-R016,pack,1,6,230,0,230,
+Gundabad,Evil,Northern Orc assault,same,Northern mountain Orcs,I2026-C124-R016,cave,4,18,300,0,300,
+Gundabad,Evil,Northern Orc assault,reinforced,Northern mountain Orcs,I2026-C124-R016,gob,16,45,4880,-800,4080,Goblin drum:4;Orc Shaman:1
+Gundabad,Evil,Northern Orc assault,reinforced,Northern mountain Orcs,I2026-C124-R016,gobbow,9,47,2745,-425,2320,Goblin drum:2;Orc Shaman:1
+Gundabad,Evil,Northern Orc assault,reinforced,Northern mountain Orcs,I2026-C124-R016,gobbase,5,19,1300,-300,1000,Goblin drum:1
+Gundabad,Evil,Northern Orc assault,reinforced,Northern mountain Orcs,I2026-C124-R016,prowler,3,9,915,-150,765,Goblin drum:1
+Gundabad,Evil,Northern Orc assault,reinforced,Northern mountain Orcs,I2026-C124-R016,blackshield,4,6,1220,-225,995,Goblin drum:1
+Gundabad,Evil,Northern Orc assault,reinforced,Northern mountain Orcs,I2026-C124-R016,pack,1,6,230,0,230,
+Gundabad,Evil,Northern Orc assault,reinforced,Northern mountain Orcs,I2026-C124-R016,cave,8,18,600,0,600,

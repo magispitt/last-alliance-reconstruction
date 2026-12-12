@@ -1,0 +1,309 @@
+Region,ID,Copies,Unit points,Provisionally assigned,Retained reserve
+Lindon,lore,1,25,0,1
+Lindon,counter,1,25,0,1
+Lindon,fort,1,25,0,1
+Lindon,freebanner,126,50,126,0
+Lindon,desperate,1,50,0,1
+Lindon,inner,124,50,0,124
+Lindon,song,124,50,0,124
+Lindon,blessing,124,50,0,124
+Lindon,counsel,1,50,0,1
+Lindon,smiles,1,75,0,1
+Lindon,longbows,126,75,0,126
+Lindon,hour,125,75,0,125
+Lindon,mithril,127,75,0,127
+Lindon,orcbane,125,100,0,125
+Lindon,seat,1,100,0,1
+Lindon,trollbane,1,100,0,1
+Lindon,athelas,1,150,0,1
+Lindon,defiance,1,150,0,1
+Eregion,lore,1,25,0,1
+Eregion,counter,1,25,0,1
+Eregion,fort,1,25,0,1
+Eregion,freebanner,37,50,37,0
+Eregion,desperate,1,50,0,1
+Eregion,inner,35,50,0,35
+Eregion,song,35,50,0,35
+Eregion,blessing,37,50,0,37
+Eregion,counsel,1,50,0,1
+Eregion,smiles,1,75,0,1
+Eregion,longbows,37,75,0,37
+Eregion,hour,37,75,0,37
+Eregion,mithril,39,75,0,39
+Eregion,orcbane,37,100,0,37
+Eregion,seat,1,100,0,1
+Eregion,trollbane,1,100,0,1
+Eregion,athelas,1,150,0,1
+Eregion,defiance,1,150,0,1
+Lórinand,lore,1,25,0,1
+Lórinand,counter,1,25,0,1
+Lórinand,fort,1,25,0,1
+Lórinand,freebanner,4,50,4,0
+Lórinand,desperate,1,50,0,1
+Lórinand,inner,1,50,0,1
+Lórinand,song,1,50,0,1
+Lórinand,blessing,4,50,0,4
+Lórinand,counsel,1,50,0,1
+Lórinand,smiles,1,75,0,1
+Lórinand,longbows,5,75,0,5
+Lórinand,hour,1,75,0,1
+Lórinand,mithril,4,75,0,4
+Lórinand,orcbane,5,100,0,5
+Lórinand,seat,1,100,0,1
+Lórinand,steeds,4,100,0,4
+Lórinand,trollbane,1,100,0,1
+Lórinand,athelas,1,150,0,1
+Lórinand,defiance,1,150,0,1
+Khazad-dûm,trollbane,7,100,0,7
+Khazad-dûm,orcbane,7,100,0,7
+Khazad-dûm,mithril,6,75,0,6
+Khazad-dûm,fort,1,25,0,1
+Khazad-dûm,hour,6,75,0,6
+Khazad-dûm,defiance,4,150,0,4
+Khazad-dûm,freebanner,6,50,6,0
+Khazad-dûm,song,1,50,0,1
+Khazad-dûm,lore,1,25,0,1
+Khazad-dûm,counter,1,25,0,1
+Khazad-dûm,desperate,1,50,0,1
+Khazad-dûm,blessing,1,50,0,1
+Khazad-dûm,counsel,1,50,0,1
+Khazad-dûm,smiles,1,75,0,1
+Khazad-dûm,longbows,1,75,0,1
+Khazad-dûm,seat,1,100,0,1
+Mainland Númenóreans,freebanner,3,50,3,0
+Mainland Númenóreans,orcbane,3,100,0,3
+Mainland Númenóreans,fort,1,25,0,1
+Mainland Númenóreans,defiance,1,150,0,1
+Mainland Númenóreans,hour,3,75,0,3
+Mainland Númenóreans,song,2,50,0,2
+Mainland Númenóreans,lore,1,25,0,1
+Mainland Númenóreans,counter,1,25,0,1
+Native Eriador Men,hour,56,75,0,56
+Native Eriador Men,freebanner,54,50,54,0
+Native Eriador Men,defiance,53,150,0,53
+Native Eriador Men,fort,1,25,0,1
+Native Eriador Men,song,54,50,0,54
+Native Eriador Men,desperate,1,50,0,1
+Native Eriador Men,lore,1,25,0,1
+Native Eriador Men,counter,1,25,0,1
+Native Eriador Men,blessing,1,50,0,1
+Native Eriador Men,counsel,1,50,0,1
+Native Eriador Men,smiles,53,75,0,53
+Native Eriador Men,longbows,1,75,0,1
+Native Eriador Men,mithril,1,75,0,1
+Native Eriador Men,orcbane,1,100,0,1
+Native Eriador Men,seat,1,100,0,1
+Native Eriador Men,trollbane,1,100,0,1
+Northmen,steeds,22,100,0,22
+Northmen,hour,15,75,0,15
+Northmen,freebanner,15,50,15,0
+Northmen,counsel,1,50,0,1
+Northmen,desperate,1,50,0,1
+Northmen,song,22,50,0,22
+Northmen,lore,1,25,0,1
+Northmen,counter,1,25,0,1
+Northmen,fort,1,25,0,1
+Northmen,blessing,1,50,0,1
+Northmen,smiles,15,75,0,15
+Northmen,longbows,1,75,0,1
+Northmen,mithril,1,75,0,1
+Northmen,orcbane,1,100,0,1
+Northmen,seat,1,100,0,1
+Northmen,trollbane,1,100,0,1
+Mordor,blasted,1,25,0,1
+Mordor,heads,1,25,0,1
+Mordor,despoil,1,50,0,1
+Mordor,doom,1,50,0,1
+Mordor,enamoured,1,50,0,1
+Mordor,spells,1,50,0,1
+Mordor,eye,1,50,0,1
+Mordor,death,1,75,0,1
+Mordor,darkbanner,174,50,174,0
+Mordor,nerve,171,50,0,171
+Mordor,sigil,174,50,0,174
+Mordor,armour,173,75,0,173
+Mordor,shrine,1,100,0,1
+Mordor,dwarfbane,1,100,0,1
+Mordor,greed,1,100,0,1
+Mordor,morgul,173,125,0,173
+Harad,halls,1,25,0,1
+Harad,scorpion,1,50,0,1
+Harad,fear,1,50,0,1
+Harad,beastmaster,1,50,0,1
+Harad,tusk,1,50,0,1
+Harad,pride,1,50,0,1
+Harad,serpentbanner,1,75,0,1
+Harad,poison,1,75,0,1
+Harad,darkbanner,200,50,200,0
+Harad,nerve,197,50,0,197
+Harad,sigil,1,50,0,1
+Harad,armour,200,75,0,200
+Harad,shrine,1,100,0,1
+Harad,dwarfbane,1,100,0,1
+Harad,greed,196,100,0,196
+Harad,morgul,200,125,0,200
+Khand,darkbanner,348,50,3,345
+Khand,nerve,337,50,0,337
+Khand,sigil,1,50,0,1
+Khand,armour,348,75,0,348
+Khand,shrine,1,100,0,1
+Khand,dwarfbane,1,100,0,1
+Khand,greed,336,100,0,336
+Khand,morgul,1,125,0,1
+Dunlending ancestors,greed,20,100,0,20
+Dunlending ancestors,nerve,20,50,0,20
+Dunlending ancestors,armour,21,75,0,21
+Dunlending ancestors,darkbanner,21,50,16,5
+Dunlending ancestors,morgul,1,125,0,1
+Dunlending ancestors,sigil,1,50,0,1
+Dunlending ancestors,shrine,1,100,0,1
+Dunlending ancestors,dwarfbane,1,100,0,1
+Men of Eryn Vorn,greed,4,100,0,4
+Men of Eryn Vorn,nerve,4,50,0,4
+Men of Eryn Vorn,armour,3,75,0,3
+Men of Eryn Vorn,darkbanner,3,50,3,0
+Men of Eryn Vorn,morgul,1,125,0,1
+Men of Eryn Vorn,sigil,1,50,0,1
+Men of Eryn Vorn,shrine,1,100,0,1
+Men of Eryn Vorn,dwarfbane,1,100,0,1
+Hostile Mountain Men,greed,14,100,0,14
+Hostile Mountain Men,nerve,14,50,0,14
+Hostile Mountain Men,armour,14,75,0,14
+Hostile Mountain Men,darkbanner,17,50,17,0
+Hostile Mountain Men,morgul,1,125,0,1
+Hostile Mountain Men,sigil,1,50,0,1
+Hostile Mountain Men,shrine,1,100,0,1
+Hostile Mountain Men,dwarfbane,1,100,0,1
+Iron Hills,trollbane,7,100,0,7
+Iron Hills,orcbane,6,100,0,6
+Iron Hills,mithril,6,75,0,6
+Iron Hills,fort,1,25,0,1
+Iron Hills,hour,6,75,0,6
+Iron Hills,defiance,6,150,0,6
+Iron Hills,freebanner,6,50,6,0
+Iron Hills,song,1,50,0,1
+Iron Hills,lore,1,25,0,1
+Iron Hills,counter,1,25,0,1
+Iron Hills,desperate,1,50,0,1
+Iron Hills,blessing,1,50,0,1
+Iron Hills,counsel,1,50,0,1
+Iron Hills,smiles,1,75,0,1
+Iron Hills,longbows,1,75,0,1
+Iron Hills,seat,1,100,0,1
+Northern Longbeards,trollbane,6,100,0,6
+Northern Longbeards,orcbane,6,100,0,6
+Northern Longbeards,mithril,6,75,0,6
+Northern Longbeards,fort,1,25,0,1
+Northern Longbeards,hour,6,75,0,6
+Northern Longbeards,defiance,6,150,0,6
+Northern Longbeards,freebanner,6,50,6,0
+Northern Longbeards,song,1,50,0,1
+Northern Longbeards,lore,1,25,0,1
+Northern Longbeards,counter,1,25,0,1
+Northern Longbeards,desperate,1,50,0,1
+Northern Longbeards,blessing,1,50,0,1
+Northern Longbeards,counsel,1,50,0,1
+Northern Longbeards,smiles,1,75,0,1
+Northern Longbeards,longbows,1,75,0,1
+Northern Longbeards,seat,1,100,0,1
+Iron Hills Orcs,dwarfbane,3,100,0,3
+Iron Hills Orcs,armour,2,75,0,2
+Iron Hills Orcs,nerve,2,50,0,2
+Iron Hills Orcs,greed,1,100,0,1
+Northern mountain Orcs,dwarfbane,11,100,0,11
+Northern mountain Orcs,armour,11,75,0,11
+Northern mountain Orcs,nerve,10,50,0,10
+Northern mountain Orcs,greed,1,100,0,1
+Northern mountain Orcs,sigil,8,50,0,8
+Northern mountain Orcs,morgul,1,125,0,1
+Northern mountain Orcs,shrine,1,100,0,1
+Rhûn,darkbanner,392,50,392,0
+Rhûn,nerve,1,50,0,1
+Rhûn,sigil,388,50,0,388
+Rhûn,armour,392,75,0,392
+Rhûn,shrine,1,100,0,1
+Rhûn,dwarfbane,1,100,0,1
+Rhûn,greed,390,100,0,390
+Rhûn,morgul,392,125,0,392
+Greenwood,haven,1,25,0,1
+Greenwood,spiderbane,1,25,0,1
+Greenwood,counter,116,25,0,116
+Greenwood,firstborn,1,25,0,1
+Greenwood,stone,1,50,0,1
+Greenwood,cloaks,1,50,0,1
+Greenwood,hour,117,75,0,117
+Greenwood,star,1,125,0,1
+Greenwood,lore,1,25,0,1
+Greenwood,fort,1,25,0,1
+Greenwood,freebanner,117,50,117,0
+Greenwood,desperate,1,50,0,1
+Greenwood,inner,1,50,0,1
+Greenwood,song,115,50,0,115
+Greenwood,blessing,1,50,0,1
+Greenwood,counsel,1,50,0,1
+Greenwood,smiles,1,75,0,1
+Greenwood,longbows,118,75,0,118
+Greenwood,mithril,1,75,0,1
+Greenwood,orcbane,117,100,0,117
+Greenwood,seat,1,100,0,1
+Greenwood,trollbane,1,100,0,1
+Greenwood,athelas,1,150,0,1
+Greenwood,defiance,1,150,0,1
+Blue Mountains Dwarves,trollbane,6,100,0,6
+Blue Mountains Dwarves,orcbane,6,100,0,6
+Blue Mountains Dwarves,mithril,5,75,0,5
+Blue Mountains Dwarves,fort,1,25,0,1
+Blue Mountains Dwarves,hour,5,75,0,5
+Blue Mountains Dwarves,defiance,1,150,0,1
+Blue Mountains Dwarves,freebanner,1,50,1,0
+Blue Mountains Dwarves,song,1,50,0,1
+Blue Mountains Dwarves,lore,1,25,0,1
+Blue Mountains Dwarves,counter,1,25,0,1
+Blue Mountains Dwarves,desperate,1,50,0,1
+Blue Mountains Dwarves,blessing,1,50,0,1
+Blue Mountains Dwarves,counsel,1,50,0,1
+Blue Mountains Dwarves,smiles,1,75,0,1
+Blue Mountains Dwarves,longbows,1,75,0,1
+Blue Mountains Dwarves,seat,1,100,0,1
+Calenardhon allies,hour,3,75,0,3
+Calenardhon allies,freebanner,3,50,3,0
+Calenardhon allies,defiance,3,150,0,3
+Calenardhon allies,fort,1,25,0,1
+Calenardhon allies,song,2,50,0,2
+Calenardhon allies,desperate,1,50,0,1
+Calenardhon allies,lore,1,25,0,1
+Calenardhon allies,counter,1,25,0,1
+Calenardhon allies,blessing,1,50,0,1
+Calenardhon allies,counsel,1,50,0,1
+Dorwinion,hour,41,75,0,41
+Dorwinion,freebanner,39,50,39,0
+Dorwinion,smiles,39,75,0,39
+Dorwinion,counsel,39,50,0,39
+Dorwinion,defiance,39,150,0,39
+Lower Anduin Men,hour,35,75,0,35
+Lower Anduin Men,freebanner,34,50,34,0
+Lower Anduin Men,smiles,34,75,0,34
+Lower Anduin Men,counsel,33,50,0,33
+Lower Anduin Men,defiance,33,150,0,33
+Men of Anórien and Ithilien,hour,19,75,0,19
+Men of Anórien and Ithilien,freebanner,19,50,19,0
+Men of Anórien and Ithilien,smiles,19,75,0,19
+Men of Anórien and Ithilien,counsel,18,50,0,18
+Men of Anórien and Ithilien,defiance,18,150,0,18
+Western coastal Men,hour,13,75,0,13
+Western coastal Men,freebanner,13,50,13,0
+Western coastal Men,smiles,12,75,0,12
+Western coastal Men,counsel,12,50,0,12
+Western coastal Men,defiance,11,150,0,11
+Harondor Men,hour,2,75,0,2
+Harondor Men,freebanner,2,50,2,0
+Harondor Men,smiles,2,75,0,2
+Harondor Men,counsel,1,50,0,1
+Harondor Men,defiance,2,150,0,2
+Native peoples of future Umbar,hour,13,75,0,13
+Native peoples of future Umbar,freebanner,12,50,12,0
+Native peoples of future Umbar,smiles,12,75,0,12
+Native peoples of future Umbar,counsel,12,50,0,12
+Native peoples of future Umbar,defiance,11,150,0,11
+Bruinen valley local inhabitants,hour,2,75,0,2
+Bruinen valley local inhabitants,freebanner,2,50,2,0

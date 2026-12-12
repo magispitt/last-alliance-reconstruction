@@ -1,0 +1,459 @@
+{
+  "status": "Updated representative source-clause audit through v48d. Native manual-play alpha candidate; no exhaustive compliance or historical validation claim. Legacy batch remains diagnostic.",
+  "source": "Owner-supplied Lost Battles.pdf Appendix 1, printed pp227–246; Cannae worked example printed pp77–83 and Figures 3–4,33.",
+  "scope": "Native full-board engine only. Restricted fixed-lane sandbox, campaign adaptations and fantasy effects are separate.",
+  "totals": {
+    "checked": 46,
+    "partial": 11,
+    "cross-reference": 3
+  },
+  "clauses": [
+    {
+      "clause": "1.1",
+      "page": 227,
+      "status": "checked",
+      "assessment": "Unit class/subtype validation; all native codes supported by stateful engine.",
+      "evidence": "native_audit_tests"
+    },
+    {
+      "clause": "1.2",
+      "page": 227,
+      "status": "partial",
+      "assessment": "Nominal troop ratios in conversion modules; M>8 deliberately extrapolated; joint rounding and specialist packages still research.",
+      "evidence": "v47k scale / commitment"
+    },
+    {
+      "clause": "1.3",
+      "page": 227,
+      "status": "checked",
+      "assessment": "0–2 generals, leader guard and commander, timid leader only; guard legality edge cases remain.",
+      "evidence": "manual_tests / native_audit_tests"
+    },
+    {
+      "clause": "1.4",
+      "page": 228,
+      "status": "checked",
+      "assessment": "Native troop and general FV, ALE and scythed exceptions.",
+      "evidence": "native_audit_tests"
+    },
+    {
+      "clause": "1.5",
+      "page": 228,
+      "status": "checked",
+      "assessment": "Fresh/spent/shattered transitions; no midbattle recovery.",
+      "evidence": "manual_tests"
+    },
+    {
+      "clause": "2.1",
+      "page": 228,
+      "status": "checked",
+      "assessment": "20 zones and orthogonal geometry; physical zone dimensions metadata only.",
+      "evidence": "benchmark / native_audit_tests"
+    },
+    {
+      "clause": "2.2",
+      "page": 228,
+      "status": "partial",
+      "assessment": "Terrain tag and zone metadata validated; compound terrain tests still needed. Individual penalties tested in v48c.",
+      "evidence": "setup_morale_tests / combat_morale_tests"
+    },
+    {
+      "clause": "2.3",
+      "page": 229,
+      "status": "partial",
+      "assessment": "Key/camp metadata basic validation added. Cynoscephalae fixture uses rear key/camp at zone 2; source map and terrain/camp ownership consistency still require review rather than force all fixtures into a generic assumption.",
+      "evidence": "setup_morale_tests"
+    },
+    {
+      "clause": "3.1",
+      "page": 229,
+      "status": "checked",
+      "assessment": "10-turn duration; turn length from scale not integrated into clock.",
+      "evidence": "manual_tests / historical fixtures"
+    },
+    {
+      "clause": "3.2",
+      "page": 229,
+      "status": "checked",
+      "assessment": "Manual session and terminal console support ordered player turns, explicit activation, sequential attack decisions, postcombat advance, missing lead choice, replay/save/resume. Command console tested via injected IO, actual Node terminal execution outstanding.",
+      "evidence": "manual_session_tests / manual_cli_tests / cannae_source_replay"
+    },
+    {
+      "clause": "3.3",
+      "page": 229,
+      "status": "checked",
+      "assessment": "Both sides' turn-one rear zones, cavalry outward facings, non-cavalry rejection, camp waiver verified. Figure geometry interpreted in top-to-bottom board coordinates.",
+      "evidence": "deployment_general_tests"
+    },
+    {
+      "clause": "3.4",
+      "page": 230,
+      "status": "checked",
+      "assessment": "Later rear restriction, surprise exception, occupied deployment stop, enemy exclusion, midline restriction, blocked reserves and undeployed general tested. Unusual combined deployment/general cases remain possible.",
+      "evidence": "deployment_general_tests"
+    },
+    {
+      "clause": "4.1",
+      "page": 230,
+      "status": "checked",
+      "assessment": "Command formula including surviving FV, surprise and weather.",
+      "evidence": "manual_tests"
+    },
+    {
+      "clause": "4.2",
+      "page": 231,
+      "status": "partial",
+      "assessment": "Source Cannae reproduces opening ordinary and general-exempt activation costs including off-board shared exemptions and turn reversal. Unusual discounted activation interactions still require focused testing.",
+      "evidence": "cannae_source_replay"
+    },
+    {
+      "clause": "4.3",
+      "page": 231,
+      "status": "checked",
+      "assessment": "Stack group attack constraint, separate friendly movement.",
+      "evidence": "benchmark"
+    },
+    {
+      "clause": "4.4",
+      "page": 231,
+      "status": "checked",
+      "assessment": "Single-unit movement modes and discounted LI deployment tested; sequential per-attack purchase before dice supported. Partial general exemption question separately under 8.4.",
+      "evidence": "deployment_general_tests / sequential_tests / benchmark"
+    },
+    {
+      "clause": "5.1",
+      "page": 232,
+      "status": "checked",
+      "assessment": "Facing and immediate alignment on entering occupied zone.",
+      "evidence": "native_board / native_audit_tests"
+    },
+    {
+      "clause": "5.2",
+      "page": 232,
+      "status": "checked",
+      "assessment": "Basic movement allowances, costs, 90/180 turns.",
+      "evidence": "benchmark"
+    },
+    {
+      "clause": "5.3",
+      "page": 232,
+      "status": "checked",
+      "assessment": "Individual mixed group about-turn eligibility and adjacent enemy restriction tested; free LI/LC turns and paid costs represented.",
+      "evidence": "movement_morale_tests"
+    },
+    {
+      "clause": "5.4",
+      "page": 233,
+      "status": "checked",
+      "assessment": "Terrain movement and camp restrictions; tests representative not exhaustive.",
+      "evidence": "benchmark"
+    },
+    {
+      "clause": "5.5",
+      "page": 233,
+      "status": "checked",
+      "assessment": "12/8 weighted stacking caps.",
+      "evidence": "benchmark"
+    },
+    {
+      "clause": "5.6",
+      "page": 233,
+      "status": "checked",
+      "assessment": "Mixed movement costs and limiting allowance tested. Mixed scythed special cases remain separately under 9.5.",
+      "evidence": "movement_morale_tests / native_audit_tests"
+    },
+    {
+      "clause": "5.7",
+      "page": 233,
+      "status": "checked",
+      "assessment": "Exit at board edge, shoreline prohibition, irreversible status.",
+      "evidence": "manual_tests"
+    },
+    {
+      "clause": "6.1",
+      "page": 234,
+      "status": "partial",
+      "assessment": "Combat eligibility, group movement and facing restrictions; verify five enemy flank/rear to centre geometry and terrain combinations.",
+      "evidence": "native_board"
+    },
+    {
+      "clause": "6.2",
+      "page": 234,
+      "status": "checked",
+      "assessment": "Attack from entire group and no repeat from same origin; double-turn restrictions.",
+      "evidence": "native_audit_tests"
+    },
+    {
+      "clause": "6.3",
+      "page": 234,
+      "status": "partial",
+      "assessment": "Direct Cannae replay verifies river halving, half-weight attack and previous fresh LI lead weighting. Sequential callback preferred; legacy diagnostic batch remains permissive and helper edge cases outstanding.",
+      "evidence": "cannae_source_replay / sequential_tests"
+    },
+    {
+      "clause": "6.4",
+      "page": 235,
+      "status": "checked",
+      "assessment": "Sequential selection, current defender/hit results, mandatory lead choice and end-turn lead callback; lead clearing at own turn, all-out and advances tested. Legacy batch interface retained as diagnostic.",
+      "evidence": "sequential_tests / edge_tests_v48b / native_audit_tests"
+    },
+    {
+      "clause": "6.5",
+      "page": 235,
+      "status": "partial",
+      "assessment": "Corrected LI rough terrain exemption, wet attacker's stream/river zone, mixed pair choice, downhill LI. Source table reviewed, representative tests. Exhaustive modifier interaction and ambiguity of wet LC still outstanding.",
+      "evidence": "combat_morale_tests / edge_tests_v48b / native_audit_tests"
+    },
+    {
+      "clause": "6.6",
+      "page": 236,
+      "status": "checked",
+      "assessment": "36 printed thresholds match; hit/levy and elephant exceptions, representative tests.",
+      "evidence": "native_audit_tests / manual_tests"
+    },
+    {
+      "clause": "6.7",
+      "page": 237,
+      "status": "checked",
+      "assessment": "Fresh eligibility, mandatory hoplite, LC target restriction, all-out expenditure.",
+      "evidence": "benchmark / manual_tests"
+    },
+    {
+      "clause": "6.8",
+      "page": 237,
+      "status": "partial",
+      "assessment": "Cannae p83 directly exercises screened double hit and compulsory spent LI lead under enemy rear pressure. Explicit initial legal lead selection and rear-facing spent LI choice tested. Conflicts involving multiple compulsory leads and scythed chariots remain.",
+      "evidence": "cannae_source_replay / setup_morale_tests"
+    },
+    {
+      "clause": "6.9",
+      "page": 237,
+      "status": "checked",
+      "assessment": "Post-resolution advance callback, preservation of lead and commander option tested; discounted single advance implemented. Hoplite restriction checked separately under 9.2.",
+      "evidence": "sequential_tests / edge_tests_v48b"
+    },
+    {
+      "clause": "7.1",
+      "page": 238,
+      "status": "checked",
+      "assessment": "Single general death without shatter and combined shatter/general death trigger correct die counts, lowest roll and army-wide general loss penalty. Cannae source morale roll after Roman cavalry shatter matched. Representative, not exhaustive.",
+      "evidence": "setup_morale_tests / cannae_source_replay"
+    },
+    {
+      "clause": "7.2",
+      "page": 238,
+      "status": "checked",
+      "assessment": "Native unit modifiers; representative tests, not all combinations.",
+      "evidence": "benchmark"
+    },
+    {
+      "clause": "7.3",
+      "page": 239,
+      "status": "checked",
+      "assessment": "General-only zero-morale cavalry stays; simultaneous shatter/killed general produces same-zone zero-morale rout. Earlier LI cascade tests and Cannae source screen/lead evidence retained.",
+      "evidence": "setup_morale_tests / combat_morale_tests / cannae_source_replay"
+    },
+    {
+      "clause": "7.4",
+      "page": 239,
+      "status": "checked",
+      "assessment": "Negative undeployed morale causes withdrawal including synthetic pre-spent unit; zero remains undeployed. Representative source modifier tests.",
+      "evidence": "movement_morale_tests"
+    },
+    {
+      "clause": "8.1",
+      "page": 239,
+      "status": "checked",
+      "assessment": "Guard attachment and general loss.",
+      "evidence": "manual_tests"
+    },
+    {
+      "clause": "8.2",
+      "page": 240,
+      "status": "checked",
+      "assessment": "Independent commander movement and optional advance; stay behind with friendly troops and accompany tests. Unusual commander-only capture and removal ordering may need coverage.",
+      "evidence": "edge_tests_v48b / manual_tests"
+    },
+    {
+      "clause": "8.3",
+      "page": 240,
+      "status": "checked",
+      "assessment": "Separate activation allowance and combined undeployed pool verified.",
+      "evidence": "deployment_general_tests"
+    },
+    {
+      "clause": "8.4",
+      "page": 240,
+      "status": "partial",
+      "assessment": "Cannae source replay matches full exemptions, double guard bonuses and ordinary command-funded attacks; unresolved partial exemption with insufficient remaining allowance unchanged.",
+      "evidence": "cannae_source_replay / deployment_general_tests"
+    },
+    {
+      "clause": "8.5",
+      "page": 241,
+      "status": "checked",
+      "assessment": "Cannae p82 Hasdrubal's veteran guard receives double exemption-funded bonus and first attack hits at published total; subsequent veteran uses two ordinary commands for bonus.",
+      "evidence": "cannae_source_replay"
+    },
+    {
+      "clause": "8.6",
+      "page": 241,
+      "status": "checked",
+      "assessment": "Mandatory rally, close shave, hit negation; representative tests.",
+      "evidence": "manual_tests"
+    },
+    {
+      "clause": "8.7",
+      "page": 241,
+      "status": "checked",
+      "assessment": "Optional commander rally for spent, correct death thresholds.",
+      "evidence": "benchmark"
+    },
+    {
+      "clause": "8.8",
+      "page": 241,
+      "status": "checked",
+      "assessment": "Combined undeployed activation exemption and selected adjacent general's activation and attack eligibility verified; friendly stacking retained.",
+      "evidence": "deployment_general_tests"
+    },
+    {
+      "clause": "8.9",
+      "page": 242,
+      "status": "checked",
+      "assessment": "Cannae p83 Brilliant general reverses order; thirteen commands and prior attack-zone restrictions checked; previous dust/initiative tests retained.",
+      "evidence": "cannae_source_replay / native_audit_tests"
+    },
+    {
+      "clause": "9.1",
+      "page": 242,
+      "status": "checked",
+      "assessment": "All subtype codes in full-board model; fixed-lane sandbox remains restricted.",
+      "evidence": "native_audit_tests"
+    },
+    {
+      "clause": "9.2",
+      "page": 242,
+      "status": "partial",
+      "assessment": "Mixed about turn, mandatory all-out and paired support tested; origin adjacency used for advance prohibition (interpretation of adjacency before moving), targeted tests. More hoplite rally and morale combinations remain.",
+      "evidence": "movement_morale_tests / combat_morale_tests"
+    },
+    {
+      "clause": "9.3",
+      "page": 243,
+      "status": "checked",
+      "assessment": "Legionary FV, scoring exception, morale and weight; treble movement present.",
+      "evidence": "benchmark / native_audit_tests"
+    },
+    {
+      "clause": "9.4",
+      "page": 243,
+      "status": "checked",
+      "assessment": "Cataphract move/weight/defence.",
+      "evidence": "benchmark / native_audit_tests"
+    },
+    {
+      "clause": "9.5",
+      "page": 243,
+      "status": "partial",
+      "assessment": "New scythed forced lead, withdrawal on turn/occupied entry, automatic rout without roll or morale, FV and half break weight. Deployment/guard and mixed movement corners remain; no scythed historical fixture.",
+      "evidence": "native_audit_tests"
+    },
+    {
+      "clause": "10.1",
+      "page": 243,
+      "status": "checked",
+      "assessment": "Four unit cap, double first-turn HI/EL weighting, cumulative state restriction, widened later deployment and FV command exclusion present; representative tests.",
+      "evidence": "deployment_general_tests"
+    },
+    {
+      "clause": "10.2",
+      "page": 244,
+      "status": "checked",
+      "assessment": "Fatigued spent attack modifier present.",
+      "evidence": "native_core"
+    },
+    {
+      "clause": "10.3",
+      "page": 244,
+      "status": "checked",
+      "assessment": "New dust order re-roll each turn, command reduction and consecutive zone restriction.",
+      "evidence": "native_audit_tests"
+    },
+    {
+      "clause": "10.4",
+      "page": 244,
+      "status": "checked",
+      "assessment": "Weather toggle and halved command dice; combat combinations need further tests.",
+      "evidence": "native_audit_tests"
+    },
+    {
+      "clause": "11.1",
+      "page": 244,
+      "status": "checked",
+      "assessment": "Break threshold/10 turns, forced departures; scythed half count.",
+      "evidence": "native_audit_tests / manual_tests"
+    },
+    {
+      "clause": "11.2",
+      "page": 245,
+      "status": "checked",
+      "assessment": "Native VP diagnostic, not campaign victory.",
+      "evidence": "benchmark"
+    },
+    {
+      "clause": "11.3",
+      "page": 245,
+      "status": "checked",
+      "assessment": "New diagnostic victory level bands.",
+      "evidence": "native_audit_tests"
+    },
+    {
+      "clause": "12.1",
+      "page": 245,
+      "status": "cross-reference",
+      "assessment": "Summary command costs; §§4,8,9 govern.",
+      "evidence": "benchmark"
+    },
+    {
+      "clause": "12.2",
+      "page": 246,
+      "status": "cross-reference",
+      "assessment": "Summary movement costs; §§3,5,6 govern.",
+      "evidence": "benchmark"
+    },
+    {
+      "clause": "12.3",
+      "page": 246,
+      "status": "cross-reference",
+      "assessment": "Summary attack equivalences; §§6,9 govern.",
+      "evidence": "benchmark"
+    }
+  ],
+  "verification": "v48d_verification.json",
+  "testCount": 253,
+  "remainingPriority": [
+    "Continue Cannae source replay from Roman turn 3 through remaining illustrated turns. Source omits some rolls; explicitly mark reconstructed dice/decisions rather than claiming exact replay.",
+    "Resolve 11 partial clauses, particularly compound terrain, partial attack exemptions, forced leads and scythed interactions.",
+    "Improve tactical AI's manoeuvre, reserves, exploitation and initiative; retain old policy comparison. Recalibrate casualties only after stable verified tactical baseline."
+  ],
+  "historicalRechecks": [
+    {
+      "file": "v48d_historical_recheck_a.json",
+      "runs": 480,
+      "exact": true
+    },
+    {
+      "file": "v48d_historical_recheck_b.json",
+      "runs": 480,
+      "exact": true
+    },
+    {
+      "file": "v48d_historical_recheck_c.json",
+      "runs": 320,
+      "exact": {
+        "bagradas": true,
+        "cannae": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,891 @@
+{
+  "status": "Hypothetical full-stock co-location only; no actual deployment or adopted rule",
+  "examples": [
+    {
+      "M": 1,
+      "units": [
+        {
+          "id": "giant-1",
+          "code": "AHI",
+          "side": 0
+        },
+        {
+          "id": "giant-2",
+          "code": "AHI",
+          "side": 0
+        },
+        {
+          "id": "giant-3",
+          "code": "AHI",
+          "side": 0
+        },
+        {
+          "id": "giant-4",
+          "code": "AHI",
+          "side": 0
+        },
+        {
+          "id": "giant-5",
+          "code": "AHI",
+          "side": 0
+        },
+        {
+          "id": "giant-6",
+          "code": "AHI",
+          "side": 0
+        },
+        {
+          "id": "giant-7",
+          "code": "AHI",
+          "side": 0
+        },
+        {
+          "id": "ordinary-host",
+          "code": "AHI",
+          "side": 0
+        }
+      ],
+      "allocations": [
+        {
+          "mode": "independent",
+          "target": "giant-1",
+          "parts": [
+            {
+              "stockId": "military:Mordor:833:troll",
+              "quantity": 6
+            },
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 44
+            }
+          ]
+        },
+        {
+          "mode": "independent",
+          "target": "giant-2",
+          "parts": [
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 50
+            }
+          ]
+        },
+        {
+          "mode": "independent",
+          "target": "giant-3",
+          "parts": [
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 50
+            }
+          ]
+        },
+        {
+          "mode": "independent",
+          "target": "giant-4",
+          "parts": [
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 50
+            }
+          ]
+        },
+        {
+          "mode": "independent",
+          "target": "giant-5",
+          "parts": [
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 50
+            }
+          ]
+        },
+        {
+          "mode": "independent",
+          "target": "giant-6",
+          "parts": [
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 50
+            }
+          ]
+        },
+        {
+          "mode": "independent",
+          "target": "giant-7",
+          "parts": [
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 50
+            }
+          ]
+        },
+        {
+          "mode": "attachment",
+          "target": "ordinary-host",
+          "parts": [
+            {
+              "stockId": "military:Mordor:835:tchief",
+              "quantity": 1
+            },
+            {
+              "stockId": "military:Mordor:836:tchief",
+              "quantity": 38
+            },
+            {
+              "stockId": "military:Mordor:837:tdrum",
+              "quantity": 4
+            }
+          ]
+        }
+      ],
+      "manifest": {
+        "status": "Explicit research pool, not actual mobilization; caller must establish co-location and entitlement. Source stocks conserved.",
+        "M": 1,
+        "independent": [
+          {
+            "stockId": "pool:giant-1",
+            "kind": "giant",
+            "quantity": 50,
+            "members": [
+              {
+                "stockId": "military:Mordor:833:troll",
+                "sourceRow": 833,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 6
+              },
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 44
+              }
+            ],
+            "side": 0,
+            "M": 1,
+            "perM": 50,
+            "unitId": "giant-1",
+            "code": "AHI"
+          },
+          {
+            "stockId": "pool:giant-2",
+            "kind": "giant",
+            "quantity": 50,
+            "members": [
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 50
+              }
+            ],
+            "side": 0,
+            "M": 1,
+            "perM": 50,
+            "unitId": "giant-2",
+            "code": "AHI"
+          },
+          {
+            "stockId": "pool:giant-3",
+            "kind": "giant",
+            "quantity": 50,
+            "members": [
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 50
+              }
+            ],
+            "side": 0,
+            "M": 1,
+            "perM": 50,
+            "unitId": "giant-3",
+            "code": "AHI"
+          },
+          {
+            "stockId": "pool:giant-4",
+            "kind": "giant",
+            "quantity": 50,
+            "members": [
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 50
+              }
+            ],
+            "side": 0,
+            "M": 1,
+            "perM": 50,
+            "unitId": "giant-4",
+            "code": "AHI"
+          },
+          {
+            "stockId": "pool:giant-5",
+            "kind": "giant",
+            "quantity": 50,
+            "members": [
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 50
+              }
+            ],
+            "side": 0,
+            "M": 1,
+            "perM": 50,
+            "unitId": "giant-5",
+            "code": "AHI"
+          },
+          {
+            "stockId": "pool:giant-6",
+            "kind": "giant",
+            "quantity": 50,
+            "members": [
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 50
+              }
+            ],
+            "side": 0,
+            "M": 1,
+            "perM": 50,
+            "unitId": "giant-6",
+            "code": "AHI"
+          },
+          {
+            "stockId": "pool:giant-7",
+            "kind": "giant",
+            "quantity": 50,
+            "members": [
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 50
+              }
+            ],
+            "side": 0,
+            "M": 1,
+            "perM": 50,
+            "unitId": "giant-7",
+            "code": "AHI"
+          }
+        ],
+        "experimentalSupport": [
+          {
+            "stockId": "pool:ordinary-host",
+            "kind": "giant",
+            "quantity": 43,
+            "members": [
+              {
+                "stockId": "military:Mordor:835:tchief",
+                "sourceRow": 835,
+                "profile": "tchief",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 1
+              },
+              {
+                "stockId": "military:Mordor:836:tchief",
+                "sourceRow": 836,
+                "profile": "tchief",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 38
+              },
+              {
+                "stockId": "military:Mordor:837:tdrum",
+                "sourceRow": 837,
+                "profile": "tdrum",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 4
+              }
+            ],
+            "side": 0,
+            "M": 1,
+            "perM": 50,
+            "id": "pool:ordinary-host",
+            "host": "ordinary-host",
+            "chargesPerEquivalent": 4,
+            "commandCost": 0
+          }
+        ],
+        "audit": [
+          {
+            "stockId": "military:Mordor:833:troll",
+            "sourceQuantity": 6,
+            "committed": 6,
+            "assigned": 6,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:834:troll",
+            "sourceQuantity": 344,
+            "committed": 344,
+            "assigned": 344,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:835:tchief",
+            "sourceQuantity": 1,
+            "committed": 1,
+            "assigned": 1,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:836:tchief",
+            "sourceQuantity": 38,
+            "committed": 38,
+            "assigned": 38,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:837:tdrum",
+            "sourceQuantity": 4,
+            "committed": 4,
+            "assigned": 4,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          }
+        ]
+      },
+      "summary": {
+        "independent": 7,
+        "attached": 43,
+        "expectedSupportCharges": 3.44
+      }
+    },
+    {
+      "M": 4,
+      "units": [
+        {
+          "id": "giant-1",
+          "code": "AHI",
+          "side": 0
+        },
+        {
+          "id": "ordinary-host",
+          "code": "AHI",
+          "side": 0
+        }
+      ],
+      "allocations": [
+        {
+          "mode": "independent",
+          "target": "giant-1",
+          "parts": [
+            {
+              "stockId": "military:Mordor:833:troll",
+              "quantity": 6
+            },
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 194
+            }
+          ]
+        },
+        {
+          "mode": "attachment",
+          "target": "ordinary-host",
+          "parts": [
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 150
+            },
+            {
+              "stockId": "military:Mordor:835:tchief",
+              "quantity": 1
+            },
+            {
+              "stockId": "military:Mordor:836:tchief",
+              "quantity": 38
+            },
+            {
+              "stockId": "military:Mordor:837:tdrum",
+              "quantity": 4
+            }
+          ]
+        }
+      ],
+      "manifest": {
+        "status": "Explicit research pool, not actual mobilization; caller must establish co-location and entitlement. Source stocks conserved.",
+        "M": 4,
+        "independent": [
+          {
+            "stockId": "pool:giant-1",
+            "kind": "giant",
+            "quantity": 200,
+            "members": [
+              {
+                "stockId": "military:Mordor:833:troll",
+                "sourceRow": 833,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 6
+              },
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 194
+              }
+            ],
+            "side": 0,
+            "M": 4,
+            "perM": 50,
+            "unitId": "giant-1",
+            "code": "AHI"
+          }
+        ],
+        "experimentalSupport": [
+          {
+            "stockId": "pool:ordinary-host",
+            "kind": "giant",
+            "quantity": 193,
+            "members": [
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 150
+              },
+              {
+                "stockId": "military:Mordor:835:tchief",
+                "sourceRow": 835,
+                "profile": "tchief",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 1
+              },
+              {
+                "stockId": "military:Mordor:836:tchief",
+                "sourceRow": 836,
+                "profile": "tchief",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 38
+              },
+              {
+                "stockId": "military:Mordor:837:tdrum",
+                "sourceRow": 837,
+                "profile": "tdrum",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 4
+              }
+            ],
+            "side": 0,
+            "M": 4,
+            "perM": 50,
+            "id": "pool:ordinary-host",
+            "host": "ordinary-host",
+            "chargesPerEquivalent": 4,
+            "commandCost": 0
+          }
+        ],
+        "audit": [
+          {
+            "stockId": "military:Mordor:833:troll",
+            "sourceQuantity": 6,
+            "committed": 6,
+            "assigned": 6,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:834:troll",
+            "sourceQuantity": 344,
+            "committed": 344,
+            "assigned": 344,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:835:tchief",
+            "sourceQuantity": 1,
+            "committed": 1,
+            "assigned": 1,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:836:tchief",
+            "sourceQuantity": 38,
+            "committed": 38,
+            "assigned": 38,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:837:tdrum",
+            "sourceQuantity": 4,
+            "committed": 4,
+            "assigned": 4,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          }
+        ]
+      },
+      "summary": {
+        "independent": 1,
+        "attached": 193,
+        "expectedSupportCharges": 3.86
+      }
+    },
+    {
+      "M": 8,
+      "units": [
+        {
+          "id": "ordinary-host",
+          "code": "AHI",
+          "side": 0
+        }
+      ],
+      "allocations": [
+        {
+          "mode": "attachment",
+          "target": "ordinary-host",
+          "parts": [
+            {
+              "stockId": "military:Mordor:833:troll",
+              "quantity": 6
+            },
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 344
+            },
+            {
+              "stockId": "military:Mordor:835:tchief",
+              "quantity": 1
+            },
+            {
+              "stockId": "military:Mordor:836:tchief",
+              "quantity": 38
+            },
+            {
+              "stockId": "military:Mordor:837:tdrum",
+              "quantity": 4
+            }
+          ]
+        }
+      ],
+      "manifest": {
+        "status": "Explicit research pool, not actual mobilization; caller must establish co-location and entitlement. Source stocks conserved.",
+        "M": 8,
+        "independent": [],
+        "experimentalSupport": [
+          {
+            "stockId": "pool:ordinary-host",
+            "kind": "giant",
+            "quantity": 393,
+            "members": [
+              {
+                "stockId": "military:Mordor:833:troll",
+                "sourceRow": 833,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 6
+              },
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 344
+              },
+              {
+                "stockId": "military:Mordor:835:tchief",
+                "sourceRow": 835,
+                "profile": "tchief",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 1
+              },
+              {
+                "stockId": "military:Mordor:836:tchief",
+                "sourceRow": 836,
+                "profile": "tchief",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 38
+              },
+              {
+                "stockId": "military:Mordor:837:tdrum",
+                "sourceRow": 837,
+                "profile": "tdrum",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 4
+              }
+            ],
+            "side": 0,
+            "M": 8,
+            "perM": 50,
+            "id": "pool:ordinary-host",
+            "host": "ordinary-host",
+            "chargesPerEquivalent": 4,
+            "commandCost": 0
+          }
+        ],
+        "audit": [
+          {
+            "stockId": "military:Mordor:833:troll",
+            "sourceQuantity": 6,
+            "committed": 6,
+            "assigned": 6,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:834:troll",
+            "sourceQuantity": 344,
+            "committed": 344,
+            "assigned": 344,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:835:tchief",
+            "sourceQuantity": 1,
+            "committed": 1,
+            "assigned": 1,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:836:tchief",
+            "sourceQuantity": 38,
+            "committed": 38,
+            "assigned": 38,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:837:tdrum",
+            "sourceQuantity": 4,
+            "committed": 4,
+            "assigned": 4,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          }
+        ]
+      },
+      "summary": {
+        "independent": 0,
+        "attached": 393,
+        "expectedSupportCharges": 3.93
+      }
+    },
+    {
+      "M": 24,
+      "units": [
+        {
+          "id": "ordinary-host",
+          "code": "AHI",
+          "side": 0
+        }
+      ],
+      "allocations": [
+        {
+          "mode": "attachment",
+          "target": "ordinary-host",
+          "parts": [
+            {
+              "stockId": "military:Mordor:833:troll",
+              "quantity": 6
+            },
+            {
+              "stockId": "military:Mordor:834:troll",
+              "quantity": 344
+            },
+            {
+              "stockId": "military:Mordor:835:tchief",
+              "quantity": 1
+            },
+            {
+              "stockId": "military:Mordor:836:tchief",
+              "quantity": 38
+            },
+            {
+              "stockId": "military:Mordor:837:tdrum",
+              "quantity": 4
+            }
+          ]
+        }
+      ],
+      "manifest": {
+        "status": "Explicit research pool, not actual mobilization; caller must establish co-location and entitlement. Source stocks conserved.",
+        "M": 24,
+        "independent": [],
+        "experimentalSupport": [
+          {
+            "stockId": "pool:ordinary-host",
+            "kind": "giant",
+            "quantity": 393,
+            "members": [
+              {
+                "stockId": "military:Mordor:833:troll",
+                "sourceRow": 833,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 6
+              },
+              {
+                "stockId": "military:Mordor:834:troll",
+                "sourceRow": 834,
+                "profile": "troll",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 344
+              },
+              {
+                "stockId": "military:Mordor:835:tchief",
+                "sourceRow": 835,
+                "profile": "tchief",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 1
+              },
+              {
+                "stockId": "military:Mordor:836:tchief",
+                "sourceRow": 836,
+                "profile": "tchief",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 38
+              },
+              {
+                "stockId": "military:Mordor:837:tdrum",
+                "sourceRow": 837,
+                "profile": "tdrum",
+                "faction": "Mordor",
+                "kind": "giant",
+                "quantity": 4
+              }
+            ],
+            "side": 0,
+            "M": 24,
+            "perM": 50,
+            "id": "pool:ordinary-host",
+            "host": "ordinary-host",
+            "chargesPerEquivalent": 4,
+            "commandCost": 0
+          }
+        ],
+        "audit": [
+          {
+            "stockId": "military:Mordor:833:troll",
+            "sourceQuantity": 6,
+            "committed": 6,
+            "assigned": 6,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:834:troll",
+            "sourceQuantity": 344,
+            "committed": 344,
+            "assigned": 344,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:835:tchief",
+            "sourceQuantity": 1,
+            "committed": 1,
+            "assigned": 1,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:836:tchief",
+            "sourceQuantity": 38,
+            "committed": 38,
+            "assigned": 38,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          },
+          {
+            "stockId": "military:Mordor:837:tdrum",
+            "sourceQuantity": 4,
+            "committed": 4,
+            "assigned": 4,
+            "committedUnrepresented": 0,
+            "notCommitted": 0,
+            "locationEvidence": "Counterfactual: all Mordor military Troll stocks co-located; not an actual deployment."
+          }
+        ]
+      },
+      "summary": {
+        "independent": 0,
+        "attached": 393,
+        "expectedSupportCharges": 1.31
+      }
+    }
+  ],
+  "checks": [
+    "M1 all 393 Trolls represented once",
+    "M1 exact source disposition",
+    "M4 all 393 Trolls represented once",
+    "M4 exact source disposition",
+    "M8 all 393 Trolls represented once",
+    "M8 exact source disposition",
+    "M24 all 393 Trolls represented once",
+    "M24 exact source disposition",
+    "M4 200 independent +193 attached",
+    "M8 no forced full unit"
+  ]
+}

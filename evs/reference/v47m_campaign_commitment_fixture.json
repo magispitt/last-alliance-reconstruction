@@ -1,0 +1,477 @@
+{
+  "status": "Synthetic accounting only; actual inventories unchanged",
+  "stockCount": 290,
+  "ordinaryTotal": 1044097,
+  "request": {
+    "id": "synthetic-1",
+    "day": 0,
+    "location": "Synthetic clear battlefield",
+    "reason": "Controlled accounting test, not historical",
+    "commitments": [
+      {
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "side": 0,
+        "quantity": 1000
+      },
+      {
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "side": 1,
+        "quantity": 2000
+      }
+    ]
+  },
+  "allocation": {
+    "battleId": "synthetic-1",
+    "M": 1,
+    "extrapolated": false,
+    "rounding": "strict",
+    "maxDistortion": 0.2,
+    "units": [
+      {
+        "id": "0:VHI:1",
+        "code": "VHI",
+        "side": 0,
+        "zone": null,
+        "facing": null
+      },
+      {
+        "id": "0:VHI:2",
+        "code": "VHI",
+        "side": 0,
+        "zone": null,
+        "facing": null
+      },
+      {
+        "id": "0:VHI:3",
+        "code": "VHI",
+        "side": 0,
+        "zone": null,
+        "facing": null
+      },
+      {
+        "id": "0:VHI:4",
+        "code": "VHI",
+        "side": 0,
+        "zone": null,
+        "facing": null
+      },
+      {
+        "id": "1:AHI:1",
+        "code": "AHI",
+        "side": 1,
+        "zone": null,
+        "facing": null
+      },
+      {
+        "id": "1:AHI:2",
+        "code": "AHI",
+        "side": 1,
+        "zone": null,
+        "facing": null
+      },
+      {
+        "id": "1:AHI:3",
+        "code": "AHI",
+        "side": 1,
+        "zone": null,
+        "facing": null
+      },
+      {
+        "id": "1:AHI:4",
+        "code": "AHI",
+        "side": 1,
+        "zone": null,
+        "facing": null
+      }
+    ],
+    "membership": {
+      "0:VHI:1": {
+        "code": "VHI",
+        "capacity": 250,
+        "members": [
+          {
+            "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+            "faction": "Lindon",
+            "profile": "he",
+            "quantity": 250
+          }
+        ],
+        "nominal": 250,
+        "ratio": 1
+      },
+      "0:VHI:2": {
+        "code": "VHI",
+        "capacity": 250,
+        "members": [
+          {
+            "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+            "faction": "Lindon",
+            "profile": "he",
+            "quantity": 250
+          }
+        ],
+        "nominal": 250,
+        "ratio": 1
+      },
+      "0:VHI:3": {
+        "code": "VHI",
+        "capacity": 250,
+        "members": [
+          {
+            "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+            "faction": "Lindon",
+            "profile": "he",
+            "quantity": 250
+          }
+        ],
+        "nominal": 250,
+        "ratio": 1
+      },
+      "0:VHI:4": {
+        "code": "VHI",
+        "capacity": 250,
+        "members": [
+          {
+            "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+            "faction": "Lindon",
+            "profile": "he",
+            "quantity": 250
+          }
+        ],
+        "nominal": 250,
+        "ratio": 1
+      },
+      "1:AHI:1": {
+        "code": "AHI",
+        "capacity": 500,
+        "members": [
+          {
+            "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+            "faction": "Mordor",
+            "profile": "mor",
+            "quantity": 500
+          }
+        ],
+        "nominal": 500,
+        "ratio": 1
+      },
+      "1:AHI:2": {
+        "code": "AHI",
+        "capacity": 500,
+        "members": [
+          {
+            "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+            "faction": "Mordor",
+            "profile": "mor",
+            "quantity": 500
+          }
+        ],
+        "nominal": 500,
+        "ratio": 1
+      },
+      "1:AHI:3": {
+        "code": "AHI",
+        "capacity": 500,
+        "members": [
+          {
+            "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+            "faction": "Mordor",
+            "profile": "mor",
+            "quantity": 500
+          }
+        ],
+        "nominal": 500,
+        "ratio": 1
+      },
+      "1:AHI:4": {
+        "code": "AHI",
+        "capacity": 500,
+        "members": [
+          {
+            "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+            "faction": "Mordor",
+            "profile": "mor",
+            "quantity": 500
+          }
+        ],
+        "nominal": 500,
+        "ratio": 1
+      }
+    },
+    "reserves": [],
+    "audit": [
+      {
+        "side": 0,
+        "code": "VHI",
+        "committed": 1000,
+        "allocated": 1000,
+        "unrepresented": 0,
+        "nominal": 250,
+        "rounded": false
+      },
+      {
+        "side": 1,
+        "code": "AHI",
+        "committed": 2000,
+        "allocated": 2000,
+        "unrepresented": 0,
+        "nominal": 500,
+        "rounded": false
+      }
+    ],
+    "sides": [
+      {
+        "side": 0,
+        "units": 4,
+        "weighted": 4,
+        "FV": 16
+      },
+      {
+        "side": 1,
+        "units": 4,
+        "weighted": 4,
+        "FV": 12
+      }
+    ],
+    "eligible": true,
+    "notes": [
+      "Counter rounding per troop class, not globally optimized. Compatible allied personnel may share a counter; faction provenance retained.",
+      "Unrepresented committed troops are not deployed automatically or classified as casualties.",
+      "Mounted personnel require confirmed mounts at commitment; no animal ledger yet."
+    ]
+  },
+  "checks": [
+    "ordinary total 1044097",
+    "both sides four counters",
+    "exact 3000 personnel allocated",
+    "cannot reserve unavailable stock",
+    "cannot settle twice",
+    "unreported survivors unassessed",
+    "wounded only returns through regrouping",
+    "no direct wounded-to-ready",
+    "all states conserved"
+  ],
+  "settlement": {
+    "id": "synthetic-settle",
+    "kind": "settlement",
+    "battleId": "synthetic-1",
+    "day": 1,
+    "reason": "Invented partial assessment for regression",
+    "reports": [
+      {
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "counts": {
+          "dead": 50,
+          "wounded": 100,
+          "ready": 600
+        }
+      },
+      {
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "counts": {
+          "dead": 300,
+          "captured": 200,
+          "regrouping": 500,
+          "ready": 500
+        }
+      }
+    ]
+  },
+  "recovery": [
+    {
+      "id": "synthetic-medical",
+      "kind": "transfer",
+      "day": 30,
+      "reason": "Invented medical assessment",
+      "moves": [
+        {
+          "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+          "from": "wounded",
+          "to": "regrouping",
+          "quantity": 40
+        }
+      ]
+    },
+    {
+      "id": "synthetic-muster",
+      "kind": "transfer",
+      "day": 31,
+      "reason": "Invented muster",
+      "moves": [
+        {
+          "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+          "from": "regrouping",
+          "to": "ready",
+          "quantity": 40
+        }
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "day": 0,
+      "stocks": [
+        {
+          "id": "[\"Lindon\",\"he\",\"VHI\"]",
+          "counts": {
+            "ready": 49344,
+            "committed": 0,
+            "regrouping": 0,
+            "wounded": 0,
+            "captured": 0,
+            "missing": 0,
+            "unassessed": 0,
+            "disabled": 0,
+            "dead": 0
+          }
+        },
+        {
+          "id": "[\"Mordor\",\"mor\",\"AHI\"]",
+          "counts": {
+            "ready": 28211,
+            "committed": 0,
+            "regrouping": 0,
+            "wounded": 0,
+            "captured": 0,
+            "missing": 0,
+            "unassessed": 0,
+            "disabled": 0,
+            "dead": 0
+          }
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "stocks": [
+        {
+          "id": "[\"Lindon\",\"he\",\"VHI\"]",
+          "counts": {
+            "ready": 48344,
+            "committed": 1000,
+            "regrouping": 0,
+            "wounded": 0,
+            "captured": 0,
+            "missing": 0,
+            "unassessed": 0,
+            "disabled": 0,
+            "dead": 0
+          }
+        },
+        {
+          "id": "[\"Mordor\",\"mor\",\"AHI\"]",
+          "counts": {
+            "ready": 26211,
+            "committed": 2000,
+            "regrouping": 0,
+            "wounded": 0,
+            "captured": 0,
+            "missing": 0,
+            "unassessed": 0,
+            "disabled": 0,
+            "dead": 0
+          }
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "stocks": [
+        {
+          "id": "[\"Lindon\",\"he\",\"VHI\"]",
+          "counts": {
+            "ready": 48944,
+            "committed": 0,
+            "regrouping": 0,
+            "wounded": 100,
+            "captured": 0,
+            "missing": 0,
+            "unassessed": 250,
+            "disabled": 0,
+            "dead": 50
+          }
+        },
+        {
+          "id": "[\"Mordor\",\"mor\",\"AHI\"]",
+          "counts": {
+            "ready": 26711,
+            "committed": 0,
+            "regrouping": 500,
+            "wounded": 0,
+            "captured": 200,
+            "missing": 0,
+            "unassessed": 500,
+            "disabled": 0,
+            "dead": 300
+          }
+        }
+      ]
+    },
+    {
+      "day": 30,
+      "stocks": [
+        {
+          "id": "[\"Lindon\",\"he\",\"VHI\"]",
+          "counts": {
+            "ready": 48944,
+            "committed": 0,
+            "regrouping": 40,
+            "wounded": 60,
+            "captured": 0,
+            "missing": 0,
+            "unassessed": 250,
+            "disabled": 0,
+            "dead": 50
+          }
+        },
+        {
+          "id": "[\"Mordor\",\"mor\",\"AHI\"]",
+          "counts": {
+            "ready": 26711,
+            "committed": 0,
+            "regrouping": 500,
+            "wounded": 0,
+            "captured": 200,
+            "missing": 0,
+            "unassessed": 500,
+            "disabled": 0,
+            "dead": 300
+          }
+        }
+      ]
+    },
+    {
+      "day": 31,
+      "stocks": [
+        {
+          "id": "[\"Lindon\",\"he\",\"VHI\"]",
+          "counts": {
+            "ready": 48984,
+            "committed": 0,
+            "regrouping": 0,
+            "wounded": 60,
+            "captured": 0,
+            "missing": 0,
+            "unassessed": 250,
+            "disabled": 0,
+            "dead": 50
+          }
+        },
+        {
+          "id": "[\"Mordor\",\"mor\",\"AHI\"]",
+          "counts": {
+            "ready": 26711,
+            "committed": 0,
+            "regrouping": 500,
+            "wounded": 0,
+            "captured": 200,
+            "missing": 0,
+            "unassessed": 500,
+            "disabled": 0,
+            "dead": 300
+          }
+        }
+      ]
+    }
+  ]
+}

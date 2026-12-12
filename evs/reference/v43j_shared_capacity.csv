@@ -1,0 +1,3 @@
+Order,Military source,Military destination,Civilian supplier,Civilian buyer,Shared capacity rations,One above cap rejection,At cap acceptance,Turns until delivery,Conservation
+civilian_first,home-07,home-06,Native Eriador Men,Longbeard Dwarves,588235,pass,pass,3,pass
+military_first,home-07,home-06,Native Eriador Men,Longbeard Dwarves,588235,pass,pass,3,pass

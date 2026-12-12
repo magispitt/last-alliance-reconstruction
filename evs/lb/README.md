@@ -1,0 +1,55 @@
+# Lost Battles research implementation
+Sabin-first EVS manual-play alpha candidate, **not a complete or historically validated automated simulator**.
+
+## Current follow-up: v48e (2026-12-12)
+[Scenario state isolation report](../runs/2026-12-12-v48e-scenario-state-isolation.md). Fixed four scenario metadata arrays aliasing caller input; 257 representative checks passed, including all 253 v48d checks and four new isolation/replay regressions. Run `node evs/lb/verify_v48e.cjs`. All 11 partial source clauses remain open; the original Lost Battles PDF must be available to continue the direct source audit and Cannae replay. No historical batch rerun or CI claim. Manual-first release scope in [EVS continuity](../START_HERE.md); competitive AI deferred.
+
+- `native_core.cjs`: rules primitives and restricted five-lane sandbox.
+- `native_board.cjs`: movement and activation validation, general helpers.
+- `native_game.cjs`: manual free-manoeuvre board, all native subtypes including scythed chariots, generalship, sequential attack callback and state rollback. Legacy predeclared attack interface remains diagnostic.
+- `historical_fixtures.cjs`, `historical_holdouts.cjs`: source-map transcriptions of Marathon, Delium, Nemea, First Mantinea and Second Coronea, start turn 2.
+- `historical_mixed_arms.cjs`: Cynoscephalae source-map fixture, surprised armies and undeployed reserves.
+- `historical_elephants.cjs`, `bagradas_trials.cjs`: Bagradas source-map holdout, elephants, legionaries and cavalry; native FV84/72.
+- `historical_pilot.cjs`: greedy diagnostic full-board policy, optional sequential attacker heuristic, conservative postcombat advance, reinforcement and exploratory withdrawal policies (default off); not historical tactics.
+- `campaign_outcome.cjs`: possession/withdrawals/general losses, exact counter membership, explicit uncalibrated casualty rates. Never updates campaign state.
+- `benchmark.cjs`, `manual_tests.cjs`, `verify_v47f.cjs`: reproducible checks and diagnostics.
+- `historical_casualty_resample.cjs`, `historical_casualty_calibration.cjs`: conditional historical terminal-state sampling and preliminary fatality fit, with three held-out cases. Not approved campaign rates.
+- `historical_fatality_bridge.cjs`: exact profile-level fatality-only research estimates; survivor medical/capture status unresolved. Departure cause and local retreat context now recorded separately from native LB terminal status.
+- `tactical_casualty_sensitivity.cjs`, `casualty_uncertainty_diagnostics.cjs`: fixed-rate tactical comparison, separate calibration sensitivity.
+- `campaign_availability.cjs`, `availability_tests.cjs`: exclusive profile-level readiness/medical/capture states and explicitly adjudicated dated return-to-duty events; no automatic recovery or campaign mutation.
+- `withdrawal_exposure_diagnostics.cjs`, `departure_casualty_sensitivity.cjs`: mixed-arms and deliberate withdrawal experiments, recorded hits vs all-out and cause-aware rate sensitivity, no pursuit surcharge.
+- `campaign_muster.cjs`: disjoint reported/adjudicated counts and explicit batch medical/muster events, date passage without healing.
+- `special_asset_scale.cjs`, `special_asset_extensions.cjs`: Mûmak/chariot scale and source packet conservation, counterfactual escorts, separate crew and asset readiness; other giant/beast scales hypothetical.
+- `special_native_trials.cjs`, `verify_v47k.cjs`: equal-FV native analogue diagnostics and reproducible verification.
+- `experimental_creature_allocation.cjs`, `experimental_support.cjs`, `experimental_creature_trials.cjs`: explicit giant/beast source pools, independent counters and opt-in bounded support tests.
+- `experimental_selective_support.cjs`, `experimental_defensive_support.cjs`: optimistic post-roll alternative timing tests; neither adopted.
+- `campaign_commitment.cjs`, `campaign_battle_bridge.cjs`: ordinary manpower reservation, exact profile-level allocation and explicit postbattle military availability settlement; research state only.
+- `mighty_empires_reference.cjs`: native abstract campaign phases, forage and baggage comparator; EVS strategic scale unresolved.
+- `native_audit_tests.cjs`, `sequential_tests.cjs`, `edge_tests_v48b.cjs`, `movement_morale_tests.cjs`, `deployment_general_tests.cjs`, `combat_morale_tests.cjs`: source-clause representative tests.
+- `verify_v48c.cjs`: previous consolidated runner, 188 checks, seven historical FV pairs, 1120 diagnostic simulations at 40 seeds/policy/interface.
+- `cannae_source_replay.cjs`, `historical_cannae.cjs`: direct source replay through Punic turn 3, separate fixed turn-2 scenario.
+- `manual_session.cjs`, `manual_cli.cjs`: transactional manual play, explicit combat decisions, JSON console, saved transcript/replay.
+- `setup_morale_tests.cjs`, `manual_session_tests.cjs`, `manual_cli_tests.cjs`, `verify_v48d.cjs`: current consolidated 253-check regression and partial source replay suite.
+```sh
+node evs/lb/verify_v48d.cjs
+node evs/lb/cannae_source_replay.cjs
+node evs/lb/manual_cli.cjs --cannae
+node evs/lb/manual_cli.cjs --replay evs/reference/v48d_manual_session_example.json
+node evs/lb/verify_v48c.cjs 40
+node evs/lb/benchmark.cjs 200
+node evs/lb/manual_tests.cjs
+node evs/lb/verify_v47f.cjs 12
+node evs/lb/historical_casualty_resample.cjs 40 > /tmp/historical-samples.json
+node evs/lb/historical_casualty_calibration.cjs
+node evs/lb/availability_tests.cjs
+node evs/lb/tactical_casualty_sensitivity.cjs
+node evs/lb/casualty_uncertainty_diagnostics.cjs
+node evs/lb/withdrawal_exposure_diagnostics.cjs 20
+node evs/lb/departure_casualty_sensitivity.cjs
+node evs/lb/special_asset_scale.cjs
+node evs/lb/special_native_trials.cjs 20
+node evs/lb/verify_v47k.cjs
+node evs/lb/experimental_creature_trials.cjs 20
+```
+Latest [v48d direct Cannae replay and manual play](../runs/2026-12-11-v48d-cannae-replay-manual-play.md), [current compliance register](../reference/v48d_native_rule_audit.json), [verification](../reference/v48d_verification.json), [direct replay](../reference/v48d_cannae_source_replay.json), [Cannae trials](../reference/v48d_cannae_trials.json), [rechecks A](../reference/v48d_historical_recheck_a.json), [B](../reference/v48d_historical_recheck_b.json), [C](../reference/v48d_historical_recheck_c.json). Earlier [v48c native audit and Bagradas](../runs/2026-12-11-v48c-native-lb-audit-bagradas.md), [v48c compliance register](../reference/v48c_native_rule_audit.json), [verification](../reference/v48c_verification.json), [six-scenario trials](../reference/v48c_historical_trials.json), [Bagradas trials](../reference/v48c_bagradas_trials.json). Earlier [v48a audit](../reference/v48a_native_rule_audit.json), [v48b comparisons](../reference/v48b_sequential_historical_trials.json). Earlier [v47m campaign commitment, support alternatives and strategic reference](../runs/2026-12-11-v47m-campaign-commitment-support-strategy.md), [campaign battle fixture](../reference/v47m_campaign_battle_fixture.json), [selective support](../reference/v47m_selective_support.json), [defensive support](../reference/v47m_defensive_support.json). Earlier [v47l creature experiments](../reference/v47l_creature_trials.json). Earlier [v47k special asset scaling and native trials](../runs/2026-12-11-v47k-lb-special-asset-native-trials.md), [verification](../reference/v47k_verification.json). Earlier [v47j mixed arms, withdrawal and muster](../runs/2026-12-11-v47j-lb-mixed-arms-withdrawal-muster.md), [diagnostics](../reference/v47j_withdrawal_exposure_diagnostics.json), [muster fixture](../reference/v47j_muster_fixture.json). Earlier [v47i tactical uncertainty and availability](../runs/2026-12-11-v47i-lb-tactical-uncertainty-availability.md), [verification](../reference/v47i_verification.json). Earlier [v47h historical fatality calibration](../runs/2026-12-11-v47h-lb-historical-casualty-calibration.md), [calibration data](../reference/v47h_lb_casualty_calibration.json), [historical samples](../reference/v47h_lb_historical_casualty_samples.json). Earlier [v47f checkpoint](../runs/2026-12-11-v47f-lb-generals-historical-campaign.md), [verification](../reference/v47f_lb_verification.json), [scale eligibility](../reference/v47f_lb_scale_eligibility.json). Earlier [v47e checkpoint](../runs/2026-12-11-v47e-lb-native-engine.md).
+No fantasy changes enabled by default; experimental support requires opt-in. VP is diagnostic, not campaign adjudication. Pre-v48 casualty calibration and fantasy trials refer to earlier engine source; do not assume exact reproduction under current native rules. Do not use sandbox outcomes or uncalibrated casualty rates to update EVS inventories.

@@ -1,0 +1,1237 @@
+{
+  "status": "Restricted fixed-lane sandbox, no historical or full LB outcome claim. No fantasy, generals, terrain, true deployment or free manoeuvre in simulations. Historical source roster checks only. Sides reversed; reported counts always in original listed order; third field category means neither side collapsed by turn 10, third VP category is tie.",
+  "samplePerOrderPolicy": 200,
+  "checks": [
+    "Marathon Athenians FV",
+    "Marathon Persians FV",
+    "Delium Thebans FV",
+    "Delium Athenians FV",
+    "Nemea Allies FV",
+    "Nemea Spartans FV",
+    "ALE FV distinction",
+    "veteran cataphract",
+    "fresh LI lead",
+    "two veteran activation",
+    "tie requires all-out",
+    "mandatory hoplite all-out",
+    "elephant +3 automatic double",
+    "LI screen",
+    "spent cannot all-out",
+    "LC target restriction",
+    "command costs",
+    "levy morale",
+    "lowest die",
+    "victory handicap",
+    "pre-battle break",
+    "frontal attack",
+    "no movement into enemy",
+    "rough cavalry costs 2",
+    "cataphract rough costs 1",
+    "LI free turn",
+    "free camp deployment",
+    "no attack while deploying",
+    "mounted lateral deployment from left rear",
+    "no outer rear initial deployment",
+    "rough stacking limit",
+    "inspired leader close shave",
+    "mandatory guard rally",
+    "commander cannot rally fresh",
+    "commander rally death",
+    "leader guard bonus",
+    "v47d crosscheck VHI LHI",
+    "v47d crosscheck LHI VHI",
+    "v47d crosscheck VHI AHI",
+    "v47d crosscheck AHI VHI",
+    "v47d crosscheck VAR ALI",
+    "v47d crosscheck ALI VAR",
+    "v47d crosscheck APH VHI",
+    "v47d crosscheck VHI APH",
+    "v47d crosscheck ALC AHI",
+    "v47d crosscheck AHI ALC",
+    "v47d crosscheck IEL AHI",
+    "v47d crosscheck AHI IEL",
+    "v47d crosscheck ACA AHI",
+    "v47d crosscheck AHI ACA",
+    "seeded results reproducible"
+  ],
+  "exact": [
+    {
+      "a": "VHI",
+      "d": "LHI",
+      "counts": [
+        21,
+        12,
+        3
+      ],
+      "expectedHits": 0.5,
+      "previousExpected": 0.5
+    },
+    {
+      "a": "LHI",
+      "d": "VHI",
+      "counts": [
+        26,
+        9,
+        1
+      ],
+      "expectedHits": 0.3055555555555556,
+      "previousExpected": 0.3055555555555556
+    },
+    {
+      "a": "VHI",
+      "d": "AHI",
+      "counts": [
+        26,
+        9,
+        1
+      ],
+      "expectedHits": 0.3055555555555556,
+      "previousExpected": 0.3055555555555556
+    },
+    {
+      "a": "AHI",
+      "d": "VHI",
+      "counts": [
+        26,
+        9,
+        1
+      ],
+      "expectedHits": 0.3055555555555556,
+      "previousExpected": 0.3055555555555556
+    },
+    {
+      "a": "VAR",
+      "d": "ALI",
+      "counts": [
+        21,
+        12,
+        3
+      ],
+      "expectedHits": 0.5,
+      "previousExpected": 0.5
+    },
+    {
+      "a": "ALI",
+      "d": "VAR",
+      "counts": [
+        26,
+        9,
+        1
+      ],
+      "expectedHits": 0.3055555555555556,
+      "previousExpected": 0.3055555555555556
+    },
+    {
+      "a": "APH",
+      "d": "VHI",
+      "counts": [
+        21,
+        12,
+        3
+      ],
+      "expectedHits": 0.5,
+      "previousExpected": 0.5
+    },
+    {
+      "a": "VHI",
+      "d": "APH",
+      "counts": [
+        26,
+        9,
+        1
+      ],
+      "expectedHits": 0.3055555555555556,
+      "previousExpected": 0.3055555555555556
+    },
+    {
+      "a": "ALC",
+      "d": "AHI",
+      "counts": [
+        30,
+        6,
+        0
+      ],
+      "expectedHits": 0.16666666666666666,
+      "previousExpected": 0.16666666666666666
+    },
+    {
+      "a": "AHI",
+      "d": "ALC",
+      "counts": [
+        26,
+        9,
+        1
+      ],
+      "expectedHits": 0.3055555555555556,
+      "previousExpected": 0.3055555555555556
+    },
+    {
+      "a": "IEL",
+      "d": "AHI",
+      "counts": [
+        21,
+        12,
+        3
+      ],
+      "expectedHits": 0.5,
+      "previousExpected": 0.5
+    },
+    {
+      "a": "AHI",
+      "d": "IEL",
+      "counts": [
+        26,
+        7,
+        3
+      ],
+      "expectedHits": 0.3611111111111111,
+      "previousExpected": 0.3611111111111111
+    },
+    {
+      "a": "ACA",
+      "d": "AHI",
+      "counts": [
+        26,
+        9,
+        1
+      ],
+      "expectedHits": 0.3055555555555556,
+      "previousExpected": 0.3055555555555556
+    },
+    {
+      "a": "AHI",
+      "d": "ACA",
+      "counts": [
+        26,
+        9,
+        1
+      ],
+      "expectedHits": 0.3055555555555556,
+      "previousExpected": 0.3055555555555556
+    }
+  ],
+  "results": [
+    {
+      "scenario": {
+        "name": "Lindon vs Rhûn",
+        "M": 24,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Lindon",
+            "units": {
+              "VHI": 10,
+              "VAR": 4,
+              "VHC": 1
+            }
+          },
+          {
+            "name": "Rhûn",
+            "units": {
+              "AAR": 4,
+              "APH": 5,
+              "AHI": 3,
+              "ACA": 3,
+              "ALC": 3
+            }
+          }
+        ]
+      },
+      "normal": {
+        "listedFirst": {
+          "field": [
+            16,
+            20,
+            164
+          ],
+          "vp": [
+            34,
+            164,
+            2
+          ],
+          "turns": 9.59,
+          "shattered": [
+            6.56,
+            5.125
+          ],
+          "meanVP": [
+            63.71,
+            88.65
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            15,
+            52,
+            133
+          ],
+          "vp": [
+            20,
+            180,
+            0
+          ],
+          "turns": 9.305,
+          "shattered": [
+            7.49,
+            3.975
+          ],
+          "meanVP": [
+            57.06,
+            98.225
+          ],
+          "N": 200
+        }
+      },
+      "aggressive": {
+        "listedFirst": {
+          "field": [
+            8,
+            2,
+            190
+          ],
+          "vp": [
+            36,
+            163,
+            1
+          ],
+          "turns": 9.875,
+          "shattered": [
+            6.015,
+            6.035
+          ],
+          "meanVP": [
+            66.43,
+            82.58
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            5,
+            13,
+            182
+          ],
+          "vp": [
+            6,
+            194,
+            0
+          ],
+          "turns": 9.755,
+          "shattered": [
+            7.795,
+            5.3
+          ],
+          "meanVP": [
+            61.625,
+            95.58
+          ],
+          "N": 200
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "Khazad-dûm vs Northern mountain Orcs",
+        "M": 1,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Khazad-dûm",
+            "units": {
+              "AHI": 3,
+              "VHI": 9,
+              "AAR": 1,
+              "VAR": 1,
+              "ALI": 2,
+              "VLI": 1
+            }
+          },
+          {
+            "name": "Northern mountain Orcs",
+            "units": {
+              "AHI": 3,
+              "LHI": 4,
+              "ALI": 2,
+              "LLI": 2
+            }
+          }
+        ]
+      },
+      "normal": {
+        "listedFirst": {
+          "field": [
+            198,
+            0,
+            2
+          ],
+          "vp": [
+            0,
+            200,
+            0
+          ],
+          "turns": 4.47,
+          "shattered": [
+            0.245,
+            4.25
+          ],
+          "meanVP": [
+            42.26,
+            85.82
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            199,
+            0,
+            1
+          ],
+          "vp": [
+            0,
+            200,
+            0
+          ],
+          "turns": 4.04,
+          "shattered": [
+            0.25,
+            4
+          ],
+          "meanVP": [
+            42.48,
+            89.59
+          ],
+          "N": 200
+        }
+      },
+      "aggressive": {
+        "listedFirst": {
+          "field": [
+            200,
+            0,
+            0
+          ],
+          "vp": [
+            0,
+            200,
+            0
+          ],
+          "turns": 4.27,
+          "shattered": [
+            0.995,
+            4.715
+          ],
+          "meanVP": [
+            41.955,
+            100.565
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            195,
+            0,
+            5
+          ],
+          "vp": [
+            0,
+            200,
+            0
+          ],
+          "turns": 4.73,
+          "shattered": [
+            1.61,
+            4.425
+          ],
+          "meanVP": [
+            42.44,
+            106.735
+          ],
+          "N": 200
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "Greenwood vs Mordor",
+        "M": 12,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Greenwood",
+            "units": {
+              "AHI": 5,
+              "VHI": 3,
+              "ALI": 6,
+              "VLI": 5
+            }
+          },
+          {
+            "name": "Mordor",
+            "units": {
+              "ALI": 3,
+              "LLI": 4,
+              "AHI": 6,
+              "LHI": 3,
+              "AHC": 1,
+              "LHC": 1
+            }
+          }
+        ]
+      },
+      "normal": {
+        "listedFirst": {
+          "field": [
+            173,
+            0,
+            27
+          ],
+          "vp": [
+            79,
+            120,
+            1
+          ],
+          "turns": 6.87,
+          "shattered": [
+            1.275,
+            5.09
+          ],
+          "meanVP": [
+            69.2,
+            77.65
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            152,
+            2,
+            46
+          ],
+          "vp": [
+            32,
+            163,
+            5
+          ],
+          "turns": 7.3,
+          "shattered": [
+            2.465,
+            4.92
+          ],
+          "meanVP": [
+            67.91,
+            86.4
+          ],
+          "N": 200
+        }
+      },
+      "aggressive": {
+        "listedFirst": {
+          "field": [
+            137,
+            0,
+            63
+          ],
+          "vp": [
+            8,
+            189,
+            3
+          ],
+          "turns": 7.755,
+          "shattered": [
+            3.53,
+            5.625
+          ],
+          "meanVP": [
+            65.445,
+            91.25
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            108,
+            1,
+            91
+          ],
+          "vp": [
+            3,
+            197,
+            0
+          ],
+          "turns": 8.585,
+          "shattered": [
+            4.335,
+            5.94
+          ],
+          "meanVP": [
+            66.415,
+            98.74
+          ],
+          "N": 200
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "Númenórean relief (1700) vs Dorwinion",
+        "M": 2.5,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Númenórean relief (1700)",
+            "units": {
+              "VHI": 9,
+              "VAR": 6
+            }
+          },
+          {
+            "name": "Dorwinion",
+            "units": {
+              "AAR": 6,
+              "APH": 4,
+              "AHI": 10,
+              "ACA": 1
+            }
+          }
+        ]
+      },
+      "normal": {
+        "listedFirst": {
+          "field": [
+            1,
+            103,
+            96
+          ],
+          "vp": [
+            13,
+            186,
+            1
+          ],
+          "turns": 8.585,
+          "shattered": [
+            8.625,
+            3.355
+          ],
+          "meanVP": [
+            60.575,
+            95.885
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            3,
+            138,
+            59
+          ],
+          "vp": [
+            18,
+            182,
+            0
+          ],
+          "turns": 8.06,
+          "shattered": [
+            8.745,
+            2.165
+          ],
+          "meanVP": [
+            52.595,
+            97.49
+          ],
+          "N": 200
+        }
+      },
+      "aggressive": {
+        "listedFirst": {
+          "field": [
+            2,
+            22,
+            176
+          ],
+          "vp": [
+            49,
+            149,
+            2
+          ],
+          "turns": 9.61,
+          "shattered": [
+            7.685,
+            6.135
+          ],
+          "meanVP": [
+            71.955,
+            86.515
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            0,
+            55,
+            145
+          ],
+          "vp": [
+            31,
+            167,
+            2
+          ],
+          "turns": 9.22,
+          "shattered": [
+            8.055,
+            5.195
+          ],
+          "meanVP": [
+            69.1,
+            90.72
+          ],
+          "N": 200
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "Iron Hills vs Iron Hills Orcs",
+        "M": 1,
+        "AL": 4,
+        "sides": [
+          {
+            "name": "Iron Hills",
+            "units": {
+              "AHI": 4,
+              "VHI": 10,
+              "ALI": 2,
+              "VLI": 1
+            }
+          },
+          {
+            "name": "Iron Hills Orcs",
+            "units": {
+              "AHI": 1,
+              "LHI": 1
+            }
+          }
+        ]
+      },
+      "excluded": "one side below native 3 weighted-unit termination threshold at setup",
+      "initial": [
+        62,
+        5
+      ]
+    }
+  ],
+  "historical": [
+    {
+      "scenario": {
+        "name": "Marathon",
+        "page": 95,
+        "M": 1,
+        "AL": 5,
+        "sides": [
+          {
+            "name": "Athenians",
+            "units": {
+              "AHO": 20
+            },
+            "generals": [
+              "UL"
+            ],
+            "expectedFV": 63
+          },
+          {
+            "name": "Persians",
+            "units": {
+              "AAR": 6,
+              "LAR": 13,
+              "LHO": 2,
+              "AHC": 1,
+              "LHC": 1
+            },
+            "generals": [
+              "UC",
+              "UC"
+            ],
+            "expectedFV": 59
+          }
+        ]
+      },
+      "normal": {
+        "listedFirst": {
+          "field": [
+            179,
+            2,
+            19
+          ],
+          "vp": [
+            181,
+            19,
+            0
+          ],
+          "turns": 4.24,
+          "shattered": [
+            1.405,
+            6.055
+          ],
+          "meanVP": [
+            78.36,
+            57.73
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            166,
+            4,
+            30
+          ],
+          "vp": [
+            149,
+            49,
+            2
+          ],
+          "turns": 4.64,
+          "shattered": [
+            2.165,
+            5.835
+          ],
+          "meanVP": [
+            77.765,
+            67.83
+          ],
+          "N": 200
+        }
+      },
+      "aggressive": {
+        "listedFirst": {
+          "field": [
+            70,
+            0,
+            130
+          ],
+          "vp": [
+            125,
+            72,
+            3
+          ],
+          "turns": 8.475,
+          "shattered": [
+            3.685,
+            6.62
+          ],
+          "meanVP": [
+            69.32,
+            62.81
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            132,
+            0,
+            68
+          ],
+          "vp": [
+            137,
+            61,
+            2
+          ],
+          "turns": 7.155,
+          "shattered": [
+            3.975,
+            6.62
+          ],
+          "meanVP": [
+            74.41,
+            66.06
+          ],
+          "N": 200
+        }
+      },
+      "rosterAudit": [
+        {
+          "units": 20,
+          "FV": 63
+        },
+        {
+          "units": 23,
+          "FV": 59
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "Delium",
+        "page": 101,
+        "M": 1,
+        "AL": 3,
+        "sides": [
+          {
+            "name": "Thebans",
+            "units": {
+              "AHO": 14,
+              "ALI": 1,
+              "LLI": 1,
+              "AHC": 4
+            },
+            "generals": [
+              "AL"
+            ],
+            "expectedFV": 65
+          },
+          {
+            "name": "Athenians",
+            "units": {
+              "AHO": 14,
+              "AHC": 3
+            },
+            "generals": [
+              "UL"
+            ],
+            "expectedFV": 54
+          }
+        ]
+      },
+      "normal": {
+        "listedFirst": {
+          "field": [
+            87,
+            13,
+            100
+          ],
+          "vp": [
+            111,
+            87,
+            2
+          ],
+          "turns": 6.73,
+          "shattered": [
+            2.955,
+            4.84
+          ],
+          "meanVP": [
+            68.275,
+            70.085
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            30,
+            46,
+            124
+          ],
+          "vp": [
+            33,
+            165,
+            2
+          ],
+          "turns": 7.59,
+          "shattered": [
+            4.41,
+            3.845
+          ],
+          "meanVP": [
+            59.855,
+            88.515
+          ],
+          "N": 200
+        }
+      },
+      "aggressive": {
+        "listedFirst": {
+          "field": [
+            21,
+            0,
+            179
+          ],
+          "vp": [
+            58,
+            138,
+            4
+          ],
+          "turns": 9.425,
+          "shattered": [
+            4.055,
+            4.98
+          ],
+          "meanVP": [
+            57.905,
+            68.98
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            19,
+            4,
+            177
+          ],
+          "vp": [
+            44,
+            155,
+            1
+          ],
+          "turns": 9.38,
+          "shattered": [
+            4.455,
+            4.615
+          ],
+          "meanVP": [
+            59.235,
+            77.01
+          ],
+          "N": 200
+        }
+      },
+      "rosterAudit": [
+        {
+          "units": 20,
+          "FV": 65
+        },
+        {
+          "units": 17,
+          "FV": 54
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "Nemea",
+        "page": 114,
+        "M": 3,
+        "AL": 3,
+        "sides": [
+          {
+            "name": "Allies",
+            "units": {
+              "AHO": 16,
+              "ALI": 1,
+              "AHC": 2
+            },
+            "generals": [],
+            "expectedFV": 57
+          },
+          {
+            "name": "Spartans",
+            "units": {
+              "VHO": 6,
+              "AHO": 10,
+              "ALI": 1,
+              "AHC": 1
+            },
+            "generals": [
+              "UL"
+            ],
+            "expectedFV": 63
+          }
+        ]
+      },
+      "normal": {
+        "listedFirst": {
+          "field": [
+            50,
+            19,
+            131
+          ],
+          "vp": [
+            155,
+            45,
+            0
+          ],
+          "turns": 7.66,
+          "shattered": [
+            3.635,
+            4.525
+          ],
+          "meanVP": [
+            83.39,
+            61.68
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            11,
+            90,
+            99
+          ],
+          "vp": [
+            74,
+            124,
+            2
+          ],
+          "turns": 6.66,
+          "shattered": [
+            5.02,
+            2.855
+          ],
+          "meanVP": [
+            68.48,
+            77.19
+          ],
+          "N": 200
+        }
+      },
+      "aggressive": {
+        "listedFirst": {
+          "field": [
+            8,
+            0,
+            192
+          ],
+          "vp": [
+            140,
+            57,
+            3
+          ],
+          "turns": 9.805,
+          "shattered": [
+            4.815,
+            4.865
+          ],
+          "meanVP": [
+            71.71,
+            59.965
+          ],
+          "N": 200
+        },
+        "reversed": {
+          "field": [
+            2,
+            25,
+            173
+          ],
+          "vp": [
+            95,
+            103,
+            2
+          ],
+          "turns": 9.265,
+          "shattered": [
+            5.355,
+            4.1
+          ],
+          "meanVP": [
+            66.725,
+            68.19
+          ],
+          "N": 200
+        }
+      },
+      "rosterAudit": [
+        {
+          "units": 19,
+          "FV": 57
+        },
+        {
+          "units": 18,
+          "FV": 63
+        }
+      ]
+    }
+  ],
+  "manual": {
+    "checks": [
+      "initial FV",
+      "command acquisition",
+      "pending attack",
+      "two shattered",
+      "field termination",
+      "all unit records retained",
+      "all-out spent",
+      "score",
+      "group moved",
+      "cannot reactivate",
+      "turn sequence",
+      "deploy and advance from camp",
+      "unsupported generals explicit",
+      "unsupported scythed chariot explicit"
+    ],
+    "scriptedCombat": {
+      "hits": [
+        {
+          "attacker": "a",
+          "dice": [
+            6,
+            6
+          ],
+          "delta": 4,
+          "hits": 2,
+          "allOut": false,
+          "shattered": []
+        },
+        {
+          "attacker": "b",
+          "dice": [
+            6,
+            6
+          ],
+          "delta": 3,
+          "hits": 2,
+          "allOut": true,
+          "shattered": [
+            "e",
+            "f"
+          ]
+        }
+      ],
+      "finalScore": [
+        18,
+        5
+      ],
+      "fieldLoser": 1,
+      "history": [
+        {
+          "event": "morale",
+          "side": 1,
+          "base": 2,
+          "dice": [
+            6,
+            6
+          ],
+          "withdrawals": []
+        },
+        {
+          "event": "attack",
+          "from": 7,
+          "to": 12,
+          "performed": [
+            {
+              "attacker": "a",
+              "dice": [
+                6,
+                6
+              ],
+              "delta": 4,
+              "hits": 2,
+              "allOut": false,
+              "shattered": []
+            },
+            {
+              "attacker": "b",
+              "dice": [
+                6,
+                6
+              ],
+              "delta": 3,
+              "hits": 2,
+              "allOut": true,
+              "shattered": [
+                "e",
+                "f"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "scope": "Scripted action/regression cases, not historical playthrough."
+  },
+  "sourceBlobs": {
+    "native_core.cjs": "40ee0cc1ba51abfd4492050f893f3646fc7ef6cb",
+    "native_board.cjs": "562175c89a50af2df5a1ea31128a1748f83a6f5a",
+    "native_game.cjs": "1c84f1e5e814359fc2f0204e494e71d1fbb36641",
+    "benchmark.cjs": "3e277a3fb8a325ee3082f997cfbcd598053ee904"
+  },
+  "manualTestsCommit": "4f5275eb1d905d25d029fc63d712cd3b9827d164"
+}
