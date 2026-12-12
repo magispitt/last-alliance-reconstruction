@@ -142,6 +142,7 @@ function prepare(ledger,config,request){
    if(a.mountParts){let t=take(a.mountParts,a.side,"package");ok(t.length===1&&t[0].kind==="mount"&&t[0].quantity===1&&a.riderEligibleConfirmed===true&&typeof a.mountEvidence==="string"&&a.mountEvidence.trim(),"conditional mount requires explicit eligible rider evidence");record.packageParts=t;ok(a.magicHost===undefined&&a.heroicHost===undefined,"one exceptional support mode per general");let u=target(a.flightHost,a.side);support(a.id+":flight","mountedFlight",u,t,1,g.id,a.id);record.flightHost=u.id;record.mountEvidence=a.mountEvidence;}
   }else if(a.mode==="embedded"){ok(a.includedInHost===true,"embedded asset already included, not a second unit");let u=target(a.target,a.side);if(kind==="pairedMount"){ok(["HC","LC"].includes(C.type(u)),"mounts require mounted counter");ok(!assignments.some(x=>x.mode==="embedded"&&x.target===u.id&&x.parts[0].kind==="pairedMount"),"duplicate mount allocation to counter");let nominal=R.ratio(u.code,M,{allowExtrapolation:true}).riders;ok(q<=nominal*(1+(request.maxDistortion??0)),"too many mounts for counter");}record.target=u.id;}
   else if(a.mode==="encounter"||a.mode==="siege"){ok(["SBG","WotR"].includes(a.system)&&typeof a.reason==="string"&&a.reason.trim(),"explicit encounter/siege handoff");record.system=a.system;record.reason=a.reason;
+   if(kind==="broodling"){ok(typeof a.parentEncounter==="string"&&a.parentEncounter,"broodlings require parent encounter");record.parentEncounter=a.parentEncounter;}
    if(kind==="ram"||kind==="artillery"||kind==="mumak"||kind==="chariot"){
     let crew=p.reduce((n,x)=>n+x.quantity*x.crewPer,0);ok(a.crewConfirmed===crew&&typeof a.crewEvidence==="string"&&a.crewEvidence.trim(),"explicit encounter crew required");record.crew=crew;record.crewEvidence=a.crewEvidence;record.packageParts=takeCrew(a,p,crew);
     let trolls=p.filter(x=>x.requiresTroll).reduce((n,x)=>n+x.quantity,0);if(trolls){let t=take(a.trollParts,a.side,"support");ok(t.every(x=>x.kind==="giant"&&x.profile==="troll")&&t.reduce((n,x)=>n+x.quantity,0)===trolls,"one existing Troll per catapult");record.packageParts.push(...t);}
@@ -152,6 +153,10 @@ function prepare(ledger,config,request){
   else if(a.mode==="reserve"){record.reason=a.reason??"not field deployed";}
   else throw Error("package source must be assigned through its consuming asset");
   assignments.push(record);
+ }
+ for(let a of assignments.filter(a=>a.parts[0].kind==="broodling")){
+  let parent=assignments.find(x=>x.id===a.parentEncounter);
+  ok(parent&&parent.mode==="encounter"&&parent.side===a.side&&parent.system===a.system&&parent.parts.every(p=>["Shelob","Spider Queen candidates"].includes(p.label)&&a.parts.every(x=>x.faction===p.faction)),"broodling parent must be a same-region queen or Shelob encounter");
  }
  // All native special counters must be explicitly allocated; no accidental anonymous elephants/chariots.
  ok(units.every(u=>!["EL","CH"].includes(C.type(u))||u.evsAsset),"unmanifested native special counter");
