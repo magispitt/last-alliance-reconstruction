@@ -48,7 +48,9 @@ function build(ledger,campaign,battleId,scale,config,opt={}){
    if(ref.includedInOrdinary){
     let ls=links[key];ok(Array.isArray(ls)&&sum(ls,l=>l.quantity)===p.quantity,"explicit embedded membership required "+key);seenLinks.add(key);
     for(let [j,l] of ls.entries()){let row=rows.find(r=>r.id===l.componentId);ok(row&&row.side===x.side&&row.faction===ref.faction&&row.profile===ref.profile&&((scope==="main"&&row.target===target&&row.scope==="main")||(scope.startsWith("handoff:")&&row.scope==="reserve")),"embedded role must link matching ordinary host/reserve");
-     split(row,l.quantity,{id:JSON.stringify(["embedded",x.id,p.id,j]),kind:ref.kind,role:ref.label,roleStockId:p.id,assignment:x.id,scope,target});
+     let source=ledger.factions.find(f=>f.faction===ref.faction)?.attachments.find(a=>("personnel:"+ref.faction+":"+(a.source??"main")+":"+a.row)===p.id);
+     ok(source,"embedded source row missing");
+     split(row,l.quantity,{id:JSON.stringify(["embedded",x.id,p.id,j]),kind:ref.kind,role:ref.label,roleStockId:p.id,sourceRolePool:source.pool??source.id,assignment:x.id,scope,target});
     }
     roleUsage.set(p.id,(roleUsage.get(p.id)??0)+p.quantity);
    }else if(ref.kind==="pairedMount"){
