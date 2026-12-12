@@ -10,14 +10,16 @@ const allowed=d=>d==="hardware"?["ready","damaged","captured","missing","destroy
 function build(ledger,campaign,battleId,scale,config,opt={}){
  K.validate(campaign);
  let reservation=campaign.battles.find(b=>b.id===battleId);ok(reservation?.status==="reserved","active ordinary reservation required");
- let a=K.allocate(campaign,battleId,scale),rows=[],ids=new Set(),catalog=new Map(T.catalog(ledger).map(p=>[p.id,p])),assignments=config.evsTactical?.assignments??[],packetIds=new Set(assignments.filter(x=>x.mode==="counter").map(x=>x.target)),generalIds=new Set(assignments.filter(x=>x.mode==="general").map(x=>x.target)),ordinary=new Map(campaign.stocks.map(x=>[x.id,x]));
- const mainSystem=opt.mainSystem??"LB";ok(["LB","SBG","WotR"].includes(mainSystem),"unknown main system");
+ let tabletopOnly=opt.tabletopOnly===true;
+ let a=tabletopOnly?{battleId,M:null,units:[],membership:{},reserves:reservation.commitments.map(x=>({...x}))}:K.allocate(campaign,battleId,scale),rows=[],ids=new Set(),catalog=new Map(T.catalog(ledger).map(p=>[p.id,p])),assignments=config.evsTactical?.assignments??[],packetIds=new Set(assignments.filter(x=>x.mode==="counter").map(x=>x.target)),generalIds=new Set(assignments.filter(x=>x.mode==="general").map(x=>x.target)),ordinary=new Map(campaign.stocks.map(x=>[x.id,x]));
+ const mainSystem=opt.mainSystem??"LB";ok(["LB","SBG","WotR"].includes(mainSystem)&&(!tabletopOnly||mainSystem!=="LB"),"unknown main system");
  // Ensure that the campaign stock definitions still agree with the source ledger.
  let source=K.create(ledger,{assumption:"Source identity check"}),si=new Map(source.stocks.map(x=>[x.id,x]));
  for(let c of reservation.commitments){let p=ordinary.get(c.stockId),q=si.get(c.stockId);ok(q&&p.input===q.input&&p.code===q.code&&p.faction===q.faction&&p.profile===q.profile,"ordinary source mismatch")}
  ok(config.units.length===a.units.length+packetIds.size&&new Set(config.units.map(u=>u.id)).size===config.units.length&&a.units.every(u=>config.units.some(v=>v.id===u.id&&v.side===u.side&&v.code===u.code&&!v.evsAsset))&&config.units.every(u=>a.membership[u.id]||packetIds.has(u.id)),"ordinary counter membership mismatch");
  ok((config.generals??[]).every(g=>generalIds.has(g.id))&&generalIds.size===(config.generals??[]).length,"every general needs a separate source identity");
- if(config.evsTactical){
+ if(tabletopOnly){ok(!config.units.length&&!(config.generals??[]).length&&assignments.every(x=>["encounter","siege","reserve"].includes(x.mode)&&(!x.system||x.system===mainSystem)),"tabletop-only special assignments must be encounter/reserve");}
+ else if(config.evsTactical){
   ok(config.evsTactical.M===scale.M,"special and ordinary scale mismatch");
   require("./native_game.cjs").withExperiment(require("./evs_tactical_rules.cjs")).create(config);
  }else require("./native_game.cjs").create(config);
@@ -27,7 +29,7 @@ function build(ledger,campaign,battleId,scale,config,opt={}){
   return add({id:JSON.stringify(["ordinary",target,m.stockId,seq]),stockId:m.stockId,side,scope,target,quantity:m.quantity,faction:p.faction,profile:p.profile,code:p.code,kind:"ordinary",domain:"personnel",origin:"ordinary",sourceRows:copy(p.sourceRows)});
  }
  for(let u of a.units)for(let [i,m] of a.membership[u.id].members.entries())ordinaryRow(m,u.side,"main",u.id,i);
- for(let [i,m] of a.reserves.entries())ordinaryRow(m,m.side,"reserve",null,i);
+ for(let [i,m] of a.reserves.entries())ordinaryRow(m,m.side,tabletopOnly?"main":"reserve",null,i);
  const baseOrdinary=()=>rows.filter(x=>x.origin==="ordinary");
  const roleUsage=new Map(),usedSpecial=new Map(),usedMounts=new Map();
  function partCheck(p,side){
@@ -40,7 +42,7 @@ function build(ledger,campaign,battleId,scale,config,opt={}){
  const links=opt.embeddedLinks??{},escorts=opt.escortLinks??{},draft=opt.draftTeams??{};
  let seenLinks=new Set(),seenEscort=new Set(),seenDraft=new Set(),mountDeclarations=[];
  for(let x of assignments){
-  let scope=["encounter","siege"].includes(x.mode)?"handoff:"+x.id:x.mode==="reserve"?"reserve":"main",target=x.target??null;
+  let scope=x.mode==="reserve"?"reserve":tabletopOnly?"main":["encounter","siege"].includes(x.mode)?"handoff:"+x.id:"main",target=x.target??null;
   for(let [i,p] of [...x.parts,...(x.packageParts??[])].entries()){
    let ref=partCheck(p,x.side),key=JSON.stringify([x.id,p.id]);
    if(ref.includedInOrdinary){
@@ -81,16 +83,31 @@ function build(ledger,campaign,battleId,scale,config,opt={}){
  }
  for(let d of mountDeclarations)ok(mountGroups.get(JSON.stringify([d.target,d.side,d.faction]))===d.quantity,"declared mount count does not equal exact riders");
  for(let c of reservation.commitments)ok(sum(baseOrdinary().filter(r=>r.stockId===c.stockId),r=>r.quantity)===c.quantity,"ordinary commitment not conserved");
- let components=rows.filter(r=>r.quantity),scopes=[{id:"main",system:mainSystem},...assignments.filter(x=>["encounter","siege"].includes(x.mode)).map(x=>({id:"handoff:"+x.id,system:x.system,reason:x.reason,parent:x.parentEncounter?"handoff:"+x.parentEncounter:null}))];
+ let components=rows.filter(r=>r.quantity);
+ // Each external draft stock needs a unique source identity for this local
+ // manifest; persistent draft availability is not established by this check.
+ ok(new Set(components.filter(r=>r.origin==="external").map(r=>r.stockId)).size===components.filter(r=>r.origin==="external").length,"duplicate external draft stock ID");
+ let scopes=[{id:"main",system:mainSystem},...assignments.filter(x=>!tabletopOnly&&["encounter","siege"].includes(x.mode)).map(x=>({id:"handoff:"+x.id,system:x.system,reason:x.reason,parent:x.parentEncounter?"handoff:"+x.parentEncounter:null}))];
  // A broodling encounter is part of its parent engagement, not a second battle.
  for(let h of scopes.filter(x=>x.parent)){ok(scopes.some(x=>x.id===h.parent&&!x.parent&&x.system===h.system),"invalid parent scope");for(let r of components.filter(r=>r.scope===h.id))r.scope=h.parent}
  scopes=scopes.filter(x=>!x.parent);
- return {schema:"EVS-battle-components-v1",battleId,day:reservation.day,location:reservation.location,scopes,components,config:copy(config),ordinaryAllocation:copy(a),notes:["Battle-local only: draft pools are caller supplied, ordinary quality/role identity and paired mount readiness explicitly linked.","No combat state is a medical diagnosis. Other-system encounters require separate results."]};
+ ok([0,1].every(side=>components.some(r=>r.side===side&&r.scope==="main")),"both sides need main-battle components");
+ return {schema:"EVS-battle-components-v1",battleId,day:reservation.day,location:reservation.location,scopes,components,config:tabletopOnly?null:copy(config),ordinaryAllocation:copy(a),notes:["Battle-local only: draft pools are caller supplied, ordinary quality/role identity and paired mount readiness explicitly linked.","No combat state is a medical diagnosis. Other-system encounters require separate results."]};
+}
+// Small tabletop engagements do not need to meet LB's minimum counter count.
+// Build a local, source-checked reservation without claiming campaign availability.
+function buildTabletop(ledger,request,opt={}){
+ ok(["SBG","WotR"].includes(request.system)&&txt(request.id)&&nat(request.day)&&txt(request.location)&&Array.isArray(request.ordinary),"invalid tabletop request");
+ let s=K.create(ledger,{day:request.day,assumption:"Local tabletop scenario, no persistent availability claim"}),seen=new Set();
+ for(let c of request.ordinary){let p=s.stocks.find(x=>x.id===c.stockId);ok(p&&!seen.has(c.stockId)&&positive(c.quantity)&&c.quantity<=p.counts.ready&&[0,1].includes(c.side)&&(!mounted(p.code)||c.mountReadinessConfirmed===true),"invalid local ordinary commitment");seen.add(c.stockId);p.counts.ready-=c.quantity;p.counts.committed+=c.quantity}
+ s.battles.push({id:request.id,day:request.day,location:request.location,reason:"Local tabletop engagement",status:"reserved",commitments:copy(request.ordinary)});K.validate(s);
+ const cfg=T.prepare(ledger,{units:[],generals:[]},{M:1,commitments:request.specialCommitments??[],allocations:request.specialAllocations??[]});
+ return build(ledger,s,request.id,{M:1},cfg,{...opt,mainSystem:request.system,tabletopOnly:true});
 }
 function validate(m){
  ok(m?.schema==="EVS-battle-components-v1"&&txt(m.battleId)&&nat(m.day)&&Array.isArray(m.components)&&m.components.length&&Array.isArray(m.scopes)&&m.scopes.some(s=>s.id==="main"),"invalid battle manifest");
  ok(new Set(m.scopes.map(s=>s.id)).size===m.scopes.length&&m.scopes.every(s=>txt(s.id)&&["LB","WotR","SBG"].includes(s.system)),"invalid battle scopes");
- ok(new Set(m.components.map(r=>r.id)).size===m.components.length&&m.components.every(r=>txt(r.id)&&txt(r.stockId)&&positive(r.quantity)&&[0,1].includes(r.side)&&allowed(r.domain).length&&(r.scope==="reserve"||m.scopes.some(s=>s.id===r.scope))),"invalid battle components");return true;
+ ok(new Set(m.components.map(r=>r.id)).size===m.components.length&&m.components.every(r=>txt(r.id)&&txt(r.stockId)&&positive(r.quantity)&&[0,1].includes(r.side)&&["personnel","creature","hardware","nonfield"].includes(r.domain)&&(r.scope==="reserve"||m.scopes.some(s=>s.id===r.scope))),"invalid battle components");return true;
 }
 function physicalTotals(m){validate(m);return Object.fromEntries(["personnel","creature","hardware","nonfield"].map(k=>[k,sum(m.components.filter(r=>r.domain===k),r=>r.quantity)]))}
-module.exports={build,validate,physicalTotals,allowed,statuses};
+module.exports={build,buildTabletop,validate,physicalTotals,allowed,statuses};
