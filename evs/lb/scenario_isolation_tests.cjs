@@ -1,7 +1,7 @@
 "use strict";
 function tests(G,api){
  const checks=[],ok=(n,v)=>{if(!v)throw Error(n);checks.push(n)},u=(id,side,zone)=>({id,side,zone,code:"AHI",facing:side?0:2});
- function config(){return {startTurn:2,units:[u("a",0,7),u("b",0,6),u("c",0,6),u("d",0,6),u("e",1,12),u("f",1,13),u("g",1,13),u("h",1,13)],keyZones:[7,12],campZones:[2,17],fatigued:[false,false],surprised:[false,false],terrain:{7:["hill"]},order:[0,1]}}
+ function config(){return {startTurn:2,units:[u("a",0,7),u("b",0,6),u("c",0,6),u("d",0,6),u("e",1,12),u("f",1,13),u("g",1,13),u("h",1,13)],keyZones:[7,12],campZones:[2,17],fatigued:[false,false],surprised:[false,false],terrain:{7:["hill"],2:["camp"],17:["fortifiedCamp"]},order:[0,1]}}
  let cfg=config(),s=G.create(cfg),before=JSON.stringify(s);
  cfg.keyZones[0]=6;cfg.campZones[0]=1;cfg.fatigued[0]=true;cfg.surprised[0]=true;cfg.terrain[7].push("woods");cfg.order.reverse();
  ok("scenario state isolated from caller configuration",JSON.stringify(s)===before);
