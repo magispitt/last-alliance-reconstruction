@@ -75,6 +75,7 @@ function build(C,B,G,O){
    case "allOut":return allOut(x.attacker,x.defender,x.result,opt,s);
    case "rally":return rallyChoice(s,x.general,x.unit);
    case "advance":return advanceChoice(s,x,opt);
+   case "support":{let best=null,bestScore=0;for(let e of x.eligible){let gain=0;for(let roll=2;roll<=12;roll++){let n=6-Math.abs(7-roll),base=C.attackResult(x.attacker,x.defender,roll+x.net,x.context).hits,next=C.attackResult(x.attacker,x.defender,roll+x.net+(x.offensive?1:-1),x.context).hits;gain+=n*(x.offensive?next-base:base-next)/36}let utility=gain*(fresh(x.defender)?1:1.7)*value(x.defender)/3-e.cost*opt.bonus*.55-(e.remaining===1?.035:0);if(utility>bestScore){bestScore=utility;best=e.id}}return best;}
    default:throw Error("AI cannot answer "+p.kind);
   }
  }
@@ -203,7 +204,7 @@ function build(C,B,G,O){
   opt=options(opt);let actions=0,attacks=0,hits=0,trace=[];
   while(!s.ended&&s.phase==="acting"){
    if(actions>100)throw Error("AI turn action bound exceeded");
-   if(s.pending){let p=s.pending,result=G.attack(s,x=>answer(s,{kind:"attacker",context:x},opt),{die,chooseDefender:defense.nativeDefault?undefined:(eligible,zone)=>answer(s,{kind:"defender",context:{eligible,zone}},defense),chooseAllOut:x=>answer(s,{kind:"allOut",context:x},opt),chooseRally:defense.nativeDefault?()=>!!defense.rally:x=>answer(s,{kind:"rally",context:x},defense),advance:x=>answer(s,{kind:"advance",context:x},opt)});attacks+=result.length;hits+=sum(result,x=>x.hits);trace.push({turn:s.turn,side:s.side,from:p.from,to:p.to,attacks:result.length,hits:sum(result,x=>x.hits)});continue}
+   if(s.pending){let p=s.pending,result=G.attack(s,x=>answer(s,{kind:"attacker",context:x},opt),{die,chooseDefender:defense.nativeDefault?undefined:(eligible,zone)=>answer(s,{kind:"defender",context:{eligible,zone}},defense),chooseAllOut:x=>answer(s,{kind:"allOut",context:x},opt),chooseRally:defense.nativeDefault?()=>!!defense.rally:x=>answer(s,{kind:"rally",context:x},defense),chooseSupport:x=>answer(s,{kind:"support",context:x},x.side===s.side?opt:defense),advance:x=>answer(s,{kind:"advance",context:x},opt)});attacks+=result.length;hits+=sum(result,x=>x.hits);trace.push({turn:s.turn,side:s.side,from:p.from,to:p.to,attacks:result.length,hits:sum(result,x=>x.hits)});continue}
    let {command:c}=select(s,opt);if(c.kind==="finish"){G.finish(s,{chooseLead:(eligible,zone)=>leadChoice(s,eligible,zone)});break}
    if(c.kind==="activate")G.activate(s,c.ids,c.actions,c.options);else G.moveCommander(s,c.id,c.zone);actions++;
   }return {actions,attacks,hits,trace};
