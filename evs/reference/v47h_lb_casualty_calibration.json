@@ -107,6 +107,78 @@
       "observedRateModel": 0.05057471264367816,
       "observedRateReference": 0.04888888888888889,
       "denominatorScope": "Krentz estimates 22,500; Diodorus and Xenophon differ on army sizes"
+    },
+    {
+      "scenario": "1st Mantinea",
+      "side": 0,
+      "winner": false,
+      "N": 60,
+      "shares": {
+        "fresh": 0,
+        "spent": 0,
+        "withdrawn": 0.06964285714285715,
+        "routed": 0.5726190476190476,
+        "shattered": 0.35773809523809524
+      },
+      "modelPeople": 10500,
+      "observedDeaths": 1100,
+      "observedRateModel": 0.10476190476190476,
+      "observedRateReference": 0.1375,
+      "denominatorScope": "Krentz estimated 8,000; Sabin nominal total differs"
+    },
+    {
+      "scenario": "1st Mantinea",
+      "side": 1,
+      "winner": true,
+      "N": 60,
+      "shares": {
+        "fresh": 0.3547619047619048,
+        "spent": 0.375,
+        "withdrawn": 0.002380952380952381,
+        "routed": 0.07142857142857142,
+        "shattered": 0.19642857142857142
+      },
+      "modelPeople": 10500,
+      "observedDeaths": 300,
+      "observedRateModel": 0.02857142857142857,
+      "observedRateReference": 0.03333333333333333,
+      "denominatorScope": "Krentz estimated 9,000; Sabin nominal total differs"
+    },
+    {
+      "scenario": "2nd Coronea",
+      "side": 0,
+      "winner": false,
+      "N": 53,
+      "shares": {
+        "fresh": 0,
+        "spent": 0,
+        "withdrawn": 0.08195754716981132,
+        "routed": 0.5831367924528302,
+        "shattered": 0.33490566037735847
+      },
+      "modelPeople": 20000,
+      "observedDeaths": 600,
+      "observedRateModel": 0.03,
+      "observedRateReference": 0.03,
+      "denominatorScope": "Approximate 20,000 in Krentz"
+    },
+    {
+      "scenario": "2nd Coronea",
+      "side": 1,
+      "winner": true,
+      "N": 53,
+      "shares": {
+        "fresh": 0.3383647798742138,
+        "spent": 0.5075471698113208,
+        "withdrawn": 0,
+        "routed": 0.04654088050314465,
+        "shattered": 0.10754716981132076
+      },
+      "modelPeople": 18750,
+      "observedDeaths": 350,
+      "observedRateModel": 0.018666666666666668,
+      "observedRateReference": 0.0175,
+      "denominatorScope": "Approximate 20,000 in Krentz"
     }
   ],
   "fit": {
@@ -188,6 +260,34 @@
         "observedRate": 0.05057471264367816,
         "predictedRate": 0.054529780564263323,
         "predictedDeaths": 1186.0227272727273
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 0,
+        "observedRate": 0.10476190476190476,
+        "predictedRate": 0.13916964285714287,
+        "predictedDeaths": 1461.28125
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 1,
+        "observedRate": 0.02857142857142857,
+        "predictedRate": 0.06429761904761905,
+        "predictedDeaths": 675.125
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 0,
+        "observedRate": 0.03,
+        "predictedRate": 0.13413620283018868,
+        "predictedDeaths": 2682.7240566037735
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 1,
+        "observedRate": 0.018666666666666668,
+        "predictedRate": 0.041836477987421385,
+        "predictedDeaths": 784.433962264151
       }
     ]
   },
@@ -270,6 +370,34 @@
         "observedRate": 0.04888888888888889,
         "predictedRate": 0.05884012539184953,
         "predictedDeaths": 1279.7727272727273
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 0,
+        "observedRate": 0.1375,
+        "predictedRate": 0.15062202380952383,
+        "predictedDeaths": 1581.5312500000002
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 1,
+        "observedRate": 0.03333333333333333,
+        "predictedRate": 0.06760119047619048,
+        "predictedDeaths": 709.8125
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 0,
+        "observedRate": 0.03,
+        "predictedRate": 0.1457989386792453,
+        "predictedDeaths": 2915.978773584906
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 1,
+        "observedRate": 0.0175,
+        "predictedRate": 0.04530503144654088,
+        "predictedDeaths": 849.4693396226415
       }
     ]
   },
@@ -353,6 +481,34 @@
           "observedRate": 0.05057471264367816,
           "predictedRate": 0.050219435736677115,
           "predictedDeaths": 1092.2727272727273
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 0,
+          "observedRate": 0.10476190476190476,
+          "predictedRate": 0.1277172619047619,
+          "predictedDeaths": 1341.03125
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 1,
+          "observedRate": 0.02857142857142857,
+          "predictedRate": 0.06099404761904762,
+          "predictedDeaths": 640.4375
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 0,
+          "observedRate": 0.03,
+          "predictedRate": 0.12247346698113207,
+          "predictedDeaths": 2449.469339622641
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 1,
+          "observedRate": 0.018666666666666668,
+          "predictedRate": 0.038367924528301886,
+          "predictedDeaths": 719.3985849056604
         }
       ]
     },
@@ -435,6 +591,34 @@
           "observedRate": 0.05057471264367816,
           "predictedRate": 0.06390282131661443,
           "predictedDeaths": 1389.8863636363637
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 0,
+          "observedRate": 0.10476190476190476,
+          "predictedRate": 0.15633630952380953,
+          "predictedDeaths": 1641.53125
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 1,
+          "observedRate": 0.02857142857142857,
+          "predictedRate": 0.07858333333333334,
+          "predictedDeaths": 825.125
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 0,
+          "observedRate": 0.03,
+          "predictedRate": 0.14926591981132076,
+          "predictedDeaths": 2985.318396226415
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 1,
+          "observedRate": 0.018666666666666668,
+          "predictedRate": 0.04950943396226415,
+          "predictedDeaths": 928.3018867924528
         }
       ]
     }
@@ -518,6 +702,34 @@
         "observedRate": 0.05057471264367816,
         "predictedRate": 0.054529780564263323,
         "predictedDeaths": 1186.0227272727273
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 0,
+        "observedRate": 0.10476190476190476,
+        "predictedRate": 0.13916964285714287,
+        "predictedDeaths": 1461.28125
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 1,
+        "observedRate": 0.02857142857142857,
+        "predictedRate": 0.06429761904761905,
+        "predictedDeaths": 675.125
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 0,
+        "observedRate": 0.03,
+        "predictedRate": 0.13413620283018868,
+        "predictedDeaths": 2682.7240566037735
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 1,
+        "observedRate": 0.018666666666666668,
+        "predictedRate": 0.041836477987421385,
+        "predictedDeaths": 784.433962264151
       }
     ]
   },
@@ -653,6 +865,94 @@
           "rate": 0.10021943573667712
         }
       ]
+    },
+    {
+      "scenario": "1st Mantinea",
+      "side": 0,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.06975892857142857
+        },
+        {
+          "p": 1,
+          "rate": 0.13916964285714287
+        },
+        {
+          "p": 1.5,
+          "rate": 0.20858035714285714
+        },
+        {
+          "p": 2,
+          "rate": 0.27799107142857143
+        }
+      ]
+    },
+    {
+      "scenario": "1st Mantinea",
+      "side": 1,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.035904761904761905
+        },
+        {
+          "p": 1,
+          "rate": 0.06429761904761905
+        },
+        {
+          "p": 1.5,
+          "rate": 0.09269047619047618
+        },
+        {
+          "p": 2,
+          "rate": 0.12108333333333333
+        }
+      ]
+    },
+    {
+      "scenario": "2nd Coronea",
+      "side": 0,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.06727299528301887
+        },
+        {
+          "p": 1,
+          "rate": 0.13413620283018868
+        },
+        {
+          "p": 1.5,
+          "rate": 0.2009994103773585
+        },
+        {
+          "p": 2,
+          "rate": 0.2678626179245283
+        }
+      ]
+    },
+    {
+      "scenario": "2nd Coronea",
+      "side": 1,
+      "pursuit": [
+        {
+          "p": 0.5,
+          "rate": 0.0259937106918239
+        },
+        {
+          "p": 1,
+          "rate": 0.041836477987421385
+        },
+        {
+          "p": 1.5,
+          "rate": 0.05767924528301887
+        },
+        {
+          "p": 2,
+          "rate": 0.07352201257861635
+        }
+      ]
     }
   ],
   "oldPolicyComparison": [
@@ -685,10 +985,30 @@
       "scenario": "Nemea",
       "side": 1,
       "oldMediumFatalityRate": 0.0430564263322884
+    },
+    {
+      "scenario": "1st Mantinea",
+      "side": 0,
+      "oldMediumFatalityRate": 0.11055059523809524
+    },
+    {
+      "scenario": "1st Mantinea",
+      "side": 1,
+      "oldMediumFatalityRate": 0.04858333333333333
+    },
+    {
+      "scenario": "2nd Coronea",
+      "side": 0,
+      "oldMediumFatalityRate": 0.10734375
+    },
+    {
+      "scenario": "2nd Coronea",
+      "side": 1,
+      "oldMediumFatalityRate": 0.033232704402515724
     }
   ],
   "notes": [
-    "Marathon held entirely out of fitting; non-hoplite opposition and asymmetric fatalities, denominator uncertain.",
+    "Marathon, First Mantinea and Second Coronea held entirely out of fitting. Marathon is out-of-domain with asymmetric fatalities, denominator uncertain; Coronea is an atypical low-loss battle.",
     "Two battles/four rows do not identify status-specific rates; grid ranges, prior and fatality-ratio constraint are subjective. Near-fit grid is sensitivity, not confidence interval.",
     "Reference denominators sensitivity changes target rates but simulator denominators remain nominal whole armies; neither is exact exposure matching.",
     "The historical observations are deaths, not permanent disability, wounded or missing. Policy first component is historical fatality proxy only; do not relabel disability estimates as observed.",
