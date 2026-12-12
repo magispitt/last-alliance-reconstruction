@@ -62,10 +62,10 @@ function buildBoard(core){
     if(enteredOccupied&&mustAlign!==null&&a.facing!==mustAlign)fail("must align with occupied zone");
     let old=facing,newf=a.facing,delta=(newf-old+4)%4;removeScythed(zone,"scythed-facing-change");
     let initial=zone===start&&!moved&&!turned;
-    let about=initial&&delta===2&&remaining().every(u=>sub(u)!=="HO")&&!enemy(step(zone,(old+1)%4))&&!enemy(step(zone,(old+3)%4));
+    let about=initial&&delta===2&&!enemy(step(zone,(old+1)%4))&&!enemy(step(zone,(old+3)%4));
     if(about){let back=step(zone,newf);if(valid(back)&&(enemy(back)||near(back).some(enemy)))about=false}
     let faceAttack=initial&&!enemy(step(zone,initialFacing))&&enemy(step(zone,newf))&&actions[i+1]?.kind==="attack";
-    let charges=us.map((u,k)=>{if(about||faceAttack)return 0;if(free[k]>0){free[k]--;return 0}return 1});
+    let charges=us.map((u,k)=>{if(about&&sub(u)!=="HO"||faceAttack)return 0;if(free[k]>0){free[k]--;return 0}return 1});
     pay(charges);facing=newf;turned=true;if(enteredOccupied)mustAlign=null;
     if(remaining().length&&friendly(zone).some(u=>u.facing!==facing)&&actions[i+1]?.kind!=="move")fail("cannot leave incompatible facing in occupied zone");
    } else if(a.kind==="move"){
