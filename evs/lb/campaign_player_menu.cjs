@@ -51,13 +51,32 @@ function play(initial,api,io){
  function reportCounts(c,n){say(c.profile+" "+(c.role??c.label??"")+" side "+c.side+" | "+n+" physical "+c.domain);if(!yes("Assess this component"))return null;let counts={},left=n;for(let k of B.allowed(c.domain).filter(k=>k!=="unassessed")){if(!left)break;let q=num(k,0,0,left);if(q)counts[k]=q;left-=q}if(left)say(left+" remain unassessed");return {componentId:c.id,counts,evidence:text("Assessment evidence","Manual tabletop/referee assessment")}}
  function reports(cs){return cs.map(c=>reportCounts(c,c.quantity)).filter(Boolean)}
  function buildBattle(){
- if(w.actor!==null)throw Error("Switch to referee for joint battle orders");let mode=opt("Battle preparation",["Guided ordinary battle","Advanced source request file"]),request,groups,componentGroups,musterEvidence;
- if(mode==="Guided ordinary battle"){
+ if(w.actor!==null)throw Error("Switch to referee for joint battle orders");let mode=opt("Battle preparation",["Guided battle","Advanced source request file"]),request,groups,componentGroups,musterEvidence;
+ if(mode==="Guided battle"){
   let h=hex("Encounter hex",st().hexes.filter(h=>st().groups.filter(g=>g.hex===h.id).length>=2)),gs=st().groups.filter(g=>g.hex===h.id),g0=grp("Side 0 army",gs),g1=grp("Side 1 army",gs.filter(g=>g.owner!==g0.owner)),system=opt("Battle system",["SBG","WotR","LB"]),id=text("Battle ID","battle-"+(st().engagements.length+1)),selected=[];
-  for(let [side,g] of [[0,g0],[1,g1]]){let a=C.lots(w,{place:"group:"+g.id,status:"ready"}).filter(l=>l.cohort.kind==="ordinary"&&!l.cohort.roleStockId);selected.push(...moves(a).map(x=>({...x,side})))}
-  let mounted=selected.some(x=>{let l=C.lots(w).find(l=>l.id===x.lotId);return ["HC","LC","CA"].includes(l.cohort.code.slice(1))}),muster=mounted?yes("Confirm actual paired mounts at selected armies"):false;if(mounted&&!muster)throw Error("Mount muster required");if(muster)musterEvidence=text("Current mount muster evidence");
+  let packages=[],cat=require("./evs_tactical_manifest.cjs").catalog(api.ledger);
+  for(let [side,g] of [[0,g0],[1,g1]]){
+   let a=C.lots(w,{place:"group:"+g.id,status:"ready"}),personnel=a.filter(l=>l.cohort.kind==="ordinary"||system!=="LB"&&l.cohort.roleStockId);
+   say("Select side "+side+" from "+g.id);
+   if(personnel.length&&yes("Commit ordinary/specialist personnel",true))selected.push(...moves(personnel).map(x=>({...x,side})));
+   if(system!=="LB"){
+    let remaining=new Map(a.map(l=>[l.id,l.quantity]));
+    const chooseParts=(p,filter,required)=>{let result=[];while(required){let l=ll(p,a.filter(x=>remaining.get(x.id)>0&&filter(x)).map(x=>({...x,quantity:remaining.get(x.id)})));let q=num("Quantity",Math.min(required,l.quantity),1,Math.min(required,l.quantity));remaining.set(l.id,l.quantity-q);result.push({lotId:l.id,quantity:q});required-=q}return result};
+    while(yes("Commit hero, creature or equipment package")){
+     let l=ll("Special principal",a.filter(l=>remaining.get(l.id)>0&&cat.some(c=>c.id===l.cohort.stockId&&!c.includedInOrdinary&&c.modes.includes("encounter"))).map(l=>({...l,quantity:remaining.get(l.id)}))),r=cat.find(c=>c.id===l.cohort.stockId),q=num("Quantity",l.quantity,1,l.quantity);remaining.set(l.id,l.quantity-q);
+     let p={id:"asset-"+(packages.length+1),primary:{lotId:l.id,quantity:q,side},evidence:text("Current package/location evidence")};
+     if(r.crewPer)p.crewParts=chooseParts("Matching crew",x=>x.cohort.kind==="crew"&&x.cohort.faction===r.faction&&(r.kind==="mumak"?x.cohort.profile==="mumcrew":x.cohort.profile===r.profile&&x.cohort.sourceRow===r.sourceRow),q*r.crewPer);
+     if(r.requiresTroll)p.trollParts=chooseParts("Existing Troll operators",x=>x.cohort.kind==="giant"&&x.cohort.profile==="troll",q);
+     if(r.kind==="marauder")p.riderParts=chooseParts("Existing Marauder riders",x=>x.cohort.kind==="marauderCrew",3*q);
+     if(r.kind==="chariot"){p.horsesPerVehicle=Number(opt("Horses per vehicle",["2","4"]));let z=chooseParts("Registered draft horse pool",x=>x.cohort.kind==="draft",q*p.horsesPerVehicle);if(z.length!==1)throw Error("Use a single registered draft lot for this package");p.draft=z[0]}
+     if(r.kind==="broodling")p.parentEncounter=opt("Parent queen/Shelob package ID",packages.filter(x=>x.primary.side===side).map(x=>x.id));
+     packages.push(p)
+    }
+   }
+  }
+  let mounted=selected.some(x=>{let l=C.lots(w).find(l=>l.id===x.lotId);return ["HC","LC","CA"].includes(l.cohort.code.slice(1))}),muster=mounted?yes("Confirm actual paired mounts at selected armies"):false;if(mounted&&!muster)throw Error("Mount muster required");if(muster||packages.length)musterEvidence=text("Current mount/package muster evidence");
   let opts={muster};if(system==="LB"){opts.M=num("LB scale M",1,1);opts.rounding=opt("Packet rounding",["strict","nearest"])}
-  let p=C.ordinaryRequest(w,api.ledger,system,id,h.id,selected,opts);
+  let p=system==="LB"?C.ordinaryRequest(w,api.ledger,system,id,h.id,selected,opts):C.tabletopRequest(w,api.ledger,system,id,h.id,selected,packages,muster);
   if(system==="LB"){say(p.allocation.sides);if(yes("Place counters manually before start")){let units=p.allocation.units.map(u=>{say(u.id+" "+u.code+" side "+u.side);let zone=num("Zone (-1=undeployed)",-1,-1,19);return {...u,zone:zone<0?null:zone,facing:zone<0?null:num("Facing 0=N,1=E,2=S,3=W",u.side?0:2,0,3)}});opts.config={startTurn:1,AL:num("Attack limit",4,3,5),units};p=C.ordinaryRequest(w,api.ledger,system,id,h.id,selected,opts)}}
   ({request,groups,componentGroups}=p);
  }else{
