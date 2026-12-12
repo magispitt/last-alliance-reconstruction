@@ -118,7 +118,7 @@ function stepDraft(d,action,refs){
  }
  t.actions.push(cp(action));return t
 }
-function draft(w,id,action,refs){manifest(w,id);let x=startDraft(w,id),d=find(x.drafts,id),t=stepDraft(d,action,refs);return {...x,drafts:x.drafts.map(a=>a.id===id?t:a)}}
+function draft(w,id,action,refs){manifest(w,id);let x=startDraft(w,id),d=find(x.drafts,id),t=stepDraft(d,action,refs);if(action.kind==="pack")U.validateRosterRoles(w.state.roster,t.fates.manifest,t.rosters[action.scope],refs);return {...x,drafts:x.drafts.map(a=>a.id===id?t:a)}}
 function settle(w,ledger,refs,id,custody,capturePlaces){
  let d=find(w.drafts,id);ok(d?.fates.finalized,"finalize draft first");return order(w,ledger,refs,{kind:"settle",battleId:id,settlement:F.exportSettlement(d.fates),custody,capturePlaces})
 }
