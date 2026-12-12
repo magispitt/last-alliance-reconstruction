@@ -42,7 +42,35 @@ function replay(G){
  ok("p81 both lead skirmishers spent",s.units.find(u=>u.id==="R-sk-1").status==="spent"&&s.units.find(u=>u.id==="C-li-1").status==="spent");
  ok("p81 seven ordinary commands remain",s.commands===7);
  act("Roman centre rear legionaries forward",ids("R-leg-",4,9),[M]);act("Roman left rear legionaries forward",ids("R-leg-",10,12),[M]);ok("p81 three commands remain",s.commands===3);
- return {status:"Partial source replay, not complete Cannae game. Printed dice sums decomposed into arbitrary valid pairs; unreported leads/guard choice and individual order inferred and explicitly recorded. Stops before remainder of Roman turn 2.",fixture:f,checks,steps,romanEnd,turnOne,partialTurnTwo:snap(),combat:r}
+ let firstCombat=r,partialTurnTwo=snap();
+ // Printed p82: Roman right rear joins line, commander relocates to centre.
+ act("Roman right rear legionaries forward",ids("R-leg-",1,3),[M]);
+ G.moveCommander(s,"Paullus",7);ok("p82 two ordinary commands remain",s.commands===2);
+ act("Roman right cavalry attacks",["R-horse-1"],[A]);
+ let queue=[4,4];const die=()=>{if(!queue.length)throw Error("unpublished die required");return queue.shift()};
+ let rr=G.attack(s,x=>({id:x.choices[0].id}),{die,chooseRally:()=>false});
+ ok("p82 Roman right cavalry hits Celtic lead",rr[0].hits===1&&rr[0].delta===2&&s.units.find(u=>u.id==="C-hc-1").status==="spent"&&s.commands===1&&queue.length===0);
+ G.finish(s,{chooseLead:(us,z)=>z===9?"R-horse-3":us[0].id});
+ ok("p82 spent LI no longer leads Roman centre",s.leads[7]!=="R-sk-1");
+ G.begin(s,2);ok("p82 Punic ten commands",s.commands===10);
+ act("Hasdrubal cavalry attack",["C-vhc-1","C-vhc-2","C-hc-1"],[A]);
+ queue=[2,3,3,3,3];
+ let cavalry=G.attack(s,x=>({id:x.performed.length?"C-vhc-2":"C-vhc-1",bonus:x.performed.length>0}),{die,chooseAllOut:()=>true,advance:()=>["C-vhc-1","C-vhc-2","C-hc-1"]});
+ ok("p82 Hasdrubal double bonus and second horse all-out",cavalry.length===2&&cavalry[0].delta===1&&cavalry[1].delta===0&&cavalry[1].allOut&&queue.length===0);
+ ok("p82 Roman horse shattered and three Punic horse advance",s.units.find(u=>u.id==="R-horse-1").status==="shattered"&&s.units.filter(u=>["C-vhc-1","C-vhc-2","C-hc-1"].includes(u.id)).every(u=>u.zone===5)&&s.commands===8);
+ act("Punic reserve Celtic horse follow",["C-hc-2"],[T(0),M]);ok("p82 seven commands remain",s.commands===7);
+ act("Punic left infantry advance",["C-vhi-1","C-vhi-2","C-hi-2","C-hi-3"],[M]);
+ act("Punic rear centre infantry advance",["C-hi-4","C-hi-5"],[M],{commander:"Hannibal"});
+ act("Punic right infantry advance",["C-vhi-3","C-vhi-4","C-hi-6","C-li-2"],[M]);
+ ok("p82 three commands remain after infantry moves",s.commands===3);
+ act("Numidians attack",["C-lc-1","C-lc-2"],[A]);
+ queue=[2,3,5,5,2,3];
+ let numidians=G.attack(s,x=>({id:x.choices[0].id,bonus:x.performed.length===0}),{die,chooseAllOut:()=>true,chooseRally:()=>true,chooseDefender:us=>us.find(u=>u.id==="R-horse-2")?.id??us[0].id});
+ ok("p82 Numidian first misses, second half-weight all-out",numidians.length===2&&numidians[0].delta===-2&&numidians[1].delta===0&&numidians[1].allOut&&queue.length===0);
+ ok("p82 Varro failed rally and became lead",s.leads[9]==="R-horse-2"&&s.history.some(e=>e.event==="rally"&&e.general==="Varro"&&!e.success)&&s.commands===0);
+ G.finish(s);let turnTwo=snap();
+
+ return {status:"Partial source replay, not complete Cannae game. Printed dice sums decomposed into arbitrary valid pairs; unreported leads/guard choice and individual order inferred and explicitly recorded. Stops at end of turn 2. Hannibal accompanies centre infantry as inferred from narrative; lead choices and dice pair decompositions are explicit reconstructions.",fixture:f,checks,steps,romanEnd,turnOne,partialTurnTwo,turnTwo,combat:{firstCombat,romanCavalry:rr,hasdrubal:cavalry,numidians}}
 }
 module.exports={cannae,replay};
 if(require.main===module)process.stdout.write(JSON.stringify(replay(require("./native_game.cjs")),null,2)+"\n");
