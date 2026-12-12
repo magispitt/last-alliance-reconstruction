@@ -70,6 +70,14 @@ function build(ledger,campaign,battleId,scale,config,opt={}){
   if(p.unrepresented){ok(!ref.includedInOrdinary&&ref.kind!=="pairedMount","unallocated embedded/mount commitment must be released or assigned");
    add({id:JSON.stringify(["specialReserve",ref.id]),stockId:ref.id,side:p.side,scope:"reserve",target:null,quantity:p.unrepresented,kind:ref.kind,domain:domain(ref),faction:ref.faction,profile:ref.profile??ref.label,label:ref.label,origin:"special"});}
  }
+ // A secondary tabletop encounter may combine several package assignments and
+ // detached ordinary participants. Detached ordinary membership must come from
+ // unrepresented reserves, never an LB counter that also fights in the main battle.
+ let declaredHandoffs=assignments.filter(x=>["encounter","siege"].includes(x.mode)),groups=opt.handoffGroups??{},handoffLinks=opt.handoffLinks??{};
+ for(let [id,leader] of Object.entries(groups)){let x=declaredHandoffs.find(a=>a.id===id),y=declaredHandoffs.find(a=>a.id===leader);ok(!tabletopOnly&&x&&y&&x.system===y.system&&!x.parentEncounter&&!y.parentEncounter&&!groups[leader]&&id!==leader,"invalid handoff grouping");for(let row of rows.filter(r=>r.scope==="handoff:"+id))row.scope="handoff:"+leader;}
+ for(let [id,ls] of Object.entries(handoffLinks)){let x=declaredHandoffs.find(a=>a.id===id);ok(!tabletopOnly&&x&&!x.parentEncounter&&!groups[id]&&Array.isArray(ls)&&ls.length,"invalid detached encounter links");
+  for(let [j,l] of ls.entries()){let row=rows.find(r=>r.id===l.componentId);ok(row&&row.scope==="reserve","secondary engagement requires detached reserve membership");split(row,l.quantity,{id:JSON.stringify(["handoffOrdinary",id,j]),scope:"handoff:"+id,target:null});}
+ }
  // Mounts are a separate physical row per ordinary rider component, including
  // reserves. Existing reservation explicitly confirmed readiness. Declared v50a
  // mount allocations must match rider faction and host exactly when supplied.
@@ -87,12 +95,12 @@ function build(ledger,campaign,battleId,scale,config,opt={}){
  // Each external draft stock needs a unique source identity for this local
  // manifest; persistent draft availability is not established by this check.
  ok(new Set(components.filter(r=>r.origin==="external").map(r=>r.stockId)).size===components.filter(r=>r.origin==="external").length,"duplicate external draft stock ID");
- let scopes=[{id:"main",system:mainSystem},...assignments.filter(x=>!tabletopOnly&&["encounter","siege"].includes(x.mode)).map(x=>({id:"handoff:"+x.id,system:x.system,reason:x.reason,parent:x.parentEncounter?"handoff:"+x.parentEncounter:null}))];
+ let scopes=[{id:"main",system:mainSystem},...assignments.filter(x=>!tabletopOnly&&["encounter","siege"].includes(x.mode)).map(x=>({id:"handoff:"+x.id,system:x.system,reason:x.reason,parent:x.parentEncounter?"handoff:"+(groups[x.parentEncounter]??x.parentEncounter):groups[x.id]?"handoff:"+groups[x.id]:null}))];
  // A broodling encounter is part of its parent engagement, not a second battle.
  for(let h of scopes.filter(x=>x.parent)){ok(scopes.some(x=>x.id===h.parent&&!x.parent&&x.system===h.system),"invalid parent scope");for(let r of components.filter(r=>r.scope===h.id))r.scope=h.parent}
  scopes=scopes.filter(x=>!x.parent);
  ok([0,1].every(side=>components.some(r=>r.side===side&&r.scope==="main")),"both sides need main-battle components");
- return {schema:"EVS-battle-components-v1",battleId,day:reservation.day,location:reservation.location,scopes,components,config:tabletopOnly?null:copy(config),ordinaryAllocation:copy(a),notes:["Battle-local only: draft pools are caller supplied, ordinary quality/role identity and paired mount readiness explicitly linked.","No combat state is a medical diagnosis. Other-system encounters require separate results."]};
+ return {schema:"EVS-battle-components-v1",battleId,day:reservation.day,location:reservation.location,scopes,components,config:tabletopOnly?null:copy(config),specialAssignments:copy(assignments),ordinaryAllocation:copy(a),notes:["Battle-local only: draft pools are caller supplied, ordinary quality/role identity and paired mount readiness explicitly linked.","No combat state is a medical diagnosis. Other-system encounters require separate results."]};
 }
 // Small tabletop engagements do not need to meet LB's minimum counter count.
 // Build a local, source-checked reservation without claiming campaign availability.
