@@ -1,0 +1,1454 @@
+// Generated from evs/lb; do not edit. See build_browser.cjs.
+globalThis.EVSRegister("campaign_player.cjs",function(module,exports,require){
+"use strict";
+// Player workspace. Engine remains authoritative; drafts are not campaign changes.
+const S=require("./strategic_campaign.cjs"),U=require("./unified_roster.cjs"),K=require("./campaign_commitment.cjs"),P=require("./tabletop_roster.cjs"),F=require("./battle_fates.cjs"),B=require("./battle_components.cjs");
+const cp=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ok=(v,m)=>{if(!v)throw Error(m)},find=(a,id)=>a.find(x=>x.id===id),nat=n=>Number.isSafeInteger(n)&&n>=0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+function create(state){S.validate(state);return {schema:"EVS-player-workspace-v1",state:cp(state),actor:null,drafts:[]}}
+function select(w,actor){ok(actor===null||w.state.factions.includes(actor),"unknown faction");return {...w,actor}}
+const lot=(s,id)=>find(s.roster.lots,id),group=(s,id)=>find(s.groups,id),site=(s,id)=>find(s.sites,id),ownerOf=(s,p)=>p?.startsWith("group:")?group(s,p.slice(6))?.owner:p?.startsWith("site:")?site(s,p.slice(5))?.owner:null;
+function authorize(w,e){
+ let a=w.actor,s=w.state;if(a===null)return;
+ let own=x=>ok(x===a,"switch to owning faction or referee for this order"),lots=ms=>{for(let m of ms??[])own(lot(s,m.lotId)?.owner)};
+ switch(e.kind){
+ case "march":case "retreat":case "occupy":case "siege":case "depot":case "split":own(group(s,e.group)?.owner);break;
+ case "merge":own(group(s,e.group)?.owner);own(group(s,e.into)?.owner);break;
+ case "form":case "garrison":case "recruit":case "deploy":case "draft":own(site(s,e.site)?.owner);lots(e.moves);break;
+ case "load":case "unload":case "disband":own(group(s,e.group)?.owner);own(site(s,e.site)?.owner);break;
+ case "freight":own(site(s,e.from)?.owner);own(site(s,e.to)?.owner);break;
+ case "transfer":own(ownerOf(s,e.from));own(ownerOf(s,e.to));lots(e.moves);break;
+ case "disposition":lots(e.moves);break;
+ case "schedule":lots(e.plans);break;
+ case "cancel-plan":own(lot(s,find(s.roster.plans,e.planId)?.lotId)?.owner);break;
+ case "lift-siege":own(find(s.sieges,e.siege)?.attacker);own(e.actor);break;
+ case "permission":own(e.owner);break;
+ default:throw Error("joint/referee order: switch to referee");
+ }
+}
+function order(w,ledger,refs,input){
+ let e={...cp(input),id:input.id??(()=>{let n=w.state.events.length+1;while(w.state.events.some(e=>e.id==="order-"+n))n++;return "order-"+n})(),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
+ authorize(w,e);let state=S.apply(w.state,ledger,refs,e);
+ return {...w,state,drafts:w.drafts.filter(d=>find(state.engagements,d.id)?.status==="reserved")}
+}
+function lots(w,{place,owner,status,query}={}){
+ let s=w.state,ix=new Map(s.roster.cohorts.map(c=>[c.id,c])),q=(query??"").toLowerCase();
+ return s.roster.lots.filter(l=>(place===undefined||place==="unplaced"&&!l.place||l.place===place)&&(!owner||l.owner===owner||l.custodian===owner)&&(!status||l.status===status)).map(l=>({...cp(l),cohort:cp(ix.get(l.cohortId))})).filter(l=>!q||[l.owner,l.custodian,l.cohort.profile,l.cohort.label,l.cohort.code,l.cohort.kind].join(" ").toLowerCase().includes(q))
+}
+function map(w,center,radius=3){
+ let s=w.state,h=find(s.hexes,center);ok(h&&nat(radius)&&radius<=12,"map center/radius invalid");
+ let symbols={open:".",forest:"F",hills:"h",mountain:"^",wetland:"~",water:"W",tundra:"t",desolation:"d",review:"?"},ix=new Map(s.hexes.map(x=>[x.id,x])),cells=[];
+ for(let r=h.r-radius;r<=h.r+radius;r++){let row=[];for(let q=h.q-radius;q<=h.q+radius;q++){
+  let x=ix.get(S.hexId(q,r));if(!x||S.dist(h,x)>radius){row.push(null);continue}
+  let gs=s.groups.filter(g=>g.hex===x.id),d=s.sites.find(d=>d.hex===x.id);row.push({...cp(x),symbol:(symbols[x.terrain]??"?")+(d?"S":" ")+(gs.length?"A":" "),site:d?.id??null,groups:gs.map(g=>g.id)});}
+ cells.push(row)}
+ return {center,radius,cells,legend:"F forest, h hills, ^ mountain, ~ wetland, W water, t tundra, d desolation, ? review, . open; S site, A army"}
+}
+function manifest(w,id){let b=find(w.state.roster.battles,id);ok(b?.status==="reserved","active battle required");return b.manifest}
+function battleOrder(w,ledger,refs,request,groups,componentGroups,musterEvidence){
+ let m=U.buildManifest(ledger,request),s=w.state,owners={},sides=[[],[]];
+ for(let c of m.components){let g=group(s,componentGroups[c.id]);ok(g&&groups.includes(g.id),"assign each component to actual group");if(!sides[c.side].includes(g.owner))sides[c.side].push(g.owner);if(g.owner!==c.faction)owners[c.id]=g.owner}
+ let input={kind:"battle",request,groups,sides,componentGroups,owners,musterEvidence:musterEvidence??null};
+ // Full engine dry run, not a second independent availability rule.
+ let trial=order(w,ledger,refs,input);return {input,manifest:m,trial}
+}
+function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",maxDistortion=.2,muster=false,config}={}){
+ let ordinary=[],mapping=new Map(),s=w.state;ok(["LB","SBG","WotR"].includes(system),"unknown battle system");
+ for(let x of selected){let l=lot(s,x.lotId),c=l&&find(s.roster.cohorts,l.cohortId);ok(l&&l.status==="ready"&&l.place?.startsWith("group:")&&c.kind==="ordinary"&&!c.roleStockId&&nat(x.quantity)&&x.quantity>0&&x.quantity<=l.quantity&&[0,1].includes(x.side),"ordinary guided selection requires ready ordinary lot");
+ let g=l.place.slice(6),prior=ordinary.find(p=>p.stockId===c.stockId);ok(!prior||prior.side===x.side&&mapping.get(c.stockId)===g,"one source stock per group in guided request; merge groups first");
+ if(!prior){ordinary.push({stockId:c.stockId,quantity:x.quantity,side:x.side,...(["HC","LC","CA"].includes(c.code.slice(1))?{mountReadinessConfirmed:muster}:{})});mapping.set(c.stockId,g)}else prior.quantity+=x.quantity
+ }
+ ok(new Set(selected.map(x=>x.lotId)).size===selected.length,"duplicate lot selection");
+ let request={system,id,day:s.day,location:hex,ordinary},allocation=null;
+ if(system==="LB"){
+  let reservation={id,day:s.day,location:hex,reason:"Manual ordinary battle",commitments:ordinary},scale={M,rounding,maxDistortion},base=K.reserve(K.create(ledger,{assumption:"Preview only",day:s.day}),reservation);
+  allocation=K.allocate(base,id,scale);ok(allocation.eligible,"LB minimum not met; change scale or use tabletop");
+  request={system,reservation,scale,config:config??{startTurn:1,AL:4,units:allocation.units}}
+ }
+ let m=U.buildManifest(ledger,request),componentGroups={};
+ for(let c of m.components){let g=mapping.get(c.stockId);if(c.riderComponent)g=componentGroups[c.riderComponent];ok(g,"guided component mapping failed");componentGroups[c.id]=g}
+ return {request,allocation,manifest:m,componentGroups,groups:[...new Set(mapping.values())]}
+}
+// Guided local tabletop selection, including embedded roles, named heroes
+// and standalone creatures. Multipart companion membership is explicit.
+function tabletopRequest(w,ledger,system,id,hex,selected,packages=[],muster=false){
+ ok(["SBG","WotR"].includes(system),"tabletop system required");
+ let s=w.state,T=require("./evs_tactical_manifest.cjs"),cat=T.catalog(ledger),ordinary=[],allocations=[],commitments=[],links={},draftTeams={},mapping=new Map(),used=new Map(),groupMap=new Map();
+ function get(x){let l=lot(s,x.lotId),c=l&&find(s.roster.cohorts,l.cohortId);ok(l?.status==="ready"&&l.place?.startsWith("group:")&&group(s,l.place.slice(6))?.hex===hex&&nat(x.quantity)&&x.quantity>0&&[0,1].includes(x.side),"local ready selection required");
+  let n=(used.get(l.id)??0)+x.quantity;ok(n<=l.quantity,"selected lot overdraw");used.set(l.id,n);return {l,c,g:l.place.slice(6)}}
+ function setGroup(stock,g,side){let k=JSON.stringify([stock,side]),old=groupMap.get(k);ok(!old||old===g,"same source must be in one participating group; merge first");groupMap.set(k,g)}
+ function addSpecial(stock,quantity,side,g){let r=find(cat,stock);ok(r,"unknown special stock");let p=commitments.find(x=>x.stockId===stock);ok(!p||p.side===side,"same source on opposing sides");if(p)p.quantity+=quantity;else commitments.push({stockId:stock,quantity,side,locationEvidence:"Explicit local ready lot selection",mobilizationConfirmed:true});setGroup(stock,g,side);return {stockId:stock,quantity}}
+ for(let x of selected){let {l,c,g}=get(x);ok(c.code&&(c.kind==="ordinary"||c.roleStockId),"select ordinary/embedded personnel");
+  let p=ordinary.find(x=>x.stockId===c.stockId);ok(!p||p.side===x.side,"same stock on opposing sides");if(p)p.quantity+=x.quantity;else ordinary.push({stockId:c.stockId,quantity:x.quantity,side:x.side,...(["HC","LC","CA"].includes(c.code.slice(1))?{mountReadinessConfirmed:muster}:{})});setGroup(c.stockId,g,x.side);
+  if(c.roleStockId){let a=allocations.find(a=>a.parts[0].stockId===c.roleStockId&&a.side===x.side);if(!a){a={id:"role-"+(allocations.length+1),mode:"encounter",side:x.side,system,reason:"Explicit local specialist",parts:[{stockId:c.roleStockId,quantity:0}]};allocations.push(a)}
+   a.parts[0].quantity+=x.quantity;addSpecial(c.roleStockId,x.quantity,x.side,g);
+   let k=JSON.stringify([a.id,c.roleStockId]),ls=links[k]??[],row=JSON.stringify(["ordinary",null,c.stockId,ordinary.indexOf(ordinary.find(p=>p.stockId===c.stockId))]);let old=ls.find(l=>l.componentId===row);if(old)old.quantity+=x.quantity;else ls.push({componentId:row,quantity:x.quantity});links[k]=ls
+  }
+ }
+ for(let p of packages){let x=p.primary,{c,g}=get(x),r=find(cat,c.stockId);ok(r?.modes.includes("encounter")&&!r.includedInOrdinary,"primary requires encounter-capable special source");
+  let a={id:p.id??"asset-"+(allocations.length+1),side:x.side,mode:"encounter",system,reason:p.reason??"Explicit local special asset",parts:[addSpecial(c.stockId,x.quantity,x.side,g)]};
+  for(let [k,kind] of [["crewParts","crew"],["trollParts","giant"],["riderParts","marauderCrew"]])if(p[k]?.length){a[k]=p[k].map(y=>{let z=get({...y,side:x.side});ok(z.c.kind===kind&&z.g===g,"package companion must be co-located in same army");return addSpecial(z.c.stockId,y.quantity,x.side,g)})}
+  if(r.crewPer){a.crewConfirmed=x.quantity*r.crewPer;a.crewEvidence=p.evidence}
+  if(r.kind==="chariot"){let y=p.draft,z=get({...y,side:x.side});ok(z.c.kind==="draft"&&z.g===g,"local draft pool required");a.horsesPerVehicle=p.horsesPerVehicle;a.draughtConfirmed=y.quantity;a.draughtEvidence=p.evidence;draftTeams[a.id]={stockId:z.c.stockId,quantity:y.quantity,faction:z.c.faction,evidence:p.evidence};setGroup(z.c.stockId,g,x.side)}
+  if(p.parentEncounter)a.parentEncounter=p.parentEncounter;
+  allocations.push(a)
+ }
+ let request={system,id,day:s.day,location:hex,ordinary,specialCommitments:commitments,specialAllocations:allocations,options:{embeddedLinks:links,draftTeams}},m=U.buildManifest(ledger,request),componentGroups={};
+ for(let c of m.components){let g=c.riderComponent?componentGroups[c.riderComponent]:groupMap.get(JSON.stringify([c.roleStockId??c.stockId,c.side]));ok(g,"unmapped special component");componentGroups[c.id]=g}
+ return {request,manifest:m,componentGroups,groups:[...new Set(Object.values(componentGroups))]}
+}
+function tactical(config){
+ let M=require("./manual_session.cjs"),A=require("./tactical_ai.cjs"),Q=require("./tactical_session.cjs");
+ if(config.evsTactical){let G=require("./native_game.cjs").withExperiment(require("./evs_tactical_rules.cjs"));M=M.withGame(G);A=A.withGame(G);Q=Q.withSession(A,M)}
+ return {M,A,Q}
+}
+function startDraft(w,id){let m=manifest(w,id);if(find(w.drafts,id))return w;return {...w,drafts:[...w.drafts,{id,actions:[],fates:F.start(m),rosters:{},transcript:null}]}}
+function stepDraft(d,action,refs){
+ let t=cp(d),f=t.fates,m=f.manifest,e={id:"assessment-"+(f.events.length+1),day:f.day,reason:action.reason??"Manual battle assessment",...cp(action.event??{})};
+ switch(action.kind){
+ case "pack":ok(f.scopes.find(x=>x.id===action.scope)?.status==="open","scope closed");t.rosters[action.scope]=P.pack(m,action.scope,refs,action.plan);break;
+ case "transcript":{ok(f.scopes[0].system==="LB"&&f.scopes[0].status==="open"&&same(action.document.config,m.config),"wrong or closed tactical scenario");let {M}=tactical(m.config);t.transcript=M.exportSession(M.replay(action.document));break}
+ case "tabletop":ok(t.rosters[action.scope],"pack roster first");t.fates=F.recordTabletop(f,t.rosters[action.scope],e);break;
+ case "LB":ok(t.transcript,"play/import tactical transcript first");t.fates=F.recordLB(f,t.transcript,e);break;
+ case "cancel-scope":t.fates=F.cancel(f,action.scope,e);break;
+ case "reserves":t.fates=F.assessReserves(f,e);break;
+ case "finalize":t.fates=F.finalize(f,e);break;
+ case "transfer":t.fates=F.transfer(f,e);break;
+ case "schedule":t.fates=F.schedule(f,e);break;
+ case "cancel-plan":t.fates=F.cancelPlan(f,e);break;
+ case "muster":t.fates=F.muster(f,e);break;
+ default:throw Error("unknown draft action")
+ }
+ t.actions.push(cp(action));return t
+}
+function draft(w,id,action,refs){manifest(w,id);let x=startDraft(w,id),d=find(x.drafts,id),t=stepDraft(d,action,refs);if(action.kind==="pack")U.validateRosterRoles(w.state.roster,t.fates.manifest,t.rosters[action.scope],refs);return {...x,drafts:x.drafts.map(a=>a.id===id?t:a)}}
+function settle(w,ledger,refs,id,custody,capturePlaces){
+ let d=find(w.drafts,id);ok(d?.fates.finalized,"finalize draft first");return order(w,ledger,refs,{kind:"settle",battleId:id,settlement:F.exportSettlement(d.fates),custody,capturePlaces})
+}
+function replay(ledger,refs,w){
+ ok(w?.schema==="EVS-player-workspace-v1"&&Array.isArray(w.drafts),"unsupported workspace");let s=S.replay(ledger,refs,w.state),x=select(create(s),w.actor);
+ for(let d of w.drafts){ok(!find(x.drafts,d.id),"duplicate draft");x=startDraft(x,d.id);for(let a of d.actions)x=draft(x,d.id,a,refs)}
+ ok(same(x,w),"workspace snapshot/draft journal mismatch");return x
+}
+module.exports={create,select,order,lots,map,manifest,battleOrder,ordinaryRequest,tabletopRequest,tactical,startDraft,draft,settle,replay};
+
+});
+globalThis.EVSRegister("evs_opening_v55a.cjs",function(module,exports,require){
+"use strict";
+// v55a provisional SA1693 land opening, not a reconstruction of missing v42 polygons.
+const S=require("./strategic_campaign.cjs");
+const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),assert=(v,m)=>{if(!v)throw Error(m)};
+const rows=s=>{let [h,...a]=s.trim().split(/\r?\n/);h=h.split(",");return a.map(l=>Object.fromEntries(l.split(",").map((x,i)=>[h[i],x])))};
+const homeNames={"home-06":"Ost-in-Edhil (regional anchor)","home-07":"Eregion eastern muster","home-18":"Khazad-dûm","home-20":"Lindon principal muster","home-19":"Lindon western muster","home-27":"Western Mordor muster","home-28":"Eastern Mordor muster","home-33":"Northern Longbeard muster","home-24":"Mainland Númenórean muster"};
+const regionAnchor={"Fangorn":"home-02","Western woods":"home-26","Gardens east of Anduin":"home-21","Western Drúedain refuge":"home-40","Eastern Drúedain refuge":"home-41","Northwestern Forodwaith":"home-33","Northern Misty Mountains":"home-34","Númenor off-map":"relief-north","Western Ephel Dúath":"home-27","Northern Greenwood":"home-09","Southern Greenwood":"home-10","Central/southern Misty Mountains":"home-18","Grey Mountains":"home-34","Iron Hills":"home-15","Southern Misty Mountains":"home-21","Grey Mountains / Withered Heath":"home-16","Khazad-dûm depths":"home-18","Northern Ered Luin depths":"home-00","Grey Mountains depths":"home-34","Northern Misty Mountains caves":"home-34","Ered Lithui":"home-28","Mordor / Núrn":"home-28","Sauron external networks":"home-28","Barad-dûr":"home-28","Morannon":"home-27","Sammath Naur":"home-28","Old Forest":"home-30","Beyond mapped Middle-earth":"relief-south","Harad trade network":"home-11"};
+function axial(q,v){return {q,r:v-(q%2)-Math.floor(q/2)}}
+function make(ledger,source){
+ let hexes=S.screenMap(source("v44e_idraluna_terrain_screen.csv")),ix=new Map(hexes.map(h=>[h.id,h])),sites=[],used=new Set();
+ const old=rows(source("v43g_site_mobilization.csv")),cols=rows(source("v43f_opening_reserve_candidates.csv")),factions=[...new Set([...ledger.factions.map(f=>f.faction),...ledger.independent.map(x=>x.region)])];
+ const siteMap={},alloc={}; 
+ function hAt(q,r,t="open"){let id=S.hexId(q,r);if(!ix.has(id)){let h={id,q,r,terrain:t,owner:null,evidence:"Provisional off-screen extension corridor; terrain not surveyed"};ix.set(id,h);hexes.push(h)}return ix.get(id)}
+ function nearest(h){return hexes.filter(x=>!used.has(x.id)&&x.terrain!=="water"&&x.terrain!=="review").sort((a,b)=>S.dist(a,h)-S.dist(b,h)||a.id.localeCompare(b.id))[0]}
+ function site(id,owner,h,opts={}){assert(h&&!used.has(h.id),"duplicate site "+id);used.add(h.id);h.owner=owner;sites.push({id,hex:h.id,owner,stock:0,capacity:0,production:0,recruitCap:0,fort:0,...opts});siteMap[id]=sites.at(-1);return sites.at(-1)}
+ function homeHex(s){
+  let m=s.match(/I2026-C(\d+)-R(\d+)/);if(m){let {q,r}=axial(+m[1],+m[2]);let h=ix.get(S.hexId(q,r));assert(h,"missing screen anchor "+s);if(h.terrain==="review"){h.terrain="open";h.adjudication="Provisional passable settlement on ambiguous raster"}return h}
+  m=s.match(/EXT-Q\+(\d+)-R\+(\d+)/);assert(m,"unknown old hex "+s);
+  // EXT interpreted as visible-grid coordinates, provisional until original crosswalk recovered.
+  let {q,r}=axial(+m[1],+m[2]);let h=hAt(q,r);
+  // Join off-map home to nearest original passable screen edge by a chain of provisional land hexes.
+  let end=hexes.filter(x=>x.sourceColumn!==undefined&&x.terrain!=="water"&&x.terrain!=="review").sort((a,b)=>S.dist(a,h)-S.dist(b,h))[0];
+  let cur=h;while(S.dist(cur,end)>0){let n=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]].map(([dq,dr])=>({q:cur.q+dq,r:cur.r+dr})).find(x=>S.dist(x,end)<S.dist(cur,end)&&!["water","review"].includes(ix.get(S.hexId(x.q,x.r))?.terrain));if(!n)break;cur=hAt(n.q,n.r)}
+  return h
+ }
+ for(let row of old){
+  let id=row.Depot,cs=cols.filter(x=>x["Home depot"]===id),names=[...new Set(cs.map(x=>x.Region))];
+  let owner=names[0];if(owner==="Harad")owner=id==="home-11"?"Near Harad":"Far Harad";
+  assert(factions.includes(owner)&&names.length===1,"ambiguous home "+id+" "+names);
+  let h=homeHex(row.Hex),production=+row["Hybrid conservative monthly market"],cap=+row["Reserve people"];
+  site(id,owner,h,{name:homeNames[id]??owner+" "+id,sourceHex:row.Hex,stock:production*2,capacity:Math.max(100000,production*4),production,recruitCap:Math.max(cap,1),fort:["home-06","home-18","home-20","home-27","home-28","home-33"].includes(id)?1:0,referenceReserve:cap,stagedTarget:+row["Hybrid staged people"],evidence:"v43f/g home; name/fort/food scenario proxies"});
+ }
+ // Recover accepted Near/Far split without changing total. Near stock at old west Harad anchor; Far at two inland anchors.
+ // Delayed relief: two adjacent port-staging proxies, no free supply production or initial stores.
+ const relief="Númenórean relief (1700)";
+ for(let [id,base,name] of [["relief-north","home-19","Mithlond landing proxy"],["relief-south","home-24","Lond Daer landing proxy"]]){
+  let b=siteMap[base],h=nearest(ix.get(b.hex));site(id,relief,h,{name,capacity:600000,recruitCap:15000,evidence:"v43h split landing concept; adjacent port staging proxy, not surveyed port location"})
+ }
+ // Local ownership screen only: nearest military home within eight hexes, otherwise unassigned.
+ const anchors=sites.filter(d=>!d.id.startsWith("relief")).map(d=>({d,h:ix.get(d.hex)}));
+ for(let h of hexes){if(h.owner!==null||["water","review"].includes(h.terrain))continue;let best=9,owners=new Set();for(let a of anchors){let z=S.dist(h,a.h);if(z<best){best=z;owners=new Set([a.d.owner])}else if(z===best)owners.add(a.d.owner)}if(best<=8&&owners.size===1){h.owner=[...owners][0];h.adjudication="Provisional eight-hex nearest home influence; not historical boundary"}}
+ // Conditional/nonfield assets receive distinct local reserve sites, but remain inactive.
+ for(let region of new Set(ledger.independent.map(x=>x.region))){
+  if(ledger.factions.some(f=>f.faction===region))continue;
+  let base=siteMap[regionAnchor[region]];assert(base,"missing conditional region "+region);let h=nearest(ix.get(base.hex));let id="conditional-"+sites.length;site(id,region,h,{name:region+" conditional reserve proxy",capacity:60000,production:0,recruitCap:ledger.independent.filter(x=>x.region===region).reduce((n,x)=>n+x.quantity,0),evidence:"Regional independent stock, approximate nearby anchor; no activation or political alignment implied"});alloc[region]=[id]
+ }
+ for(let f of ledger.factions){let a=sites.filter(d=>d.owner===f.faction).map(d=>d.id);assert(a.length,"no home "+f.faction);alloc[f.faction]=a}
+ const relations=[];const rel=(a,b,kind)=>{if(a!==b&&!relations.some(x=>[x.a,x.b].includes(a)&&[x.a,x.b].includes(b)))relations.push({a,b,kind})};
+ for(let a of ["Lindon","Eregion","Khazad-dûm","Mainland Númenóreans","Númenórean relief (1700)"])for(let b of ["Lindon","Eregion","Khazad-dûm","Mainland Númenóreans","Númenórean relief (1700)"])rel(a,b,"allied");
+ for(let a of ["Lindon","Eregion","Khazad-dûm","Mainland Númenóreans","Númenórean relief (1700)"])rel(a,"Mordor","hostile");
+ rel("Northern Longbeards","Northern mountain Orcs","hostile");rel("Iron Hills","Iron Hills Orcs","hostile");
+ // Other reference alignments do not imply initial belligerency.
+ const permissions=[];for(let a of ["Lindon","Eregion"])permissions.push({actor:a,owner:"Native Eriador Men",transit:true,supply:true});
+ return {options:{assumption:"SA1693 March provisional land opening, v43f/g home anchors + v44e TA raster; not v42 political polygon replay. All new choices discretionary.",calendarStart:{year:1693,month:3,era:"S.A."},factions,roster:{baseline:"inactive",assumption:"v47a exact physical roster; opening home split and foot musters are scenario choices",day:0},hexes,sites,relations,permissions,releaseTurn:{[relief]:84}},alloc};
+}
+function weights(s,ids){return ids.map(id=>s.sites.find(d=>d.id===id)?.referenceReserve??(id==="relief-north"?2:1))}
+function split(n,w){let total=sum(w,x=>x),a=w.map((x,i)=>({i,n:Math.floor(n*x/total),rem:n*x%total}));let left=n-sum(a,x=>x.n);a.sort((x,y)=>y.rem-x.rem||x.i-y.i);for(let i=0;i<left;i++)a[i].n++;return a.sort((x,y)=>x.i-y.i).map(x=>x.n)}
+function opening(ledger,refs,source){
+ let {options,alloc}=make(ledger,source),s=S.create(ledger,options),i=0;
+ const go=(kind,x)=>{s=S.apply(s,ledger,refs,{kind,id:"opening-"+(++i),turn:s.turn,reason:"v55a opening scenario",...x})};
+ // Allocate every conserved source cohort to a home. For paired riders and mounts, identical profile totals
+ // use the same site weights; individual rounding residuals stay inactive until explicit muster.
+ for(let f of s.factions){let ids=alloc[f],w=weights(s,ids),cs=s.roster.cohorts.filter(c=>c.faction===f);if(!cs.length)continue;
+  for(let [k,id] of ids.entries()){let moves=[];for(let c of cs){let n=split(c.quantity,w)[k],l=s.roster.lots.find(l=>l.cohortId===c.id&&!l.place);if(n){assert(l&&l.quantity>=n,"home allocation exceeds source");moves.push({lotId:l.id,quantity:n})}}if(moves.length)go("deploy",{site:id,moves,evidence:"v43f home weights; proportional allocation of current conserved cohorts; conditional stock remains inactive"})}
+ }
+ // Opening standing forces: conservative foot-only active screen, <= prior staged cap and
+ // <= half recurring local food capacity. All other people/assets retained as mobilisable reserves.
+ for(let d of s.sites.filter(d=>d.production>0&&d.stagedTarget>0)){
+  let candidates=s.roster.lots.filter(l=>l.place===S.sitePlace(d.id)&&l.status==="inactive").filter(l=>{let c=s.roster.cohorts.find(c=>c.id===l.cohortId);return c.kind==="ordinary"&&c.domain==="personnel"&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1))});
+  let n=Math.min(d.stagedTarget,Math.floor(d.production/60),sum(candidates,l=>l.quantity));if(!n)continue;
+  let q=split(n,candidates.map(l=>l.quantity)),moves=candidates.map((l,k)=>({lotId:l.id,quantity:q[k]})).filter(x=>x.quantity);
+  go("recruit",{site:d.id,moves,evidence:"Conservative foot screen: half of reference market at one abstract food/person/day; not historical standing army"});
+  let ready=s.roster.lots.filter(l=>l.place===S.sitePlace(d.id)&&l.status==="ready");
+  go("form",{site:d.id,group:"army-"+d.id,capacity:n*60,stock:n*60,moves:ready.map(l=>({lotId:l.id,quantity:l.quantity}))});
+ }
+ go("seal",{});assert(s.roster.lots.every(l=>l.place),"unplaced cohort");return s
+}
+module.exports={make,opening,split};
+if(require.main===module){
+ const fs=require("node:fs"),path=require("node:path"),source=n=>fs.readFileSync(path.join(__dirname,"../reference",n),"utf8"),ledger=JSON.parse(source("v47a_lb_reconstruction.json")),refs=require("./tabletop_roster.cjs").references({SBG:source("v46b_sbg_points_by_model.csv"),WotR:source("v46a_wotr_points_by_profile.csv"),SBGIndependent:source("v46b_sbg_independent_points.csv"),WotRIndependent:source("v46a_wotr_independent_points.csv")});
+ const out=process.argv[2];if(!out)throw Error("Usage: node evs/lb/evs_opening_v55a.cjs NEW_SAVE.json");const s=opening(ledger,refs,source);fs.writeFileSync(out,JSON.stringify(s)+"\n",{flag:"wx"});console.log("Opening saved:",out,"groups",s.groups.length,"sites",s.sites.length);
+}
+
+});
+globalThis.EVSRegister("strategic_campaign.cjs",function(module,exports,require){
+"use strict";
+// Strategic alpha: physical military assets exist only in unified_roster lots.
+const U=require("./unified_roster.cjs");
+const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
+const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
+const defaults={monthDays:30,movement:30,terrainCost:terrain,roadCost:1,personFood:1,creatureFood:2,hardwareFood:0,attritionPermille:20,freightRange:12,edgeFreight:100000};
+const hexId=(q,r)=>q+","+r,dist=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));
+const find=(a,id)=>a.find(x=>x.id===id),H=(s,id)=>find(s.hexes,id),G=(s,id)=>find(s.groups,id),D=(s,id)=>find(s.sites,id),C=(s,id)=>find(s.roster.cohorts,id),L=(s,id)=>find(s.roster.lots,id);
+const groupPlace=id=>"group:"+id,sitePlace=id=>"site:"+id,fieldPlace=id=>"field:"+id;
+function screenMap(csv){
+ let rows=csv.trim().split(/\r?\n/);ok(rows.shift()==="column,row,terrain","unexpected terrain screen header");
+ // Original screen coordinates retained. Convert odd-q offset into axial
+ // using the registered grid's odd-column visible-row offset. This is a
+ // candidate geometry crosswalk only, not a historical route assertion.
+ return rows.map(l=>{let [x,y,t]=l.split(","),q=Number(x),v=Number(y);ok(nat(q)&&nat(v)&&Object.hasOwn(terrain,t),"invalid terrain screen row");
+  let r=v-(q%2)-Math.floor(q/2);return {id:hexId(q,r),q,r,terrain:t,owner:null,sourceColumn:q,sourceRow:v,evidence:"TA3019 raster screen; SA terrain and ownership unadjudicated"}});
+}
+function relation(s,a,b){if(a===b)return "allied";return s.relations.find(x=>x.a===a&&x.b===b||x.a===b&&x.b===a)?.kind??"neutral"}
+const hostile=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="hostile";
+const friendly=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="allied";
+function access(s,a,h,freight=false){return h.owner===a||friendly(s,a,h.owner)||h.owner===null&&!freight||!freight&&hostile(s,a,h.owner)||s.permissions.some(p=>p.actor===a&&p.owner===h.owner&&(freight?p.supply:p.transit))}
+function groupLots(s,id){return s.roster.lots.filter(l=>l.place===groupPlace(id))}
+const aboard=l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status);
+function lotDemand(s,ls){return sum(ls.filter(aboard),l=>{let c=C(s,l.cohortId);return l.quantity*(c.domain==="personnel"?s.rules.personFood:c.domain==="creature"?s.rules.creatureFood:c.domain==="hardware"?s.rules.hardwareFood:0)})}
+function demand(s,g){return lotDemand(s,groupLots(s,g.id))}
+const siteLots=(s,id)=>s.roster.lots.filter(l=>l.place===sitePlace(id));
+const defended=(s,d)=>siteLots(s,d.id).some(l=>l.owner===d.owner&&l.status==="ready"&&["personnel","creature"].includes(C(s,l.cohortId).domain));
+function present(s,g){return groupLots(s,g.id).some(l=>aboard(l)&&l.status!=="captured")}
+function combatReady(s,g){return groupLots(s,g.id).some(l=>{let c=C(s,l.cohortId);return l.status==="ready"&&(c.domain==="personnel"&&!["crew","administrative","marauderCrew"].includes(c.kind)||c.domain==="creature"&&!["pairedMount","draft","mount"].includes(c.kind))})}
+function calendar(s){let x=s.genesis.calendarStart;if(!x)return null;let n=x.month-1+s.turn;return {year:x.year+Math.floor(n/12),month:n%12+1,era:x.era??"S.A."}}
+function contacts(s){let by=new Map();for(let g of s.groups.filter(g=>present(s,g))){let a=by.get(g.hex)??[];a.push(g);by.set(g.hex,a)}return [...by].flatMap(([hex,gs])=>gs.some(g=>gs.some(h=>hostile(s,g.owner,h.owner)))?[{hex,groups:gs.map(g=>g.id)}]:[])}
+function besieged(s,id){return s.sieges.some(z=>z.site===id&&z.status==="active")}
+function location(s,p){if(!p)return null;if(p.startsWith("group:"))return G(s,p.slice(6));if(p.startsWith("site:"))return D(s,p.slice(5));if(p.startsWith("field:")){let h=H(s,p.slice(6));return h?{hex:h.id,owner:null}:null}return null}
+function validRelation(s,x){return txt(x.a)&&txt(x.b)&&x.a!==x.b&&s.factions.includes(x.a)&&s.factions.includes(x.b)&&["hostile","allied","neutral"].includes(x.kind)}
+const released=(s,owner)=>s.turn>=(s.genesis.releaseTurn?.[owner]??0);
+const foodTotal=s=>sum(s.sites,x=>x.stock)+sum(s.groups,x=>x.stock);
+function validate(s){
+ ok(s?.schema==="EVS-strategy-v1"&&["setup","orders"].includes(s.phase)&&nat(s.turn)&&s.day===s.roster.day&&s.day===s.genesis.roster.day+s.turn*s.rules.monthDays,"bad calendar");U.validate(s.roster);
+ for(let a of [s.hexes,s.sites,s.groups,s.sieges,s.engagements,s.events])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"duplicate strategic identity");
+ ok(new Set(s.factions).size===s.factions.length&&s.factions.every(txt),"invalid factions");
+ ok(s.hexes.every(h=>Number.isSafeInteger(h.q)&&Number.isSafeInteger(h.r)&&h.id===hexId(h.q,h.r)&&Object.hasOwn(s.rules.terrainCost,h.terrain)&&(h.owner===null||s.factions.includes(h.owner))),"invalid hex");
+ ok(s.sites.every(d=>H(s,d.hex)&&nat(d.stock)&&nat(d.capacity)&&d.stock<=d.capacity&&nat(d.production)&&nat(d.recruitCap)&&nat(d.recruited)&&d.recruited<=d.recruitCap&&nat(d.fort)&&d.owner===H(s,d.hex).owner&&txt(d.owner))&&new Set(s.sites.map(d=>d.hex)).size===s.sites.length,"invalid site");
+ ok(s.groups.every(g=>H(s,g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays),"invalid group");
+ ok(s.relations.every(x=>validRelation(s,x))&&new Set(s.relations.map(x=>[x.a,x.b].sort().join("|"))).size===s.relations.length,"invalid relations");
+ ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"),"invalid permissions");
+ for(let l of s.roster.lots.filter(l=>l.place)){let p=location(s,l.place);ok(p,"orphan physical location");if(l.place.startsWith("group:"))ok(p.owner===(l.status==="captured"?l.custodian:l.owner),"group custody/owner mismatch");if(l.status==="committed")ok(l.place.startsWith("group:")||l.place.startsWith("site:"),"committed outside physical formation")}
+ for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
+ for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
+ ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
+ ok(s.events.every((e,i)=>e.turn<=s.turn&&(!i||e.turn>=s.events[i-1].turn)&&txt(e.reason)),"bad strategic journal");return true
+}
+function create(ledger,options){
+ ok(txt(options?.assumption)&&Array.isArray(options.hexes)&&options.hexes.length&&Array.isArray(options.factions)&&nat(options.roster?.day??0),"explicit map and initial readiness required");
+ let rules={...defaults,...cp(options.rules??{}),terrainCost:{...terrain,...cp(options.rules?.terrainCost??{})}};
+ ok(rules.monthDays===30&&pos(rules.movement)&&rules.movement<=30&&pos(rules.roadCost)&&pos(rules.personFood)&&nat(rules.creatureFood)&&nat(rules.hardwareFood)&&nat(rules.attritionPermille)&&rules.attritionPermille<=1000&&pos(rules.freightRange)&&pos(rules.edgeFreight)&&Object.values(rules.terrainCost).every(x=>x===null||pos(x)),"invalid provisional rule configuration");
+ ok(Object.entries(options.releaseTurn??{}).every(([f,n])=>options.factions.includes(f)&&nat(n)),"invalid delayed release");
+ ok(!options.calendarStart||pos(options.calendarStart.year)&&pos(options.calendarStart.month)&&options.calendarStart.month<=12,"invalid calendar start");
+ let genesis=cp(options);genesis.roster.day=genesis.roster.day??0;
+ let s={schema:"EVS-strategy-v1",genesis,rules,turn:0,day:genesis.roster.day,phase:"setup",factions:cp(options.factions),hexes:cp(options.hexes),sites:(options.sites??[]).map(d=>({...cp(d),recruited:0})),groups:[],relations:cp(options.relations??[]),permissions:cp(options.permissions??[]),roads:cp(options.roads??[]),blocked:cp(options.blocked??[]),sieges:[],engagements:[],freight:{},food:{initial:sum(options.sites??[],d=>d.stock),produced:0,consumed:0,discarded:0},roster:U.create(ledger,genesis.roster),events:[]};
+ for(let a of [...s.roads,...s.blocked])ok(Array.isArray(a)&&a.length===2&&H(s,a[0])&&H(s,a[1])&&dist(H(s,a[0]),H(s,a[1]))===1,"bad edge override");
+ validate(s);return s
+}
+function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain]}
+function locked(s,g){return s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))}
+function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===g.hex)||s.sites.some(d=>d.hex===g.hex&&(d.fort>0||defended(s,d))&&hostile(s,g.owner,d.owner))}
+function activeSite(s,d,owner){return d&&d.owner===owner&&!contacts(s).some(c=>c.hex===d.hex)&&!besieged(s,d.id)&&!s.groups.some(g=>g.hex===d.hex&&present(s,g)&&hostile(s,owner,g.owner))}
+function apply(s,ledger,refs,e){
+ validate(s);ok(txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!s.events.some(x=>x.id===e.id),"invalid or repeated strategic order");
+ let t=cp(s),seq=0,event=(kind,x={})=>{t.roster=U.apply(t.roster,ledger,refs,kind,{...x,id:key("strategy",e.id,seq++),day:t.day,reason:e.reason})};
+ const getG=id=>{let g=G(t,id);ok(g&&!locked(t,g),"unknown or locked group");return g},getD=id=>{let d=D(t,id);ok(d,"unknown site");return d};
+ const place=moves=>{if(moves.length)event("place",{moves})};
+ const consume=(g,n)=>{let paid=Math.min(g.stock,n);g.stock-=paid;t.food.consumed+=paid;return n-paid};
+ const newGroup=(id,owner,hex,capacity,stock=0,spent=0,marchDays=0)=>{ok(txt(id)&&!G(t,id)&&nat(capacity)&&nat(stock)&&stock<=capacity,"invalid new group");let g={id,owner,hex,capacity,stock,spent,marchDays,shortage:0};t.groups.push(g);return g};
+ const relocate=(moves,from,to,owner,allowed)=>{ok(Array.isArray(moves)&&moves.length&&new Set(moves.map(x=>x.lotId)).size===moves.length,"explicit distinct physical lots required");place(moves.map(m=>{let l=L(t,m.lotId);ok(l&&l.place===from&&l.owner===owner&&allowed.includes(l.status)&&pos(m.quantity)&&m.quantity<=l.quantity,"lot not available at origin");return {...m,place:to}}))};
+ const stockTransfer=(a,b,n)=>{ok(pos(n)&&a.stock>=n&&b.stock+n<=b.capacity,"insufficient food or storage");a.stock-=n;b.stock+=n};
+ const live=()=>ok(t.phase==="orders","seal initial deployment first");
+ const siegeCleanup=()=>{for(let z of t.sieges.filter(z=>z.status==="active")){let d=D(t,z.site);if(!t.groups.some(g=>g.owner===z.attacker&&g.hex===d.hex&&present(t,g)))z.status="lifted"}};
+ switch(e.kind){
+ case "deploy":{
+  ok(t.phase==="setup"&&txt(e.evidence),"initial placement requires setup and evidence");let d=getD(e.site);
+  relocate(e.moves,undefined,sitePlace(d.id),d.owner,released(t,d.owner)?["inactive","ready"]:["inactive"]);break
+ }
+ case "seal":ok(t.phase==="setup","already sealed");t.phase="orders";break;
+ case "relation":{
+  live();let x={a:e.a,b:e.b,kind:e.relation};ok(validRelation(t,x)&&txt(e.evidence)&&!t.engagements.some(x=>x.status==="reserved"),"invalid or mid-battle relation");
+  ok(!t.sieges.some(z=>z.status==="active"&&[z.attacker,D(t,z.site).owner].includes(e.a)&&[z.attacker,D(t,z.site).owner].includes(e.b)),"lift siege first");t.relations=t.relations.filter(y=>![y.a,y.b].includes(x.a)||![y.a,y.b].includes(x.b));t.relations.push(x);break
+ }
+ case "permission":{
+  live();ok(t.factions.includes(e.actor)&&t.factions.includes(e.owner)&&e.actor!==e.owner&&typeof e.transit==="boolean"&&typeof e.supply==="boolean"&&txt(e.evidence),"invalid transit permission");
+  t.permissions=t.permissions.filter(p=>p.actor!==e.actor||p.owner!==e.owner);t.permissions.push({actor:e.actor,owner:e.owner,transit:e.transit,supply:e.supply});break
+ }
+ case "draft":{
+  let d=getD(e.site);ok(activeSite(t,d,e.faction)&&txt(e.evidence),"draft acquisition needs controlled site and evidence");event("draft",{stockId:e.stockId,faction:e.faction,quantity:e.quantity,evidence:e.evidence});
+  let l=t.roster.lots.find(l=>C(t,l.cohortId).stockId===e.stockId);place([{lotId:l.id,quantity:l.quantity,place:sitePlace(d.id)}]);break
+ }
+ case "recruit":{
+  let d=getD(e.site);ok(released(t,d.owner)&&activeSite(t,d,d.owner)&&Array.isArray(e.moves)&&e.moves.length&&txt(e.evidence),"recruit requires secure site and evidence");
+  let n=sum(e.moves,m=>m.quantity);ok(pos(n)&&d.recruited+n<=d.recruitCap,"local recruitment capacity exceeded");
+  for(let m of e.moves){let l=L(t,m.lotId);ok(l?.place===sitePlace(d.id)&&l.owner===d.owner&&l.status==="inactive","recruits must come from located inactive stock")}
+  event("activate",{moves:e.moves,evidence:e.evidence});d.recruited+=n;break
+ }
+ case "form":{
+  let d=getD(e.site);ok(released(t,d.owner)&&activeSite(t,d,d.owner),"form at secure owned site after release");let g=newGroup(e.group,d.owner,d.hex,e.capacity);
+  relocate(e.moves,sitePlace(d.id),groupPlace(g.id),g.owner,["ready","regrouping","wounded","damaged"]);if(e.stock)stockTransfer(d,g,e.stock);break
+ }
+ case "garrison":{
+  live();let d=getD(e.site);ok(released(t,d.owner)&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===d.hex)&&(besieged(t,d.id)||t.groups.some(g=>g.hex===d.hex&&hostile(t,d.owner,g.owner)&&present(t,g))),"emergency garrison only at threatened owned site without active battle");let g=newGroup(e.group,d.owner,d.hex,e.capacity);
+  relocate(e.moves,sitePlace(d.id),groupPlace(g.id),g.owner,["ready","regrouping","wounded","damaged"]);if(e.stock)stockTransfer(d,g,e.stock);break
+ }
+ case "transfer":{
+  live();let a=location(t,e.from),b=location(t,e.to);ok(a&&b&&a.hex===b.hex&&a.owner===b.owner&&a.owner&&e.from!==e.to&&!contacts(t).some(c=>c.hex===a.hex)&&!t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===a.hex),"transfer only at secure co-location");
+  for(let p of [e.from,e.to])if(p.startsWith("group:"))getG(p.slice(6));relocate(e.moves,e.from,e.to,a.owner,["ready","regrouping","wounded","damaged","disabled"]);break
+ }
+ case "depot":{
+  live();let g=getG(e.group),h=H(t,g.hex);ok(h.owner===g.owner&&!localControl(t,g)&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex");
+  let d={id:e.site,hex:h.id,owner:g.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
+ }
+ case "disband":{
+  live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&g.owner===d.owner&&activeSite(t,d,d.owner)&&g.stock+d.stock<=d.capacity,"disband requires secure own site with storage");
+  place(groupLots(t,g.id).map(l=>({lotId:l.id,quantity:l.quantity,place:sitePlace(d.id)})));d.stock+=g.stock;t.groups=t.groups.filter(x=>x.id!==g.id);break
+ }
+ case "split":{
+  live();let a=getG(e.group);ok(!localControl(t,a)&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
+  let b=newGroup(e.newGroup,a.owner,a.hex,e.capacity,e.stock,a.spent,a.marchDays);a.capacity-=e.capacity;a.stock-=e.stock;
+  relocate(e.moves,groupPlace(a.id),groupPlace(b.id),a.owner,["ready","regrouping","wounded","damaged","disabled"]);ok(present(t,a)&&present(t,b),"split needs two nonempty groups");
+  let load=demand(t,a)+demand(t,b),share=load?Math.floor(a.shortage*demand(t,b)/load):0;a.shortage-=share;b.shortage=share;break
+ }
+ case "merge":{
+  live();let a=getG(e.group),b=getG(e.into);ok(a!==b&&a.hex===b.hex&&a.owner===b.owner,"merge requires same owner and hex");
+  let clock=Math.max(a.marchDays,b.marchDays);for(let g of [a,b]){g.shortage+=consume(g,demand(t,g)*(clock-g.marchDays));g.marchDays=clock}b.spent=Math.max(a.spent,b.spent);
+  place(groupLots(t,a.id).map(l=>({lotId:l.id,quantity:l.quantity,place:groupPlace(b.id)})));b.stock+=a.stock;b.capacity+=a.capacity;b.shortage+=a.shortage;t.groups=t.groups.filter(g=>g.id!==a.id);break
+ }
+ case "load":{
+  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&friendly(t,g.owner,d.owner)&&!contacts(t).some(c=>c.hex===g.hex)&&(!besieged(t,d.id)||g.owner===d.owner),"load requires friendly local depot");stockTransfer(d,g,e.quantity);break
+ }
+ case "unload":{
+  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&friendly(t,g.owner,d.owner)&&!contacts(t).some(c=>c.hex===g.hex),"unload requires friendly local depot");stockTransfer(g,d,e.quantity);break
+ }
+ case "freight":{
+  live();let a=getD(e.from),b=getD(e.to);ok(a!==b&&friendly(t,a.owner,b.owner)&&!besieged(t,a.id)&&!besieged(t,b.id)&&Array.isArray(e.path)&&e.path[0]===a.hex&&e.path.at(-1)===b.hex&&e.path.length>1&&e.path.length-1<=t.rules.freightRange&&new Set(e.path).size===e.path.length&&pos(e.quantity),"invalid supply route");
+  for(let [i,h] of e.path.entries()){let x=H(t,h);ok(x&&access(t,a.owner,x,true)&&!t.groups.some(g=>g.hex===h&&hostile(t,a.owner,g.owner)&&present(t,g))&&!t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===h),"blocked freight corridor");if(i){edge(t,e.path[i-1],h);let k=[e.path[i-1],h].sort().join("|");t.freight[k]=(t.freight[k]??0)+e.quantity;ok(t.freight[k]<=t.rules.edgeFreight,"shared edge freight capacity exceeded")}}
+  stockTransfer(a,b,e.quantity);break
+ }
+ case "march":{
+  live();let g=getG(e.group);ok(released(t,g.owner)&&present(t,g)&&!localControl(t,g)&&Array.isArray(e.path)&&e.path.length&&new Set([g.hex,...e.path]).size===e.path.length+1,"cannot march locked/contested group or invalid path");
+  ok(demand(t,g)>0,"march needs a physical ration-consuming group");
+  if(groupLots(t,g.id).some(l=>aboard(l)&&C(t,l.cohortId).domain==="hardware"))ok(txt(e.transportEvidence),"marching hardware requires explicit feasible transport statement");
+  let traversed=[];for(let next of e.path){let h=H(t,next),cost=edge(t,g.hex,next);ok(access(t,g.owner,h)&&g.spent+cost<=t.rules.movement&&g.marchDays+cost<=t.rules.monthDays,"movement budget or access denied");
+   let n=demand(t,g)*cost;ok(g.stock>=n,"insufficient carried march supplies");consume(g,n);g.spent+=cost;g.marchDays+=cost;g.hex=next;traversed.push(next);
+   if(t.groups.some(a=>a!==g&&a.hex===next&&present(t,a)&&hostile(t,g.owner,a.owner))||t.sites.some(d=>d.hex===next&&(d.fort||defended(t,d))&&hostile(t,g.owner,d.owner)))break
+  }t.events.push({...cp(e),traversed,halted:traversed.length<e.path.length});break
+ }
+ case "retreat":{
+  live();let g=getG(e.group),h=H(t,e.to),cost=edge(t,g.hex,e.to);
+  ok(localControl(t,g)&&h&&!hostile(t,g.owner,h.owner)&&access(t,g.owner,h)&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner)),"retreat needs adjacent safe controlled/permitted hex");
+  let n=demand(t,g)*cost;g.shortage+=consume(g,n);g.spent=Math.min(t.rules.movement,g.spent+cost);g.marchDays=Math.min(t.rules.monthDays,g.marchDays+cost);g.hex=h.id;siegeCleanup();break
+ }
+ case "occupy":{
+  live();let g=getG(e.group),h=H(t,g.hex),d=t.sites.find(x=>x.hex===h.id);
+  ok(combatReady(t,g)&&h.owner!==g.owner&&(h.owner===null||hostile(t,g.owner,h.owner))&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner))&&!d,"occupation requires cleared hex; settlements use explicit capture");h.owner=g.owner;if(d)d.owner=g.owner;break
+ }
+ case "siege":{
+  live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&combatReady(t,g)&&d.fort>0&&hostile(t,g.owner,d.owner)&&!besieged(t,d.id)&&txt(e.siege)&&!find(t.sieges,e.siege),"invalid siege");
+  t.sieges.push({id:e.siege,site:d.id,attacker:g.owner,months:0,status:"active"});break
+ }
+ case "lift-siege":{
+  live();let z=find(t.sieges,e.siege);ok(z?.status==="active"&&e.actor===z.attacker&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===D(t,z.site).hex),"invalid lift");z.status="lifted";break
+ }
+ case "surrender-site":{
+  live();let g=getG(e.group),d=getD(e.site),z=t.sieges.find(z=>z.site===d.id&&z.status==="active");
+  ok(g.hex===d.hex&&combatReady(t,g)&&hostile(t,g.owner,d.owner)&&(!d.fort||z?.attacker===g.owner)&&txt(e.evidence)&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===d.hex),"explicit local surrender requires cleared battle reservations");
+  // Only existing located enemy military stock is surrendered. Inactive
+  // civilians/nonfield stocks stay in place, not converted into prisoners.
+  let candidates=t.roster.lots.filter(l=>l.owner===d.owner&&location(t,l.place)?.hex===d.hex&&["ready","regrouping","wounded","damaged","disabled","inactive"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative");
+  ok(Array.isArray(e.moves)&&e.moves.length&&new Set(e.moves.map(m=>m.lotId)).size===e.moves.length&&e.moves.every(m=>candidates.some(l=>l.id===m.lotId)&&pos(m.quantity)),"explicit surrender lots required");
+  // Inactive, wounded and disabled stocks cannot be forced into combat;
+  // separate custody is recorded by the roster surrender operation.
+  let rid=key("strategy",e.id,seq);event("surrender",{moves:e.moves.map(m=>({...m,custodian:g.owner})),evidence:e.evidence});
+  let moves=e.moves.map((m,i)=>{let l=L(t,key(rid,i));return {lotId:l.id,quantity:l.quantity,place:groupPlace(g.id)}});
+  place(moves);siegeCleanup();break
+ }
+ case "capture-site":{
+  live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&combatReady(t,g)&&hostile(t,g.owner,d.owner)&&txt(e.evidence)&&!t.groups.some(x=>x.hex===d.hex&&present(t,x)&&hostile(t,g.owner,x.owner))&&!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.status==="committed"),"site not cleared");
+  let z=t.sieges.find(z=>z.site===d.id&&z.status==="active");ok(!d.fort||z&&z.attacker===g.owner,"fortified capture requires siege");
+  // Garrison/reserve stocks do not become conqueror's troops. Explicitly
+  // evacuate or assess them before control changes.
+  ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"active defender stocks need evacuation or disposition first");
+  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(z)z.status="captured";break
+ }
+ case "battle":{
+  live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
+  let gs=e.groups.map(getG);ok(gs.every(g=>released(t,g.owner)&&g.hex===m.location&&present(t,g)&&e.sides.flat().includes(g.owner))&&e.sides.every(a=>gs.some(g=>a.includes(g.owner)))&&e.sides[0].every(a=>e.sides[1].every(b=>hostile(t,a,b))),"battle groups must be co-located and opposing");
+  let locations={},owners=e.owners??{};for(let c of m.components){let g=G(t,e.componentGroups?.[c.id]);ok(g&&gs.includes(g)&&g.owner===(owners[c.id]??c.faction)&&e.sides[c.side].includes(g.owner),"explicit component-to-local-group assignment required");locations[c.id]=groupPlace(g.id)}
+  ok(Object.keys(e.componentGroups??{}).length===m.components.length&&gs.every(g=>Object.values(locations).includes(groupPlace(g.id))),"unused group or component assignment");
+  event("reserve",{request:e.request,sides:e.sides,owners,locations,musterEvidence:e.musterEvidence??null});
+  t.engagements.push({id,hex:m.location,groups:cp(e.groups),status:"reserved",siege:t.sieges.find(z=>z.status==="active"&&D(t,z.site).hex===m.location)?.id??null});break
+ }
+ case "cancel-battle":{
+  let x=find(t.engagements,e.battleId);ok(x?.status==="reserved","battle not reserved");event("cancel",{battleId:x.id});x.status="cancelled";break
+ }
+ case "settle":{
+  let x=find(t.engagements,e.battleId);ok(x?.status==="reserved"&&e.settlement?.day===t.day,"active current-day battle required");event("settle",{battleId:x.id,settlement:e.settlement,custody:e.custody??{}});
+  let captured=t.roster.lots.filter(l=>l.battleId===x.id&&l.status==="captured"),moves=[];
+  ok(Object.keys(e.capturePlaces??{}).every(id=>captured.some(l=>l.componentId===id&&l.custodian!=="unknown")),"unused capture destination");
+  for(let l of captured){let dest=e.capturePlaces?.[l.componentId];if(l.custodian==="unknown")dest=fieldPlace(x.hex);let p=location(t,dest);ok(p&&p.hex===x.hex&&(l.custodian==="unknown"?dest===fieldPlace(x.hex):p.owner===l.custodian),"captives require local explicit custody destination");moves.push({lotId:l.id,quantity:l.quantity,place:dest})}
+  place(moves.filter(m=>L(t,m.lotId).place!==m.place));x.status="settled";x.field=e.settlement.scopes.find(z=>z.id==="main").fieldPossession;siegeCleanup();break
+ }
+ case "disposition":{
+  live();ok(txt(e.evidence)&&Array.isArray(e.moves)&&e.moves.length,"explicit disposition required");
+  for(let m of e.moves){let l=L(t,m.lotId);ok(l?.place&&(!l.place.startsWith("group:")||!locked(t,G(t,l.place.slice(6)))),"cannot alter unplaced or locked assets");ok(m.to!=="captured"&&!m.newOwner&&l.status!=="captured","use battle custody or prisoner event")}
+  event("move",{moves:e.moves,evidence:e.evidence});siegeCleanup();break
+ }
+ case "prisoner":{
+  live();let l=L(t,e.lotId),from=l&&location(t,l.place),dest=location(t,e.toPlace);ok(l?.status==="captured"&&from&&dest&&dest.hex===from.hex&&txt(e.evidence)&&pos(e.quantity)&&(!l.place.startsWith("group:")||!locked(t,G(t,l.place.slice(6)))),"prisoner transfer must be explicit and local");
+  let owner=e.newOwner??l.owner;ok(dest.owner===owner&&(!e.toPlace.startsWith("group:")||!locked(t,G(t,e.toPlace.slice(6)))),"release/appropriation destination owner mismatch");
+  let rid=key("strategy",e.id,seq);event("move",{evidence:e.evidence,moves:[{lotId:l.id,quantity:e.quantity,to:e.status,...(e.newOwner?{newOwner:e.newOwner}:{})}]});
+  let n=L(t,key(rid,0));ok(n,"missing resulting prisoner lot");if(n.place!==e.toPlace)place([{lotId:n.id,quantity:n.quantity,place:e.toPlace}]);break
+ }
+ case "schedule":{
+  live();ok(Array.isArray(e.plans)&&e.plans.every(p=>L(t,p.lotId)?.place),"recovery requires located lot");event("schedule",{plans:e.plans});break
+ }
+ case "cancel-plan":live();event("cancel-plan",{planId:e.planId});break;
+ case "end-month":{
+  live();ok(!t.engagements.some(x=>x.status==="reserved")&&contacts(t).every(c=>t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===c.hex))&&t.groups.every(g=>!present(t,g)||!t.sites.some(d=>d.hex===g.hex&&hostile(t,g.owner,d.owner)&&(d.fort||defended(t,d))&&!besieged(t,d.id))),"resolve battles and field contacts before month end");
+  // Local production at unblocked depots. Group ration demand is based on
+  // current physical consumers; marching days already paid. No automatic
+  // replacement of lost horses or casualties.
+  for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
+  let attrition=[];
+  function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
+  // Existing garrison/active reserves consume food too. Inactive population
+  // is not a military ration charge. Site upkeep precedes automatic group draw.
+  for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
+  for(let g of t.groups){let need=demand(t,g)*(t.rules.monthDays-g.marchDays),d=t.sites.find(d=>d.hex===g.hex&&friendly(t,g.owner,d.owner)&&(!besieged(t,d.id)||g.owner===d.owner)&&(!contacts(t).some(c=>c.hex===g.hex)||besieged(t,d.id)));
+   if(d){let n=Math.min(Math.max(0,need-g.stock),d.stock);d.stock-=n;g.stock+=n}
+   let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
+   // Provisional nonfatal loss of readiness; one rounding per group/domain,
+   // distributed deterministically across eligible lots (not per tiny lot).
+   losses(groupLots(t,g.id),g.lastSupply.ratio);
+   g.spent=0;g.marchDays=0;g.shortage=0
+  }
+  if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
+  for(let z of t.sieges.filter(z=>z.status==="active"))z.months++;
+  t.day+=t.rules.monthDays;t.turn++;event("advance");t.freight={};siegeCleanup();break
+ }
+ default:throw Error("unknown strategic order "+e.kind);
+ }
+ if(e.kind!=="march")t.events.push(cp(e));validate(t);return t
+}
+// Dijkstra route preview. Hostile forces/fortifications are terminal
+// destinations, not through routes. Freight uses explicit supply rights.
+function route(s,actor,from,to,{freight=false}={}){
+ validate(s);ok(s.factions.includes(actor)&&H(s,from)&&H(s,to),"unknown route endpoints");
+ let ix=new Map(s.hexes.map(h=>[h.id,h])),edgeKey=(a,b)=>[a,b].sort().join("|"),blocked=new Set(s.blocked.map(a=>edgeKey(...a))),roads=new Set(s.roads.map(a=>edgeKey(...a))),distances=new Map([[from,0]]),prev=new Map(),heap=[[0,from]],closed=new Set(),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+ function push(x){heap.push(x);let i=heap.length-1;while(i){let p=(i-1)>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p;heap[i]=x}}
+ function pop(){let a=heap[0],x=heap.pop();if(heap.length){let i=0;heap[0]=x;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=x[0])break;heap[i]=heap[j];i=j;heap[i]=x}}return a}
+ const contested=id=>s.groups.some(g=>g.hex===id&&hostile(s,actor,g.owner)&&present(s,g))||s.sites.some(d=>d.hex===id&&(d.fort||defended(s,d))&&hostile(s,actor,d.owner));
+ while(heap.length){let [cost,id]=pop();if(closed.has(id))continue;closed.add(id);if(id===to){let path=[id];while(path[0]!==from)path.unshift(prev.get(path[0]));return {path,cost,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
+  if(id!==from&&contested(id))continue;let h=ix.get(id);
+  for(let [dq,dr] of deltas){let n=ix.get(hexId(h.q+dq,h.r+dr));if(!n||closed.has(n.id)||!access(s,actor,n,freight)||freight&&(contested(n.id)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===n.id)))continue;
+   let k=edgeKey(id,n.id);if(blocked.has(k)||s.rules.terrainCost[h.terrain]===null||s.rules.terrainCost[n.terrain]===null)continue;let w=roads.has(k)?s.rules.roadCost:s.rules.terrainCost[n.terrain],d=cost+w;if(d<(distances.get(n.id)??Infinity)){distances.set(n.id,d);prev.set(n.id,id);push([d,n.id])}
+  }
+ }return null
+}
+function replay(ledger,refs,doc){let s=create(ledger,doc.genesis);for(let e of doc.events){let {traversed,halted,...input}=e;s=apply(s,ledger,refs,input)}ok(same(s,doc),"strategic journal/snapshot mismatch");return s}
+function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
+module.exports={create,validate,apply,replay,view,contacts,route,calendar,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+
+});
+globalThis.EVSRegister("tabletop_roster.cjs",function(module,exports,require){
+"use strict";
+// Source-backed physical roster conversion; formation legality remains a tabletop decision.
+const B=require("./battle_components.cjs");
+const ok=(v,m)=>{if(!v)throw Error(m)},pos=n=>Number.isSafeInteger(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,copy=x=>JSON.parse(JSON.stringify(x)),sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+function parse(csv){
+ let rows=[],row=[],field="",quoted=false;
+ for(let i=0;i<csv.length;i++){let c=csv[i];if(c==='"'){if(quoted&&csv[i+1]==='"'){field+='"';i++}else quoted=!quoted;}else if(c===","&&!quoted){row.push(field);field=""}else if(c==="\n"&&!quoted){row.push(field.replace(/\r$/,""));rows.push(row);row=[];field=""}else field+=c}
+ if(field||row.length){row.push(field.replace(/\r$/,""));rows.push(row)}ok(!quoted&&rows.length>1,"invalid CSV");
+ let head=rows.shift();return rows.map((r,i)=>{ok(r.length===head.length,"CSV field mismatch "+(i+2));return {line:i+2,...Object.fromEntries(head.map((h,j)=>[h,r[j]]))}})
+}
+function references(files){
+ let out=[];
+ for(let [table,csv] of Object.entries(files)){let rows=parse(csv);
+  for(let r of rows){let ref={table,line:r.line};
+   if(table==="SBG"){
+    let n=Number(r.Quantity);if(!pos(n))continue;
+    let count={personnel:Number(r["Personnel accounted"])/n,creature:Number(r["Animals accounted"])/n,hardware:(Number(r["Engines accounted"])+Number(r["Vehicles accounted"]))/n};
+    out.push({...ref,system:"SBG",faction:r.Faction,pool:r["Original pool ID"],role:r["Model role"],profile:r["SBG profile"],options:r["Purchased options"],unit:r["Valuation unit"],maxItems:n,dimensions:count,points:Number(r["Unit points"]),priced:r.Status==="priced",notes:r.Notes});
+   }else if(table==="WotR"){
+    let unit=r["Valuation unit"],size=Number(r["Models per company or item"]),maxItems=Number(r["Companies or items"]);if(unit==="premium"||!pos(size)||!pos(maxItems))continue;
+    let primaryDomain=["foot","mounted","hero","support personnel"].includes(unit)?"personnel":["engine","chariot"].includes(unit)?"hardware":"creature";
+    out.push({...ref,system:"WotR",faction:r.Faction,pool:r["WotR ID"],profile:r["Printed profile or analogue"],host:r.Battlehost,unit,size,maxItems,primaryDomain,points:Number(r["Price each"]),priced:true,notes:r.Notes});
+   }else if(table==="SBGIndependent"){
+    let n=Number(r.Quantity);if(!pos(n))continue;out.push({...ref,system:"SBG",faction:r.Region,pool:r.Asset,profile:r["SBG profile"],options:r.Options,unit:r.Unit,maxItems:n,dimensions:{personnel:0,creature:1,hardware:0},points:Number(r["Unit points"]),priced:r.Status==="priced",notes:r.Notes,independent:true});
+   }else if(table==="WotRIndependent"){
+    let size=Number(r["Models per item (0 if no price)"]),maxItems=Number(r["Companies or items"]);if(!pos(size)||!pos(maxItems))continue;
+    out.push({...ref,system:"WotR",faction:r.Region,pool:r.Asset,profile:r.Asset,unit:"independent item",size,maxItems,primaryDomain:"creature",points:Number(r["Price each"]),priced:true,notes:r.Notes,independent:true});
+   }else throw Error("unknown reference table "+table)
+  }
+ }
+ return out;
+}
+const match=(r,x)=>r.faction===x.faction&&(r.pool===x.profile||r.pool===x.label||r.system==="SBG"&&x.roleStockId&&r.pool===x.sourceRolePool)&&(!r.independent||x.stockId.startsWith("independent:"));
+const roleMatch=(role,refRole)=>role===refRole||role==="Royal Shieldbearers (WotR)"&&refRole==="Separate royal Shieldbearers";
+function options(manifest,scope,refs){B.validate(manifest);let system=manifest.scopes.find(s=>s.id===scope)?.system;ok(["SBG","WotR"].includes(system),"tabletop scope required");return manifest.components.filter(x=>x.scope===scope).map(x=>({componentId:x.id,quantity:x.quantity,kind:x.kind,profile:x.profile,choices:refs.filter(r=>r.system===system&&match(r,x)).map(r=>({table:r.table,line:r.line,profile:r.profile,role:r.role??null,options:r.options??null,unit:r.unit,itemsAvailable:r.maxItems,points:r.priced?r.points:null,companySize:r.size??1}))}))}
+function pack(manifest,scope,refs,plan){
+ B.validate(manifest);let system=manifest.scopes.find(s=>s.id===scope)?.system;ok(["SBG","WotR"].includes(system)&&Array.isArray(plan),"invalid tabletop scope/plan");
+ let components=manifest.components.filter(x=>x.scope===scope),index=new Map(components.map(x=>[x.id,x])),remaining=new Map(components.map(x=>[x.id,x.quantity])),refUsage=new Map(),ids=new Set(),lines=[];
+ for(let g of plan){
+  ok(txt(g.id)&&!ids.has(g.id)&&pos(g.items)&&Array.isArray(g.members)&&g.members.length&&new Set(g.members.map(x=>x.componentId)).size===g.members.length,"invalid roster group");ids.add(g.id);
+  let members=g.members.map(p=>{let x=index.get(p.componentId);ok(x&&pos(p.quantity)&&remaining.get(x.id)>=p.quantity,"roster member overdraw or wrong scope");remaining.set(x.id,remaining.get(x.id)-p.quantity);return {...x,quantity:p.quantity,componentId:x.id}});
+  let side=members[0].side;ok(members.every(x=>x.side===side),"mixed enemy roster group");
+  let dims=Object.fromEntries(["personnel","creature","hardware","nonfield"].map(k=>[k,sum(members.filter(x=>x.domain===k),x=>x.quantity)])),ref;
+  if(g.reference){
+   ref=refs.find(x=>x.table===g.reference.table&&x.line===g.reference.line&&x.system===system);ok(ref,"unknown reference row");
+   let key=ref.table+":"+ref.line,n=(refUsage.get(key)??0)+g.items;ok(n<=ref.maxItems,"reference role/item capacity exceeded");refUsage.set(key,n);
+   let primary=members.filter(x=>match(ref,x)&&x.kind!=="pairedMount"&&x.kind!=="draft");
+   ok(primary.length>0,"no source-compatible principal component");
+   // A role/quality split was not established by the inventory valuation. Selecting
+   // a role is explicit; known linked specialists must match that role.
+   if(system==="SBG"){
+    ok(ref.priced,"unpriced source row requires manual support record");
+    ok(primary.every(x=>!x.role||roleMatch(x.role,ref.role)||x.role==="Mûmak escort"&&!/Captain|Banner bearer|Musician|Shaman|Stormcaller/i.test(ref.role)),"known role does not match SBG profile");
+    if(primary.some(x=>x.kind==="ordinary"&&!x.role))ok(txt(g.roleEvidence),"explicit ordinary role/equipment selection required");
+    ok(Object.entries(ref.dimensions).every(([k,v])=>Number.isSafeInteger(v*g.items)&&dims[k]===v*g.items)&&dims.nonfield===0,"SBG physical package dimensions mismatch");
+   }else{
+    let main=primary.filter(x=>x.domain===ref.primaryDomain);
+    ok(sum(main,x=>x.quantity)===ref.size*g.items,"WotR incomplete company/item");
+    if(ref.unit==="mounted")ok(dims.creature===g.items*ref.size&&dims.personnel===g.items*ref.size&&dims.hardware===0,"mounted company must contain matching mounts");
+    if(ref.unit==="foot")ok(dims.personnel===g.items*ref.size&&dims.creature===0&&dims.hardware===0,"foot company physical mismatch");
+    if(["engine","chariot","animal"].includes(ref.unit)){
+     let assignments=new Set(main.filter(x=>x.part==="primary").map(x=>x.assignment));
+     for(let id of assignments){let a=manifest.specialAssignments.find(x=>x.id===id);ok(a,"missing special package assignment");
+      let selected=main.filter(x=>x.assignment===id&&x.part==="primary"),q=sum(selected,x=>x.quantity),companions=members.filter(x=>x.assignment===id&&x.part==="companion");
+      for(let x of selected){let p=a.parts.find(p=>p.id===x.stockId);if(p.crewPer){
+       let expected=sum(selected.filter(y=>y.faction===x.faction&&(p.kind==="mumak"||y.sourceRow===x.sourceRow)),y=>y.quantity*p.crewPer);
+       let actual=sum(companions.filter(y=>y.kind==="crew"&&y.faction===x.faction&&(p.kind==="mumak"?y.profile==="mumcrew":y.sourceRow===x.sourceRow)),y=>y.quantity);
+       ok(actual===expected,"incomplete WotR source-matched crew package");
+      }}
+      let trolls=sum(selected.filter(x=>a.parts.some(p=>p.id===x.stockId&&p.requiresTroll)),x=>x.quantity);
+      if(trolls)ok(sum(companions.filter(x=>x.kind==="giant"),x=>x.quantity)===trolls,"missing WotR catapult Troll operators");
+      if(a.draught)ok(sum(members.filter(x=>x.assignment===id&&x.kind==="draft"),x=>x.quantity)===q*a.draught/a.quantity,"missing WotR draft teams");
+     }
+    }
+    if(main.some(x=>x.kind==="embedded"||x.kind==="magic"))ok(txt(g.roleEvidence),"explicit WotR command/role representation required");
+    // WotR points are base-company/item only; role upgrades and battlehost legality not inferred.
+   }
+   let principalAssignments=new Set(primary.map(x=>x.assignment).filter(Boolean));
+   for(let x of members.filter(x=>!primary.includes(x))){
+    let paired=x.kind==="pairedMount"&&primary.some(y=>y.componentId===x.riderComponent);
+    let companion=x.assignment&&principalAssignments.has(x.assignment)&&["crew","draft","giant","marauderCrew","mount"].includes(x.kind);
+    let herald=system==="SBG"&&ref.unit==="three-person package"&&x.domain==="personnel"&&x.faction===ref.faction&&/shieldbearer/i.test(x.profile+" "+(x.role??""));
+    ok(paired||companion||herald,"unrelated component in source-backed package");
+   }
+   for(let x of members.filter(x=>x.kind==="pairedMount"))ok(members.some(y=>y.componentId===x.riderComponent&&y.quantity===x.quantity),"mount/rider quantity mismatch in roster group");
+  }else{
+   ok(txt(g.profile)&&txt(g.reason)&&Array.isArray(g.perItem)&&g.perItem.length&&new Set(g.perItem.map(x=>x.componentId)).size===g.perItem.length,"manual profile requires explicit per-item recipe and provenance");
+   ok(g.perItem.length===members.length&&g.perItem.every(x=>pos(x.quantity)&&members.some(y=>y.componentId===x.componentId&&y.quantity===g.items*x.quantity)),"manual recipe mismatch");
+  }
+  // Manual/unpriced support groups may separately track non-fighting retained mounts; they are not extra riders or priced fighting units.
+  lines.push({id:g.id,side,items:g.items,profile:ref?.profile??g.profile,options:ref?.options??g.options??null,reference:g.reference??null,points:ref?ref.points*g.items:null,pointScope:ref?(system==="WotR"?"base only; upgrades/hosts excluded":"reference valuation"):"manual/unpriced",roleEvidence:g.roleEvidence??null,reason:g.reason??null,members:members.map(x=>({componentId:x.componentId,quantity:x.quantity})),dimensions:dims});
+ }
+ let residuals=components.filter(x=>remaining.get(x.id)>0).map(x=>({componentId:x.id,quantity:remaining.get(x.id)}));
+ return {schema:"EVS-tabletop-roster-v1",battleId:manifest.battleId,scope,system,lines,residuals,points: [0,1].map(i=>({side:i,known:sum(lines.filter(x=>x.side===i&&x.points!==null),x=>x.points),unpricedGroups:lines.filter(x=>x.side===i&&x.points===null).length})),notes:["Explicit physical roster, not certified army-list, formation, warband or equipment legality. No extra campaign models created.","Unrepresented residuals retain their identity and need explicit assessment. WotR base values exclude upgrade and battlehost premiums."]};
+}
+function validate(manifest,roster){
+ B.validate(manifest);ok(roster?.schema==="EVS-tabletop-roster-v1"&&roster.battleId===manifest.battleId&&manifest.scopes.some(s=>s.id===roster.scope&&s.system===roster.system)&&["SBG","WotR"].includes(roster.system),"roster scope mismatch");
+ let rows=manifest.components.filter(r=>r.scope===roster.scope),used=new Map(),index=new Map(rows.map(x=>[x.id,x])),ids=new Set();
+ function take(x,side){let r=index.get(x.componentId);ok(r&&pos(x.quantity)&&(side===undefined||r.side===side),"roster component mismatch");let q=(used.get(r.id)??0)+x.quantity;ok(q<=r.quantity,"roster overdraw");used.set(r.id,q)}
+ for(let l of roster.lines){ok(txt(l.id)&&!ids.has(l.id)&&pos(l.items)&&[0,1].includes(l.side)&&l.members.length&&new Set(l.members.map(p=>p.componentId)).size===l.members.length,"invalid roster line");ids.add(l.id);for(let p of l.members)take(p,l.side);let dims=Object.fromEntries(["personnel","creature","hardware","nonfield"].map(k=>[k,sum(l.members.filter(p=>index.get(p.componentId).domain===k),p=>p.quantity)]));ok(JSON.stringify(dims)===JSON.stringify(l.dimensions),"roster physical dimensions changed")}
+ ok(new Set(roster.residuals.map(p=>p.componentId)).size===roster.residuals.length,"duplicate roster residual");
+ for(let p of roster.residuals)take(p);ok(rows.every(r=>used.get(r.id)===r.quantity),"roster not conserved");return true;
+}
+module.exports={parse,references,options,pack,validate,roleMatch};
+
+});
+globalThis.EVSRegister("tactical_session.cjs",function(module,exports,require){
+"use strict";
+// Human/AI control of the existing replayable manual session. All actual choices are journaled.
+function build(A,S){
+ const ok=(v,m)=>{if(!v)throw Error(m)},clone=x=>JSON.parse(JSON.stringify(x));
+ function settings(opt={}){
+  let aiSides=opt.aiSides??[1];ok(Array.isArray(aiSides)&&new Set(aiSides).size===aiSides.length&&aiSides.every(i=>i===0||i===1),"invalid AI sides");
+  return {...opt,aiSides,profiles:opt.profiles??{},defaultProfile:opt.defaultProfile??{style:"balanced"}};
+ }
+ function profile(opt,side){return opt.profiles[side]??opt.defaultProfile}
+ function owner(prompt,s){
+  switch(prompt.kind){
+   case "attacker":return prompt.context.side;
+   case "allOut":return prompt.context.attacker.side;
+   case "advance":return s.side;
+   case "rally":return prompt.context.general.side;
+   case "support":return prompt.context.side;
+   case "defender":case "lead":return prompt.context.eligible[0].side;
+   case "die":return null;
+   default:throw Error("unknown prompt owner "+prompt.kind);
+  }
+ }
+ function apply(session,command,opt={}){
+  opt=settings(opt);return S.apply(session,command,(p,s)=>{
+   let side=owner(p,s);
+   if(side===null){ok(typeof opt.die==="function","dice source required");return opt.die(p,s)}
+   if(opt.aiSides.includes(side))return A.answer(s,p,profile(opt,side));
+   ok(typeof opt.human==="function","human decision required for side "+side);
+   return opt.human(clone(p),clone(s),side);
+  })
+ }
+ function next(session,opt={}){
+  opt=settings(opt);let s=session.state;
+  if(s.ended)return null;
+  if(s.phase==="ready"){
+   let side=s.order[s.orderIndex],rev=A.reversalSide(s);
+   if(rev!==null&&opt.aiSides.includes(rev)&&A.wantsReverse(s,rev))side=rev;
+   if(!opt.aiSides.includes(side))return null;
+   ok(typeof opt.die==="function","dice source required");
+   let roll=opt.die(),weatherRoll=opt.die(),actual=side;
+   if(s.dust&&s.orderIndex===0&&s.turn>1)actual=(weatherRoll>=4?[...s.scenarioOrder].reverse():s.scenarioOrder)[0];
+   let begin=opt.aiSides.includes(actual)?A.beginOptions(s,actual,weatherRoll):{};
+   return {kind:"begin",roll,weatherRoll,options:begin};
+  }
+  if(!opt.aiSides.includes(s.side))return null;
+  if(s.pending)return {kind:"attack"};
+  return A.select(s,profile(opt,s.side)).command;
+ }
+ function auto(session,opt={},onEntry=()=>{}){
+  let count=0;
+  while(true){let c=next(session,opt);if(!c)return count;if(count>=2500)throw Error("automated session action bound exceeded");let e=apply(session,c,opt);count++;onEntry(e,session)}
+ }
+ return {apply,next,auto,owner};
+}
+module.exports=build(require("./tactical_ai.cjs"),require("./manual_session.cjs"));
+
+module.exports.withSession=(A,S)=>build(A,S);
+
+});
+globalThis.EVSRegister("tactical_ai.cjs",function(module,exports,require){
+"use strict";
+// Native LB opponent. Heuristic choices only: the native engine remains the sole rules authority.
+// No future dice, scripted historical winner, hidden bonuses or campaign casualty inference.
+function build(C,B,G,O){
+ const clone=x=>JSON.parse(JSON.stringify(x)),alive=u=>u&&["fresh","spent"].includes(u.status),fresh=u=>u.status==="fresh",valid=z=>Number.isInteger(z)&&z>=0&&z<20,sub=u=>u.code.slice(1),type=u=>C.type(u),vet=u=>u.code[0]==="V",levy=u=>u.code[0]==="L",wt=u=>levy(u)?2:1;
+ const at=(s,z,i)=>valid(z)?s.units.filter(u=>alive(u)&&u.zone===z&&(i===undefined||u.side===i)):[],by=(s,id)=>s.units.find(u=>u.id===id),gz=(s,g)=>g.code[1]==="L"?by(s,g.guardId)?.zone:g.zone,active=g=>g.status==="active",gs=(s,i)=>s.generals.filter(g=>g.side===i&&active(g)),tags=(s,z,...t)=>t.some(k=>(s.terrain[z]??[]).includes(k)),dist=(a,b)=>Math.abs(a%5-b%5)+Math.abs((a/5|0)-(b/5|0)),edge=z=>z%5===0||z%5===4||z<5||z>=15;
+ const value=u=>C.value(u),sum=(xs,f)=>xs.reduce((n,x)=>n+f(x),0),forward=i=>i?0:2,back=i=>i?2:0,home=i=>i?3:0,front=(s,u)=>B.step(u.zone,u.facing),facing=(z,t)=>[0,1,2,3].find(f=>B.step(z,f)===t);
+ const profiles={balanced:{allOut:.75,bonus:.38,attack:1,retreat:false},aggressive:{allOut:.4,bonus:.22,attack:1.18,retreat:false},cautious:{allOut:1.25,bonus:.53,attack:.88,retreat:false},withdraw:{allOut:2,bonus:1,attack:0,retreat:true}};
+ function options(opt={}){let style=opt.style??"balanced";if(!profiles[style])throw Error("unknown AI style");return {...profiles[style],...opt,style}}
+ function dice(seed){if(!Number.isInteger(seed))throw Error("integer seed required");let x=seed>>>0;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return 1+Math.floor(x/4294967296*6)}}
+ const opposing=(s,z,i)=>[0,1,2,3].map(f=>at(s,B.step(z,f),1-i).length>0);
+ function ctx(s,a,d,p,lead,half,bon,helper){
+  let {from,to}=p,def=at(s,to,d.side),e=opposing(s,from,a.side),af=p.facing??a.facing;
+  return {lead,halfWeight:half,bonus:bon>=1,guardSecondBonus:bon>=2,pairedFreshAverage:helper,surrounded:e[0]&&e[2]||e[1]&&e[3],defenderNotFacing:B.step(to,d.facing)!==from,defenderFacingAway:af===d.facing,defenderHasFreshMobile:def.some(u=>fresh(u)&&["LI","HC","LC","CH"].includes(type(u))),enemyHopliteStayed:def.some(u=>sub(u)==="HO"&&u.entered!==s.serial-1),phalanxFlankedOrTerrain:B.near(from).some(w=>w!==to&&at(s,w,d.side).length)||tags(s,from,"camp","fortifiedCamp","woods","marsh","hill","stream","river","shoreline")||tags(s,to,"camp","fortifiedCamp","woods","marsh","hill","stream","river","shoreline"),edgeBoth:edge(from)&&edge(to),downhill:tags(s,from,"hill")&&!tags(s,to,"hill"),intoRiver:!tags(s,from,"river")&&tags(s,to,"river"),movedOrTurned:p.movedOrTurned,roughTerrain:tags(s,p.start,"woods","marsh","hill","fortifiedCamp")||tags(s,to,"woods","marsh","hill","fortifiedCamp"),ownFortifiedCamp:from===s.campZones[a.side]&&tags(s,from,"fortifiedCamp"),enemyIndianElephant:def.some(u=>u.code==="IEL"),fatigued:s.fatigued[a.side],wet:s.wet,streamOrRiver:tags(s,from,"stream","river"),screen:type(d)==="LI"&&def.every(fresh)&&def.some(u=>type(u)==="HI")};
+ }
+ function allOut(a,d,r,opt,s){
+  if(!fresh(a)||sub(a)==="SCH"||type(d)==="LC"&&!["LI","LC"].includes(type(a)))return false;
+  let kill=!fresh(d)||levy(d)&&r.delta===3,guard=gs(s,a.side).some(g=>g.guardId===a.id);
+  return (kill?1.85:1)*(value(d)/value(a))*(guard?.65:1)>opt.allOut;
+ }
+ function expect(s,a,d,c,opt){
+  if(sub(d)==="SCH")return .8;
+  let total=0;
+  for(let roll=2;roll<=12;roll++){let n=6-Math.abs(7-roll),r=C.attackResult(a,d,roll,c);if(allOut(a,d,r,opt,s))r=C.attackResult(a,d,roll,{...c,allOut:true});total+=n*(r.hits*(fresh(d)?1:1.35)*(value(d)/3)-(r.allOut?.28*value(a)/3:0))}
+  return total/36;
+ }
+ function forecast(s,a,d,c,opt,p,reserved=0){
+  let plain=expect(s,a,d,c,opt);if(!s.evsTactical)return plain;
+  const R=require("./evs_tactical_rules.cjs"),attacker={...a,zone:p.from},defender={...d,zone:p.to};
+  // Local pre-roll forecast. For future movement this is conservative:
+  // attachment hosts are evaluated at their currently known position.
+  let eligible=R.candidates(s,attacker,defender,c,reserved,a.side),off=eligible.length?answer(s,{kind:"support",context:{side:a.side,offensive:true,attacker,defender,context:c,eligible,net:0}},opt):null;
+  eligible=R.candidates(s,attacker,defender,c,reserved,d.side);
+  let def=eligible.length?answer(s,{kind:"support",context:{side:d.side,offensive:false,attacker,defender,context:c,eligible,net:off?1:0}},{}):null;
+  let net=+!!off-+!!def;if(!net)return plain;
+  let total=0;for(let roll=2;roll<=12;roll++){let n=6-Math.abs(7-roll),r=C.attackResult(a,d,roll+net,c);if(allOut(a,d,r,opt,s))r=C.attackResult(a,d,roll+net,{...c,allOut:true});total+=n*(r.hits*(fresh(d)?1:1.35)*value(d)/3-(r.allOut?.28*value(a)/3:0))}
+  return total/36-(off?.10:0);
+ }
+ function leadChoice(s,us,z){
+  // Retain resilient fresh screens; preserve guards when alternatives can absorb damage.
+  const rank=u=>(fresh(u)?5:0)+(type(u)==="LI"&&fresh(u)&&us.some(v=>type(v)==="HI")?1.7:0)+(sub(u)==="CA"?1:0)+(u.code==="ALE"&&fresh(u)?1:0)-(levy(u)?1.5:0)-(gs(s,u.side).some(g=>g.guardId===u.id)?2:0)+.12*value(u);
+  return [...us].sort((a,b)=>rank(b)-rank(a))[0].id;
+ }
+ function attackChoice(s,x,opt){
+  let lead=x.performed.length===0,p=s.pending,d=x.defender;let best;
+  for(let v of x.choices){let a=by(s,v.id)??v;for(let bonus of v.optionalBonusAffordable&&v.mandatoryBonus===0?[false,true]:[false]){
+   let helper=v.helperIds.find(id=>{let u=by(s,id);return u&&x.used+v.weight+C.weight(u)/2>x.limit});
+   let c=ctx(s,a,d,p,lead,v.halfWeight,v.mandatoryBonus||+bonus,!!helper);
+   let utility=forecast(s,a,d,c,opt,p,bonus?(v.bonusCommands??2):0)/(lead?Math.max(.75,v.weight):v.weight);
+   let pay=bonus?(v.bonusCommands??2):0;
+   // Prefer preserving commands while other zones have not activated.
+   let reserve=s.units.some(u=>alive(u)&&u.side===a.side&&!u.activated&&u.zone!==p.from);
+   utility-=pay*opt.bonus*(reserve?1:.4);if(lead&&a.id===p.initialLead)utility+=.025;
+   if(!best||utility>best.utility)best={id:a.id,bonus,...(helper?{helperId:helper}:{}),utility};
+  }}let {utility,...answer}=best;return answer;
+ }
+ function rallyChoice(s,g,u){
+  let rv=B.rally(g,u,12,{ownGuard:g.guardId===u.id,leaderHasHopliteGuard:sub(by(s,g.guardId)??{code:"AHI"})==="HO"});if(!rv.allowed)return false;if(rv.mandatory)return true;
+  let save=0,risk=0;for(let i=2;i<=12;i++){let n=6-Math.abs(7-i),r=B.rally(g,u,i);save+=n*+r.success;risk+=n*(+r.killed+.3*+r.closeShave)}
+  let local=at(s,u.zone,u.side),gain=value(u)*(fresh(u)?.65:1.6)+(local.length===1?4:0);
+  return save*gain>risk*C.generalValue(g)*1.5;
+ }
+ function advanceChoice(s,x,opt){
+  if(opt.retreat)return {ids:[],commander:false};
+  let side=s.side,enemy=1-side,hopBlocked=B.near(x.from).some(w=>at(s,w,enemy).some(u=>type(u)==="HI")),cap=B.cap(s,x.to),ids=[],leader=null;
+  let generalAt=gs(s,side).find(g=>gz(s,g)===x.to),candidates=x.units.filter(u=>(!x.discount||u.id===x.lead)&&!(sub(u)==="HO"&&hopBlocked));
+  let targetThreat=sum(B.near(x.to),z=>at(s,z,enemy).filter(u=>front(s,u)===x.to).length);
+  let fromThreat=sum(B.near(x.from),z=>at(s,z,enemy).length);
+  candidates.sort((a,b)=>Number(fresh(b))-Number(fresh(a))||value(b)-value(a));
+  for(let u of candidates){let g=gs(s,side).find(g=>g.guardId===u.id);
+   if(wt(u)>cap||g&&(generalAt||leader))continue;
+   // Maintain a threatened origin and do not send an isolated spent unit into a strong counterattack.
+   if(x.units.length>1&&ids.length>=x.units.length-1&&fromThreat&&x.from===s.keyZones[side])continue;
+   if(!fresh(u)&&targetThreat>2&&ids.length===0&&x.to!==s.keyZones[enemy])continue;
+   ids.push(u.id);cap-=wt(u);if(g)leader=g;
+  }
+  let commander=!!x.commander&&!leader&&!generalAt&&ids.length>0&&(ids.length===x.units.length||ids.length>=2&&fromThreat===0);
+  // A commander who stays must retain friendly company if possible.
+  if(x.commander&&!commander&&ids.length===x.units.length)ids.pop();
+  return {ids,commander};
+ }
+ function answer(s,p,opt={}){
+  opt=options(opt);let x=p.context;
+  switch(p.kind){
+   case "attacker":return attackChoice(s,x,opt);
+   case "defender":case "lead":return leadChoice(s,x.eligible,x.zone);
+   case "allOut":return allOut(x.attacker,x.defender,x.result,opt,s);
+   case "rally":return rallyChoice(s,x.general,x.unit);
+   case "advance":return advanceChoice(s,x,opt);
+   case "support":{let best=null,bestScore=0;for(let e of x.eligible){let gain=0;for(let roll=2;roll<=12;roll++){let n=6-Math.abs(7-roll),base=C.attackResult(x.attacker,x.defender,roll+x.net,x.context).hits,next=C.attackResult(x.attacker,x.defender,roll+x.net+(x.offensive?1:-1),x.context).hits;gain+=n*(x.offensive?next-base:base-next)/36}let utility=gain*(fresh(x.defender)?1:1.7)*value(x.defender)/3-e.cost*opt.bonus*.30-(e.remaining===1?.035:0);if(utility>bestScore){bestScore=utility;best=e.id}}return best;}
+   default:throw Error("AI cannot answer "+p.kind);
+  }
+ }
+ function reversalSide(s){if(s.phase==="ready"&&s.orderIndex===0&&s.turn>1&&!s.reversed&&!s.dust&&!s.initialBrilliant.every(Boolean)&&gs(s,s.order[1]).some(g=>g.code[0]==="B"))return s.order[1];return null}
+ function wantsReverse(s,i){if(reversalSide(s)!==i)return false;
+  let enemy=1-i,opportunities=s.units.filter(u=>alive(u)&&u.side===i&&valid(u.zone)&&!s.previousAttacks.includes(u.zone)&&at(s,front(s,u),enemy).length).length;
+  return s.turn>=3&&(opportunities>=2||s.turn>=5);
+ }
+ function beginOptions(s,side,weatherRoll){if(s.dust&&s.orderIndex===0&&s.turn>1&&Number.isInteger(weatherRoll))side=(weatherRoll>=4?[...s.scenarioOrder].reverse():s.scenarioOrder)[0];let g=gs(s,side).filter(g=>!g.shavePending).sort((a,b)=>B.generalExemption(b)-B.generalExemption(a))[0];return {...(wantsReverse(s,side)?{reverse:true}:{}),...(g?{exemptionGeneral:g.id}:{})}}
+ function groupCandidates(s,us){
+  let out=[],seen=new Set(),add=a=>{if(!a.length)return;let k=a.map(u=>u.id).sort().join("|");if(!seen.has(k)){seen.add(k);out.push(a)}};
+  let guard=u=>gs(s,u.side).some(g=>g.guardId===u.id),key=u=>u.code+":"+u.status+":"+guard(u)+":"+(s.startLeads[u.zone]===u.id);
+  add(us);let map=new Map();
+  for(let u of us){let k=key(u);if(!map.has(k))map.set(k,[]);map.get(k).push(u)}
+  for(let a of map.values()){add(a.slice(0,1));add(a.slice(0,2));add(a.slice(0,4));add(a)}
+  let fast=us.filter(u=>C.moveAllowance(u)===2);add(fast);add(us.filter(u=>!fast.includes(u)));
+  if(us.length>2){add(us.filter(fresh));add(us.filter(u=>!fresh(u)));add(us.filter(u=>!guard(u)))}
+  return out;
+ }
+ function estimateAttack(s,p,us,ex,opt){
+  let {from,to,discount}=p.attack,enemy=1-us[0].side,ds=at(s,to,enemy),d=ds.find(u=>u.id===s.leads[to])??ds[0];if(!d)return 0;
+  let e=opposing(s,from,us[0].side),limit=s.AL+(B.near(from).some(z=>z!==to&&at(s,z,enemy).length)&&!(e[0]&&e[2]||e[1]&&e[3])?1:0);
+  if(tags(s,from,"stream","river","shoreline")&&tags(s,to,"stream","river","shoreline"))limit=Math.ceil(limit/2);
+  let used=0,score=0,remaining=us.filter(u=>p.ids.includes(u.id)),geom={...p.attack,start:us[0].zone,facing:p.facing};
+  for(let k=0;k<remaining.length+8&&remaining.length;k++){
+   let lead=k===0,choices=remaining.filter(u=>!lead||!remaining.some(v=>sub(v)==="SCH")||sub(u)==="SCH");
+   if(lead&&choices.some(u=>type(u)!=="LI"||fresh(u)))choices=choices.filter(u=>type(u)!=="LI"||fresh(u));
+   let best;for(let u of choices){let w=C.weight(u,lead&&u.id===s.startLeads[from]),half=used+w>limit;if(half&&used+w/2!==limit)continue;if(half)w/=2;
+    let cost=C.bonusCost(u,lead),bon=ex>=cost?1:0;
+    let v=forecast(s,u,d,ctx(s,u,d,geom,lead,half,bon,false),opt,geom);
+    if(!best||v/w>best.v/best.w)best={u,w,v,cost:bon*cost};
+   }
+   if(!best)break;score+=best.v;used+=best.w;ex-=best.cost;remaining=remaining.filter(u=>u!==best.u);if(discount)break;
+  }
+  return score;
+ }
+ function select(s,opt={}){
+  opt=options(opt);if(s.phase!=="acting"||s.ended||s.pending)throw Error("AI select requires active, uncommitted turn");
+  let side=s.side,enemy=1-side,own=s.units.filter(u=>alive(u)&&u.side===side),foes=s.units.filter(u=>alive(u)&&u.side===enemy&&valid(u.zone)),ready=own.filter(u=>!u.activated),generals=gs(s,side);
+  let retreat=opt.retreat||opt.allowRetreat&&C.breakWeight(own)<Math.max(3,C.breakWeight(s.units.filter(u=>u.side===enemy))*.35)&&s.turn>=4;
+  let index=Array.from({length:20},(_,z)=>at(s,z)),targets=[...new Set(foes.map(u=>u.zone))],goal=s.keyZones[enemy],nearGoal=z=>targets.length?Math.min(...targets.map(t=>dist(z,t))):dist(z,goal),frontThreat=z=>sum(B.near(z),w=>index[w].filter(u=>u.side===enemy&&front(s,u)===z).length);
+  let ranked=[],seen=new Set(),considered=0;
+  function consider(us,actions,mode){
+   let start=us[0].zone,ids=us.map(u=>u.id),attached=generals.find(g=>g.guardId&&ids.includes(g.guardId)),comm=generals.find(g=>g.code[1]==="C"&&!g.activated&&g.zone===start);
+   if(attached?.activated)return;
+   let p;try{p=B.activationPlan(s,ids,actions,{mode})}catch{return}
+   considered++;if(p.attack&&(s.attackedZones.includes(p.attack.from)||s.blockedAttacks.includes(p.attack.from)||retreat))return;
+   let available=s.commands+sum(generals.filter(g=>!g.activated&&!g.shavePending&&g.startZone===start),g=>g.activationLeft??0);if(p.cost>available)return;
+   for(let g of comm&&!attached?[comm,null]:[attached??null]){
+    let opts={mode,...(g&&g.code[1]==="C"?{commander:g.id}:{})};
+    if(g&&[...p.visits,p.zone].some(z=>valid(z)&&generals.some(h=>h!==g&&gz(s,h)===z)))continue;
+    let sig=ids.join("|")+":"+mode+":"+p.zone+":"+p.facing+":"+p.attack?.to+":"+p.exit+":"+g?.id+":"+p.removals.map(v=>v.id).join()+":"+p.moved+":"+p.turned;
+    if(seen.has(sig))continue;seen.add(sig);
+    let n=p.ids.length,z=p.zone,f=p.facing,paid=Math.max(0,p.cost-(available-s.commands)),score=-.65*paid-.12*p.cost-4*p.removals.length;
+    if(p.exit){if(!retreat)continue;score+=10+n*3-(g?1:0)}
+    else if(retreat){if(!valid(start))continue;score+=4*n*(Math.abs((start/5|0)-home(side))-Math.abs((z/5|0)-home(side)))+(f===back(side)?1.1:0)-(start===z?.25:0)-.5*frontThreat(z);}
+    else if(p.attack){
+     let gain=estimateAttack(s,p,us,g?.attackLeft??0,opt);score+=opt.attack*(2.5+4.5*gain)+.12*n;
+     if(p.attack.to===goal)score+=1.5;if(p.attack.to===s.campZones[enemy])score+=1;
+     if(p.attack.to===s.keyZones[side])score+=1.4;
+     if(g&&g.code[1]==="C")score+=.25;
+     if(start!==z)score+=.3;
+    }else{
+     let enemyAhead=index[B.step(z,f)]?.some(u=>u.side===enemy),adj= B.near(z).filter(w=>index[w].some(u=>u.side===enemy)),oldAdj=valid(start)?B.near(start).filter(w=>index[w].some(u=>u.side===enemy)):[];
+     let friendly=index[z].filter(u=>u.side===side&&!ids.includes(u.id));
+     if(start===null)score+=3.3+n*.9+(side===0?z/5|0:3-(z/5|0))*.5;
+     else {score+=Math.min(n,5)*.65*(nearGoal(start)-nearGoal(z))+.45*(dist(start,goal)-dist(z,goal));if(z===start&&f===us[0].facing)continue;}
+     if(enemyAhead)score+=1.7+Math.min(3,n)*.35;if(valid(start)&&front(s,us[0])!==null&&index[front(s,us[0])].some(u=>u.side===enemy))score-=2.1;
+     // Avoid needlessly leaving own key open; seek enemy rear/flank pressure and guard friendly rear.
+     if(z===goal&&start!==z)score+=3;if(z===s.campZones[enemy]&&start!==z)score+=4;
+     if(z===s.keyZones[side]&&start!==z&&!friendly.length)score+=1.1;
+     if(start===s.keyZones[side]&&z!==start&&index[start].every(u=>ids.includes(u.id)))score-=1.6;
+     if(enemyAhead&&adj.some(w=>index[w].some(u=>u.side===enemy&&B.step(w,u.facing)!==z)))score+=1.2;
+     score+=.45*(adj.length-oldAdj.length)-.42*Math.max(0,frontThreat(z)-Math.max(1,n))-.32*friendly.length;
+     if(g&&g.code[1]==="C")score+=.25;
+    }
+    // Don't abandon a commander who has already acted.
+    if(valid(start)&&start!==z&&index[start].filter(u=>u.side===side).every(u=>ids.includes(u.id))&&generals.some(h=>h.code[1]==="C"&&h!==g&&h.zone===start&&h.activated))score-=12;
+    if(score>.05)ranked.push({score,command:{kind:"activate",ids,actions,options:opts}});
+   }
+  }
+  const T=f=>({kind:"turn",facing:f}),M={kind:"move"},A={kind:"attack"},X={kind:"exit"};
+  function paths(us,mode,start,f,prefix=[],moves=0,visited=new Set([start])){
+   let max=Math.min(...us.map(u=>C.moveAllowance(u)))*(mode==="double"||mode==="fastDeployment"?2:mode==="triple"?3:1),canAttack=mode==="normal"||mode==="discount";
+   for(let d of [f,(f+1)%4,(f+3)%4,(f+2)%4]){
+    let a=d===f?prefix:[...prefix,T(d)],z=B.step(start,d);
+    if(d!==f&&a.length)consider(us,a,mode);
+    if(!valid(z)){if(retreat)consider(us,[...a,X],mode);continue}
+    if(index[z].some(u=>u.side===enemy)){if(canAttack)consider(us,[...a,A],mode);continue}
+    if(mode==="discount"||moves>=max||visited.has(z))continue;
+    let next=[...a,M];consider(us,next,mode);
+    // Occupied destinations may require a final alignment, but may not be passed through.
+    if(index[z].length){let align=index[z][0].facing;if(align!==d)consider(us,[...next,T(align)],mode);continue}
+    if(tags(s,z,"camp","fortifiedCamp","impassable"))continue;
+    // Only extend a legal prefix; final turn/attack can still be tested at its destination.
+    let ok=false;try{B.activationPlan(s,us.map(u=>u.id),next,{mode});ok=true}catch{}
+    if(ok&&moves+1<max+1)paths(us,mode,z,d,next,moves+1,new Set([...visited,z]));
+   }
+  }
+  for(let z=0;z<20;z++){let us=ready.filter(u=>u.zone===z);if(!us.length)continue;
+   for(let group of groupCandidates(s,us)){
+    let modes=["normal"];if(group.length>1)modes.push("discount");if(group.length===1){modes.push("double");if(group[0].code==="VLE")modes.push("triple")}
+    for(let mode of modes)paths(group,mode,z,group[0].facing);
+   }
+  }
+  if(!retreat){let off=ready.filter(u=>u.zone===null);for(let group of groupCandidates(s,off)){
+   let modes=group.length===1?["normal","double",...(group[0].code==="VLE"?["triple"]:[]),...(type(group[0])==="LI"||type(group[0])==="EL"?["fastDeployment"]:[])]:["normal"];
+   for(let mode of modes)for(let col of [2,1,3]){let z=home(side)*5+col;for(let f of [forward(side),...(col===1?[3]:col===3?[1]:[])]){
+    let a=[{kind:"deploy",zone:z,facing:f}];consider(group,a,mode);try{B.activationPlan(s,group.map(u=>u.id),a,{mode});paths(group,mode,z,f,a,0,new Set([z]))}catch{}
+   }}
+  }}
+  for(let g of generals.filter(g=>g.code[1]==="C"&&!g.activated)){
+   let current=valid(g.zone)?index[g.zone].filter(u=>u.side===side):own.filter(u=>u.zone===null);
+   let rank=z=>{let us=index[z].filter(u=>u.side===side);return us.length*.65+Math.min(3,B.near(z).filter(w=>index[w].some(u=>u.side===enemy)).length)*1.2+ (z===s.keyZones[side]?.5:0)-Math.max(0,frontThreat(z)-us.length)*1.2};
+   for(let z=0;z<20;z++)if(z!==g.zone&&index[z].some(u=>u.side===side)&&!generals.some(h=>h!==g&&gz(s,h)===z)){
+    let score=!current.length?30+rank(z):rank(z)-(valid(g.zone)?rank(g.zone):1)-1.8;if(score>.05)ranked.push({score,command:{kind:"commander",id:g.id,zone:z}});
+   }
+   if(retreat&&!current.length&&!index.some(us=>us.some(u=>u.side===side)))ranked.push({score:1,command:{kind:"commander",id:g.id,zone:null}});
+  }
+  ranked.sort((a,b)=>b.score-a.score);
+  // Verify against authoritative engine, not just board planner. No actual dice are consumed.
+  for(let x of ranked){let t=clone(s);try{let c=x.command;if(c.kind==="activate")G.activate(t,c.ids,c.actions,c.options);else G.moveCommander(t,c.id,c.zone);return {...x,considered,legalCandidates:ranked.length}}catch{}}
+  return {command:{kind:"finish"},score:0,considered,legalCandidates:ranked.length};
+ }
+ function takeTurn(s,die,opt={},defense={}){
+  opt=options(opt);let actions=0,attacks=0,hits=0,trace=[];
+  while(!s.ended&&s.phase==="acting"){
+   if(actions>100)throw Error("AI turn action bound exceeded");
+   if(s.pending){let p=s.pending,result=G.attack(s,x=>answer(s,{kind:"attacker",context:x},opt),{die,chooseDefender:defense.nativeDefault?undefined:(eligible,zone)=>answer(s,{kind:"defender",context:{eligible,zone}},defense),chooseAllOut:x=>answer(s,{kind:"allOut",context:x},opt),chooseRally:defense.nativeDefault?()=>!!defense.rally:x=>answer(s,{kind:"rally",context:x},defense),chooseSupport:x=>answer(s,{kind:"support",context:x},x.side===s.side?opt:defense),advance:x=>answer(s,{kind:"advance",context:x},opt)});attacks+=result.length;hits+=sum(result,x=>x.hits);trace.push({turn:s.turn,side:s.side,from:p.from,to:p.to,attacks:result.length,hits:sum(result,x=>x.hits)});continue}
+   let {command:c}=select(s,opt);if(c.kind==="finish"){G.finish(s,{chooseLead:(eligible,zone)=>leadChoice(s,eligible,zone)});break}
+   if(c.kind==="activate")G.activate(s,c.ids,c.actions,c.options);else G.moveCommander(s,c.id,c.zone);actions++;
+  }return {actions,attacks,hits,trace};
+ }
+ function play(fixture,seed,opt={}){
+  let s=G.create(fixture.config??fixture),die=dice(seed),actions=0,attacks=0,trace=[],turns=0;
+  while(!s.ended){let side=s.order[s.orderIndex],rev=reversalSide(s);if(rev!==null&&wantsReverse(s,rev))side=rev;let roll=die(),weatherRoll=die();G.begin(s,roll,weatherRoll,beginOptions(s,side,weatherRoll));let x=takeTurn(s,die,opt.sides?.[s.side]??opt,opt.sides?.[1-s.side]??opt);actions+=x.actions;attacks+=x.attacks;trace.push(...x.trace);if(++turns>20)throw Error("AI battle turn bound exceeded")}
+  G.validate(s);return {outcome:O.metrics(s),score:G.score(s),turns,actions,attacks,trace,initialFV:s.initial,state:s};
+ }
+ return {select,answer,beginOptions,reversalSide,wantsReverse,takeTurn,play,dice};
+}
+module.exports=build(require("./native_core.cjs"),require("./native_board.cjs"),require("./native_game.cjs"),require("./campaign_outcome.cjs"));
+module.exports.withGame=game=>build(require("./native_core.cjs"),require("./native_board.cjs"),game,require("./campaign_outcome.cjs"));
+
+});
+globalThis.EVSRegister("unified_roster.cjs",function(module,exports,require){
+"use strict";
+// Persistent physical roster. Source faction/profile is immutable; owner and custody
+// are campaign state. Role cohorts partition ordinary people, not extra people.
+const K=require("./campaign_commitment.cjs"),T=require("./evs_tactical_manifest.cjs"),B=require("./battle_components.cjs"),F=require("./battle_fates.cjs"),P=require("./tabletop_roster.cjs");
+const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
+const person=["hero","crew","administrative","marauderCrew"],hardware=["artillery","ram","chariot"],domain=p=>person.includes(p.kind)?"personnel":hardware.includes(p.kind)?"hardware":p.kind==="nonfield"?"nonfield":"creature";
+const cid=(stockId,roleStockId=null)=>key(stockId,roleStockId);
+const componentCohort=c=>cid(c.stockId,c.kind==="pairedMount"?"mount-profile:"+c.profile:c.roleStockId??null);
+function partition(ledger,options){
+ let s=K.create(ledger,{assumption:options.assumption}),cat=T.catalog(ledger),ordinary=s.stocks,roles=cat.filter(x=>x.includedInOrdinary),left=new Map(ordinary.map(x=>[x.id,x.input])),out=[],overrides=options.roleQuality??{},seen=new Set();
+ // Reserve explicitly specified partitions before assigning unspecified roles.
+ for(let role of [...roles.filter(x=>Object.hasOwn(overrides,x.id)),...roles.filter(x=>!Object.hasOwn(overrides,x.id))]){
+  let candidates=ordinary.filter(x=>x.faction===role.faction&&x.profile===role.profile),n=sum(candidates,x=>left.get(x.id));ok(n>=role.quantity,"role exceeds parent pool "+role.id);
+  let allocation=overrides[role.id];
+  if(allocation!==undefined){ok(Array.isArray(allocation)&&new Set(allocation.map(x=>x.stockId)).size===allocation.length&&sum(allocation,x=>x.quantity)===role.quantity&&allocation.every(x=>candidates.some(c=>c.id===x.stockId)&&pos(x.quantity)&&x.quantity<=left.get(x.stockId)),"invalid explicit role/quality partition "+role.id);seen.add(role.id)}
+  else{
+   // Deterministic proportional partition across remaining quality buckets.
+   // A gameplay assumption, not a historical row-level quality inference.
+   let a=candidates.map(c=>{let exact=role.quantity*left.get(c.id)/n;return {stockId:c.id,quantity:Math.floor(exact),frac:exact-Math.floor(exact)}});
+   let rem=role.quantity-sum(a,x=>x.quantity);a.sort((a,b)=>b.frac-a.frac||a.stockId.localeCompare(b.stockId));for(let i=0;i<rem;i++)a[i].quantity++;allocation=a.filter(x=>x.quantity);
+  }
+  for(let a of allocation){let p=ordinary.find(x=>x.id===a.stockId);left.set(p.id,left.get(p.id)-a.quantity);out.push({id:cid(p.id,role.id),stockId:p.id,roleStockId:role.id,faction:p.faction,profile:p.profile,code:p.code,label:role.label,kind:role.kind,domain:"personnel",quantity:a.quantity,conditional:false,sourceRows:cp(p.sourceRows),roleSourceRow:role.sourceRow,sourceRolePool:ledger.factions.find(f=>f.faction===role.faction)?.attachments.find(a=>("personnel:"+role.faction+":"+(a.source??"main")+":"+a.row)===role.id)?.pool??(role.faction==="Dunlending ancestors"&&role.id.endsWith(":remainder:8")?"rider":role.profile)})}
+ }
+ ok(Object.keys(overrides).every(k=>seen.has(k)),"unknown role override");
+ for(let p of ordinary)if(left.get(p.id))out.push({id:cid(p.id),stockId:p.id,roleStockId:null,faction:p.faction,profile:p.profile,code:p.code,label:"ordinary remainder",kind:"ordinary",domain:"personnel",quantity:left.get(p.id),conditional:false,sourceRows:cp(p.sourceRows)});
+ for(let p of cat.filter(x=>!x.includedInOrdinary)){
+  if(p.kind==="pairedMount"){
+   let groups=new Map();for(let x of ordinary.filter(x=>x.faction===p.faction&&["HC","LC","CA"].includes(x.code.slice(1))))groups.set(x.profile,(groups.get(x.profile)??0)+x.input);
+   ok(sum([...groups.values()],x=>x)===p.quantity,"paired mount profile partition mismatch");
+   for(let [profile,quantity] of groups)out.push({id:cid(p.id,"mount-profile:"+profile),stockId:p.id,roleStockId:null,faction:p.faction,profile,label:"mount pool for "+profile,kind:p.kind,domain:"creature",quantity,conditional:false,sourceRow:null,mountProfile:profile});
+  }else out.push({id:cid(p.id),stockId:p.id,roleStockId:null,faction:p.faction,profile:p.profile??p.label,label:p.label,kind:p.kind,domain:domain(p),quantity:p.quantity,conditional:p.conditional,sourceRow:p.sourceRow??null});
+ }
+ ok(sum(out.filter(x=>x.domain==="personnel"&&!x.conditional),x=>x.quantity)===ledger.auditSum.grossPeople,"gross personnel changed");
+ ok(sum(out.filter(x=>x.domain==="creature"&&!x.conditional),x=>x.quantity)===ledger.auditSum.grossAnimals,"gross animal stock changed");
+ ok(sum(out.filter(x=>x.domain==="hardware"&&!x.conditional),x=>x.quantity)===ledger.auditSum.grossEngines+ledger.auditSum.grossVehicles,"gross hardware changed");
+ return out;
+}
+function create(ledger,options){
+ ok(txt(options?.assumption)&&["inactive","ready"].includes(options.baseline)&&nat(options.day??0),"explicit baseline readiness assumption required");
+ let cohorts=partition(ledger,options),s={schema:"EVS-unified-roster-v1",day:options.day??0,genesis:cp(options),cohorts,lots:cohorts.map(c=>({id:key("baseline",c.id),cohortId:c.id,owner:c.faction,custodian:c.faction,status:c.conditional||c.kind==="administrative"||options.baseline==="inactive"?"inactive":"ready",quantity:c.quantity,origin:"baseline"})),battles:[],plans:[],events:[]};
+ validate(s);return s
+}
+const cohort=(s,id)=>s.cohorts.find(c=>c.id===id),lot=(s,id)=>s.lots.find(l=>l.id===id);
+function validate(s){
+ ok(s?.schema==="EVS-unified-roster-v1"&&nat(s.day)&&txt(s.genesis?.assumption),"invalid persistent state");
+ for(let a of [s.cohorts,s.lots,s.battles,s.plans,s.events])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"invalid or duplicate identities");
+ let totals=new Map(),reserved=new Set();
+ for(let b of s.battles){B.validate(b.manifest);ok(b.id===b.manifest.battleId&&["reserved","settled","cancelled"].includes(b.status),"bad battle reservation");if(b.status==="reserved"){ok(b.allocations.length===b.manifest.components.length&&new Set(b.allocations.map(a=>a.componentId)).size===b.allocations.length,"bad reservation components");for(let a of b.allocations){let c=b.manifest.components.find(c=>c.id===a.componentId),l=lot(s,a.lotId);ok(c&&l&&l.status==="committed"&&l.quantity===c.quantity&&l.cohortId===componentCohort(c)&&l.battleId===b.id&&!reserved.has(l.id),"reservation mismatch");reserved.add(l.id)}}}
+ for(let l of s.lots){let c=cohort(s,l.cohortId);ok(c&&pos(l.quantity)&&txt(l.owner)&&txt(l.custodian)&&(["inactive","committed"].includes(l.status)||B.allowed(c.domain).includes(l.status)),"invalid physical lot");ok((l.status==="committed")===reserved.has(l.id),"orphan commitment");ok(l.status==="captured"||l.owner===l.custodian,"noncaptured custody mismatch");totals.set(c.id,(totals.get(c.id)??0)+l.quantity)}
+ for(let c of s.cohorts)ok(pos(c.quantity)&&totals.get(c.id)===c.quantity,"cohort not conserved "+c.id);
+ let pending=new Map();for(let p of s.plans){ok(["pending","applied","cancelled"].includes(p.status)&&pos(p.quantity)&&nat(p.due),"bad recovery plan");if(p.status==="pending"){let l=lot(s,p.lotId);ok(l&&["wounded","regrouping","damaged"].includes(l.status)&&l.status===p.from&&p.due>=s.day,"invalid pending recovery");pending.set(l.id,(pending.get(l.id)??0)+p.quantity);ok(pending.get(l.id)<=l.quantity,"scheduled cohort overdraw")}}
+ ok(s.events.every((e,i)=>nat(e.day)&&e.day<=s.day&&(!i||e.day>=s.events[i-1].day)&&txt(e.reason)),"invalid journal");return true
+}
+function begin(s,e,kind){
+ validate(s);ok(txt(e.id)&&!s.events.some(x=>x.id===e.id)&&nat(e.day)&&e.day>=s.day&&txt(e.reason),"invalid event identity/date/reason");
+ ok(kind==="advance"||!s.plans.some(p=>p.status==="pending"&&p.due<e.day),"advance due recoveries first");
+ let t=cp(s);t.day=e.day;t.events.push({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)});return t
+}
+function finish(t){t.lots=t.lots.filter(l=>l.quantity);validate(t);return t}
+function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}
+function held(s,id){return sum(s.plans.filter(p=>p.status==="pending"&&p.lotId===id),p=>p.quantity)}
+function debit(t,l,n){ok(pos(n)&&n<=l.quantity-held(t,l.id),"lot unavailable or scheduled");l.quantity-=n}
+// Physical location is optional for the standalone roster. Strategic mode
+// uses this same property on every lot, not a parallel inventory.
+function place(s,e){
+ let t=begin(s,e,"place");ok(Array.isArray(e.moves)&&e.moves.length,"placement moves required");
+ for(let [i,m] of e.moves.entries()){
+  let l=lot(t,m.lotId);ok(l&&l.status!=="committed"&&txt(m.place)&&m.place!==l.place,"invalid placement");
+  // Whole-lot relocation preserves pending recovery identity.
+  if(m.quantity===l.quantity){l.place=m.place;continue}
+  debit(t,l,m.quantity);add(t,{...l,id:key(e.id,i),place:m.place,quantity:m.quantity,origin:e.id});
+ }return finish(t)
+}
+function surrender(s,e){
+ let t=begin(s,e,"surrender");ok(Array.isArray(e.moves)&&e.moves.length&&new Set(e.moves.map(m=>m.lotId)).size===e.moves.length&&txt(e.evidence),"explicit surrender evidence required");
+ for(let [i,m] of e.moves.entries()){let l=lot(t,m.lotId),c=l&&cohort(t,l.cohortId);ok(l&&["ready","inactive","regrouping","wounded","damaged","disabled"].includes(l.status)&&B.allowed(c.domain).includes("captured")&&c.kind!=="administrative"&&txt(m.custodian)&&m.custodian!==l.owner,"invalid surrender lot");
+  debit(t,l,m.quantity);add(t,{...l,id:key(e.id,i),status:"captured",custodian:m.custodian,quantity:m.quantity,origin:e.id})}return finish(t)
+}
+function registerDraft(s,e){
+ let t=begin(s,e,"draft");ok(txt(e.stockId)&&!t.cohorts.some(c=>c.stockId===e.stockId)&&txt(e.faction)&&pos(e.quantity)&&txt(e.evidence),"explicit external draft stock required");
+ let c={id:cid(e.stockId),stockId:e.stockId,roleStockId:null,faction:e.faction,profile:"draft horse",label:"external draft team",kind:"draft",domain:"creature",quantity:e.quantity,conditional:false,external:true,evidence:e.evidence};t.cohorts.push(c);add(t,{id:key(e.id,c.id),cohortId:c.id,owner:c.faction,custodian:c.faction,status:"inactive",quantity:c.quantity,origin:e.id});return finish(t)
+}
+function activate(s,e){
+ let t=begin(s,e,"activate");ok(Array.isArray(e.moves)&&e.moves.length&&txt(e.evidence),"explicit mobilisation evidence required");
+ for(let [i,m] of e.moves.entries()){let l=lot(t,m.lotId),c=l&&cohort(t,l.cohortId);ok(l?.status==="inactive"&&c.domain!=="nonfield"&&c.kind!=="administrative","nonfield/administrative or unavailable lot");debit(t,l,m.quantity);add(t,{...l,id:key(e.id,i),status:"ready",quantity:m.quantity,origin:e.id})}return finish(t)
+}
+// Build the exact Step 4 manifest from source inputs, never trust arbitrary
+// external component claims. A local builder's source availability is superseded
+// by the persistent lot reservation below.
+function buildManifest(ledger,request){
+ if(["SBG","WotR"].includes(request.system))return B.buildTabletop(ledger,request,request.options??{});
+ ok(request.system==="LB"&&request.reservation&&request.config&&request.scale,"invalid LB request");
+ let s=K.create(ledger,{day:request.reservation.day,assumption:"Local source allocation only"});s=K.reserve(s,request.reservation);
+ let cfg=request.specialRequest?T.prepare(ledger,request.config,request.specialRequest):request.config;
+ ok(!request.config.evsTactical,"supply original config and specialRequest, not precompiled manifest");
+ return B.build(ledger,s,request.reservation.id,request.scale,cfg,request.options??{})
+}
+function reserve(s,ledger,e){
+ let t=begin(s,e,"reserve"),m=buildManifest(ledger,e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
+ ok(Array.isArray(e.sides)&&e.sides.length===2&&e.sides.every(a=>Array.isArray(a)&&a.length&&a.every(txt))&&new Set(e.sides.flat()).size===e.sides.flat().length,"explicit disjoint side owners required");
+ let overrides=e.owners??{},locations=e.locations??{},usedLocations=new Set(),usedOwners=new Set(),allocations=[];
+ // A current muster attests exact selected physical package and rider pairing;
+ // no stale per-battle readiness certificate is reusable.
+ let packages=(m.specialAssignments??[]).filter(a=>a.parts.some(p=>p.crewPer||p.kind==="marauder")||a.packageParts?.length||a.escort||a.draught).map(a=>a.id);
+ ok((!m.components.some(c=>c.riderComponent)&&!packages.length)||txt(e.musterEvidence),"current rider/package muster required");
+ for(let c of m.components){
+  let id=componentCohort(c),p=cohort(t,id);ok(p&&p.domain===c.domain&&p.faction===c.faction&&p.profile===c.profile,"unknown or incompatible physical cohort "+c.stockId);
+  let owner=overrides[c.id]??p.faction;if(Object.hasOwn(overrides,c.id))usedOwners.add(c.id);
+  ok(e.sides[c.side].includes(owner)&&p.kind!=="nonfield"&&p.kind!=="administrative","owner/side or nonfield commitment mismatch");
+  let location=locations[c.id];if(Object.hasOwn(locations,c.id)){ok(txt(location),"invalid commitment location");usedLocations.add(c.id)}
+  let eligible=t.lots.filter(l=>(location===undefined||l.place===location)&&l.cohortId===id&&l.owner===owner&&l.custodian===owner&&l.status==="ready"),left=c.quantity,sources=[];
+  for(let l of eligible){let n=Math.min(left,l.quantity-held(t,l.id));if(n){debit(t,l,n);sources.push({lotId:l.id,quantity:n,prior:cp(l)});left-=n}if(!left)break}
+  ok(left===0,"insufficient ready stock "+c.stockId+(c.roleStockId?" / "+c.roleStockId:""));
+  let lid=key("commitment",m.battleId,c.id);add(t,{id:lid,cohortId:id,owner,custodian:owner,status:"committed",quantity:c.quantity,origin:e.id,battleId:m.battleId,...(location!==undefined?{place:location}:{})});allocations.push({componentId:c.id,lotId:lid,owner,sources});
+ }
+ ok(Object.keys(locations).every(k=>usedLocations.has(k)),"unused commitment location");
+ ok(Object.keys(overrides).every(k=>usedOwners.has(k)),"unused ownership override");
+ t.battles.push({id:m.battleId,status:"reserved",manifest:m,sides:cp(e.sides),allocations,musterEvidence:e.musterEvidence??null});return finish(t)
+}
+function cancel(s,e){
+ let t=begin(s,e,"cancel"),b=t.battles.find(b=>b.id===e.battleId);ok(b?.status==="reserved","active reservation required");
+ for(let a of b.allocations){let l=lot(t,a.lotId);l.status="ready";delete l.battleId}b.status="cancelled";b.closedDay=e.day;return finish(t)
+}
+function validateRosterRoles(s,m,roster,refs){
+ 
+ for(let line of roster.lines){
+  let ref=line.reference&&refs.find(r=>r.table===line.reference.table&&r.line===line.reference.line&&r.system===roster.system);
+  if(!ref||roster.system!=="SBG")continue;
+  let known=s.cohorts.filter(c=>c.roleStockId&&c.faction===ref.faction&&(c.profile===ref.pool||c.sourceRolePool===ref.pool)&&P.roleMatch(c.label,ref.role));
+  if(known.length)for(let part of line.members){let c=m.components.find(c=>c.id===part.componentId);if(c.origin==="ordinary"&&c.faction===ref.faction&&(c.profile===ref.pool||c.sourceRolePool===ref.pool))ok(c.roleStockId&&known.some(x=>x.roleStockId===c.roleStockId),"ordinary remainder cannot replace scarce command/specialist role")}
+ }
+}
+function replayFates(s,b,doc,refs){
+ ok(doc?.schema==="EVS-settlement-v1"&&doc.battleId===b.id&&same(doc.components.map(({counts,...x})=>x),b.manifest.components),"settlement differs from reserved physical manifest");
+ let f=F.start(b.manifest);
+ for(let e of doc.events){
+  switch(e.kind){
+   case "LB-result":f=F.recordLB(f,e.transcript,{...e,...(e.estimate?{estimatePolicy:e.estimate.policy,acceptEstimatedFates:true}:{} )});break;
+   case "tabletop-result":{
+    let roster=e.roster,plan=roster.lines.map(l=>({id:l.id,items:l.items,members:l.members,reference:l.reference??undefined,profile:l.profile,options:l.options,roleEvidence:l.roleEvidence,reason:l.reason,perItem:l.members.map(x=>({componentId:x.componentId,quantity:x.quantity/l.items}))}));
+    let actual=P.pack(b.manifest,roster.scope,refs,plan);ok(same(actual,roster),"tabletop roster no longer matches source/recipe");validateRosterRoles(s,b.manifest,roster,refs);f=F.recordTabletop(f,roster,e);break;
+   }
+   case "cancelled-scope":f=F.cancel(f,e.scope,e);break;
+   case "reserve-assessment":f=F.assessReserves(f,e);break;
+   case "finalize":f=F.finalize(f,e);break;
+   case "transfer":f=F.transfer(f,e);break;
+   case "schedule":f=F.schedule(f,e);break;
+   case "cancel-plan":f=F.cancelPlan(f,e);break;
+   case "advance":f=F.advance(f,e);break;
+   case "muster":f=F.muster(f,e);break;
+   default:throw Error("unknown battle fate event");
+  }
+ }
+ let verified=F.exportSettlement(f);
+ // Replay uses journalled explicit reports (including any estimated rows).
+ ok(same(verified,doc),"settlement journal/result mismatch");return verified
+}
+function settle(s,e,refs){
+ let t=begin(s,e,"settle"),b=t.battles.find(b=>b.id===e.battleId);ok(b?.status==="reserved","battle already closed or missing");
+ let doc=replayFates(t,b,e.settlement,refs);ok(doc.day===e.day,"settlement date mismatch");
+ let custody=e.custody??{},used=new Set(),lotsByComponent=new Map();
+ for(let c of doc.components){
+  let a=b.allocations.find(a=>a.componentId===c.id),l=lot(t,a.lotId);l.quantity=0;
+  let out={};for(let [status,n] of Object.entries(c.counts)){if(!n)continue;
+   let custodian=l.owner;if(status==="captured"){custodian=custody[c.id];ok(txt(custodian)&&custodian!==l.owner&&(custodian==="unknown"||b.sides[1-c.side].includes(custodian)),"captured stock needs explicit opposing custody or unknown");used.add(c.id)}
+   let lid=key("fate",b.id,c.id,status);add(t,{id:lid,cohortId:l.cohortId,owner:l.owner,custodian,status,quantity:n,origin:e.id,battleId:b.id,componentId:c.id,...(l.place!==undefined?{place:l.place}:{})});out[status]=lid;
+  }lotsByComponent.set(c.id,out)
+ }
+ ok(Object.keys(custody).every(k=>used.has(k)),"unused capture custody");
+ for(let p of doc.recoveryPlans.filter(p=>p.status==="pending")){let lid=lotsByComponent.get(p.componentId)?.[p.from];ok(lid&&p.due>=t.day,"invalid imported recovery");t.plans.push({id:key(b.id,p.id),lotId:lid,from:p.from,to:p.to,quantity:p.quantity,due:p.due,status:"pending",evidence:p.evidence,origin:b.id})}
+ b.status="settled";b.closedDay=e.day;b.settlement=cp(doc);return finish(t)
+}
+const transitions={ready:["inactive","regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed"],inactive:["dead","destroyed","damaged","missing"],regrouping:["ready","wounded","captured","missing","disabled","dead"],wounded:["regrouping","disabled","dead"],captured:["regrouping","wounded","damaged","ready","disabled","dead","destroyed"],missing:["regrouping","wounded","captured","damaged","ready","disabled","dead","destroyed"],unassessed:["ready","regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed"],disabled:["dead"],damaged:["ready","destroyed","captured","missing"],dead:[],destroyed:[]};
+function move(s,e){
+ let t=begin(s,e,"move");ok(Array.isArray(e.moves)&&e.moves.length&&txt(e.evidence),"explicit disposition evidence required");
+ for(let [i,m] of e.moves.entries()){
+  let l=lot(t,m.lotId),c=l&&cohort(t,l.cohortId);ok(l&&transitions[l.status]?.includes(m.to)&&(m.to==="inactive"||B.allowed(c.domain).includes(m.to)),"invalid disposition transition");
+  ok(!(c.domain!=="hardware"&&["captured","missing"].includes(l.status)&&m.to==="ready"),"living returned through regrouping");
+  let owner=l.owner,custodian=owner;
+  if(m.to==="captured"){ok(txt(m.custodian)&&m.custodian!==owner,"explicit capture custody");custodian=m.custodian}
+  if(m.newOwner!==undefined){ok(l.status==="captured"&&l.custodian!=="unknown"&&m.newOwner===l.custodian&&c.domain==="hardware"&&["ready","damaged"].includes(m.to),"only explicit captured hardware appropriation supported");owner=m.newOwner;custodian=owner}
+  debit(t,l,m.quantity);add(t,{...l,id:key(e.id,i),owner,custodian,status:m.to,quantity:m.quantity,origin:e.id})
+ }return finish(t)
+}
+function schedule(s,e){
+ let t=begin(s,e,"schedule");ok(Array.isArray(e.plans)&&e.plans.length,"recovery plans required");
+ for(let p of e.plans){let l=lot(t,p.lotId);ok(l&&txt(p.id)&&!t.plans.some(x=>x.id===p.id)&&pos(p.quantity)&&p.quantity<=l.quantity-held(t,l.id)&&nat(p.due)&&p.due>=t.day&&txt(p.evidence)&&({wounded:"regrouping",regrouping:"ready",damaged:"ready"})[l.status]===p.to,"invalid recovery plan");t.plans.push({...cp(p),from:l.status,status:"pending",origin:e.id})}return finish(t)
+}
+function cancelPlan(s,e){let t=begin(s,e,"cancel-plan"),p=t.plans.find(p=>p.id===e.planId);ok(p?.status==="pending","pending plan required");p.status="cancelled";return finish(t)}
+function advance(s,e){
+ let t=begin(s,e,"advance");
+ for(let p of t.plans.filter(p=>p.status==="pending"&&p.due<=t.day).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id))){let l=lot(t,p.lotId);ok(l&&l.status===p.from,"recovery cohort unavailable");p.status="applied";p.appliedDay=p.due;debit(t,l,p.quantity);add(t,{...l,id:key("recovery",p.id),status:p.to,quantity:p.quantity,origin:e.id})}return finish(t)
+}
+function availability(s){validate(s);return s.cohorts.map(c=>({...cp(c),owners:[...new Set(s.lots.filter(l=>l.cohortId===c.id).map(l=>l.owner))].map(owner=>({owner,counts:Object.fromEntries(["inactive","committed",...B.statuses].map(k=>[k,sum(s.lots.filter(l=>l.cohortId===c.id&&l.owner===owner&&l.status===k),l=>l.quantity)]))}))}))}
+function inspect(s){validate(s);let out=new Map();for(let l of s.lots){let c=cohort(s,l.cohortId),k=key(l.owner,c.domain,l.status),x=out.get(k)??{owner:l.owner,domain:c.domain,status:l.status,quantity:0};x.quantity+=l.quantity;out.set(k,x)}return [...out.values()]}
+function apply(s,ledger,refs,kind,e){switch(kind){case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
+function replay(ledger,refs,document){let s=create(ledger,document.genesis);for(let event of document.events)s=apply(s,ledger,refs,event.kind,event.input);ok(same(s,document),"campaign snapshot/journal mismatch");return s}
+module.exports={create,validate,partition,place,surrender,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort,validateRosterRoles};
+
+});
+globalThis.EVSRegister("campaign_commitment.cjs",function(module,exports,require){
+"use strict";
+function buildCampaign(){
+ const ok=(v,m)=>{if(!v)throw Error(m)},int=n=>Number.isSafeInteger(n)&&n>=0,clone=x=>JSON.parse(JSON.stringify(x));
+ const statuses=["ready","committed","regrouping","wounded","captured","missing","unassessed","disabled","dead"];
+ const empty=()=>Object.fromEntries(statuses.map(k=>[k,0]));
+ const mounted=c=>["HC","LC","CA"].includes(c.slice(1));
+ const nominal=(code,M)=>M*(mounted(code)?{V:125,A:250,L:500}:{V:250,A:500,L:1000})[code[0]];
+ function create(source,{day=0,assumption}={}){
+  ok(int(day)&&typeof assumption==="string"&&assumption.trim(),"explicit baseline readiness assumption required");
+  let stocks=[];for(let f of source.factions)for(let g of Object.values(f.sourceGroups)){
+   ok(Object.values(g.quality).reduce((n,x)=>n+x,0)===g.quantity,"quality partition mismatch");
+   for(let [q,n] of Object.entries(g.quality)){ok(int(n)&&["V","A","L"].includes(q)&&["HI","LI","AR","HO","PH","LE","HC","LC","CA"].includes(g.role),"unsupported ordinary profile");if(n)stocks.push({id:JSON.stringify([f.faction,g.id,q+g.role]),faction:f.faction,profile:g.id,code:q+g.role,input:n,counts:{...empty(),ready:n},sourceRows:g.sourceRows,sourceScope:"source rows pooled before quality partition; no row-level quality inference"})}
+  }
+  ok(stocks.reduce((n,r)=>n+r.input,0)===source.auditSum.ordinaryPeople,"ordinary establishment mismatch");
+  let s={schema:"EVS campaign commitment research v1",day,assumption,stocks,battles:[],events:[],excluded:{...source.auditSum,ordinaryPeople:0},notes:["Ready is an explicit scenario baseline, not proof of historical mobilisation or fit mounts.","Only conventional personnel tracked; native special packages, named heroes, mounts, engines and independent creatures remain outside this ledger.","No location or allegiance inferred from faction name."]};validate(s);return s
+ }
+ function validate(s){
+  ok(int(s.day)&&new Set(s.stocks.map(r=>r.id)).size===s.stocks.length&&new Set(s.battles.map(b=>b.id)).size===s.battles.length,"invalid state identity");
+  let reserved=new Map();for(let b of s.battles.filter(b=>b.status==="reserved"))for(let r of b.commitments)reserved.set(r.stockId,(reserved.get(r.stockId)??0)+r.quantity);
+  for(let r of s.stocks){ok(int(r.input)&&statuses.every(k=>int(r.counts[k]))&&statuses.reduce((n,k)=>n+r.counts[k],0)===r.input,"nonconserved stock");ok(r.counts.committed===(reserved.get(r.id)??0),"commitment balance mismatch")}
+  ok(new Set(s.events.map(e=>e.id)).size===s.events.length,"duplicate event");return true
+ }
+ function reserve(s,req){
+  validate(s);ok(typeof req.id==="string"&&req.id&&!s.battles.some(b=>b.id===req.id)&&int(req.day)&&req.day>=s.day&&typeof req.location==="string"&&req.location.trim()&&typeof req.reason==="string"&&req.reason.trim(),"invalid battle identity or provenance");
+  ok(Array.isArray(req.commitments)&&req.commitments.length&&new Set(req.commitments.map(r=>r.stockId)).size===req.commitments.length,"duplicate or missing commitments");
+  let t=clone(s),index=new Map(t.stocks.map(r=>[r.id,r]));
+  for(let r of req.commitments){let x=index.get(r.stockId);ok(x&&int(r.quantity)&&r.quantity>0&&r.quantity<=x.counts.ready&&[0,1].includes(r.side),"invalid or unavailable commitment");ok(!mounted(x.code)||r.mountReadinessConfirmed===true,"mounted stock requires explicit mount readiness");x.counts.ready-=r.quantity;x.counts.committed+=r.quantity}
+  ok([0,1].every(side=>req.commitments.some(r=>r.side===side)),"both sides required");
+  t.day=req.day;t.battles.push({id:req.id,day:req.day,location:req.location,reason:req.reason,status:"reserved",commitments:clone(req.commitments)});validate(t);return t
+ }
+ function allocate(s,id,{M,rounding="strict",maxDistortion=.2}={}){
+  validate(s);let b=s.battles.find(b=>b.id===id);ok(b?.status==="reserved"&&Number.isFinite(M)&&M>=1&&["strict","nearest"].includes(rounding)&&Number.isFinite(maxDistortion)&&maxDistortion>=0&&maxDistortion<1,"invalid allocation parameters");
+  let units=[],membership={},reserves=[],audit=[];let ix=new Map(s.stocks.map(r=>[r.id,r]));
+  for(let side of [0,1]){
+   let groups=new Map();for(let c of b.commitments.filter(r=>r.side===side)){let r=ix.get(c.stockId);let list=groups.get(r.code)??[];list.push({stockId:r.id,faction:r.faction,profile:r.profile,left:c.quantity});groups.set(r.code,list)}
+   for(let [code,rows] of groups){let n=rows.reduce((n,r)=>n+r.left,0),cap=nominal(code,M);ok(Number.isSafeInteger(cap)&&cap>0,"noninteger nominal capacity");
+    let k=Math.floor(n/cap),nearest=Math.round(n/cap),rounded=rounding==="nearest"&&nearest>0&&Math.abs(n/nearest/cap-1)<=maxDistortion;
+    if(rounded)k=nearest;
+    for(let i=0;i<k;i++){let qty=rounded?Math.floor(n/k)+(i<n%k?1:0):cap,remaining=qty,members=[];
+     for(let r of rows){let x=Math.min(remaining,r.left);if(x)members.push({stockId:r.stockId,faction:r.faction,profile:r.profile,quantity:x});r.left-=x;remaining-=x;if(!remaining)break}
+     ok(remaining===0,"packet overdraw");let uid=side+":"+code+":"+(i+1);units.push({id:uid,code,side,zone:null,facing:null});membership[uid]={code,capacity:qty,members,nominal:cap,ratio:qty/cap};
+    }
+    for(let r of rows.filter(r=>r.left))reserves.push({side,code,stockId:r.stockId,faction:r.faction,profile:r.profile,quantity:r.left});
+    audit.push({side,code,committed:n,allocated:rows.reduce((a,r)=>a,0)+units.filter(u=>u.side===side&&u.code===code).reduce((a,u)=>a+membership[u.id].capacity,0),unrepresented:rows.reduce((a,r)=>a+r.left,0),nominal:cap,rounded});
+   }
+  }
+  let by=new Map();for(let r of [...Object.values(membership).flatMap(c=>c.members),...reserves])by.set(r.stockId,(by.get(r.stockId)??0)+r.quantity);
+  ok(b.commitments.every(r=>by.get(r.stockId)===r.quantity),"allocation not conserved");
+  let sides=[0,1].map(side=>({side,units:units.filter(u=>u.side===side).length,weighted:units.filter(u=>u.side===side).reduce((n,u)=>n+(u.code[0]==="L"?.5:1),0),FV:units.filter(u=>u.side===side).reduce((n,u)=>n+({L:2,A:3,V:4})[u.code[0]],0)}));
+  return {battleId:id,M,extrapolated:M>8,rounding,maxDistortion,units,membership,reserves,audit,sides,eligible:sides.every(r=>r.weighted>=3),notes:["Counter rounding per troop class, not globally optimized. Compatible allied personnel may share a counter; faction provenance retained.","Unrepresented committed troops are not deployed automatically or classified as casualties.","Mounted personnel require confirmed mounts at commitment; no animal ledger yet."]};
+ }
+ function settle(s,{battleId,eventId,day,reason,reports}){
+  validate(s);let b=s.battles.find(b=>b.id===battleId);ok(b?.status==="reserved"&&typeof eventId==="string"&&eventId&&!s.events.some(e=>e.id===eventId)&&int(day)&&day>=s.day&&typeof reason==="string"&&reason.trim(),"invalid settlement");
+  ok(Array.isArray(reports)&&reports.length===b.commitments.length&&new Set(reports.map(r=>r.stockId)).size===reports.length,"one report per stock required");
+  let t=clone(s),ix=new Map(t.stocks.map(r=>[r.id,r]));
+  for(let c of b.commitments){let r=reports.find(r=>r.stockId===c.stockId);ok(r&&r.counts&&Object.entries(r.counts).every(([k,n])=>statuses.includes(k)&&k!=="committed"&&k!=="unassessed"&&int(n)),"invalid report");let total=Object.values(r.counts).reduce((n,v)=>n+v,0);ok(total<=c.quantity,"report overdraw");let x=ix.get(c.stockId);x.counts.committed-=c.quantity;for(let [k,n] of Object.entries(r.counts))x.counts[k]+=n;x.counts.unassessed+=c.quantity-total}
+  t.battles.find(b=>b.id===battleId).status="settled";t.day=day;t.events.push({id:eventId,kind:"settlement",battleId,day,reason,reports:clone(reports)});validate(t);return t
+ }
+ function transfer(s,{eventId,day,reason,moves}){
+  validate(s);ok(typeof eventId==="string"&&eventId&&!s.events.some(e=>e.id===eventId)&&int(day)&&day>=s.day&&typeof reason==="string"&&reason.trim()&&Array.isArray(moves)&&moves.length,"invalid transfer event");
+  let allowed={ready:["regrouping","wounded","captured","missing","disabled","dead"],regrouping:["ready","wounded","captured","missing","disabled","dead"],wounded:["regrouping","disabled","dead"],captured:["regrouping","wounded","disabled","dead"],missing:["regrouping","wounded","captured","disabled","dead"],unassessed:["ready","regrouping","wounded","captured","missing","disabled","dead"],disabled:["dead"],dead:[]};
+  let t=clone(s),ix=new Map(t.stocks.map(r=>[r.id,r])),debits=new Map();for(let m of moves){let r=ix.get(m.stockId);ok(r&&allowed[m.from]?.includes(m.to)&&int(m.quantity)&&m.quantity>0,"invalid status transfer");let key=JSON.stringify([m.stockId,m.from]);debits.set(key,(debits.get(key)??0)+m.quantity);ok(debits.get(key)<=r.counts[m.from],"transfer overdraw")}
+  for(let m of moves){let r=ix.get(m.stockId);r.counts[m.from]-=m.quantity;r.counts[m.to]+=m.quantity}t.day=day;t.events.push({id:eventId,kind:"transfer",day,reason,moves:clone(moves)});validate(t);return t
+ }
+ return {create,validate,reserve,allocate,settle,transfer,nominal,statuses}
+}
+module.exports=buildCampaign();
+
+});
+globalThis.EVSRegister("battle_fates.cjs",function(module,exports,require){
+"use strict";
+const B=require("./battle_components.cjs"),P=require("./tabletop_roster.cjs"),O=require("./campaign_outcome.cjs");
+const copy=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const states=["fresh","spent","withdrawn","routed","shattered"];
+const empty=()=>Object.fromEntries(B.statuses.map(k=>[k,0]));
+const split=(n,rates)=>{
+ let parts=Object.entries(rates).map(([k,p])=>({k,p,n:Math.floor(n*p),fraction:n*p-Math.floor(n*p)}));
+ let left=n-sum(parts,x=>x.n);ok(left>=0&&left<=parts.length,"invalid rounded total");
+ let ranked=[...parts].sort((a,b)=>b.fraction-a.fraction||a.k.localeCompare(b.k));for(let i=0;i<left;i++)ranked[i].n++;
+ return Object.fromEntries(parts.map(x=>[x.k,x.n]));
+};
+// Discretionary play presets, NOT empirical calibration. Explicit opt-in, editable.
+// Split only ordinary personnel; survivors of a disrupted formation regroup.
+const presets=Object.fromEntries(Object.entries(O.policies).map(([name,policy])=>[name,Object.fromEntries(states.map(k=>{
+ let [dead,wounded,missing]=policy[k],remain=1-dead-wounded-missing;
+ return [k,{dead,wounded,missing,[k==="fresh"?"ready":"regrouping"]:remain}];
+}))]));
+function policy(name){ok(presets[name],"unknown provisional policy");return {id:"illustrative-"+name,provenance:"Uncalibrated gameplay assumption, derived from old illustrative LB policy; not historical casualty evidence.",rates:copy(presets[name])}}
+// Historical calibration estimates fatalities only. All nonfatal dispositions
+// are deliberately unassessed unless a separate explicit policy is chosen.
+function fatalityPolicy(rates,{id="historical-fatality-diagnostic",provenance,pursuitBySide=[1,1],pursuitShare={routed:.5,shattered:.5}}={}){
+ ok(txt(provenance)&&Array.isArray(pursuitBySide)&&pursuitBySide.length===2&&pursuitBySide.every(x=>Number.isFinite(x)&&x>=0&&x<=3)&&["routed","shattered"].every(k=>Number.isFinite(pursuitShare[k])&&pursuitShare[k]>=0&&pursuitShare[k]<=1),"explicit fatality provenance/pursuit assumptions required");
+ let ratesBySide=[0,1].map(side=>Object.fromEntries(states.map(k=>{let base=rates[k],share=pursuitShare[k]??0,dead=base*(1-share+share*pursuitBySide[side]);ok(Number.isFinite(base)&&base>=0&&base<=1&&dead<=1,"invalid fatality rate");return [k,{dead,unassessed:1-dead}]})));
+ return {id,provenance,pursuitBySide:copy(pursuitBySide),pursuitShare:copy(pursuitShare),ratesBySide};
+}
+function forecast(manifest,state,policy){
+ B.validate(manifest);ok(state.ended&&manifest.scopes.find(s=>s.id==="main").system==="LB"&&txt(policy?.id)&&txt(policy.provenance),"terminal LB and explicit estimate policy required");
+ const ratesFor=side=>policy.ratesBySide?.[side]??policy.rates;
+ for(let side of [0,1])for(let k of states){let r=ratesFor(side)?.[k];ok(r&&Object.entries(r).every(([s,p])=>B.allowed("personnel").includes(s)&&Number.isFinite(p)&&p>=0&&p<=1)&&Math.abs(Object.values(r).reduce((n,p)=>n+p,0)-1)<1e-9,"invalid explicit policy "+k)}
+ let status=new Map(state.units.map(u=>[u.id,u.status])),rows=[],eligible=manifest.components.filter(r=>r.scope==="main"&&r.origin==="ordinary"&&r.role!=="Mûmak escort"&&status.has(r.target));
+ // Round once per side/status then distribute to exact source components with
+ // largest remainder, avoiding independent rounding of tiny stock fragments.
+ for(let side of [0,1])for(let k of states){
+  let a=eligible.filter(r=>r.side===side&&status.get(r.target)===k);if(!a.length)continue;
+  let total=sum(a,r=>r.quantity),counts=split(total,ratesFor(side)[k]),left=a.map(r=>({r,n:r.quantity,counts:{}}));
+  // Sequential proportional allocation, stable largest remainder by ID.
+  for(let [fate,n] of Object.entries(counts)){if(!n)continue;let avail=sum(left,x=>x.n),r=left.map(x=>({x,n:Math.floor(n*x.n/avail),frac:n*x.n/avail-Math.floor(n*x.n/avail)})),delta=n-sum(r,x=>x.n);r.sort((a,b)=>b.frac-a.frac||a.x.r.id.localeCompare(b.x.r.id));for(let i=0;i<delta;i++)r[i].n++;
+   for(let {x,n} of r){ok(n<=x.n,"estimate distribution overdraw");x.n-=n;if(n)x.counts[fate]=n}
+  }
+  for(let x of left){ok(x.n===0,"estimate not conserved");rows.push({componentId:x.r.id,counts:x.counts,tacticalStatus:k,evidence:"Estimate "+policy.id})}
+ }
+ return {status:"estimate only; not posted without explicit approval",policy:copy(policy),rows,excluded:manifest.components.filter(x=>!eligible.includes(x)).map(x=>x.id)};
+}
+function start(manifest){
+ B.validate(manifest);let s={schema:"EVS-battle-fates-v1",manifest:copy(manifest),day:manifest.day,scopes:manifest.scopes.map(x=>({...x,status:"open"})),rows:manifest.components.map(r=>({componentId:r.id,counts:{...empty(),unassessed:r.quantity}})),events:[],plans:[],musters:[],reserveAssessed:false,finalized:false};validate(s);return s
+}
+function validate(s){
+ B.validate(s.manifest);ok(s.schema==="EVS-battle-fates-v1"&&nat(s.day)&&s.day>=s.manifest.day&&s.rows.length===s.manifest.components.length&&new Set(s.rows.map(r=>r.componentId)).size===s.rows.length,"invalid fate state");
+ let index=new Map(s.manifest.components.map(r=>[r.id,r]));
+ for(let row of s.rows){let r=index.get(row.componentId);ok(r&&Object.keys(row.counts).length===B.statuses.length&&B.statuses.every(k=>nat(row.counts[k])&&(B.allowed(r.domain).includes(k)||row.counts[k]===0))&&sum(B.statuses,k=>row.counts[k])===r.quantity,"nonconserved fate row")}
+ ok(s.scopes.length===s.manifest.scopes.length&&new Set(s.scopes.map(x=>x.id)).size===s.scopes.length&&s.scopes.every(x=>s.manifest.scopes.some(y=>x.id===y.id&&x.system===y.system)&&["open","recorded","cancelled"].includes(x.status)),"bad scope state");
+ ok(new Set(s.events.map(e=>e.id)).size===s.events.length&&s.events.every((e,i)=>txt(e.id)&&nat(e.day)&&e.day<=s.day&&(!i||e.day>=s.events[i-1].day)),"invalid event journal");
+ ok(new Set(s.plans.map(p=>p.id)).size===s.plans.length&&s.plans.every(p=>txt(p.id)&&nat(p.due)&&["pending","applied","cancelled"].includes(p.status)&&index.has(p.componentId)&&pos(p.quantity)),"invalid recovery plan");
+ let reserved=new Map();for(let p of s.plans.filter(p=>p.status==="pending")){let key=JSON.stringify([p.componentId,p.from]),q=(reserved.get(key)??0)+p.quantity;reserved.set(key,q);ok(p.due>=s.day&&q<=s.rows.find(r=>r.componentId===p.componentId).counts[p.from],"recovery plan overdraw or overdue")}
+ ok(Array.isArray(s.musters)&&new Set(s.musters.map(x=>x.id)).size===s.musters.length&&s.musters.every(x=>txt(x.id)&&nat(x.day)&&x.day<=s.day&&nat(x.pairedReady)&&txt(x.packageId)),"invalid muster journal");
+ ok(!s.finalized||s.reserveAssessed&&s.scopes.every(x=>x.status!=="open"),"unfinished battle finalized");return true
+}
+function event(s,e,kind){validate(s);ok(txt(e.id)&&!s.events.some(x=>x.id===e.id)&&nat(e.day)&&e.day>=s.day&&txt(e.reason),"invalid event identity/date/reason");let t=copy(s);t.day=e.day;t.events.push({id:e.id,day:e.day,kind,reason:e.reason});return t}
+function assessment(r,a){
+ ok(a&&a.counts&&txt(a.evidence)&&Object.entries(a.counts).every(([k,n])=>B.allowed(r.domain).includes(k)&&nat(n))&&sum(Object.values(a.counts),x=>x)<=r.quantity,"invalid disposition "+r.id);
+ let counts={...empty(),...a.counts};counts.unassessed+=r.quantity-sum(Object.values(counts),x=>x);return counts
+}
+function setRows(s,rows,reports){
+ let seen=new Set(),ix=new Map(rows.map(r=>[r.id,r]));ok(Array.isArray(reports),"reports must be an array");
+ for(let a of reports){let r=ix.get(a.componentId);ok(r&&!seen.has(r.id),"duplicate or wrong-scope disposition");seen.add(r.id);let x=s.rows.find(x=>x.componentId===r.id);x.counts=assessment(r,a)}
+}
+function replayLB(m,document){
+ ok(m.config&&same(m.config,document?.config),"LB transcript must match battle config");
+ let G=require("./native_game.cjs");if(m.config.evsTactical)G=G.withExperiment(require("./evs_tactical_rules.cjs"));
+ let S=require("./manual_session.cjs").withGame(G),s=S.replay(document).state;ok(s.ended,"LB transcript is not terminal");return s
+}
+function withdrawalRecords(e){
+ let w=e.withdrawals??[];ok(Array.isArray(w)&&new Set(w.map(x=>x.side)).size===w.length&&w.every(x=>[0,1].includes(x.side)&&["withdrawal","rout","surrender","remained","unknown"].includes(x.kind)&&txt(x.evidence)&&(x.destination===undefined||x.destination===null||txt(x.destination))),"invalid withdrawal adjudication");return copy(w);
+}
+function recordLB(s,document,e){
+ let m=s.manifest,scope=s.scopes.find(x=>x.id==="main");ok(scope?.system==="LB"&&scope.status==="open","LB main scope not open");
+ let terminal=replayLB(m,document),t=event(s,e,"LB-result"),rows=m.components.filter(x=>x.scope==="main"),reports=copy(e.reports??[]),est=null;
+ if(e.estimatePolicy){ok(e.acceptEstimatedFates===true,"explicit approval required to post estimated fates");est=forecast(m,terminal,e.estimatePolicy);let explicit=new Set(reports.map(r=>r.componentId));reports.push(...est.rows.filter(r=>!explicit.has(r.componentId)))}
+ // Native killed is literal for ordinary mortal heroes, but Sauron's bodily
+ // destruction is not permanent spiritual death. Keep it explicitly unresolved.
+ for(let r of rows.filter(r=>r.kind==="hero"&&r.assignment)){
+  let a=m.config.evsTactical?.assignments.find(a=>a.id===r.assignment);
+  if(a?.mode==="general"&&terminal.generals.find(g=>g.id===a.target)?.status==="killed"&&r.label!=="Sauron"){
+   let explicit=reports.find(x=>x.componentId===r.id);ok(!explicit||explicit.counts.dead===r.quantity,"confirmed native general death cannot be reversed by report");
+   if(!explicit)reports.push({componentId:r.id,counts:{dead:r.quantity},evidence:"Native general killed; linked bodily death."})
+  }
+ }
+ setRows(t,rows,reports);let out=O.metrics(terminal);let adjudicated=e.fieldAdjudication;if(adjudicated)ok(out.fieldPossession===null&&[0,1,null].includes(adjudicated.fieldPossession)&&txt(adjudicated.reason),"only unresolved LB field may be explicitly adjudicated");
+ Object.assign(t.scopes.find(x=>x.id==="main"),{status:"recorded",fieldPossession:adjudicated?adjudicated.fieldPossession:out.fieldPossession,fieldStatus:adjudicated?adjudicated.reason:out.fieldStatus,withdrawals:withdrawalRecords(e),turn:out.turn,resultEvent:e.id});
+ Object.assign(t.events.at(-1),{scope:"main",reports,estimate:est,terminal:out,fieldAdjudication:copy(adjudicated??null),withdrawals:withdrawalRecords(e),transcript:copy(document)});validate(t);return t
+}
+function recordTabletop(s,roster,e){
+ P.validate(s.manifest,roster);ok([0,1].every(side=>roster.lines.some(l=>l.side===side)),"tabletop battle needs represented participants on both sides; cancel non-fought scopes");let scope=s.scopes.find(x=>x.id===roster.scope);ok(scope?.status==="open"&&[0,1,null].includes(e.fieldPossession)&&txt(e.fieldStatus),"tabletop scope not open or missing field adjudication");
+ let t=event(s,e,"tabletop-result"),rows=s.manifest.components.filter(x=>x.scope===scope.id),index=new Map(rows.map(r=>[r.id,r])),aggregate=new Map(),seen=new Set(),removals=e.removals??[];
+ ok(Array.isArray(removals)&&new Set(removals.map(r=>r.lineId)).size===removals.length&&removals.every(r=>roster.lines.some(l=>l.id===r.lineId&&nat(r.removed)&&r.removed<=l.items)),"invalid tabletop removal counts");
+ function take(slot,part,a){let r=index.get(part.componentId),key=JSON.stringify([slot,r.id]);ok(!seen.has(key),"duplicate tabletop component assessment");seen.add(key);let counts=assessment({...r,quantity:part.quantity},a),x=aggregate.get(r.id)??empty();for(let k of B.statuses)x[k]+=counts[k];aggregate.set(r.id,x)}
+ for(let a of e.reports??[]){let l=roster.lines.find(l=>l.id===a.lineId),p=l?.members.find(p=>p.componentId===a.componentId);ok(p,"invalid tabletop member report");take(l.id,p,a)}
+ for(let a of e.residualReports??[]){let p=roster.residuals.find(p=>p.componentId===a.componentId);ok(p,"invalid residual report");take(null,p,a)}
+ // Unreported components and unused roster remainder stay unassessed; a
+ // removed multi-part model is not automatically a dead rider and dead mount.
+ for(let [id,c] of aggregate){let r=index.get(id),n=sum(Object.values(c),x=>x);c.unassessed+=r.quantity-n;t.rows.find(x=>x.componentId===id).counts=c}
+ Object.assign(t.scopes.find(x=>x.id===scope.id),{status:"recorded",fieldPossession:e.fieldPossession,fieldStatus:e.fieldStatus,withdrawals:withdrawalRecords(e),resultEvent:e.id});
+ Object.assign(t.events.at(-1),{scope:scope.id,roster:copy(roster),removals:copy(removals),reports:copy(e.reports??[]),residualReports:copy(e.residualReports??[]),withdrawals:withdrawalRecords(e),fieldPossession:e.fieldPossession,fieldStatus:e.fieldStatus});validate(t);return t
+}
+function cancel(s,scopeId,e){let scope=s.scopes.find(x=>x.id===scopeId);ok(scope?.status==="open","only open scope may be cancelled");let t=event(s,e,"cancelled-scope");Object.assign(t.scopes.find(x=>x.id===scopeId),{status:"cancelled",resultEvent:e.id});setRows(t,s.manifest.components.filter(r=>r.scope===scopeId),e.reports??[]);t.events.at(-1).scope=scopeId;t.events.at(-1).reports=copy(e.reports??[]);validate(t);return t}
+function assessReserves(s,e){ok(!s.reserveAssessed&&!s.finalized,"reserve assessment already recorded");let t=event(s,e,"reserve-assessment");setRows(t,s.manifest.components.filter(r=>r.scope==="reserve"),e.reports??[]);t.reserveAssessed=true;t.events.at(-1).reports=copy(e.reports??[]);validate(t);return t}
+function finalize(s,e){ok(!s.finalized&&s.reserveAssessed&&s.scopes.every(x=>x.status!=="open"),"all scopes and reserves need adjudication");let t=event(s,e,"finalize");t.finalized=true;validate(t);return t}
+const transitions={
+ ready:["regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed"],regrouping:["ready","wounded","captured","missing","disabled","dead"],
+ wounded:["regrouping","disabled","dead"],captured:["regrouping","wounded","damaged","ready","disabled","dead","destroyed"],
+ missing:["regrouping","wounded","captured","damaged","ready","disabled","dead","destroyed"],unassessed:["ready","regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed"],
+ disabled:["dead"],damaged:["ready","destroyed","captured","missing"],dead:[],destroyed:[]
+};
+function checkMove(s,m){let r=s.manifest.components.find(r=>r.id===m.componentId);ok(r&&pos(m.quantity)&&B.allowed(r.domain).includes(m.from)&&B.allowed(r.domain).includes(m.to)&&transitions[m.from]?.includes(m.to),"invalid recovery transition");ok(!(["captured","missing"].includes(m.from)&&m.to==="ready"&&r.domain!=="hardware"),"living prisoners/missing return through regrouping");return r}
+function transfer(s,e){ok(s.finalized&&Array.isArray(e.moves)&&e.moves.length,"finalized battle and explicit moves required");let t=event(s,e,"transfer"),debits=new Map();
+ for(let m of e.moves){checkMove(s,m);let key=JSON.stringify([m.componentId,m.from]),n=(debits.get(key)??0)+m.quantity;debits.set(key,n);let held=sum(s.plans.filter(p=>p.status==="pending"&&p.componentId===m.componentId&&p.from===m.from),p=>p.quantity);ok(n+held<=s.rows.find(r=>r.componentId===m.componentId).counts[m.from],"recovery overdraw")}
+ for(let m of e.moves){let r=t.rows.find(r=>r.componentId===m.componentId);r.counts[m.from]-=m.quantity;r.counts[m.to]+=m.quantity}t.events.at(-1).moves=copy(e.moves);validate(t);return t
+}
+function schedule(s,e){ok(s.finalized&&Array.isArray(e.plans)&&e.plans.length,"finalized battle and recovery plan required");let t=event(s,e,"schedule");
+ for(let p of e.plans){checkMove(s,p);ok(txt(p.id)&&!t.plans.some(x=>x.id===p.id)&&nat(p.due)&&p.due>=e.day&&txt(p.evidence)&&[["wounded","regrouping"],["regrouping","ready"],["damaged","ready"]].some(x=>x[0]===p.from&&x[1]===p.to),"invalid dated recovery plan");t.plans.push({...copy(p),status:"pending"})}
+ t.events.at(-1).plans=copy(e.plans);validate(t);return t
+}
+function cancelPlan(s,e){let p=s.plans.find(p=>p.id===e.planId);ok(p?.status==="pending","pending plan required");let t=event(s,e,"cancel-plan");t.plans.find(p=>p.id===e.planId).status="cancelled";t.events.at(-1).planId=e.planId;validate(t);return t}
+function advance(s,e){ok(s.finalized,"finalized battle required");validate(s);ok(nat(e.day)&&e.day>=s.day&&txt(e.id)&&txt(e.reason)&&!s.events.some(x=>x.id===e.id),"invalid time advance");let t=copy(s);
+ let due=t.plans.filter(p=>p.status==="pending"&&p.due<=e.day).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id));
+ for(let p of due){let r=t.rows.find(r=>r.componentId===p.componentId);ok(r.counts[p.from]>=p.quantity,"scheduled recovery unavailable");r.counts[p.from]-=p.quantity;r.counts[p.to]+=p.quantity;p.status="applied";p.appliedDay=p.due;}
+ t.day=e.day;t.events.push({id:e.id,day:e.day,kind:"advance",reason:e.reason,appliedPlans:due.map(p=>p.id)});validate(t);return t
+}
+function readiness(s){
+ let result=[],ready=r=>s.rows.find(x=>x.componentId===r.id).counts.ready;
+ for(let a of s.manifest.specialAssignments??[]){
+  let rs=s.manifest.components.filter(r=>r.assignment===a.id),primary=rs.filter(r=>r.part==="primary"),companions=rs.filter(r=>r.part==="companion"||r.kind==="draft"||r.role==="Mûmak escort");
+  if(!primary.length||!companions.length)continue;
+  let q=sum(primary,r=>r.quantity),bound=sum(primary,ready),groups=new Map();
+  // Crew tied to specific engines or vehicles; Mûmak crew pooled by faction.
+  let crew=companions.filter(r=>r.kind==="crew");
+  if(crew.length){let pools=new Map();for(let p of a.parts.filter(p=>p.crewPer)){
+   let key=JSON.stringify([p.faction,p.kind==="mumak"?"mumcrew":p.sourceRow]),x=pools.get(key)??{parts:[],per:p.crewPer};x.parts.push(p);pools.set(key,x)
+  }
+  let crewBound=0;for(let [key,x] of pools){let [f,k]=JSON.parse(key),available=sum(primary.filter(r=>x.parts.some(p=>p.id===r.stockId)),ready),crewReady=sum(crew.filter(r=>r.faction===f&&(k==="mumcrew"?r.profile==="mumcrew":r.sourceRow===k)),ready);crewBound+=Math.min(available,Math.floor(crewReady/x.per))}
+  if(pools.size)bound=Math.min(bound,crewBound);
+  }
+  for(let r of companions.filter(r=>r.kind!=="crew")){let k=r.role==="Mûmak escort"?"escort":r.kind;let z=groups.get(k)??{quantity:0,ready:0};z.quantity+=r.quantity;z.ready+=ready(r);groups.set(k,z)}
+  // Troll operators are needed only by the catapult subpool, not other engines.
+  if(groups.has("giant")&&a.parts.some(p=>p.requiresTroll)){let g=groups.get("giant"),other=sum(primary.filter(r=>!a.parts.some(p=>p.id===r.stockId&&p.requiresTroll)),ready);bound=Math.min(bound,other+g.ready);groups.delete("giant")}
+  for(let x of groups.values())bound=Math.min(bound,Math.floor(x.ready*q/x.quantity));
+  result.push({packageId:"assignment:"+a.id,assignment:a.id,primaryQuantity:q,readyUpperBound:bound,components:rs.map(r=>r.id)});
+ }
+ for(let m of s.manifest.components.filter(r=>r.riderComponent)){let p=s.manifest.components.find(r=>r.id===m.riderComponent);result.push({packageId:"rider:"+p.id,assignment:null,primaryQuantity:p.quantity,readyUpperBound:Math.min(ready(p),ready(m)),components:[p.id,m.id]})}
+ // A muster is a dated confirmation, invalidated by any subsequent status
+ // change to one of the involved components; it cannot establish readiness forever.
+ return result.map(x=>{let m=s.musters.filter(m=>m.packageId===x.packageId).at(-1),later=m?s.events.slice(m.eventIndex+1):[];
+  let changed=later.some(e=>e.kind==="transfer"&&e.moves.some(p=>x.components.includes(p.componentId))||e.kind==="advance"&&e.appliedPlans.some(id=>s.plans.some(p=>p.id===id&&x.components.includes(p.componentId))));
+  return {...x,pairedReady:m&&!changed&&m.pairedReady<=x.readyUpperBound?m.pairedReady:null,requiresMuster:!m||changed||m.pairedReady>x.readyUpperBound,musterDay:m?.day??null}
+ });
+}
+function muster(s,e){ok(s.finalized&&txt(e.packageId)&&nat(e.pairedReady),"finalized battle and explicit paired muster required");let p=readiness(s).find(x=>x.packageId===e.packageId);ok(p&&e.pairedReady<=p.readyUpperBound,"paired muster exceeds confirmed ready components");let t=event(s,e,"muster");t.musters.push({id:e.id,day:e.day,packageId:e.packageId,pairedReady:e.pairedReady,eventIndex:t.events.length-1});Object.assign(t.events.at(-1),{packageId:e.packageId,pairedReady:e.pairedReady});validate(t);return t}
+function exportSettlement(s){
+ validate(s);ok(s.finalized,"finalize before settlement export");let by=new Map();
+ for(let r of s.manifest.components){let x=by.get(r.stockId)??{stockId:r.stockId,domain:r.domain,side:r.side,quantity:0,counts:empty()};ok(x.domain===r.domain&&x.side===r.side,"source identity conflict");x.quantity+=r.quantity;let c=s.rows.find(x=>x.componentId===r.id).counts;for(let k of B.statuses)x.counts[k]+=c[k];by.set(r.stockId,x)}
+ let packageReadiness=readiness(s);
+ return {schema:"EVS-settlement-v1",battleId:s.manifest.battleId,day:s.day,location:s.manifest.location,scopes:copy(s.scopes),stocks:[...by.values()],components:s.manifest.components.map(r=>({...r,counts:copy(s.rows.find(x=>x.componentId===r.id).counts)})),packageReadiness,recoveryPlans:copy(s.plans),musters:copy(s.musters),events:copy(s.events),note:"Battle-local report; apply once to the persistent campaign ledger in Step 5. No territory change or captured ownership transfer inferred."}
+}
+module.exports={start,validate,policy,fatalityPolicy,forecast,recordLB,recordTabletop,cancel,assessReserves,finalize,transfer,schedule,cancelPlan,advance,muster,readiness,exportSettlement};
+
+});
+globalThis.EVSRegister("battle_components.cjs",function(module,exports,require){
+"use strict";
+// Battle-scoped physical accounting. Campaign-wide availability/ownership is Step 5.
+const K=require("./campaign_commitment.cjs"),C=require("./native_core.cjs"),T=require("./evs_tactical_manifest.cjs");
+const copy=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,positive=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),mounted=c=>["HC","LC","CA"].includes(c.slice(1));
+const statuses=["ready","regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed","unassessed"];
+const personKinds=["ordinary","hero","crew","administrative","marauderCrew","embedded","magic"];
+const hardwareKinds=["artillery","ram","chariot"];
+const domain=p=>personKinds.includes(p.kind)?"personnel":hardwareKinds.includes(p.kind)?"hardware":p.kind==="nonfield"?"nonfield":"creature";
+const allowed=d=>d==="hardware"?["ready","damaged","captured","missing","destroyed","unassessed"]:d==="nonfield"?["ready","unassessed"]:["ready","regrouping","wounded","captured","missing","disabled","dead","unassessed"];
+function build(ledger,campaign,battleId,scale,config,opt={}){
+ K.validate(campaign);
+ let reservation=campaign.battles.find(b=>b.id===battleId);ok(reservation?.status==="reserved","active ordinary reservation required");
+ let tabletopOnly=opt.tabletopOnly===true;
+ let a=tabletopOnly?{battleId,M:null,units:[],membership:{},reserves:reservation.commitments.map(x=>({...x}))}:K.allocate(campaign,battleId,scale),rows=[],ids=new Set(),catalog=new Map(T.catalog(ledger).map(p=>[p.id,p])),assignments=config.evsTactical?.assignments??[],packetIds=new Set(assignments.filter(x=>x.mode==="counter").map(x=>x.target)),generalIds=new Set(assignments.filter(x=>x.mode==="general").map(x=>x.target)),ordinary=new Map(campaign.stocks.map(x=>[x.id,x]));
+ const mainSystem=opt.mainSystem??"LB";ok(["LB","SBG","WotR"].includes(mainSystem)&&(!tabletopOnly||mainSystem!=="LB"),"unknown main system");
+ // Ensure that the campaign stock definitions still agree with the source ledger.
+ let source=K.create(ledger,{assumption:"Source identity check"}),si=new Map(source.stocks.map(x=>[x.id,x]));
+ for(let c of reservation.commitments){let p=ordinary.get(c.stockId),q=si.get(c.stockId);ok(q&&p.input===q.input&&p.code===q.code&&p.faction===q.faction&&p.profile===q.profile,"ordinary source mismatch")}
+ ok(config.units.length===a.units.length+packetIds.size&&new Set(config.units.map(u=>u.id)).size===config.units.length&&a.units.every(u=>config.units.some(v=>v.id===u.id&&v.side===u.side&&v.code===u.code&&!v.evsAsset))&&config.units.every(u=>a.membership[u.id]||packetIds.has(u.id)),"ordinary counter membership mismatch");
+ ok((config.generals??[]).every(g=>generalIds.has(g.id))&&generalIds.size===(config.generals??[]).length,"every general needs a separate source identity");
+ if(tabletopOnly){ok(!config.units.length&&!(config.generals??[]).length&&assignments.every(x=>["encounter","siege","reserve"].includes(x.mode)&&(!x.system||x.system===mainSystem)),"tabletop-only special assignments must be encounter/reserve");}
+ else if(config.evsTactical){
+  ok(config.evsTactical.M===scale.M,"special and ordinary scale mismatch");
+  require("./native_game.cjs").withExperiment(require("./evs_tactical_rules.cjs")).create(config);
+ }else require("./native_game.cjs").create(config);
+ function add(x){ok(positive(x.quantity)&&[0,1].includes(x.side)&&!ids.has(x.id),"invalid/duplicate component "+x.id);ids.add(x.id);rows.push(x);return x}
+ function ordinaryRow(m,side,scope,target,seq){
+  let p=ordinary.get(m.stockId);ok(p&&positive(m.quantity),"invalid ordinary membership");
+  return add({id:JSON.stringify(["ordinary",target,m.stockId,seq]),stockId:m.stockId,side,scope,target,quantity:m.quantity,faction:p.faction,profile:p.profile,code:p.code,kind:"ordinary",domain:"personnel",origin:"ordinary",sourceRows:copy(p.sourceRows)});
+ }
+ for(let u of a.units)for(let [i,m] of a.membership[u.id].members.entries())ordinaryRow(m,u.side,"main",u.id,i);
+ for(let [i,m] of a.reserves.entries())ordinaryRow(m,m.side,tabletopOnly?"main":"reserve",null,i);
+ const baseOrdinary=()=>rows.filter(x=>x.origin==="ordinary");
+ const roleUsage=new Map(),usedSpecial=new Map(),usedMounts=new Map();
+ function partCheck(p,side){
+  let ref=catalog.get(p.id);ok(ref&&positive(p.quantity)&&p.quantity<=ref.quantity&&Object.keys(ref).filter(k=>k!=="quantity").every(k=>same(p[k],ref[k])),"special source metadata mismatch "+p.id);
+  let n=(usedSpecial.get(p.id)??0)+p.quantity;usedSpecial.set(p.id,n);ok(n<=ref.quantity,"source overallocated "+p.id);return ref
+ }
+ function split(row,n,metadata){ok(row&&row.kind==="ordinary"&&positive(n)&&row.quantity>=n,"ordinary link overdraw");row.quantity-=n;return add({...copy(row),...metadata,quantity:n})}
+ // Embedded personnel must be allocated out of the correct ordinary membership;
+ // role-to-quality partition is explicit, never inferred from the source.
+ const links=opt.embeddedLinks??{},escorts=opt.escortLinks??{},draft=opt.draftTeams??{};
+ let seenLinks=new Set(),seenEscort=new Set(),seenDraft=new Set(),mountDeclarations=[];
+ for(let x of assignments){
+  let scope=x.mode==="reserve"?"reserve":tabletopOnly?"main":["encounter","siege"].includes(x.mode)?"handoff:"+x.id:"main",target=x.target??null;
+  for(let [i,p] of [...x.parts,...(x.packageParts??[])].entries()){
+   let ref=partCheck(p,x.side),key=JSON.stringify([x.id,p.id]);
+   if(ref.includedInOrdinary){
+    let ls=links[key];ok(Array.isArray(ls)&&sum(ls,l=>l.quantity)===p.quantity,"explicit embedded membership required "+key);seenLinks.add(key);
+    for(let [j,l] of ls.entries()){let row=rows.find(r=>r.id===l.componentId);ok(row&&row.side===x.side&&row.faction===ref.faction&&row.profile===ref.profile&&((scope==="main"&&row.target===target&&row.scope==="main")||(scope.startsWith("handoff:")&&row.scope==="reserve")),"embedded role must link matching ordinary host/reserve");
+     let source=ledger.factions.find(f=>f.faction===ref.faction)?.attachments.find(a=>("personnel:"+ref.faction+":"+(a.source??"main")+":"+a.row)===p.id);
+     ok(source,"embedded source row missing");
+     split(row,l.quantity,{id:JSON.stringify(["embedded",x.id,p.id,j]),kind:ref.kind,role:ref.label,roleStockId:p.id,sourceRolePool:source.pool??source.id,assignment:x.id,scope,target});
+    }
+    roleUsage.set(p.id,(roleUsage.get(p.id)??0)+p.quantity);
+   }else if(ref.kind==="pairedMount"){
+    ok(x.mode==="embedded","paired mount must be embedded");mountDeclarations.push({target,side:x.side,faction:p.faction,quantity:p.quantity,id:p.id});
+   }else add({id:JSON.stringify(["special",x.id,p.id,i]),stockId:p.id,side:x.side,scope,target,assignment:x.id,quantity:p.quantity,kind:ref.kind,domain:domain(ref),faction:ref.faction,profile:ref.profile??ref.label,label:ref.label,sourceRow:ref.sourceRow,origin:"special",part:i<x.parts.length?"primary":"companion"});
+  }
+  if(x.escort){let ls=escorts[x.id];ok(Array.isArray(ls)&&sum(ls,l=>l.quantity)===x.escort,"explicit detached escort membership required");seenEscort.add(x.id);
+   for(let [j,l] of ls.entries()){let row=rows.find(r=>r.id===l.componentId);ok(row&&row.side===x.side&&row.scope==="reserve"&&row.code==="ALI","escort must come from reserved average LI");split(row,l.quantity,{id:JSON.stringify(["escort",x.id,j]),assignment:x.id,target,scope,role:"Mûmak escort"});}
+  }
+  if(x.draught){let d=draft[x.id];ok(d&&txt(d.stockId)&&positive(d.quantity)&&d.quantity===x.draught&&txt(d.evidence)&&!catalog.has(d.stockId)&&!ordinary.has(d.stockId),"explicit separate draft stock required");seenDraft.add(x.id);
+   add({id:JSON.stringify(["draft",x.id]),stockId:d.stockId,side:x.side,scope,target,assignment:x.id,quantity:d.quantity,domain:"creature",kind:"draft",origin:"external",faction:d.faction??x.parts[0].faction,profile:"draft horse",evidence:d.evidence});
+  }
+ }
+ ok(Object.keys(links).every(k=>seenLinks.has(k))&&Object.keys(escorts).every(k=>seenEscort.has(k))&&Object.keys(draft).every(k=>seenDraft.has(k)),"unused membership or draft link");
+ // Any unallocated special commitment remains a distinct reserve, except ordinary
+ // embedded roles (already included) and mounts (paired below).
+ for(let p of config.evsTactical?.audit??[]){
+  let ref=catalog.get(p.stockId);ok(ref&&p.sourceQuantity===ref.quantity&&p.assigned===(usedSpecial.get(p.stockId)??0)&&p.committed<=ref.quantity&&p.unrepresented===p.committed-p.assigned,"special commitment mismatch");
+  if(p.unrepresented){ok(!ref.includedInOrdinary&&ref.kind!=="pairedMount","unallocated embedded/mount commitment must be released or assigned");
+   add({id:JSON.stringify(["specialReserve",ref.id]),stockId:ref.id,side:p.side,scope:"reserve",target:null,quantity:p.unrepresented,kind:ref.kind,domain:domain(ref),faction:ref.faction,profile:ref.profile??ref.label,label:ref.label,origin:"special"});}
+ }
+ // A secondary tabletop encounter may combine several package assignments and
+ // detached ordinary participants. Detached ordinary membership must come from
+ // unrepresented reserves, never an LB counter that also fights in the main battle.
+ let declaredHandoffs=assignments.filter(x=>["encounter","siege"].includes(x.mode)),groups=opt.handoffGroups??{},handoffLinks=opt.handoffLinks??{};
+ for(let [id,leader] of Object.entries(groups)){let x=declaredHandoffs.find(a=>a.id===id),y=declaredHandoffs.find(a=>a.id===leader);ok(!tabletopOnly&&x&&y&&x.system===y.system&&!x.parentEncounter&&!y.parentEncounter&&!groups[leader]&&id!==leader,"invalid handoff grouping");for(let row of rows.filter(r=>r.scope==="handoff:"+id))row.scope="handoff:"+leader;}
+ for(let [id,ls] of Object.entries(handoffLinks)){let x=declaredHandoffs.find(a=>a.id===id);ok(!tabletopOnly&&x&&!x.parentEncounter&&!groups[id]&&Array.isArray(ls)&&ls.length,"invalid detached encounter links");
+  for(let [j,l] of ls.entries()){let row=rows.find(r=>r.id===l.componentId);ok(row&&row.scope==="reserve","secondary engagement requires detached reserve membership");split(row,l.quantity,{id:JSON.stringify(["handoffOrdinary",id,j]),scope:"handoff:"+id,target:null});}
+ }
+ // Mounts are a separate physical row per ordinary rider component, including
+ // reserves. Existing reservation explicitly confirmed readiness. Declared v50a
+ // mount allocations must match rider faction and host exactly when supplied.
+ let mountGroups=new Map();
+ for(let r of baseOrdinary().filter(r=>r.quantity&&mounted(r.code))){
+  let stockId="mounts:"+r.faction,ref=catalog.get(stockId),key=JSON.stringify([r.target,r.side,r.faction]);
+  ok(ref&&reservation.commitments.find(c=>c.stockId===r.stockId)?.mountReadinessConfirmed===true,"mount readiness missing");
+  let q=(usedMounts.get(stockId)??0)+r.quantity;usedMounts.set(stockId,q);ok(q<=ref.quantity,"mount stock overdraw");
+  mountGroups.set(key,(mountGroups.get(key)??0)+r.quantity);
+  add({id:JSON.stringify(["mount",r.id]),stockId,side:r.side,scope:r.scope,target:r.target,assignment:r.assignment??null,quantity:r.quantity,kind:"pairedMount",domain:"creature",origin:"paired",faction:r.faction,profile:r.profile,riderComponent:r.id});
+ }
+ for(let d of mountDeclarations)ok(mountGroups.get(JSON.stringify([d.target,d.side,d.faction]))===d.quantity,"declared mount count does not equal exact riders");
+ for(let c of reservation.commitments)ok(sum(baseOrdinary().filter(r=>r.stockId===c.stockId),r=>r.quantity)===c.quantity,"ordinary commitment not conserved");
+ let components=rows.filter(r=>r.quantity);
+ // Each external draft stock needs a unique source identity for this local
+ // manifest; persistent draft availability is not established by this check.
+ ok(new Set(components.filter(r=>r.origin==="external").map(r=>r.stockId)).size===components.filter(r=>r.origin==="external").length,"duplicate external draft stock ID");
+ let scopes=[{id:"main",system:mainSystem},...assignments.filter(x=>!tabletopOnly&&["encounter","siege"].includes(x.mode)).map(x=>({id:"handoff:"+x.id,system:x.system,reason:x.reason,parent:x.parentEncounter?"handoff:"+(groups[x.parentEncounter]??x.parentEncounter):groups[x.id]?"handoff:"+groups[x.id]:null}))];
+ // A broodling encounter is part of its parent engagement, not a second battle.
+ for(let h of scopes.filter(x=>x.parent)){ok(scopes.some(x=>x.id===h.parent&&!x.parent&&x.system===h.system),"invalid parent scope");for(let r of components.filter(r=>r.scope===h.id))r.scope=h.parent}
+ scopes=scopes.filter(x=>!x.parent);
+ ok([0,1].every(side=>components.some(r=>r.side===side&&r.scope==="main")),"both sides need main-battle components");
+ return {schema:"EVS-battle-components-v1",battleId,day:reservation.day,location:reservation.location,scopes,components,config:tabletopOnly?null:copy(config),specialAssignments:copy(assignments),ordinaryAllocation:copy(a),notes:["Battle-local only: draft pools are caller supplied, ordinary quality/role identity and paired mount readiness explicitly linked.","No combat state is a medical diagnosis. Other-system encounters require separate results."]};
+}
+// Small tabletop engagements do not need to meet LB's minimum counter count.
+// Build a local, source-checked reservation without claiming campaign availability.
+function buildTabletop(ledger,request,opt={}){
+ ok(["SBG","WotR"].includes(request.system)&&txt(request.id)&&nat(request.day)&&txt(request.location)&&Array.isArray(request.ordinary),"invalid tabletop request");
+ let s=K.create(ledger,{day:request.day,assumption:"Local tabletop scenario, no persistent availability claim"}),seen=new Set();
+ for(let c of request.ordinary){let p=s.stocks.find(x=>x.id===c.stockId);ok(p&&!seen.has(c.stockId)&&positive(c.quantity)&&c.quantity<=p.counts.ready&&[0,1].includes(c.side)&&(!mounted(p.code)||c.mountReadinessConfirmed===true),"invalid local ordinary commitment");seen.add(c.stockId);p.counts.ready-=c.quantity;p.counts.committed+=c.quantity}
+ s.battles.push({id:request.id,day:request.day,location:request.location,reason:"Local tabletop engagement",status:"reserved",commitments:copy(request.ordinary)});K.validate(s);
+ const cfg=T.prepare(ledger,{units:[],generals:[]},{M:1,commitments:request.specialCommitments??[],allocations:request.specialAllocations??[]});
+ return build(ledger,s,request.id,{M:1},cfg,{...opt,mainSystem:request.system,tabletopOnly:true});
+}
+function validate(m){
+ ok(m?.schema==="EVS-battle-components-v1"&&txt(m.battleId)&&nat(m.day)&&Array.isArray(m.components)&&m.components.length&&Array.isArray(m.scopes)&&m.scopes.some(s=>s.id==="main"),"invalid battle manifest");
+ ok(new Set(m.scopes.map(s=>s.id)).size===m.scopes.length&&m.scopes.every(s=>txt(s.id)&&["LB","WotR","SBG"].includes(s.system)),"invalid battle scopes");
+ ok(new Set(m.components.map(r=>r.id)).size===m.components.length&&m.components.every(r=>txt(r.id)&&txt(r.stockId)&&positive(r.quantity)&&[0,1].includes(r.side)&&["personnel","creature","hardware","nonfield"].includes(r.domain)&&(r.scope==="reserve"||m.scopes.some(s=>s.id===r.scope))),"invalid battle components");return true;
+}
+function physicalTotals(m){validate(m);return Object.fromEntries(["personnel","creature","hardware","nonfield"].map(k=>[k,sum(m.components.filter(r=>r.domain===k),r=>r.quantity)]))}
+module.exports={build,buildTabletop,validate,physicalTotals,allowed,statuses};
+
+});

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVS v56a — engine preview</title>
+<style>body{font:16px system-ui,sans-serif;max-width:820px;margin:3rem auto;padding:0 1rem;color:#24332c;background:#f5f3eb}button,input{font:inherit;margin:.35rem;padding:.6rem}button{cursor:pointer}button:disabled{cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:1rem;border:1px solid #c8cdc5;border-radius:6px}h1{font-family:Georgia,serif}small{color:#505950}</style>
+</head><body><h1>War of the Elves and Sauron</h1><p>v56a · Step 9 engine preview. This is a diagnostic interface, not the final strategic or tactical UI.</p>
+<button id="start" disabled>New S.A. 1693 campaign</button><button id="advance" disabled>Preview next month</button><button id="save" disabled>Export save</button>
+<label>Import save <input type="file" id="load" accept=".json,application/json" disabled></label>
+<button id="confirm" disabled>Confirm month advance</button><button id="cancel" disabled>Cancel preview</button>
+<p id="status" role="status">Loading local engine…</p><pre id="summary">No campaign loaded.</pre>
+<small>All source data and modules are local; no server, installation or network is required. Save exports use the authoritative workspace format. Geography remains provisional.</small>
+<script src="runtime.js"></script><script src="engine-campaign.js"></script><script src="engine-tactical.js"></script><script src="data-ledger.js"></script><script src="data-geography.js"></script><script src="data-prices.js"></script><script src="preview.js"></script></body></html>
