@@ -330,12 +330,12 @@
       "mode": "adapted",
       "field": 1,
       "score": [
-        27,
+        30,
         42
       ],
-      "actions": 17,
-      "attacks": 44,
-      "turns": 8,
+      "actions": 24,
+      "attacks": 59,
+      "turns": 10,
       "support": [
         {
           "id": "ent-support",
@@ -415,14 +415,14 @@
       ],
       "seed": 20261212,
       "mode": "adapted",
-      "field": 1,
+      "field": 0,
       "score": [
-        36,
-        40
+        40,
+        27
       ],
-      "actions": 25,
-      "attacks": 59,
-      "turns": 12,
+      "actions": 19,
+      "attacks": 52,
+      "turns": 9,
       "support": [
         {
           "id": "ent-support",
@@ -763,14 +763,14 @@
       ],
       "seed": 20261212,
       "mode": "adapted",
-      "field": 0,
+      "field": 1,
       "score": [
-        40,
-        36
+        27,
+        44
       ],
-      "actions": 25,
-      "attacks": 59,
-      "turns": 12,
+      "actions": 19,
+      "attacks": 51,
+      "turns": 9,
       "support": [
         {
           "id": "ent-support",
@@ -1688,10 +1688,15 @@
     "native_game.cjs": "f29383571a3da10df84b1e61b92dfb0bdb987fb4",
     "native_troop_ratio.cjs": "023bef0ada68fe8a0f9aa3fdfa8f6d78cb4455b4",
     "campaign_outcome.cjs": "ed302e28bf1bae993fab91dd5797238d060a2790",
+    "manual_session.cjs": "f337e55c5431561c57827018dbe965b764967f21",
     "tactical_ai.cjs": "f53fd8a32e0d7d966d63a63cb1095bcae355bc62",
+    "tactical_session.cjs": "98301c4fdef532675ed17a56726db2d2041a711d",
+    "tactical_cli.cjs": "d93c45c95b6c3f76f55f11439d19a3346ffa85bb",
     "evs_tactical_manifest.cjs": "8e66b8dd81649bb89623e80267cc559759498b87",
-    "evs_tactical_rules.cjs": "71274be1af6ebf67bdda1b7fa0273b8c572caeb1",
+    "evs_tactical_rules.cjs": "83fa150e3c5dc9e6ffec6beb7c64ac058a348c9f",
     "evs_tactical_fixtures.cjs": "758d188c537850a8c95fff23cae744b6651a68af",
+    "evs_tactical_tests.cjs": "bd26db96967bcf61a0c54b11c5aecc13f05e9f31",
+    "evs_tactical_benchmark.cjs": "57fe6d4defc9851b072d6538e7957da8a1e8be04",
     "ledger": "86fe28c0704e5ade96d6d24785cf32ae1676ad32"
   }
 }
