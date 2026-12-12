@@ -11,7 +11,7 @@ function run(T,A,ledger,fixtures){
   }
   for(let v of versions)try{
    let t=A.play(v.config,seed,{style:"balanced"}),ss=t.state.evsTactical.supports;
-   if(!ss.every(a=>a.used+a.remaining===a.budget&&a.events.length===a.used))throw Error("support budget not conserved");
+   if(!ss.every(a=>a.used+a.remaining===a.budget&&a.events.length===a.used&&new Set(a.events.map(e=>e.serial)).size===a.events.length))throw Error("support budget not conserved");
    let events=ss.flatMap(a=>a.events),keys=events.map(e=>[e.side,e.serial,e.zone].join(":"));
    if(new Set(keys).size!==keys.length)throw Error("support stacked in one zone");
    if(!t.outcome.specialDisposition.assignments.every(a=>a.assetFate==="unassessed"))throw Error("inferred asset fate");
