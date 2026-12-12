@@ -94,6 +94,25 @@ function tests(req,ledger,files){
  let wp=P.pack(wm,"main",refs,wm.components.map((x,i)=>({id:"company"+i,items:1,reference:{table:"WotR",line:refs.find(r=>r.system==="WotR"&&r.faction===x.faction&&r.pool===x.profile&&r.size===8).line},members:[{componentId:x.id,quantity:8}]})));
  let wf=docFor(wm,wp,(x,n)=>x.side===0?{dead:1,ready:7}:{regrouping:8});
  ws=U.settle(ws,ev("wotr-settle",0,{battleId:"wotr",settlement:F.exportSettlement(wf)}),refs);ok("WotR company result persists in exact source stocks",total(ws,e,"dead")===1&&total(ws,o,"regrouping")===8);
+ // Converted source-pool roles remain selectable under the original SBG profile.
+ let sh=find(initial,x=>x.label==="Orc Shaman (transferred existing)"&&x.roleStockId);
+ ok("transferred shaman retains both LB parent and original SBG pool",sh.profile==="gorgoroth"&&sh.sourceRolePool==="orc");
+ let sr=rr("shaman",[c(e,1,0),c(sh,1,1)]),sm=U.buildManifest(ledger,sr),shrow=sm.components.find(x=>x.stockId===sh.stockId);
+ sr.specialCommitments=[{stockId:sh.roleStockId,quantity:1,side:1,locationEvidence:"synthetic"}];sr.specialAllocations=[{id:"shaman",mode:"encounter",system:"SBG",side:1,reason:"test",parts:[{stockId:sh.roleStockId,quantity:1}]}];sr.options={embeddedLinks:{[JSON.stringify(["shaman",sh.roleStockId])]:[{componentId:shrow.id,quantity:1}]}};
+ let ss=reserve(initial,"shaman-reserve",sr),sman=ss.battles[0].manifest,spack=makeRoster(sman,x=>x.roleStockId?refs.find(r=>r.system==="SBG"&&r.faction==="Mordor"&&r.pool==="orc"&&r.role==="Orc Shaman (transferred existing)"):null);
+ ss=U.settle(ss,ev("shaman-settle",0,{battleId:"shaman",settlement:F.exportSettlement(docFor(sman,spack,(x,n)=>({ready:n})))}),refs);
+ ok("transferred source-pool specialist packs and settles without duplication",total(ss,sh,"ready")===1);
+ // Cross-system continuity uses the very same roster after the SBG losses.
+ let multi=reserve(s,"multi-wotr",{...wr,id:"multi-wotr",day:7}),mm=multi.battles.at(-1).manifest;
+ let mp=P.pack(mm,"main",refs,mm.components.map((x,i)=>({id:"company"+i,items:1,reference:{table:"WotR",line:refs.find(r=>r.system==="WotR"&&r.faction===x.faction&&r.pool===x.profile&&r.size===8).line},members:[{componentId:x.id,quantity:8}]})));
+ multi=U.settle(multi,ev("multi-wotr-settle",7,{battleId:"multi-wotr",settlement:F.exportSettlement(docFor(mm,mp,(x,n)=>x.side===0?{dead:1,ready:7}:{ready:8}))}),refs);
+ ok("SBG and WotR fatalities accumulate across battles",total(multi,e,"dead")===3&&total(multi,e,"wounded")===1&&total(multi,mount,"dead")===1);
+ let kr2={...kr,id:"multi-lb",day:7};
+ multi=reserve(multi,"multi-lb-reserve",{system:"LB",reservation:kr2,scale:{M:1},config:cfg});
+ let mlm=multi.battles.at(-1).manifest,ms=S.create(mlm.config);Q.auto(ms,{aiSides:[0,1],die:A.dice(1234)});
+ let ml=F.recordLB(F.start(mlm),S.exportSession(ms),ev("multi-lb-result",7,{estimatePolicy:F.policy("medium"),acceptEstimatedFates:true}));ml=F.finalize(F.assessReserves(ml,ev("multi-lb-reserves",7)),ev("multi-lb-final",7));
+ multi=U.settle(multi,ev("multi-lb-settle",7,{battleId:"multi-lb",settlement:F.exportSettlement(ml)}),refs);
+ ok("one campaign persists SBG, WotR and LB results with exact replay",multi.battles.filter(b=>b.status==="settled").length===3&&total(multi,e,"dead")>=3&&total(multi,e,null)===e.quantity&&eq(U.replay(ledger,refs,cp(multi)),multi));
  // Constrain a ready pool to one survivor and demonstrate actual overdraw rejection.
  let small=U.move(initial,ev("deplete",0,{evidence:"synthetic",moves:[{lotId:initial.lots.find(l=>l.cohortId===e.id).id,to:"dead",quantity:e.quantity-1}]}));
  bad("depleted ordinary stock cannot be reused at source establishment",()=>reserve(small,"overdraw",rr("too-many",[c(e,2,0),c(o,1,1)])));
