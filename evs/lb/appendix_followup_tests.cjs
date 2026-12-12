@@ -14,8 +14,14 @@ function test(C,B,G,commitment,assets,mixed){
  reject("2.2 impassable dominates other terrain",()=>B.activationPlan(raw([u("a",0,7)],{12:["hill","impassable"]}),["a"],[M]));
  for(let k of [[6,11],[7,12],[8,13]])ok("2.3 valid keys "+k,G.create({...base,keyZones:k}).keyZones.join()===k.join());
  for(let k of [[2,13],[7,17],[12,7],[5,12],[7,14]])reject("2.3 invalid keys "+k,()=>G.create({...base,keyZones:k}));
- for(let k of [[1,16],[2,17],[3,18]])ok("2.3 valid camps "+k,G.create({...base,campZones:k}).campZones.join()===k.join());
- for(let k of [[0,17],[7,17],[2,12],[17,2]])reject("2.3 invalid camps "+k,()=>G.create({...base,campZones:k}));
+ for(let k of [[1,16],[2,17],[3,18]])ok("2.3 valid camps "+k,G.create({...base,campZones:k,terrain:{[k[0]]:["camp"],[k[1]]:["fortifiedCamp"]}}).campZones.join()===k.join());
+ for(let k of [[0,17],[7,17],[2,12],[17,2]])reject("2.3 invalid camps "+k,()=>G.create({...base,campZones:k,terrain:{[k[0]]:["camp"],[k[1]]:["fortifiedCamp"]}}));
+ ok("2.3 infer camp from native terrain",G.create({...base,terrain:{2:["camp"],18:["fortifiedCamp"]}}).campZones.join()==="2,18");
+ reject("2.3 reject camp metadata without terrain",()=>G.create({...base,campZones:[2,null]}));
+ reject("2.3 reject omitted declared camp",()=>G.create({...base,campZones:[null,null],terrain:{2:["camp"]}}));
+ reject("2.3 reject two friendly camps",()=>G.create({...base,terrain:{1:["camp"],2:["fortifiedCamp"]}}));
+ reject("2.3 reject contradictory camp types",()=>G.create({...base,terrain:{2:["camp","fortifiedCamp"]}}));
+ reject("2.3 reject impassable camp",()=>G.create({...base,terrain:{2:["camp","impassable"]}}));
  ok("2.3 Fig36 key and camp distinct",mixed[0].config.keyZones[0]===7&&mixed[0].config.campZones[0]===2&&G.create(mixed[0].config).initial.join()==="65,53");
  let s=state(),n=s.commands;G.activate(s,["a","b"],[A],{mode:"discount"});let d=G.attack(s,x=>({id:x.choices[0].id}),{die:()=>1});ok("4.2 discount one command and attack",s.commands===n-1&&d.length===1);
  reject("4.2 discount no movement",()=>B.activationPlan(raw([u("a",0,7),u("b",0,7)]),["a","b"],[M],{mode:"discount"}));
@@ -38,6 +44,7 @@ function test(C,B,G,commitment,assets,mixed){
  ok("6.5 cavalry advantages applied once",C.modifiers(U("AHC"),U("AHI"),{lead:true,edgeBoth:true,defenderHasFreshMobile:true,defenderFacingAway:true})===2);
  ok("6.5 wet conditions once, fatigue separate",C.modifiers(U("ACH","spent"),U("AHI"),{lead:true,wet:true,streamOrRiver:true,fatigued:true})===-1);
  ok("6.5 wet spent LC penalized (p56)",C.modifiers(U("ALC"),U("AHI"),{wet:true})===0&&C.modifiers(U("ALC","spent"),U("AHI"),{wet:true})===-1);
+ ok("6.5 paired bonus only against heavy infantry",C.modifiers(U("AHO"),U("ALI"),{pairedFreshAverage:true})===0&&C.modifiers(U("APH"),U("AHI"),{pairedFreshAverage:true})===1);
  ok("6.5 phalangite rough terrain",C.modifiers(U("APH"),U("AHI"),{lead:true,phalanxFlankedOrTerrain:true})===1);
  s=state({generals:[{id:"C",side:0,code:"UC",zone:7}]});n=s.commands;G.activate(s,["a","b"],[A],{commander:"C"});let offered;
  d=G.attack(s,x=>{if(!offered)offered=x.choices[0];return{id:x.choices[0].id,bonus:x.performed.length===0}},{die:()=>1});
