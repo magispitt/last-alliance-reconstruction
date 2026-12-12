@@ -24,6 +24,18 @@ function build(C,B,G,O){
   for(let roll=2;roll<=12;roll++){let n=6-Math.abs(7-roll),r=C.attackResult(a,d,roll,c);if(allOut(a,d,r,opt,s))r=C.attackResult(a,d,roll,{...c,allOut:true});total+=n*(r.hits*(fresh(d)?1:1.35)*(value(d)/3)-(r.allOut?.28*value(a)/3:0))}
   return total/36;
  }
+ function forecast(s,a,d,c,opt,p,reserved=0){
+  let plain=expect(s,a,d,c,opt);if(!s.evsTactical)return plain;
+  const R=require("./evs_tactical_rules.cjs"),attacker={...a,zone:p.from},defender={...d,zone:p.to};
+  // Local pre-roll forecast. For future movement this is conservative:
+  // attachment hosts are evaluated at their currently known position.
+  let eligible=R.candidates(s,attacker,defender,c,reserved,a.side),off=eligible.length?answer(s,{kind:"support",context:{side:a.side,offensive:true,attacker,defender,context:c,eligible,net:0}},opt):null;
+  eligible=R.candidates(s,attacker,defender,c,reserved,d.side);
+  let def=eligible.length?answer(s,{kind:"support",context:{side:d.side,offensive:false,attacker,defender,context:c,eligible,net:off?1:0}},{}):null;
+  let net=+!!off-+!!def;if(!net)return plain;
+  let total=0;for(let roll=2;roll<=12;roll++){let n=6-Math.abs(7-roll),r=C.attackResult(a,d,roll+net,c);if(allOut(a,d,r,opt,s))r=C.attackResult(a,d,roll+net,{...c,allOut:true});total+=n*(r.hits*(fresh(d)?1:1.35)*value(d)/3-(r.allOut?.28*value(a)/3:0))}
+  return total/36-(off?.10:0);
+ }
  function leadChoice(s,us,z){
   // Retain resilient fresh screens; preserve guards when alternatives can absorb damage.
   const rank=u=>(fresh(u)?5:0)+(type(u)==="LI"&&fresh(u)&&us.some(v=>type(v)==="HI")?1.7:0)+(sub(u)==="CA"?1:0)+(u.code==="ALE"&&fresh(u)?1:0)-(levy(u)?1.5:0)-(gs(s,u.side).some(g=>g.guardId===u.id)?2:0)+.12*value(u);
@@ -34,7 +46,7 @@ function build(C,B,G,O){
   for(let v of x.choices){let a=by(s,v.id)??v;for(let bonus of v.optionalBonusAffordable&&v.mandatoryBonus===0?[false,true]:[false]){
    let helper=v.helperIds.find(id=>{let u=by(s,id);return u&&x.used+v.weight+C.weight(u)/2>x.limit});
    let c=ctx(s,a,d,p,lead,v.halfWeight,v.mandatoryBonus||+bonus,!!helper);
-   let utility=expect(s,a,d,c,opt)/(lead?Math.max(.75,v.weight):v.weight);
+   let utility=forecast(s,a,d,c,opt,p,bonus?(v.bonusCommands??2):0)/(lead?Math.max(.75,v.weight):v.weight);
    let pay=bonus?(v.bonusCommands??2):0;
    // Prefer preserving commands while other zones have not activated.
    let reserve=s.units.some(u=>alive(u)&&u.side===a.side&&!u.activated&&u.zone!==p.from);
@@ -75,7 +87,7 @@ function build(C,B,G,O){
    case "allOut":return allOut(x.attacker,x.defender,x.result,opt,s);
    case "rally":return rallyChoice(s,x.general,x.unit);
    case "advance":return advanceChoice(s,x,opt);
-   case "support":{let best=null,bestScore=0;for(let e of x.eligible){let gain=0;for(let roll=2;roll<=12;roll++){let n=6-Math.abs(7-roll),base=C.attackResult(x.attacker,x.defender,roll+x.net,x.context).hits,next=C.attackResult(x.attacker,x.defender,roll+x.net+(x.offensive?1:-1),x.context).hits;gain+=n*(x.offensive?next-base:base-next)/36}let utility=gain*(fresh(x.defender)?1:1.7)*value(x.defender)/3-e.cost*opt.bonus*.55-(e.remaining===1?.035:0);if(utility>bestScore){bestScore=utility;best=e.id}}return best;}
+   case "support":{let best=null,bestScore=0;for(let e of x.eligible){let gain=0;for(let roll=2;roll<=12;roll++){let n=6-Math.abs(7-roll),base=C.attackResult(x.attacker,x.defender,roll+x.net,x.context).hits,next=C.attackResult(x.attacker,x.defender,roll+x.net+(x.offensive?1:-1),x.context).hits;gain+=n*(x.offensive?next-base:base-next)/36}let utility=gain*(fresh(x.defender)?1:1.7)*value(x.defender)/3-e.cost*opt.bonus*.30-(e.remaining===1?.035:0);if(utility>bestScore){bestScore=utility;best=e.id}}return best;}
    default:throw Error("AI cannot answer "+p.kind);
   }
  }
@@ -105,7 +117,7 @@ function build(C,B,G,O){
    if(lead&&choices.some(u=>type(u)!=="LI"||fresh(u)))choices=choices.filter(u=>type(u)!=="LI"||fresh(u));
    let best;for(let u of choices){let w=C.weight(u,lead&&u.id===s.startLeads[from]),half=used+w>limit;if(half&&used+w/2!==limit)continue;if(half)w/=2;
     let cost=C.bonusCost(u,lead),bon=ex>=cost?1:0;
-    let v=expect(s,u,d,ctx(s,u,d,geom,lead,half,bon,false),opt);
+    let v=forecast(s,u,d,ctx(s,u,d,geom,lead,half,bon,false),opt,geom);
     if(!best||v/w>best.v/best.w)best={u,w,v,cost:bon*cost};
    }
    if(!best)break;score+=best.v;used+=best.w;ex-=best.cost;remaining=remaining.filter(u=>u!==best.u);if(discount)break;
