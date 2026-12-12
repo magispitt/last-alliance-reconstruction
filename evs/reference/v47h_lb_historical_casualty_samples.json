@@ -1,0 +1,5122 @@
+{
+  "status": "Historical casualty calibration inputs; all simulator runs conditional diagnostics, no inventory update",
+  "source": "Sabin Lost Battles printed pp72,95,101,114; historical primary accounts and Krentz (1985) 13–20",
+  "seedFormula": "Math.imul(i,2654435761)>>>0, i 1..40 per policy",
+  "cases": [
+    {
+      "scenario": "Marathon",
+      "winner": 0,
+      "source": "Herodotus 6.117; Sabin p95",
+      "dead": [
+        192,
+        6400
+      ],
+      "denominatorScope": [
+        "Athenians only, excludes Plataeans; use 9,000 Athenian hoplites vs 10,000 whole model as lower-bound proxy",
+        "Persian nominal model, not independently established headcount"
+      ],
+      "role": "out-of-domain stress test",
+      "confidence": "low for comparative rates",
+      "nominalPeople": [
+        10000,
+        18750
+      ],
+      "referencePeople": [
+        9000,
+        18750
+      ],
+      "runs": [
+        {
+          "policy": "cautious",
+          "seed": 1,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 9000,
+              "spent": 1000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 17750,
+              "routed": 0,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 2,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10750,
+              "routed": 6000,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 3,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 8000,
+              "spent": 1000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14750,
+              "routed": 2000,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 4,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2500,
+              "routed": 5000,
+              "shattered": 2500
+            },
+            {
+              "fresh": 5750,
+              "spent": 13000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 5,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 500,
+              "spent": 7000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1750,
+              "routed": 13000,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 6,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7000,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11750,
+              "routed": 5000,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 7,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9250,
+              "routed": 7500,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 8,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 15250,
+              "routed": 2500,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 9,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7500,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14750,
+              "routed": 2000,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 10,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2000,
+              "spent": 8000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1750,
+              "routed": 11000,
+              "shattered": 6000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 11,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5000,
+              "spent": 5000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11750,
+              "routed": 5000,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 12,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2000,
+              "spent": 5500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3750,
+              "routed": 12000,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 13,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4000,
+              "spent": 5500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8250,
+              "routed": 6500,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 14,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5000,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7750,
+              "routed": 8000,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 15,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6500,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10250,
+              "routed": 7500,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 16,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 12250,
+              "routed": 3000,
+              "shattered": 3500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 17,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2500,
+              "spent": 6500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7750,
+              "routed": 6000,
+              "shattered": 5000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 18,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 9000,
+              "spent": 500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 15250,
+              "routed": 2500,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 19,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14750,
+              "routed": 3000,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 20,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2500,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5750,
+              "routed": 9000,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 21,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3500,
+              "routed": 3500,
+              "shattered": 3000
+            },
+            {
+              "fresh": 6750,
+              "spent": 5000,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 6000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 22,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5500,
+              "routed": 2500,
+              "shattered": 2000
+            },
+            {
+              "fresh": 10250,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 2000,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 23,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2500,
+              "spent": 7000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5750,
+              "routed": 9000,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 24,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7250,
+              "routed": 10500,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 25,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 8000,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11750,
+              "routed": 6000,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 26,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5000,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10250,
+              "routed": 5500,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 27,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 7000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7250,
+              "routed": 8500,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 28,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4000,
+              "routed": 3500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 8250,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 4000,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 29,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3500,
+              "routed": 5500,
+              "shattered": 1000
+            },
+            {
+              "fresh": 7250,
+              "spent": 10500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 30,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3500,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5750,
+              "routed": 9000,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 31,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2000,
+              "spent": 3500,
+              "withdrawn": 3500,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6000,
+              "routed": 6000,
+              "shattered": 6750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 32,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4500,
+              "routed": 3500,
+              "shattered": 2000
+            },
+            {
+              "fresh": 6750,
+              "spent": 7000,
+              "withdrawn": 2000,
+              "routed": 0,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 33,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7500,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 13750,
+              "routed": 4000,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 34,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 500,
+              "spent": 8500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4750,
+              "routed": 9500,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 35,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 5500,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 1500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2750,
+              "routed": 12500,
+              "shattered": 3500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 36,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5000,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 12750,
+              "routed": 3500,
+              "shattered": 2500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 37,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7500,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 16250,
+              "routed": 1000,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 38,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6750,
+              "routed": 8000,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 39,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5000,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4750,
+              "routed": 10000,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 40,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7500,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 16250,
+              "routed": 1500,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 1,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5000,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4500,
+              "routed": 6500,
+              "shattered": 7750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 2,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1000,
+              "spent": 2500,
+              "withdrawn": 1000,
+              "routed": 3500,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3500,
+              "routed": 11500,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 3,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 1500,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7500,
+              "routed": 6000,
+              "shattered": 5250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 4,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2000,
+              "spent": 5000,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6250,
+              "routed": 9000,
+              "shattered": 3500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 5,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 8500,
+              "spent": 1500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 16250,
+              "routed": 1000,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 6,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5500,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11250,
+              "routed": 3000,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 7,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1000,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 4000,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2750,
+              "routed": 12000,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 8,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 1500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6500,
+              "routed": 6500,
+              "shattered": 5750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 9,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 2500,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 2000,
+              "spent": 3500,
+              "withdrawn": 1500,
+              "routed": 8000,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 10,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4000,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3500,
+              "routed": 6250,
+              "shattered": 9000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 11,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8000,
+              "routed": 7000,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 12,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 12500,
+              "routed": 4500,
+              "shattered": 1750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 13,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1500,
+              "spent": 2000,
+              "withdrawn": 2500,
+              "routed": 1500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8500,
+              "routed": 7000,
+              "shattered": 3250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 14,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5500,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14000,
+              "routed": 2500,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 15,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3500,
+              "routed": 8500,
+              "shattered": 6750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 16,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5000,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11750,
+              "routed": 4500,
+              "shattered": 2500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 17,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4000,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8000,
+              "routed": 4500,
+              "shattered": 6250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 18,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1500,
+              "spent": 2000,
+              "withdrawn": 500,
+              "routed": 3000,
+              "shattered": 3000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9500,
+              "routed": 6500,
+              "shattered": 2750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 19,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 4000,
+              "shattered": 2500
+            },
+            {
+              "fresh": 6250,
+              "spent": 500,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 6000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 20,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7000,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7250,
+              "routed": 8000,
+              "shattered": 3500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 21,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1000,
+              "routed": 6500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 3500,
+              "spent": 8500,
+              "withdrawn": 0,
+              "routed": 4000,
+              "shattered": 2750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 22,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10250,
+              "routed": 4000,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 23,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7000,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7000,
+              "routed": 8000,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 24,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 5000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5750,
+              "routed": 10000,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 25,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5500,
+              "routed": 8750,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 26,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2000,
+              "spent": 5000,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5500,
+              "routed": 7500,
+              "shattered": 5750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 27,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6750,
+              "routed": 9500,
+              "shattered": 2500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 28,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5500,
+              "spent": 1500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5750,
+              "routed": 8500,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 29,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8250,
+              "routed": 7000,
+              "shattered": 3500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 30,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 7000,
+              "shattered": 3000
+            },
+            {
+              "fresh": 750,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 31,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10250,
+              "routed": 5000,
+              "shattered": 3500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 32,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7500,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14250,
+              "routed": 1000,
+              "shattered": 3500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 33,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5500,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6250,
+              "routed": 8500,
+              "shattered": 4000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 34,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7000,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10750,
+              "routed": 6000,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 35,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2500,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 10250,
+              "routed": 5000,
+              "shattered": 3500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 36,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7250,
+              "routed": 7000,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 37,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2500,
+              "spent": 7000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4000,
+              "routed": 10500,
+              "shattered": 4250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 38,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 500,
+              "withdrawn": 0,
+              "routed": 2000,
+              "shattered": 4500
+            },
+            {
+              "fresh": 3500,
+              "spent": 2250,
+              "withdrawn": 4500,
+              "routed": 5000,
+              "shattered": 3500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 39,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1500,
+              "spent": 5500,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 5500,
+              "routed": 8500,
+              "shattered": 4750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 40,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3500,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9750,
+              "routed": 3500,
+              "shattered": 5500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Delium",
+      "winner": 0,
+      "source": "Thucydides 4.101; Krentz 1985 pp16,19; Sabin p101",
+      "dead": [
+        500,
+        1000
+      ],
+      "denominatorScope": [
+        "near 500 Boeotian dead, rounded; 7,000 hoplite denominator per Krentz",
+        "near 1,000 Athenians plus uncounted light troops and camp followers; 7,000 hoplite denominator per Krentz"
+      ],
+      "role": "calibration/leave-one-out",
+      "confidence": "moderate for hoplite deaths",
+      "nominalPeople": [
+        9500,
+        7750
+      ],
+      "referencePeople": [
+        7000,
+        7000
+      ],
+      "runs": [
+        {
+          "policy": "cautious",
+          "seed": 1,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1000,
+              "spent": 8500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 4000,
+              "shattered": 3250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 2,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4250,
+              "spent": 4750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 250,
+              "routed": 5250,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 3,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1000,
+              "routed": 7000,
+              "shattered": 1500
+            },
+            {
+              "fresh": 750,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 2000,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 4,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2500,
+              "routed": 6000,
+              "shattered": 1000
+            },
+            {
+              "fresh": 2250,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 5,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1500,
+              "spent": 5000,
+              "withdrawn": 0,
+              "routed": 1500,
+              "shattered": 1500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 5250,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 6,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 7250,
+              "shattered": 2250
+            },
+            {
+              "fresh": 0,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 7,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2750,
+              "spent": 6250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 250,
+              "routed": 4250,
+              "shattered": 3250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 8,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1000,
+              "routed": 6000,
+              "shattered": 2500
+            },
+            {
+              "fresh": 500,
+              "spent": 5500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 9,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2000,
+              "spent": 7000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1000,
+              "routed": 4500,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 10,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2500,
+              "spent": 7000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1000,
+              "routed": 4500,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 11,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 250,
+              "routed": 5500,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 12,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1500,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 4000,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 5500,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 13,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2500,
+              "routed": 4750,
+              "shattered": 2250
+            },
+            {
+              "fresh": 2500,
+              "spent": 5250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 14,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1000,
+              "spent": 5500,
+              "withdrawn": 0,
+              "routed": 1750,
+              "shattered": 1250
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1250,
+              "routed": 4250,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 15,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1750,
+              "routed": 5500,
+              "shattered": 2250
+            },
+            {
+              "fresh": 0,
+              "spent": 5000,
+              "withdrawn": 0,
+              "routed": 1500,
+              "shattered": 1250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 16,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 500,
+              "spent": 8500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 4500,
+              "shattered": 3250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 17,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1500,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1250
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1250,
+              "routed": 4250,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 18,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4750,
+              "spent": 4750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 250,
+              "routed": 5750,
+              "shattered": 1750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 19,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1000,
+              "routed": 6750,
+              "shattered": 1750
+            },
+            {
+              "fresh": 0,
+              "spent": 2250,
+              "withdrawn": 0,
+              "routed": 2500,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 20,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 8000,
+              "shattered": 1500
+            },
+            {
+              "fresh": 1000,
+              "spent": 3000,
+              "withdrawn": 500,
+              "routed": 2000,
+              "shattered": 1250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 21,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2750,
+              "routed": 5750,
+              "shattered": 1000
+            },
+            {
+              "fresh": 250,
+              "spent": 6250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 22,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2000,
+              "routed": 5000,
+              "shattered": 2500
+            },
+            {
+              "fresh": 1000,
+              "spent": 5750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 23,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 1500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 6500,
+              "shattered": 1250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 24,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2000,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 2500,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 4500,
+              "shattered": 2750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 25,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 6750,
+              "shattered": 500
+            },
+            {
+              "fresh": 1250,
+              "spent": 6500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 26,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2000,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 750,
+              "routed": 4750,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 27,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4250,
+              "spent": 4250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 6500,
+              "shattered": 1250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 28,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2750,
+              "routed": 4250,
+              "shattered": 2500
+            },
+            {
+              "fresh": 2250,
+              "spent": 5000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 29,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 4250,
+              "shattered": 3000
+            },
+            {
+              "fresh": 500,
+              "spent": 7250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 30,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2000,
+              "routed": 4500,
+              "shattered": 3000
+            },
+            {
+              "fresh": 0,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 250,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 31,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3000,
+              "routed": 5000,
+              "shattered": 1500
+            },
+            {
+              "fresh": 3250,
+              "spent": 4250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 32,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3500,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 250,
+              "routed": 5750,
+              "shattered": 1750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 33,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 2250,
+              "spent": 1750,
+              "withdrawn": 0,
+              "routed": 4000,
+              "shattered": 1500
+            },
+            {
+              "fresh": 0,
+              "spent": 2750,
+              "withdrawn": 0,
+              "routed": 2500,
+              "shattered": 2500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 34,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2500,
+              "routed": 4750,
+              "shattered": 2250
+            },
+            {
+              "fresh": 500,
+              "spent": 6500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 35,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 7000,
+              "shattered": 2500
+            },
+            {
+              "fresh": 1500,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 1250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 36,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 750,
+              "routed": 6250,
+              "shattered": 2500
+            },
+            {
+              "fresh": 500,
+              "spent": 7000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 37,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5000,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 5500,
+              "shattered": 1750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 38,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1250,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 250,
+              "shattered": 1250
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 5000,
+              "shattered": 2750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 39,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1000,
+              "routed": 5250,
+              "shattered": 3250
+            },
+            {
+              "fresh": 1000,
+              "spent": 5250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 40,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1500,
+              "routed": 6000,
+              "shattered": 2000
+            },
+            {
+              "fresh": 500,
+              "spent": 6500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 1,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4250,
+              "spent": 5250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 5000,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 2,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4000,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1000,
+              "routed": 4500,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 3,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2500,
+              "routed": 5000,
+              "shattered": 2000
+            },
+            {
+              "fresh": 1500,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 4,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4000,
+              "routed": 3250,
+              "shattered": 2250
+            },
+            {
+              "fresh": 1750,
+              "spent": 5500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 5,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3500,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 1500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 5500,
+              "shattered": 1750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 6,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5500,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2500,
+              "routed": 4250,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 7,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2750,
+              "routed": 3750,
+              "shattered": 3000
+            },
+            {
+              "fresh": 2000,
+              "spent": 5250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 8,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1000,
+              "spent": 6500,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 250,
+              "routed": 4250,
+              "shattered": 3250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 9,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3000,
+              "routed": 4000,
+              "shattered": 2500
+            },
+            {
+              "fresh": 2500,
+              "spent": 5000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 10,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3500,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 4000,
+              "shattered": 3250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 11,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2250,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 3500,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 12,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 7500,
+              "spent": 1500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3500,
+              "routed": 3000,
+              "shattered": 1250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 13,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 250,
+              "routed": 4750,
+              "shattered": 2750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 14,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1500,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 1750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 15,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1500,
+              "routed": 6000,
+              "shattered": 2000
+            },
+            {
+              "fresh": 2000,
+              "spent": 1000,
+              "withdrawn": 500,
+              "routed": 3500,
+              "shattered": 750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 16,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1750,
+              "routed": 5750,
+              "shattered": 2000
+            },
+            {
+              "fresh": 1000,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 17,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5750,
+              "spent": 1250,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 750,
+              "routed": 5000,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 18,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 2000,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 250,
+              "routed": 4250,
+              "shattered": 3250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 19,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 500,
+              "spent": 3250,
+              "withdrawn": 0,
+              "routed": 2500,
+              "shattered": 3250
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 4750,
+              "shattered": 2500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 20,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3000,
+              "routed": 4500,
+              "shattered": 2000
+            },
+            {
+              "fresh": 1500,
+              "spent": 6250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 21,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3500,
+              "routed": 3500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 750,
+              "spent": 7000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 22,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3500,
+              "spent": 4250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1750
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 5000,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 23,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 2500,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 1750,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 24,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4750,
+              "spent": 4750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1500,
+              "routed": 5500,
+              "shattered": 750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 25,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4000,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 1500,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1500,
+              "routed": 4500,
+              "shattered": 1750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 26,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 5750,
+              "shattered": 3250
+            },
+            {
+              "fresh": 500,
+              "spent": 2000,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 27,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 500,
+              "shattered": 2000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2000,
+              "routed": 3500,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 28,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 750,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 250,
+              "routed": 4250,
+              "shattered": 3250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 29,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4250,
+              "spent": 3250,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2000,
+              "routed": 4750,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 30,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4250,
+              "spent": 2750,
+              "withdrawn": 0,
+              "routed": 1000,
+              "shattered": 1500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1500,
+              "routed": 4250,
+              "shattered": 2000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 31,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 3500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1500,
+              "routed": 5000,
+              "shattered": 1250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 32,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2500,
+              "routed": 4250,
+              "shattered": 1000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 33,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 1000,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 4250,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 34,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 4000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2750,
+              "routed": 2500,
+              "shattered": 2500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 35,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 6500,
+              "shattered": 2500
+            },
+            {
+              "fresh": 1000,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 1500,
+              "shattered": 750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 36,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 1500,
+              "shattered": 1000
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 4000,
+              "routed": 3000,
+              "shattered": 750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 37,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 1750,
+              "spent": 2250,
+              "withdrawn": 0,
+              "routed": 3500,
+              "shattered": 2000
+            },
+            {
+              "fresh": 500,
+              "spent": 2500,
+              "withdrawn": 0,
+              "routed": 2500,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 38,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3500,
+              "routed": 3000,
+              "shattered": 3000
+            },
+            {
+              "fresh": 1250,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 1500,
+              "shattered": 500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 39,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2500,
+              "routed": 5000,
+              "shattered": 2000
+            },
+            {
+              "fresh": 1000,
+              "spent": 6500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 250
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 40,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 5000,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 500,
+              "routed": 5500,
+              "shattered": 1750
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Nemea",
+      "winner": 1,
+      "source": "Diodorus 14.83.1; Xenophon Hellenica 4.3.1; Krentz 1985 pp18–19; Sabin p114",
+      "dead": [
+        2800,
+        1100
+      ],
+      "denominatorScope": [
+        "Krentz estimates 24,000; Diodorus and Xenophon differ on army sizes",
+        "Krentz estimates 22,500; Diodorus and Xenophon differ on army sizes"
+      ],
+      "role": "calibration/leave-one-out",
+      "confidence": "low to moderate",
+      "nominalPeople": [
+        27000,
+        21750
+      ],
+      "referencePeople": [
+        24000,
+        22500
+      ],
+      "runs": [
+        {
+          "policy": "cautious",
+          "seed": 1,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 12000,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 5250
+            },
+            {
+              "fresh": 3000,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 7500,
+              "shattered": 8250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 2,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11250,
+              "routed": 9750,
+              "shattered": 6000
+            },
+            {
+              "fresh": 4500,
+              "spent": 15750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 3,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 18750,
+              "shattered": 6000
+            },
+            {
+              "fresh": 750,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 12000,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 4,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9750,
+              "routed": 9750,
+              "shattered": 7500
+            },
+            {
+              "fresh": 6750,
+              "spent": 15000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 5,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9750,
+              "routed": 11250,
+              "shattered": 6000
+            },
+            {
+              "fresh": 12000,
+              "spent": 9750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 6,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 10500,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 10500
+            },
+            {
+              "fresh": 0,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 10500,
+              "shattered": 5250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 7,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 18000,
+              "withdrawn": 0,
+              "routed": 750,
+              "shattered": 5250
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 11250,
+              "shattered": 8250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 8,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 9000,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 5250
+            },
+            {
+              "fresh": 4500,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 9,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 10500,
+              "withdrawn": 0,
+              "routed": 4500,
+              "shattered": 9000
+            },
+            {
+              "fresh": 0,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 9000,
+              "shattered": 6750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 10,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 13500,
+              "shattered": 11250
+            },
+            {
+              "fresh": 6750,
+              "spent": 12000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 11,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 13500,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 6750
+            },
+            {
+              "fresh": 5250,
+              "spent": 5250,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 5250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 12,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 16500,
+              "withdrawn": 0,
+              "routed": 750,
+              "shattered": 6750
+            },
+            {
+              "fresh": 1500,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 9750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 13,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3750,
+              "routed": 17250,
+              "shattered": 6000
+            },
+            {
+              "fresh": 6000,
+              "spent": 14250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 14,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11250,
+              "routed": 9750,
+              "shattered": 6000
+            },
+            {
+              "fresh": 8250,
+              "spent": 13500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 15,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 8250,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 5250
+            },
+            {
+              "fresh": 2250,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 12000,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 16,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 15750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 6750
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 1500,
+              "routed": 12000,
+              "shattered": 8250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 17,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 13500,
+              "withdrawn": 0,
+              "routed": 5250,
+              "shattered": 8250
+            },
+            {
+              "fresh": 4500,
+              "spent": 2250,
+              "withdrawn": 0,
+              "routed": 7500,
+              "shattered": 7500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 18,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 12000,
+              "withdrawn": 0,
+              "routed": 8250,
+              "shattered": 6750
+            },
+            {
+              "fresh": 5250,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 4500,
+              "shattered": 5250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 19,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 15750,
+              "shattered": 9000
+            },
+            {
+              "fresh": 4500,
+              "spent": 9750,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 20,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9750,
+              "routed": 11250,
+              "shattered": 6000
+            },
+            {
+              "fresh": 10500,
+              "spent": 11250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 21,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 6750
+            },
+            {
+              "fresh": 3750,
+              "spent": 2250,
+              "withdrawn": 0,
+              "routed": 10500,
+              "shattered": 5250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 22,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 9000,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 6750
+            },
+            {
+              "fresh": 2250,
+              "spent": 3750,
+              "withdrawn": 0,
+              "routed": 12000,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 23,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6750,
+              "routed": 15000,
+              "shattered": 5250
+            },
+            {
+              "fresh": 3000,
+              "spent": 15750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 24,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3750,
+              "spent": 16500,
+              "withdrawn": 0,
+              "routed": 2250,
+              "shattered": 4500
+            },
+            {
+              "fresh": 0,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 12000,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 25,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 7500,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 6750
+            },
+            {
+              "fresh": 750,
+              "spent": 5250,
+              "withdrawn": 0,
+              "routed": 12000,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 26,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9750,
+              "routed": 11250,
+              "shattered": 6000
+            },
+            {
+              "fresh": 8250,
+              "spent": 12000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 27,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 2250,
+              "spent": 13500,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 4500
+            },
+            {
+              "fresh": 4500,
+              "spent": 2250,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 9000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 28,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 13500,
+              "withdrawn": 0,
+              "routed": 5250,
+              "shattered": 8250
+            },
+            {
+              "fresh": 3750,
+              "spent": 2250,
+              "withdrawn": 0,
+              "routed": 7500,
+              "shattered": 8250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 29,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 12750,
+              "withdrawn": 0,
+              "routed": 8250,
+              "shattered": 3000
+            },
+            {
+              "fresh": 5250,
+              "spent": 750,
+              "withdrawn": 0,
+              "routed": 10500,
+              "shattered": 5250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 30,
+          "field": 0,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 15750,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 4500
+            },
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 750,
+              "routed": 12750,
+              "shattered": 8250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 31,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 6750,
+              "routed": 11250,
+              "shattered": 9000
+            },
+            {
+              "fresh": 6750,
+              "spent": 15000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 0
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 32,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 10500,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 7500
+            },
+            {
+              "fresh": 750,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 7500,
+              "shattered": 7500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 33,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 21750,
+              "shattered": 5250
+            },
+            {
+              "fresh": 4500,
+              "spent": 9000,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 2250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 34,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 9000,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 6750
+            },
+            {
+              "fresh": 3750,
+              "spent": 2250,
+              "withdrawn": 0,
+              "routed": 7500,
+              "shattered": 8250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 35,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 0,
+              "routed": 15000,
+              "shattered": 12000
+            },
+            {
+              "fresh": 3000,
+              "spent": 10500,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 5250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 36,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 7500,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 6750
+            },
+            {
+              "fresh": 6000,
+              "spent": 750,
+              "withdrawn": 0,
+              "routed": 12000,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 37,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 7500,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 7500
+            },
+            {
+              "fresh": 3000,
+              "spent": 10500,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 5250
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 38,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14250,
+              "routed": 6000,
+              "shattered": 6750
+            },
+            {
+              "fresh": 6750,
+              "spent": 13500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 39,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 13500,
+              "shattered": 11250
+            },
+            {
+              "fresh": 2250,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 10500,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "cautious",
+          "seed": 40,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3000,
+              "spent": 10500,
+              "withdrawn": 0,
+              "routed": 7500,
+              "shattered": 6000
+            },
+            {
+              "fresh": 2250,
+              "spent": 3750,
+              "withdrawn": 0,
+              "routed": 9000,
+              "shattered": 6750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 1,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14250,
+              "routed": 6000,
+              "shattered": 6750
+            },
+            {
+              "fresh": 10500,
+              "spent": 9750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 2,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 14250,
+              "shattered": 10500
+            },
+            {
+              "fresh": 2250,
+              "spent": 4500,
+              "withdrawn": 0,
+              "routed": 9000,
+              "shattered": 6000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 3,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 6750,
+              "spent": 9000,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 8250
+            },
+            {
+              "fresh": 0,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 9000,
+              "shattered": 6750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 4,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 13500,
+              "shattered": 11250
+            },
+            {
+              "fresh": 2250,
+              "spent": 10500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 9000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 5,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14250,
+              "routed": 7500,
+              "shattered": 5250
+            },
+            {
+              "fresh": 13500,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 6,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 15750,
+              "shattered": 9000
+            },
+            {
+              "fresh": 5250,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 7,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3750,
+              "spent": 12000,
+              "withdrawn": 0,
+              "routed": 4500,
+              "shattered": 6750
+            },
+            {
+              "fresh": 4500,
+              "spent": 2250,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 9000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 8,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 16500,
+              "shattered": 8250
+            },
+            {
+              "fresh": 2250,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 4500,
+              "shattered": 7500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 9,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 6000,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 6750
+            },
+            {
+              "fresh": 750,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 9000,
+              "shattered": 6000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 10,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 12750,
+              "routed": 8250,
+              "shattered": 6000
+            },
+            {
+              "fresh": 9000,
+              "spent": 11250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 11,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 14250,
+              "shattered": 10500
+            },
+            {
+              "fresh": 12000,
+              "spent": 8250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 12,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9750,
+              "routed": 9750,
+              "shattered": 7500
+            },
+            {
+              "fresh": 4500,
+              "spent": 14250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 13,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 11250,
+              "routed": 7500,
+              "shattered": 8250
+            },
+            {
+              "fresh": 8250,
+              "spent": 12000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 14,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 15750,
+              "shattered": 9000
+            },
+            {
+              "fresh": 9750,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 15,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 8250,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 4500,
+              "shattered": 6750
+            },
+            {
+              "fresh": 2250,
+              "spent": 9000,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 16,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 3750,
+              "spent": 12000,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 4500
+            },
+            {
+              "fresh": 3000,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 9750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 17,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 17250,
+              "shattered": 7500
+            },
+            {
+              "fresh": 3750,
+              "spent": 9000,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 6000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 18,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9750,
+              "routed": 11250,
+              "shattered": 6000
+            },
+            {
+              "fresh": 12000,
+              "spent": 8250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 19,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 1500,
+              "spent": 14250,
+              "withdrawn": 0,
+              "routed": 6750,
+              "shattered": 4500
+            },
+            {
+              "fresh": 3000,
+              "spent": 3750,
+              "withdrawn": 0,
+              "routed": 7500,
+              "shattered": 7500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 20,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 18000,
+              "shattered": 6750
+            },
+            {
+              "fresh": 7500,
+              "spent": 12750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 21,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 9750,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 5250,
+              "shattered": 6000
+            },
+            {
+              "fresh": 5250,
+              "spent": 1500,
+              "withdrawn": 0,
+              "routed": 9000,
+              "shattered": 6000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 22,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 18750,
+              "shattered": 6000
+            },
+            {
+              "fresh": 9750,
+              "spent": 3000,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 23,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 18750,
+              "shattered": 6000
+            },
+            {
+              "fresh": 750,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 10500,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 24,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 18750,
+              "shattered": 6000
+            },
+            {
+              "fresh": 6000,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 1500,
+              "shattered": 7500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 25,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 18750,
+              "shattered": 6000
+            },
+            {
+              "fresh": 8250,
+              "spent": 10500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 26,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 5250,
+              "spent": 10500,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 8250
+            },
+            {
+              "fresh": 5250,
+              "spent": 1500,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 12000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 27,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 4500,
+              "spent": 11250,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 5250
+            },
+            {
+              "fresh": 4500,
+              "spent": 1500,
+              "withdrawn": 0,
+              "routed": 9000,
+              "shattered": 6750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 28,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 2250,
+              "spent": 13500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 11250
+            },
+            {
+              "fresh": 4500,
+              "spent": 2250,
+              "withdrawn": 0,
+              "routed": 7500,
+              "shattered": 7500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 29,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14250,
+              "routed": 6000,
+              "shattered": 6750
+            },
+            {
+              "fresh": 12000,
+              "spent": 8250,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 30,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 15000,
+              "shattered": 9750
+            },
+            {
+              "fresh": 750,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 7500,
+              "shattered": 7500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 31,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 2250,
+              "spent": 13500,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 5250
+            },
+            {
+              "fresh": 0,
+              "spent": 12750,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 32,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 15750,
+              "shattered": 9000
+            },
+            {
+              "fresh": 4500,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 6000,
+              "shattered": 3750
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 33,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 13500,
+              "shattered": 11250
+            },
+            {
+              "fresh": 6000,
+              "spent": 6750,
+              "withdrawn": 0,
+              "routed": 4500,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 34,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 3750,
+              "routed": 14250,
+              "shattered": 9000
+            },
+            {
+              "fresh": 5250,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 4500,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 35,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 2250,
+              "routed": 15000,
+              "shattered": 9750
+            },
+            {
+              "fresh": 9750,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 4500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 36,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 8250,
+              "routed": 12750,
+              "shattered": 6000
+            },
+            {
+              "fresh": 10500,
+              "spent": 9750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 37,
+          "field": null,
+          "counts": [
+            {
+              "fresh": 2250,
+              "spent": 13500,
+              "withdrawn": 0,
+              "routed": 3750,
+              "shattered": 7500
+            },
+            {
+              "fresh": 6000,
+              "spent": 750,
+              "withdrawn": 0,
+              "routed": 4500,
+              "shattered": 10500
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 38,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 7500,
+              "routed": 13500,
+              "shattered": 6000
+            },
+            {
+              "fresh": 5250,
+              "spent": 7500,
+              "withdrawn": 0,
+              "routed": 3000,
+              "shattered": 6000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 39,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 9750,
+              "routed": 9750,
+              "shattered": 7500
+            },
+            {
+              "fresh": 6000,
+              "spent": 12750,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 3000
+            }
+          ]
+        },
+        {
+          "policy": "aggressive",
+          "seed": 40,
+          "field": 1,
+          "counts": [
+            {
+              "fresh": 0,
+              "spent": 0,
+              "withdrawn": 14250,
+              "routed": 7500,
+              "shattered": 5250
+            },
+            {
+              "fresh": 14250,
+              "spent": 6000,
+              "withdrawn": 0,
+              "routed": 0,
+              "shattered": 1500
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
