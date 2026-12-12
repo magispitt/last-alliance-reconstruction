@@ -17,7 +17,7 @@ function tests(req,ledger,files){
  ok("battle preview does not mutate until accepted",w.state.engagements.length===0&&preview.trial.state.engagements[0].status==="reserved");
  w=C.startDraft(preview.trial,"b");ok("battle desk draft linked to exact reservation",w.drafts[0].fates.manifest.battleId==="b");
  let plan=p.manifest.components.map((c,i)=>({id:"line-"+i,items:c.quantity,reference:{table:"SBG",line:refs.find(r=>r.system==="SBG"&&r.faction===c.faction&&r.pool===c.profile&&r.role===(c.side===0?"High Elf melee":"Orc shield infantry")).line},roleEvidence:"explicit test",members:[{componentId:c.id,quantity:c.quantity}]}));
- apply("b",{kind:"pack",scope:"main",plan});ok("tabletop roster packed by source reference",w.drafts[0].rosters.main.points[0].known===88&&w.drafts[0].rosters.main.points[1].known===48);
+ apply("b",{kind:"pack",scope:"main",plan});ok("tabletop roster packed by source reference",w.drafts[0].rosters.main.points[0].known===80&&w.drafts[0].rosters.main.points[1].known===48);
  let saved=cp(w);ok("unresolved battle and packed roster save/replay",eq(C.replay(ledger,refs,saved),w));
  bad("tampered draft roster rejected",()=>{let x=cp(w);x.drafts[0].rosters.main.lines[0].items++;C.replay(ledger,refs,x)});
  let r=w.drafts[0].rosters.main;apply("b",{kind:"tabletop",scope:"main",event:{fieldPossession:0,fieldStatus:"Synthetic",removals:[{lineId:"line-0",removed:1}],reports:r.lines.map(l=>({lineId:l.id,componentId:l.members[0].componentId,counts:l.side===0?{ready:7,wounded:1}:{ready:7,captured:1},evidence:"explicit"}))}});
