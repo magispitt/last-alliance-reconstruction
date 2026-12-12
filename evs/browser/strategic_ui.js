@@ -61,7 +61,7 @@ function details(){
  }
  if(selection.type==="hex"){
   title.textContent="Hex "+x.id;owner(p,x.owner);metrics(p,[["Terrain",x.terrain],["Movement cost",s.rules.terrainCost[x.terrain]??"Blocked"]]);
-  kv(p,[["Axial coordinates",x.id],["Raster cell",x.sourceColumn===undefined?"Extension":x.sourceColumn+", "+x.sourceRow],["Diplomatic status",model.relation(reference,x.owner)],["Hostile contact",model.contacts.has(x.id)?"Yes":"No"]]);
+  kv(p,[["Axial coordinates",x.id],["Opening control",model.openingOwners.get(x.id)??"Unassigned"],["Control changed",model.changed.has(x.id)?"Yes":"No"],["Raster cell",x.sourceColumn===undefined?"Extension":x.sourceColumn+", "+x.sourceRow],["Diplomatic status",model.relation(reference,x.owner)],["Hostile contact",model.contacts.has(x.id)?"Yes":"No"]]);
   if(x.evidence||x.adjudication)p.append(node("p",[x.evidence,x.adjudication].filter(Boolean).join(" · "),"notice"));
   detailLocation(p,x);neighbors(p,x);return
  }
@@ -76,7 +76,7 @@ function details(){
   title.textContent=x.name??x.id;owner(p,x.owner);const a=model.tally("site:"+x.id);
   metrics(p,[["Monthly production",M.fmt(x.production)],["Stock",M.fmt(x.stock)],["Fort level",x.fort],["Inactive local assets",M.fmt(a.inactive)]]);
   row(p,"Location · "+x.hex,model.hexes.get(x.hex)?.terrain??"",{type:"hex",id:x.hex});
-  kv(p,[["Site ID",x.id],["Recruitment this month",M.fmt(x.recruited)+" / "+M.fmt(x.recruitCap)],["Ready personnel at site",M.fmt(a.readyPersonnel)],["Release turn",s.genesis.releaseTurn?.[x.owner]??"No restriction"]]);
+  kv(p,[["Site ID",x.id],["Opening control",model.openingSites.has(x.id)?model.openingSites.get(x.id)??"Unassigned":"New site"],["Recruitment this month",M.fmt(x.recruited)+" / "+M.fmt(x.recruitCap)],["Ready personnel at site",M.fmt(a.readyPersonnel)],["Release turn",s.genesis.releaseTurn?.[x.owner]??"No restriction"]]);
   groupSupply(p,x,a);if(x.evidence)p.append(node("p",x.evidence,"notice"));lots(p,a);return
  }
  title.textContent=x.name;metrics(p,[["Controlled hexes",M.fmt(x.hexes)],["Settlements",x.sites.length],["Armies",x.groups.length],["Ready personnel",M.fmt(x.ready)],["Inactive personnel",M.fmt(x.inactive)]]);
@@ -88,12 +88,12 @@ function details(){
 }
 function legends(){
  const p=clear(el("legend")),key=(name,color)=>{let a=node("span",undefined,"key"),s=node("span",undefined,"swatch");s.style.background=color;append(a,s,node("span",name));p.append(a)};
- if(mode==="political"){key("Water",M.terrain.water);key("Unassigned",M.factionColor(null));key("Unresolved terrain",M.terrain.review);if(model)for(const name of [...model.owners.keys()].sort())key(name,M.factionColor(name))}
+ if(mode==="political"){key("Water",M.terrain.water);key("Unassigned",M.factionColor(null));key("Unresolved terrain",M.terrain.review);key("Changed control outline","#fff1a4");if(model)for(const name of [...model.owners.keys()].sort())key(name,M.factionColor(name))}
  else if(mode==="diplomatic"){key("Water",M.terrain.water);key("Unresolved terrain",M.terrain.review);for(const [name,color] of Object.entries(M.dip))key(name,color);p.append(node("span","Reference: "+reference))}
  else if(mode==="logistics"){key("Stock ≥55% capacity","#78bf98");key("20–55%","#e8ba63");key("Low stock / actual deficit","#e17460");key("No capacity","#b4b6b3");key("Recorded freight flow","#80d3ed");key("Road","#d4bf93");key("Blocked edge","#e4877a")}
  else if(mode==="military"){p.append(node("span","Circle size represents ready personnel; colour identifies first army’s faction. Stack count is shown."));key("Settlement","#e7d6ad");key("Contact","#ff8f79")}
  else if(mode==="economic"){key("Production marker","#e4bb6b");p.append(node("span","Larger squares indicate higher recorded monthly production. Values are abstract food units."))}
- else for(const [name,color] of Object.entries(M.terrain))key(name==="review"?"Unresolved":name,color);
+ if(["terrain","military","economic","logistics"].includes(mode))for(const [name,color] of Object.entries(M.terrain))key(name==="review"?"Unresolved":name,color);
 }
 function alerts(){
  const p=clear(el("alerts"));let n=0;
@@ -119,7 +119,7 @@ function options(){
 }
 function controls(){
  const has=!!w;for(const id of ["save","actor","reference","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;
- el("actor").disabled=!has||!!trial||busy;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
+ el("actor").disabled=!has||!!trial||busy;el("reference").disabled=!has||busy||!!w?.actor;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Switch to referee to advance the month":"Preview without committing";
  el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;el("locate").disabled=!has||!selection||!location(selection)||busy;
  el("start").disabled=busy;el("load").disabled=busy;for(const b of el("modes").children)b.disabled=!has||busy

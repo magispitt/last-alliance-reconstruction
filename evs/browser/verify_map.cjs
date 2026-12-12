@@ -17,9 +17,9 @@ async function verify(files){
   remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this)}
   getBoundingClientRect(){return {left:0,top:0,width:1000,height:650}}
   setPointerCapture(){}
-  getContext(){return new Proxy({}, {get:(o,k)=>o[k]??((...a)=>{if(k==="fill")painted++})})}
+  getContext(){return new Proxy({}, {get:(o,k)=>o[k]??((...a)=>{if(k==="fill")painted++;if(k==="measureText")return {width:String(a[0]).length*6}})})}
  }
- const ids={};for(const match of files["index.html"].matchAll(/<([a-z]+)\b[^>]*\bid="([^"]+)"[^>]*>/g))ids[match[2]]=new Elem(match[1]);
+ const ids={};for(const match of files["index.html"].matchAll(/<([a-z][a-z0-9]*)\b[^>]*\bid="([^"]+)"[^>]*>/g))ids[match[2]]=new Elem(match[1]);
  const document={getElementById:id=>ids[id],createElement:tag=>new Elem(tag),body:new Elem("body")};
  function flush(){let n=0;while(queue.length){let q=queue;queue=[];for(let f of q)f();if(++n>10)throw Error("frame loop")}}
  const requestAnimationFrame=f=>{queue.push(f);return queue.length},ResizeObserver=class{constructor(f){this.f=f}observe(){}},URL={createObjectURL:b=>{blob=b;return "blob:test"},revokeObjectURL(){}},Blob=class{constructor(a){this.text=a.join("")}};
@@ -38,6 +38,8 @@ async function verify(files){
  ok("known ally and hostile correctly displayed",m.relation("Lindon","Eregion")==="allied"&&m.relation("Lindon","Mordor")==="hostile"&&m.relation("Lindon",null)==="unassigned");
  ok("explicit permission displayed",m.permissions.get(JSON.stringify(["Lindon","Native Eriador Men"])).supply===true);
  ok("search by name, coordinate, army and faction",M.search(m,"Ost-in-Edhil").some(x=>x.type==="site"&&x.id==="home-06")&&M.search(m,"76,19")[0].type==="hex"&&M.search(m,"army-home-06").some(x=>x.type==="army")&&M.search(m,"Mordor").some(x=>x.type==="faction"&&x.id==="Mordor"));
+ ok("opening control accurately indexed",m.changed.size===0&&m.openingOwners.get("76,19")==="Eregion");
+ const changed=JSON.parse(JSON.stringify(w));changed.state.hexes.find(h=>h.id==="76,19").owner="Mordor";const changedModel=M.make(changed,E.context().S);ok("control-change display tracks opening without mutating engine",changedModel.changed.has("76,19")&&changedModel.openingOwners.get("76,19")==="Eregion");
  ok("source geography evidence preserved",m.hexes.get("1,0").evidence.includes("raster"));
  ok("no mutation by model",E.serialize(w)===E.serialize(E.open()));
  ok("launch shell ready",!ids.start.disabled&&ids.status.textContent.includes("Ready"));

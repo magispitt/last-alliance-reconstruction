@@ -21,6 +21,8 @@ function factionColor(name){
 function groupBy(a,key){const m=new Map();for(const x of a){let k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m}
 function make(w,S){
  const s=w.state,hexes=new Map(s.hexes.map(h=>[h.id,{...h,...point(h.q,h.r)}])),sites=new Map(s.sites.map(d=>[d.id,d])),groups=new Map(s.groups.map(g=>[g.id,g])),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),byPlace=groupBy(s.roster.lots,l=>l.place),sitesAt=groupBy(s.sites,x=>x.hex),groupsAt=groupBy(s.groups,x=>x.hex);
+ const openingOwners=new Map((s.genesis.hexes??[]).map(h=>[h.id,h.owner])),openingSites=new Map((s.genesis.sites??[]).map(d=>[d.id,d.owner]));
+ const changed=new Set(s.hexes.filter(h=>openingOwners.has(h.id)&&openingOwners.get(h.id)!==h.owner).map(h=>h.id));
  const owners=new Map();for(const h of s.hexes)if(h.owner!=null)owners.set(h.owner,(owners.get(h.owner)??0)+1);
  const rel=new Map();for(const r of s.relations){rel.set(JSON.stringify([r.a,r.b]),r.kind);rel.set(JSON.stringify([r.b,r.a]),r.kind)}
  const relation=(a,b)=>b==null?"unassigned":a===b?"own":rel.get(JSON.stringify([a,b]))??"neutral";
@@ -50,7 +52,7 @@ function make(w,S){
  for(const g of s.groups)factionIndex.get(g.owner)?.groups.push(g);
  for(const l of s.roster.lots){let f=factionIndex.get(l.owner),c=cohorts.get(l.cohortId);if(f&&c?.domain==="personnel"){if(l.status==="ready")f.ready+=l.quantity;if(l.status==="inactive")f.inactive+=l.quantity}}
  const contacts=new Set(S.contacts(s).map(c=>c.hex));
- return {s,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,factionIndex,relation,permissions,tally,bounds,contacts,calendar:S.calendar(s)}
+ return {s,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,permissions,tally,bounds,contacts,calendar:S.calendar(s)}
 }
 function fit(bounds,w,h,pad=24){
  const k=Math.min(Math.max(1,w-2*pad)/(bounds.maxX-bounds.minX),Math.max(1,h-2*pad)/(bounds.maxY-bounds.minY));

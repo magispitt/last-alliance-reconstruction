@@ -35,6 +35,7 @@ function create(canvas,onSelect,onViewport){
   const k=v.k,buckets=new Map(),visibleHexes=[];
   for(const h of model.hexes.values()){let p=M.screen(v,h);if(!visible(p,k+2))continue;let color=M.fill(model,h,mode,ref);if(!buckets.has(color))buckets.set(color,[]);buckets.get(color).push(p);if(k>=9)visibleHexes.push(p)}
   for(const [color,ps] of buckets){ctx.beginPath();for(const p of ps)poly(p.x,p.y,k+.25);ctx.fillStyle=color;ctx.fill()}
+  if(mode==="political"&&model.changed.size){ctx.beginPath();for(const id of model.changed){let h=model.hexes.get(id);if(h){let p=M.screen(v,h);if(visible(p,k))poly(p.x,p.y,k)}}ctx.strokeStyle="#fff1a4";ctx.lineWidth=Math.max(1,Math.min(2,k*.16));ctx.stroke()}
   if(k>=9){ctx.beginPath();for(const p of visibleHexes)poly(p.x,p.y,k);ctx.strokeStyle="#202b3138";ctx.lineWidth=.55;ctx.stroke()}
   if(k>=7||mode==="logistics"){for(const pair of model.s.roads)line(pair[0],pair[1],"#d4bf93",1.5);for(const pair of model.s.blocked)line(pair[0],pair[1],"#e4877a",1.3,[3,3])}
   if(mode==="logistics")for(const [edge,n] of Object.entries(model.s.freight)){let [a,b]=edge.split("|");line(a,b,"#80d3ed",Math.min(5,1+4*n/model.s.rules.edgeFreight))}
@@ -47,6 +48,12 @@ function create(canvas,onSelect,onViewport){
     const label=k>=17?(gs.length===1?(mode==="military"?M.fmt(n)+" ready":g.id):gs.length+" armies"):"";
     marker("army",gs.length===1?g.id:h.id,h.id,p.x+offset,p.y-offset,r,label,mode==="logistics"?M.supplyColor(g):M.factionColor(g.owner),gs.length)}
    if(model.contacts.has(h.id)){ctx.beginPath();ctx.arc(p.x,p.y,Math.max(8,k*.85),0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle="#ff8f79";ctx.stroke()}
+  }
+  // Region names use existing home anchors, not newly inferred coordinates.
+  if(k<13){
+   const anchors=[["home-20","Lindon"],["home-06","Eregion"],["home-18","Khazad-dûm"],["home-27","Mordor"],["home-09","Greenwood"],["home-21","Lórinand"],["home-15","Iron Hills"],["home-37","Rhûn"],["home-17","Khand"],["home-11","Near Harad"],["home-13","Far Harad"],["home-04","Dorwinion"],["home-00","Blue Mountains"]];
+   const placed=[];for(const [id,label] of anchors){let d=model.sites.get(id),h=d&&model.hexes.get(d.hex);if(!h)continue;let p=M.screen(v,h),x=p.x+8,y=p.y-11;ctx.font="600 11px system-ui";let w=ctx.measureText(label).width+6;
+    const box={l:x-2,r:x+w,t:y-8,b:y+8};if(box.l<0||box.r>width||box.t<0||box.b>height||placed.some(b=>box.l<b.r&&box.r>b.l&&box.t<b.b&&box.b>b.t))continue;placed.push(box);text(label,x,y,"left","#f8ebcb",11)}
   }
   let sel=M.selected(model,selection),id=selection?.type==="hex"?sel?.id:sel?.hex;if(selection?.type==="faction"&&sel){ctx.beginPath();for(const h of model.hexes.values())if(h.owner===sel.name){let p=M.screen(v,h);if(visible(p,k))poly(p.x,p.y,k)}ctx.strokeStyle="#fff4ce";ctx.lineWidth=k<6?.6:1.2;ctx.stroke()}
   if(id&&model.hexes.has(id)){let p=M.screen(v,model.hexes.get(id));ctx.beginPath();poly(p.x,p.y,Math.max(k,5));ctx.strokeStyle="#fff4ce";ctx.lineWidth=2.3;ctx.stroke();ctx.strokeStyle="#1a2323";ctx.lineWidth=.7;ctx.stroke()}
