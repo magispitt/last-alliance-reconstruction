@@ -1,0 +1,590 @@
+{
+  "name": "Attached monsters and flying support",
+  "notice": "Artificial tactical demonstration only, no actual EVS deployment or allegiance asserted.",
+  "config": {
+    "startTurn": 2,
+    "AL": 4,
+    "units": [
+      {
+        "id": "0:0",
+        "side": 0,
+        "zone": 7,
+        "facing": 2,
+        "code": "AHI"
+      },
+      {
+        "id": "0:1",
+        "side": 0,
+        "zone": 7,
+        "facing": 2,
+        "code": "AHI"
+      },
+      {
+        "id": "0:2",
+        "side": 0,
+        "zone": 7,
+        "facing": 2,
+        "code": "AHI"
+      },
+      {
+        "id": "0:3",
+        "side": 0,
+        "zone": 7,
+        "facing": 2,
+        "code": "AHI"
+      },
+      {
+        "id": "0:4",
+        "side": 0,
+        "zone": 8,
+        "facing": 2,
+        "code": "AHI"
+      },
+      {
+        "id": "0:5",
+        "side": 0,
+        "zone": 8,
+        "facing": 2,
+        "code": "AHI"
+      },
+      {
+        "id": "0:6",
+        "side": 0,
+        "zone": 8,
+        "facing": 2,
+        "code": "AHI"
+      },
+      {
+        "id": "0:7",
+        "side": 0,
+        "zone": 6,
+        "facing": 2,
+        "code": "AHI"
+      },
+      {
+        "id": "1:0",
+        "side": 1,
+        "zone": 12,
+        "facing": 0,
+        "code": "AHI"
+      },
+      {
+        "id": "1:1",
+        "side": 1,
+        "zone": 12,
+        "facing": 0,
+        "code": "AHI"
+      },
+      {
+        "id": "1:2",
+        "side": 1,
+        "zone": 12,
+        "facing": 0,
+        "code": "AHI"
+      },
+      {
+        "id": "1:3",
+        "side": 1,
+        "zone": 12,
+        "facing": 0,
+        "code": "AHI"
+      },
+      {
+        "id": "1:4",
+        "side": 1,
+        "zone": 13,
+        "facing": 0,
+        "code": "AHI"
+      },
+      {
+        "id": "1:5",
+        "side": 1,
+        "zone": 13,
+        "facing": 0,
+        "code": "AHI"
+      },
+      {
+        "id": "1:6",
+        "side": 1,
+        "zone": 13,
+        "facing": 0,
+        "code": "AHI"
+      },
+      {
+        "id": "1:7",
+        "side": 1,
+        "zone": 11,
+        "facing": 0,
+        "code": "AHI"
+      }
+    ],
+    "generals": [],
+    "evsTactical": {
+      "schema": "EVS-tactical-v1",
+      "M": 1,
+      "extrapolated": false,
+      "assignments": [
+        {
+          "id": "ent-support",
+          "mode": "support",
+          "side": 0,
+          "parts": [
+            {
+              "id": "independent:4",
+              "sourceRow": 4,
+              "faction": "Western woods",
+              "label": "Ents",
+              "quantity": 50,
+              "conditional": true,
+              "kind": "giant",
+              "modes": [
+                "counter",
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 50,
+          "target": "0:0"
+        },
+        {
+          "id": "eagles",
+          "mode": "support",
+          "side": 0,
+          "parts": [
+            {
+              "id": "independent:9",
+              "sourceRow": 9,
+              "faction": "Northern Misty Mountains",
+              "label": "Great Eagles",
+              "quantity": 10,
+              "conditional": true,
+              "kind": "flyer",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 10,
+          "target": "0:4"
+        },
+        {
+          "id": "warg-pack",
+          "mode": "support",
+          "side": 1,
+          "parts": [
+            {
+              "id": "special:Northern mountain Orcs:main:786",
+              "sourceRow": 786,
+              "faction": "Northern mountain Orcs",
+              "profile": "pack",
+              "label": "Ordinary Wargs",
+              "quantity": 84,
+              "conditional": false,
+              "kind": "beast",
+              "modes": [
+                "counter",
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 84,
+          "target": "1:0"
+        },
+        {
+          "id": "spider-queens",
+          "mode": "support",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:16",
+              "sourceRow": 16,
+              "faction": "Northern Greenwood",
+              "label": "Spider Queen candidates",
+              "quantity": 10,
+              "conditional": true,
+              "kind": "eliteBeast",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 10,
+          "target": "1:1"
+        },
+        {
+          "id": "bats",
+          "mode": "support",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:23",
+              "sourceRow": 23,
+              "faction": "Northern Misty Mountains",
+              "label": "Bat Swarm",
+              "quantity": 5,
+              "conditional": true,
+              "kind": "swarm",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 5,
+          "target": "1:2"
+        },
+        {
+          "id": "balrog",
+          "mode": "support",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:31",
+              "sourceRow": 31,
+              "faction": "Khazad-dûm depths",
+              "label": "Durin's Bane",
+              "quantity": 1,
+              "conditional": true,
+              "kind": "unique",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 1,
+          "target": "1:4"
+        },
+        {
+          "id": "dragon",
+          "mode": "support",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:28",
+              "sourceRow": 28,
+              "faction": "Grey Mountains / Withered Heath",
+              "label": "Great Dragons — ordinary profile",
+              "quantity": 1,
+              "conditional": true,
+              "kind": "dragon",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 1,
+          "target": "1:5"
+        },
+        {
+          "id": "magic-dragon",
+          "mode": "support",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:29",
+              "sourceRow": 29,
+              "faction": "Grey Mountains / Withered Heath",
+              "label": "Great Dragons — magic upgrade",
+              "quantity": 1,
+              "conditional": true,
+              "kind": "magicDragon",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 1,
+          "target": "1:6"
+        }
+      ],
+      "supports": [
+        {
+          "id": "ent-support",
+          "allocationId": "ent-support",
+          "kind": "giant",
+          "host": "0:0",
+          "side": 0,
+          "parts": [
+            {
+              "id": "independent:4",
+              "sourceRow": 4,
+              "faction": "Western woods",
+              "label": "Ents",
+              "quantity": 50,
+              "conditional": true,
+              "kind": "giant",
+              "modes": [
+                "counter",
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 50,
+          "budget": 4,
+          "boundGeneral": null
+        },
+        {
+          "id": "eagles",
+          "allocationId": "eagles",
+          "kind": "flyer",
+          "host": "0:4",
+          "side": 0,
+          "parts": [
+            {
+              "id": "independent:9",
+              "sourceRow": 9,
+              "faction": "Northern Misty Mountains",
+              "label": "Great Eagles",
+              "quantity": 10,
+              "conditional": true,
+              "kind": "flyer",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 10,
+          "budget": 4,
+          "boundGeneral": null
+        },
+        {
+          "id": "warg-pack",
+          "allocationId": "warg-pack",
+          "kind": "beast",
+          "host": "1:0",
+          "side": 1,
+          "parts": [
+            {
+              "id": "special:Northern mountain Orcs:main:786",
+              "sourceRow": 786,
+              "faction": "Northern mountain Orcs",
+              "profile": "pack",
+              "label": "Ordinary Wargs",
+              "quantity": 84,
+              "conditional": false,
+              "kind": "beast",
+              "modes": [
+                "counter",
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 84,
+          "budget": 1,
+          "boundGeneral": null
+        },
+        {
+          "id": "spider-queens",
+          "allocationId": "spider-queens",
+          "kind": "eliteBeast",
+          "host": "1:1",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:16",
+              "sourceRow": 16,
+              "faction": "Northern Greenwood",
+              "label": "Spider Queen candidates",
+              "quantity": 10,
+              "conditional": true,
+              "kind": "eliteBeast",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 10,
+          "budget": 4,
+          "boundGeneral": null
+        },
+        {
+          "id": "bats",
+          "allocationId": "bats",
+          "kind": "swarm",
+          "host": "1:2",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:23",
+              "sourceRow": 23,
+              "faction": "Northern Misty Mountains",
+              "label": "Bat Swarm",
+              "quantity": 5,
+              "conditional": true,
+              "kind": "swarm",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 5,
+          "budget": 2,
+          "boundGeneral": null
+        },
+        {
+          "id": "balrog",
+          "allocationId": "balrog",
+          "kind": "unique",
+          "host": "1:4",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:31",
+              "sourceRow": 31,
+              "faction": "Khazad-dûm depths",
+              "label": "Durin's Bane",
+              "quantity": 1,
+              "conditional": true,
+              "kind": "unique",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 1,
+          "budget": 1,
+          "boundGeneral": null
+        },
+        {
+          "id": "dragon",
+          "allocationId": "dragon",
+          "kind": "dragon",
+          "host": "1:5",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:28",
+              "sourceRow": 28,
+              "faction": "Grey Mountains / Withered Heath",
+              "label": "Great Dragons — ordinary profile",
+              "quantity": 1,
+              "conditional": true,
+              "kind": "dragon",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 1,
+          "budget": 1,
+          "boundGeneral": null
+        },
+        {
+          "id": "magic-dragon",
+          "allocationId": "magic-dragon",
+          "kind": "magicDragon",
+          "host": "1:6",
+          "side": 1,
+          "parts": [
+            {
+              "id": "independent:29",
+              "sourceRow": 29,
+              "faction": "Grey Mountains / Withered Heath",
+              "label": "Great Dragons — magic upgrade",
+              "quantity": 1,
+              "conditional": true,
+              "kind": "magicDragon",
+              "modes": [
+                "support",
+                "encounter"
+              ]
+            }
+          ],
+          "quantity": 1,
+          "budget": 2,
+          "boundGeneral": null
+        }
+      ],
+      "packets": [],
+      "audit": [
+        {
+          "stockId": "independent:4",
+          "sourceQuantity": 296,
+          "committed": 50,
+          "assigned": 50,
+          "unrepresented": 0,
+          "side": 0,
+          "locationEvidence": "Artificial fixture; no historical mobilisation asserted."
+        },
+        {
+          "stockId": "independent:9",
+          "sourceQuantity": 56,
+          "committed": 10,
+          "assigned": 10,
+          "unrepresented": 0,
+          "side": 0,
+          "locationEvidence": "Artificial fixture; no historical mobilisation asserted."
+        },
+        {
+          "stockId": "special:Northern mountain Orcs:main:786",
+          "sourceQuantity": 84,
+          "committed": 84,
+          "assigned": 84,
+          "unrepresented": 0,
+          "side": 1,
+          "locationEvidence": "Artificial fixture; no historical mobilisation asserted."
+        },
+        {
+          "stockId": "independent:16",
+          "sourceQuantity": 232,
+          "committed": 10,
+          "assigned": 10,
+          "unrepresented": 0,
+          "side": 1,
+          "locationEvidence": "Artificial fixture; no historical mobilisation asserted."
+        },
+        {
+          "stockId": "independent:23",
+          "sourceQuantity": 15,
+          "committed": 5,
+          "assigned": 5,
+          "unrepresented": 0,
+          "side": 1,
+          "locationEvidence": "Artificial fixture; no historical mobilisation asserted."
+        },
+        {
+          "stockId": "independent:31",
+          "sourceQuantity": 1,
+          "committed": 1,
+          "assigned": 1,
+          "unrepresented": 0,
+          "side": 1,
+          "locationEvidence": "Artificial fixture; no historical mobilisation asserted."
+        },
+        {
+          "stockId": "independent:28",
+          "sourceQuantity": 2,
+          "committed": 1,
+          "assigned": 1,
+          "unrepresented": 0,
+          "side": 1,
+          "locationEvidence": "Artificial fixture; no historical mobilisation asserted."
+        },
+        {
+          "stockId": "independent:29",
+          "sourceQuantity": 2,
+          "committed": 1,
+          "assigned": 1,
+          "unrepresented": 0,
+          "side": 1,
+          "locationEvidence": "Artificial fixture; no historical mobilisation asserted."
+        }
+      ],
+      "policy": "Provisional explicit LB adaptation; no inventory mutation or inferred fates."
+    }
+  }
+}
