@@ -3,7 +3,7 @@
 // Run node evs/browser/verify_browser.cjs [--full] (no npm dependencies).
 const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),assert=require("node:assert/strict");
 const src=n=>fs.readFileSync(path.join(__dirname,n),"utf8"),source=n=>src("../reference/"+n);
-require("./build_browser.cjs"); // deterministic regeneration, no CI
+require("node:child_process").execFileSync(process.execPath,[path.join(__dirname,"build_browser.cjs"),"--check"],{stdio:"inherit"}); // verify without rewriting
 const names=["runtime.js","engine-campaign.js","engine-tactical.js","data-ledger.js","data-geography.js","data-prices.js","verification.js"];
 const sandbox=vm.createContext({});for(const n of names)vm.runInContext(src(n),sandbox,{filename:n});
 const E=sandbox.EVS,C=require("../lb/campaign_player.cjs"),O=require("../lb/evs_opening_v55a.cjs"),P=require("../lb/tabletop_roster.cjs");
