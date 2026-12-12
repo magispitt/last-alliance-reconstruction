@@ -10,9 +10,10 @@ function strategicExchange(commitment,bridge){
   ok(s.units.every(u=>typeof u.unitId==="string"&&u.unitId&&typeof u.bannerId==="string"&&u.bannerId&&typeof u.tile==="string"&&u.tile&&typeof u.faction==="string"&&u.faction&&int(u.sp)&&u.sp>0&&[0,1].includes(u.side)&&(u.side!==1||u.tile===s.destination)),"invalid participant");
   return true
  }
+ function monthBounds(pack,snapshot){let c=pack.calendar;ok(c?.classification==="GAMEPLAY_ASSUMPTION"&&int(c.yearDays)&&int(c.monthDays)&&c.monthDays>0&&c.yearDays>=6*c.monthDays,"explicit calendar policy required");let start=(snapshot.year-pack.startYear)*c.yearDays+(snapshot.month-1)*c.monthDays;return [start,start+c.monthDays-1]}
  function reserve(state,pack,snapshot,bindings,{day,reason}){
   validateSnapshot(pack,snapshot);
-  ok(int(day)&&day>=state.day&&typeof reason==="string"&&reason.trim(),"explicit campaign date and provenance");
+  let bounds=monthBounds(pack,snapshot);ok(int(day)&&day>=state.day&&day>=bounds[0]&&day<=bounds[1]&&typeof reason==="string"&&reason.trim(),"explicit campaign date within reserved month and provenance");
   ok(Array.isArray(bindings)&&bindings.length===snapshot.units.length&&new Set(bindings.map(b=>b.unitId)).size===bindings.length,"bind every strategic unit exactly once");
   let stocks=new Map(state.stocks.map(r=>[r.id,r])),availability=new Map(pack.factions.map(f=>[f.faction,f])),commitments=new Map(),slices=[];
   for(let u of snapshot.units){let b=bindings.find(b=>b.unitId===u.unitId);
@@ -27,9 +28,10 @@ function strategicExchange(commitment,bridge){
    }
   }
   let next=commitment.reserve(state,{id:snapshot.battleId,day,location:snapshot.destination,reason,commitments:[...commitments.values()]});
-  return {state:next,binding:{snapshot:clone(snapshot),bindings:clone(bindings),slices,reason,day,settingId:pack.settingId}}
+  let binding={snapshot:clone(snapshot),bindings:clone(bindings),slices,reason,day,settingId:pack.settingId,monthBounds:bounds};next.battles.find(b=>b.id===snapshot.battleId).strategicBinding=clone(binding);return {state:next,binding}
  }
  function prepare(state,binding,scale,placements,board={}){
+  ok(equal(state.battles.find(b=>b.id===binding.snapshot.battleId&&b.status==="reserved")?.strategicBinding,binding),"missing or altered strategic binding");
   const prepared=bridge.prepare(state,binding.snapshot.battleId,scale,placements,board),pool=binding.slices.map(r=>({...r,left:r.quantity})),parts=[];
   function split(stockId,quantity,counter,kind){let left=quantity;for(let r of pool.filter(r=>r.stockId===stockId)){let n=Math.min(left,r.left);if(n)parts.push({id:"slice-"+(parts.length+1),unitId:r.unitId,bannerId:r.bannerId,stockId,quantity:n,counter,kind});r.left-=n;left-=n;if(!left)break}ok(left===0,"binding does not cover allocation")}
   for(let [id,c] of Object.entries(prepared.allocation.membership))for(let m of c.members)split(m.stockId,m.quantity,id,"counter");
@@ -37,6 +39,7 @@ function strategicExchange(commitment,bridge){
   ok(pool.every(r=>r.left===0),"binding residual");return {binding:clone(binding),prepared,parts}
  }
  function propose(state,exchange,outcome,{eventId,day,reason,assessments,strategicWinner,spOutcomes,retreats={},spReason,unresolvedReason}){
+  let cfg=exchange.prepared.config,rebuilt=prepare(state,exchange.binding,exchange.prepared.scale,Object.fromEntries(cfg.units.map(u=>[u.id,{zone:u.zone,facing:u.facing}])),{AL:cfg.AL,terrain:cfg.terrain,startTurn:cfg.startTurn,order:cfg.order});ok(equal(rebuilt,exchange),"altered exchange");ok(int(day)&&day>=exchange.binding.day&&day<=exchange.binding.monthBounds[1],"settlement outside pending campaign month");
   ok(Array.isArray(assessments)&&assessments.length===exchange.parts.length&&new Set(assessments.map(a=>a.id)).size===assessments.length,"one assessment per strategic slice");
   let byUnit=new Map(),byPart=new Map();
   for(let p of exchange.parts){let a=assessments.find(a=>a.id===p.id);ok(a&&a.counts&&Object.entries(a.counts).every(([k,v])=>commitment.statuses.includes(k)&&!["unassessed","committed"].includes(k)&&int(v))&&Object.values(a.counts).reduce((n,v)=>n+v,0)<=p.quantity,"invalid slice assessment");
@@ -52,9 +55,10 @@ function strategicExchange(commitment,bridge){
    ok(r.survivors===0||byUnit.get(u.unitId).ready>0,"active SP cannot be supported solely by unassessed or unavailable personnel")
   }
   let all=[...byPart.values()],settled=bridge.settlement(state,exchange.prepared,outcome,{eventId,day,reason,assessments:all.filter(a=>a.counter!==null),reserveAssessments:all.filter(a=>a.counter===null).map(({counter,...r})=>r)});
-  return {status:"proposed; do not persist personnel state until strategic apply succeeds",snapshot:clone(snapshot),personnelNext: settled.state,personnelRecord:settled.record,strategic:{schema:"ME1990-LB-result-v1",snapshot:clone(snapshot),winner:strategicWinner,outcomes:clone(spOutcomes),retreats:clone(retreats),spReason,unresolvedReason:unresolvedReason??null,readyByUnit:Object.fromEntries([...byUnit].map(([id,r])=>[id,r.ready]))},byUnit:Object.fromEntries(byUnit),notes:["SP outcomes explicitly adjudicated, not inferred from headcount, FV or victory points.","Strategic draw uses existing ME engine retreat rule; referee must choose a disposition for unresolved LB results, not auto-draw.","Global personnel commitments conserve stock, but inter-battle banner muster/transport and a durable two-file transaction remain external."]}
+  return {status:"proposed; do not persist personnel state until strategic apply succeeds",snapshot:clone(snapshot),personnelBase:clone(state),personnelNext: settled.state,personnelRecord:settled.record,strategic:{schema:"ME1990-LB-result-v1",snapshot:clone(snapshot),winner:strategicWinner,outcomes:clone(spOutcomes),retreats:clone(retreats),spReason,unresolvedReason:unresolvedReason??null,readyByUnit:Object.fromEntries([...byUnit].map(([id,r])=>[id,r.ready]))},byUnit:Object.fromEntries(byUnit),notes:["SP outcomes explicitly adjudicated, not inferred from headcount, FV or victory points.","Strategic draw uses existing ME engine retreat rule; referee must choose a disposition for unresolved LB results, not auto-draw.","Global personnel commitments conserve stock, but inter-battle banner muster/transport and a durable two-file transaction remain external."]}
  }
- function finalize(proposal,receipt){
+ function finalize(currentState,proposal,receipt){
+  ok(equal(currentState,proposal.personnelBase),"stale personnel state; cannot replay or overwrite another transaction");
   ok(receipt?.schema==="ME1990-LB-receipt-v1"&&equal(receipt.snapshot,proposal.snapshot)&&equal(receipt.result,proposal.strategic)&&receipt.applied===true,"matching successful strategic receipt required");return clone(proposal.personnelNext)
  }
  return {validateSnapshot,reserve,prepare,propose,finalize}
