@@ -36,8 +36,8 @@ function buildPilot(core,board,game,campaign){
      // conservative base AL; rivers can halve it.
      let tags=z=>s.terrain[z]??[];if(tags(p.attack.from).some(t=>["stream","river","shoreline"].includes(t))&&tags(p.attack.to).some(t=>["stream","river","shoreline"].includes(t)))limit=Math.ceil(limit/2);
      for(let u of ordered){if(p.attack.discount&&orders.length)break;let lead=orders.length===0,w=core.weight(u,lead&&u.id===cur),half=false;if(used+w>limit){if(used+w/2>limit)continue;half=true;w/=2}
-      let cost=core.bonusCost(u,lead),mandatory=ex>0,n=mandatory?1:0;if(lead&&g?.guardId===u.id&&ex>=2*cost)n=2;let need=n*cost-Math.min(ex,n*cost);
-      if(need>remaining)break;let buy=policy==="aggressive"&&!mandatory&&remaining>=cost;if(buy){n=1;need=cost}
+      let cost=core.bonusCost(u,lead),mandatory=ex>=cost,n=mandatory?1:0;if(lead&&g?.guardId===u.id&&ex>=2*cost)n=2;let need=n*cost-Math.min(ex,n*cost);
+      if(need>remaining)break;let buy=policy==="aggressive"&&!mandatory&&remaining>=cost-Math.min(ex,cost);if(buy){n=1;need=cost-Math.min(ex,cost)}
       remaining-=need;ex-=Math.min(ex,n*cost);orders.push({id:u.id,bonus:buy,halfWeight:half});used+=w;if(half)break;
      }
      if(!orders.length)throw Error("pilot planned attack without affordable lead");
