@@ -80,7 +80,7 @@ function buildPilot(core,board,game,campaign){
      let advanceIds=[];
      if(options.advance){
        // Preselect only a conservative legal advance. No compulsory pursuit or extra casualties.
-       let to=p.attack.to,enemyAdjacent=board.near(to).some(w=>w!==p.attack.from&&at(s,w,enemy).some(v=>core.type(v)==="HI"));
+       let to=p.attack.to,enemyAdjacent=board.near(p.attack.from).some(w=>w!==to&&at(s,w,enemy).some(v=>core.type(v)==="HI"));
        let candidates=(p.attack.discount?[group.find(u=>u.id===orders[0].id)]:[...group]).filter(u=>u&&!(u.code.slice(1)==="HO"&&enemyAdjacent));
        let space=board.cap(s,to),attached=s.generals.find(v=>v.id===s.pending.general&&v.status==="active");
        for(let u of candidates){let w=u.code[0]==="L"?2:1;if(w>space)continue;
