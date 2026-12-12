@@ -32,10 +32,13 @@ function tests(req,ledger,files){
  bad("tampered transcript rejected",()=>{let d=clone(doc);d.finalState.turn++;F.recordLB(f,d,ev("bad"))});
  let estimate=F.forecast(adapted,session.state,F.policy("medium"));
  ok("estimate covers ordinary combat membership including embedded caster, not special stock",sum(estimate.rows,r=>sum(Object.values(r.counts),x=>x))===3125&&estimate.rows.some(r=>r.componentId===adapted.components.find(x=>x.roleStockId===magic.id).id));
+ let fatal=F.forecast(adapted,session.state,F.fatalityPolicy({fresh:0,spent:.01,withdrawn:.005,routed:.12,shattered:.20},{provenance:"Synthetic use of refreshed balanced historical fit"}));
+ ok("fatality-only estimates leave survivors unassessed",fatal.rows.every(r=>Object.keys(r.counts).every(k=>["dead","unassessed"].includes(k)))&&sum(fatal.rows,r=>sum(Object.values(r.counts),x=>x))===3125);
+ bad("fatality policy rejects invalid pursuit",()=>F.fatalityPolicy({fresh:0,spent:.01,withdrawn:.005,routed:.12,shattered:.20},{provenance:"test",pursuitBySide:[4,1]}));
  let catEngine=adapted.components.find(x=>x.stockId===art.id),catCrew=adapted.components.find(x=>x.stockId===crew.id),catTroll=adapted.components.find(x=>x.stockId===troll.id);
  f=F.recordLB(f,doc,ev("lb",{estimatePolicy:F.policy("medium"),acceptEstimatedFates:true,reports:[{componentId:catEngine.id,counts:{ready:8,damaged:2},evidence:"manual"},{componentId:catCrew.id,counts:{ready:24,wounded:6},evidence:"manual"},{componentId:catTroll.id,counts:{ready:5,wounded:3,dead:2},evidence:"manual"}]}));
  ok("original state unchanged by result",eq(before,F.start(adapted))&&before.scopes[0].status==="open");
- ok("LB field result and actual estimates journalled",f.scopes[0].fieldPossession===session.state.fieldLoser===false?true:f.events[0].estimate!==null);
+ ok("LB field result and actual estimates journalled",f.scopes[0].fieldPossession===(session.state.fieldLoser===0?1:session.state.fieldLoser===1?0:null)&&f.events[0].estimate!==null);
  bad("same LB cannot be posted twice",()=>F.recordLB(f,doc,ev("lb2")));
  bad("cannot finalize pending encounter",()=>F.finalize(f,ev("premature")));
  f=F.cancel(f,"handoff:watcher",ev("cancel",{reports:[]}));
@@ -44,12 +47,16 @@ function tests(req,ledger,files){
  ok("package readiness upper bound not actual pairing",settlement.packageReadiness.find(x=>x.assignment==="catapult").readyUpperBound===5&&settlement.packageReadiness.find(x=>x.assignment==="catapult").pairedReady===null);
  ok("unresolved encounter fates preserved",settlement.components.find(x=>x.stockId===watcher.id).counts.unassessed===1);
  ok("stock settlement conserves all physical counts",settlement.stocks.every(x=>sum(Object.values(x.counts),v=>v)===x.quantity));
+ bad("muster cannot exceed weakest package member",()=>F.muster(f,ev("overmuster",{packageId:"assignment:catapult",pairedReady:6})));
+ f=F.muster(f,ev("muster",{packageId:"assignment:catapult",pairedReady:4}));ok("confirmed paired readiness distinct from upper bound",F.exportSettlement(f).packageReadiness.find(x=>x.assignment==="catapult").pairedReady===4);
+ ok("ordinary rider readiness has separate mount pairing",F.exportSettlement(f).packageReadiness.some(x=>x.packageId.startsWith("rider:")));
  bad("dead creatures cannot recover",()=>F.transfer(f,ev("resurrection",{moves:[{componentId:catTroll.id,from:"dead",to:"ready",quantity:1}]})));
  bad("living personnel cannot be damaged hardware",()=>F.transfer(f,ev("damage",{moves:[{componentId:catCrew.id,from:"ready",to:"damaged",quantity:1}]})));
  f=F.schedule(f,ev("schedule",{plans:[{id:"heal",componentId:catCrew.id,from:"wounded",to:"regrouping",quantity:4,due:10,evidence:"chosen ten-day recovery"},{id:"repair",componentId:catEngine.id,from:"damaged",to:"ready",quantity:2,due:8,evidence:"chosen repair date"}]}));
  bad("scheduled cohort cannot be double spent",()=>F.transfer(f,ev("double",{moves:[{componentId:catCrew.id,from:"wounded",to:"dead",quantity:3}]})));
  day=7;f=F.advance(f,ev("day7"));ok("no recovery before scheduled date",f.rows.find(x=>x.componentId===catCrew.id).counts.wounded===6&&f.rows.find(x=>x.componentId===catEngine.id).counts.damaged===2);
  day=10;f=F.advance(f,ev("day10"));ok("dated repair and healing complete independently",f.rows.find(x=>x.componentId===catCrew.id).counts.regrouping===4&&f.rows.find(x=>x.componentId===catEngine.id).counts.ready===10);
+ ok("recovery invalidates earlier paired muster",F.exportSettlement(f).packageReadiness.find(x=>x.assignment==="catapult").pairedReady===null);
  day=11;f=F.transfer(f,ev("regroup",{moves:[{componentId:catCrew.id,from:"regrouping",to:"ready",quantity:4}]}));ok("healed personnel return through regrouping",f.rows.find(x=>x.componentId===catCrew.id).counts.ready===28);
  day=30;f=F.advance(f,ev("day30"));ok("unplanned wounds do not autoheal",f.rows.find(x=>x.componentId===catCrew.id).counts.wounded===2);
  bad("cannot post backdated event",()=>F.advance(f,{...ev("past"),day:29}));
@@ -78,6 +85,28 @@ function tests(req,ledger,files){
  let wf=F.recordTabletop(F.start(w),wr,ev("wotr-result",{fieldPossession:null,fieldStatus:"unresolved",removals:[{lineId:"elfcompany",removed:1}],reports:[{lineId:"elfcompany",componentId:ec.id,counts:{dead:1,wounded:2,regrouping:5},evidence:"explicit company assessment"}],residualReports:[{componentId:ec.id,counts:{ready:2},evidence:"unrepresented remainder"}]}));
  ok("WotR company fate and remainder aggregate without treating company loss as death",wf.rows.find(x=>x.componentId===ec.id).counts.dead===1&&wf.rows.find(x=>x.componentId===ec.id).counts.ready===2&&wf.rows.find(x=>x.componentId===ec.id).counts.regrouping===5);
  bad("tabletop result cannot be posted twice",()=>F.recordTabletop(wf,wr,ev("repeat",{fieldPossession:0,fieldStatus:"test"})));
+ // Complete multipart SBG and WotR packages, not only single-person groups.
+ let mum=find(x=>x.kind==="mumak"&&x.quantity>=1),mumCrew=find(x=>x.kind==="crew"&&x.profile==="mumcrew"),ind=find(x=>x.id==="independent:9");
+ function local(sys,id,assets,allocs,opts={}){return B.buildTabletop(ledger,{id,system:sys,day:0,location:"synthetic",ordinary:[{stockId:elf.id,quantity:8,side:0}],specialCommitments:assets.map(([r,q])=>({stockId:r.id,quantity:q,side:1,locationEvidence:"synthetic",mobilizationConfirmed:true})),specialAllocations:allocs},opts)}
+ let ca={id:"cat",mode:"encounter",system:"SBG",reason:"synthetic",side:1,parts:[{stockId:art.id,quantity:1}],crewParts:[{stockId:crew.id,quantity:3}],crewConfirmed:3,crewEvidence:"paired",trollParts:[{stockId:troll.id,quantity:1}]};
+ let smallCat=local("SBG","small-cat",[[art,1],[crew,3],[troll,1]],[ca]),cr=smallCat.components.filter(r=>r.assignment==="cat");
+ let cp=mk("catapult",ref("SBG","cat","Mordor","Catapults"),1,cr.map(r=>member(r,r.quantity))),cRoster=P.pack(smallCat,"main",refs,[cp]);
+ ok("SBG catapult reference packs engine, three crew and existing Troll",cRoster.lines[0].points===160&&eq(cRoster.lines[0].dimensions,{personnel:3,creature:1,hardware:1,nonfield:0}));
+ bad("SBG engine removal cannot represent missing operator at setup",()=>P.pack(smallCat,"main",refs,[{...cp,members:cp.members.filter(x=>x.componentId!==cr.find(r=>r.kind==="giant").id)}]));
+ let wc=local("WotR","wotr-cat",[[art,1],[crew,3],[troll,1]],[{...ca,system:"WotR"}]),wcr=wc.components.filter(r=>r.assignment==="cat");
+ let wcp=mk("catapult",ref("WotR","cat","Mordor"),1,wcr.map(r=>member(r,r.quantity)));ok("WotR engine package includes full companions without duplicate points",P.pack(wc,"main",refs,[wcp]).lines[0].points===100);
+ bad("WotR engine requires crew and Trolls",()=>P.pack(wc,"main",refs,[{...wcp,members:wcp.members.filter(x=>x.componentId===wcr.find(r=>r.kind==="artillery").id)}]));
+ let ma={id:"mum",mode:"encounter",system:"SBG",side:1,reason:"synthetic",parts:[{stockId:mum.id,quantity:1}],crewParts:[{stockId:mumCrew.id,quantity:13}],crewConfirmed:13,crewEvidence:"paired"},sm=local("SBG","small-mum",[[mum,1],[mumCrew,13]],[ma]);
+ let animal=sm.components.find(r=>r.kind==="mumak"),mc=sm.components.find(r=>r.kind==="crew"),mp=[mk("beast",ref("SBG","mum","Far Harad","War Mûmak of Far Harad"),1,[member(animal,1),member(mc,1)]),mk("passengers",ref("SBG","mumcrew","Far Harad","Howdah passengers"),12,[member(mc,12)])];
+ let mr=P.pack(sm,"main",refs,mp);ok("SBG Mumak commander and passengers charged exactly once",mr.points[1].known===396&&mr.lines.length===2&&sum(mr.lines,x=>x.dimensions.personnel)===13);
+ let mf=F.recordTabletop(F.start(sm),mr,ev("mum-result",{fieldPossession:0,fieldStatus:"withdrawn",withdrawals:[{side:1,kind:"withdrawal",destination:"synthetic camp",evidence:"explicit"}],reports:[{lineId:"beast",componentId:animal.id,counts:{wounded:1},evidence:"beast survived"},{lineId:"beast",componentId:mc.id,counts:{dead:1},evidence:"commander died"},{lineId:"passengers",componentId:mc.id,counts:{ready:10,wounded:2},evidence:"passengers assessed"}]}));
+ mf=F.finalize(F.assessReserves(mf,ev("mum-reserves")),ev("mum-final"));ok("multipart SBG fates aggregate crew independently and no ready beast inferred",F.exportSettlement(mf).packageReadiness.find(x=>x.assignment==="mum").readyUpperBound===0&&mf.rows.find(x=>x.componentId===mc.id).counts.dead===1);
+ let hrow=m.components.find(r=>r.scope==="reserve");
+ let linked=B.build(ledger,reservation,"test",scale,cfg,{...opts,handoffLinks:{watcher:[{componentId:hrow.id,quantity:8}]}});
+ ok("detached handoff draws exact reserve membership not main counter",linked.components.some(x=>x.scope==="handoff:watcher"&&x.stockId===orc.id&&x.quantity===8)&&sum(linked.components.filter(x=>x.scope==="reserve"),x=>x.quantity)===192);
+ bad("main counter cannot be deployed again in handoff",()=>B.build(ledger,reservation,"test",scale,cfg,{...opts,handoffLinks:{watcher:[{componentId:hostRow.id,quantity:8}]}}));
+ let ip=local("SBG","eagle",[[ind,1]],[{id:"eagle",mode:"encounter",system:"SBG",side:1,reason:"synthetic",parts:[{stockId:ind.id,quantity:1}]}]);
+ let er=ip.components.find(x=>x.stockId===ind.id);ok("direct tabletop can engage independent creatures without LB minimum or ordinary enemy stock",P.pack(ip,"main",refs,[mk("eagle",ref("SBG",er.profile,er.faction),1,[member(er,1)])]).lines.length===1);
  return {checks,example:{manifest:sbg,roster,record:sf},adapted:{manifest:adapted,settlement}};
 }
 module.exports=tests;
