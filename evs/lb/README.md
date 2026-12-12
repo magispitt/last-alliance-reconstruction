@@ -1,7 +1,16 @@
 # Lost Battles research implementation
 Sabin-first EVS manual-play alpha candidate, **not a complete or historically validated automated simulator**.
 
-## Current: v49a native tactical AI first playable release (2026-12-12)
+## Current: v50a Middle-earth tactical adaptation alpha (2026-12-12)
+[Development report and policy](../runs/2026-12-12-v50a-middle-earth-tactical-adaptations.md), [catalog](../reference/v50a_tactical_catalog.json), [verification](../reference/v50a_tactical_verification.json), [benchmark](../reference/v50a_tactical_benchmark.json). Step 3 functional alpha gate met: all v47a special categories have explicit native analogue, bounded pre-roll support, local SBG/WotR encounter/siege handoff or nonfield route. 693 classified records (including derived crew pools; not new inventory), 585 representative checks and 48 synthetic games with no execution errors. Coefficients provisional, not lore or empirical balance calibration. No independent flight, detailed spells/duels or siege engine simulator; handoffs not full generated tabletop rosters. Source stock/crew conservation within battle, persistent availability and exact ordinary host/escort membership verification deferred to Steps 4/5. Adapted terminal fates separately unassessed; old human casualty bridge rejects adapted battles. Native core/board unchanged; opt-in hooks preserve native behavior.
+```sh
+node evs/lb/tactical_cli.cjs evs/reference/v50a_tactical_demo.json --ai 1
+node evs/lb/verify_v50a.cjs
+node evs/lb/evs_tactical_benchmark.cjs
+```
+Demo artificial, not an EVS historical deployment. Adapted save/scenario automatically selects the special engine. Support prompt: eligible quoted ID or null before dice. Prepare a custom scenario with `node evs/lb/evs_tactical_manifest.cjs input.json > adapted.json`; see `evs_tactical_fixtures.cjs` for inputs. Next Step 4, casualties, recovery and cross-system conversion, then unified campaign roster.
+
+## Previous: v49a native tactical AI first playable release (2026-12-12)
 [Development report](../runs/2026-12-12-v49a-tactical-ai.md), [verification](../reference/v49a_ai_verification.json). Step 2 functional gate met: deterministic bounded manoeuvre planning, expected combat, commander/initiative/withdrawal policies, independently controlled human/AI sides, journaled console play. 512 checks; 64 paired games against old aggressive diagnostic: 36 field wins, 17 losses, 11 unresolved, no errors; 24 self-play and eight legacy smoke games, no errors. No human-level/optimal strength or historical validation claim. Native rules unchanged; Step 3 fantasy adaptations next.
 
 ```sh
