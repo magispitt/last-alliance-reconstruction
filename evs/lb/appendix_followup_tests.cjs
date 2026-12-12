@@ -55,6 +55,31 @@ function test(C,B,G,commitment,assets,mixed){
  let dep={startTurn:1,units:[u("a",0,null,"ASCH"),u("b",0,2),u("c",0,6),u("d",0,6),u("i",0,6),...base.units.filter(v=>v.side===1)],generals:[{id:"G",side:0,code:"AL",guardId:"a"}]};
  s=state(dep);G.activate(s,["a"],[{kind:"deploy",zone:2,facing:2}]);ok("9.5 occupied deployment removes chariot guard",unit(s,"a").status==="withdrawn"&&s.generals[0].status==="lost");
  s=state({units:base.units.map(v=>v.id==="a"?{...v,code:"ASCH"}:v)});G.activate(s,["a","b"],[A],{mode:"discount"});d=G.attack(s,x=>({id:x.choices[0].id}),{die:()=>1});ok("9.5 discount forces scythed lead",d.length===1&&d[0].attacker==="a");
+ // 6.3 half weight must exactly use the remaining limit; each chosen supporting
+ // hoplite is reserved and cannot subsequently attack or support another.
+ let halfCfg={units:[u("a",0,7,"AHC"),u("b",0,7,"AHC"),u("c",0,6),u("d",0,6),...base.units.filter(v=>v.side===1&&v.zone===12),u("g",1,17),u("h",1,17)]};
+ s=state(halfCfg);G.activate(s,["a","b"],[A]);let choices=[];
+ d=G.attack(s,x=>{choices.push(x);return{id:x.choices[0].id}},{die:()=>1});
+ ok("6.3 half-weight fills remaining one exactly",d.length===2&&choices[0].limit===3&&choices[1].choices[0].halfWeight&&choices[1].choices[0].weight===1);
+ let pairCfg={AL:3,units:[u("a",0,7,"AHO"),u("b",0,7,"AHO"),u("c",0,7,"AHO"),u("d",0,7,"AHO"),...base.units.filter(v=>v.side===1)]};
+ s=state(pairCfg);G.activate(s,["a","b","c","d"],[A]);let prompts=[];
+ d=G.attack(s,x=>{prompts.push(x);return x.performed.length===1?{id:"b",helperId:"c"}:{id:x.choices[0].id}},{die:()=>1,chooseAllOut:()=>false});
+ ok("6.3 paired helper cannot attack or support again",d.map(x=>x.attacker).join()==="a,b,d"&&prompts[2].choices.every(x=>x.id!=="c"&&!x.helperIds.includes("c")));
+ // §§6.8 and 9.5 both prescribe lead status in the rare mixed conflict.
+ // Retain existing more-specific 'always' scythed priority; this is an interpretation.
+ let conflict={units:[u("a",0,7),u("b",0,6),u("c",0,6),u("d",0,17,"AHC","fresh",0),u("e",1,12,"ASCH"),u("f",1,12,"ALI","spent"),u("g",1,12),u("h",1,13),u("i",1,13),u("j",1,13)]};
+ s=state(conflict);ok("6.8/9.5 conflict interpretation scythed lead first",s.leads[12]==="e");
+ G.activate(s,["a"],[A]);let draws=0;d=G.attack(s,x=>({id:x.choices[0].id}),{die:()=>{draws++;return 1}});
+ ok("6.8/9.5 after chariot rout compulsory spent LI takes lead",d[0].automaticRemoval==="e"&&draws===0&&s.leads[12]==="f");
+ // 8.4 first fully fundable bonus cannot be withheld; partial top-up is optional.
+ // A later cheap bonus may use an unused remainder if earlier costly bonus declined.
+ s=state({units:base.units.map(v=>v.id==="b"?{...v,code:"ALC"}:v),generals:[{id:"C",side:0,code:"UC",zone:7}]});n=s.commands;G.activate(s,["a","b"],[A],{commander:"C"});let offers=[];
+ d=G.attack(s,x=>{offers.push(x.choices);return{id:x.choices.find(v=>v.id===(x.performed.length?"b":"a")).id,bonus:false}},{die:()=>1});
+ ok("8.4 partial remainder funds first fully eligible later bonus",offers[0].find(v=>v.id==="a").mandatoryBonus===0&&offers[1].find(v=>v.id==="b").mandatoryBonus===1&&s.generals[0].attackLeft===0&&s.commands===n-1);
+ // §9.5 scythed unit lost on turning; accompanying non-chariot may still attack.
+ let mixedTurn={units:[u("a",0,7,"ASCH"),u("b",0,7,"AHC"),u("c",0,6),u("d",0,6),u("e",1,8),u("f",1,12),u("g",1,13),u("h",1,13)]};
+ s=state(mixedTurn);G.activate(s,["a","b"],[T(1),A],{mode:"discount"});d=G.attack(s,x=>({id:x.choices[0].id}),{die:()=>1});
+ ok("9.5 mixed discount turn removes scythed, other unit attacks",unit(s,"a").status==="withdrawn"&&d.length===1&&d[0].attacker==="b");
  return checks;
 }
 module.exports=test;
