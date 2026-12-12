@@ -5,6 +5,7 @@ const K=require("./campaign_commitment.cjs"),T=require("./evs_tactical_manifest.
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const person=["hero","crew","administrative","marauderCrew"],hardware=["artillery","ram","chariot"],domain=p=>person.includes(p.kind)?"personnel":hardware.includes(p.kind)?"hardware":p.kind==="nonfield"?"nonfield":"creature";
 const cid=(stockId,roleStockId=null)=>key(stockId,roleStockId);
+const componentCohort=c=>cid(c.stockId,c.kind==="pairedMount"?"mount-profile:"+c.profile:c.roleStockId??null);
 function partition(ledger,options){
  let s=K.create(ledger,{assumption:options.assumption}),cat=T.catalog(ledger),ordinary=s.stocks,roles=cat.filter(x=>x.includedInOrdinary),left=new Map(ordinary.map(x=>[x.id,x.input])),out=[],overrides=options.roleQuality??{},seen=new Set();
  for(let role of roles){
@@ -21,7 +22,13 @@ function partition(ledger,options){
  }
  ok(Object.keys(overrides).every(k=>seen.has(k)),"unknown role override");
  for(let p of ordinary)if(left.get(p.id))out.push({id:cid(p.id),stockId:p.id,roleStockId:null,faction:p.faction,profile:p.profile,code:p.code,label:"ordinary remainder",kind:"ordinary",domain:"personnel",quantity:left.get(p.id),conditional:false,sourceRows:cp(p.sourceRows)});
- for(let p of cat.filter(x=>!x.includedInOrdinary))out.push({id:cid(p.id),stockId:p.id,roleStockId:null,faction:p.faction,profile:p.profile??p.label,label:p.label,kind:p.kind,domain:domain(p),quantity:p.quantity,conditional:p.conditional,sourceRow:p.sourceRow??null});
+ for(let p of cat.filter(x=>!x.includedInOrdinary)){
+  if(p.kind==="pairedMount"){
+   let groups=new Map();for(let x of ordinary.filter(x=>x.faction===p.faction&&["HC","LC","CA"].includes(x.code.slice(1))))groups.set(x.profile,(groups.get(x.profile)??0)+x.input);
+   ok(sum([...groups.values()],x=>x)===p.quantity,"paired mount profile partition mismatch");
+   for(let [profile,quantity] of groups)out.push({id:cid(p.id,"mount-profile:"+profile),stockId:p.id,roleStockId:null,faction:p.faction,profile,label:"mount pool for "+profile,kind:p.kind,domain:"creature",quantity,conditional:false,sourceRow:null,mountProfile:profile});
+  }else out.push({id:cid(p.id),stockId:p.id,roleStockId:null,faction:p.faction,profile:p.profile??p.label,label:p.label,kind:p.kind,domain:domain(p),quantity:p.quantity,conditional:p.conditional,sourceRow:p.sourceRow??null});
+ }
  ok(sum(out.filter(x=>x.domain==="personnel"&&!x.conditional),x=>x.quantity)===ledger.auditSum.grossPeople,"gross personnel changed");
  ok(sum(out.filter(x=>x.domain==="creature"&&!x.conditional),x=>x.quantity)===ledger.auditSum.grossAnimals,"gross animal stock changed");
  ok(sum(out.filter(x=>x.domain==="hardware"&&!x.conditional),x=>x.quantity)===ledger.auditSum.grossEngines+ledger.auditSum.grossVehicles,"gross hardware changed");
@@ -37,7 +44,7 @@ function validate(s){
  ok(s?.schema==="EVS-unified-roster-v1"&&nat(s.day)&&txt(s.genesis?.assumption),"invalid persistent state");
  for(let a of [s.cohorts,s.lots,s.battles,s.plans,s.events])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"invalid or duplicate identities");
  let totals=new Map(),reserved=new Set();
- for(let b of s.battles){B.validate(b.manifest);ok(b.id===b.manifest.battleId&&["reserved","settled","cancelled"].includes(b.status),"bad battle reservation");if(b.status==="reserved"){ok(b.allocations.length===b.manifest.components.length&&new Set(b.allocations.map(a=>a.componentId)).size===b.allocations.length,"bad reservation components");for(let a of b.allocations){let c=b.manifest.components.find(c=>c.id===a.componentId),l=lot(s,a.lotId);ok(c&&l&&l.status==="committed"&&l.quantity===c.quantity&&l.cohortId===cid(c.stockId,c.roleStockId??null)&&l.battleId===b.id&&!reserved.has(l.id),"reservation mismatch");reserved.add(l.id)}}}
+ for(let b of s.battles){B.validate(b.manifest);ok(b.id===b.manifest.battleId&&["reserved","settled","cancelled"].includes(b.status),"bad battle reservation");if(b.status==="reserved"){ok(b.allocations.length===b.manifest.components.length&&new Set(b.allocations.map(a=>a.componentId)).size===b.allocations.length,"bad reservation components");for(let a of b.allocations){let c=b.manifest.components.find(c=>c.id===a.componentId),l=lot(s,a.lotId);ok(c&&l&&l.status==="committed"&&l.quantity===c.quantity&&l.cohortId===componentCohort(c)&&l.battleId===b.id&&!reserved.has(l.id),"reservation mismatch");reserved.add(l.id)}}}
  for(let l of s.lots){let c=cohort(s,l.cohortId);ok(c&&pos(l.quantity)&&txt(l.owner)&&txt(l.custodian)&&(["inactive","committed"].includes(l.status)||B.allowed(c.domain).includes(l.status)),"invalid physical lot");ok((l.status==="committed")===reserved.has(l.id),"orphan commitment");ok(l.status==="captured"||l.owner===l.custodian,"noncaptured custody mismatch");totals.set(c.id,(totals.get(c.id)??0)+l.quantity)}
  for(let c of s.cohorts)ok(pos(c.quantity)&&totals.get(c.id)===c.quantity,"cohort not conserved "+c.id);
  let pending=new Map();for(let p of s.plans){ok(["pending","applied","cancelled"].includes(p.status)&&pos(p.quantity)&&nat(p.due),"bad recovery plan");if(p.status==="pending"){let l=lot(s,p.lotId);ok(l&&["wounded","regrouping","damaged"].includes(l.status)&&l.status===p.from&&p.due>=s.day,"invalid pending recovery");pending.set(l.id,(pending.get(l.id)??0)+p.quantity);ok(pending.get(l.id)<=l.quantity,"scheduled cohort overdraw")}}
@@ -80,7 +87,7 @@ function reserve(s,ledger,e){
  let packages=(m.specialAssignments??[]).filter(a=>a.parts.some(p=>p.crewPer||p.kind==="marauder")||a.packageParts?.length||a.escort||a.draught).map(a=>a.id);
  ok((!m.components.some(c=>c.riderComponent)&&!packages.length)||txt(e.musterEvidence),"current rider/package muster required");
  for(let c of m.components){
-  let id=cid(c.stockId,c.roleStockId??null),p=cohort(t,id);ok(p&&p.domain===c.domain&&p.faction===c.faction&&p.profile===c.profile||p&&c.kind==="pairedMount"&&p.faction===c.faction&&p.domain==="creature","unknown or incompatible physical cohort "+c.stockId);
+  let id=componentCohort(c),p=cohort(t,id);ok(p&&p.domain===c.domain&&p.faction===c.faction&&p.profile===c.profile,"unknown or incompatible physical cohort "+c.stockId);
   let owner=overrides[c.id]??p.faction;if(Object.hasOwn(overrides,c.id))usedOwners.add(c.id);
   ok(e.sides[c.side].includes(owner)&&p.kind!=="nonfield"&&p.kind!=="administrative","owner/side or nonfield commitment mismatch");
   let eligible=t.lots.filter(l=>l.cohortId===id&&l.owner===owner&&l.custodian===owner&&l.status==="ready"),left=c.quantity,sources=[];
@@ -164,7 +171,8 @@ function advance(s,e){
  let t=begin(s,e,"advance");
  for(let p of t.plans.filter(p=>p.status==="pending"&&p.due<=t.day).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id))){let l=lot(t,p.lotId);ok(l&&l.status===p.from,"recovery cohort unavailable");p.status="applied";p.appliedDay=p.due;debit(t,l,p.quantity);add(t,{...l,id:key("recovery",p.id),status:p.to,quantity:p.quantity,origin:e.id})}return finish(t)
 }
+function availability(s){validate(s);return s.cohorts.map(c=>({...cp(c),owners:[...new Set(s.lots.filter(l=>l.cohortId===c.id).map(l=>l.owner))].map(owner=>({owner,counts:Object.fromEntries(["inactive","committed",...B.statuses].map(k=>[k,sum(s.lots.filter(l=>l.cohortId===c.id&&l.owner===owner&&l.status===k),l=>l.quantity)]))}))}))}
 function inspect(s){validate(s);let out=new Map();for(let l of s.lots){let c=cohort(s,l.cohortId),k=key(l.owner,c.domain,l.status),x=out.get(k)??{owner:l.owner,domain:c.domain,status:l.status,quantity:0};x.quantity+=l.quantity;out.set(k,x)}return [...out.values()]}
 function apply(s,ledger,refs,kind,e){switch(kind){case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
 function replay(ledger,refs,document){let s=create(ledger,document.genesis);for(let event of document.events)s=apply(s,ledger,refs,event.kind,event.input);ok(same(s,document),"campaign snapshot/journal mismatch");return s}
-module.exports={create,validate,partition,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,apply,replay,cid};
+module.exports={create,validate,partition,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort};
