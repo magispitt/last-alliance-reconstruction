@@ -31,19 +31,20 @@ function buildBoard(core){
   if(discount&&start===null)fail("discount group cannot deploy");
   let cost=double?(vet(us[0])?1:2):triple?2:specialDeploy?1:core.groupCost(us,discount);
   let left=us.map(u=>core.moveAllowance(u)*(double||specialDeploy?2:triple?3:1)),free=us.map(u=>specialDeploy?0:parent(u)==="LI"?1:parent(u)==="LC"?2:0);
+  let removals=[],removed=new Set(),remaining=()=>us.filter(u=>!removed.has(u.id)),removeScythed=(z,reason)=>{for(let u of remaining().filter(u=>sub(u)==="SCH")){removed.add(u.id);removals.push({id:u.id,zone:z,facing,reason})}};
   let initialFacing=facing,zone=start, deployed=start===null, enteredOccupied=false, enteredCamp=false, moved=false, turned=false, attack=null, exit=false, visits=[], mustAlign=null;
   const outside=(z)=>at(s,z).filter(u=>!ids.includes(u.id));
-  const pay=(charges)=>{for(let i=0;i<us.length;i++){left[i]-=charges[i];if(left[i]<0)fail("movement allowance exceeded")}};
+  const pay=(charges)=>{for(let i=0;i<us.length;i++){if(removed.has(us[i].id))continue;left[i]-=charges[i];if(left[i]<0)fail("movement allowance exceeded")}};
   const enemy=z=>occupied(s,z,1-side);
   const friendly=z=>outside(z).filter(u=>u.side===side);
   function enter(z){
    if(!valid(z)||has(s,z,["impassable"])||enemy(z))fail("cannot enter destination");
-   let friends=friendly(z);if(weight(friends)+weight(us)>cap(s,z))fail("stacking exceeded");
+   let friends=friendly(z);if(friends.length)removeScythed(z,"scythed-entered-friendly-zone");if(weight(friends)+weight(remaining())>cap(s,z))fail("stacking exceeded");
    if(friends.length){enteredOccupied=true;mustAlign=friends[0].facing}
    zone=z;visits.push(z);
   }
   for(let i=0;i<actions.length;i++){
-   let a=actions[i];if(attack||exit)fail("activation already ended");if(mustAlign!==null&&facing!==mustAlign&&a.kind!=="turn")fail("must immediately align on entry");
+   let a=actions[i];if(attack||exit||!remaining().length)fail("activation already ended");if(mustAlign!==null&&facing!==mustAlign&&a.kind!=="turn")fail("must immediately align on entry");
    if(a.kind==="deploy"){
     if(zone!==null||i!==0||discount)fail("deployment must begin activation");
     let row=backrow(side),z=a.zone,col=z%5;let forwardDir=forward(side),allFast=us.every(u=>["HC","LC","CH"].includes(parent(u)));
@@ -59,14 +60,14 @@ function buildBoard(core){
     if(zone===null||specialDeploy&&parent(us[0])==="LI")fail("cannot turn here");
     if(![0,1,2,3].includes(a.facing)||a.facing===facing)fail("bad facing");
     if(enteredOccupied&&mustAlign!==null&&a.facing!==mustAlign)fail("must align with occupied zone");
-    let old=facing,newf=a.facing,delta=(newf-old+4)%4;
+    let old=facing,newf=a.facing,delta=(newf-old+4)%4;removeScythed(zone,"scythed-facing-change");
     let initial=zone===start&&!moved&&!turned;
-    let about=initial&&delta===2&&us.every(u=>sub(u)!=="HO")&&!enemy(step(zone,(old+1)%4))&&!enemy(step(zone,(old+3)%4));
+    let about=initial&&delta===2&&remaining().every(u=>sub(u)!=="HO")&&!enemy(step(zone,(old+1)%4))&&!enemy(step(zone,(old+3)%4));
     if(about){let back=step(zone,newf);if(valid(back)&&(enemy(back)||near(back).some(enemy)))about=false}
     let faceAttack=initial&&!enemy(step(zone,initialFacing))&&enemy(step(zone,newf))&&actions[i+1]?.kind==="attack";
     let charges=us.map((u,k)=>{if(about||faceAttack)return 0;if(free[k]>0){free[k]--;return 0}return 1});
     pay(charges);facing=newf;turned=true;if(enteredOccupied)mustAlign=null;
-    if(friendly(zone).some(u=>u.facing!==facing)&&actions[i+1]?.kind!=="move")fail("cannot leave incompatible facing in occupied zone");
+    if(remaining().length&&friendly(zone).some(u=>u.facing!==facing)&&actions[i+1]?.kind!=="move")fail("cannot leave incompatible facing in occupied zone");
    } else if(a.kind==="move"){
     if(zone===null||discount||enteredOccupied||enteredCamp)fail("movement prohibited");
     let z=step(zone,facing);if(!valid(z))fail("off board use exit");
@@ -84,8 +85,8 @@ function buildBoard(core){
    } else fail("unknown action "+a.kind);
   }
   if(zone===null)fail("undeployed group must deploy");
-  if(!exit&&friendly(zone).some(u=>u.facing!==facing))fail("end facing mismatch");
-  return{side,ids,cost,zone,facing,moved,turned,attack,exit,remainingMoves:left,visits,deployed,mode};
+  if(!exit&&remaining().length&&friendly(zone).some(u=>u.facing!==facing))fail("end facing mismatch");
+  return{side,ids:remaining().map(u=>u.id),removals,cost,zone,facing,moved,turned,attack,exit,remainingMoves:left,visits,deployed,mode};
  }
  function generalExemption(g){return ({U:1,T:2,A:2,I:4,B:4})[g.code[0]]}
  function rally(g,u,roll,{ownGuard=false,leaderHasHopliteGuard=false,enemyTurn=true,ownAllOut=false,eligible=true}={}){
