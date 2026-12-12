@@ -1,0 +1,54 @@
+"use strict";
+function test(C,B,G,commitment,assets,mixed){
+ const checks=[],ok=(n,b)=>{if(!b)throw Error(n);checks.push(n)},reject=(n,f)=>{let yes=false;try{f()}catch{yes=true}ok(n,yes)};
+ const u=(id,side,zone,code="AHI",status="fresh",facing=side?0:2)=>({id,side,zone,code,status,facing:zone===null?null:facing}),U=(code,status="fresh")=>({code,status}),A={kind:"attack"},T=facing=>({kind:"turn",facing}),M={kind:"move"};
+ const base={startTurn:2,AL:3,units:[u("a",0,7),u("b",0,7),u("c",0,6),u("d",0,6),u("e",1,12),u("f",1,12),u("g",1,13),u("h",1,13)]};
+ const raw=(units,terrain={})=>({turn:2,units,terrain}),state=(cfg={})=>{let s=G.create({...base,...cfg});G.begin(s,6);return s},unit=(s,id)=>s.units.find(v=>v.id===id);
+ for(let m of [1,1.5,2,2.5,3,4,5,6,7,8])ok("1.2 ordinary nominal ratios M="+m,[["LHI",1000],["ALI",500],["VHO",250],["LHC",500],["ALC",250],["VCA",125]].every(([c,p])=>commitment.nominal(c,m)===p*m));
+ ok("1.2 specialist scale primitive",[100,50,25,10,5].every(p=>assets.scale(1000,p,4,3).nominal===4*p));
+ let rs=raw([u("a",0,7,"AHC")],{12:["woods","marsh","hill","river"]});
+ ok("2.2 compound movement cost once",B.movementCost(rs,rs.units[0],12)===2);
+ ok("2.2 compound stacking cap once",B.cap(rs,12)===8);
+ ok("2.2 untagged adjacent unaffected",B.cap(rs,11)===12&&B.movementCost(rs,rs.units[0],11)===1);
+ ok("2.2 cavalry attack into rough consumes two moves",B.activationPlan({...rs,units:[...rs.units,u("e",1,12)]},["a"],[A]).remainingMoves[0]===0);
+ reject("2.2 impassable dominates other terrain",()=>B.activationPlan(raw([u("a",0,7)],{12:["hill","impassable"]}),["a"],[M]));
+ for(let k of [[6,11],[7,12],[8,13]])ok("2.3 valid keys "+k,G.create({...base,keyZones:k}).keyZones.join()===k.join());
+ for(let k of [[2,13],[7,17],[12,7],[5,12],[7,14]])reject("2.3 invalid keys "+k,()=>G.create({...base,keyZones:k}));
+ for(let k of [[1,16],[2,17],[3,18]])ok("2.3 valid camps "+k,G.create({...base,campZones:k}).campZones.join()===k.join());
+ for(let k of [[0,17],[7,17],[2,12],[17,2]])reject("2.3 invalid camps "+k,()=>G.create({...base,campZones:k}));
+ ok("2.3 Fig36 key and camp distinct",mixed[0].config.keyZones[0]===7&&mixed[0].config.campZones[0]===2&&G.create(mixed[0].config).initial.join()==="65,53");
+ let s=state(),n=s.commands;G.activate(s,["a","b"],[A],{mode:"discount"});let d=G.attack(s,x=>({id:x.choices[0].id}),{die:()=>1});ok("4.2 discount one command and attack",s.commands===n-1&&d.length===1);
+ reject("4.2 discount no movement",()=>B.activationPlan(raw([u("a",0,7),u("b",0,7)]),["a","b"],[M],{mode:"discount"}));
+ ok("4.2 discount allows turning",B.activationPlan(raw([u("a",0,7),u("b",0,7)]),["a","b"],[T(1)],{mode:"discount"}).cost===1);
+ reject("4.2 discount no deployment",()=>B.activationPlan(raw([u("a",0,null),u("b",0,null)]),["a","b"],[{kind:"deploy",zone:2,facing:2}],{mode:"discount"}));
+ let clear={units:base.units.map(v=>v.id==="e"?{...v,status:"spent"}:v.id==="f"?{...v,zone:13}:v).concat(u("i",1,13))};
+ s=state(clear);G.activate(s,["a","b"],[A],{mode:"discount"});let before=JSON.stringify(s);reject("4.2 rejects two advancing",()=>G.attack(s,x=>({id:x.choices[0].id}),{die:()=>6,advance:["a","b"]}));ok("4.2 failed advance atomic",JSON.stringify(s)===before);
+ G.attack(s,x=>({id:x.choices[0].id}),{die:()=>6,advance:["a"]});ok("4.2 attacking lead advances",unit(s,"a").zone===12&&unit(s,"b").zone===7);
+ for(let side of [0,1])for(let [from,to,f] of side===0?[[10,11,1],[14,13,3],[16,11,0],[17,12,0],[18,13,0]]:[[5,6,1],[9,8,3],[1,6,2],[2,7,2],[3,8,2]]){
+ let x=u("a",side,from,"AHC","fresh",(f+1)%4),e=u("e",1-side,to);
+ reject("6.1 turn attack forbidden "+side+":"+from,()=>B.activationPlan(raw([x,e]),["a"],[T(f),A]));
+ ok("6.1 already facing allowed "+side+":"+from,B.activationPlan(raw([{...x,facing:f},e]),["a"],[A]).attack.to===to);}
+ reject("6.1 all mixed units must afford attack",()=>B.activationPlan(raw([u("a",0,7,"AHI"),u("b",0,7,"AHC"),u("e",1,8),u("f",1,12)],{8:["hill","woods"]}),["a","b"],[T(1),A]));
+ let army=[u("a",0,7,"AHC"),u("b",0,7,"AHC"),u("c",0,7,"AHI"),u("d",0,6),...base.units.filter(v=>v.side===1)];
+ s=state({units:army,terrain:{7:["river","marsh"],12:["stream","woods"]}});G.activate(s,["a","b","c"],[A]);let seen=[];d=G.attack(s,x=>{seen.push(x);return{id:x.choices.find(v=>v.id==="a")?.id??x.choices[0].id}},{die:()=>1});
+ ok("6.3 mixed water halves limit",seen[0].limit===2&&d.length===1);
+ ok("6.3 legionary and cataphract weights",C.weight(U("VLE"))===1&&C.weight(U("VCA"))===.5&&C.weight(U("ACA"))===1);
+ ok("6.8 previous fresh LI or elephant lead reduces weight",C.weight(U("ALI"),true)===1&&C.weight(U("ALI","spent"),true)===2&&C.weight(U("IEL"),true)===1&&C.weight(U("IEL"),false)===2);
+ ok("6.5 independent terrain modifiers additive",C.modifiers(U("AHI"),U("AHI"),{lead:true,downhill:true,intoRiver:true,roughTerrain:true})===2);
+ ok("6.5 cavalry advantages applied once",C.modifiers(U("AHC"),U("AHI"),{lead:true,edgeBoth:true,defenderHasFreshMobile:true,defenderFacingAway:true})===2);
+ ok("6.5 wet conditions once, fatigue separate",C.modifiers(U("ACH","spent"),U("AHI"),{lead:true,wet:true,streamOrRiver:true,fatigued:true})===-1);
+ ok("6.5 wet spent LC penalized (p56)",C.modifiers(U("ALC"),U("AHI"),{wet:true})===0&&C.modifiers(U("ALC","spent"),U("AHI"),{wet:true})===-1);
+ ok("6.5 phalangite rough terrain",C.modifiers(U("APH"),U("AHI"),{lead:true,phalanxFlankedOrTerrain:true})===1);
+ s=state({generals:[{id:"C",side:0,code:"UC",zone:7}]});n=s.commands;G.activate(s,["a","b"],[A],{commander:"C"});let offered;
+ d=G.attack(s,x=>{if(!offered)offered=x.choices[0];return{id:x.choices[0].id,bonus:x.performed.length===0}},{die:()=>1});
+ ok("8.4 partial exemption optional top-up",offered.mandatoryBonus===0&&offered.bonusCommands===1&&s.commands===n-2&&s.generals[0].attackLeft===0);
+ let cfg={units:base.units.map(v=>["e","f"].includes(v.id)?{...v,code:"AHO"}:v),generals:[{id:"G",side:1,code:"AL",guardId:"f"}],initialLeads:{12:"e"}};
+ s=state(cfg);G.activate(s,["a","b"],[A],{mode:"discount"});let dice=[4,5,5,5];G.attack(s,x=>({id:x.choices[0].id}),{die:()=>dice.shift(),chooseRally:()=>false});ok("9.2 mandatory rally other hoplite",s.history.some(e=>e.event==="rally"&&e.unit==="e"&&e.mandatory&&e.success)&&dice.length===0);
+ ok("9.2 enemy hoplites negate HI morale bonus",C.unitMorale(U("AHO"),1,{adjacentEnemyHoplite:true})===1&&C.unitMorale(U("AHO"),1,{adjacentEnemyHoplite:false})===2);
+ let dep={startTurn:1,units:[u("a",0,null,"ASCH"),u("b",0,2),u("c",0,6),u("d",0,6),u("i",0,6),...base.units.filter(v=>v.side===1)],generals:[{id:"G",side:0,code:"AL",guardId:"a"}]};
+ s=state(dep);G.activate(s,["a"],[{kind:"deploy",zone:2,facing:2}]);ok("9.5 occupied deployment removes chariot guard",unit(s,"a").status==="withdrawn"&&s.generals[0].status==="lost");
+ s=state({units:base.units.map(v=>v.id==="a"?{...v,code:"ASCH"}:v)});G.activate(s,["a","b"],[A],{mode:"discount"});d=G.attack(s,x=>({id:x.choices[0].id}),{die:()=>1});ok("9.5 discount forces scythed lead",d.length===1&&d[0].attacker==="a");
+ return checks;
+}
+module.exports=test;
+if(require.main===module)process.stdout.write(JSON.stringify(test(require("./native_core.cjs"),require("./native_board.cjs"),require("./native_game.cjs"),require("./campaign_commitment.cjs"),require("./special_asset_scale.cjs"),require("./historical_mixed_arms.cjs")),null,2)+"\n");
