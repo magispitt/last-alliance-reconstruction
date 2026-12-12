@@ -15,7 +15,7 @@ function manualSession(game){
    case "activate":result=game.activate(s,command.ids,command.actions,command.options??{});break;
    case "commander":result=game.moveCommander(s,command.id,command.zone);break;
    case "finish":result=game.finish(s,{chooseLead:(us,z)=>choose("lead",us,z)});break;
-   case "attack":result=game.attack(s,context=>ask("attacker",context),{die:()=>ask("die",{}),chooseDefender:(us,z)=>choose("defender",us,z),chooseAllOut:context=>boolean("allOut",context),chooseRally:context=>boolean("rally",context),advance:context=>ask("advance",context)});break;
+   case "attack":result=game.attack(s,context=>ask("attacker",context),{die:()=>ask("die",{}),chooseDefender:(us,z)=>choose("defender",us,z),chooseAllOut:context=>boolean("allOut",context),chooseRally:context=>boolean("rally",context),chooseSupport:context=>ask("support",context),advance:context=>ask("advance",context)});break;
    default:throw Error("unknown command "+command.kind)
   }
   let entry={command:clone(command),decisions,result:result===undefined?null:clone(result)};
@@ -32,3 +32,5 @@ function manualSession(game){
  return{create,view,apply,exportSession,replay,preview}
 }
 module.exports=manualSession(require("./native_game.cjs"));
+
+module.exports.withGame=manualSession;
