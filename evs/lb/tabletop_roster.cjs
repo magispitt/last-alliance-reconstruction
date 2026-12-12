@@ -30,7 +30,8 @@ function references(files){
  }
  return out;
 }
-const match=(r,x)=>r.faction===x.faction&&(r.pool===x.profile||r.pool===x.label)&&(!r.independent||x.stockId.startsWith("independent:"));
+const match=(r,x)=>r.faction===x.faction&&(r.pool===x.profile||r.pool===x.label||r.system==="SBG"&&x.roleStockId&&r.pool===x.sourceRolePool)&&(!r.independent||x.stockId.startsWith("independent:"));
+const roleMatch=(role,refRole)=>role===refRole||role==="Royal Shieldbearers (WotR)"&&refRole==="Separate royal Shieldbearers";
 function options(manifest,scope,refs){B.validate(manifest);let system=manifest.scopes.find(s=>s.id===scope)?.system;ok(["SBG","WotR"].includes(system),"tabletop scope required");return manifest.components.filter(x=>x.scope===scope).map(x=>({componentId:x.id,quantity:x.quantity,kind:x.kind,profile:x.profile,choices:refs.filter(r=>r.system===system&&match(r,x)).map(r=>({table:r.table,line:r.line,profile:r.profile,role:r.role??null,options:r.options??null,unit:r.unit,itemsAvailable:r.maxItems,points:r.priced?r.points:null,companySize:r.size??1}))}))}
 function pack(manifest,scope,refs,plan){
  B.validate(manifest);let system=manifest.scopes.find(s=>s.id===scope)?.system;ok(["SBG","WotR"].includes(system)&&Array.isArray(plan),"invalid tabletop scope/plan");
@@ -49,7 +50,7 @@ function pack(manifest,scope,refs,plan){
    // a role is explicit; known linked specialists must match that role.
    if(system==="SBG"){
     ok(ref.priced,"unpriced source row requires manual support record");
-    ok(primary.every(x=>!x.role||x.role===ref.role||x.role==="Mûmak escort"&&!/Captain|Banner bearer|Musician|Shaman|Stormcaller/i.test(ref.role)),"known role does not match SBG profile");
+    ok(primary.every(x=>!x.role||roleMatch(x.role,ref.role)||x.role==="Mûmak escort"&&!/Captain|Banner bearer|Musician|Shaman|Stormcaller/i.test(ref.role)),"known role does not match SBG profile");
     if(primary.some(x=>x.kind==="ordinary"&&!x.role))ok(txt(g.roleEvidence),"explicit ordinary role/equipment selection required");
     ok(Object.entries(ref.dimensions).every(([k,v])=>Number.isSafeInteger(v*g.items)&&dims[k]===v*g.items)&&dims.nonfield===0,"SBG physical package dimensions mismatch");
    }else{
@@ -100,4 +101,4 @@ function validate(manifest,roster){
  ok(new Set(roster.residuals.map(p=>p.componentId)).size===roster.residuals.length,"duplicate roster residual");
  for(let p of roster.residuals)take(p);ok(rows.every(r=>used.get(r.id)===r.quantity),"roster not conserved");return true;
 }
-module.exports={parse,references,options,pack,validate};
+module.exports={parse,references,options,pack,validate,roleMatch};
