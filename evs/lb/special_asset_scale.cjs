@@ -27,13 +27,14 @@ function packages(){
  let groups=[{name:"Far Harad Mûmakil",code:"IEL",quantity:73,perM:10,FV:4,crew:13,rows:mum},{name:"Khand chariots",code:"ACH",quantity:1174,perM:100,FV:3,crew:2,rows:ch}];
  let results=groups.map(g=>({name:g.name,code:g.code,quantity:g.quantity,crew:g.quantity*g.crew,scale:multipliers.map(M=>scale(g.quantity,g.perM,M,g.FV)),packets:[1,4,8,12,24].flatMap(M=>["floor","nearest"].map(rounding=>packetize(g.rows,{M,perM:g.perM,code:g.code,crewPerAsset:g.crew,rounding})))}));
  ok(results[0].crew===949&&results[1].crew===2348,"crew mismatch");
+ let totalSpecial=(name,ids)=>ledger.factions.find(f=>f.faction===name).specialAssets.filter(r=>ids.includes(r.id)).reduce((n,r)=>n+r.quantity,0);
  let experimental=[
- {name:"Mordor military trolls (incl chiefs/drummers)",quantity:393,unit:"giant",perM:50},
- {name:"Northern mountain Orc cave trolls",quantity:32,unit:"giant",perM:50},
- {name:"Iron Hills Orc cave trolls",quantity:6,unit:"giant",perM:50},
- {name:"Mordor werewolves",quantity:24,unit:"beast",perM:250},
- {name:"Northern mountain Orc riderless packs",quantity:106,unit:"beast",perM:250},
- {name:"Iron Hills Orc riderless packs",quantity:18,unit:"beast",perM:250},
+ {name:"Mordor military trolls (incl chiefs/drummers)",quantity:totalSpecial("Mordor",["troll","tchief","tdrum"]),unit:"giant",perM:50},
+ {name:"Northern mountain Orc cave trolls",quantity:totalSpecial("Northern mountain Orcs",["cave"]),unit:"giant",perM:50},
+ {name:"Iron Hills Orc cave trolls",quantity:totalSpecial("Iron Hills Orcs",["cave"]),unit:"giant",perM:50},
+ {name:"Mordor werewolves",quantity:totalSpecial("Mordor",["werewolf"]),unit:"beast",perM:250},
+ {name:"Northern mountain Orc riderless packs",quantity:totalSpecial("Northern mountain Orcs",["pack"]),unit:"beast",perM:250},
+ {name:"Iron Hills Orc riderless packs",quantity:totalSpecial("Iron Hills Orcs",["pack"]),unit:"beast",perM:250},
  ...ledger.independent.filter(x=>["Treebeard","Ents","Entwives","Ordinary giant spiders","Stone Giants","Wild Trolls / Stone-troll analogue"].includes(x.asset)).map(x=>({name:x.region+" — "+x.asset,quantity:x.quantity,unit:x.asset.includes("spiders")?"beast":"giant",perM:x.asset.includes("spiders")?250:50,conditional:true,sourceRow:x.sourceRow}))
  ].map(g=>({...g,scale:[1,4,8,24].map(M=>({M,weak:scale(g.quantity,g.perM*2,M,3).equivalentCounters,central:scale(g.quantity,g.perM,M,3).equivalentCounters,strong:scale(g.quantity,g.perM/2,M,3).equivalentCounters}))}));
  return {status:"Research alternatives only. Native elephant and chariot ratios from Sabin pp25–26. Indian elephant quality is analogy, not biological equivalence; crew ratios from EVS. Giant/beast densities entirely hypothetical, independent stocks not mobilized. No force inventory edits.",results,experimental,notes:["Floor packet reserves are unallocated assets, not casualties or proof of nondeployment. Nearest option can overstate or understate FV; size ratio makes distortion visible.","5M elephant alternative requires 50 dedicated escort infantry per animal, which must be removed from their existing counters; no escorts invented.","50M four-horse chariot sensitivity is legitimate only if vehicle team evidence supports it; no horses inferred.","Never add these packet FVs a second time to v47a native totals."]};
