@@ -1,7 +1,7 @@
 "use strict";
-function trials(native,experimental,N=20){
+function trials(native,experimental,N=20,{includePaid=true}={}){
  const assert=(b,m)=>{if(!b)throw Error(m)};
- const variants=[{id:"baseline"},{id:"independent"},{id:"full-2",fraction:1,charges:2},{id:"full-4",fraction:1,charges:4},{id:"full-8",fraction:1,charges:8},{id:"half-4",fraction:.5,charges:4},{id:"fifth-4",fraction:.2,charges:4},{id:"full-paid-4",fraction:1,charges:4,cost:1}];
+ const variants=[{id:"baseline"},{id:"independent"},{id:"full-2",fraction:1,charges:2},{id:"full-4",fraction:1,charges:4},{id:"full-8",fraction:1,charges:8},{id:"half-4",fraction:.5,charges:4},{id:"fifth-4",fraction:.2,charges:4},{id:"full-paid-4",fraction:1,charges:4,cost:1}].filter(v=>includePaid||!v.cost);
  function fixture(kind,opponent,variant,order,seed){
   let units=[];function add(side,z,cs){cs.forEach((code,i)=>units.push({id:`${side}-${z}-${i}`,side,zone:z,code,facing:side===0?2:0}))}
   // Fixed host is ordinary heavy infantry. Beasts can support infantry skirmishing
