@@ -50,7 +50,7 @@ function create(canvas,onSelect,onViewport){
   }
   let sel=M.selected(model,selection),id=selection?.type==="hex"?sel?.id:sel?.hex;if(selection?.type==="faction"&&sel){ctx.beginPath();for(const h of model.hexes.values())if(h.owner===sel.name){let p=M.screen(v,h);if(visible(p,k))poly(p.x,p.y,k)}ctx.strokeStyle="#fff4ce";ctx.lineWidth=k<6?.6:1.2;ctx.stroke()}
   if(id&&model.hexes.has(id)){let p=M.screen(v,model.hexes.get(id));ctx.beginPath();poly(p.x,p.y,Math.max(k,5));ctx.strokeStyle="#fff4ce";ctx.lineWidth=2.3;ctx.stroke();ctx.strokeStyle="#1a2323";ctx.lineWidth=.7;ctx.stroke()}
-  onViewport?.({zoom:k,scaleMiles:12*100/(k*SQ)});
+  onViewport?.({zoom:k,scaleMiles:12*100/(k*M.SQ)});
  }
  function pos(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
  function pick(p){let a=markers.filter(m=>Math.hypot(m.x-p.x,m.y-p.y)<=m.r).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];

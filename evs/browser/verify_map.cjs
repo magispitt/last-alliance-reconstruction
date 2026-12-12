@@ -1,0 +1,69 @@
+"use strict";
+// Browser-shaped DOM/canvas event harness. Not a real browser or rendering benchmark.
+async function verify(files){
+ const names=["runtime.js","engine-campaign.js","engine-tactical.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_ui.js","index.html"];
+ const root={confirm:()=>true,devicePixelRatio:1};let queue=[],painted=0,downloads=[],blob;
+ class Elem{
+  constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.style={};this.attrs={};this._text="";this.value="";this.disabled=false;this.classList={toggle:(k,v)=>{this.attrs[k]=v}}}
+  get textContent(){return this._text+this.children.map(x=>x.textContent).join("")}
+  set textContent(v){this._text=String(v);this.children=[]}
+  append(...ns){this.children.push(...ns);for(let n of ns)n.parent=this}
+  replaceChildren(...ns){this._text="";this.children=[];this.append(...ns)}
+  get firstElementChild(){return this.children[0]}
+  setAttribute(k,v){this.attrs[k]=String(v)}
+  addEventListener(k,f){(this.listeners[k]??=[]).push(f)}
+  async event(k,e={}){for(const f of this.listeners[k]??[])await f({preventDefault(){},...e})}
+  click(){if(this.disabled)return;if(this.tagName==="A")downloads.push(this.download);return this.event("click")}
+  remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this)}
+  getBoundingClientRect(){return {left:0,top:0,width:1000,height:650}}
+  setPointerCapture(){}
+  getContext(){return new Proxy({}, {get:(o,k)=>o[k]??((...a)=>{if(k==="fill")painted++})})}
+ }
+ const ids={};for(const match of files["index.html"].matchAll(/<([a-z]+)\b[^>]*\bid="([^"]+)"[^>]*>/g))ids[match[2]]=new Elem(match[1]);
+ const document={getElementById:id=>ids[id],createElement:tag=>new Elem(tag),body:new Elem("body")};
+ function flush(){let n=0;while(queue.length){let q=queue;queue=[];for(let f of q)f();if(++n>10)throw Error("frame loop")}}
+ const requestAnimationFrame=f=>{queue.push(f);return queue.length},ResizeObserver=class{constructor(f){this.f=f}observe(){}},URL={createObjectURL:b=>{blob=b;return "blob:test"},revokeObjectURL(){}},Blob=class{constructor(a){this.text=a.join("")}};
+ for(const n of names.slice(0,9))new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);
+ flush();const checks=[],ok=(n,v)=>{if(!v)throw Error(n+" / status: "+ids.status.textContent);checks.push(n)};
+ const E=root.EVS,M=root.EVSMapModel,w=E.open(),m=M.make(w,E.context().S);
+ ok("all actual hexes, sites, armies indexed",m.hexes.size===20679&&m.sites.size===72&&m.groups.size===31);
+ ok("axial projection round-trips every cell",[...m.hexes.values()].every(h=>M.axial(h.x,h.y).id===h.id));
+ const v=M.fit(m.bounds,1100,700);ok("world fits viewport",[...m.hexes.values()].every(h=>{const p=M.screen(v,h);return p.x>0&&p.x<1100&&p.y>0&&p.y<700}));
+ ok("hit-test every cell at world fit",[...m.hexes.values()].every(h=>{const p=M.screen(v,h);return M.hit(m,v,p.x,p.y)?.id===h.id}));
+ const z=M.zoom(v,3,560,360);ok("zoom preserves cursor world position",Math.abs((560-v.x)/v.k-(560-z.x)/z.k)<1e-9&&Math.abs((360-v.y)/v.k-(360-z.y)/z.k)<1e-9);
+ const h=m.hexes.get("76,19"),f=M.focus(v,h,1100,700);ok("focus selects exact target",M.hit(m,f,550,350)?.id===h.id);
+ ok("all ready personnel accounted",[...m.factionIndex.values()].reduce((n,f)=>n+f.ready,0)===185475);
+ ok("all army supply demand agrees with engine",[...m.groups.values()].every(g=>m.tally("group:"+g.id).dailyDemand===E.context().S.demand(w.state,g)));
+ ok("all modes return valid fills",M.modes.every(mode=>[...m.hexes.values()].every(h=>typeof M.fill(m,h,mode,"Lindon")==="string")));
+ ok("known ally and hostile correctly displayed",m.relation("Lindon","Eregion")==="allied"&&m.relation("Lindon","Mordor")==="hostile"&&m.relation("Lindon",null)==="unassigned");
+ ok("explicit permission displayed",m.permissions.get(JSON.stringify(["Lindon","Native Eriador Men"])).supply===true);
+ ok("search by name, coordinate, army and faction",M.search(m,"Ost-in-Edhil").some(x=>x.type==="site"&&x.id==="home-06")&&M.search(m,"76,19")[0].type==="hex"&&M.search(m,"army-home-06").some(x=>x.type==="army")&&M.search(m,"Mordor").some(x=>x.type==="faction"&&x.id==="Mordor"));
+ ok("source geography evidence preserved",m.hexes.get("1,0").evidence.includes("raster"));
+ ok("no mutation by model",E.serialize(w)===E.serialize(E.open()));
+ ok("launch shell ready",!ids.start.disabled&&ids.status.textContent.includes("Ready"));
+ await ids.start.click();flush();ok("opening displayed",ids.date.textContent.includes("March")&&ids.details.textContent.includes("20,679")&&painted>0);
+ for(const b of ids.modes.children){await b.click();flush();ok("mode "+b.textContent+" draws and legend updates",b.attrs["aria-pressed"]==="true"&&ids.legend.children.length>0)}
+ ids.search.value="Ost-in-Edhil";await ids.search.event("input");ok("settlement search yields result",ids.results.children.length>=1);
+ await ids.results.children[0].click();flush();ok("settlement detail includes stocks and roster",ids["detail-title"].textContent.includes("Ost-in-Edhil")&&ids.details.textContent.includes("Monthly production")&&ids.details.textContent.includes("Physical roster"));
+ ids.search.value="army-home-06";await ids.search.event("input");await ids.results.children[0].click();flush();ok("army detail shows actual 2337 personnel",ids.details.textContent.includes("2,337")&&ids.details.textContent.includes("Daily demand"));
+ ids.search.value="76,19";await ids.search.event("input");await ids.results.children[0].click();flush();ok("hex detail and adjacent cells",ids["detail-title"].textContent==="Hex 76,19"&&ids.details.textContent.includes("Adjacent hexes"));
+ ids.actor.value="Mordor";await ids.actor.event("change");flush();ok("faction control binds reference and blocks month commit",ids.reference.value==="Mordor"&&ids.advance.disabled);
+ ids.actor.value="";await ids.actor.event("change");flush();ok("referee re-enables month preview",!ids.advance.disabled);
+ ids.reference.value="Lindon";await ids.reference.event("change");flush();ok("independent referee diplomatic reference",ids.reference.value==="Lindon");
+ await ids.advance.click();flush();ok("month preview shows April and commit controls",ids.date.textContent.includes("PREVIEW")&&ids.date.textContent.includes("April")&&!ids.confirm.disabled);
+ await ids.save.click();ok("save during preview exports authoritative March",JSON.parse(blob.text).state.turn===0&&downloads[0]==="EVS-turn-0.json");
+ await ids.cancel.click();flush();ok("cancel returns March",ids.date.textContent.includes("March")&&!ids.date.textContent.includes("PREVIEW"));
+ await ids.advance.click();await ids.confirm.click();flush();ok("commit advances April",ids.date.textContent.includes("April")&&!ids.date.textContent.includes("PREVIEW"));
+ await ids.save.click();const saved=blob.text;ok("committed export advances turn",JSON.parse(saved).state.turn===1);
+ ids.load.files=[{text:async()=>saved}];await ids.load.event("change");flush();ok("import exact workspace returns April",ids.date.textContent.includes("April")&&ids.status.textContent.includes("replayed"));
+ ids.load.files=[{text:async()=>"{bad"}];await ids.load.event("change");flush();ok("invalid import retains campaign",ids.date.textContent.includes("April")&&ids.status.textContent.includes("Import failed"));
+ await ids.fit.click();await ids["zoom-in"].click();await ids["zoom-out"].click();await ids.map.event("wheel",{clientX:450,clientY:300,deltaY:-100});await ids.map.event("pointerdown",{clientX:300,clientY:300,button:0,pointerId:1});await ids.map.event("pointermove",{clientX:360,clientY:330,pointerId:1});await ids.map.event("pointerup",{clientX:360,clientY:330,pointerId:1});flush();ok("navigation event paths executed",painted>100);
+ let canvas=new Elem("canvas"),picked,view=root.EVSMapView.create(canvas,x=>{picked=x});view.setModel(m,true);
+ const empty=[...m.hexes.values()].find(h=>h.terrain==="open"&&!m.sitesAt.has(h.id)&&!m.groupsAt.has(h.id));view.jump(empty.id);flush();
+ await canvas.event("pointerdown",{clientX:500,clientY:325,button:0,pointerId:1});await canvas.event("pointerup",{clientX:500,clientY:325,pointerId:1});ok("canvas click identifies actual empty hex",picked?.type==="hex"&&picked.id===empty.id);
+ view.jump("76,19");flush();let vh=view.viewport();ok("canvas focus and zoom",M.hit(m,vh,500,325)?.id==="76,19"&&vh.k>=18);
+ await canvas.event("keydown",{key:"ArrowRight"});flush();ok("keyboard pan changes viewport",view.viewport().x===vh.x-60);
+ return {checks,paintCalls:painted,exportLength:saved.length,counts:{hexes:m.hexes.size,sites:m.sites.size,groups:m.groups.size,factions:m.factionIndex.size}}
+}
+module.exports=verify;
+if(require.main===module){const fs=require("node:fs"),path=require("node:path");const names=["runtime.js","engine-campaign.js","engine-tactical.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_ui.js","index.html"];const files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]));verify(files).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}
