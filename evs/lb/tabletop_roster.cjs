@@ -96,7 +96,8 @@ function validate(manifest,roster){
  B.validate(manifest);ok(roster?.schema==="EVS-tabletop-roster-v1"&&roster.battleId===manifest.battleId&&manifest.scopes.some(s=>s.id===roster.scope&&s.system===roster.system)&&["SBG","WotR"].includes(roster.system),"roster scope mismatch");
  let rows=manifest.components.filter(r=>r.scope===roster.scope),used=new Map(),index=new Map(rows.map(x=>[x.id,x])),ids=new Set();
  function take(x,side){let r=index.get(x.componentId);ok(r&&pos(x.quantity)&&(side===undefined||r.side===side),"roster component mismatch");let q=(used.get(r.id)??0)+x.quantity;ok(q<=r.quantity,"roster overdraw");used.set(r.id,q)}
- for(let l of roster.lines){ok(txt(l.id)&&!ids.has(l.id)&&pos(l.items)&&[0,1].includes(l.side)&&l.members.length,"invalid roster line");ids.add(l.id);for(let p of l.members)take(p,l.side)}
+ for(let l of roster.lines){ok(txt(l.id)&&!ids.has(l.id)&&pos(l.items)&&[0,1].includes(l.side)&&l.members.length&&new Set(l.members.map(p=>p.componentId)).size===l.members.length,"invalid roster line");ids.add(l.id);for(let p of l.members)take(p,l.side);let dims=Object.fromEntries(["personnel","creature","hardware","nonfield"].map(k=>[k,sum(l.members.filter(p=>index.get(p.componentId).domain===k),p=>p.quantity)]));ok(JSON.stringify(dims)===JSON.stringify(l.dimensions),"roster physical dimensions changed")}
+ ok(new Set(roster.residuals.map(p=>p.componentId)).size===roster.residuals.length,"duplicate roster residual");
  for(let p of roster.residuals)take(p);ok(rows.every(r=>used.get(r.id)===r.quantity),"roster not conserved");return true;
 }
 module.exports={parse,references,options,pack,validate};
