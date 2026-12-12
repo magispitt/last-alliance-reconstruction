@@ -31,7 +31,7 @@ function buildBoard(core){
   if(discount&&start===null)fail("discount group cannot deploy");
   let cost=double?(vet(us[0])?1:2):triple?2:specialDeploy?1:core.groupCost(us,discount);
   let left=us.map(u=>core.moveAllowance(u)*(double||specialDeploy?2:triple?3:1)),free=us.map(u=>specialDeploy?0:parent(u)==="LI"?1:parent(u)==="LC"?2:0);
-  let zone=start, deployed=start===null, enteredOccupied=false, enteredCamp=false, moved=false, turned=false, attack=null, exit=false, visits=[], mustAlign=null;
+  let initialFacing=facing,zone=start, deployed=start===null, enteredOccupied=false, enteredCamp=false, moved=false, turned=false, attack=null, exit=false, visits=[], mustAlign=null;
   const outside=(z)=>at(s,z).filter(u=>!ids.includes(u.id));
   const pay=(charges)=>{for(let i=0;i<us.length;i++){left[i]-=charges[i];if(left[i]<0)fail("movement allowance exceeded")}};
   const enemy=z=>occupied(s,z,1-side);
@@ -43,7 +43,7 @@ function buildBoard(core){
    zone=z;visits.push(z);
   }
   for(let i=0;i<actions.length;i++){
-   let a=actions[i];if(attack||exit)fail("activation already ended");
+   let a=actions[i];if(attack||exit)fail("activation already ended");if(mustAlign!==null&&facing!==mustAlign&&a.kind!=="turn")fail("must immediately align on entry");
    if(a.kind==="deploy"){
     if(zone!==null||i!==0||discount)fail("deployment must begin activation");
     let row=backrow(side),z=a.zone,col=z%5;let forwardDir=forward(side),allFast=us.every(u=>["HC","LC","CH"].includes(parent(u)));
@@ -63,7 +63,7 @@ function buildBoard(core){
     let initial=zone===start&&!moved&&!turned;
     let about=initial&&delta===2&&us.every(u=>sub(u)!=="HO")&&!enemy(step(zone,(old+1)%4))&&!enemy(step(zone,(old+3)%4));
     if(about){let back=step(zone,newf);if(valid(back)&&(enemy(back)||near(back).some(enemy)))about=false}
-    let faceAttack=initial&&!enemy(step(zone,old))&&enemy(step(zone,newf))&&actions[i+1]?.kind==="attack";
+    let faceAttack=initial&&!enemy(step(zone,initialFacing))&&enemy(step(zone,newf))&&actions[i+1]?.kind==="attack";
     let charges=us.map((u,k)=>{if(about||faceAttack)return 0;if(free[k]>0){free[k]--;return 0}return 1});
     pay(charges);facing=newf;turned=true;if(enteredOccupied)mustAlign=null;
     if(friendly(zone).some(u=>u.facing!==facing)&&actions[i+1]?.kind!=="move")fail("cannot leave incompatible facing in occupied zone");
