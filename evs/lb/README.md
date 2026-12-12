@@ -1,5 +1,9 @@
 # Lost Battles research implementation
 Sabin-first EVS manual-play alpha candidate, **not a complete or historically validated automated simulator**.
+
+## Current follow-up: v48e (2026-12-12)
+[Scenario state isolation report](../runs/2026-12-12-v48e-scenario-state-isolation.md). Fixed four scenario metadata arrays aliasing caller input; 257 representative checks passed, including all 253 v48d checks and four new isolation/replay regressions. Run `node evs/lb/verify_v48e.cjs`. All 11 partial source clauses remain open; the original Lost Battles PDF must be available to continue the direct source audit and Cannae replay. No historical batch rerun or CI claim. Manual-first release scope in [EVS continuity](../START_HERE.md); competitive AI deferred.
+
 - `native_core.cjs`: rules primitives and restricted five-lane sandbox.
 - `native_board.cjs`: movement and activation validation, general helpers.
 - `native_game.cjs`: manual free-manoeuvre board, all native subtypes including scythed chariots, generalship, sequential attack callback and state rollback. Legacy predeclared attack interface remains diagnostic.
