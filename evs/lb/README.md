@@ -1,7 +1,20 @@
 # Lost Battles research implementation
 Sabin-first EVS manual-play alpha candidate, **not a complete or historically validated automated simulator**.
 
-## Current: v50a Middle-earth tactical adaptation alpha (2026-12-12)
+## Current: v51a common battle conversion, casualties and recovery (2026-12-12)
+[Development report and use](../runs/2026-12-12-v51a-common-battle-fates.md), [verification](../reference/v51a_battle_fates_verification.json), [balanced fatality diagnostic](../reference/v51a_fatality_balanced.json), [aggressive diagnostic](../reference/v51a_fatality_aggressive.json). Step 4 functional alpha gate met: exact ordinary/special/crew/mount membership, source-backed selected SBG model and WotR company/item packing, terminal LB journal replay and manual tabletop results, disjoint physical fates, explicit optional estimates, dated recovery and matched-package muster, battle-local settlement export. 646 checks (585 rerun + 61 new), 160 historical self-play diagnostics, no errors; source Cannae 59/44 unchanged. No universal casualty/recovery rates adopted; no automated legal tabletop lists or campaign-wide availability claim. Step 5 must apply each settlement exactly once, conserve persistent physical stocks, track cross-battle readiness, global role/equipment membership and capture custody.
+
+```sh
+node evs/lb/battle_cli.cjs stocks
+node evs/lb/battle_cli.cjs special
+node evs/lb/battle_cli.cjs build request.json > manifest.json
+node evs/lb/battle_cli.cjs choices manifest.json main
+node evs/lb/battle_cli.cjs start manifest.json > state.json
+node evs/lb/verify_v51a.cjs
+```
+See the report and battle_fates_tests.cjs for exact input/packing/event schemas. No CI invoked.
+
+## Previous: v50a Middle-earth tactical adaptation alpha (2026-12-12)
 [Development report and policy](../runs/2026-12-12-v50a-middle-earth-tactical-adaptations.md), [catalog](../reference/v50a_tactical_catalog.json), [verification](../reference/v50a_tactical_verification.json), [benchmark](../reference/v50a_tactical_benchmark.json). Step 3 functional alpha gate met: all v47a special categories have explicit native analogue, bounded pre-roll support, local SBG/WotR encounter/siege handoff or nonfield route. 693 classified records (including derived crew pools; not new inventory), 585 representative checks and 48 synthetic games with no execution errors. Coefficients provisional, not lore or empirical balance calibration. No independent flight, detailed spells/duels or siege engine simulator; handoffs not full generated tabletop rosters. Source stock/crew conservation within battle, persistent availability and exact ordinary host/escort membership verification deferred to Steps 4/5. Adapted terminal fates separately unassessed; old human casualty bridge rejects adapted battles. Native core/board unchanged; opt-in hooks preserve native behavior.
 ```sh
 node evs/lb/tactical_cli.cjs evs/reference/v50a_tactical_demo.json --ai 1
