@@ -23,6 +23,8 @@ function extensions(scale){
   ok(pairedReady===undefined||Number.isSafeInteger(pairedReady)&&pairedReady>=0&&pairedReady<=maximum,"paired ready exceeds known capacity");
   return{packetId:packet.id,code:packet.code,assets:a,crew:c,crewPerAsset:per,upperBoundFromKnownReady:maximum,pairedReady:pairedReady??null,note:"Paired-ready count requires explicit assessment of complete teams and equipment. Unknown assets/personnel not cleared. Chariot draft animals and tack separately unresolved in EVS; no implied horse availability."}
  }
- return{escort,packageReadiness}
+ // Chariot team sizes are Sabin's alternative historical analogues, not EVS facts.
+ function chariotAlternatives(ledger){let k=ledger.factions.find(f=>f.faction==="Khand"),n=sum(k.nativeAssets.filter(x=>x.type==="ACH"),"quantity");return [1,4,8,12,16,24].map(M=>({M,twoHorseAnalogue:scale.scale(n,100,M,3),fourHorseAnalogue:scale.scale(n,50,M,3)}))}
+ return{escort,packageReadiness,chariotAlternatives}
 }
 module.exports=extensions(require("./special_asset_scale.cjs"));
