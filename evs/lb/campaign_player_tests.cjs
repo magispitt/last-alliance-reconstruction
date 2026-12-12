@@ -18,6 +18,7 @@ function tests(req,ledger,files){
  w=C.startDraft(preview.trial,"b");ok("battle desk draft linked to exact reservation",w.drafts[0].fates.manifest.battleId==="b");
  let plan=p.manifest.components.map((c,i)=>({id:"line-"+i,items:c.quantity,reference:{table:"SBG",line:refs.find(r=>r.system==="SBG"&&r.faction===c.faction&&r.pool===c.profile&&r.role===(c.side===0?"High Elf melee":"Orc shield infantry")).line},roleEvidence:"explicit test",members:[{componentId:c.id,quantity:c.quantity}]}));
  apply("b",{kind:"pack",scope:"main",plan});ok("tabletop roster packed by source reference",w.drafts[0].rosters.main.points[0].known===80&&w.drafts[0].rosters.main.points[1].known===48);
+ bad("known scarce role rejected at roster preview not after play",()=>{let q=cp(plan);q[0].reference.line=refs.find(r=>r.system==="SBG"&&r.faction==="Lindon"&&r.pool==="he"&&r.role==="Captain").line;C.draft(w,"b",{kind:"pack",scope:"main",plan:q},refs)});
  let saved=cp(w);ok("unresolved battle and packed roster save/replay",eq(C.replay(ledger,refs,saved),w));
  bad("tampered draft roster rejected",()=>{let x=cp(w);x.drafts[0].rosters.main.lines[0].items++;C.replay(ledger,refs,x)});
  let r=w.drafts[0].rosters.main;apply("b",{kind:"tabletop",scope:"main",event:{fieldPossession:0,fieldStatus:"Synthetic",removals:[{lineId:"line-0",removed:1}],reports:r.lines.map(l=>({lineId:l.id,componentId:l.members[0].componentId,counts:l.side===0?{ready:7,wounded:1}:{ready:7,captured:1},evidence:"explicit"}))}});
@@ -39,6 +40,10 @@ function tests(req,ledger,files){
  ok("guided specialist splits ordinary source count, hero and catapult separate",B.physicalTotals(sp.manifest).personnel===21&&B.physicalTotals(sp.manifest).hardware===1&&B.physicalTotals(sp.manifest).creature===1&&sp.manifest.components.some(c=>c.roleStockId===captain.cohort.roleStockId));
  bad("missing current package muster rejected",()=>C.battleOrder(z,ledger,refs,sp.request,sp.groups,sp.componentGroups));
  let zz=C.battleOrder(z,ledger,refs,sp.request,sp.groups,sp.componentGroups,"Explicit local package muster").trial;ok("guided special package locks same physical asset exactly once",zz.state.roster.lots.some(l=>l.cohortId===hero.cohortId&&l.status==="committed")&&zz.state.roster.lots.some(l=>l.cohortId===crew.cohortId&&l.status==="committed"&&l.quantity===3));
+ const E=req("./campaign_request_editor.cjs"),sk=E.skeleton("LB","editor-lb",0,"3,0");sk.reservation.commitments=[{stockId:elf.cohort.stockId,quantity:1000,side:0},{stockId:orc.cohort.stockId,quantity:2000,side:1}];let generated=E.fillCounters(ledger,sk);ok("advanced editor generates ordinary LB membership without typing counters",generated.config.units.length===8&&generated.specialRequest.M===generated.scale.M&&sk.config.units.length===0);
+ let steps=["Edit fields","Edit entry","specialAllocations","Edit entry","0","Edit entry","reason","Text","Back","Back","Back","Validate and finish"],messages=[];
+ let edited=E.edit(sp.request,z,ledger,{ended:()=>!steps.length},{pick:(p,a)=>{let k=steps.shift();if(!a.includes(k))throw Error("Unexpected editor choice "+p+" "+k);return k},text:(p,d)=>d,ask:()=> "Revised explicit role assignment",yes:()=>true,say:x=>messages.push(x)});
+ ok("nested structured request editor validates actual special request",edited.specialAllocations[0].reason==="Revised explicit role assignment"&&sp.request.specialAllocations[0].reason!==edited.specialAllocations[0].reason&&steps.length===0&&U.buildManifest(ledger,edited).components.length===sp.manifest.components.length);
  return {checks};
 }
 module.exports=tests;
