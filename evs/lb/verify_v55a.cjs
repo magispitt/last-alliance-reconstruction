@@ -41,7 +41,7 @@ function verify(req,ledger,refs,source,extra){
    let r=refs.find(r=>r.system===system&&r.faction===c.faction&&r.pool===c.profile&&r.maxItems>=c.quantity/size&&(system==="SBG"?["High Elf melee","Morannon shield infantry"].includes(r.role):r.size===size&&!r.host));
    if(refs.length&&!r)throw Error("Missing source reference for diagnostic "+c.faction+"/"+c.profile);
    let common={id:"line"+j,items:c.quantity/size,members:[{componentId:c.id,quantity:c.quantity}]};
-   return r?{...common,reference:{table:r.table,line:r.line}}:{...common,profile:c.profile,reason:"Explicit diagnostic recipe",perItem:[{componentId:c.id,quantity:size}]}
+   return r?{...common,reference:{table:r.table,line:r.line},roleEvidence:"Diagnostic explicitly selects the ordinary source profile and its listed equipment"}:{...common,profile:c.profile,reason:"Explicit diagnostic recipe",perItem:[{componentId:c.id,quantity:size}]}
   }),roster=P.pack(manifest,"main",refs,plan);
   if(refs.length)check(system+" source-priced roster packed",roster.lines.every(l=>l.reference));
   let fate=F.recordTabletop(F.start(manifest),roster,{id:"result",day,reason:"Artificial adjudication for integration testing",fieldPossession:1,fieldStatus:"attacker retained field",reports:roster.lines.map(l=>({lineId:l.id,componentId:l.members[0].componentId,counts:{ready:6,dead:1,wounded:1},evidence:"explicit test fate"}))});
