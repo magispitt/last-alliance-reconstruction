@@ -1129,5 +1129,109 @@
         }
       ]
     }
-  ]
+  ],
+  "manual": {
+    "checks": [
+      "initial FV",
+      "command acquisition",
+      "pending attack",
+      "two shattered",
+      "field termination",
+      "all unit records retained",
+      "all-out spent",
+      "score",
+      "group moved",
+      "cannot reactivate",
+      "turn sequence",
+      "deploy and advance from camp",
+      "unsupported generals explicit",
+      "unsupported scythed chariot explicit"
+    ],
+    "scriptedCombat": {
+      "hits": [
+        {
+          "attacker": "a",
+          "dice": [
+            6,
+            6
+          ],
+          "delta": 4,
+          "hits": 2,
+          "allOut": false,
+          "shattered": []
+        },
+        {
+          "attacker": "b",
+          "dice": [
+            6,
+            6
+          ],
+          "delta": 3,
+          "hits": 2,
+          "allOut": true,
+          "shattered": [
+            "e",
+            "f"
+          ]
+        }
+      ],
+      "finalScore": [
+        18,
+        5
+      ],
+      "fieldLoser": 1,
+      "history": [
+        {
+          "event": "morale",
+          "side": 1,
+          "base": 2,
+          "dice": [
+            6,
+            6
+          ],
+          "withdrawals": []
+        },
+        {
+          "event": "attack",
+          "from": 7,
+          "to": 12,
+          "performed": [
+            {
+              "attacker": "a",
+              "dice": [
+                6,
+                6
+              ],
+              "delta": 4,
+              "hits": 2,
+              "allOut": false,
+              "shattered": []
+            },
+            {
+              "attacker": "b",
+              "dice": [
+                6,
+                6
+              ],
+              "delta": 3,
+              "hits": 2,
+              "allOut": true,
+              "shattered": [
+                "e",
+                "f"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "scope": "Scripted action/regression cases, not historical playthrough."
+  },
+  "sourceBlobs": {
+    "native_core.cjs": "40ee0cc1ba51abfd4492050f893f3646fc7ef6cb",
+    "native_board.cjs": "562175c89a50af2df5a1ea31128a1748f83a6f5a",
+    "native_game.cjs": "1c84f1e5e814359fc2f0204e494e71d1fbb36641",
+    "benchmark.cjs": "3e277a3fb8a325ee3082f997cfbcd598053ee904"
+  },
+  "manualTestsCommit": "4f5275eb1d905d25d029fc63d712cd3b9827d164"
 }
