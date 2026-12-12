@@ -97,8 +97,9 @@ function buildPilot(core,board,game,campaign){
    if(!s.ended)game.finish(s);
   }
   if(!s.ended)throw Error("pilot did not finish");game.validate(s);
-  return{outcome:campaign.metrics(s),actions,turns,rejectedCandidates:rejected,trace,score:game.score(s),initialFV:s.initial}
+  return{outcome:campaign.metrics(s),actions,turns,rejectedCandidates:rejected,trace,score:game.score(s),initialFV:s.initial,...(s.experimentalSupport?{experimentalSupport:clone(s.experimentalSupport)}:{})}
  }
  return{play}
 }
 module.exports=buildPilot(require("./native_core.cjs"),require("./native_board.cjs"),require("./native_game.cjs"),require("./campaign_outcome.cjs"));
+module.exports.withGame=game=>buildPilot(require("./native_core.cjs"),require("./native_board.cjs"),game,require("./campaign_outcome.cjs"));
