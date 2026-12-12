@@ -1,7 +1,7 @@
 "use strict";
 // Browser-shaped DOM/canvas event harness. Not a real browser or rendering benchmark.
 async function verify(files){
- const names=["runtime.js","engine-campaign.js","engine-tactical.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_ui.js","index.html"];
+ const names=["runtime.js","engine-campaign.js","engine-tactical.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","strategic_ui.js","index.html"];
  const root={confirm:()=>true,devicePixelRatio:1};let queue=[],painted=0,downloads=[],blob;
  class Elem{
   constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.style={};this.attrs={};this._text="";this.value="";this.disabled=false;this.classList={toggle:(k,v)=>{this.attrs[k]=v}}}
@@ -9,7 +9,8 @@ async function verify(files){
   set textContent(v){this._text=String(v);this.children=[]}
   append(...ns){this.children.push(...ns);for(let n of ns)n.parent=this}
   replaceChildren(...ns){this._text="";this.children=[];this.append(...ns)}
-  get firstElementChild(){return this.children[0]}
+  querySelectorAll(sel){const tags=sel.split(",").map(x=>x.toUpperCase());return this.children.flatMap(c=>[...(tags.includes(c.tagName)?[c]:[]),...c.querySelectorAll(sel)])}
+ get firstElementChild(){return this.children[0]}
   setAttribute(k,v){this.attrs[k]=String(v)}
   addEventListener(k,f){(this.listeners[k]??=[]).push(f)}
   async event(k,e={}){for(const f of this.listeners[k]??[])await f({preventDefault(){},...e})}
@@ -23,7 +24,7 @@ async function verify(files){
  const document={getElementById:id=>ids[id],createElement:tag=>new Elem(tag),body:new Elem("body")};
  function flush(){let n=0;while(queue.length){let q=queue;queue=[];for(let f of q)f();if(++n>10)throw Error("frame loop")}}
  const requestAnimationFrame=f=>{queue.push(f);return queue.length},ResizeObserver=class{constructor(f){this.f=f}observe(){}},URL={createObjectURL:b=>{blob=b;return "blob:test"},revokeObjectURL(){}},Blob=class{constructor(a){this.text=a.join("")}};
- for(const n of names.slice(0,9))new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);
+ for(const n of names.slice(0,10))new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);
  flush();const checks=[],ok=(n,v)=>{if(!v)throw Error(n+" / status: "+ids.status.textContent);checks.push(n)};
  const E=root.EVS,M=root.EVSMapModel,w=E.open(),m=M.make(w,E.context().S);
  ok("all actual hexes, sites, armies indexed",m.hexes.size===20679&&m.sites.size===72&&m.groups.size===31);
@@ -65,7 +66,14 @@ async function verify(files){
  await canvas.event("pointerdown",{clientX:500,clientY:325,button:0,pointerId:1});await canvas.event("pointerup",{clientX:500,clientY:325,pointerId:1});ok("canvas click identifies actual empty hex",picked?.type==="hex"&&picked.id===empty.id);
  view.jump("76,19");flush();let vh=view.viewport();ok("canvas focus and zoom",M.hit(m,vh,500,325)?.id==="76,19"&&vh.k>=18);
  await canvas.event("keydown",{key:"ArrowRight"});flush();ok("keyboard pan changes viewport",view.viewport().x===vh.x-60);
+ const walk=n=>[n,...n.children.flatMap(walk)],by=id=>walk(ids["order-editor"]).find(x=>x.id===id),set=async(id,v)=>{let x=by("order-"+id);if(!x)throw Error("Missing control "+id);x.value=String(v);await x.event("change")},kind=async k=>set("kind",k),field=(id,v)=>{let x=by("order-"+id);if(!x)throw Error("Missing input "+id);x.value=String(v)},submit=async()=>{await by("order-preview").click();flush();ok("order preview valid: "+by("order-kind").value+" "+by("order-error").textContent,!ids.confirm.disabled&&ids["order-summary"].textContent.length>0)},commit=async()=>{await ids.confirm.click();flush()},exported=async()=>{await ids.save.click();return JSON.parse(blob.text)},pickLots=()=>walk(by("order-fields")).filter(n=>n.tagName==="INPUT"&&n.type==="number"&&n.attrs["aria-label"]);
+ await kind("recruit");await set("site","home-06");field("evidence","Disposable browser test");let ls=pickLots();ls.find(n=>Number(n.max)>=10).value="10";await submit();let before=await exported();ok("recruit preview leaves save unchanged",before.state.sites.find(d=>d.id==="home-06").recruited===0);await commit();let after=await exported();ok("10 existing recruits activated",after.state.sites.find(d=>d.id==="home-06").recruited===10);
+ await kind("form");await set("site","home-06");field("newGroup","browser-detachment");field("capacity",1000);field("stock",100);pickLots().find(n=>Number(n.max)>=10).value="10";await submit();await commit();after=await exported();ok("formation creates exact local army",after.state.groups.some(g=>g.id==="browser-detachment"&&g.stock===100));
+ await kind("march");await set("group","browser-detachment");const from=after.state.groups.find(g=>g.id==="browser-detachment").hex,gh=after.state.hexes.find(h=>h.id===from),to=after.state.hexes.find(h=>E.context().S.dist(gh,h)===1&&h.owner==="Eregion"&&after.state.rules.terrainCost[h.terrain]!==null).id;field("to",to);field("steps",1);await submit();await commit();after=await exported();ok("march updates exact hex",after.state.groups.find(g=>g.id==="browser-detachment").hex===to);
+ await kind("relation");await set("a","Lindon");await set("b","Dorwinion");field("relation","allied");field("evidence","Test agreement");await submit();await ids.cancel.click();after=await exported();ok("cancel agreement retains relation",!after.state.relations.some(r=>r.a==="Lindon"&&r.b==="Dorwinion"));
+ await kind("relation");await set("a","Lindon");await set("b","Dorwinion");field("relation","allied");field("evidence","Test agreement");await submit();await commit();after=await exported();ok("basic relation posts",after.state.relations.some(r=>r.a==="Lindon"&&r.b==="Dorwinion"&&r.kind==="allied"));
+ await kind("march");await set("group","browser-detachment");field("to","999,999");await by("order-preview").click();ok("invalid route rejected",ids.confirm.disabled&&by("order-error").textContent.length>0);
  return {checks,paintCalls:painted,exportLength:saved.length,counts:{hexes:m.hexes.size,sites:m.sites.size,groups:m.groups.size,factions:m.factionIndex.size}}
 }
 module.exports=verify;
-if(require.main===module){const fs=require("node:fs"),path=require("node:path");const names=["runtime.js","engine-campaign.js","engine-tactical.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_ui.js","index.html"];const files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]));verify(files).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path");const names=["runtime.js","engine-campaign.js","engine-tactical.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","strategic_ui.js","index.html"];const files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]));verify(files).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}

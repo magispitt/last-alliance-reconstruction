@@ -23,7 +23,7 @@ function summarize(w,next){
  const compare=(before,after,fields,label)=>{for(const x of after){let old=before.find(y=>y.id===x.id);if(!old){lines.push(label+" "+x.id+" created at "+(x.hex??"—"));old={}}const delta=fields.filter(k=>old[k]!==x[k]).map(k=>k+" "+(old[k]??"—")+" → "+(x[k]??"—"));if(delta.length)lines.push(label+" "+x.id+": "+delta.join("; "))}for(const x of before)if(!after.some(y=>y.id===x.id))lines.push(label+" "+x.id+" removed")};
  compare(a.groups,b.groups,["hex","stock","capacity","spent","marchDays","shortage"],"Army");compare(a.sites,b.sites,["owner","stock","capacity","recruited"],"Site");
  if(e.kind==="march")lines.push("Actual march: "+e.traversed.join(" → ")+(e.halted?" (halted by contact)":""));
- if(e.moves?.length)lines.push("Explicit lot quantities: "+M.fmt(e.moves.reduce((n,x)=>n+x.quantity,0))+" across "+e.moves.length+" lots");
+ if(e.moves?.length){lines.push("Explicit lot quantities: "+M.fmt(e.moves.reduce((n,x)=>n+x.quantity,0))+" across "+e.moves.length+" lots");for(const m of e.moves){const l=a.roster.lots.find(x=>x.id===m.lotId),c=a.roster.cohorts.find(x=>x.id===l?.cohortId);lines.push("  "+m.quantity+" × "+(c?.label??c?.profile??m.lotId)+" · "+(l?.status??"")+" @ "+(l?.place??"unplaced")+(m.to?" → "+m.to:""))}}
  if(e.quantity!==undefined)lines.push("Quantity: "+M.fmt(e.quantity));
  for(const k of ["evidence","transportEvidence","relation","a","b","actor","owner","transit","supply","stockId","status","planId","siege","toPlace","newOwner"])if(e[k]!==undefined)lines.push(k+": "+e[k]);
  if(e.plans?.length)for(const p of e.plans)lines.push("Recovery "+p.id+": "+p.quantity+" to "+p.to+" on day "+p.due);
@@ -61,7 +61,7 @@ function create(panel,hooks){
  }
  function selectedMoves(){const a=moves.map(x=>({lotId:x.lot.id,quantity:num(x.input.value||"0")})).filter(x=>x.quantity>0);assert(a.length,"Select at least one lot quantity");for(const m of a)assert(m.quantity<=moves.find(x=>x.lot.id===m.lotId).lot.quantity,"Selected quantity exceeds lot");return a}
  function render(keep={}){
-  body.replaceChildren();notice.textContent="";routeInfo.textContent="";fields={};moves=[];route=null;
+  body.replaceChildren();notice.textContent="";routeInfo.textContent="";fields={};moves=[];route=null;hooks.route([],[]);
   if(!base)return;const s=base.state,C=E.context().C,S=E.context().S,actor=base.actor,own=x=>!actor||x.owner===actor,allLots=C.lots(base),gs=s.groups.filter(own),ds=s.sites.filter(own);
   const labelG=g=>g.id+" · "+g.owner+" @ "+g.hex,labelD=d=>(d.name??d.id)+" · "+d.owner+" @ "+d.hex;
   const opts=(a,label)=>a.map(x=>[x.id,label(x)]),preferred=(key,defaultVal)=>keep[key]??defaultVal;
@@ -94,7 +94,7 @@ function create(panel,hooks){
    case "siege":case "capture-site":case "surrender-site":g=group();if(g){d=site("site",s.sites.filter(x=>x.hex===g.hex),"Local settlement");if(kind==="siege")input("siege","Siege ID",preferred("siege","siege-"+(s.events.length+1)));else evidence();if(kind==="surrender-site"&&d){let local=new Set([...s.groups.filter(x=>x.hex===d.hex).map(x=>"group:"+x.id),...s.sites.filter(x=>x.hex===d.hex).map(x=>"site:"+x.id)]);lots(allLots.filter(l=>local.has(l.place)&&l.owner===d.owner&&[...mobile,"inactive"].includes(l.status)&&l.cohort.domain!=="nonfield"&&l.cohort.kind!=="administrative"))}}break;
    case "lift-siege":choice("siege","Active siege",opts(s.sieges.filter(x=>x.status==="active"&&(!actor||actor===x.attacker)),x=>x.id+" · "+x.site),preferred("siege"));break;
    case "relation":choice("a","Faction A",s.factions.map(x=>[x,x]),preferred("a",context?.type==="faction"?context.id:undefined),changed);choice("b","Faction B",s.factions.filter(x=>x!==value("a")).map(x=>[x,x]),preferred("b"));choice("relation","Relationship",["hostile","neutral","allied"].map(x=>[x,x]),preferred("relation","neutral"));evidence();break;
-   case "permission":choice("owner","Granting faction",(actor?[actor]:s.factions).map(x=>[x,x]),preferred("owner"),changed);choice("actor","Receiving faction",s.factions.filter(x=>x!==value("owner")).map(x=>[x,x]),preferred("actor"));check("transit","Allow military transit");check("supply","Allow supply");evidence();break;
+   case "permission":choice("owner","Granting faction",(actor?[actor]:s.factions).map(x=>[x,x]),preferred("owner"),changed);choice("actor","Receiving faction",s.factions.filter(x=>x!==value("owner")).map(x=>[x,x]),preferred("actor"),changed);{let prior=s.permissions.find(p=>p.owner===value("owner")&&p.actor===value("actor"));check("transit","Allow military transit",prior?.transit??false);check("supply","Allow supply",prior?.supply??false);}evidence();break;
    case "draft":d=site();if(d){input("stockId","External stock ID",preferred("stockId","draft-"+(s.events.length+1)));input("quantity","Draft animals",preferred("quantity",1),"number",1);evidence("External stock provenance (referee adjudication)")}break;
    case "disposition":case "prisoner":case "schedule":{
     const eligible=allLots.filter(l=>l.place&&(kind==="prisoner"?l.status==="captured":own(l)&&(kind==="schedule"?["wounded","regrouping","damaged"].includes(l.status):!["committed","captured","dead","destroyed"].includes(l.status))));
@@ -141,7 +141,7 @@ function create(panel,hooks){
   const changed=w!==base;if(changed){base=w;context=sel;select.replaceChildren();if(w)for(const [k,label] of Object.entries(specs)){if(["deploy","seal"].includes(k)&&w.state.phase!=="setup")continue;const n=el("option",label);n.value=k;select.append(n)}select.value=kind;if(!select.value){kind="march";select.value=kind}render()}
   const locked=!w||pending;select.disabled=locked;preview.disabled=locked;reset.disabled=locked;for(const n of body.querySelectorAll("input,select,button"))n.disabled=locked;
  }
- return {update,selection(sel,hex){context=sel;if(kind==="march"&&fields.to&&hex)fields.to.value=hex},use(sel){context=sel;render()},setKind(k){if(specs[k]){kind=k;select.value=k;render()}},build,submit};
+ return {update,selection(sel,hex){context=sel;if(kind==="march"&&fields.to&&hex){fields.to.value=hex;hooks.route([],[]);routeInfo.textContent=""}},use(sel){context=sel;hooks.route([],[]);render()},setKind(k){if(specs[k]){kind=k;select.value=k;render()}},build,submit};
 }
 root.EVSOrders=Object.freeze({specs,planMarch,routeFreight,summarize,create});
 })(globalThis);
