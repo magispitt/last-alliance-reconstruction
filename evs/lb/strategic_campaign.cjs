@@ -21,7 +21,10 @@ const friendly=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="allied";
 function access(s,a,h,freight=false){return h.owner===a||friendly(s,a,h.owner)||h.owner===null&&!freight||!freight&&hostile(s,a,h.owner)||s.permissions.some(p=>p.actor===a&&p.owner===h.owner&&(freight?p.supply:p.transit))}
 function groupLots(s,id){return s.roster.lots.filter(l=>l.place===groupPlace(id))}
 const aboard=l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status);
-function demand(s,g){return sum(groupLots(s,g.id).filter(aboard),l=>{let c=C(s,l.cohortId);return l.quantity*(c.domain==="personnel"?s.rules.personFood:c.domain==="creature"?s.rules.creatureFood:c.domain==="hardware"?s.rules.hardwareFood:0)})}
+function lotDemand(s,ls){return sum(ls.filter(aboard),l=>{let c=C(s,l.cohortId);return l.quantity*(c.domain==="personnel"?s.rules.personFood:c.domain==="creature"?s.rules.creatureFood:c.domain==="hardware"?s.rules.hardwareFood:0)})}
+function demand(s,g){return lotDemand(s,groupLots(s,g.id))}
+const siteLots=(s,id)=>s.roster.lots.filter(l=>l.place===sitePlace(id));
+const defended=(s,d)=>siteLots(s,d.id).some(l=>l.owner===d.owner&&l.status==="ready"&&["personnel","creature"].includes(C(s,l.cohortId).domain));
 function present(s,g){return groupLots(s,g.id).some(l=>aboard(l)&&l.status!=="captured")}
 function contacts(s){let by=new Map();for(let g of s.groups.filter(g=>present(s,g))){let a=by.get(g.hex)??[];a.push(g);by.set(g.hex,a)}return [...by].flatMap(([hex,gs])=>gs.some(g=>gs.some(h=>hostile(s,g.owner,h.owner)))?[{hex,groups:gs.map(g=>g.id)}]:[])}
 function besieged(s,id){return s.sieges.some(z=>z.site===id&&z.status==="active")}
@@ -56,7 +59,7 @@ function create(ledger,options){
 }
 function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain]}
 function locked(s,g){return s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))}
-function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===g.hex)||s.sites.some(d=>d.hex===g.hex&&d.fort>0&&hostile(s,g.owner,d.owner))}
+function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===g.hex)||s.sites.some(d=>d.hex===g.hex&&(d.fort>0||defended(s,d))&&hostile(s,g.owner,d.owner))}
 function activeSite(s,d,owner){return d&&d.owner===owner&&!contacts(s).some(c=>c.hex===d.hex)&&!besieged(s,d.id)&&!s.groups.some(g=>g.hex===d.hex&&present(s,g)&&hostile(s,owner,g.owner))}
 function apply(s,ledger,refs,e){
  validate(s);ok(txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!s.events.some(x=>x.id===e.id),"invalid or repeated strategic order");
@@ -72,7 +75,7 @@ function apply(s,ledger,refs,e){
  switch(e.kind){
  case "deploy":{
   ok(t.phase==="setup"&&txt(e.evidence),"initial placement requires setup and evidence");let d=getD(e.site);
-  relocate(e.moves,undefined,sitePlace(d.id),d.owner,["inactive","ready"]);break
+  relocate(e.moves,undefined,sitePlace(d.id),d.owner,released(t,d.owner)?["inactive","ready"]:["inactive"]);break
  }
  case "seal":ok(t.phase==="setup","already sealed");t.phase="orders";break;
  case "relation":{
@@ -98,12 +101,20 @@ function apply(s,ledger,refs,e){
   relocate(e.moves,sitePlace(d.id),groupPlace(g.id),g.owner,["ready","regrouping","wounded","damaged"]);if(e.stock)stockTransfer(d,g,e.stock);break
  }
  case "garrison":{
-  live();let d=getD(e.site);ok(released(t,d.owner)&&besieged(t,d.id),"emergency garrison only at besieged owned site");let g=newGroup(e.group,d.owner,d.hex,e.capacity);
+  live();let d=getD(e.site);ok(released(t,d.owner)&&(besieged(t,d.id)||t.groups.some(g=>g.hex===d.hex&&hostile(t,d.owner,g.owner)&&present(t,g))),"emergency garrison only at threatened owned site");let g=newGroup(e.group,d.owner,d.hex,e.capacity);
   relocate(e.moves,sitePlace(d.id),groupPlace(g.id),g.owner,["ready","regrouping","wounded","damaged"]);if(e.stock)stockTransfer(d,g,e.stock);break
  }
  case "transfer":{
   live();let a=location(t,e.from),b=location(t,e.to);ok(a&&b&&a.hex===b.hex&&a.owner===b.owner&&a.owner&&e.from!==e.to&&!contacts(t).some(c=>c.hex===a.hex)&&!t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===a.hex),"transfer only at secure co-location");
   for(let p of [e.from,e.to])if(p.startsWith("group:"))getG(p.slice(6));relocate(e.moves,e.from,e.to,a.owner,["ready","regrouping","wounded","damaged","disabled"]);break
+ }
+ case "depot":{
+  live();let g=getG(e.group),h=H(t,g.hex);ok(h.owner===g.owner&&!localControl(t,g)&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex");
+  let d={id:e.site,hex:h.id,owner:g.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
+ }
+ case "disband":{
+  live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&g.owner===d.owner&&activeSite(t,d,d.owner)&&g.stock+d.stock<=d.capacity,"disband requires secure own site with storage");
+  place(groupLots(t,g.id).map(l=>({lotId:l.id,quantity:l.quantity,place:sitePlace(d.id)})));d.stock+=g.stock;t.groups=t.groups.filter(x=>x.id!==g.id);break
  }
  case "split":{
   live();let a=getG(e.group);ok(!localControl(t,a)&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
@@ -129,7 +140,7 @@ function apply(s,ledger,refs,e){
   live();let g=getG(e.group);ok(released(t,g.owner)&&present(t,g)&&!localControl(t,g)&&Array.isArray(e.path)&&e.path.length&&new Set([g.hex,...e.path]).size===e.path.length+1,"cannot march locked/contested group or invalid path");
   let traversed=[];for(let next of e.path){let h=H(t,next),cost=edge(t,g.hex,next);ok(access(t,g.owner,h)&&g.spent+cost<=t.rules.movement&&g.marchDays+cost<=t.rules.monthDays,"movement budget or access denied");
    let n=demand(t,g)*cost;ok(g.stock>=n,"insufficient carried march supplies");consume(g,n);g.spent+=cost;g.marchDays+=cost;g.hex=next;traversed.push(next);
-   if(t.groups.some(a=>a!==g&&a.hex===next&&present(t,a)&&hostile(t,g.owner,a.owner))||t.sites.some(d=>d.hex===next&&d.fort&&hostile(t,g.owner,d.owner)))break
+   if(t.groups.some(a=>a!==g&&a.hex===next&&present(t,a)&&hostile(t,g.owner,a.owner))||t.sites.some(d=>d.hex===next&&(d.fort||defended(t,d))&&hostile(t,g.owner,d.owner)))break
   }t.events.push({...cp(e),traversed,halted:traversed.length<e.path.length});break
  }
  case "retreat":{
@@ -139,7 +150,7 @@ function apply(s,ledger,refs,e){
  }
  case "occupy":{
   live();let g=getG(e.group),h=H(t,g.hex),d=t.sites.find(x=>x.hex===h.id);
-  ok(present(t,g)&&h.owner!==g.owner&&(h.owner===null||hostile(t,g.owner,h.owner))&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner))&&!d?.fort&&!d?.stock,"occupation requires cleared nonfortified hex; stocked settlement uses explicit capture");h.owner=g.owner;if(d)d.owner=g.owner;break
+  ok(present(t,g)&&h.owner!==g.owner&&(h.owner===null||hostile(t,g.owner,h.owner))&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner))&&!d,"occupation requires cleared hex; settlements use explicit capture");h.owner=g.owner;if(d)d.owner=g.owner;break
  }
  case "siege":{
   live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&present(t,g)&&d.fort>0&&hostile(t,g.owner,d.owner)&&!besieged(t,d.id)&&txt(e.siege)&&!find(t.sieges,e.siege),"invalid siege");
@@ -166,7 +177,7 @@ function apply(s,ledger,refs,e){
   let z=t.sieges.find(z=>z.site===d.id&&z.status==="active");ok(!d.fort||z&&z.attacker===g.owner,"fortified capture requires siege");
   // Garrison/reserve stocks do not become conqueror's troops. Explicitly
   // evacuate or assess them before control changes.
-  ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&["ready","inactive","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"defender stocks need evacuation or disposition first");
+  ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"active defender stocks need evacuation or disposition first");
   H(t,d.hex).owner=g.owner;d.owner=g.owner;if(z)z.status="captured";break
  }
  case "battle":{
@@ -202,18 +213,22 @@ function apply(s,ledger,refs,e){
  }
  case "cancel-plan":live();event("cancel-plan",{planId:e.planId});break;
  case "end-month":{
-  live();ok(!t.engagements.some(x=>x.status==="reserved")&&contacts(t).every(c=>t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===c.hex)),"resolve battles and field contacts before month end");
+  live();ok(!t.engagements.some(x=>x.status==="reserved")&&contacts(t).every(c=>t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===c.hex))&&t.groups.every(g=>!present(t,g)||!t.sites.some(d=>d.hex===g.hex&&hostile(t,g.owner,d.owner)&&(d.fort||defended(t,d))&&!besieged(t,d.id))),"resolve battles and field contacts before month end");
   // Local production at unblocked depots. Group ration demand is based on
   // current physical consumers; marching days already paid. No automatic
   // replacement of lost horses or casualties.
   for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
   let attrition=[];
+  function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
+  // Existing garrison/active reserves consume food too. Inactive population
+  // is not a military ration charge. Site upkeep precedes automatic group draw.
+  for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
   for(let g of t.groups){let need=demand(t,g)*(t.rules.monthDays-g.marchDays),d=t.sites.find(d=>d.hex===g.hex&&friendly(t,g.owner,d.owner)&&(!besieged(t,d.id)||g.owner===d.owner)&&(!contacts(t).some(c=>c.hex===g.hex)||besieged(t,d.id)));
    if(d){let n=Math.min(Math.max(0,need-g.stock),d.stock);d.stock-=n;g.stock+=n}
    let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
-   for(let domain of ["personnel","creature"]){let a=groupLots(t,g.id).filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*g.lastSupply.ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}
+   losses(groupLots(t,g.id),g.lastSupply.ratio);
    g.spent=0;g.marchDays=0;g.shortage=0
   }
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
@@ -224,6 +239,21 @@ function apply(s,ledger,refs,e){
  }
  if(e.kind!=="march")t.events.push(cp(e));validate(t);return t
 }
+// Dijkstra route preview. Hostile forces/fortifications are terminal
+// destinations, not through routes. Freight uses explicit supply rights.
+function route(s,actor,from,to,{freight=false}={}){
+ validate(s);ok(s.factions.includes(actor)&&H(s,from)&&H(s,to),"unknown route endpoints");
+ let ix=new Map(s.hexes.map(h=>[h.id,h])),distances=new Map([[from,0]]),prev=new Map(),heap=[[0,from]],closed=new Set(),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+ function push(x){heap.push(x);let i=heap.length-1;while(i){let p=(i-1)>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p;heap[i]=x}}
+ function pop(){let a=heap[0],x=heap.pop();if(heap.length){let i=0;heap[0]=x;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=x[0])break;heap[i]=heap[j];i=j;heap[i]=x}}return a}
+ const contested=id=>s.groups.some(g=>g.hex===id&&hostile(s,actor,g.owner)&&present(s,g))||s.sites.some(d=>d.hex===id&&(d.fort||defended(s,d))&&hostile(s,actor,d.owner));
+ while(heap.length){let [cost,id]=pop();if(closed.has(id))continue;closed.add(id);if(id===to){let path=[id];while(path[0]!==from)path.unshift(prev.get(path[0]));return {path,cost,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
+  if(id!==from&&contested(id))continue;let h=ix.get(id);
+  for(let [dq,dr] of deltas){let n=ix.get(hexId(h.q+dq,h.r+dr));if(!n||closed.has(n.id)||!access(s,actor,n,freight)||freight&&(contested(n.id)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===n.id)))continue;
+   let w;try{w=edge(s,id,n.id)}catch{continue}let d=cost+w;if(d<(distances.get(n.id)??Infinity)){distances.set(n.id,d);prev.set(n.id,id);push([d,n.id])}
+  }
+ }return null
+}
 function replay(ledger,refs,doc){let s=create(ledger,doc.genesis);for(let e of doc.events){let {traversed,halted,...input}=e;s=apply(s,ledger,refs,input)}ok(same(s,doc),"strategic journal/snapshot mismatch");return s}
 function view(s){validate(s);return {turn:s.turn,day:s.day,phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={create,validate,apply,replay,view,contacts,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={create,validate,apply,replay,view,contacts,route,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
