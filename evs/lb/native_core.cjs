@@ -21,7 +21,7 @@ add(c.lead&&fresh(a)&&["HO","PH"].includes(subtype(a))&&type(d)==="HI"&&(subtype
 add(c.pairedFreshAverage&&fresh(a)&&quality(a)==="A"&&["HO","PH"].includes(subtype(a))&&type(d)==="HI"&&!c.lead,1);
 add(["HC","LC","CH"].includes(type(a))&&type(d)==="HI"&&(c.edgeBoth||c.defenderHasFreshMobile||c.lead&&c.defenderFacingAway),1);
 add(c.lead&&["HI","LI"].includes(type(a))&&c.downhill,1);add(c.lead&&c.intoRiver,1);add(subtype(a)==="AR"&&["LI","LC"].includes(type(d)),1);
-add(c.movedOrTurned,-1);add(c.roughTerrain&&(type(a)!=="HI"||c.lead&&!c.ownFortifiedCamp),-1);add(c.halfWeight,-1);
+add(c.movedOrTurned,-1);add(c.roughTerrain&&(!["HI","LI"].includes(type(a))||type(a)==="HI"&&c.lead&&!c.ownFortifiedCamp),-1);add(c.halfWeight,-1);
 add((subtype(d)==="CA"||c.lead&&["HC","LC","CH"].includes(type(a))&&type(d)==="EL"||c.lead&&["HI","LI"].includes(type(a))&&subtype(d)==="LE"&&fresh(d))&&!c.defenderNotFacing,-1);
 add(a.code==="AEL"&&c.enemyIndianElephant,-1);add(c.fatigued&&!fresh(a),-1);add(c.wet&&(["CH"].includes(type(a))||subtype(a)==="AR"||["LI","LC"].includes(type(a))&&!fresh(a)||c.lead&&c.streamOrRiver),-1);
 return m}
