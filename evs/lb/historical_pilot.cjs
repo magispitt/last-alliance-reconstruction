@@ -1,0 +1,57 @@
+"use strict";
+// Diagnostic greedy player, no historical predictive claim.
+function buildPilot(core,board,game,campaign){
+ const clone=x=>JSON.parse(JSON.stringify(x)),alive=u=>["fresh","spent"].includes(u.status),valid=z=>Number.isInteger(z)&&z>=0&&z<20;
+ const at=(s,z,side)=>s.units.filter(u=>alive(u)&&u.zone===z&&(side===undefined||u.side===side));
+ const dist=(a,b)=>Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5));
+ function dice(seed){let x=seed>>>0;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return 1+Math.floor(x/4294967296*6)}}
+ function play(fixture,seed,policy="cautious"){
+  let s=game.create(fixture.config),die=dice(seed),turns=0,actions=0,rejected=0,trace=[];
+  // Diagnostic heuristic only: each stack acts as a group; explore forward, lateral, turn/attack.
+  // No strategic lookahead, deployment optimization, or historical scripting.
+  while(!s.ended&&turns<20){game.begin(s,die(),die());turns++;
+   for(let j=0;j<60&&!s.ended;j++){
+    let side=s.side,enemy=1-side,us=s.units.filter(u=>alive(u)&&u.side===side&&!u.activated&&valid(u.zone)),best=null;
+    let targets=s.units.filter(u=>alive(u)&&u.side===enemy&&valid(u.zone)).map(u=>u.zone);
+    for(let z of [...new Set(us.map(u=>u.zone))]){
+     let group=us.filter(u=>u.zone===z),f=group[0].facing;
+     // All friendly units in zone must activate to attack, otherwise move-only possibilities.
+     let ids=group.map(u=>u.id),comm=s.generals.find(g=>g.side===side&&g.status==="active"&&g.code[1]==="C"&&!g.activated&&g.zone===z);
+     for(let dir of [f,(f+1)%4,(f+3)%4,(f+2)%4]){
+      let prefix=dir===f?[]:[{kind:"turn",facing:dir}],dest=board.step(z,dir);
+      if(!valid(dest))continue;
+      let enemyThere=at(s,dest,enemy).length>0;
+      let plans=enemyThere?[{acts:[...prefix,{kind:"attack"}],attack:true}]:[{acts:[...prefix,{kind:"move"}],attack:false}];
+      if(!enemyThere&&group.length===1&&core.moveAllowance(group[0])===2&&dir===f){let d2=board.step(dest,dir);if(valid(d2))plans.push({acts:[{kind:"move"},{kind:at(s,d2,enemy).length?"attack":"move"}],attack:at(s,d2,enemy).length>0})}
+      for(let p of plans)for(let mode of p.attack?["normal","discount"]:["normal"]){
+       let opt={mode,...(comm?{commander:comm.id}:{})},tmp=clone(s);let plan;try{plan=game.activate(tmp,ids,p.acts,opt)}catch{rejected++;continue}
+       let minD=v=>targets.length?Math.min(...targets.map(t=>dist(v,t))):0;
+       let score=p.attack?30+group.length*.6+Math.min(4,at(s,plan.attack.to,enemy).length)-plan.cost*.7-(plan.turned?2:0)-(mode==="discount"&&group.length>1?3:0):5+3*(minD(z)-minD(plan.zone))+(side===0?Math.floor(plan.zone/5)-Math.floor(z/5):Math.floor(z/5)-Math.floor(plan.zone/5))*1.5-plan.cost-(plan.turned?.5:0);
+       if(score>0&&(!best||score>best.score))best={score,ids,acts:p.acts,opt,plan}
+      }
+     }
+    }
+    if(!best)break;let p=game.activate(s,best.ids,best.acts,best.opt);actions++;
+    if(p.attack&&!s.ended){let group=best.ids.map(id=>s.units.find(u=>u.id===id));let cur=s.leads[p.attack.from],old=group.find(u=>u.id===cur),eligible=group.filter(u=>core.type(u)!=="LI"||u.status==="fresh");let first=old&&eligible.includes(old)?old:eligible[0]??group[0];let ordered=[first,...group.filter(u=>u!==first)].sort((a,b)=>a===first?-1:b===first?1:(a.status==="fresh"?0:1)-(b.status==="fresh"?0:1));let limit=s.AL,used=0,orders=[],remaining=s.commands;let g=s.generals.find(g=>g.id===s.pending.general),ex=g?.attackLeft??0;
+     // conservative base AL; rivers can halve it.
+     let tags=z=>s.terrain[z]??[];if(tags(p.attack.from).some(t=>["stream","river","shoreline"].includes(t))&&tags(p.attack.to).some(t=>["stream","river","shoreline"].includes(t)))limit=Math.ceil(limit/2);
+     for(let u of ordered){if(p.attack.discount&&orders.length)break;let lead=orders.length===0,w=core.weight(u,lead&&u.id===cur),half=false;if(used+w>limit){if(used+w/2>limit)continue;half=true;w/=2}
+      let cost=core.bonusCost(u,lead),mandatory=ex>0,n=mandatory?1:0;if(lead&&g?.guardId===u.id&&ex>=2*cost)n=2;let need=n*cost-Math.min(ex,n*cost);
+      if(need>remaining)break;let buy=policy==="aggressive"&&!mandatory&&remaining>=cost;if(buy){n=1;need=cost}
+      remaining-=need;ex-=Math.min(ex,n*cost);orders.push({id:u.id,bonus:buy,halfWeight:half});used+=w;if(half)break;
+     }
+     if(!orders.length)throw Error("pilot planned attack without affordable lead");
+     // Only advance non-hoplites here; conservative and avoids illegal adjacent HI pursuit.
+     const advance=p.attack.discount?[orders[0].id]:group.filter(u=>u.code.slice(1)!=="HO").slice(0,1).map(u=>u.id);
+     // Advance can still be illegal for commander conflicts; use no advance to isolate.
+     let result=game.attack(s,orders,{die,chooseAllOut:()=>policy==="aggressive",chooseRally:()=>policy==="aggressive",advance:[]});trace.push({turn:s.turn,side,from:p.attack.from,to:p.attack.to,attacks:result.length,hits:result.reduce((n,r)=>n+r.hits,0)})
+    }
+   }
+   if(!s.ended)game.finish(s);
+  }
+  if(!s.ended)throw Error("pilot did not finish");game.validate(s);
+  return{outcome:campaign.metrics(s),actions,turns,rejectedCandidates:rejected,trace,score:game.score(s),initialFV:s.initial}
+ }
+ return{play}
+}
+module.exports=buildPilot(require("./native_core.cjs"),require("./native_board.cjs"),require("./native_game.cjs"),require("./campaign_outcome.cjs"));
