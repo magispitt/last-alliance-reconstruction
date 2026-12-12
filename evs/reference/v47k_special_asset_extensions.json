@@ -717,5 +717,193 @@
     "reject invented escorts beyond stock",
     "reject paired readiness beyond available crew",
     "reject asset double counting"
+  ],
+  "chariotAlternatives": [
+    {
+      "M": 1,
+      "twoHorseAnalogue": {
+        "M": 1,
+        "nominal": 100,
+        "quantity": 1174,
+        "equivalentCounters": 11.74,
+        "equivalentFV": 35.22,
+        "strictCounters": 11,
+        "strictReserve": 74,
+        "nearestCounters": 12,
+        "nearestFV": 36,
+        "meanAssetsPerRoundedCounter": 97.83333333333333,
+        "roundedSizeRatio": 0.9783333333333333,
+        "zeroRounded": false
+      },
+      "fourHorseAnalogue": {
+        "M": 1,
+        "nominal": 50,
+        "quantity": 1174,
+        "equivalentCounters": 23.48,
+        "equivalentFV": 70.44,
+        "strictCounters": 23,
+        "strictReserve": 24,
+        "nearestCounters": 23,
+        "nearestFV": 69,
+        "meanAssetsPerRoundedCounter": 51.04347826086956,
+        "roundedSizeRatio": 1.0208695652173914,
+        "zeroRounded": false
+      }
+    },
+    {
+      "M": 4,
+      "twoHorseAnalogue": {
+        "M": 4,
+        "nominal": 400,
+        "quantity": 1174,
+        "equivalentCounters": 2.935,
+        "equivalentFV": 8.805,
+        "strictCounters": 2,
+        "strictReserve": 374,
+        "nearestCounters": 3,
+        "nearestFV": 9,
+        "meanAssetsPerRoundedCounter": 391.3333333333333,
+        "roundedSizeRatio": 0.9783333333333333,
+        "zeroRounded": false
+      },
+      "fourHorseAnalogue": {
+        "M": 4,
+        "nominal": 200,
+        "quantity": 1174,
+        "equivalentCounters": 5.87,
+        "equivalentFV": 17.61,
+        "strictCounters": 5,
+        "strictReserve": 174,
+        "nearestCounters": 6,
+        "nearestFV": 18,
+        "meanAssetsPerRoundedCounter": 195.66666666666666,
+        "roundedSizeRatio": 0.9783333333333333,
+        "zeroRounded": false
+      }
+    },
+    {
+      "M": 8,
+      "twoHorseAnalogue": {
+        "M": 8,
+        "nominal": 800,
+        "quantity": 1174,
+        "equivalentCounters": 1.4675,
+        "equivalentFV": 4.4025,
+        "strictCounters": 1,
+        "strictReserve": 374,
+        "nearestCounters": 1,
+        "nearestFV": 3,
+        "meanAssetsPerRoundedCounter": 1174,
+        "roundedSizeRatio": 1.4675,
+        "zeroRounded": false
+      },
+      "fourHorseAnalogue": {
+        "M": 8,
+        "nominal": 400,
+        "quantity": 1174,
+        "equivalentCounters": 2.935,
+        "equivalentFV": 8.805,
+        "strictCounters": 2,
+        "strictReserve": 374,
+        "nearestCounters": 3,
+        "nearestFV": 9,
+        "meanAssetsPerRoundedCounter": 391.3333333333333,
+        "roundedSizeRatio": 0.9783333333333333,
+        "zeroRounded": false
+      }
+    },
+    {
+      "M": 12,
+      "twoHorseAnalogue": {
+        "M": 12,
+        "nominal": 1200,
+        "quantity": 1174,
+        "equivalentCounters": 0.9783333333333334,
+        "equivalentFV": 2.935,
+        "strictCounters": 0,
+        "strictReserve": 1174,
+        "nearestCounters": 1,
+        "nearestFV": 3,
+        "meanAssetsPerRoundedCounter": 1174,
+        "roundedSizeRatio": 0.9783333333333334,
+        "zeroRounded": false
+      },
+      "fourHorseAnalogue": {
+        "M": 12,
+        "nominal": 600,
+        "quantity": 1174,
+        "equivalentCounters": 1.9566666666666668,
+        "equivalentFV": 5.87,
+        "strictCounters": 1,
+        "strictReserve": 574,
+        "nearestCounters": 2,
+        "nearestFV": 6,
+        "meanAssetsPerRoundedCounter": 587,
+        "roundedSizeRatio": 0.9783333333333334,
+        "zeroRounded": false
+      }
+    },
+    {
+      "M": 16,
+      "twoHorseAnalogue": {
+        "M": 16,
+        "nominal": 1600,
+        "quantity": 1174,
+        "equivalentCounters": 0.73375,
+        "equivalentFV": 2.20125,
+        "strictCounters": 0,
+        "strictReserve": 1174,
+        "nearestCounters": 1,
+        "nearestFV": 3,
+        "meanAssetsPerRoundedCounter": 1174,
+        "roundedSizeRatio": 0.73375,
+        "zeroRounded": false
+      },
+      "fourHorseAnalogue": {
+        "M": 16,
+        "nominal": 800,
+        "quantity": 1174,
+        "equivalentCounters": 1.4675,
+        "equivalentFV": 4.4025,
+        "strictCounters": 1,
+        "strictReserve": 374,
+        "nearestCounters": 1,
+        "nearestFV": 3,
+        "meanAssetsPerRoundedCounter": 1174,
+        "roundedSizeRatio": 1.4675,
+        "zeroRounded": false
+      }
+    },
+    {
+      "M": 24,
+      "twoHorseAnalogue": {
+        "M": 24,
+        "nominal": 2400,
+        "quantity": 1174,
+        "equivalentCounters": 0.4891666666666667,
+        "equivalentFV": 1.4675,
+        "strictCounters": 0,
+        "strictReserve": 1174,
+        "nearestCounters": 0,
+        "nearestFV": 0,
+        "meanAssetsPerRoundedCounter": null,
+        "roundedSizeRatio": null,
+        "zeroRounded": true
+      },
+      "fourHorseAnalogue": {
+        "M": 24,
+        "nominal": 1200,
+        "quantity": 1174,
+        "equivalentCounters": 0.9783333333333334,
+        "equivalentFV": 2.935,
+        "strictCounters": 0,
+        "strictReserve": 1174,
+        "nearestCounters": 1,
+        "nearestFV": 3,
+        "meanAssetsPerRoundedCounter": 1174,
+        "roundedSizeRatio": 0.9783333333333334,
+        "zeroRounded": false
+      }
+    }
   ]
 }
