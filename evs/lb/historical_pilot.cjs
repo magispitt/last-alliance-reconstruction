@@ -91,7 +91,21 @@ function buildPilot(core,board,game,campaign){
         advanceIds.push(u.id);space-=w;
        }
      }
-     let result=game.attack(s,orders,{die,chooseAllOut:()=>policy==="aggressive",chooseRally:()=>policy==="aggressive",advance:advanceIds});trace.push({turn:s.turn,side,from:p.attack.from,to:p.attack.to,attacks:result.length,hits:result.reduce((n,r)=>n+r.hits,0)})
+     let decide=x=>{
+      // Deterministic heuristic, no lookahead or knowledge of future dice.
+      // Evaluate isolated expected hits with known lead/quality/target modifiers.
+      // Terrain and other contextual modifiers remain in the real resolver.
+      let lead=x.performed.length===0,rank=c=>{
+       let u=group.find(u=>u.id===c.id),ctx={lead,halfWeight:c.halfWeight,bonus:c.mandatoryBonus>0,pairedFreshAverage:c.helperIds.length>0,allOut:policy==="aggressive"};
+       let n=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)n+=core.attackResult(u,x.defender,a+b,ctx).hits;
+       return n/(36*c.weight)+(u.status==="fresh"?.025:0)+(lead&&u.id===cur?.01:0)
+      };
+      let chosen=[...x.choices].sort((a,b)=>rank(b)-rank(a))[0];
+      // Use a helper only if it would otherwise not fit, avoiding sacrificing a full attack.
+      let helperId=chosen.helperIds.find(id=>{let u=group.find(u=>u.id===id);return x.used+chosen.weight+core.weight(u,false)/2>x.limit});
+      return {id:chosen.id,bonus:policy==="aggressive"&&chosen.optionalBonusAffordable,...(helperId?{helperId}:{})}
+     };
+     let result=game.attack(s,options.sequential?decide:orders,{die,chooseAllOut:()=>policy==="aggressive",chooseRally:()=>policy==="aggressive",advance:options.sequential&&options.advance?x=>advanceIds.filter(id=>x.units.some(u=>u.id===id)&&(!x.discount||id===x.lead)):advanceIds});trace.push({turn:s.turn,side,from:p.attack.from,to:p.attack.to,attacks:result.length,hits:result.reduce((n,r)=>n+r.hits,0)})
     }
    }
    if(!s.ended)game.finish(s);
