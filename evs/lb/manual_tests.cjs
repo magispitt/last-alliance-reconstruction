@@ -18,7 +18,7 @@ function manualTests(game){
  let d=game.create({units:[...Array.from({length:3},(_,i)=>unit("l"+i,"AHI",0,null,null)),...Array.from({length:3},(_,i)=>unit("r"+i,"AHI",1,null,null))],terrain:{2:["camp"]}});
  game.begin(d,6);game.activate(d,["l0","l1","l2"],[{kind:"deploy",zone:2,facing:2},{kind:"move"}]);check("deploy and advance from camp",d.units.filter(u=>u.side===0).every(u=>u.zone===7));
  reject("invalid general rejected",()=>game.create({...cfg,generals:[{id:"bad",code:"IC"}]}));
- reject("unsupported scythed chariot explicit",()=>game.create({...cfg,units:cfg.units.map((u,i)=>i===0?{...u,code:"ASCH"}:u)}));
+ check("scythed chariot FV",game.create({...cfg,units:cfg.units.map((u,i)=>i===0?{...u,code:"ASCH"}:u)}).initial[0]===10);
 
  let x=game.create({...cfg,generals:[{id:"G",side:0,code:"IC",zone:7}]});
  check("general FV",x.initial[0]===25);game.begin(x,1);let start=x.commands;
