@@ -1,0 +1,96 @@
+"use strict";
+// Battle-scoped physical accounting. Campaign-wide availability/ownership is Step 5.
+const K=require("./campaign_commitment.cjs"),C=require("./native_core.cjs"),T=require("./evs_tactical_manifest.cjs");
+const copy=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,positive=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),mounted=c=>["HC","LC","CA"].includes(c.slice(1));
+const statuses=["ready","regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed","unassessed"];
+const personKinds=["ordinary","hero","crew","administrative","marauderCrew","embedded","magic"];
+const hardwareKinds=["artillery","ram","chariot"];
+const domain=p=>personKinds.includes(p.kind)?"personnel":hardwareKinds.includes(p.kind)?"hardware":p.kind==="nonfield"?"nonfield":"creature";
+const allowed=d=>d==="hardware"?["ready","damaged","captured","missing","destroyed","unassessed"]:d==="nonfield"?["ready","unassessed"]:["ready","regrouping","wounded","captured","missing","disabled","dead","unassessed"];
+function build(ledger,campaign,battleId,scale,config,opt={}){
+ K.validate(campaign);
+ let reservation=campaign.battles.find(b=>b.id===battleId);ok(reservation?.status==="reserved","active ordinary reservation required");
+ let a=K.allocate(campaign,battleId,scale),rows=[],ids=new Set(),catalog=new Map(T.catalog(ledger).map(p=>[p.id,p])),assignments=config.evsTactical?.assignments??[],packetIds=new Set(assignments.filter(x=>x.mode==="counter").map(x=>x.target)),generalIds=new Set(assignments.filter(x=>x.mode==="general").map(x=>x.target)),ordinary=new Map(campaign.stocks.map(x=>[x.id,x]));
+ const mainSystem=opt.mainSystem??"LB";ok(["LB","SBG","WotR"].includes(mainSystem),"unknown main system");
+ // Ensure that the campaign stock definitions still agree with the source ledger.
+ let source=K.create(ledger,{assumption:"Source identity check"}),si=new Map(source.stocks.map(x=>[x.id,x]));
+ for(let c of reservation.commitments){let p=ordinary.get(c.stockId),q=si.get(c.stockId);ok(q&&p.input===q.input&&p.code===q.code&&p.faction===q.faction&&p.profile===q.profile,"ordinary source mismatch")}
+ ok(config.units.length===a.units.length+packetIds.size&&new Set(config.units.map(u=>u.id)).size===config.units.length&&a.units.every(u=>config.units.some(v=>v.id===u.id&&v.side===u.side&&v.code===u.code&&!v.evsAsset))&&config.units.every(u=>a.membership[u.id]||packetIds.has(u.id)),"ordinary counter membership mismatch");
+ ok((config.generals??[]).every(g=>generalIds.has(g.id))&&generalIds.size===(config.generals??[]).length,"every general needs a separate source identity");
+ if(config.evsTactical){
+  ok(config.evsTactical.M===scale.M,"special and ordinary scale mismatch");
+  require("./native_game.cjs").withExperiment(require("./evs_tactical_rules.cjs")).create(config);
+ }else require("./native_game.cjs").create(config);
+ function add(x){ok(positive(x.quantity)&&[0,1].includes(x.side)&&!ids.has(x.id),"invalid/duplicate component "+x.id);ids.add(x.id);rows.push(x);return x}
+ function ordinaryRow(m,side,scope,target,seq){
+  let p=ordinary.get(m.stockId);ok(p&&positive(m.quantity),"invalid ordinary membership");
+  return add({id:JSON.stringify(["ordinary",target,m.stockId,seq]),stockId:m.stockId,side,scope,target,quantity:m.quantity,faction:p.faction,profile:p.profile,code:p.code,kind:"ordinary",domain:"personnel",origin:"ordinary",sourceRows:copy(p.sourceRows)});
+ }
+ for(let u of a.units)for(let [i,m] of a.membership[u.id].members.entries())ordinaryRow(m,u.side,"main",u.id,i);
+ for(let [i,m] of a.reserves.entries())ordinaryRow(m,m.side,"reserve",null,i);
+ const baseOrdinary=()=>rows.filter(x=>x.origin==="ordinary");
+ const roleUsage=new Map(),usedSpecial=new Map(),usedMounts=new Map();
+ function partCheck(p,side){
+  let ref=catalog.get(p.id);ok(ref&&positive(p.quantity)&&p.quantity<=ref.quantity&&Object.keys(ref).filter(k=>k!=="quantity").every(k=>same(p[k],ref[k])),"special source metadata mismatch "+p.id);
+  let n=(usedSpecial.get(p.id)??0)+p.quantity;usedSpecial.set(p.id,n);ok(n<=ref.quantity,"source overallocated "+p.id);return ref
+ }
+ function split(row,n,metadata){ok(row&&row.kind==="ordinary"&&positive(n)&&row.quantity>=n,"ordinary link overdraw");row.quantity-=n;return add({...copy(row),...metadata,quantity:n})}
+ // Embedded personnel must be allocated out of the correct ordinary membership;
+ // role-to-quality partition is explicit, never inferred from the source.
+ const links=opt.embeddedLinks??{},escorts=opt.escortLinks??{},draft=opt.draftTeams??{};
+ let seenLinks=new Set(),seenEscort=new Set(),seenDraft=new Set(),mountDeclarations=[];
+ for(let x of assignments){
+  let scope=["encounter","siege"].includes(x.mode)?"handoff:"+x.id:x.mode==="reserve"?"reserve":"main",target=x.target??null;
+  for(let [i,p] of [...x.parts,...(x.packageParts??[])].entries()){
+   let ref=partCheck(p,x.side),key=JSON.stringify([x.id,p.id]);
+   if(ref.includedInOrdinary){
+    let ls=links[key];ok(Array.isArray(ls)&&sum(ls,l=>l.quantity)===p.quantity,"explicit embedded membership required "+key);seenLinks.add(key);
+    for(let [j,l] of ls.entries()){let row=rows.find(r=>r.id===l.componentId);ok(row&&row.side===x.side&&row.faction===ref.faction&&row.profile===ref.profile&&((scope==="main"&&row.target===target&&row.scope==="main")||(scope.startsWith("handoff:")&&row.scope==="reserve")),"embedded role must link matching ordinary host/reserve");
+     split(row,l.quantity,{id:JSON.stringify(["embedded",x.id,p.id,j]),kind:ref.kind,role:ref.label,roleStockId:p.id,assignment:x.id,scope,target});
+    }
+    roleUsage.set(p.id,(roleUsage.get(p.id)??0)+p.quantity);
+   }else if(ref.kind==="pairedMount"){
+    ok(x.mode==="embedded","paired mount must be embedded");mountDeclarations.push({target,side:x.side,faction:p.faction,quantity:p.quantity,id:p.id});
+   }else add({id:JSON.stringify(["special",x.id,p.id,i]),stockId:p.id,side:x.side,scope,target,assignment:x.id,quantity:p.quantity,kind:ref.kind,domain:domain(ref),faction:ref.faction,profile:ref.profile??ref.label,label:ref.label,sourceRow:ref.sourceRow,origin:"special",part:i<x.parts.length?"primary":"companion"});
+  }
+  if(x.escort){let ls=escorts[x.id];ok(Array.isArray(ls)&&sum(ls,l=>l.quantity)===x.escort,"explicit detached escort membership required");seenEscort.add(x.id);
+   for(let [j,l] of ls.entries()){let row=rows.find(r=>r.id===l.componentId);ok(row&&row.side===x.side&&row.scope==="reserve"&&row.code==="ALI","escort must come from reserved average LI");split(row,l.quantity,{id:JSON.stringify(["escort",x.id,j]),assignment:x.id,target,scope,role:"Mûmak escort"});}
+  }
+  if(x.draught){let d=draft[x.id];ok(d&&txt(d.stockId)&&positive(d.quantity)&&d.quantity===x.draught&&txt(d.evidence)&&!catalog.has(d.stockId)&&!ordinary.has(d.stockId),"explicit separate draft stock required");seenDraft.add(x.id);
+   add({id:JSON.stringify(["draft",x.id]),stockId:d.stockId,side:x.side,scope,target,assignment:x.id,quantity:d.quantity,domain:"creature",kind:"draft",origin:"external",faction:d.faction??x.parts[0].faction,profile:"draft horse",evidence:d.evidence});
+  }
+ }
+ ok(Object.keys(links).every(k=>seenLinks.has(k))&&Object.keys(escorts).every(k=>seenEscort.has(k))&&Object.keys(draft).every(k=>seenDraft.has(k)),"unused membership or draft link");
+ // Any unallocated special commitment remains a distinct reserve, except ordinary
+ // embedded roles (already included) and mounts (paired below).
+ for(let p of config.evsTactical?.audit??[]){
+  let ref=catalog.get(p.stockId);ok(ref&&p.sourceQuantity===ref.quantity&&p.assigned===(usedSpecial.get(p.stockId)??0)&&p.committed<=ref.quantity&&p.unrepresented===p.committed-p.assigned,"special commitment mismatch");
+  if(p.unrepresented){ok(!ref.includedInOrdinary&&ref.kind!=="pairedMount","unallocated embedded/mount commitment must be released or assigned");
+   add({id:JSON.stringify(["specialReserve",ref.id]),stockId:ref.id,side:p.side,scope:"reserve",target:null,quantity:p.unrepresented,kind:ref.kind,domain:domain(ref),faction:ref.faction,profile:ref.profile??ref.label,label:ref.label,origin:"special"});}
+ }
+ // Mounts are a separate physical row per ordinary rider component, including
+ // reserves. Existing reservation explicitly confirmed readiness. Declared v50a
+ // mount allocations must match rider faction and host exactly when supplied.
+ let mountGroups=new Map();
+ for(let r of baseOrdinary().filter(r=>r.quantity&&mounted(r.code))){
+  let stockId="mounts:"+r.faction,ref=catalog.get(stockId),key=JSON.stringify([r.target,r.side,r.faction]);
+  ok(ref&&reservation.commitments.find(c=>c.stockId===r.stockId)?.mountReadinessConfirmed===true,"mount readiness missing");
+  let q=(usedMounts.get(stockId)??0)+r.quantity;usedMounts.set(stockId,q);ok(q<=ref.quantity,"mount stock overdraw");
+  mountGroups.set(key,(mountGroups.get(key)??0)+r.quantity);
+  add({id:JSON.stringify(["mount",r.id]),stockId,side:r.side,scope:r.scope,target:r.target,assignment:r.assignment??null,quantity:r.quantity,kind:"pairedMount",domain:"creature",origin:"paired",faction:r.faction,profile:r.profile,riderComponent:r.id});
+ }
+ for(let d of mountDeclarations)ok(mountGroups.get(JSON.stringify([d.target,d.side,d.faction]))===d.quantity,"declared mount count does not equal exact riders");
+ for(let c of reservation.commitments)ok(sum(baseOrdinary().filter(r=>r.stockId===c.stockId),r=>r.quantity)===c.quantity,"ordinary commitment not conserved");
+ let components=rows.filter(r=>r.quantity),scopes=[{id:"main",system:mainSystem},...assignments.filter(x=>["encounter","siege"].includes(x.mode)).map(x=>({id:"handoff:"+x.id,system:x.system,reason:x.reason,parent:x.parentEncounter?"handoff:"+x.parentEncounter:null}))];
+ // A broodling encounter is part of its parent engagement, not a second battle.
+ for(let h of scopes.filter(x=>x.parent)){ok(scopes.some(x=>x.id===h.parent&&!x.parent&&x.system===h.system),"invalid parent scope");for(let r of components.filter(r=>r.scope===h.id))r.scope=h.parent}
+ scopes=scopes.filter(x=>!x.parent);
+ return {schema:"EVS-battle-components-v1",battleId,day:reservation.day,location:reservation.location,scopes,components,config:copy(config),ordinaryAllocation:copy(a),notes:["Battle-local only: draft pools are caller supplied, ordinary quality/role identity and paired mount readiness explicitly linked.","No combat state is a medical diagnosis. Other-system encounters require separate results."]};
+}
+function validate(m){
+ ok(m?.schema==="EVS-battle-components-v1"&&txt(m.battleId)&&nat(m.day)&&Array.isArray(m.components)&&m.components.length&&Array.isArray(m.scopes)&&m.scopes.some(s=>s.id==="main"),"invalid battle manifest");
+ ok(new Set(m.scopes.map(s=>s.id)).size===m.scopes.length&&m.scopes.every(s=>txt(s.id)&&["LB","WotR","SBG"].includes(s.system)),"invalid battle scopes");
+ ok(new Set(m.components.map(r=>r.id)).size===m.components.length&&m.components.every(r=>txt(r.id)&&txt(r.stockId)&&positive(r.quantity)&&[0,1].includes(r.side)&&allowed(r.domain).length&&(r.scope==="reserve"||m.scopes.some(s=>s.id===r.scope))),"invalid battle components");return true;
+}
+function physicalTotals(m){validate(m);return Object.fromEntries(["personnel","creature","hardware","nonfield"].map(k=>[k,sum(m.components.filter(r=>r.domain===k),r=>r.quantity)]))}
+module.exports={build,validate,physicalTotals,allowed,statuses};
