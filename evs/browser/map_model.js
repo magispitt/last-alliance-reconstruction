@@ -1,0 +1,90 @@
+/* EVS v57a — read-only strategic presentation model. No parallel game state. */
+(function(root){
+"use strict";
+const SQ=Math.sqrt(3), modes=["terrain","political","diplomatic","military","economic","logistics"];
+const terrain={water:"#354f66",open:"#b9b68c",forest:"#536d4b",hills:"#a28a61",mountain:"#747b82",wetland:"#658b84",tundra:"#d2d9dc",desolation:"#775b52",review:"#b28d9b"};
+const dip={own:"#3c8c90",allied:"#6b9a77",hostile:"#b76055",neutral:"#b9b4a5",unassigned:"#777b78"};
+const labels={terrain:"Terrain",political:"Territorial control",diplomatic:"Diplomatic relations",military:"Military forces",economic:"Settlement production",logistics:"Supply and freight"};
+const fmt=n=>Number(n??0).toLocaleString("en-US"), bound=(n,a,b)=>Math.max(a,Math.min(b,n));
+const point=(q,r)=>({x:1.5*q,y:SQ*(r+q/2)});
+function axial(x,y){
+ const q=2*x/3,r=y/SQ-q/2,s=-q-r;let a=Math.round(q),b=Math.round(r),c=Math.round(s);
+ const dq=Math.abs(a-q),dr=Math.abs(b-r),ds=Math.abs(c-s);
+ if(dq>dr&&dq>ds)a=-b-c;else if(dr>ds)b=-a-c;
+ return {q:a,r:b,id:a+","+b}
+}
+function factionColor(name){
+ if(name==null)return "#b8b2a1";
+ let h=2166136261;for(let i=0;i<name.length;i++){h^=name.charCodeAt(i);h=Math.imul(h,16777619)}
+ return "hsl("+((h>>>0)%360)+" "+(34+((h>>>8)%21))+"% "+(42+((h>>>16)%19))+"%)";
+}
+function groupBy(a,key){const m=new Map();for(const x of a){let k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m}
+function make(w,S){
+ const s=w.state,hexes=new Map(s.hexes.map(h=>[h.id,{...h,...point(h.q,h.r)}])),sites=new Map(s.sites.map(d=>[d.id,d])),groups=new Map(s.groups.map(g=>[g.id,g])),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),byPlace=groupBy(s.roster.lots,l=>l.place),sitesAt=groupBy(s.sites,x=>x.hex),groupsAt=groupBy(s.groups,x=>x.hex);
+ const owners=new Map();for(const h of s.hexes)if(h.owner!=null)owners.set(h.owner,(owners.get(h.owner)??0)+1);
+ const rel=new Map();for(const r of s.relations){rel.set(JSON.stringify([r.a,r.b]),r.kind);rel.set(JSON.stringify([r.b,r.a]),r.kind)}
+ const relation=(a,b)=>b==null?"unassigned":a===b?"own":rel.get(JSON.stringify([a,b]))??"neutral";
+ const permissions=new Map(s.permissions.map(p=>[JSON.stringify([p.actor,p.owner]),p]));
+ const stats=new Map();
+ function tally(place){
+  if(stats.has(place))return stats.get(place);
+  const a={ready:0,inactive:0,personnel:0,readyPersonnel:0,creatures:0,hardware:0,dailyDemand:0,byStatus:{},lots:[]};
+  for(const l of byPlace.get(place)??[]){
+   const c=cohorts.get(l.cohortId);if(!c)continue;
+   const n=l.quantity;a.byStatus[l.status]=(a.byStatus[l.status]??0)+n;
+   if(l.status==="ready"){a.ready+=n;if(c.domain==="personnel")a.readyPersonnel+=n}
+   if(l.status==="inactive")a.inactive+=n;
+   if(!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)){
+    if(c.domain==="personnel"){a.personnel+=n;a.dailyDemand+=n*s.rules.personFood}
+    if(c.domain==="creature"){a.creatures+=n;a.dailyDemand+=n*s.rules.creatureFood}
+    if(c.domain==="hardware"){a.hardware+=n;a.dailyDemand+=n*s.rules.hardwareFood}
+   }
+   a.lots.push({id:l.id,owner:l.owner,status:l.status,quantity:n,label:c.label??c.profile??c.kind,profile:c.profile??"",code:c.code??"",domain:c.domain,kind:c.kind});
+  }
+  stats.set(place,a);return a
+ }
+ const xy=[...hexes.values()],xs=xy.map(h=>h.x),ys=xy.map(h=>h.y);
+ const bounds={minX:Math.min(...xs)-1,maxX:Math.max(...xs)+1,minY:Math.min(...ys)-SQ/2,maxY:Math.max(...ys)+SQ/2};
+ const factionIndex=new Map(s.factions.map(f=>[f,{name:f,hexes:owners.get(f)??0,sites:[],groups:[],ready:0,inactive:0}]));
+ for(const d of s.sites)factionIndex.get(d.owner)?.sites.push(d);
+ for(const g of s.groups)factionIndex.get(g.owner)?.groups.push(g);
+ for(const l of s.roster.lots){let f=factionIndex.get(l.owner),c=cohorts.get(l.cohortId);if(f&&c?.domain==="personnel"){if(l.status==="ready")f.ready+=l.quantity;if(l.status==="inactive")f.inactive+=l.quantity}}
+ const contacts=new Set(S.contacts(s).map(c=>c.hex));
+ return {s,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,factionIndex,relation,permissions,tally,bounds,contacts,calendar:S.calendar(s)}
+}
+function fit(bounds,w,h,pad=24){
+ const k=Math.min(Math.max(1,w-2*pad)/(bounds.maxX-bounds.minX),Math.max(1,h-2*pad)/(bounds.maxY-bounds.minY));
+ return {k,x:w/2-k*(bounds.minX+bounds.maxX)/2,y:h/2-k*(bounds.minY+bounds.maxY)/2,minK:k*.65,maxK:Math.max(65,k*2)}
+}
+const screen=(v,p)=>({x:v.x+p.x*v.k,y:v.y+p.y*v.k});
+function zoom(v,f,x,y){let k=bound(v.k*f,v.minK,v.maxK);return {...v,k,x:x-(x-v.x)*k/v.k,y:y-(y-v.y)*k/v.k}}
+function focus(v,h,w,height,k=18){let scale=bound(Math.max(v.k,k),v.minK,v.maxK);return {...v,k:scale,x:w/2-h.x*scale,y:height/2-h.y*scale}}
+function hit(m,v,x,y){let p=axial((x-v.x)/v.k,(y-v.y)/v.k);return m.hexes.get(p.id)??null}
+function fill(m,h,mode,ref){
+ if(h.terrain==="water")return terrain.water;
+ if(h.terrain==="review")return terrain.review;
+ if(mode==="political")return factionColor(h.owner);
+ if(mode==="diplomatic")return dip[m.relation(ref,h.owner)]??dip.neutral;
+ return terrain[h.terrain]??terrain.review
+}
+function supply(d){return d.capacity>0?bound(d.stock/d.capacity,0,1):null}
+function supplyColor(d){if(d.lastSupply?.deficit>0||d.shortage>0)return "#e17460";const x=supply(d);return x===null?"#b4b6b3":x<.2?"#e17460":x<.55?"#e8ba63":"#78bf98"}
+function search(m,query,limit=80){
+ let q=query.trim().toLowerCase();if(!q)return [];
+ let out=[],add=(type,id,name,detail,hex)=>{if([id,name,detail].join(" ").toLowerCase().includes(q))out.push({type,id,name,detail,hex})};
+ for(const d of m.s.sites)add("site",d.id,d.name??d.id,d.owner,d.hex);
+ for(const g of m.s.groups)add("army",g.id,g.id,g.owner,g.hex);
+ for(const f of m.factionIndex.values())add("faction",f.name,f.name,"Faction",f.sites[0]?.hex??f.groups[0]?.hex??[...m.hexes.values()].find(h=>h.owner===f.name)?.id);
+ const h=m.hexes.get(q.replace(/\s/g,""));if(h)out.unshift({type:"hex",id:h.id,name:"Hex "+h.id,detail:h.terrain,hex:h.id});
+ return out.slice(0,limit)
+}
+function selected(m,sel){
+ if(!sel)return null;
+ if(sel.type==="hex")return m.hexes.get(sel.id);
+ if(sel.type==="site")return m.sites.get(sel.id);
+ if(sel.type==="army")return m.groups.get(sel.id);
+ if(sel.type==="faction")return m.factionIndex.get(sel.id);
+ return null
+}
+root.EVSMapModel=Object.freeze({SQ,modes,terrain,dip,labels,fmt,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected});
+})(globalThis);

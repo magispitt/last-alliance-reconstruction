@@ -1,11 +1,35 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EVS v56a — engine preview</title>
-<style>body{font:16px system-ui,sans-serif;max-width:820px;margin:3rem auto;padding:0 1rem;color:#24332c;background:#f5f3eb}button,input{font:inherit;margin:.35rem;padding:.6rem}button{cursor:pointer}button:disabled{cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:1rem;border:1px solid #c8cdc5;border-radius:6px}h1{font-family:Georgia,serif}small{color:#505950}</style>
-</head><body><h1>War of the Elves and Sauron</h1><p>v56a · Step 9 engine preview. This is a diagnostic interface, not the final strategic or tactical UI.</p>
-<button id="start" disabled>New S.A. 1693 campaign</button><button id="advance" disabled>Preview next month</button><button id="save" disabled>Export save</button>
-<label>Import save <input type="file" id="load" accept=".json,application/json" disabled></label>
-<button id="confirm" disabled>Confirm month advance</button><button id="cancel" disabled>Cancel preview</button>
-<p id="status" role="status">Loading local engine…</p><pre id="summary">No campaign loaded.</pre>
-<small>All source data and modules are local; no server, installation or network is required. Save exports use the authoritative workspace format. Geography remains provisional.</small>
-<script src="runtime.js"></script><script src="engine-campaign.js"></script><script src="engine-tactical.js"></script><script src="data-ledger.js"></script><script src="data-geography.js"></script><script src="data-prices.js"></script><script src="preview.js"></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVS — War of the Elves and Sauron</title><link rel="stylesheet" href="strategic.css">
+</head><body>
+<header class="mast">
+ <div class="brand"><div class="eyebrow">SECOND AGE · GRAND CAMPAIGN</div><h1>War of the Elves and Sauron</h1><div class="subtle">EVS v57a · Strategic interface alpha</div></div>
+ <div class="session"><div class="date" id="date">No campaign loaded</div><div class="toolbar"><button id="start" disabled>New campaign</button><button id="save" disabled>Export save</button><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label></div></div>
+</header>
+<section class="command" aria-label="Campaign controls">
+ <label>Control <select id="actor" disabled><option value="">Referee (all factions)</option></select></label>
+ <label>Diplomatic reference <select id="reference" disabled><option>Lindon</option></select></label>
+ <div class="turn-controls"><button id="advance" disabled>Preview next month</button><button id="confirm" disabled>Commit month</button><button id="cancel" disabled>Cancel</button></div>
+ <span id="status" role="status">Loading the local engine…</span>
+</section>
+<div class="banner" id="warning">Provisional Second Age geography: terrain is derived from the existing raster screen; colours represent scenario control, not verified historical borders.</div>
+<main class="layout">
+ <section class="map-panel" aria-label="Strategic map">
+  <nav class="modes" aria-label="Map modes" id="modes"></nav>
+  <div class="map-wrap">
+   <canvas id="map" tabindex="0" aria-label="Interactive hex map of Middle-earth. Drag or use arrow keys to pan; use plus and minus to zoom. Select any hex or use the search panel."></canvas>
+   <div class="map-tools" aria-label="Map navigation"><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="fit" title="Fit entire map">Fit</button><button id="locate" disabled title="Focus selected location">Focus</button></div>
+   <div class="map-caption"><span id="mode-title">Terrain</span><span id="scale">12 miles per hex</span></div>
+  </div>
+  <div class="map-footer">Drag to pan · scroll to zoom · square: settlement · circle: army · red ring: hostile contact. Click a marker or a hex to inspect it.</div>
+  <div id="legend" class="legend" aria-label="Map legend"></div>
+ </section>
+ <aside class="side-panel">
+  <section class="panel search-panel"><h2>Find a location</h2><label for="search" class="sr">Search for a faction, army, settlement or axial coordinates</label><input id="search" placeholder="Eregion, army-home-06, 76,19…" disabled autocomplete="off"><div id="results" class="results" aria-live="polite"></div></section>
+  <section class="panel"><div class="panel-head"><h2 id="detail-title">Campaign overview</h2><button id="overview" disabled>Overview</button></div><div id="details"><p>Start a new S.A. 1693 campaign or import an existing save.</p></div></section>
+  <section class="panel"><h2>Campaign alerts <span id="alert-count" class="badge">0</span></h2><div id="alerts"><p>No campaign loaded.</p></div></section>
+ </aside>
+</main>
+<footer>Offline · no external assets or network needed · manual faction/referee control · full strategic orders and tactical boards are subsequent milestones. Export a save before closing.</footer>
+<script src="runtime.js"></script><script src="engine-campaign.js"></script><script src="engine-tactical.js"></script><script src="data-ledger.js"></script><script src="data-geography.js"></script><script src="data-prices.js"></script><script src="map_model.js"></script><script src="map_view.js"></script><script src="strategic_ui.js"></script>
+</body></html>
