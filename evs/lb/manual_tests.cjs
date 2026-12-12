@@ -34,6 +34,12 @@ function manualTests(game){
  let close=game.create({...cfg,generals:[{id:"L",side:1,code:"IL",guardId:"e"}]});game.begin(close,6);game.activate(close,["a","b"],[{kind:"attack"}]);ds=[6,6,1,2,6];game.attack(close,[{id:"a"}],{die:()=>ds.shift()??6});check("close shave recorded",close.generals[0].closeShave&&close.generals[0].shavePending);game.finish(close);game.begin(close,6);check("close shave suppresses exemption",close.generals[0].activationLeft===0);game.finish(close);check("close shave bonuses restored, rally ban persists",!close.generals[0].shavePending&&close.generals[0].closeShave);
  let adj=game.create({...cfg,generals:[{id:"G",side:0,code:"IC",zone:7},{id:"H",side:0,code:"AC",zone:6}]});game.begin(adj,6,undefined,{exemptionGeneral:"H"});check("adjacent generals single exemption",adj.generals[0].activationLeft===0&&adj.generals[1].activationLeft===2);
  let gg=game.create({...cfg,generals:[{id:"L",side:0,code:"AL",guardId:"a"}]});game.begin(gg,6);game.activate(gg,["a","b"],[{kind:"attack"}]);game.attack(gg,[{id:"a"}],{die:()=>1});check("guard double exemption",gg.generals[0].attackLeft===0);
+
+ // Departure context: native LB status alone does not distinguish voluntary retreat from panic.
+ let retreat=game.create({startTurn:2,units:[{...unit("exit","AHI",0,0,0),status:"spent"},unit("a","AHI",0,6,2),unit("b","AHI",0,6,2),unit("c","AHI",0,6,2),unit("d","AHI",1,13,0),unit("e","AHI",1,13,0),unit("f","AHI",1,13,0)]});
+ game.begin(retreat,6);game.activate(retreat,["exit"],[{kind:"exit"}]);check("voluntary spent exit is routed with distinct cause",retreat.units[0].status==="routed"&&retreat.units[0].departure.cause==="voluntary-exit"&&retreat.units[0].departure.wasSpent);
+ check("shatter departure recorded",s.units.filter(u=>u.status==="shattered").every(u=>u.departure.cause==="combat-shatter"&&u.departure.zone===12));
+ check("threshold departure recorded",s.units.filter(u=>u.side===1&&u.status==="withdrawn").every(u=>u.departure.cause==="army-break"));
  return {checks,scriptedCombat:{hits,finalScore:game.score(s),fieldLoser:s.fieldLoser,history:s.history},scope:"Scripted action/regression cases, not historical playthrough."};
 }
 if(require.main===module){process.stdout.write(JSON.stringify(manualTests(require("./native_game.cjs")),null,2)+"\n");}
