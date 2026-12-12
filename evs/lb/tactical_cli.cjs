@@ -24,14 +24,15 @@ function consolePlay(S,T,A,session,io,opt={}){
 }
 module.exports=consolePlay;
 if(require.main===module){
- const fs=require("node:fs"),S=require("./manual_session.cjs"),T=require("./tactical_session.cjs"),A=require("./tactical_ai.cjs");
+ const fs=require("node:fs");let S=require("./manual_session.cjs"),T=require("./tactical_session.cjs"),A=require("./tactical_ai.cjs");
+ function adapted(cfg){if(cfg.evsTactical){let G=require("./native_game.cjs").withExperiment(require("./evs_tactical_rules.cjs"));S=S.withGame(G);A=A.withGame(G);T=T.withSession(A,S)}return cfg;}
  let args=process.argv.slice(2),session,opt={aiSides:[1]},seed,readJSON=p=>JSON.parse(fs.readFileSync(p,"utf8"));
  const fixtures=()=>["historical_fixtures.cjs","historical_holdouts.cjs","historical_mixed_arms.cjs","historical_elephants.cjs","historical_cannae.cjs"].flatMap(n=>require("./"+n));
  function usage(){process.stderr.write('Usage: node evs/lb/tactical_cli.cjs --fixture "Cannae" | --cannae | scenario.json | --resume save.json [--ai 0|1|both|none] [--style balanced|aggressive|cautious|withdraw] [--seed integer]\n');process.exit(1)}
  if(args[0]==="--fixture"){args.shift();let name=args.shift(),f=fixtures().find(x=>x.name.toLowerCase()===String(name).toLowerCase());if(!f)usage();session=S.create(f.config)}
  else if(args[0]==="--cannae"){args.shift();session=S.create(require("./cannae_source_replay.cjs").cannae().config)}
- else if(args[0]==="--resume"){args.shift();session=S.replay(readJSON(args.shift()))}
- else if(args[0]&&!args[0].startsWith("--")){let f=readJSON(args.shift());session=S.create(f.config??f.fixture?.config??f)}
+ else if(args[0]==="--resume"){args.shift();let d=readJSON(args.shift());adapted(d.config);session=S.replay(d)}
+ else if(args[0]&&!args[0].startsWith("--")){let f=readJSON(args.shift());session=S.create(adapted(f.config??f.fixture?.config??f))}
  else usage();
  while(args.length){let k=args.shift(),v=args.shift();
   if(k==="--ai"){if(!["0","1","both","none"].includes(v))usage();opt.aiSides=v==="both"?[0,1]:v==="none"?[]:[Number(v)]}
