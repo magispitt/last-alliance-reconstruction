@@ -1,0 +1,1652 @@
+{
+  "status": "Partial source replay, not complete Cannae game. Printed dice sums decomposed into arbitrary valid pairs; unreported leads/guard choice and individual order inferred and explicitly recorded. Stops before remainder of Roman turn 2.",
+  "fixture": {
+    "name": "Cannae",
+    "M": 8,
+    "AL": 3,
+    "zoneWidth": 800,
+    "expected": [
+      70,
+      84
+    ],
+    "historicalWinner": 1,
+    "source": "Lost Battles pp77–81 and Fig33 (PDF zero-based 107–111,259). Roman side north, river flank west. Exact individual general guard choice inferred from map symbols, not named by counter. No camps on board.",
+    "config": {
+      "startTurn": 1,
+      "order": [
+        0,
+        1
+      ],
+      "AL": 3,
+      "keyZones": [
+        7,
+        12
+      ],
+      "campZones": [
+        null,
+        null
+      ],
+      "terrain": {
+        "0": [
+          "river"
+        ],
+        "5": [
+          "river"
+        ],
+        "10": [
+          "river"
+        ],
+        "15": [
+          "river"
+        ],
+        "19": [
+          "hill"
+        ]
+      },
+      "units": [
+        {
+          "id": "R-leg-1",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-2",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-3",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-4",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-5",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-6",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-7",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-8",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-9",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-10",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-11",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-leg-12",
+          "side": 0,
+          "code": "ALE",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-sk-1",
+          "side": 0,
+          "code": "ALI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-lev-1",
+          "side": 0,
+          "code": "LLI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-lev-2",
+          "side": 0,
+          "code": "LLI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-horse-1",
+          "side": 0,
+          "code": "AHC",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-horse-2",
+          "side": 0,
+          "code": "AHC",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "R-horse-3",
+          "side": 0,
+          "code": "AHC",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-vhi-1",
+          "side": 1,
+          "code": "VHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-vhi-2",
+          "side": 1,
+          "code": "VHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-vhi-3",
+          "side": 1,
+          "code": "VHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-vhi-4",
+          "side": 1,
+          "code": "VHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-hi-1",
+          "side": 1,
+          "code": "AHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-hi-2",
+          "side": 1,
+          "code": "AHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-hi-3",
+          "side": 1,
+          "code": "AHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-hi-4",
+          "side": 1,
+          "code": "AHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-hi-5",
+          "side": 1,
+          "code": "AHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-hi-6",
+          "side": 1,
+          "code": "AHI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-li-1",
+          "side": 1,
+          "code": "ALI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-li-2",
+          "side": 1,
+          "code": "ALI",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-vhc-1",
+          "side": 1,
+          "code": "VHC",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-vhc-2",
+          "side": 1,
+          "code": "VHC",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-hc-1",
+          "side": 1,
+          "code": "AHC",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-hc-2",
+          "side": 1,
+          "code": "AHC",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-lc-1",
+          "side": 1,
+          "code": "ALC",
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "C-lc-2",
+          "side": 1,
+          "code": "ALC",
+          "zone": null,
+          "facing": null
+        }
+      ],
+      "generals": [
+        {
+          "id": "Paullus",
+          "side": 0,
+          "code": "UC",
+          "zone": null
+        },
+        {
+          "id": "Varro",
+          "side": 0,
+          "code": "UL",
+          "guardId": "R-horse-2"
+        },
+        {
+          "id": "Hannibal",
+          "side": 1,
+          "code": "BC",
+          "zone": null
+        },
+        {
+          "id": "Hasdrubal",
+          "side": 1,
+          "code": "AL",
+          "guardId": "C-vhc-1"
+        }
+      ]
+    }
+  },
+  "checks": [
+    "Printed initial FV 70/84",
+    "p78 Roman 11 commands",
+    "p79 combined exemptions pay double move",
+    "p79 group costs two",
+    "p79 three skirmishers cost three",
+    "p79 all 18 Romans deployed, all commands spent",
+    "p79 Punic 12 commands",
+    "p80 Numidians use four exemptions",
+    "p80 Spanish cavalry use two exemptions",
+    "p80 nine commands remain",
+    "p80 18 Punic deployed, zero commands",
+    "p81 source deployment next turn",
+    "p81 11 Roman commands",
+    "p81 one ordinary command after Varro exemption",
+    "p81 sum 7, adjusted 9, all-out one hit",
+    "p81 both lead skirmishers spent",
+    "p81 seven ordinary commands remain",
+    "p81 three commands remain"
+  ],
+  "steps": [
+    {
+      "label": "Roman right cavalry",
+      "ids": [
+        "R-horse-1"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 1,
+          "facing": 3
+        },
+        {
+          "kind": "move"
+        },
+        {
+          "kind": "turn",
+          "facing": 2
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "mode": "double"
+      },
+      "before": 11,
+      "after": 11
+    },
+    {
+      "label": "Roman left cavalry",
+      "ids": [
+        "R-horse-2",
+        "R-horse-3"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 3,
+          "facing": 1
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {},
+      "before": 11,
+      "after": 9
+    },
+    {
+      "label": "Roman skirmisher R-lev-1",
+      "ids": [
+        "R-lev-1"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 1,
+          "facing": 2
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "mode": "fastDeployment"
+      },
+      "before": 9,
+      "after": 8
+    },
+    {
+      "label": "Roman skirmisher R-sk-1",
+      "ids": [
+        "R-sk-1"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 2,
+          "facing": 2
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "mode": "fastDeployment"
+      },
+      "before": 8,
+      "after": 7
+    },
+    {
+      "label": "Roman skirmisher R-lev-2",
+      "ids": [
+        "R-lev-2"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 3,
+          "facing": 2
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "mode": "fastDeployment"
+      },
+      "before": 7,
+      "after": 6
+    },
+    {
+      "label": "Roman legionaries",
+      "ids": [
+        "R-leg-1",
+        "R-leg-2",
+        "R-leg-3"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 1,
+          "facing": 2
+        }
+      ],
+      "opt": {},
+      "before": 6,
+      "after": 4
+    },
+    {
+      "label": "Roman legionaries",
+      "ids": [
+        "R-leg-4",
+        "R-leg-5",
+        "R-leg-6",
+        "R-leg-7",
+        "R-leg-8",
+        "R-leg-9"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 2,
+          "facing": 2
+        }
+      ],
+      "opt": {},
+      "before": 4,
+      "after": 2
+    },
+    {
+      "label": "Roman legionaries",
+      "ids": [
+        "R-leg-10",
+        "R-leg-11",
+        "R-leg-12"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 3,
+          "facing": 2
+        }
+      ],
+      "opt": {},
+      "before": 2,
+      "after": 0
+    },
+    {
+      "label": "Numidian double move",
+      "ids": [
+        "C-lc-1"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 18,
+          "facing": 0
+        },
+        {
+          "kind": "move"
+        },
+        {
+          "kind": "turn",
+          "facing": 1
+        },
+        {
+          "kind": "move"
+        },
+        {
+          "kind": "turn",
+          "facing": 0
+        }
+      ],
+      "opt": {
+        "mode": "double"
+      },
+      "before": 12,
+      "after": 12
+    },
+    {
+      "label": "Numidian double move",
+      "ids": [
+        "C-lc-2"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 18,
+          "facing": 0
+        },
+        {
+          "kind": "move"
+        },
+        {
+          "kind": "turn",
+          "facing": 1
+        },
+        {
+          "kind": "move"
+        },
+        {
+          "kind": "turn",
+          "facing": 0
+        }
+      ],
+      "opt": {
+        "mode": "double"
+      },
+      "before": 12,
+      "after": 12
+    },
+    {
+      "label": "Spanish veteran cavalry",
+      "ids": [
+        "C-vhc-2"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 16,
+          "facing": 3
+        },
+        {
+          "kind": "move"
+        },
+        {
+          "kind": "turn",
+          "facing": 0
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "mode": "double"
+      },
+      "before": 12,
+      "after": 12
+    },
+    {
+      "label": "Spanish veteran cavalry",
+      "ids": [
+        "C-vhc-1"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 16,
+          "facing": 3
+        },
+        {
+          "kind": "move"
+        },
+        {
+          "kind": "turn",
+          "facing": 0
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "mode": "double"
+      },
+      "before": 12,
+      "after": 12
+    },
+    {
+      "label": "Celtic cavalry double",
+      "ids": [
+        "C-hc-1"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 16,
+          "facing": 3
+        },
+        {
+          "kind": "move"
+        },
+        {
+          "kind": "turn",
+          "facing": 0
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "mode": "double"
+      },
+      "before": 12,
+      "after": 10
+    },
+    {
+      "label": "Celtic cavalry normal",
+      "ids": [
+        "C-hc-2"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 16,
+          "facing": 3
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {},
+      "before": 10,
+      "after": 9
+    },
+    {
+      "label": "Punic light infantry forward",
+      "ids": [
+        "C-li-1"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 17,
+          "facing": 0
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "mode": "fastDeployment"
+      },
+      "before": 9,
+      "after": 8
+    },
+    {
+      "label": "Punic heavy infantry forward",
+      "ids": [
+        "C-hi-1"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 17,
+          "facing": 0
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "mode": "double"
+      },
+      "before": 8,
+      "after": 6
+    },
+    {
+      "label": "Punic left infantry",
+      "ids": [
+        "C-vhi-1",
+        "C-vhi-2",
+        "C-hi-2",
+        "C-hi-3"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 16,
+          "facing": 0
+        }
+      ],
+      "opt": {},
+      "before": 6,
+      "after": 4
+    },
+    {
+      "label": "Punic centre infantry",
+      "ids": [
+        "C-hi-4",
+        "C-hi-5"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 17,
+          "facing": 0
+        }
+      ],
+      "opt": {},
+      "before": 4,
+      "after": 2
+    },
+    {
+      "label": "Punic right infantry",
+      "ids": [
+        "C-vhi-3",
+        "C-vhi-4",
+        "C-hi-6",
+        "C-li-2"
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "zone": 18,
+          "facing": 0
+        }
+      ],
+      "opt": {},
+      "before": 2,
+      "after": 0
+    },
+    {
+      "label": "Varro left horse forward",
+      "ids": [
+        "R-horse-2",
+        "R-horse-3"
+      ],
+      "actions": [
+        {
+          "kind": "turn",
+          "facing": 2
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {},
+      "before": 11,
+      "after": 10
+    },
+    {
+      "label": "Roman centre skirmisher",
+      "ids": [
+        "R-sk-1"
+      ],
+      "actions": [
+        {
+          "kind": "attack"
+        }
+      ],
+      "opt": {},
+      "before": 10,
+      "after": 9
+    },
+    {
+      "label": "Roman centre rear legionaries forward",
+      "ids": [
+        "R-leg-4",
+        "R-leg-5",
+        "R-leg-6",
+        "R-leg-7",
+        "R-leg-8",
+        "R-leg-9"
+      ],
+      "actions": [
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {},
+      "before": 7,
+      "after": 5
+    },
+    {
+      "label": "Roman left rear legionaries forward",
+      "ids": [
+        "R-leg-10",
+        "R-leg-11",
+        "R-leg-12"
+      ],
+      "actions": [
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {},
+      "before": 5,
+      "after": 3
+    }
+  ],
+  "romanEnd": {
+    "turn": 1,
+    "side": 0,
+    "commands": 0,
+    "units": [
+      [
+        "R-leg-1",
+        1,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-2",
+        1,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-3",
+        1,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-4",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-5",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-6",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-7",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-8",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-9",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-10",
+        3,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-11",
+        3,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-12",
+        3,
+        2,
+        "fresh"
+      ],
+      [
+        "R-sk-1",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-lev-1",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-lev-2",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-1",
+        5,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-2",
+        4,
+        1,
+        "fresh"
+      ],
+      [
+        "R-horse-3",
+        4,
+        1,
+        "fresh"
+      ],
+      [
+        "C-vhi-1",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-vhi-2",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-vhi-3",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-vhi-4",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-hi-1",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-hi-2",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-hi-3",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-hi-4",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-hi-5",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-hi-6",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-li-1",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-li-2",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-vhc-1",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-vhc-2",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-hc-1",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-hc-2",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-lc-1",
+        null,
+        null,
+        "fresh"
+      ],
+      [
+        "C-lc-2",
+        null,
+        null,
+        "fresh"
+      ]
+    ],
+    "generals": [
+      [
+        "Paullus",
+        "active",
+        0,
+        1
+      ],
+      [
+        "Varro",
+        "active",
+        0,
+        1
+      ],
+      [
+        "Hannibal",
+        "active",
+        0,
+        0
+      ],
+      [
+        "Hasdrubal",
+        "active",
+        0,
+        0
+      ]
+    ],
+    "leads": {
+      "1": "R-leg-1",
+      "2": "R-leg-4",
+      "3": "R-leg-10",
+      "4": "R-horse-2",
+      "5": "R-horse-1",
+      "6": "R-lev-1",
+      "7": "R-sk-1",
+      "8": "R-lev-2"
+    }
+  },
+  "turnOne": {
+    "turn": 2,
+    "side": 1,
+    "commands": 0,
+    "units": [
+      [
+        "R-leg-1",
+        1,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-2",
+        1,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-3",
+        1,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-4",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-5",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-6",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-7",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-8",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-9",
+        2,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-10",
+        3,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-11",
+        3,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-12",
+        3,
+        2,
+        "fresh"
+      ],
+      [
+        "R-sk-1",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-lev-1",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-lev-2",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-1",
+        5,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-2",
+        4,
+        1,
+        "fresh"
+      ],
+      [
+        "R-horse-3",
+        4,
+        1,
+        "fresh"
+      ],
+      [
+        "C-vhi-1",
+        16,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-2",
+        16,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-3",
+        18,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-4",
+        18,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-1",
+        12,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-2",
+        16,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-3",
+        16,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-4",
+        17,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-5",
+        17,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-6",
+        18,
+        0,
+        "fresh"
+      ],
+      [
+        "C-li-1",
+        12,
+        0,
+        "fresh"
+      ],
+      [
+        "C-li-2",
+        18,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhc-1",
+        10,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhc-2",
+        10,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hc-1",
+        10,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hc-2",
+        15,
+        3,
+        "fresh"
+      ],
+      [
+        "C-lc-1",
+        14,
+        0,
+        "fresh"
+      ],
+      [
+        "C-lc-2",
+        14,
+        0,
+        "fresh"
+      ]
+    ],
+    "generals": [
+      [
+        "Paullus",
+        "active",
+        0,
+        1
+      ],
+      [
+        "Varro",
+        "active",
+        0,
+        1
+      ],
+      [
+        "Hannibal",
+        "active",
+        0,
+        4
+      ],
+      [
+        "Hasdrubal",
+        "active",
+        0,
+        2
+      ]
+    ],
+    "leads": {
+      "1": "R-leg-1",
+      "2": "R-leg-4",
+      "3": "R-leg-10",
+      "4": "R-horse-2",
+      "5": "R-horse-1",
+      "6": "R-lev-1",
+      "7": "R-sk-1",
+      "8": "R-lev-2",
+      "10": "C-hc-1",
+      "12": "C-li-1",
+      "14": "C-lc-1",
+      "15": "C-hc-2",
+      "16": "C-vhi-1",
+      "17": "C-hi-4",
+      "18": "C-vhi-3"
+    }
+  },
+  "partialTurnTwo": {
+    "turn": 2,
+    "side": 0,
+    "commands": 3,
+    "units": [
+      [
+        "R-leg-1",
+        1,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-2",
+        1,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-3",
+        1,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-4",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-5",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-6",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-7",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-8",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-9",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-10",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-11",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-12",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-sk-1",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-lev-1",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-lev-2",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-1",
+        5,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-2",
+        9,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-3",
+        9,
+        2,
+        "fresh"
+      ],
+      [
+        "C-vhi-1",
+        16,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-2",
+        16,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-3",
+        18,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-4",
+        18,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-1",
+        12,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-2",
+        16,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-3",
+        16,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-4",
+        17,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-5",
+        17,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-6",
+        18,
+        0,
+        "fresh"
+      ],
+      [
+        "C-li-1",
+        12,
+        0,
+        "spent"
+      ],
+      [
+        "C-li-2",
+        18,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhc-1",
+        10,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhc-2",
+        10,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hc-1",
+        10,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hc-2",
+        15,
+        3,
+        "fresh"
+      ],
+      [
+        "C-lc-1",
+        14,
+        0,
+        "fresh"
+      ],
+      [
+        "C-lc-2",
+        14,
+        0,
+        "fresh"
+      ]
+    ],
+    "generals": [
+      [
+        "Paullus",
+        "active",
+        1,
+        1
+      ],
+      [
+        "Varro",
+        "active",
+        0,
+        1
+      ],
+      [
+        "Hannibal",
+        "active",
+        0,
+        4
+      ],
+      [
+        "Hasdrubal",
+        "active",
+        0,
+        2
+      ]
+    ],
+    "leads": {
+      "10": "C-hc-1",
+      "12": "C-hi-1",
+      "14": "C-lc-1",
+      "15": "C-hc-2",
+      "16": "C-vhi-1",
+      "17": "C-hi-4",
+      "18": "C-vhi-3"
+    }
+  },
+  "combat": [
+    {
+      "attacker": "R-sk-1",
+      "dice": [
+        3,
+        4
+      ],
+      "delta": 0,
+      "hits": 1,
+      "allOut": true,
+      "shattered": [],
+      "killedGenerals": []
+    }
+  ],
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "fa462e3247c8eca2203e24c5ef4abb58bb7e6d02"
+  }
+}
