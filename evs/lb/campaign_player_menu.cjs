@@ -116,7 +116,7 @@ function play(initial,api,io){
  }
  if(k==="Import LB transcript"){update({kind:"transcript",document:io.load(text("Transcript file"))});continue}
  if(k==="Play/resume LB"){if(m.scopes[0].system!=="LB")throw Error("Not an LB battle");let {M,A,Q}=C.tactical(m.config),session=d.transcript?M.replay(d.transcript):M.create(m.config),mode=opt("AI controllers",["Neither","Side 0","Side 1","Both"]),aiSides=mode==="Neither"?[]:mode==="Both"?[0,1]:[Number(mode.at(-1))],seed=num("Dice seed for this play session",1234,0,4294967295);
-  if(mode==="Both"){if(!yes("Resolve using both tactical AIs"))continue;Q.auto(session,{aiSides,die:A.dice(seed)})}else api.tacticalConsole(M,Q,A,session,{read:io.read,write:io.write,save:io.save,die:A.dice(seed)},{aiSides});
+  if(mode==="Both"){if(!yes("Resolve using both tactical AIs"))continue;Q.auto(session,{aiSides,die:A.dice(seed)})}else if(yes("Use advanced JSON tactical console instead of guided menu"))api.tacticalConsole(M,Q,A,session,{read:io.read,write:io.write,save:io.save,die:A.dice(seed)},{aiSides});else require("./campaign_lb_menu.cjs")(M,Q,A,session,io,{aiSides,die:A.dice(seed)},{pick,num,yes,say});
   update({kind:"transcript",document:M.exportSession(session)});continue
  }
  if(k==="Record LB outcome"){if(!d.transcript?.finalState.ended)throw Error("Terminal transcript required");let policy=opt("Ordinary casualty estimates",["Manual only","low","medium","high"]),event={reports:reports(m.components.filter(c=>c.scope==="main"))};if(policy!=="Manual only"){event.estimatePolicy=F.policy(policy);say(F.forecast(m,d.transcript.finalState,event.estimatePolicy));if(!yes("Accept provisional estimate for unreported eligible troops"))continue;event.acceptEstimatedFates=true}update({kind:"LB",event});continue}
