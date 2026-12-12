@@ -4,7 +4,7 @@ function fatalityBridge(calibration){
  // Avoid labeling all survivors fit. Fatality estimates do not resolve wounds, missing,
  // capture, disability, recovery or general status; no invented wound-to-dead ratio.
  function forecast(state,manifest,rates,{pursuitBySide=[1,1],pursuitShare={routed:.5,shattered:.5}}={}){
-  assert(state.ended,"battle not ended");assert(Object.keys(manifest.membership).length===state.units.length,"membership count mismatch");
+  assert(state.ended,"battle not ended");assert(!state.units.some(u=>u.experimentalCreature),"independent creature counters require separate fate assessment");assert(Object.keys(manifest.membership).length===state.units.length,"membership count mismatch");
   assert(pursuitBySide.length===2&&pursuitBySide.every(v=>Number.isFinite(v)&&v>=0&&v<=3),"invalid pursuit");
   assert(["routed","shattered"].every(k=>Number.isFinite(pursuitShare[k])&&pursuitShare[k]>=0&&pursuitShare[k]<=1),"invalid pursuit share");
   const rows=[],unsupported=[];for(let u of state.units){let c=manifest.membership[u.id];assert(c&&c.code===u.code&&c.members.reduce((n,m)=>n+m.quantity,0)===c.capacity,"membership mismatch");
