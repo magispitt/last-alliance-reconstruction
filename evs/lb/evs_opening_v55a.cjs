@@ -9,7 +9,7 @@ const regionAnchor={"Fangorn":"home-02","Western woods":"home-26","Gardens east 
 function axial(q,v){return {q,r:v-(q%2)-Math.floor(q/2)}}
 function make(ledger,source){
  let hexes=S.screenMap(source("v44e_idraluna_terrain_screen.csv")),ix=new Map(hexes.map(h=>[h.id,h])),sites=[],used=new Set();
- const old=rows(source("v43g_site_mobilization.csv")),cols=rows(source("v43f_opening_reserve_candidates.csv")),factions=[...ledger.factions.map(f=>f.faction),...new Set(ledger.independent.map(x=>x.region))];
+ const old=rows(source("v43g_site_mobilization.csv")),cols=rows(source("v43f_opening_reserve_candidates.csv")),factions=[...new Set([...ledger.factions.map(f=>f.faction),...ledger.independent.map(x=>x.region)])];
  const siteMap={},alloc={}; 
  function hAt(q,r,t="open"){let id=S.hexId(q,r);if(!ix.has(id)){let h={id,q,r,terrain:t,owner:null,evidence:"Provisional off-screen extension corridor; terrain not surveyed"};ix.set(id,h);hexes.push(h)}return ix.get(id)}
  function nearest(h){return hexes.filter(x=>!used.has(x.id)&&x.terrain!=="water"&&x.terrain!=="review").sort((a,b)=>S.dist(a,h)-S.dist(b,h)||a.id.localeCompare(b.id))[0]}
@@ -42,7 +42,8 @@ function make(ledger,source){
  for(let h of hexes){if(h.owner!==null||["water","review"].includes(h.terrain))continue;let best=9,owners=new Set();for(let a of anchors){let z=S.dist(h,a.h);if(z<best){best=z;owners=new Set([a.d.owner])}else if(z===best)owners.add(a.d.owner)}if(best<=8&&owners.size===1){h.owner=[...owners][0];h.adjudication="Provisional eight-hex nearest home influence; not historical boundary"}}
  // Conditional/nonfield assets receive distinct local reserve sites, but remain inactive.
  for(let region of new Set(ledger.independent.map(x=>x.region))){
-  let base=siteMap[regionAnchor[region]];assert(base,"missing conditional region "+region);let h=nearest(ix.get(base.hex));let id="conditional-"+sites.length;site(id,region,h,{name:region+" conditional reserve proxy",capacity:0,production:0,recruitCap:0,evidence:"Regional independent stock, approximate nearby anchor; no activation or political alignment implied"});alloc[region]=[id]
+  if(ledger.factions.some(f=>f.faction===region))continue;
+  let base=siteMap[regionAnchor[region]];assert(base,"missing conditional region "+region);let h=nearest(ix.get(base.hex));let id="conditional-"+sites.length;site(id,region,h,{name:region+" conditional reserve proxy",capacity:60000,production:0,recruitCap:ledger.independent.filter(x=>x.region===region).reduce((n,x)=>n+x.quantity,0),evidence:"Regional independent stock, approximate nearby anchor; no activation or political alignment implied"});alloc[region]=[id]
  }
  for(let f of ledger.factions){let a=sites.filter(d=>d.owner===f.faction).map(d=>d.id);assert(a.length,"no home "+f.faction);alloc[f.faction]=a}
  const relations=[];const rel=(a,b,kind)=>{if(a!==b&&!relations.some(x=>[x.a,x.b].includes(a)&&[x.a,x.b].includes(b)))relations.push({a,b,kind})};
@@ -66,7 +67,7 @@ function opening(ledger,refs,source){
  // Opening standing forces: conservative foot-only active screen, <= prior staged cap and
  // <= half recurring local food capacity. All other people/assets retained as mobilisable reserves.
  for(let d of s.sites.filter(d=>d.production>0&&d.stagedTarget>0)){
-  let candidates=s.roster.lots.filter(l=>l.place===S.sitePlace(d.id)&&l.status==="inactive").filter(l=>{let c=s.roster.cohorts.find(c=>c.id===l.cohortId);return c.kind==="ordinary"&&c.domain==="personnel"&&["HI","LI","AR","PH","LE"].includes(c.code?.slice(1))});
+  let candidates=s.roster.lots.filter(l=>l.place===S.sitePlace(d.id)&&l.status==="inactive").filter(l=>{let c=s.roster.cohorts.find(c=>c.id===l.cohortId);return c.kind==="ordinary"&&c.domain==="personnel"&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1))});
   let n=Math.min(d.stagedTarget,Math.floor(d.production/60),sum(candidates,l=>l.quantity));if(!n)continue;
   let q=split(n,candidates.map(l=>l.quantity)),moves=candidates.map((l,k)=>({lotId:l.id,quantity:q[k]})).filter(x=>x.quantity);
   go("recruit",{site:d.id,moves,evidence:"Conservative foot screen: half of reference market at one abstract food/person/day; not historical standing army"});
