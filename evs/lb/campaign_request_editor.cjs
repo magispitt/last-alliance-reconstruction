@@ -20,6 +20,7 @@ const templates={
 };
 function allocation(ledger,request){ok(request.system==="LB","LB request required");let r=request.reservation;return K.allocate(K.reserve(K.create(ledger,{assumption:"Preview only",day:r.day}),r),r.id,request.scale)}
 function fillCounters(ledger,request){let x=cp(request),a=allocation(ledger,x),old=x.config.units??[],specialTargets=new Set((x.specialRequest?.allocations??[]).filter(a=>a.mode==="counter").map(a=>a.target));
+ if(x.specialRequest)x.specialRequest.M=x.scale.M;
  x.config.units=[...a.units.map(u=>{let prior=old.find(o=>o.id===u.id&&o.code===u.code&&o.side===u.side);return prior?{...u,zone:prior.zone??null,facing:prior.facing??null}:u}),...old.filter(u=>specialTargets.has(u.id)&&!a.units.some(a=>a.id===u.id))];return x}
 function edit(initial,w,ledger,io,ui){
  let root=cp(initial);const {pick,text,ask,yes,say}=ui,opts=(p,a,label)=>pick(p,a,label),hex=root.system==="LB"?root.reservation.location:root.location,local=C.lots(w,{status:"ready"}).filter(l=>l.place?.startsWith("group:")&&w.state.groups.some(g=>g.id===l.place.slice(6)&&g.hex===hex));
