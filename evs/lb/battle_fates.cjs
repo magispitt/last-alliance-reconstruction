@@ -90,7 +90,7 @@ function recordLB(s,document,e){
  Object.assign(t.events.at(-1),{scope:"main",reports,estimate:est,terminal:out,fieldAdjudication:copy(adjudicated??null),withdrawals:withdrawalRecords(e),transcript:copy(document)});validate(t);return t
 }
 function recordTabletop(s,roster,e){
- P.validate(s.manifest,roster);let scope=s.scopes.find(x=>x.id===roster.scope);ok(scope?.status==="open"&&[0,1,null].includes(e.fieldPossession)&&txt(e.fieldStatus),"tabletop scope not open or missing field adjudication");
+ P.validate(s.manifest,roster);ok([0,1].every(side=>roster.lines.some(l=>l.side===side)),"tabletop battle needs represented participants on both sides; cancel non-fought scopes");let scope=s.scopes.find(x=>x.id===roster.scope);ok(scope?.status==="open"&&[0,1,null].includes(e.fieldPossession)&&txt(e.fieldStatus),"tabletop scope not open or missing field adjudication");
  let t=event(s,e,"tabletop-result"),rows=s.manifest.components.filter(x=>x.scope===scope.id),index=new Map(rows.map(r=>[r.id,r])),aggregate=new Map(),seen=new Set(),removals=e.removals??[];
  ok(Array.isArray(removals)&&new Set(removals.map(r=>r.lineId)).size===removals.length&&removals.every(r=>roster.lines.some(l=>l.id===r.lineId&&nat(r.removed)&&r.removed<=l.items)),"invalid tabletop removal counts");
  function take(slot,part,a){let r=index.get(part.componentId),key=JSON.stringify([slot,r.id]);ok(!seen.has(key),"duplicate tabletop component assessment");seen.add(key);let counts=assessment({...r,quantity:part.quantity},a),x=aggregate.get(r.id)??empty();for(let k of B.statuses)x[k]+=counts[k];aggregate.set(r.id,x)}
