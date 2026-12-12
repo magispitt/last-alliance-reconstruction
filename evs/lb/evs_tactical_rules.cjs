@@ -29,7 +29,7 @@ function candidates(s,a,d,c,reserved,side){
  if(used||offensive&&!c.lead)return [];
  return s.evsTactical.supports.filter(x=>{
   let e=T.effects[x.kind],u=s.units.find(u=>u.id===x.host);
-  if(x.side!==side||x.remaining<1||!alive(u)||!valid(u.zone)||dist(u.zone,z)>e.range||!(offensive?e.offense:e.defense))return false;
+  if(x.side!==side||x.remaining<1||x.events.some(e=>e.serial===s.serial)||!alive(u)||!valid(u.zone)||dist(u.zone,z)>e.range||!(offensive?e.offense:e.defense))return false;
   if(x.boundGeneral){let g=s.generals.find(g=>g.id===x.boundGeneral);if(g?.status!=="active")return false;let gz=g.code[1]==="L"?s.units.find(v=>v.id===g.guardId)?.zone:g.zone;if(gz!==u.zone)return false}
   if(e.stationary&&(u.entered===s.serial||c.movedOrTurned))return false;
   return !offensive||s.commands-reserved>=e.cost;
