@@ -1,5 +1,5 @@
 {
-  "status": "Partial source replay, not complete Cannae game. Printed dice sums decomposed into arbitrary valid pairs; unreported leads/guard choice and individual order inferred and explicitly recorded. Stops before remainder of Roman turn 2.",
+  "status": "Partial source replay, not complete Cannae game. Printed dice sums decomposed into arbitrary valid pairs; unreported leads/guard choice and individual order inferred and explicitly recorded. Stops at end of turn 2. Hannibal accompanies centre infantry as inferred from narrative; lead choices and dice pair decompositions are explicit reconstructions.",
   "fixture": {
     "name": "Cannae",
     "M": 8,
@@ -343,7 +343,17 @@
     "p81 sum 7, adjusted 9, all-out one hit",
     "p81 both lead skirmishers spent",
     "p81 seven ordinary commands remain",
-    "p81 three commands remain"
+    "p81 three commands remain",
+    "p82 two ordinary commands remain",
+    "p82 Roman right cavalry hits Celtic lead",
+    "p82 spent LI no longer leads Roman centre",
+    "p82 Punic ten commands",
+    "p82 Hasdrubal double bonus and second horse all-out",
+    "p82 Roman horse shattered and three Punic horse advance",
+    "p82 seven commands remain",
+    "p82 three commands remain after infantry moves",
+    "p82 Numidian first misses, second half-weight all-out",
+    "p82 Varro failed rally and became lead"
   ],
   "steps": [
     {
@@ -845,6 +855,136 @@
       "opt": {},
       "before": 5,
       "after": 3
+    },
+    {
+      "label": "Roman right rear legionaries forward",
+      "ids": [
+        "R-leg-1",
+        "R-leg-2",
+        "R-leg-3"
+      ],
+      "actions": [
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {},
+      "before": 3,
+      "after": 2
+    },
+    {
+      "label": "Roman right cavalry attacks",
+      "ids": [
+        "R-horse-1"
+      ],
+      "actions": [
+        {
+          "kind": "attack"
+        }
+      ],
+      "opt": {},
+      "before": 2,
+      "after": 1
+    },
+    {
+      "label": "Hasdrubal cavalry attack",
+      "ids": [
+        "C-vhc-1",
+        "C-vhc-2",
+        "C-hc-1"
+      ],
+      "actions": [
+        {
+          "kind": "attack"
+        }
+      ],
+      "opt": {},
+      "before": 10,
+      "after": 10
+    },
+    {
+      "label": "Punic reserve Celtic horse follow",
+      "ids": [
+        "C-hc-2"
+      ],
+      "actions": [
+        {
+          "kind": "turn",
+          "facing": 0
+        },
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {},
+      "before": 8,
+      "after": 7
+    },
+    {
+      "label": "Punic left infantry advance",
+      "ids": [
+        "C-vhi-1",
+        "C-vhi-2",
+        "C-hi-2",
+        "C-hi-3"
+      ],
+      "actions": [
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {},
+      "before": 7,
+      "after": 5
+    },
+    {
+      "label": "Punic rear centre infantry advance",
+      "ids": [
+        "C-hi-4",
+        "C-hi-5"
+      ],
+      "actions": [
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {
+        "commander": "Hannibal"
+      },
+      "before": 5,
+      "after": 5
+    },
+    {
+      "label": "Punic right infantry advance",
+      "ids": [
+        "C-vhi-3",
+        "C-vhi-4",
+        "C-hi-6",
+        "C-li-2"
+      ],
+      "actions": [
+        {
+          "kind": "move"
+        }
+      ],
+      "opt": {},
+      "before": 5,
+      "after": 3
+    },
+    {
+      "label": "Numidians attack",
+      "ids": [
+        "C-lc-1",
+        "C-lc-2"
+      ],
+      "actions": [
+        {
+          "kind": "attack"
+        }
+      ],
+      "opt": {},
+      "before": 3,
+      "after": 1
     }
   ],
   "romanEnd": {
@@ -1630,23 +1770,355 @@
       "18": "C-vhi-3"
     }
   },
-  "combat": [
-    {
-      "attacker": "R-sk-1",
-      "dice": [
-        3,
+  "turnTwo": {
+    "turn": 3,
+    "side": 1,
+    "commands": 0,
+    "units": [
+      [
+        "R-leg-1",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-2",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-3",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-4",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-5",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-6",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-7",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-8",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-9",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-10",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-11",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-12",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-sk-1",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-lev-1",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-lev-2",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-1",
+        5,
+        2,
+        "shattered"
+      ],
+      [
+        "R-horse-2",
+        9,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-3",
+        9,
+        2,
+        "spent"
+      ],
+      [
+        "C-vhi-1",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-2",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-3",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-4",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-1",
+        12,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-2",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-3",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-4",
+        12,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-5",
+        12,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-6",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-li-1",
+        12,
+        0,
+        "spent"
+      ],
+      [
+        "C-li-2",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhc-1",
+        5,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhc-2",
+        5,
+        0,
+        "spent"
+      ],
+      [
+        "C-hc-1",
+        5,
+        0,
+        "spent"
+      ],
+      [
+        "C-hc-2",
+        10,
+        0,
+        "fresh"
+      ],
+      [
+        "C-lc-1",
+        14,
+        0,
+        "fresh"
+      ],
+      [
+        "C-lc-2",
+        14,
+        0,
+        "spent"
+      ]
+    ],
+    "generals": [
+      [
+        "Paullus",
+        "active",
+        0,
+        1
+      ],
+      [
+        "Varro",
+        "active",
+        0,
+        1
+      ],
+      [
+        "Hannibal",
+        "active",
+        2,
         4
       ],
-      "delta": 0,
-      "hits": 1,
-      "allOut": true,
-      "shattered": [],
-      "killedGenerals": []
+      [
+        "Hasdrubal",
+        "active",
+        0,
+        0
+      ]
+    ],
+    "leads": {
+      "5": "C-vhc-1",
+      "6": "R-leg-1",
+      "7": "R-leg-4",
+      "8": "R-leg-10",
+      "9": "R-horse-2",
+      "10": "C-hc-2",
+      "11": "C-vhi-1",
+      "12": "C-hi-1",
+      "13": "C-vhi-3",
+      "14": "C-lc-1"
     }
-  ],
+  },
+  "combat": {
+    "firstCombat": [
+      {
+        "attacker": "R-sk-1",
+        "dice": [
+          3,
+          4
+        ],
+        "delta": 0,
+        "hits": 1,
+        "allOut": true,
+        "shattered": [],
+        "killedGenerals": []
+      }
+    ],
+    "romanCavalry": [
+      {
+        "attacker": "R-horse-1",
+        "dice": [
+          4,
+          4
+        ],
+        "delta": 2,
+        "hits": 1,
+        "allOut": false,
+        "shattered": [],
+        "killedGenerals": []
+      }
+    ],
+    "hasdrubal": [
+      {
+        "attacker": "C-vhc-1",
+        "dice": [
+          2,
+          3
+        ],
+        "delta": 1,
+        "hits": 1,
+        "allOut": false,
+        "shattered": [],
+        "killedGenerals": []
+      },
+      {
+        "attacker": "C-vhc-2",
+        "dice": [
+          3,
+          3
+        ],
+        "delta": 0,
+        "hits": 1,
+        "allOut": true,
+        "shattered": [
+          "R-horse-1"
+        ],
+        "killedGenerals": []
+      }
+    ],
+    "numidians": [
+      {
+        "attacker": "C-lc-1",
+        "dice": [
+          2,
+          3
+        ],
+        "delta": -2,
+        "hits": 0,
+        "allOut": false,
+        "shattered": [],
+        "killedGenerals": []
+      },
+      {
+        "attacker": "C-lc-2",
+        "dice": [
+          5,
+          5
+        ],
+        "delta": 0,
+        "hits": 1,
+        "allOut": true,
+        "shattered": [],
+        "killedGenerals": []
+      }
+    ]
+  },
   "sourceBlobs": {
     "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
     "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
-    "native_game.cjs": "fa462e3247c8eca2203e24c5ef4abb58bb7e6d02"
+    "native_game.cjs": "fa462e3247c8eca2203e24c5ef4abb58bb7e6d02",
+    "cannae_source_replay.cjs": "8de11a423ff57115d403162c13013cf47d67ac12"
   }
 }
