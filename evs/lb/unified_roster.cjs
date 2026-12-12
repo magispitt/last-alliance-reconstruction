@@ -8,7 +8,8 @@ const cid=(stockId,roleStockId=null)=>key(stockId,roleStockId);
 const componentCohort=c=>cid(c.stockId,c.kind==="pairedMount"?"mount-profile:"+c.profile:c.roleStockId??null);
 function partition(ledger,options){
  let s=K.create(ledger,{assumption:options.assumption}),cat=T.catalog(ledger),ordinary=s.stocks,roles=cat.filter(x=>x.includedInOrdinary),left=new Map(ordinary.map(x=>[x.id,x.input])),out=[],overrides=options.roleQuality??{},seen=new Set();
- for(let role of roles){
+ // Reserve explicitly specified partitions before assigning unspecified roles.
+ for(let role of [...roles.filter(x=>Object.hasOwn(overrides,x.id)),...roles.filter(x=>!Object.hasOwn(overrides,x.id))]){
   let candidates=ordinary.filter(x=>x.faction===role.faction&&x.profile===role.profile),n=sum(candidates,x=>left.get(x.id));ok(n>=role.quantity,"role exceeds parent pool "+role.id);
   let allocation=overrides[role.id];
   if(allocation!==undefined){ok(Array.isArray(allocation)&&new Set(allocation.map(x=>x.stockId)).size===allocation.length&&sum(allocation,x=>x.quantity)===role.quantity&&allocation.every(x=>candidates.some(c=>c.id===x.stockId)&&pos(x.quantity)&&x.quantity<=left.get(x.stockId)),"invalid explicit role/quality partition "+role.id);seen.add(role.id)}
@@ -103,10 +104,11 @@ function cancel(s,e){
  for(let a of b.allocations){let l=lot(t,a.lotId);l.status="ready";delete l.battleId}b.status="cancelled";b.closedDay=e.day;return finish(t)
 }
 function validateRosterRoles(s,m,roster,refs){
+ const normalized=x=>(x??"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  for(let line of roster.lines){
   let ref=line.reference&&refs.find(r=>r.table===line.reference.table&&r.line===line.reference.line&&r.system===roster.system);
   if(!ref||roster.system!=="SBG")continue;
-  let known=s.cohorts.filter(c=>c.roleStockId&&c.faction===ref.faction&&c.profile===ref.pool&&c.label===ref.role);
+  let known=s.cohorts.filter(c=>c.roleStockId&&c.faction===ref.faction&&c.profile===ref.pool&&normalized(c.label)===normalized(ref.role));
   if(known.length)for(let part of line.members){let c=m.components.find(c=>c.id===part.componentId);if(c.origin==="ordinary"&&c.faction===ref.faction&&c.profile===ref.pool)ok(c.roleStockId&&known.some(x=>x.roleStockId===c.roleStockId),"ordinary remainder cannot replace scarce command/specialist role")}
  }
 }
