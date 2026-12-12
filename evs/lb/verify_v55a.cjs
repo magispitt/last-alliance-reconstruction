@@ -36,8 +36,14 @@ function verify(req,ledger,refs,source,extra){
   let m=U.buildManifest(ledger,request),groups=["army-home-06","diagnostic-invasion"],componentGroups=Object.fromEntries(m.components.map(c=>[c.id,groups[c.side]]));
   go("battle",{request,sides:[["Eregion"],["Mordor"]],groups,componentGroups});
   let manifest=s.roster.battles.find(b=>b.id===id).manifest;
-  // Explicit unpriced manual recipes for this integration test, not verified army-list legality.
-  let size=system==="SBG"?1:8,roster=P.pack(manifest,"main",refs,manifest.components.map((c,j)=>({id:"line"+j,items:c.quantity/size,profile:c.profile,reason:"Explicit diagnostic recipe",members:[{componentId:c.id,quantity:c.quantity}],perItem:[{componentId:c.id,quantity:size}]})));
+  // Actual source-priced reference rows when supplied; unpriced explicit fallback for bounded connector execution. No army-list legality claim.
+  let size=system==="SBG"?1:8,plan=manifest.components.map((c,j)=>{
+   let r=refs.find(r=>r.system===system&&r.faction===c.faction&&r.pool===c.profile&&r.maxItems>=c.quantity/size&&(system==="SBG"?["High Elf melee","Morannon shield infantry"].includes(r.role):r.size===size&&!r.host));
+   if(refs.length&&!r)throw Error("Missing source reference for diagnostic "+c.faction+"/"+c.profile);
+   let common={id:"line"+j,items:c.quantity/size,members:[{componentId:c.id,quantity:c.quantity}]};
+   return r?{...common,reference:{table:r.table,line:r.line}}:{...common,profile:c.profile,reason:"Explicit diagnostic recipe",perItem:[{componentId:c.id,quantity:size}]}
+  }),roster=P.pack(manifest,"main",refs,plan);
+  if(refs.length)check(system+" source-priced roster packed",roster.lines.every(l=>l.reference));
   let fate=F.recordTabletop(F.start(manifest),roster,{id:"result",day,reason:"Artificial adjudication for integration testing",fieldPossession:1,fieldStatus:"attacker retained field",reports:roster.lines.map(l=>({lineId:l.id,componentId:l.members[0].componentId,counts:{ready:6,dead:1,wounded:1},evidence:"explicit test fate"}))});
   fate=F.assessReserves(fate,{id:"reserve-assess",day,reason:"test"});fate=F.finalize(fate,{id:"final",day,reason:"test"});let settlement=F.exportSettlement(fate);
   go("settle",{battleId:id,settlement});
