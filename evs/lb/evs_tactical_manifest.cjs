@@ -59,7 +59,7 @@ function catalog(ledger){
   }
   for(let r of f.attachments){
    let administrative=/Scribe/i.test(r.role),marauder=/Marauder/i.test(r.role),magic=/Stormcaller|Shaman|War Priest/i.test(r.role);
-   add({id:"personnel:"+f.faction+":"+(r.source??"main")+":"+r.row,sourceRow:r.row,faction:f.faction,profile:r.id,label:r.role,quantity:r.quantity,conditional:false,kind:administrative?"administrative":marauder?"marauderCrew":magic?"magic":"embedded",includedInOrdinary:!administrative&&!marauder,modes:administrative?["reserve"]:marauder?["package"]:magic?["embedded","support","encounter"]:["embedded","encounter"]});
+   add({id:"personnel:"+f.faction+":"+(r.source??"main")+":"+r.row,sourceRow:r.row,faction:f.faction,profile:f.faction==="Dunlending ancestors"&&r.source==="remainder"&&r.row===8&&r.id==="rider"?"dunhorse":r.id,label:r.role,quantity:r.quantity,conditional:false,kind:administrative?"administrative":marauder?"marauderCrew":magic?"magic":"embedded",includedInOrdinary:!administrative&&!marauder,modes:administrative?["reserve"]:marauder?["package"]:magic?["embedded","support","encounter"]:["embedded","encounter"]});
   }
   if(f.audit.mountedRiderSlots)add({id:"mounts:"+f.faction,faction:f.faction,label:"Conventional mounted rider slots (not additional creatures)",quantity:f.audit.mountedRiderSlots,kind:"pairedMount",modes:["embedded"],conditional:false});
  }
