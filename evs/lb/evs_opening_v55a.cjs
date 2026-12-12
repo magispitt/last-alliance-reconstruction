@@ -3,7 +3,6 @@
 const S=require("./strategic_campaign.cjs");
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),assert=(v,m)=>{if(!v)throw Error(m)};
 const rows=s=>{let [h,...a]=s.trim().split(/\r?\n/);h=h.split(",");return a.map(l=>Object.fromEntries(l.split(",").map((x,i)=>[h[i],x])))};
-const aliases={"Iron Hills Orcs":"Iron Hills Orcs","Northern mountain Orcs":"Northern mountain Orcs"};
 const homeNames={"home-06":"Ost-in-Edhil (regional anchor)","home-07":"Eregion eastern muster","home-18":"Khazad-dûm","home-20":"Lindon principal muster","home-19":"Lindon western muster","home-27":"Western Mordor muster","home-28":"Eastern Mordor muster","home-33":"Northern Longbeard muster","home-24":"Mainland Númenórean muster"};
 const regionAnchor={"Fangorn":"home-02","Western woods":"home-26","Gardens east of Anduin":"home-21","Western Drúedain refuge":"home-40","Eastern Drúedain refuge":"home-41","Northwestern Forodwaith":"home-33","Northern Misty Mountains":"home-34","Númenor off-map":"relief-north","Western Ephel Dúath":"home-27","Northern Greenwood":"home-09","Southern Greenwood":"home-10","Central/southern Misty Mountains":"home-18","Grey Mountains":"home-34","Iron Hills":"home-15","Southern Misty Mountains":"home-21","Grey Mountains / Withered Heath":"home-16","Khazad-dûm depths":"home-18","Northern Ered Luin depths":"home-00","Grey Mountains depths":"home-34","Northern Misty Mountains caves":"home-34","Ered Lithui":"home-28","Mordor / Núrn":"home-28","Sauron external networks":"home-28","Barad-dûr":"home-28","Morannon":"home-27","Sammath Naur":"home-28","Old Forest":"home-30","Beyond mapped Middle-earth":"relief-south","Harad trade network":"home-11"};
 function axial(q,v){return {q,r:v-(q%2)-Math.floor(q/2)}}
@@ -29,7 +28,7 @@ function make(ledger,source){
   let owner=names[0];if(owner==="Harad")owner=id==="home-11"?"Near Harad":"Far Harad";
   assert(factions.includes(owner)&&names.length===1,"ambiguous home "+id+" "+names);
   let h=homeHex(row.Hex),production=+row["Hybrid conservative monthly market"],cap=+row["Reserve people"];
-  site(id,owner,h,{name:homeNames[id]??owner+" "+id,sourceHex:row.Hex,stock:production*2,capacity:production*4,production,recruitCap:Math.max(cap,1),fort:["home-06","home-18","home-20","home-27","home-28","home-33"].includes(id)?1:0,referenceReserve:cap,stagedTarget:+row["Hybrid staged people"],evidence:"v43f/g home; name/fort/food scenario proxies"});
+  site(id,owner,h,{name:homeNames[id]??owner+" "+id,sourceHex:row.Hex,stock:production*2,capacity:Math.max(100000,production*4),production,recruitCap:Math.max(cap,1),fort:["home-06","home-18","home-20","home-27","home-28","home-33"].includes(id)?1:0,referenceReserve:cap,stagedTarget:+row["Hybrid staged people"],evidence:"v43f/g home; name/fort/food scenario proxies"});
  }
  // Recover accepted Near/Far split without changing total. Near stock at old west Harad anchor; Far at two inland anchors.
  // Delayed relief: two adjacent port-staging proxies, no free supply production or initial stores.
@@ -48,7 +47,7 @@ function make(ledger,source){
  for(let f of ledger.factions){let a=sites.filter(d=>d.owner===f.faction).map(d=>d.id);assert(a.length,"no home "+f.faction);alloc[f.faction]=a}
  const relations=[];const rel=(a,b,kind)=>{if(a!==b&&!relations.some(x=>[x.a,x.b].includes(a)&&[x.a,x.b].includes(b)))relations.push({a,b,kind})};
  for(let a of ["Lindon","Eregion","Khazad-dûm","Mainland Númenóreans","Númenórean relief (1700)"])for(let b of ["Lindon","Eregion","Khazad-dûm","Mainland Númenóreans","Númenórean relief (1700)"])rel(a,b,"allied");
- for(let a of ["Lindon","Eregion","Mainland Númenóreans","Númenórean relief (1700)"])rel(a,"Mordor","hostile");
+ for(let a of ["Lindon","Eregion","Khazad-dûm","Mainland Númenóreans","Númenórean relief (1700)"])rel(a,"Mordor","hostile");
  rel("Northern Longbeards","Northern mountain Orcs","hostile");rel("Iron Hills","Iron Hills Orcs","hostile");
  // Other reference alignments do not imply initial belligerency.
  const permissions=[];for(let a of ["Lindon","Eregion"])permissions.push({actor:a,owner:"Native Eriador Men",transit:true,supply:true});
