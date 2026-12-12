@@ -1,7 +1,10 @@
 # Lost Battles research implementation
 Sabin-first EVS manual-play alpha candidate, **not a complete or historically validated automated simulator**.
 
-## Current follow-up: v48e (2026-12-12)
+## Current follow-up: v48f (2026-12-12)
+[Complete published Cannae worked example](../runs/2026-12-12-v48f-cannae-complete-worked-example.md), [replay evidence](../reference/v48f_cannae_source_replay.json). Corrected Spanish cavalry transcription; extended source replay through the published end of turn four. Interim VP exactly 59/44. 60 replay checks, 55 activations, 46 attacks; 280 checks passed in two JS batches. Unpublished rolls and choices reconstructed, not predicted. No terminal battle or historical validation claim. The new upload ends at printed p119; Appendix 1 pp227–246 still needed to close the 11 partial clauses. No native engine or AI change. Reproduce with `node evs/lb/verify_v48e.cjs` and `node evs/lb/cannae_source_replay.cjs`.
+
+## Previous follow-up: v48e (2026-12-12)
 [Scenario state isolation report](../runs/2026-12-12-v48e-scenario-state-isolation.md). Fixed four scenario metadata arrays aliasing caller input; 257 representative checks passed, including all 253 v48d checks and four new isolation/replay regressions. Run `node evs/lb/verify_v48e.cjs`. All 11 partial source clauses remain open; the original Lost Battles PDF must be available to continue the direct source audit and Cannae replay. No historical batch rerun or CI claim. Manual-first release scope in [EVS continuity](../START_HERE.md); competitive AI deferred.
 
 - `native_core.cjs`: rules primitives and restricted five-lane sandbox.
@@ -27,9 +30,9 @@ Sabin-first EVS manual-play alpha candidate, **not a complete or historically va
 - `mighty_empires_reference.cjs`: native abstract campaign phases, forage and baggage comparator; EVS strategic scale unresolved.
 - `native_audit_tests.cjs`, `sequential_tests.cjs`, `edge_tests_v48b.cjs`, `movement_morale_tests.cjs`, `deployment_general_tests.cjs`, `combat_morale_tests.cjs`: source-clause representative tests.
 - `verify_v48c.cjs`: previous consolidated runner, 188 checks, seven historical FV pairs, 1120 diagnostic simulations at 40 seeds/policy/interface.
-- `cannae_source_replay.cjs`, `historical_cannae.cjs`: direct source replay through Punic turn 3, separate fixed turn-2 scenario.
+- `cannae_source_replay.cjs`, `historical_cannae.cjs`: complete published four-turn source replay as of v48f, separate fixed turn-2 scenario.
 - `manual_session.cjs`, `manual_cli.cjs`: transactional manual play, explicit combat decisions, JSON console, saved transcript/replay.
-- `setup_morale_tests.cjs`, `manual_session_tests.cjs`, `manual_cli_tests.cjs`, `verify_v48d.cjs`: current consolidated 253-check regression and partial source replay suite.
+- `setup_morale_tests.cjs`, `manual_session_tests.cjs`, `manual_cli_tests.cjs`, `verify_v48d.cjs`: original v48d consolidated regression runner (now dynamically includes extended replay; see v48f).
 ```sh
 node evs/lb/verify_v48d.cjs
 node evs/lb/cannae_source_replay.cjs
