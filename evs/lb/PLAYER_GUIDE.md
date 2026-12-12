@@ -1,6 +1,6 @@
-# Playing the EVS campaign — v0.54a
+# Playing the EVS campaign — v55b
 
-This is a shared-screen/manual campaign player, not a strategy AI. You can operate both sides yourself or share the keyboard with a friend. The current demo is artificial; the historical EVS scenario is Step 8.
+This is a shared-screen/manual campaign player, not a strategy AI. You can operate both sides yourself or share the keyboard with a friend. The EVS scenario starts in March S.A. 1693 using the conserved roster and provisional geography/mobilisation/supply. The separate demo is artificial. See the [release report](../runs/2026-12-12-v55b-evs-opening-alpha.md) for assumptions and verification limits.
 
 ## Launch
 
@@ -8,11 +8,14 @@ From a local checkout of the research branch:
 ```sh
 git switch research/evs-v43-composition
 git pull
-node evs/lb/play_campaign.cjs --demo
+node evs/lb/play_campaign.cjs --evs
 ```
 Requires Node.js 18+; no npm install. Use numbers shown in menus. Enter accepts a displayed default, n/p changes page, /text filters a list, ! cancels. Errors leave authoritative state unchanged. Read the preview and confirm before committing orders.
 
-## Your first march
+For a reproducible pristine strategic opening save, run `node evs/lb/evs_opening_v55a.cjs EVS-1693-opening.json`; alternatively save the player workspace from the menu. Inspect the opening overview, faction map and regional armies before committing moves. Most assets are inactive regional reserves; recruit and muster explicitly, plan freight and supply. Delayed Númenórean relief becomes recruitable in March S.A. 1700 and requires sponsor supplies.
+
+## Your first march (optional artificial tutorial)
+Run `node evs/lb/play_campaign.cjs --demo` for this example only.
 1. Overview: find elves at 0,0 and orcs at 3,0.
 2. Switch faction to Lindon or remain Referee. Map: select a center hex and radius. Each hex shows terrain, faction control code, coordinate, settlement (S) and army (A).
 3. Issue order → march → elves → destination 3,0. Review route cost and affordable prefix; choose how many hexes to march. Confirm. The army stops at the defended fort.
