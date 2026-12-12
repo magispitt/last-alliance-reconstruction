@@ -48,14 +48,15 @@ function buildBoard(core){
     if(zone!==null||i!==0||discount)fail("deployment must begin activation");
     let row=backrow(side),z=a.zone,col=z%5;let forwardDir=forward(side),allFast=us.every(u=>["HC","LC","CH"].includes(parent(u)));
     if(!valid(z)||Math.floor(z/5)!==row)fail("not deployment row");
-    let wide=(s.turn===1||s.surprised?.[side])&&allFast;
-    if(col===0||col===4){if(!wide||a.facing!==(col===0?3:1))fail("wing deployment only mounted facing out")}
-    else if((s.turn!==1&&!s.surprised?.[side]&&col!==2)||a.facing!==forwardDir)fail("invalid rear deployment");
+    let wide=s.turn===1||s.surprised?.[side];
+    if(col===0||col===4||(!wide&&col!==2))fail("invalid rear deployment zone");
+    let sideways=wide&&allFast&&(col===1&&a.facing===3||col===3&&a.facing===1);
+    if(a.facing!==forwardDir&&!sideways)fail("invalid rear deployment facing");
     facing=a.facing;
     if(s.surprised?.[side]&&((s.deployedWeight?.[side]??0)+us.reduce((n,u)=>n+(s.turn===1&&["HI","EL"].includes(parent(u))?2:1),0)>4))fail("surprise deployment cap");
     enter(z);pay(us.map(()=>has(s,z,["camp"])&&!has(s,z,["fortifiedCamp"])?0:1));moved=true;
    } else if(a.kind==="turn"){
-    if(zone===null||specialDeploy)fail("cannot turn here");
+    if(zone===null||specialDeploy&&parent(us[0])==="LI")fail("cannot turn here");
     if(![0,1,2,3].includes(a.facing)||a.facing===facing)fail("bad facing");
     if(enteredOccupied&&mustAlign!==null&&a.facing!==mustAlign)fail("must align with occupied zone");
     let old=facing,newf=a.facing,delta=(newf-old+4)%4;
@@ -87,13 +88,13 @@ function buildBoard(core){
   return{side,ids,cost,zone,facing,moved,turned,attack,exit,remainingMoves:left,visits,deployed,mode};
  }
  function generalExemption(g){return ({U:1,T:2,A:2,I:4,B:4})[g.code[0]]}
- function rally(g,u,roll,{ownGuard=false,enemyTurn=true,ownAllOut=false,eligible=true}={}){
+ function rally(g,u,roll,{ownGuard=false,leaderHasHopliteGuard=false,enemyTurn=true,ownAllOut=false,eligible=true}={}){
   let leader=g.code[1]==="L",q=g.code[0],allowed=g.status==="active"&&!g.closeShave&&q!=="T"&&enemyTurn&&!ownAllOut&&eligible&&!levy(u)&&!["LI","EL"].includes(parent(u))&&sub(u)!=="SCH"&&(leader||u.status==="spent");
   if(!allowed)return{allowed:false,success:false,killed:false,closeShave:false,mandatory:false};
   let killed=leader?roll===2||roll===3&&["U","A"].includes(q):roll<=3||roll===4&&["U","A"].includes(q);
   let closeShave=leader&&roll===3&&["I","B"].includes(q);
   let target=({U:10,A:9,I:9,B:8})[q];
-  return{allowed:true,success:!killed&&roll>=target,killed,closeShave,mandatory:leader&&ownGuard};
+  return{allowed:true,success:!killed&&roll>=target,killed,closeShave,mandatory:leader&&(ownGuard||leaderHasHopliteGuard&&sub(u)==="HO")};
  }
  function leaderGuardBonus(g,u){return generalExemption(g)>=2*core.bonusCost(u,true)?2:generalExemption(g)>=core.bonusCost(u,true)?1:0}
  return {step,near,cap,movementCost,activationPlan,generalExemption,rally,leaderGuardBonus};
