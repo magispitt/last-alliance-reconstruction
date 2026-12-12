@@ -14,6 +14,8 @@ Sabin-first EVS prototype, **not a complete or historically validated implementa
 - `campaign_availability.cjs`, `availability_tests.cjs`: exclusive profile-level readiness/medical/capture states and explicitly adjudicated dated return-to-duty events; no automatic recovery or campaign mutation.
 - `withdrawal_exposure_diagnostics.cjs`, `departure_casualty_sensitivity.cjs`: mixed-arms and deliberate withdrawal experiments, recorded hits vs all-out and cause-aware rate sensitivity, no pursuit surcharge.
 - `campaign_muster.cjs`: disjoint reported/adjudicated counts and explicit batch medical/muster events, date passage without healing.
+- `special_asset_scale.cjs`, `special_asset_extensions.cjs`: Mûmak/chariot scale and source packet conservation, counterfactual escorts, separate crew and asset readiness; other giant/beast scales hypothetical.
+- `special_native_trials.cjs`, `verify_v47k.cjs`: equal-FV native analogue diagnostics and reproducible verification.
 ```sh
 node evs/lb/benchmark.cjs 200
 node evs/lb/manual_tests.cjs
@@ -25,6 +27,9 @@ node evs/lb/tactical_casualty_sensitivity.cjs
 node evs/lb/casualty_uncertainty_diagnostics.cjs
 node evs/lb/withdrawal_exposure_diagnostics.cjs 20
 node evs/lb/departure_casualty_sensitivity.cjs
+node evs/lb/special_asset_scale.cjs
+node evs/lb/special_native_trials.cjs 20
+node evs/lb/verify_v47k.cjs
 ```
-Latest [v47j mixed arms, withdrawal and muster](../runs/2026-12-11-v47j-lb-mixed-arms-withdrawal-muster.md), [diagnostics](../reference/v47j_withdrawal_exposure_diagnostics.json), [muster fixture](../reference/v47j_muster_fixture.json). Earlier [v47i tactical uncertainty and availability](../runs/2026-12-11-v47i-lb-tactical-uncertainty-availability.md), [verification](../reference/v47i_verification.json). Earlier [v47h historical fatality calibration](../runs/2026-12-11-v47h-lb-historical-casualty-calibration.md), [calibration data](../reference/v47h_lb_casualty_calibration.json), [historical samples](../reference/v47h_lb_historical_casualty_samples.json). Earlier [v47f checkpoint](../runs/2026-12-11-v47f-lb-generals-historical-campaign.md), [verification](../reference/v47f_lb_verification.json), [scale eligibility](../reference/v47f_lb_scale_eligibility.json). Earlier [v47e checkpoint](../runs/2026-12-11-v47e-lb-native-engine.md).
+Latest [v47k special asset scaling and native trials](../runs/2026-12-11-v47k-lb-special-asset-native-trials.md), [verification](../reference/v47k_verification.json). Earlier [v47j mixed arms, withdrawal and muster](../runs/2026-12-11-v47j-lb-mixed-arms-withdrawal-muster.md), [diagnostics](../reference/v47j_withdrawal_exposure_diagnostics.json), [muster fixture](../reference/v47j_muster_fixture.json). Earlier [v47i tactical uncertainty and availability](../runs/2026-12-11-v47i-lb-tactical-uncertainty-availability.md), [verification](../reference/v47i_verification.json). Earlier [v47h historical fatality calibration](../runs/2026-12-11-v47h-lb-historical-casualty-calibration.md), [calibration data](../reference/v47h_lb_casualty_calibration.json), [historical samples](../reference/v47h_lb_historical_casualty_samples.json). Earlier [v47f checkpoint](../runs/2026-12-11-v47f-lb-generals-historical-campaign.md), [verification](../reference/v47f_lb_verification.json), [scale eligibility](../reference/v47f_lb_scale_eligibility.json). Earlier [v47e checkpoint](../runs/2026-12-11-v47e-lb-native-engine.md).
 No fantasy changes enabled. VP is diagnostic, not campaign adjudication. Do not use sandbox outcomes or uncalibrated casualty rates to update EVS inventories.
