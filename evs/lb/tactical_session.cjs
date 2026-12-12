@@ -13,6 +13,7 @@ function build(A,S){
    case "allOut":return prompt.context.attacker.side;
    case "advance":return s.side;
    case "rally":return prompt.context.general.side;
+   case "support":return prompt.context.side;
    case "defender":case "lead":return prompt.context.eligible[0].side;
    case "die":return null;
    default:throw Error("unknown prompt owner "+prompt.kind);
@@ -51,3 +52,5 @@ function build(A,S){
  return {apply,next,auto,owner};
 }
 module.exports=build(require("./tactical_ai.cjs"),require("./manual_session.cjs"));
+
+module.exports.withSession=(A,S)=>build(A,S);
