@@ -6,6 +6,7 @@ const effects={
  giant:{perM:50,offense:true,defense:false,cost:1,range:0},
  beast:{perM:250,offense:true,defense:false,cost:1,range:0},
  flyer:{perM:10,offense:true,defense:false,cost:1,range:1},
+ mountedFlight:{perM:null,offense:true,defense:false,cost:1,range:1,chargesPerAsset:1},
  swarm:{perM:10,offense:false,defense:true,cost:0,range:0},
  artillery:{perM:10,offense:true,defense:false,cost:1,range:0,stationary:true},
  magic:{perM:10,offense:true,defense:true,cost:1,range:0},
@@ -22,7 +23,7 @@ function special(r){
  if(["pack","werewolf"].includes(r.id))return{kind:"beast",modes:["counter","support","encounter"]};
  if(r.id==="marauder")return{kind:"marauder",modes:["support","encounter"],effect:"eliteBeast"};
  if(r.id==="mumcrew")return{kind:"crew",modes:["package"]};
- if(r.unit==="engine")return r.id==="ram"?{kind:"ram",modes:["siege","encounter"]}:{kind:"artillery",modes:["support","siege","encounter"],crewPer:crewPer[r.id],requiresTroll:r.id==="cat"};
+ if(r.unit==="engine")return r.id==="ram"?{kind:"ram",modes:["siege","encounter"],crewPer:crewPer[r.id]}:{kind:"artillery",modes:["support","siege","encounter"],crewPer:crewPer[r.id],requiresTroll:r.id==="cat"};
  throw Error("unclassified special asset "+r.id);
 }
 function independent(r){
@@ -46,6 +47,11 @@ function catalog(ledger){
  for(let f of ledger.factions){
   for(let r of f.nativeAssets)add({id:"native:"+f.faction+":"+r.row,sourceRow:r.row,faction:f.faction,profile:r.id,label:r.role,quantity:r.quantity,kind:r.type==="IEL"?"mumak":"chariot",code:r.type,crewPer:crewPer[r.id],modes:["counter","encounter"],conditional:false});
   for(let r of f.specialAssets)add({id:"special:"+f.faction+":"+(r.source??"main")+":"+r.row,sourceRow:r.row,faction:f.faction,profile:r.id,label:r.role,quantity:r.quantity,conditional:false,...special(r)});
+  // These companion rows are derived from the already conserved personnel pools;
+  // they are not added to ordinary combat manpower or new gross inventory.
+  for(let r of [...f.nativeAssets.filter(r=>r.type==="ACH"),...f.specialAssets.filter(r=>r.unit==="engine")]){
+   add({id:"crew:"+f.faction+":"+r.row,sourceRow:r.row,faction:f.faction,profile:r.id,label:r.role+" existing support crew",quantity:r.quantity*crewPer[r.id],kind:"crew",modes:["package"],conditional:false,derived:true});
+  }
   for(let r of f.heroes){
    let name=r.role.split(" (")[0],g=ledger.generals.find(g=>g[0]===name),magic=["Sauron","Galadriel","Elrond","Celebrimbor","Glorfindel"].includes(name);
    add({id:"hero:"+f.faction+":"+r.row,sourceRow:r.row,faction:f.faction,profile:r.id,label:r.role,quantity:r.quantity,kind:"hero",generalCode:g?.[1]??null,generalNote:g?.[3]??null,magic,modes:[...(g?["general"]:[]),...(magic?["support"]:[]),"encounter"],conditional:false});
@@ -77,11 +83,20 @@ function prepare(ledger,config,request){
    let n=(used.get(r.id)??0)+p.quantity;ok(n<=c.quantity,"stock overallocated "+r.id);used.set(r.id,n);return{...r,quantity:p.quantity};
   });
  }
+ function takeCrew(a,p,crew){
+  const t=take(a.crewParts,a.side,"package");
+  ok(t.every(x=>x.kind==="crew")&&t.reduce((n,x)=>n+x.quantity,0)===crew,"crew quantity mismatch");
+  for(let r of p){let matched=t.filter(x=>x.faction===r.faction&&(r.kind==="mumak"?x.profile==="mumcrew":x.profile===r.profile&&x.sourceRow===r.sourceRow));
+   let expected=p.filter(x=>x.faction===r.faction&&(r.kind==="mumak"||x.sourceRow===r.sourceRow)).reduce((n,x)=>n+x.quantity*x.crewPer,0);
+   ok(matched.reduce((n,x)=>n+x.quantity,0)===expected,"crew not from matching source pool");
+  }
+  return t;
+ }
  function target(id,side){let u=units.find(u=>u.id===id);ok(u&&u.side===side,"missing/wrong-side host");return u}
- function support(id,kind,host,parts,q,boundGeneral=null){
+ function support(id,kind,host,parts,q,boundGeneral=null,allocationId=id){
   ok(!supports.some(s=>s.id===id)&&host&&!host.evsAsset,"invalid support host");let charges=budget(kind,q,M);
   ok(charges>0,"below whole support charge at this scale; use smaller encounter or retain reserve");
-  supports.push({id,kind,host:host.id,side:host.side,parts:clone(parts),quantity:q,budget:charges,boundGeneral});
+  supports.push({id,allocationId,kind,host:host.id,side:host.side,parts:clone(parts),quantity:q,budget:charges,boundGeneral});
  }
  for(let a of request.allocations){
   ok(typeof a.id==="string"&&a.id&&!targets.has(a.id)&&[0,1].includes(a.side),"duplicate allocation or invalid side");targets.add(a.id);
@@ -89,27 +104,29 @@ function prepare(ledger,config,request){
   let record={id:a.id,mode:a.mode,side:a.side,parts:p,quantity:q};
   if(a.mode==="counter"){
    let u=target(a.target,a.side);ok(!u.evsAsset&&!supports.some(s=>s.host===u.id),"counter reused or already a support host");
-   let nominal,crew=0,escort=0,draught=null;
+   let nominal,crew=0,escort=0,draught=null,packageParts=[];
    if(kind==="giant"||kind==="beast"){ok(u.code===codeOf[kind],"wrong creature analogue");nominal=effects[kind].perM*M;}
    else{
     ok((kind==="mumak"&&u.code==="IEL")||(kind==="chariot"&&u.code==="ACH"),"wrong native asset analogue");
     let ratio=R.ratio(u.code,M,{allowExtrapolation:true,escorted:!!a.escorted,horsesPerVehicle:a.horsesPerVehicle});
     nominal=kind==="mumak"?ratio.elephants:ratio.chariots;crew=q*p[0].crewPer;
     ok(a.crewConfirmed===crew&&typeof a.crewEvidence==="string"&&a.crewEvidence.trim(),"exact crew confirmation required");
+    packageParts=takeCrew(a,p,crew);
     if(kind==="chariot"){draught=q*a.horsesPerVehicle;ok(a.draughtConfirmed===draught&&typeof a.draughtEvidence==="string"&&a.draughtEvidence.trim(),"explicit draft team confirmation required")}
     if(a.escorted){ok(kind==="mumak","only elephants escorted");escort=q*50;ok(a.escortConfirmed===escort&&a.escortsDeducted===true&&typeof a.escortEvidence==="string"&&a.escortEvidence.trim(),"escort deduction must be explicit")}
    }
    let distortion=q/nominal-1,tolerance=request.maxDistortion??0;ok(Number.isFinite(tolerance)&&tolerance>=0&&tolerance<=.25&&Math.abs(distortion)<=tolerance+1e-9,"packet outside explicit scale tolerance");
-   record={...record,target:u.id,nominal,distortion,crew,draught,escort,crewEvidence:a.crewEvidence??null,draughtEvidence:a.draughtEvidence??null,escortEvidence:a.escortEvidence??null};
+   record={...record,target:u.id,nominal,distortion,crew,draught,escort,packageParts,crewEvidence:a.crewEvidence??null,draughtEvidence:a.draughtEvidence??null,escortEvidence:a.escortEvidence??null};
    u.evsAsset={id:a.id,kind,quantity:q};u.experimentalCreature={kind,quantity:q,stockId:a.id};packets.push(record);
   }else if(a.mode==="support"){
    let u=target(a.target,a.side),effect=kind;
    if(kind==="hero"){ok(p.every(x=>x.magic)&&q===1,"only one eligible named hero as support");effect="heroMagic"}
+   if(["giant","artillery"].includes(kind))ok(C.type(u)==="HI","giants and artillery support require a heavy-infantry host");
    if(kind==="magic"){ok(a.includedInHost===true&&p.every(x=>x.includedInOrdinary),"embedded specialists must already belong to host manpower")}
    if(kind==="artillery"){
-    let crew=p.reduce((n,x)=>n+x.quantity*x.crewPer,0);ok(a.crewConfirmed===crew&&typeof a.crewEvidence==="string"&&a.crewEvidence.trim(),"artillery crew confirmation required");record.crew=crew;record.crewEvidence=a.crewEvidence;
+    let crew=p.reduce((n,x)=>n+x.quantity*x.crewPer,0);ok(a.crewConfirmed===crew&&typeof a.crewEvidence==="string"&&a.crewEvidence.trim(),"artillery crew confirmation required");record.crew=crew;record.crewEvidence=a.crewEvidence;record.packageParts=takeCrew(a,p,crew);
     let trolls=p.filter(x=>x.requiresTroll).reduce((n,x)=>n+x.quantity,0);
-    if(trolls){let t=take(a.trollParts,a.side,"support");ok(t.every(x=>x.kind==="giant"&&x.profile==="troll")&&t.reduce((n,x)=>n+x.quantity,0)===trolls,"one existing Mordor Troll per catapult");record.packageParts=t;}
+    if(trolls){let t=take(a.trollParts,a.side,"support");ok(t.every(x=>x.kind==="giant"&&x.profile==="troll")&&t.reduce((n,x)=>n+x.quantity,0)===trolls,"one existing Mordor Troll per catapult");record.packageParts.push(...t);}
    }
    if(kind==="marauder"){
     let t=take(a.riderParts,a.side,"package");ok(t.every(x=>x.kind==="marauderCrew")&&t.reduce((n,x)=>n+x.quantity,0)===q*3,"three existing riders per Marauder");record.packageParts=t;effect="eliteBeast";
@@ -119,10 +136,17 @@ function prepare(ledger,config,request){
    ok(kind==="hero"&&q===1&&p[0].generalCode,"invalid named general");
    let g=generals.find(g=>g.id===a.target);ok(g&&g.side===a.side&&!assignments.some(x=>x.mode==="general"&&x.target===g.id),"invalid/reused general");
    ok(g.code===p[0].generalCode||p[0].label==="Sauron"&&g.code==="IC","general grade not in prior proposal");record.target=g.id;
-   if(a.magicHost!==undefined){ok(p[0].magic,"hero has no magic proposal");let u=target(a.magicHost,a.side);support(a.id+":magic","heroMagic",u,p,1,g.id);record.magicHost=u.id}
-   if(a.mountParts){let t=take(a.mountParts,a.side,"package");ok(t.length===1&&t[0].kind==="mount"&&t[0].quantity===1&&a.riderEligibleConfirmed===true,"conditional mount requires explicit eligible rider");record.packageParts=t;ok(a.magicHost===undefined,"one exceptional support mode per general");let u=target(a.flightHost,a.side);support(a.id+":flight","flyer",u,t,1,g.id);}
-  }else if(a.mode==="embedded"){ok(a.includedInHost===true,"embedded asset already included, not a second unit");record.target=target(a.target,a.side).id;}
-  else if(a.mode==="encounter"||a.mode==="siege"){ok(["SBG","WotR"].includes(a.system)&&typeof a.reason==="string"&&a.reason.trim(),"explicit encounter/siege handoff");record.system=a.system;record.reason=a.reason;}
+   if(a.magicHost!==undefined){ok(p[0].magic,"hero has no magic proposal");let u=target(a.magicHost,a.side);support(a.id+":magic","heroMagic",u,p,1,g.id,a.id);record.magicHost=u.id}
+   if(a.mountParts){let t=take(a.mountParts,a.side,"package");ok(t.length===1&&t[0].kind==="mount"&&t[0].quantity===1&&a.riderEligibleConfirmed===true&&typeof a.mountEvidence==="string"&&a.mountEvidence.trim(),"conditional mount requires explicit eligible rider evidence");record.packageParts=t;ok(a.magicHost===undefined,"one exceptional support mode per general");let u=target(a.flightHost,a.side);support(a.id+":flight","mountedFlight",u,t,1,g.id,a.id);record.flightHost=u.id;record.mountEvidence=a.mountEvidence;}
+  }else if(a.mode==="embedded"){ok(a.includedInHost===true,"embedded asset already included, not a second unit");let u=target(a.target,a.side);if(kind==="pairedMount"){ok(["HC","LC"].includes(C.type(u)),"mounts require mounted counter");ok(!assignments.some(x=>x.mode==="embedded"&&x.target===u.id&&x.parts[0].kind==="pairedMount"),"duplicate mount allocation to counter");let nominal=R.ratio(u.code,M,{allowExtrapolation:true}).riders;ok(q<=nominal*(1+(request.maxDistortion??0)),"too many mounts for counter");}record.target=u.id;}
+  else if(a.mode==="encounter"||a.mode==="siege"){ok(["SBG","WotR"].includes(a.system)&&typeof a.reason==="string"&&a.reason.trim(),"explicit encounter/siege handoff");record.system=a.system;record.reason=a.reason;
+   if(kind==="ram"||kind==="artillery"||kind==="mumak"||kind==="chariot"){
+    let crew=p.reduce((n,x)=>n+x.quantity*x.crewPer,0);ok(a.crewConfirmed===crew&&typeof a.crewEvidence==="string"&&a.crewEvidence.trim(),"explicit encounter crew required");record.crew=crew;record.crewEvidence=a.crewEvidence;record.packageParts=takeCrew(a,p,crew);
+    let trolls=p.filter(x=>x.requiresTroll).reduce((n,x)=>n+x.quantity,0);if(trolls){let t=take(a.trollParts,a.side,"support");ok(t.every(x=>x.kind==="giant"&&x.profile==="troll")&&t.reduce((n,x)=>n+x.quantity,0)===trolls,"one existing Troll per catapult");record.packageParts.push(...t);}
+    if(kind==="chariot"){ok([2,4].includes(a.horsesPerVehicle)&&a.draughtConfirmed===q*a.horsesPerVehicle&&typeof a.draughtEvidence==="string"&&a.draughtEvidence.trim(),"explicit encounter draft team required");record.draught=a.draughtConfirmed;record.draughtEvidence=a.draughtEvidence}
+   }
+   if(kind==="marauder"){let t=take(a.riderParts,a.side,"package");ok(t.every(x=>x.kind==="marauderCrew")&&t.reduce((n,x)=>n+x.quantity,0)===q*3,"three existing riders per Marauder");record.packageParts=t;}
+  }
   else if(a.mode==="reserve"){record.reason=a.reason??"not field deployed";}
   else throw Error("package source must be assigned through its consuming asset");
   assignments.push(record);
@@ -136,7 +160,7 @@ function prepare(ledger,config,request){
 }
 function disposition(state){
  ok(state.ended&&state.evsTactical,"completed adapted battle required");let m=state.evsTactical;
- return {assignments:m.assignments.map(a=>({...clone(a),tacticalStatus:a.target?(a.mode==="general"?state.generals.find(g=>g.id===a.target)?.status:state.units.find(u=>u.id===a.target)?.status)??null:null,assetFate:"unassessed",supportUsed:m.supports.filter(s=>s.id===a.id||s.id.startsWith(a.id+":")).reduce((n,s)=>n+s.used,0)})),audit:clone(m.audit),note:"No deaths, injuries, crew losses, mount losses or campaign availability inferred."};
+ return {assignments:m.assignments.map(a=>({...clone(a),tacticalStatus:a.target?(a.mode==="general"?state.generals.find(g=>g.id===a.target)?.status:state.units.find(u=>u.id===a.target)?.status)??null:null,assetFate:"unassessed",supportUsed:m.supports.filter(s=>s.allocationId===a.id).reduce((n,s)=>n+s.used,0)})),audit:clone(m.audit),note:"No deaths, injuries, crew losses, mount losses or campaign availability inferred."};
 }
 module.exports={catalog,effects,budget,prepare,disposition};
 if(require.main===module){const fs=require("node:fs"),ledger=require("../reference/v47a_lb_reconstruction.json");if(!process.argv[2])process.stdout.write(JSON.stringify(catalog(ledger),null,2)+"\n");else{let x=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));process.stdout.write(JSON.stringify(prepare(ledger,x.config,x.request),null,2)+"\n")}}
