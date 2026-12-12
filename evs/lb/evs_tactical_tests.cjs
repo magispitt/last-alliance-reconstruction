@@ -85,6 +85,14 @@ function tests(T,R,G,base,A,S,Q,O,ledger,make){
  let flying=G.create(flight);ok("explicit rider-bound flight has one charge and no new counter",flying.evsTactical.supports.find(x=>x.kind==="mountedFlight").budget===1&&flying.units.length===art.config.units.length);
  let hero=mutate(art,(c,r)=>{let a=get(r,"elrond"),h=rows.find(x=>x.label==="Gil-galad");r.commitments.find(x=>x.stockId===a.parts[0].stockId).stockId=h.id;a.parts[0].stockId=h.id;delete a.magicHost;a.heroicHost="0:0";a.target="Gil-galad";c.generals[0].id="Gil-galad"});
  ok("nonmagical commander heroic power is distinct",G.create(hero).evsTactical.supports.some(x=>x.kind==="heroCombat"&&x.boundGeneral==="Gil-galad"));
+ // A flying detachment may support an adjacent zone, but only once per half-turn.
+ s=G.create(supp.config);G.begin(s,6);a=unit(s,"0:0");d=unit(s,"1:0");R.beforeAttack(s,a,d,c,0,x=>x.side===0?"eagles":null);
+ let nextA=unit(s,"0:4"),nextD=unit(s,"1:4");
+ ok("one flying detachment cannot support multiple zones in same half-turn",!R.candidates(s,nextA,nextD,c,0,0).some(x=>x.id==="eagles"));
+ s.serial++;ok("flyer available in adjacent zone next half-turn",R.candidates(s,nextA,nextD,c,0,0).some(x=>x.id==="eagles"));
+ let lines=['{"kind":"auto"}','{"kind":"save","path":"adapted.json"}','{"kind":"quit"}'],writes=[],doc,cli=require("./tactical_cli.cjs"),cliSession=S.create(art.config);
+ cli(S,Q,A,cliSession,{read:()=>lines.shift()??null,write:t=>writes.push(t),save:(p,d)=>{doc=d},die:A.dice(1234)},{aiSides:[0,1]});
+ ok("adapted console auto/save exact replay",cliSession.state.ended&&doc&&eq(S.exportSession(S.replay(doc)),doc)&&!writes.some(x=>x.startsWith("Rejected:")));
  return checks;
 }
 module.exports=tests;
