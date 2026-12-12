@@ -24,7 +24,7 @@ function authorize(w,e){
  }
 }
 function order(w,ledger,refs,input){
- let e={...cp(input),id:input.id??"order-"+(w.state.events.length+1),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
+ let e={...cp(input),id:input.id??(()=>{let n=w.state.events.length+1;while(w.state.events.some(e=>e.id==="order-"+n))n++;return "order-"+n})(),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
  authorize(w,e);let state=S.apply(w.state,ledger,refs,e);
  return {...w,state,drafts:w.drafts.filter(d=>find(state.engagements,d.id)?.status==="reserved")}
 }
@@ -66,6 +66,34 @@ function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",
  for(let c of m.components){let g=mapping.get(c.stockId);if(c.riderComponent)g=componentGroups[c.riderComponent];ok(g,"guided component mapping failed");componentGroups[c.id]=g}
  return {request,allocation,manifest:m,componentGroups,groups:[...new Set(mapping.values())]}
 }
+// Guided local tabletop selection, including embedded roles, named heroes
+// and standalone creatures. Multipart companion membership is explicit.
+function tabletopRequest(w,ledger,system,id,hex,selected,packages=[],muster=false){
+ ok(["SBG","WotR"].includes(system),"tabletop system required");
+ let s=w.state,T=require("./evs_tactical_manifest.cjs"),cat=T.catalog(ledger),ordinary=[],allocations=[],commitments=[],links={},draftTeams={},mapping=new Map(),used=new Map(),groupMap=new Map();
+ function get(x){let l=lot(s,x.lotId),c=l&&find(s.roster.cohorts,l.cohortId);ok(l?.status==="ready"&&l.place?.startsWith("group:")&&group(s,l.place.slice(6))?.hex===hex&&nat(x.quantity)&&x.quantity>0&&[0,1].includes(x.side),"local ready selection required");
+  let n=(used.get(l.id)??0)+x.quantity;ok(n<=l.quantity,"selected lot overdraw");used.set(l.id,n);return {l,c,g:l.place.slice(6)}}
+ function setGroup(stock,g,side){let k=JSON.stringify([stock,side]),old=groupMap.get(k);ok(!old||old===g,"same source must be in one participating group; merge first");groupMap.set(k,g)}
+ function addSpecial(stock,quantity,side,g){let r=find(cat,stock);ok(r,"unknown special stock");let p=commitments.find(x=>x.stockId===stock);ok(!p||p.side===side,"same source on opposing sides");if(p)p.quantity+=quantity;else commitments.push({stockId:stock,quantity,side,locationEvidence:"Explicit local ready lot selection",mobilizationConfirmed:true});setGroup(stock,g,side);return {stockId:stock,quantity}}
+ for(let x of selected){let {l,c,g}=get(x);ok(c.code&&(c.kind==="ordinary"||c.roleStockId),"select ordinary/embedded personnel");
+  let p=ordinary.find(x=>x.stockId===c.stockId);ok(!p||p.side===x.side,"same stock on opposing sides");if(p)p.quantity+=x.quantity;else ordinary.push({stockId:c.stockId,quantity:x.quantity,side:x.side,...(["HC","LC","CA"].includes(c.code.slice(1))?{mountReadinessConfirmed:muster}:{})});setGroup(c.stockId,g,x.side);
+  if(c.roleStockId){let a=allocations.find(a=>a.parts[0].stockId===c.roleStockId&&a.side===x.side);if(!a){a={id:"role-"+(allocations.length+1),mode:"encounter",side:x.side,system,reason:"Explicit local specialist",parts:[{stockId:c.roleStockId,quantity:0}]};allocations.push(a)}
+   a.parts[0].quantity+=x.quantity;addSpecial(c.roleStockId,x.quantity,x.side,g);
+   let k=JSON.stringify([a.id,c.roleStockId]),ls=links[k]??[],row=JSON.stringify(["ordinary",null,c.stockId,ordinary.indexOf(ordinary.find(p=>p.stockId===c.stockId))]);let old=ls.find(l=>l.componentId===row);if(old)old.quantity+=x.quantity;else ls.push({componentId:row,quantity:x.quantity});links[k]=ls
+  }
+ }
+ for(let p of packages){let x=p.primary,{c,g}=get(x),r=find(cat,c.stockId);ok(r?.modes.includes("encounter")&&!r.includedInOrdinary,"primary requires encounter-capable special source");
+  let a={id:p.id??"asset-"+(allocations.length+1),side:x.side,mode:"encounter",system,reason:p.reason??"Explicit local special asset",parts:[addSpecial(c.stockId,x.quantity,x.side,g)]};
+  for(let [k,kind] of [["crewParts","crew"],["trollParts","giant"],["riderParts","marauderCrew"]])if(p[k]?.length){a[k]=p[k].map(y=>{let z=get({...y,side:x.side});ok(z.c.kind===kind&&z.g===g,"package companion must be co-located in same army");return addSpecial(z.c.stockId,y.quantity,x.side,g)})}
+  if(r.crewPer){a.crewConfirmed=x.quantity*r.crewPer;a.crewEvidence=p.evidence}
+  if(r.kind==="chariot"){let y=p.draft,z=get({...y,side:x.side});ok(z.c.kind==="draft"&&z.g===g,"local draft pool required");a.horsesPerVehicle=p.horsesPerVehicle;a.draughtConfirmed=y.quantity;a.draughtEvidence=p.evidence;draftTeams[a.id]={stockId:z.c.stockId,quantity:y.quantity,faction:z.c.faction,evidence:p.evidence};setGroup(z.c.stockId,g,x.side)}
+  if(p.parentEncounter)a.parentEncounter=p.parentEncounter;
+  allocations.push(a)
+ }
+ let request={system,id,day:s.day,location:hex,ordinary,specialCommitments:commitments,specialAllocations:allocations,options:{embeddedLinks:links,draftTeams}},m=U.buildManifest(ledger,request),componentGroups={};
+ for(let c of m.components){let g=c.riderComponent?componentGroups[c.riderComponent]:groupMap.get(JSON.stringify([c.roleStockId??c.stockId,c.side]));ok(g,"unmapped special component");componentGroups[c.id]=g}
+ return {request,manifest:m,componentGroups,groups:[...new Set(Object.values(componentGroups))]}
+}
 function tactical(config){
  let M=require("./manual_session.cjs"),A=require("./tactical_ai.cjs"),Q=require("./tactical_session.cjs");
  if(config.evsTactical){let G=require("./native_game.cjs").withExperiment(require("./evs_tactical_rules.cjs"));M=M.withGame(G);A=A.withGame(G);Q=Q.withSession(A,M)}
@@ -99,4 +127,4 @@ function replay(ledger,refs,w){
  for(let d of w.drafts){ok(!find(x.drafts,d.id),"duplicate draft");x=startDraft(x,d.id);for(let a of d.actions)x=draft(x,d.id,a,refs)}
  ok(same(x,w),"workspace snapshot/draft journal mismatch");return x
 }
-module.exports={create,select,order,lots,map,manifest,battleOrder,ordinaryRequest,tactical,startDraft,draft,settle,replay};
+module.exports={create,select,order,lots,map,manifest,battleOrder,ordinaryRequest,tabletopRequest,tactical,startDraft,draft,settle,replay};
