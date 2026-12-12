@@ -83,7 +83,7 @@ function build(C,B,G,O){
   let enemy=1-i,opportunities=s.units.filter(u=>alive(u)&&u.side===i&&valid(u.zone)&&!s.previousAttacks.includes(u.zone)&&at(s,front(s,u),enemy).length).length;
   return s.turn>=3&&(opportunities>=2||s.turn>=5);
  }
- function beginOptions(s,side){let g=gs(s,side).filter(g=>!g.shavePending).sort((a,b)=>B.generalExemption(b)-B.generalExemption(a))[0];return {...(wantsReverse(s,side)?{reverse:true}:{}),...(g?{exemptionGeneral:g.id}:{})}}
+ function beginOptions(s,side,weatherRoll){if(s.dust&&s.orderIndex===0&&s.turn>1&&Number.isInteger(weatherRoll))side=(weatherRoll>=4?[...s.scenarioOrder].reverse():s.scenarioOrder)[0];let g=gs(s,side).filter(g=>!g.shavePending).sort((a,b)=>B.generalExemption(b)-B.generalExemption(a))[0];return {...(wantsReverse(s,side)?{reverse:true}:{}),...(g?{exemptionGeneral:g.id}:{})}}
  function groupCandidates(s,us){
   let out=[],seen=new Set(),add=a=>{if(!a.length)return;let k=a.map(u=>u.id).sort().join("|");if(!seen.has(k)){seen.add(k);out.push(a)}};
   let guard=u=>gs(s,u.side).some(g=>g.guardId===u.id),key=u=>u.code+":"+u.status+":"+guard(u)+":"+(s.startLeads[u.zone]===u.id);
@@ -199,18 +199,18 @@ function build(C,B,G,O){
   for(let x of ranked){let t=clone(s);try{let c=x.command;if(c.kind==="activate")G.activate(t,c.ids,c.actions,c.options);else G.moveCommander(t,c.id,c.zone);return {...x,considered,legalCandidates:ranked.length}}catch{}}
   return {command:{kind:"finish"},score:0,considered,legalCandidates:ranked.length};
  }
- function takeTurn(s,die,opt={}){
+ function takeTurn(s,die,opt={},defense={}){
   opt=options(opt);let actions=0,attacks=0,hits=0,trace=[];
   while(!s.ended&&s.phase==="acting"){
    if(actions>100)throw Error("AI turn action bound exceeded");
-   if(s.pending){let p=s.pending,result=G.attack(s,x=>answer(s,{kind:"attacker",context:x},opt),{die,chooseDefender:(eligible,zone)=>answer(s,{kind:"defender",context:{eligible,zone}},opt),chooseAllOut:x=>answer(s,{kind:"allOut",context:x},opt),chooseRally:x=>answer(s,{kind:"rally",context:x},opt),advance:x=>answer(s,{kind:"advance",context:x},opt)});attacks+=result.length;hits+=sum(result,x=>x.hits);trace.push({turn:s.turn,side:s.side,from:p.from,to:p.to,attacks:result.length,hits:sum(result,x=>x.hits)});continue}
+   if(s.pending){let p=s.pending,result=G.attack(s,x=>answer(s,{kind:"attacker",context:x},opt),{die,chooseDefender:defense.nativeDefault?undefined:(eligible,zone)=>answer(s,{kind:"defender",context:{eligible,zone}},defense),chooseAllOut:x=>answer(s,{kind:"allOut",context:x},opt),chooseRally:defense.nativeDefault?()=>!!defense.rally:x=>answer(s,{kind:"rally",context:x},defense),advance:x=>answer(s,{kind:"advance",context:x},opt)});attacks+=result.length;hits+=sum(result,x=>x.hits);trace.push({turn:s.turn,side:s.side,from:p.from,to:p.to,attacks:result.length,hits:sum(result,x=>x.hits)});continue}
    let {command:c}=select(s,opt);if(c.kind==="finish"){G.finish(s,{chooseLead:(eligible,zone)=>leadChoice(s,eligible,zone)});break}
    if(c.kind==="activate")G.activate(s,c.ids,c.actions,c.options);else G.moveCommander(s,c.id,c.zone);actions++;
   }return {actions,attacks,hits,trace};
  }
  function play(fixture,seed,opt={}){
   let s=G.create(fixture.config??fixture),die=dice(seed),actions=0,attacks=0,trace=[],turns=0;
-  while(!s.ended){let side=s.order[s.orderIndex],rev=reversalSide(s);if(rev!==null&&wantsReverse(s,rev))side=rev;G.begin(s,die(),die(),beginOptions(s,side));let x=takeTurn(s,die,opt.sides?.[s.side]??opt);actions+=x.actions;attacks+=x.attacks;trace.push(...x.trace);if(++turns>20)throw Error("AI battle turn bound exceeded")}
+  while(!s.ended){let side=s.order[s.orderIndex],rev=reversalSide(s);if(rev!==null&&wantsReverse(s,rev))side=rev;let roll=die(),weatherRoll=die();G.begin(s,roll,weatherRoll,beginOptions(s,side,weatherRoll));let x=takeTurn(s,die,opt.sides?.[s.side]??opt,opt.sides?.[1-s.side]??opt);actions+=x.actions;attacks+=x.attacks;trace.push(...x.trace);if(++turns>20)throw Error("AI battle turn bound exceeded")}
   G.validate(s);return {outcome:O.metrics(s),score:G.score(s),turns,actions,attacks,trace,initialFV:s.initial,state:s};
  }
  return {select,answer,beginOptions,reversalSide,wantsReverse,takeTurn,play,dice};
