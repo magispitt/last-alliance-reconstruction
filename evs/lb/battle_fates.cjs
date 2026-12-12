@@ -19,7 +19,7 @@ function policy(name){ok(presets[name],"unknown provisional policy");return {id:
 function forecast(manifest,state,policy){
  B.validate(manifest);ok(state.ended&&manifest.scopes.find(s=>s.id==="main").system==="LB"&&txt(policy?.id)&&txt(policy.provenance),"terminal LB and explicit estimate policy required");
  for(let k of states){let r=policy.rates?.[k];ok(r&&Object.entries(r).every(([s,p])=>B.allowed("personnel").includes(s)&&Number.isFinite(p)&&p>=0&&p<=1)&&Math.abs(Object.values(r).reduce((n,p)=>n+p,0)-1)<1e-9,"invalid explicit policy "+k)}
- let status=new Map(state.units.map(u=>[u.id,u.status])),rows=[],eligible=manifest.components.filter(r=>r.scope==="main"&&r.origin==="ordinary"&&r.kind==="ordinary"&&!r.assignment&&status.has(r.target));
+ let status=new Map(state.units.map(u=>[u.id,u.status])),rows=[],eligible=manifest.components.filter(r=>r.scope==="main"&&r.origin==="ordinary"&&r.role!=="Mûmak escort"&&status.has(r.target));
  // Round once per side/status then distribute to exact source components with
  // largest remainder, avoiding independent rounding of tiny stock fragments.
  for(let side of [0,1])for(let k of states){
@@ -70,7 +70,7 @@ function recordLB(s,document,e){
   let a=m.config.evsTactical?.assignments.find(a=>a.id===r.assignment);
   if(a?.mode==="general"&&terminal.generals.find(g=>g.id===a.target)?.status==="killed"&&r.label!=="Sauron"){
    let explicit=reports.find(x=>x.componentId===r.id);ok(!explicit||explicit.counts.dead===r.quantity,"confirmed native general death cannot be reversed by report");
-   if(!explicit)reports.push({componentId:r.id,counts:{dead:r.quantity},evidence:"Native general killed; linked mortal hero."})
+   if(!explicit)reports.push({componentId:r.id,counts:{dead:r.quantity},evidence:"Native general killed; linked bodily death."})
   }
  }
  setRows(t,rows,reports);let out=O.metrics(terminal);Object.assign(t.scopes.find(x=>x.id==="main"),{status:"recorded",fieldPossession:out.fieldPossession,fieldStatus:out.fieldStatus,turn:out.turn,resultEvent:e.id});
@@ -118,7 +118,7 @@ function exportSettlement(s){
  for(let r of s.manifest.components){let x=by.get(r.stockId)??{stockId:r.stockId,domain:r.domain,side:r.side,quantity:0,counts:empty()};ok(x.domain===r.domain&&x.side===r.side,"source identity conflict");x.quantity+=r.quantity;let c=s.rows.find(x=>x.componentId===r.id).counts;for(let k of B.statuses)x.counts[k]+=c[k];by.set(r.stockId,x)}
  let packageReadiness=[];
  // Conservative upper bound only: exact crew/beast/draft pairing must be mustered.
- for(let a of s.manifest.config?.evsTactical?.assignments??[]){
+ for(let a of s.manifest.specialAssignments??[]){
   let rs=s.manifest.components.filter(r=>r.assignment===a.id);if(!rs.length)continue;
   let primary=rs.filter(r=>r.part==="primary"),companions=rs.filter(r=>r.part==="companion"||r.kind==="draft"||r.role==="Mûmak escort");
   if(primary.length&&companions.length){let q=sum(primary,r=>r.quantity),available=r=>s.rows.find(x=>x.componentId===r.id).counts.ready,groups=new Map();for(let r of companions){let k=r.role==="Mûmak escort"?"escort":r.kind;let z=groups.get(k)??{quantity:0,ready:0};z.quantity+=r.quantity;z.ready+=available(r);groups.set(k,z)}
