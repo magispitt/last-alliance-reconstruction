@@ -1,7 +1,19 @@
 # Lost Battles research implementation
 Sabin-first EVS manual-play alpha candidate, **not a complete or historically validated automated simulator**.
 
-## Current: v52a persistent unified military roster (2026-12-12)
+## Current: v53a custom strategic hex campaign alpha (2026-12-12)
+[Report and file workflow](../runs/2026-12-12-v53a-strategic-hex-campaign.md), [verification](../reference/v53a_strategic_verification.json). Step 6 functional land-campaign alpha met: existing 12-mile hex and monthly-turn conventions, 20,616-cell terrain-screen import, explicit territory/settlement and access, exact physical lot locations, army groups/splits/merges, route and movement stops, local food/depot/freight conservation, finite reserve recruitment, attrition and dated recovery, basic sieges/surrender, local LB/WotR/SBG battle reservations and single-application settlement. 787 checks (709 prior rerun + 78 new); two-month synthetic siege sequence and WotR-to-LB strategic continuity. Terrain screen TA3019, no historical SA control/deployment adopted. Discretionary logistics defaults, abstract transport and finite existing recruitment, no naval or detailed civilian economy/siege assault simulation. Step 7 next: convenient manual faction/order/map/roster/save and battle workflow; Step 8 historical opening.
+
+```sh
+node evs/lb/strategic_cli.cjs demo --out campaign0.json
+node evs/lb/strategic_cli.cjs view campaign0.json
+node evs/lb/strategic_cli.cjs apply campaign0.json evs/reference/v53a_demo_march.json --out campaign1.json
+node evs/lb/strategic_cli.cjs validate campaign1.json
+node evs/lb/verify_v53a.cjs
+```
+Artificial demo only. CLI dispatch and replay checked; local Node/OS file writing not run in connector. No CI invoked.
+
+## Previous: v52a persistent unified military roster (2026-12-12)
 [Report and workflow](../runs/2026-12-12-v52a-unified-roster.md), [verification](../reference/v52a_unified_roster_verification.json). Step 5 functional alpha met: persistent source/profile/quality/role cohorts and separately conserved mounts, crew, heroes, creatures and hardware. 1,211 cohorts; 1,051,733 faction personnel, 120,329 faction animals, 485 engines and 1,174 chariots conserved; independent conditional/nonfield pools separate. Explicit baseline and activation, exact multi-battle ready-stock reservations, owner/custody and captured hardware appropriation, source-checked LB/WotR/SBG settlement replay, one-time posting, dated recovery and save replay. 709 checks (646 prior rerun + 63 new). Continuous synthetic SBG -> WotR -> LB test. One Dunlending musician profile alias corrected, no source quantity change. Provisional role-quality split, manual muster and source-compatible tabletop packing, not a legal army-list builder. No opening geography or deployment inferred. Step 6 next: hex geography, military groups, movement, supply, recruitment, sieges.
 
 ```sh
