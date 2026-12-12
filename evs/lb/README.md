@@ -1,7 +1,18 @@
 # Lost Battles research implementation
 Sabin-first EVS manual-play alpha candidate, **not a complete or historically validated automated simulator**.
 
-## Current: v53a custom strategic hex campaign alpha (2026-12-12)
+## Current: v54a manual campaign player alpha (2026-12-12)
+[Player guide](PLAYER_GUIDE.md), [report](../runs/2026-12-12-v54a-manual-campaign-player.md), [verification](../reference/v54a_player_verification.json). Step 7 functional alpha met: numbered searchable/paged local terminal menus, faction/referee control, terrain/control map, physical roster and supply inspection, confirmed strategic orders, affordable route preview, actual local SBG/WotR/LB battle preparation, special tabletop packages, advanced structured source request editor, native guided LB tactical play with optional AI, tabletop outcome assessment, custody, one-time settlement, persistent campaign + active battle draft save/replay. 831 checks passed (787 prior rerun + 44 new). Synthetic interactive SBG save/resume and WotR-to-manual-LB/AI continuation tested. No historical opening claimed; no new gameplay coefficients. Local shared-screen terminal, not graphical/network multiplayer; advanced modes require schema familiarity, injected terminal IO tested, actual OS terminal not executed. Step 8 next: historical EVS opening and campaign playtest.
+
+```sh
+node evs/lb/play_campaign.cjs --demo
+node evs/lb/play_campaign.cjs --resume my-save.json
+node evs/lb/play_campaign.cjs --scenario options.json
+node evs/lb/verify_v54a.cjs
+```
+Demo artificial. Node 18+; no package installation. No CI invoked.
+
+## Previous: v53a custom strategic hex campaign alpha (2026-12-12)
 [Report and file workflow](../runs/2026-12-12-v53a-strategic-hex-campaign.md), [verification](../reference/v53a_strategic_verification.json). Step 6 functional land-campaign alpha met: existing 12-mile hex and monthly-turn conventions, 20,616-cell terrain-screen import, explicit territory/settlement and access, exact physical lot locations, army groups/splits/merges, route and movement stops, local food/depot/freight conservation, finite reserve recruitment, attrition and dated recovery, basic sieges/surrender, local LB/WotR/SBG battle reservations and single-application settlement. 787 checks (709 prior rerun + 78 new); two-month synthetic siege sequence and WotR-to-LB strategic continuity. Terrain screen TA3019, no historical SA control/deployment adopted. Discretionary logistics defaults, abstract transport and finite existing recruitment, no naval or detailed civilian economy/siege assault simulation. Step 7 next: convenient manual faction/order/map/roster/save and battle workflow; Step 8 historical opening.
 
 ```sh
