@@ -74,6 +74,17 @@ function tests(T,R,G,base,A,S,Q,O,ledger,make){
  let outcome=O.metrics(full.state);ok("adapted outcome contains unassessed distinct fates",outcome.evsAdapted&&outcome.specialDisposition.assignments.every(x=>x.assetFate==="unassessed"));
  bad("ordinary casualty calculator refuses adapted battle",()=>O.casualties(full.state,{},{}));
  let h=A.play(handoff.config,123);ok("handoffs remain outside LB combat",h.outcome.specialDisposition.pendingHandoffs.length===5&&h.state.evsTactical.supports.length===0);
+ // Conditional encounter-only cases and hypothetical mounted hero support.
+ let rowsBy=id=>rows.find(x=>x.id===id);
+ function commit(req,id,quantity,side){req.commitments.push({stockId:id,quantity,side,locationEvidence:"Synthetic verification only",mobilizationConfirmed:true});return {stockId:id,quantity}}
+ let brood=(c,r,parent)=>{let p=commit(r,"independent:14",1,1);r.allocations.push({id:"brood",mode:"encounter",side:1,system:"SBG",reason:"Parent encounter only",parts:[p],...(parent?{parentEncounter:"queen"}:{})});if(parent)r.allocations.push({id:"queen",mode:"encounter",side:1,system:"SBG",reason:"Queen",parts:[commit(r,"independent:13",1,1)]})};
+ bad("broodlings cannot become standalone encounters",()=>mutate(handoff,(c,r)=>brood(c,r,false)));
+ let brooded=mutate(handoff,(c,r)=>brood(c,r,true));ok("broodling attached to same-region queen encounter",brooded.evsTactical.assignments.find(a=>a.id==="brood").parentEncounter==="queen");
+ bad("broodling wrong-region parent rejected",()=>mutate(handoff,(c,r)=>{brood(c,r,true);let p=get(r,"queen").parts[0];r.commitments.find(x=>x.stockId===p.stockId).stockId="independent:16";p.stockId="independent:16"}));
+ let flight=mutate(art,(c,r)=>{let a=get(r,"sauron");delete a.magicHost;a.mountParts=[commit(r,"independent:40",1,1)];a.riderEligibleConfirmed=true;a.mountEvidence="Counterfactual test; no eligible historical rider inferred";a.flightHost="1:0"});
+ let flying=G.create(flight);ok("explicit rider-bound flight has one charge and no new counter",flying.evsTactical.supports.find(x=>x.kind==="mountedFlight").budget===1&&flying.units.length===art.config.units.length);
+ let hero=mutate(art,(c,r)=>{let a=get(r,"elrond"),h=rows.find(x=>x.label==="Gil-galad");r.commitments.find(x=>x.stockId===a.parts[0].stockId).stockId=h.id;a.parts[0].stockId=h.id;delete a.magicHost;a.heroicHost="0:0";a.target="Gil-galad";c.generals[0].id="Gil-galad"});
+ ok("nonmagical commander heroic power is distinct",G.create(hero).evsTactical.supports.some(x=>x.kind==="heroCombat"&&x.boundGeneral==="Gil-galad"));
  return checks;
 }
 module.exports=tests;
