@@ -1,0 +1,153 @@
+{
+  "status": "Source-rule comparator only. No conversion of EVS personnel to native Warhammer banners, no live campaign updates.",
+  "source": "Owner-supplied Mighty Empires Original Rules (1990), printed pp15–17",
+  "checks": [
+    "seven phases for each of two players",
+    "sixth turn ends at winter boundary",
+    "village supports one, baggage one, one shortfall",
+    "siege disables foraging",
+    "no free baggage",
+    "native shortfall table exact"
+  ],
+  "phaseTrace": [
+    [
+      "Lindon",
+      "subsistence"
+    ],
+    [
+      "Lindon",
+      "scouting"
+    ],
+    [
+      "Lindon",
+      "movement"
+    ],
+    [
+      "Lindon",
+      "battle"
+    ],
+    [
+      "Lindon",
+      "siege"
+    ],
+    [
+      "Lindon",
+      "raze"
+    ],
+    [
+      "Lindon",
+      "reorganization"
+    ],
+    [
+      "Mordor",
+      "subsistence"
+    ],
+    [
+      "Mordor",
+      "scouting"
+    ],
+    [
+      "Mordor",
+      "movement"
+    ],
+    [
+      "Mordor",
+      "battle"
+    ],
+    [
+      "Mordor",
+      "siege"
+    ],
+    [
+      "Mordor",
+      "raze"
+    ],
+    [
+      "Mordor",
+      "reorganization"
+    ]
+  ],
+  "winterBoundary": {
+    "year": 1700,
+    "turn": 6,
+    "order": [
+      "Lindon",
+      "Mordor"
+    ],
+    "playerIndex": 2,
+    "phaseIndex": 0,
+    "complete": true,
+    "winterPending": true,
+    "phase": null,
+    "player": null
+  },
+  "subsistenceExample": {
+    "tileType": "village",
+    "besieged": false,
+    "capacity": 1,
+    "foraging": [
+      "A"
+    ],
+    "fedByBaggage": [
+      "B"
+    ],
+    "shortfall": [
+      "C"
+    ],
+    "baggageBefore": 1,
+    "baggageAfter": 0,
+    "banners": [
+      {
+        "id": "A",
+        "baggage": 0
+      },
+      {
+        "id": "B",
+        "baggage": 0
+      },
+      {
+        "id": "C",
+        "baggage": 0
+      }
+    ],
+    "note": "Native abstract banner supply only; shortage is not a calibrated EVS casualty estimate. No strategic stock mutation."
+  },
+  "shortfallTable": [
+    {
+      "roll": 1,
+      "lossRoll": 6,
+      "warhammerPointsLost": 300,
+      "note": "Native Warhammer-point loss, not personnel killed. EVS conversion unresolved."
+    },
+    {
+      "roll": 2,
+      "lossRoll": 6,
+      "warhammerPointsLost": 120,
+      "note": "Native Warhammer-point loss, not personnel killed. EVS conversion unresolved."
+    },
+    {
+      "roll": 3,
+      "lossRoll": 6,
+      "warhammerPointsLost": 60,
+      "note": "Native Warhammer-point loss, not personnel killed. EVS conversion unresolved."
+    },
+    {
+      "roll": 4,
+      "lossRoll": 6,
+      "warhammerPointsLost": 30,
+      "note": "Native Warhammer-point loss, not personnel killed. EVS conversion unresolved."
+    },
+    {
+      "roll": 5,
+      "lossRoll": 6,
+      "warhammerPointsLost": 0,
+      "note": "Native Warhammer-point loss, not personnel killed. EVS conversion unresolved."
+    },
+    {
+      "roll": 6,
+      "lossRoll": 6,
+      "warhammerPointsLost": 0,
+      "note": "Native Warhammer-point loss, not personnel killed. EVS conversion unresolved."
+    }
+  ]
+}
