@@ -10,7 +10,7 @@
       84
     ],
     "historicalWinner": 1,
-    "source": "Lost Battles pp77–81 and Fig33 (PDF zero-based 107–111,259). Roman side north, river flank west. Exact individual general guard choice inferred from map symbols, not named by counter. No camps on board.",
+    "source": "Lost Battles pp77–83, Figs3–4 and 33 (PDF zero-based 107–113,82–83,259). Roman side north, river flank west. Exact individual general guard choice inferred from map symbols, not named by counter. No camps on board.",
     "config": {
       "startTurn": 1,
       "order": [
@@ -357,7 +357,7 @@
     "p83 Carthage reverses turn with thirteen commands",
     "p83 Hasdrubal pays two veteran double moves",
     "p83 ten commands remain",
-    "p83 left centre screened double hit, compulsory spent LI lead {\"left\":[{\"attacker\":\"C-hi-2\",\"dice\":[5,5],\"delta\":4,\"hits\":1,\"allOut\":false,\"shattered\":[],\"killedGenerals\":[]},{\"attacker\":\"C-hi-3\",\"dice\":[2,2],\"delta\":-4,\"hits\":0,\"allOut\":false,\"shattered\":[],\"killedGenerals\":[]},{\"attacker\":\"C-vhi-1\",\"dice\":[3,4],\"delta\":-1,\"hits\":0,\"allOut\":false,\"shattered\":[],\"killedGenerals\":[]},{\"attacker\":\"C-vhi-2\",\"dice\":[3,3],\"delta\":-2,\"hits\":0,\"allOut\":false,\"shattered\":[],\"killedGenerals\":[]}],\"lead\":\"R-lev-1\"}",
+    "p83 left centre screened double hit, compulsory spent LI lead ",
     "p83 six commands remaining",
     "p83 right centre spends all six commands",
     "p83 right centre two Roman units spent, Punic LI all-out",
@@ -2678,6 +2678,7 @@
   "sourceBlobs": {
     "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
     "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
-    "native_game.cjs": "fa462e3247c8eca2203e24c5ef4abb58bb7e6d02"
+    "native_game.cjs": "cd860f6ce9811981b8d592597325eab7c079f989",
+    "cannae_source_replay.cjs": "661774075f29481fb3b3164e0c0b1ee334010bb0"
   }
 }
