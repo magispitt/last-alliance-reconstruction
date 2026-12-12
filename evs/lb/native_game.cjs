@@ -28,7 +28,12 @@ function makeGame(core,board,experiment=null){
  ok(s.order.length===2&&new Set(s.order).size===2&&s.order.every(x=>[0,1].includes(x)),"invalid player order");
  ok(s.terrain&&typeof s.terrain==="object"&&!Array.isArray(s.terrain)&&Object.entries(s.terrain).every(([z,t])=>String(Number(z))===z&&valid(Number(z))&&Array.isArray(t)&&new Set(t).size===t.length&&t.every(x=>["clear","river","stream","shoreline","marsh","woods","hill","camp","fortifiedCamp","impassable"].includes(x))),"invalid terrain");
  ok(Array.isArray(s.keyZones)&&s.keyZones.length===2&&s.keyZones.every((z,i)=>valid(z)&&Math.floor(z/5)===i+1&&z%5>=1&&z%5<=3),"invalid key zones");
- ok(Array.isArray(s.campZones)&&s.campZones.length===2&&s.campZones.every((z,i)=>z===null||valid(z)&&Math.floor(z/5)===i*3&&z%5>=1&&z%5<=3),"invalid camp zones");
+ // A camp tag and its side-specific location must identify the same zone.
+ // When campZones is omitted, derive it from the native terrain map.
+ let taggedCamps=[0,1].map(i=>Object.keys(s.terrain).map(Number).filter(z=>Math.floor(z/5)===i*3&&z%5>=1&&z%5<=3&&terrain(s,z,"camp","fortifiedCamp")));
+ ok(Object.keys(s.terrain).map(Number).filter(z=>terrain(s,z,"camp","fortifiedCamp")).length===taggedCamps.flat().length&&taggedCamps.every(a=>a.length<=1)&&taggedCamps.flat().every(z=>!terrain(s,z,"impassable")&&!(terrain(s,z,"camp")&&terrain(s,z,"fortifiedCamp"))),"invalid camp terrain");
+ if(cfg.campZones===undefined)s.campZones=taggedCamps.map(a=>a[0]??null);
+ ok(Array.isArray(s.campZones)&&s.campZones.length===2&&s.campZones.every((z,i)=>z===(taggedCamps[i][0]??null)),"camp location/terrain mismatch");
  ok([s.fatigued,s.surprised].every(a=>Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==="boolean"))&&[s.wet,s.overcast,s.dust].every(x=>typeof x==="boolean"),"invalid scenario conditions");
  ok(s.generals.every(g=>["active","lost","killed"].includes(g.status)),"invalid general status");
  ok(new Set(s.generals.map(g=>g.id)).size===s.generals.length&&generals(s,0).length<=2&&generals(s,1).length<=2,"general count/id");
