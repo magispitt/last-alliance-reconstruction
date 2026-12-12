@@ -5,7 +5,7 @@ function buildPilot(core,board,game,campaign){
  const at=(s,z,side)=>s.units.filter(u=>alive(u)&&u.zone===z&&(side===undefined||u.side===side));
  const dist=(a,b)=>Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5));
  function dice(seed){let x=seed>>>0;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return 1+Math.floor(x/4294967296*6)}}
- function play(fixture,seed,policy="cautious"){
+ function play(fixture,seed,policy="cautious",options={}){
   let s=game.create(fixture.config),die=dice(seed),turns=0,actions=0,rejected=0,trace=[];
   // Diagnostic heuristic only: each stack acts as a group; explore forward, lateral, turn/attack.
   // No strategic lookahead, deployment optimization, or historical scripting.
@@ -44,7 +44,21 @@ function buildPilot(core,board,game,campaign){
      // Only advance non-hoplites here; conservative and avoids illegal adjacent HI pursuit.
      const advance=p.attack.discount?[orders[0].id]:group.filter(u=>u.code.slice(1)!=="HO").slice(0,1).map(u=>u.id);
      // Advance can still be illegal for commander conflicts; use no advance to isolate.
-     let result=game.attack(s,orders,{die,chooseAllOut:()=>policy==="aggressive",chooseRally:()=>policy==="aggressive",advance:[]});trace.push({turn:s.turn,side,from:p.attack.from,to:p.attack.to,attacks:result.length,hits:result.reduce((n,r)=>n+r.hits,0)})
+     let advanceIds=[];
+     if(options.advance){
+       // Preselect only a conservative legal advance. No compulsory pursuit or extra casualties.
+       let to=p.attack.to,enemyAdjacent=board.near(to).some(w=>w!==p.attack.from&&at(s,w,enemy).some(v=>core.type(v)==="HI"));
+       let candidates=(p.attack.discount?[group.find(u=>u.id===orders[0].id)]:[...group]).filter(u=>u&&!(u.code.slice(1)==="HO"&&enemyAdjacent));
+       let space=board.cap(s,to),attached=s.generals.find(v=>v.id===s.pending.general&&v.status==="active");
+       for(let u of candidates){let w=u.code[0]==="L"?2:1;if(w>space)continue;
+        let leader=s.generals.find(v=>v.status==="active"&&v.code[1]==="L"&&v.guardId===u.id);
+        // Avoid potential conflicting general stack; leave the guard behind if necessary.
+        if(leader&&attached?.code[1]==="C")continue;
+        if(s.generals.some(v=>v.status==="active"&&v.id!==(attached?.id??leader?.id)&&v.code[1]==="C"&&v.zone===to))continue;
+        advanceIds.push(u.id);space-=w;
+       }
+     }
+     let result=game.attack(s,orders,{die,chooseAllOut:()=>policy==="aggressive",chooseRally:()=>policy==="aggressive",advance:advanceIds});trace.push({turn:s.turn,side,from:p.attack.from,to:p.attack.to,attacks:result.length,hits:result.reduce((n,r)=>n+r.hits,0)})
     }
    }
    if(!s.ended)game.finish(s);
