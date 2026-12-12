@@ -50,7 +50,7 @@ function replay(G){
  let queue=[4,4];const die=()=>{if(!queue.length)throw Error("unpublished die required");return queue.shift()};
  let rr=G.attack(s,x=>({id:x.choices[0].id}),{die,chooseRally:()=>false});
  ok("p82 Roman right cavalry hits Celtic lead",rr[0].hits===1&&rr[0].delta===2&&s.units.find(u=>u.id==="C-hc-1").status==="spent"&&s.commands===1&&queue.length===0);
- G.finish(s,{chooseLead:(us,z)=>z===9?"R-horse-3":us[0].id});
+ G.finish(s,{chooseLead:(us,z)=>z===9?"R-horse-3":z===6?"R-lev-1":z===8?"R-lev-2":us[0].id});
  ok("p82 spent LI no longer leads Roman centre",s.leads[7]!=="R-sk-1");
  G.begin(s,2);ok("p82 Punic ten commands",s.commands===10);
  act("Hasdrubal cavalry attack",["C-vhc-1","C-vhc-2","C-hc-1"],[A]);
@@ -68,9 +68,33 @@ function replay(G){
  let numidians=G.attack(s,x=>({id:x.choices[0].id,bonus:x.performed.length===0}),{die,chooseAllOut:()=>true,chooseRally:()=>true,chooseDefender:us=>us.find(u=>u.id==="R-horse-2")?.id??us[0].id});
  ok("p82 Numidian first misses, second half-weight all-out",numidians.length===2&&numidians[0].delta===-2&&numidians[1].delta===0&&numidians[1].allOut&&queue.length===0);
  ok("p82 Varro failed rally and became lead",s.leads[9]==="R-horse-2"&&s.history.some(e=>e.event==="rally"&&e.general==="Varro"&&!e.success)&&s.commands===0);
- G.finish(s);let turnTwo=snap();
+ G.finish(s,{chooseLead:(us,z)=>z===13?"C-li-2":us[0].id});let turnTwo=snap();
+ G.begin(s,5,undefined,{reverse:true});ok("p83 Carthage reverses turn with thirteen commands",s.side===1&&s.commands===13&&s.blockedAttacks.includes(10)&&s.blockedAttacks.includes(14));
+ for(let id of ["C-vhc-2","C-vhc-1"])act("Spanish cavalry curve into Roman rear",[id],[M,T(1),M,T(2)],{mode:"double"});
+ ok("p83 Hasdrubal pays two veteran double moves",s.commands===13);
+ act("Spent Celtic cavalry reaches Roman rear",["C-hc-1"],[M,T(1),M,T(2)],{mode:"double"});
+ act("Fresh Celtic cavalry faces Roman flank",["C-hc-2"],[M,T(1)]);ok("p83 ten commands remain",s.commands===10);
+ act("Punic left centre attacks",["C-hi-2","C-hi-3","C-vhi-1","C-vhi-2"],[A]);
+ let leftOrders=["C-hi-2","C-hi-3","C-vhi-1","C-vhi-2"];
+ queue=[5,5,2,2,3,4,3,3];
+ let left=G.attack(s,x=>({id:leftOrders[x.performed.length],bonus:x.performed.length===0}),{die,chooseAllOut:()=>false,chooseDefender:us=>us.find(u=>u.id==="R-lev-1")?.id??us[0].id});
+ ok("p83 left centre screened double hit, compulsory spent LI lead "+JSON.stringify({left,lead:s.leads[6]}),left.length===4&&left[0].delta===4&&left[0].hits===1&&s.leads[6]==="R-lev-1"&&s.units.find(u=>u.id==="R-lev-1").status==="spent"&&queue.length===0);
+ ok("p83 six commands remaining",s.commands===6);
+ act("Punic right centre attacks",["C-li-2","C-hi-6","C-vhi-3","C-vhi-4"],[A]);
+ let rightOrders=["C-li-2","C-hi-6","C-vhi-3","C-vhi-4"];
+ queue=[3,3,3,3,5,5,1,2];
+ let right=G.attack(s,x=>({id:rightOrders[x.performed.length],bonus:x.performed.length<2}),{die,chooseAllOut:()=>true,chooseDefender:us=>us.find(u=>u.id==="R-leg-10")?.id??us[0].id});
+ ok("p83 right centre spends all six commands",s.commands===0&&right.length===4&&queue.length===0);
+ ok("p83 right centre two Roman units spent, Punic LI all-out",right[0].delta===0&&right[0].allOut&&right[2].hits===1&&s.units.find(u=>u.id==="R-lev-2").status==="spent"&&s.units.find(u=>u.id==="R-leg-10").status==="spent"&&s.units.find(u=>u.id==="C-li-2").status==="spent");
+ act("Hannibal centre attacks",["C-hi-1","C-hi-4","C-hi-5","C-li-1"],[A],{commander:"Hannibal"});
+ let centreOrders=["C-hi-1","C-hi-4","C-hi-5"];
+ queue=[5,5,2,3,4,5];
+ let centre=G.attack(s,x=>({id:centreOrders[x.performed.length]}),{die,chooseAllOut:()=>false,chooseDefender:us=>us.find(u=>u.id==="R-leg-5")?.id??us[0].id});
+ ok("p83 Hannibal exemptions fund activation and first two attacks",s.commands===0&&centre.length===3&&centre[0].delta===2&&centre[0].hits===1&&centre[1].delta===-3&&centre[2].delta===0&&queue.length===0);
+ ok("p83 centre Roman LI stays out of lead",s.leads[7]==="R-leg-5");
+ G.finish(s);let punicThree=snap();
 
- return {status:"Partial source replay, not complete Cannae game. Printed dice sums decomposed into arbitrary valid pairs; unreported leads/guard choice and individual order inferred and explicitly recorded. Stops at end of turn 2. Hannibal accompanies centre infantry as inferred from narrative; lead choices and dice pair decompositions are explicit reconstructions.",fixture:f,checks,steps,romanEnd,turnOne,partialTurnTwo,turnTwo,combat:{firstCombat,romanCavalry:rr,hasdrubal:cavalry,numidians}}
+ return {status:"Partial source replay, not complete Cannae game. Printed dice sums decomposed into arbitrary valid pairs; unreported leads/guard choice and individual order inferred and explicitly recorded. Stops after Punic turn 3. Hannibal accompanies centre infantry as inferred from narrative; lead choices and dice pair decompositions are explicit reconstructions.",fixture:f,checks,steps,romanEnd,turnOne,partialTurnTwo,turnTwo,punicThree,combat:{firstCombat,romanCavalry:rr,hasdrubal:cavalry,numidians,left,right,centre}}
 }
 module.exports={cannae,replay};
 if(require.main===module)process.stdout.write(JSON.stringify(replay(require("./native_game.cjs")),null,2)+"\n");
