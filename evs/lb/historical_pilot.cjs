@@ -9,7 +9,11 @@ function buildPilot(core,board,game,campaign){
   let s=game.create(fixture.config),die=dice(seed),turns=0,actions=0,rejected=0,trace=[];
   // Diagnostic heuristic only: each stack acts as a group; explore forward, lateral, turn/attack.
   // No strategic lookahead, deployment optimization, or historical scripting.
-  while(!s.ended&&turns<20){game.begin(s,die(),die());turns++;
+  while(!s.ended&&turns<20){
+   let roll=die(),weather=die(),hook=options.opponent,side=s.order[s.orderIndex],rev=hook?.agent.reversalSide(s);
+   if(hook&&rev===hook.side&&hook.agent.wantsReverse(s,rev))side=rev;
+   game.begin(s,roll,weather,hook&&side===hook.side?hook.agent.beginOptions(s,side,weather):{});turns++;
+   if(hook&&s.side===hook.side){let x=hook.agent.takeTurn(s,die,hook.options??{},{nativeDefault:true,rally:policy==="aggressive"});actions+=x.actions;trace.push(...x.trace);continue;}
    for(let j=0;j<60&&!s.ended;j++){
     let side=s.side,enemy=1-side,us=s.units.filter(u=>alive(u)&&u.side===side&&!u.activated&&valid(u.zone)),best=null;
     let withdrawing=options.withdraw?.side===side&&s.turn>=options.withdraw.turn;
@@ -105,7 +109,7 @@ function buildPilot(core,board,game,campaign){
       let helperId=chosen.helperIds.find(id=>{let u=group.find(u=>u.id===id);return x.used+chosen.weight+core.weight(u,false)/2>x.limit});
       return {id:chosen.id,bonus:policy==="aggressive"&&chosen.optionalBonusAffordable,...(helperId?{helperId}:{})}
      };
-     let result=game.attack(s,options.sequential?decide:orders,{die,chooseAllOut:()=>policy==="aggressive",chooseRally:()=>policy==="aggressive",advance:options.sequential&&options.advance?x=>advanceIds.filter(id=>x.units.some(u=>u.id===id)&&(!x.discount||id===x.lead)):advanceIds});trace.push({turn:s.turn,side,from:p.attack.from,to:p.attack.to,attacks:result.length,hits:result.reduce((n,r)=>n+r.hits,0)})
+     let result=game.attack(s,options.sequential?decide:orders,{die,chooseAllOut:()=>policy==="aggressive",chooseDefender:options.opponent?(eligible,zone)=>options.opponent.agent.answer(s,{kind:"defender",context:{eligible,zone}},options.opponent.options):undefined,chooseRally:options.opponent?x=>options.opponent.agent.answer(s,{kind:"rally",context:x},options.opponent.options):()=>policy==="aggressive",advance:options.sequential&&options.advance?x=>advanceIds.filter(id=>x.units.some(u=>u.id===id)&&(!x.discount||id===x.lead)):advanceIds});trace.push({turn:s.turn,side,from:p.attack.from,to:p.attack.to,attacks:result.length,hits:result.reduce((n,r)=>n+r.hits,0)})
     }
    }
    if(!s.ended)game.finish(s);
