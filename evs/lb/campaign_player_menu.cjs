@@ -51,7 +51,7 @@ function play(initial,api,io){
  function reportCounts(c,n){say(c.profile+" "+(c.role??c.label??"")+" side "+c.side+" | "+n+" physical "+c.domain);if(!yes("Assess this component"))return null;let counts={},left=n;for(let k of B.allowed(c.domain).filter(k=>k!=="unassessed")){if(!left)break;let q=num(k,0,0,left);if(q)counts[k]=q;left-=q}if(left)say(left+" remain unassessed");return {componentId:c.id,counts,evidence:text("Assessment evidence","Manual tabletop/referee assessment")}}
  function reports(cs){return cs.map(c=>reportCounts(c,c.quantity)).filter(Boolean)}
  function buildBattle(){
- if(w.actor!==null)throw Error("Switch to referee for joint battle orders");let mode=opt("Battle preparation",["Guided battle","Advanced source request file"]),request,groups,componentGroups,musterEvidence;
+ if(w.actor!==null)throw Error("Switch to referee for joint battle orders");let mode=opt("Battle preparation",["Guided battle","Advanced source request file","Advanced structured request editor"]),request,groups,componentGroups,musterEvidence;
  if(mode==="Guided battle"){
   let h=hex("Encounter hex",st().hexes.filter(h=>st().groups.filter(g=>g.hex===h.id).length>=2)),gs=st().groups.filter(g=>g.hex===h.id),g0=grp("Side 0 army",gs),g1=grp("Side 1 army",gs.filter(g=>g.owner!==g0.owner)),system=opt("Battle system",["SBG","WotR","LB"]),id=text("Battle ID","battle-"+(st().engagements.length+1)),selected=[];
   let packages=[],cat=require("./evs_tactical_manifest.cjs").catalog(api.ledger);
@@ -80,7 +80,9 @@ function play(initial,api,io){
   if(system==="LB"){say(p.allocation.sides);if(yes("Place counters manually before start")){let units=p.allocation.units.map(u=>{say(u.id+" "+u.code+" side "+u.side);let zone=num("Zone (-1=undeployed)",-1,-1,19);return {...u,zone:zone<0?null:zone,facing:zone<0?null:num("Facing 0=N,1=E,2=S,3=W",u.side?0:2,0,3)}});opts.config={startTurn:1,AL:num("Attack limit",4,3,5),units};p=C.ordinaryRequest(w,api.ledger,system,id,h.id,selected,opts)}}
   ({request,groups,componentGroups}=p);
  }else{
-  request=io.load(text("Advanced battle request file"));let m=api.U.buildManifest(api.ledger,request);componentGroups={};for(let c of m.components){say(c.quantity+" "+c.profile+" "+(c.role??c.label??"")+" side "+c.side);componentGroups[c.id]=grp("Assign local army",st().groups.filter(g=>g.hex===m.location)).id}groups=[...new Set(Object.values(componentGroups))];musterEvidence=ask("Current package muster evidence (blank if none)")||undefined
+  if(mode==="Advanced source request file")request=io.load(text("Advanced battle request file"));
+  else {let E=require("./campaign_request_editor.cjs"),h=hex("Encounter hex",st().hexes.filter(h=>st().groups.filter(g=>g.hex===h.id).length>=2)),sys=opt("Battle system",["SBG","WotR","LB"]),id=text("Battle ID","battle-"+(st().engagements.length+1));request=E.edit(E.skeleton(sys,id,st().day,h.id),w,api.ledger,io,{pick,text,ask,yes,say})}
+  let m=api.U.buildManifest(api.ledger,request);componentGroups={};for(let c of m.components){say(c.quantity+" "+c.profile+" "+(c.role??c.label??"")+" side "+c.side);componentGroups[c.id]=grp("Assign local army",st().groups.filter(g=>g.hex===m.location)).id}groups=[...new Set(Object.values(componentGroups))];musterEvidence=ask("Current package muster evidence (blank if none)")||undefined
  }
  let p=C.battleOrder(w,api.ledger,api.refs,request,groups,componentGroups,musterEvidence);say({system:p.manifest.scopes,physical:B.physicalTotals(p.manifest),components:p.manifest.components.map(c=>({side:c.side,profile:c.profile,quantity:c.quantity,scope:c.scope,target:c.target,group:componentGroups[c.id]}))});if(yes("Reserve these actual assets")){w=C.startDraft(p.trial,p.manifest.battleId);dirty=true;say("Battle reserved. Use Battle desk.")}
  }
