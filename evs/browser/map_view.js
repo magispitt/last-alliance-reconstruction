@@ -5,7 +5,7 @@ const M=root.EVSMapModel;
 const corners=Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]);
 function create(canvas,onSelect,onViewport){
  const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas 2D unavailable");
- let model=null,mode="terrain",ref="Lindon",selection=null,v=null,width=1,height=1,markers=[],frame=0,drag=null;
+ let model=null,mode="terrain",ref="Lindon",selection=null,v=null,width=1,height=1,markers=[],frame=0,drag=null,planned=[],affordable=[];
  function resize(){
   const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),dpr=Math.min(2,root.devicePixelRatio||1);
   if(v){v={...v,x:v.x+(w-width)/2,y:v.y+(h-height)/2}}
@@ -55,6 +55,8 @@ function create(canvas,onSelect,onViewport){
    const placed=[];for(const [id,label] of anchors){let d=model.sites.get(id),h=d&&model.hexes.get(d.hex);if(!h)continue;let p=M.screen(v,h),x=p.x+8,y=p.y-11;ctx.font="600 11px system-ui";let w=ctx.measureText(label).width+6;
     const box={l:x-2,r:x+w,t:y-8,b:y+8};if(box.l<0||box.r>width||box.t<0||box.b>height||placed.some(b=>box.l<b.r&&box.r>b.l&&box.t<b.b&&box.b>b.t))continue;placed.push(box);text(label,x,y,"left","#f8ebcb",11)}
   }
+  for(let i=1;i<planned.length;i++)line(planned[i-1],planned[i],"#f5e4b0",2,[4,4]);
+  for(let i=0;i<affordable.length;i++){let j=planned.indexOf(affordable[i]);if(j>0)line(planned[j-1],planned[j],"#ffc95e",3)}
   let sel=M.selected(model,selection),id=selection?.type==="hex"?sel?.id:sel?.hex;if(selection?.type==="faction"&&sel){ctx.beginPath();for(const h of model.hexes.values())if(h.owner===sel.name){let p=M.screen(v,h);if(visible(p,k))poly(p.x,p.y,k)}ctx.strokeStyle="#fff4ce";ctx.lineWidth=k<6?.6:1.2;ctx.stroke()}
   if(id&&model.hexes.has(id)){let p=M.screen(v,model.hexes.get(id));ctx.beginPath();poly(p.x,p.y,Math.max(k,5));ctx.strokeStyle="#fff4ce";ctx.lineWidth=2.3;ctx.stroke();ctx.strokeStyle="#1a2323";ctx.lineWidth=.7;ctx.stroke()}
   onViewport?.({zoom:k,scaleMiles:12*100/(k*M.SQ)});
@@ -76,7 +78,7 @@ function create(canvas,onSelect,onViewport){
  canvas.addEventListener("keydown",e=>{const actions={ArrowLeft:()=>pan(60,0),ArrowRight:()=>pan(-60,0),ArrowUp:()=>pan(0,60),ArrowDown:()=>pan(0,-60),"+":()=>zoomAt(1.3),"=":()=>zoomAt(1.3),"-":()=>zoomAt(1/1.3),"Home":reset};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
  const ro=new ResizeObserver(resize);ro.observe(canvas);
  resize();
- return {setModel(m,resetView=false){model=m;if(resetView||!v)reset();else draw()},setMode(m,r){mode=m;ref=r;draw()},setSelection(s){selection=s;draw()},reset,jump,zoom:zoomAt,pan,draw,viewport:()=>({...v,width,height})}
+ return {setModel(m,resetView=false){model=m;if(resetView||!v)reset();else draw()},setMode(m,r){mode=m;ref=r;draw()},setSelection(s){selection=s;draw()},setRoute(p,a){planned=p;affordable=a;draw()},reset,jump,zoom:zoomAt,pan,draw,viewport:()=>({...v,width,height})}
 }
 root.EVSMapView=Object.freeze({create});
 })(globalThis);

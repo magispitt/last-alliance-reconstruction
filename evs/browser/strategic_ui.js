@@ -1,4 +1,4 @@
-/* v57a strategic interface — inspection only, plus the v56a month/save controls. */
+/* v58a strategic interface — validated strategic order forms and shared previews. */
 (function(root){
 "use strict";
 const E=root.EVS,M=root.EVSMapModel,el=id=>document.getElementById(id),status=el("status");
@@ -10,11 +10,15 @@ function clear(parent){parent.replaceChildren();return parent}
 function button(text,action,cls){let b=node("button",text,cls);b.type="button";b.addEventListener("click",action);return b}
 function msg(s){status.textContent=s}
 const map=root.EVSMapView.create(el("map"),sel=>choose(sel,false),v=>{el("scale").textContent="100 px ≈ "+Math.max(1,Math.round(v.scaleMiles))+" miles · 12 mi/hex"});
+const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),pending:()=>!!trial,preview:e=>{
+ if(!w||trial||busy)throw Error("Finish the active preview first.");
+ const next=E.order(w,e),summary=root.EVSOrders.summarize(w,next);trial=next;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Order preview — review the consequences, then commit or cancel.");refresh()
+}});
 function active(){return trial||w}
 function date(c){return c?months[c.month-1]+" · "+c.era+" "+c.year:"Turn "+(active()?.state.turn??0)}
 function choose(sel,jump=true){
  if(!model||!M.selected(model,sel))return;
- selection=sel;map.setSelection(sel);const h=location(sel);if(jump&&h)map.jump(h);details();controls()
+ selection=sel;map.setSelection(sel);const h=location(sel);if(jump&&h)map.jump(h);if(!trial)orders.selection(sel,sel.type==="hex"?h:null);details();controls()
 }
 function location(sel){
  const x=M.selected(model,sel);return sel?.type==="hex"?x?.id:sel?.type==="faction"?x?.sites[0]?.hex??x?.groups[0]?.hex??[...model.hexes.values()].find(h=>h.owner===x?.name)?.id:x?.hex
@@ -122,7 +126,7 @@ function controls(){
  el("actor").disabled=!has||!!trial||busy;el("reference").disabled=!has||busy||!!w?.actor;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Switch to referee to advance the month":"Preview without committing";
  el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;el("locate").disabled=!has||!selection||!location(selection)||busy;
- el("start").disabled=busy;el("load").disabled=busy;for(const b of el("modes").children)b.disabled=!has||busy
+ el("start").disabled=busy;el("load").disabled=busy;el("use-selection").disabled=!has||!selection||!!trial||busy;orders.update(w,selection,!!trial||busy);for(const b of el("modes").children)b.disabled=!has||busy
 }
 function refresh(reset=false){
  const a=active();if(!a){controls();return}
@@ -131,7 +135,7 @@ function refresh(reset=false){
  if(a.actor!==null)reference=a.actor;
  options();map.setMode(mode,reference);map.setSelection(selection);el("mode-title").textContent=M.labels[mode];
  el("date").textContent=(trial?"PREVIEW · ":"")+date(model.calendar);
- el("date").classList.toggle("preview",!!trial);el("warning").textContent=(trial?"UNCOMMITTED MONTH PREVIEW — export still saves the current campaign. ":"")+"Provisional Second Age geography: existing terrain screen and scenario control, not verified historical borders.";
+ el("date").classList.toggle("preview",!!trial);el("warning").textContent=(trial?"UNCOMMITTED ORDER PREVIEW — export still saves the current campaign. ":"")+"Provisional Second Age geography: existing terrain screen and scenario control, not verified historical borders.";
  details();legends();alerts();search();controls()
 }
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
@@ -139,13 +143,14 @@ for(const m of M.modes){let b=button(M.labels[m].replace("Territorial control","
 el("actor").addEventListener("change",()=>perform(()=>{w=E.context().C.select(w,el("actor").value||null);msg(w.actor?"Controlling "+w.actor:"Referee control")}));
 el("reference").addEventListener("change",()=>{reference=el("reference").value;if(w?.actor&&reference!==w.actor){el("reference").value=w.actor;msg("Switch to referee to use another diplomatic reference.");return}refresh()});
 el("search").addEventListener("input",search);el("search").addEventListener("keydown",e=>{if(e.key==="Enter"&&el("results").firstElementChild?.tagName==="BUTTON")el("results").firstElementChild.click()});
+el("use-selection").addEventListener("click",()=>orders.use(selection));
 el("overview").addEventListener("click",()=>{selection=null;map.setSelection(null);details();controls()});
 el("zoom-in").addEventListener("click",()=>map.zoom(1.4));el("zoom-out").addEventListener("click",()=>map.zoom(1/1.4));el("fit").addEventListener("click",()=>map.reset());el("locate").addEventListener("click",()=>map.jump(location(selection)));
-el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm("Replace this campaign? Export your save first if needed."))return;const candidate=E.open();w=candidate;trial=null;selection=null;model=null;msg("March S.A. 1693 campaign created.")},true));
-el("advance").addEventListener("click",()=>perform(()=>{trial=E.order(w,{kind:"end-month",reason:"Browser month preview"});msg("Preview only — review alerts, then commit or cancel.")}));
-el("confirm").addEventListener("click",()=>perform(()=>{if(!trial)return;w=trial;trial=null;msg("Month committed.")}));
-el("cancel").addEventListener("click",()=>perform(()=>{trial=null;msg("Month preview cancelled.")}));
+el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm("Replace this campaign? Export your save first if needed."))return;const candidate=E.open();w=candidate;trial=null;selection=null;model=null;el("order-summary").hidden=true;map.setRoute([],[]);msg("March S.A. 1693 campaign created.")},true));
+el("advance").addEventListener("click",()=>perform(()=>{trial=E.order(w,{kind:"end-month",reason:"Browser month preview"});el("order-summary").textContent=root.EVSOrders.summarize(w,trial);el("order-summary").hidden=false;msg("Preview only — review alerts, then commit or cancel.")}));
+el("confirm").addEventListener("click",()=>perform(()=>{if(!trial)return;const k=trial.state.events.at(-1).kind;w=trial;trial=null;el("order-summary").hidden=true;map.setRoute([],[]);msg(k==="end-month"?"Month committed.":"Order committed.")}));
+el("cancel").addEventListener("click",()=>perform(()=>{trial=null;el("order-summary").hidden=true;map.setRoute([],[]);msg("Preview cancelled.")}));
 el("save").addEventListener("click",()=>perform(()=>{let url=URL.createObjectURL(new Blob([E.serialize(w)],{type:"application/json"})),a=node("a");a.href=url;a.download="EVS-turn-"+w.state.turn+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg("Current campaign exported.")}));
-el("load").addEventListener("change",async()=>{let f=el("load").files[0];if(!f)return;busy=true;controls();try{if(w&&!root.confirm("Replace this campaign with the imported save?"))return;let candidate=E.resume(await f.text());w=candidate;trial=null;selection=null;model=null;refresh(true);msg("Save replayed and loaded.")}catch(e){msg("Import failed: "+e.message)}finally{el("load").value="";busy=false;controls()}});
+el("load").addEventListener("change",async()=>{let f=el("load").files[0];if(!f)return;busy=true;controls();try{if(w&&!root.confirm("Replace this campaign with the imported save?"))return;let candidate=E.resume(await f.text());w=candidate;trial=null;selection=null;model=null;el("order-summary").hidden=true;map.setRoute([],[]);refresh(true);msg("Save replayed and loaded.")}catch(e){msg("Import failed: "+e.message)}finally{el("load").value="";busy=false;controls()}});
 try{E.context();msg("Ready. Start a campaign or import a save.");controls();legends()}catch(e){msg("Engine initialization failed: "+e.message)}
 })(globalThis);
