@@ -238,5 +238,12 @@
     "delayedGross": 9733,
     "openingOrdinary": 1034641,
     "delayedOrdinary": 9456
+  },
+  "calendar": {
+    "classification": "GAMEPLAY_ASSUMPTION",
+    "yearDays": 365,
+    "monthDays": 30,
+    "campaignMonths": 6,
+    "note": "Bookkeeping day zero at start year; aligns with optional 30-day monthly/185-day winter scenario. Not a historical calendar or a fixed march allowance."
   }
 }
