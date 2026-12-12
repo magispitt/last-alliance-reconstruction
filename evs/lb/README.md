@@ -1,7 +1,17 @@
 # Lost Battles research implementation
 Sabin-first EVS manual-play alpha candidate, **not a complete or historically validated automated simulator**.
 
-## Current: v48g native manual-play alpha gate (2026-12-12)
+## Current: v49a native tactical AI first playable release (2026-12-12)
+[Development report](../runs/2026-12-12-v49a-tactical-ai.md), [verification](../reference/v49a_ai_verification.json). Step 2 functional gate met: deterministic bounded manoeuvre planning, expected combat, commander/initiative/withdrawal policies, independently controlled human/AI sides, journaled console play. 512 checks; 64 paired games against old aggressive diagnostic: 36 field wins, 17 losses, 11 unresolved, no errors; 24 self-play and eight legacy smoke games, no errors. No human-level/optimal strength or historical validation claim. Native rules unchanged; Step 3 fantasy adaptations next.
+
+```sh
+node evs/lb/tactical_cli.cjs --fixture "Cannae" --ai 1 --style balanced
+node evs/lb/verify_v49a.cjs
+node evs/lb/tactical_ai_benchmark.cjs all
+```
+Press Enter or use {"kind":"auto"} to execute AI turns, with human defense prompts as needed. --ai 0, 1, both, none; --style balanced, aggressive, cautious, withdraw. --resume game.json plus controller options; saved decisions replay exactly, future seeded RNG position not persisted. --cannae starts at turn 1. See report for limitations.
+
+## Previous: v48g native manual-play alpha gate (2026-12-12)
 [Direct Appendix 1 audit](../runs/2026-12-12-v48g-appendix-native-alpha.md), [rule register](../reference/v48g_native_rule_audit.json), [verification](../reference/v48g_verification.json). The full 345-page owner PDF was accessed directly; earlier preview truncation is no longer a blocker. All 57 substantive native clauses now have representative verification (491 checks, eight fixture rosters, 20 corrected Cynoscephalae diagnostic games). Explicit rules interpretations and legacy diagnostic limitations remain in the report. Run `node evs/lb/verify_v48g.cjs`. Native nominal ratios available in `native_troop_ratio.cjs`. Key/camp consistency now validated; Cynoscephalae key corrected to 7. Prior results for that fixture stale. Manual-first Step 1 gate met, proceed to bounded diagnostic AI work (Step 2), not competitive opponent development.
 
 ## Previous follow-up: v48f (2026-12-12)
