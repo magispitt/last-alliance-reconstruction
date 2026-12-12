@@ -26,7 +26,7 @@ function allocation(){
     let nominal=perM[r.kind]*M;
     let entry={stockId:r.id,sourceRow:r.sourceRow,profile:r.profile,faction:r.faction,quantity:a.quantity,kind:r.kind,side:c.side,M,perM:perM[r.kind]};
     if(a.mode==="independent"){ok(a.quantity===nominal&&host.code===(r.kind==="giant"?"AHI":"ALC"),"independent counter must have full nominal packet and analogue code");independent.push({...entry,unitId:a.target,code:host.code})}
-    else if(a.mode==="attachment"){ok(a.quantity<=nominal,"attachment exceeds nominal group");support.push({...entry,id:r.id+":"+a.target,host:a.target,chargesPerEquivalent,commandCost})}
+    else if(a.mode==="attachment"){ok(a.quantity<=nominal,"attachment exceeds nominal group");ok((r.kind==="giant"?["HI","HO","PH","LE","AR"]:["HI","LI","LC","HC","CA","AR","HO","PH","LE"]).includes(host.code.slice(1)),"ineligible attachment host");support.push({...entry,id:r.id+":"+a.target,host:a.target,chargesPerEquivalent,commandCost})}
     else throw Error("unknown allocation mode");
    }
    audit.push({stockId:r.id,sourceQuantity:r.quantity,committed:c.committed,assigned:used,committedUnrepresented:c.committed-used,notCommitted:r.quantity-c.committed,locationEvidence:c.locationEvidence})
@@ -39,6 +39,14 @@ function allocation(){
   ok(state.ended,"battle incomplete");let groups=[...manifest.independent.map(r=>({...r,host:r.unitId,mode:"independent"})),...manifest.experimentalSupport.map(r=>({...r,mode:"attachment"}))];
   return groups.map(r=>{let u=state.units.find(u=>u.id===r.host);ok(u,"missing host");return{stockId:r.stockId,sourceRow:r.sourceRow,profile:r.profile,mode:r.mode,host:r.host,hostStatus:u.status,quantity:r.quantity,creatureFate:"unassessed",supportUsed:state.experimentalSupport?.find(x=>x.id===r.id)?.used??null}})
  }
- return{stocks,plan,disposition}
+ // Prepare only an opt-in research game; mark independent creature counters so
+ // the human casualty bridges can reject them rather than counting animals as soldiers.
+ function prepare(config,manifest,supportSeed){
+  let units=config.units.map(u=>{let a=manifest.independent.find(a=>a.unitId===u.id);if(!a)return {...u};ok(u.side===a.side&&u.code===a.code,"independent counter changed after allocation");return {...u,experimentalCreature:{kind:a.kind,quantity:a.quantity,stockId:a.stockId}}});
+  ok(manifest.independent.every(a=>units.some(u=>u.id===a.unitId&&u.experimentalCreature)),"independent counter missing");
+  ok(manifest.experimentalSupport.every(a=>units.some(u=>u.id===a.host&&u.side===a.side&&!u.experimentalCreature)),"attachment host missing or nonhuman");
+  return {...config,units,experimentalSupport:manifest.experimentalSupport,supportSeed}
+ }
+ return{stocks,plan,disposition,prepare}
 }
 module.exports=allocation();
