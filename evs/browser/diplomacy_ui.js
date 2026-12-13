@@ -5,10 +5,10 @@ const E=root.EVS,D=E.module("./diplomacy.cjs"),M=root.EVSMapModel;
 function create(panel,hooks){
  const doc=document,el=(tag,text)=>{let n=doc.createElement(tag);if(text!==undefined)n.textContent=String(text);return n},btn=(text,fn)=>{let n=el("button",text);n.type="button";n.addEventListener("click",fn);return n};
  let base=null,shown=null,context=null,action="negotiate",fields={},checks=[],mode="dice";
- const actions=el("select"),body=el("div"),profiles=el("div"),record=el("div"),notice=el("p"),submitButton=btn("Preview diplomatic decision",submit),use=btn("Use inspected faction as recipient",()=>{if(!context)return;const f=hooks.faction(context);if(f&&fields.b){fields.b.value=f;renderProfiles()}else notice.textContent="Inspect a faction, army, settlement or owned hex first."});
- actions.id="dip-action";body.id="dip-fields";profiles.id="dip-profiles";record.id="dip-record";notice.id="dip-error";submitButton.id="dip-preview";use.id="dip-use";notice.setAttribute("role","status");
+ const actions=el("select"),body=el("div"),profiles=el("div"),record=el("div"),notice=el("p"),localPreview=el("div"),submitButton=btn("Preview diplomatic decision",submit),use=btn("Use inspected faction as recipient",()=>{if(!context)return;const f=hooks.faction(context);if(f&&fields.b&&f!==val("a")){fields.b.value=f;renderProfiles()}else notice.textContent="Inspect a faction, army, settlement or owned hex first."});
+ actions.id="dip-action";body.id="dip-fields";profiles.id="dip-profiles";record.id="dip-record";notice.id="dip-error";localPreview.id="dip-result";submitButton.id="dip-preview";use.id="dip-use";notice.setAttribute("role","status");
  for(const [v,t] of [["negotiate","Negotiate agreement"],["incident","Record diplomatic incident"],["end","End / breach agreement"]]){let n=el("option",t);n.value=v;actions.append(n)}actions.value=action;
- panel.append(actions,use,profiles,body,notice,submitButton,record);
+ panel.append(actions,use,profiles,body,notice,submitButton,localPreview,record);
  actions.addEventListener("change",()=>{action=actions.value;render()});
  function row(label,n){let l=el("label");l.className="order-field";l.append(el("span",label),n);body.append(l);return n}
  function select(key,label,options,preferred,fn){let n=el("select");n.id="dip-"+key;for(const [v,t] of options){let o=el("option",t);o.value=String(v);n.append(o)}n.value=options.some(([v])=>String(v)===String(preferred))?String(preferred):String(options[0]?.[0]??"");fields[key]=n;row(label,n);if(fn)n.addEventListener("change",fn);return n}
@@ -20,7 +20,7 @@ function create(panel,hooks){
   if(action==="end")return;
   for(const [key,title] of [["a","Proposer / initiating faction"],["b","Recipient / affected faction"]]){
    let f=val(key);if(!f)continue;let p=D.profile(f),st=D.standing(s,f),box=el("section");box.className="dip-profile";
-   box.append(el("h3",title+": "+f),el("p",p.alignment+" · "+p.ambition),el("p","Fear: "+p.fear),el("p","Affinity: "+p.affinity),el("p","Grievance: "+p.grievance),el("p",st.status+"; opening sites retained "+st.retained+"/"+st.home),el("small",p.note));profiles.append(box)
+   box.append(el("h3",title+": "+f),el("p",p.alignment+" · "+p.ambition),el("p","Fear: "+p.fear),el("p","Affinity: "+p.affinity),el("p","Grievance: "+p.grievance),el("p",st.status+(st.patrons.length?" · "+st.patrons.map(x=>x.faction+" ("+x.type+")").join(", "):"")+"; opening sites retained "+st.retained+"/"+st.home),el("small",p.note));profiles.append(box)
   }
   if(val("a")&&val("b")&&val("a")!==val("b"))profiles.append(el("p","Political status: "+D.political(s,val("a"),val("b"))+" · Goodwill: "+D.attitudes[v.attitude(val("a"),val("b"))+2]+" ("+v.attitude(val("a"),val("b"))+")"));
  }
@@ -35,7 +35,7 @@ function create(panel,hooks){
    input("evidence","Termination / breach rationale",retained("evidence")??"","textarea");renderProfiles();return
   }
   select("a",action==="incident"?"Faction A":"Proposer",factions,retained("a")??base.actor??"Lindon",rerender);
-  select("b",action==="incident"?"Faction B":"Recipient",factions.filter(x=>x[0]!==val("a")),retained("b")??f??"Dorwinion",renderProfiles);
+  select("b",action==="incident"?"Faction B":"Recipient",factions.filter(x=>x[0]!==val("a")),retained("b")??f??"Dorwinion",rerender);
   if(action==="incident"){
    select("change","Goodwill change",[-2,-1,0,1,2].map(x=>[x,String(x)]),retained("change")??0);
    input("evidence","Incident / event and rationale",retained("evidence")??"","textarea");renderProfiles();return
@@ -81,6 +81,7 @@ function create(panel,hooks){
   const changed=w!==base;const refresh=active!==shown;base=w;shown=active;context=sel;
   if(changed)render();else if(refresh)renderProfiles();
   if(changed||refresh)renderRecord();
+  localPreview.replaceChildren();if(w&&active!==w&&active?.state.events.at(-1)?.kind==="diplomacy"){let pre=el("pre",root.EVSOrders.summarize(w,active));pre.className="dip-preview";localPreview.append(el("h3","UNCOMMITTED DIPLOMATIC DECISION"),pre,btn("Commit diplomatic preview",hooks.commit),btn("Cancel diplomatic preview",hooks.cancel))}
   const locked=!w||w.actor!==null||pending;actions.disabled=locked;use.disabled=locked||!sel;submitButton.disabled=locked;for(const n of body.querySelectorAll("input,select,button,textarea"))n.disabled=locked;
   if(w?.actor!==null&&w)notice.textContent="Switch to Referee to adjudicate both parties.";
  }
