@@ -18,6 +18,8 @@ function screenMap(csv){
 function relation(s,a,b){if(a===b)return "allied";return s.relations.find(x=>x.a===a&&x.b===b||x.a===b&&x.b===a)?.kind??"neutral"}
 const hostile=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="hostile";
 const friendly=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="allied";
+// Explicit neutral supply access permits manual transfers; automatic monthly draws remain allied-only.
+const supplyFriend=(s,a,b)=>friendly(s,a,b)||a!==null&&b!==null&&!hostile(s,a,b)&&s.permissions.some(p=>p.actor===a&&p.owner===b&&p.supply);
 function access(s,a,h,freight=false){return h.owner===a||friendly(s,a,h.owner)||h.owner===null&&!freight||!freight&&hostile(s,a,h.owner)||s.permissions.some(p=>p.actor===a&&p.owner===h.owner&&(freight?p.supply:p.transit))}
 function groupLots(s,id){return s.roster.lots.filter(l=>l.place===groupPlace(id))}
 const aboard=l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status);
@@ -138,13 +140,13 @@ function apply(s,ledger,refs,e){
   place(groupLots(t,a.id).map(l=>({lotId:l.id,quantity:l.quantity,place:groupPlace(b.id)})));b.stock+=a.stock;b.capacity+=a.capacity;b.shortage+=a.shortage;t.groups=t.groups.filter(g=>g.id!==a.id);break
  }
  case "load":{
-  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&friendly(t,g.owner,d.owner)&&!contacts(t).some(c=>c.hex===g.hex)&&(!besieged(t,d.id)||g.owner===d.owner),"load requires friendly local depot");stockTransfer(d,g,e.quantity);break
+  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&supplyFriend(t,g.owner,d.owner)&&!contacts(t).some(c=>c.hex===g.hex)&&(!besieged(t,d.id)||g.owner===d.owner),"load requires friendly or explicitly supply-permitted local depot");stockTransfer(d,g,e.quantity);break
  }
  case "unload":{
-  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&friendly(t,g.owner,d.owner)&&!contacts(t).some(c=>c.hex===g.hex),"unload requires friendly local depot");stockTransfer(g,d,e.quantity);break
+  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&supplyFriend(t,g.owner,d.owner)&&!contacts(t).some(c=>c.hex===g.hex),"unload requires friendly or explicitly supply-permitted local depot");stockTransfer(g,d,e.quantity);break
  }
  case "freight":{
-  live();let a=getD(e.from),b=getD(e.to);ok(a!==b&&friendly(t,a.owner,b.owner)&&!besieged(t,a.id)&&!besieged(t,b.id)&&Array.isArray(e.path)&&e.path[0]===a.hex&&e.path.at(-1)===b.hex&&e.path.length>1&&e.path.length-1<=t.rules.freightRange&&new Set(e.path).size===e.path.length&&pos(e.quantity),"invalid supply route");
+  live();let a=getD(e.from),b=getD(e.to);ok(a!==b&&supplyFriend(t,a.owner,b.owner)&&!besieged(t,a.id)&&!besieged(t,b.id)&&Array.isArray(e.path)&&e.path[0]===a.hex&&e.path.at(-1)===b.hex&&e.path.length>1&&e.path.length-1<=t.rules.freightRange&&new Set(e.path).size===e.path.length&&pos(e.quantity),"invalid supply route");
   for(let [i,h] of e.path.entries()){let x=H(t,h);ok(x&&access(t,a.owner,x,true)&&!t.groups.some(g=>g.hex===h&&hostile(t,a.owner,g.owner)&&present(t,g))&&!t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===h),"blocked freight corridor");if(i){edge(t,e.path[i-1],h);let k=[e.path[i-1],h].sort().join("|");t.freight[k]=(t.freight[k]??0)+e.quantity;ok(t.freight[k]<=t.rules.edgeFreight,"shared edge freight capacity exceeded")}}
   stockTransfer(a,b,e.quantity);break
  }
