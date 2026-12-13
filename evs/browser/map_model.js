@@ -3,7 +3,7 @@
 "use strict";
 const SQ=Math.sqrt(3), modes=["terrain","political","diplomatic","military","economic","logistics"];
 const terrain={water:"#354f66",open:"#b9b68c",forest:"#536d4b",hills:"#a28a61",mountain:"#747b82",wetland:"#658b84",tundra:"#d2d9dc",desolation:"#775b52",review:"#b28d9b"};
-const dip={own:"#3c8c90",allied:"#6b9a77",hostile:"#b76055",neutral:"#b9b4a5",unassigned:"#777b78"};
+const dip={own:"#3c8c90",allied:"#6b9a77",hostile:"#b76055",neutral:"#b9b4a5",friendly:"#8daa91",unfriendly:"#bf9474",unassigned:"#777b78"};
 const labels={terrain:"Terrain",political:"Territorial control",diplomatic:"Diplomatic relations",military:"Military forces",economic:"Settlement production",logistics:"Supply and freight"};
 const fmt=n=>Number(n??0).toLocaleString("en-US"), bound=(n,a,b)=>Math.max(a,Math.min(b,n));
 const point=(q,r)=>({x:1.5*q,y:SQ*(r+q/2)});
@@ -26,6 +26,8 @@ function make(w,S){
  const owners=new Map();for(const h of s.hexes)if(h.owner!=null)owners.set(h.owner,(owners.get(h.owner)??0)+1);
  const rel=new Map();for(const r of s.relations){rel.set(JSON.stringify([r.a,r.b]),r.kind);rel.set(JSON.stringify([r.b,r.a]),r.kind)}
  const relation=(a,b)=>b==null?"unassigned":a===b?"own":rel.get(JSON.stringify([a,b]))??"neutral";
+ const goodwill=root.EVS?.module("./diplomacy.cjs").view(s);
+ const diplomaticColor=(a,b)=>{let r=relation(a,b);if(r!=="neutral")return r;let n=goodwill?.attitude(a,b)??0;return n>0?"friendly":n<0?"unfriendly":"neutral"};
  const permissions=new Map(s.permissions.map(p=>[JSON.stringify([p.actor,p.owner]),p]));
  const stats=new Map();
  function tally(place){
@@ -52,7 +54,7 @@ function make(w,S){
  for(const g of s.groups)factionIndex.get(g.owner)?.groups.push(g);
  for(const l of s.roster.lots){let f=factionIndex.get(l.owner),c=cohorts.get(l.cohortId);if(f&&c?.domain==="personnel"){if(l.status==="ready")f.ready+=l.quantity;if(l.status==="inactive")f.inactive+=l.quantity}}
  const contacts=new Set(S.contacts(s).map(c=>c.hex));
- return {s,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,permissions,tally,bounds,contacts,calendar:S.calendar(s)}
+ return {s,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,calendar:S.calendar(s)}
 }
 function fit(bounds,w,h,pad=24){
  const k=Math.min(Math.max(1,w-2*pad)/(bounds.maxX-bounds.minX),Math.max(1,h-2*pad)/(bounds.maxY-bounds.minY));
@@ -66,7 +68,7 @@ function fill(m,h,mode,ref){
  if(h.terrain==="water")return terrain.water;
  if(h.terrain==="review")return terrain.review;
  if(mode==="political")return factionColor(h.owner);
- if(mode==="diplomatic")return dip[m.relation(ref,h.owner)]??dip.neutral;
+ if(mode==="diplomatic")return dip[m.diplomaticColor(ref,h.owner)]??dip.neutral;
  return terrain[h.terrain]??terrain.review
 }
 function supply(d){return d.capacity>0?bound(d.stock/d.capacity,0,1):null}

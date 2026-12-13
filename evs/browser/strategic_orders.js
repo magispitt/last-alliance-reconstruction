@@ -30,6 +30,7 @@ function summarize(w,next){
  const totals=s=>{let m={};for(const l of s.roster.lots){let key=l.owner+" / "+l.status;m[key]=(m[key]??0)+l.quantity}return m},x=totals(a),y=totals(b);
  for(const key of new Set([...Object.keys(x),...Object.keys(y)]))if((x[key]??0)!==(y[key]??0))lines.push(key+": "+M.fmt(x[key]??0)+" → "+M.fmt(y[key]??0));
  if(a.sieges.length!==b.sieges.length||JSON.stringify(a.sieges)!==JSON.stringify(b.sieges))lines.push("Sieges: "+b.sieges.map(z=>z.id+" "+z.status).join(", "));
+ if(e.kind==="diplomacy"){const D=E.module("./diplomacy.cjs"),r=e.result;lines.push("Diplomatic "+e.action+" · "+(r.outcome??"recorded"));if(r.total!==null&&r.total!==undefined)lines.push("Dice: "+e.dice.join(" + ")+"; modifier "+r.modifier+"; total "+r.total);lines.push("Goodwill → "+D.attitudes[r.attitudeAfter+2]+" ("+r.attitudeAfter+")");if(e.terms)lines.push("Terms: "+e.terms);if(r.agreement)lines.push("Participation: "+D.levels[e.level]+"; review turn "+(e.expires??"unscheduled"));for(const x of b.relations){let old=a.relations.find(y=>[y.a,y.b].includes(x.a)&&[y.a,y.b].includes(x.b));if(old?.kind!==x.kind)lines.push(x.a+" / "+x.b+": "+(old?.kind??"neutral")+" → "+x.kind)}for(const x of b.permissions){let old=a.permissions.find(y=>y.actor===x.actor&&y.owner===x.owner);if(old?.transit!==x.transit||old?.supply!==x.supply)lines.push(x.actor+" in "+x.owner+": transit "+x.transit+", supply "+x.supply)}}
  const contacts=E.context().S.contacts(b);if(contacts.length)lines.push("Hostile contacts: "+contacts.map(c=>c.hex).join(", "));
  return lines.join("\n");
 }

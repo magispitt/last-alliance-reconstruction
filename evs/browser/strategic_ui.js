@@ -1,4 +1,4 @@
-/* v58a strategic interface — validated strategic order forms and shared previews. */
+/* v59a strategic interface — diplomacy and strategic orders share validated previews. */
 (function(root){
 "use strict";
 const E=root.EVS,M=root.EVSMapModel,el=id=>document.getElementById(id),status=el("status");
@@ -10,10 +10,12 @@ function clear(parent){parent.replaceChildren();return parent}
 function button(text,action,cls){let b=node("button",text,cls);b.type="button";b.addEventListener("click",action);return b}
 function msg(s){status.textContent=s}
 const map=root.EVSMapView.create(el("map"),sel=>choose(sel,false),v=>{el("scale").textContent="100 px ≈ "+Math.max(1,Math.round(v.scaleMiles))+" miles · 12 mi/hex"});
-const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),pending:()=>!!trial,preview:e=>{
+function previewOrder(e){
  if(!w||trial||busy)throw Error("Finish the active preview first.");
  const next=E.order(w,e),summary=root.EVSOrders.summarize(w,next);trial=next;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Order preview — review the consequences, then commit or cancel.");refresh()
-}});
+}
+const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),pending:()=>!!trial,preview:previewOrder});
+const diplomacy=root.EVSDiplomacy.create(el("diplomacy-editor"),{pending:()=>!!trial,preview:previewOrder,faction:sel=>{const x=M.selected(model,sel);return sel?.type==="faction"?x?.name:x?.owner}});
 function active(){return trial||w}
 function date(c){return c?months[c.month-1]+" · "+c.era+" "+c.year:"Turn "+(active()?.state.turn??0)}
 function choose(sel,jump=true){
@@ -126,7 +128,7 @@ function controls(){
  el("actor").disabled=!has||!!trial||busy;el("reference").disabled=!has||busy||!!w?.actor;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Switch to referee to advance the month":"Preview without committing";
  el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;el("locate").disabled=!has||!selection||!location(selection)||busy;
- el("start").disabled=busy;el("load").disabled=busy;el("use-selection").disabled=!has||!selection||!!trial||busy;orders.update(w,selection,!!trial||busy);for(const b of el("modes").children)b.disabled=!has||busy
+ el("start").disabled=busy;el("load").disabled=busy;el("use-selection").disabled=!has||!selection||!!trial||busy;orders.update(w,selection,!!trial||busy);diplomacy.update(w,active(),selection,!!trial||busy);for(const b of el("modes").children)b.disabled=!has||busy
 }
 function refresh(reset=false){
  const a=active();if(!a){controls();return}

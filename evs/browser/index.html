@@ -3,7 +3,7 @@
 <title>EVS — War of the Elves and Sauron</title><link rel="stylesheet" href="strategic.css">
 </head><body>
 <header class="mast">
- <div class="brand"><div class="eyebrow">SECOND AGE · GRAND CAMPAIGN</div><h1>War of the Elves and Sauron</h1><div class="subtle">EVS v58a · Strategic gameplay alpha</div></div>
+ <div class="brand"><div class="eyebrow">SECOND AGE · GRAND CAMPAIGN</div><h1>War of the Elves and Sauron</h1><div class="subtle">EVS v59a · Diplomacy and strategic gameplay alpha</div></div>
  <div class="session"><div class="date" id="date">No campaign loaded</div><div class="toolbar"><button id="start" disabled>New campaign</button><button id="save" disabled>Export save</button><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label></div></div>
 </header>
 <section class="command" aria-label="Campaign controls">
@@ -22,7 +22,7 @@
    <div class="map-caption"><span id="mode-title">Terrain</span><span id="scale">12 miles per hex</span></div>
   </div>
   <div class="map-footer">Drag to pan · scroll to zoom · square: settlement · circle: army · red ring: hostile contact. Click a marker or a hex to inspect it.</div>
-  <div id="legend" class="legend" aria-label="Map legend"></div><section class="order-panel"><h2>Strategic orders</h2><p class="subtle">Choose an army or settlement on the map, then choose an order. Preview before committing. Gold route = affordable or selected steps; dashed = remaining route.</p><button id="use-selection" disabled>Use inspected location / army</button><div id="order-editor"></div><pre id="order-summary" hidden aria-live="polite"></pre></section>
+  <div id="legend" class="legend" aria-label="Map legend"></div><section class="order-panel"><h2>Strategic orders</h2><p class="subtle">Choose an army or settlement on the map, then choose an order. Preview before committing. Gold route = affordable or selected steps; dashed = remaining route.</p><button id="use-selection" disabled>Use inspected location / army</button><div id="order-editor"></div><pre id="order-summary" hidden aria-live="polite"></pre></section><section class="order-panel"><h2>Diplomacy and neutral nations</h2><p class="subtle">Referee decisions, not automatic allegiance. A proposal can be refused, conditional, or accepted. Terms are commitments; only explicit rights and war/alliance changes execute automatically. Actual troops, tribute and food must be moved through strategic orders.</p><div id="diplomacy-editor"></div></section>
  </section>
  <aside class="side-panel">
   <section class="panel search-panel"><h2>Find a location</h2><label for="search" class="sr">Search for a faction, army, settlement or axial coordinates</label><input id="search" placeholder="Eregion, army-home-06, 76,19…" disabled autocomplete="off"><div id="results" class="results" aria-live="polite"></div></section>
@@ -30,6 +30,6 @@
   <section class="panel"><h2>Campaign alerts <span id="alert-count" class="badge">0</span></h2><div id="alerts"><p>No campaign loaded.</p></div></section>
  </aside>
 </main>
-<footer>Offline · no external assets or network needed · manual faction/referee control · tactical battle boards and expanded diplomacy are subsequent milestones. Export a save before closing.</footer>
-<script src="runtime.js"></script><script src="engine-campaign.js"></script><script src="engine-tactical.js"></script><script src="data-ledger.js"></script><script src="data-geography.js"></script><script src="data-prices.js"></script><script src="map_model.js"></script><script src="map_view.js"></script><script src="strategic_orders.js"></script><script src="strategic_ui.js"></script>
+<footer>Offline · no external assets or network needed · manual faction/referee control · tactical battle boards and campaign management are subsequent milestones. Export a save before closing.</footer>
+<script src="runtime.js"></script><script src="engine-campaign.js"></script><script src="engine-tactical.js"></script><script src="data-ledger.js"></script><script src="data-geography.js"></script><script src="data-prices.js"></script><script src="map_model.js"></script><script src="map_view.js"></script><script src="strategic_orders.js"></script><script src="diplomacy_ui.js"></script><script src="strategic_ui.js"></script>
 </body></html>
