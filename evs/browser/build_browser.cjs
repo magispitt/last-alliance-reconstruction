@@ -6,6 +6,7 @@ const groups={
     "campaign_player.cjs",
     "evs_opening_v55a.cjs",
     "strategic_campaign.cjs",
+    "diplomacy.cjs",
     "tabletop_roster.cjs",
     "tactical_session.cjs",
     "tactical_ai.cjs",

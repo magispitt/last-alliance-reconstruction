@@ -1,6 +1,6 @@
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=require("./unified_roster.cjs");
+const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 const defaults={monthDays:30,movement:30,terrainCost:terrain,roadCost:1,personFood:1,creatureFood:2,hardwareFood:0,attritionPermille:20,freightRange:12,edgeFreight:100000};
@@ -81,6 +81,13 @@ function apply(s,ledger,refs,e){
   relocate(e.moves,undefined,sitePlace(d.id),d.owner,released(t,d.owner)?["inactive","ready"]:["inactive"]);break
  }
  case "seal":ok(t.phase==="setup","already sealed");t.phase="orders";break;
+ case "diplomacy":{
+  live();
+  Dip.apply(t,e,{
+   relation:(a,b,kind)=>{let x={a,b,kind};ok(validRelation(t,x)&&!t.engagements.some(x=>x.status==="reserved"),"invalid or mid-battle relation");ok(!t.sieges.some(z=>z.status==="active"&&[z.attacker,D(t,z.site).owner].includes(a)&&[z.attacker,D(t,z.site).owner].includes(b)),"lift siege first");t.relations=t.relations.filter(y=>![y.a,y.b].includes(a)||![y.a,y.b].includes(b));t.relations.push(x)},
+   permission:(actor,owner,transit,supply)=>{ok(t.factions.includes(actor)&&t.factions.includes(owner)&&actor!==owner,"invalid transit permission");t.permissions=t.permissions.filter(p=>p.actor!==actor||p.owner!==owner);t.permissions.push({actor,owner,transit,supply})}
+  });break
+ }
  case "relation":{
   live();let x={a:e.a,b:e.b,kind:e.relation};ok(validRelation(t,x)&&txt(e.evidence)&&!t.engagements.some(x=>x.status==="reserved"),"invalid or mid-battle relation");
   ok(!t.sieges.some(z=>z.status==="active"&&[z.attacker,D(t,z.site).owner].includes(e.a)&&[z.attacker,D(t,z.site).owner].includes(e.b)),"lift siege first");t.relations=t.relations.filter(y=>![y.a,y.b].includes(x.a)||![y.a,y.b].includes(x.b));t.relations.push(x);break
