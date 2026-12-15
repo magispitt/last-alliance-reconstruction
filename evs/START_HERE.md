@@ -1,5 +1,9 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
+## Current browser checkpoint — v60a (2026-12-15)
+
+**Step 13 functional alpha gate met; 13 of 15 milestones implemented.** Browser battle desk now supports referee-only local physical reservations, native Lost Battles 20-zone board, manual and AI play with journaled transcript/save-resume, source-priced SBG/WotR roster packing and explicit tabletop/secondary/reserve fates, custody and one-time settlement via the canonical workspace. Guided ordinary requests and native placements; complex packages/adaptations retain structured JSON. 31 focused battle assertions and all 110 prior browser-shaped regression assertions passed against exact committed sources/data, including manual deployment, terminal 70-command AI transcript and all three systems' save/replay. The large actual-opening browser contact test timed out; the new focused test uses synthetic local geography and real source cohorts. Real browser/native Node acceptance and comprehensive complex package/decision coverage remain outstanding. No engine, historical stock, main, CI or live orders changed. Next: Step 14 campaign management, then Step 15 integration/real-browser verification/distribution. [Report](runs/2026-12-15-v60a-browser-battles.md), [guide](browser/README.md), [verification](reference/v60a_battle_verification.json).
+
 ## Owner-approved EVS release scope — 2026-12-12 (supersedes conflicting earlier EVS priorities)
 
 The owner agrees to a computer-assisted, manually controlled Middle-earth grand campaign, initially the War of the Elves and Sauron (S.A. 1693–1701), playable solo controlling multiple factions or with a friend. The objective is a persistent custom hex campaign, not an autonomous strategy game. Mighty Empires is an optional reference, not a binding ruleset. The frozen historical baseline and other campaign research are unchanged.
