@@ -1,4 +1,4 @@
-/* v59a strategic interface — diplomacy and strategic orders share validated previews. */
+/* v60a strategic interface — diplomacy and strategic orders share validated previews. */
 (function(root){
 "use strict";
 const E=root.EVS,M=root.EVSMapModel,el=id=>document.getElementById(id),status=el("status");
@@ -16,6 +16,7 @@ function previewOrder(e){
 }
 const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),pending:()=>!!trial,preview:previewOrder});
 const diplomacy=root.EVSDiplomacy.create(el("diplomacy-editor"),{pending:()=>!!trial,preview:previewOrder,commit:()=>el("confirm").click(),cancel:()=>el("cancel").click(),faction:sel=>{const x=M.selected(model,sel);return sel?.type==="faction"?x?.name:x?.owner}});
+const battles=root.EVSBattles.create(el("battle-editor"),{location:()=>location(selection),message:msg,preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");trial=candidate;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Battle preview — review the consequences, then commit or cancel.");refresh()},commit:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");w=candidate;msg(message);refresh()}});
 function active(){return trial||w}
 function date(c){return c?months[c.month-1]+" · "+c.era+" "+c.year:"Turn "+(active()?.state.turn??0)}
 function choose(sel,jump=true){
@@ -128,7 +129,7 @@ function controls(){
  el("actor").disabled=!has||!!trial||busy;el("reference").disabled=!has||busy||!!w?.actor;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Switch to referee to advance the month":"Preview without committing";
  el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;el("locate").disabled=!has||!selection||!location(selection)||busy;
- el("start").disabled=busy;el("load").disabled=busy;el("use-selection").disabled=!has||!selection||!!trial||busy;orders.update(w,selection,!!trial||busy);diplomacy.update(w,active(),selection,!!trial||busy);for(const b of el("modes").children)b.disabled=!has||busy
+ el("start").disabled=busy;el("load").disabled=busy;el("use-selection").disabled=!has||!selection||!!trial||busy;orders.update(w,selection,!!trial||busy);diplomacy.update(w,active(),selection,!!trial||busy);battles.update(w,!!trial||busy);for(const b of el("modes").children)b.disabled=!has||busy
 }
 function refresh(reset=false){
  const a=active();if(!a){controls();return}
