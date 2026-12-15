@@ -4,6 +4,7 @@
 const E=root.EVS, J=x=>JSON.stringify(x,null,2), clone=x=>JSON.parse(JSON.stringify(x));
 function node(tag,text){const x=document.createElement(tag);if(text!==undefined)x.textContent=String(text);return x}
 function create(host,hooks){
+ let aiChoice="1",diceSeed=1234,usePhysicalDice=false;
  let w=null,locked=false,activeId=null,scopeId="main",last=null,lastLock=null;
  const ctx=()=>E.context(), C=()=>ctx().C,B=()=>E.module("./battle_components.cjs"), F=()=>E.module("./battle_fates.cjs");
  function put(p,tag,text){let x=node(tag,text);p.append(x);return x}
@@ -11,7 +12,7 @@ function create(host,hooks){
  function btn(p,label,fn,disabled=false){let x=put(p,"button",label);x.type="button";x.disabled=disabled;x.addEventListener("click",()=>run(fn));return x}
  function field(p,label,value="",type="text"){let l=put(p,"label",label+" "),x=put(l,"input");x.type=type;x.value=value;return x}
  function number(p,label,value,max,min=0){let x=field(p,label,value,"number");x.min=min;x.max=max;x.step=1;return x}
- function select(p,label,items,value){let l=put(p,"label",label+" "),x=put(l,"select");for(let [v,t] of items){let o=put(x,"option",t);o.value=v}if(value!==undefined)x.value=value;return x}
+ function select(p,label,items,value){let l=put(p,"label",label+" "),x=put(l,"select");for(let [v,t] of items){let o=put(x,"option",t);o.value=v}x.value=value!==undefined?value:(items[0]?.[0]??"");return x}
  function area(p,label,value){let l=put(p,"label",label),x=put(l,"textarea");x.rows=5;x.value=typeof value==="string"?value:J(value);return x}
  function pre(p,value){let x=put(p,"pre",typeof value==="string"?value:J(value));x.style.maxHeight="24rem";x.style.overflow="auto";return x}
  function details(p,label){let x=put(p,"details");put(x,"summary",label);return x}
@@ -91,7 +92,7 @@ function create(host,hooks){
   if(v.ended){let box=details(p,"Record LB result"),reports=assessment(box,m,m.components.filter(c=>c.scope==="main").map(c=>({componentId:c.id,quantity:c.quantity}))),policy=select(box,"Casualty estimate",[["","Manual only"],...["low","medium","high"].map(x=>[x,x+" (provisional)"])]),withdraw=area(box,"Withdrawal records (optional)",[]),accept=check(box,"Explicitly accept provisional estimates for unreported eligible personnel");
    btn(box,"Inspect estimate",()=>{if(!policy.value)throw Error("Choose an estimate policy");pre(box,F().forecast(m,session.state,F().policy(policy.value)))});
    btn(box,"Record LB outcome",()=>draft({kind:"LB",event:{reports:reports(),withdrawals:JSON.parse(withdraw.value),...(policy.value?{estimatePolicy:F().policy(policy.value),acceptEstimatedFates:accept.checked}:{})}},"Record terminal tactical result?"));return}
-  let ai=select(p,"AI controls",[["","Neither"],["0","Side 0"],["1","Side 1"],["0,1","Both"]],"1"),seed=number(p,"Dice seed (per command or batch)",1234,4294967295),physical=check(p,"Enter physical combat dice instead of seeded rolls");
+  let ai=select(p,"AI controls",[["","Neither"],["0","Side 0"],["1","Side 1"],["0,1","Both"]],aiChoice),seed=number(p,"Dice seed (per command or batch)",diceSeed,4294967295),physical=check(p,"Enter physical combat dice instead of seeded rolls");physical.checked=usePhysicalDice;ai.addEventListener("change",()=>{aiChoice=ai.value});seed.addEventListener("change",()=>{diceSeed=integer(seed)});physical.addEventListener("change",()=>{usePhysicalDice=physical.checked});
   command=area(p,"Native command (board counters toggle activation selection)",{kind:session.state.phase==="ready"?"begin":session.state.pending?"attack":"activate",...(session.state.phase==="ready"?{roll:3,weatherRoll:3,options:{}}:session.state.pending?{}:{ids:[],actions:[],options:{mode:"normal"}})});
   let mode=select(p,"Activation mode",["normal","discount","double","triple","fastDeployment"].map(x=>[x,x])),zone=number(p,"Zone",session.state.side?17:2,19),face=select(p,"Facing",[["0","North"],["1","East"],["2","South"],["3","West"]],session.state.side?"0":"2");
   let unit=select(p,"Reserve / eligible unit",[["","Select"],...session.state.units.filter(x=>x.side===session.state.side&&!x.activated&&["fresh","spent"].includes(x.status)).map(x=>[x.id,x.id+" "+x.code+" @ "+(x.zone??"reserve")])]);
@@ -100,7 +101,7 @@ function create(host,hooks){
   for(let kind of ["deploy","turn","move","attack","exit"])btn(p,"Add "+kind,()=>act(q=>q.actions.push({kind,...(kind==="deploy"?{zone:integer(zone),facing:Number(face.value)}:kind==="turn"?{facing:Number(face.value)}:{})})));
   btn(p,"Clear activation",()=>{command.value=J({kind:"activate",ids:[],actions:[],options:{mode:mode.value}})});
   function ask(label,defaultValue){let x=root.prompt(label,defaultValue);if(x===null)throw Error("Decision cancelled; no command committed");return x}
-  function settings(){let aiSides=ai.value?ai.value.split(",").map(Number):[],rng=A.dice((integer(seed)+session.journal.length)>>>0),die=()=>{if(!physical.checked)return rng();let n=Number(ask("Physical D6 roll",""));if(!Number.isInteger(n)||n<1||n>6)throw Error("Expected D6 roll");return n};
+  function settings(){aiChoice=ai.value;diceSeed=integer(seed);usePhysicalDice=physical.checked;let aiSides=ai.value?ai.value.split(",").map(Number):[],rng=A.dice((diceSeed+session.journal.length)>>>0),die=()=>{if(!physical.checked)return rng();let n=Number(ask("Physical D6 roll",""));if(!Number.isInteger(n)||n<1||n>6)throw Error("Expected D6 roll");return n};
    let human=(p,s,side)=>{let c=p.context,label="Side "+side+" · "+p.kind+"\n"+J(c);
     if(p.kind==="allOut"||p.kind==="rally")return root.confirm(label+"\nOK = yes, Cancel = no");
     let sample=p.kind==="attacker"?{id:c.choices[0]?.id,bonus:false}:p.kind==="advance"?(c.commander?{ids:[],commander:false}:[]):p.kind==="support"?null:c.eligible?.[0]?.id;
