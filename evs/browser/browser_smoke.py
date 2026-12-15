@@ -168,7 +168,7 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
         loc.evaluate("(el)=>{for(let x=el;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true}")
         return loc
     def button(label):
-        return open_ancestors(battle.get_by_role("button", name=label, exact=True))
+        return open_ancestors(battle.get_by_role("button", name=label, exact=True, include_hidden=True))
     def field(label, base=None):
         # Exact nested label text, excluding select option labels.
         base = battle if base is None else base
@@ -213,7 +213,7 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
         field("Field possession").select_option("1")
         field("Field status / evidence").fill("Disposable field result")
         # The direct summary identifies the intended details, excluding ancestor matches.
-        outcome=battle.locator("details").filter(has=page.locator("summary",has_text="Record tabletop outcome")).last
+        outcome=battle.locator('details:has(> summary:text-is("Record tabletop outcome"))')
         for row in outcome.locator("details").all():
             field("Evidence",row).fill("Explicit test fate")
             field("ready",row).fill("6")
