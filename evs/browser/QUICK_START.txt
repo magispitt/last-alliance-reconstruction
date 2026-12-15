@@ -1,7 +1,7 @@
-WAR OF THE ELVES AND SAURON — EVS v62a portable alpha
+WAR OF THE ELVES AND SAURON — EVS v62b portable alpha
 Second Age 1693–1701 | Manual grand campaign
 
-1. Extract the entire EVS-v62a-offline.zip into a folder you can keep.
+1. Extract the entire EVS-v62b-offline.zip into a folder you can keep.
 2. Double-click index.html (open in a modern desktop browser).
 3. Click New campaign. The opening is March S.A. 1693.
 4. Use Referee to control both sides; select a faction for its own orders.
