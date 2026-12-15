@@ -1,0 +1,150 @@
+/* v60a: browser battle desk. All rules and physical accounting remain in canonical engines. */
+(function(root){
+"use strict";
+const E=root.EVS, J=x=>JSON.stringify(x,null,2), clone=x=>JSON.parse(JSON.stringify(x));
+function node(tag,text){const x=document.createElement(tag);if(text!==undefined)x.textContent=String(text);return x}
+function create(host,hooks){
+ let w=null,locked=false,activeId=null,scopeId="main",last=null,lastLock=null;
+ const ctx=()=>E.context(), C=()=>ctx().C,B=()=>E.module("./battle_components.cjs"), F=()=>E.module("./battle_fates.cjs");
+ function put(p,tag,text){let x=node(tag,text);p.append(x);return x}
+ function run(fn){try{fn()}catch(e){hooks.message("Battle rejected: "+e.message)}}
+ function btn(p,label,fn,disabled=false){let x=put(p,"button",label);x.type="button";x.disabled=disabled;x.addEventListener("click",()=>run(fn));return x}
+ function field(p,label,value="",type="text"){let l=put(p,"label",label+" "),x=put(l,"input");x.type=type;x.value=value;return x}
+ function number(p,label,value,max,min=0){let x=field(p,label,value,"number");x.min=min;x.max=max;x.step=1;return x}
+ function select(p,label,items,value){let l=put(p,"label",label+" "),x=put(l,"select");for(let [v,t] of items){let o=put(x,"option",t);o.value=v}if(value!==undefined)x.value=value;return x}
+ function area(p,label,value){let l=put(p,"label",label),x=put(l,"textarea");x.rows=5;x.value=typeof value==="string"?value:J(value);return x}
+ function pre(p,value){let x=put(p,"pre",typeof value==="string"?value:J(value));x.style.maxHeight="24rem";x.style.overflow="auto";return x}
+ function details(p,label){let x=put(p,"details");put(x,"summary",label);return x}
+ function check(p,label){let l=put(p,"label"),x=put(l,"input");x.type="checkbox";l.append(node("span",label));return x}
+ function integer(x,min=0){let n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<min)throw Error("Invalid whole number");return n}
+ function requireRef(){if(!w||locked||w.actor!==null)throw Error("Switch to referee and finish any preview first")}
+ function commit(candidate,label){requireRef();if(root.confirm(label)){hooks.commit(candidate,label)}}
+ function draft(action,label){requireRef();let next=C().draft(w,activeId,action,ctx().refs);commit(next,label)}
+ function download(name,obj){let url=URL.createObjectURL(new Blob([J(obj)],{type:"application/json"})),a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ function table(p,headers,rows){let t=put(p,"table"),h=put(t,"thead"),r=put(h,"tr");headers.forEach(x=>put(r,"th",x));let b=put(t,"tbody");rows.forEach(row=>{let z=put(b,"tr");row.forEach(x=>{let c=put(z,"td");if(typeof x==="object"&&x!==null)c.append(x);else c.textContent=String(x??"—")})});return t}
+ function reserve(p,evidence){requireRef();const {C,ledger,refs}=ctx();let q=C.battleOrder(w,ledger,refs,p.request,p.groups,p.componentGroups,evidence||undefined);activeId=q.manifest.battleId;scopeId="main";hooks.preview(C.startDraft(q.trial,activeId),"Reserve battle "+activeId+"\n"+J({scopes:q.manifest.scopes,physical:B().physicalTotals(q.manifest),components:q.manifest.components.map(c=>({side:c.side,profile:c.profile,quantity:c.quantity,scope:c.scope,group:p.componentGroups[c.id]}))}));}
+ function setup(p){
+  let box=details(p,"Prepare battle at a hostile contact"),s=w.state,contacts=ctx().S.contacts(s),hexes=[...new Set(contacts.map(c=>c.hex))];
+  if(!hexes.length){put(box,"p","No hostile contact. March into a hostile army's hex first. Existing reserved battles are below.");}
+  else{
+   let h=select(box,"Encounter hex",hexes.map(x=>[x,x])),sys=select(box,"System",["LB","SBG","WotR"].map(x=>[x,x]),"SBG"),id=field(box,"Battle ID","battle-"+(s.engagements.length+1)),body=put(box,"div");
+   btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;groups()});
+   function groups(){
+    body.replaceChildren();let gs=s.groups.filter(g=>g.hex===h.value),a=select(body,"Side 0 army",gs.map(g=>[g.id,g.id+" · "+g.owner])),b=select(body,"Side 1 army",[]),lots=put(body,"div");
+    function sides(){b.replaceChildren();for(let g of gs.filter(g=>g.owner!==gs.find(x=>x.id===a.value)?.owner)){let o=put(b,"option",g.id+" · "+g.owner);o.value=g.id}renderLots()}
+    function renderLots(){
+     lots.replaceChildren();let selected=[],all=[];
+     for(let [side,g] of [[0,a.value],[1,b.value]]){
+      let ls=C().lots(w,{place:"group:"+g,status:"ready"});all.push(...ls.map(l=>({side,lotId:l.id,quantity:l.quantity,cohort:l.cohort})));
+      put(lots,"h4","Side "+side+" — "+g);
+      let rows=ls.filter(l=>l.cohort.kind==="ordinary"&&!l.cohort.roleStockId||sys.value!=="LB"&&l.cohort.roleStockId).map(l=>{let x=node("input");x.type="number";x.min=0;x.max=l.quantity;x.step=1;x.value=0;selected.push({side,lotId:l.id,x,max:l.quantity});return [l.cohort.label||l.cohort.profile,l.cohort.role||l.cohort.code,l.quantity,x]});
+      table(lots,["Profile","Role / class","Available","Commit"],rows);
+     }
+     let scale=number(lots,"LB scale M",1,100000,1),rounding=select(lots,"LB rounding",[["strict","Strict"],["nearest","Nearest"]]),muster=check(lots,"Confirm actual paired mounts / packages"),evidence=field(lots,"Current muster evidence");
+     let extra=details(lots,"Special assets / advanced configuration"),pk=area(extra,"Tabletop packages (explicit JSON array)",[]),cfg=area(extra,"Optional LB config (null = undeployed native counters)",null);
+     pre(details(extra,"Local physical lot identities"),all.map(x=>({side:x.side,lotId:x.lotId,quantity:x.quantity,kind:x.cohort.kind,profile:x.cohort.profile,stockId:x.cohort.stockId,role:x.cohort.role})));
+     put(extra,"p","Tabletop package: {primary:{lotId,quantity,side},id,evidence,crewParts:[{lotId,quantity}],trollParts,riderParts,draft:{lotId,quantity},horsesPerVehicle,parentEncounter}. Only applicable fields; engine validates all physical members.");
+     btn(lots,"Preview reservation",()=>{requireRef();let picks=selected.map(x=>({side:x.side,lotId:x.lotId,quantity:integer(x.x)})).filter(x=>x.quantity);let opts={M:integer(scale,1),rounding:rounding.value,muster:muster.checked,config:JSON.parse(cfg.value)||undefined};let {ledger,C}=ctx(),plan=sys.value==="LB"?C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks,opts):C.tabletopRequest(w,ledger,sys.value,id.value,h.value,picks,JSON.parse(pk.value),muster.checked);reserve(plan,evidence.value)});
+    }
+    a.addEventListener("change",sides);b.addEventListener("change",renderLots);sides()
+   }
+   h.addEventListener("change",groups);sys.addEventListener("change",groups);groups();
+  }
+  let adv=details(box,"Advanced source request / multi-army / adapted LB"),req=area(adv,"Canonical request, groups and componentGroups",{request:{system:"SBG",id:"battle-"+(s.engagements.length+1),day:s.day,location:hexes[0]??"",ordinary:[]},groups:[],componentGroups:{}}),ev=field(adv,"Current package muster evidence");
+  btn(adv,"Inspect manifest and assign local groups",()=>{let q=JSON.parse(req.value),m=E.module("./unified_roster.cjs").buildManifest(ctx().ledger,q.request);let gs=s.groups.filter(g=>g.hex===m.location);let d=put(adv,"div"),pairs=m.components.map(c=>[c,select(d,c.id+" · side "+c.side+" · "+c.profile+" × "+c.quantity,gs.map(g=>[g.id,g.id+" · "+g.owner]),q.componentGroups?.[c.id])]);btn(d,"Copy assignments into request",()=>{q.componentGroups=Object.fromEntries(pairs.map(([c,x])=>[c.id,x.value]));q.groups=[...new Set(Object.values(q.componentGroups))];req.value=J(q);d.remove()})});
+  btn(adv,"Preview advanced reservation",()=>reserve(JSON.parse(req.value),ev.value));
+ }
+ function assessment(p,m,parts){
+  let entries=[];
+  for(let part of parts){let c=m.components.find(x=>x.id===part.componentId),d=details(p,"Side "+c.side+" · "+c.profile+" · "+part.quantity+" "+c.domain+(part.lineId?" · "+part.lineId:""));let evidence=field(d,"Evidence"),fields=B().allowed(c.domain).filter(k=>k!=="unassessed").map(k=>[k,number(d,k,0,part.quantity)]);entries.push({part,c,evidence,fields})}
+  return ()=>entries.flatMap(({part,c,evidence,fields})=>{let counts=Object.fromEntries(fields.map(([k,x])=>[k,integer(x)]).filter(([k,v])=>v));if(!Object.keys(counts).length&&!evidence.value.trim())return [];if(!evidence.value.trim())throw Error("Evidence required for "+c.profile);if(Object.values(counts).reduce((a,b)=>a+b,0)>part.quantity)throw Error("Disposition exceeds component count");return [{componentId:c.id,counts,evidence:evidence.value,...(part.lineId?{lineId:part.lineId}:{})}]})
+ }
+ function packing(p,d,scope){
+  const m=d.fates.manifest,P=ctx().P,cs=m.components.filter(c=>c.scope===scope.id),opts=P.options(m,scope.id,ctx().refs),old=d.actions.filter(a=>a.kind==="pack"&&a.scope===scope.id).at(-1);
+  let box=details(p,"Pack "+scope.system+" roster — source references or explicit recipes"),plan=area(box,"Roster plan (editable JSON)",old?.plan??[]),principal=select(box,"Principal",cs.map(c=>[c.id,"Side "+c.side+" · "+c.profile+" · "+c.quantity+" "+c.domain])),editor=put(box,"div");
+  function line(){
+   editor.replaceChildren();let c=cs.find(x=>x.id===principal.value);if(!c)return;
+   let choices=opts.find(x=>x.componentId===c.id).choices.filter(x=>x.points!==null),r=select(editor,"Source profile",[["","Manual / unpriced"],...choices.map((x,i)=>[String(i),x.profile+" · "+(x.role??x.options??"")+" · "+x.points+" pts · size "+x.companySize])]),n=number(editor,"Models / companies / items",1,c.quantity,1),role=field(editor,"Role / recipe evidence"),profile=field(editor,"Manual profile",c.profile),members=[];
+   table(editor,["Same-side component","Available","Physical count"],cs.filter(x=>x.side===c.side).map(x=>{let inp=node("input");inp.type="number";inp.min=0;inp.max=x.quantity;inp.value=x.id===c.id?1:0;members.push([x,inp]);return [x.profile+" · "+x.kind+" · "+x.id,x.quantity,inp]}));
+   btn(editor,"Add validated line to plan",()=>{let a=JSON.parse(plan.value),items=integer(n,1),ms=members.map(([x,v])=>({componentId:x.id,quantity:integer(v)})).filter(x=>x.quantity);if(!ms.some(x=>x.componentId===c.id))throw Error("Principal member required");let k=1;while(a.some(x=>x.id==="line-"+k))k++;let l={id:"line-"+k,items,members:ms};if(r.value!==""){let x=choices[Number(r.value)];l.reference={table:x.table,line:x.line};l.roleEvidence=role.value}else{l.profile=profile.value;l.reason=role.value;l.perItem=ms.map(x=>({componentId:x.componentId,quantity:x.quantity/items}))}a.push(l);P.pack(m,scope.id,ctx().refs,a);plan.value=J(a);hooks.message("Line validated; save the roster to keep the plan.")});
+  }
+  principal.addEventListener("change",line);line();
+  let output=put(box,"div");btn(box,"Preview roster",()=>{let r=P.pack(m,scope.id,ctx().refs,JSON.parse(plan.value));E.module("./unified_roster.cjs").validateRosterRoles(w.state.roster,m,r,ctx().refs);output.replaceChildren();pre(output,r)});
+  btn(box,"Keep roster in battle draft",()=>draft({kind:"pack",scope:scope.id,plan:JSON.parse(plan.value)},"Keep validated roster?"));
+ }
+ function tabletop(p,d,scope){
+  packing(p,d,scope);let r=d.rosters[scope.id];if(!r)return;
+  table(p,["Side","Profile","Items","Known points"],r.lines.map(x=>[x.side,x.profile,x.items,x.points]));pre(details(p,"Roster totals and unrepresented residuals"),{points:r.points,residuals:r.residuals,notes:r.notes});btn(p,"Export tabletop roster",()=>download(activeId+"-"+scope.id+"-roster.json",r));
+  let box=details(p,"Record tabletop outcome"),pos=select(box,"Field possession",[["","Unresolved"],["0","Side 0"],["1","Side 1"]]),status=field(box,"Field status / evidence"),rem=[];
+  for(let l of r.lines)rem.push([l.id,number(box,l.profile+" removed (not deaths)",0,l.items)]);
+  let reports=assessment(box,d.fates.manifest,r.lines.flatMap(l=>l.members.map(x=>({...x,lineId:l.id})))),residuals=assessment(box,d.fates.manifest,r.residuals),withdraw=area(box,"Withdrawal records (optional canonical JSON array)",[]);
+  btn(box,"Record explicit tabletop result",()=>draft({kind:"tabletop",scope:scope.id,event:{fieldPossession:pos.value===""?null:Number(pos.value),fieldStatus:status.value,removals:rem.map(([lineId,x])=>({lineId,removed:integer(x)})),reports:reports(),residualReports:residuals(),withdrawals:JSON.parse(withdraw.value)}},"Record outcome? Unreported physical members remain unavailable."));
+ }
+ function tactical(p,d){
+  let m=d.fates.manifest,{M,A,Q}=C().tactical(m.config),session=d.transcript?M.replay(d.transcript):M.create(m.config),v=M.view(session);
+  put(p,"h3","Lost Battles — turn "+v.turn+" · "+v.phase+" · side "+(v.side??v.nextSide)+" · commands "+v.commands);
+  put(p,"p","Score "+J(v.score)+" · "+(v.ended?"Terminal; field loser "+v.fieldLoser:"In progress"));
+  const grid=put(p,"div");grid.className="lb-grid";let command;
+  for(let z of v.board.flat()){let tile=put(grid,"div");tile.className="lb-zone";put(tile,"strong","Zone "+z.zone+(z.terrain.length?" · "+z.terrain.join(", "):""));if(z.lead)put(tile,"small","Lead: "+z.lead);for(let u of z.units){let t=put(tile,"button",u.id+" "+u.code+" "+["↑","→","↓","←"][u.facing]+" "+u.status+(u.activated?" ✓":""));t.className="lb-side-"+u.side;t.disabled=v.ended;t.addEventListener("click",()=>{if(!command)return;run(()=>{let q=JSON.parse(command.value);if(q.kind!=="activate")q={kind:"activate",ids:[],actions:[],options:{mode:"normal"}};q.ids=q.ids.includes(u.id)?q.ids.filter(x=>x!==u.id):[...q.ids,u.id];command.value=J(q)})})}for(let g of z.generals)put(tile,"small","General "+g.id+" "+g.code)}
+  pre(details(p,"Reserves, removed units, support and handoffs"),{undeployed:v.undeployed,removed:v.removed,support:v.specialSupport,packets:v.specialPackets,handoffs:v.handoffs,pending:v.pending});
+  btn(p,"Export tactical transcript",()=>download(activeId+"-LB.json",M.exportSession(session)));
+  if(v.ended){let box=details(p,"Record LB result"),reports=assessment(box,m,m.components.filter(c=>c.scope==="main").map(c=>({componentId:c.id,quantity:c.quantity}))),policy=select(box,"Casualty estimate",[["","Manual only"],...["low","medium","high"].map(x=>[x,x+" (provisional)"])]),withdraw=area(box,"Withdrawal records (optional)",[]),accept=check(box,"Explicitly accept provisional estimates for unreported eligible personnel");
+   btn(box,"Inspect estimate",()=>{if(!policy.value)throw Error("Choose an estimate policy");pre(box,F().forecast(m,session.state,F().policy(policy.value)))});
+   btn(box,"Record LB outcome",()=>draft({kind:"LB",event:{reports:reports(),withdrawals:JSON.parse(withdraw.value),...(policy.value?{estimatePolicy:F().policy(policy.value),acceptEstimatedFates:accept.checked}:{})}},"Record terminal tactical result?"));return}
+  let ai=select(p,"AI controls",[["","Neither"],["0","Side 0"],["1","Side 1"],["0,1","Both"]],"1"),seed=number(p,"Dice seed (per command or batch)",1234,4294967295),physical=check(p,"Enter physical combat dice instead of seeded rolls");
+  command=area(p,"Native command (board counters toggle activation selection)",{kind:session.state.phase==="ready"?"begin":session.state.pending?"attack":"activate",...(session.state.phase==="ready"?{roll:3,weatherRoll:3,options:{}}:session.state.pending?{}:{ids:[],actions:[],options:{mode:"normal"}})});
+  let mode=select(p,"Activation mode",["normal","discount","double","triple","fastDeployment"].map(x=>[x,x])),zone=number(p,"Zone",session.state.side?17:2,19),face=select(p,"Facing",[["0","North"],["1","East"],["2","South"],["3","West"]],session.state.side?"0":"2");
+  let unit=select(p,"Reserve / eligible unit",[["","Select"],...session.state.units.filter(x=>x.side===session.state.side&&!x.activated&&["fresh","spent"].includes(x.status)).map(x=>[x.id,x.id+" "+x.code+" @ "+(x.zone??"reserve")])]);
+  function act(fn){let q=JSON.parse(command.value);if(q.kind!=="activate")q={kind:"activate",ids:[],actions:[],options:{}};q.options={...q.options,mode:mode.value};fn(q);command.value=J(q)}
+  btn(p,"Toggle selected unit",()=>act(q=>{if(!unit.value)throw Error("Choose unit");q.ids=q.ids.includes(unit.value)?q.ids.filter(x=>x!==unit.value):[...q.ids,unit.value]}));
+  for(let kind of ["deploy","turn","move","attack","exit"])btn(p,"Add "+kind,()=>act(q=>q.actions.push({kind,...(kind==="deploy"?{zone:integer(zone),facing:Number(face.value)}:kind==="turn"?{facing:Number(face.value)}:{})})));
+  btn(p,"Clear activation",()=>{command.value=J({kind:"activate",ids:[],actions:[],options:{mode:mode.value}})});
+  function ask(label,defaultValue){let x=root.prompt(label,defaultValue);if(x===null)throw Error("Decision cancelled; no command committed");return x}
+  function settings(){let aiSides=ai.value?ai.value.split(",").map(Number):[],rng=A.dice((integer(seed)+session.journal.length)>>>0),die=()=>{if(!physical.checked)return rng();let n=Number(ask("Physical D6 roll",""));if(!Number.isInteger(n)||n<1||n>6)throw Error("Expected D6 roll");return n};
+   let human=(p,s,side)=>{let c=p.context,label="Side "+side+" · "+p.kind+"\n"+J(c);
+    if(p.kind==="allOut"||p.kind==="rally")return root.confirm(label+"\nOK = yes, Cancel = no");
+    let sample=p.kind==="attacker"?{id:c.choices[0]?.id,bonus:false}:p.kind==="advance"?(c.commander?{ids:[],commander:false}:[]):p.kind==="support"?null:c.eligible?.[0]?.id;
+    return JSON.parse(ask(label+"\nEnter JSON decision (IDs as quoted strings).",J(sample)))
+   };return {aiSides,die,human}}
+  btn(p,"Prepare begin with dice",()=>{let o=settings();command.value=J({kind:"begin",roll:o.die(),weatherRoll:o.die(),options:{}})});
+  btn(p,"Prepare attack resolution",()=>{command.value=J({kind:"attack"})});
+  btn(p,"Prepare finish turn",()=>{command.value=J({kind:"finish"})});
+  let gen=select(p,"Commander",[["","Select"],...session.state.generals.filter(x=>x.side===session.state.side&&x.status==="active"&&x.code[1]==="C").map(x=>[x.id,x.id])]);
+  btn(p,"Prepare commander move",()=>{if(!gen.value)throw Error("Choose commander");command.value=J({kind:"commander",id:gen.value,zone:integer(zone)})});
+  btn(p,"Preview activation",()=>pre(p,M.preview(session,JSON.parse(command.value))));
+  btn(p,"Hint (not executed)",()=>{if(session.state.phase!=="acting"||session.state.pending)throw Error("Hint requires active turn without pending attack");command.value=J(A.select(session.state,{}).command)});
+  function play(auto){requireRef();let o=settings(),copy=M.replay(M.exportSession(session));if(auto){if(!root.confirm("Execute AI actions until a human turn or battle end? Human defense prompts may still occur."))return;let n=Q.auto(copy,o);if(!n)throw Error("No AI action available")}else Q.apply(copy,JSON.parse(command.value),o);let next=C().draft(w,activeId,{kind:"transcript",document:M.exportSession(copy)},ctx().refs);hooks.commit(next,"Tactical transcript committed to workspace.");}
+  btn(p,"Execute command",()=>play(false));btn(p,"Run AI until human turn / battle end",()=>play(true));
+ }
+ function desk(p,d,b){
+  let f=d.fates,m=f.manifest;
+  put(p,"p","Reserved at "+b.hex+" · "+b.groups.join(", ")+" · "+(f.finalized?"Finalized":"In progress"));
+  btn(p,"Export manifest",()=>download(activeId+"-manifest.json",m));
+  pre(details(p,"Physical components and current fates"),{components:m.components,rows:f.rows});
+  let sc=select(p,"Battle scope",f.scopes.map(x=>[x.id,x.id+" · "+x.system+" · "+x.status]),scopeId);if(!sc.value)sc.value=f.scopes[0].id;scopeId=sc.value;sc.addEventListener("change",()=>{scopeId=sc.value;render()});
+  let scope=f.scopes.find(x=>x.id===scopeId);
+  if(scope.status==="open"){
+   if(scope.system==="LB"){tactical(p,d);let imp=details(p,"Import native transcript (JSON)"),t=area(imp,"Transcript",{});btn(imp,"Validate and retain transcript",()=>draft({kind:"transcript",document:JSON.parse(t.value)},"Import validated transcript?"))}
+   else tabletop(p,d,scope);
+   let cancel=details(p,"Cancel this unplayed scope"),reports=assessment(cancel,m,m.components.filter(c=>c.scope===scope.id).map(c=>({componentId:c.id,quantity:c.quantity})));btn(cancel,"Cancel scope with explicit fates",()=>draft({kind:"cancel-scope",scope:scope.id,event:{reports:reports()}},"Cancel this scope? Unreported assets remain unassessed."));
+  }
+  if(!f.reserveAssessed&&!f.finalized){let box=details(p,"Assess uncommitted/reserve components"),reports=assessment(box,m,m.components.filter(c=>c.scope==="reserve").map(c=>({componentId:c.id,quantity:c.quantity})));btn(box,"Record reserve assessment",()=>draft({kind:"reserves",event:{reports:reports()}},"Record reserves? Unreported assets remain unavailable."))}
+  if(!f.finalized)btn(p,"Finalize battle fates",()=>draft({kind:"finalize"},"Finalize all scopes and reserves? Unassessed assets stay unavailable."),!f.reserveAssessed||f.scopes.some(x=>x.status==="open"));
+  if(f.finalized){let box=details(p,"Post finalized settlement to strategic campaign"),custody={},places={},rb=w.state.roster.battles.find(x=>x.id===activeId);
+   for(let row of f.rows.filter(x=>x.counts.captured)){let c=m.components.find(x=>x.id===row.componentId),v=select(box,"Custodian · "+c.profile+" × "+row.counts.captured,[["unknown","Unknown"],...rb.sides[1-c.side].map(x=>[x,x])]),p2=select(box,"Local custody place",[["","None"]]);function options(){p2.replaceChildren();let list=[["","None"],...w.state.groups.filter(g=>g.hex===b.hex&&g.owner===v.value).map(g=>["group:"+g.id,g.id]),...w.state.sites.filter(s=>s.hex===b.hex&&s.owner===v.value).map(s=>["site:"+s.id,s.id])];for(let [id,label] of list){let o=put(p2,"option",label);o.value=id}}v.addEventListener("change",options);options();custody[c.id]=v;places[c.id]=p2}
+   btn(box,"Export settlement",()=>download(activeId+"-settlement.json",F().exportSettlement(f)));
+   btn(box,"Preview one-time settlement",()=>{requireRef();let cs=Object.fromEntries(Object.entries(custody).map(([k,v])=>[k,v.value])),ps=Object.fromEntries(Object.entries(places).filter(([k,v])=>cs[k]!=="unknown"&&v.value).map(([k,v])=>[k,v.value]));let {C,ledger,refs}=ctx();hooks.preview(C.settle(w,ledger,refs,activeId,cs,ps),"Post finalized settlement "+activeId+" exactly once. Retreat, occupation and capture-site are separate strategic orders.\n"+J(f.rows))})
+  }
+  btn(p,"Preview cancellation of whole battle",()=>{requireRef();hooks.preview(E.order(w,{kind:"cancel-battle",battleId:activeId}),"Cancel whole battle reservation and discard draft?")})
+ }
+ function render(){
+  host.replaceChildren();if(!w){put(host,"p","Load a campaign to prepare battles.");return}if(locked||w.actor!==null){put(host,"p","Battle desk is available in Referee mode after the active preview is finished.");return}
+  setup(host);let battles=w.state.engagements.filter(b=>b.status==="reserved");if(!battles.length){put(host,"p","No reserved battles.");return}
+  if(!battles.some(b=>b.id===activeId))activeId=battles[0].id;
+  let sel=select(host,"Reserved battle",battles.map(b=>[b.id,b.id+" · "+b.hex]),activeId);sel.addEventListener("change",()=>{activeId=sel.value;scopeId="main";render()});let b=battles.find(x=>x.id===activeId),d=w.drafts.find(x=>x.id===activeId);
+  if(!d)btn(host,"Open battle draft",()=>{requireRef();hooks.commit(C().startDraft(w,activeId),"Battle draft opened.")});else desk(host,d,b)
+ }
+ return {update(workspace,pending){w=workspace;locked=pending;if(last===w&&lastLock===locked)return;last=w;lastLock=locked;render()}};
+}
+root.EVSBattles={create};
+})(globalThis);
