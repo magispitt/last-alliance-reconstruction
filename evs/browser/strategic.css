@@ -25,3 +25,22 @@
 .lb-zone button{display:block;width:100%;margin:3px 0!important;padding:4px;overflow-wrap:anywhere;font-size:11px}
 .lb-side-0{background:#31566d!important}.lb-side-1{background:#703e3c!important}
 @media(max-width:600px){.lb-grid{overflow:auto;grid-template-columns:repeat(5,minmax(100px,1fr))}#battle-editor textarea{width:75vw}}
+
+/* Campaign management: compact cards, filtered/paged records and portable saves. */
+#management-editor details{padding:8px;border:1px solid var(--edge);border-radius:5px;margin:8px 0}
+#management-editor summary{color:var(--gold);cursor:pointer}
+#management-editor button{margin:3px;white-space:normal}
+#management-editor label{display:inline-flex;flex-direction:column;gap:3px;margin:6px;max-width:95%;font-size:12px}
+#management-editor input,#management-editor select{background:#19262c;color:var(--text);border:1px solid #52666c;border-radius:4px;padding:6px;max-width:100%}
+.management-tabs{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.management-tabs button[aria-pressed=true]{background:#725d38;color:white}
+.management-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.management-cards>div{padding:10px;border:1px solid var(--edge);border-radius:5px;background:#203037}
+.management-cards strong,.management-cards small{display:block}
+.management-cards strong{font-size:17px;color:var(--gold)}
+.management-table{overflow:auto;max-height:360px;margin:8px 0;border:1px solid var(--edge);border-radius:4px}
+.management-table table{border-collapse:collapse;width:100%;font-size:12px}
+.management-table th,.management-table td{text-align:left;padding:5px;border-bottom:1px solid var(--edge);vertical-align:top;overflow-wrap:anywhere}
+.management-table th{position:sticky;top:0;background:#30434a;color:var(--gold)}
+.management-pagination{display:flex;align-items:center;gap:5px;font-size:12px}
+#management-editor pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;font-size:11px}
