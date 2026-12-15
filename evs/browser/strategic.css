@@ -44,3 +44,12 @@
 .management-table th{position:sticky;top:0;background:#30434a;color:var(--gold)}
 .management-pagination{display:flex;align-items:center;gap:5px;font-size:12px}
 #management-editor pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;font-size:11px}
+
+/* v62a release navigation and narrow-screen containment. */
+.jump-nav{display:flex;gap:7px 14px;flex-wrap:wrap;padding:8px 24px;background:#202d31;border-bottom:1px solid var(--edge)}
+.jump-nav a{color:var(--gold);text-decoration:none;font-size:13px;padding:3px 0}
+.jump-nav a:hover,.jump-nav a:focus-visible{text-decoration:underline}
+.order-panel{min-width:0;overflow-wrap:anywhere}
+#battle-editor table{display:block;overflow-x:auto;max-width:100%}
+#battle-editor select,#management-editor select{width:auto;max-width:min(100%,40rem)}
+@media(max-width:600px){.jump-nav{padding:7px 12px}.mast .brand,.mast .session{min-width:0;max-width:100%}.command select{min-width:0}.order-panel{padding:10px}.management-table table{min-width:440px}#battle-editor textarea{max-width:100%}}
