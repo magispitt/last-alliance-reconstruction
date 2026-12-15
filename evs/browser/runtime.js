@@ -33,5 +33,5 @@
  }
  function order(w,input){const {C,ledger,refs}=init();return C.order(w,ledger,refs,input)}
  function runVerification(){const {ledger,refs}=init();return load("./verify_v55b.cjs")(load,ledger,refs,source)}
- root.EVS=Object.freeze({version:"v56a",open,resume,order,serialize:w=>JSON.stringify(w),context:init,module:load,runVerification});
+ root.EVS=Object.freeze({version:"v62a",open,resume,order,serialize:w=>JSON.stringify(w),context:init,module:load,runVerification});
 })(globalThis);
