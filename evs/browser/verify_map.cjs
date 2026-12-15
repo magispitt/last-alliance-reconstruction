@@ -1,7 +1,7 @@
 "use strict";
 // Browser-shaped DOM/canvas event harness. Not a real browser or rendering benchmark.
 async function verify(files){
- const names=["runtime.js","engine-campaign.js","engine-tactical.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","strategic_ui.js","index.html"];
+ const names=["runtime.js","engine-campaign.js","engine-tactical.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","strategic_ui.js","index.html"];
  const root={confirm:()=>true,devicePixelRatio:1};let queue=[],painted=0,downloads=[],blob;
  class Elem{
   constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.style={};this.attrs={};this._text="";this.value="";this.disabled=false;this.classList={toggle:(k,v)=>{this.attrs[k]=v}}}
@@ -24,7 +24,7 @@ async function verify(files){
  const document={getElementById:id=>ids[id],createElement:tag=>new Elem(tag),body:new Elem("body")};
  function flush(){let n=0;while(queue.length){let q=queue;queue=[];for(let f of q)f();if(++n>10)throw Error("frame loop")}}
  const requestAnimationFrame=f=>{queue.push(f);return queue.length},ResizeObserver=class{constructor(f){this.f=f}observe(){}},URL={createObjectURL:b=>{blob=b;return "blob:test"},revokeObjectURL(){}},Blob=class{constructor(a){this.text=a.join("")}};
- for(const n of names.slice(0,11))new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);
+ for(const n of names.slice(0,-1))new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);
  flush();const checks=[],ok=(n,v)=>{if(!v)throw Error(n+" / status: "+ids.status.textContent);checks.push(n)};
  const E=root.EVS,M=root.EVSMapModel,w=E.open(),m=M.make(w,E.context().S);
  ok("all actual hexes, sites, armies indexed",m.hexes.size===20679&&m.sites.size===72&&m.groups.size===31);
