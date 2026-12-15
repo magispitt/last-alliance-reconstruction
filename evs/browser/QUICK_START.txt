@@ -1,0 +1,33 @@
+WAR OF THE ELVES AND SAURON — EVS v62a portable alpha
+Second Age 1693–1701 | Manual grand campaign
+
+1. Extract the entire EVS-v62a-offline.zip into a folder you can keep.
+2. Double-click index.html (open in a modern desktop browser).
+3. Click New campaign. The opening is March S.A. 1693.
+4. Use Referee to control both sides; select a faction for its own orders.
+5. Find Ost-in-Edhil, Eregion or Mordor using the search box. Select armies
+   and settlements on the map. Use Orders to recruit, move and supply them.
+6. Preview orders, read the consequences, then Commit preview or Cancel.
+   Preview next month advances time only after you confirm it.
+7. At a hostile contact, use Battle desk as Referee. Reserve real physical
+   troops, play native Lost Battles (manual/AI), or export an SBG/WotR
+   roster for external tabletop play. Record physical fates, finalize
+   all scopes and reserves, then commit a settlement. Retreat, occupation
+   and recovery remain separate strategic orders.
+8. Campaign management includes army, faction, settlement, roster,
+   recovery, custody, battle and journal views. Export save regularly.
+   Import save replays and validates the whole committed campaign.
+   Optional browser-local autosave/checkpoints may not work for file://
+   in every browser. Keep portable JSON saves as your backup.
+9. Read README.md for detailed player instructions. The Diagnostics link
+   opens verify.html; it runs disposable engine tests only.
+
+NO installation, account, network connection, server, Node.js or Git
+is required to play the extracted files. Keep all files together.
+The game uses no automatic strategic faction AI. SBG/WotR are external
+tabletop systems; their browser interface is for preparation and results.
+Source geography, logistics, mobilization and estimate policies remain
+provisional. This is an alpha, not a historically certified simulation.
+Actual browser acceptance remains to be verified; if a feature fails,
+retain the last JSON save and report the browser, version, exact steps
+and error. Do not edit save journals or the bundled data.
