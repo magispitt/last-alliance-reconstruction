@@ -1,10 +1,10 @@
-# EVS browser strategic and tactical interface — v60a
+# EVS browser campaign interface — v61a
 
-Steps 9–13 implemented at functional alpha; Steps 14–15 remain.
+Steps 9–14 implemented at functional alpha; Step 15 real-browser acceptance and distribution remains.
 
 ## Open without installation
 
-Download the research-branch ZIP from GitHub, extract it completely, and double-click `evs/browser/index.html`. Keep its CSS and JavaScript files beside it. No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, or import a previous v55b/v56a workspace/strategic save. Export before closing. No autosave yet.
+Download the research-branch ZIP from GitHub, extract it completely, and double-click `evs/browser/index.html`. Keep its CSS and JavaScript files beside it. No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, or import a previous v55b/v56a workspace/strategic save. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
 
 - Terrain: source-screen terrain classes.
 - Political: current territorial control (not verified historical borders); a yellow outline denotes control changed since opening.
@@ -56,3 +56,11 @@ For LB the board has 20 zones. Choose human/AI controllers, seed or physical com
 After a terminal LB battle, explicitly assess members or opt into a documented provisional estimate. Record all secondary scopes and reserves, finalize, select local custody destinations for captured assets where known, and preview/post settlement once. Retreat, occupation and recovery remain separate strategic orders. Unassessed is not dead or ready. Export before closing; uncommitted form edits are not persistent. A draft can be cancelled before settlement. Do not use cancellation to reverse an adjudicated live outcome.
 
 Developer: `node evs/browser/verify_battles.cjs` verifies the three-system browser-shaped contact workflow. The v60a test is synthetic geography using actual source stocks; no actual browser acceptance claim. See [v60a report](../runs/2026-12-15-v60a-browser-battles.md).
+
+## Campaign management (v61a)
+
+The **Campaign management** panel below Battle desk contains eight registers. Overview shows the committed campaign, current decisions, food accounting and most recent upkeep deficits. During a month preview it also shows projected domain-specific readiness/status changes and food balances; those are **uncommitted** until you confirm. Army and settlement registers have map-inspection links and shortcuts to existing march/recruit forms. Factions displays current readiness, opening sites retained, and provisional referee objectives, not an automatic victory system. Filter and page the Roster by owner, physical domain, status and text. Recovery & custody shows original owners, current custodians, recovery plans and exact-lot shortcuts to existing orders. Battles retains original settled fates and links to unfinished battles; Journal shows the actual strategic order log. Filtered physical lots, battle records, original settlements and the journal are exportable JSON reports (not substitutes for a complete save).
+
+**Local checkpoints and optional autosave:** portable JSON export/import remains the reliable backup. The local checkpoint feature uses browser IndexedDB if available; it may be restricted under `file://`, private browsing or storage policy. It is off by default and local to the browser/origin. Enable autosave explicitly to store the current committed workspace and subsequent committed changes in the recovery slot. Confirm before replacing an existing recovery slot. Named checkpoints are independent of autosave; enter a name, save, list or restore, and confirm overwrites/deletions. Restore validates the entire campaign and active battle journals before replacement. New campaign, import and restore pause autosave; the old recovery slot is retained until explicitly replaced or deleted. Previews and uncommitted form edits never save. Errors stop automatic saving and direct you to portable JSON. Keep exported saves outside browser storage, particularly before switching browsers or extracting the game into a different location.
+
+Developer: `node evs/browser/verify_management.cjs` exercises the UI against an asynchronous IndexedDB protocol double, not actual browser persistence. See [v61a report](../runs/2026-12-15-v61a-campaign-management.md). The real-browser storage and full offline acceptance checks belong to Step 15.
