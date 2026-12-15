@@ -1,6 +1,10 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## Current browser checkpoint — v62a (2026-12-15)
+## Current browser checkpoint — v62b (2026-12-15)
+
+**Static linking refactor and portable candidate published; Step 15 acceptance still outstanding.** Owner reported Defender Trojan:Script/Ulthar.A!ml on v62a runtime.js. Replaced custom runtime CommonJS module initialization with explicit dependency-ordered build-time linking of unchanged canonical modules. 183 browser-shaped assertions and four v62a/v62b opening, month and bidirectional save equality checks passed. [Candidate ZIP](releases/EVS-v62b-offline.zip) remote CRC/20 entries verified (1,384,128 bytes, CRC32 9b8bdbdc); source ec08ef0bfdb21ec5a2f6604bf71fc74329640629, package e9ed121e8af645c35eea17a04af81cc17902d39f. No claim antivirus classification fixed; Microsoft analysis and real Windows/browser/Node acceptance remain outstanding. Do not bypass protection. No rules, inventory, live orders or main changed; no CI. [Report](runs/2026-12-15-v62b-static-linking.md).
+
+## Previous browser checkpoint — v62a (2026-12-15)
 
 **Step 15 distribution and packaged regression completed; genuine-browser acceptance remains outstanding. Do not mark all 15 gates certified.** [Portable player ZIP](releases/EVS-v62a-offline.zip) published (1,385,257 bytes, 20 entries, CRC32 ef296a2a; source 2682c77db850b9961ffc2562f33d6ccfbb615321, package commit f2e114d9ef6cbb766b71766a51e1fa7907c076a7). Extract and double-click index.html; quick start and diagnostics included; no installation required. Exact generated source fidelity (21 modules, 8 inputs, six bundles), remote archive byte/CRC readback and 183 regression assertions against extracted shipped files passed. Actual browser runtime cannot access repository bytes; Chromium/rendering/real file I/O/IndexedDB/independent Node parity not executed. Full engine rerun timed out; earlier unchanged-engine verification retained. Expanded browser_smoke.py supports the actual ZIP. If owner attaches ZIP to local browser-capable chat, execute acceptance there. 14 functional gates met; Step 15 partially met, ready for real-browser acceptance. No main, CI, rules, inventory or live order changes. [Report](runs/2026-12-15-v62a-portable-alpha.md), [verification](reference/v62a_release_verification.json), [guide](browser/README.md).
 
