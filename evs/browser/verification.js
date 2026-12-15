@@ -1,5 +1,7 @@
-// Generated from evs/lb; do not edit. See build_browser.cjs.
-globalThis.EVSRegister("verify_v55a.cjs",function(module,exports,require){
+// Statically linked from evs/lb; do not edit. See build_browser.cjs.
+globalThis.EVSModules["verify_v55a.cjs"] = (function(){
+"use strict";
+let api;
 "use strict";
 // Disposable actual-opening progression. Artificial orders and battle outcomes, not a historical prediction.
 function verify(req,ledger,refs,source,extra){
@@ -67,13 +69,13 @@ function verify(req,ledger,refs,source,extra){
  check("progressed campaign exact save/replay",JSON.stringify(S.replay(ledger,refs,s))===JSON.stringify(s));
  return {checks,opening:{hexes:start.hexes.length,sites:start.sites.length,groups:start.groups.length,cohorts:start.roster.cohorts.length,lots:start.roster.lots.length,orders:start.events.length,active:sum(start.roster.lots.filter(l=>l.status==="ready"),l=>l.quantity),food:start.food.initial},originalRoute,months,battles,final:{turn:s.turn,calendar:S.calendar(s),food:s.food,site:d(site.id).owner}};
 }
-module.exports=verify;
-if(require.main===module){
- const fs=require("node:fs"),path=require("node:path"),source=n=>fs.readFileSync(path.join(__dirname,"../reference",n),"utf8"),ledger=JSON.parse(source("v47a_lb_reconstruction.json")),refs=require("./tabletop_roster.cjs").references({SBG:source("v46b_sbg_points_by_model.csv"),WotR:source("v46a_wotr_points_by_profile.csv"),SBGIndependent:source("v46b_sbg_independent_points.csv"),WotRIndependent:source("v46a_wotr_independent_points.csv")});console.log(JSON.stringify(verify(require,ledger,refs,source),null,2))
-}
+api=verify;
 
-});
-globalThis.EVSRegister("verify_v55b.cjs",function(module,exports,require){
+return api;
+})();
+globalThis.EVSModules["verify_v55b.cjs"] = (function(){
+"use strict";
+let api;
 "use strict";
 // Third-system and relief release tests on the actual v55a scenario; disposable orders.
 function verify(req,ledger,refs,source){
@@ -111,9 +113,7 @@ function verify(req,ledger,refs,source){
  go("end-month");ok("released contingent supplied one complete month",s.groups.find(g=>g.id==="relief-test-force")?.lastSupply.deficit===0&&S.validate(s));
  return {...report,reliefChecks:checks,relief:{turn:s.turn,calendar:S.calendar(s),food:s.food,group:s.groups.find(g=>g.id==="relief-test-force")}};
 }
-module.exports=verify;
-if(require.main===module){
- const fs=require("node:fs"),path=require("node:path"),source=n=>fs.readFileSync(path.join(__dirname,"../reference",n),"utf8"),ledger=JSON.parse(source("v47a_lb_reconstruction.json")),refs=require("./tabletop_roster.cjs").references({SBG:source("v46b_sbg_points_by_model.csv"),WotR:source("v46a_wotr_points_by_profile.csv"),SBGIndependent:source("v46b_sbg_independent_points.csv"),WotRIndependent:source("v46a_wotr_independent_points.csv")});console.log(JSON.stringify(verify(require,ledger,refs,source),null,2))
-}
+api=verify;
 
-});
+return api;
+})();
