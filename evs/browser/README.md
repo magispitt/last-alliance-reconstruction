@@ -1,10 +1,10 @@
-# EVS browser campaign interface — v62a
+# EVS browser campaign interface — v62b
 
-Steps 9–14 functional alpha implemented. v62a provides the portable release package and integrated regression checks. Actual-browser acceptance is not yet certified.
+Steps 9–14 functional alpha implemented. v62b provides the portable release package and integrated regression checks. Actual-browser acceptance is not yet certified.
 
 ## Open without installation
 
-Download `evs/releases/EVS-v62a-offline.zip` from the research branch, extract it completely, and double-click the extracted `index.html`. Keep its CSS and JavaScript files beside it. The full repository ZIP is an alternative (launch `evs/browser/index.html`). No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, or import a previous v55b/v56a workspace/strategic save. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
+Download `evs/releases/EVS-v62b-offline.zip` from the research branch, extract it completely, and double-click the extracted `index.html`. Keep its CSS and JavaScript files beside it. The full repository ZIP is an alternative (launch `evs/browser/index.html`). No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, or import a previous v55b/v56a workspace/strategic save. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
 
 - Terrain: source-screen terrain classes.
 - Political: current territorial control (not verified historical borders); a yellow outline denotes control changed since opening.
@@ -43,7 +43,7 @@ The model/view code is maintained directly (map_model.js, map_view.js, strategic
 
 For an actual browser verification, open verify.html for the engine suite, and check index.html: launch, six mode switches, fit, drag, zoom, find Eregion/Mordor/76,19, select site and army, change faction/referee, cancel and commit a month preview, export, reopen and import. Check at desktop and narrow viewport, no network, no JS errors, and reasonable pan/zoom performance. Optional developer-only `browser_smoke.py` uses an installed Python Playwright/Chromium environment to automate part of that test; it is not required for playing.
 
-v62a uses the same canonical engine and reference inputs. V8 checks are not actual browser rendering, file I/O, performance or independent native Node parity. Those acceptance checks remain outstanding because the browser container cannot access the repository bytes. See [v59a report](../runs/2026-12-12-v59a-neutral-diplomacy.md), [v58a report](../runs/2026-12-12-v58a-strategic-orders.md), [v57a report](../runs/2026-12-12-v57a-strategic-map.md) and [v56a report](../runs/2026-12-12-v56a-browser-engine.md).
+v62b uses the same canonical engine and reference inputs, with explicit build-time static module linking instead of a runtime CommonJS-style loader. Microsoft Defender detected runtime.js in v62a; the revised architecture is simpler to audit, but Microsoft malware classification and actual Windows acceptance are still unverified. Keep security protection enabled; do not restore or allow a quarantined download. V8 checks are not actual browser rendering, file I/O, performance or independent native Node parity. Those acceptance checks remain outstanding because the browser container cannot access the repository bytes. See [v59a report](../runs/2026-12-12-v59a-neutral-diplomacy.md), [v58a report](../runs/2026-12-12-v58a-strategic-orders.md), [v57a report](../runs/2026-12-12-v57a-strategic-map.md) and [v56a report](../runs/2026-12-12-v56a-browser-engine.md).
 
 ## Battle desk (v60a)
 
@@ -65,8 +65,8 @@ The **Campaign management** panel below Battle desk contains eight registers. Ov
 
 Developer: `node evs/browser/verify_management.cjs` exercises the UI against an asynchronous IndexedDB protocol double, not actual browser persistence. See [v61a report](../runs/2026-12-15-v61a-campaign-management.md). The real-browser storage and full offline acceptance checks belong to Step 15.
 
-## Release acceptance (v62a)
-The portable ZIP contains only the player HTML, CSS, JavaScript bundles, guides and diagnostics. Its manifest records the exact input commit, resource sizes and CRC32 values. Reproduce from a checkout using `node evs/browser/package_release.cjs EVS-v62a-offline.zip <full-source-commit>`. For the exact shipped bytes, check out the source commit recorded in the ZIP manifest first.
+## Release acceptance (v62b)
+The portable ZIP contains only the player HTML, CSS, JavaScript bundles, guides and diagnostics. Its manifest records the exact input commit, resource sizes and CRC32 values. Reproduce from a checkout using `node evs/browser/package_release.cjs EVS-v62b-offline.zip <full-source-commit>`. For the exact shipped bytes, check out the source commit recorded in the ZIP manifest first.
 
 Developer acceptance commands (from source checkout):
 ```sh
