@@ -142,7 +142,7 @@ function create(panel,hooks){
   const changed=w!==base;if(changed){base=w;context=sel;select.replaceChildren();if(w)for(const [k,label] of Object.entries(specs)){if(["deploy","seal"].includes(k)&&w.state.phase!=="setup")continue;const n=el("option",label);n.value=k;select.append(n)}select.value=kind;if(!select.value){kind="march";select.value=kind}render()}
   const locked=!w||pending;select.disabled=locked;preview.disabled=locked;reset.disabled=locked;for(const n of body.querySelectorAll("input,select,button"))n.disabled=locked;
  }
- return {update,selection(sel,hex){context=sel;if(kind==="march"&&fields.to&&hex){fields.to.value=hex;hooks.route([],[]);routeInfo.textContent=""}},use(sel){context=sel;hooks.route([],[]);render()},setKind(k){if(specs[k]){kind=k;select.value=k;render()}},build,submit};
+ return {update,selection(sel,hex){context=sel;if(kind==="march"&&fields.to&&hex){fields.to.value=hex;hooks.route([],[]);routeInfo.textContent=""}},use(sel){context=sel;hooks.route([],[]);render()},setKind(k,values={}){if(specs[k]){kind=k;select.value=k;render(values)}},build,submit};
 }
 root.EVSOrders=Object.freeze({specs,planMarch,routeFreight,summarize,create});
 })(globalThis);
