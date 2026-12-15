@@ -42,6 +42,7 @@ async function verify(files){
  async function prepare(system,qty,id){
   await setB("Encounter hex","1,0");await setB("System",system);await setB("Side 0 army","elves");await setB("Side 1 army","orcs");inputB("Battle ID").value=id;
   const tables=walkB().filter(x=>x.tagName==="TABLE").slice(0,2);for(let i=0;i<2;i++)walk(tables[i]).find(x=>x.tagName==="INPUT").value=String(qty[i]);
+  if(system==="LB"){await clickB("Generate native counter placement form");await clickB("Use these placements");ok("guided native counter configuration validates",JSON.parse(inputB("Optional LB config (null = undeployed native counters)").value).units.length===7)}
   await clickB("Preview reservation");ok(system+" reservation preview",!ids.confirm.disabled&&ids["order-summary"].textContent.includes(id))
  }
  let before=await exported();await prepare("SBG",[8,8],"browser-SBG");ok("reservation preview leaves export unchanged",JSON.stringify(before)===JSON.stringify(await exported()));await ids.cancel.click();ok("reservation cancellation leaves original workspace",!(await exported()).state.engagements.length);
@@ -60,6 +61,7 @@ async function verify(files){
  await finishTable("SBG","browser-SBG");await prepare("WotR",[8,8],"browser-WotR");await commit();await finishTable("WotR","browser-WotR");
  await prepare("LB",[1000,1500],"browser-LB");await commit();ok("LB displays 20 native board zones",walkB().filter(x=>x.className==="lb-zone").length===20);
  await setB("AI controls","");await clickB("Prepare begin with dice");await clickB("Execute command");let lb=await exported(),ld=lb.drafts.find(x=>x.id==="browser-LB");ok("manual native command journaled",ld?.transcript?.journal.length===1);
+ const ts=ld.transcript.finalState,first=ts.units.find(u=>u.side===ts.side&&u.zone===null&&!u.activated);inputB("Native command (board counters toggle activation selection)").value=JSON.stringify({kind:"activate",ids:[first.id],actions:[{kind:"deploy",zone:ts.side?17:2,facing:ts.side?0:2}],options:{mode:"normal"}});await clickB("Preview activation");await clickB("Execute command");lb=await exported();ld=lb.drafts.find(x=>x.id==="browser-LB");ok("manual native deployment validated and journaled",ld.transcript.journal.length===2&&ld.transcript.finalState.units.find(u=>u.id===first.id).zone!==null);
  await loadB(lb);ok("unfinished LB battle resumes from workspace",be.textContent.includes("Lost Battles")&&be.textContent.includes("acting"));
  await setB("AI controls","0,1");await clickB("Run AI until human turn / battle end");lb=await exported();ld=lb.drafts.find(x=>x.id==="browser-LB");ok("both AI sides execute terminal native transcript",ld.transcript.finalState.ended&&ld.transcript.journal.length>1);
  await clickB("Record LB outcome");await clickB("Record reserve assessment");await clickB("Finalize battle fates");await clickB("Preview one-time settlement");await commit();lb=await exported();ok("LB settlement posts to same ledger",lb.state.engagements.find(x=>x.id==="browser-LB").status==="settled");
