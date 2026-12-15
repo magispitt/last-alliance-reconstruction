@@ -45,7 +45,15 @@ function create(host,hooks){
      let extra=details(lots,"Special assets / advanced configuration"),pk=area(extra,"Tabletop packages (explicit JSON array)",[]),cfg=area(extra,"Optional LB config (null = undeployed native counters)",null);
      pre(details(extra,"Local physical lot identities"),all.map(x=>({side:x.side,lotId:x.lotId,quantity:x.quantity,kind:x.cohort.kind,profile:x.cohort.profile,stockId:x.cohort.stockId,role:x.cohort.role})));
      put(extra,"p","Tabletop package: {primary:{lotId,quantity,side},id,evidence,crewParts:[{lotId,quantity}],trollParts,riderParts,draft:{lotId,quantity},horsesPerVehicle,parentEncounter}. Only applicable fields; engine validates all physical members.");
-     btn(lots,"Preview reservation",()=>{requireRef();let picks=selected.map(x=>({side:x.side,lotId:x.lotId,quantity:integer(x.x)})).filter(x=>x.quantity);let opts={M:integer(scale,1),rounding:rounding.value,muster:muster.checked,config:JSON.parse(cfg.value)||undefined};let {ledger,C}=ctx(),plan=sys.value==="LB"?C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks,opts):C.tabletopRequest(w,ledger,sys.value,id.value,h.value,picks,JSON.parse(pk.value),muster.checked);reserve(plan,evidence.value)});
+     const picks=()=>selected.map(x=>({side:x.side,lotId:x.lotId,quantity:integer(x.x)})).filter(x=>x.quantity),nativeOpts=()=>({M:integer(scale,1),rounding:rounding.value,muster:muster.checked});
+     if(sys.value==="LB"){
+      let deploy=details(lots,"Optional native pre-deployment");
+      btn(deploy,"Generate native counter placement form",()=>{requireRef();let {C,ledger}=ctx(),plan=C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks(),nativeOpts()),form=put(deploy,"div"),AL=number(form,"Attack limit",4,5,3),startTurn=number(form,"Start turn",1,10,1),rows=[];
+       for(let u of plan.allocation.units){let z=number(form,u.id+" · "+u.code+" · side "+u.side+" · zone (-1 = reserve)",-1,19,-1),f=select(form,"Facing",[[0,"North"],[1,"East"],[2,"South"],[3,"West"]],u.side?"0":"2");rows.push([u,z,f])}
+       btn(form,"Use these placements",()=>{let config={startTurn:integer(startTurn,1),AL:integer(AL,3),units:rows.map(([u,z,f])=>{let n=integer(z,-1);return {...u,zone:n<0?null:n,facing:n<0?null:Number(f.value)}})};C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks(),{...nativeOpts(),config});cfg.value=J(config);form.remove();hooks.message("Native placement validated. Preview reservation to commit.")});
+      });
+     }
+     btn(lots,"Preview reservation",()=>{requireRef();let opts={...nativeOpts(),config:JSON.parse(cfg.value)||undefined};let {ledger,C}=ctx(),plan=sys.value==="LB"?C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks(),opts):C.tabletopRequest(w,ledger,sys.value,id.value,h.value,picks(),JSON.parse(pk.value),muster.checked);reserve(plan,evidence.value)});
     }
     a.addEventListener("change",sides);b.addEventListener("change",renderLots);sides()
    }
