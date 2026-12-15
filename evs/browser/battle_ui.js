@@ -10,7 +10,7 @@ function create(host,hooks){
  function put(p,tag,text){let x=node(tag,text);p.append(x);return x}
  function run(fn){try{fn()}catch(e){hooks.message("Battle rejected: "+e.message)}}
  function btn(p,label,fn,disabled=false){let x=put(p,"button",label);x.type="button";x.disabled=disabled;x.addEventListener("click",()=>run(fn));return x}
- function field(p,label,value="",type="text"){let l=put(p,"label",label+" "),x=put(l,"input");x.type=type;x.value=value;return x}
+ function field(p,label,value="",type="text"){let l=put(p,"label",label+" "),x=put(l,"input");x.type=type;x.value=String(value);return x}
  function number(p,label,value,max,min=0){let x=field(p,label,value,"number");x.min=min;x.max=max;x.step=1;return x}
  function select(p,label,items,value){let l=put(p,"label",label+" "),x=put(l,"select");for(let [v,t] of items){let o=put(x,"option",t);o.value=v}x.value=value!==undefined?value:(items[0]?.[0]??"");return x}
  function area(p,label,value){let l=put(p,"label",label),x=put(l,"textarea");x.rows=5;x.value=typeof value==="string"?value:J(value);return x}
@@ -32,7 +32,7 @@ function create(host,hooks){
    btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;groups()});
    function groups(){
     body.replaceChildren();let gs=s.groups.filter(g=>g.hex===h.value),a=select(body,"Side 0 army",gs.map(g=>[g.id,g.id+" · "+g.owner])),b=select(body,"Side 1 army",[]),lots=put(body,"div");
-    function sides(){b.replaceChildren();for(let g of gs.filter(g=>g.owner!==gs.find(x=>x.id===a.value)?.owner)){let o=put(b,"option",g.id+" · "+g.owner);o.value=g.id}renderLots()}
+    function sides(){b.replaceChildren();for(let g of gs.filter(g=>g.owner!==gs.find(x=>x.id===a.value)?.owner)){let o=put(b,"option",g.id+" · "+g.owner);o.value=g.id}b.value=b.children[0]?.value??"";renderLots()}
     function renderLots(){
      lots.replaceChildren();let selected=[],all=[];
      for(let [side,g] of [[0,a.value],[1,b.value]]){
@@ -132,7 +132,7 @@ function create(host,hooks){
   if(!f.reserveAssessed&&!f.finalized){let box=details(p,"Assess uncommitted/reserve components"),reports=assessment(box,m,m.components.filter(c=>c.scope==="reserve").map(c=>({componentId:c.id,quantity:c.quantity})));btn(box,"Record reserve assessment",()=>draft({kind:"reserves",event:{reports:reports()}},"Record reserves? Unreported assets remain unavailable."))}
   if(!f.finalized)btn(p,"Finalize battle fates",()=>draft({kind:"finalize"},"Finalize all scopes and reserves? Unassessed assets stay unavailable."),!f.reserveAssessed||f.scopes.some(x=>x.status==="open"));
   if(f.finalized){let box=details(p,"Post finalized settlement to strategic campaign"),custody={},places={},rb=w.state.roster.battles.find(x=>x.id===activeId);
-   for(let row of f.rows.filter(x=>x.counts.captured)){let c=m.components.find(x=>x.id===row.componentId),v=select(box,"Custodian · "+c.profile+" × "+row.counts.captured,[["unknown","Unknown"],...rb.sides[1-c.side].map(x=>[x,x])]),p2=select(box,"Local custody place",[["","None"]]);function options(){p2.replaceChildren();let list=[["","None"],...w.state.groups.filter(g=>g.hex===b.hex&&g.owner===v.value).map(g=>["group:"+g.id,g.id]),...w.state.sites.filter(s=>s.hex===b.hex&&s.owner===v.value).map(s=>["site:"+s.id,s.id])];for(let [id,label] of list){let o=put(p2,"option",label);o.value=id}}v.addEventListener("change",options);options();custody[c.id]=v;places[c.id]=p2}
+   for(let row of f.rows.filter(x=>x.counts.captured)){let c=m.components.find(x=>x.id===row.componentId),v=select(box,"Custodian · "+c.profile+" × "+row.counts.captured,[["unknown","Unknown"],...rb.sides[1-c.side].map(x=>[x,x])]),p2=select(box,"Local custody place",[["","None"]]);function options(){p2.replaceChildren();let list=[["","None"],...w.state.groups.filter(g=>g.hex===b.hex&&g.owner===v.value).map(g=>["group:"+g.id,g.id]),...w.state.sites.filter(s=>s.hex===b.hex&&s.owner===v.value).map(s=>["site:"+s.id,s.id])];for(let [id,label] of list){let o=put(p2,"option",label);o.value=id}p2.value=""}v.addEventListener("change",options);options();custody[c.id]=v;places[c.id]=p2}
    btn(box,"Export settlement",()=>download(activeId+"-settlement.json",F().exportSettlement(f)));
    btn(box,"Preview one-time settlement",()=>{requireRef();let cs=Object.fromEntries(Object.entries(custody).map(([k,v])=>[k,v.value])),ps=Object.fromEntries(Object.entries(places).filter(([k,v])=>cs[k]!=="unknown"&&v.value).map(([k,v])=>[k,v.value]));let {C,ledger,refs}=ctx();hooks.preview(C.settle(w,ledger,refs,activeId,cs,ps),"Post finalized settlement "+activeId+" exactly once. Retreat, occupation and capture-site are separate strategic orders.\n"+J(f.rows))})
   }
