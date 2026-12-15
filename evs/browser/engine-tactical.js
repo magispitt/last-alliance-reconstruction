@@ -1,8 +1,125 @@
-// Generated from evs/lb; do not edit. See build_browser.cjs.
-globalThis.EVSRegister("evs_tactical_manifest.cjs",function(module,exports,require){
+// Statically linked from evs/lb; do not edit. See build_browser.cjs.
+globalThis.EVSModules["native_core.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// Sabin-first research prototype. See run report for limitations.
+function build(){
+const BASE={HI:"HI",AR:"HI",HO:"HI",PH:"HI",LE:"HI",LI:"LI",HC:"HC",CA:"HC",LC:"LC",EL:"EL",CH:"CH",SCH:"CH"};
+const TYPES=["HI","LI","HC","LC","EL","CH"];
+const TABLE=[[9,9,8,9,9,8],[9,9,8,8,8,8],[9,7,7,8,9,8],[10,9,9,9,9,9],[8,8,7,8,8,7],[9,8,7,9,9,8]];
+const subtype=u=>u.code.slice(1), quality=u=>u.code[0], type=u=>BASE[subtype(u)], fresh=u=>u.status==="fresh", alive=u=>["fresh","spent"].includes(u.status), levy=u=>quality(u)==="L", veteran=u=>quality(u)==="V", scythed=u=>subtype(u)==="SCH", indian=u=>u.code==="IEL";
+function validCode(code){return typeof code==="string"&&(/^[VAL](HI|LI|HC|LC|AR|HO|PH|LE|CA)$/.test(code)||/^(AEL|IEL|ACH|ASCH)$/.test(code))}
+function victoryLevel(vp){if(!Array.isArray(vp)||vp.length!==2||vp.some(n=>!Number.isFinite(n)))throw Error("invalid score");let d=Math.abs(vp[0]-vp[1]);return{winner:d===0?null:vp[0]>vp[1]?0:1,difference:d,level:d===0?"draw":d<25?"narrow":d<50?"clear":d<75?"major":d<100?"resounding":"stunning"}}
+function value(u,score=false){if(scythed(u))return 1;if(u.code==="ALE"&&!score)return 4;return ({L:2,A:3,V:4,I:4})[quality(u)]}
+function generalValue(g){return ({U:3,T:3,A:6,I:12,B:18})[g.code[0]]}
+function moveAllowance(u){return ["HC","LC","CH"].includes(type(u))&&subtype(u)!=="CA"?2:1}
+function weight(u,leadAtStart=false){if(subtype(u)==="CA")return veteran(u)?.5:1;if(type(u)==="HI")return veteran(u)&&subtype(u)!=="LE"?.5:1;if(veteran(u))return 1;if(leadAtStart&&(type(u)==="EL"||type(u)==="LI"&&fresh(u)))return 1;return 2}
+function stacking(u){return levy(u)?2:1}
+function groupCost(units,discount=false){return discount||units.length===1||units.length===2&&units.every(veteran)?1:2}
+function bonusCost(u,lead){return type(u)==="LC"||lead&&(veteran(u)||indian(u))?1:2}
+function threshold(a,d){return TABLE[TYPES.indexOf(type(a))][TYPES.indexOf(type(d))]}
+function modifiers(a,d,c={}){let m=0;const add=(yes,n)=>{if(yes)m+=n};
+add(c.lead&&!scythed(a)&&!c.surrounded,1);add(c.bonus,1);add(c.guardSecondBonus,1);add(!levy(a)&&levy(d),1);add(type(a)==="HI"&&["HO","PH","AR"].includes(subtype(d))&&c.defenderNotFacing,1);add(subtype(a)==="HO"&&c.enemyHopliteStayed,1);
+add(c.lead&&fresh(a)&&["HO","PH"].includes(subtype(a))&&type(d)==="HI"&&(subtype(a)!=="PH"||!c.phalanxFlankedOrTerrain),1);
+add(c.pairedFreshAverage&&fresh(a)&&quality(a)==="A"&&["HO","PH"].includes(subtype(a))&&type(d)==="HI"&&!c.lead,1);
+add(["HC","LC","CH"].includes(type(a))&&type(d)==="HI"&&(c.edgeBoth||c.defenderHasFreshMobile||c.lead&&c.defenderFacingAway),1);
+add(c.lead&&["HI","LI"].includes(type(a))&&c.downhill,1);add(c.lead&&c.intoRiver,1);add(subtype(a)==="AR"&&["LI","LC"].includes(type(d)),1);
+add(c.movedOrTurned,-1);add(c.roughTerrain&&(!["HI","LI"].includes(type(a))||type(a)==="HI"&&c.lead&&!c.ownFortifiedCamp),-1);add(c.halfWeight,-1);
+add((subtype(d)==="CA"||c.lead&&["HC","LC","CH"].includes(type(a))&&type(d)==="EL"||c.lead&&["HI","LI"].includes(type(a))&&subtype(d)==="LE"&&fresh(d))&&!c.defenderNotFacing,-1);
+add(a.code==="AEL"&&c.enemyIndianElephant,-1);add(c.fatigued&&!fresh(a),-1);add(c.wet&&(["CH"].includes(type(a))||subtype(a)==="AR"||["LI","LC"].includes(type(a))&&!fresh(a)||c.lead&&c.streamOrRiver),-1);
+return m}
+function attackResult(a,d,roll,c={}){let delta=roll+modifiers(a,d,c)-threshold(a,d);
+let hits=delta>0?1:0;if(delta>=4||delta>=3&&type(d)==="EL")hits=2;
+let eligible=fresh(a)&&!scythed(a)&&(type(d)!=="LC"||["LI","LC"].includes(type(a)))&&(delta===0||delta===3&&hits<2&&!c.screen);
+let allOut=eligible&&(subtype(a)==="HO"||c.allOut);if(allOut)hits++;
+if(c.screen)hits=Math.min(1,hits);
+return {delta,hits,allOut:!!allOut}}
+function moraleBase(dice,c={}){if(!dice.length)throw Error("no morale trigger");return Math.ceil(Math.min(...dice)/2)+(c.friendlyOnField>=2*c.enemyOnField&&c.friendlyOnField>0?1:0)-Math.floor((c.shattered??0)/4)-((c.lostUninspired??0)>=2||(c.lostBetter??0)>=1?1:0)-(c.enemyOnField>=2*c.friendlyOnField&&c.enemyOnField>0?1:0)-(c.territoryPenalty?1:0)}
+function unitMorale(u,base,c={}){let undeployed=c.undeployed;return base+(veteran(u)||u.code==="ALE"||indian(u)?1:0)+(type(u)==="HI"&&(!c.adjacentEnemyHoplite||undeployed)?1:0)-(levy(u)||scythed(u)||c.timidGuard?1:0)+(undeployed?0:(c.distance>=3?1:0)+(c.generalSupport&&type(u)!=="EL"?1:0)-(!fresh(u)?1:0)-(c.encircled?1:0))}
+function commandCount(units,generals,roll,c={}){return Math.floor((units.filter(u=>alive(u)&&!(c.surprised&&u.zone==null)).reduce((s,u)=>s+value(u),0)+generals.filter(g=>g.status==="active"&&!(c.surprised&&g.zone==null)).reduce((s,g)=>s+generalValue(g),0))/10)+(c.dust||c.wet?Math.ceil(roll/2):roll)}
+function victoryPoints(enemyUnits,enemyGenerals,initialOwn,initialEnemy,c={}){return enemyUnits.reduce((s,u)=>s+(u.status==="shattered"?2*value(u,true):["spent","withdrawn","routed"].includes(u.status)?value(u,true)+(u.status==="routed"?1:0):0),0)+enemyGenerals.reduce((s,g)=>s+(g.status==="killed"?2*generalValue(g):g.status==="lost"?generalValue(g):0),0)+2*Math.max(0,initialEnemy-initialOwn)+(c.fatigued?20:0)+(c.surprised?30:0)+(c.campOccupied&&c.enemyRemains?5:0)}
+function breakWeight(units){return units.filter(alive).reduce((s,u)=>s+(levy(u)||scythed(u)?.5:1),0)}
+function rng(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return 1+Math.floor(x/4294967296*6)}}
+function unitsFrom(counts,side){let units=[];for(const [code,n] of Object.entries(counts)){if(!validCode(code)||!Number.isInteger(n)||n<0)throw Error("bad roster");for(let i=0;i<n;i++)units.push({id:side+"-"+code+"-"+i,code,status:"fresh",zone:null,side})}return units}
+function validateRoster(roster){return {units:unitsFrom(roster.units,0).length,FV:unitsFrom(roster.units,0).reduce((s,u)=>s+value(u),0)+(roster.generals??[]).reduce((s,code)=>s+generalValue({code}),0)}}
+const historical=[
+{name:"Marathon",page:95,M:1,AL:5,sides:[{name:"Athenians",units:{AHO:20},generals:["UL"],expectedFV:63},{name:"Persians",units:{AAR:6,LAR:13,LHO:2,AHC:1,LHC:1},generals:["UC","UC"],expectedFV:59}]},
+{name:"Delium",page:101,M:1,AL:3,sides:[{name:"Thebans",units:{AHO:14,ALI:1,LLI:1,AHC:4},generals:["AL"],expectedFV:65},{name:"Athenians",units:{AHO:14,AHC:3},generals:["UL"],expectedFV:54}]},
+{name:"Nemea",page:114,M:3,AL:3,sides:[{name:"Allies",units:{AHO:16,ALI:1,AHC:2},generals:[],expectedFV:57},{name:"Spartans",units:{VHO:6,AHO:10,ALI:1,AHC:1},generals:["UL"],expectedFV:63}]}
+];
+// Restricted executable model: fixed facing, five independent front-to-rear lanes,
+// no terrain, generals or deployment phase. Never present as full rules engine.
+function laneBattle(left,right,config={}){let roll=rng(config.seed??1),AL=config.AL??4;
+let U=[unitsFrom(left,0),unitsFrom(right,1)],turn=0,trace=[],lead=new Map();
+if(U.flat().some(scythed))throw Error("Scythed chariot automatic removal not implemented in lane model");
+for(let side=0;side<2;side++){let i=0;for(let u of U[side]){let col=i++%5;let row=side===0?1:2;let front=row*5+col,back=(side===0?0:3)*5+col;let w=z=>U[side].filter(v=>v.zone===z).reduce((s,v)=>s+stacking(v),0);u.zone=w(front)+stacking(u)<=12?front:back;u.entered=-2;if(w(u.zone)+stacking(u)>12)throw Error("deployment exceeds lane capacity")}}
+const all=U.flat(), occupants=(z,s)=>U[s].filter(u=>alive(u)&&u.zone===z),enemy=(z,s)=>occupants(z,1-s), front=(z,s)=>z+(s===0?5:-5),valid=z=>z>=0&&z<20, dist=(a,b)=>Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5));
+const choose=(z,s)=>{let us=occupants(z,s);if(!us.length){lead.delete(z);return null}let choices=us.filter(u=>!(type(u)==="LI"&&!fresh(u)));if(!choices.length)choices=us;let u=choices.find(scythed)??choices.find(fresh)??choices[0];lead.set(z,u.id);return u};
+const current=(z,s)=>occupants(z,s).find(u=>u.id===lead.get(z))??choose(z,s);
+for(let u of all)current(u.zone,u.side);
+const initial=U.map(us=>us.reduce((s,u)=>s+value(u),0));let ended=null;
+function flee(u){u.status=fresh(u)?"withdrawn":"routed"}
+function checkEnd(){for(let s=0;s<2;s++)if(breakWeight(U[s])<3){for(let u of U[s].filter(alive))flee(u);ended=s;return true}return false}
+function morale(s,z,k,shattered){let own=U[s].filter(alive),opp=U[1-s].filter(alive);
+let territory=0;for(let col=1;col<=3;col++){let weight=col===2?2:1;let ownZ=(s===0?1:2)*5+col,oppZ=(s===0?2:1)*5+col;if(enemy(ownZ,s).length)territory+=weight;if(occupants(oppZ,s).length)territory-=weight}
+let b=moraleBase(Array.from({length:k},roll),{friendlyOnField:own.length,enemyOnField:opp.length,shattered:U[s].filter(u=>u.status==="shattered").length,territoryPenalty:territory>=2});let vals=new Map(own.map(u=>[u.id,unitMorale(u,b,{distance:dist(u.zone,z),encircled:enemy(u.zone-5,s).length>0&&enemy(u.zone+5,s).length>0,adjacentEnemyHoplite:subtype(u)==="HO"&&[u.zone-5,u.zone+5,u.zone%5?u.zone-1:-1,u.zone%5<4?u.zone+1:-1].some(w=>enemy(w,s).some(v=>subtype(v)==="HO"))})]));
+let triggers=new Map();function trigger(u){let t=triggers.get(u.zone)??{li:0,other:0};t[type(u)==="LI"?"li":"other"]++;triggers.set(u.zone,t)}
+for(let u of shattered)trigger(u);for(let u of own)if(vals.get(u.id)<=-1){flee(u);trigger(u)}
+let changed=true;while(changed){changed=false;for(let u of own)if(alive(u)&&vals.get(u.id)===0){let t=triggers.get(u.zone);if(t&&(t.other||t.li>=2||t.li&&type(u)==="LI")){flee(u);trigger(u);changed=true}}}
+}
+if(checkEnd())turn=1;else for(turn=1;turn<=10&&ended===null;turn++){for(let s=0;s<2&&ended===null;s++){if(checkEnd())break;let commands=commandCount(U[s],[],roll()),zones=[...new Set(U[s].filter(alive).map(u=>u.zone))].sort((a,b)=>s===0?b-a:a-b);let activated=new Set(),attacks=0;
+for(let z of zones){if(commands<1||ended!==null)break;let us=occupants(z,s).filter(u=>!activated.has(u.id));if(!us.length||us.length!==occupants(z,s).length)continue;let dest=front(z,s);if(!valid(dest))continue;
+if(!enemy(dest,s).length){let ds=occupants(dest,s),capacity=12-ds.reduce((n,u)=>n+stacking(u),0);if(us.reduce((n,u)=>n+stacking(u),0)>capacity)continue;let cost=groupCost(us);if(cost>commands)continue;commands-=cost;for(let u of us){u.zone=dest;u.entered=(turn-1)*2+s;activated.add(u.id)}choose(z,s);current(dest,s);continue}
+let discount=groupCost(us)>commands;commands-=groupCost(us,discount);let oldLead=current(z,s),first=us.find(u=>u.id===oldLead?.id);if(first&&type(first)==="LI"&&!fresh(first)&&us.some(u=>type(u)!=="LI"||fresh(u)))first=null;first=first??us.find(u=>type(u)!=="LI"||fresh(u))??us[0];let ordered=[first,...us.filter(u=>u!==first)],used=0;for(let u of us)activated.add(u.id);
+for(let i=0;i<ordered.length&&enemy(dest,s).length&&ended===null;i++){if(discount&&i>0)break;let a=ordered[i],d=current(dest,1-s);let w=weight(a,i===0&&a===oldLead),half=false;if(used+w>AL){if(used+w/2>AL)continue;w/=2;half=true}
+let bonus=config.buyBonuses&&commands>=bonusCost(a,i===0);if(bonus)commands-=bonusCost(a,i===0);
+let adj=enemy(dest,s),screen=type(d)==="LI"&&adj.every(fresh)&&adj.some(u=>type(u)==="HI");let c={lead:i===0,bonus,halfWeight:half,allOut:config.allOut??false,screen,edgeBoth:z%5===0||z%5===4,enemyHopliteStayed:adj.some(u=>subtype(u)==="HO"&&u.entered!==(turn-1)*2+s-1),defenderHasFreshMobile:adj.some(u=>fresh(u)&&["HC","LC","CH","LI"].includes(type(u))),enemyIndianElephant:adj.some(indian)};
+let r=attackResult(a,d,roll()+roll(),c);used+=w;attacks++;if(r.allOut){a.status="spent";lead.delete(z)}else if(i===0)lead.set(z,a.id);
+let broken=[];for(let hit=0;hit<r.hits;hit++){if(!d||!alive(d))break;if(fresh(d)){d.status="spent"}else{d.status="shattered";broken.push(d)}if(hit===0&&r.hits===2&&!(levy(d)&&alive(d)))d=choose(dest,1-s)}
+if(r.hits>0)choose(dest,1-s);if(broken.length)morale(1-s,dest,broken.length,broken);current(dest,1-s);if(checkEnd())break;
+if(half)break;
+}
+if(ended===null&&!enemy(dest,s).length){let advance=us.filter(alive);let cap=12;for(let u of advance){if(stacking(u)>cap)continue;u.zone=dest;u.entered=(turn-1)*2+s;cap-=stacking(u)}choose(z,s);choose(dest,s)}
+}
+for(let z of new Set(U[s].filter(alive).map(u=>u.zone)))current(z,s);trace.push({turn,side:s,attacks,commandsRemaining:commands});
+}}
+let vp=[victoryPoints(U[1],[],initial[0],initial[1]),victoryPoints(U[0],[],initial[1],initial[0])];
+return {turns:Math.min(turn-1,10),fieldLoser:ended,vp,initialFV:initial,statuses:U.map(us=>Object.fromEntries(["fresh","spent","shattered","withdrawn","routed"].map(k=>[k,us.filter(u=>u.status===k).length]))),trace}
+}
+return {validCode,victoryLevel,type,value,generalValue,moveAllowance,weight,groupCost,bonusCost,threshold,modifiers,attackResult,moraleBase,unitMorale,commandCount,victoryPoints,breakWeight,validateRoster,historical,laneBattle,unitsFrom};
+}
+api=build();
+
+return api;
+})();
+globalThis.EVSModules["native_troop_ratio.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+const C=globalThis.EVSModules["native_core.cjs"];
+// Nominal representation, not an exact integer roster. Appendix 1 §§1.2,9.5.
+// Outside M=1..8 is an explicitly labelled EVS extrapolation.
+function ratio(code,M,options={}){
+ if(!C.validCode(code)||!Number.isFinite(M)||M<1||M>8&&!options.allowExtrapolation)throw Error("invalid native ratio or undeclared extrapolation");
+ const type=C.type({code}),q=code[0],r={code,M,extrapolated:M>8,foot:0,riders:0,chariots:0,draughtHorses:0,elephants:0,escortFoot:0};
+ if(type==="HI"||type==="LI")r.foot=({L:1000,A:500,V:250})[q]*M;
+ else if(type==="HC"||type==="LC")r.riders=({L:500,A:250,V:125})[q]*M;
+ else if(code==="ASCH"){r.chariots=25*M;r.draughtHorses=4*r.chariots}
+ else if(type==="CH"){if(![2,4].includes(options.horsesPerVehicle))throw Error("choose two- or four-horse chariots");r.chariots=200/options.horsesPerVehicle*M;r.draughtHorses=options.horsesPerVehicle*r.chariots}
+ else if(type==="EL"){if(typeof options.escorted!=="boolean")throw Error("choose escorted or unaccompanied elephants");r.elephants=(options.escorted?5:10)*M;r.escortFoot=options.escorted?50*r.elephants:0}
+ return r;
+}
+api={ratio};
+
+return api;
+})();
+globalThis.EVSModules["evs_tactical_manifest.cjs"] = (function(){
+"use strict";
+let api;
 "use strict";
 // Explicit tactical policy for the v47a EVS reconstruction. Not a new historical roster.
-const C=require("./native_core.cjs"),R=require("./native_troop_ratio.cjs");
+const C=globalThis.EVSModules["native_core.cjs"],R=globalThis.EVSModules["native_troop_ratio.cjs"];
 const clone=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},integer=n=>Number.isSafeInteger(n)&&n>=0;
 const effects={
  giant:{perM:50,offense:true,defense:false,cost:1,range:0},
@@ -171,50 +288,122 @@ function disposition(state){
  ok(state.ended&&state.evsTactical,"completed adapted battle required");let m=state.evsTactical;
  return {assignments:m.assignments.map(a=>({...clone(a),tacticalStatus:a.target?(a.mode==="general"?state.generals.find(g=>g.id===a.target)?.status:state.units.find(u=>u.id===a.target)?.status)??null:null,assetFate:"unassessed",supportUsed:m.supports.filter(s=>s.allocationId===a.id).reduce((n,s)=>n+s.used,0)})),audit:clone(m.audit),pendingHandoffs:m.assignments.filter(a=>["encounter","siege"].includes(a.mode)).map(a=>clone(a)),note:"No deaths, injuries, crew losses, mount losses or campaign availability inferred."};
 }
-module.exports={catalog,effects,budget,prepare,disposition};
-if(require.main===module){const fs=require("node:fs"),ledger=require("../reference/v47a_lb_reconstruction.json");if(!process.argv[2])process.stdout.write(JSON.stringify(catalog(ledger),null,2)+"\n");else{let x=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));process.stdout.write(JSON.stringify(prepare(ledger,x.config,x.request),null,2)+"\n")}}
+api={catalog,effects,budget,prepare,disposition};
 
-});
-globalThis.EVSRegister("manual_session.cjs",function(module,exports,require){
+return api;
+})();
+globalThis.EVSModules["native_board.cjs"] = (function(){
 "use strict";
-function manualSession(game){
- const clone=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),alive=u=>["fresh","spent"].includes(u.status);
- function create(config){return{schema:"LB-manual-session-v1",config:clone(config),state:game.create(config),journal:[]}}
- function view(session){let s=session.state;return{turn:s.turn,side:s.side,phase:s.phase,commands:s.commands,ended:s.ended,fieldLoser:s.fieldLoser,nextSide:s.ended?null:s.order[s.orderIndex],blockedAttacks:s.blockedAttacks,pending:s.pending??null,board:Array.from({length:4},(_,r)=>Array.from({length:5},(_,c)=>{let z=r*5+c;return{zone:z,terrain:s.terrain[z]??[],lead:s.leads[z]??null,units:s.units.filter(u=>alive(u)&&u.zone===z).map(u=>({id:u.id,code:u.code,side:u.side,facing:u.facing,status:u.status,activated:u.activated})),generals:s.generals.filter(g=>g.status==="active"&&(g.code[1]==="L"?s.units.find(u=>u.id===g.guardId)?.zone:g.zone)===z).map(g=>({id:g.id,code:g.code,side:g.side,activated:g.activated,activationLeft:g.activationLeft,attackLeft:g.attackLeft}))}})),undeployed:s.units.filter(u=>alive(u)&&u.zone===null),removed:s.units.filter(u=>!alive(u)).map(u=>({id:u.id,status:u.status,departure:u.departure??null})),score:game.score(s),...(s.evsTactical?{specialSupport:s.evsTactical.supports.map(x=>({id:x.id,kind:x.kind,host:x.host,side:x.side,budget:x.budget,remaining:x.remaining,used:x.used})),specialPackets:s.evsTactical.packets.map(x=>({id:x.id,target:x.target,quantity:x.quantity,crew:x.crew})),handoffs:s.evsTactical.assignments.filter(x=>["encounter","siege"].includes(x.mode)).map(x=>({id:x.id,system:x.system,reason:x.reason}))}:{})}}
- function apply(session,command,provider=()=>{throw Error("decision required")}){
-  ok(command&&typeof command==="object"&&!Array.isArray(command),"command object required");
-  const s=clone(session.state),decisions=[];
-  const ask=(kind,context)=>{let prompt={kind,context:clone(context)},answer=provider(clone(prompt),clone(s));ok(answer!==undefined,"missing answer for "+kind);decisions.push({prompt,answer:clone(answer)});return clone(answer)};
-  const choose=(kind,us,z)=>us.length===1?us[0].id:ask(kind,{zone:z,eligible:us});
-  const boolean=(kind,context)=>{let b=ask(kind,context);ok(typeof b==="boolean","boolean decision required");return b};
-  let result;
-  switch(command.kind){
-   case "begin":result=game.begin(s,command.roll,command.weatherRoll,command.options??{});break;
-   case "activate":result=game.activate(s,command.ids,command.actions,command.options??{});break;
-   case "commander":result=game.moveCommander(s,command.id,command.zone);break;
-   case "finish":result=game.finish(s,{chooseLead:(us,z)=>choose("lead",us,z)});break;
-   case "attack":result=game.attack(s,context=>ask("attacker",context),{die:()=>ask("die",{}),chooseDefender:(us,z)=>choose("defender",us,z),chooseAllOut:context=>boolean("allOut",context),chooseRally:context=>boolean("rally",context),chooseSupport:context=>ask("support",context),advance:context=>ask("advance",context)});break;
-   default:throw Error("unknown command "+command.kind)
+let api;
+"use strict";
+// Standalone movement/general rule primitives; not integrated into lane policy.
+function buildBoard(core){
+ const fail=m=>{throw Error(m)}, valid=z=>Number.isInteger(z)&&z>=0&&z<20;
+ const step=(z,f)=>{if(!valid(z))return null;let x=z%5,y=Math.floor(z/5);x+=[0,1,0,-1][f];y+=[-1,0,1,0][f];return x<0||x>4||y<0||y>3?null:y*5+x};
+ const near=z=>[0,1,2,3].map(f=>step(z,f)).filter(valid);
+ const t=(s,z)=>s.terrain?.[z]??[];
+ const has=(s,z,tags)=>tags.some(x=>t(s,z).includes(x));
+ const living=u=>["fresh","spent"].includes(u.status);
+ const at=(s,z)=>valid(z)?s.units.filter(u=>living(u)&&u.zone===z):[];
+ const occupied=(s,z,side)=>at(s,z).some(u=>u.side===side);
+ const parent=u=>core.type(u),sub=u=>u.code.slice(1),vet=u=>u.code[0]==="V",levy=u=>u.code[0]==="L";
+ const cap=(s,z)=>has(s,z,["river","shoreline","marsh","woods"])?8:12;
+ const weight=us=>us.reduce((n,u)=>n+(levy(u)?2:1),0);
+ const movementCost=(s,u,z)=>["HC","LC","CH"].includes(parent(u))&&sub(u)!=="CA"&&(has(s,z,["hill","woods","marsh","fortifiedCamp"])||at(s,z).some(v=>v.side!==u.side&&parent(v)==="EL"))?2:1;
+ const isCamp=(s,z)=>has(s,z,["camp","fortifiedCamp"]);
+ const forward=s=>s===0?2:0;
+ const backrow=s=>s===0?0:3;
+ const ownHalf=(z,s)=>s===0?z<10:z>=10;
+ function activationPlan(s,ids,actions,opt={}){
+  if(!ids.length||new Set(ids).size!==ids.length)fail("empty or duplicate group");
+  let us=ids.map(id=>s.units.find(u=>u.id===id));
+  if(us.some(u=>!u||!living(u)||u.activated))fail("unit missing, removed or already activated");
+  let side=us[0].side,start=us[0].zone,facing=us[0].facing;
+  if(us.some(u=>u.side!==side||u.zone!==start||start!==null&&u.facing!==facing))fail("group must begin together");
+  let mode=opt.mode??"normal",discount=mode==="discount",double=mode==="double",triple=mode==="triple",specialDeploy=mode==="fastDeployment";
+  if(!["normal","discount","double","triple","fastDeployment"].includes(mode))fail("invalid activation mode");
+  if((double||triple||specialDeploy)&&us.length!==1)fail("special movement must activate one unit");
+  if(triple&&!(us[0].code==="VLE"))fail("treble movement only veteran legionaries");
+  if(specialDeploy&&(start!==null||!(parent(us[0])==="EL"||parent(us[0])==="LI"&&!vet(us[0]))))fail("ineligible discounted deployment");
+  if(discount&&start===null)fail("discount group cannot deploy");
+  let cost=double?(vet(us[0])?1:2):triple?2:specialDeploy?1:core.groupCost(us,discount);
+  let left=us.map(u=>core.moveAllowance(u)*(double||specialDeploy?2:triple?3:1)),free=us.map(u=>specialDeploy?0:parent(u)==="LI"?1:parent(u)==="LC"?2:0);
+  let removals=[],removed=new Set(),remaining=()=>us.filter(u=>!removed.has(u.id)),removeScythed=(z,reason)=>{for(let u of remaining().filter(u=>sub(u)==="SCH")){removed.add(u.id);removals.push({id:u.id,zone:z,facing,reason})}};
+  let initialFacing=facing,zone=start, deployed=start===null, enteredOccupied=false, enteredCamp=false, moved=false, turned=false, attack=null, exit=false, visits=[], mustAlign=null;
+  const outside=(z)=>at(s,z).filter(u=>!ids.includes(u.id));
+  const pay=(charges)=>{for(let i=0;i<us.length;i++){if(removed.has(us[i].id))continue;left[i]-=charges[i];if(left[i]<0)fail("movement allowance exceeded")}};
+  const enemy=z=>occupied(s,z,1-side);
+  const friendly=z=>outside(z).filter(u=>u.side===side);
+  function enter(z){
+   if(!valid(z)||has(s,z,["impassable"])||enemy(z))fail("cannot enter destination");
+   let friends=friendly(z);if(friends.length)removeScythed(z,"scythed-entered-friendly-zone");if(weight(friends)+weight(remaining())>cap(s,z))fail("stacking exceeded");
+   if(friends.length){enteredOccupied=true;mustAlign=friends[0].facing}
+   zone=z;visits.push(z);
   }
-  let entry={command:clone(command),decisions,result:result===undefined?null:clone(result)};
-  session.state=s;session.journal.push(entry);return clone(entry)
+  for(let i=0;i<actions.length;i++){
+   let a=actions[i];if(attack||exit||!remaining().length)fail("activation already ended");if(mustAlign!==null&&facing!==mustAlign&&a.kind!=="turn")fail("must immediately align on entry");
+   if(a.kind==="deploy"){
+    if(zone!==null||i!==0||discount)fail("deployment must begin activation");
+    let row=backrow(side),z=a.zone,col=z%5;let forwardDir=forward(side),allFast=us.every(u=>["HC","LC","CH"].includes(parent(u)));
+    if(!valid(z)||Math.floor(z/5)!==row)fail("not deployment row");
+    let wide=s.turn===1||s.surprised?.[side];
+    if(col===0||col===4||(!wide&&col!==2))fail("invalid rear deployment zone");
+    let sideways=wide&&allFast&&(col===1&&a.facing===3||col===3&&a.facing===1);
+    if(a.facing!==forwardDir&&!sideways)fail("invalid rear deployment facing");
+    facing=a.facing;
+    if(s.surprised?.[side]&&((s.deployedWeight?.[side]??0)+us.reduce((n,u)=>n+(s.turn===1&&["HI","EL"].includes(parent(u))?2:1),0)>4))fail("surprise deployment cap");
+    enter(z);pay(us.map(()=>has(s,z,["camp"])&&!has(s,z,["fortifiedCamp"])?0:1));moved=true;
+   } else if(a.kind==="turn"){
+    if(zone===null||specialDeploy&&parent(us[0])==="LI")fail("cannot turn here");
+    if(![0,1,2,3].includes(a.facing)||a.facing===facing)fail("bad facing");
+    if(enteredOccupied&&mustAlign!==null&&a.facing!==mustAlign)fail("must align with occupied zone");
+    let old=facing,newf=a.facing,delta=(newf-old+4)%4;removeScythed(zone,"scythed-facing-change");
+    let initial=zone===start&&!moved&&!turned;
+    let about=initial&&delta===2&&!enemy(step(zone,(old+1)%4))&&!enemy(step(zone,(old+3)%4));
+    if(about){let back=step(zone,newf);if(valid(back)&&(enemy(back)||near(back).some(enemy)))about=false}
+    let faceAttack=initial&&!enemy(step(zone,initialFacing))&&enemy(step(zone,newf))&&actions[i+1]?.kind==="attack";
+    let charges=us.map((u,k)=>{if(about&&sub(u)!=="HO"||faceAttack)return 0;if(free[k]>0){free[k]--;return 0}return 1});
+    pay(charges);facing=newf;turned=true;if(enteredOccupied)mustAlign=null;
+    if(remaining().length&&friendly(zone).some(u=>u.facing!==facing)&&actions[i+1]?.kind!=="move")fail("cannot leave incompatible facing in occupied zone");
+   } else if(a.kind==="move"){
+    if(zone===null||discount||enteredOccupied||enteredCamp)fail("movement prohibited");
+    let z=step(zone,facing);if(!valid(z))fail("off board use exit");
+    if(deployed&&!ownHalf(z,side))fail("deployment cannot cross midline");
+    pay(us.map(u=>movementCost(s,u,z)));enter(z);moved=true;enteredCamp=isCamp(s,z);
+   } else if(a.kind==="attack"){
+    if(zone===null||double||triple||specialDeploy||deployed||enteredOccupied||enteredCamp)fail("attack prohibited");
+    let dest=step(zone,facing);if(!valid(dest)||!enemy(dest))fail("no enemy ahead");
+    if(friendly(zone).length)fail("attack must include entire zone");
+    let frontrow=side===0?2:1;if(turned&&!ownHalf(zone,side)&&(zone%5===0||zone%5===4||Math.floor(zone/5)!==frontrow)&&Math.floor(dest/5)===frontrow&&dest%5>=1&&dest%5<=3)fail("turning attack into enemy centre prohibited");
+    pay(us.map(u=>movementCost(s,u,dest)));attack={from:zone,to:dest,discount,movedOrTurned:moved||turned};
+   } else if(a.kind==="exit"){
+    if(zone===null||discount||enteredOccupied||enteredCamp||has(s,zone,["shoreline"])||valid(step(zone,facing)))fail("cannot exit");
+    pay(us.map(()=>1));exit=true;
+   } else fail("unknown action "+a.kind);
+  }
+  if(zone===null)fail("undeployed group must deploy");
+  if(!exit&&remaining().length&&friendly(zone).some(u=>u.facing!==facing))fail("end facing mismatch");
+  return{side,ids:remaining().map(u=>u.id),removals,cost,zone,facing,moved,turned,attack,exit,remainingMoves:left,visits,deployed,mode};
  }
- function exportSession(session){return{schema:session.schema,config:clone(session.config),journal:clone(session.journal),finalState:clone(session.state)}}
- function replay(document){
-  ok(document?.schema==="LB-manual-session-v1"&&Array.isArray(document.journal),"unsupported session format");
-  let session=create(document.config);
-  for(let event of document.journal){ok(Array.isArray(event.decisions),"missing decision transcript");let i=0;let actual=apply(session,event.command,prompt=>{let item=event.decisions[i++];ok(item&&same(item.prompt,prompt),"transcript prompt mismatch at decision "+i);return item.answer});ok(i===event.decisions.length,"unused decision transcript");ok(same(actual,event),"transcript result mismatch")}
-  if(document.finalState!==undefined)ok(same(session.state,document.finalState),"final state mismatch");return session
+ function generalExemption(g){return ({U:1,T:2,A:2,I:4,B:4})[g.code[0]]}
+ function rally(g,u,roll,{ownGuard=false,leaderHasHopliteGuard=false,enemyTurn=true,ownAllOut=false,eligible=true}={}){
+  let leader=g.code[1]==="L",q=g.code[0],allowed=g.status==="active"&&!g.closeShave&&q!=="T"&&enemyTurn&&!ownAllOut&&eligible&&!levy(u)&&!["LI","EL"].includes(parent(u))&&sub(u)!=="SCH"&&(leader||u.status==="spent");
+  if(!allowed)return{allowed:false,success:false,killed:false,closeShave:false,mandatory:false};
+  let killed=leader?roll===2||roll===3&&["U","A"].includes(q):roll<=3||roll===4&&["U","A"].includes(q);
+  let closeShave=leader&&roll===3&&["I","B"].includes(q);
+  let target=({U:10,A:9,I:9,B:8})[q];
+  return{allowed:true,success:!killed&&roll>=target,killed,closeShave,mandatory:leader&&(ownGuard||leaderHasHopliteGuard&&sub(u)==="HO")};
  }
- function preview(session,command){ok(command.kind==="activate","preview only supports activation");let copy={state:clone(session.state),journal:[]};return apply(copy,command).result}
- return{create,view,apply,exportSession,replay,preview}
+ function leaderGuardBonus(g,u){return generalExemption(g)>=2*core.bonusCost(u,true)?2:generalExemption(g)>=core.bonusCost(u,true)?1:0}
+ return {step,near,cap,movementCost,activationPlan,generalExemption,rally,leaderGuardBonus};
 }
-module.exports=manualSession(require("./native_game.cjs"));
+api=buildBoard(globalThis.EVSModules["native_core.cjs"]);
 
-module.exports.withGame=manualSession;
-
-});
-globalThis.EVSRegister("native_game.cjs",function(module,exports,require){
+return api;
+})();
+globalThis.EVSModules["native_game.cjs"] = (function(){
+"use strict";
+let api;
 "use strict";
 // Manual free-manoeuvre prototype; scythed chariot removal integrated, edge cases remain under audit.
 function makeGame(core,board,experiment=null){
@@ -323,14 +512,17 @@ function makeGame(core,board,experiment=null){
  function atomic(fn){return(s,...args)=>{let backup=clone(s);try{return fn(s,...args)}catch(e){for(let k of Object.keys(s))delete s[k];Object.assign(s,backup);throw e}}}
  return{create,begin:atomic(begin),activate:atomic(activate),attack:atomic(attack),finish:atomic(finish),moveCommander:atomic(moveCommander),score,victoryLevel:s=>core.victoryLevel(score(s)),validate};
 }
-module.exports=makeGame(require("./native_core.cjs"),require("./native_board.cjs"));
-module.exports.withExperiment=rules=>makeGame(require("./native_core.cjs"),require("./native_board.cjs"),rules);
+api=makeGame(globalThis.EVSModules["native_core.cjs"],globalThis.EVSModules["native_board.cjs"]);
+api.withExperiment=rules=>makeGame(globalThis.EVSModules["native_core.cjs"],globalThis.EVSModules["native_board.cjs"],rules);
 
-});
-globalThis.EVSRegister("evs_tactical_rules.cjs",function(module,exports,require){
+return api;
+})();
+globalThis.EVSModules["evs_tactical_rules.cjs"] = (function(){
+"use strict";
+let api;
 "use strict";
 // Pre-roll, opt-in local support. Each side may spend at most one charge per zone per half-turn.
-const T=require("./evs_tactical_manifest.cjs"),C=require("./native_core.cjs");
+const T=globalThis.EVSModules["evs_tactical_manifest.cjs"],C=globalThis.EVSModules["native_core.cjs"];
 const clone=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},alive=u=>u&&["fresh","spent"].includes(u.status),valid=z=>Number.isInteger(z)&&z>=0&&z<20,dist=(a,b)=>Math.abs(a%5-b%5)+Math.abs((a/5|0)-(b/5|0));
 function initialize(s,cfg){
  let m=cfg.evsTactical;ok(m&&m.schema==="EVS-tactical-v1"&&Number.isFinite(m.M)&&m.M>=1&&Array.isArray(m.supports)&&Array.isArray(m.assignments)&&Array.isArray(m.packets)&&Array.isArray(m.audit),"adapted manifest required");
@@ -376,207 +568,55 @@ function beforeAttack(s,a,d,c,reserved,choose){
  }
  return net;
 }
-module.exports={initialize,beforeAttack,candidates};
+api={initialize,beforeAttack,candidates};
 
-});
-globalThis.EVSRegister("native_core.cjs",function(module,exports,require){
+return api;
+})();
+globalThis.EVSModules["manual_session.cjs"] = (function(){
 "use strict";
-// Sabin-first research prototype. See run report for limitations.
-function build(){
-const BASE={HI:"HI",AR:"HI",HO:"HI",PH:"HI",LE:"HI",LI:"LI",HC:"HC",CA:"HC",LC:"LC",EL:"EL",CH:"CH",SCH:"CH"};
-const TYPES=["HI","LI","HC","LC","EL","CH"];
-const TABLE=[[9,9,8,9,9,8],[9,9,8,8,8,8],[9,7,7,8,9,8],[10,9,9,9,9,9],[8,8,7,8,8,7],[9,8,7,9,9,8]];
-const subtype=u=>u.code.slice(1), quality=u=>u.code[0], type=u=>BASE[subtype(u)], fresh=u=>u.status==="fresh", alive=u=>["fresh","spent"].includes(u.status), levy=u=>quality(u)==="L", veteran=u=>quality(u)==="V", scythed=u=>subtype(u)==="SCH", indian=u=>u.code==="IEL";
-function validCode(code){return typeof code==="string"&&(/^[VAL](HI|LI|HC|LC|AR|HO|PH|LE|CA)$/.test(code)||/^(AEL|IEL|ACH|ASCH)$/.test(code))}
-function victoryLevel(vp){if(!Array.isArray(vp)||vp.length!==2||vp.some(n=>!Number.isFinite(n)))throw Error("invalid score");let d=Math.abs(vp[0]-vp[1]);return{winner:d===0?null:vp[0]>vp[1]?0:1,difference:d,level:d===0?"draw":d<25?"narrow":d<50?"clear":d<75?"major":d<100?"resounding":"stunning"}}
-function value(u,score=false){if(scythed(u))return 1;if(u.code==="ALE"&&!score)return 4;return ({L:2,A:3,V:4,I:4})[quality(u)]}
-function generalValue(g){return ({U:3,T:3,A:6,I:12,B:18})[g.code[0]]}
-function moveAllowance(u){return ["HC","LC","CH"].includes(type(u))&&subtype(u)!=="CA"?2:1}
-function weight(u,leadAtStart=false){if(subtype(u)==="CA")return veteran(u)?.5:1;if(type(u)==="HI")return veteran(u)&&subtype(u)!=="LE"?.5:1;if(veteran(u))return 1;if(leadAtStart&&(type(u)==="EL"||type(u)==="LI"&&fresh(u)))return 1;return 2}
-function stacking(u){return levy(u)?2:1}
-function groupCost(units,discount=false){return discount||units.length===1||units.length===2&&units.every(veteran)?1:2}
-function bonusCost(u,lead){return type(u)==="LC"||lead&&(veteran(u)||indian(u))?1:2}
-function threshold(a,d){return TABLE[TYPES.indexOf(type(a))][TYPES.indexOf(type(d))]}
-function modifiers(a,d,c={}){let m=0;const add=(yes,n)=>{if(yes)m+=n};
-add(c.lead&&!scythed(a)&&!c.surrounded,1);add(c.bonus,1);add(c.guardSecondBonus,1);add(!levy(a)&&levy(d),1);add(type(a)==="HI"&&["HO","PH","AR"].includes(subtype(d))&&c.defenderNotFacing,1);add(subtype(a)==="HO"&&c.enemyHopliteStayed,1);
-add(c.lead&&fresh(a)&&["HO","PH"].includes(subtype(a))&&type(d)==="HI"&&(subtype(a)!=="PH"||!c.phalanxFlankedOrTerrain),1);
-add(c.pairedFreshAverage&&fresh(a)&&quality(a)==="A"&&["HO","PH"].includes(subtype(a))&&type(d)==="HI"&&!c.lead,1);
-add(["HC","LC","CH"].includes(type(a))&&type(d)==="HI"&&(c.edgeBoth||c.defenderHasFreshMobile||c.lead&&c.defenderFacingAway),1);
-add(c.lead&&["HI","LI"].includes(type(a))&&c.downhill,1);add(c.lead&&c.intoRiver,1);add(subtype(a)==="AR"&&["LI","LC"].includes(type(d)),1);
-add(c.movedOrTurned,-1);add(c.roughTerrain&&(!["HI","LI"].includes(type(a))||type(a)==="HI"&&c.lead&&!c.ownFortifiedCamp),-1);add(c.halfWeight,-1);
-add((subtype(d)==="CA"||c.lead&&["HC","LC","CH"].includes(type(a))&&type(d)==="EL"||c.lead&&["HI","LI"].includes(type(a))&&subtype(d)==="LE"&&fresh(d))&&!c.defenderNotFacing,-1);
-add(a.code==="AEL"&&c.enemyIndianElephant,-1);add(c.fatigued&&!fresh(a),-1);add(c.wet&&(["CH"].includes(type(a))||subtype(a)==="AR"||["LI","LC"].includes(type(a))&&!fresh(a)||c.lead&&c.streamOrRiver),-1);
-return m}
-function attackResult(a,d,roll,c={}){let delta=roll+modifiers(a,d,c)-threshold(a,d);
-let hits=delta>0?1:0;if(delta>=4||delta>=3&&type(d)==="EL")hits=2;
-let eligible=fresh(a)&&!scythed(a)&&(type(d)!=="LC"||["LI","LC"].includes(type(a)))&&(delta===0||delta===3&&hits<2&&!c.screen);
-let allOut=eligible&&(subtype(a)==="HO"||c.allOut);if(allOut)hits++;
-if(c.screen)hits=Math.min(1,hits);
-return {delta,hits,allOut:!!allOut}}
-function moraleBase(dice,c={}){if(!dice.length)throw Error("no morale trigger");return Math.ceil(Math.min(...dice)/2)+(c.friendlyOnField>=2*c.enemyOnField&&c.friendlyOnField>0?1:0)-Math.floor((c.shattered??0)/4)-((c.lostUninspired??0)>=2||(c.lostBetter??0)>=1?1:0)-(c.enemyOnField>=2*c.friendlyOnField&&c.enemyOnField>0?1:0)-(c.territoryPenalty?1:0)}
-function unitMorale(u,base,c={}){let undeployed=c.undeployed;return base+(veteran(u)||u.code==="ALE"||indian(u)?1:0)+(type(u)==="HI"&&(!c.adjacentEnemyHoplite||undeployed)?1:0)-(levy(u)||scythed(u)||c.timidGuard?1:0)+(undeployed?0:(c.distance>=3?1:0)+(c.generalSupport&&type(u)!=="EL"?1:0)-(!fresh(u)?1:0)-(c.encircled?1:0))}
-function commandCount(units,generals,roll,c={}){return Math.floor((units.filter(u=>alive(u)&&!(c.surprised&&u.zone==null)).reduce((s,u)=>s+value(u),0)+generals.filter(g=>g.status==="active"&&!(c.surprised&&g.zone==null)).reduce((s,g)=>s+generalValue(g),0))/10)+(c.dust||c.wet?Math.ceil(roll/2):roll)}
-function victoryPoints(enemyUnits,enemyGenerals,initialOwn,initialEnemy,c={}){return enemyUnits.reduce((s,u)=>s+(u.status==="shattered"?2*value(u,true):["spent","withdrawn","routed"].includes(u.status)?value(u,true)+(u.status==="routed"?1:0):0),0)+enemyGenerals.reduce((s,g)=>s+(g.status==="killed"?2*generalValue(g):g.status==="lost"?generalValue(g):0),0)+2*Math.max(0,initialEnemy-initialOwn)+(c.fatigued?20:0)+(c.surprised?30:0)+(c.campOccupied&&c.enemyRemains?5:0)}
-function breakWeight(units){return units.filter(alive).reduce((s,u)=>s+(levy(u)||scythed(u)?.5:1),0)}
-function rng(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return 1+Math.floor(x/4294967296*6)}}
-function unitsFrom(counts,side){let units=[];for(const [code,n] of Object.entries(counts)){if(!validCode(code)||!Number.isInteger(n)||n<0)throw Error("bad roster");for(let i=0;i<n;i++)units.push({id:side+"-"+code+"-"+i,code,status:"fresh",zone:null,side})}return units}
-function validateRoster(roster){return {units:unitsFrom(roster.units,0).length,FV:unitsFrom(roster.units,0).reduce((s,u)=>s+value(u),0)+(roster.generals??[]).reduce((s,code)=>s+generalValue({code}),0)}}
-const historical=[
-{name:"Marathon",page:95,M:1,AL:5,sides:[{name:"Athenians",units:{AHO:20},generals:["UL"],expectedFV:63},{name:"Persians",units:{AAR:6,LAR:13,LHO:2,AHC:1,LHC:1},generals:["UC","UC"],expectedFV:59}]},
-{name:"Delium",page:101,M:1,AL:3,sides:[{name:"Thebans",units:{AHO:14,ALI:1,LLI:1,AHC:4},generals:["AL"],expectedFV:65},{name:"Athenians",units:{AHO:14,AHC:3},generals:["UL"],expectedFV:54}]},
-{name:"Nemea",page:114,M:3,AL:3,sides:[{name:"Allies",units:{AHO:16,ALI:1,AHC:2},generals:[],expectedFV:57},{name:"Spartans",units:{VHO:6,AHO:10,ALI:1,AHC:1},generals:["UL"],expectedFV:63}]}
-];
-// Restricted executable model: fixed facing, five independent front-to-rear lanes,
-// no terrain, generals or deployment phase. Never present as full rules engine.
-function laneBattle(left,right,config={}){let roll=rng(config.seed??1),AL=config.AL??4;
-let U=[unitsFrom(left,0),unitsFrom(right,1)],turn=0,trace=[],lead=new Map();
-if(U.flat().some(scythed))throw Error("Scythed chariot automatic removal not implemented in lane model");
-for(let side=0;side<2;side++){let i=0;for(let u of U[side]){let col=i++%5;let row=side===0?1:2;let front=row*5+col,back=(side===0?0:3)*5+col;let w=z=>U[side].filter(v=>v.zone===z).reduce((s,v)=>s+stacking(v),0);u.zone=w(front)+stacking(u)<=12?front:back;u.entered=-2;if(w(u.zone)+stacking(u)>12)throw Error("deployment exceeds lane capacity")}}
-const all=U.flat(), occupants=(z,s)=>U[s].filter(u=>alive(u)&&u.zone===z),enemy=(z,s)=>occupants(z,1-s), front=(z,s)=>z+(s===0?5:-5),valid=z=>z>=0&&z<20, dist=(a,b)=>Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5));
-const choose=(z,s)=>{let us=occupants(z,s);if(!us.length){lead.delete(z);return null}let choices=us.filter(u=>!(type(u)==="LI"&&!fresh(u)));if(!choices.length)choices=us;let u=choices.find(scythed)??choices.find(fresh)??choices[0];lead.set(z,u.id);return u};
-const current=(z,s)=>occupants(z,s).find(u=>u.id===lead.get(z))??choose(z,s);
-for(let u of all)current(u.zone,u.side);
-const initial=U.map(us=>us.reduce((s,u)=>s+value(u),0));let ended=null;
-function flee(u){u.status=fresh(u)?"withdrawn":"routed"}
-function checkEnd(){for(let s=0;s<2;s++)if(breakWeight(U[s])<3){for(let u of U[s].filter(alive))flee(u);ended=s;return true}return false}
-function morale(s,z,k,shattered){let own=U[s].filter(alive),opp=U[1-s].filter(alive);
-let territory=0;for(let col=1;col<=3;col++){let weight=col===2?2:1;let ownZ=(s===0?1:2)*5+col,oppZ=(s===0?2:1)*5+col;if(enemy(ownZ,s).length)territory+=weight;if(occupants(oppZ,s).length)territory-=weight}
-let b=moraleBase(Array.from({length:k},roll),{friendlyOnField:own.length,enemyOnField:opp.length,shattered:U[s].filter(u=>u.status==="shattered").length,territoryPenalty:territory>=2});let vals=new Map(own.map(u=>[u.id,unitMorale(u,b,{distance:dist(u.zone,z),encircled:enemy(u.zone-5,s).length>0&&enemy(u.zone+5,s).length>0,adjacentEnemyHoplite:subtype(u)==="HO"&&[u.zone-5,u.zone+5,u.zone%5?u.zone-1:-1,u.zone%5<4?u.zone+1:-1].some(w=>enemy(w,s).some(v=>subtype(v)==="HO"))})]));
-let triggers=new Map();function trigger(u){let t=triggers.get(u.zone)??{li:0,other:0};t[type(u)==="LI"?"li":"other"]++;triggers.set(u.zone,t)}
-for(let u of shattered)trigger(u);for(let u of own)if(vals.get(u.id)<=-1){flee(u);trigger(u)}
-let changed=true;while(changed){changed=false;for(let u of own)if(alive(u)&&vals.get(u.id)===0){let t=triggers.get(u.zone);if(t&&(t.other||t.li>=2||t.li&&type(u)==="LI")){flee(u);trigger(u);changed=true}}}
-}
-if(checkEnd())turn=1;else for(turn=1;turn<=10&&ended===null;turn++){for(let s=0;s<2&&ended===null;s++){if(checkEnd())break;let commands=commandCount(U[s],[],roll()),zones=[...new Set(U[s].filter(alive).map(u=>u.zone))].sort((a,b)=>s===0?b-a:a-b);let activated=new Set(),attacks=0;
-for(let z of zones){if(commands<1||ended!==null)break;let us=occupants(z,s).filter(u=>!activated.has(u.id));if(!us.length||us.length!==occupants(z,s).length)continue;let dest=front(z,s);if(!valid(dest))continue;
-if(!enemy(dest,s).length){let ds=occupants(dest,s),capacity=12-ds.reduce((n,u)=>n+stacking(u),0);if(us.reduce((n,u)=>n+stacking(u),0)>capacity)continue;let cost=groupCost(us);if(cost>commands)continue;commands-=cost;for(let u of us){u.zone=dest;u.entered=(turn-1)*2+s;activated.add(u.id)}choose(z,s);current(dest,s);continue}
-let discount=groupCost(us)>commands;commands-=groupCost(us,discount);let oldLead=current(z,s),first=us.find(u=>u.id===oldLead?.id);if(first&&type(first)==="LI"&&!fresh(first)&&us.some(u=>type(u)!=="LI"||fresh(u)))first=null;first=first??us.find(u=>type(u)!=="LI"||fresh(u))??us[0];let ordered=[first,...us.filter(u=>u!==first)],used=0;for(let u of us)activated.add(u.id);
-for(let i=0;i<ordered.length&&enemy(dest,s).length&&ended===null;i++){if(discount&&i>0)break;let a=ordered[i],d=current(dest,1-s);let w=weight(a,i===0&&a===oldLead),half=false;if(used+w>AL){if(used+w/2>AL)continue;w/=2;half=true}
-let bonus=config.buyBonuses&&commands>=bonusCost(a,i===0);if(bonus)commands-=bonusCost(a,i===0);
-let adj=enemy(dest,s),screen=type(d)==="LI"&&adj.every(fresh)&&adj.some(u=>type(u)==="HI");let c={lead:i===0,bonus,halfWeight:half,allOut:config.allOut??false,screen,edgeBoth:z%5===0||z%5===4,enemyHopliteStayed:adj.some(u=>subtype(u)==="HO"&&u.entered!==(turn-1)*2+s-1),defenderHasFreshMobile:adj.some(u=>fresh(u)&&["HC","LC","CH","LI"].includes(type(u))),enemyIndianElephant:adj.some(indian)};
-let r=attackResult(a,d,roll()+roll(),c);used+=w;attacks++;if(r.allOut){a.status="spent";lead.delete(z)}else if(i===0)lead.set(z,a.id);
-let broken=[];for(let hit=0;hit<r.hits;hit++){if(!d||!alive(d))break;if(fresh(d)){d.status="spent"}else{d.status="shattered";broken.push(d)}if(hit===0&&r.hits===2&&!(levy(d)&&alive(d)))d=choose(dest,1-s)}
-if(r.hits>0)choose(dest,1-s);if(broken.length)morale(1-s,dest,broken.length,broken);current(dest,1-s);if(checkEnd())break;
-if(half)break;
-}
-if(ended===null&&!enemy(dest,s).length){let advance=us.filter(alive);let cap=12;for(let u of advance){if(stacking(u)>cap)continue;u.zone=dest;u.entered=(turn-1)*2+s;cap-=stacking(u)}choose(z,s);choose(dest,s)}
-}
-for(let z of new Set(U[s].filter(alive).map(u=>u.zone)))current(z,s);trace.push({turn,side:s,attacks,commandsRemaining:commands});
-}}
-let vp=[victoryPoints(U[1],[],initial[0],initial[1]),victoryPoints(U[0],[],initial[1],initial[0])];
-return {turns:Math.min(turn-1,10),fieldLoser:ended,vp,initialFV:initial,statuses:U.map(us=>Object.fromEntries(["fresh","spent","shattered","withdrawn","routed"].map(k=>[k,us.filter(u=>u.status===k).length]))),trace}
-}
-return {validCode,victoryLevel,type,value,generalValue,moveAllowance,weight,groupCost,bonusCost,threshold,modifiers,attackResult,moraleBase,unitMorale,commandCount,victoryPoints,breakWeight,validateRoster,historical,laneBattle,unitsFrom};
-}
-module.exports=build();
-
-});
-globalThis.EVSRegister("native_board.cjs",function(module,exports,require){
+let api;
 "use strict";
-// Standalone movement/general rule primitives; not integrated into lane policy.
-function buildBoard(core){
- const fail=m=>{throw Error(m)}, valid=z=>Number.isInteger(z)&&z>=0&&z<20;
- const step=(z,f)=>{if(!valid(z))return null;let x=z%5,y=Math.floor(z/5);x+=[0,1,0,-1][f];y+=[-1,0,1,0][f];return x<0||x>4||y<0||y>3?null:y*5+x};
- const near=z=>[0,1,2,3].map(f=>step(z,f)).filter(valid);
- const t=(s,z)=>s.terrain?.[z]??[];
- const has=(s,z,tags)=>tags.some(x=>t(s,z).includes(x));
- const living=u=>["fresh","spent"].includes(u.status);
- const at=(s,z)=>valid(z)?s.units.filter(u=>living(u)&&u.zone===z):[];
- const occupied=(s,z,side)=>at(s,z).some(u=>u.side===side);
- const parent=u=>core.type(u),sub=u=>u.code.slice(1),vet=u=>u.code[0]==="V",levy=u=>u.code[0]==="L";
- const cap=(s,z)=>has(s,z,["river","shoreline","marsh","woods"])?8:12;
- const weight=us=>us.reduce((n,u)=>n+(levy(u)?2:1),0);
- const movementCost=(s,u,z)=>["HC","LC","CH"].includes(parent(u))&&sub(u)!=="CA"&&(has(s,z,["hill","woods","marsh","fortifiedCamp"])||at(s,z).some(v=>v.side!==u.side&&parent(v)==="EL"))?2:1;
- const isCamp=(s,z)=>has(s,z,["camp","fortifiedCamp"]);
- const forward=s=>s===0?2:0;
- const backrow=s=>s===0?0:3;
- const ownHalf=(z,s)=>s===0?z<10:z>=10;
- function activationPlan(s,ids,actions,opt={}){
-  if(!ids.length||new Set(ids).size!==ids.length)fail("empty or duplicate group");
-  let us=ids.map(id=>s.units.find(u=>u.id===id));
-  if(us.some(u=>!u||!living(u)||u.activated))fail("unit missing, removed or already activated");
-  let side=us[0].side,start=us[0].zone,facing=us[0].facing;
-  if(us.some(u=>u.side!==side||u.zone!==start||start!==null&&u.facing!==facing))fail("group must begin together");
-  let mode=opt.mode??"normal",discount=mode==="discount",double=mode==="double",triple=mode==="triple",specialDeploy=mode==="fastDeployment";
-  if(!["normal","discount","double","triple","fastDeployment"].includes(mode))fail("invalid activation mode");
-  if((double||triple||specialDeploy)&&us.length!==1)fail("special movement must activate one unit");
-  if(triple&&!(us[0].code==="VLE"))fail("treble movement only veteran legionaries");
-  if(specialDeploy&&(start!==null||!(parent(us[0])==="EL"||parent(us[0])==="LI"&&!vet(us[0]))))fail("ineligible discounted deployment");
-  if(discount&&start===null)fail("discount group cannot deploy");
-  let cost=double?(vet(us[0])?1:2):triple?2:specialDeploy?1:core.groupCost(us,discount);
-  let left=us.map(u=>core.moveAllowance(u)*(double||specialDeploy?2:triple?3:1)),free=us.map(u=>specialDeploy?0:parent(u)==="LI"?1:parent(u)==="LC"?2:0);
-  let removals=[],removed=new Set(),remaining=()=>us.filter(u=>!removed.has(u.id)),removeScythed=(z,reason)=>{for(let u of remaining().filter(u=>sub(u)==="SCH")){removed.add(u.id);removals.push({id:u.id,zone:z,facing,reason})}};
-  let initialFacing=facing,zone=start, deployed=start===null, enteredOccupied=false, enteredCamp=false, moved=false, turned=false, attack=null, exit=false, visits=[], mustAlign=null;
-  const outside=(z)=>at(s,z).filter(u=>!ids.includes(u.id));
-  const pay=(charges)=>{for(let i=0;i<us.length;i++){if(removed.has(us[i].id))continue;left[i]-=charges[i];if(left[i]<0)fail("movement allowance exceeded")}};
-  const enemy=z=>occupied(s,z,1-side);
-  const friendly=z=>outside(z).filter(u=>u.side===side);
-  function enter(z){
-   if(!valid(z)||has(s,z,["impassable"])||enemy(z))fail("cannot enter destination");
-   let friends=friendly(z);if(friends.length)removeScythed(z,"scythed-entered-friendly-zone");if(weight(friends)+weight(remaining())>cap(s,z))fail("stacking exceeded");
-   if(friends.length){enteredOccupied=true;mustAlign=friends[0].facing}
-   zone=z;visits.push(z);
+function manualSession(game){
+ const clone=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),alive=u=>["fresh","spent"].includes(u.status);
+ function create(config){return{schema:"LB-manual-session-v1",config:clone(config),state:game.create(config),journal:[]}}
+ function view(session){let s=session.state;return{turn:s.turn,side:s.side,phase:s.phase,commands:s.commands,ended:s.ended,fieldLoser:s.fieldLoser,nextSide:s.ended?null:s.order[s.orderIndex],blockedAttacks:s.blockedAttacks,pending:s.pending??null,board:Array.from({length:4},(_,r)=>Array.from({length:5},(_,c)=>{let z=r*5+c;return{zone:z,terrain:s.terrain[z]??[],lead:s.leads[z]??null,units:s.units.filter(u=>alive(u)&&u.zone===z).map(u=>({id:u.id,code:u.code,side:u.side,facing:u.facing,status:u.status,activated:u.activated})),generals:s.generals.filter(g=>g.status==="active"&&(g.code[1]==="L"?s.units.find(u=>u.id===g.guardId)?.zone:g.zone)===z).map(g=>({id:g.id,code:g.code,side:g.side,activated:g.activated,activationLeft:g.activationLeft,attackLeft:g.attackLeft}))}})),undeployed:s.units.filter(u=>alive(u)&&u.zone===null),removed:s.units.filter(u=>!alive(u)).map(u=>({id:u.id,status:u.status,departure:u.departure??null})),score:game.score(s),...(s.evsTactical?{specialSupport:s.evsTactical.supports.map(x=>({id:x.id,kind:x.kind,host:x.host,side:x.side,budget:x.budget,remaining:x.remaining,used:x.used})),specialPackets:s.evsTactical.packets.map(x=>({id:x.id,target:x.target,quantity:x.quantity,crew:x.crew})),handoffs:s.evsTactical.assignments.filter(x=>["encounter","siege"].includes(x.mode)).map(x=>({id:x.id,system:x.system,reason:x.reason}))}:{})}}
+ function apply(session,command,provider=()=>{throw Error("decision required")}){
+  ok(command&&typeof command==="object"&&!Array.isArray(command),"command object required");
+  const s=clone(session.state),decisions=[];
+  const ask=(kind,context)=>{let prompt={kind,context:clone(context)},answer=provider(clone(prompt),clone(s));ok(answer!==undefined,"missing answer for "+kind);decisions.push({prompt,answer:clone(answer)});return clone(answer)};
+  const choose=(kind,us,z)=>us.length===1?us[0].id:ask(kind,{zone:z,eligible:us});
+  const boolean=(kind,context)=>{let b=ask(kind,context);ok(typeof b==="boolean","boolean decision required");return b};
+  let result;
+  switch(command.kind){
+   case "begin":result=game.begin(s,command.roll,command.weatherRoll,command.options??{});break;
+   case "activate":result=game.activate(s,command.ids,command.actions,command.options??{});break;
+   case "commander":result=game.moveCommander(s,command.id,command.zone);break;
+   case "finish":result=game.finish(s,{chooseLead:(us,z)=>choose("lead",us,z)});break;
+   case "attack":result=game.attack(s,context=>ask("attacker",context),{die:()=>ask("die",{}),chooseDefender:(us,z)=>choose("defender",us,z),chooseAllOut:context=>boolean("allOut",context),chooseRally:context=>boolean("rally",context),chooseSupport:context=>ask("support",context),advance:context=>ask("advance",context)});break;
+   default:throw Error("unknown command "+command.kind)
   }
-  for(let i=0;i<actions.length;i++){
-   let a=actions[i];if(attack||exit||!remaining().length)fail("activation already ended");if(mustAlign!==null&&facing!==mustAlign&&a.kind!=="turn")fail("must immediately align on entry");
-   if(a.kind==="deploy"){
-    if(zone!==null||i!==0||discount)fail("deployment must begin activation");
-    let row=backrow(side),z=a.zone,col=z%5;let forwardDir=forward(side),allFast=us.every(u=>["HC","LC","CH"].includes(parent(u)));
-    if(!valid(z)||Math.floor(z/5)!==row)fail("not deployment row");
-    let wide=s.turn===1||s.surprised?.[side];
-    if(col===0||col===4||(!wide&&col!==2))fail("invalid rear deployment zone");
-    let sideways=wide&&allFast&&(col===1&&a.facing===3||col===3&&a.facing===1);
-    if(a.facing!==forwardDir&&!sideways)fail("invalid rear deployment facing");
-    facing=a.facing;
-    if(s.surprised?.[side]&&((s.deployedWeight?.[side]??0)+us.reduce((n,u)=>n+(s.turn===1&&["HI","EL"].includes(parent(u))?2:1),0)>4))fail("surprise deployment cap");
-    enter(z);pay(us.map(()=>has(s,z,["camp"])&&!has(s,z,["fortifiedCamp"])?0:1));moved=true;
-   } else if(a.kind==="turn"){
-    if(zone===null||specialDeploy&&parent(us[0])==="LI")fail("cannot turn here");
-    if(![0,1,2,3].includes(a.facing)||a.facing===facing)fail("bad facing");
-    if(enteredOccupied&&mustAlign!==null&&a.facing!==mustAlign)fail("must align with occupied zone");
-    let old=facing,newf=a.facing,delta=(newf-old+4)%4;removeScythed(zone,"scythed-facing-change");
-    let initial=zone===start&&!moved&&!turned;
-    let about=initial&&delta===2&&!enemy(step(zone,(old+1)%4))&&!enemy(step(zone,(old+3)%4));
-    if(about){let back=step(zone,newf);if(valid(back)&&(enemy(back)||near(back).some(enemy)))about=false}
-    let faceAttack=initial&&!enemy(step(zone,initialFacing))&&enemy(step(zone,newf))&&actions[i+1]?.kind==="attack";
-    let charges=us.map((u,k)=>{if(about&&sub(u)!=="HO"||faceAttack)return 0;if(free[k]>0){free[k]--;return 0}return 1});
-    pay(charges);facing=newf;turned=true;if(enteredOccupied)mustAlign=null;
-    if(remaining().length&&friendly(zone).some(u=>u.facing!==facing)&&actions[i+1]?.kind!=="move")fail("cannot leave incompatible facing in occupied zone");
-   } else if(a.kind==="move"){
-    if(zone===null||discount||enteredOccupied||enteredCamp)fail("movement prohibited");
-    let z=step(zone,facing);if(!valid(z))fail("off board use exit");
-    if(deployed&&!ownHalf(z,side))fail("deployment cannot cross midline");
-    pay(us.map(u=>movementCost(s,u,z)));enter(z);moved=true;enteredCamp=isCamp(s,z);
-   } else if(a.kind==="attack"){
-    if(zone===null||double||triple||specialDeploy||deployed||enteredOccupied||enteredCamp)fail("attack prohibited");
-    let dest=step(zone,facing);if(!valid(dest)||!enemy(dest))fail("no enemy ahead");
-    if(friendly(zone).length)fail("attack must include entire zone");
-    let frontrow=side===0?2:1;if(turned&&!ownHalf(zone,side)&&(zone%5===0||zone%5===4||Math.floor(zone/5)!==frontrow)&&Math.floor(dest/5)===frontrow&&dest%5>=1&&dest%5<=3)fail("turning attack into enemy centre prohibited");
-    pay(us.map(u=>movementCost(s,u,dest)));attack={from:zone,to:dest,discount,movedOrTurned:moved||turned};
-   } else if(a.kind==="exit"){
-    if(zone===null||discount||enteredOccupied||enteredCamp||has(s,zone,["shoreline"])||valid(step(zone,facing)))fail("cannot exit");
-    pay(us.map(()=>1));exit=true;
-   } else fail("unknown action "+a.kind);
-  }
-  if(zone===null)fail("undeployed group must deploy");
-  if(!exit&&remaining().length&&friendly(zone).some(u=>u.facing!==facing))fail("end facing mismatch");
-  return{side,ids:remaining().map(u=>u.id),removals,cost,zone,facing,moved,turned,attack,exit,remainingMoves:left,visits,deployed,mode};
+  let entry={command:clone(command),decisions,result:result===undefined?null:clone(result)};
+  session.state=s;session.journal.push(entry);return clone(entry)
  }
- function generalExemption(g){return ({U:1,T:2,A:2,I:4,B:4})[g.code[0]]}
- function rally(g,u,roll,{ownGuard=false,leaderHasHopliteGuard=false,enemyTurn=true,ownAllOut=false,eligible=true}={}){
-  let leader=g.code[1]==="L",q=g.code[0],allowed=g.status==="active"&&!g.closeShave&&q!=="T"&&enemyTurn&&!ownAllOut&&eligible&&!levy(u)&&!["LI","EL"].includes(parent(u))&&sub(u)!=="SCH"&&(leader||u.status==="spent");
-  if(!allowed)return{allowed:false,success:false,killed:false,closeShave:false,mandatory:false};
-  let killed=leader?roll===2||roll===3&&["U","A"].includes(q):roll<=3||roll===4&&["U","A"].includes(q);
-  let closeShave=leader&&roll===3&&["I","B"].includes(q);
-  let target=({U:10,A:9,I:9,B:8})[q];
-  return{allowed:true,success:!killed&&roll>=target,killed,closeShave,mandatory:leader&&(ownGuard||leaderHasHopliteGuard&&sub(u)==="HO")};
+ function exportSession(session){return{schema:session.schema,config:clone(session.config),journal:clone(session.journal),finalState:clone(session.state)}}
+ function replay(document){
+  ok(document?.schema==="LB-manual-session-v1"&&Array.isArray(document.journal),"unsupported session format");
+  let session=create(document.config);
+  for(let event of document.journal){ok(Array.isArray(event.decisions),"missing decision transcript");let i=0;let actual=apply(session,event.command,prompt=>{let item=event.decisions[i++];ok(item&&same(item.prompt,prompt),"transcript prompt mismatch at decision "+i);return item.answer});ok(i===event.decisions.length,"unused decision transcript");ok(same(actual,event),"transcript result mismatch")}
+  if(document.finalState!==undefined)ok(same(session.state,document.finalState),"final state mismatch");return session
  }
- function leaderGuardBonus(g,u){return generalExemption(g)>=2*core.bonusCost(u,true)?2:generalExemption(g)>=core.bonusCost(u,true)?1:0}
- return {step,near,cap,movementCost,activationPlan,generalExemption,rally,leaderGuardBonus};
+ function preview(session,command){ok(command.kind==="activate","preview only supports activation");let copy={state:clone(session.state),journal:[]};return apply(copy,command).result}
+ return{create,view,apply,exportSession,replay,preview}
 }
-module.exports=buildBoard(require("./native_core.cjs"));
+api=manualSession(globalThis.EVSModules["native_game.cjs"]);
 
-});
-globalThis.EVSRegister("campaign_outcome.cjs",function(module,exports,require){
+api.withGame=manualSession;
+
+return api;
+})();
+globalThis.EVSModules["campaign_outcome.cjs"] = (function(){
+"use strict";
+let api;
 "use strict";
 function campaignModule(){
  const alive=u=>["fresh","spent"].includes(u.status);
@@ -587,7 +627,7 @@ function campaignModule(){
  function split(n,r){assert(Number.isInteger(n)&&n>=0&&Array.isArray(r)&&r.length===3&&r.every(v=>Number.isFinite(v)&&v>=0)&&r.reduce((a,b)=>a+b,0)<=1,"bad casualty quantities/rates");let qs=[...r,1-r.reduce((a,b)=>a+b,0)].map((v,i)=>({i,x:n*v,whole:Math.floor(n*v)}));let rem=n-qs.reduce((a,b)=>a+b.whole,0);let sorted=[...qs].sort((a,b)=>(b.x-b.whole)-(a.x-a.whole)||a.i-b.i);for(let i=0;i<rem;i++)sorted[i].whole++;return Object.fromEntries(qs.map(q=>[categories[q.i],q.whole]))}
  function metrics(s){assert(s.ended,"battle must end");let sides=[0,1].map(i=>{let us=s.units.filter(u=>u.side===i);let states=Object.fromEntries(["fresh","spent","withdrawn","routed","shattered"].map(k=>[k,us.filter(u=>u.status===k).map(u=>u.id)]));let zones=[...new Set(us.filter(u=>alive(u)&&Number.isInteger(u.zone)).map(u=>u.zone))].sort((a,b)=>a-b);
  return {side:i,states,exposure:us.map(u=>({id:u.id,status:u.status,...(u.exposure??{})})),departures:us.filter(u=>u.departure).map(u=>({id:u.id,status:u.status,...u.departure})),occupiedZones:zones,undeployed:us.filter(u=>alive(u)&&u.zone===null).map(u=>u.id),generals:(s.generals??[]).filter(g=>g.side===i).map(g=>({id:g.id,status:g.status,reason:g.lossReason??null})),armyBroke:s.fieldLoser===i}});
- return {fieldPossession:s.fieldLoser===0?1:s.fieldLoser===1?0:null,fieldStatus:s.fieldLoser===0||s.fieldLoser===1?"one army broke":"contested or unresolved; adjudicate retreat separately",sides,turn:s.turn,...(s.evsTactical?{evsAdapted:true,specialDisposition:require("./evs_tactical_manifest.cjs").disposition(s)}:{})}}
+ return {fieldPossession:s.fieldLoser===0?1:s.fieldLoser===1?0:null,fieldStatus:s.fieldLoser===0||s.fieldLoser===1?"one army broke":"contested or unresolved; adjudicate retreat separately",sides,turn:s.turn,...(s.evsTactical?{evsAdapted:true,specialDisposition:globalThis.EVSModules["evs_tactical_manifest.cjs"].disposition(s)}:{})}}
  // Counters have exact profile allocations from v47d. Prefix IDs by side to avoid collisions.
  function fromAllocation(e,placements,generals=[]){let units=[],membership={};for(let side=0;side<2;side++){for(let c of e.sides[side].counters){let id=side+":"+c.id,p=placements[id];assert(p,"missing placement "+id);assert(c.members.reduce((n,m)=>n+m.quantity,0)===c.capacity,"bad counter membership");units.push({id,code:c.code,side,zone:p.zone??null,facing:p.facing??null});membership[id]={faction:e.sides[side].faction,code:c.code,capacity:c.capacity,members:c.members}}}return {units,generals,membership,reserves:e.sides.map(x=>({faction:x.faction,groups:x.reserve}))}}
  function casualties(s,manifest,policy){assert(!s.evsTactical,"adapted battle needs separate campaign fate settlement (Step 4)");assert(!s.units.some(u=>u.experimentalCreature),"independent creature counters require separate fate assessment");assert(policy&&typeof policy==="object","explicit casualty policy required");let report=metrics(s),rows=[],unsupported=[];for(let u of s.units){let c=manifest.membership[u.id];assert(c&&c.code===u.code&&c.members.reduce((n,m)=>n+m.quantity,0)===c.capacity,"membership mismatch "+u.id);assert(policy[u.status],"missing policy for "+u.status);
@@ -597,24 +637,7 @@ function campaignModule(){
  return {status:"illustrative only, no inventory mutations; rates are assumptions",outcome:report,totals,rows,unsupported,reserves:manifest.reserves,notes:["Permanent = killed or permanently incapacitated; wounded = recoverable; unrecovered = captured/missing, not assumed permanently lost.","Mounts, chariots, Mûmak crews, siege crews, special creatures and named general fates are not inferred from rider or unit casualties.","Native general killed = killed; lost = removed from battle, fate unresolved. No double counting of guards or attached specialists; independent hero membership still needs campaign link.","Fresh and spent are unit combat states, not medical diagnoses. Rates depend on pursuit/terrain and require calibration."]}}
  return{policies,split,metrics,fromAllocation,casualties}
 }
-module.exports=campaignModule();
+api=campaignModule();
 
-});
-globalThis.EVSRegister("native_troop_ratio.cjs",function(module,exports,require){
-"use strict";
-const C=require("./native_core.cjs");
-// Nominal representation, not an exact integer roster. Appendix 1 §§1.2,9.5.
-// Outside M=1..8 is an explicitly labelled EVS extrapolation.
-function ratio(code,M,options={}){
- if(!C.validCode(code)||!Number.isFinite(M)||M<1||M>8&&!options.allowExtrapolation)throw Error("invalid native ratio or undeclared extrapolation");
- const type=C.type({code}),q=code[0],r={code,M,extrapolated:M>8,foot:0,riders:0,chariots:0,draughtHorses:0,elephants:0,escortFoot:0};
- if(type==="HI"||type==="LI")r.foot=({L:1000,A:500,V:250})[q]*M;
- else if(type==="HC"||type==="LC")r.riders=({L:500,A:250,V:125})[q]*M;
- else if(code==="ASCH"){r.chariots=25*M;r.draughtHorses=4*r.chariots}
- else if(type==="CH"){if(![2,4].includes(options.horsesPerVehicle))throw Error("choose two- or four-horse chariots");r.chariots=200/options.horsesPerVehicle*M;r.draughtHorses=options.horsesPerVehicle*r.chariots}
- else if(type==="EL"){if(typeof options.escorted!=="boolean")throw Error("choose escorted or unaccompanied elephants");r.elephants=(options.escorted?5:10)*M;r.escortFoot=options.escorted?50*r.elephants:0}
- return r;
-}
-module.exports={ratio};
-
-});
+return api;
+})();
