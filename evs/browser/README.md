@@ -1,10 +1,10 @@
-# EVS browser campaign interface — v61a
+# EVS browser campaign interface — v62a
 
-Steps 9–14 implemented at functional alpha; Step 15 real-browser acceptance and distribution remains.
+Steps 9–14 functional alpha implemented. v62a provides the portable release package and integrated regression checks. Actual-browser acceptance is not yet certified.
 
 ## Open without installation
 
-Download the research-branch ZIP from GitHub, extract it completely, and double-click `evs/browser/index.html`. Keep its CSS and JavaScript files beside it. No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, or import a previous v55b/v56a workspace/strategic save. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
+Download `evs/releases/EVS-v62a-offline.zip` from the research branch, extract it completely, and double-click the extracted `index.html`. Keep its CSS and JavaScript files beside it. The full repository ZIP is an alternative (launch `evs/browser/index.html`). No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, or import a previous v55b/v56a workspace/strategic save. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
 
 - Terrain: source-screen terrain classes.
 - Political: current territorial control (not verified historical borders); a yellow outline denotes control changed since opening.
@@ -43,7 +43,7 @@ The model/view code is maintained directly (map_model.js, map_view.js, strategic
 
 For an actual browser verification, open verify.html for the engine suite, and check index.html: launch, six mode switches, fit, drag, zoom, find Eregion/Mordor/76,19, select site and army, change faction/referee, cancel and commit a month preview, export, reopen and import. Check at desktop and narrow viewport, no network, no JS errors, and reasonable pan/zoom performance. Optional developer-only `browser_smoke.py` uses an installed Python Playwright/Chromium environment to automate part of that test; it is not required for playing.
 
-v59a diplomacy core, model, event and strategic form tests passed in V8, but actual browser rendering, file I/O, performance and native Node parity remain unverified in the development environment; no browser access to full repo bytes. See [v59a report](../runs/2026-12-12-v59a-neutral-diplomacy.md), [v58a report](../runs/2026-12-12-v58a-strategic-orders.md), [v57a report](../runs/2026-12-12-v57a-strategic-map.md) and [v56a report](../runs/2026-12-12-v56a-browser-engine.md).
+v62a uses the same canonical engine and reference inputs. V8 checks are not actual browser rendering, file I/O, performance or independent native Node parity. Those acceptance checks remain outstanding because the browser container cannot access the repository bytes. See [v59a report](../runs/2026-12-12-v59a-neutral-diplomacy.md), [v58a report](../runs/2026-12-12-v58a-strategic-orders.md), [v57a report](../runs/2026-12-12-v57a-strategic-map.md) and [v56a report](../runs/2026-12-12-v56a-browser-engine.md).
 
 ## Battle desk (v60a)
 
@@ -64,3 +64,17 @@ The **Campaign management** panel below Battle desk contains eight registers. Ov
 **Local checkpoints and optional autosave:** portable JSON export/import remains the reliable backup. The local checkpoint feature uses browser IndexedDB if available; it may be restricted under `file://`, private browsing or storage policy. It is off by default and local to the browser/origin. Enable autosave explicitly to store the current committed workspace and subsequent committed changes in the recovery slot. Confirm before replacing an existing recovery slot. Named checkpoints are independent of autosave; enter a name, save, list or restore, and confirm overwrites/deletions. Restore validates the entire campaign and active battle journals before replacement. New campaign, import and restore pause autosave; the old recovery slot is retained until explicitly replaced or deleted. Previews and uncommitted form edits never save. Errors stop automatic saving and direct you to portable JSON. Keep exported saves outside browser storage, particularly before switching browsers or extracting the game into a different location.
 
 Developer: `node evs/browser/verify_management.cjs` exercises the UI against an asynchronous IndexedDB protocol double, not actual browser persistence. See [v61a report](../runs/2026-12-15-v61a-campaign-management.md). The real-browser storage and full offline acceptance checks belong to Step 15.
+
+## Release acceptance (v62a)
+The portable ZIP contains only the player HTML, CSS, JavaScript bundles, guides and diagnostics. Its manifest records the exact input commit, resource sizes and CRC32 values. Reproduce from a checkout using `node evs/browser/package_release.cjs EVS-v62a-offline.zip <full-source-commit>`. For the exact shipped bytes, check out the source commit recorded in the ZIP manifest first.
+
+Developer acceptance commands (from source checkout):
+```sh
+node evs/browser/build_browser.cjs --check
+node evs/browser/verify_browser.cjs --full
+node evs/browser/verify_map.cjs
+node evs/browser/verify_battles.cjs
+node evs/browser/verify_management.cjs
+python evs/browser/browser_smoke.py
+```
+The last command requires an installed Playwright/Chromium environment and is developer-only. It checks actual offline browser behavior, not historical accuracy. Also manually review visual readability and map navigation at desktop/narrow widths, real checkpoint persistence if available, and portable save import/export. No live campaign is modified by diagnostics. See the release report for executed evidence and what remains unverified.
