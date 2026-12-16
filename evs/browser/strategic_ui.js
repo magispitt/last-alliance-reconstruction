@@ -70,7 +70,7 @@ function details(){
  }
  if(selection.type==="hex"){
   title.textContent="Hex "+x.id;owner(p,x.owner);metrics(p,[["Terrain",x.terrain],["Movement cost",s.rules.terrainCost[x.terrain]??"Blocked"]]);
-  kv(p,[["Axial coordinates",x.id],["Opening control",model.openingOwners.get(x.id)??"Unassigned"],["Control changed",model.changed.has(x.id)?"Yes":"No"],["Source hex",x.sourceId??(x.sourceColumn===undefined?"Extension":x.sourceColumn+", "+x.sourceRow)],["Archived territorial affiliation",x.claim??"Unassigned"],["Archived owner / controller",(x.archiveOwner??"Unassigned")+" / "+(x.archiveController??"Unassigned")],["Claim status",x.claimStatus??"—"],["Alternate claim",x.alternateClaim??"—"],["Mountain grade",x.mountainGrade??"—"],["Diplomatic status",model.relation(reference,x.owner)],["Hostile contact",model.contacts.has(x.id)?"Yes":"No"]]);
+  kv(p,[["Axial coordinates",x.id],["Opening control",model.openingOwners.get(x.id)??"Unassigned"],["Control changed",model.changed.has(x.id)?"Yes":"No"],["Source hex",x.sourceId??(x.sourceColumn===undefined?"Extension":x.sourceColumn+", "+x.sourceRow)],["Starting territorial affiliation",x.claim??"Unassigned"],["Archived owner / controller",(x.archiveOwner??"Unassigned")+" / "+(x.archiveController??"Unassigned")],["Claim status",x.claimStatus??"—"],["Alternate claim",x.alternateClaim??"—"],["Mountain grade",x.mountainGrade??"—"],["Diplomatic status",model.relation(reference,x.owner)],["Hostile contact",model.contacts.has(x.id)?"Yes":"No"]]);
   if(x.evidence||x.adjudication)p.append(node("p",[x.evidence,x.adjudication].filter(Boolean).join(" · "),"notice"));
   detailLocation(p,x);neighbors(p,x);return
  }

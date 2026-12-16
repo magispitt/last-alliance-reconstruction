@@ -6,7 +6,7 @@ const src=n=>fs.readFileSync(path.join(__dirname,n),"utf8"),source=n=>src("../re
 require("node:child_process").execFileSync(process.execPath,[path.join(__dirname,"build_browser.cjs"),"--check"],{stdio:"inherit"}); // verify without rewriting
 const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","verification.js"];
 const sandbox=vm.createContext({});for(const n of names)vm.runInContext(src(n),sandbox,{filename:n});
-const E=sandbox.EVS,C=require("../lb/campaign_player.cjs"),O=require("../lb/evs_opening_v63a.cjs"),P=require("../lb/tabletop_roster.cjs");
+const E=sandbox.EVS,C=require("../lb/campaign_player.cjs"),O=require("../lb/evs_opening_v63b.cjs"),P=require("../lb/tabletop_roster.cjs");
 const ledger=JSON.parse(source("v47a_lb_reconstruction.json")),refs=P.references({SBG:source("v46b_sbg_points_by_model.csv"),WotR:source("v46a_wotr_points_by_profile.csv"),SBGIndependent:source("v46b_sbg_independent_points.csv"),WotRIndependent:source("v46a_wotr_independent_points.csv")});
 const same=(a,b)=>assert.equal(JSON.stringify(a),JSON.stringify(b));
 let b=E.open(),n=C.create(O.opening(ledger,refs,source));same(b,n);

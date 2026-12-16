@@ -1,6 +1,10 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## Current browser checkpoint — v63a (2026-12-15)
+## Current browser checkpoint — v63b (2026-12-15)
+
+**Owner-requested map cleanup.** [Portable ZIP](releases/EVS-v63b-offline.zip); [report](runs/2026-12-15-v63b-map-cleanup.md). Corrected 49 unclaimed offshore raster-edge review fragments to impassable water; reassigned the ten-cell eastern Near Harad exclave (bordered by Khand and Far Harad) to Far Harad, leaving all other territories and terrain untouched. Near/Far claims and live opening control each form one legal connected component. The exact-difference regression confirms unchanged playable land count, all sites/force allocation and every other opening option. Start a new campaign, as older saves retain their previous geography. No CI/main changes; no new Windows/Defender acceptance claim.
+
+## Previous browser checkpoint — v63a (2026-12-15)
 
 **Recovered v42 geography restored.** [Portable ZIP](releases/EVS-v63a-offline.zip); [report](runs/2026-12-15-v63a-restored-geography.md). Start a fresh campaign; existing saves retain their old maps. Exact 31,128-cell lattice, 25,394 playable land cells, 24,916 archived assigned land cells, 4,968 desert cells, 484 contested claims, 1,846 river lines and 218 named/objective anchors. Restored old political affiliations rather than temporary proximity patches; owner's R130 Harad split retained. Later inventory, economics and 185,475 ready personnel conserved; 72 sites and 31 armies. Eight legacy actors restore broad political jurisdictions without additional military cohorts; two Far Harad muster locations corrected. Focused native and browser-model geography/month test, 31 battle and 42 management checks passed; independent native/browser opening and workspace parity passed; all six modes painted in Canvas mock; real browser and Windows/Defender acceptance not certified (Chromium executable unavailable). No CI or main changes.
 
