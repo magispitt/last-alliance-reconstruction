@@ -40,3 +40,6 @@ Current focus: M3 geography and M2 resource/faction crosswalk, with M4 tactical 
 
 
 2026-12-16: v72a Step 9 deployment stress checkpoint, 16 real all-world ration-safe preparation/deployment months, 52,321/150,423 coalition personnel inside designated regions, 112 required endpoints missing (97 in last safe preview). Alternate berths resolved a 205,776 rated food/month conflict, physical buffer readiness/independent departure waves improved dispatch, connected construction detour corrected a real 3,000 projected shortage without external aid. No changed historical data, capacity, production or force totals. Full combined arrival and five actual months after arrival NOT met; no automation milestone 3. See evs/runs/2026-12-16-v72a-deployment-stress.md. Formal M0–M6 unchanged.
+
+
+2026-12-16: v72a deployment save recovered and validated after executor access restored. Turn 61 (18 actual paid months from turn 43), 52,421/150,423 coalition personnel physically in assigned regions, 81 required endpoints missing, 692 physical sites, zero last-supply deficits and zero contacts. The exact save and scenario are preserved together in evs/runs/checkpoints/EVS-v72a-deployment-turn61-checkpoint.zip with SHA-256 entry manifest. Full-coalition acceptance still open; no milestone 3 or historical/transport numeric change. Formal M0–M6 unchanged.
