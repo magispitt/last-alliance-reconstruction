@@ -1,6 +1,10 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## Current browser checkpoint — v67a (2026-12-16)
+## Current browser checkpoint — v68a (2026-12-16)
+
+**Owner-directed automation milestone 2 feature release.** [Portable ZIP](releases/EVS-v68a-offline.zip); [scope and stress report](runs/2026-12-16-v68a-logistics.md); [player instructions](browser/README.md). Supply network forecasts, recurring freight, directed multi-leg routes, authorized physical relays, infrastructure recommendations and builder operations, regional staging, optional ordinary-foot splits, priorities and ration hold. Northmen/Gundabad and small simultaneous Good/Evil five-month sustainment passed; western large concentration eventually ran short and final ration hold correctly detected it. Full-coalition sustainment gate still unpassed; no historical data, engine rules, main branch, CI or personal browser change.
+
+## Previous browser checkpoint — v67a (2026-12-16)
 
 **Owner-approved campaign automation milestone 1.** [Portable ZIP](releases/EVS-v67a-offline.zip); [test and scope report](runs/2026-12-16-v67a-command.md); [player instructions](browser/README.md). Campaign command: named objectives, configurable planning coalitions, faction/region bulk selection, persistent operations, arrival and access diagnostics, local resupply and monthly order previews. Four-army Lindon–Eregion concentration acceptance passed. Existing rules, Advanced Orders, data and initial campaign preserved. Full freight automation is milestone 2; actual browser/Defender and CI acceptance remain pending.
 

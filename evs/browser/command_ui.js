@@ -19,14 +19,14 @@ function create(host,ctx){
   return C.participants(w,{kind:form.kind,factions,center:region||null,radius:region&&Number.isInteger(radius)&&radius>=0?radius:null});
  }
  function chooseAll(){for(let a of selection())form.ids.add(a.id);render()}
- function run(id=null){const r=C.execute(w,id);analysis=r;cache=null;if(r.commands){ctx.preview(r.next,C.summary(r));return}ctx.message(r.issues.length?"No orders executed — review the holds below.":"No further orders needed.");render()}
+ function run(id=null){const r=root.EVSLogistics?root.EVSLogistics.run(w,{only:id,policies:!id}):C.execute(w,id);analysis=r;cache=null;if(r.commands){ctx.preview(r.next,C.summary(r));return}ctx.message(r.issues.length?"No orders executed — review the holds below.":"No further orders needed.");render()}
  function render(){
   host.replaceChildren();if(!w){host.append(node("p","Start or import a campaign to issue commands.","empty"));return}
   const s=w.state,p=C.data(w),referee=w.actor===null;
   if(!referee){host.append(node("p","Switch Control to Referee to create or execute campaign-wide operations.","notice"));return}
   const active=p.operations.filter(o=>!o.paused),ready=node("div",undefined,"command-overview");append(ready,node("div",active.length+" active operation(s)","command-stat"),node("div",p.operations.reduce((n,o)=>n+o.members.length,0)+" assignments","command-stat"),node("div","Turn "+s.turn,"command-stat"));host.append(ready);
-  const actions=node("div",undefined,"command-actions-row"),runAll=btn("Preview active operations",()=>run(),"primary");runAll.id="cc-preview";runAll.disabled=locked||!active.length;append(actions,runAll,btn("Review routes & blockers",()=>{cache={state:s,command:w.command,rows:C.report(w)};render()}),btn("Diplomacy",ctx.diplomacy));host.append(actions);
-  host.append(node("p","Operations persist across turns. The month preview executes active operations first. Only explicit diplomacy and available local food are used; freight remains manual.","subtle"));
+  const actions=node("div",undefined,"command-actions-row"),runAll=btn("Preview active operations",()=>run(),"primary");runAll.id="cc-preview";runAll.disabled=locked||!active.length;append(actions,runAll,btn("Review routes & blockers",()=>{cache={state:s,command:w.command,rows:C.report(w)};render()}),btn("Diplomacy",ctx.diplomacy),btn("Supply network",ctx.logistics));host.append(actions);
+  host.append(node("p","Operations persist across turns. The month preview executes active operations first. Enable Supply network automation to automatically provision and relay food. Actual rights, stocks and capacity remain authoritative.","subtle"));
   if(analysis&&!locked){let a=node("details",undefined,"command-result");a.open=true;a.append(node("summary","Latest operation preview / holds"),node("pre",C.summary(analysis)));host.append(a)}
   if(p.operations.length){let list=node("div",undefined,"command-operations");for(let o of p.operations){
     let card=node("article",undefined,"command-card"),head=node("div",undefined,"command-card-head"),title=node("div");append(title,node("strong",o.name),node("span",C.labels[o.kind]+(o.paused?" · Paused":" · Active"),"subtle"));append(head,title,btn(o.paused?"Resume":"Pause",()=>refreshPlan(C.pause(w,o.id,!o.paused),o.paused?"Operation resumed":"Operation paused")),btn("Remove",()=>{if(root.confirm("Remove this standing operation? Existing army movement and orders remain."))refreshPlan(C.remove(w,o.id),"Operation removed")}));card.append(head);

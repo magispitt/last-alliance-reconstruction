@@ -1,3 +1,7 @@
+# EVS v68a — Automated logistics milestone 2
+
+Campaign command now supports recurring freight and an opt-in supply-network planner. See QUICK_START.txt and the released scope/test report. The original freight, carrying capacity, local production, permissions, depot construction and journal remain authoritative. Forward relays are constructed only where a real participating army is present in its own clear hex; planned regional staging considers supply capacity but does not guarantee optimal network flow. The planner is greedy and bounded per preview, not an omniscient globally optimal allocator. Large-coalition sustained concentration remains an outstanding acceptance test; see the v68a report. Save/import retains both operation plans and logistics settings/policies.
+
 # EVS v67a — Campaign command milestone 1
 
 The **Campaign command** workspace records persistent operations, customizable planning coalitions (not alliances), bulk faction/region participant selection, named recovered-map objectives, staging radii, route/arrival estimates, and monthly execution through the existing strategic journal. Orders are previewed and committed, never silently applied. The existing manual order desk is retained. Local eligible depot loads are optional; intelligent freight, shared throughput scheduling, and multi-month advancement are later milestones. See QUICK_START.txt. Old v66a saves remain importable.

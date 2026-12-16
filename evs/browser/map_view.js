@@ -54,7 +54,7 @@ function create(canvas,onSelect,onViewport){
   if(mode==="political"&&model.changed.size){ctx.beginPath();for(const id of model.changed){let h=model.hexes.get(id);if(h){let p=M.screen(v,h);if(visible(p,k))poly(p.x,p.y,k)}}ctx.strokeStyle="#fff1a4";ctx.lineWidth=Math.max(1,Math.min(2,k*.16));ctx.stroke()}
   if(k>=9){ctx.beginPath();for(const p of visibleHexes)poly(p.x,p.y,k);ctx.strokeStyle="#202b3138";ctx.lineWidth=.55;ctx.stroke()}
   if(k>=7||mode==="logistics"){for(const pair of model.s.roads)line(pair[0],pair[1],"#d4bf93",1.5);for(const pair of model.s.blocked)line(pair[0],pair[1],"#e4877a",1.3,[3,3])}
-  if(mode==="logistics")for(const [edge,n] of Object.entries(model.s.freight)){let [a,b]=edge.split("|");line(a,b,"#80d3ed",Math.min(5,1+4*n/model.s.rules.edgeFreight))}
+  if(mode==="logistics")for(const [edge,n] of Object.entries(model.s.freight)){let [a,b]=edge.split("|");line(a,b,n>=model.s.rules.edgeFreight?"#ff8f79":"#80d3ed",Math.min(5,1+4*n/model.s.rules.edgeFreight))}
   for(const h of model.hexes.values()){
    const ds=model.sitesAt.get(h.id)??[],gs=model.groupsAt.get(h.id)??[];if(!ds.length&&!gs.length&&!model.contacts.has(h.id))continue;
    const p=M.screen(v,h);if(!visible(p,80))continue;let offset=ds.length&&gs.length?Math.max(5,Math.min(10,k*.42)):0;

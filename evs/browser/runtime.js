@@ -1,4 +1,4 @@
-/* EVS v67a: campaign facade over statically linked browser modules and local reference data. */
+/* EVS v68a: campaign facade over statically linked browser modules and local reference data. */
 (function(){
  "use strict";
  const modules=Object.create(null),data=Object.create(null);
@@ -32,12 +32,14 @@
  function resume(document){
   const {C,S,ledger,refs}=init(),d=typeof document==="string"?JSON.parse(document.replace(/^\uFEFF/,"")):document;
   if(d?.schema==="EVS-player-workspace-v1"){
-   if(!Object.hasOwn(d,"command"))return C.replay(ledger,refs,d);
-   const {command,...base}=d,x=C.replay(ledger,refs,base);if(!globalThis.EVSCommand)throw Error("Campaign command module required to load this save");globalThis.EVSCommand.validate(x.state,command);return {...x,command};
+   if(!Object.hasOwn(d,"command")&&!Object.hasOwn(d,"logistics"))return C.replay(ledger,refs,d);
+   const {command,logistics,...base}=d,x=C.replay(ledger,refs,base);
+   for(const k of Object.keys(d)){if(k==="command"){if(!globalThis.EVSCommand)throw Error("Campaign command module required to load this save");globalThis.EVSCommand.validate(x.state,command);x.command=command}if(k==="logistics"){if(!globalThis.EVSLogistics)throw Error("Logistics module required to load this save");globalThis.EVSLogistics.validate(x.state,logistics);x.logistics=logistics}}
+   return x;
   }
   return C.create(S.replay(ledger,refs,d));
  }
  function order(w,input){const {C,ledger,refs}=init();return C.order(w,ledger,refs,input)}
  function runVerification(){const {ledger,refs}=init();return modules["verify_v55b.cjs"](moduleAPI,ledger,refs,source)}
- globalThis.EVS=Object.freeze({version:"v67a",open,resume,order,serialize:w=>JSON.stringify(w),context:init,module:moduleAPI,runVerification});
+ globalThis.EVS=Object.freeze({version:"v68a",open,resume,order,serialize:w=>JSON.stringify(w),context:init,module:moduleAPI,runVerification});
 })();

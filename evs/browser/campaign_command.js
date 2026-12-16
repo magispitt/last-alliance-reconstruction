@@ -112,13 +112,14 @@ function report(w,id=null){
  }
  return rows
 }
-function execute(w,only=null){
+function execute(w,only=null,hooks=null){
  assert(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let current=w,results=[],issues=[],commands=0;
  const push=(o,id,action)=>{results.push(o.name+" · "+id+" — "+action)};
  function apply(o,e){current=E.order(current,{...e,reason:"Campaign command "+o.id+" ("+o.kind+"): "+o.name});commands++}
  function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(d.stock,g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
- for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only))){
+ for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0))){
   for(let m of o.members){
+   if(hooks?.stop())break;
    let s=current.state,a=by(o.kind==="mobilize"?s.sites:s.groups,m.id);if(!a||a.owner!==m.owner){issues.push(o.name+" · "+m.id+": participant missing or changed ownership");continue}
    if(o.kind==="mobilize"){
     if(by(o.completed,m.id))continue;
@@ -136,15 +137,15 @@ function execute(w,only=null){
    }
    try{
     // Local refills only; no automatic freighting, treaties or fictional stocks.
-    if(!blockedGroup(s,a,O.accessDiagnostic(s,a.owner)))local(o,m.id);
-    let iter=0;while(iter++<12){s=current.state;a=by(s.groups,m.id);let p=plan(s,a,o);
+    if(!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
+    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;let iter=0;while(iter++<12){if(hooks?.stop())break;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);
      if(p.arrived){push(o,m.id,"At objective "+a.hex);break}
      if(p.retreat){apply(o,{kind:"retreat",group:m.id,to:p.retreat});push(o,m.id,"Retreated to "+p.retreat);continue}
      if(p.problem){issues.push(o.name+" · "+m.id+": "+p.problem);break}
      apply(o,{kind:"march",group:m.id,path:p.segment});
      let next=by(current.state.groups,m.id);push(o,m.id,"Marched "+p.spent+" MP to "+next.hex+" ("+Math.floor(next.stock/S().demand(current.state,next))+" ration-days remain)");
      let z=O.accessDiagnostic(current.state,next.owner);if(blockedGroup(current.state,next,z)){issues.push(o.name+" · "+m.id+": hostile contact at "+next.hex+" — resolve battle/siege before continuing");break}
-     local(o,m.id);
+     if(hooks?.managed(o))current=hooks.after(current,o,m.id);else local(o,m.id);
      if(next.hex===p.stage){push(o,m.id,"Reached staging hex "+next.hex);break}
      if(next.hex!==p.waypoint||next.spent>=current.state.rules.movement)break
     }
