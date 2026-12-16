@@ -287,3 +287,8 @@ Current work: ZIP inspected; research continuity note and compact numerical base
 
 ## 2026-12-16 — v71a logistics coordination
 [Offline player](releases/EVS-v71a-offline.zip) and [run report](runs/2026-12-16-v71a-logistics-coordination.md). Authorized builder recovery, staggered departures, current ration-first allocation and complete legal corridor replanning. Rhun: all 129 planned depots physically completed, first freight commission 1,005,300/1,183,140 delivered. Full-coalition arrival acceptance remains outstanding. No automation milestone 3 work.
+
+
+## Latest browser checkpoint — v72a (2026-12-16)
+
+Incremental owner-directed automation milestone 2 Step 9 stress testing: [portable ZIP](releases/EVS-v72a-offline.zip); [deployment stress report](runs/2026-12-16-v72a-deployment-stress.md). Alternate exact staging, rated and physical buffer readiness, individual departure holds, freight-connected construction, validation performance. 16 actual ration-safe months, 52,321/150,423 coalition personnel inside assigned regions; Evil corridors and five post-arrival months remain outstanding. No milestone 3 work.
