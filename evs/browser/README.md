@@ -1,10 +1,23 @@
-# EVS browser campaign interface — v64a
+# EVS browser campaign interface — v65a
 
 Steps 9–14 functional alpha implemented. v64a makes all 659 formerly unresolved land hexes playable using their recovered terrain candidates and existing undisputed territorial affiliations. v63b's 49 offshore water corrections and contiguous Harad borders are preserved. No prior playable terrain, territorial claims, site locations, movement costs, or the 41 independently blocked edges changed. Actual-browser acceptance is not yet certified.
 
+## v65a playtest usability update
+
+The campaign engine, archived geography, opening roster and v64a genesis revision are unchanged. Existing v64a campaign saves can continue; older saves keep their existing geography. This is a UI update, not a new military or diplomatic rule set.
+
+- Select an owned army or settlement and use its contextual actions (March, Recruit, Form army, Split, Load food, Occupy, Send freight). All other strategic orders remain grouped in their order menu. A short explanation appears when the order changes.
+- Failed routes now distinguish same hex, absent map hex, impassable destination, denied passage, hostile contact, blocked edge and genuine terrain disconnection. For indirect obstructions a possible connected land path is analyzed; this is a diagnostic, not a guarantee that one agreement will open the destination.
+- The optional rose overlay shows land whose controller denies the selected marching army's entry; it does **not** show movement range, every possible blocked edge, or food constraints. Inspect a tinted hex to identify the controller. The existing diplomatic access rules remain authoritative.
+- Recruit and other physical-lot selectors now use the existing source formation names, pool IDs, troop codes, and specialist roles, with search and domain filtering. Hidden selections remain selected. The recruitment running total is checked against remaining capacity. The capacity-limited bulk button selects shown lots only, up to the available capacity.
+- A diplomatic roll immediately shows the canonical outcome, total and every modifier. Counteroffer and agreement fields are shown only when relevant. Refusals still require a referee rationale and must be committed. Terms are not executed until a validated preview is committed. Record diplomacy remains referee-controlled.
+- Orders, battles and diplomacy offer nearby confirmation controls as well as the global preview controls. No preview is automatically committed.
+
+All 41 inherited blocked edges are separately reviewed in the [edge audit](../runs/2026-12-16-v65a-blocked-edge-audit.md). The evidence does not establish crossing prohibitions for specific edges, so no edge was removed on speculation.
+
 ## Open without installation
 
-Download `evs/releases/EVS-v64a-offline.zip` from the research branch, extract it completely, and double-click the extracted `index.html`. Keep its CSS and JavaScript files beside it. The full repository ZIP is an alternative (launch `evs/browser/index.html`). No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, (the expanded geography may take some time to initialize). Earlier saves retain their original map; start a fresh campaign to use the restored geography. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
+Download `evs/releases/EVS-v65a-offline.zip` from the research branch, extract it completely, and double-click the extracted `index.html`. Keep its CSS and JavaScript files beside it. The full repository ZIP is an alternative (launch `evs/browser/index.html`). No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, (the expanded geography may take some time to initialize). Earlier saves retain their original map; start a fresh campaign to use the restored geography. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
 
 - Terrain: restored v42 terrain classes, including the eastern and southern extensions, desert, rivers and geographic labels.
 - Political: recovered territorial affiliations at opening, including disputed claims. Local military camps do not redefine the archived territorial borders. A yellow outline denotes actual control changed since opening. Diplomatic mode uses actual controllers.
@@ -38,6 +51,7 @@ node evs/browser/build_browser.cjs --check
 node evs/browser/verify_browser.cjs --full
 node evs/browser/verify_map.cjs
 node evs/browser/verify_v64a.cjs --opening
+node evs/browser/verify_v65a.cjs
 node evs/lb/diplomacy_tests.cjs
 ```
 The model/view code is maintained directly (map_model.js, map_view.js, strategic_ui.js, strategic.css). The map model reads the authoritative workspace; it creates presentation indices, never its own simulation. The canvas uses a flat-top axial coordinate projection, viewport culling, batched fills and animation-frame scheduling. The map harness uses a browser-shaped DOM/canvas stub and real opening/save data. It is not a graphics benchmark. The test fixture's synthetic changed-control copy is not a valid live order.
@@ -66,8 +80,8 @@ The **Campaign management** panel below Battle desk contains eight registers. Ov
 
 Developer: `node evs/browser/verify_management.cjs` exercises the UI against an asynchronous IndexedDB protocol double, not actual browser persistence. See [v61a report](../runs/2026-12-15-v61a-campaign-management.md). The real-browser storage and full offline acceptance checks belong to Step 15.
 
-## Release acceptance (v64a)
-The portable ZIP contains only the player HTML, CSS, JavaScript bundles, guides and diagnostics. Its manifest records the exact input commit, resource sizes and CRC32 values. Reproduce from a checkout using `node evs/browser/package_release.cjs EVS-v64a-offline.zip <full-source-commit>`. For the exact shipped bytes, check out the source commit recorded in the ZIP manifest first.
+## Release acceptance (v65a)
+The portable ZIP contains only the player HTML, CSS, JavaScript bundles, guides and diagnostics. Its manifest records the exact input commit, resource sizes and CRC32 values. Reproduce from a checkout using `node evs/browser/package_release.cjs EVS-v65a-offline.zip <full-source-commit>`. For the exact shipped bytes, check out the source commit recorded in the ZIP manifest first.
 
 Developer acceptance commands (from source checkout):
 ```sh
@@ -75,6 +89,7 @@ node evs/browser/build_browser.cjs --check
 node evs/browser/verify_browser.cjs --full
 node evs/browser/verify_map.cjs
 node evs/browser/verify_v64a.cjs --opening
+node evs/browser/verify_v65a.cjs
 node evs/browser/verify_battles.cjs
 node evs/browser/verify_management.cjs
 python evs/browser/browser_smoke.py

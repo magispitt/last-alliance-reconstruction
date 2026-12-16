@@ -27,6 +27,19 @@ function factionColor(name){
  let h=2166136261;for(let i=0;i<name.length;i++){h^=name.charCodeAt(i);h=Math.imul(h,16777619)}
  return "hsl("+((h>>>0)%360)+" "+(34+((h>>>8)%21))+"% "+(42+((h>>>16)%19))+"%)";
 }
+// Display names use source roster references, without changing physical IDs.
+let troopRefs=null;
+function troopName(c){
+ if(!c)return "Unknown asset";
+ if(!troopRefs){troopRefs=new Map();for(const r of root.EVS.context().refs){let k=JSON.stringify([r.faction,r.pool]),a=troopRefs.get(k)??[];a.push(r);troopRefs.set(k,a)}}
+ const pool=c.sourceRolePool??c.profile??"",refs=troopRefs.get(JSON.stringify([c.faction,pool]))??[];
+ const parent=refs.find(r=>r.system==="SBG"&&r.role&&!/captain|banner|musician|stormcaller|champion|scribe/i.test(r.role))?.role??refs.find(r=>r.system==="WotR")?.profile??pool??c.kind;
+ const label=c.label??c.profile??c.kind??"Asset",suffix=(pool?" ["+pool+"]":"")+(c.code?" · "+c.code:"");
+ if(label==="ordinary remainder")return (parent||"Ordinary personnel")+suffix;
+ if(c.domain==="creature"&&c.kind==="pairedMount")return "Mounts for "+parent+suffix;
+ if(c.roleStockId)return label+" — "+parent+suffix;
+ return label+(pool&&label!==pool?" ["+pool+"]":"")+(c.code?" · "+c.code:"");
+}
 function groupBy(a,key){const m=new Map();for(const x of a){let k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m}
 function make(w,S){
  const s=w.state,hexes=new Map(s.hexes.map(h=>[h.id,{...h,...point(h.q,h.r)}])),sites=new Map(s.sites.map(d=>[d.id,d])),groups=new Map(s.groups.map(g=>[g.id,g])),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),byPlace=groupBy(s.roster.lots,l=>l.place),sitesAt=groupBy(s.sites,x=>x.hex),groupsAt=groupBy(s.groups,x=>x.hex);
@@ -52,7 +65,7 @@ function make(w,S){
     if(c.domain==="creature"){a.creatures+=n;a.dailyDemand+=n*s.rules.creatureFood}
     if(c.domain==="hardware"){a.hardware+=n;a.dailyDemand+=n*s.rules.hardwareFood}
    }
-   a.lots.push({id:l.id,owner:l.owner,status:l.status,quantity:n,label:c.label??c.profile??c.kind,profile:c.profile??"",code:c.code??"",domain:c.domain,kind:c.kind});
+   a.lots.push({id:l.id,owner:l.owner,status:l.status,quantity:n,label:troopName(c),profile:c.profile??"",code:c.code??"",domain:c.domain,kind:c.kind});
   }
   stats.set(place,a);return a
  }
@@ -102,5 +115,5 @@ function selected(m,sel){
  if(sel.type==="faction")return m.factionIndex.get(sel.id);
  return null
 }
-root.EVSMapModel=Object.freeze({SQ,modes,terrain,dip,labels,shortName,fmt,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected});
+root.EVSMapModel=Object.freeze({SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected});
 })(globalThis);

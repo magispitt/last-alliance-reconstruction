@@ -31,7 +31,7 @@ while(remaining.size){
 }
 assert.equal(clusters.length,74);assert.equal(Math.max(...clusters),552);assert.equal(edges.size,2406);
 const root=vm.createContext({});for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js"])vm.runInContext(src(n),root,{filename:n});
-const E=root.EVS,ctx=E.context(),M=root.EVSMapModel;assert.equal(E.version,"v64a");assert.equal(JSON.stringify(ctx.O.make(ctx.ledger,ctx.source)),JSON.stringify(b));
+const E=root.EVS,ctx=E.context(),M=root.EVSMapModel;assert.equal(ctx.O, E.module("./evs_opening_v64a.cjs"));assert.equal(JSON.stringify(ctx.O.make(ctx.ledger,ctx.source)),JSON.stringify(b));
 for(const h of changed)assert.equal(M.fill({restored:true,changed:new Set()},h,"terrain",h.owner),M.terrain[h.terrain]);
 if(process.argv.includes("--opening")){
  const refs=P.references({SBG:source("v46b_sbg_points_by_model.csv"),WotR:source("v46a_wotr_points_by_profile.csv"),SBGIndependent:source("v46b_sbg_independent_points.csv"),WotRIndependent:source("v46a_wotr_independent_points.csv")});

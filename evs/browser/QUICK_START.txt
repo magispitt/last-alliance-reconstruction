@@ -1,14 +1,18 @@
-WAR OF THE ELVES AND SAURON — EVS v64a portable alpha
+WAR OF THE ELVES AND SAURON — EVS v65a portable alpha
 Second Age 1693–1701 | Manual grand campaign
 
-1. Extract the entire EVS-v64a-offline.zip into a folder you can keep.
+1. Extract the entire EVS-v65a-offline.zip into a folder you can keep.
 2. Double-click index.html (open in a modern desktop browser).
 3. Click New campaign and allow the restored map time to initialize.
    The opening is March S.A. 1693. Old saves keep their old geography;
-   start fresh to see all 659 adjudicated land hexes and contiguous Harad borders.
+   v64a saves continue in v65a. Start fresh only if you need the v64a geography.
 4. Use Referee to control both sides; select a faction for its own orders.
 5. Find Ost-in-Edhil, Eregion or Mordor using the search box. Select armies
-   and settlements on the map. Use Orders to recruit, move and supply them.
+   and settlements on the map for contextual orders. Use the grouped Orders
+   menu for other actions. March previews explain passage and terrain failures;
+   enable the denied-passage overlay if needed. Recruit lots have named roles,
+   search, domain filters and capacity feedback. Diplomacy shows the dice outcome
+   immediately; preview and commit it to record the result.
 6. Preview orders, read the consequences, then Commit preview or Cancel.
    Preview next month advances time only after you confirm it.
 7. At a hostile contact, use Battle desk as Referee. Reserve real physical

@@ -38,7 +38,7 @@ function create(host,hooks){
      for(let [side,g] of [[0,a.value],[1,b.value]]){
       let ls=C().lots(w,{place:"group:"+g,status:"ready"});all.push(...ls.map(l=>({side,lotId:l.id,quantity:l.quantity,cohort:l.cohort})));
       put(lots,"h4","Side "+side+" — "+g);
-      let rows=ls.filter(l=>l.cohort.kind==="ordinary"&&!l.cohort.roleStockId||sys.value!=="LB"&&l.cohort.roleStockId).map(l=>{let x=node("input");x.type="number";x.min=0;x.max=l.quantity;x.step=1;x.value=0;selected.push({side,lotId:l.id,x,max:l.quantity});return [l.cohort.label||l.cohort.profile,l.cohort.role||l.cohort.code,l.quantity,x]});
+      let rows=ls.filter(l=>l.cohort.kind==="ordinary"&&!l.cohort.roleStockId||sys.value!=="LB"&&l.cohort.roleStockId).map(l=>{let x=node("input");x.type="number";x.min=0;x.max=l.quantity;x.step=1;x.value=0;selected.push({side,lotId:l.id,x,max:l.quantity});return [root.EVSMapModel.troopName(l.cohort),l.cohort.role||l.cohort.code,l.quantity,x]});
       table(lots,["Profile","Role / class","Available","Commit"],rows);
      }
      let scale=number(lots,"LB scale M",1,100000,1),rounding=select(lots,"LB rounding",[["strict","Strict"],["nearest","Nearest"]]),muster=check(lots,"Confirm actual paired mounts / packages"),evidence=field(lots,"Current muster evidence");

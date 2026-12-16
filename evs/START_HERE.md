@@ -1,6 +1,10 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## Current browser checkpoint — v64a (2026-12-15)
+## Current browser checkpoint — v65a (2026-12-16)
+
+**Playtest usability pass.** [Portable ZIP](releases/EVS-v65a-offline.zip); [blocked-edge audit](runs/2026-12-16-v65a-blocked-edge-audit.md); [player instructions](browser/README.md). Improved movement and passage diagnostics, optional entry-denial overlay, contextual orders, named and filterable troop lots, capacity feedback, immediately calculated diplomatic outcomes, and nearby preview/confirmation controls. No gameplay rules, map data, roster, or genesis revision changed. v64a saves are compatible; do not restart solely for this release. Focused form tests, all 36 dice combinations, actual opening/march and save replay passed in isolated JavaScript execution; actual desktop browser acceptance remains pending. No CI or main changes.
+
+## Previous browser checkpoint — v64a (2026-12-15)
 
 **Owner-approved land adjudication.** [Portable ZIP](releases/EVS-v64a-offline.zip); [report](runs/2026-12-15-v64a-land-adjudication.md). All 659 unresolved land cells now use their recovered terrain candidates; 657 local-authority and two claim cells receive opening control matching their existing undisputed territorial affiliation. Archived owner/controller evidence is not overwritten. The 25,394 existing playable cells, 4,158 water cells, 917 outside cells, 41 explicit blocked land edges, territorial claims and site locations remain unchanged. New playable land: 26,053; all 74 new clusters connect to existing land, enabling 2,406 additional legal geographic edges before diplomatic restrictions. Static browser bundle opening, actual engine route and one month advancement passed in an isolated JavaScript runtime; actual browser rendering, Windows/Defender and independent Node acceptance not certified. Start a new campaign to use this map. No CI or main changes.
 

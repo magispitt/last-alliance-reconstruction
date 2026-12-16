@@ -5,7 +5,7 @@ const M=root.EVSMapModel;
 const corners=Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]);
 function create(canvas,onSelect,onViewport){
  const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas 2D unavailable");
- let model=null,mode="terrain",ref="Lindon",selection=null,v=null,width=1,height=1,markers=[],frame=0,drag=null,planned=[],affordable=[];
+ let model=null,mode="terrain",ref="Lindon",selection=null,v=null,width=1,height=1,markers=[],frame=0,drag=null,planned=[],affordable=[],accessActor=null,accessInfo=null;
  function resize(){
   const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),dpr=Math.min(2,root.devicePixelRatio||1);
   if(v){v={...v,x:v.x+(w-width)/2,y:v.y+(h-height)/2}}
@@ -35,6 +35,7 @@ function create(canvas,onSelect,onViewport){
   const k=v.k,buckets=new Map(),visibleHexes=[];
   for(const h of model.hexes.values()){let p=M.screen(v,h);if(!visible(p,k+2)||h.terrain==="outside")continue;let color=M.fill(model,h,mode,ref);if(!buckets.has(color))buckets.set(color,[]);buckets.get(color).push(p);if(k>=9)visibleHexes.push(p)}
   for(const [color,ps] of buckets){ctx.beginPath();for(const p of ps)poly(p.x,p.y,k+.25);ctx.fillStyle=color;ctx.fill()}
+  if(accessActor&&accessInfo){const z=accessInfo;ctx.beginPath();for(const h of model.hexes.values()){if(z.imp(h)||!z.denied(h))continue;const p=M.screen(v,h);if(visible(p,k+2))poly(p.x,p.y,k+.15)}ctx.fillStyle="#9b233e55";ctx.fill()}
   if(model.restored){
    // Disputed territory and blocked review cells retain the source distinction.
    ctx.beginPath();
@@ -101,7 +102,7 @@ function create(canvas,onSelect,onViewport){
  canvas.addEventListener("keydown",e=>{const actions={ArrowLeft:()=>pan(60,0),ArrowRight:()=>pan(-60,0),ArrowUp:()=>pan(0,60),ArrowDown:()=>pan(0,-60),"+":()=>zoomAt(1.3),"=":()=>zoomAt(1.3),"-":()=>zoomAt(1/1.3),"Home":reset};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
  const ro=new ResizeObserver(resize);ro.observe(canvas);
  resize();
- return {setModel(m,resetView=false){model=m;if(resetView||!v)reset();else draw()},setMode(m,r){mode=m;ref=r;draw()},setSelection(s){selection=s;draw()},setRoute(p,a){planned=p;affordable=a;draw()},reset,jump,zoom:zoomAt,pan,draw,viewport:()=>({...v,width,height})}
+ return {setModel(m,resetView=false){model=m;accessInfo=accessActor&&m?root.EVSOrders.accessDiagnostic(m.s,accessActor):null;if(resetView||!v)reset();else draw()},setMode(m,r){mode=m;ref=r;draw()},setSelection(s){selection=s;draw()},setRoute(p,a){planned=p;affordable=a;draw()},setAccess(actor){accessActor=actor;accessInfo=actor&&model?root.EVSOrders.accessDiagnostic(model.s,actor):null;draw()},reset,jump,zoom:zoomAt,pan,draw,viewport:()=>({...v,width,height})}
 }
 root.EVSMapView=Object.freeze({create});
 })(globalThis);
