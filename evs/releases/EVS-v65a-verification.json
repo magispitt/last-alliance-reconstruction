@@ -1,0 +1,165 @@
+{
+  "version": "v65a",
+  "sourceCommit": "421fab1983abf21c54a9e5e31609d59c7070d27e",
+  "zip": "EVS-v65a-offline.zip",
+  "blobSHA": "56f20fac9254c53caedde3df4fdd236973241f35",
+  "entries": 22,
+  "bytes": 2596611,
+  "crc32": "c1490144",
+  "manifest": {
+    "version": "v65a",
+    "sourceCommit": "421fab1983abf21c54a9e5e31609d59c7070d27e",
+    "entry": "index.html",
+    "diagnostics": "verify.html",
+    "format": "ZIP32 stored, UTF-8",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 6086,
+        "crc32": "35180946"
+      },
+      {
+        "name": "strategic.css",
+        "bytes": 15960,
+        "crc32": "df016ac0"
+      },
+      {
+        "name": "runtime.js",
+        "bytes": 2169,
+        "crc32": "522140fd"
+      },
+      {
+        "name": "engine-tactical.js",
+        "bytes": 82892,
+        "crc32": "a6cd4a2e"
+      },
+      {
+        "name": "engine-campaign.js",
+        "bytes": 193723,
+        "crc32": "4ed508f1"
+      },
+      {
+        "name": "data-ledger.js",
+        "bytes": 351385,
+        "crc32": "d4ac5690"
+      },
+      {
+        "name": "data-geography.js",
+        "bytes": 289914,
+        "crc32": "67056150"
+      },
+      {
+        "name": "data-map.js",
+        "bytes": 897329,
+        "crc32": "13ece2d2"
+      },
+      {
+        "name": "data-hydro.js",
+        "bytes": 273888,
+        "crc32": "c695b046"
+      },
+      {
+        "name": "data-prices.js",
+        "bytes": 302675,
+        "crc32": "a0c76f6d"
+      },
+      {
+        "name": "map_model.js",
+        "bytes": 10479,
+        "crc32": "9d526c0e"
+      },
+      {
+        "name": "map_view.js",
+        "bytes": 11065,
+        "crc32": "17c0da33"
+      },
+      {
+        "name": "strategic_orders.js",
+        "bytes": 32406,
+        "crc32": "5fc6059b"
+      },
+      {
+        "name": "diplomacy_ui.js",
+        "bytes": 15458,
+        "crc32": "6335a6f2"
+      },
+      {
+        "name": "battle_ui.js",
+        "bytes": 25103,
+        "crc32": "7a33aeba"
+      },
+      {
+        "name": "management_ui.js",
+        "bytes": 22395,
+        "crc32": "25241378"
+      },
+      {
+        "name": "strategic_ui.js",
+        "bytes": 22055,
+        "crc32": "7466f89d"
+      },
+      {
+        "name": "verify.html",
+        "bytes": 1698,
+        "crc32": "375bfe4a"
+      },
+      {
+        "name": "verification.js",
+        "bytes": 13789,
+        "crc32": "8e22c93f"
+      },
+      {
+        "name": "README.md",
+        "bytes": 19144,
+        "crc32": "965a7bee"
+      },
+      {
+        "name": "QUICK_START.txt",
+        "bytes": 2558,
+        "crc32": "c10f33f0"
+      }
+    ]
+  },
+  "verificationScope": {
+    "formChecks": [
+      "same hex named",
+      "neutral controller named",
+      "water diagnosis",
+      "all 36 dice outcomes match canonical rules",
+      "named he",
+      "named ha",
+      "named hc",
+      "named westknight",
+      "recruitment displays all troop names",
+      "four distinct quantity inputs",
+      "running selected total",
+      "explicit selected lot with correct quantity: ",
+      "filter keeps selected quantities and hides other rows",
+      "screenshot shows live refusal",
+      "irrelevant terms hidden on refusal",
+      "refusal preview canonical",
+      "accepted terms revealed",
+      "canonical enthusiastic or accepted agreement",
+      "counteroffer controls visible",
+      "accepted counteroffer shows terms"
+    ],
+    "engineChecks": [
+      "same hex diagnosis",
+      "neutral destination",
+      "water diagnosis",
+      "invalid coordinate diagnosis",
+      "all 36 dice combinations match canonical outcome",
+      "screenshot diplomacy calculation",
+      "modifier validation",
+      "reference troop names",
+      "full opening remains valid",
+      "existing genesis revision preserved",
+      "four distinct opening lots",
+      "actual route costs 2 MP",
+      "march remains valid",
+      "old state untouched",
+      "save replay"
+    ],
+    "limitations": "Isolated JavaScript and mock form tests, not actual desktop browser, independent Node regression suite, or Windows/Defender certification. Engine and map bundle unchanged. All blocked edges retained."
+  }
+}
