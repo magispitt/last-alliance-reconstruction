@@ -4,7 +4,7 @@
 const cli=new Set(["evs_opening_v55a.cjs","evs_tactical_manifest.cjs","verify_v55a.cjs","verify_v55b.cjs"]);
 const groups={
  "engine-tactical.js":["native_core.cjs","native_troop_ratio.cjs","evs_tactical_manifest.cjs","native_board.cjs","native_game.cjs","evs_tactical_rules.cjs","manual_session.cjs","campaign_outcome.cjs"],
- "engine-campaign.js":["campaign_commitment.cjs","battle_components.cjs","tabletop_roster.cjs","battle_fates.cjs","unified_roster.cjs","diplomacy.cjs","strategic_campaign.cjs","tactical_ai.cjs","tactical_session.cjs","campaign_player.cjs","evs_opening_v55a.cjs","evs_opening_v63a.cjs","evs_opening_v63b.cjs"],
+ "engine-campaign.js":["campaign_commitment.cjs","battle_components.cjs","tabletop_roster.cjs","battle_fates.cjs","unified_roster.cjs","diplomacy.cjs","strategic_campaign.cjs","tactical_ai.cjs","tactical_session.cjs","campaign_player.cjs","evs_opening_v55a.cjs","evs_opening_v63a.cjs","evs_opening_v63b.cjs","evs_opening_v64a.cjs"],
  "verification.js":["verify_v55a.cjs","verify_v55b.cjs"]
 };
 function link(read){

@@ -19,7 +19,7 @@ function components(field,name,legal){
 }
 const componentsBy={};for(const f of ["Near Harad","Far Harad"])for(const k of ["claim","owner"])for(const legal of [false,true]){const sizes=components(k,f,legal);assert.equal(sizes.length,1,f+" "+k+" "+sizes);componentsBy[f+":"+k+(legal?":passable":"")]=sizes[0]}
 const root=vm.createContext({});for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js"])vm.runInContext(src(n),root,{filename:n});
-const E=root.EVS;assert.equal(E.version,"v63b");const ctx=E.context();assert.equal(JSON.stringify(ctx.O.make(ctx.ledger,ctx.source)),JSON.stringify(b));
+const E=root.EVS;const ctx=E.context();assert.equal(JSON.stringify(E.module("./evs_opening_v63b.cjs").make(ctx.ledger,ctx.source)),JSON.stringify(b));
 const M=root.EVSMapModel;
 for(const h of sea)for(const mode of M.modes)assert.equal(M.fill({restored:true,changed:new Set()},h,mode,"Lindon"),M.terrain.water);
 for(const h of harad)assert.equal(M.fill({restored:true,changed:new Set()},h,"political","Lindon"),M.factionColor("Far Harad"));

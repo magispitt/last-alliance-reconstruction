@@ -1,6 +1,10 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## Current browser checkpoint — v63b (2026-12-15)
+## Current browser checkpoint — v64a (2026-12-15)
+
+**Owner-approved land adjudication.** [Portable ZIP](releases/EVS-v64a-offline.zip); [report](runs/2026-12-15-v64a-land-adjudication.md). All 659 unresolved land cells now use their recovered terrain candidates; 657 local-authority and two claim cells receive opening control matching their existing undisputed territorial affiliation. Archived owner/controller evidence is not overwritten. The 25,394 existing playable cells, 4,158 water cells, 917 outside cells, 41 explicit blocked land edges, territorial claims and site locations remain unchanged. New playable land: 26,053; all 74 new clusters connect to existing land, enabling 2,406 additional legal geographic edges before diplomatic restrictions. Static browser bundle opening, actual engine route and one month advancement passed in an isolated JavaScript runtime; actual browser rendering, Windows/Defender and independent Node acceptance not certified. Start a new campaign to use this map. No CI or main changes.
+
+## Previous browser checkpoint — v63b (2026-12-15)
 
 **Owner-requested map cleanup.** [Portable ZIP](releases/EVS-v63b-offline.zip); [report](runs/2026-12-15-v63b-map-cleanup.md). Corrected 49 unclaimed offshore raster-edge review fragments to impassable water; reassigned the ten-cell eastern Near Harad exclave (bordered by Khand and Far Harad) to Far Harad, leaving all other territories and terrain untouched. Near/Far claims and live opening control each form one legal connected component. The exact-difference regression confirms unchanged playable land count, all sites/force allocation and every other opening option. Full native opening and month advancement passed; all non-geographical campaign state fields match v63a exactly. Start a new campaign, as older saves retain their previous geography. No CI/main changes; no new Windows/Defender acceptance claim.
 

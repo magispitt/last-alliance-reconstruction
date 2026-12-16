@@ -56,7 +56,7 @@ function make(w,S){
   }
   stats.set(place,a);return a
  }
- const restored=["v42-restored-v63a","v42-restored-v63b"].includes(s.genesis.geographyRevision);
+ const restored=["v42-restored-v63a","v42-restored-v63b","v42-restored-v64a"].includes(s.genesis.geographyRevision);
  const {recovered,hydro}=referenceData();
  const xy=[...hexes.values()].filter(h=>h.terrain!=="outside"),xs=xy.map(h=>h.x),ys=xy.map(h=>h.y);
  const bounds={minX:Math.min(...xs)-1,maxX:Math.max(...xs)+1,minY:Math.min(...ys)-SQ/2,maxY:Math.max(...ys)+SQ/2};

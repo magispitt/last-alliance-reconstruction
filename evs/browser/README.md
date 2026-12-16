@@ -1,10 +1,10 @@
-# EVS browser campaign interface — v63b
+# EVS browser campaign interface — v64a
 
-Steps 9–14 functional alpha implemented. v63b corrects two owner-reported map defects in the v63a restoration: 49 offshore raster-edge fragments are water, and the ten-cell eastern Near Harad pocket belongs to adjacent Far Harad. Both Harad territories are now contiguous; no other territorial boundaries or playable terrain changed. Actual-browser acceptance is not yet certified.
+Steps 9–14 functional alpha implemented. v64a makes all 659 formerly unresolved land hexes playable using their recovered terrain candidates and existing undisputed territorial affiliations. v63b's 49 offshore water corrections and contiguous Harad borders are preserved. No prior playable terrain, territorial claims, site locations, movement costs, or the 41 independently blocked edges changed. Actual-browser acceptance is not yet certified.
 
 ## Open without installation
 
-Download `evs/releases/EVS-v63b-offline.zip` from the research branch, extract it completely, and double-click the extracted `index.html`. Keep its CSS and JavaScript files beside it. The full repository ZIP is an alternative (launch `evs/browser/index.html`). No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, (the expanded geography may take some time to initialize). Earlier saves retain their original map; start a fresh campaign to use the restored geography. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
+Download `evs/releases/EVS-v64a-offline.zip` from the research branch, extract it completely, and double-click the extracted `index.html`. Keep its CSS and JavaScript files beside it. The full repository ZIP is an alternative (launch `evs/browser/index.html`). No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, (the expanded geography may take some time to initialize). Earlier saves retain their original map; start a fresh campaign to use the restored geography. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
 
 - Terrain: restored v42 terrain classes, including the eastern and southern extensions, desert, rivers and geographic labels.
 - Political: recovered territorial affiliations at opening, including disputed claims. Local military camps do not redefine the archived territorial borders. A yellow outline denotes actual control changed since opening. Diplomatic mode uses actual controllers.
@@ -27,7 +27,7 @@ Write precise terms and select participation level (0 none through 5 full commit
 
 Review alerts flag neutral borders, shortages, sieges, changed site control, settled battles, delayed release, conflicting agreements, defence obligations and annual reviews. These are optional decision prompts, not compulsory monthly rolls or simulated autonomous decisions. Use the shared preview/commit/cancel controls, or the local diplomatic preview buttons. Good can favour voluntary protection, trade and fair treatment; Evil can choose bargains, coercion or war. No alignment forces a particular outcome. Objectives and personality text are discretionary scenario guidance, not canonical assertions. The strategic map and faction inspector continue to display actual relationships separately from goodwill.
 
-The original v42 geography is restored from the archived campaign. The 31,128-cell lattice, territorial claims, terrain, legal land connectivity and archived river lines are retained; unresolved terrain and disputed ownership are visibly marked. Geography and source evidence remain provisional, not certified Second Age cartography. The approved R130 Harad division, later playable military factions and source locations are reconciled without inventing finer borders. Rivers are displayed, not a new movement-cost simulation; desert movement cost (4 MP) is provisional. Supply/economic values are engine scenario abstractions, not monetary amounts. No raw third-party materials added.
+The original v42 geography is restored from the archived campaign. The 31,128-cell lattice, territorial claims and archived river lines are retained. There are now 26,053 passable land cells; the 659 formerly unresolved land cells have provisional terrain and opening control based on the existing undisputed claim. All 41 previously blocked adjacent-land edges remain in force pending a separate audit. Disputed ownership is visibly marked. Geography and source evidence remain provisional, not certified Second Age cartography. The approved R130 Harad division, later playable military factions and source locations are reconciled without inventing finer borders. Rivers are displayed, not a new movement-cost simulation; desert movement cost (4 MP) is provisional. Supply/economic values are engine scenario abstractions, not monetary amounts. No raw third-party materials added.
 
 ## Developer workflow
 
@@ -37,14 +37,14 @@ node evs/browser/build_browser.cjs
 node evs/browser/build_browser.cjs --check
 node evs/browser/verify_browser.cjs --full
 node evs/browser/verify_map.cjs
-node evs/browser/verify_v63b.cjs --opening
+node evs/browser/verify_v64a.cjs --opening
 node evs/lb/diplomacy_tests.cjs
 ```
 The model/view code is maintained directly (map_model.js, map_view.js, strategic_ui.js, strategic.css). The map model reads the authoritative workspace; it creates presentation indices, never its own simulation. The canvas uses a flat-top axial coordinate projection, viewport culling, batched fills and animation-frame scheduling. The map harness uses a browser-shaped DOM/canvas stub and real opening/save data. It is not a graphics benchmark. The test fixture's synthetic changed-control copy is not a valid live order.
 
 For an actual browser verification, open verify.html for the engine suite, and check index.html: launch, six mode switches, fit, drag, zoom, find Eregion/Mordor/76,19, select site and army, change faction/referee, cancel and commit a month preview, export, reopen and import. Check at desktop and narrow viewport, no network, no JS errors, and reasonable pan/zoom performance. Optional developer-only `browser_smoke.py` uses an installed Python Playwright/Chromium environment to automate part of that test; it is not required for playing.
 
-v63b retains v62b’s static module architecture, with explicit build-time static module linking instead of a runtime CommonJS-style loader. Microsoft Defender detected runtime.js in v62a; the revised architecture is simpler to audit, but Microsoft malware classification and actual Windows acceptance are still unverified. Keep security protection enabled; do not restore or allow a quarantined download. Native Node and browser-shaped checks are not actual Windows browser rendering, security acceptance or performance benchmarks. See [v59a report](../runs/2026-12-12-v59a-neutral-diplomacy.md), [v58a report](../runs/2026-12-12-v58a-strategic-orders.md), [v57a report](../runs/2026-12-12-v57a-strategic-map.md) and [v56a report](../runs/2026-12-12-v56a-browser-engine.md).
+v64a retains v62b’s static module architecture, with explicit build-time static module linking instead of a runtime CommonJS-style loader. Microsoft Defender detected runtime.js in v62a; the revised architecture is simpler to audit, but Microsoft malware classification and actual Windows acceptance are still unverified. Keep security protection enabled; do not restore or allow a quarantined download. Native Node and browser-shaped checks are not actual Windows browser rendering, security acceptance or performance benchmarks. See [v59a report](../runs/2026-12-12-v59a-neutral-diplomacy.md), [v58a report](../runs/2026-12-12-v58a-strategic-orders.md), [v57a report](../runs/2026-12-12-v57a-strategic-map.md) and [v56a report](../runs/2026-12-12-v56a-browser-engine.md).
 
 ## Battle desk (v60a)
 
@@ -66,15 +66,15 @@ The **Campaign management** panel below Battle desk contains eight registers. Ov
 
 Developer: `node evs/browser/verify_management.cjs` exercises the UI against an asynchronous IndexedDB protocol double, not actual browser persistence. See [v61a report](../runs/2026-12-15-v61a-campaign-management.md). The real-browser storage and full offline acceptance checks belong to Step 15.
 
-## Release acceptance (v63b)
-The portable ZIP contains only the player HTML, CSS, JavaScript bundles, guides and diagnostics. Its manifest records the exact input commit, resource sizes and CRC32 values. Reproduce from a checkout using `node evs/browser/package_release.cjs EVS-v63b-offline.zip <full-source-commit>`. For the exact shipped bytes, check out the source commit recorded in the ZIP manifest first.
+## Release acceptance (v64a)
+The portable ZIP contains only the player HTML, CSS, JavaScript bundles, guides and diagnostics. Its manifest records the exact input commit, resource sizes and CRC32 values. Reproduce from a checkout using `node evs/browser/package_release.cjs EVS-v64a-offline.zip <full-source-commit>`. For the exact shipped bytes, check out the source commit recorded in the ZIP manifest first.
 
 Developer acceptance commands (from source checkout):
 ```sh
 node evs/browser/build_browser.cjs --check
 node evs/browser/verify_browser.cjs --full
 node evs/browser/verify_map.cjs
-node evs/browser/verify_v63b.cjs --opening
+node evs/browser/verify_v64a.cjs --opening
 node evs/browser/verify_battles.cjs
 node evs/browser/verify_management.cjs
 python evs/browser/browser_smoke.py
