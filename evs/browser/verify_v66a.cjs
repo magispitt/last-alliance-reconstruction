@@ -1,7 +1,7 @@
 "use strict";
 // Focused map-centred workspace event harness. Actual engine / mocked DOM and Canvas; not a browser rendering test.
-async function verify(files){
- const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];
+async function verify(files,opening=null,{skipImport=false}={}){
+ const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","campaign_command.js","command_ui.js","strategic_ui.js","index.html"];
  const root={confirm:()=>true,devicePixelRatio:1};let queue=[],painted=0,downloads=[],blob;
  class Elem{
   constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.style={setProperty:(k,v)=>{this.attrs[k]=v}};this.attrs={};this._text="";this.value="";this.disabled=false;this.classList={toggle:(k,v)=>{this.attrs[k]=v}}}
@@ -24,11 +24,11 @@ async function verify(files){
  const document={getElementById:id=>ids[id],createElement:tag=>new Elem(tag),body:new Elem("body")};
  function flush(){let n=0;while(queue.length){let q=queue;queue=[];for(let f of q)f();if(++n>10)throw Error("frame loop")}}
  const requestAnimationFrame=f=>{queue.push(f);return queue.length},ResizeObserver=class{constructor(f){this.f=f}observe(){}},URL={createObjectURL:b=>{blob=b;return "blob:test"},revokeObjectURL(){}},Blob=class{constructor(a){this.text=a.join("")}};
- for(const n of names.slice(0,-1))new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);
+ for(const n of names.slice(0,-1)){new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);if(n==="runtime.js"&&opening)root.EVS=Object.freeze({...root.EVS,open:()=>JSON.parse(opening)})}
  flush();const checks=[],ok=(n,v)=>{if(!v)throw Error(n+" / status: "+ids.status.textContent);checks.push(n)};
  const E=root.EVS,M=root.EVSMapModel; const walk=n=>[n,...n.children.flatMap(walk)],find=(p,id)=>walk(ids[p]).find(x=>x.id===id);
  const buttons=p=>walk(ids[p]).filter(x=>x.tagName==="BUTTON"),byText=(p,t)=>buttons(p).find(b=>b.textContent===t);
- const nav=async key=>{await ids["ws-"+key].click();flush()},sub=async key=>{await ids["pane-"+key].click();flush()},visible=id=>!ids[id].hidden,active=p=>["inspector-panel","orders-panel","diplomacy-panel","battle-panel","management-panel","alerts-panel"].filter(visible).join(",")===p;
+ const nav=async key=>{await ids["ws-"+key].click();flush()},sub=async key=>{await ids["pane-"+key].click();flush()},visible=id=>!ids[id].hidden,active=p=>["command-panel","inspector-panel","orders-panel","diplomacy-panel","battle-panel","management-panel","alerts-panel"].filter(visible).join(",")===p;
  const exportSave=async()=>{await ids.save.click();return blob.text},search=async q=>{ids.search.value=q;await ids.search.event("input");await ids.results.children[0].click();flush()};
  const order=id=>find("order-editor","order-"+id),dip=id=>find("diplomacy-editor","dip-"+id),field=(id,v)=>{order(id).value=String(v)};
  ok("initial shell and exactly one active inspector",ids.status.textContent.includes("Ready")&&active("inspector-panel")&&!ids.start.disabled&&ids["preview-tray"].hidden);
@@ -62,8 +62,8 @@ async function verify(files){
  let marched=await exportSave(),wm=JSON.parse(marched);ok("commit from other workspace updates exact location",wm.state.groups.find(g=>g.id==="army-home-06").hex==="75,19"&&wm.state.events.at(-1).kind==="march"&&ids["preview-tray"].hidden);
  await ids.advance.click();flush();ok("month preview opens report + global tray",active("management-panel")&&ids["management-editor"].textContent.includes("UNCOMMITTED month review")&&ids.date.textContent.includes("April")&&!ids.confirm.disabled);
  await nav("map");ok("month preview persists on map",!ids["preview-tray"].hidden&&ids.date.textContent.includes("PREVIEW"));await ids.cancel.click();flush();ok("month cancellation preserves March state",await exportSave()===marched&&ids.date.textContent.includes("March"));
- ids.load.files=[{text:async()=>marched}];await ids.load.event("change");flush();ok("import replay explicitly succeeded",ids.status.textContent.includes("replayed and loaded"));ok("actual v64a-compatible save replays after shell change",await exportSave()===marched);
+ if(!skipImport){ids.load.files=[{text:async()=>marched}];await ids.load.event("change");flush();ok("import replay explicitly succeeded",ids.status.textContent.includes("replayed and loaded"));ok("actual v64a-compatible save replays after shell change",await exportSave()===marched)}
  return {checks,paintCalls:painted,sourceVersion:root.EVS.version};
 }
 module.exports=verify;
-if(require.main===module){const fs=require("node:fs"),path=require("node:path"),names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];verify(Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]))).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path"),names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","campaign_command.js","command_ui.js","strategic_ui.js","index.html"];verify(Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]))).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}

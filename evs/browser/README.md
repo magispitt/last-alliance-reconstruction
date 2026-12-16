@@ -1,3 +1,7 @@
+# EVS v67a — Campaign command milestone 1
+
+The **Campaign command** workspace records persistent operations, customizable planning coalitions (not alliances), bulk faction/region participant selection, named recovered-map objectives, staging radii, route/arrival estimates, and monthly execution through the existing strategic journal. Orders are previewed and committed, never silently applied. The existing manual order desk is retained. Local eligible depot loads are optional; intelligent freight, shared throughput scheduling, and multi-month advancement are later milestones. See QUICK_START.txt. Old v66a saves remain importable.
+
 # EVS browser campaign interface — v66a
 
 Steps 9–14 functional alpha implemented. v64a makes all 659 formerly unresolved land hexes playable using their recovered terrain candidates and existing undisputed territorial affiliations. v63b's 49 offshore water corrections and contiguous Harad borders are preserved. No prior playable terrain, territorial claims, site locations, movement costs, or the 41 independently blocked edges changed. Actual-browser acceptance is not yet certified.

@@ -1,11 +1,13 @@
-WAR OF THE ELVES AND SAURON — EVS v66a portable alpha
+EVS v67a — Campaign command milestone 1
+
+WAR OF THE ELVES AND SAURON — EVS v67a portable alpha
 Second Age 1693–1701 | Manual grand campaign
 
-1. Extract the entire EVS-v66a-offline.zip into a folder you can keep.
+1. Extract the entire EVS-v67a-offline.zip into a folder you can keep.
 2. Double-click index.html (open in a modern desktop browser).
 3. Click New campaign and allow the restored map time to initialize.
    The opening is March S.A. 1693. Old saves keep their old geography;
-   v64a/v65a saves continue in v66a. Start fresh only if you need v64a geography.
+   v64a/v65a saves continue in v67a. Start fresh only if you need v64a geography.
 4. Use Referee to control both sides; select a faction for its own orders.
 5. Use the workspace tabs: Map, Military, Diplomacy, Economy & logistics,
    Battles and Management. Military and Economy open focused army and
@@ -43,3 +45,6 @@ provisional. This is an alpha, not a historically certified simulation.
 Actual browser acceptance remains to be verified; if a feature fails,
 retain the last JSON save and report the browser, version, exact steps
 and error. Do not edit save journals or the bundled data.
+
+CAMPAIGN COMMAND
+Open Campaign command as Referee. Select an order and named objective, choose a coalition or faction (optionally a map region), Select visible, then Create standing operation. A radius of 0 means the exact hex; a larger radius permits nearby legal staging. Preview active operations to move now, or Preview next month to execute the standing operations before monthly upkeep. Review and commit or cancel. Hold messages explain passage, battle, movement and food blockers. Local resupply is automatic only when enabled and permitted; freight and diplomatic agreements remain manual in this milestone. Use Orders for advanced actions. Export the JSON to retain operation and coalition definitions; old saves import normally. Mobilize recruits up to the requested ordinary foot count per selected site once, with 60 days' actual food, and does not recruit special assets or cavalry.

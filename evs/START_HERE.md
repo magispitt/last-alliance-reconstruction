@@ -1,6 +1,10 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## Current browser checkpoint — v66a (2026-12-16)
+## Current browser checkpoint — v67a (2026-12-16)
+
+**Owner-approved campaign automation milestone 1.** [Portable ZIP](releases/EVS-v67a-offline.zip); [test and scope report](runs/2026-12-16-v67a-command.md); [player instructions](browser/README.md). Campaign command: named objectives, configurable planning coalitions, faction/region bulk selection, persistent operations, arrival and access diagnostics, local resupply and monthly order previews. Four-army Lindon–Eregion concentration acceptance passed. Existing rules, Advanced Orders, data and initial campaign preserved. Full freight automation is milestone 2; actual browser/Defender and CI acceptance remain pending.
+
+## Previous browser checkpoint — v66a (2026-12-16)
 
 **Owner-approved interface restructuring.** [Portable ZIP](releases/EVS-v66a-offline.zip); [workspace report](runs/2026-12-16-v66a-workspaces.md); [player instructions](browser/README.md). Six workspaces, persistent desktop map, resizable/collapsible panel, focused army/settlement registers, inspector meters and expandable provenance, a shared preview tray and linked month review. Existing strategic, diplomatic and battle editors remain authoritative. Map, data, roster, blocked edges, engine, and v64a genesis revision preserved; v64a/v65a campaign exports can be imported unchanged. Actual desktop browser acceptance remains pending. No CI or main changes.
 
