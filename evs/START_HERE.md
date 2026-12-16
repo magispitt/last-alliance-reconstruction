@@ -2,7 +2,7 @@
 
 ## Current browser checkpoint — v63b (2026-12-15)
 
-**Owner-requested map cleanup.** [Portable ZIP](releases/EVS-v63b-offline.zip); [report](runs/2026-12-15-v63b-map-cleanup.md). Corrected 49 unclaimed offshore raster-edge review fragments to impassable water; reassigned the ten-cell eastern Near Harad exclave (bordered by Khand and Far Harad) to Far Harad, leaving all other territories and terrain untouched. Near/Far claims and live opening control each form one legal connected component. The exact-difference regression confirms unchanged playable land count, all sites/force allocation and every other opening option. Start a new campaign, as older saves retain their previous geography. No CI/main changes; no new Windows/Defender acceptance claim.
+**Owner-requested map cleanup.** [Portable ZIP](releases/EVS-v63b-offline.zip); [report](runs/2026-12-15-v63b-map-cleanup.md). Corrected 49 unclaimed offshore raster-edge review fragments to impassable water; reassigned the ten-cell eastern Near Harad exclave (bordered by Khand and Far Harad) to Far Harad, leaving all other territories and terrain untouched. Near/Far claims and live opening control each form one legal connected component. The exact-difference regression confirms unchanged playable land count, all sites/force allocation and every other opening option. Full native opening and month advancement passed; all non-geographical campaign state fields match v63a exactly. Start a new campaign, as older saves retain their previous geography. No CI/main changes; no new Windows/Defender acceptance claim.
 
 ## Previous browser checkpoint — v63a (2026-12-15)
 

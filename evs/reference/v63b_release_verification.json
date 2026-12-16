@@ -1,0 +1,25 @@
+{
+  "version": "v63b",
+  "sourceCommit": "a725b5789812e180155a77e2bb86351d779a91ed",
+  "zip": "EVS-v63b-offline.zip",
+  "bytes": 2570462,
+  "entries": 22,
+  "crc32": "0ea889e7",
+  "sha256": "35bdea6a6cef9cb2d5a7a709cf61cd735d1fa02b7001a5fc287711870f1e81a8",
+  "gitBlob": "91c6c1c018283106716807532109227964a06d0b",
+  "verified": "Local source-byte and CRC validation, unzip integrity test, matching remote blob SHA",
+  "actualBrowser": "Not certified",
+  "nativeOpeningAndMonth": "passed",
+  "nativeOpeningComparedWithV63a": "Only hexes and genesis differ; all 72 sites, groups, physical lots, food, events and other fields match exactly",
+  "geographyCorrections": {
+    "offshore": 49,
+    "exclave": 10,
+    "cells": 31128,
+    "passable": 25394,
+    "nearClaim": 1445,
+    "nearControl": 1444,
+    "farClaim": 2081,
+    "farControl": 2042,
+    "contiguous": "all four geographic and legal land components verified"
+  }
+}
