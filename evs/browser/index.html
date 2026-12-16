@@ -1,37 +1,67 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EVS — War of the Elves and Sauron</title><link rel="stylesheet" href="strategic.css">
-</head><body>
+</head><body class="campaign-shell">
 <header class="mast">
- <div class="brand"><div class="eyebrow">SECOND AGE · GRAND CAMPAIGN</div><h1>War of the Elves and Sauron</h1><div class="subtle">EVS v65a · Offline campaign alpha</div></div>
- <div class="session"><div class="date" id="date">No campaign loaded</div><div class="toolbar"><button id="start" disabled>New campaign</button><button id="save" disabled>Export save</button><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label></div></div>
+ <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v66a</div></div>
+ <div class="session"><div class="toolbar"><button id="start" disabled>New campaign</button><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label><button id="save" disabled>Export save</button></div></div>
 </header>
 <section class="command" aria-label="Campaign controls">
+ <div class="date-block"><span class="subtle">Campaign date</span><div class="date" id="date">No campaign loaded</div></div>
  <label>Control <select id="actor" disabled><option value="">Referee (all factions)</option></select></label>
  <label>Diplomatic reference <select id="reference" disabled><option>Lindon</option></select></label>
- <div class="turn-controls"><button id="advance" disabled>Preview next month</button><button id="confirm" disabled>Commit preview</button><button id="cancel" disabled>Cancel</button></div>
- <span id="status" role="status">Loading the local engine…</span>
+ <div class="command-actions"><button id="alerts-toggle" aria-controls="alerts-panel">Alerts <span id="alert-count" class="badge">0</span></button><button id="advance" class="primary" disabled>Preview next month</button></div>
 </section>
-<nav class="jump-nav" aria-label="Campaign sections"><a href="#map">Map</a><a href="#orders-panel">Orders</a><a href="#diplomacy-panel">Diplomacy</a><a href="#battle-panel">Battle desk</a><a href="#management-panel">Management</a><a href="verify.html" target="_blank" rel="noopener">Diagnostics</a></nav>
-<div class="banner" id="warning">Provisional Second Age geography: terrain is derived from the existing raster screen; colours represent scenario control, not verified historical borders.</div>
-<main class="layout">
- <section class="map-panel" aria-label="Strategic map">
-  <nav class="modes" aria-label="Map modes" id="modes"></nav>
+<nav class="workspace-nav" id="workspace-nav" aria-label="Campaign workspaces">
+ <div class="workspace-tabs">
+  <button id="ws-map" aria-pressed="true">Map</button><button id="ws-military" aria-pressed="false">Military</button><button id="ws-diplomacy" aria-pressed="false">Diplomacy</button><button id="ws-economy" aria-pressed="false">Economy &amp; logistics</button><button id="ws-battles" aria-pressed="false">Battles</button><button id="ws-management" aria-pressed="false">Management</button>
+ </div>
+ <div class="view-tools"><button id="map-toggle" aria-controls="map-panel" aria-expanded="true">Expand panel</button><button id="dock-toggle" aria-controls="dock" aria-expanded="true">Hide panel</button></div>
+</nav>
+<main class="layout workspace-layout" id="layout">
+ <section class="map-panel" id="map-panel" aria-label="Strategic map">
+  <div class="map-top">
+   <nav class="modes" aria-label="Map modes" id="modes"></nav>
+   <div class="search-panel map-search"><label for="search" class="sr">Find a faction, army, settlement or axial coordinates</label><input id="search" type="search" placeholder="Search map…" disabled autocomplete="off"><div id="results" class="results" aria-live="polite"></div></div>
+  </div>
   <div class="map-wrap">
    <canvas id="map" tabindex="0" aria-label="Interactive hex map of Middle-earth. Drag or use arrow keys to pan; use plus and minus to zoom. Select any hex or use the search panel."></canvas>
    <div class="map-tools" aria-label="Map navigation"><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="fit" title="Fit entire map">Fit</button><button id="locate" disabled title="Focus selected location">Focus</button></div>
    <div class="map-caption"><span id="mode-title">Terrain</span><span id="scale">12 miles per hex</span></div>
   </div>
-  <div class="map-footer">Drag to pan · scroll to zoom · square: settlement · circle: army · red ring: hostile contact. Click a marker or a hex to inspect it.</div>
-  <div id="legend" class="legend" aria-label="Map legend"></div><p id="access-legend" hidden class="access-legend"></p><section class="order-panel" id="orders-panel"><h2>Strategic orders</h2><p class="subtle">Choose an army or settlement on the map, then choose an order. Preview before committing. Gold route = affordable or selected steps; dashed = remaining route.</p><button id="use-selection" disabled>Use inspected location / army</button><div id="order-editor"></div><pre id="order-summary" hidden aria-live="polite"></pre><div id="local-order-controls" class="local-controls" hidden><button id="local-order-commit" class="primary">Commit order</button><button id="local-order-cancel">Cancel preview</button></div></section><section class="order-panel" id="diplomacy-panel"><h2>Diplomacy and neutral nations</h2><p class="subtle">Referee decisions, not automatic allegiance. A proposal can be refused, conditional, or accepted. Terms are commitments; only explicit rights and war/alliance changes execute automatically. Actual troops, tribute and food must be moved through strategic orders.</p><div id="diplomacy-editor"></div></section><section class="order-panel" id="battle-panel"><h2>Battle desk</h2><p class="subtle">Reserve actual armies, play Lost Battles or export tabletop rosters, assess physical fates, and post a settlement exactly once.</p><div id="battle-editor"></div><div id="local-battle-controls" class="local-controls" hidden><pre id="battle-summary"></pre><button id="local-battle-commit" class="primary">Commit battle preview</button><button id="local-battle-cancel">Cancel preview</button></div></section><section class="order-panel" id="management-panel"><h2>Campaign management</h2><div id="management-editor"></div></section>
+  <p id="access-legend" hidden class="access-legend"></p>
+  <details class="map-legend" open><summary>Map legend <span class="subtle">■ settlement · ● army · red ring: contact</span></summary><div id="legend" class="legend" aria-label="Map legend"></div></details>
  </section>
- <aside class="side-panel">
-  <section class="panel search-panel"><h2>Find a location</h2><label for="search" class="sr">Search for a faction, army, settlement or axial coordinates</label><input id="search" placeholder="Eregion, army-home-06, 76,19…" disabled autocomplete="off"><div id="results" class="results" aria-live="polite"></div></section>
-  <section class="panel"><div class="panel-head"><h2 id="detail-title">Campaign overview</h2><button id="overview" disabled>Overview</button></div><div id="details"><p>Start a new S.A. 1693 campaign or import an existing save.</p></div></section>
-  <section class="panel"><h2>Campaign alerts <span id="alert-count" class="badge">0</span></h2><div id="alerts"><p>No campaign loaded.</p></div></section>
+ <aside class="dock" id="dock" aria-label="Campaign workspace panel">
+  <header class="dock-head">
+   <div class="dock-title-row"><h2 id="dock-title">Map</h2><label class="width-control" title="Adjust workspace panel width">Panel width <input id="dock-width" type="range" min="32" max="62" value="41" aria-label="Workspace panel width"></label></div>
+   <nav class="dock-tabs" aria-label="Workspace views">
+    <button id="pane-inspect" aria-pressed="true">Inspector</button>
+    <button id="pane-orders" aria-pressed="false">Orders</button>
+    <button id="pane-diplomacy" aria-pressed="false" hidden>Negotiation</button>
+    <button id="pane-battle" aria-pressed="false" hidden>Battle desk</button>
+    <button id="pane-records" aria-pressed="false" hidden>Records</button>
+    <button id="pane-alerts" aria-pressed="false" hidden>Alerts</button>
+   </nav>
+   <div id="selection-context" class="selection-context" hidden></div>
+  </header>
+  <div id="dock-content" class="dock-content">
+   <section class="workspace-pane" id="inspector-panel">
+    <div class="panel-head"><h2 id="detail-title">Campaign overview</h2><button id="overview" disabled>Overview</button></div><div id="details"><p>Start a new S.A. 1693 campaign or import an existing save.</p></div>
+   </section>
+   <section class="workspace-pane order-panel" id="orders-panel" hidden><h2>Strategic orders</h2><button id="use-selection" disabled>Use inspected location / army</button><div id="order-editor"></div></section>
+   <section class="workspace-pane order-panel" id="diplomacy-panel" hidden><h2>Diplomatic decisions</h2><p class="subtle">Negotiated commitments are recorded by the referee. Only explicit rights and political changes take effect automatically.</p><div id="diplomacy-editor"></div></section>
+   <section class="workspace-pane order-panel" id="battle-panel" hidden><h2>Battle desk</h2><div id="battle-editor"></div></section>
+   <section class="workspace-pane order-panel" id="management-panel" hidden><h2 id="records-heading">Campaign records</h2><div id="management-editor"></div></section>
+   <section class="workspace-pane" id="alerts-panel" hidden><h2>Campaign alerts</h2><div id="alerts"><p>No campaign loaded.</p></div><div id="advisory-alerts"></div></section>
+  </div>
  </aside>
 </main>
-<footer>Offline · no external assets or network needed · manual faction/referee control · portable alpha · browser acceptance pending. Export a save before closing.</footer>
+<section id="preview-tray" class="preview-tray" hidden aria-label="Pending campaign preview">
+ <div class="preview-head"><h2 id="preview-title">Pending preview</h2><span>Not yet committed</span><div class="turn-controls"><button id="confirm" class="primary" disabled>Commit preview</button><button id="cancel" disabled>Cancel preview</button></div></div>
+ <pre id="order-summary" hidden aria-live="polite"></pre>
+</section>
+<footer class="status-footer"><span id="status" role="status">Loading the local engine…</span><details class="campaign-info"><summary>Campaign information</summary><div id="warning">Provisional Second Age geography.</div><p>Offline · manual referee control · export a JSON save before closing.</p><a href="verify.html" target="_blank" rel="noopener">Diagnostics</a></details></footer>
 <script src="runtime.js"></script><script src="engine-tactical.js"></script><script src="engine-campaign.js"></script><script src="data-ledger.js"></script><script src="data-geography.js"></script>
 <script src="data-map.js"></script>
 <script src="data-hydro.js"></script><script src="data-prices.js"></script><script src="map_model.js"></script><script src="map_view.js"></script><script src="strategic_orders.js"></script><script src="diplomacy_ui.js"></script><script src="battle_ui.js"></script><script src="management_ui.js"></script><script src="strategic_ui.js"></script>

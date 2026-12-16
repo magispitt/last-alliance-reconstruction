@@ -111,7 +111,7 @@ function create(panel,hooks){
   const changed=w!==base;const refresh=active!==shown;base=w;shown=active;context=sel;
   if(changed)render();else if(refresh)renderProfiles();
   if(changed||refresh)renderRecord();
-  localPreview.replaceChildren();if(w&&active!==w&&active?.state.events.at(-1)?.kind==="diplomacy"){let pre=el("pre",root.EVSOrders.summarize(w,active));pre.className="dip-preview";localPreview.append(el("h3","UNCOMMITTED DIPLOMATIC DECISION"),pre,btn("Commit diplomatic preview",hooks.commit),btn("Cancel diplomatic preview",hooks.cancel))}
+  localPreview.replaceChildren();if(w&&active!==w&&active?.state.events.at(-1)?.kind==="diplomacy"){localPreview.append(el("h3","UNCOMMITTED DIPLOMATIC DECISION"),el("p","Review the shared preview below the workspaces. Commit or cancel there."))}
   const locked=!w||w.actor!==null||pending;actions.disabled=locked;use.disabled=locked||!sel;submitButton.disabled=locked;for(const n of body.querySelectorAll("input,select,button,textarea"))n.disabled=locked;
   if(w?.actor!==null&&w)notice.textContent="Switch to Referee to adjudicate both parties.";
  }

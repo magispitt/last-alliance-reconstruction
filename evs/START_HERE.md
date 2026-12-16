@@ -1,6 +1,10 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## Current browser checkpoint — v65a (2026-12-16)
+## Current browser checkpoint — v66a (2026-12-16)
+
+**Owner-approved interface restructuring.** [Portable ZIP](releases/EVS-v66a-offline.zip); [workspace report](runs/2026-12-16-v66a-workspaces.md); [player instructions](browser/README.md). Six workspaces, persistent desktop map, resizable/collapsible panel, focused army/settlement registers, inspector meters and expandable provenance, a shared preview tray and linked month review. Existing strategic, diplomatic and battle editors remain authoritative. Map, data, roster, blocked edges, engine, and v64a genesis revision preserved; v64a/v65a campaign exports can be imported unchanged. Actual desktop browser acceptance remains pending. No CI or main changes.
+
+## Previous browser checkpoint — v65a (2026-12-16)
 
 **Playtest usability pass.** [Portable ZIP](releases/EVS-v65a-offline.zip); [blocked-edge audit](runs/2026-12-16-v65a-blocked-edge-audit.md); [player instructions](browser/README.md). Improved movement and passage diagnostics, optional entry-denial overlay, contextual orders, named and filterable troop lots, capacity feedback, immediately calculated diplomatic outcomes, and nearby preview/confirmation controls. No gameplay rules, map data, roster, or genesis revision changed. v64a saves are compatible; do not restart solely for this release. Focused form tests, all 36 dice combinations, actual opening/march and save replay passed in isolated JavaScript execution; actual desktop browser acceptance remains pending. No CI or main changes.
 

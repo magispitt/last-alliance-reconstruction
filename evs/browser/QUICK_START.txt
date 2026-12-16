@@ -1,32 +1,38 @@
-WAR OF THE ELVES AND SAURON — EVS v65a portable alpha
+WAR OF THE ELVES AND SAURON — EVS v66a portable alpha
 Second Age 1693–1701 | Manual grand campaign
 
-1. Extract the entire EVS-v65a-offline.zip into a folder you can keep.
+1. Extract the entire EVS-v66a-offline.zip into a folder you can keep.
 2. Double-click index.html (open in a modern desktop browser).
 3. Click New campaign and allow the restored map time to initialize.
    The opening is March S.A. 1693. Old saves keep their old geography;
-   v64a saves continue in v65a. Start fresh only if you need the v64a geography.
+   v64a/v65a saves continue in v66a. Start fresh only if you need v64a geography.
 4. Use Referee to control both sides; select a faction for its own orders.
-5. Find Ost-in-Edhil, Eregion or Mordor using the search box. Select armies
-   and settlements on the map for contextual orders. Use the grouped Orders
-   menu for other actions. March previews explain passage and terrain failures;
+5. Use the workspace tabs: Map, Military, Diplomacy, Economy & logistics,
+   Battles and Management. Military and Economy open focused army and
+   settlement registers. Select a location on the map or search above it;
+   contextual buttons open the Orders view. Use the grouped Orders menu for
+   other actions. The map remains visible on desktop; Expand panel gives the
+   active workspace more room, Hide panel enlarges the map. March previews
+   explain passage and terrain failures;
    enable the denied-passage overlay if needed. Recruit lots have named roles,
    search, domain filters and capacity feedback. Diplomacy shows the dice outcome
    immediately; preview and commit it to record the result.
-6. Preview orders, read the consequences, then Commit preview or Cancel.
-   Preview next month advances time only after you confirm it.
-7. At a hostile contact, use Battle desk as Referee. Reserve real physical
+6. Preview orders and review the shared preview tray below the workspaces.
+   Switch workspaces without losing the preview; Commit preview or Cancel
+   in the tray. Preview next month opens Management's projected month report
+   and advances only after confirmation.
+7. At a hostile contact, use the Battles workspace as Referee. Reserve real physical
    troops, play native Lost Battles (manual/AI), or export an SBG/WotR
    roster for external tabletop play. Record physical fates, finalize
    all scopes and reserves, then commit a settlement. Retreat, occupation
    and recovery remain separate strategic orders.
-8. Campaign management includes army, faction, settlement, roster,
+8. Management includes army, faction, settlement, roster,
    recovery, custody, battle and journal views. Export save regularly.
    Import save replays and validates the whole committed campaign.
    Optional browser-local autosave/checkpoints may not work for file://
    in every browser. Keep portable JSON saves as your backup.
-9. Read README.md for detailed player instructions. The Diagnostics link
-   opens verify.html; it runs disposable engine tests only.
+9. Read README.md for detailed player instructions. The Diagnostics link in
+   Campaign information opens verify.html; it runs disposable engine tests only.
 
 NO installation, account, network connection, server, Node.js or Git
 is required to play the extracted files. Keep all files together.

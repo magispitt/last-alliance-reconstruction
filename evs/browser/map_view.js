@@ -7,7 +7,7 @@ function create(canvas,onSelect,onViewport){
  const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas 2D unavailable");
  let model=null,mode="terrain",ref="Lindon",selection=null,v=null,width=1,height=1,markers=[],frame=0,drag=null,planned=[],affordable=[],accessActor=null,accessInfo=null;
  function resize(){
-  const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),dpr=Math.min(2,root.devicePixelRatio||1);
+  const r=canvas.getBoundingClientRect();if(r.width<2||r.height<2)return;const w=r.width,h=r.height,dpr=Math.min(2,root.devicePixelRatio||1);
   if(v){v={...v,x:v.x+(w-width)/2,y:v.y+(h-height)/2}}
   width=w;height=h;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   if(model&&!v)v=M.fit(model.bounds,width,height);draw()
