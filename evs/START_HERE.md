@@ -283,3 +283,7 @@ Current work: ZIP inspected; research continuity note and compact numerical base
 
 ## 2026-12-16 — v70a infrastructure-first deployment
 [Offline player](releases/EVS-v70a-offline.zip) and [run report](runs/2026-12-16-v70a-infrastructure-first-deployment.md). Enable logistics, Infrastructure first, create fixed-region operation, leave eligible real builders unassigned, survey whole-army operation supply network, review and approve. Construction and freight commissioning precede army release. Five months safe waiting for entire coalition, and small actual five-month Gundabad arrival passed; full coalition arrival still outstanding. No milestone 3 work.
+
+
+## 2026-12-16 — v71a logistics coordination
+[Offline player](releases/EVS-v71a-offline.zip) and [run report](runs/2026-12-16-v71a-logistics-coordination.md). Authorized builder recovery, staggered departures, current ration-first allocation and complete legal corridor replanning. Rhun: all 129 planned depots physically completed, first freight commission 1,005,300/1,183,140 delivered. Full-coalition arrival acceptance remains outstanding. No automation milestone 3 work.

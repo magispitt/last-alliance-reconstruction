@@ -1,0 +1,87 @@
+{
+  "turn": 44,
+  "requested": 1183140,
+  "delivered": 1005300,
+  "policies": 18,
+  "actualEvents": 283,
+  "stop": null,
+  "risk": [],
+  "allocated": [
+    [
+      "98,-32",
+      100000,
+      97000
+    ],
+    [
+      "102,-33",
+      100000,
+      76000
+    ],
+    [
+      "101,-33",
+      100000,
+      76000
+    ],
+    [
+      "100,-33",
+      100000,
+      94000
+    ],
+    [
+      "99,-33",
+      100000,
+      97300
+    ],
+    [
+      "98,-33",
+      100000,
+      97000
+    ],
+    [
+      "97,-32",
+      100000,
+      97000
+    ],
+    [
+      "103,-34",
+      100000,
+      67000
+    ],
+    [
+      "102,-34",
+      100000,
+      76000
+    ],
+    [
+      "101,-34",
+      100000,
+      76000
+    ],
+    [
+      "100,-34",
+      100000,
+      92860
+    ],
+    [
+      "99,-34",
+      83140,
+      59140
+    ]
+  ],
+  "bufferTotal": 1005300,
+  "seconds": 7.853,
+  "issues": [
+    "Recurring freight-2: no permitted stocked relay chain or shared edge capacity (24000 remaining)",
+    "Recurring freight-3: no permitted stocked relay chain or shared edge capacity (24000 remaining)",
+    "Recurring freight-4: no permitted stocked relay chain or shared edge capacity (24000 remaining)",
+    "Recurring freight-5: no permitted stocked relay chain or shared edge capacity (24000 remaining)",
+    "Recurring freight-6: no permitted stocked relay chain or shared edge capacity (7140 remaining)",
+    "Recurring freight-8: no permitted stocked relay chain or shared edge capacity (24000 remaining)",
+    "Recurring freight-9: no permitted stocked relay chain or shared edge capacity (6000 remaining)",
+    "Recurring freight-1: no permitted stocked relay chain or shared edge capacity (33000 remaining)",
+    "Recurring freight-11: no permitted stocked relay chain or shared edge capacity (2700 remaining)",
+    "Recurring freight-15: no permitted stocked relay chain or shared edge capacity (3000 remaining)",
+    "Recurring freight-16: no permitted stocked relay chain or shared edge capacity (3000 remaining)",
+    "Recurring freight-18: no permitted stocked relay chain or shared edge capacity (3000 remaining)"
+  ]
+}

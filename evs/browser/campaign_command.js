@@ -118,7 +118,7 @@ function execute(w,only=null,hooks=null){
  function apply(o,e){current=E.order(current,{...e,reason:"Campaign command "+o.id+" ("+o.kind+"): "+o.name});commands++}
  function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(d.stock,g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
  for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0))){
-  for(let m of o.members){
+  for(let m of (hooks?.members?hooks.members(current,o):o.members)){
    if(hooks?.stop())break;
    let s=current.state,a=by(o.kind==="mobilize"?s.sites:s.groups,m.id);if(!a||a.owner!==m.owner){issues.push(o.name+" · "+m.id+": participant missing or changed ownership");continue}
    if(o.kind==="mobilize"){
@@ -142,7 +142,7 @@ function execute(w,only=null,hooks=null){
      if(p.arrived){push(o,m.id,"At objective "+a.hex);break}
      if(p.retreat){apply(o,{kind:"retreat",group:m.id,to:p.retreat});push(o,m.id,"Retreated to "+p.retreat);continue}
      if(p.problem){issues.push(o.name+" · "+m.id+": "+p.problem);break}
-     apply(o,{kind:"march",group:m.id,path:p.segment});
+     apply(o,{kind:"march",group:m.id,path:p.segment});if(hooks?.onMarch)current=hooks.onMarch(current,planned,m.id,p);
      let next=by(current.state.groups,m.id);push(o,m.id,"Marched "+p.spent+" MP to "+next.hex+" ("+Math.floor(next.stock/S().demand(current.state,next))+" ration-days remain)");
      let z=O.accessDiagnostic(current.state,next.owner);if(blockedGroup(current.state,next,z)){issues.push(o.name+" · "+m.id+": hostile contact at "+next.hex+" — resolve battle/siege before continuing");break}
      if(hooks?.managed(o))current=hooks.after(current,o,m.id);else local(o,m.id);

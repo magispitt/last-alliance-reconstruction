@@ -61,3 +61,6 @@ v69a: In Diplomacy / permissions, explicitly authorize foreign depot constructio
 
 
 v70a: Enable logistics and Infrastructure first, create a standing fixed-region operation, leave authorized builders unassigned, open Logistics / Survey operation supply network, approve a complete survey, then preview and commit monthly preparation. Watch Deployment readiness. Field armies wait for built depots, actual freight commissioning and ration buffers. The referee can cancel a network without deleting physical depots. Preview regional splitting before survey if needed.
+
+
+v71a: Logistics settings now include repair stalled construction, stagger departures, ration-first allocation and automatically replan inadequate approved corridors. The defaults are protected. Review the recorded current-month departure reservations and replan results in Logistics. Existing rights and explicit approvals continue to govern construction and freight.
