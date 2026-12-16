@@ -229,7 +229,7 @@ el("overview").addEventListener("click",()=>{selection=null;map.setSelection(nul
 el("zoom-in").addEventListener("click",()=>map.zoom(1.4));el("zoom-out").addEventListener("click",()=>map.zoom(1/1.4));el("fit").addEventListener("click",()=>map.reset());el("locate").addEventListener("click",()=>map.jump(location(selection)));
 el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm("Replace this campaign? Export your save first if needed."))return;const candidate=E.open();replaceWorkspace(candidate);msg("March S.A. 1693 campaign created.")},true));
 el("advance").addEventListener("click",()=>perform(()=>{
- const r=(w.logistics||w.command?.operations.some(o=>!o.paused))?root.EVSLogistics.run(w):{next:w,commands:0,results:[],issues:[]};
+ const r=root.EVSLogistics.run(w);
  let month,stop=null;if(r.stop){if(!r.commands)throw Error(r.stopReason??"Supply preview stopped without progress");month=r.next;stop=r.stopReason??"Logistics preview stopped";}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
  trial=month;const commandText=r.commands||r.issues.length?root.EVSCommand.summary(r)+"\n\n":"";
  el("order-summary").textContent=commandText+(stop?"Month not advanced: "+stop+"\nCommit the proposed orders to resolve the interruption.":root.EVSOrders.summarize(r.next,trial));el("order-summary").hidden=false;

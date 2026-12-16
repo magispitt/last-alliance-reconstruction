@@ -275,3 +275,7 @@ Independent asset tests: Harad 0.25/1/2 mumak per 1000 ordinary personnel; Khand
 3. Independently verify primary sources and record URL/edition, date, count, numerator/denominator, context, reliability and applicability; no invented sources or false precision. Map only eligible profiles, flag unmet targets.
 4. Reproduce original optimizer outputs before changing weights; separate scenario cases from adopted assumptions, preserve regional population/point/manpower and fixed hosts unless explicitly approved. Validate totals, rare/common, company size, heroes, F/F target legality, economic stress and support requirements. Publish updated rosters and diffs only after tests.
 Current work: ZIP inspected; research continuity note and compact numerical baseline prepared; no roster regenerated, no source-verified new quantitative changes, no live campaign change.
+
+
+## 2026-12-16 — v69a incremental automation milestone 2
+[Offline player](releases/EVS-v69a-offline.zip) and [run report](runs/2026-12-16-v69a-logistics-network.md). Explicit foreign depot rights, automatic physical corridor builders and capacity surveys, fixed-path recurring freight, ration-aware staging and all-force ration holds. Full all-standing coalition acceptance has not passed; prepare independent corridors before concentration. No milestone 3 work begun.

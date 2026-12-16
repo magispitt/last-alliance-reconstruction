@@ -530,11 +530,11 @@ const cohort=(s,id)=>s.cohorts.find(c=>c.id===id),lot=(s,id)=>s.lots.find(l=>l.i
 function validate(s){
  ok(s?.schema==="EVS-unified-roster-v1"&&nat(s.day)&&txt(s.genesis?.assumption),"invalid persistent state");
  for(let a of [s.cohorts,s.lots,s.battles,s.plans,s.events])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"invalid or duplicate identities");
- let totals=new Map(),reserved=new Set();
- for(let b of s.battles){B.validate(b.manifest);ok(b.id===b.manifest.battleId&&["reserved","settled","cancelled"].includes(b.status),"bad battle reservation");if(b.status==="reserved"){ok(b.allocations.length===b.manifest.components.length&&new Set(b.allocations.map(a=>a.componentId)).size===b.allocations.length,"bad reservation components");for(let a of b.allocations){let c=b.manifest.components.find(c=>c.id===a.componentId),l=lot(s,a.lotId);ok(c&&l&&l.status==="committed"&&l.quantity===c.quantity&&l.cohortId===componentCohort(c)&&l.battleId===b.id&&!reserved.has(l.id),"reservation mismatch");reserved.add(l.id)}}}
- for(let l of s.lots){let c=cohort(s,l.cohortId);ok(c&&pos(l.quantity)&&txt(l.owner)&&txt(l.custodian)&&(["inactive","committed"].includes(l.status)||B.allowed(c.domain).includes(l.status)),"invalid physical lot");ok((l.status==="committed")===reserved.has(l.id),"orphan commitment");ok(l.status==="captured"||l.owner===l.custodian,"noncaptured custody mismatch");totals.set(c.id,(totals.get(c.id)??0)+l.quantity)}
+ let totals=new Map(),reserved=new Set(),cohortIx=new Map(s.cohorts.map(c=>[c.id,c])),lotIx=new Map(s.lots.map(l=>[l.id,l]));
+ for(let b of s.battles){B.validate(b.manifest);ok(b.id===b.manifest.battleId&&["reserved","settled","cancelled"].includes(b.status),"bad battle reservation");if(b.status==="reserved"){ok(b.allocations.length===b.manifest.components.length&&new Set(b.allocations.map(a=>a.componentId)).size===b.allocations.length,"bad reservation components");for(let a of b.allocations){let c=b.manifest.components.find(c=>c.id===a.componentId),l=lotIx.get(a.lotId);ok(c&&l&&l.status==="committed"&&l.quantity===c.quantity&&l.cohortId===componentCohort(c)&&l.battleId===b.id&&!reserved.has(l.id),"reservation mismatch");reserved.add(l.id)}}}
+ for(let l of s.lots){let c=cohortIx.get(l.cohortId);ok(c&&pos(l.quantity)&&txt(l.owner)&&txt(l.custodian)&&(["inactive","committed"].includes(l.status)||B.allowed(c.domain).includes(l.status)),"invalid physical lot");ok((l.status==="committed")===reserved.has(l.id),"orphan commitment");ok(l.status==="captured"||l.owner===l.custodian,"noncaptured custody mismatch");totals.set(c.id,(totals.get(c.id)??0)+l.quantity)}
  for(let c of s.cohorts)ok(pos(c.quantity)&&totals.get(c.id)===c.quantity,"cohort not conserved "+c.id);
- let pending=new Map();for(let p of s.plans){ok(["pending","applied","cancelled"].includes(p.status)&&pos(p.quantity)&&nat(p.due),"bad recovery plan");if(p.status==="pending"){let l=lot(s,p.lotId);ok(l&&["wounded","regrouping","damaged"].includes(l.status)&&l.status===p.from&&p.due>=s.day,"invalid pending recovery");pending.set(l.id,(pending.get(l.id)??0)+p.quantity);ok(pending.get(l.id)<=l.quantity,"scheduled cohort overdraw")}}
+ let pending=new Map();for(let p of s.plans){ok(["pending","applied","cancelled"].includes(p.status)&&pos(p.quantity)&&nat(p.due),"bad recovery plan");if(p.status==="pending"){let l=lotIx.get(p.lotId);ok(l&&["wounded","regrouping","damaged"].includes(l.status)&&l.status===p.from&&p.due>=s.day,"invalid pending recovery");pending.set(l.id,(pending.get(l.id)??0)+p.quantity);ok(pending.get(l.id)<=l.quantity,"scheduled cohort overdraw")}}
  ok(s.events.every((e,i)=>nat(e.day)&&e.day<=s.day&&(!i||e.day>=s.events[i-1].day)&&txt(e.reason)),"invalid journal");return true
 }
 function begin(s,e,kind){
@@ -856,7 +856,9 @@ const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 const defaults={monthDays:30,movement:30,terrainCost:terrain,roadCost:1,personFood:1,creatureFood:2,hardwareFood:0,attritionPermille:20,freightRange:12,edgeFreight:100000};
 const hexId=(q,r)=>q+","+r,dist=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));
-const find=(a,id)=>a.find(x=>x.id===id),H=(s,id)=>find(s.hexes,id),G=(s,id)=>find(s.groups,id),D=(s,id)=>find(s.sites,id),C=(s,id)=>find(s.roster.cohorts,id),L=(s,id)=>find(s.roster.lots,id);
+const indexes=new WeakMap(),places=new WeakMap();
+function ix(a){if(!Object.isFrozen(a))return new Map(a.map(x=>[x.id,x]));let m=indexes.get(a);if(!m){m=new Map(a.map(x=>[x.id,x]));indexes.set(a,m)}return m}
+const find=(a,id)=>Object.isFrozen(a)?ix(a).get(id):a.find(x=>x.id===id),H=(s,id)=>find(s.hexes,id),G=(s,id)=>find(s.groups,id),D=(s,id)=>find(s.sites,id),C=(s,id)=>find(s.roster.cohorts,id),L=(s,id)=>find(s.roster.lots,id);
 const groupPlace=id=>"group:"+id,sitePlace=id=>"site:"+id,fieldPlace=id=>"field:"+id;
 function screenMap(csv){
  let rows=csv.trim().split(/\r?\n/);ok(rows.shift()==="column,row,terrain","unexpected terrain screen header");
@@ -867,16 +869,19 @@ function screenMap(csv){
   let r=v-(q%2)-Math.floor(q/2);return {id:hexId(q,r),q,r,terrain:t,owner:null,sourceColumn:q,sourceRow:v,evidence:"TA3019 raster screen; SA terrain and ownership unadjudicated"}});
 }
 function relation(s,a,b){if(a===b)return "allied";return s.relations.find(x=>x.a===a&&x.b===b||x.a===b&&x.b===a)?.kind??"neutral"}
+// Construction is a separate, explicit and revocable grant; owner retains the depot.
+function constructionFriend(s,actor,owner){return actor===owner||owner!==null&&!hostile(s,actor,owner)&&s.permissions.some(p=>p.actor===actor&&p.owner===owner&&p.transit&&p.supply&&p.construction===true)}
 const hostile=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="hostile";
 const friendly=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="allied";
 // Explicit neutral supply access permits manual transfers; automatic monthly draws remain allied-only.
 const supplyFriend=(s,a,b)=>friendly(s,a,b)||a!==null&&b!==null&&!hostile(s,a,b)&&s.permissions.some(p=>p.actor===a&&p.owner===b&&p.supply);
 function access(s,a,h,freight=false){return h.owner===a||friendly(s,a,h.owner)||h.owner===null&&!freight||!freight&&hostile(s,a,h.owner)||s.permissions.some(p=>p.actor===a&&p.owner===h.owner&&(freight?p.supply:p.transit))}
-function groupLots(s,id){return s.roster.lots.filter(l=>l.place===groupPlace(id))}
+function lotsAt(s,p){let a=s.roster.lots;if(!Object.isFrozen(a))return a.filter(l=>l.place===p);let m=places.get(a);if(!m){m=new Map();for(let l of a){let v=m.get(l.place)??[];v.push(l);m.set(l.place,v)}places.set(a,m)}return m.get(p)??[]}
+function groupLots(s,id){return lotsAt(s,groupPlace(id))}
 const aboard=l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status);
 function lotDemand(s,ls){return sum(ls.filter(aboard),l=>{let c=C(s,l.cohortId);return l.quantity*(c.domain==="personnel"?s.rules.personFood:c.domain==="creature"?s.rules.creatureFood:c.domain==="hardware"?s.rules.hardwareFood:0)})}
 function demand(s,g){return lotDemand(s,groupLots(s,g.id))}
-const siteLots=(s,id)=>s.roster.lots.filter(l=>l.place===sitePlace(id));
+const siteLots=(s,id)=>lotsAt(s,sitePlace(id));
 const defended=(s,d)=>siteLots(s,d.id).some(l=>l.owner===d.owner&&l.status==="ready"&&["personnel","creature"].includes(C(s,l.cohortId).domain));
 function present(s,g){return groupLots(s,g.id).some(l=>aboard(l)&&l.status!=="captured")}
 function combatReady(s,g){return groupLots(s,g.id).some(l=>{let c=C(s,l.cohortId);return l.status==="ready"&&(c.domain==="personnel"&&!["crew","administrative","marauderCrew"].includes(c.kind)||c.domain==="creature"&&!["pairedMount","draft","mount"].includes(c.kind))})}
@@ -892,11 +897,12 @@ function validate(s){
  for(let a of [s.hexes,s.sites,s.groups,s.sieges,s.engagements,s.events])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"duplicate strategic identity");
  ok(new Set(s.factions).size===s.factions.length&&s.factions.every(txt),"invalid factions");
  ok(s.hexes.every(h=>Number.isSafeInteger(h.q)&&Number.isSafeInteger(h.r)&&h.id===hexId(h.q,h.r)&&Object.hasOwn(s.rules.terrainCost,h.terrain)&&(h.owner===null||s.factions.includes(h.owner))),"invalid hex");
- ok(s.sites.every(d=>H(s,d.hex)&&nat(d.stock)&&nat(d.capacity)&&d.stock<=d.capacity&&nat(d.production)&&nat(d.recruitCap)&&nat(d.recruited)&&d.recruited<=d.recruitCap&&nat(d.fort)&&d.owner===H(s,d.hex).owner&&txt(d.owner))&&new Set(s.sites.map(d=>d.hex)).size===s.sites.length,"invalid site");
- ok(s.groups.every(g=>H(s,g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays),"invalid group");
+ const hexBy=ix(s.hexes),groupBy=new Map(s.groups.map(g=>[g.id,g])),siteBy=new Map(s.sites.map(d=>[d.id,d]));
+ ok(s.sites.every(d=>hexBy.has(d.hex)&&nat(d.stock)&&nat(d.capacity)&&d.stock<=d.capacity&&nat(d.production)&&nat(d.recruitCap)&&nat(d.recruited)&&d.recruited<=d.recruitCap&&nat(d.fort)&&d.owner===hexBy.get(d.hex).owner&&txt(d.owner))&&new Set(s.sites.map(d=>d.hex)).size===s.sites.length,"invalid site");
+ ok(s.groups.every(g=>hexBy.has(g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays),"invalid group");
  ok(s.relations.every(x=>validRelation(s,x))&&new Set(s.relations.map(x=>[x.a,x.b].sort().join("|"))).size===s.relations.length,"invalid relations");
- ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"),"invalid permissions");
- for(let l of s.roster.lots.filter(l=>l.place)){let p=location(s,l.place);ok(p,"orphan physical location");if(l.place.startsWith("group:"))ok(p.owner===(l.status==="captured"?l.custodian:l.owner),"group custody/owner mismatch");if(l.status==="committed")ok(l.place.startsWith("group:")||l.place.startsWith("site:"),"committed outside physical formation")}
+ ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"&&(p.construction===undefined||typeof p.construction==="boolean"&&(!p.construction||p.transit&&p.supply))),"invalid permissions");
+ for(let l of s.roster.lots.filter(l=>l.place)){let p=l.place.startsWith("group:")?groupBy.get(l.place.slice(6)):l.place.startsWith("site:")?siteBy.get(l.place.slice(5)):l.place.startsWith("field:")?hexBy.get(l.place.slice(6)):null;ok(p,"orphan physical location");if(l.place.startsWith("group:"))ok(p.owner===(l.status==="captured"?l.custodian:l.owner),"group custody/owner mismatch");if(l.status==="committed")ok(l.place.startsWith("group:")||l.place.startsWith("site:"),"committed outside physical formation")}
  for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
  for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
@@ -917,9 +923,13 @@ function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b)
 function locked(s,g){return s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))}
 function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===g.hex)||s.sites.some(d=>d.hex===g.hex&&(d.fort>0||defended(s,d))&&hostile(s,g.owner,d.owner))}
 function activeSite(s,d,owner){return d&&d.owner===owner&&!contacts(s).some(c=>c.hex===d.hex)&&!besieged(s,d.id)&&!s.groups.some(g=>g.hex===d.hex&&present(s,g)&&hostile(s,owner,g.owner))}
+// Freeze only deep copies, never mutate or freeze a caller-owned input. Unchanged immutable geometry/genesis can safely be reused between order snapshots.
+const trustedFrozen=new WeakSet();
+function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);function freeze(o){if(o&&typeof o==="object"&&!Object.isFrozen(o)){for(const v of Object.values(o))freeze(v);Object.freeze(o)}return o}freeze(y);trustedFrozen.add(y);return y}
+function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null});t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)?cp(s.hexes):frozenCopy(s.hexes);return t}
 function apply(s,ledger,refs,e){
  validate(s);ok(txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!s.events.some(x=>x.id===e.id),"invalid or repeated strategic order");
- let t=cp(s),seq=0,event=(kind,x={})=>{t.roster=U.apply(t.roster,ledger,refs,kind,{...x,id:key("strategy",e.id,seq++),day:t.day,reason:e.reason})};
+ let t=cloneForOrder(s,e),seq=0,event=(kind,x={})=>{t.roster=U.apply(t.roster,ledger,refs,kind,{...x,id:key("strategy",e.id,seq++),day:t.day,reason:e.reason})};
  const getG=id=>{let g=G(t,id);ok(g&&!locked(t,g),"unknown or locked group");return g},getD=id=>{let d=D(t,id);ok(d,"unknown site");return d};
  const place=moves=>{if(moves.length)event("place",{moves})};
  const consume=(g,n)=>{let paid=Math.min(g.stock,n);g.stock-=paid;t.food.consumed+=paid;return n-paid};
@@ -946,8 +956,8 @@ function apply(s,ledger,refs,e){
   ok(!t.sieges.some(z=>z.status==="active"&&[z.attacker,D(t,z.site).owner].includes(e.a)&&[z.attacker,D(t,z.site).owner].includes(e.b)),"lift siege first");t.relations=t.relations.filter(y=>![y.a,y.b].includes(x.a)||![y.a,y.b].includes(x.b));t.relations.push(x);break
  }
  case "permission":{
-  live();ok(t.factions.includes(e.actor)&&t.factions.includes(e.owner)&&e.actor!==e.owner&&typeof e.transit==="boolean"&&typeof e.supply==="boolean"&&txt(e.evidence),"invalid transit permission");
-  t.permissions=t.permissions.filter(p=>p.actor!==e.actor||p.owner!==e.owner);t.permissions.push({actor:e.actor,owner:e.owner,transit:e.transit,supply:e.supply});break
+  live();ok(t.factions.includes(e.actor)&&t.factions.includes(e.owner)&&e.actor!==e.owner&&typeof e.transit==="boolean"&&typeof e.supply==="boolean"&&(e.construction===undefined||typeof e.construction==="boolean"&&(!e.construction||e.transit&&e.supply&&!hostile(t,e.actor,e.owner)))&&txt(e.evidence),"invalid transit/supply/construction permission");
+  t.permissions=t.permissions.filter(p=>p.actor!==e.actor||p.owner!==e.owner);t.permissions.push({actor:e.actor,owner:e.owner,transit:e.transit,supply:e.supply,...(e.construction===undefined?{}:{construction:e.construction})});break
  }
  case "draft":{
   let d=getD(e.site);ok(activeSite(t,d,e.faction)&&txt(e.evidence),"draft acquisition needs controlled site and evidence");event("draft",{stockId:e.stockId,faction:e.faction,quantity:e.quantity,evidence:e.evidence});
@@ -972,8 +982,8 @@ function apply(s,ledger,refs,e){
   for(let p of [e.from,e.to])if(p.startsWith("group:"))getG(p.slice(6));relocate(e.moves,e.from,e.to,a.owner,["ready","regrouping","wounded","damaged","disabled"]);break
  }
  case "depot":{
-  live();let g=getG(e.group),h=H(t,g.hex);ok(h.owner===g.owner&&!localControl(t,g)&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex");
-  let d={id:e.site,hex:h.id,owner:g.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
+  live();let g=getG(e.group),h=H(t,g.hex);ok(constructionFriend(t,g.owner,h.owner)&&!localControl(t,g)&&!t.groups.some(a=>a.hex===h.id&&hostile(t,h.owner,a.owner)&&present(t,a))&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex and explicit foreign construction rights");
+  let d={id:e.site,hex:h.id,owner:h.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
  }
  case "disband":{
   live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&g.owner===d.owner&&activeSite(t,d,d.owner)&&g.stock+d.stock<=d.capacity,"disband requires secure own site with storage");
@@ -1124,7 +1134,7 @@ function route(s,actor,from,to,{freight=false}={}){
 }
 function replay(ledger,refs,doc){let s=create(ledger,doc.genesis);for(let e of doc.events){let {traversed,halted,...input}=e;s=apply(s,ledger,refs,input)}ok(same(s,doc),"strategic journal/snapshot mismatch");return s}
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={create,validate,apply,replay,view,contacts,route,calendar,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={create,validate,apply,replay,view,contacts,route,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();

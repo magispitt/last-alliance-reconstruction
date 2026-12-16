@@ -124,3 +124,7 @@ node evs/browser/verify_management.cjs
 python evs/browser/browser_smoke.py
 ```
 The last command requires an installed Playwright/Chromium environment and is developer-only. It checks actual offline browser behavior, not historical accuracy. Also manually review visual readability and map navigation at desktop/narrow widths, real checkpoint persistence if available, and portable save import/export. No live campaign is modified by diagnostics. See the release report for executed evidence and what remains unverified.
+
+
+## v69a — logistics automation (incremental)
+Explicit foreign construction rights require supply and transit; sites remain host-owned and create no food. Logistics can survey regional capacity networks, approve real builder assignments, and activate recurring freight after all physical relays exist. Leave eligible construction detachments unassigned before surveying. The global ration hold covers all armies and garrisons by default. Full-coalition concentration remains unverified; see the v69a run report.
