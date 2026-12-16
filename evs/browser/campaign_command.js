@@ -138,7 +138,7 @@ function execute(w,only=null,hooks=null){
    try{
     // Local refills only; no automatic freighting, treaties or fictional stocks.
     if(!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
-    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;let iter=0;while(iter++<12){if(hooks?.stop())break;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);
+    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(hooks?.stop())break;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);
      if(p.arrived){push(o,m.id,"At objective "+a.hex);break}
      if(p.retreat){apply(o,{kind:"retreat",group:m.id,to:p.retreat});push(o,m.id,"Retreated to "+p.retreat);continue}
      if(p.problem){issues.push(o.name+" · "+m.id+": "+p.problem);break}

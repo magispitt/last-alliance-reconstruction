@@ -279,3 +279,7 @@ Current work: ZIP inspected; research continuity note and compact numerical base
 
 ## 2026-12-16 — v69a incremental automation milestone 2
 [Offline player](releases/EVS-v69a-offline.zip) and [run report](runs/2026-12-16-v69a-logistics-network.md). Explicit foreign depot rights, automatic physical corridor builders and capacity surveys, fixed-path recurring freight, ration-aware staging and all-force ration holds. Full all-standing coalition acceptance has not passed; prepare independent corridors before concentration. No milestone 3 work begun.
+
+
+## 2026-12-16 — v70a infrastructure-first deployment
+[Offline player](releases/EVS-v70a-offline.zip) and [run report](runs/2026-12-16-v70a-infrastructure-first-deployment.md). Enable logistics, Infrastructure first, create fixed-region operation, leave eligible real builders unassigned, survey whole-army operation supply network, review and approve. Construction and freight commissioning precede army release. Five months safe waiting for entire coalition, and small actual five-month Gundabad arrival passed; full coalition arrival still outstanding. No milestone 3 work.

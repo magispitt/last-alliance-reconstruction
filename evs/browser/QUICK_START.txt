@@ -58,3 +58,6 @@ For longer routes use Survey relay line, review the necessary controlled hexes, 
 
 
 v69a: In Diplomacy / permissions, explicitly authorize foreign depot construction alongside transit and supply. In Logistics, enable construction, leave real eligible builders unassigned, survey a regional operation network, review capacity and routes, then approve. New depots create no food; month-end ration holds include every force. Full-coalition acceptance remains outstanding.
+
+
+v70a: Enable logistics and Infrastructure first, create a standing fixed-region operation, leave authorized builders unassigned, open Logistics / Survey operation supply network, approve a complete survey, then preview and commit monthly preparation. Watch Deployment readiness. Field armies wait for built depots, actual freight commissioning and ration buffers. The referee can cancel a network without deleting physical depots. Preview regional splitting before survey if needed.
