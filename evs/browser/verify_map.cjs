@@ -1,7 +1,7 @@
 "use strict";
 // Browser-shaped DOM/canvas event harness. Not a real browser or rendering benchmark.
 async function verify(files){
- const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];
+ const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];
  const root={confirm:()=>true,devicePixelRatio:1};let queue=[],painted=0,downloads=[],blob;
  class Elem{
   constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.style={};this.attrs={};this._text="";this.value="";this.disabled=false;this.classList={toggle:(k,v)=>{this.attrs[k]=v}}}
@@ -26,10 +26,10 @@ async function verify(files){
  const requestAnimationFrame=f=>{queue.push(f);return queue.length},ResizeObserver=class{constructor(f){this.f=f}observe(){}},URL={createObjectURL:b=>{blob=b;return "blob:test"},revokeObjectURL(){}},Blob=class{constructor(a){this.text=a.join("")}};
  for(const n of names.slice(0,-1))new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);
  flush();const checks=[],ok=(n,v)=>{if(!v)throw Error(n+" / status: "+ids.status.textContent);checks.push(n)};
- const E=root.EVS,M=root.EVSMapModel,w=E.open(),m=M.make(w,E.context().S);
- ok("all actual hexes, sites, armies indexed",m.hexes.size===20679&&m.sites.size===72&&m.groups.size===31);
+ const E=root.EVS,M=root.EVSMapModel,w=E.open(),initial=E.serialize(w),m=M.make(w,E.context().S);
+ ok("all actual hexes, sites, armies indexed",m.hexes.size===31128&&m.sites.size===72&&m.groups.size===31);
  ok("axial projection round-trips every cell",[...m.hexes.values()].every(h=>M.axial(h.x,h.y).id===h.id));
- const v=M.fit(m.bounds,1100,700);ok("world fits viewport",[...m.hexes.values()].every(h=>{const p=M.screen(v,h);return p.x>0&&p.x<1100&&p.y>0&&p.y<700}));
+ const v=M.fit(m.bounds,1100,700);ok("world fits viewport",[...m.hexes.values()].filter(h=>h.terrain!=="outside").every(h=>{const p=M.screen(v,h);return p.x>0&&p.x<1100&&p.y>0&&p.y<700}));
  ok("hit-test every cell at world fit",[...m.hexes.values()].every(h=>{const p=M.screen(v,h);return M.hit(m,v,p.x,p.y)?.id===h.id}));
  const z=M.zoom(v,3,560,360);ok("zoom preserves cursor world position",Math.abs((560-v.x)/v.k-(560-z.x)/z.k)<1e-9&&Math.abs((360-v.y)/v.k-(360-z.y)/z.k)<1e-9);
  const h=m.hexes.get("76,19"),f=M.focus(v,h,1100,700);ok("focus selects exact target",M.hit(m,f,550,350)?.id===h.id);
@@ -41,10 +41,10 @@ async function verify(files){
  ok("search by name, coordinate, army and faction",M.search(m,"Ost-in-Edhil").some(x=>x.type==="site"&&x.id==="home-06")&&M.search(m,"76,19")[0].type==="hex"&&M.search(m,"army-home-06").some(x=>x.type==="army")&&M.search(m,"Mordor").some(x=>x.type==="faction"&&x.id==="Mordor"));
  ok("opening control accurately indexed",m.changed.size===0&&m.openingOwners.get("76,19")==="Eregion");
  const changed=JSON.parse(JSON.stringify(w));changed.state.hexes.find(h=>h.id==="76,19").owner="Mordor";const changedModel=M.make(changed,E.context().S);ok("control-change display tracks opening without mutating engine",changedModel.changed.has("76,19")&&changedModel.openingOwners.get("76,19")==="Eregion");
- ok("source geography evidence preserved",m.hexes.get("1,0").evidence.includes("raster"));
- ok("no mutation by model",E.serialize(w)===E.serialize(E.open()));
+ ok("source geography evidence preserved",m.hexes.get("1,0").evidence.includes("v42"));
+ ok("no mutation by model",E.serialize(w)===initial);
  ok("launch shell ready",!ids.start.disabled&&ids.status.textContent.includes("Ready"));
- await ids.start.click();flush();ok("opening displayed",ids.date.textContent.includes("March")&&ids.details.textContent.includes("20,679")&&painted>0);
+ await ids.start.click();flush();ok("opening displayed",ids.date.textContent.includes("March")&&ids.details.textContent.includes("31,128")&&painted>0);
  for(const b of ids.modes.children){await b.click();flush();ok("mode "+b.textContent+" draws and legend updates",b.attrs["aria-pressed"]==="true"&&ids.legend.children.length>0)}
  ids.search.value="Ost-in-Edhil";await ids.search.event("input");ok("settlement search yields result",ids.results.children.length>=1);
  await ids.results.children[0].click();flush();ok("settlement detail includes stocks and roster",ids["detail-title"].textContent.includes("Ost-in-Edhil")&&ids.details.textContent.includes("Monthly production")&&ids.details.textContent.includes("Physical roster"));
@@ -69,7 +69,7 @@ async function verify(files){
  const walk=n=>[n,...n.children.flatMap(walk)],by=id=>walk(ids["order-editor"]).find(x=>x.id===id),set=async(id,v)=>{let x=by("order-"+id);if(!x)throw Error("Missing control "+id);x.value=String(v);await x.event("change")},kind=async k=>set("kind",k),field=(id,v)=>{let x=by("order-"+id);if(!x)throw Error("Missing input "+id);x.value=String(v)},submit=async()=>{await by("order-preview").click();flush();ok("order preview valid: "+by("order-kind").value+" "+by("order-error").textContent,!ids.confirm.disabled&&ids["order-summary"].textContent.length>0)},commit=async()=>{await ids.confirm.click();flush()},exported=async()=>{await ids.save.click();return JSON.parse(blob.text)},pickLots=()=>walk(by("order-fields")).filter(n=>n.tagName==="INPUT"&&n.type==="number"&&n.attrs["aria-label"]);
  await kind("recruit");await set("site","home-06");field("evidence","Disposable browser test");let ls=pickLots();ls.find(n=>Number(n.max)>=10).value="10";await submit();let before=await exported();ok("recruit preview leaves save unchanged",before.state.sites.find(d=>d.id==="home-06").recruited===0);await commit();let after=await exported();ok("10 existing recruits activated",after.state.sites.find(d=>d.id==="home-06").recruited===10);
  await kind("form");await set("site","home-06");field("newGroup","browser-detachment");field("capacity",1000);field("stock",100);pickLots().find(n=>Number(n.max)>=10).value="10";await submit();await commit();after=await exported();ok("formation creates exact local army",after.state.groups.some(g=>g.id==="browser-detachment"&&g.stock===100));
- await kind("march");await set("group","browser-detachment");const from=after.state.groups.find(g=>g.id==="browser-detachment").hex,gh=after.state.hexes.find(h=>h.id===from),to=after.state.hexes.find(h=>E.context().S.dist(gh,h)===1&&h.owner==="Eregion"&&after.state.rules.terrainCost[h.terrain]!==null).id;field("to",to);field("steps",1);await submit();await commit();after=await exported();ok("march updates exact hex",after.state.groups.find(g=>g.id==="browser-detachment").hex===to);
+ await kind("march");await set("group","browser-detachment");const from=after.state.groups.find(g=>g.id==="browser-detachment").hex,gh=after.state.hexes.find(h=>h.id===from),to=after.state.hexes.find(h=>E.context().S.dist(gh,h)===1&&h.owner==="Eregion"&&after.state.rules.terrainCost[h.terrain]!==null&&!after.state.blocked.some(b=>b.includes(from)&&b.includes(h.id))).id;field("to",to);field("steps",1);await submit();await commit();after=await exported();ok("march updates exact hex",after.state.groups.find(g=>g.id==="browser-detachment").hex===to);
  await kind("relation");await set("a","Lindon");await set("b","Dorwinion");field("relation","allied");field("evidence","Test agreement");await submit();await ids.cancel.click();after=await exported();ok("cancel agreement retains relation",!after.state.relations.some(r=>r.a==="Lindon"&&r.b==="Dorwinion"));
  await kind("relation");await set("a","Lindon");await set("b","Dorwinion");field("relation","allied");field("evidence","Test agreement");await submit();await commit();after=await exported();ok("basic relation posts",after.state.relations.some(r=>r.a==="Lindon"&&r.b==="Dorwinion"&&r.kind==="allied"));
  await kind("march");await set("group","browser-detachment");field("to","999,999");await by("order-preview").click();ok("invalid route rejected",ids.confirm.disabled&&by("order-error").textContent.length>0);
@@ -97,4 +97,4 @@ async function verify(files){
  return {checks,paintCalls:painted,exportLength:saved.length,counts:{hexes:m.hexes.size,sites:m.sites.size,groups:m.groups.size,factions:m.factionIndex.size}}
 }
 module.exports=verify;
-if(require.main===module){const fs=require("node:fs"),path=require("node:path");const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];const files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]));verify(files).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path");const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];const files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]));verify(files).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}

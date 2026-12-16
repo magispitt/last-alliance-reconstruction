@@ -11,6 +11,8 @@ const data={
     "v43g_site_mobilization.csv",
     "v43f_opening_reserve_candidates.csv"
   ],
+  "data-map.js": ["v63a_recovered_map.json"],
+  "data-hydro.js": ["v63a_recovered_hydrography.json"],
   "data-prices.js": [
     "v46b_sbg_points_by_model.csv",
     "v46a_wotr_points_by_profile.csv",

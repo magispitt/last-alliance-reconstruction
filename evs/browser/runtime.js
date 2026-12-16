@@ -1,4 +1,4 @@
-/* EVS v62b: campaign facade over statically linked browser modules and local reference data. */
+/* EVS v63a: campaign facade over statically linked browser modules and local reference data. */
 (function(){
  "use strict";
  const modules=Object.create(null),data=Object.create(null);
@@ -20,7 +20,7 @@
  let context;
  function init(){
   if(context)return context;
-  const C=modules["campaign_player.cjs"],S=modules["strategic_campaign.cjs"],P=modules["tabletop_roster.cjs"],O=modules["evs_opening_v55a.cjs"];
+  const C=modules["campaign_player.cjs"],S=modules["strategic_campaign.cjs"],P=modules["tabletop_roster.cjs"],O=modules["evs_opening_v63a.cjs"];
   if(!C||!S||!P||!O)throw Error("Incomplete game bundle");
   const ledger=JSON.parse(source("v47a_lb_reconstruction.json"));
   const refs=P.references({
@@ -36,5 +36,5 @@
  }
  function order(w,input){const {C,ledger,refs}=init();return C.order(w,ledger,refs,input)}
  function runVerification(){const {ledger,refs}=init();return modules["verify_v55b.cjs"](moduleAPI,ledger,refs,source)}
- globalThis.EVS=Object.freeze({version:"v62b",open,resume,order,serialize:w=>JSON.stringify(w),context:init,module:moduleAPI,runVerification});
+ globalThis.EVS=Object.freeze({version:"v63a",open,resume,order,serialize:w=>JSON.stringify(w),context:init,module:moduleAPI,runVerification});
 })();

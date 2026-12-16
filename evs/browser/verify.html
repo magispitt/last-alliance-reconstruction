@@ -3,7 +3,9 @@
 <title>EVS browser verification</title><style>body{font:16px system-ui;max-width:900px;margin:2rem auto;padding:1rem}button{padding:.7rem;font:inherit}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
 <body><h1>EVS browser verification</h1><p>Disposable diagnostics only. No campaign save or live order is changed. The full test may keep this tab busy while the campaign replays.</p>
 <button id="run" disabled>Run full integration check</button><pre id="result" role="status">Loading scripts…</pre>
-<script src="runtime.js"></script><script src="engine-tactical.js"></script><script src="engine-campaign.js"></script><script src="data-ledger.js"></script><script src="data-geography.js"></script><script src="data-prices.js"></script><script src="verification.js"></script><script>
+<script src="runtime.js"></script><script src="engine-tactical.js"></script><script src="engine-campaign.js"></script><script src="data-ledger.js"></script><script src="data-geography.js"></script>
+<script src="data-map.js"></script>
+<script src="data-hydro.js"></script><script src="data-prices.js"></script><script src="verification.js"></script><script>
 (function(){
  const b=document.getElementById("run"),out=document.getElementById("result");
  try{EVS.context();out.textContent="Engine loaded. Ready to test.";b.disabled=false}catch(e){out.textContent="Load failed: "+e.message;return}

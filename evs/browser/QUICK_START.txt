@@ -1,9 +1,11 @@
-WAR OF THE ELVES AND SAURON — EVS v62b portable alpha
+WAR OF THE ELVES AND SAURON — EVS v63a portable alpha
 Second Age 1693–1701 | Manual grand campaign
 
-1. Extract the entire EVS-v62b-offline.zip into a folder you can keep.
+1. Extract the entire EVS-v63a-offline.zip into a folder you can keep.
 2. Double-click index.html (open in a modern desktop browser).
-3. Click New campaign. The opening is March S.A. 1693.
+3. Click New campaign and allow the restored map time to initialize.
+   The opening is March S.A. 1693. Old saves keep their old geography;
+   start fresh to see the restored terrain and political borders.
 4. Use Referee to control both sides; select a faction for its own orders.
 5. Find Ost-in-Edhil, Eregion or Mordor using the search box. Select armies
    and settlements on the map. Use Orders to recruit, move and supply them.

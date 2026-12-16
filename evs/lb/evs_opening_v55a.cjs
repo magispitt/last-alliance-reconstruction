@@ -55,12 +55,12 @@ function make(ledger,source){
 }
 function weights(s,ids){return ids.map(id=>s.sites.find(d=>d.id===id)?.referenceReserve??(id==="relief-north"?2:1))}
 function split(n,w){let total=sum(w,x=>x),a=w.map((x,i)=>({i,n:Math.floor(n*x/total),rem:n*x%total}));let left=n-sum(a,x=>x.n);a.sort((x,y)=>y.rem-x.rem||x.i-y.i);for(let i=0;i<left;i++)a[i].n++;return a.sort((x,y)=>x.i-y.i).map(x=>x.n)}
-function opening(ledger,refs,source){
- let {options,alloc}=make(ledger,source),s=S.create(ledger,options),i=0;
+function opening(ledger,refs,source,scenario=make){
+ let {options,alloc}=scenario(ledger,source),s=S.create(ledger,options),i=0;
  const go=(kind,x)=>{s=S.apply(s,ledger,refs,{kind,id:"opening-"+(++i),turn:s.turn,reason:"v55a opening scenario",...x})};
  // Allocate every conserved source cohort to a home. For paired riders and mounts, identical profile totals
  // use the same site weights; individual rounding residuals stay inactive until explicit muster.
- for(let f of s.factions){let ids=alloc[f],w=weights(s,ids),cs=s.roster.cohorts.filter(c=>c.faction===f);if(!cs.length)continue;
+ for(let f of s.factions){let cs=s.roster.cohorts.filter(c=>c.faction===f);if(!cs.length)continue;let ids=alloc[f],w=weights(s,ids);
   for(let [k,id] of ids.entries()){let moves=[];for(let c of cs){let n=split(c.quantity,w)[k],l=s.roster.lots.find(l=>l.cohortId===c.id&&!l.place);if(n){assert(l&&l.quantity>=n,"home allocation exceeds source");moves.push({lotId:l.id,quantity:n})}}if(moves.length)go("deploy",{site:id,moves,evidence:"v43f home weights; proportional allocation of current conserved cohorts; conditional stock remains inactive"})}
  }
  // Opening standing forces: conservative foot-only active screen, <= prior staged cap and

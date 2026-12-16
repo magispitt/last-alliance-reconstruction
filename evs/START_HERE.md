@@ -1,6 +1,10 @@
 # EVS research continuity — v0.42 intake / v0.43a proposals (2026-12-10)
 
-## Current browser checkpoint — v62b (2026-12-15)
+## Current browser checkpoint — v63a (2026-12-15)
+
+**Recovered v42 geography restored.** [Portable ZIP](releases/EVS-v63a-offline.zip); [report](runs/2026-12-15-v63a-restored-geography.md). Start a fresh campaign; existing saves retain their old maps. Exact 31,128-cell lattice, 25,394 playable land cells, 24,916 archived assigned land cells, 4,968 desert cells, 484 contested claims, 1,846 river lines and 218 named/objective anchors. Restored old political affiliations rather than temporary proximity patches; owner's R130 Harad split retained. Later inventory, economics and 185,475 ready personnel conserved; 72 sites and 31 armies. Eight legacy actors restore broad political jurisdictions without additional military cohorts; two Far Harad muster locations corrected. Focused native and browser-model geography/month test, 31 battle and 42 management checks passed; real browser and Windows/Defender acceptance not certified (Chromium executable unavailable). No CI or main changes.
+
+## Previous browser checkpoint — v62b (2026-12-15)
 
 **Static linking refactor and portable candidate published; Step 15 acceptance still outstanding.** Owner reported Defender Trojan:Script/Ulthar.A!ml on v62a runtime.js. Replaced custom runtime CommonJS module initialization with explicit dependency-ordered build-time linking of unchanged canonical modules. 183 browser-shaped assertions and four v62a/v62b opening, month and bidirectional save equality checks passed. [Candidate ZIP](releases/EVS-v62b-offline.zip) remote CRC/20 entries verified (1,384,128 bytes, CRC32 9b8bdbdc); source ec08ef0bfdb21ec5a2f6604bf71fc74329640629, package e9ed121e8af645c35eea17a04af81cc17902d39f. No claim antivirus classification fixed; Microsoft analysis and real Windows/browser/Node acceptance remain outstanding. Do not bypass protection. No rules, inventory, live orders or main changed; no CI. [Report](runs/2026-12-15-v62b-static-linking.md).
 

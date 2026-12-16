@@ -57,7 +57,7 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
     expect(page.locator("#start")).to_be_enabled()
     t = time.perf_counter()
     page.locator("#start").click()
-    expect(page.locator("#details")).to_contain_text("20,679")
+    expect(page.locator("#details")).to_contain_text("31,128")
     report["timing_ms"]["opening"] = round((time.perf_counter()-t)*1000)
     expect(page.locator("#date")).to_contain_text("March")
     page.wait_for_function("""() => {

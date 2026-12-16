@@ -1,7 +1,7 @@
 "use strict";
 // Browser-shaped DOM/canvas event harness. Not a real browser or rendering benchmark.
 async function verify(files){
- const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];
+ const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];
  // Asynchronous in-memory IndexedDB protocol double. No actual browser storage claim.
  const memory=new Map();let failWrite=false,allowConfirm=true,transactions=0;
  const db={objectStoreNames:{contains:()=>true},transaction(name,mode){let tx={error:null,objectStore(){let req=(fn,write=false)=>{let r={};Promise.resolve().then(()=>{if(write&&failWrite){failWrite=false;tx.error=Error("Synthetic quota failure");tx.onabort?.();return}r.result=fn();r.onsuccess?.();transactions++;tx.oncomplete?.()});return r};return {get:k=>req(()=>memory.get(k)),put:v=>req(()=>{memory.set(v.key,JSON.parse(JSON.stringify(v)));return v.key},true),delete:k=>req(()=>memory.delete(k),true),getAllKeys:()=>req(()=>[...memory.keys()])}}};return tx}};
@@ -90,4 +90,4 @@ async function verify(files){
  return {checks,transactions,paintCalls:painted}
 }
 module.exports=verify;
-if(require.main===module){const fs=require("node:fs"),path=require("node:path");const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];const files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]));verify(files).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path");const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];const files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]));verify(files).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}

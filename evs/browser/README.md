@@ -1,19 +1,19 @@
-# EVS browser campaign interface — v62b
+# EVS browser campaign interface — v63a
 
-Steps 9–14 functional alpha implemented. v62b provides the portable release package and integrated regression checks. Actual-browser acceptance is not yet certified.
+Steps 9–14 functional alpha implemented. v63a restores the recovered v42 authoritative map and retains the portable campaign interface. Actual-browser acceptance is not yet certified.
 
 ## Open without installation
 
-Download `evs/releases/EVS-v62b-offline.zip` from the research branch, extract it completely, and double-click the extracted `index.html`. Keep its CSS and JavaScript files beside it. The full repository ZIP is an alternative (launch `evs/browser/index.html`). No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, or import a previous v55b/v56a workspace/strategic save. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
+Download `evs/releases/EVS-v63a-offline.zip` from the research branch, extract it completely, and double-click the extracted `index.html`. Keep its CSS and JavaScript files beside it. The full repository ZIP is an alternative (launch `evs/browser/index.html`). No Node, Git, internet, server or package installation is needed at runtime. Click **New campaign** to create the March S.A. 1693 opening, (the expanded geography may take some time to initialize). Earlier saves retain their original map; start a fresh campaign to use the restored geography. Export before closing. Optional local autosave and named checkpoints are available in Campaign management; keep portable JSON backups.
 
-- Terrain: source-screen terrain classes.
-- Political: current territorial control (not verified historical borders); a yellow outline denotes control changed since opening.
+- Terrain: restored v42 terrain classes, including the eastern and southern extensions, desert, rivers and geographic labels.
+- Political: recovered territorial affiliations at opening, including disputed claims. Local military camps do not redefine the archived territorial borders. A yellow outline denotes actual control changed since opening. Diplomatic mode uses actual controllers.
 - Diplomatic: actual allied/hostile/neutral status from the reference faction, plus unassigned and own territory. Friendly/unfriendly colours distinguish goodwill among politically neutral factions; actual war/alliance takes precedence.
 - Military: army markers sized by ready personnel. Marker counts denote stacks.
 - Economic: settlement squares sized by monthly production (abstract food units).
 - Logistics: supply stock/capacity and recorded deficits, actual roads, blocked edges and recorded freight flow only.
 
-Drag/pan and scroll/zoom; use plus/minus, Fit and Focus buttons or keyboard arrows and +/-/Home with canvas focused. Search by site name, army ID, faction or axial coordinates (e.g. Ost-in-Edhil, army-home-06, Mordor or 76,19). Clicking a marker or hex shows underlying campaign details; linked locations in the inspector can also be selected. Overview returns to world totals and faction list. Main anchors are labelled at broad zoom where space permits; labels are based on existing scenario home sites.
+Drag/pan and scroll/zoom; use plus/minus, Fit and Focus buttons or keyboard arrows and +/-/Home with canvas focused. Search by site name, army ID, faction or axial coordinates (e.g. Ost-in-Edhil, army-home-06, Mordor or 76,19). Clicking a marker or hex shows underlying campaign details; linked locations in the inspector can also be selected. Overview returns to world totals and faction list. Major territorial regions and geographic anchors are labelled at broad zoom; minor features appear as you zoom in.
 
 Select a controlled faction, or Referee for all factions. While controlling a faction the diplomatic reference follows that faction; in Referee choose any reference independently. Preview next month from Referee, examine projected alerts/details, then commit or cancel. Export always saves the committed workspace, not a preview. File import replays/validates before replacing the current workspace. The Strategic orders panel below the map exposes the existing strategic engine's order types. Select an army or site and click Use inspected location / army, then choose an order. For marching, select a destination hex on the map or enter its axial coordinates, calculate the route, choose affordable steps and preview. Gold highlights selected steps; dashed lines show the rest of the route. For recruitment and transfers choose explicit quantities of actual physical lots; for sensitive adjudications provide evidence. Inspect the preview summary and map before Commit preview or Cancel. Switch to Referee for joint orders. Battle creation and settlement are available in the Battle desk below diplomacy. The existing basic relation and permission actions remain available for explicit referee adjudication, including a declaration of war after refused access. Native terminal player remains available separately.
 
@@ -27,7 +27,7 @@ Write precise terms and select participation level (0 none through 5 full commit
 
 Review alerts flag neutral borders, shortages, sieges, changed site control, settled battles, delayed release, conflicting agreements, defence obligations and annual reviews. These are optional decision prompts, not compulsory monthly rolls or simulated autonomous decisions. Use the shared preview/commit/cancel controls, or the local diplomatic preview buttons. Good can favour voluntary protection, trade and fair treatment; Evil can choose bargains, coercion or war. No alignment forces a particular outcome. Objectives and personality text are discretionary scenario guidance, not canonical assertions. The strategic map and faction inspector continue to display actual relationships separately from goodwill.
 
-Source terrain and borders are provisional (v42 archive unavailable), not certified Second Age cartography. Unresolved terrain is shown as such. Rivers and other missing geographic features are not inferred. Supply/economic values are engine scenario abstractions, not monetary amounts. No raw third-party materials added.
+The original v42 geography is restored from the archived campaign. The 31,128-cell lattice, territorial claims, terrain, legal land connectivity and archived river lines are retained; unresolved terrain and disputed ownership are visibly marked. Geography and source evidence remain provisional, not certified Second Age cartography. The approved R130 Harad division, later playable military factions and source locations are reconciled without inventing finer borders. Rivers are displayed, not a new movement-cost simulation; desert movement cost (4 MP) is provisional. Supply/economic values are engine scenario abstractions, not monetary amounts. No raw third-party materials added.
 
 ## Developer workflow
 
@@ -43,7 +43,7 @@ The model/view code is maintained directly (map_model.js, map_view.js, strategic
 
 For an actual browser verification, open verify.html for the engine suite, and check index.html: launch, six mode switches, fit, drag, zoom, find Eregion/Mordor/76,19, select site and army, change faction/referee, cancel and commit a month preview, export, reopen and import. Check at desktop and narrow viewport, no network, no JS errors, and reasonable pan/zoom performance. Optional developer-only `browser_smoke.py` uses an installed Python Playwright/Chromium environment to automate part of that test; it is not required for playing.
 
-v62b uses the same canonical engine and reference inputs, with explicit build-time static module linking instead of a runtime CommonJS-style loader. Microsoft Defender detected runtime.js in v62a; the revised architecture is simpler to audit, but Microsoft malware classification and actual Windows acceptance are still unverified. Keep security protection enabled; do not restore or allow a quarantined download. V8 checks are not actual browser rendering, file I/O, performance or independent native Node parity. Those acceptance checks remain outstanding because the browser container cannot access the repository bytes. See [v59a report](../runs/2026-12-12-v59a-neutral-diplomacy.md), [v58a report](../runs/2026-12-12-v58a-strategic-orders.md), [v57a report](../runs/2026-12-12-v57a-strategic-map.md) and [v56a report](../runs/2026-12-12-v56a-browser-engine.md).
+v63a retains v62b’s static module architecture, with explicit build-time static module linking instead of a runtime CommonJS-style loader. Microsoft Defender detected runtime.js in v62a; the revised architecture is simpler to audit, but Microsoft malware classification and actual Windows acceptance are still unverified. Keep security protection enabled; do not restore or allow a quarantined download. Native Node and browser-shaped checks are not actual Windows browser rendering, security acceptance or performance benchmarks. See [v59a report](../runs/2026-12-12-v59a-neutral-diplomacy.md), [v58a report](../runs/2026-12-12-v58a-strategic-orders.md), [v57a report](../runs/2026-12-12-v57a-strategic-map.md) and [v56a report](../runs/2026-12-12-v56a-browser-engine.md).
 
 ## Battle desk (v60a)
 
@@ -65,8 +65,8 @@ The **Campaign management** panel below Battle desk contains eight registers. Ov
 
 Developer: `node evs/browser/verify_management.cjs` exercises the UI against an asynchronous IndexedDB protocol double, not actual browser persistence. See [v61a report](../runs/2026-12-15-v61a-campaign-management.md). The real-browser storage and full offline acceptance checks belong to Step 15.
 
-## Release acceptance (v62b)
-The portable ZIP contains only the player HTML, CSS, JavaScript bundles, guides and diagnostics. Its manifest records the exact input commit, resource sizes and CRC32 values. Reproduce from a checkout using `node evs/browser/package_release.cjs EVS-v62b-offline.zip <full-source-commit>`. For the exact shipped bytes, check out the source commit recorded in the ZIP manifest first.
+## Release acceptance (v63a)
+The portable ZIP contains only the player HTML, CSS, JavaScript bundles, guides and diagnostics. Its manifest records the exact input commit, resource sizes and CRC32 values. Reproduce from a checkout using `node evs/browser/package_release.cjs EVS-v63a-offline.zip <full-source-commit>`. For the exact shipped bytes, check out the source commit recorded in the ZIP manifest first.
 
 Developer acceptance commands (from source checkout):
 ```sh

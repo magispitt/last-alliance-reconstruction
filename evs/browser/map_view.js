@@ -30,11 +30,26 @@ function create(canvas,onSelect,onViewport){
   if(label)text(label,x+r+4,y)
  }
  function paint(){
-  ctx.clearRect(0,0,width,height);ctx.fillStyle="#202b31";ctx.fillRect(0,0,width,height);markers=[];
+  ctx.clearRect(0,0,width,height);ctx.fillStyle=model?.restored?"#4c8ca3":"#202b31";ctx.fillRect(0,0,width,height);markers=[];
   if(!model||!v){text("Start or load a campaign to explore Middle-earth",width/2,height/2,"center","#e9e1ce",15);return}
   const k=v.k,buckets=new Map(),visibleHexes=[];
-  for(const h of model.hexes.values()){let p=M.screen(v,h);if(!visible(p,k+2))continue;let color=M.fill(model,h,mode,ref);if(!buckets.has(color))buckets.set(color,[]);buckets.get(color).push(p);if(k>=9)visibleHexes.push(p)}
+  for(const h of model.hexes.values()){let p=M.screen(v,h);if(!visible(p,k+2)||h.terrain==="outside")continue;let color=M.fill(model,h,mode,ref);if(!buckets.has(color))buckets.set(color,[]);buckets.get(color).push(p);if(k>=9)visibleHexes.push(p)}
   for(const [color,ps] of buckets){ctx.beginPath();for(const p of ps)poly(p.x,p.y,k+.25);ctx.fillStyle=color;ctx.fill()}
+  if(model.restored){
+   // Disputed territory and blocked review cells retain the source distinction.
+   ctx.beginPath();
+   for(const h of model.hexes.values()){
+    if(mode==="political"?h.claimStatus!=="disputed":h.terrain!=="review")continue;
+    let p=M.screen(v,h);if(!visible(p,k))continue;let a=k*.75;ctx.moveTo(p.x-a,p.y+a*.5);ctx.lineTo(p.x+a,p.y-a*.5)
+   }
+   ctx.strokeStyle=mode==="political"?"#72573c":"#807975";ctx.lineWidth=Math.max(.45,Math.min(1.3,k*.18));ctx.stroke();
+   // Archived river/stream geometry expressed in canonical world coordinates.
+   for(const [name,kind,pts] of model.hydro.rivers){
+    if(k<8&&kind==="Stream"&&!name)continue;
+    ctx.beginPath();let first=true;for(const [x,y] of pts){let p=M.screen(v,{x,y});if(first){ctx.moveTo(p.x,p.y);first=false}else ctx.lineTo(p.x,p.y)}
+    ctx.strokeStyle="#397d9c";ctx.lineWidth=kind==="Stream"?.65:1.25;ctx.setLineDash(kind==="Review connection"?[3,3]:[]);ctx.stroke()
+   }ctx.setLineDash([]);
+  }
   if(mode==="political"&&model.changed.size){ctx.beginPath();for(const id of model.changed){let h=model.hexes.get(id);if(h){let p=M.screen(v,h);if(visible(p,k))poly(p.x,p.y,k)}}ctx.strokeStyle="#fff1a4";ctx.lineWidth=Math.max(1,Math.min(2,k*.16));ctx.stroke()}
   if(k>=9){ctx.beginPath();for(const p of visibleHexes)poly(p.x,p.y,k);ctx.strokeStyle="#202b3138";ctx.lineWidth=.55;ctx.stroke()}
   if(k>=7||mode==="logistics"){for(const pair of model.s.roads)line(pair[0],pair[1],"#d4bf93",1.5);for(const pair of model.s.blocked)line(pair[0],pair[1],"#e4877a",1.3,[3,3])}
@@ -49,11 +64,19 @@ function create(canvas,onSelect,onViewport){
     marker("army",gs.length===1?g.id:h.id,h.id,p.x+offset,p.y-offset,r,label,mode==="logistics"?M.supplyColor(g):M.factionColor(g.owner),gs.length)}
    if(model.contacts.has(h.id)){ctx.beginPath();ctx.arc(p.x,p.y,Math.max(8,k*.85),0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle="#ff8f79";ctx.stroke()}
   }
-  // Region names use existing home anchors, not newly inferred coordinates.
-  if(k<13){
-   const anchors=[["home-20","Lindon"],["home-06","Eregion"],["home-18","Khazad-dûm"],["home-27","Mordor"],["home-09","Greenwood"],["home-21","Lórinand"],["home-15","Iron Hills"],["home-37","Rhûn"],["home-17","Khand"],["home-11","Near Harad"],["home-13","Far Harad"],["home-04","Dorwinion"],["home-00","Blue Mountains"]];
-   const placed=[];for(const [id,label] of anchors){let d=model.sites.get(id),h=d&&model.hexes.get(d.hex);if(!h)continue;let p=M.screen(v,h),x=p.x+8,y=p.y-11;ctx.font="600 11px system-ui";let w=ctx.measureText(label).width+6;
-    const box={l:x-2,r:x+w,t:y-8,b:y+8};if(box.l<0||box.r>width||box.t<0||box.b>height||placed.some(b=>box.l<b.r&&box.r>b.l&&box.t<b.b&&box.b>b.t))continue;placed.push(box);text(label,x,y,"left","#f8ebcb",11)}
+  // Restore territorial component and original named geographic labels.
+  if(model.restored){
+   const placed=[],label=(name,q,r,size=11)=>{let p=M.screen(v,M.point(q,r)),x=p.x,y=p.y;ctx.font="600 "+size+"px system-ui";let w=ctx.measureText(name).width+7;
+    const box={l:x-w/2,r:x+w/2,t:y-size*.65,b:y+size*.65};if(box.l<0||box.r>width||box.t<0||box.b>height||placed.some(b=>box.l<b.r&&box.r>b.l&&box.t<b.b&&box.b>b.t))return;placed.push(box);text(name,x,y,"center","#f8ebcb",size)};
+   if(mode==="political"||mode==="diplomatic")for(const [name,q,r,n] of model.mapData.labels){if(n>=45||k>=6)label(M.shortName[name]??name,q,r,n>800?12:10)}
+   else{
+    const principal=new Set(["Ered Luin","Misty Mountains","Ered Mithrin","Iron Hills","Ered Nimrais","Ephel Duath","Ered Lithui","Sea of Rhun","Sea of Nurn","Sea of Nurnen","Nenuial","Lake Evendim","Long Lake","Mt Doom","Dagorlad","Greenwood","Greenwood the Great","Mithlond","Lond Daer","Ost-in-Edhil","Gundabad","Barad-dûr","Rivendell","Umbar","Harnen"]);
+    for(const [name,q,r,status] of [...model.hydro.points].sort((a,b)=>(b[3]==="campaign_objective")-(a[3]==="campaign_objective"))){if(k>=9||principal.has(name)||status==="campaign_objective")label(name,q,r,10)}
+    for(const [name,q,r,n] of model.mapData.labels)if(n>900)label(M.shortName[name]??name,q,r,11)
+   }
+  }else if(k<13){
+   const anchors=[["home-20","Lindon"],["home-06","Eregion"],["home-18","Khazad-dûm"],["home-27","Mordor"],["home-09","Greenwood"],["home-15","Iron Hills"],["home-37","Rhûn"],["home-17","Khand"],["home-11","Near Harad"],["home-13","Far Harad"],["home-04","Dorwinion"],["home-00","Blue Mountains"]];
+   for(const [id,label] of anchors){let d=model.sites.get(id),h=d&&model.hexes.get(d.hex);if(h){let p=M.screen(v,h);if(visible(p))text(label,p.x+8,p.y-11)}}
   }
   for(let i=1;i<planned.length;i++)line(planned[i-1],planned[i],"#f5e4b0",2,[4,4]);
   for(let i=0;i<affordable.length;i++){let j=planned.indexOf(affordable[i]);if(j>0)line(planned[j-1],planned[j],"#ffc95e",3)}

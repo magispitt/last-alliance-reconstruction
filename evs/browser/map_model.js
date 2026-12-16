@@ -2,7 +2,14 @@
 (function(root){
 "use strict";
 const SQ=Math.sqrt(3), modes=["terrain","political","diplomatic","military","economic","logistics"];
-const terrain={water:"#354f66",open:"#b9b68c",forest:"#536d4b",hills:"#a28a61",mountain:"#747b82",wetland:"#658b84",tundra:"#d2d9dc",desolation:"#775b52",review:"#b28d9b"};
+const terrain={water:"#4c8ca3",open:"#d9e6a4",forest:"#638c55",hills:"#b7b08b",mountain:"#8b7f72",wetland:"#7ea79b",tundra:"#d9e2d5",desolation:"#9b9078",desert:"#dcc18a",review:"#b4a5a0",outside:"#4c8ca3"};
+let recovered=null,hydro=null;
+function referenceData(){
+ if(!recovered&&root.EVS){const source=root.EVS.context().source;recovered=JSON.parse(source("v63a_recovered_map.json"));hydro=JSON.parse(source("v63a_recovered_hydrography.json"))}
+ return {recovered,hydro}
+}
+const aliases={"Lórinand":"Lorinand","Rhûn":"Rhun","Mainland Númenóreans":"Mainland Numenoreans","Native peoples of future Umbar":"Native coastal Men of future Umbar","Hostile Mountain Men":"White Mountains and Calenardhon","Khazad-dûm":"Longbeard Dwarves","Northern Longbeards":"Longbeard Dwarves","Iron Hills":"Longbeard Dwarves","Northern mountain Orcs":"Northern Orcs","Iron Hills Orcs":"Northern Orcs","Bruinen valley local inhabitants":"Native Eriador Men","Dunlending ancestors":"Men of Minhiriath and Enedwaith","Men of Eryn Vorn":"Men of Minhiriath and Enedwaith","Central Anduin frontier Men":"Native Men of the Southern Westlands","Harondor Men":"Native Men of the Southern Westlands","Lower Anduin Men":"Native Men of the Southern Westlands","Men of Anórien and Ithilien":"Native Men of the Southern Westlands","Western coastal Men":"Native Men of the Southern Westlands"};
+const shortName={"Forodwaith":"Forodwaith","Native Eriador Men":"Eriador peoples","Men of Minhiriath and Enedwaith":"Minhiriath / Enedwaith","Native Men of the Southern Westlands":"Southern Westlands","Druedain":"Drúedain","Entwives of the gardens and Dagorlad":"Entwives’ gardens","Native coastal Men of future Umbar":"Umbar peoples","Mainland Numenoreans":"Númenórean colony","White Mountains and Calenardhon":"Hostile Mountain Men","Fangorn Ents":"Fangorn","Rhun":"Rhûn","Lorinand":"Lórinand"};
 const dip={own:"#3c8c90",allied:"#6b9a77",hostile:"#b76055",neutral:"#b9b4a5",friendly:"#8daa91",unfriendly:"#bf9474",unassigned:"#777b78"};
 const labels={terrain:"Terrain",political:"Territorial control",diplomatic:"Diplomatic relations",military:"Military forces",economic:"Settlement production",logistics:"Supply and freight"};
 const fmt=n=>Number(n??0).toLocaleString("en-US"), bound=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -14,7 +21,9 @@ function axial(x,y){
  return {q:a,r:b,id:a+","+b}
 }
 function factionColor(name){
- if(name==null)return "#b8b2a1";
+ if(name==null)return "#e6e4df";
+ if(name==="Near Harad")return "#c99b4d";if(name==="Far Harad")return "#b3843f";
+ const palette=referenceData().recovered?.palette,c=palette?.[aliases[name]??name];if(c)return c;
  let h=2166136261;for(let i=0;i<name.length;i++){h^=name.charCodeAt(i);h=Math.imul(h,16777619)}
  return "hsl("+((h>>>0)%360)+" "+(34+((h>>>8)%21))+"% "+(42+((h>>>16)%19))+"%)";
 }
@@ -47,14 +56,16 @@ function make(w,S){
   }
   stats.set(place,a);return a
  }
- const xy=[...hexes.values()],xs=xy.map(h=>h.x),ys=xy.map(h=>h.y);
+ const restored=s.genesis.geographyRevision==="v42-restored-v63a";
+ const {recovered,hydro}=referenceData();
+ const xy=[...hexes.values()].filter(h=>h.terrain!=="outside"),xs=xy.map(h=>h.x),ys=xy.map(h=>h.y);
  const bounds={minX:Math.min(...xs)-1,maxX:Math.max(...xs)+1,minY:Math.min(...ys)-SQ/2,maxY:Math.max(...ys)+SQ/2};
  const factionIndex=new Map(s.factions.map(f=>[f,{name:f,hexes:owners.get(f)??0,sites:[],groups:[],ready:0,inactive:0}]));
  for(const d of s.sites)factionIndex.get(d.owner)?.sites.push(d);
  for(const g of s.groups)factionIndex.get(g.owner)?.groups.push(g);
  for(const l of s.roster.lots){let f=factionIndex.get(l.owner),c=cohorts.get(l.cohortId);if(f&&c?.domain==="personnel"){if(l.status==="ready")f.ready+=l.quantity;if(l.status==="inactive")f.inactive+=l.quantity}}
  const contacts=new Set(S.contacts(s).map(c=>c.hex));
- return {s,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,calendar:S.calendar(s)}
+ return {s,restored,mapData:restored?recovered:null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,calendar:S.calendar(s)}
 }
 function fit(bounds,w,h,pad=24){
  const k=Math.min(Math.max(1,w-2*pad)/(bounds.maxX-bounds.minX),Math.max(1,h-2*pad)/(bounds.maxY-bounds.minY));
@@ -65,9 +76,9 @@ function zoom(v,f,x,y){let k=bound(v.k*f,v.minK,v.maxK);return {...v,k,x:x-(x-v.
 function focus(v,h,w,height,k=18){let scale=bound(Math.max(v.k,k),v.minK,v.maxK);return {...v,k:scale,x:w/2-h.x*scale,y:height/2-h.y*scale}}
 function hit(m,v,x,y){let p=axial((x-v.x)/v.k,(y-v.y)/v.k);return m.hexes.get(p.id)??null}
 function fill(m,h,mode,ref){
- if(h.terrain==="water")return terrain.water;
- if(h.terrain==="review")return terrain.review;
- if(mode==="political")return factionColor(h.owner);
+ if(h.terrain==="water"||h.terrain==="outside")return terrain[h.terrain];
+ if(mode==="political")return factionColor(m.restored&&!m.changed.has(h.id)?h.claim??h.archiveOwner??h.owner:h.owner);
+ if(h.terrain==="review")return terrain[h.displayTerrain??"review"];
  if(mode==="diplomatic")return dip[m.diplomaticColor(ref,h.owner)]??dip.neutral;
  return terrain[h.terrain]??terrain.review
 }
@@ -78,9 +89,10 @@ function search(m,query,limit=80){
  let out=[],add=(type,id,name,detail,hex)=>{if([id,name,detail].join(" ").toLowerCase().includes(q))out.push({type,id,name,detail,hex})};
  for(const d of m.s.sites)add("site",d.id,d.name??d.id,d.owner,d.hex);
  for(const g of m.s.groups)add("army",g.id,g.id,g.owner,g.hex);
+ if(m.hydro)for(const [name,q,r,status] of m.hydro.points){let id=q+","+r;add("hex",id,name,status,id)}
  for(const f of m.factionIndex.values())add("faction",f.name,f.name,"Faction",f.sites[0]?.hex??f.groups[0]?.hex??[...m.hexes.values()].find(h=>h.owner===f.name)?.id);
  const h=m.hexes.get(q.replace(/\s/g,""));if(h)out.unshift({type:"hex",id:h.id,name:"Hex "+h.id,detail:h.terrain,hex:h.id});
- return out.slice(0,limit)
+ return out.filter((x,i)=>out.findIndex(y=>y.type===x.type&&y.id===x.id&&y.name===x.name)===i).slice(0,limit)
 }
 function selected(m,sel){
  if(!sel)return null;
@@ -90,5 +102,5 @@ function selected(m,sel){
  if(sel.type==="faction")return m.factionIndex.get(sel.id);
  return null
 }
-root.EVSMapModel=Object.freeze({SQ,modes,terrain,dip,labels,fmt,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected});
+root.EVSMapModel=Object.freeze({SQ,modes,terrain,dip,labels,shortName,fmt,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected});
 })(globalThis);

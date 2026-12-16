@@ -4,7 +4,7 @@ const C=require("./campaign_player.cjs"),S=require("./strategic_campaign.cjs"),U
 function launch(api,args,io){
  let [mode,file]=args,w;
  if(mode==="--demo"||!mode)w=C.create(CLI.demo(S,api.ledger,api.refs,api.fixture));
- else if(mode==="--evs")w=C.create(require("./evs_opening_v55a.cjs").opening(api.ledger,api.refs,api.source));
+ else if(mode==="--evs")w=C.create(require("./evs_opening_v63a.cjs").opening(api.ledger,api.refs,api.source));
  else if(mode==="--resume"){let d=io.load(file);w=d.schema==="EVS-player-workspace-v1"?C.replay(api.ledger,api.refs,d):C.create(S.replay(api.ledger,api.refs,d))}
  else if(mode==="--scenario")w=C.create(CLI.dispatch({...api,S,U,read:io.load},["init",file]));
  else throw Error("Usage: node evs/lb/play_campaign.cjs --evs | --demo | --resume save.json | --scenario options.json");

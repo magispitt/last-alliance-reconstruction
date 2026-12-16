@@ -70,7 +70,7 @@ function details(){
  }
  if(selection.type==="hex"){
   title.textContent="Hex "+x.id;owner(p,x.owner);metrics(p,[["Terrain",x.terrain],["Movement cost",s.rules.terrainCost[x.terrain]??"Blocked"]]);
-  kv(p,[["Axial coordinates",x.id],["Opening control",model.openingOwners.get(x.id)??"Unassigned"],["Control changed",model.changed.has(x.id)?"Yes":"No"],["Raster cell",x.sourceColumn===undefined?"Extension":x.sourceColumn+", "+x.sourceRow],["Diplomatic status",model.relation(reference,x.owner)],["Hostile contact",model.contacts.has(x.id)?"Yes":"No"]]);
+  kv(p,[["Axial coordinates",x.id],["Opening control",model.openingOwners.get(x.id)??"Unassigned"],["Control changed",model.changed.has(x.id)?"Yes":"No"],["Source hex",x.sourceId??(x.sourceColumn===undefined?"Extension":x.sourceColumn+", "+x.sourceRow)],["Archived territorial affiliation",x.claim??"Unassigned"],["Archived owner / controller",(x.archiveOwner??"Unassigned")+" / "+(x.archiveController??"Unassigned")],["Claim status",x.claimStatus??"—"],["Alternate claim",x.alternateClaim??"—"],["Mountain grade",x.mountainGrade??"—"],["Diplomatic status",model.relation(reference,x.owner)],["Hostile contact",model.contacts.has(x.id)?"Yes":"No"]]);
   if(x.evidence||x.adjudication)p.append(node("p",[x.evidence,x.adjudication].filter(Boolean).join(" · "),"notice"));
   detailLocation(p,x);neighbors(p,x);return
  }
@@ -97,12 +97,12 @@ function details(){
 }
 function legends(){
  const p=clear(el("legend")),key=(name,color)=>{let a=node("span",undefined,"key"),s=node("span",undefined,"swatch");s.style.background=color;append(a,s,node("span",name));p.append(a)};
- if(mode==="political"){key("Water",M.terrain.water);key("Unassigned",M.factionColor(null));key("Unresolved terrain",M.terrain.review);key("Changed control outline","#fff1a4");if(model)for(const name of [...model.owners.keys()].sort())key(name,M.factionColor(name))}
+ if(mode==="political"){key("Water",M.terrain.water);key("Unassigned",M.factionColor(null));key("Unresolved terrain",M.terrain.review);key("Changed control outline","#fff1a4");if(model){const names=model.restored?new Set([...model.hexes.values()].map(h=>model.changed.has(h.id)?h.owner:h.claim??h.archiveOwner??h.owner).filter(Boolean)):new Set(model.owners.keys());for(const name of [...names].sort())key(name,M.factionColor(name));if(model.restored)p.append(node("span","Hatching: disputed affiliation · opening map shows archived claims; changed control outlined; inspect hex for controller."))}}
  else if(mode==="diplomatic"){key("Water",M.terrain.water);key("Unresolved terrain",M.terrain.review);for(const [name,color] of Object.entries(M.dip))key(name,color);p.append(node("span","Reference: "+reference+" · actual war/alliance takes precedence; friendly/unfriendly indicate goodwill while politically neutral."))}
  else if(mode==="logistics"){key("Stock ≥55% capacity","#78bf98");key("20–55%","#e8ba63");key("Low stock / actual deficit","#e17460");key("No capacity","#b4b6b3");key("Recorded freight flow","#80d3ed");key("Road","#d4bf93");key("Blocked edge","#e4877a")}
  else if(mode==="military"){p.append(node("span","Circle size represents ready personnel; colour identifies first army’s faction. Stack count is shown."));key("Settlement","#e7d6ad");key("Contact","#ff8f79")}
  else if(mode==="economic"){key("Production marker","#e4bb6b");p.append(node("span","Larger squares indicate higher recorded monthly production. Values are abstract food units."))}
- if(["terrain","military","economic","logistics"].includes(mode))for(const [name,color] of Object.entries(M.terrain))key(name==="review"?"Unresolved":name,color);
+ if(["terrain","military","economic","logistics"].includes(mode))for(const [name,color] of Object.entries(M.terrain).filter(([n])=>n!=="outside"))key(name==="review"?"Unresolved":name,color);
 }
 function alerts(){
  const p=clear(el("alerts"));let n=0;
@@ -140,7 +140,7 @@ function refresh(reset=false){
  if(a.actor!==null)reference=a.actor;
  options();map.setMode(mode,reference);map.setSelection(selection);el("mode-title").textContent=M.labels[mode];
  el("date").textContent=(trial?"PREVIEW · ":"")+date(model.calendar);
- el("date").classList.toggle("preview",!!trial);el("warning").textContent=(trial?"UNCOMMITTED ORDER PREVIEW — export still saves the current campaign. ":"")+"Provisional Second Age geography: existing terrain screen and scenario control, not verified historical borders.";
+ el("date").classList.toggle("preview",!!trial);el("warning").textContent=(trial?"UNCOMMITTED ORDER PREVIEW — export still saves the current campaign. ":"")+(model?.restored?"Restored v42 geography · archived affiliations and current control; historical boundaries remain provisional.":"Legacy provisional geography: imported save retains its original map.");
  details();legends();alerts();search();controls()
 }
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
