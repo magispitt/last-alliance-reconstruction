@@ -131,10 +131,10 @@ function create(panel,hooks){
  function render(keep={}){
   body.replaceChildren();help.textContent=orderHelp[kind]??"Choose the applicable location or physical assets, then preview before committing.";notice.textContent="";fix.replaceChildren();routeInfo.textContent="";fields={};moves=[];route=null;marchRoute=null;hooks.route([],[]);hooks.access?.(null);
   if(!base)return;const s=base.state,C=E.context().C,S=E.context().S,actor=base.actor,own=x=>!actor||x.owner===actor,allLots=C.lots(base),gs=s.groups.filter(own),ds=s.sites.filter(own);
-  const labelG=g=>g.id+" · "+g.owner+" @ "+g.hex,labelD=d=>(d.name??d.id)+" · "+d.owner+" @ "+d.hex;
+  const labelG=g=>g.owner+" · "+g.id+" @ "+g.hex,labelD=d=>(d.name??d.id)+" · "+d.owner+" @ "+d.hex;
   const opts=(a,label)=>a.map(x=>[x.id,label(x)]),preferred=(key,defaultVal)=>keep[key]??defaultVal;
   const changed=()=>render(Object.fromEntries(Object.entries(fields).map(([k,n])=>[k,n.value])));
-  const group=(key="group",list=gs,label="Army")=>{let n=choice(key,label,opts(list,labelG),preferred(key,context?.type==="army"?context.id:undefined),changed);return list.find(x=>x.id===n.value)};
+  const group=(key="group",list=gs,label="Army")=>{let n=choice(key,label,opts([...list].sort((a,b)=>a.owner.localeCompare(b.owner)||a.id.localeCompare(b.id,undefined,{numeric:true})),labelG),preferred(key,context?.type==="army"?context.id:undefined),changed);return list.find(x=>x.id===n.value)};
   const site=(key="site",list=ds,label="Settlement")=>{let n=choice(key,label,opts(list,labelD),preferred(key,context?.type==="site"?context.id:undefined),changed);return list.find(x=>x.id===n.value)};
   const places=[...gs.map(g=>({id:"group:"+g.id,hex:g.hex,owner:g.owner,label:labelG(g)})),...ds.map(d=>({id:"site:"+d.id,hex:d.hex,owner:d.owner,label:labelD(d)}))];
   const at=(p,status,owner)=>allLots.filter(l=>l.place===p&&status.includes(l.status)&&(!owner||l.owner===owner));
