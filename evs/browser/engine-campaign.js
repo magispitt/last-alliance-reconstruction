@@ -540,7 +540,8 @@ function validate(s){
 function begin(s,e,kind){
  validate(s);ok(txt(e.id)&&!s.events.some(x=>x.id===e.id)&&nat(e.day)&&e.day>=s.day&&txt(e.reason),"invalid event identity/date/reason");
  ok(kind==="advance"||!s.plans.some(p=>p.status==="pending"&&p.due<e.day),"advance due recoveries first");
- let t=cp(s);t.day=e.day;t.events.push({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)});return t
+ // Past journal entries are append-only: when they are already frozen, share them instead of re-copying the whole journal on every event.
+ let t=Object.isFrozen(s.events)&&s.events.every(Object.isFrozen)?Object.assign(cp({...s,events:[]}),{events:s.events.slice()}):cp(s);t.day=e.day;t.events.push({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)});return t
 }
 function finish(t){t.lots=t.lots.filter(l=>l.quantity);validate(t);return t}
 function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}
