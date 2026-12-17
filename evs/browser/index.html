@@ -3,14 +3,14 @@
 <title>EVS — War of the Elves and Sauron</title><link rel="stylesheet" href="strategic.css">
 </head><body class="campaign-shell">
 <header class="mast">
- <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v75a</div></div>
+ <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v79a</div></div>
  <div class="session"><div class="toolbar"><button id="start" disabled>New campaign</button><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label><button id="save" disabled>Export save</button></div></div>
 </header>
 <section class="command" aria-label="Campaign controls">
  <div class="date-block"><span class="subtle">Campaign date</span><div class="date" id="date">No campaign loaded</div></div>
  <label>Control <select id="actor" disabled><option value="">Referee (all factions)</option></select></label>
  <label>Diplomatic reference <select id="reference" disabled><option>Lindon</option></select></label>
- <div class="command-actions"><label class="quick-toggle" title="When ticked, strategic orders open a preview that must be committed. When clear, orders take effect at once and can be undone."><input type="checkbox" id="confirm-orders" checked> Preview orders first</label><button id="undo" disabled title="Nothing to undo">Undo</button><button id="alerts-toggle" aria-controls="alerts-panel">Alerts <span id="alert-count" class="badge">0</span></button><button id="advance" class="primary" disabled>Preview next month</button></div>
+ <div class="command-actions"><label title="Limits physical orders per planner pass; larger batches reduce approvals but may take longer to calculate.">Preview size <select id="preview-budget" aria-label="Advance preview size"><option value="120">Standard (120)</option><option value="1000">Large (1,000)</option></select></label><label class="quick-toggle" title="When ticked, strategic orders open a preview that must be committed. When clear, orders take effect at once and can be undone."><input type="checkbox" id="confirm-orders" checked> Preview orders first</label><button id="undo" disabled title="Nothing to undo">Undo</button><button id="alerts-toggle" aria-controls="alerts-panel">Alerts <span id="alert-count" class="badge">0</span></button><button id="advance" class="primary" disabled>Preview next month</button></div>
 </section>
 <nav class="workspace-nav" id="workspace-nav" aria-label="Campaign workspaces">
  <div class="workspace-tabs">

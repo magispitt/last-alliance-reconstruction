@@ -1,4 +1,4 @@
-/* EVS v78a: referee-approved objectives and bounded campaign progression. No new physical rules. */
+/* EVS v79a: referee-approved objectives and bounded campaign progression. No new physical rules. */
 (function(root){
 "use strict";
 const E=root.EVS,C=root.EVSCommand,L=root.EVSLogistics,S=()=>E.context().S;
@@ -84,6 +84,7 @@ function summary(w,r){
  for(const o of C.data(r.next).operations.filter(o=>!o.paused)){const p=status(r.next,o);if(p)lines.push(`${o.name}: ${p.arrived}/${p.total} formations at objective`);}
  const add=(title,items,limit)=>{if(!items.length)return;lines.push("",title,...items.slice(0,limit));if(items.length>limit)lines.push(`… ${items.length-limit} further entries; inspect detailed campaign records.`)};
  add("Executed / planned",r.results??[],20);add("Blockers",r.issues??[],12);add("Projected ration shortages",(r.risk??[]).map(a=>`${a.id}: ${a.gap} food missing`),12);
+ if(r.stopReason?.startsWith("Logistics preview action limit")&&r.commands)lines.push("This is a partial batch, not a calendar advance. Commit it, then preview again. Choose Large in Preview size before the next preview to reduce approvals (longer calculations).");
  if(r.contact)lines.push("Commit to open the battle desk. No additional automated operations or month advance after contact.");
  if(r.advanced)lines.push("",root.EVSOrders.summarize(w,r.next));return lines.join("\n");
 }
