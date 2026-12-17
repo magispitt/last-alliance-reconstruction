@@ -71,7 +71,7 @@ function planMarch(w,group,to){
  let path=[],cost=0,demand=S.demand(s,g),budget=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays);
  for(let i=1;i<r.path.length;i++){let n=S.edge(s,r.path[i-1],r.path[i]);if(cost+n>budget||(cost+n)*demand>g.stock)break;cost+=n;path.push(r.path[i])}
  if(!path.length){const first=S.edge(s,r.path[0],r.path[1]);throw Error(budget<first?"Not enough movement: first hex costs "+first+" MP; "+budget+" remain this month.":"Not enough carried food: first hex needs "+M.fmt(first*demand)+" units; army carries "+M.fmt(g.stock)+". Load supplies at a permitted depot.")}
- return {route:r,path,cost,food:cost*demand,demand};
+ return {route:r,path,cost,food:cost*demand,demand,budget};
 }
 function routeFreight(w,a,b){
  const s=w.state,S=E.context().S,r=S.route(s,a.owner,a.hex,b.hex,{freight:true});if(!r?.edges)throw Error(routeDiagnosis(s,a.owner,a.hex,b.hex,true));assert(r.edges<=s.rules.freightRange,"Route exceeds freight range ("+s.rules.freightRange+" hexes)");return r
@@ -145,7 +145,7 @@ function create(panel,hooks){
   switch(kind){
    case "march":
     g=group();if(!g)break;const access=check("showAccess","Highlight land where "+g.owner+" lacks passage",showAccess);access.addEventListener("change",()=>{showAccess=access.checked;hooks.access?.(showAccess?g.owner:null)});hooks.access?.(showAccess?g.owner:null);input("to","Destination hex (q,r) — click map or type",preferred("to",g.hex));body.append(btn("Use selected map hex",()=>{let h=hooks.location();if(h)fields.to.value=h;else notice.textContent="Select a hex first."}));
-    marchRoute=()=>{fix.replaceChildren();try{notice.textContent="";route=planMarch(base,g.id,value("to").replace(/\s/g,""));fields.steps.max=String(route.path.length);fields.steps.value=String(route.path.length);routeInfo.textContent=route.route.edges+" hexes / "+route.route.nominalMiles+" miles total; "+route.path.length+" affordable this month, "+route.cost+" movement, "+M.fmt(route.food)+" food.";hooks.route(route.route.path,route.path);return true}catch(e){notice.textContent=e.message;routeInfo.textContent="";hooks.route([],[]);showAccess=true;access.checked=true;hooks.access?.(g.owner);
+    marchRoute=()=>{fix.replaceChildren();try{notice.textContent="";route=planMarch(base,g.id,value("to").replace(/\s/g,""));fields.steps.max=String(route.path.length);fields.steps.value=String(route.path.length);routeInfo.textContent=route.route.edges+" hexes / "+route.route.nominalMiles+" miles total; "+route.path.length+" affordable this month, "+route.cost+" movement, "+M.fmt(route.food)+" food; "+(route.budget-route.cost)+" MP left after"+(route.path.length<route.route.path.length-1?" (next hex costs more than remains, or food runs short)":"")+".";hooks.route(route.route.path,route.path);return true}catch(e){notice.textContent=e.message;routeInfo.textContent="";hooks.route([],[]);showAccess=true;access.checked=true;hooks.access?.(g.owner);
      const owners=hooks.grantPassage?passageOwners(base.state,g.owner,g.hex,value("to").replace(/\s/g,"")):[];
      if(owners.length){if(base.actor)fix.append(el("p","Switch control to Referee to open playtest passage through "+owners.join(", ")+"."));else fix.append(btn("Grant passage for playtest: "+owners.join(", "),()=>{try{hooks.grantPassage(g.owner,owners,g.id,value("to").replace(/\s/g,""))}catch(x){notice.textContent=x.message}}))}
      return false}};
