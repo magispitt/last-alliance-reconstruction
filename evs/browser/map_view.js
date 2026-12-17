@@ -68,7 +68,7 @@ function create(canvas,onSelect,onViewport,onContext){
     if(worst&&worst.level!=="none"){ctx.beginPath();ctx.arc(p.x+offset,p.y-offset,r+2.4,0,Math.PI*2);ctx.lineWidth=k<6?2:2.6;ctx.strokeStyle=worst.color;ctx.stroke()}
     const fight=model.contacts.has(h.id)||model.battles?.has(h.id);
     if(fight){const bx=p.x+offset+r+1.5,by=p.y-offset-r-1.5,br=Math.max(4.5,Math.min(7,k*.3));ctx.beginPath();ctx.arc(bx,by,br,0,Math.PI*2);ctx.fillStyle=model.battles?.has(h.id)?"#ffc95e":"#e0453a";ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle="#192426";ctx.stroke();ctx.font="700 "+Math.round(br*1.5)+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#192426";ctx.fillText("!",bx,by+.5)}}
-   if(model.contacts.has(h.id)){ctx.beginPath();ctx.arc(p.x,p.y,Math.max(8,k*.85),0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle="#ff8f79";ctx.stroke()}
+   if(model.contacts.has(h.id)){ctx.beginPath();ctx.arc(p.x,p.y,Math.max(9,k*.85),0,Math.PI*2);ctx.lineWidth=3;ctx.strokeStyle="#e0453a";ctx.stroke()}
   }
   // Restore territorial component and original named geographic labels.
   if(model.restored){
