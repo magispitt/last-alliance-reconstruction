@@ -1,4 +1,10 @@
-# EVS v77a - Campaign engine efficiency (consolidation steps 3–5)
+# EVS v78a - Player-facing campaign objectives (consolidation step 6)
+
+Campaign command now has a simple, preview-first objective composer for an individual army, faction or planning coalition. A complete legal network survey is automatically scheduled under explicit referee authorization; no incomplete network, fictitious builder, new diplomatic rights, increased capacity or altered historical roster is accepted. The existing construction, freight, commissioning, buffer, staggered-departure and ration protection planner executes the objective. The month control can run up to three bounded planner passes per preview; it stops immediately at the first actual hostile contact, and commit opens the existing battle desk. A pre-existing unresolved contact also blocks automatic advance. Advanced manual controls are retained. Movement-only ETA is explicitly conditional, particularly when infrastructure remains unfinished. Existing save schema and replay remain compatible; automated objectives use optional validated command metadata. A final attack leg may enter an explicitly hostile destination only with physically carried remaining-month food, using the existing validated march order; it cannot assume an enemy supply berth.
+
+This update does not constitute a new full-coalition deployment acceptance or a real-browser interactive playtest; those are steps 7–8. See QUICK_START.txt for the condensed workflow and the v78a run report for evidence.
+
+# EVS v77a - Campaign engine efficiency (consolidation steps 3-5)
 
 Same campaign rules, reference data and save format as v76a. Verified journal prefixes are privately retained within the current session; imported saves are still reconstructed and checked. Freight chains apply atomically with the original per-edge and per-leg conservation/permission checks. Calculation-scoped network indexes and route caches reduce repeated search, and are discarded or invalidated when the physical/access state changes. The engine does not raise food production, transport ratings or army counts. See the v77a run report and benchmark workflow; step 6 (player-loop simplification) is not included.
 

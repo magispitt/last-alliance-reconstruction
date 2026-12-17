@@ -16,7 +16,7 @@ function validate(s,p){
  for(let c of p.coalitions)assert(txt(c.id)&&txt(c.name)&&Array.isArray(c.factions)&&c.factions.length&&uniq(c.factions)&&c.factions.every(f=>s.factions.includes(f)),"Invalid coalition");
  const active=new Set();
  for(let o of p.operations){
-  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&nat(o.createdTurn)&&o.createdTurn<=s.turn,"Invalid operation");
+  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&(o.autoNetwork===undefined||typeof o.autoNetwork==="boolean")&&nat(o.createdTurn)&&o.createdTurn<=s.turn,"Invalid operation");
   assert(Array.isArray(o.members)&&o.members.length&&uniq(o.members.map(x=>x.id))&&o.members.every(x=>txt(x.id)&&s.factions.includes(x.owner)),"Invalid operation participants");
   if(!o.paused)for(let x of o.members){const k=(o.kind==="mobilize"?"site:":"army:")+x.id;assert(!active.has(k),"Participant already assigned to an active operation: "+x.id);active.add(k)}
   if(o.kind==="mobilize"){assert(nat(o.recruits)&&o.recruits>0&&Array.isArray(o.completed)&&uniq(o.completed.map(x=>x.id))&&o.completed.every(x=>o.members.some(m=>m.id===x.id)&&nat(x.quantity)&&x.quantity>0&&x.quantity<=o.recruits&&txt(x.group)),"Invalid mobilization");}
@@ -35,7 +35,7 @@ function add(w,input){
  assert(uniq(input.ids)&&input.ids.every(id=>by(arr,id)),"Invalid or duplicate selected participant");
  let target=kind==="mobilize"?null:input.target,radius=kind==="mobilize"?0:input.radius;
  if(kind!=="mobilize"){assert(target?.type==="hex"?s.hexes.some(h=>h.id===target.id):target?.type==="group"&&!!by(s.groups,target.id),"Choose a valid objective");assert(!input.ids.includes(target.id)||target.type!=="group","An army cannot reinforce itself");}
- return edit(w,p=>{let n=1;while(p.operations.some(o=>o.id==="op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[]}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
+ return edit(w,p=>{let n=1;while(p.operations.some(o=>o.id==="op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[]}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
 }
 function pause(w,id,value){return edit(w,p=>{let o=by(p.operations,id);assert(o,"Unknown operation");o.paused=!!value})}
 function remove(w,id){return edit(w,p=>{assert(by(p.operations,id),"Unknown operation");p.operations=p.operations.filter(o=>o.id!==id)})}
@@ -112,14 +112,16 @@ function report(w,id=null){
  }
  return rows
 }
-function execute(w,only=null,hooks=null){
- assert(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let current=w,results=[],issues=[],commands=0;
+function execute(w,only=null,hooks=null,{stopOnContact=false}={}){
+ assert(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let current=w,results=[],issues=[],commands=0,contact=stopOnContact?S().contacts(w.state)[0]:null;
+ const halt=()=>!!contact||!!hooks?.stop();
+ const checkContact=()=>{if(stopOnContact)contact=S().contacts(current.state)[0]??null;return !!contact};
  const push=(o,id,action)=>{results.push(o.name+" · "+id+" — "+action)};
  function apply(o,e){current=E.order(current,{...e,reason:"Campaign command "+o.id+" ("+o.kind+"): "+o.name});commands++}
  function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(d.stock,g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
- for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0))){
+ operations: for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0))){
   for(let m of (hooks?.members?hooks.members(current,o):o.members)){
-   if(hooks?.stop())break;
+   if(halt())break operations;
    let s=current.state,a=by(o.kind==="mobilize"?s.sites:s.groups,m.id);if(!a||a.owner!==m.owner){issues.push(o.name+" · "+m.id+": participant missing or changed ownership");continue}
    if(o.kind==="mobilize"){
     if(by(o.completed,m.id))continue;
@@ -138,12 +140,13 @@ function execute(w,only=null,hooks=null){
    try{
     // Local refills only; no automatic freighting, treaties or fictional stocks.
     if(!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
-    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(hooks?.stop())break;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);
+    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt())break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);
      if(p.arrived){push(o,m.id,"At objective "+a.hex);break}
-     if(p.retreat){apply(o,{kind:"retreat",group:m.id,to:p.retreat});push(o,m.id,"Retreated to "+p.retreat);continue}
+     if(p.retreat){apply(o,{kind:"retreat",group:m.id,to:p.retreat});push(o,m.id,"Retreated to "+p.retreat);if(checkContact())break operations;continue}
      if(p.problem){issues.push(o.name+" · "+m.id+": "+p.problem);break}
      apply(o,{kind:"march",group:m.id,path:p.segment});if(hooks?.onMarch)current=hooks.onMarch(current,planned,m.id,p);
      let next=by(current.state.groups,m.id);push(o,m.id,"Marched "+p.spent+" MP to "+next.hex+" ("+Math.floor(next.stock/S().demand(current.state,next))+" ration-days remain)");
+     if(checkContact()){issues.push("Hostile contact at "+contact.hex+" - resolve battle before continuing");break operations}
      let z=O.accessDiagnostic(current.state,next.owner);if(blockedGroup(current.state,next,z)){issues.push(o.name+" · "+m.id+": hostile contact at "+next.hex+" — resolve battle/siege before continuing");break}
      if(hooks?.managed(o))current=hooks.after(current,o,m.id);else local(o,m.id);
      if(next.hex===p.stage){push(o,m.id,"Reached staging hex "+next.hex);break}
@@ -152,7 +155,7 @@ function execute(w,only=null,hooks=null){
    }catch(e){issues.push(o.name+" · "+m.id+": "+e.message)}
   }
  }
- return {next:current,commands,results,issues}
+ return {next:current,commands,results,issues,...(contact?{contact}:{})}
 }
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
 root.EVSCommand=Object.freeze({kinds,labels,data,validate,createCoalition,add,pause,remove,objectives,participants,report,execute,summary,plan,distance});

@@ -202,6 +202,12 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
 function adjust(w,o,g,p,x){
  if(o.infrastructureReady)return infrastructureLeg(w,o,g,p,x);if(o.constructionProject)return constructionLeg(w,o,g,p,x);
  const cfg=data(w);if(!cfg.enabled||!cfg.build||o.autoLoad===false||!p.path||!p.tree||p.arrived||p.retreat||p.contact||p.problem&&!p.problem.startsWith("Supply gap"))return p;
+ // A final, explicitly hostile attack is not a friendly freight berth.
+ // Permit the already-validated march only when the whole remaining month's
+ // ration is physically carried; never count enemy stock or build in contact.
+ // Earlier legs still use the regular relay planner and every march still
+ // goes through EVS.order. This also allows the automatic battle handoff.
+ if(x.stopOnContact&&o.kind==="attack"&&o.radius===0&&!p.problem&&p.segment?.at(-1)===o.target.id&&g.stock>=S().demand(w.state,g)*Math.max(0,w.state.rules.monthDays-g.marchDays))return p;
  const s=w.state,z=index(s),demand=z.gDem(g),allowed=members(w,g,o),limit=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays,Math.floor(g.stock/demand));
  if(!demand||x.remaining<=0||limit<=0)return p;
  const connect=connector(w,g,allowed),startDist=C.distance(g.hex,p.stage),q0=z.hex.get(g.hex),max=Math.floor(limit/Math.min(...Object.values(s.rules.terrainCost).filter(n=>n>0),s.rules.roadCost));
@@ -692,8 +698,10 @@ function observeCorridors(w,only=null){
 }
 
 function run(w,options={}){return withMemo(()=>runNow(w,options))}
-function runNow(w,{only=null,operations=true,policies=true,budget=120}={}){
- ok(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let cur=w,results=[],issues=[],x={remaining:Math.max(1,Math.min(1000,budget)),stopped:false,claims:new Map()},start=w.state.events.length;
+function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnContact=false}={}){
+ ok(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let cur=w,results=[],issues=[],x={remaining:Math.max(1,Math.min(1000,budget)),stopped:false,claims:new Map(),stopOnContact},start=w.state.events.length;
+ const contactResult=(contact)=>({next:cur,commands:cur.state.events.length-start,results,issues:[...new Set(issues)],stop:true,stopReason:"Hostile contact at "+contact.hex+"; resolve battle before continuing",contact,risk:[]});
+ if(stopOnContact){const contact=S().contacts(cur.state)[0];if(contact)return contactResult(contact)}
  if(data(cur).enabled&&data(cur).fairRations!==false)cur=rationAllocation(cur,only,x,results,issues);
  if(policies&&!x.stopped)cur=replanCorridors(cur,only,results,issues);
  if(policies&&!x.stopped){for(let n of data(cur).networks??[]){if(n.activated)continue;let z=index(cur.state);if(n.lines.every(l=>l.legs.every(a=>z.sites.has(a.from)&&z.sites.has(a.to)))&&(n.marchStops??[]).every(h=>z.sites.has(h))){try{let old=new Set(data(cur).policies.map(a=>a.id));cur=activateNetwork(cur,n);let added=data(cur).policies.filter(a=>!old.has(a.id)),i=0;cur=edit(cur,p=>{let q=by(p.networks,n.id);q.activated=true;q.policyIds=n.lines.map(l=>l.legs.length?added[i++].id:null)});results.push("Activated recurring deliveries for "+n.id)}catch(e){issues.push(n.id+": "+e.message)}}}
@@ -720,7 +728,7 @@ function runNow(w,{only=null,operations=true,policies=true,budget=120}={}){
   let rationHold=cfg.fairRations!==false&&projectedRisk(cur).length;
   x.deployments=new Map(C.data(cur).operations.filter(o=>requiresInfrastructure(cur,o)).map(o=>[o.id,rationHold?{ready:false,reason:"Infrastructure hold: resolve actual current-month ration deficits before dispatching new field forces."}:deploymentStatus(cur,o)]));
   const hooks=cfg.enabled?{priority:o=>priority(cur,o.id),members:(w,o)=>orderedMembers(w,o),onMarch:(w,o,id,p)=>recordAdmission(w,o,id,p),before:(w,o,id)=>{if(requiresInfrastructure(w,o)&&!x.deployments.get(o.id)?.ready)return w;let v=service(executeProject(w,o,id,x,results,issues),o,id,x,results,issues,true);if(data(v).projects?.some(j=>j.operation===o.id&&j.done<j.hexes.length)&&!projectedRisk(v).length)v=service(v,o,id,x,results,issues,false);return prepareInfrastructureLeg(v,o,id,x,results,issues)},after:(w,o,id)=>service(executeProject(w,o,id,x,results,issues),o,id,x,results,issues,true),adjust:(w,o,g,p)=>adjust(w,o,g,p,x),operation:(w,o,id)=>stageOperation(w,o,id,x,issues),stop:()=>x.stopped,managed:o=>o.autoLoad}:null;
-  let r=C.execute(cur,only,hooks);cur=r.next;results.push(...r.results);issues.push(...r.issues);
+  let r=C.execute(cur,only,hooks,{stopOnContact});cur=r.next;results.push(...r.results);issues.push(...r.issues);if(r.contact)return contactResult(r.contact);
  }
  if(cfg.enabled&&!x.stopped&&cfg.fairRations!==false)cur=rationAllocation(cur,only,x,results,issues);
  if(cfg.enabled&&!x.stopped)for(let minimum of (cfg.fairRations===false?[true,false]:[false])){if(!minimum&&projectedRisk(cur).length)break;for(let g of [...assigned(),...(minimum&&!only?cur.state.groups.filter(g=>!opFor(cur,g)):[])]){let o=opFor(cur,g);if(!minimum&&cfg.fairRations!==false&&(o&&requiresInfrastructure(cur,o)&&!x.deployments?.get(o.id)?.ready||(cfg.projects??[]).some(j=>j.group===g.id&&j.operation===o?.id&&j.done===j.hexes.length)))continue;cur=service(cur,o,g.id,x,results,issues,minimum);if(x.stopped)break}if(x.stopped)break}

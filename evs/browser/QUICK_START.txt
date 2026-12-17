@@ -1,4 +1,16 @@
-EVS v77a — performance and validation update
+EVS v78a - Campaign objectives and automatic battle handoff
+
+Extract the entire offline ZIP and open index.html; import an existing save or start a campaign. Use Referee control for automatic campaign orders.
+
+1. Open Campaign command. Choose an army, faction or coalition under Assign strategic objective. Select a named destination or inspect any map hex and use it as the objective. Concentrate/Defend uses a staging radius; Attack with radius 0 targets an explicitly hostile hex.
+2. Choose included formations; leave real construction armies unassigned when building is required. Preview objective & supply plan. Commit the plan to authorize lawful construction, freight and staged departures. Existing diplomatic rights are never silently expanded. If the survey is infeasible, review the precise blocker, change the plan or retry the survey.
+3. Click Advance campaign (or Preview next month). The planner automatically handles legal provisioning, construction and movement. Review and commit the entire preview, or cancel. If a bounded pass or shortage holds the calendar, review its blockers and run another pass; never bypass the actual food conservation checks.
+4. On contact, the preview stops before a new month or further movement. Commit to open the Battle desk; resolve the encounter using the existing battle workflow. An unresolved contact prevents another automatic advance. After resolution, continue advancing.
+5. Review routes & blockers shows a movement-only earliest ETA on available routes, not a promise of arrival or a forecast of construction delays. Assigned formations and approved staging positions are tracked separately from supply readiness. Advanced controls remain available for detailed diplomacy, logistics, mobilisation and orders.
+
+Save/export and Undo still work. No historical resource, map or movement constants changed. See the v78a report for verified tests and limitations.
+
+EVS v77a - performance and validation update
 
 Extract EVS-v77a-offline.zip and open index.html. Import existing v76a/v75a campaign saves normally; the save format has not changed. A first import still replays and validates the journal. Repeated imports with the same verified history prefix can be faster in the same session. Preview/commit controls, diplomacy, campaign operations, logistics and battle handoff are unchanged.
 
