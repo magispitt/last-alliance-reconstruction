@@ -109,7 +109,10 @@ function policyStatus(w,p){let s=w.state,a=by(s.sites,p.from),b=by(s.sites,p.to)
  }else chain=findChain(w,p.to,new Set([a.owner]),Math.min(available,room,remaining),null,a.id)
  }
  return {sent,remaining,route:r,chain,available,room}}
-function report(w){
+// Share the hex index and route graph across one report, as run() already does: report()
+// otherwise rebuilt the 31k-hex index for every policy. Caches are dropped when it returns.
+function report(w){if(indexMemo)return reportNow(w);graphMemo=new WeakMap();indexMemo=new WeakMap();try{return reportNow(w)}finally{graphMemo=null;indexMemo=null}}
+function reportNow(w){
  let s=w.state,z=index(s),p=data(w),rows=s.groups.map(g=>{let demand=z.gDem(g),o=opFor(w,g),d=z.sites.get(g.hex),site=d&&z.friendly(g.owner,d.owner)?d:null,need=demand*Math.max(0,s.rules.monthDays-g.marchDays)+g.shortage,days=demand?g.stock/demand:0;return {id:g.id,owner:g.owner,hex:g.hex,operation:o?.name??null,priority:o?priority(w,o.id):0,demand,days:Math.floor(days*10)/10,stock:g.stock,capacity:g.capacity,monthNeed:need,deficit:Math.max(0,need-g.stock),target:Math.min(g.capacity,demand*p.targetDays),site:site?.id??null,localStock:site?.stock??0}})
  const coalitions=C.data(w).coalitions.map(c=>{let fs=new Set(c.factions),gs=rows.filter(g=>fs.has(g.owner)),ds=s.sites.filter(d=>fs.has(d.owner)),prod=sum(ds,d=>d.production),field=sum(gs,g=>g.demand),garrison=sum(ds,d=>z.dDem(d)),monthly=(field+garrison)*s.rules.monthDays;return {name:c.name,production:prod,demand:monthly,margin:prod-monthly,stock:sum(ds,d=>d.stock)+sum(gs,g=>g.stock),field,garrison,extraPersonnel:Math.max(0,Math.floor((prod-monthly)/(s.rules.monthDays*s.rules.personFood))),peopleCapacity:Math.max(0,Math.floor((prod-garrison*s.rules.monthDays)/(s.rules.monthDays*s.rules.personFood))),groups:gs.length}});
  const deployments=C.data(w).operations.filter(o=>requiresInfrastructure(w,o)).map(o=>({id:o.id,name:o.name,...deploymentStatus(w,o)}));
