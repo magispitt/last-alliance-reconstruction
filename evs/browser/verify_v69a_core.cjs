@@ -3,7 +3,7 @@
 async function verify(files,opening=null,onCheck=()=>{},skipReplay=false){
  const root={},names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js"];for(let n of names)new Function("globalThis",files[n])(root);
  const E=root.EVS,C=root.EVSCommand,L=root.EVSLogistics,S=E.context().S,base=opening?JSON.parse(opening):E.open(),checks=[],ok=(n,v)=>{if(!v)throw Error(n);checks.push(n);onCheck(n)},total=s=>s.sites.reduce((n,d)=>n+d.stock,0)+s.groups.reduce((n,g)=>n+g.stock,0);
- let w=L.configure(base,{enabled:true,build:true,targetDays:60,reserveDays:30,relayCapacity:100000,holdDeficit:true});
+ let w=L.configure(base,{enabled:true,build:true,targetDays:60,reserveDays:30,relayCapacity:100000,holdDeficit:true,infrastructureFirst:false}); // v68a/v69a direct-march mode; v70a made infrastructure-first the default (covered by verify_v70a_core/v71a_core)
  ok("Unapproved corridor denied",!L.route(w.state,"home-35","home-33")&&!!L.planLine(w,"home-35","home-33").issue);
  for(let owner of ["Longbeard Dwarves","Northern Longbeards"])w=E.order(w,{kind:"permission",actor:"Northmen",owner,transit:true,supply:true,evidence:"Isolated regression"});
  let survey=L.planLine(w,"home-35","home-33");ok("Survey chooses owned relay with available builder",survey.missing.some(m=>m.owner==="Northmen"&&m.builders.includes("army-home-35"))&&survey.legs.every(l=>l.edges<=12)&&!survey.issue);
