@@ -72,3 +72,6 @@ Departure clearance can now be partial: only formations with physically funded a
 
 
 v73a: Infrastructure-first commissioning protects actual remaining rations and counts genuinely carried next-month food toward physical staging buffers. Whole-army rated berth reservations, production, shared freight edges and movement remain unchanged. Recurring ration-critical lines can receive priority freight, and the engine rechecks rations before dispatch. Previously funded stationary groups are not double-counted against independent rated networks. Full-coalition arrival and five-month sustainment still require the separate stress acceptance test.
+
+
+v74a: Strategic order journals keep their historical immutable entries and use fresh arrays for each new order. This avoids repeatedly deep-copying the entire append-only journal without changing movement, supply, validation, or replay. The same turn-78 stress input produced byte-identical turn-79 saves after 633 orders, with reduced processing time.

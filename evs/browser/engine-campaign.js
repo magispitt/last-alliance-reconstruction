@@ -926,7 +926,8 @@ function activeSite(s,d,owner){return d&&d.owner===owner&&!contacts(s).some(c=>c
 // Freeze only deep copies, never mutate or freeze a caller-owned input. Unchanged immutable geometry/genesis can safely be reused between order snapshots.
 const trustedFrozen=new WeakSet();
 function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);function freeze(o){if(o&&typeof o==="object"&&!Object.isFrozen(o)){for(const v of Object.values(o))freeze(v);Object.freeze(o)}return o}freeze(y);trustedFrozen.add(y);return y}
-function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null});t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)?cp(s.hexes):frozenCopy(s.hexes);return t}
+// The historical journal is append-only. Share only copied, recursively frozen event objects; the array is always new and the input remains untouched.
+function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)?cp(s.hexes):frozenCopy(s.hexes);return t}
 function apply(s,ledger,refs,e){
  validate(s);ok(txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!s.events.some(x=>x.id===e.id),"invalid or repeated strategic order");
  let t=cloneForOrder(s,e),seq=0,event=(kind,x={})=>{t.roster=U.apply(t.roster,ledger,refs,kind,{...x,id:key("strategy",e.id,seq++),day:t.day,reason:e.reason})};

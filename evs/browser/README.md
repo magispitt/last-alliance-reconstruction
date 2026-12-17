@@ -1,3 +1,7 @@
+# EVS v74a — Immutable strategic journal performance
+
+Copies and recursively freezes historical events before safe sharing, appending to a fresh array per strategic order. Input snapshots remain unchanged, conservation/validation and exact journal replay remain authoritative. The full-coalition turn-78 comparison produced identical 633-order paid saves. No historical numbers, movement, food or freight rules changed.
+
 # EVS v73a — Deployment accounting and ration priority
 
 Preserves nominal production/edge/storage constraints while avoiding double-counted already-rated stationary demand and crediting only physically carried surplus toward pending berth buffers. Current-month ration-critical lines get first claim; dispatch still requires an actual safe ration projection and physical movement stops. Scenario-specific crew return orders use the existing lawful construction/reinforcement mechanisms. This is a tested incremental release, not certification of the full coalition acceptance gate.
