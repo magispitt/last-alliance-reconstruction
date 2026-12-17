@@ -1,3 +1,7 @@
+# EVS v73a — Deployment accounting and ration priority
+
+Preserves nominal production/edge/storage constraints while avoiding double-counted already-rated stationary demand and crediting only physically carried surplus toward pending berth buffers. Current-month ration-critical lines get first claim; dispatch still requires an actual safe ration projection and physical movement stops. Scenario-specific crew return orders use the existing lawful construction/reinforcement mechanisms. This is a tested incremental release, not certification of the full coalition acceptance gate.
+
 # EVS v68a — Automated logistics milestone 2
 
 Campaign command now supports recurring freight and an opt-in supply-network planner. See QUICK_START.txt and the released scope/test report. The original freight, carrying capacity, local production, permissions, depot construction and journal remain authoritative. Forward relays are constructed only where a real participating army is present in its own clear hex; planned regional staging considers supply capacity but does not guarantee optimal network flow. The planner is greedy and bounded per preview, not an omniscient globally optimal allocator. Large-coalition sustained concentration remains an outstanding acceptance test; see the v68a report. Save/import retains both operation plans and logistics settings/policies.

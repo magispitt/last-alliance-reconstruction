@@ -69,3 +69,6 @@ v71a: Logistics settings now include repair stalled construction, stagger depart
 v72a: If a nearest-berth survey conflicts with existing corridors, alternate legal staging berths can be selected inside the same objective radius. Commissioning counts actual accumulated deliveries, but all monthly freight and ration limits remain in force. A complete survey is not a guarantee of sustained full-coalition deployment.
 
 Departure clearance can now be partial: only formations with physically funded assigned berths and reachable monthly relay stops may march. An already full receiving depot may be buffer-ready with rated but not yet demonstrated freight; monitor actual monthly payments. Construction crews cannot skip the physical freight connection merely because they carry reserves.
+
+
+v73a: Infrastructure-first commissioning protects actual remaining rations and counts genuinely carried next-month food toward physical staging buffers. Whole-army rated berth reservations, production, shared freight edges and movement remain unchanged. Recurring ration-critical lines can receive priority freight, and the engine rechecks rations before dispatch. Previously funded stationary groups are not double-counted against independent rated networks. Full-coalition arrival and five-month sustainment still require the separate stress acceptance test.
