@@ -1,0 +1,22 @@
+name: GIS terrain scale replay
+on:
+  push:
+    branches: ['research/gis-scale-correction-20261203']
+    paths:
+      - 'scripts/replay_scale_terrain_20261203.py'
+      - '.github/workflows/gis-terrain-scale.yml'
+  workflow_dispatch:
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy geopandas rasterio scipy opencv-python-headless shapely
+      - run: python scripts/reassemble_checkpoint.py --verify
+      - run: python scripts/recover_scale_audit_sources.py > /tmp/scale-source-code.log
+      - run: python scripts/recover_economic_geometry_20261202.py > /tmp/economic-recovery.log
+      - run: python scripts/replay_scale_terrain_20261203.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-terrain-rerun
+          path: /tmp/scale-terrain/

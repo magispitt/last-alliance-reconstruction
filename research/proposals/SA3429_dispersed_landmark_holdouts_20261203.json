@@ -1,0 +1,443 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "scope": "Independent of original six-point fit; not independent cartography. Manual symbol picks from original raster crops with predicted crosshair shown. Approximate pixels, no refitting. Erebor/Dale adjacent; Caras prior representative site excluded from original fit. Mithlond withheld. No canonical geometry inferred.",
+  "ci_run": 47188268611,
+  "source_sha256": "e58a44be5e98683bb518d8afa6884667f8822681a0497f85d7c349b240e2865f",
+  "points": [
+    {
+      "name": "Mithlond",
+      "source": [
+        367917.3191931315,
+        1042099.7715728334
+      ],
+      "predicted_pixel": [
+        1099.8564853599128,
+        1798.5252444460727
+      ],
+      "crop_origin": [
+        900,
+        1659
+      ],
+      "status": "WITHHELD",
+      "reason": "Marker partly obscured by label/prediction crosshair; no unambiguous centre picked"
+    },
+    {
+      "name": "Hobbiton",
+      "source": [
+        518241.40950728557,
+        1045233.1196152646
+      ],
+      "predicted_pixel": [
+        1761.024230646583,
+        1784.743896053522
+      ],
+      "crop_origin": [
+        1561,
+        1645
+      ],
+      "status": "MANUAL_ARTWORK_MARKER",
+      "sheet": 0,
+      "slot": 1,
+      "manual_sheet_pixel": [
+        579,
+        172
+      ],
+      "target_pixel": [
+        1740,
+        1791
+      ],
+      "residuals": [
+        {
+          "mode": "fixed1",
+          "residual_km": 679.2576552653229
+        },
+        {
+          "mode": "fixed2",
+          "residual_km": 9.97448256882864
+        },
+        {
+          "mode": "similarity",
+          "residual_km": 33.83257614353601
+        },
+        {
+          "mode": "affine",
+          "residual_km": 81.40238820145578
+        }
+      ]
+    },
+    {
+      "name": "Bree",
+      "source": [
+        598318.0175557437,
+        1045196.6878798881
+      ],
+      "predicted_pixel": [
+        2113.223736946329,
+        1784.904133100594
+      ],
+      "crop_origin": [
+        1913,
+        1645
+      ],
+      "status": "MANUAL_ARTWORK_MARKER",
+      "sheet": 0,
+      "slot": 2,
+      "manual_sheet_pixel": [
+        196,
+        481
+      ],
+      "target_pixel": [
+        2109,
+        1794
+      ],
+      "residuals": [
+        {
+          "mode": "fixed1",
+          "residual_km": 604.4606340878313
+        },
+        {
+          "mode": "fixed2",
+          "residual_km": 4.560278844002693
+        },
+        {
+          "mode": "similarity",
+          "residual_km": 26.003416791810025
+        },
+        {
+          "mode": "affine",
+          "residual_km": 63.70372428488411
+        }
+      ]
+    },
+    {
+      "name": "Tharbad",
+      "source": [
+        656349.9260703687,
+        901067.9533841792
+      ],
+      "predicted_pixel": [
+        2368.4644374030026,
+        2418.822956214047
+      ],
+      "crop_origin": [
+        2168,
+        2279
+      ],
+      "status": "MANUAL_ARTWORK_MARKER",
+      "sheet": 0,
+      "slot": 3,
+      "manual_sheet_pixel": [
+        593,
+        460
+      ],
+      "target_pixel": [
+        2361,
+        2407
+      ],
+      "residuals": [
+        {
+          "mode": "fixed1",
+          "residual_km": 488.0585297970471
+        },
+        {
+          "mode": "fixed2",
+          "residual_km": 6.357998702223623
+        },
+        {
+          "mode": "similarity",
+          "residual_km": 17.24192561515078
+        },
+        {
+          "mode": "affine",
+          "residual_km": 57.354796798091826
+        }
+      ]
+    },
+    {
+      "name": "Isengard",
+      "source": [
+        805978.9787519347,
+        812497.339591951
+      ],
+      "predicted_pixel": [
+        3026.575211159246,
+        2808.3814953496076
+      ],
+      "crop_origin": [
+        2827,
+        2668
+      ],
+      "status": "MANUAL_ARTWORK_MARKER",
+      "sheet": 1,
+      "slot": 0,
+      "manual_sheet_pixel": [
+        200,
+        192
+      ],
+      "target_pixel": [
+        3027,
+        2834
+      ],
+      "residuals": [
+        {
+          "mode": "fixed1",
+          "residual_km": 305.99392079264896
+        },
+        {
+          "mode": "fixed2",
+          "residual_km": 11.650924614745923
+        },
+        {
+          "mode": "similarity",
+          "residual_km": 21.34962556485738
+        },
+        {
+          "mode": "affine",
+          "residual_km": 44.785543946223896
+        }
+      ]
+    },
+    {
+      "name": "Edoras",
+      "source": [
+        863747.0487574667,
+        723401.7496420525
+      ],
+      "predicted_pixel": [
+        3280.6554754422345,
+        3200.2490276862636
+      ],
+      "crop_origin": [
+        3081,
+        3060
+      ],
+      "status": "MANUAL_ARTWORK_MARKER",
+      "sheet": 1,
+      "slot": 1,
+      "manual_sheet_pixel": [
+        603,
+        159
+      ],
+      "target_pixel": [
+        3284,
+        3193
+      ],
+      "residuals": [
+        {
+          "mode": "fixed1",
+          "residual_km": 231.0870774680308
+        },
+        {
+          "mode": "fixed2",
+          "residual_km": 3.630223390499796
+        },
+        {
+          "mode": "similarity",
+          "residual_km": 4.795803582594137
+        },
+        {
+          "mode": "affine",
+          "residual_km": 29.94103827664674
+        }
+      ]
+    },
+    {
+      "name": "Dol Amroth",
+      "source": [
+        853233.5716347387,
+        533898.808061281
+      ],
+      "predicted_pixel": [
+        3234.4142379278073,
+        4033.7364105023294
+      ],
+      "crop_origin": [
+        3034,
+        3894
+      ],
+      "status": "MANUAL_ARTWORK_MARKER",
+      "sheet": 1,
+      "slot": 2,
+      "manual_sheet_pixel": [
+        214,
+        458
+      ],
+      "target_pixel": [
+        3248,
+        4020
+      ],
+      "residuals": [
+        {
+          "mode": "fixed1",
+          "residual_km": 283.7995612468725
+        },
+        {
+          "mode": "fixed2",
+          "residual_km": 8.78524252934931
+        },
+        {
+          "mode": "similarity",
+          "residual_km": 9.676853588382498
+        },
+        {
+          "mode": "affine",
+          "residual_km": 32.79190693154673
+        }
+      ]
+    },
+    {
+      "name": "Erebor",
+      "source": [
+        1259345.1967096005,
+        1184847.6699405273
+      ],
+      "predicted_pixel": [
+        5020.6077011598945,
+        1170.6797280625126
+      ],
+      "crop_origin": [
+        4821,
+        1031
+      ],
+      "status": "MANUAL_ARTWORK_MARKER",
+      "sheet": 1,
+      "slot": 3,
+      "manual_sheet_pixel": [
+        629,
+        454
+      ],
+      "target_pixel": [
+        5050,
+        1153
+      ],
+      "residuals": [
+        {
+          "mode": "fixed1",
+          "residual_km": 525.1180879465078
+        },
+        {
+          "mode": "fixed2",
+          "residual_km": 15.596932715650038
+        },
+        {
+          "mode": "similarity",
+          "residual_km": 19.72929151982575
+        },
+        {
+          "mode": "affine",
+          "residual_km": 57.179712910411084
+        }
+      ]
+    },
+    {
+      "name": "Dale",
+      "source": [
+        1257591.1221909416,
+        1180839.5320879184
+      ],
+      "predicted_pixel": [
+        5012.892786723074,
+        1188.3086487582539
+      ],
+      "crop_origin": [
+        4813,
+        1048
+      ],
+      "status": "MANUAL_ARTWORK_MARKER",
+      "sheet": 2,
+      "slot": 0,
+      "manual_sheet_pixel": [
+        200,
+        195
+      ],
+      "target_pixel": [
+        5013,
+        1217
+      ],
+      "residuals": [
+        {
+          "mode": "fixed1",
+          "residual_km": 496.4330373689205
+        },
+        {
+          "mode": "fixed2",
+          "residual_km": 13.04670839827374
+        },
+        {
+          "mode": "similarity",
+          "residual_km": 14.426851795665186
+        },
+        {
+          "mode": "affine",
+          "residual_km": 36.25637518017697
+        }
+      ]
+    },
+    {
+      "name": "Caras Galadhon",
+      "source": [
+        969295.6418884165,
+        921785.9769954863
+      ],
+      "predicted_pixel": [
+        3744.8879560295422,
+        2327.6992452422587
+      ],
+      "crop_origin": [
+        3545,
+        2188
+      ],
+      "status": "MANUAL_ARTWORK_MARKER",
+      "sheet": 2,
+      "slot": 1,
+      "manual_sheet_pixel": [
+        618,
+        162
+      ],
+      "target_pixel": [
+        3763,
+        2324
+      ],
+      "residuals": [
+        {
+          "mode": "fixed1",
+          "residual_km": 253.31014655448183
+        },
+        {
+          "mode": "fixed2",
+          "residual_km": 8.405989159745758
+        },
+        {
+          "mode": "similarity",
+          "residual_km": 0.9377761030001704
+        },
+        {
+          "mode": "affine",
+          "residual_km": 3.161424821017985
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "mode": "fixed1",
+      "rms_km": 456.91006336430206,
+      "max_km": 679.2576552653229
+    },
+    {
+      "mode": "fixed2",
+      "rms_km": 9.837316761592499,
+      "max_km": 15.596932715650038
+    },
+    {
+      "mode": "similarity",
+      "rms_km": 19.116052161109355,
+      "max_km": 33.83257614353601
+    },
+    {
+      "mode": "affine",
+      "rms_km": 50.05069075434888,
+      "max_km": 81.40238820145578
+    }
+  ]
+}
