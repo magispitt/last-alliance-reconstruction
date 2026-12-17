@@ -1,4 +1,4 @@
-/* EVS v68a — logistics planner. All physical effects are ordinary authorized strategic orders. */
+/* EVS logistics planner (introduced v68a; current through v75a). All physical effects are ordinary authorized strategic orders. */
 (function(root){
 "use strict";
 const E=root.EVS,C=root.EVSCommand,O=root.EVSOrders,S=()=>E.context().S;
