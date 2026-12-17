@@ -26,7 +26,7 @@ function create(host,hooks){
  function reserve(p,evidence){requireRef();const {C,ledger,refs}=ctx();let q=C.battleOrder(w,ledger,refs,p.request,p.groups,p.componentGroups,evidence||undefined);activeId=q.manifest.battleId;scopeId="main";hooks.preview(C.startDraft(q.trial,activeId),"Reserve battle "+activeId+"\n"+J({scopes:q.manifest.scopes,physical:B().physicalTotals(q.manifest),components:q.manifest.components.map(c=>({side:c.side,profile:c.profile,quantity:c.quantity,scope:c.scope,group:p.componentGroups[c.id]}))}));}
  function setup(p){
   let box=details(p,"Prepare battle at a hostile contact"),s=w.state,contacts=ctx().S.contacts(s),hexes=[...new Set(contacts.map(c=>c.hex))];
-  box.open=hexes.length>0;if(!hexes.length){put(box,"p","No hostile contact. Select your army and right-click an enemy army to engage it, or march into a hostile army's hex. Existing reserved battles are below.");}
+  box.open=hexes.length>0&&!s.engagements.some(e=>e.status==="reserved");if(!hexes.length){put(box,"p","No hostile contact. Select your army and right-click an enemy army to engage it, or march into a hostile army's hex. Existing reserved battles are below.");}
   else{
    let h=select(box,"Encounter hex",hexes.map(x=>[x,x])),sys=select(box,"System",["LB","SBG","WotR"].map(x=>[x,x]),"SBG"),id=field(box,"Battle ID","battle-"+(s.engagements.length+1)),body=put(box,"div");
    btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;groups()});
