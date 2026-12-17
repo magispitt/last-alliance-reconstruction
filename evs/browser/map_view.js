@@ -3,7 +3,7 @@
 "use strict";
 const M=root.EVSMapModel;
 const corners=Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]);
-function create(canvas,onSelect,onViewport){
+function create(canvas,onSelect,onViewport,onContext){
  const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas 2D unavailable");
  let model=null,mode="terrain",ref="Lindon",selection=null,v=null,width=1,height=1,markers=[],frame=0,drag=null,planned=[],affordable=[],accessActor=null,accessInfo=null;
  function resize(){
@@ -98,6 +98,7 @@ function create(canvas,onSelect,onViewport){
  canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;let p=pos(e);if(Math.hypot(p.x-drag.sx,p.y-drag.sy)>4)drag.moved=true;if(drag.moved)pan(p.x-drag.x,p.y-drag.y);drag.x=p.x;drag.y=p.y});
  canvas.addEventListener("pointerup",e=>{if(!drag||drag.id!==e.pointerId)return;const old=drag;drag=null;if(!old.moved)pick(pos(e))});
  canvas.addEventListener("pointercancel",()=>{drag=null});
+ canvas.addEventListener("contextmenu",e=>{if(!v||!model)return;e.preventDefault();const p=pos(e),h=M.hit(model,v,p.x,p.y);if(h&&onContext)onContext(h.id)});
  canvas.addEventListener("wheel",e=>{if(!v)return;e.preventDefault();let p=pos(e);zoomAt(Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.0025),p.x,p.y)},{passive:false});
  canvas.addEventListener("keydown",e=>{const actions={ArrowLeft:()=>pan(60,0),ArrowRight:()=>pan(-60,0),ArrowUp:()=>pan(0,60),ArrowDown:()=>pan(0,-60),"+":()=>zoomAt(1.3),"=":()=>zoomAt(1.3),"-":()=>zoomAt(1/1.3),"Home":reset};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
  const ro=new ResizeObserver(resize);ro.observe(canvas);

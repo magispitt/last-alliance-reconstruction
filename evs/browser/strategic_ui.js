@@ -10,7 +10,16 @@ function append(parent,...children){parent.append(...children);return parent}
 function clear(parent){parent.replaceChildren();return parent}
 function button(text,action,cls){let b=node("button",text,cls);b.type="button";b.addEventListener("click",action);return b}
 function msg(s){status.textContent=s;status.classList.toggle("error-status",/^(Error|Import failed|Engine initialization failed|Management:)/.test(s))}
-const map=root.EVSMapView.create(el("map"),sel=>choose(sel,false),v=>{el("scale").textContent="100 px ≈ "+Math.max(1,Math.round(v.scaleMiles))+" miles · 12 mi/hex"});
+const map=root.EVSMapView.create(el("map"),sel=>choose(sel,false),v=>{el("scale").textContent="100 px ≈ "+Math.max(1,Math.round(v.scaleMiles))+" miles · 12 mi/hex"},hex=>marchHere(hex));
+// Right-click shortcut: march the army being ordered (or the selected army) to the clicked hex and open the preview.
+function marchHere(hex){
+ if(!w||!model||trial||busy)return;
+ const id=pane==="orders"?orders.march():null,g=w.state.groups.find(x=>x.id===(id??(selection?.type==="army"?selection.id:null)));
+ if(!g){msg("Select one of your armies first, then right-click a hex to march there.");return}
+ if(w.actor&&g.owner!==w.actor){msg(g.id+" belongs to "+g.owner+". Switch control to that faction or Referee to order it.");return}
+ if(hex===g.hex)return;
+ perform(()=>{activateOrder("march",{group:g.id,to:hex});if(el("route-info").textContent)orders.submit()})
+}
 function previewOrder(e){
  if(!w||trial||busy)throw Error("Finish the active preview first.");
  const next=E.order(w,e),summary=root.EVSOrders.summarize(w,next);trial=next;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Order preview — review the consequences, then commit or cancel.");refresh()
@@ -78,7 +87,7 @@ function renderContext(){
 function date(c){return c?months[c.month-1]+" · "+c.era+" "+c.year:"Turn "+(active()?.state.turn??0)}
 function choose(sel,jump=true){
  if(!model||!M.selected(model,sel))return;
- selection=sel;map.setSelection(sel);const h=location(sel);if(jump&&h)map.jump(h);if(!trial)orders.selection(sel,sel.type==="hex"?h:null);details();renderContext();controls()
+ selection=sel;map.setSelection(sel);const h=location(sel);if(jump&&h)map.jump(h);if(!trial)orders.selection(sel,pane==="orders"?h:null);details();renderContext();controls()
 }
 function location(sel){
  const x=M.selected(model,sel);return sel?.type==="hex"?x?.id:sel?.type==="faction"?x?.sites[0]?.hex??x?.groups[0]?.hex??[...model.hexes.values()].find(h=>h.owner===x?.name)?.id:x?.hex
