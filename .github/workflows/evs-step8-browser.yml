@@ -2,7 +2,7 @@ name: EVS step 8 real browser acceptance
 on:
   push:
     paths:
-      - 'evs/browser/verify_step8_browser.cjs'
+      - 'evs/benchmarks/playtest_step8_browser.cjs'
       - '.github/workflows/evs-step8-browser.yml'
       - 'evs/browser/strategic_ui.js'
       - 'evs/browser/index.html'
@@ -36,7 +36,7 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/evs-playwright/node_modules/playwright-core
           CHROME_BIN: /usr/bin/google-chrome
-        run: node evs/browser/verify_step8_browser.cjs "$RUNNER_TEMP/candidate" '${{ matrix.test }}' "$RUNNER_TEMP/step8-${{ matrix.test }}" "$RUNNER_TEMP/turn102/deploy80-paid-turn102-save.json"
+        run: node evs/benchmarks/playtest_step8_browser.cjs "$RUNNER_TEMP/candidate" '${{ matrix.test }}' "$RUNNER_TEMP/step8-${{ matrix.test }}" "$RUNNER_TEMP/turn102/deploy80-paid-turn102-save.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

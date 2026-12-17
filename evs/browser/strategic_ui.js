@@ -286,7 +286,7 @@ el("use-selection").addEventListener("click",()=>orders.use(selection));
 el("overview").addEventListener("click",()=>{selection=null;map.setSelection(null);details();renderContext();controls()});
 el("zoom-in").addEventListener("click",()=>map.zoom(1.4));el("zoom-out").addEventListener("click",()=>map.zoom(1/1.4));el("fit").addEventListener("click",()=>map.reset());el("locate").addEventListener("click",()=>map.jump(location(selection)));
 el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm("Replace this campaign? Export your save first if needed."))return;const candidate=E.open();replaceWorkspace(candidate);msg("March S.A. 1693 campaign created.")},true));
-el("advance").addEventListener("click",()=>perform(()=>{
+function advancePreview(){perform(()=>{
  if(root.EVSPlay){const budget=Number(el("preview-budget")?.value)===1000?1000:120,r=root.EVSPlay.advance(w,{budget});if(r.next===w){if(r.contact)openContact(r.contact);else {setWorkspace("command","command");commands.report(r);msg(r.stopReason??"Campaign unchanged; review blockers.")}return}trial=r.next;pendingContact=r.contact??null;el("order-summary").textContent=root.EVSPlay.summary(w,r);el("order-summary").hidden=false;if(r.advanced)setWorkspace("management","records");else setWorkspace("command","command");msg(r.stop?"Campaign interrupted — review the proposed orders and blockers.":"Review and commit the next campaign month.");return}
  const r=root.EVSLogistics.run(w);
  let month,stop=null;const named=r.risk?.length?" Short of food: "+r.risk.slice(0,8).map(x=>x.id+" ("+M.fmt(x.gap)+" missing)").join(", ")+(r.risk.length>8?" and "+(r.risk.length-8)+" more":"")+". Open Alerts to jump to each.":"";if(r.stop){if(!r.commands)throw Error((r.stopReason??"Supply preview stopped without progress")+named);month=r.next;stop=(r.stopReason??"Logistics preview stopped")+named;}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
@@ -294,7 +294,18 @@ el("advance").addEventListener("click",()=>perform(()=>{
  el("order-summary").textContent=commandText+(stop?"Month not advanced: "+stop+"\nCommit the proposed orders to resolve the interruption.":root.EVSOrders.summarize(r.next,trial));el("order-summary").hidden=false;
  if(stop)setWorkspace("command","command");else setWorkspace("management","records");
  msg(stop?"Campaign interrupted — preview executed orders; month not advanced.":"Preview only — review the operations and month report, then commit or cancel.");
-}));
+})}
+el("advance").addEventListener("click",()=>{
+ if(!w||trial||busy||w.actor!==null)return;
+ // Render the busy state before entering the bounded synchronous planner. In
+ // environments without animation frames, retain the ordinary immediate path.
+ if(typeof root.requestAnimationFrame!=="function"||typeof root.setTimeout!=="function")return advancePreview();
+ const a=el("advance"),label=a.textContent;busy=true;controls();a.textContent="Calculating preview…";a.setAttribute("aria-busy","true");msg("Calculating campaign preview. Large batches can take several seconds; no orders have been committed.");
+ // A timer also ensures completion when a player backgrounds the tab and
+ // animation frames pause. The single-run guard prevents duplicate execution.
+ let started=false;const run=()=>{if(started)return;started=true;busy=false;a.textContent=label;a.setAttribute("aria-busy","false");advancePreview()};
+ root.requestAnimationFrame(()=>root.requestAnimationFrame(run));root.setTimeout(run,250);
+});
 el("confirm").addEventListener("click",()=>perform(()=>{if(!trial)return;const k=trial.state.events.length>w.state.events.length?trial.state.events.at(-1)?.kind:null;remember(k==="end-month"?"Month advance":(el("order-summary").textContent.split("\n")[0]||el("preview-title").textContent.replace(" preview","")));w=trial;trial=null;el("order-summary").hidden=true;map.setRoute([],[]);const engage=pendingEngage,contact=pendingContact;pendingEngage=null;pendingContact=null;if(contact)openContact(contact);else if(engage)finishEngage(engage);else msg(k==="end-month"?"Month committed.":"Order committed.")}));
 el("undo").addEventListener("click",()=>perform(()=>{if(!history.length||trial||w.actor!==null&&history.at(-1).w.actor!==w.actor)return;const h=history.pop(),actor=w.actor;w=actor===h.w.actor?h.w:E.context().C.select(h.w,actor);map.setRoute([],[]);msg("Undone: "+h.label+".")}));
 {const box=el("confirm-orders");try{box.checked=root.localStorage?.getItem(confirmKey)!=="0"}catch{}box.addEventListener("change",()=>{try{root.localStorage?.setItem(confirmKey,box.checked?"1":"0")}catch{}controls()})}

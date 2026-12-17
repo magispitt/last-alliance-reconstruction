@@ -10,13 +10,13 @@ function create(host,hooks){
  function put(p,tag,text){let x=node(tag,text);p.append(x);return x}
  function run(fn){try{fn()}catch(e){hooks.message("Battle rejected: "+e.message)}}
  function btn(p,label,fn,disabled=false){let x=put(p,"button",label);x.type="button";x.disabled=disabled;x.addEventListener("click",()=>run(fn));return x}
- function field(p,label,value="",type="text"){let l=put(p,"label",label+" "),x=put(l,"input");x.type=type;x.value=String(value);return x}
+ function field(p,label,value="",type="text"){let l=put(p,"label",label+" "),x=put(l,"input");x.type=type;x.setAttribute("aria-label",label);x.value=String(value);return x}
  function number(p,label,value,max,min=0){let x=field(p,label,value,"number");x.min=min;x.max=max;x.step=1;return x}
- function select(p,label,items,value){let l=put(p,"label",label+" "),x=put(l,"select");for(let [v,t] of items){let o=put(x,"option",t);o.value=v}x.value=value!==undefined?value:(items[0]?.[0]??"");return x}
- function area(p,label,value){let l=put(p,"label",label),x=put(l,"textarea");x.rows=5;x.value=typeof value==="string"?value:J(value);return x}
+ function select(p,label,items,value){let l=put(p,"label",label+" "),x=put(l,"select");x.setAttribute("aria-label",label);for(let [v,t] of items){let o=put(x,"option",t);o.value=v}x.value=value!==undefined?value:(items[0]?.[0]??"");return x}
+ function area(p,label,value){let l=put(p,"label",label),x=put(l,"textarea");x.setAttribute("aria-label",label);x.rows=5;x.value=typeof value==="string"?value:J(value);return x}
  function pre(p,value){let x=put(p,"pre",typeof value==="string"?value:J(value));x.style.maxHeight="24rem";x.style.overflow="auto";return x}
  function details(p,label){let x=put(p,"details");put(x,"summary",label);return x}
- function check(p,label){let l=put(p,"label"),x=put(l,"input");x.type="checkbox";l.append(node("span",label));return x}
+ function check(p,label){let l=put(p,"label"),x=put(l,"input");x.type="checkbox";x.setAttribute("aria-label",label);l.append(node("span",label));return x}
  function integer(x,min=0){let n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<min)throw Error("Invalid whole number");return n}
  function requireRef(){if(!w||locked||w.actor!==null)throw Error("Switch to referee and finish any preview first")}
  function commit(candidate,label){requireRef();if(root.confirm(label)){hooks.commit(candidate,label)}}
