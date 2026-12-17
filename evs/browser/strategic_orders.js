@@ -12,7 +12,7 @@ const groupsOfOrders={
  "Diplomacy and adjudication":["relation","permission","disposition","prisoner","cancel-battle"],
  "Recovery and setup":["schedule","cancel-plan","deploy","seal"]
 };
-const orderHelp={march:"Choose a destination and calculate a legal route. Movement and food already spent this month are retained. Hostile contacts stop a march.",retreat:"Leave a hostile contact or siege for a safe adjacent hex.",occupy:"Claim an unoccupied enemy or unassigned hex. Settlements require a separate capture order.",form:"Move ready physical troops at a secure settlement into a new army, transferring its initial food from the settlement.",recruit:"Activate existing inactive lots at this settlement, within its remaining monthly capacity. Troops stay at the site.",transfer:"Move explicit asset quantities between secure co-located groups or settlements.",split:"Share carrying capacity, supplies and selected physical troops with a new detachment.",merge:"Combine two armies of the same faction in the same hex.",freight:"Move food between eligible depots through a permitted route; check freight range and edge capacity.",depot:"Create a storage-only site in a secure controlled hex using carried food; foreign sites require explicit construction rights and remain host-owned.",garrison:"Organize existing troops at a threatened settlement when no battle is reserved.",schedule:"Schedule the recovery of wounded, regrouping or damaged physical assets.",permission:"Grant directional transit or supply rights to another faction. Use the diplomacy panel for negotiated agreements."};
+const orderHelp={march:"Click any hex, settlement or army on the map to set the destination; the route is drawn at once. Shortcut: select your army, then right-click a hex to march there (Undo takes it back). Movement and food already spent this month are retained. Hostile contacts stop a march.",retreat:"Leave a hostile contact or siege for a safe adjacent hex.",occupy:"Claim an unoccupied enemy or unassigned hex. Settlements require a separate capture order.",form:"Move ready physical troops at a secure settlement into a new army, transferring its initial food from the settlement.",recruit:"Activate existing inactive lots at this settlement, within its remaining monthly capacity. Troops stay at the site.",transfer:"Move explicit asset quantities between secure co-located groups or settlements.",split:"Share carrying capacity, supplies and selected physical troops with a new detachment.",merge:"Combine two armies of the same faction in the same hex.",freight:"Move food between eligible depots through a permitted route; check freight range and edge capacity.",depot:"Create a storage-only site in a secure controlled hex using carried food; foreign sites require explicit construction rights and remain host-owned.",garrison:"Organize existing troops at a threatened settlement when no battle is reserved.",schedule:"Schedule the recovery of wounded, regrouping or damaged physical assets.",permission:"Grant directional transit or supply rights to another faction. Use the diplomacy panel for negotiated agreements."};
 const fieldHelp={to:"Enter axial coordinates (q,r), or click the destination hex on the map.",steps:"0 chooses the maximum affordable steps; enter a smaller number to stop sooner.",capacity:"Maximum food storage, not a soldier count.",stock:"Food units transferred from the origin; no food is created.",quantity:"Enter a whole number of physical assets or food units as indicated.",evidence:"Record the factual or referee rationale for this action.",newGroup:"Unique army or detachment identifier used in subsequent orders.",transportEvidence:"Explain feasible transport for hardware aboard the army."};
 const mobile=["ready","regrouping","wounded","damaged","disabled"],referee=new Set(["relation","surrender-site","capture-site","prisoner","seal","cancel-battle"]);
 const assert=(x,m)=>{if(!x)throw Error(m)},num=(n,min=0)=>{let v=Number(n);assert(n!==""&&Number.isSafeInteger(v)&&v>=min,"Enter a whole number of at least "+min);return v};
@@ -53,6 +53,16 @@ function routeDiagnosis(s,actor,from,to,freight=false){
  const why=[];if(owners.size)why.push(verb+" needed from "+[...owners].join(", ")+".");if(opposition.length)why.push("Hostile contact or siege obstructs "+opposition.slice(0,5).join(", ")+".");if(edges.length)why.push("Archived blocked edge(s): "+edges.slice(0,5).join("; ")+".");
  return why.length?"No permitted route. One otherwise connected land path has these obstacles: "+why.join(" ")+" Negotiate access, resolve contact, or choose another destination.":"No permitted route under the current access and contact rules. Inspect the destination and choose a nearer waypoint.";
 }
+// Factions whose land blocks military passage from one hex to another: the destination's owner
+// if denied, plus every denying owner on one connected land path (blocked edges ignored if needed).
+// Used only to offer the referee a playtest passage grant; the engine still decides legality.
+function passageOwners(s,actor,from,to){
+ const z=accessDiagnostic(s,actor),b=z.ix.get(to);if(!b||!z.ix.get(from)||z.imp(b)||from===to)return [];
+ function path(ignoreEdges){const prev=new Map([[from,null]]),queue=[from];
+  for(let i=0;i<queue.length;i++){let k=queue[i],h=z.ix.get(k);if(k===to){let p=[];for(let n=k;n!==null;n=prev.get(n))p.unshift(n);return p}
+   for(const [dq,dr] of directions){let n=(h.q+dq)+","+(h.r+dr),v=z.ix.get(n);if(prev.has(n)||z.imp(v)||!ignoreEdges&&z.blocked.has([k,n].sort().join("|")))continue;prev.set(n,k);queue.push(n)}}return null}
+ const p=path(false)??path(true)??[];return [...new Set(p.slice(1).map(id=>z.ix.get(id)).filter(h=>h.owner&&z.denied(h)).map(h=>h.owner))];
+}
 function planMarch(w,group,to){
  const s=w.state,S=E.context().S,g=s.groups.find(x=>x.id===group);assert(g,"Choose an army");
  const z=accessDiagnostic(s,g.owner);if(!z.ix.has(to)||g.hex===to||z.imp(z.ix.get(to))||z.denied(z.ix.get(to)))throw Error(routeDiagnosis(s,g.owner,g.hex,to));
@@ -61,7 +71,7 @@ function planMarch(w,group,to){
  let path=[],cost=0,demand=S.demand(s,g),budget=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays);
  for(let i=1;i<r.path.length;i++){let n=S.edge(s,r.path[i-1],r.path[i]);if(cost+n>budget||(cost+n)*demand>g.stock)break;cost+=n;path.push(r.path[i])}
  if(!path.length){const first=S.edge(s,r.path[0],r.path[1]);throw Error(budget<first?"Not enough movement: first hex costs "+first+" MP; "+budget+" remain this month.":"Not enough carried food: first hex needs "+M.fmt(first*demand)+" units; army carries "+M.fmt(g.stock)+". Load supplies at a permitted depot.")}
- return {route:r,path,cost,food:cost*demand,demand};
+ return {route:r,path,cost,food:cost*demand,demand,budget};
 }
 function routeFreight(w,a,b){
  const s=w.state,S=E.context().S,r=S.route(s,a.owner,a.hex,b.hex,{freight:true});if(!r?.edges)throw Error(routeDiagnosis(s,a.owner,a.hex,b.hex,true));assert(r.edges<=s.rules.freightRange,"Route exceeds freight range ("+s.rules.freightRange+" hexes)");return r
@@ -84,10 +94,11 @@ function summarize(w,next){
 }
 function create(panel,hooks){
  const doc=document,el=(tag,text)=>{let n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n},btn=(text,fn)=>{let n=el("button",text);n.type="button";n.addEventListener("click",fn);return n};
- let base=null,kind="march",form=null,fields={},moves=[],route=null,context=null,showAccess=false;
+ let base=null,kind="march",form=null,fields={},moves=[],route=null,context=null,showAccess=false,marchRoute=null;
+ const fix=el("div");fix.className="order-fix";
  const select=el("select"),body=el("div"),notice=el("p"),routeInfo=el("p"),preview=btn("Preview order",submit),reset=btn("Reset form",()=>render());
  select.id="order-kind";body.id="order-fields";notice.id="order-error";notice.setAttribute("role","status");routeInfo.id="route-info";preview.id="order-preview";
- const help=el("p");help.className="order-help";panel.append(select,help,body,routeInfo,notice,preview,reset);
+ const help=el("p");help.className="order-help";panel.append(select,help,body,routeInfo,notice,fix,preview,reset);
  select.addEventListener("change",()=>{kind=select.value;render()});
  function row(label,input){let l=el("label");l.className="order-field";const title=el("span",label),tip=fieldHelp[input.id?.replace("order-","")];if(tip){title.title=tip;input.title=tip}l.append(title,input);body.append(l);return input}
  function choice(key,label,options,preferred,onChange){
@@ -118,12 +129,12 @@ function create(panel,hooks){
  }
  function selectedMoves(){const a=moves.map(x=>({lotId:x.lot.id,quantity:num(x.input.value||"0")})).filter(x=>x.quantity>0);assert(a.length,"Select at least one lot quantity");for(const m of a)assert(m.quantity<=moves.find(x=>x.lot.id===m.lotId).lot.quantity,"Selected quantity exceeds lot");return a}
  function render(keep={}){
-  body.replaceChildren();help.textContent=orderHelp[kind]??"Choose the applicable location or physical assets, then preview before committing.";notice.textContent="";routeInfo.textContent="";fields={};moves=[];route=null;hooks.route([],[]);hooks.access?.(null);
+  body.replaceChildren();help.textContent=orderHelp[kind]??"Choose the applicable location or physical assets, then preview before committing.";notice.textContent="";fix.replaceChildren();routeInfo.textContent="";fields={};moves=[];route=null;marchRoute=null;hooks.route([],[]);hooks.access?.(null);
   if(!base)return;const s=base.state,C=E.context().C,S=E.context().S,actor=base.actor,own=x=>!actor||x.owner===actor,allLots=C.lots(base),gs=s.groups.filter(own),ds=s.sites.filter(own);
-  const labelG=g=>g.id+" · "+g.owner+" @ "+g.hex,labelD=d=>(d.name??d.id)+" · "+d.owner+" @ "+d.hex;
+  const labelG=g=>g.owner+" · "+g.id+" @ "+g.hex,labelD=d=>(d.name??d.id)+" · "+d.owner+" @ "+d.hex;
   const opts=(a,label)=>a.map(x=>[x.id,label(x)]),preferred=(key,defaultVal)=>keep[key]??defaultVal;
   const changed=()=>render(Object.fromEntries(Object.entries(fields).map(([k,n])=>[k,n.value])));
-  const group=(key="group",list=gs,label="Army")=>{let n=choice(key,label,opts(list,labelG),preferred(key,context?.type==="army"?context.id:undefined),changed);return list.find(x=>x.id===n.value)};
+  const group=(key="group",list=gs,label="Army")=>{let n=choice(key,label,opts([...list].sort((a,b)=>a.owner.localeCompare(b.owner)||a.id.localeCompare(b.id,undefined,{numeric:true})),labelG),preferred(key,context?.type==="army"?context.id:undefined),changed);return list.find(x=>x.id===n.value)};
   const site=(key="site",list=ds,label="Settlement")=>{let n=choice(key,label,opts(list,labelD),preferred(key,context?.type==="site"?context.id:undefined),changed);return list.find(x=>x.id===n.value)};
   const places=[...gs.map(g=>({id:"group:"+g.id,hex:g.hex,owner:g.owner,label:labelG(g)})),...ds.map(d=>({id:"site:"+d.id,hex:d.hex,owner:d.owner,label:labelD(d)}))];
   const at=(p,status,owner)=>allLots.filter(l=>l.place===p&&status.includes(l.status)&&(!owner||l.owner===owner));
@@ -134,8 +145,12 @@ function create(panel,hooks){
   switch(kind){
    case "march":
     g=group();if(!g)break;const access=check("showAccess","Highlight land where "+g.owner+" lacks passage",showAccess);access.addEventListener("change",()=>{showAccess=access.checked;hooks.access?.(showAccess?g.owner:null)});hooks.access?.(showAccess?g.owner:null);input("to","Destination hex (q,r) — click map or type",preferred("to",g.hex));body.append(btn("Use selected map hex",()=>{let h=hooks.location();if(h)fields.to.value=h;else notice.textContent="Select a hex first."}));
-    body.append(btn("Calculate route",()=>{try{notice.textContent="";showAccess=true;access.checked=true;hooks.access?.(g.owner);route=planMarch(base,g.id,value("to").replace(/\s/g,""));fields.steps.max=String(route.path.length);fields.steps.value=String(route.path.length);routeInfo.textContent=route.route.edges+" hexes / "+route.route.nominalMiles+" miles total; "+route.path.length+" affordable this month, "+route.cost+" movement, "+M.fmt(route.food)+" food.";hooks.route(route.route.path,route.path)}catch(e){notice.textContent=e.message;routeInfo.textContent="";hooks.route([],[])}}));
-    input("steps","Hexes to march (0 = maximum affordable)",preferred("steps",0),"number");
+    marchRoute=()=>{fix.replaceChildren();try{notice.textContent="";route=planMarch(base,g.id,value("to").replace(/\s/g,""));fields.steps.max=String(route.path.length);fields.steps.value=String(route.path.length);routeInfo.textContent=route.route.edges+" hexes / "+route.route.nominalMiles+" miles total; "+route.path.length+" affordable this month, "+route.cost+" movement, "+M.fmt(route.food)+" food; "+(route.budget-route.cost)+" MP left after"+(route.path.length<route.route.path.length-1?" (next hex costs more than remains, or food runs short)":"")+".";hooks.route(route.route.path,route.path);return true}catch(e){route=null;notice.textContent=e.message;routeInfo.textContent="";hooks.route([],[]);showAccess=true;access.checked=true;hooks.access?.(g.owner);
+     const owners=hooks.grantPassage?passageOwners(base.state,g.owner,g.hex,value("to").replace(/\s/g,"")):[];
+     if(owners.length){if(base.actor)fix.append(el("p","Switch control to Referee to open playtest passage through "+owners.join(", ")+"."));else fix.append(btn("Grant passage for playtest: "+owners.join(", "),()=>{try{hooks.grantPassage(g.owner,owners,g.id,value("to").replace(/\s/g,""))}catch(x){notice.textContent=x.message}}))}
+     return false}};
+    body.append(btn("Calculate route",()=>marchRoute()));fields.to.addEventListener("change",()=>marchRoute());
+    input("steps","Hexes to march (0 = maximum affordable)",preferred("steps",0),"number");if(keep.to&&keep.to!==g.hex)marchRoute();
     if(at("group:"+g.id,mobile).some(l=>l.cohort.domain==="hardware"))input("transportEvidence","Feasible hardware transport evidence",preferred("transportEvidence",""));
     break;
    case "retreat":g=group();if(g){const h=s.hexes.find(x=>x.id===g.hex);choice("to","Adjacent retreat hex",opts(s.hexes.filter(x=>S.dist(x,h)===1),x=>x.id+" · "+x.terrain+" · "+(x.owner??"unassigned")),preferred("to"));}break;
@@ -198,7 +213,7 @@ function create(panel,hooks){
   const changed=w!==base;if(changed){let priorGroup=value("group");base=w;context=sel;select.replaceChildren();if(w)for(const [label,keys] of Object.entries(groupsOfOrders)){const group=el("optgroup");group.label=label;for(const k of keys){if(["deploy","seal"].includes(k)&&w.state.phase!=="setup")continue;const n=el("option",specs[k]);n.value=k;group.append(n)}if(group.children.length)select.append(group)}select.value=kind;if(!select.value){kind="march";select.value=kind}render(kind==="march"&&priorGroup&&w?.state.groups.some(g=>g.id===priorGroup&&(!w.actor||g.owner===w.actor))?{group:priorGroup}:{})}
   const locked=!w||pending;select.disabled=locked;preview.disabled=locked;reset.disabled=locked;for(const n of body.querySelectorAll("input,select,button"))n.disabled=locked;
  }
- return {update,selection(sel,hex){context=sel;if(kind==="march"&&fields.to&&hex){fields.to.value=hex;hooks.route([],[]);routeInfo.textContent=""}},use(sel){context=sel;if(kind==="march"&&sel?.type==="army")showAccess=true;hooks.route([],[]);render()},setKind(k,values={}){if(specs[k]){kind=k;if(k==="march")showAccess=true;select.value=k;render(values)}},build,submit};
+ return {update,march:()=>kind==="march"&&fields.group?value("group"):null,routeReady:()=>kind==="march"&&!!route?.path?.length,selection(sel,hex){context=sel;if(kind==="march"&&fields.to&&hex&&hex!==base?.state.groups.find(x=>x.id===value("group"))?.hex){fields.to.value=hex;marchRoute?.()}},use(sel){context=sel;if(kind==="march"&&sel?.type==="army")showAccess=true;hooks.route([],[]);render()},setKind(k,values={}){if(specs[k]){kind=k;if(k==="march")showAccess=true;select.value=k;render(values)}},build,submit};
 }
-root.EVSOrders=Object.freeze({specs,planMarch,routeFreight,routeDiagnosis,accessDiagnostic,summarize,create});
+root.EVSOrders=Object.freeze({specs,passageOwners,planMarch,routeFreight,routeDiagnosis,accessDiagnostic,summarize,create});
 })(globalThis);

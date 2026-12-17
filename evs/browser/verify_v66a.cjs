@@ -2,7 +2,7 @@
 // Focused map-centred workspace event harness. Actual engine / mocked DOM and Canvas; not a browser rendering test.
 async function verify(files,opening=null,{skipImport=false}={}){
  const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","campaign_command.js","logistics.js","command_ui.js","logistics_ui.js","strategic_ui.js","index.html"];
- const root={confirm:()=>true,devicePixelRatio:1};let queue=[],painted=0,downloads=[],blob;
+ const root={confirm:()=>true,devicePixelRatio:1};let queue=[],painted=0,downloads=[],blob,harnessMap;
  class Elem{
   constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.style={setProperty:(k,v)=>{this.attrs[k]=v}};this.attrs={};this._text="";this.value="";this.disabled=false;this.classList={toggle:(k,v)=>{this.attrs[k]=v}}}
   get textContent(){return this._text+this.children.map(x=>x.textContent).join("")}
@@ -24,13 +24,14 @@ async function verify(files,opening=null,{skipImport=false}={}){
  const document={getElementById:id=>ids[id],createElement:tag=>new Elem(tag),body:new Elem("body")};
  function flush(){let n=0;while(queue.length){let q=queue;queue=[];for(let f of q)f();if(++n>10)throw Error("frame loop")}}
  const requestAnimationFrame=f=>{queue.push(f);return queue.length},ResizeObserver=class{constructor(f){this.f=f}observe(){}},URL={createObjectURL:b=>{blob=b;return "blob:test"},revokeObjectURL(){}},Blob=class{constructor(a){this.text=a.join("")}};
- for(const n of names.slice(0,-1)){new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);if(n==="runtime.js"&&opening)root.EVS=Object.freeze({...root.EVS,open:()=>JSON.parse(opening)})}
+ for(const n of names.slice(0,-1)){new Function("globalThis","document","requestAnimationFrame","ResizeObserver","URL","Blob","setTimeout",files[n])(root,document,requestAnimationFrame,ResizeObserver,URL,Blob,()=>0);if(n==="runtime.js"&&opening)root.EVS=Object.freeze({...root.EVS,open:()=>JSON.parse(opening)});if(n==="map_view.js"){const original=root.EVSMapView;root.EVSMapView={...original,create(...args){return harnessMap=original.create(...args)}}}}
  flush();const checks=[],ok=(n,v)=>{if(!v)throw Error(n+" / status: "+ids.status.textContent);checks.push(n)};
  const E=root.EVS,M=root.EVSMapModel; const walk=n=>[n,...n.children.flatMap(walk)],find=(p,id)=>walk(ids[p]).find(x=>x.id===id);
  const buttons=p=>walk(ids[p]).filter(x=>x.tagName==="BUTTON"),byText=(p,t)=>buttons(p).find(b=>b.textContent===t);
  const nav=async key=>{await ids["ws-"+key].click();flush()},sub=async key=>{await ids["pane-"+key].click();flush()},visible=id=>!ids[id].hidden,active=p=>["logistics-panel","command-panel","inspector-panel","orders-panel","diplomacy-panel","battle-panel","management-panel","alerts-panel"].filter(visible).join(",")===p;
  const exportSave=async()=>{await ids.save.click();return blob.text},search=async q=>{ids.search.value=q;await ids.search.event("input");await ids.results.children[0].click();flush()};
  const order=id=>find("order-editor","order-"+id),dip=id=>find("diplomacy-editor","dip-"+id),field=(id,v)=>{order(id).value=String(v)};
+ ok("Preview-first is the default even without local storage",ids["confirm-orders"].checked===true); // quick orders and Undo are covered below
  ok("initial shell and exactly one active inspector",ids.status.textContent.includes("Ready")&&active("inspector-panel")&&!ids.start.disabled&&ids["preview-tray"].hidden);
  await ids.start.click();flush();ok("real v64a opening visible in v66a",ids.date.textContent.includes("March")&&ids.details.textContent.includes("185,475")&&painted>0);
  let initial=await exportSave(),W=JSON.parse(initial);ok("opening counts and preserved geography",W.state.hexes.length===31128&&W.state.groups.length===31&&W.state.sites.length===72);
@@ -50,9 +51,10 @@ async function verify(files,opening=null,{skipImport=false}={}){
  await ids["alerts-toggle"].click();ok("alerts accessible regardless of workspace",active("alerts-panel")&&ids["advisory-alerts"].textContent.includes("diplomatic reviews"));
  await nav("map");await search("Ost-in-Edhil");ok("settlement inspection and recruitment meter",ids["detail-title"].textContent.includes("Ost-in-Edhil")&&ids.details.textContent.includes("Recruitment remaining"));
  await byText("details","Recruit").click();flush();ok("contextual recruit opens Military orders linked to settlement",active("orders-panel")&&order("kind").value==="recruit"&&order("site").value==="home-06");
- await nav("map");await search("army-home-06");ok("army inspector movement and food",ids.details.textContent.includes("Movement remaining")&&ids.details.textContent.includes("Food stock"));
+ await nav("map");await search("army-home-06");ok("army inspector movement and food",ids.details.textContent.includes("Movement remaining")&&ids.details.textContent.includes("Food stock"));ok("army supply status names its depot",ids.details.textContent.includes("Fed from Ost-in-Edhil"));
  await byText("details","Load food").click();flush();ok("logistical action opens Economy with linked army",active("orders-panel")&&ids["ws-economy"].attrs["aria-pressed"]==="true"&&order("kind").value==="load"&&order("group").value==="army-home-06");
  await nav("map");await search("army-home-06");await byText("details","March").click();flush();ok("March shortcut opens Military and retains exact army",active("orders-panel")&&order("kind").value==="march"&&order("group").value==="army-home-06"&&ids["selection-context"].textContent.includes("army-home-06"));
+ {const v=harnessMap.viewport(),point=M.point(75,19);await ids.map.event("contextmenu",{clientX:v.x+point.x*v.k,clientY:v.y+point.y*v.k});flush();ok("Right-click marches by preview without changing committed save",!ids["preview-tray"].hidden&&await exportSave()===initial);await ids.cancel.click();flush();ok("Right-click preview cancellation leaves committed save intact",await exportSave()===initial)}
  field("to","75,19");field("steps",1);await order("preview").click();flush();ok("actual engine march opens shared preview",!ids["preview-tray"].hidden&&!ids.confirm.disabled&&ids["order-summary"].textContent.length>0);
  await nav("diplomacy");ok("pending march remains visible and locks other editor",active("diplomacy-panel")&&!ids["preview-tray"].hidden&&!ids.confirm.disabled&&dip("preview").disabled);
  let during=await exportSave();ok("pending preview exports committed save only",during===initial);
@@ -62,6 +64,9 @@ async function verify(files,opening=null,{skipImport=false}={}){
  let marched=await exportSave(),wm=JSON.parse(marched);ok("commit from other workspace updates exact location",wm.state.groups.find(g=>g.id==="army-home-06").hex==="75,19"&&wm.state.events.at(-1).kind==="march"&&ids["preview-tray"].hidden);
  await ids.advance.click();flush();ok("month preview opens report + global tray",active("management-panel")&&ids["management-editor"].textContent.includes("UNCOMMITTED month review")&&ids.date.textContent.includes("April")&&!ids.confirm.disabled);
  await nav("map");ok("month preview persists on map",!ids["preview-tray"].hidden&&ids.date.textContent.includes("PREVIEW"));await ids.cancel.click();flush();ok("month cancellation preserves March state",await exportSave()===marched&&ids.date.textContent.includes("March"));
+ ids["confirm-orders"].checked=false;await nav("military");await sub("orders");field("to","74,19");field("steps",1);await order("preview").click();flush();
+ const quickStatus=ids.status.textContent,quickUndo=!ids.undo.disabled,quick=JSON.parse(await exportSave());ok("one-step order commits without a preview tray",ids["preview-tray"].hidden&&quick.state.groups.find(g=>g.id==="army-home-06").hex==="74,19"&&quickStatus.startsWith("Done:")&&quickUndo);
+ await ids.undo.click();flush();const undoStatus=ids.status.textContent;ok("Undo restores the exact previous committed save",undoStatus.startsWith("Undone:")&&await exportSave()===marched);
  if(!skipImport){ids.load.files=[{text:async()=>marched}];await ids.load.event("change");flush();ok("import replay explicitly succeeded",ids.status.textContent.includes("replayed and loaded"));ok("actual v64a-compatible save replays after shell change",await exportSave()===marched)}
  return {checks,paintCalls:painted,sourceVersion:root.EVS.version};
 }

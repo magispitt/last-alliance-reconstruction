@@ -78,3 +78,22 @@ v74a: Strategic order journals keep their historical immutable entries and use f
 
 
 v75a: Infrastructure-first march planning checks alternate actual commissioned stops when the nearest forward depot has insufficient remaining monthly berth throughput. A bounded search preserves the original route if no admissible alternative exists; physical rations, freight, movement costs and actual admission checks remain mandatory. No route grants extra production or freight capacity.
+
+
+FASTER PLAY (Claude usability update, December 2026)
+- Move: select your army, right-click a hex. By default, review the
+  preview, then commit or cancel. Uncheck "Preview orders first" for
+  immediate permitted orders; Undo takes back up to 30 steps. In the
+  March form, clicking the map sets the destination and draws the route.
+- Supply at a glance: ring on every army marker. Green fed, amber
+  running low, red short at month end, grey unavailable. "!" = hostile contact (red) or
+  reserved battle (gold).
+- Fight: select your army, right-click a non-allied army. A change of
+  war status or playtest passage always requires an explicit referee
+  preview/commit, even in quick mode. Actual hostile contact opens the
+  Battle desk after commit. Blocked marches offer a separate, explicit
+  "Grant passage for playtest" preview; this grants transit only.
+- Rosters: in the Battle desk, Commit defaults to all troops. After
+  reserving, "Auto-generate roster" builds SBG/WotR lines; "Print
+  roster sheet" applies a table scale (print only; campaign stays 1:1).
+- Developers: run "npm test" in the evs folder.

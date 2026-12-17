@@ -1,0 +1,25 @@
+name: EVS browser engine tests
+on:
+  push:
+    paths:
+      - 'evs/**'
+      - '.github/workflows/evs-tests.yml'
+  pull_request:
+    paths:
+      - 'evs/**'
+      - '.github/workflows/evs-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: npm test
+        working-directory: evs
+        run: npm test

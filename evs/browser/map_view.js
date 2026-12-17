@@ -3,7 +3,7 @@
 "use strict";
 const M=root.EVSMapModel;
 const corners=Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]);
-function create(canvas,onSelect,onViewport){
+function create(canvas,onSelect,onViewport,onContext){
  const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas 2D unavailable");
  let model=null,mode="terrain",ref="Lindon",selection=null,v=null,width=1,height=1,markers=[],frame=0,drag=null,planned=[],affordable=[],accessActor=null,accessInfo=null;
  function resize(){
@@ -13,7 +13,7 @@ function create(canvas,onSelect,onViewport){
   if(model&&!v)v=M.fit(model.bounds,width,height);draw()
  }
  function draw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})}
- function poly(x,y,k){ctx.moveTo(x+corners[0][0]*k,y+corners[0][1]*k);for(let i=1;i<6;i++)ctx.lineTo(x+corners[i][0]*k,y+corners[i][1]*k);ctx.closePath()}
+ function poly(x,y,k){ctx.moveTo(x+corners[0][0]*k,y+corners[0][1]*k);for(let i=1;i<6;i++)ctx.lineTo(x+corners[i][0]*k,y+corners[i][1]*k);ctx.lineTo(x+corners[0][0]*k,y+corners[0][1]*k)} // explicit return instead of closePath(): Chromium's closePath slows sharply as a path accumulates ~25k subpaths; fill() closes subpaths implicitly
  function visible(p,pad=40){return p.x>=-pad&&p.y>=-pad&&p.x<=width+pad&&p.y<=height+pad}
  function line(a,b,color,lw,dash=[]){
   let h=model.hexes.get(a),j=model.hexes.get(b);if(!h||!j)return;let p=M.screen(v,h),q=M.screen(v,j);
@@ -61,9 +61,14 @@ function create(canvas,onSelect,onViewport){
    if(ds.length){const d=ds[0],a=mode==="economic"?Math.min(13,3+Math.sqrt(d.production??0)/65):k<6?3:5.2;
     const label=k>=13?(d.name??d.id):"";marker("site",ds.length===1?d.id:h.id,h.id,p.x-offset,p.y+offset,a,label,mode==="logistics"?M.supplyColor(d):mode==="economic"?"#e4bb6b":"#e7d6ad",ds.length)}
    if(gs.length){const g=gs[0],n=gs.reduce((a,x)=>a+model.tally("group:"+x.id).readyPersonnel,0),r=mode==="military"?Math.max(4,Math.min(17,3+Math.sqrt(n)/13)):k<6?3.5:6;
-    const label=k>=17?(gs.length===1?(mode==="military"?M.fmt(n)+" ready":g.id):gs.length+" armies"):"";
-    marker("army",gs.length===1?g.id:h.id,h.id,p.x+offset,p.y-offset,r,label,mode==="logistics"?M.supplyColor(g):M.factionColor(g.owner),gs.length)}
-   if(model.contacts.has(h.id)){ctx.beginPath();ctx.arc(p.x,p.y,Math.max(8,k*.85),0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle="#ff8f79";ctx.stroke()}
+    const label=k>=17?(gs.length===1?g.owner+" · "+M.fmt(n):gs.length+" armies · "+M.fmt(n)):"";
+    marker("army",gs.length===1?g.id:h.id,h.id,p.x+offset,p.y-offset,r,label,mode==="logistics"?M.supplyColor(g):M.factionColor(g.owner),gs.length);
+    // Supply ring (worst army in the stack) and contact / reserved-battle badge, in every map mode.
+    const rank={out:4,unknown:3,low:2,ok:1,none:0},worst=gs.map(x=>model.armySupply?.(x.id)).filter(Boolean).sort((a,b)=>rank[b.level]-rank[a.level])[0];
+    if(worst&&worst.level!=="none"){ctx.beginPath();ctx.arc(p.x+offset,p.y-offset,r+2.4,0,Math.PI*2);ctx.lineWidth=k<6?2:2.6;ctx.strokeStyle=worst.color;ctx.stroke()}
+    const fight=model.contacts.has(h.id)||model.battles?.has(h.id);
+    if(fight){const bx=p.x+offset+r+1.5,by=p.y-offset-r-1.5,br=Math.max(4.5,Math.min(7,k*.3));ctx.beginPath();ctx.arc(bx,by,br,0,Math.PI*2);ctx.fillStyle=model.battles?.has(h.id)?"#ffc95e":"#e0453a";ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle="#192426";ctx.stroke();ctx.font="700 "+Math.round(br*1.5)+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#192426";ctx.fillText("!",bx,by+.5)}}
+   if(model.contacts.has(h.id)){ctx.beginPath();ctx.arc(p.x,p.y,Math.max(9,k*.85),0,Math.PI*2);ctx.lineWidth=3;ctx.strokeStyle="#e0453a";ctx.stroke()}
   }
   // Restore territorial component and original named geographic labels.
   if(model.restored){
@@ -72,7 +77,7 @@ function create(canvas,onSelect,onViewport){
    if(mode==="political"||mode==="diplomatic")for(const [name,q,r,n] of model.mapData.labels){if(n>=45||k>=6)label(M.shortName[name]??name,q,r,n>800?12:10)}
    else{
     const principal=new Set(["Ered Luin","Misty Mountains","Ered Mithrin","Iron Hills","Ered Nimrais","Ephel Duath","Ered Lithui","Sea of Rhun","Sea of Nurn","Sea of Nurnen","Nenuial","Lake Evendim","Long Lake","Mt Doom","Dagorlad","Greenwood","Greenwood the Great","Mithlond","Lond Daer","Ost-in-Edhil","Gundabad","Barad-dûr","Rivendell","Umbar","Harnen"]);
-    for(const [name,q,r,status] of [...model.hydro.points].sort((a,b)=>(b[3]==="campaign_objective")-(a[3]==="campaign_objective"))){if(k>=9||principal.has(name)||status==="campaign_objective")label(name,q,r,10)}
+    for(const [name,q,r,status] of [...model.hydro.points].sort((a,b)=>(b[3]==="campaign_objective")-(a[3]==="campaign_objective"))){if(k>=13&&model.sitesAt.has(q+","+r))continue; /* the settlement label already names it */if(k>=9||principal.has(name)||status==="campaign_objective")label(name,q,r,10)}
     for(const [name,q,r,n] of model.mapData.labels)if(n>900)label(M.shortName[name]??name,q,r,11)
    }
   }else if(k<13){
@@ -98,6 +103,7 @@ function create(canvas,onSelect,onViewport){
  canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;let p=pos(e);if(Math.hypot(p.x-drag.sx,p.y-drag.sy)>4)drag.moved=true;if(drag.moved)pan(p.x-drag.x,p.y-drag.y);drag.x=p.x;drag.y=p.y});
  canvas.addEventListener("pointerup",e=>{if(!drag||drag.id!==e.pointerId)return;const old=drag;drag=null;if(!old.moved)pick(pos(e))});
  canvas.addEventListener("pointercancel",()=>{drag=null});
+ canvas.addEventListener("contextmenu",e=>{if(!v||!model)return;e.preventDefault();const p=pos(e),h=M.hit(model,v,p.x,p.y);if(h&&onContext)onContext(h.id)});
  canvas.addEventListener("wheel",e=>{if(!v)return;e.preventDefault();let p=pos(e);zoomAt(Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.0025),p.x,p.y)},{passive:false});
  canvas.addEventListener("keydown",e=>{const actions={ArrowLeft:()=>pan(60,0),ArrowRight:()=>pan(-60,0),ArrowUp:()=>pan(0,60),ArrowDown:()=>pan(0,-60),"+":()=>zoomAt(1.3),"=":()=>zoomAt(1.3),"-":()=>zoomAt(1/1.3),"Home":reset};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
  const ro=new ResizeObserver(resize);ro.observe(canvas);

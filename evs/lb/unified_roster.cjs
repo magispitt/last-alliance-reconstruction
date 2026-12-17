@@ -51,10 +51,17 @@ function validate(s){
  let pending=new Map();for(let p of s.plans){ok(["pending","applied","cancelled"].includes(p.status)&&pos(p.quantity)&&nat(p.due),"bad recovery plan");if(p.status==="pending"){let l=lotIx.get(p.lotId);ok(l&&["wounded","regrouping","damaged"].includes(l.status)&&l.status===p.from&&p.due>=s.day,"invalid pending recovery");pending.set(l.id,(pending.get(l.id)??0)+p.quantity);ok(pending.get(l.id)<=l.quantity,"scheduled cohort overdraw")}}
  ok(s.events.every((e,i)=>nat(e.day)&&e.day<=s.day&&(!i||e.day>=s.events[i-1].day)&&txt(e.reason)),"invalid journal");return true
 }
+// Only entries copied or created by this module can be reused. Caller-supplied frozen
+// arrays or shallow-frozen events are not proof of recursive immutability.
+const trustedJournalEntries=new WeakSet();
+function freezeJournalEntry(x){function freeze(v){if(v&&typeof v==="object"){for(const child of Object.values(v))freeze(child);Object.freeze(v)}}freeze(x);trustedJournalEntries.add(x);return x}
+function safeJournalEntry(x){return trustedJournalEntries.has(x)?x:freezeJournalEntry(cp(x))}
 function begin(s,e,kind){
  validate(s);ok(txt(e.id)&&!s.events.some(x=>x.id===e.id)&&nat(e.day)&&e.day>=s.day&&txt(e.reason),"invalid event identity/date/reason");
  ok(kind==="advance"||!s.plans.some(p=>p.status==="pending"&&p.due<e.day),"advance due recoveries first");
- let t=cp(s);t.day=e.day;t.events.push({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)});return t
+ // Keep fresh arrays and privately trusted, recursively frozen entries. Copy external
+ // entries before freezing, so an input snapshot is never mutated or aliased.
+ let t=cp({...s,events:[]});t.events=s.events.map(safeJournalEntry);t.day=e.day;t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t
 }
 function finish(t){t.lots=t.lots.filter(l=>l.quantity);validate(t);return t}
 function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}

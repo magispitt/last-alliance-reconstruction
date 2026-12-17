@@ -1,3 +1,7 @@
+# EVS v76a — Consolidated campaign play controls
+
+Preview-first right-click marching, optional quick orders with bounded Undo, clear access and supply status, explicit referee approval for changes to war and transit, automatically proposed source-priced tabletop rosters and printable sheets. Existing laws, terrain, rates, historical data and v75a campaign acceptance remain unchanged. Includes the report cache and privately trusted immutable roster journal entries; external frozen inputs are copied before reuse. The printable table scale is an explicit gameplay parameter, not a campaign loss conversion. See QUICK_START.txt.
+
 # EVS v75a — Commissioned alternative departure stops
 
 A rated legal network may be traversable via more than one physical depot. If the first candidate is already booked by other formations, search further commissioned stops before holding. Nominal throughput, actual available food and explicit movement rights are still checked. Tested on the actual coalition turn-92 checkpoint; formerly blocked field columns advanced through physically real alternates, and the paid month preserved all forces and zero ration deficits.
