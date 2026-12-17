@@ -61,7 +61,7 @@ function create(canvas,onSelect,onViewport,onContext){
    if(ds.length){const d=ds[0],a=mode==="economic"?Math.min(13,3+Math.sqrt(d.production??0)/65):k<6?3:5.2;
     const label=k>=13?(d.name??d.id):"";marker("site",ds.length===1?d.id:h.id,h.id,p.x-offset,p.y+offset,a,label,mode==="logistics"?M.supplyColor(d):mode==="economic"?"#e4bb6b":"#e7d6ad",ds.length)}
    if(gs.length){const g=gs[0],n=gs.reduce((a,x)=>a+model.tally("group:"+x.id).readyPersonnel,0),r=mode==="military"?Math.max(4,Math.min(17,3+Math.sqrt(n)/13)):k<6?3.5:6;
-    const label=k>=17?(gs.length===1?(mode==="military"?M.fmt(n)+" ready":g.id):gs.length+" armies"):"";
+    const label=k>=17?(gs.length===1?g.owner+" · "+M.fmt(n):gs.length+" armies · "+M.fmt(n)):"";
     marker("army",gs.length===1?g.id:h.id,h.id,p.x+offset,p.y-offset,r,label,mode==="logistics"?M.supplyColor(g):M.factionColor(g.owner),gs.length);
     // Supply ring (worst army in the stack) and contact / reserved-battle badge, in every map mode.
     const rank={out:3,low:2,ok:1,none:0},worst=gs.map(x=>model.armySupply?.(x.id)).filter(Boolean).sort((a,b)=>rank[b.level]-rank[a.level])[0];
