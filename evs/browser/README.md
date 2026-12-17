@@ -1,3 +1,7 @@
+# EVS v75a — Commissioned alternative departure stops
+
+A rated legal network may be traversable via more than one physical depot. If the first candidate is already booked by other formations, search further commissioned stops before holding. Nominal throughput, actual available food and explicit movement rights are still checked. Tested on the actual coalition turn-92 checkpoint; formerly blocked field columns advanced through physically real alternates, and the paid month preserved all forces and zero ration deficits.
+
 # EVS v74a — Immutable strategic journal performance
 
 Copies and recursively freezes historical events before safe sharing, appending to a fresh array per strategic order. Input snapshots remain unchanged, conservation/validation and exact journal replay remain authoritative. The full-coalition turn-78 comparison produced identical 633-order paid saves. No historical numbers, movement, food or freight rules changed.

@@ -75,3 +75,6 @@ v73a: Infrastructure-first commissioning protects actual remaining rations and c
 
 
 v74a: Strategic order journals keep their historical immutable entries and use fresh arrays for each new order. This avoids repeatedly deep-copying the entire append-only journal without changing movement, supply, validation, or replay. The same turn-78 stress input produced byte-identical turn-79 saves after 633 orders, with reduced processing time.
+
+
+v75a: Infrastructure-first march planning checks alternate actual commissioned stops when the nearest forward depot has insufficient remaining monthly berth throughput. A bounded search preserves the original route if no admissible alternative exists; physical rations, freight, movement costs and actual admission checks remain mandatory. No route grants extra production or freight capacity.

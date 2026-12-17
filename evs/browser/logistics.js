@@ -505,21 +505,23 @@ function deploymentStatus(w,o){
   let deficit=sum(groups.filter(g=>planned.find(a=>a.id===g.id)?.hex===h),g=>g.hex===h?Math.max(0,z.gDem(g)*Math.max(0,s.rules.monthDays-g.marchDays)-g.stock):uncoveredBerth(s,z,g));
   let physicalOther=z.dDem(d)*s.rules.monthDays+sum(s.groups.filter(g=>g.hex===h&&!ids.has(g.id)),g=>Math.max(0,z.gDem(g)*Math.max(0,s.rules.monthDays-g.marchDays)-g.stock));for(let other of (p.networks??[]).filter(a=>a.id!==n.id))for(let a of other.assignments??[]){let g=by(s.groups,a.id);if(a.hex===h&&g&&g.hex!==h)physicalOther+=uncoveredBerth(s,z,g)}
   if(d.stock<Math.max(0,physicalOther+deficit))held.set(h,"Staging depot "+d.id+" has not accumulated its required ration buffer.");}
- let routes=[],approved=[],holds=[];for(let g of groups){let goal=planned.find(a=>a.id===g.id).hex,reason=held.get(goal),stops=reason?null:commissionedRoute(s,z,g,goal,depots);if(!stops){holds.push({id:g.id,hex:goal,reason:reason??"No complete chain of physically reachable commissioned depots from "+g.id+" to its berth; construct closer movement relays or resurvey."});continue}routes.push({id:g.id,stops});approved.push({id:g.id,hex:goal})}if(!approved.length)return status(holds[0]?.reason??"No commissioned berth",{network:n.id,holds,commissioning});
+ let routes=[],approved=[],holds=[];for(let g of groups){let goal=planned.find(a=>a.id===g.id).hex,reason=held.get(goal),stops=reason?null:commissionedRoute(s,z,g,goal,depots,h=>transitAdmission(w,g,h).ready);if(!stops){holds.push({id:g.id,hex:goal,reason:reason??"No complete chain of physically reachable commissioned depots from "+g.id+" to its berth; construct closer movement relays or resurvey."});continue}routes.push({id:g.id,stops});approved.push({id:g.id,hex:goal})}if(!approved.length)return status(holds[0]?.reason??"No commissioned berth",{network:n.id,holds,commissioning});
  return {ready:true,fullyReady:!holds.length,holds,reason:holds.length?approved.length+" of "+groups.length+" formations have real staging buffers and legal marching stops; "+holds.length+" individually held. Sustained throughput remains unverified.":commissioning.length?"Physical ration buffers and rated legal corridors ready; "+commissioning.length+" freight line(s) have not yet demonstrated their full target. Sustained throughput remains unverified.":"Commissioned: physical relays, actual accumulated freight, rated recurring lanes, whole-army buffers and legal monthly marching stops verified.",network:n.id,demand,assignments:approved,depots:[...depots],routes,commissioning}
 }
 
-function commissionedRoute(s,z,g,goal,depots){
+function commissionedRoute(s,z,g,goal,depots,admit=null){
  if(g.hex===goal)return [goal];
  const daily=z.gDem(g),budget=Math.min(s.rules.movement,s.rules.monthDays,Math.floor(g.capacity/daily));if(!daily||budget<=0)return null;
  const a=O.accessDiagnostic(s,g.owner),roads=new Set(s.roads.map(v=>edge(...v))),pass=h=>h&&!a.imp(h)&&!a.denied(h)&&!a.contacts.has(h.id)&&!a.sieges.has(h.id)&&z.clear(g.owner,h.id);
  if(!pass(z.hex.get(g.hex))||!pass(z.hex.get(goal)))return null;
  const nodes=new Set([...depots].filter(h=>z.sites.has(h)&&z.friendly(g.owner,z.sites.get(h).owner)&&pass(z.hex.get(h))));nodes.add(g.hex);if(!nodes.has(goal))return null;
- let targets=[goal],next=new Map([[goal,null]]);
- for(let t=0;t<targets.length;t++){let end=targets[t],dist=new Map([[end,0]]),bucket=Array.from({length:budget+1},()=>[]);bucket[0].push(end);
-  for(let d=0;d<=budget;d++)for(let k of bucket[d]){if(dist.get(k)!==d)continue;if(k!==end&&nodes.has(k)&&!next.has(k)){next.set(k,end);targets.push(k);if(k===g.hex){let path=[k];while(path.at(-1)!==goal)path.push(next.get(path.at(-1)));return path}}let h=z.hex.get(k);for(let [dq,dr] of dirs){let from=(h.q+dq)+","+(h.r+dr),ed=edge(from,k),x=z.hex.get(from);if(!pass(x)||a.blocked.has(ed))continue;let m=d+(roads.has(ed)?s.rules.roadCost:s.rules.terrainCost[h.terrain]);if(m<=budget&&m<(dist.get(from)??Infinity)){dist.set(from,m);bucket[m].push(from)}}}
+ // Prefer a legal, physically existing first stop with actual unreserved monthly berth room.
+ // Preserve the initial route as a bounded fallback so a real capacity hold is still reported.
+ let targets=[goal],next=new Map([[goal,null]]),fallback=null,fallbackAt=Infinity;
+ for(let t=0;t<targets.length;t++){if(fallback&&t>fallbackAt+64)break;let end=targets[t],dist=new Map([[end,0]]),bucket=Array.from({length:budget+1},()=>[]);bucket[0].push(end);
+  for(let d=0;d<=budget;d++)for(let k of bucket[d]){if(dist.get(k)!==d)continue;if(k!==end&&nodes.has(k)&&!next.has(k)){if(k===g.hex){let path=[k,end];while(path.at(-1)!==goal)path.push(next.get(path.at(-1)));if(!admit||admit(end))return path;if(!fallback){fallback=path;fallbackAt=t}continue}next.set(k,end);targets.push(k)}let h=z.hex.get(k);for(let [dq,dr] of dirs){let from=(h.q+dq)+","+(h.r+dr),ed=edge(from,k),x=z.hex.get(from);if(!pass(x)||a.blocked.has(ed))continue;let m=d+(roads.has(ed)?s.rules.roadCost:s.rules.terrainCost[h.terrain]);if(m<=budget&&m<(dist.get(from)??Infinity)){dist.set(from,m);bucket[m].push(from)}}}
  }
- return null
+ return fallback
 }
 
 
