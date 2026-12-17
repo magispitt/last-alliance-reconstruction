@@ -4,3 +4,5 @@ undefined
 
 
 2026-12-17: v78a consolidation step 6 offline package verified and ready: all 26 source resource blob hashes matched repository, 27 ZIP entries including manifest, 2850405 bytes, SHA-256 d47d3d8570b90ada6fb8abb8f4e263a7517efa2e3c5372cc842548658129e260, byte-identical Git blob 8400d1665ff71ba5c702f0a3477b1d825938f198. CI on initial v78a source 6c72b12: 51 scripts passed, zero failed. Final diplomatic-blocker safeguard source 125d139d86b9b4a2c1dee4de65116b7f4e7d9d47, 23 focused actual-engine and 10 mocked interface checks passed locally; final CI run 50120921423 in progress. Step 7 full-coalition reacceptance and Step 8 interactive playtest remain, no benchmark claims or automation milestone 3. Formal M0–M6 unchanged.
+
+2026-12-17: Final v78a CI run 50120921423 against source 125d139d86b9b4a2c1dee4de65116b7f4e7d9d47 completed: **51 scripts passed, 0 failed**, canonical source bundle equality, v78a play and UI tests passed. Extracted published ZIP separately passed 23 actual-engine plus 10 mocked DOM/Canvas checks; remote package SHA verified. Consolidation step 6 complete. Steps 7–8 intentionally not begun; no automation milestone 3, M0–M6 unchanged.
