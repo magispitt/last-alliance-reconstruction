@@ -63,3 +63,6 @@ Current focus: M3 geography and M2 resource/faction crosswalk, with M4 tactical 
 
 
 2026-12-17: EVS v77a consolidation steps 3–5 implementation: private verified replay prefix, batched atomic per-leg resource transactions, supply and route indexing/caches with unchanged rules. 19 focused assertions plus 11 existing isolation/replay checks passed locally; independent regression and matched-checkpoint performance benchmark pending. See evs/runs/2026-12-17-v77a-efficiency-steps3-5.md. No step 6 or automation milestone 3; formal M0–M6 unchanged.
+
+
+2026-12-17: EVS v77a efficiency consolidation steps 3–5 verified. 49 regression scripts passed, zero failed, source bundle equality; exact turn-61/107 archive hashes and every compared output matched in GitHub benchmark. Cold load 82.63→22.84s, warm load 81.81→1.53s, 20 resource orders 1.509→0.926s, 10 engine-owned validations .132→.022s, supply report 1.673→1.139s; raw validation slower (.546→.889s), short preview essentially unchanged (.889→.918s). 26-entry offline ZIP verified byte-identical remotely, no historic/transport number changes. Full-coalition month performance and step 7 reacceptance not run; no step 6, no automation milestone 3. See evs/runs/2026-12-17-v77a-efficiency-verification.md and evs/benchmarks/v77a-checkpoint-results.json. Formal M0–M6 unchanged.
