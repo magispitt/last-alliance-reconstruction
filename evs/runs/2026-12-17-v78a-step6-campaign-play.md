@@ -13,7 +13,7 @@ Base: v77a verification commit `c37b8a737f11e02ffb586eb58a5917e9a54e353c`.
 
 ## Local verification
 
-- `verify_v78a_play.cjs`: 22 actual engine assertions, including synthetic source-cohort lawful relay construction and delivery, physical movement, paid months, conservation, exact saved objective replay, transparent denied-network hold, ETA and immediately stopped contact. The synthetic small-world fixture is not a historical campaign acceptance.
+- `verify_v78a_play.cjs`: 23 actual engine assertions, including synthetic source-cohort lawful relay construction and delivery, physical movement, paid months, conservation, exact saved objective replay, transparent denied-network hold, explicit diplomatic-decision hold, ETA and immediately stopped contact. The synthetic small-world fixture is not a historical campaign acceptance.
 - `verify_v78a_ui.cjs`: 10 actual-engine mocked DOM/Canvas checks, including objective preview, metadata-only commit, exact preview cancellation, generated hostile contact, automatic battle workspace selection and remaining paused while unresolved.
 - Existing local v77a efficiency (19 checks), v76a isolation (11), v69a core logistics (five paid months), v71a UI and battle desk regressions passed. Browser JS syntax checked. Independent repository CI to be checked after publication.
 

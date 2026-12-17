@@ -30,6 +30,9 @@ function verify(files){
   go("deploy",{site,evidence:"synthetic",moves:[{lotId:lot().id,quantity}]});go("recruit",{site,evidence:"synthetic",moves:[{lotId:bw.state.roster.lots.find(l=>l.cohortId===c.id&&l.place==="site:"+site&&l.status==="inactive").id,quantity}]});go("form",{site,group,capacity:100000,stock:100000,moves:[{lotId:bw.state.roster.lots.find(l=>l.cohortId===c.id&&l.place==="site:"+site&&l.status==="ready").id,quantity}]});
  }
  go("seal");const local=bw;
+ const neutral=E.order(local,{kind:"relation",a:"Eregion",b:"Mordor",relation:"neutral",evidence:"Disposable neutral attack regression"});
+ const blocked=P.draft(neutral,{scope:"army:elves",ids:["elves"],target:"1,0",radius:0,kind:"attack"}),blockedAdvance=P.advance(blocked.next);
+ check("Attack needing explicit diplomatic decision cannot silently consume a month",blockedAdvance.stop&&!blockedAdvance.advanced&&blockedAdvance.issues.some(i=>i.includes("Attack requires an explicit hostile relationship"))&&!S.contacts(blockedAdvance.next.state).length);
  const network=P.draft(local,{scope:"army:elves",ids:["elves"],target:"0,1",radius:0});
  check("Quick concentration automatically schedules a complete legal network",!network.issue&&network.next.logistics.networks?.length===1&&network.next.logistics.projects?.some(j=>j.group==="other"));
  let supplied=network.next,paidMonths=0;for(let k=0;k<3;k++){const result=P.advance(supplied);if(result.stop)throw Error("Quick network: "+result.stopReason+" "+result.issues.join("; "));supplied=result.next;if(result.advanced)paidMonths++;if(supplied.state.groups.find(g=>g.id==="elves").hex==="0,1")break;}
