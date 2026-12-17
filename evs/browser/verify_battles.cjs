@@ -41,7 +41,7 @@ async function verify(files){
  ids.actor.value="Mordor";await ids.actor.event("change");ok("referee authorization enforced",be.textContent.includes("Referee mode")&&!buttonB("Preview reservation"));ids.actor.value="";await ids.actor.event("change");
  async function prepare(system,qty,id){
   await setB("Encounter hex","1,0");await setB("System",system);await setB("Side 0 army","elves");await setB("Side 1 army","orcs");inputB("Battle ID").value=id;
-  const tables=walkB().filter(x=>x.tagName==="TABLE").slice(0,2);for(let i=0;i<2;i++)walk(tables[i]).find(x=>x.tagName==="INPUT").value=String(qty[i]);
+  const tables=walkB().filter(x=>x.tagName==="TABLE").slice(0,2);ok("commit defaults to every available troop",tables.every(t=>walk(t).filter(x=>x.tagName==="INPUT").every(x=>String(x.value)===String(x.max)&&Number(x.max)>0)));for(let i=0;i<2;i++){const inputs=walk(tables[i]).filter(x=>x.tagName==="INPUT");for(const x of inputs)x.value="0";inputs[0].value=String(qty[i])} // Commit now defaults to all available; this check reserves an exact partial quantity
   if(system==="LB"){await clickB("Generate native counter placement form");await clickB("Use these placements");ok("guided native counter configuration validates",JSON.parse(inputB("Optional LB config (null = undeployed native counters)").value).units.length===7)}
   await clickB("Preview reservation");ok(system+" reservation preview",!ids.confirm.disabled&&ids["order-summary"].textContent.includes(id))
  }

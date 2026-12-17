@@ -26,7 +26,7 @@ function create(host,hooks){
  function reserve(p,evidence){requireRef();const {C,ledger,refs}=ctx();let q=C.battleOrder(w,ledger,refs,p.request,p.groups,p.componentGroups,evidence||undefined);activeId=q.manifest.battleId;scopeId="main";hooks.preview(C.startDraft(q.trial,activeId),"Reserve battle "+activeId+"\n"+J({scopes:q.manifest.scopes,physical:B().physicalTotals(q.manifest),components:q.manifest.components.map(c=>({side:c.side,profile:c.profile,quantity:c.quantity,scope:c.scope,group:p.componentGroups[c.id]}))}));}
  function setup(p){
   let box=details(p,"Prepare battle at a hostile contact"),s=w.state,contacts=ctx().S.contacts(s),hexes=[...new Set(contacts.map(c=>c.hex))];
-  if(!hexes.length){put(box,"p","No hostile contact. March into a hostile army's hex first. Existing reserved battles are below.");}
+  box.open=hexes.length>0;if(!hexes.length){put(box,"p","No hostile contact. Select your army and right-click an enemy army to engage it, or march into a hostile army's hex. Existing reserved battles are below.");}
   else{
    let h=select(box,"Encounter hex",hexes.map(x=>[x,x])),sys=select(box,"System",["LB","SBG","WotR"].map(x=>[x,x]),"SBG"),id=field(box,"Battle ID","battle-"+(s.engagements.length+1)),body=put(box,"div");
    btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;groups()});
@@ -38,8 +38,8 @@ function create(host,hooks){
      for(let [side,g] of [[0,a.value],[1,b.value]]){
       let ls=C().lots(w,{place:"group:"+g,status:"ready"});all.push(...ls.map(l=>({side,lotId:l.id,quantity:l.quantity,cohort:l.cohort})));
       put(lots,"h4","Side "+side+" — "+g);
-      let rows=ls.filter(l=>l.cohort.kind==="ordinary"&&!l.cohort.roleStockId||sys.value!=="LB"&&l.cohort.roleStockId).map(l=>{let x=node("input");x.type="number";x.min=0;x.max=l.quantity;x.step=1;x.value=0;selected.push({side,lotId:l.id,x,max:l.quantity});return [root.EVSMapModel.troopName(l.cohort),l.cohort.role||l.cohort.code,l.quantity,x]});
-      table(lots,["Profile","Role / class","Available","Commit"],rows);
+      let rows=ls.filter(l=>l.cohort.kind==="ordinary"&&!l.cohort.roleStockId||sys.value!=="LB"&&l.cohort.roleStockId).map(l=>{let x=node("input");x.type="number";x.min=0;x.max=l.quantity;x.step=1;x.value=l.quantity;selected.push({side,lotId:l.id,x,max:l.quantity});return [root.EVSMapModel.troopName(l.cohort),l.cohort.role||l.cohort.code,l.quantity,x]});
+      table(lots,["Profile","Role / class","Available","Commit"],rows);if(rows.length)put(lots,"p","Commit defaults to every available troop; lower any line to hold troops back.");
      }
      let scale=number(lots,"LB scale M",1,100000,1),rounding=select(lots,"LB rounding",[["strict","Strict"],["nearest","Nearest"]]),muster=check(lots,"Confirm actual paired mounts / packages"),evidence=field(lots,"Current muster evidence");
      let extra=details(lots,"Special assets / advanced configuration"),pk=area(extra,"Tabletop packages (explicit JSON array)",[]),cfg=area(extra,"Optional LB config (null = undeployed native counters)",null);

@@ -22,7 +22,38 @@ function marchHere(hex){
  if(!g){msg("Select one of your armies first, then right-click a hex to march there.");return}
  if(w.actor&&g.owner!==w.actor){msg(g.id+" belongs to "+g.owner+". Switch control to that faction or Referee to order it.");return}
  if(hex===g.hex)return;
+ const foes=w.state.groups.filter(x=>x.hex===hex&&x.owner!==g.owner&&model.relation(g.owner,x.owner)!=="allied");
+ if(foes.length)return engage(g,hex,foes);
  perform(()=>{activateOrder("march",{group:g.id,to:hex});if(el("route-info").textContent)orders.submit()})
+}
+// Playtest helpers. Every step is an ordinary engine order (relation / permission / march) with
+// referee evidence in the journal, committed together as one Undo step.
+function passageOrders(cur,actor,owners,why){
+ for(const owner of owners){const prior=cur.state.permissions.find(p=>p.actor===actor&&p.owner===owner);
+  cur=E.order(cur,{kind:"permission",reason:"Browser playtest passage",actor,owner,transit:true,supply:prior?.supply??false,...(prior?.construction?{construction:true}:{}),evidence:why})}
+ return cur
+}
+function grantPassage(actor,owners,group,to){
+ if(!w||trial||busy)throw Error("Finish the active preview first.");if(w.actor!==null)throw Error("Switch control to Referee to open passage.");
+ perform(()=>{const next=passageOrders(w,actor,owners,"Playtest: referee opened military passage for "+actor);remember("Playtest passage for "+actor+" through "+owners.join(", "));w=next;msg("Passage opened for "+actor+" through "+owners.join(", ")+". Use Undo to take it back.")});
+ orders.setKind("march",{group,to})
+}
+function engage(g,hex,foes){
+ const enemies=[...new Set(foes.map(x=>x.owner))],war=enemies.filter(o=>model.relation(g.owner,o)!=="hostile");
+ const passage=root.EVSOrders.passageOwners(w.state,g.owner,g.hex,hex).filter(o=>!war.includes(o));
+ if(w.actor!==null&&(war.length||passage.length)){msg("Engaging "+foes[0].id+" needs "+(war.length?"a declaration of war":"military passage")+". Switch control to Referee.");return}
+ const steps=[...war.map(o=>"Declare war: "+g.owner+" and "+o),...(passage.length?["Grant playtest passage from "+passage.join(", ")]:[]),"March "+g.id+" toward "+hex+" ("+foes.map(x=>x.id).join(", ")+")"];
+ if((war.length||passage.length)&&!root.confirm("Engage "+foes.map(x=>x.id+" ("+x.owner+")").join(", ")+"?\n\n• "+steps.join("\n• ")+"\n\nAll steps are recorded in the journal and can be taken back with Undo."))return;
+ perform(()=>{
+  let cur=w;for(const o of war)cur=E.order(cur,{kind:"relation",reason:"Browser engage",a:g.owner,b:o,relation:"hostile",evidence:"Engage (referee): "+g.id+" attacks "+o+" at "+hex});
+  cur=passageOrders(cur,g.owner,passage,"Playtest: referee opened passage for "+g.id+" to engage at "+hex);
+  const plan=root.EVSOrders.planMarch(cur,g.id,hex),e={kind:"march",reason:"Browser engage",group:g.id,path:plan.path};
+  try{cur=E.order(cur,e)}catch(x){if(!/transport/i.test(x.message))throw x;cur=E.order(cur,{...e,transportEvidence:"Engage (referee): hardware accompanies "+g.id})}
+  remember("Engage "+foes[0].id);w=cur;
+  const at=w.state.groups.find(x=>x.id===g.id).hex,fight=E.context().S.contacts(w.state).some(c=>c.hex===at);
+  if(fight){setWorkspace("battles");choose({type:"hex",id:at});msg("Engaged at "+at+": "+g.id+" is in contact with "+foes.map(x=>x.id).join(", ")+". Prepare the battle below; Undo takes it all back.")}
+  else msg(g.id+" marched to "+at+", "+(plan.route.path.length-1-plan.path.length)+" hexes short of "+hex+" (movement or food ran out this month)."+(war.length?" War is declared.":"")+" Use Undo to take it back.");
+ })
 }
 function previewOrder(e){
  if(!w||trial||busy)throw Error("Finish the active preview first.");
@@ -34,7 +65,7 @@ function issueOrder(e){
  const next=E.order(w,e),lines=root.EVSOrders.summarize(w,next).split("\n"),march=lines.find(x=>x.startsWith("Actual march:"));
  remember(lines[0]+(e.group?" · "+e.group:""));w=next;map.setRoute([],[]);msg("Done: "+lines[0]+(e.group?" · "+e.group:"")+(march?" · "+march.replace("Actual march: ",""):"")+". Use Undo to take it back.");refresh()
 }
-const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),access:actor=>{marchAccess=actor;map.setAccess(actor);el("access-legend").hidden=!actor;el("access-legend").textContent=actor?"Rose overlay: land denying "+actor+" military passage. Not a movement-range overlay.":""},pending:()=>!!trial,preview:issueOrder});
+const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),access:actor=>{marchAccess=actor;map.setAccess(actor);el("access-legend").hidden=!actor;el("access-legend").textContent=actor?"Rose overlay: land denying "+actor+" military passage. Not a movement-range overlay.":""},pending:()=>!!trial,preview:issueOrder,grantPassage});
 const diplomacy=root.EVSDiplomacy.create(el("diplomacy-editor"),{pending:()=>!!trial,preview:previewOrder,commit:()=>el("confirm").click(),cancel:()=>el("cancel").click(),faction:sel=>{const x=M.selected(model,sel);return sel?.type==="faction"?x?.name:x?.owner}});
 const battles=root.EVSBattles.create(el("battle-editor"),{location:()=>location(selection),message:msg,preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");trial=candidate;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Battle preview — review the consequences, then commit or cancel.");refresh()},commit:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");remember("Battle record");w=candidate;msg(message);refresh()}});
 function replaceWorkspace(candidate){history=[];management.pause();commands.reset();logistics.reset();w=candidate;trial=null;selection=null;model=null;el("order-summary").hidden=true;map.setRoute([],[]);marchAccess=null;map.setAccess(null);setWorkspace("map","inspect");refresh(true)}
