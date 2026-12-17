@@ -1,0 +1,465 @@
+{
+  "classification": "CONDITIONAL_CASE / GAMEPLAY_ASSUMPTION",
+  "scope": "Independent powers audit, Central, 1:1. Only Vales Men added to LA reference capacity, all others optional/unassigned; actual attendance unknown. EVS prior reference unchanged pending split decision. Historical baseline unchanged.",
+  "sources": {
+    "seed": {
+      "path": "research/proposals/SA1693_political_sector_and_manpower_seed_20261205.json",
+      "blob": "6963ddcc16ce1046c0f89d7f9a58db0474d2545d"
+    },
+    "base": {
+      "path": "research/proposals/EVS_LA_full_power_points_comparison_20261205.json",
+      "blob": "144f9d16fb8c733821bb587fcb16eaec1be96ae3"
+    },
+    "lore": [
+      {
+        "url": "https://ae-lib.org.ua/texts-c/tolkien__unfinished_tales__en.htm",
+        "section": "III.I Disaster of Gladden Fields, lines 3178,3193,3215,3292-94",
+        "note": "Vales allies in victory, Woodmen later organize rescue, mountain Orcs and Mordor detachment, no numbers for independent wartime force."
+      },
+      {
+        "url": "https://martijn.coppoolse.com/books/paragraph/56354",
+        "section": "Silmarillion Of Rings of Power",
+        "note": "Few Dwarves fought on both sides, Durin kindred fought Good; beasts and birds on both."
+      },
+      {
+        "url": "https://tolkiengateway.net/wiki/Men_of_Good_Will",
+        "section": "secondary NoME III.XVIII",
+        "note": "Friendly tribes in Calenardhon, Eriador, Vales, Greenwood and plains; not participation numbers."
+      },
+      {
+        "url": "https://tolkiengateway.net/wiki/War_of_the_Elves_and_Sauron",
+        "note": "Secondary NoME summary: mixed allegiance, coastal Numenorean early presence."
+      },
+      {
+        "url": "https://esl-bits.eu/ESL.English.Learning.Audiobooks/3%20LOTR/02/text.html",
+        "section": "Return of the King Passing of Grey Company",
+        "note": "Men of Mountains refused to fight Sauron; no separate LA Evil army assumed."
+      },
+      {
+        "url": "https://tolkiengateway.net/wiki/Alliance_of_Dwarves_and_Men",
+        "note": "Secondary PoME account: northern war and dispersal."
+      },
+      {
+        "url": "https://www.teawithtolkien.com/blog/fon-9",
+        "note": "Letter 144 quoted: Entwives likely destroyed in scorched earth; not field army."
+      }
+    ]
+  },
+  "rates": {
+    "human": 0.008066666666666668,
+    "dwarf": 0.05798755504248165,
+    "orc": 0.043586479988686186
+  },
+  "rows": [
+    {
+      "war": "LA",
+      "sector": "NE03",
+      "faction": "Anduin Vales Men",
+      "side": "Good",
+      "status": "ADD_CONDITIONAL_CAPACITY",
+      "proxy_population": 782561.9557369545,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 6312.666442944767,
+      "points": 15781.666107361918,
+      "note": "UT III.I attests allies in victory; entire sector commitment not proven. Oathsworn Militia reference."
+    },
+    {
+      "war": "LA",
+      "sector": "NE04",
+      "faction": "Other Rhovanion Northmen",
+      "side": "Good",
+      "status": "OPTIONAL",
+      "proxy_population": 114777.66759723704,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 925.873185284379,
+      "points": 2314.6829632109475,
+      "note": "Northern alliance attested EVS, no distinct LA muster. Same population proxy not propagated from EVS."
+    },
+    {
+      "war": "LA",
+      "sector": "NE09",
+      "faction": "Iron Hills Longbeards",
+      "side": "Good",
+      "status": "OPTIONAL",
+      "proxy_population": 256003.58940496037,
+      "rate": 0.05798755504248165,
+      "company_cost": 40,
+      "manpower": 14845.022231693012,
+      "points": 74225.11115846506,
+      "note": "Durin's kindred fought Good; Iron Hills contingent not separately attested; few Dwarves fought."
+    },
+    {
+      "war": "LA",
+      "sector": "NE12",
+      "faction": "Northern Longbeard survivors",
+      "side": "Good",
+      "status": "OPTIONAL",
+      "proxy_population": 378945.0801261801,
+      "rate": 0.05798755504248165,
+      "company_cost": 40,
+      "manpower": 21974.098691894487,
+      "points": 109870.49345947243,
+      "note": "Retained EVS share solely for comparison, not postwar reconstruction."
+    },
+    {
+      "war": "LA",
+      "sector": "NE12",
+      "faction": "Northern Orcs",
+      "side": "Evil",
+      "status": "OPTIONAL",
+      "proxy_population": 378945.0801261801,
+      "rate": 0.043586479988686186,
+      "company_cost": 15,
+      "manpower": 16516.88215173083,
+      "points": 30969.15403449531,
+      "note": "UT III.I n20 and narrative attest mountain Orcs with Red Eye detachment; separate local strength and split not known. Do not double count Mordor troops."
+    },
+    {
+      "war": "LA",
+      "sector": "NE14",
+      "faction": "Blue Mountains Dwarves",
+      "side": "Good",
+      "status": "OPTIONAL",
+      "proxy_population": 70435.07139115584,
+      "rate": 0.05798755504248165,
+      "company_cost": 40,
+      "manpower": 4084.357579215774,
+      "points": 20421.78789607887,
+      "note": "Western Dwarves plausible but side and participation unknown."
+    },
+    {
+      "war": "LA",
+      "sector": "NE01",
+      "faction": "Enedwaith/Dunland",
+      "side": "Unassigned",
+      "status": "UNASSIGNED",
+      "proxy_population": 1034535.1403866705,
+      "rate": 0.008066666666666668,
+      "company_cost": 25,
+      "manpower": 8345.250132452476,
+      "points": 26078.90666391399,
+      "note": "EVS assistance does not establish LA allegiance."
+    },
+    {
+      "war": "EVS",
+      "sector": "NE14",
+      "faction": "Blue Mountains Dwarves",
+      "side": "Good",
+      "status": "OPTIONAL",
+      "proxy_population": 70435.07139115584,
+      "rate": 0.05798755504248165,
+      "company_cost": 40,
+      "manpower": 4084.357579215774,
+      "points": 20421.78789607887,
+      "note": "Participation not attested. Same disjoint sector as LA candidate."
+    },
+    {
+      "war": "EVS",
+      "sector": "NE07",
+      "faction": "Druedain",
+      "side": "Good",
+      "status": "UNASSIGNED",
+      "proxy_population": 14140.578353691653,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 114.0673320531127,
+      "points": 285.16833013278176,
+      "note": "Human land institution and Oathsworn Militia proxy are diagnostic only, not Druedain-specific."
+    },
+    {
+      "war": "EVS",
+      "sector": "NE08",
+      "faction": "Druwaith Iaur",
+      "side": "Unassigned",
+      "status": "UNASSIGNED",
+      "proxy_population": 313758.75837948115,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 2530.9873175944817,
+      "points": 6327.468293986204,
+      "note": "Regional human capacity only, species and allegiance unresolved."
+    },
+    {
+      "war": "EVS",
+      "sector": "NE10",
+      "faction": "Dorwinion and western Sea of Rhun",
+      "side": "Unassigned",
+      "status": "UNASSIGNED",
+      "proxy_population": 3232234.8807877577,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 26073.361371687915,
+      "points": 65183.40342921979,
+      "note": "No established polity, population composition or allegiance; distinct NE10 from RH sectors; human militia reference only."
+    },
+    {
+      "war": "EVS",
+      "sector": "NE11",
+      "faction": "Forochel",
+      "side": "Unassigned",
+      "status": "UNASSIGNED",
+      "proxy_population": 1965.77952,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 15.857288128000004,
+      "points": 39.64322032000001,
+      "note": "Regional human proxy, no participation."
+    },
+    {
+      "war": "LA",
+      "sector": "NE07",
+      "faction": "Druedain",
+      "side": "Good",
+      "status": "UNASSIGNED",
+      "proxy_population": 14140.578353691653,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 114.0673320531127,
+      "points": 285.16833013278176,
+      "note": "Human land institution and Oathsworn Militia proxy are diagnostic only, not Druedain-specific."
+    },
+    {
+      "war": "LA",
+      "sector": "NE08",
+      "faction": "Druwaith Iaur",
+      "side": "Unassigned",
+      "status": "UNASSIGNED",
+      "proxy_population": 313758.75837948115,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 2530.9873175944817,
+      "points": 6327.468293986204,
+      "note": "Regional human capacity only, species and allegiance unresolved."
+    },
+    {
+      "war": "LA",
+      "sector": "NE10",
+      "faction": "Dorwinion and western Sea of Rhun",
+      "side": "Unassigned",
+      "status": "UNASSIGNED",
+      "proxy_population": 3232234.8807877577,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 26073.361371687915,
+      "points": 65183.40342921979,
+      "note": "No established polity, population composition or allegiance; distinct NE10 from RH sectors; human militia reference only."
+    },
+    {
+      "war": "LA",
+      "sector": "NE11",
+      "faction": "Forochel",
+      "side": "Unassigned",
+      "status": "UNASSIGNED",
+      "proxy_population": 1965.77952,
+      "rate": 0.008066666666666668,
+      "company_cost": 20,
+      "manpower": 15.857288128000004,
+      "points": 39.64322032000001,
+      "note": "Regional human proxy, no participation."
+    },
+    {
+      "war": "EVS",
+      "sector": "GW seed",
+      "faction": "Greenwood",
+      "side": "Good",
+      "status": "OPTIONAL",
+      "proxy_population": 725910.5219298254,
+      "rate": 0.057987555042481646,
+      "company_cost": 40,
+      "manpower": 42093.77634632233,
+      "points": 210468.88173161165,
+      "note": "No specific EVS military participation attested. Already included in LA."
+    }
+  ],
+  "calenardhon_split": {
+    "sectors": [
+      "GO06",
+      "GO07"
+    ],
+    "manpower_pool": 8257.192864713981,
+    "cases": [
+      {
+        "good_share": 0,
+        "transfer_manpower": 0,
+        "good_points_added": 0,
+        "evil_points_removed": 0,
+        "good_points": 1375978.526775195,
+        "evil_points": 1090336.0219632855
+      },
+      {
+        "good_share": 0.25,
+        "transfer_manpower": 2064.2982161784953,
+        "good_points_added": 5160.745540446238,
+        "evil_points_removed": 3870.5591553346785,
+        "good_points": 1381139.2723156412,
+        "evil_points": 1086465.4628079508
+      },
+      {
+        "good_share": 0.5,
+        "transfer_manpower": 4128.596432356991,
+        "good_points_added": 10321.491080892476,
+        "evil_points_removed": 7741.118310669357,
+        "good_points": 1386300.0178560875,
+        "evil_points": 1082594.903652616
+      },
+      {
+        "good_share": 0.75,
+        "transfer_manpower": 6192.894648535486,
+        "good_points_added": 15482.236621338716,
+        "evil_points_removed": 11611.677466004037,
+        "good_points": 1391460.7633965337,
+        "evil_points": 1078724.3444972816
+      },
+      {
+        "good_share": 1,
+        "transfer_manpower": 8257.192864713981,
+        "good_points_added": 20642.982161784952,
+        "evil_points_removed": 15482.236621338714,
+        "good_points": 1396621.50893698,
+        "evil_points": 1074853.7853419469
+      }
+    ],
+    "decision": "Do not add new manpower; redistribute existing Evil pool. GO08 remains separately broad and unresolved. No fraction adopted."
+  },
+  "totals": {
+    "baseline": {
+      "EVS": {
+        "Good": {
+          "all": {
+            "manpower": 271782.0850644226,
+            "points": 1375978.526775195
+          },
+          "eriadorPreFleet": {
+            "manpower": 198841.66916093705,
+            "points": 1083527.9626127195
+          },
+          "eriadorIncludingIsland": {
+            "manpower": 227724.42451260594,
+            "points": 1173786.5730866848
+          },
+          "north": {
+            "manpower": 44057.66055181665,
+            "points": 202191.95368851034
+          }
+        },
+        "Evil": {
+          "all": {
+            "manpower": 415148.5411721375,
+            "points": 1090336.0219632855
+          },
+          "eriadorPreFleet": {
+            "manpower": 353123.80350949336,
+            "points": 888712.4097628654
+          },
+          "eriadorIncludingIsland": {
+            "manpower": 353123.80350949336,
+            "points": 888712.4097628654
+          },
+          "north": {
+            "manpower": 62024.73766264411,
+            "points": 201623.61220042012
+          }
+        }
+      },
+      "LA": {
+        "Minimal": {
+          "Good": {
+            "manpower": 241501.93314935672,
+            "points": 1171640.8784787566
+          },
+          "Evil": {
+            "manpower": 223883.40813454217,
+            "points": 529931.8365955016
+          }
+        },
+        "Central": {
+          "Good": {
+            "manpower": 340529.887397754,
+            "points": 1565199.008230662
+          },
+          "Evil": {
+            "manpower": 363444.5463549893,
+            "points": 1001895.414928946
+          }
+        },
+        "Maximal": {
+          "Good": {
+            "manpower": 389426.27638555376,
+            "points": 1805552.9947307655
+          },
+          "Evil": {
+            "manpower": 478398.005188677,
+            "points": 1406411.0274659193
+          }
+        }
+      }
+    },
+    "LA_with_Vales": {
+      "Good": {
+        "manpower": 346842.5538406988,
+        "points": 1580980.6743380239
+      },
+      "Evil": {
+        "manpower": 363444.5463549893,
+        "points": 1001895.414928946
+      }
+    },
+    "LA_optional_northern_and_blue_mountains": {
+      "Good": {
+        "manpower": 388671.9055287864,
+        "points": 1787812.7498152512
+      },
+      "Evil": {
+        "manpower": 379961.4285067201,
+        "points": 1032864.5689634413
+      }
+    }
+  },
+  "unquantified": [
+    {
+      "faction": "Eastern Dwarves",
+      "war": "LA",
+      "side": "Evil",
+      "reason": "Some Dwarves fought Evil; eastern origin possible not established; no disjoint population proxy, no official Evil Dwarf roster assumed. 40-point Dwarf infantry proxy yields 5 points per combatant if later quantified."
+    },
+    {
+      "faction": "Ents/Entwives, birds and beasts",
+      "war": "both",
+      "side": "unknown/mixed",
+      "reason": "No species census or appropriate conversion from human population proxy. Entwives affected by LA not established army; birds/beasts attested both sides LA; roster allocation separately."
+    },
+    {
+      "faction": "Other native Elves including Edhellond",
+      "war": "both",
+      "side": "Good if participating",
+      "reason": "No disjoint population/attested contingent; avoid double counting Elven realms."
+    },
+    {
+      "faction": "mainland Numenoreans",
+      "war": "EVS",
+      "side": "Good",
+      "reason": "Known presence but colony size unavailable; not additive to island reference without origin accounting."
+    },
+    {
+      "faction": "White Mountain oathbreakers",
+      "war": "LA",
+      "side": "neutral/refused",
+      "reason": "Refusal established; no new army, GO sectors already assigned Gondor, need demographic exclusion audit rather than double count."
+    },
+    {
+      "faction": "Far eastern/southern resistance",
+      "war": "EVS",
+      "side": "anti-Sauron",
+      "reason": "Resistance documented in late note, independent size/territory and battlefield attendance unknown."
+    },
+    {
+      "faction": "NE06 Eregion ruins / NE13 Dagorlad",
+      "war": "LA",
+      "side": "none",
+      "reason": "Geographic area not new faction."
+    }
+  ],
+  "validation": "All rows arithmetic computed from exact inherited Central population proxies, identical inherited rates, point cost per 8 infantry; NE12 shares conserve pool, Calenardhon transfer conserves manpower, no overlapping added sector with named LA base. No CI."
+}

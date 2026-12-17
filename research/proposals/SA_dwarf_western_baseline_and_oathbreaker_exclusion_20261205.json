@@ -1,0 +1,118 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "date": "2026-12-05",
+  "sources": {
+    "seed": {
+      "path": "research/proposals/SA1693_political_sector_and_manpower_seed_20261205.json",
+      "blob": "6963ddcc16ce1046c0f89d7f9a58db0474d2545d"
+    },
+    "comparison": {
+      "path": "research/proposals/EVS_LA_full_power_points_comparison_20261205.json",
+      "blob": "144f9d16fb8c733821bb587fcb16eaec1be96ae3"
+    },
+    "historical_analogue": "Norway 1835 national population / modern mainland area (3.6899356716/km2); prior proposed map area x4; Swiss Zurich register 13261 / old canton population 76229 /3"
+  },
+  "rows": [
+    {
+      "name": "Khazad-dum",
+      "sectors": [
+        "KD01",
+        "KD02",
+        "KD03"
+      ],
+      "share": 1,
+      "population": 97454.04971617044,
+      "manpower": 5651.122072029177,
+      "points": 28255.61036014588
+    },
+    {
+      "name": "Iron Hills",
+      "sectors": [
+        "NE09"
+      ],
+      "share": 1,
+      "population": 256003.58940496037,
+      "manpower": 14845.022231693012,
+      "points": 74225.11115846506
+    },
+    {
+      "name": "Northern mountains",
+      "sectors": [
+        "NE12"
+      ],
+      "share": 0.5,
+      "population": 378945.0801261801,
+      "manpower": 21974.098691894487,
+      "points": 109870.49345947243
+    },
+    {
+      "name": "Blue Mountains",
+      "sectors": [
+        "NE14"
+      ],
+      "share": 1,
+      "population": 70435.07139115584,
+      "manpower": 4084.357579215774,
+      "points": 20421.78789607887
+    }
+  ],
+  "total": {
+    "population": 802837.7906384667,
+    "manpower": 46554.600574832446,
+    "points": 232773.00287416225
+  },
+  "rate": 0.057987555042481646,
+  "objections": [
+    "Regional surface proxy not Dwarf settlement census. Northern 50% share arbitrary. Greater regional population than Khazad-dum does not contradict largest single mansion but not supported independently.",
+    "No automatic seven equal houses, no eastern population inferred from four houses; all eastern settlement locations/counts unknown.",
+    "Marriage and sex proportions refer to people, not observed births. Under illustrative 2/3 male birth cohort, <1/3 male marriage, monogamy and closed cohort, replacement requires >4.5 surviving children per marriage; rare four creates tension, not proven extinction. Earlier fertility, birth ratio, survival and cohort structure unknown."
+  ],
+  "oathbreakers": {
+    "owner_decision": "Exclude oathbreaking community from both LA forces; retain its ancestors as possible EVS participants. No indiscriminate removal of all White Mountain peoples or civilian population.",
+    "LA_participation": 0,
+    "affected_pool": "Gondor",
+    "resident_oathbreaker_count": null,
+    "manpower_deduction": null,
+    "points_deduction": null,
+    "conditional_formula": "If H is number of Oathbreaker residents included in original Gondor population proxy, deduction = H * 0.008066666666666668 manpower; points = deduction *25/8. Current Gondor total is gross reference pending quantified carve-out.",
+    "source": "LOTR V.2 Passing of the Grey Company; https://www.encyclopedia-of-arda.com/o/oathbreakers.php"
+  },
+  "lore": [
+    [
+      "Silmarillion Of Aule and Yavanna; Of Sindar; Of Rings of Power",
+      "https://ae-lib.org.ua/texts-c/tolkien__the_silmarillion__en.htm",
+      "primary HTML; seven fathers, mortal/hardy, greatest mansion Khazad-dum, Dwarves both sides few, Durin folk Good"
+    ],
+    [
+      "LOTR Appendix A III",
+      "https://theallfreenovel.com/130/33/the_return_of_the_king.amp",
+      "primary reproduction; sex and marriage, slow recovery, Third Age history"
+    ],
+    [
+      "Hobbit ch16",
+      "https://ae-lib.org.ua/texts-c/tolkien__the_hobbit__en.htm",
+      "primary HTML; >500 Dain expedition TA2941, not total population"
+    ],
+    [
+      "PoME X pp301–305,323 n28",
+      "https://greenbookofthewhitedowns.blogspot.com/2023/07/migrations-and-monuments-part-6.html",
+      "quoted passages via secondary; awakening pairs, distant eastern mansions, some under Shadow, no all-house allegiance"
+    ],
+    [
+      "PoME X northern alliance",
+      "https://tolkiengateway.net/wiki/Alliance_of_Dwarves_and_Men",
+      "secondary; Gundabad fall and northern dislocation"
+    ],
+    [
+      "PoME/War of Jewels Dwarf age/marriage",
+      "https://valarguild.org/tolkien/encyc/articles/d/dwarves/dwarvesE.htm",
+      "secondary summary; late marriage, rare four children, craft and exchange; no primary page inspection"
+    ],
+    [
+      "Appendix B SA40",
+      "https://tolkiengateway.net/wiki/Dwarves_of_the_Blue_Mountains",
+      "secondary; migration to Khazad-dum"
+    ]
+  ],
+  "validation": "Exact proxy/rate recomputed, readback; no CI, no new estimates or historical baseline changes."
+}

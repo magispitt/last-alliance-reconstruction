@@ -1,0 +1,612 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "scope": "All three territorial presets. Historical 1299 Ghazan mobilisation order 50% of duty register and 5 horses, 6 months preparation, not observed attendance; settled and pastoral household 50% coverage remains assumption. Horse area transfer uses two competing 1918 gross Mongolia stocks, whole-area denominator implied by previous density and population (not usable pasture), not estimate from enlarged mixed population. Neither horse availability nor actual deployment established. Pastoral obligations only mounted vs all expedition mounted; no imported horse pool. Dry forage excludes other stock and baggage, not grain. Mordor core removal sensitivity only; civilian diet human analogue, no losses/feed/production change. Nurn balance for additional soldiers means all soldiers outside Nurn resident count, not added to whole-realm population. Umbar naval oarsman proxy compared to Venetian whole crews only for scale; 150 crew quotient is NOT vessel count. No adopted values or evil sum.",
+  "sources": {
+    "institution_blob": "2d8765ec2c8c27f31121a15aed24853e8daac21e",
+    "archive_blob": "b8f3e37c29af5b5a2e866e17e4211686cef8ba11"
+  },
+  "evidence": [
+    {
+      "source": "The Mongol Army, JRAS p58 n3, Cambridge abstract references",
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/mongol-army/AABB4B34C58C4ACFB8C3145232DE2A5D",
+      "note": "Ghazan order1299 100000 half army, five horses, six months, 5000 camels. Order vs actual strength."
+    },
+    {
+      "source": "Konstantin Golev, Chronica 21 (2023) p148",
+      "url": "https://www.academia.edu/115294437/Chronica_2023_21_ed_by_Konstantin_Golev_and_Delyan_Rusev",
+      "note": "Vassaf text on five of ten duty personnel, five horses, six months provisions. Song envoys varied 2–3 or6–7 horses; not fixed universal."
+    },
+    {
+      "source": "FAO Transhumant grazing systems in temperate Asia table2.3",
+      "url": "https://www.fao.org/4/y4856e/y4856e07.htm",
+      "note": "1918 1,150,500 horses, 9,645,800 total livestock. 80% extensive grazing modern land-use, not transferred."
+    },
+    {
+      "source": "Fiscal and Tax Policy of Bogd Khanate of Mongolia (1911–1919)",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/modi-2023-0001/html",
+      "note": "Maiskii estimates 647504 total population, 1.5m horses, 12.7m livestock. Incomplete census coverage and suppression. Two competing horse estimates not confidence interval."
+    },
+    {
+      "source": "Nomadism in Iran: From Antiquity to Modern Era, pp192–193",
+      "url": "https://dokumen.pub/nomadism-in-iran-from-antiquity-to-the-modern-era-1.html",
+      "note": "Smith pony intake3.5–4.5kg/day, seasonal pasture limits; source's later arithmetic internally inconsistent (5000km²×.6t/ha=300000t not534000; 10 horses×4.5×120=5400kg not 78000). Do not transfer carrying capacity; use intake alone, not verified dry-matter unit directly (dry forage sensitivity)."
+    },
+    {
+      "source": "Allworth ed., Central Asia: One Hundred Thirty Years of Russian Dominance, Table11.1 p272",
+      "url": "https://factcheck.kz/wp-content/uploads/2021/09/Central-Asia-One-Hundred-Thirty-Years-of-Russian-Dominance-A-Historical-Overview-by-Edward-A.-Allworth-z-lib.org_compressed.pdf",
+      "note": "1903 Turkistan5899500 acres incl Ferghana2565000; 1913/1913–14 estimates differ. Author calls data inexact, screenshot retrieval failed. Ferghana share approximate with 1897 territory, not same-date survey. Arable cereal area vs irrigation all crops not equivalent."
+    },
+    {
+      "source": "Ian Matley, Encyclopaedia Iranica Central Asia xii",
+      "url": "https://www.iranicaonline.org/articles/central-asia-xii/",
+      "note": "Irrigated farming and livestock herding, rainfed grain in hills, cotton expansion and imported Russian grain, preindustrial canals not quantified for Middle-earth."
+    },
+    {
+      "source": "Naval History 1100–1249, The Crusades, HTML reproduced",
+      "url": "https://erenow.org/postclassical/crusades/673.php",
+      "note": "Venice contract 4500 knights and horses,9000 squires,20000 foot,50 armed galleys; estimated 7500 battle fleet crew, 19500 horse transport and4500 sail crews, exceptional mobilisation disrupted commerce. Not a resident military fraction or SA fleet count."
+    },
+    {
+      "source": "LOTR VI.2 Land of Shadow, secondary summary",
+      "url": "https://groups.google.com/g/rec.arts.books.tolkien/c/Tp6LfHM0Quw",
+      "note": "Nurn agriculture and external tribute in TA only; not direct verification of SA crop production."
+    }
+  ],
+  "mongolia_reference_area_km2": 1564116,
+  "horse_reference_counts": [
+    1150500,
+    1500000
+  ],
+  "rows": [
+    {
+      "preset": "Minimal",
+      "faction": "Khand",
+      "label": "pastoral_obligations_only",
+      "riders": 23520.186929430503,
+      "total_expedition": 37520.298196948665,
+      "required_horses": 117600.93464715252,
+      "horse_area_transfer_gross": [
+        177602.24298773237,
+        231554.42371281926
+      ],
+      "required_fraction_of_gross": [
+        0.6621590621199285,
+        0.5078760006459851
+      ],
+      "daily_dry_forage_t_low": 411.6032712650338,
+      "daily_dry_forage_t_high": 529.2042059121864,
+      "forage_180d_t_low": 74088.58882770609,
+      "forage_180d_t_high": 95256.75706419353,
+      "grain_180d_all_expedition_t": 5740.605624133145,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Khand",
+      "label": "all_expedition_mounted",
+      "riders": 37520.298196948665,
+      "total_expedition": 37520.298196948665,
+      "required_horses": 187601.49098474332,
+      "horse_area_transfer_gross": [
+        177602.24298773237,
+        231554.42371281926
+      ],
+      "required_fraction_of_gross": [
+        1.0563013610008385,
+        0.810183143887643
+      ],
+      "daily_dry_forage_t_low": 656.6052184466016,
+      "daily_dry_forage_t_high": 844.2067094313448,
+      "forage_180d_t_low": 118188.93932038831,
+      "forage_180d_t_high": 151957.2076976421,
+      "grain_180d_all_expedition_t": 5740.605624133145,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "label": "pastoral_obligations_only",
+      "riders": 17726.744962758094,
+      "total_expedition": 28278.378869161726,
+      "required_horses": 88633.72481379047,
+      "horse_area_transfer_gross": [
+        133855.63965556264,
+        174518.43501377135
+      ],
+      "required_fraction_of_gross": [
+        0.6621590621199285,
+        0.5078760006459853
+      ],
+      "daily_dry_forage_t_low": 310.2180368482666,
+      "daily_dry_forage_t_high": 398.85176166205713,
+      "forage_180d_t_low": 55839.24663268799,
+      "forage_180d_t_high": 71793.31709917028,
+      "grain_180d_all_expedition_t": 4326.591966981744,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Minimal",
+      "faction": "Rhun",
+      "label": "all_expedition_mounted",
+      "riders": 28278.378869161726,
+      "total_expedition": 28278.378869161726,
+      "required_horses": 141391.89434580863,
+      "horse_area_transfer_gross": [
+        133855.63965556264,
+        174518.43501377135
+      ],
+      "required_fraction_of_gross": [
+        1.0563013610008385,
+        0.8101831438876432
+      ],
+      "daily_dry_forage_t_low": 494.8716302103302,
+      "daily_dry_forage_t_high": 636.2635245561388,
+      "forage_180d_t_low": 89076.89343785943,
+      "forage_180d_t_high": 114527.43442010498,
+      "grain_180d_all_expedition_t": 4326.591966981744,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Khand",
+      "label": "pastoral_obligations_only",
+      "riders": 52952.875113747126,
+      "total_expedition": 84472.44363383472,
+      "required_horses": 264764.37556873565,
+      "horse_area_transfer_gross": [
+        399850.11263167183,
+        521316.96562147565
+      ],
+      "required_fraction_of_gross": [
+        0.6621590621199286,
+        0.5078760006459853
+      ],
+      "daily_dry_forage_t_low": 926.6753144905748,
+      "daily_dry_forage_t_high": 1191.4396900593104,
+      "forage_180d_t_low": 166801.55660830345,
+      "forage_180d_t_high": 214459.14421067588,
+      "grain_180d_all_expedition_t": 12924.283875976711,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Khand",
+      "label": "all_expedition_mounted",
+      "riders": 84472.44363383472,
+      "total_expedition": 84472.44363383472,
+      "required_horses": 422362.2181691736,
+      "horse_area_transfer_gross": [
+        399850.11263167183,
+        521316.96562147565
+      ],
+      "required_fraction_of_gross": [
+        1.0563013610008387,
+        0.8101831438876432
+      ],
+      "daily_dry_forage_t_low": 1478.2677635921075,
+      "daily_dry_forage_t_high": 1900.6299817612812,
+      "forage_180d_t_low": 266088.19744657935,
+      "forage_180d_t_high": 342113.3967170306,
+      "grain_180d_all_expedition_t": 12924.283875976711,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Rhun",
+      "label": "pastoral_obligations_only",
+      "riders": 57054.62481965247,
+      "total_expedition": 91015.71102182656,
+      "required_horses": 285273.12409826234,
+      "horse_area_transfer_gross": [
+        430822.65337417426,
+        561698.3746729782
+      ],
+      "required_fraction_of_gross": [
+        0.6621590621199287,
+        0.5078760006459853
+      ],
+      "daily_dry_forage_t_low": 998.4559343439182,
+      "daily_dry_forage_t_high": 1283.7290584421805,
+      "forage_180d_t_low": 179722.06818190526,
+      "forage_180d_t_high": 231071.2305195925,
+      "grain_180d_all_expedition_t": 13925.403786339462,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Central",
+      "faction": "Rhun",
+      "label": "all_expedition_mounted",
+      "riders": 91015.71102182656,
+      "total_expedition": 91015.71102182656,
+      "required_horses": 455078.5551091328,
+      "horse_area_transfer_gross": [
+        430822.65337417426,
+        561698.3746729782
+      ],
+      "required_fraction_of_gross": [
+        1.0563013610008385,
+        0.8101831438876431
+      ],
+      "daily_dry_forage_t_low": 1592.7749428819645,
+      "daily_dry_forage_t_high": 2047.8534979910976,
+      "forage_180d_t_low": 286699.4897187536,
+      "forage_180d_t_high": 368613.6296383976,
+      "grain_180d_all_expedition_t": 13925.403786339462,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khand",
+      "label": "pastoral_obligations_only",
+      "riders": 67769.43902318458,
+      "total_expedition": 108108.39082269922,
+      "required_horses": 338847.1951159229,
+      "horse_area_transfer_gross": [
+        511730.8128821647,
+        667184.8929363295
+      ],
+      "required_fraction_of_gross": [
+        0.6621590621199286,
+        0.5078760006459853
+      ],
+      "daily_dry_forage_t_low": 1185.96518290573,
+      "daily_dry_forage_t_high": 1524.812378021653,
+      "forage_180d_t_low": 213473.7329230314,
+      "forage_180d_t_high": 274466.22804389754,
+      "grain_180d_all_expedition_t": 16540.583795872983,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Khand",
+      "label": "all_expedition_mounted",
+      "riders": 108108.39082269922,
+      "total_expedition": 108108.39082269922,
+      "required_horses": 540541.9541134961,
+      "horse_area_transfer_gross": [
+        511730.8128821647,
+        667184.8929363295
+      ],
+      "required_fraction_of_gross": [
+        1.0563013610008387,
+        0.8101831438876433
+      ],
+      "daily_dry_forage_t_low": 1891.8968393972364,
+      "daily_dry_forage_t_high": 2432.438793510733,
+      "forage_180d_t_low": 340541.43109150254,
+      "forage_180d_t_high": 437838.9828319319,
+      "grain_180d_all_expedition_t": 16540.583795872983,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "label": "pastoral_obligations_only",
+      "riders": 102930.3752006391,
+      "total_expedition": 164198.45567721,
+      "required_horses": 514651.87600319553,
+      "horse_area_transfer_gross": [
+        777233.0025289045,
+        1013341.5939099147
+      ],
+      "required_fraction_of_gross": [
+        0.6621590621199287,
+        0.5078760006459853
+      ],
+      "daily_dry_forage_t_low": 1801.2815660111844,
+      "daily_dry_forage_t_high": 2315.93344201438,
+      "forage_180d_t_low": 324230.6818820132,
+      "forage_180d_t_high": 416868.0195625884,
+      "grain_180d_all_expedition_t": 25122.36371861313,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Maximal",
+      "faction": "Rhun",
+      "label": "all_expedition_mounted",
+      "riders": 164198.45567721,
+      "total_expedition": 164198.45567721,
+      "required_horses": 820992.27838605,
+      "horse_area_transfer_gross": [
+        777233.0025289045,
+        1013341.5939099147
+      ],
+      "required_fraction_of_gross": [
+        1.0563013610008385,
+        0.8101831438876431
+      ],
+      "daily_dry_forage_t_low": 2873.4729743511753,
+      "daily_dry_forage_t_high": 3694.465252737225,
+      "forage_180d_t_low": 517225.1353832115,
+      "forage_180d_t_high": 665003.7454927005,
+      "grain_180d_all_expedition_t": 25122.36371861313,
+      "actual_horses_available": null,
+      "actual_expedition": null
+    }
+  ],
+  "mordor": [
+    {
+      "preset": "Minimal",
+      "population_proxy": 3439191.2476861044,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 744785.01,
+      "establishment": 229279.41651240696,
+      "conversion": 0.55,
+      "realm_edible_food_balance_t": -164958.17466363526,
+      "nurn_civilian_only_balance_t": -68762.7182795108,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": -118605.70320002045,
+      "minimum_net_imports_realm_edible_t": 164958.17466363526,
+      "required_conversion_realm": 0.7714842839863751,
+      "army_grain_transport_t_year": 71133.93897297427,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Minimal",
+      "population_proxy": 3439191.2476861044,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 744785.01,
+      "establishment": 229279.41651240696,
+      "conversion": 0.8,
+      "realm_edible_food_balance_t": 21238.07783636474,
+      "nurn_civilian_only_balance_t": 110513.64172048913,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": 60670.65679997948,
+      "minimum_net_imports_realm_edible_t": 0,
+      "required_conversion_realm": 0.7714842839863751,
+      "army_grain_transport_t_year": 71133.93897297427,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Minimal",
+      "population_proxy": 3439191.2476861044,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 744785.01,
+      "establishment": 343919.12476861046,
+      "conversion": 0.55,
+      "realm_edible_food_balance_t": -171138.70479377842,
+      "nurn_civilian_only_balance_t": -68762.7182795108,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": -143527.1956602753,
+      "minimum_net_imports_realm_edible_t": 171138.70479377842,
+      "required_conversion_realm": 0.7797826923151668,
+      "army_grain_transport_t_year": 106700.90845946141,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Minimal",
+      "population_proxy": 3439191.2476861044,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 744785.01,
+      "establishment": 343919.12476861046,
+      "conversion": 0.8,
+      "realm_edible_food_balance_t": 15057.54770622158,
+      "nurn_civilian_only_balance_t": 110513.64172048913,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": 35749.16433972465,
+      "minimum_net_imports_realm_edible_t": 0,
+      "required_conversion_realm": 0.7797826923151668,
+      "army_grain_transport_t_year": 106700.90845946141,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Central",
+      "population_proxy": 3501151.951128908,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 815290.7999999999,
+      "establishment": 233410.13007526053,
+      "conversion": 0.55,
+      "realm_edible_food_balance_t": -136531.84142751707,
+      "nurn_civilian_only_balance_t": -68762.7182795108,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": -119503.67780653344,
+      "minimum_net_imports_realm_edible_t": 136531.84142751707,
+      "required_conversion_realm": 0.7174639790213714,
+      "army_grain_transport_t_year": 72415.49285584959,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Central",
+      "population_proxy": 3501151.951128908,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 815290.7999999999,
+      "establishment": 233410.13007526053,
+      "conversion": 0.8,
+      "realm_edible_food_balance_t": 67290.85857248295,
+      "nurn_civilian_only_balance_t": 110513.64172048913,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": 59772.68219346649,
+      "minimum_net_imports_realm_edible_t": 0,
+      "required_conversion_realm": 0.7174639790213714,
+      "army_grain_transport_t_year": 72415.49285584959,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Central",
+      "population_proxy": 3501151.951128908,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 815290.7999999999,
+      "establishment": 350115.1951128908,
+      "conversion": 0.55,
+      "realm_edible_food_balance_t": -142823.72040886775,
+      "nurn_civilian_only_balance_t": -68762.7182795108,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": -144874.15757004474,
+      "minimum_net_imports_realm_edible_t": 142823.72040886775,
+      "required_conversion_realm": 0.7251813223071667,
+      "army_grain_transport_t_year": 108623.23928377438,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Central",
+      "population_proxy": 3501151.951128908,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 815290.7999999999,
+      "establishment": 350115.1951128908,
+      "conversion": 0.8,
+      "realm_edible_food_balance_t": 60998.97959113226,
+      "nurn_civilian_only_balance_t": 110513.64172048913,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": 34402.20242995517,
+      "minimum_net_imports_realm_edible_t": 0,
+      "required_conversion_realm": 0.7251813223071667,
+      "army_grain_transport_t_year": 108623.23928377438,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Maximal",
+      "population_proxy": 3509469.424401049,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 824755.35,
+      "establishment": 233964.62829340328,
+      "conversion": 0.55,
+      "realm_edible_food_balance_t": -132715.94946161937,
+      "nurn_civilian_only_balance_t": -68762.7182795108,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": -119624.22001108777,
+      "minimum_net_imports_realm_edible_t": 132715.94946161937,
+      "required_conversion_realm": 0.7109155363000912,
+      "army_grain_transport_t_year": 72587.52592802838,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Maximal",
+      "population_proxy": 3509469.424401049,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 824755.35,
+      "establishment": 233964.62829340328,
+      "conversion": 0.8,
+      "realm_edible_food_balance_t": 73472.88803838065,
+      "nurn_civilian_only_balance_t": 110513.64172048913,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": 59652.13998891215,
+      "minimum_net_imports_realm_edible_t": 0,
+      "required_conversion_realm": 0.7109155363000912,
+      "army_grain_transport_t_year": 72587.52592802838,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Maximal",
+      "population_proxy": 3509469.424401049,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 824755.35,
+      "establishment": 350946.9424401049,
+      "conversion": 0.55,
+      "realm_edible_food_balance_t": -139022.77567633486,
+      "nurn_civilian_only_balance_t": -68762.7182795108,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": -145054.97087687626,
+      "minimum_net_imports_realm_edible_t": 139022.77567633486,
+      "required_conversion_realm": 0.7185624417911747,
+      "army_grain_transport_t_year": 108881.28889204256,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Maximal",
+      "population_proxy": 3509469.424401049,
+      "core_population_proxy": 89647.03303875672,
+      "core_cereal_removed_t": 199480.6,
+      "nurn_population_proxy": 2833245.9221663345,
+      "nurn_net_seed_cereal_t": 717105.44,
+      "realm_net_seed_cereal_ex_core_t": 824755.35,
+      "establishment": 350946.9424401049,
+      "conversion": 0.8,
+      "realm_edible_food_balance_t": 67166.06182366516,
+      "nurn_civilian_only_balance_t": 110513.64172048913,
+      "nurn_balance_if_all_soldiers_additional_to_nurn_pop_t": 34221.38912312366,
+      "minimum_net_imports_realm_edible_t": 0,
+      "required_conversion_realm": 0.7185624417911747,
+      "army_grain_transport_t_year": 108881.28889204256,
+      "actual_expedition": null
+    }
+  ],
+  "navy": [
+    {
+      "preset": "Minimal",
+      "population": 163013.97809806457,
+      "land_register": 2629.958846648775,
+      "naval_oarsmen_proxy": 619.4531167726453,
+      "full_crew_equivalent_150": 4.129687445150969,
+      "venice_50_war_galleys_crew": 7500,
+      "venice_whole_fleet_crew_est": 31500,
+      "expedition_pre_supply": 1246.7550547129752,
+      "actual_fleet": null
+    },
+    {
+      "preset": "Central",
+      "population": 1877945.0492607069,
+      "land_register": 30297.51346140607,
+      "naval_oarsmen_proxy": 7136.191187190686,
+      "full_crew_equivalent_150": 47.57460791460457,
+      "venice_50_war_galleys_crew": 7500,
+      "venice_whole_fleet_crew_est": 31500,
+      "expedition_pre_supply": 14362.801950827255,
+      "actual_fleet": null
+    },
+    {
+      "preset": "Maximal",
+      "population": 1939746.9626579033,
+      "land_register": 31294.58433088084,
+      "naval_oarsmen_proxy": 7371.038458100033,
+      "full_crew_equivalent_150": 49.14025638733355,
+      "venice_50_war_galleys_crew": 7500,
+      "venice_whole_fleet_crew_est": 31500,
+      "expedition_pre_supply": 14835.472140328036,
+      "actual_fleet": null
+    }
+  ],
+  "irrigation": {
+    "source_1903_turkistan_acres": 5899500,
+    "source_1903_ferghana_acres": 2565000,
+    "source_1913_turkistan_acres": 7581600,
+    "source_1913_14_turkistan_acres": 8159400,
+    "km2_per_acre": 0.0040468564224,
+    "ferghana_area_km2": 142993.24357165056,
+    "central": [
+      {
+        "faction": "Khand",
+        "arable_equivalent_km2": 25555.406750000002,
+        "arable_equivalent_share": 0.04701140592793595
+      },
+      {
+        "faction": "Rhun",
+        "arable_equivalent_km2": 25055.967249999998,
+        "arable_equivalent_share": 0.04277896824663077
+      }
+    ]
+  },
+  "validation": "12 eastern mounted cases,12 Mordor cases,3 naval cases; checked rider <= expedition, realm balance reconstructed, no actual fleet/army claims. No CI."
+}

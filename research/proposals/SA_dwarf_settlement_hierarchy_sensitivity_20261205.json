@@ -1,0 +1,625 @@
+{
+  "classification": "CONDITIONAL_CASE / GAMEPLAY_ASSUMPTION",
+  "date": "2026-12-05",
+  "owner_direction": "Test whether Khazad-dum largest implies threshold on other regional Dwarf points; revise western model; omit natural Dwarven population growth. No automatic historical baseline change.",
+  "sources": [
+    {
+      "path": "research/proposals/SA_dwarf_western_baseline_and_oathbreaker_exclusion_20261205.json",
+      "blob": "12b8737182b2a9cde9c77fa3d14edc53bcbebbbc"
+    },
+    {
+      "path": "research/proposals/EVS_LA_full_power_points_comparison_20261205.json",
+      "blob": "144f9d16fb8c733821bb587fcb16eaec1be96ae3"
+    },
+    {
+      "path": "research/proposals/SA1693_political_sector_and_manpower_seed_20261205.json",
+      "blob": "6963ddcc16ce1046c0f89d7f9a58db0474d2545d"
+    },
+    {
+      "path": "research/proposals/SA3429_lifetime_institutions_demographic_audit_20261204.json",
+      "blob": "2d8765ec2c8c27f31121a15aed24853e8daac21e"
+    },
+    {
+      "path": "research/proposals/EVS_LA_independent_powers_audit_20261205.json",
+      "blob": "32fccf99a1f3e93023c855fa9e156bd3d9d4ca3d"
+    }
+  ],
+  "lore": [
+    {
+      "url": "https://ae-lib.org.ua/texts-c/tolkien__the_silmarillion__en.htm",
+      "section": "Of the Sindar",
+      "observation": "Khazad-dum greatest mansion; ordinal only, not a quantified population or field army."
+    },
+    {
+      "url": "https://www.zanotowane.pl/1108/8031/",
+      "section": "Appendix A III",
+      "observation": "Moria strengthened after western migration and not conquered by Sauron."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Dwarves_of_the_Iron_Hills",
+      "observation": "Secondary: early colony, iron supply, interrupted links."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Alliance_of_Dwarves_and_Men",
+      "observation": "Secondary: northern settlements overrun, allied Men diminished, Iron Hills isolated."
+    },
+    {
+      "url": "https://valarguild.org/tolkien/encyc/articles/d/dwarves/dwarvesE.htm",
+      "observation": "Secondary summary PoME X: trade and food specialization."
+    },
+    {
+      "url": "https://verdensarvenroros.no/en/food-and-consumer-items",
+      "observation": "Mining town relied on wide catchment for supplies."
+    }
+  ],
+  "model": {
+    "referencePopulation": 97454.04971617044,
+    "dwarfRate": 0.057987555042481646,
+    "orcRate": 0.043586479988686186,
+    "bluePopulation": 70435.07139115584,
+    "ironRegionalProxy": 256003.58940496037,
+    "northernRegionalProxy": 757890.1602523602,
+    "capDefinition": "Cap each of Iron Hills and northern mountains individually at share of Khazad-dum regional proxy under identical mobilisation and points. 100% is equality boundary; strict less requires below boundary. Blue Mountains unchanged (already below equality ceiling), including in half/75% sensitivity because caps only apply to the two previously oversized pools. A combined region need not historically be smaller than a single mansion; no inference about absolute Dwarf population.",
+    "remainingProxy": "Unassigned geography/population proxy not proven Orcs; keep former northern Orc capacity or explicitly stress-test assigning all remaining NE12 to Orcs. No Iron Hills Orc population created. No forced parity.",
+    "naturalGrowth": "Disabled by owner direction for Dwarves in working scenario; no fertility, birth/death rates, or interwar automatic net growth. Track explicit wartime deaths, migration and displacement once simulated; independent LA comparator remains static, not outcome. No automatic recapture of Gundabad."
+  },
+  "cases": [
+    {
+      "cap": 0.5,
+      "mode": "keep_orcs",
+      "drows": [
+        {
+          "name": "Khazad-dum",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Iron Hills",
+          "population": 48727.02485808522,
+          "manpower": 2825.5610360145884,
+          "points": 14127.80518007294
+        },
+        {
+          "name": "Northern mountains",
+          "population": 48727.02485808522,
+          "manpower": 2825.5610360145884,
+          "points": 14127.80518007294
+        },
+        {
+          "name": "Blue Mountains",
+          "population": 70435.07139115584,
+          "manpower": 4084.3575792157735,
+          "points": 20421.787896078866
+        }
+      ],
+      "totalDwarf": {
+        "population": 265343.1708234967,
+        "manpower": 15386.601723274127,
+        "points": 76933.00861637063
+      },
+      "ironDwarfShare": 0.19033727211147095,
+      "northDwarfShare": 0.06429299048012475,
+      "northOrcShare": 0.5,
+      "unassignedIronProxy": 207276.56454687513,
+      "unassignedNorthProxy": 330218.0552680949,
+      "northGood": {
+        "manpower": 12889.661700258323,
+        "points": 46351.95943071875
+      },
+      "northEvil": {
+        "manpower": 62024.73766264411,
+        "points": 201623.61220042012
+      },
+      "EVS": {
+        "Good": {
+          "manpower": 240614.08621286426,
+          "points": 1220138.5325174034
+        },
+        "Evil": {
+          "manpower": 415148.5411721375,
+          "points": 1090336.0219632855
+        }
+      },
+      "LA_optional_static_reference": {
+        "Good": {
+          "manpower": 357503.9066772281,
+          "points": 1631972.7555574593
+        },
+        "Evil": {
+          "manpower": 379961.4285067201,
+          "points": 1032864.5689634413
+        }
+      },
+      "northRhunFractionAtPointEquality": 0.045070036732550424
+    },
+    {
+      "cap": 0.5,
+      "mode": "all_northern_remainder_orcs",
+      "drows": [
+        {
+          "name": "Khazad-dum",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Iron Hills",
+          "population": 48727.02485808522,
+          "manpower": 2825.5610360145884,
+          "points": 14127.80518007294
+        },
+        {
+          "name": "Northern mountains",
+          "population": 48727.02485808522,
+          "manpower": 2825.5610360145884,
+          "points": 14127.80518007294
+        },
+        {
+          "name": "Blue Mountains",
+          "population": 70435.07139115584,
+          "manpower": 4084.3575792157735,
+          "points": 20421.787896078866
+        }
+      ],
+      "totalDwarf": {
+        "population": 265343.1708234967,
+        "manpower": 15386.601723274127,
+        "points": 76933.00861637063
+      },
+      "ironDwarfShare": 0.19033727211147095,
+      "northDwarfShare": 0.06429299048012475,
+      "northOrcShare": 0.9357070095198753,
+      "unassignedIronProxy": 207276.56454687513,
+      "unassignedNorthProxy": 0,
+      "northGood": {
+        "manpower": 12889.661700258323,
+        "points": 46351.95943071875
+      },
+      "northEvil": {
+        "manpower": 76417.7803204898,
+        "points": 228610.56718388078
+      },
+      "EVS": {
+        "Good": {
+          "manpower": 240614.08621286426,
+          "points": 1220138.5325174034
+        },
+        "Evil": {
+          "manpower": 429541.5838299832,
+          "points": 1117322.9769467462
+        }
+      },
+      "LA_optional_static_reference": {
+        "Good": {
+          "manpower": 357503.9066772281,
+          "points": 1631972.7555574593
+        },
+        "Evil": {
+          "manpower": 394354.4711645658,
+          "points": 1059851.523946902
+        }
+      },
+      "northRhunFractionAtPointEquality": -0.03399896408201266
+    },
+    {
+      "cap": 0.75,
+      "mode": "keep_orcs",
+      "drows": [
+        {
+          "name": "Khazad-dum",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Iron Hills",
+          "population": 73090.53728712784,
+          "manpower": 4238.341554021883,
+          "points": 21191.707770109417
+        },
+        {
+          "name": "Northern mountains",
+          "population": 73090.53728712784,
+          "manpower": 4238.341554021883,
+          "points": 21191.707770109417
+        },
+        {
+          "name": "Blue Mountains",
+          "population": 70435.07139115584,
+          "manpower": 4084.3575792157735,
+          "points": 20421.787896078866
+        }
+      ],
+      "totalDwarf": {
+        "population": 314070.195681582,
+        "manpower": 18212.162759288716,
+        "points": 91060.81379644357
+      },
+      "ironDwarfShare": 0.28550590816720645,
+      "northDwarfShare": 0.09643948572018715,
+      "northOrcShare": 0.5,
+      "unassignedIronProxy": 182913.05211783253,
+      "unassignedNorthProxy": 305854.5428390523,
+      "northGood": {
+        "manpower": 15715.222736272912,
+        "points": 60479.764610791695
+      },
+      "northEvil": {
+        "manpower": 62024.73766264411,
+        "points": 201623.61220042012
+      },
+      "EVS": {
+        "Good": {
+          "manpower": 243439.64724887884,
+          "points": 1234266.3376974761
+        },
+        "Evil": {
+          "manpower": 415148.5411721375,
+          "points": 1090336.0219632855
+        }
+      },
+      "LA_optional_static_reference": {
+        "Good": {
+          "manpower": 360329.4677132427,
+          "points": 1646100.5607375323
+        },
+        "Evil": {
+          "manpower": 379961.4285067201,
+          "points": 1032864.5689634413
+        }
+      },
+      "northRhunFractionAtPointEquality": 0.0864630519866163
+    },
+    {
+      "cap": 0.75,
+      "mode": "all_northern_remainder_orcs",
+      "drows": [
+        {
+          "name": "Khazad-dum",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Iron Hills",
+          "population": 73090.53728712784,
+          "manpower": 4238.341554021883,
+          "points": 21191.707770109417
+        },
+        {
+          "name": "Northern mountains",
+          "population": 73090.53728712784,
+          "manpower": 4238.341554021883,
+          "points": 21191.707770109417
+        },
+        {
+          "name": "Blue Mountains",
+          "population": 70435.07139115584,
+          "manpower": 4084.3575792157735,
+          "points": 20421.787896078866
+        }
+      ],
+      "totalDwarf": {
+        "population": 314070.195681582,
+        "manpower": 18212.162759288716,
+        "points": 91060.81379644357
+      },
+      "ironDwarfShare": 0.28550590816720645,
+      "northDwarfShare": 0.09643948572018715,
+      "northOrcShare": 0.9035605142798129,
+      "unassignedIronProxy": 182913.05211783253,
+      "unassignedNorthProxy": 0,
+      "northGood": {
+        "manpower": 15715.222736272912,
+        "points": 60479.764610791695
+      },
+      "northEvil": {
+        "manpower": 75355.86057354722,
+        "points": 226619.46765836343
+      },
+      "EVS": {
+        "Good": {
+          "manpower": 243439.64724887884,
+          "points": 1234266.3376974761
+        },
+        "Evil": {
+          "manpower": 428479.6640830406,
+          "points": 1115331.877421229
+        }
+      },
+      "LA_optional_static_reference": {
+        "Good": {
+          "manpower": 360329.4677132427,
+          "points": 1646100.5607375323
+        },
+        "Evil": {
+          "manpower": 393292.55141762324,
+          "points": 1057860.4244213847
+        }
+      },
+      "northRhunFractionAtPointEquality": 0.013227767873381377
+    },
+    {
+      "cap": 1,
+      "mode": "keep_orcs",
+      "drows": [
+        {
+          "name": "Khazad-dum",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Iron Hills",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Northern mountains",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Blue Mountains",
+          "population": 70435.07139115584,
+          "manpower": 4084.3575792157735,
+          "points": 20421.787896078866
+        }
+      ],
+      "totalDwarf": {
+        "population": 362797.2205396672,
+        "manpower": 21037.723795303304,
+        "points": 105188.6189765165
+      },
+      "ironDwarfShare": 0.3806745442229419,
+      "northDwarfShare": 0.1285859809602495,
+      "northOrcShare": 0.5,
+      "unassignedIronProxy": 158549.53968878993,
+      "unassignedNorthProxy": 281491.03041000967,
+      "northGood": {
+        "manpower": 18540.783772287497,
+        "points": 74607.56979086463
+      },
+      "northEvil": {
+        "manpower": 62024.73766264411,
+        "points": 201623.61220042012
+      },
+      "EVS": {
+        "Good": {
+          "manpower": 246265.20828489342,
+          "points": 1248394.1428775492
+        },
+        "Evil": {
+          "manpower": 415148.5411721375,
+          "points": 1090336.0219632855
+        }
+      },
+      "LA_optional_static_reference": {
+        "Good": {
+          "manpower": 363155.0287492573,
+          "points": 1660228.3659176053
+        },
+        "Evil": {
+          "manpower": 379961.4285067201,
+          "points": 1032864.5689634413
+        }
+      },
+      "northRhunFractionAtPointEquality": 0.12785606724068213
+    },
+    {
+      "cap": 1,
+      "mode": "all_northern_remainder_orcs",
+      "drows": [
+        {
+          "name": "Khazad-dum",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Iron Hills",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Northern mountains",
+          "population": 97454.04971617044,
+          "manpower": 5651.122072029177,
+          "points": 28255.61036014588
+        },
+        {
+          "name": "Blue Mountains",
+          "population": 70435.07139115584,
+          "manpower": 4084.3575792157735,
+          "points": 20421.787896078866
+        }
+      ],
+      "totalDwarf": {
+        "population": 362797.2205396672,
+        "manpower": 21037.723795303304,
+        "points": 105188.6189765165
+      },
+      "ironDwarfShare": 0.3806745442229419,
+      "northDwarfShare": 0.1285859809602495,
+      "northOrcShare": 0.8714140190397505,
+      "unassignedIronProxy": 158549.53968878993,
+      "unassignedNorthProxy": 0,
+      "northGood": {
+        "manpower": 18540.783772287497,
+        "points": 74607.56979086463
+      },
+      "northEvil": {
+        "manpower": 74293.94082660465,
+        "points": 224628.3681328461
+      },
+      "EVS": {
+        "Good": {
+          "manpower": 246265.20828489342,
+          "points": 1248394.1428775492
+        },
+        "Evil": {
+          "manpower": 427417.744336098,
+          "points": 1113340.7778957116
+        }
+      },
+      "LA_optional_static_reference": {
+        "Good": {
+          "manpower": 363155.0287492573,
+          "points": 1660228.3659176053
+        },
+        "Evil": {
+          "manpower": 392230.63167068065,
+          "points": 1055869.3248958674
+        }
+      },
+      "northRhunFractionAtPointEquality": 0.06045449982877535
+    }
+  ],
+  "food": [
+    {
+      "name": "Khazad-dum",
+      "population": 97454.04971617044,
+      "net_seed_cereal_proxy_t": 5224.64,
+      "edible_cereal_need_t": 15931.501418041558,
+      "optimistic_shortfall_t": 10706.861418041557,
+      "local_cereal_self_supply_population_upper_bound": 31959.46903864906,
+      "warning": "Assume every tonne of inherited net-seed proxy edible and available to Dwarves, an intentionally generous ceiling, not actual surplus; NE12 entire crop allocated to Dwarves for upper bound only."
+    },
+    {
+      "name": "Iron Hills",
+      "population": 256003.58940496037,
+      "net_seed_cereal_proxy_t": 13724.76,
+      "edible_cereal_need_t": 41850.713844189384,
+      "optimistic_shortfall_t": 28125.953844189382,
+      "local_cereal_self_supply_population_upper_bound": 83955.26625430441,
+      "warning": "Assume every tonne of inherited net-seed proxy edible and available to Dwarves, an intentionally generous ceiling, not actual surplus; NE12 entire crop allocated to Dwarves for upper bound only."
+    },
+    {
+      "name": "Northern mountains",
+      "population": 378945.0801261801,
+      "net_seed_cereal_proxy_t": 40631.68,
+      "edible_cereal_need_t": 61948.82715467462,
+      "optimistic_shortfall_t": 21317.147154674618,
+      "local_cereal_self_supply_population_upper_bound": 248546.6786129372,
+      "warning": "Assume every tonne of inherited net-seed proxy edible and available to Dwarves, an intentionally generous ceiling, not actual surplus; NE12 entire crop allocated to Dwarves for upper bound only."
+    },
+    {
+      "name": "Blue Mountains",
+      "population": 70435.07139115584,
+      "net_seed_cereal_proxy_t": 3776.12,
+      "edible_cereal_need_t": 11514.51830905148,
+      "optimistic_shortfall_t": 7738.39830905148,
+      "local_cereal_self_supply_population_upper_bound": 23098.776226921564,
+      "warning": "Assume every tonne of inherited net-seed proxy edible and available to Dwarves, an intentionally generous ceiling, not actual surplus; NE12 entire crop allocated to Dwarves for upper bound only."
+    }
+  ],
+  "capFood": [
+    {
+      "cap": 0.5,
+      "rows": [
+        {
+          "name": "Khazad-dum",
+          "need": 15931.501418041558,
+          "optimistic_shortfall": 10706.861418041557
+        },
+        {
+          "name": "Iron Hills",
+          "need": 7965.750709020779,
+          "optimistic_shortfall": 0
+        },
+        {
+          "name": "Northern mountains",
+          "need": 7965.750709020779,
+          "optimistic_shortfall": 0
+        },
+        {
+          "name": "Blue Mountains",
+          "need": 11514.51830905148,
+          "optimistic_shortfall": 7738.39830905148
+        }
+      ]
+    },
+    {
+      "cap": 0.75,
+      "rows": [
+        {
+          "name": "Khazad-dum",
+          "need": 15931.501418041558,
+          "optimistic_shortfall": 10706.861418041557
+        },
+        {
+          "name": "Iron Hills",
+          "need": 11948.62606353117,
+          "optimistic_shortfall": 0
+        },
+        {
+          "name": "Northern mountains",
+          "need": 11948.62606353117,
+          "optimistic_shortfall": 0
+        },
+        {
+          "name": "Blue Mountains",
+          "need": 11514.51830905148,
+          "optimistic_shortfall": 7738.39830905148
+        }
+      ]
+    },
+    {
+      "cap": 1,
+      "rows": [
+        {
+          "name": "Khazad-dum",
+          "need": 15931.501418041558,
+          "optimistic_shortfall": 10706.861418041557
+        },
+        {
+          "name": "Iron Hills",
+          "need": 15931.501418041558,
+          "optimistic_shortfall": 2206.741418041558
+        },
+        {
+          "name": "Northern mountains",
+          "need": 15931.501418041558,
+          "optimistic_shortfall": 0
+        },
+        {
+          "name": "Blue Mountains",
+          "need": 11514.51830905148,
+          "optimistic_shortfall": 7738.39830905148
+        }
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "name": "Falun",
+      "population": 6000,
+      "source": "https://dalabiblioteken.se/-/nagra-snabba-fakta",
+      "date": "1650s",
+      "manpower": 347.9253302548899,
+      "points": 1739.6266512744496
+    },
+    {
+      "name": "Kongsberg",
+      "population": 8000,
+      "source": "https://www.arkivplan.no/content/view/full/464144",
+      "date": "1769 census over 8000",
+      "manpower": 463.90044033985316,
+      "points": 2319.5022016992657
+    },
+    {
+      "name": "Potosi",
+      "population": 160000,
+      "source": "https://press-files.anu.edu.au/downloads/press/p66561/html/ch07s04.html",
+      "date": "reported 1650",
+      "note": "Exceptional long-distance provision and coerced colonial labor; not interchangeable with Nordic mining towns",
+      "manpower": 9278.008806797063,
+      "points": 46390.044033985316
+    }
+  ],
+  "validation": "All cases from exact source proxies; shares nonnegative and <=1, NE12 assignment conserved with unassigned remainder, no Iron Hills Orcs generated, north and all theatre totals reconcile. Arithmetic only; no CI. No historical change."
+}

@@ -1,0 +1,2286 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "model": {
+    "path": "scripts/research_lifetime_military_model.mjs",
+    "commit": "dd787370e7de99fca3759d3e5c7bfe8c1e5534a3",
+    "blob": "34741eacdab7df080641d766c02356e2fbbd4157"
+  },
+  "test": {
+    "result": "PASS",
+    "replayRows": 39,
+    "aggregateCases": 3,
+    "explicitConstraintCases": 7,
+    "invalidInputRejected": true
+  },
+  "sourceObservations": [
+    {
+      "source": "Bat-Oyun et al. Who is Making Airag? Nomadic Peoples 19(1), 2015, p20 citing Samdanjamts 2011",
+      "url": "https://www.academia.edu/129211106/Who_is_Making_Airag_Fermented_Mares_Milk_A_Nationwide_Survey_of_Traditional_Food_in_Mongolia",
+      "note": "Herd categories young37–40%, adult33.3%, mares25–28%, stallions3.8–4%; approximate ranges not coherent exact sum. Adult-only .333 is illustrative category transfer not serviceable fraction or biological upper bound; mares and stallions may also be ridden."
+    },
+    {
+      "source": "FAO Transhumant grazing systems in temperate Asia Tables3.7–3.8",
+      "url": "https://www.fao.org/4/y4856e/y4856e08.htm",
+      "note": "Turgen 1998 male horses115/246 incl stud; Rinchinlkumbe1999 356/637 incl reproductive. Local samples not direct usable stock. Seasonal grazing and local hay supplementation described."
+    },
+    {
+      "source": "Tolkien Morgoth's Ring Myths Transformed X, PDF page363 (zero-index362) directly inspected",
+      "url": "https://b3.ewinerysolutions.com/assets/client/File/morgoths_ring.pdf#page=363",
+      "note": "Orcs continue breeding independently, require food/drink/rest, mortal and disease susceptible, comparatively short-lived versus Edain; exceptional Orc-shaped Maiar may explain anomalous captains. Does not state maturation, fertility, sex ratio, annual losses, life expectancy or replacement capacity."
+    }
+  ],
+  "modelOutput": {
+    "classification": "CONDITIONAL_CASE",
+    "scope": "Not a historical deployment or adopted gameplay rule; no assumption that positive food balance is accessible grain. Training/domestic/delivery inputs absent = unresolved, not verified unlimited. Defaults reproduce prior cases. Horse adult-only case is an optional diagnostic, not actual serviceability. No automatic substitution of unmounted cavalry.",
+    "rows": [
+      {
+        "preset": "Minimal",
+        "faction": "Arnor",
+        "alignment": "Good",
+        "method": "Byzantine 959",
+        "population": 3798578.609249004,
+        "netCereal": 919971.0499999999,
+        "institution": 75718.33361103015,
+        "land": 61283.734895883936,
+        "naval": 14434.598715146216,
+        "finance": 29052.091955922933,
+        "institutionPreSupply": 29052.091955922933,
+        "preDelivery": 29052.091955922933,
+        "conditionalExpedition": 29052.091955922933,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 622546.7339299403,
+          "requiredConversion": 0.6767025265957448,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -116562.65642994025
+            },
+            {
+              "conversion": 0.8,
+              "balance": 113430.1060700597
+            }
+          ]
+        },
+        "transportGrainDemand": 9013.41152932509,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Gondor",
+        "alignment": "Good",
+        "method": "Byzantine 959",
+        "population": 10037290.467876444,
+        "netCereal": 2526032.5100000002,
+        "institution": 200076.65665967047,
+        "land": 161934.95288173997,
+        "naval": 38141.70377793049,
+        "finance": 76766.68450431427,
+        "institutionPreSupply": 76766.68450431427,
+        "preDelivery": 76766.68450431427,
+        "conditionalExpedition": 76766.68450431427,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 1645005.419413446,
+          "requiredConversion": 0.6512210008783481,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -255687.53891344578
+            },
+            {
+              "conversion": 0.8,
+              "balance": 375820.5885865544
+            }
+          ]
+        },
+        "transportGrainDemand": 23816.863867463504,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Greenwood",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 577235.931536725,
+        "netCereal": 104717.26,
+        "institution": 100417.50105745203,
+        "land": 100417.50105745203,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 33472.50035248401,
+        "preDelivery": 33472.50035248401,
+        "conditionalExpedition": 33472.50035248401,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 96169.42343256382,
+          "requiredConversion": 0.9183722285377198,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -38574.93043256382
+            },
+            {
+              "conversion": 0.8,
+              "balance": -12395.61543256382
+            }
+          ]
+        },
+        "transportGrainDemand": 10384.843234358164,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Harad",
+        "alignment": "Evil",
+        "method": "Egypt 1315 nominal quota sensitivity",
+        "population": 1201814.4513501602,
+        "netCereal": 304183.86,
+        "institution": null,
+        "land": null,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": null,
+        "preDelivery": null,
+        "conditionalExpedition": null,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": [
+          6867.5111505723435,
+          7210.88670810096,
+          7880.269335403991
+        ],
+        "foodDiagnostic": {
+          "basis": "civilian_only",
+          "edibleCerealDemand": 196469.0917583379,
+          "requiredConversion": 0.6458892715686424,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -29167.968758337898
+            },
+            {
+              "conversion": 0.8,
+              "balance": 46877.9962416621
+            }
+          ]
+        },
+        "transportGrainDemand": null,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs",
+          "regional levies and allegiance"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Imladris",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 120631.51336483959,
+        "netCereal": 30532.3,
+        "institution": 20985.379563304487,
+        "land": 20985.379563304487,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 6995.126521101495,
+        "preDelivery": 6995.126521101495,
+        "conditionalExpedition": 6995.126521101495,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 20097.61079357922,
+          "requiredConversion": 0.6582409708269348,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -3304.845793579221
+            },
+            {
+              "conversion": 0.8,
+              "balance": 4328.2292064207795
+            }
+          ]
+        },
+        "transportGrainDemand": 2170.238003171739,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Independent",
+        "alignment": "Independent",
+        "method": "unassigned",
+        "population": 9200017.12966642,
+        "netCereal": 2165567.26,
+        "institution": null,
+        "land": null,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": null,
+        "preDelivery": null,
+        "conditionalExpedition": null,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "civilian_only",
+          "edibleCerealDemand": 1503991.7414839559,
+          "requiredConversion": 0.6945024378896253,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -312929.74848395586
+            },
+            {
+              "conversion": 0.8,
+              "balance": 228462.06651604408
+            }
+          ]
+        },
+        "transportGrainDemand": null,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Khand",
+        "alignment": "Evil",
+        "method": "Mixed military households",
+        "population": 1310410.4146396997,
+        "netCereal": 113739.87,
+        "institution": 75040.59639389733,
+        "land": 75040.59639389733,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 37520.298196948665,
+        "preDelivery": 37520.298196948665,
+        "conditionalExpedition": 37520.298196948665,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": {
+          "intendedRiders": 23520.186929430503,
+          "intendedInfantry": 14000.111267518161,
+          "grossHorseTransfers": [
+            177602.24298773237,
+            231554.42371281926
+          ],
+          "mountsPerRider": 5,
+          "requiredHorses": 117600.93464715252,
+          "adultClassOnlyCases": [
+            {
+              "adultClass": 59141.546914914885,
+              "riderCap": 11828.309382982978,
+              "expedition": 25828.42065050114
+            },
+            {
+              "adultClass": 77107.62309636881,
+              "riderCap": 15421.524619273763,
+              "expedition": 29421.635886791926
+            }
+          ],
+          "explicitHorsePool": null
+        },
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 216244.85903125373,
+          "requiredConversion": 1.901223019080765,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -153687.93053125372
+            },
+            {
+              "conversion": 0.8,
+              "balance": -125252.96303125372
+            }
+          ]
+        },
+        "transportGrainDemand": 11640.672515603324,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Khazad-dum",
+        "alignment": "Good",
+        "method": "Swiss clan analogy",
+        "population": 34419.22549290782,
+        "netCereal": 1845.26,
+        "institution": 5987.660198368739,
+        "land": 5987.660198368739,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 1995.8867327895796,
+        "preDelivery": 1995.8867327895796,
+        "conditionalExpedition": 1995.8867327895796,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 5734.357287558689,
+          "requiredConversion": 3.107614800927072,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -4719.464287558689
+            },
+            {
+              "conversion": 0.8,
+              "balance": -4258.149287558688
+            }
+          ]
+        },
+        "transportGrainDemand": 619.2238588479671,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Lindon",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 1457411.9972491714,
+        "netCereal": 373658.86,
+        "institution": 253535.27523017832,
+        "land": 253535.27523017832,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 84511.75841005944,
+        "preDelivery": 84511.75841005944,
+        "conditionalExpedition": 84511.75841005944,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 242809.67940790244,
+          "requiredConversion": 0.6498164646969764,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -37297.30640790242
+            },
+            {
+              "conversion": 0.8,
+              "balance": 56117.40859209755
+            }
+          ]
+        },
+        "transportGrainDemand": 26219.773046720944,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Lorinand",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 50309.367966506245,
+        "netCereal": 9126.7,
+        "institution": 8751.95173233073,
+        "land": 8751.95173233073,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 2917.3172441102433,
+        "preDelivery": 2917.3172441102433,
+        "conditionalExpedition": 2917.3172441102433,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 8381.707801375465,
+          "requiredConversion": 0.9183722266948037,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -3362.022801375465
+            },
+            {
+              "conversion": 0.8,
+              "balance": -1080.3478013754648
+            }
+          ]
+        },
+        "transportGrainDemand": 905.097674985203,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Mordor",
+        "alignment": "Evil",
+        "method": "Military establishment sensitivity",
+        "population": 3439191.2476861044,
+        "netCereal": 944265.61,
+        "institution": null,
+        "land": null,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": null,
+        "preDelivery": null,
+        "conditionalExpedition": null,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": [
+          229279.41651240696,
+          343919.12476861046
+        ],
+        "foodDiagnostic": {
+          "basis": "civilian_only",
+          "edibleCerealDemand": 562228.869903349,
+          "requiredConversion": 0.5954139004420048,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -42882.784403348924
+            },
+            {
+              "conversion": 0.8,
+              "balance": 193183.61809665104
+            }
+          ]
+        },
+        "transportGrainDemand": null,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs",
+          "Orc/non-Orc population composition and replacement",
+          "field commitment vs total establishment",
+          "core crop production"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Rhun",
+        "alignment": "Evil",
+        "method": "Mixed military households",
+        "population": 987632.9336393797,
+        "netCereal": 547157.95,
+        "institution": 56556.757738323446,
+        "land": 56556.757738323446,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 28278.378869161723,
+        "preDelivery": 28278.378869161723,
+        "conditionalExpedition": 28278.378869161723,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": {
+          "intendedRiders": 17726.744962758094,
+          "intendedInfantry": 10551.63390640363,
+          "grossHorseTransfers": [
+            133855.63965556264,
+            174518.43501377135
+          ],
+          "mountsPerRider": 5,
+          "requiredHorses": 88633.72481379047,
+          "adultClassOnlyCases": [
+            {
+              "adultClass": 44573.92800530236,
+              "riderCap": 8914.785601060472,
+              "expedition": 19466.419507464103
+            },
+            {
+              "adultClass": 58114.63885958586,
+              "riderCap": 11622.927771917171,
+              "expedition": 22174.561678320802
+            }
+          ],
+          "explicitHorsePool": null
+        },
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 162979.88944798862,
+          "requiredConversion": 0.2978662549780893,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": 137956.98305201138
+            },
+            {
+              "conversion": 0.8,
+              "balance": 274746.4705520114
+            }
+          ]
+        },
+        "transportGrainDemand": 8773.367044157425,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Minimal",
+        "faction": "Umbar",
+        "alignment": "Evil",
+        "method": "Byzantine 959",
+        "population": 163013.97809806457,
+        "netCereal": 238561.2,
+        "institution": 3249.4119634214208,
+        "land": 2629.9588466487753,
+        "naval": 619.4531167726454,
+        "finance": 1246.7550547129752,
+        "institutionPreSupply": 1246.7550547129752,
+        "preDelivery": 1246.7550547129752,
+        "conditionalExpedition": 1246.7550547129752,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 26716.26155182839,
+          "requiredConversion": 0.11198913130814393,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": 104492.39844817162
+            },
+            {
+              "conversion": 0.8,
+              "balance": 164132.69844817164
+            }
+          ]
+        },
+        "transportGrainDemand": 386.8057557247006,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Arnor",
+        "alignment": "Good",
+        "method": "Byzantine 959",
+        "population": 8184541.688088064,
+        "netCereal": 1945323.9100000001,
+        "institution": 163145.1976492221,
+        "land": 132043.93923448745,
+        "naval": 31101.258414734646,
+        "finance": 62596.58735519204,
+        "institutionPreSupply": 62596.58735519204,
+        "preDelivery": 62596.58735519204,
+        "conditionalExpedition": 62596.58735519204,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 1341359.5507083687,
+          "requiredConversion": 0.6895301825125711,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -271431.40020836843
+            },
+            {
+              "conversion": 0.8,
+              "balance": 214899.5772916316
+            }
+          ]
+        },
+        "transportGrainDemand": 19420.59122694833,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Gondor",
+        "alignment": "Good",
+        "method": "Byzantine 959",
+        "population": 14325963.609817568,
+        "netCereal": 3564698.69,
+        "institution": 285564.20795569685,
+        "land": 231125.54623839012,
+        "naval": 54438.66171730676,
+        "finance": 109567.09205286398,
+        "institutionPreSupply": 109567.09205286398,
+        "preDelivery": 109567.09205286398,
+        "conditionalExpedition": 109567.09205286398,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 2347873.4477089965,
+          "requiredConversion": 0.658645695439969,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -387289.1682089963
+            },
+            {
+              "conversion": 0.8,
+              "balance": 503885.50429100357
+            }
+          ]
+        },
+        "transportGrainDemand": 33993.19030940105,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Greenwood",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 725910.5145532767,
+        "netCereal": 131688.55,
+        "institution": 126281.32775572293,
+        "land": 126281.32775572293,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 42093.775918574305,
+        "preDelivery": 42093.775918574305,
+        "conditionalExpedition": 42093.775918574305,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 120939.10277271585,
+          "requiredConversion": 0.9183721954013152,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -48510.40027271585
+            },
+            {
+              "conversion": 0.8,
+              "balance": -15588.262772715854
+            }
+          ]
+        },
+        "transportGrainDemand": 13059.59397873768,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Harad",
+        "alignment": "Evil",
+        "method": "Egypt 1315 nominal quota sensitivity",
+        "population": 3535830.4648441654,
+        "netCereal": 894932.29,
+        "institution": null,
+        "land": null,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": null,
+        "preDelivery": null,
+        "conditionalExpedition": null,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": [
+          20204.745513395228,
+          21214.98278906499,
+          23184.357914814656
+        ],
+        "foodDiagnostic": {
+          "basis": "civilian_only",
+          "edibleCerealDemand": 578027.1648913571,
+          "requiredConversion": 0.6458892715686424,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -85814.40539135702
+            },
+            {
+              "conversion": 0.8,
+              "balance": 137918.66710864299
+            }
+          ]
+        },
+        "transportGrainDemand": null,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs",
+          "regional levies and allegiance"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Imladris",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 124948.140330983,
+        "netCereal": 30763.719999999998,
+        "institution": 21736.311494695794,
+        "land": 21736.311494695794,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 7245.437164898598,
+        "preDelivery": 7245.437164898598,
+        "conditionalExpedition": 7245.437164898598,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 20816.77518343678,
+          "requiredConversion": 0.6766663844111435,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -3896.7291834367825
+            },
+            {
+              "conversion": 0.8,
+              "balance": 3794.200816563218
+            }
+          ]
+        },
+        "transportGrainDemand": 2247.8968804097904,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Independent",
+        "alignment": "Independent",
+        "method": "unassigned",
+        "population": 9200017.12966642,
+        "netCereal": 2165567.26,
+        "institution": null,
+        "land": null,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": null,
+        "preDelivery": null,
+        "conditionalExpedition": null,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "civilian_only",
+          "edibleCerealDemand": 1503991.7414839559,
+          "requiredConversion": 0.6945024378896253,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -312929.74848395586
+            },
+            {
+              "conversion": 0.8,
+              "balance": 228462.06651604408
+            }
+          ]
+        },
+        "transportGrainDemand": null,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Khand",
+        "alignment": "Evil",
+        "method": "Mixed military households",
+        "population": 2950231.6134801977,
+        "netCereal": 1022216.27,
+        "institution": 168944.88726766943,
+        "land": 168944.88726766943,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 84472.44363383472,
+        "preDelivery": 84472.44363383472,
+        "conditionalExpedition": 84472.44363383472,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": {
+          "intendedRiders": 52952.875113747126,
+          "intendedInfantry": 31519.56852008759,
+          "grossHorseTransfers": [
+            399850.11263167183,
+            521316.96562147565
+          ],
+          "mountsPerRider": 5,
+          "requiredHorses": 264764.37556873565,
+          "adultClassOnlyCases": [
+            {
+              "adultClass": 133150.08750634672,
+              "riderCap": 26630.017501269343,
+              "expedition": 58149.58602135693
+            },
+            {
+              "adultClass": 173598.5495519514,
+              "riderCap": 34719.70991039028,
+              "expedition": 66239.27843047786
+            }
+          ],
+          "explicitHorsePool": null
+        },
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 486849.32005976577,
+          "requiredConversion": 0.4762684124170375,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": 75369.62844023429
+            },
+            {
+              "conversion": 0.8,
+              "balance": 330923.6959402343
+            }
+          ]
+        },
+        "transportGrainDemand": 26207.57563739722,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Khazad-dum",
+        "alignment": "Good",
+        "method": "Swiss clan analogy",
+        "population": 97454.05709604178,
+        "netCereal": 5224.66,
+        "institution": 16953.367499909615,
+        "land": 16953.367499909615,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 5651.122499969872,
+        "preDelivery": 5651.122499969872,
+        "conditionalExpedition": 5651.122499969872,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 16236.169597308271,
+          "requiredConversion": 3.1076030971026385,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -13362.606597308271
+            },
+            {
+              "conversion": 0.8,
+              "balance": -12056.441597308272
+            }
+          ]
+        },
+        "transportGrainDemand": 1753.2607556156527,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Lindon",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 1717113.4519974473,
+        "netCereal": 387581.87,
+        "institution": 298713.6324356629,
+        "land": 298713.6324356629,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 99571.21081188763,
+        "preDelivery": 99571.21081188763,
+        "conditionalExpedition": 99571.21081188763,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 286076.8043445814,
+          "requiredConversion": 0.7381067755944863,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -72906.77584458137
+            },
+            {
+              "conversion": 0.8,
+              "balance": 23988.691655418603
+            }
+          ]
+        },
+        "transportGrainDemand": 30891.968154388138,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Lorinand",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 75595.50084105806,
+        "netCereal": 14597.85,
+        "institution": 13150.794797954466,
+        "land": 13150.794797954466,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 4383.598265984821,
+        "preDelivery": 4383.598265984821,
+        "conditionalExpedition": 4383.598265984821,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 12594.461523949529,
+          "requiredConversion": 0.8627614014357956,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -4565.644023949528
+            },
+            {
+              "conversion": 0.8,
+              "balance": -916.1815239495281
+            }
+          ]
+        },
+        "transportGrainDemand": 1360.011362021791,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Mordor",
+        "alignment": "Evil",
+        "method": "Military establishment sensitivity",
+        "population": 3501151.951128908,
+        "netCereal": 1014771.3999999999,
+        "institution": null,
+        "land": null,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": null,
+        "preDelivery": null,
+        "conditionalExpedition": null,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": [
+          233410.13007526053,
+          350115.1951128908
+        ],
+        "foodDiagnostic": {
+          "basis": "civilian_only",
+          "edibleCerealDemand": 572358.0234648153,
+          "requiredConversion": 0.5640265615140665,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -14233.753464815323
+            },
+            {
+              "conversion": 0.8,
+              "balance": 239459.09653518465
+            }
+          ]
+        },
+        "transportGrainDemand": null,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs",
+          "Orc/non-Orc population composition and replacement",
+          "field commitment vs total establishment",
+          "core crop production"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Rhun",
+        "alignment": "Evil",
+        "method": "Mixed military households",
+        "population": 3178757.668523495,
+        "netCereal": 1002238.69,
+        "institution": 182031.42204365315,
+        "land": 182031.42204365315,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 91015.71102182657,
+        "preDelivery": 91015.71102182657,
+        "conditionalExpedition": 91015.71102182657,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": {
+          "intendedRiders": 57054.62481965247,
+          "intendedInfantry": 33961.086202174105,
+          "grossHorseTransfers": [
+            430822.65337417426,
+            561698.3746729782
+          ],
+          "mountsPerRider": 5,
+          "requiredHorses": 285273.12409826234,
+          "adultClassOnlyCases": [
+            {
+              "adultClass": 143463.94357360003,
+              "riderCap": 28692.788714720005,
+              "expedition": 62653.874916894114
+            },
+            {
+              "adultClass": 187045.55876610175,
+              "riderCap": 37409.11175322035,
+              "expedition": 71370.19795539445
+            }
+          ],
+          "explicitHorsePool": null
+        },
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 524560.8522680883,
+          "requiredConversion": 0.5233891462203363,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": 26670.427231911803
+            },
+            {
+              "conversion": 0.8,
+              "balance": 277230.0997319118
+            }
+          ]
+        },
+        "transportGrainDemand": 28237.624344521697,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Central",
+        "faction": "Umbar",
+        "alignment": "Evil",
+        "method": "Byzantine 959",
+        "population": 1877945.0492607069,
+        "netCereal": 672616.8500000001,
+        "institution": 37433.70464859676,
+        "land": 30297.51346140607,
+        "naval": 7136.191187190686,
+        "finance": 14362.801950827255,
+        "institutionPreSupply": 14362.801950827255,
+        "preDelivery": 14362.801950827255,
+        "conditionalExpedition": 14362.801950827255,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 307775.26995769923,
+          "requiredConversion": 0.4575788875311393,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": 62163.99754230084
+            },
+            {
+              "conversion": 0.8,
+              "balance": 230318.21004230087
+            }
+          ]
+        },
+        "transportGrainDemand": 4456.059305244156,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Arnor",
+        "alignment": "Good",
+        "method": "Byzantine 959",
+        "population": 8184541.688088064,
+        "netCereal": 1945323.9100000001,
+        "institution": 163145.1976492221,
+        "land": 132043.93923448745,
+        "naval": 31101.258414734646,
+        "finance": 62596.58735519204,
+        "institutionPreSupply": 62596.58735519204,
+        "preDelivery": 62596.58735519204,
+        "conditionalExpedition": 62596.58735519204,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 1341359.5507083687,
+          "requiredConversion": 0.6895301825125711,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -271431.40020836843
+            },
+            {
+              "conversion": 0.8,
+              "balance": 214899.5772916316
+            }
+          ]
+        },
+        "transportGrainDemand": 19420.59122694833,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Gondor",
+        "alignment": "Good",
+        "method": "Byzantine 959",
+        "population": 14598886.481810648,
+        "netCereal": 3633702.2600000002,
+        "institution": 291004.4705374256,
+        "land": 235528.70190654512,
+        "naval": 55475.76863088046,
+        "finance": 111654.44661088512,
+        "institutionPreSupply": 111654.44661088512,
+        "preDelivery": 111654.44661088512,
+        "conditionalExpedition": 111654.44661088512,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 2392602.610917669,
+          "requiredConversion": 0.658447621660028,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -394066.36791766854
+            },
+            {
+              "conversion": 0.8,
+              "balance": 514359.1970823314
+            }
+          ]
+        },
+        "transportGrainDemand": 34640.79206102711,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Greenwood",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 1528759.3470200456,
+        "netCereal": 274918.38,
+        "institution": 265947.0503460996,
+        "land": 265947.0503460996,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 88649.0167820332,
+        "preDelivery": 88649.0167820332,
+        "conditionalExpedition": 88649.0167820332,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 254696.38485369793,
+          "requiredConversion": 0.9264436406678154,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -103491.27585369791
+            },
+            {
+              "conversion": 0.8,
+              "balance": -34761.68085369791
+            }
+          ]
+        },
+        "transportGrainDemand": 27503.357456625803,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Harad",
+        "alignment": "Evil",
+        "method": "Egypt 1315 nominal quota sensitivity",
+        "population": 6558728.345008889,
+        "netCereal": 1660039.3699999999,
+        "institution": null,
+        "land": null,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": null,
+        "preDelivery": null,
+        "conditionalExpedition": null,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": [
+          37478.44768576508,
+          39352.37007005334,
+          43005.428831675556
+        ],
+        "foodDiagnostic": {
+          "basis": "civilian_only",
+          "edibleCerealDemand": 1072201.619464568,
+          "requiredConversion": 0.6458892715686425,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -159179.96596456808
+            },
+            {
+              "conversion": 0.8,
+              "balance": 255829.87653543195
+            }
+          ]
+        },
+        "transportGrainDemand": null,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs",
+          "regional levies and allegiance"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Imladris",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 124948.140330983,
+        "netCereal": 30763.719999999998,
+        "institution": 21736.311494695794,
+        "land": 21736.311494695794,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 7245.437164898598,
+        "preDelivery": 7245.437164898598,
+        "conditionalExpedition": 7245.437164898598,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 20816.77518343678,
+          "requiredConversion": 0.6766663844111435,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -3896.7291834367825
+            },
+            {
+              "conversion": 0.8,
+              "balance": 3794.200816563218
+            }
+          ]
+        },
+        "transportGrainDemand": 2247.8968804097904,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Independent",
+        "alignment": "Independent",
+        "method": "unassigned",
+        "population": 9200017.12966642,
+        "netCereal": 2165567.26,
+        "institution": null,
+        "land": null,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": null,
+        "preDelivery": null,
+        "conditionalExpedition": null,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "civilian_only",
+          "edibleCerealDemand": 1503991.7414839559,
+          "requiredConversion": 0.6945024378896253,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -312929.74848395586
+            },
+            {
+              "conversion": 0.8,
+              "balance": 228462.06651604408
+            }
+          ]
+        },
+        "transportGrainDemand": null,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Khand",
+        "alignment": "Evil",
+        "method": "Mixed military households",
+        "population": 3775725.88843457,
+        "netCereal": 1093866.81,
+        "institution": 216216.7816453984,
+        "land": 216216.7816453984,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 108108.3908226992,
+        "preDelivery": 108108.3908226992,
+        "conditionalExpedition": 108108.3908226992,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": {
+          "intendedRiders": 67769.43902318458,
+          "intendedInfantry": 40338.95179951463,
+          "grossHorseTransfers": [
+            511730.8128821647,
+            667184.8929363295
+          ],
+          "mountsPerRider": 5,
+          "requiredHorses": 338847.1951159229,
+          "adultClassOnlyCases": [
+            {
+              "adultClass": 170406.36068976086,
+              "riderCap": 34081.27213795217,
+              "expedition": 74420.2239374668
+            },
+            {
+              "adultClass": 222172.56934779772,
+              "riderCap": 44434.513869559545,
+              "expedition": 84773.46566907418
+            }
+          ],
+          "explicitHorsePool": null
+        },
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 623072.9726836627,
+          "requiredConversion": 0.5696058852756147,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -21446.227183662588
+            },
+            {
+              "conversion": 0.8,
+              "balance": 252020.47531633743
+            }
+          ]
+        },
+        "transportGrainDemand": 33540.628252742434,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Khazad-dum",
+        "alignment": "Good",
+        "method": "Swiss clan analogy",
+        "population": 99860.95785537064,
+        "netCereal": 5353.7,
+        "institution": 17372.07837069973,
+        "land": 17372.07837069973,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 5790.692790233244,
+        "preDelivery": 5790.692790233244,
+        "conditionalExpedition": 5790.692790233244,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 16637.16725812234,
+          "requiredConversion": 3.1076017068797914,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -13692.63225812234
+            },
+            {
+              "conversion": 0.8,
+              "balance": -12354.20725812234
+            }
+          ]
+        },
+        "transportGrainDemand": 1796.5624381698638,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Lindon",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 1717113.4519974473,
+        "netCereal": 387581.87,
+        "institution": 298713.6324356629,
+        "land": 298713.6324356629,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 99571.21081188763,
+        "preDelivery": 99571.21081188763,
+        "conditionalExpedition": 99571.21081188763,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 286076.8043445814,
+          "requiredConversion": 0.7381067755944863,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -72906.77584458137
+            },
+            {
+              "conversion": 0.8,
+              "balance": 23988.691655418603
+            }
+          ]
+        },
+        "transportGrainDemand": 30891.968154388138,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Lorinand",
+        "alignment": "Good",
+        "method": "Swiss communal analogy",
+        "population": 75595.50084105806,
+        "netCereal": 14597.85,
+        "institution": 13150.794797954466,
+        "land": 13150.794797954466,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 4383.598265984821,
+        "preDelivery": 4383.598265984821,
+        "conditionalExpedition": 4383.598265984821,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 12594.461523949529,
+          "requiredConversion": 0.8627614014357956,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -4565.644023949528
+            },
+            {
+              "conversion": 0.8,
+              "balance": -916.1815239495281
+            }
+          ]
+        },
+        "transportGrainDemand": 1360.011362021791,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Mordor",
+        "alignment": "Evil",
+        "method": "Military establishment sensitivity",
+        "population": 3509469.424401049,
+        "netCereal": 1024235.95,
+        "institution": null,
+        "land": null,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": null,
+        "preDelivery": null,
+        "conditionalExpedition": null,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": [
+          233964.62829340328,
+          350946.9424401049
+        ],
+        "foodDiagnostic": {
+          "basis": "civilian_only",
+          "edibleCerealDemand": 573717.7395321883,
+          "requiredConversion": 0.560142162098673,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -10387.967032188317
+            },
+            {
+              "conversion": 0.8,
+              "balance": 245671.02046781173
+            }
+          ]
+        },
+        "transportGrainDemand": null,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs",
+          "Orc/non-Orc population composition and replacement",
+          "field commitment vs total establishment",
+          "core crop production"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Rhun",
+        "alignment": "Evil",
+        "method": "Mixed military households",
+        "population": 5734692.332607036,
+        "netCereal": 1224086.5,
+        "institution": 328396.91135442,
+        "land": 328396.91135442,
+        "naval": null,
+        "finance": null,
+        "institutionPreSupply": 164198.45567721,
+        "preDelivery": 164198.45567721,
+        "conditionalExpedition": 164198.45567721,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": {
+          "intendedRiders": 102930.3752006391,
+          "intendedInfantry": 61268.0804765709,
+          "grossHorseTransfers": [
+            777233.0025289045,
+            1013341.5939099147
+          ],
+          "mountsPerRider": 5,
+          "requiredHorses": 514651.87600319553,
+          "adultClassOnlyCases": [
+            {
+              "adultClass": 258818.5898421252,
+              "riderCap": 51763.71796842504,
+              "expedition": 113031.79844499595
+            },
+            {
+              "adultClass": 337442.75077200163,
+              "riderCap": 67488.55015440032,
+              "expedition": 128756.63063097122
+            }
+          ],
+          "explicitHorsePool": null
+        },
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 946343.009180973,
+          "requiredConversion": 0.7731014182257324,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": -273095.434180973
+            },
+            {
+              "conversion": 0.8,
+              "balance": 32926.19081902702
+            }
+          ]
+        },
+        "transportGrainDemand": 50942.570873854405,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      },
+      {
+        "preset": "Maximal",
+        "faction": "Umbar",
+        "alignment": "Evil",
+        "method": "Byzantine 959",
+        "population": 1939746.9626579033,
+        "netCereal": 763060.25,
+        "institution": 38665.62278898087,
+        "land": 31294.58433088084,
+        "naval": 7371.038458100033,
+        "finance": 14835.472140328036,
+        "institutionPreSupply": 14835.472140328036,
+        "preDelivery": 14835.472140328036,
+        "conditionalExpedition": 14835.472140328036,
+        "explicitTrainingPool": null,
+        "explicitReadyPool": null,
+        "explicitReadinessFraction": null,
+        "explicitDomesticLand": null,
+        "deliveryCap": null,
+        "horse": null,
+        "nominalInstitutionCases": null,
+        "foodDiagnostic": {
+          "basis": "conditional_expedition",
+          "edibleCerealDemand": 317903.94789064117,
+          "requiredConversion": 0.41661709922727747,
+          "cases": [
+            {
+              "conversion": 0.55,
+              "balance": 101779.18960935884
+            },
+            {
+              "conversion": 0.8,
+              "balance": 292544.2521093589
+            }
+          ]
+        },
+        "transportGrainDemand": 4602.705231536774,
+        "actualDeployment": null,
+        "unresolved": [
+          "equipment/readiness",
+          "complete domestic commitments",
+          "political attendance",
+          "validated supply routes",
+          "lifetime training inputs"
+        ]
+      }
+    ],
+    "aggregates": [
+      {
+        "preset": "Minimal",
+        "alignments": {
+          "Good": {
+            "completeConditionalSum": 235711.36572078196,
+            "knownConditionalSubtotal": 235711.36572078196,
+            "unknownFactions": [],
+            "actualDeployment": null
+          },
+          "Evil": {
+            "completeConditionalSum": null,
+            "knownConditionalSubtotal": 67045.43212082337,
+            "unknownFactions": [
+              "Harad",
+              "Mordor"
+            ],
+            "actualDeployment": null
+          },
+          "Independent": {
+            "completeConditionalSum": null,
+            "knownConditionalSubtotal": 0,
+            "unknownFactions": [
+              "Independent"
+            ],
+            "actualDeployment": null
+          }
+        }
+      },
+      {
+        "preset": "Central",
+        "alignments": {
+          "Good": {
+            "completeConditionalSum": 331108.8240693712,
+            "knownConditionalSubtotal": 331108.8240693712,
+            "unknownFactions": [],
+            "actualDeployment": null
+          },
+          "Evil": {
+            "completeConditionalSum": null,
+            "knownConditionalSubtotal": 189850.95660648856,
+            "unknownFactions": [
+              "Harad",
+              "Mordor"
+            ],
+            "actualDeployment": null
+          },
+          "Independent": {
+            "completeConditionalSum": null,
+            "knownConditionalSubtotal": 0,
+            "unknownFactions": [
+              "Independent"
+            ],
+            "actualDeployment": null
+          }
+        }
+      },
+      {
+        "preset": "Maximal",
+        "alignments": {
+          "Good": {
+            "completeConditionalSum": 379890.9897811146,
+            "knownConditionalSubtotal": 379890.9897811146,
+            "unknownFactions": [],
+            "actualDeployment": null
+          },
+          "Evil": {
+            "completeConditionalSum": null,
+            "knownConditionalSubtotal": 287142.3186402372,
+            "unknownFactions": [
+              "Harad",
+              "Mordor"
+            ],
+            "actualDeployment": null
+          },
+          "Independent": {
+            "completeConditionalSum": null,
+            "knownConditionalSubtotal": 0,
+            "unknownFactions": [
+              "Independent"
+            ],
+            "actualDeployment": null
+          }
+        }
+      }
+    ]
+  },
+  "goodCoalitionCerealDiagnostics": [
+    {
+      "preset": "Minimal",
+      "grain": 73129.4512148726,
+      "balances": [
+        {
+          "conversion": 0.55,
+          "balance": -459508.7650663657,
+          "deficitSum": 459508.7650663657,
+          "positiveSum": 0
+        },
+        {
+          "conversion": 0.8,
+          "balance": 531962.2199336345,
+          "deficitSum": 17734.112521497973,
+          "positiveSum": 549696.3324551324
+        }
+      ]
+    },
+    {
+      "preset": "Central",
+      "grain": 102726.51266752245,
+      "balances": [
+        {
+          "conversion": 0.55,
+          "balance": -801962.7243393566,
+          "deficitSum": 801962.7243393566,
+          "positiveSum": 0
+        },
+        {
+          "conversion": 0.8,
+          "balance": 718007.0881606434,
+          "deficitSum": 28560.885893973653,
+          "positiveSum": 746567.974054617
+        }
+      ]
+    },
+    {
+      "preset": "Maximal",
+      "grain": 117861.17957959083,
+      "balances": [
+        {
+          "conversion": 0.55,
+          "balance": -864050.825289825,
+          "deficitSum": 864050.825289825,
+          "positiveSum": 0
+        },
+        {
+          "conversion": 0.8,
+          "balance": 709009.597210175,
+          "deficitSum": 48032.069635769774,
+          "positiveSum": 757041.6668459448
+        }
+      ]
+    }
+  ],
+  "mordorReplacementDiagnostics": [
+    {
+      "preset": "Minimal",
+      "establishment": 229279.41651240696,
+      "annualPermanentLossFraction_CASE": 0.05,
+      "annualTrainedReplacementRequired": 11463.970825620348,
+      "sevenYearCumulativeReplacementIfConstant": 80247.79577934244,
+      "remainingAfterSevenYearsWithoutReplacement": 160114.3677772269
+    },
+    {
+      "preset": "Minimal",
+      "establishment": 229279.41651240696,
+      "annualPermanentLossFraction_CASE": 0.1,
+      "annualTrainedReplacementRequired": 22927.941651240697,
+      "sevenYearCumulativeReplacementIfConstant": 160495.5915586849,
+      "remainingAfterSevenYearsWithoutReplacement": 109663.63415169307
+    },
+    {
+      "preset": "Minimal",
+      "establishment": 229279.41651240696,
+      "annualPermanentLossFraction_CASE": 0.2,
+      "annualTrainedReplacementRequired": 45855.883302481394,
+      "sevenYearCumulativeReplacementIfConstant": 320991.1831173698,
+      "remainingAfterSevenYearsWithoutReplacement": 48083.378689782745
+    },
+    {
+      "preset": "Minimal",
+      "establishment": 343919.12476861046,
+      "annualPermanentLossFraction_CASE": 0.05,
+      "annualTrainedReplacementRequired": 17195.956238430525,
+      "sevenYearCumulativeReplacementIfConstant": 120371.69366901368,
+      "remainingAfterSevenYearsWithoutReplacement": 240171.55166584038
+    },
+    {
+      "preset": "Minimal",
+      "establishment": 343919.12476861046,
+      "annualPermanentLossFraction_CASE": 0.1,
+      "annualTrainedReplacementRequired": 34391.91247686105,
+      "sevenYearCumulativeReplacementIfConstant": 240743.38733802736,
+      "remainingAfterSevenYearsWithoutReplacement": 164495.45122753963
+    },
+    {
+      "preset": "Minimal",
+      "establishment": 343919.12476861046,
+      "annualPermanentLossFraction_CASE": 0.2,
+      "annualTrainedReplacementRequired": 68783.8249537221,
+      "sevenYearCumulativeReplacementIfConstant": 481486.7746760547,
+      "remainingAfterSevenYearsWithoutReplacement": 72125.06803467413
+    },
+    {
+      "preset": "Central",
+      "establishment": 233410.13007526053,
+      "annualPermanentLossFraction_CASE": 0.05,
+      "annualTrainedReplacementRequired": 11670.506503763027,
+      "sevenYearCumulativeReplacementIfConstant": 81693.54552634119,
+      "remainingAfterSevenYearsWithoutReplacement": 162998.99911764785
+    },
+    {
+      "preset": "Central",
+      "establishment": 233410.13007526053,
+      "annualPermanentLossFraction_CASE": 0.1,
+      "annualTrainedReplacementRequired": 23341.013007526053,
+      "sevenYearCumulativeReplacementIfConstant": 163387.09105268237,
+      "remainingAfterSevenYearsWithoutReplacement": 111639.3416435939
+    },
+    {
+      "preset": "Central",
+      "establishment": 233410.13007526053,
+      "annualPermanentLossFraction_CASE": 0.2,
+      "annualTrainedReplacementRequired": 46682.026015052106,
+      "sevenYearCumulativeReplacementIfConstant": 326774.18210536474,
+      "remainingAfterSevenYearsWithoutReplacement": 48949.65211075929
+    },
+    {
+      "preset": "Central",
+      "establishment": 350115.1951128908,
+      "annualPermanentLossFraction_CASE": 0.05,
+      "annualTrainedReplacementRequired": 17505.75975564454,
+      "sevenYearCumulativeReplacementIfConstant": 122540.31828951178,
+      "remainingAfterSevenYearsWithoutReplacement": 244498.4986764718
+    },
+    {
+      "preset": "Central",
+      "establishment": 350115.1951128908,
+      "annualPermanentLossFraction_CASE": 0.1,
+      "annualTrainedReplacementRequired": 35011.51951128908,
+      "sevenYearCumulativeReplacementIfConstant": 245080.63657902356,
+      "remainingAfterSevenYearsWithoutReplacement": 167459.01246539084
+    },
+    {
+      "preset": "Central",
+      "establishment": 350115.1951128908,
+      "annualPermanentLossFraction_CASE": 0.2,
+      "annualTrainedReplacementRequired": 70023.03902257816,
+      "sevenYearCumulativeReplacementIfConstant": 490161.2731580471,
+      "remainingAfterSevenYearsWithoutReplacement": 73424.47816613894
+    },
+    {
+      "preset": "Maximal",
+      "establishment": 233964.62829340328,
+      "annualPermanentLossFraction_CASE": 0.05,
+      "annualTrainedReplacementRequired": 11698.231414670165,
+      "sevenYearCumulativeReplacementIfConstant": 81887.61990269115,
+      "remainingAfterSevenYearsWithoutReplacement": 163386.22590399446
+    },
+    {
+      "preset": "Maximal",
+      "establishment": 233964.62829340328,
+      "annualPermanentLossFraction_CASE": 0.1,
+      "annualTrainedReplacementRequired": 23396.46282934033,
+      "sevenYearCumulativeReplacementIfConstant": 163775.2398053823,
+      "remainingAfterSevenYearsWithoutReplacement": 111904.5564223871
+    },
+    {
+      "preset": "Maximal",
+      "establishment": 233964.62829340328,
+      "annualPermanentLossFraction_CASE": 0.2,
+      "annualTrainedReplacementRequired": 46792.92565868066,
+      "sevenYearCumulativeReplacementIfConstant": 327550.4796107646,
+      "remainingAfterSevenYearsWithoutReplacement": 49065.938815476744
+    },
+    {
+      "preset": "Maximal",
+      "establishment": 350946.9424401049,
+      "annualPermanentLossFraction_CASE": 0.05,
+      "annualTrainedReplacementRequired": 17547.347122005245,
+      "sevenYearCumulativeReplacementIfConstant": 122831.42985403672,
+      "remainingAfterSevenYearsWithoutReplacement": 245079.3388559917
+    },
+    {
+      "preset": "Maximal",
+      "establishment": 350946.9424401049,
+      "annualPermanentLossFraction_CASE": 0.1,
+      "annualTrainedReplacementRequired": 35094.69424401049,
+      "sevenYearCumulativeReplacementIfConstant": 245662.85970807343,
+      "remainingAfterSevenYearsWithoutReplacement": 167856.83463358064
+    },
+    {
+      "preset": "Maximal",
+      "establishment": 350946.9424401049,
+      "annualPermanentLossFraction_CASE": 0.2,
+      "annualTrainedReplacementRequired": 70189.38848802098,
+      "sevenYearCumulativeReplacementIfConstant": 491325.71941614687,
+      "remainingAfterSevenYearsWithoutReplacement": 73598.90822321511
+    }
+  ],
+  "limitations": "Default calculations use inherited conditional inputs, not new adopted numerical parameters. No source-grounded horse serviceability, actual transport capacity, Orc replacement rate, fiscal cap for non-Byzantine institutions, workforce or equipment stocks. Food balance not requisition or delivery, independent and unknowns remain separate. All replacement loss fractions illustrative, no birth or training flow established. No CI, Node CLI not executed; exact committed pure functions reexecuted in connector JS."
+}

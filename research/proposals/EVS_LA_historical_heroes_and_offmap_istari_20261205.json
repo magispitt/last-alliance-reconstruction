@@ -1,0 +1,154 @@
+{
+  "classification": "OWNER_APPROVED_PROFILE_SELECTIONS / PENDING_EXPANDED_ROSTER_INTEGRATION",
+  "date": "2026-12-05",
+  "baseCommit": "7853e0a55993e63e3bac8b925670019ffba47b2b",
+  "approved": [
+    {
+      "name": "Celebrimbor",
+      "profile": "Elrond",
+      "faction": "Eregion",
+      "epochs": [
+        "EVS"
+      ],
+      "points": 215,
+      "page": 126,
+      "displayLabel": "Celebrimbor [Elrond (WotR, p. 126)]"
+    },
+    {
+      "name": "Amroth",
+      "profile": "Haldir, Guardian of Lórien",
+      "faction": "Lorinand",
+      "epochs": [
+        "EVS",
+        "LA"
+      ],
+      "points": 75,
+      "page": 128,
+      "displayLabel": "Amroth [Haldir, Guardian of Lórien (WotR, p. 128)]"
+    },
+    {
+      "name": "Durin III",
+      "profile": "Dáin Ironfoot",
+      "faction": "Khazad-dum",
+      "epochs": [
+        "EVS"
+      ],
+      "points": 200,
+      "page": 138,
+      "displayLabel": "Durin III [Dáin Ironfoot (WotR, p. 138)]"
+    },
+    {
+      "name": "Ciryatur",
+      "profile": "Prince Imrahil",
+      "faction": "Numenor relief",
+      "epochs": [
+        "EVS relief"
+      ],
+      "points": 125,
+      "page": 105,
+      "displayLabel": "Ciryatur [Prince Imrahil (WotR, p. 105)]"
+    },
+    {
+      "name": "Herumor",
+      "profile": "Suladân",
+      "faction": "Harad",
+      "epochs": [
+        "LA"
+      ],
+      "points": 150,
+      "page": 200,
+      "displayLabel": "Herumor [Suladân (WotR, p. 200)]"
+    },
+    {
+      "name": "Fuinur",
+      "profile": "Mouth of Sauron",
+      "faction": "Harad",
+      "epochs": [
+        "LA"
+      ],
+      "points": 100,
+      "page": 164,
+      "displayLabel": "Fuinur [Mouth of Sauron (WotR, p. 164)]"
+    },
+    {
+      "name": "Elendur",
+      "profile": "Faramir",
+      "faction": "Gondor",
+      "epochs": [
+        "LA"
+      ],
+      "points": 90,
+      "page": 104,
+      "displayLabel": "Elendur [Faramir (WotR, p. 104)]"
+    }
+  ],
+  "additionalCandidates": [
+    {
+      "name": "Aratan",
+      "profile": "Isildur",
+      "epochs": [
+        "LA"
+      ],
+      "status": "approved for inclusion in principle; detached duty at Minas Ithil, not automatically with siege army"
+    },
+    {
+      "name": "Ciryon",
+      "profile": "Isildur",
+      "epochs": [
+        "LA"
+      ],
+      "status": "same chronological and deployment check as Aratan"
+    },
+    {
+      "name": "Ohtar",
+      "profile": "Generic Captain",
+      "epochs": [
+        "LA aftermath",
+        "LA conditional"
+      ],
+      "status": "esquire attested at Gladden Fields; no independent opening command established; use embedded command slot, not duplicate paid hero"
+    },
+    {
+      "name": "Narvi",
+      "profile": "Generic Dwarven hero",
+      "epochs": [
+        "EVS conditional"
+      ],
+      "status": "survival to war unknown"
+    },
+    {
+      "name": "Tar-Minastir",
+      "profile": null,
+      "epochs": [
+        "EVS"
+      ],
+      "status": "strategic ruler, not deployed; verify regnal chronology variant"
+    },
+    {
+      "name": "Durin IV",
+      "profile": "Dáin Ironfoot",
+      "epochs": [
+        "LA conditional"
+      ],
+      "status": "identity of reigning king and numeral uncertain"
+    }
+  ],
+  "wizardChronology": {
+    "status": "OWNER_APPROVED_OFF_MAP_STRATEGIC_ABSTRACTION",
+    "earlier": "Unfinished Tales, The Istari: all five c. TA1000",
+    "later": "The Peoples of Middle-earth, Last Writings, The Five Wizards: Morinehtar and Romestamo likely SA1600 with Glorfindel, other three later",
+    "recommended": "Use later conception; two independent anti-Sauron eastern agents, no ordinary opening roster allocation; Gandalf, Saruman and Radagast excluded as incarnate Istari. No invented force multiplier or compulsory allegiance.",
+    "sources": [
+      "https://tolkiengateway.net/wiki/Order_of_Wizards",
+      "https://tolkiengateway.net/wiki/Blue_Wizards",
+      "https://www.encyclopedia-of-arda.com/o/olorin.html"
+    ],
+    "decision": "Use later Second Age arrival for the two Blue Wizards. Their resistance work prevents additional off-map contributions from Rhun, Khand and Harad in both campaigns. Preserve all mapped faction budgets and independent political choices. Do not purchase or deploy Wizard profiles in the playable theatre. Gandalf, Saruman and Radagast not available as incarnate Istari.",
+    "limitations": "Tolkien's late account credits eastern resistance and disruption of Sauron's recruitment; extension to all three off-map regions and complete exclusion of additional contributions are campaign abstractions. Off-map population, strength and prevented contribution unknown, not zero population or established total blockade. No numerical combat or diplomatic modifier."
+  },
+  "notes": [
+    "Page numbers/costs inherited from prior proposed profile inspection; reverify against supplied rulebook before roster integration. Character-specific rules (including artifacts, mount/cavalry effects, named hero dependencies) require explicit audit; same underlying profile does not create duplicate unique physical assets.",
+    "Ciryatur belongs to separately staged SA1700 relief, not initial mainland budget. Herumor/Fuinur specialization speculative, owner approved.",
+    "No new army purchases, budget revisions, independent deployment or CI. Expanded geography and prior Central ledgers remain separate. Wizard decision recorded, not new executable mechanic."
+  ]
+}

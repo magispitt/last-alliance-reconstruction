@@ -1,0 +1,336 @@
+{
+  "classification": "OWNER_DIRECTION / LORE_CONSTRAINED_ASSET_AUDIT / ROSTER_REVISION_PROPOSAL",
+  "date": "2026-12-05",
+  "source": {
+    "path": "research/proposals/EVS_LA_repeat_core_fortunes_fates_rosters_20261205.json",
+    "blob": "23812609dcc70f72d69f22278542cd11948bdfd2"
+  },
+  "ownerDirection": "Up to seven physical Palantiri across both sides combined, not independent per-faction stock. Record as campaign-wide stock constraint. Other caps and literal chronology adjustments proposed, not applied to rosters in this research turn.",
+  "sources": [
+    {
+      "url": "https://ae-lib.org.ua/texts-c/tolkien__the_silmarillion__en.htm",
+      "section": "Of the Rings of Power and the Third Age, lines2278–2291",
+      "note": "Seven Stones, three Elendil, two each son; gifts to Amandil during shadow; locations; SA3429 Minas Ithil falls, no stated Stone capture."
+    },
+    {
+      "url": "https://ae-lib.org.ua/texts-c/tolkien__unfinished_tales__en.htm",
+      "section": "Part IV III The Palantiri, notes2,4,5,16",
+      "note": "Elostirion special; Ithil capture TA2002 annal deduction; no established SA transfer."
+    },
+    {
+      "url": "https://www.encyclopedia-of-arda.com/e/elendilstone.php",
+      "note": "Elostirion westward only, cannot observe Middle-earth or communicate with other six."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Athelas",
+      "note": "Repeatable herb brought by Numenoreans; no count or date of earliest import."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Phial_of_Galadriel",
+      "note": "Specific phial given to Frodo in TA3019; no SA creation date."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Mithril-coat",
+      "note": "Famous mail made for young Elf-prince; not only mithril object, no production count."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Vorondil",
+      "note": "Horn of Gondor associated with Third Age steward, not SA."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Morgul-knife",
+      "note": "Named weapon type; no quantified stock or confirmed SA manufacture."
+    }
+  ],
+  "rulesSources": "Direct local visual reinspection WotR2009 pp89–90; Battlehosts2010 pp16,29,33,48. Earlier unlocked catalogue retained for costs.",
+  "palantiri": {
+    "physicalCap": 7,
+    "EVS": {
+      "literalAvailable": 0,
+      "note": "Silmarillion gifts to Amandil in late SA; no established deployment in EVS. Existing 4 are foresight analogues, propose cost-neutral equivalent replacements unless renamed."
+    },
+    "LA": {
+      "initialGood": 7,
+      "initialEvil": 0,
+      "conventionalStrategicUse": 6,
+      "locations": [
+        [
+          "Annúminas",
+          "Arnor"
+        ],
+        [
+          "Amon Sûl",
+          "Arnor"
+        ],
+        [
+          "Elostirion",
+          "Northern Dúnedain / Elven custodians; westward only"
+        ],
+        [
+          "Osgiliath",
+          "Gondor"
+        ],
+        [
+          "Minas Anor",
+          "Gondor"
+        ],
+        [
+          "Minas Ithil",
+          "Gondor"
+        ],
+        [
+          "Orthanc",
+          "Gondor"
+        ]
+      ],
+      "note": "No established SA capture. Minas Ithil occupation provides alternate event opportunity, not automatic transfer. Same physical IDs persist, no duplicate creation or use in simultaneous battles. WotR both 75pts persistent +1 priority with Epic Hero bearer, not literal field transport; propose strategic sites with designated eligible bearer and no stacking on same priority roll, distinct from source rule. Current roster only Elendil and Isildur directly appropriate; no new Epic cost invented. Allow more than one per faction as physical assets under total cap, no automatic six or seven active tactical purchases."
+    }
+  },
+  "other": [
+    {
+      "id": "mirror",
+      "recommendation": "At most one campaign-wide, Galadriel custody, SA date unestablished; conditional analogue. Existing LA duplicates Greenwood and Lorinand; EVS Greenwood only but misplaced."
+    },
+    {
+      "id": "standard",
+      "recommendation": "At most one campaign-wide, Lorinand custody, conditional SA analogue; GW supplement singular named standard, not Tolkien-attested count. Existing LA duplicates."
+    },
+    {
+      "id": "star",
+      "recommendation": "Battlehosts describes multiple phials; do not equate generic profile with Frodo's specific Phial. Remain once per faction under supplement house rule; specific Phial unique but SA availability unestablished."
+    },
+    {
+      "id": "mithril",
+      "recommendation": "Repeatable, favor Khazad-dum/Eregion and wealthy allies, no numeric stock justified. Distinct hero targets, resource provenance."
+    },
+    {
+      "id": "athelas",
+      "recommendation": "Repeatable, prefer Numenorean supply; healing not literal resurrection. No count."
+    },
+    {
+      "id": "freebanner",
+      "recommendation": "Generic royal tokens, not unique; distinct formation banners. Same for Banner of Barad-dur as mechanical profile (GW p90 singular title but ordinary armies may use many banners). Specific royal banner tracked once only if identified."
+    },
+    {
+      "id": "armour",
+      "recommendation": "Repeatable enchanted armour but source fluff knowledge stolen from Numenor suggests late SA analogue; no known quantity. Flag EVS date/technology."
+    },
+    {
+      "id": "sigil",
+      "recommendation": "Core description expressly Nazgul mark; no literal EVS usage before SA2251, current renamed Sauronic analogue, no count."
+    },
+    {
+      "id": "morgul",
+      "recommendation": "No lore count, actual SA blade attestation lacking; generic sorcery analogue only."
+    },
+    {
+      "id": "spiderbane",
+      "recommendation": "Battlehosts says forged fighting Dol Guldur spiders, TA anachronism literal; retain conditional generic anti-spider analogue if desired."
+    },
+    {
+      "id": "horn_of_gondor",
+      "recommendation": "Locked Gondor supplement; literal specific Horn of Gondor associated with Vorondil TA1919–2029, exclude both wars; generic horn possible as separately named effect."
+    },
+    {
+      "id": "dwarf_gleaming_horn",
+      "recommendation": "Locked supplement; GW describes singular silver horn, no established Tolkien item/count; one per faction by supplement rule."
+    },
+    {
+      "id": "eye",
+      "recommendation": "Marker representing Sauron's attention, no physical object; once per faction supplement, not literal count."
+    }
+  ],
+  "existing": [
+    {
+      "id": "EVS_expanded_playable",
+      "allocations": [
+        {
+          "faction": "Lindon",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "gg",
+            "cird",
+            "elr",
+            "glor"
+          ]
+        },
+        {
+          "faction": "Eregion",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "cel"
+          ]
+        },
+        {
+          "faction": "Lorinand",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "galad"
+          ]
+        },
+        {
+          "faction": "Greenwood",
+          "id": "mirror",
+          "count": 1,
+          "points": 25,
+          "legends": [
+            "thran"
+          ]
+        },
+        {
+          "faction": "Greenwood",
+          "id": "standard",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "thran"
+          ]
+        },
+        {
+          "faction": "Greenwood",
+          "id": "star",
+          "count": 1,
+          "points": 125,
+          "legends": [
+            "thran"
+          ]
+        },
+        {
+          "faction": "Greenwood",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "thran"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LA_expanded_all_east_evil",
+      "allocations": [
+        {
+          "faction": "Arnor",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "elend"
+          ]
+        },
+        {
+          "faction": "Gondor",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "isil"
+          ]
+        },
+        {
+          "faction": "Greenwood",
+          "id": "mirror",
+          "count": 1,
+          "points": 25,
+          "legends": [
+            "thran"
+          ]
+        },
+        {
+          "faction": "Greenwood",
+          "id": "standard",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "thran"
+          ]
+        },
+        {
+          "faction": "Greenwood",
+          "id": "star",
+          "count": 1,
+          "points": 125,
+          "legends": [
+            "thran"
+          ]
+        },
+        {
+          "faction": "Greenwood",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "thran"
+          ]
+        },
+        {
+          "faction": "Imladris",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "elr",
+            "glor"
+          ]
+        },
+        {
+          "faction": "Lindon",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "gg",
+            "cird"
+          ]
+        },
+        {
+          "faction": "Lorinand",
+          "id": "mirror",
+          "count": 1,
+          "points": 25,
+          "legends": [
+            "galad",
+            "cel"
+          ]
+        },
+        {
+          "faction": "Lorinand",
+          "id": "standard",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "galad",
+            "cel"
+          ]
+        },
+        {
+          "faction": "Lorinand",
+          "id": "star",
+          "count": 1,
+          "points": 125,
+          "legends": [
+            "galad",
+            "cel"
+          ]
+        },
+        {
+          "faction": "Lorinand",
+          "id": "palantir",
+          "count": 1,
+          "points": 75,
+          "legends": [
+            "galad",
+            "cel"
+          ]
+        }
+      ]
+    }
+  ],
+  "validation": "Counted exact current allocation IDs from roster; no edits to spent budgets, formation counts or Fortune/Fate choices. Distinguish known physical inventory from proposed mechanical effects. No CI."
+}

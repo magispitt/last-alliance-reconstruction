@@ -1,0 +1,132 @@
+{
+  "classification": "CONDITIONAL_CASE / RULEBOOK_PROFILE_AUDIT",
+  "date": "2026-12-05",
+  "source": {
+    "path": "research/proposals/EVS_LA_continental_harad_and_numenor_capacity_20261205.json",
+    "blob": "4fd6fbdb72991ddc77801ab843ca723ff0827521"
+  },
+  "lore": [
+    {
+      "url": "https://theallfreenovel.com/130/29/the_return_of_the_king",
+      "section": "Appendix A I(i) Ar-Pharazon",
+      "note": "Greatest armament world had seen refers to 3319 Aman invasion, not the 3261 landing; no numeric fleet or army."
+    },
+    {
+      "url": "https://martijn.coppoolse.com/books/part/1232/akallab%C3%AAth",
+      "note": "3261 submission without battle; 3319 fleet like thousand islands metaphor, encircled Eressea, host encamped at Tuna, rowed by slaves; no ship count."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Great_Armament",
+      "note": "3310–3319 nine years construction, distinguish naval capacity and disembarked army."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/N%C3%BAmenor",
+      "note": "NoME secondary possible15m peak, not direct census."
+    }
+  ],
+  "profileAudit": {
+    "source": "Games Workshop War of the Ring (2009), supplied 17 War of the Ring.pdf printed pp95,192 directly visually inspected",
+    "numenoreanWarriors": {
+      "cost": 25,
+      "F": 4,
+      "shoot": "4+",
+      "S": 3,
+      "D": "4(6)",
+      "C": 3,
+      "gear": "hand weapons, armour, shields"
+    },
+    "numenoreanArchers": {
+      "cost": 30,
+      "F": 4,
+      "shoot": "4+",
+      "S": 3,
+      "D": 4,
+      "C": 3,
+      "gear": "hand weapons, armour, bows"
+    },
+    "haradrim": {
+      "cost": 25,
+      "bowCost": 30,
+      "F": 3,
+      "shoot": "4+",
+      "S": 3,
+      "D": 4,
+      "C": 3,
+      "gear": "hand weapons, armour, optional bows",
+      "rule": "Poisoned Weapons reroll failed hit rolls of 1 in close combat and shooting"
+    },
+    "note": "No Serpent Guard used. Infantry weighted average 25+5*archerShare; 27.5 example not adopted. Fully equipped is not universally comparable loadout; no new profile or rate adopted."
+  },
+  "peakPopulation": 14999999.999999998,
+  "cases": [
+    {
+      "name": "Byzantine land half",
+      "rate": 0.008066666666666666,
+      "manpower": 120999.99999999999,
+      "points25": 378124.99999999994,
+      "points27_5": 415937.49999999994,
+      "points30": 453749.99999999994,
+      "points35": 529374.9999999999
+    },
+    {
+      "name": "Byzantine land five sixths",
+      "rate": 0.013444444444444445,
+      "manpower": 201666.66666666666,
+      "points25": 630208.3333333333,
+      "points27_5": 693229.1666666666,
+      "points30": 756250,
+      "points35": 882291.6666666666
+    },
+    {
+      "name": "Eastern household",
+      "rate": 0.02863247863247863,
+      "manpower": 429487.17948717944,
+      "points25": 1342147.4358974358,
+      "points27_5": 1476362.1794871793,
+      "points30": 1610576.923076923,
+      "points35": 1879006.41025641
+    },
+    {
+      "name": "Dwarf/Elf Swiss proxy",
+      "rate": 0.057987555042481646,
+      "manpower": 869813.3256372246,
+      "points25": 2718166.642616327,
+      "points27_5": 2989983.3068779595,
+      "points30": 3261799.971139592,
+      "points35": 3805433.299662858
+    }
+  ],
+  "LAComparison": {
+    "Good": {
+      "manpower": 363155.02874925727,
+      "points": 1689276.7247829547
+    },
+    "Evil": {
+      "manpower": 508226.3911226016,
+      "points": 1719094.8658888852
+    }
+  },
+  "threshold": [
+    {
+      "cost": 25,
+      "manpower": 550110.3570844433,
+      "rate": 0.03667402380562956
+    },
+    {
+      "cost": 27.5,
+      "manpower": 500100.3246222212,
+      "rate": 0.033340021641481414
+    },
+    {
+      "cost": 30,
+      "manpower": 458425.2975703694,
+      "rate": 0.030561686504691297
+    },
+    {
+      "cost": 35,
+      "manpower": 392935.9693460309,
+      "rate": 0.026195731289735395
+    }
+  ],
+  "limitations": "Island only; no separate colonies, tributaries or slaves; fleet, ship carrying capacity, field commitment, heroes/command/cavalry omitted. All rates cross-society sensitivities, not established numeric Great Armament. LA later comparator not contemporaneous Sauron muster. No new assumptions adopted; no CI."
+}

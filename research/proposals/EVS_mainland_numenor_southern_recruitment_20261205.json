@@ -1,0 +1,265 @@
+{
+  "classification": "CONDITIONAL_CASE / DRAFT_GAMEPLAY_PARAMETERS",
+  "date": "2026-12-05",
+  "sources": [
+    {
+      "path": "research/proposals/EVS_LA_fully_equipped_working_reference_20261205.json",
+      "blob": "374475bcc86b6a5aa0af384947354d9ee55220c6"
+    },
+    {
+      "path": "research/proposals/SA1693_political_sector_and_manpower_seed_20261205.json",
+      "blob": "6963ddcc16ce1046c0f89d7f9a58db0474d2545d"
+    },
+    {
+      "path": "research/proposals/SA3429_manpower_first_complete_scenario_20261205.json",
+      "blob": "1bd096c044f03b509656bcf9e121fcfd07808712"
+    },
+    {
+      "path": "research/proposals/SA3429_lifetime_institutions_demographic_audit_20261204.json",
+      "blob": "2d8765ec2c8c27f31121a15aed24853e8daac21e"
+    },
+    {
+      "path": "research/proposals/EVS_LA_independent_powers_audit_20261205.json",
+      "blob": "32fccf99a1f3e93023c855fa9e156bd3d9d4ca3d"
+    }
+  ],
+  "lore": [
+    {
+      "url": "https://ebookscape.com/middle-earth/unfinished-tales-j-r-r-tolkien/",
+      "section": "UT II.IV lines2620–28,2835–41,2855",
+      "observations": "Pre-invasion force in Lindon, great navy reaches 1700, Ciryatur detachment lands at Gwathlo; forts at port and along river, timber raids, no siege force spared; Tharbad later great port not backcast; harbour scale varies between versions. Permanent western settlements circa1800 in this account; Appendix B earlier havens circa1200 not contradictory if distinction trading enclaves vs large-scale colonization, textual chronology not harmonized."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Haradrim",
+      "observation": "Secondary Nature of Middle-earth note: east and south resistance constrained Sauron recruitment before EVS, no rate."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Herumor",
+      "observation": "Late SA Black Numenorean lords among Haradrim, not assumed in EVS."
+    }
+  ],
+  "historical": [
+    {
+      "url": "https://www.academia.edu/44140689/Colonialism_and_Cosmopolitanism_Colombo_Cannanore_and_the_Chimera_of_the_Multi_Ethnic_Melting_Po_r_t_in_South_Asia",
+      "observation": "Cannanore Portuguese trading fort 250 troops and two ships 1505, later wall improvements allowed 150 garrison 1527. Colombo 100–200 soldiers. Fort size analogy only, differences in weapons/institutions."
+    },
+    {
+      "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/po/portugalcountrys00sols_0/portugalcountrys00sols_0.pdf#page=71",
+      "observation": "Library of Congress country study search excerpt Almeida fleet 1505, 1500 soldiers of 2500 people; not directly opened PDF, comparison only, not Númenórean estimate."
+    },
+    {
+      "url": "https://knowledge.uchicago.edu/record/761/files/MamlukStudiesReview_XV_2011.pdf#page=55",
+      "observation": "Levanoni 2011 printed p48, lines884–894 Egyptian 1315 quota24k including8932 halqa, ~37%, not 24k halqa plus mamluks; screenshot failed, text checked."
+    },
+    {
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/longterm-geopolitics-of-the-premodern-middle-east/4C270E6B47EE028299F95045943F1ACD",
+      "observation": "Independent scholarly discussion footnote16: highest credible horsemen figure24k; excludes unquantified other forces."
+    }
+  ],
+  "mainland": {
+    "garrisons": [
+      {
+        "forts": 3,
+        "perFort": 150,
+        "stationed": 450,
+        "points": 1406.25,
+        "locations": "Illustrative port + upstream outposts, exact count unknown"
+      },
+      {
+        "forts": 3,
+        "perFort": 250,
+        "stationed": 750,
+        "points": 2343.75,
+        "locations": "Illustrative port + upstream outposts, exact count unknown"
+      },
+      {
+        "forts": 5,
+        "perFort": 150,
+        "stationed": 750,
+        "points": 2343.75,
+        "locations": "Illustrative port + upstream outposts, exact count unknown"
+      },
+      {
+        "forts": 5,
+        "perFort": 250,
+        "stationed": 1250,
+        "points": 3906.25,
+        "locations": "Illustrative port + upstream outposts, exact count unknown"
+      }
+    ],
+    "stages": [
+      {
+        "forts": 3,
+        "perFort": 150,
+        "stationed": 450,
+        "points": 1406.25,
+        "locations": "Illustrative port + upstream outposts, exact count unknown",
+        "lindon": 1500,
+        "lindonPoints": 4687.5,
+        "mainland": 1950,
+        "mainlandPoints": 6093.75,
+        "remainingIsland": 26932.75535166888,
+        "remainingIslandPoints": 84164.86047396525,
+        "EVS_preFleetGood": 1092361.46152896,
+        "EVS_wholeGood_if_all_from_island": 1251133.8917937896,
+        "EVS_wholeGood_if_all_independent_residents": 1257227.6417937896
+      },
+      {
+        "forts": 3,
+        "perFort": 250,
+        "stationed": 750,
+        "points": 2343.75,
+        "locations": "Illustrative port + upstream outposts, exact count unknown",
+        "lindon": 1500,
+        "lindonPoints": 4687.5,
+        "mainland": 2250,
+        "mainlandPoints": 7031.25,
+        "remainingIsland": 26632.75535166888,
+        "remainingIslandPoints": 83227.36047396525,
+        "EVS_preFleetGood": 1093298.96152896,
+        "EVS_wholeGood_if_all_from_island": 1251133.8917937896,
+        "EVS_wholeGood_if_all_independent_residents": 1258165.1417937896
+      },
+      {
+        "forts": 5,
+        "perFort": 150,
+        "stationed": 750,
+        "points": 2343.75,
+        "locations": "Illustrative port + upstream outposts, exact count unknown",
+        "lindon": 1500,
+        "lindonPoints": 4687.5,
+        "mainland": 2250,
+        "mainlandPoints": 7031.25,
+        "remainingIsland": 26632.75535166888,
+        "remainingIslandPoints": 83227.36047396525,
+        "EVS_preFleetGood": 1093298.96152896,
+        "EVS_wholeGood_if_all_from_island": 1251133.8917937896,
+        "EVS_wholeGood_if_all_independent_residents": 1258165.1417937896
+      },
+      {
+        "forts": 5,
+        "perFort": 250,
+        "stationed": 1250,
+        "points": 3906.25,
+        "locations": "Illustrative port + upstream outposts, exact count unknown",
+        "lindon": 1500,
+        "lindonPoints": 4687.5,
+        "mainland": 2750,
+        "mainlandPoints": 8593.75,
+        "remainingIsland": 26132.75535166888,
+        "remainingIslandPoints": 81664.86047396525,
+        "EVS_preFleetGood": 1094861.46152896,
+        "EVS_wholeGood_if_all_from_island": 1251133.8917937896,
+        "EVS_wholeGood_if_all_independent_residents": 1259727.6417937896
+      }
+    ],
+    "originRule": "A person may be island-origin predeployed or independent resident, not both. Island expedition reference is total cap for same pool; separate mainland resident mobilization unquantified. No garrison automatic field movement; distinct fixed/mobile statuses. 1500 illustrative Lindon staging not historical estimate."
+  },
+  "Harad": {
+    "coastal": 1834948.0146488973,
+    "interior": 1700882.4106857933,
+    "population": 3535830.4648441654,
+    "scale": 1.00000001117403,
+    "rateCurrent": 0.005714285714285713,
+    "rateEastern": 0.02863247863247863,
+    "recruitment": [
+      {
+        "interior_household_share": 0,
+        "regular": 20204.745513395228,
+        "household": 0,
+        "manpower": 20204.745513395228,
+        "points": 75767.7956752321,
+        "delta": 0,
+        "EVS_evil": 1313498.2133092028,
+        "LA_evil": 1415214.1981914262
+      },
+      {
+        "interior_household_share": 0.25,
+        "regular": 17774.913470978794,
+        "household": 12175.119956125083,
+        "manpower": 29950.033427103877,
+        "points": 112312.62535163954,
+        "delta": 36544.82967640743,
+        "EVS_evil": 1350043.0429856102,
+        "LA_evil": 1451759.0278678336
+      },
+      {
+        "interior_household_share": 0.5,
+        "regular": 15345.08142856236,
+        "household": 24350.239912250167,
+        "manpower": 39695.32134081253,
+        "points": 148857.455028047,
+        "delta": 73089.65935281488,
+        "EVS_evil": 1386587.8726620176,
+        "LA_evil": 1488303.857544241
+      },
+      {
+        "interior_household_share": 0.75,
+        "regular": 12915.249386145926,
+        "household": 36525.35986837525,
+        "manpower": 49440.60925452117,
+        "points": 185402.2847044544,
+        "delta": 109634.48902922228,
+        "EVS_evil": 1423132.702338425,
+        "LA_evil": 1524848.6872206484
+      },
+      {
+        "interior_household_share": 1,
+        "regular": 10485.417343729492,
+        "household": 48700.47982450033,
+        "manpower": 59185.89716822983,
+        "points": 221947.11438086187,
+        "delta": 146179.31870562973,
+        "EVS_evil": 1459677.5320148326,
+        "LA_evil": 1561393.516897056
+      }
+    ],
+    "southernAlternates": [
+      {
+        "label": "Existing Ayyubid/Mamluk",
+        "rate": 0.005714285714285713,
+        "manpower": 20204.745513395228,
+        "points": 75767.7956752321
+      },
+      {
+        "label": "Egypt 1315 quota only (no field multiplier; not actual muster)",
+        "rate": 0.005714285714285714,
+        "manpower": 20204.74551339523,
+        "points": 75767.79567523212
+      },
+      {
+        "label": "Byzantine land half commitment",
+        "rate": 0.008066666666666666,
+        "manpower": 28522.365749742934,
+        "points": 106958.871561536
+      },
+      {
+        "label": "Eastern household model",
+        "rate": 0.02863247863247863,
+        "manpower": 101239.59023271756,
+        "points": 379648.46337269084
+      }
+    ],
+    "limitations": "HA01/02 geographic coastal/lower Harnen labels do not demonstrate institutions; HA03 interior does not prove pastoralism. Mixed military institution sensitivity only; no recruitment rates adopted. EVS eastern opposition not assigned percentage. LA and EVS same capacity benchmark only, actual allegiance/participation separate."
+  },
+  "Umbar": {
+    "land": 15148.756730703035,
+    "navalRegister": 7136.191187190686,
+    "halfNavalCommitment": 3568.095593595343,
+    "warning": "Naval manpower not land army; no WotR infantry points added without actual disembarked combatant accounting. No automatic double count land and navy."
+  },
+  "exploratory": {
+    "greenwood": true,
+    "blueMountains": true,
+    "calenardhonGoodShare": 0.5,
+    "rhunNorthShare": 0.6,
+    "good": 1518654.6627188239,
+    "evil": 1305757.0949985334,
+    "northGood": 311385.06173892773,
+    "northEvil": 328157.9955686753,
+    "preFleetEriadorGood": 1117010.9905059312,
+    "eriadorEvil": 977599.0994298585,
+    "classification": "Observed calculator setting only, not new owner-approved participation"
+  },
+  "validation": "Exact source arithmetic, origin, population and theatre conservation checked, no CI. No historical baseline or new selected gameplay parameters."
+}

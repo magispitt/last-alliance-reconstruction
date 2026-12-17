@@ -1,0 +1,453 @@
+{
+  "classification": "OWNER_SELECTED_GAMEPLAY_REFERENCE / CONDITIONAL_EQUIPMENT_SENSITIVITY",
+  "date": "2026-12-05",
+  "sources": [
+    {
+      "path": "research/proposals/EVS_LA_equality_ceiling_orc_allocation_20261205.json",
+      "blob": "86d507eb3d6e6ee301f29b6315e40bd19ce5785c"
+    },
+    {
+      "path": "research/proposals/SA3429_eastern_dwarves_all_evil_sensitivity_20261205.json",
+      "blob": "45141e229906db02438fb38bf456e2b22a1427fb"
+    },
+    {
+      "path": "research/proposals/EVS_LA_infantry_reference_profile_sensitivity_20261205.json",
+      "blob": "cfbf685a2fb28658914b587a070ac7f6d56aacf6"
+    }
+  ],
+  "rulebook": "Supplied 17 War of the Ring.pdf (2009), visually inspected printed pp95–96,110,120–121,132,154,172,182,192–194,197 from archive LotR SBG 16-21.zip. Paid per-company options only; command separately. High Elf glaives and heavy armour included; no shield option. Rare classification not equivalent to literal Second Age rarity.",
+  "profiles": [
+    {
+      "profile": "High Elf Regiment",
+      "page": 121,
+      "base": 55,
+      "standard": "Heavy armour, glaives",
+      "upgrade": "None"
+    },
+    {
+      "profile": "Galadhrim Regiment",
+      "page": 120,
+      "base": 45,
+      "standard": "Armour, glaives",
+      "upgrade": "Shields +5"
+    },
+    {
+      "profile": "Wood Elf Warband",
+      "page": 121,
+      "base": 40,
+      "standard": "Hand weapons, thrown weapons, enchanted cloaks",
+      "upgrade": "Longbows OR glaives +5"
+    },
+    {
+      "profile": "Dwarf Warrior Kinband",
+      "page": 132,
+      "base": 40,
+      "standard": "Hand weapons, armour, two-handed weapons",
+      "upgrade": "Exchange two-handed weapons for shields free"
+    },
+    {
+      "profile": "Numenorean Warriors",
+      "page": 95,
+      "base": 25,
+      "standard": "Hand weapons, armour, shields",
+      "upgrade": "None"
+    },
+    {
+      "profile": "Warriors of Arnor",
+      "page": 96,
+      "base": 25,
+      "standard": "Hand weapons, heavy armour, shields",
+      "upgrade": "None"
+    },
+    {
+      "profile": "Oathsworn Militia",
+      "page": 110,
+      "base": 20,
+      "standard": "Hand weapons, thrown weapons, armour, shields",
+      "upgrade": "None"
+    },
+    {
+      "profile": "Mordor Orc Warband",
+      "page": 154,
+      "base": 15,
+      "standard": "Hand weapons",
+      "upgrade": "Shields OR bows OR two-handed weapons +5"
+    },
+    {
+      "profile": "Morannon Orc Warband",
+      "page": 154,
+      "base": 20,
+      "standard": "Hand weapons, heavy armour",
+      "upgrade": "Shields +5"
+    },
+    {
+      "profile": "Moria Goblin Warband",
+      "page": 182,
+      "base": 15,
+      "standard": "Hand weapons, armour",
+      "upgrade": "Shields OR shortbows +5"
+    },
+    {
+      "profile": "Haradrim Warband",
+      "page": 192,
+      "base": 25,
+      "standard": "Hand weapons, armour",
+      "upgrade": "Bows +5"
+    },
+    {
+      "profile": "Easterling Cohort",
+      "page": 194,
+      "base": 30,
+      "standard": "Hand weapons, heavy armour, shields",
+      "upgrade": "Pikes +5"
+    },
+    {
+      "profile": "Khandish Mercenary Warband",
+      "page": 194,
+      "base": 25,
+      "standard": "Two-handed weapons, armour",
+      "upgrade": "Exchange two-handed weapons for bows free"
+    },
+    {
+      "profile": "Corsair Raiding Party",
+      "page": 193,
+      "base": 25,
+      "standard": "Hand weapons",
+      "upgrade": "Shields OR bows +5"
+    },
+    {
+      "profile": "Black Numenorean Regiment",
+      "page": 197,
+      "base": 35,
+      "standard": "Hand weapons, heavy armour, shields",
+      "upgrade": "None; Rare"
+    },
+    {
+      "profile": "Dunlending Huscarls",
+      "page": 172,
+      "base": 25,
+      "standard": "Two-handed weapons, armour",
+      "upgrade": "Exchange two-handed weapons for shields OR bows free; Rare"
+    },
+    {
+      "profile": "Wild Men of Dunland",
+      "page": 172,
+      "base": 15,
+      "standard": "Hand weapons",
+      "upgrade": "None; Rare"
+    }
+  ],
+  "decisions": "Owner explicitly adopts equipped ordinary Mordor Orcs 20/company (not Morannon breed). Keep other baseline values until approved; Umbar 25 legacy, 30 equipped Corsairs and 35 Black Numenorean alternative because owner expressed reservations; earlier 35 suggestion not final adoption. All_paid_equipment is full paid option sensitivity, not actual all-archer/pike armies. Mountain Orcs remain 15 until owner approves upgrade. No extra gear invented for Wild Men; no double charging free exchanges. Eastern Dwarves hypothetical and unchanged.",
+  "scenarios": [
+    {
+      "name": "confirmed_mordor_only",
+      "EVS": {
+        "Good": 1248394.1428775492,
+        "Evil": 1221674.9894405943
+      },
+      "LA": {
+        "Good": 1660228.365917605,
+        "Evil": 1164203.5364407501
+      },
+      "LA_all_eastern_evil": 1304455.0284094387,
+      "EVS_north": {
+        "Good": 74607.56979086463,
+        "Evil": 237585.7737682102
+      },
+      "EVS_preFleet": {
+        "Good": 1083527.9626127195,
+        "Evil": 984089.215672384
+      },
+      "EVS_withFleet": {
+        "Good": 1173786.5730866848,
+        "Evil": 984089.215672384
+      },
+      "EVS_deltas": [
+        {
+          "faction": "Mordor",
+          "theatre": "Eriador",
+          "delta": 95376.80590951862
+        }
+      ],
+      "LA_deltas": [
+        {
+          "faction": "Mordor",
+          "delta": 95376.80590951862
+        }
+      ]
+    },
+    {
+      "name": "equipped_corsairs",
+      "EVS": {
+        "Good": 1248394.1428775492,
+        "Evil": 1221674.9894405943
+      },
+      "LA": {
+        "Good": 1660228.365917605,
+        "Evil": 1173671.5093974394
+      },
+      "LA_all_eastern_evil": 1313923.0013661282,
+      "EVS_north": {
+        "Good": 74607.56979086463,
+        "Evil": 237585.7737682102
+      },
+      "EVS_preFleet": {
+        "Good": 1083527.9626127195,
+        "Evil": 984089.215672384
+      },
+      "EVS_withFleet": {
+        "Good": 1173786.5730866848,
+        "Evil": 984089.215672384
+      },
+      "EVS_deltas": [
+        {
+          "faction": "Mordor",
+          "theatre": "Eriador",
+          "delta": 95376.80590951862
+        }
+      ],
+      "LA_deltas": [
+        {
+          "faction": "Mordor",
+          "delta": 95376.80590951862
+        },
+        {
+          "faction": "Umbar",
+          "delta": 9467.972956689395
+        }
+      ]
+    },
+    {
+      "name": "black_numenorean",
+      "EVS": {
+        "Good": 1248394.1428775492,
+        "Evil": 1221674.9894405943
+      },
+      "LA": {
+        "Good": 1660228.365917605,
+        "Evil": 1183139.482354129
+      },
+      "LA_all_eastern_evil": 1323390.9743228178,
+      "EVS_north": {
+        "Good": 74607.56979086463,
+        "Evil": 237585.7737682102
+      },
+      "EVS_preFleet": {
+        "Good": 1083527.9626127195,
+        "Evil": 984089.215672384
+      },
+      "EVS_withFleet": {
+        "Good": 1173786.5730866848,
+        "Evil": 984089.215672384
+      },
+      "EVS_deltas": [
+        {
+          "faction": "Mordor",
+          "theatre": "Eriador",
+          "delta": 95376.80590951862
+        }
+      ],
+      "LA_deltas": [
+        {
+          "faction": "Mordor",
+          "delta": 95376.80590951862
+        },
+        {
+          "faction": "Umbar",
+          "delta": 18935.945913378797
+        }
+      ]
+    },
+    {
+      "name": "all_paid_equipment_corsairs",
+      "EVS": {
+        "Good": 1251133.8917937896,
+        "Evil": 1313498.2133092028
+      },
+      "LA": {
+        "Good": 1689276.724782955,
+        "Evil": 1265494.733266048
+      },
+      "LA_all_eastern_evil": 1405746.2252347367,
+      "EVS_north": {
+        "Good": 74607.56979086463,
+        "Evil": 288338.62199662614
+      },
+      "EVS_preFleet": {
+        "Good": 1086267.71152896,
+        "Evil": 1025159.5913125768
+      },
+      "EVS_withFleet": {
+        "Good": 1176526.3220029252,
+        "Evil": 1025159.5913125768
+      },
+      "EVS_deltas": [
+        {
+          "faction": "Lorinand",
+          "theatre": "Eriador",
+          "delta": 2739.7489162405145
+        },
+        {
+          "faction": "Mordor",
+          "theatre": "Eriador",
+          "delta": 95376.80590951862
+        },
+        {
+          "faction": "Harad",
+          "theatre": "Eriador",
+          "delta": 12627.96594587202
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "theatre": "North",
+          "delta": 4319.135211788032
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "theatre": "North",
+          "delta": 17991.303322307103
+        },
+        {
+          "faction": "Rhun",
+          "theatre": "North",
+          "delta": 28442.409694320784
+        },
+        {
+          "faction": "Rhun",
+          "theatre": "Eriador",
+          "delta": 28442.409694320784
+        }
+      ],
+      "LA_deltas": [
+        {
+          "faction": "Greenwood",
+          "delta": 26308.60994910894
+        },
+        {
+          "faction": "Harad",
+          "delta": 12627.96594587202
+        },
+        {
+          "faction": "Lorinand",
+          "delta": 2739.7489162405145
+        },
+        {
+          "faction": "Mordor",
+          "delta": 95376.80590951862
+        },
+        {
+          "faction": "Rhun",
+          "delta": 56884.81938864157
+        },
+        {
+          "faction": "Umbar",
+          "delta": 9467.972956689395
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "delta": 4319.135211788032
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "delta": 17991.303322307103
+        }
+      ]
+    },
+    {
+      "name": "all_paid_equipment_black_numenorean",
+      "EVS": {
+        "Good": 1251133.8917937896,
+        "Evil": 1313498.2133092028
+      },
+      "LA": {
+        "Good": 1689276.724782955,
+        "Evil": 1274962.7062227374
+      },
+      "LA_all_eastern_evil": 1415214.1981914262,
+      "EVS_north": {
+        "Good": 74607.56979086463,
+        "Evil": 288338.62199662614
+      },
+      "EVS_preFleet": {
+        "Good": 1086267.71152896,
+        "Evil": 1025159.5913125768
+      },
+      "EVS_withFleet": {
+        "Good": 1176526.3220029252,
+        "Evil": 1025159.5913125768
+      },
+      "EVS_deltas": [
+        {
+          "faction": "Lorinand",
+          "theatre": "Eriador",
+          "delta": 2739.7489162405145
+        },
+        {
+          "faction": "Mordor",
+          "theatre": "Eriador",
+          "delta": 95376.80590951862
+        },
+        {
+          "faction": "Harad",
+          "theatre": "Eriador",
+          "delta": 12627.96594587202
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "theatre": "North",
+          "delta": 4319.135211788032
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "theatre": "North",
+          "delta": 17991.303322307103
+        },
+        {
+          "faction": "Rhun",
+          "theatre": "North",
+          "delta": 28442.409694320784
+        },
+        {
+          "faction": "Rhun",
+          "theatre": "Eriador",
+          "delta": 28442.409694320784
+        }
+      ],
+      "LA_deltas": [
+        {
+          "faction": "Greenwood",
+          "delta": 26308.60994910894
+        },
+        {
+          "faction": "Harad",
+          "delta": 12627.96594587202
+        },
+        {
+          "faction": "Lorinand",
+          "delta": 2739.7489162405145
+        },
+        {
+          "faction": "Mordor",
+          "delta": 95376.80590951862
+        },
+        {
+          "faction": "Rhun",
+          "delta": 56884.81938864157
+        },
+        {
+          "faction": "Umbar",
+          "delta": 18935.945913378797
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "delta": 4319.135211788032
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "delta": 17991.303322307103
+        }
+      ]
+    }
+  ],
+  "validation": "Recompute from exact existing manpower and points, no population changes. No CI; readback verified."
+}

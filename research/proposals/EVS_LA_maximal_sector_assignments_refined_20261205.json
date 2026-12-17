@@ -1,0 +1,287 @@
+{
+  "classification": "OWNER_DIRECTED_EXPANDED_GEOGRAPHY / CONDITIONAL_CAPACITY_NOT_YET_ROSTERED",
+  "date": "2026-12-05",
+  "source": {
+    "path": "research/proposals/SA1693_political_sector_and_manpower_seed_20261205.json",
+    "ref": "25ea28477aef7c2af73cdc7062e3702f939ebdac",
+    "blob": "6963ddcc16ce1046c0f89d7f9a58db0474d2545d"
+  },
+  "geometry": {
+    "source": "research/proposals/economic_geometry_recovery_20261202.json",
+    "registration": "WITHHELD_NO_CONTROL_POINT_FIT",
+    "note": "Project has 74 editorial claim polygons and 777 atomic cells; hand-traced study domain, fictional coordinate grid. RH04/05 are modeled sectors, no independent exact overlay with Christopher Tolkien map."
+  },
+  "rows": [
+    {
+      "sector": "AR08",
+      "name": "Northern Arnorian Frontier",
+      "area": 73799.3,
+      "residentProxy": 36081.40921747573,
+      "EVS": "Northern Eriador Men (unresolved allegiance)",
+      "LA": "Arnor",
+      "note": "Replace hay-only zero with Iceland 1703 historical population density transfer (50358/103000 km²); existing Iceland pastoral analogue, not a census or a calibrated food supply. Keep hay outputs unchanged; no demographic count from hay counted again.",
+      "previousResidentProxy": 0,
+      "epochCapacity": {
+        "EVS": {
+          "rate": 0.008066666666666668,
+          "companyCost": 20,
+          "manpower": 291.05670102097093,
+          "points": 727.6417525524273
+        },
+        "LA": {
+          "rate": 0.008066666666666668,
+          "companyCost": 25,
+          "manpower": 291.05670102097093,
+          "points": 909.5521906905342
+        }
+      },
+      "densityComparator": {
+        "population": 50358,
+        "areaKm2": 103000,
+        "density": 0.4889126213592233,
+        "populationSource": "https://www.statice.is/publications/news-archive/census/census-2021-first-results/",
+        "areaSource": "https://data.un.org/legacy/en/iso/is.html",
+        "sensitivity": [
+          {
+            "icelandPopulation": 38000,
+            "residentProxy": 27226.926213592233,
+            "LApoints": 686.3454316343043
+          },
+          {
+            "icelandPopulation": 48000,
+            "residentProxy": 34391.906796116506,
+            "LApoints": 866.962650485437
+          },
+          {
+            "icelandPopulation": 50358,
+            "residentProxy": 36081.40921747573,
+            "LApoints": 909.5521906905342
+          },
+          {
+            "icelandPopulation": 70000,
+            "residentProxy": 50154.8640776699,
+            "LApoints": 1264.320531957929
+          }
+        ],
+        "note": "Alternative population values are scenarios, not adopted medieval censuses."
+      }
+    },
+    {
+      "sector": "GO11",
+      "name": "Andrast outer coastal claims",
+      "area": 2043.644,
+      "residentProxy": 6802.972894199941,
+      "EVS": "Independent Druedain (proposed)",
+      "LA": "Independent Druedain (proposed)",
+      "note": "Unfinished Tales Drúedain evidence; no permanent Numenorean settlements; await owner approval",
+      "rate": 0.008066666666666668,
+      "cost": 20,
+      "incrementalReferenceManpower": 54.87731467987953,
+      "incrementalReferencePoints": 137.19328669969883
+    },
+    {
+      "sector": "GO12",
+      "name": "Harondor Poros-Harnen borderland claim",
+      "area": 73120.284,
+      "residentProxy": 266119.85958940536,
+      "EVS": "Unresolved southern Men",
+      "LA": "Gondor",
+      "note": "Owner approved LA claim; Second Age exact border uncertain; Gondor not founded during EVS",
+      "rate": 0.008066666666666668,
+      "cost": 25,
+      "incrementalReferenceManpower": 2146.70020068787,
+      "incrementalReferencePoints": 6708.438127149594
+    },
+    {
+      "sector": "GW03",
+      "name": "Central forest communities",
+      "area": 86015.24,
+      "residentProxy": 634495.6091150342,
+      "EVS": "Greenwood",
+      "LA": "Greenwood",
+      "note": "Owner approved; LA conditional extent north of ancient Dwarf-road",
+      "rate": 0.05798755504248165,
+      "cost": 45,
+      "incrementalReferenceManpower": 36792.849057770974,
+      "incrementalReferencePoints": 206959.77594996174
+    },
+    {
+      "sector": "GW04",
+      "name": "Southern former Oropher settlements",
+      "area": 22822.76,
+      "residentProxy": 168353.20122208854,
+      "EVS": "Greenwood (Oropher; conditional early assignment)",
+      "LA": "Lorinand",
+      "note": "Owner-approved LA southern Greenwood attribution after Oropher's northward withdrawal; retain prior conditional EVS Oropher affiliation. Lórinand east-bank extent uncertain. Static epoch comparison, not simulated migration; each sector counted once per epoch.",
+      "epochCapacity": {
+        "EVS": {
+          "rate": 0.05798755504248165,
+          "companyCost": 45,
+          "manpower": 9762.39052244385,
+          "points": 54913.446688746655
+        },
+        "LA": {
+          "rate": 0.05798755504248165,
+          "companyCost": 50,
+          "manpower": 9762.39052244385,
+          "points": 61014.94076527406
+        }
+      }
+    },
+    {
+      "sector": "HA04",
+      "name": "Far Harad western mapped edge",
+      "area": 122839.856,
+      "residentProxy": 2620802.528606379,
+      "EVS": "Harad",
+      "LA": "Harad",
+      "note": "Owner approved regional attribution, allegiance conditional",
+      "rate": 0.02863247863247863,
+      "cost": 25,
+      "incrementalReferenceManpower": 75040.07240026811,
+      "incrementalReferencePoints": 234500.22625083785
+    },
+    {
+      "sector": "HA05",
+      "name": "Far Harad eastern mapped edge",
+      "area": 216045.756,
+      "residentProxy": 402095.1935204461,
+      "EVS": "Harad",
+      "LA": "Harad",
+      "note": "Owner approved regional attribution, allegiance conditional",
+      "rate": 0.02863247863247863,
+      "cost": 25,
+      "incrementalReferenceManpower": 11512.982036696532,
+      "incrementalReferencePoints": 35978.068864676665
+    },
+    {
+      "sector": "KD04",
+      "name": "Iron Hills additional territory",
+      "area": 652.288,
+      "residentProxy": 2406.9007593288593,
+      "EVS": "Iron Hills geographic region; Orc residual",
+      "LA": "Iron Hills geographic region; Orc residual",
+      "note": "Existing 97454.04971617044 Dwarf ceiling already fully assigned to NE09. All additional distinct capacity proxy assigned to Iron Hills Orcs, following prior residual convention; no extra Dwarven army.",
+      "epochCapacity": {
+        "EVS": {
+          "rate": 0.043586479988686186,
+          "companyCost": 20,
+          "manpower": 104.90833178124092,
+          "points": 262.2708294531023
+        },
+        "LA": {
+          "rate": 0.043586479988686186,
+          "companyCost": 20,
+          "manpower": 104.90833178124092,
+          "points": 262.2708294531023
+        }
+      },
+      "ironHillsAccounting": {
+        "previousRegionalProxy": 256003.58940496037,
+        "newRegionalProxy": 258410.49016428922,
+        "dwarfCap": 97454.04971617044,
+        "previousOrcProxy": 158549.53968878993,
+        "newOrcProxy": 160956.44044811878,
+        "additionalDwarves": 0,
+        "additionalOrcProxy": 2406.9007593288593
+      }
+    },
+    {
+      "sector": "KH03",
+      "name": "Southern Khand hinterland",
+      "area": 152102.904,
+      "residentProxy": 62966.71011076929,
+      "EVS": "Khand",
+      "LA": "Khand",
+      "note": "Owner approved; raw archived population proxy, mixed settlement sensitivity pending",
+      "rate": 0.02863247863247863,
+      "cost": 25,
+      "incrementalReferenceManpower": 1802.8929818040779,
+      "incrementalReferencePoints": 5634.040568137743
+    },
+    {
+      "sector": "MO07",
+      "name": "Eastern marches toward Khand",
+      "area": 20091.756,
+      "residentProxy": 8317.472858166531,
+      "EVS": "Mordor",
+      "LA": "Mordor",
+      "note": "Owner approved regional allocation; existing Orc rate",
+      "rate": 0.043586479988686186,
+      "cost": 20,
+      "incrementalReferenceManpower": 362.529364288916,
+      "incrementalReferencePoints": 906.32341072229
+    },
+    {
+      "sector": "RH04",
+      "name": "Northeastern Rhûn",
+      "area": 376360.852,
+      "residentProxy": 155803.76206969816,
+      "EVS": "Rhun",
+      "LA": "Rhun",
+      "note": "Owner-approved assignment to Rhun in both epochs; modeled frontier, not Tolkien-authored political borders; conditional military commitment.",
+      "rate": 0.02863247863247863,
+      "cost": 35,
+      "incrementalReferenceManpower": 4461.047888320417,
+      "incrementalReferencePoints": 19517.084511401823
+    },
+    {
+      "sector": "RH05",
+      "name": "Southeastern Rhûn",
+      "area": 94587.404,
+      "residentProxy": 39156.76486885628,
+      "EVS": "Rhun",
+      "LA": "Rhun",
+      "note": "Owner-approved assignment to Rhun in both epochs; modeled frontier, not Tolkien-authored political borders; conditional military commitment.",
+      "rate": 0.02863247863247863,
+      "cost": 35,
+      "incrementalReferenceManpower": 1121.1552334245173,
+      "incrementalReferencePoints": 4905.0541462322635
+    },
+    {
+      "sector": "UM03",
+      "name": "Additional coastal Númenórean settlements",
+      "area": 16748.776,
+      "residentProxy": 61801.90601732514,
+      "EVS": "Mainland Numenoreans (conditional colonial residents)",
+      "LA": "Umbar (conditional dependency)",
+      "note": "Permanent havens c1200, coastal dominions c1800, Umbar fortified 2280; original founding unknown. Owner chooses Númenórean early colonial attribution. No named colony invented. Resident recruitment distinct from staged 2750 island-origin troops; colonial demographic/ancestry and historical mobilization unknown.",
+      "epochCapacity": {
+        "EVS": {
+          "rate": 0.008066666666666668,
+          "companyCost": 25,
+          "manpower": 498.5353752064229,
+          "points": 1557.9230475200716
+        },
+        "LA": {
+          "rate": 0.008066666666666668,
+          "companyCost": 35,
+          "manpower": 498.5353752064229,
+          "points": 2181.0922665281
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Central roster budgets unchanged pending integrated expanded geography reconstruction. Regional ownership assignments adopted as working hypotheses, not attested historical sovereignty.",
+    "Raw archived additional-sector proxies retained except AR08 (pastoral historical density transfer). No claim of new mixed eastern-density re-estimation. GW04 assigned once per epoch, EVS Greenwood and LA Lorinand; no explicit demographic migration simulation.",
+    "GO11 Andrast remains proposed independent Druedain, Dorwinion unresolved, neither added automatically to coalition armies. No automatic deployment of new colonial or frontier capacity."
+  ],
+  "lore": [
+    "https://tolkiengateway.net/wiki/Oropher",
+    "https://tolkiengateway.net/wiki/Lothl%C3%B3rien",
+    "https://www.encyclopedia-of-arda.com/s/southgondor.html",
+    "https://tolkiengateway.net/wiki/Dr%C3%BAwaith_Iaur",
+    "https://tolkiengateway.net/wiki/Black_N%C3%BAmen%C3%B3reans",
+    "https://tolkiengateway.net/wiki/Umbar",
+    "https://valarguild.org/tolkien/encyc/articles/o/Oropher.htm",
+    "https://www.statice.is/publications/news-archive/census/census-2021-first-results/",
+    "https://data.un.org/legacy/en/iso/is.html"
+  ],
+  "validation": "13 unique sector rows; retained original area and disjoint-sector ownership; Iceland rate replacement checked; Iron Hills Dwarf ceiling and Orc residual reconcile; no Central roster modification, CI, merge or map registration.",
+  "previousReview": {
+    "path": "research/proposals/EVS_LA_maximal_sector_assignment_review_20261205.json",
+    "ref": "29a99bbab8cb800e8189657eb9ac3a6fe0ac9429",
+    "blob": "827e14fef6f52a63704dd1821b8d11d1b4f9f8a6"
+  }
+}

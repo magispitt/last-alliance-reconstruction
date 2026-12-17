@@ -1,0 +1,327 @@
+{
+  "classification": "CONDITIONAL_CASE",
+  "scope": "Central terrain join only; all three Harad territory cases. No crop cap, no new population or accepted army parameters, no Evil total, no actual deployment. C5 map-art proxy is neither actual arable area nor upper limit, includes unknown soil/water. Forest gardens, unmapped tributaries, rainfed and irrigated cultivation not measured. 0.4 t/ha per arable-year borrowed Lower Rhine rotation, not universal yield. Inherited grain net seed but cross-profile definitions differ. For unknown expeditions use civilian-only diagnostic; Mordor Q includes questionable core cereal, unlike earlier arid-core exclusion. No Khazad-dum/Independent terrain aggregate, no inferred zero. Harad institutional cases transfer Egypt nominal quota only; imported military manpower and regional commitment unresolved; population estimate itself derived from feddans, hence two transfers not independent.",
+  "sources": {
+    "terrain": {
+      "ref": "1e5b2c183578299c39b027181cd4a169f250fb5b",
+      "blob": "4574b17d3b3b8c62ab4cb14816e52e61ff822485",
+      "path": "research/proposals/SA3429_scale_terrain_replay_20261203.json"
+    },
+    "institutions": {
+      "ref": "255a10e6c1f6453dc3512feb3c6618cdcd449322",
+      "blob": "2d8765ec2c8c27f31121a15aed24853e8daac21e",
+      "path": "research/proposals/SA3429_lifetime_institutions_demographic_audit_20261204.json"
+    }
+  },
+  "evidence": [
+    {
+      "source": "Fenwick et al., A Medieval Boom in the North-west Sahara, JIA 8.2 (2021), pp140,158",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10134701/",
+      "note": "PDF images inspected pp140/158: oasis labour and trade, Sijilmasa palmery c100km² and Tamdult cultivated >=5km² with 4–6 canals; no cereal-only acreage or population estimate. Not evidence Harad has same oases."
+    },
+    {
+      "source": "Tero Alstola, Judeans in Babylonia (Brill 2020), pp109,182–184",
+      "url": "https://www.academia.edu/41333502/Judeans_in_Babylonia_A_Study_of_Deportees_in_the_Sixth_and_Fifth_Centuries_BCE",
+      "note": "Bow land varying sizes, often multiple coholders, obligations vary and not all serve in person. No constant hectares/archer supported."
+    },
+    {
+      "source": "Amalia Levanoni, The Halqah in the Mamluk Army, MSR XV (2011), pp48–49",
+      "url": "https://doi.org/10.6082/M1DV1H2N",
+      "note": "1315 Egypt 24000 nominal manpower quota, 8932 halqah; 10/24 royal share, 14/24 reserved amirs and halqah, 800 or1200 failed prior muster. PDF extracted text inspected; screenshot inaccessible. Do not interpret revenue grants as personal physical farms or quota as effective expedition."
+    },
+    {
+      "source": "UN Population Bulletin 31–32 (1991), pp84–85, review of Russell 1966",
+      "url": "https://digitallibrary.un.org/record/146942/files/un_1991_population_bulletin_31-32.pdf",
+      "note": "1298/1315 cadastres same 3637000 feddans; Russell assumed 1 person/feddan plus urban allowance, 4–4.2m, explicitly conjectural. PDF text inspected screenshot unavailable."
+    },
+    {
+      "source": "Wakako Kumakura, Sugar to Grains: An Agricultural Shift in Medieval Fayyum, Studies on the History and Culture of the Mamluk Sultanate, pp211–212 n31",
+      "url": "https://dokumen.pub/studies-on-the-history-and-culture-of-the-mamluk-sultanate-12501517-1nbsped-9783737010313-9783847110316.html",
+      "note": "0.6368ha per feddan at later medieval date; applying to 1315 is uncertain. Source confirms Russell 4–4.2m from area/revenue, other estimates differ."
+    }
+  ],
+  "egypt": {
+    "quota": 24000,
+    "halqah": 8932,
+    "feddans": 3637000,
+    "ha_per_feddan_later_medieval": 0.6368,
+    "population_estimates": [
+      4000000,
+      4200000
+    ]
+  },
+  "rows": [
+    {
+      "faction": "Gondor",
+      "territory_km2": 580363.458,
+      "c5_km2": 148534.73772499998,
+      "river_buffer_km2": 206425.151708,
+      "forest_c3_km2": 19228.046771,
+      "net_seed_cereal_t": 3564698.69,
+      "population_proxy": 14325963.609817568,
+      "expedition_sensitivity": 109567.09205286398,
+      "food_test_civilian_only": false,
+      "arable_km2_at_40t_per_km2": 89117.46725,
+      "c5_fraction_needed_for_inherited_output": 0.5999772754504994,
+      "c5_fraction_needed_for_food_55pct": 0.7184953633404946,
+      "c5_fraction_needed_for_food_80pct": 0.49396556229659,
+      "minimum_net_yield_t_ha_if_all_c5_used": 0.23999091018019975,
+      "minimum_non_c5_arable_km2_at_40t": 0,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Arnor",
+      "territory_km2": 550390.857,
+      "c5_km2": 133879.918526,
+      "river_buffer_km2": 157257.216726,
+      "forest_c3_km2": 27920.227047,
+      "net_seed_cereal_t": 1945323.9100000001,
+      "population_proxy": 8184541.688088064,
+      "expedition_sensitivity": 62596.58735519204,
+      "food_test_civilian_only": false,
+      "arable_km2_at_40t_per_km2": 48633.09775,
+      "c5_fraction_needed_for_inherited_output": 0.3632590928157405,
+      "c5_fraction_needed_for_food_55pct": 0.45541474285197914,
+      "c5_fraction_needed_for_food_80pct": 0.3130976357107357,
+      "minimum_net_yield_t_ha_if_all_c5_used": 0.14530363712629618,
+      "minimum_non_c5_arable_km2_at_40t": 0,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Mordor",
+      "territory_km2": 744646.073,
+      "c5_km2": 115291.843129,
+      "river_buffer_km2": 127568.074371,
+      "forest_c3_km2": 740.402372,
+      "net_seed_cereal_t": 1014771.3999999999,
+      "population_proxy": 3501151.951128908,
+      "expedition_sensitivity": null,
+      "food_test_civilian_only": true,
+      "arable_km2_at_40t_per_km2": 25369.284999999996,
+      "c5_fraction_needed_for_inherited_output": 0.22004405785771258,
+      "c5_fraction_needed_for_food_55pct": 0.22565580606379626,
+      "c5_fraction_needed_for_food_80pct": 0.1551383666688599,
+      "minimum_net_yield_t_ha_if_all_c5_used": 0.08801762314308503,
+      "minimum_non_c5_arable_km2_at_40t": 0,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Lindon",
+      "territory_km2": 298351.927,
+      "c5_km2": 65349.994515,
+      "river_buffer_km2": 89134.34815,
+      "forest_c3_km2": 36900.402051,
+      "net_seed_cereal_t": 387581.87,
+      "population_proxy": 1717113.4519974473,
+      "expedition_sensitivity": 99571.21081188763,
+      "food_test_civilian_only": false,
+      "arable_km2_at_40t_per_km2": 9689.54675,
+      "c5_fraction_needed_for_inherited_output": 0.14827157709670388,
+      "c5_fraction_needed_for_food_55pct": 0.19898228306028623,
+      "c5_fraction_needed_for_food_80pct": 0.13680031960394676,
+      "minimum_net_yield_t_ha_if_all_c5_used": 0.05930863083868157,
+      "minimum_non_c5_arable_km2_at_40t": 0,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Greenwood",
+      "territory_km2": 98407.879,
+      "c5_km2": 255.808837,
+      "river_buffer_km2": 8238.429008,
+      "forest_c3_km2": 97706.310156,
+      "net_seed_cereal_t": 131688.55,
+      "population_proxy": 725910.5145532767,
+      "expedition_sensitivity": 42093.775918574305,
+      "food_test_civilian_only": false,
+      "arable_km2_at_40t_per_km2": 3292.21375,
+      "c5_fraction_needed_for_inherited_output": 12.869820247843899,
+      "c5_fraction_needed_for_food_55pct": 21.489609228059454,
+      "c5_fraction_needed_for_food_80pct": 14.774106344290875,
+      "minimum_net_yield_t_ha_if_all_c5_used": 5.14792809913756,
+      "minimum_non_c5_arable_km2_at_40t": 3036.404913,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Lorinand",
+      "territory_km2": 13672.907,
+      "c5_km2": 1972.983769,
+      "river_buffer_km2": 6537.774569,
+      "forest_c3_km2": 7873.0498609999995,
+      "net_seed_cereal_t": 14597.85,
+      "population_proxy": 75595.50084105806,
+      "expedition_sensitivity": 4383.598265984822,
+      "food_test_civilian_only": false,
+      "arable_km2_at_40t_per_km2": 364.94625,
+      "c5_fraction_needed_for_inherited_output": 0.1849717446915297,
+      "c5_fraction_needed_for_food_55pct": 0.2901572394110698,
+      "c5_fraction_needed_for_food_80pct": 0.19948310209511047,
+      "minimum_net_yield_t_ha_if_all_c5_used": 0.07398869787661187,
+      "minimum_non_c5_arable_km2_at_40t": 0,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Imladris",
+      "territory_km2": 8941.838,
+      "c5_km2": 3140.321026,
+      "river_buffer_km2": 3966.267849,
+      "forest_c3_km2": 1119.901353,
+      "net_seed_cereal_t": 30763.719999999998,
+      "population_proxy": 124948.140330983,
+      "expedition_sensitivity": 7245.437164898598,
+      "food_test_civilian_only": false,
+      "arable_km2_at_40t_per_km2": 769.093,
+      "c5_fraction_needed_for_inherited_output": 0.24490903752589782,
+      "c5_fraction_needed_for_food_55pct": 0.3013122053313861,
+      "c5_fraction_needed_for_food_80pct": 0.2071521411653279,
+      "minimum_net_yield_t_ha_if_all_c5_used": 0.09796361501035913,
+      "minimum_non_c5_arable_km2_at_40t": 0,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Harad",
+      "territory_km2": 704154.035,
+      "c5_km2": 63486.741927999996,
+      "river_buffer_km2": 63499.554889,
+      "forest_c3_km2": 42.308738,
+      "net_seed_cereal_t": 894932.29,
+      "population_proxy": 3535830.4648441654,
+      "expedition_sensitivity": null,
+      "food_test_civilian_only": true,
+      "arable_km2_at_40t_per_km2": 22373.30725,
+      "c5_fraction_needed_for_inherited_output": 0.35240912622943327,
+      "c5_fraction_needed_for_food_55pct": 0.41384958878994615,
+      "c5_fraction_needed_for_food_80pct": 0.284521592293088,
+      "minimum_net_yield_t_ha_if_all_c5_used": 0.14096365049177328,
+      "minimum_non_c5_arable_km2_at_40t": 0,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Khand",
+      "territory_km2": 543600.138,
+      "c5_km2": 69427.276233,
+      "river_buffer_km2": 71882.976902,
+      "forest_c3_km2": 0,
+      "net_seed_cereal_t": 1022216.27,
+      "population_proxy": 2950231.6134801977,
+      "expedition_sensitivity": 84472.44363383472,
+      "food_test_civilian_only": false,
+      "arable_km2_at_40t_per_km2": 25555.406750000002,
+      "c5_fraction_needed_for_inherited_output": 0.36808885695350196,
+      "c5_fraction_needed_for_food_55pct": 0.3187438100539025,
+      "c5_fraction_needed_for_food_80pct": 0.21913636941205797,
+      "minimum_net_yield_t_ha_if_all_c5_used": 0.14723554278140077,
+      "minimum_non_c5_arable_km2_at_40t": 0,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Rhun",
+      "territory_km2": 585707.61,
+      "c5_km2": 166333.398429,
+      "river_buffer_km2": 184041.256805,
+      "forest_c3_km2": 15539.676607,
+      "net_seed_cereal_t": 1002238.69,
+      "population_proxy": 3178757.668523495,
+      "expedition_sensitivity": 91015.71102182656,
+      "food_test_civilian_only": false,
+      "arable_km2_at_40t_per_km2": 25055.967249999998,
+      "c5_fraction_needed_for_inherited_output": 0.15063701870250204,
+      "c5_fraction_needed_for_food_55pct": 0.14334869201432615,
+      "c5_fraction_needed_for_food_80pct": 0.09855222575984923,
+      "minimum_net_yield_t_ha_if_all_c5_used": 0.06025480748100082,
+      "minimum_non_c5_arable_km2_at_40t": 0,
+      "actual_cropland": null,
+      "actual_supply": null
+    },
+    {
+      "faction": "Umbar",
+      "territory_km2": 124558.676,
+      "c5_km2": 3130.599203,
+      "river_buffer_km2": 3554.961957,
+      "forest_c3_km2": 2593.637342,
+      "net_seed_cereal_t": 672616.8500000001,
+      "population_proxy": 1877945.0492607069,
+      "expedition_sensitivity": 14362.801950827255,
+      "food_test_civilian_only": false,
+      "arable_km2_at_40t_per_km2": 16815.421250000003,
+      "c5_fraction_needed_for_inherited_output": 5.371310780979587,
+      "c5_fraction_needed_for_food_55pct": 4.4687243849902805,
+      "c5_fraction_needed_for_food_80pct": 3.0722480146808175,
+      "minimum_net_yield_t_ha_if_all_c5_used": 2.1485243123918347,
+      "minimum_non_c5_arable_km2_at_40t": 13684.822047000003,
+      "actual_cropland": null,
+      "actual_supply": null
+    }
+  ],
+  "harad": [
+    {
+      "preset": "Minimal",
+      "population_proxy": 1201814.4513501602,
+      "net_seed_cereal_t": 304183.86,
+      "land_equivalent_ha": 760459.6499999999,
+      "quota_population_transfer": [
+        {
+          "egypt_population": 4000000,
+          "quota": 7210.88670810096,
+          "halqah": 2683.651669864908
+        },
+        {
+          "egypt_population": 4200000,
+          "quota": 6867.5111505723435,
+          "halqah": 2555.858733204674
+        }
+      ],
+      "quota_arable_equivalent_transfer": 7880.269335403991,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Central",
+      "population_proxy": 3535830.4648441654,
+      "net_seed_cereal_t": 894932.29,
+      "land_equivalent_ha": 2237330.725,
+      "quota_population_transfer": [
+        {
+          "egypt_population": 4000000,
+          "quota": 21214.98278906499,
+          "halqah": 7895.509427997022
+        },
+        {
+          "egypt_population": 4200000,
+          "quota": 20204.745513395228,
+          "halqah": 7519.532788568592
+        }
+      ],
+      "quota_arable_equivalent_transfer": 23184.357914814656,
+      "actual_expedition": null
+    },
+    {
+      "preset": "Maximal",
+      "population_proxy": 6558728.345008889,
+      "net_seed_cereal_t": 1660039.3699999999,
+      "land_equivalent_ha": 4150098.4249999993,
+      "quota_population_transfer": [
+        {
+          "egypt_population": 4000000,
+          "quota": 39352.37007005334,
+          "halqah": 14645.64039440485
+        },
+        {
+          "egypt_population": 4200000,
+          "quota": 37478.44768576508,
+          "halqah": 13948.228947052237
+        }
+      ],
+      "quota_arable_equivalent_transfer": 43005.428831675556,
+      "actual_expedition": null
+    }
+  ],
+  "validation": "11 owner joins area tolerance .01km²; 3 Harad presets; dimensional forward check output = C5 area × required fraction ×40 t/km²; actual deployment/supply null. Connector JS only, no CI."
+}

@@ -1,0 +1,1053 @@
+{
+  "classification": "PROPOSED_REFERENCE / CONDITIONAL_CASE",
+  "date": "2026-12-05",
+  "source": {
+    "path": "research/proposals/EVS_LA_continental_harad_and_numenor_capacity_20261205.json",
+    "blob": "4fd6fbdb72991ddc77801ab843ca723ff0827521"
+  },
+  "rulebook": "WotR 2009 supplied PDF printed pp95–96,120–121,132,154,192–195 directly inspected; other unchanged costs inherited from previous equipment audit.",
+  "recommendation": "Equipped melee reference rather than all archers; 25 Haradrim without bows; keep shielded ordinary Mordor Orcs 20 and pike Easterlings 35. No new owner approval yet. Black Numenorean 35 retained as selected Umbar proxy, no all-Rare legal roster implied. Dwarf archer 35 vs melee40, High Elf archer60 vs melee55, Numenorean archer30 vs melee25; no equivalent archer for every profile. Actual army mix later.",
+  "scenarios": [
+    {
+      "name": "EVS original full reference including island",
+      "rows": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 99571.21081188763,
+          "company_cost": 55,
+          "profile": "High Elf Regiment",
+          "method": "SA1693 inherited conditional capacity",
+          "points": 684552.0743317275,
+          "melee_cost": 55,
+          "melee_points": 684552.0743317275
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 28108.158319335533,
+          "company_cost": 55,
+          "profile": "High Elf Regiment",
+          "method": "SA1693 inherited conditional capacity",
+          "points": 193243.5884454318,
+          "melee_cost": 55,
+          "melee_points": 193243.5884454318
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 4383.598265984822,
+          "company_cost": 50,
+          "profile": "Galadhrim Regiment",
+          "method": "SA1693 inherited conditional capacity",
+          "points": 27397.489162405138,
+          "melee_cost": 50,
+          "melee_points": 27397.489162405138
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "method": "SA1693 inherited conditional capacity",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Numenor",
+          "side": "Good",
+          "theatre": "Eriador intervention",
+          "manpower": 28882.75535166888,
+          "company_cost": 25,
+          "profile": "Numenorean Warriors",
+          "method": "Full island reference counted once; pre-fleet mainland pool unknown and excluded from numeric subtotal",
+          "points": 90258.61047396525,
+          "melee_cost": 25,
+          "melee_points": 90258.61047396525
+        },
+        {
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 61127.57969169987,
+          "company_cost": 20,
+          "profile": "Oathsworn Militia",
+          "method": "Full regional inherited proxy x Arnor land comparator; not actual allegiance",
+          "points": 152818.94922924967,
+          "melee_cost": 20,
+          "melee_points": 152818.94922924967
+        },
+        {
+          "faction": "Northmen",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 7238.539628229146,
+          "company_cost": 20,
+          "profile": "Oathsworn Militia",
+          "method": "Full regional inherited proxy x Arnor land comparator",
+          "points": 18096.349070572865,
+          "melee_cost": 20,
+          "melee_points": 18096.349070572865
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 152602.88945522974,
+          "company_cost": 20,
+          "profile": "Mordor Orc Warband",
+          "method": "Full inherited reference, no northern diversion",
+          "points": 381507.22363807436,
+          "melee_cost": 20,
+          "melee_points": 381507.22363807436
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 101239.59023271756,
+          "company_cost": 30,
+          "profile": "Haradrim Warband",
+          "method": "owner-selected whole mapped Harad military-household reference",
+          "points": 379648.46337269084,
+          "melee_cost": 25,
+          "melee_points": 316373.7194772424
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 84472.44363383472,
+          "company_cost": 25,
+          "profile": "Khandish Mercenary Warband",
+          "method": "Full inherited late capacity; Rhun split 50/50, Khand optional",
+          "points": 263976.3863557335,
+          "melee_cost": 25,
+          "melee_points": 263976.3863557335
+        },
+        {
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 8345.250132452476,
+          "company_cost": 25,
+          "profile": "Dunlending Huscarls",
+          "method": "Full regional proxy, hypothetical allegiance",
+          "points": 26078.90666391399,
+          "melee_cost": 25,
+          "melee_points": 26078.90666391399
+        },
+        {
+          "faction": "Men of Eryn Vorn",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 4894.388985825237,
+          "company_cost": 15,
+          "profile": "Wild Men of Dunland",
+          "method": "Full regional proxy, hypothetical allegiance",
+          "points": 9176.97934842232,
+          "melee_cost": 15,
+          "melee_points": 9176.97934842232
+        },
+        {
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 37096.23027784265,
+          "company_cost": 15,
+          "profile": "Wild Men of Dunland",
+          "method": "Broad regional proxy, hypothetical allegiance",
+          "points": 69555.43177095498,
+          "melee_cost": 15,
+          "melee_points": 69555.43177095498
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 6910.616338860848,
+          "company_cost": 20,
+          "profile": "Moria Goblin Warband",
+          "points": 17276.540847152122,
+          "melee_cost": 20,
+          "melee_points": 17276.540847152122
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 28786.085315691373,
+          "company_cost": 20,
+          "profile": "Moria Goblin Warband",
+          "points": 71965.21328922843,
+          "melee_cost": 20,
+          "melee_points": 71965.21328922843
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 91015.71102182656,
+          "company_cost": 35,
+          "profile": "Easterling Cohort",
+          "points": 398193.7357204912,
+          "melee_cost": 35,
+          "melee_points": 398193.7357204912
+        }
+      ],
+      "current": {
+        "Good": {
+          "manpower": 246265.20828489345,
+          "points": 1251133.8917937896
+        },
+        "Evil": {
+          "manpower": 515363.2053942812,
+          "points": 1617378.8810066616
+        }
+      },
+      "melee": {
+        "Good": {
+          "manpower": 246265.20828489345,
+          "points": 1251133.8917937896
+        },
+        "Evil": {
+          "manpower": 515363.2053942812,
+          "points": 1554104.1371112133
+        }
+      }
+    },
+    {
+      "name": "EVS expanded pre-Ciryatur",
+      "rows": [
+        {
+          "faction": "Lindon",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 99571.21081188763,
+          "company_cost": 55,
+          "profile": "High Elf Regiment",
+          "method": "SA1693 inherited conditional capacity",
+          "points": 684552.0743317275,
+          "melee_cost": 55,
+          "melee_points": 684552.0743317275
+        },
+        {
+          "faction": "Eregion",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 28108.158319335533,
+          "company_cost": 55,
+          "profile": "High Elf Regiment",
+          "method": "SA1693 inherited conditional capacity",
+          "points": 193243.5884454318,
+          "melee_cost": 55,
+          "melee_points": 193243.5884454318
+        },
+        {
+          "faction": "Lorinand",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 4383.598265984822,
+          "company_cost": 50,
+          "profile": "Galadhrim Regiment",
+          "method": "SA1693 inherited conditional capacity",
+          "points": 27397.489162405138,
+          "melee_cost": 50,
+          "melee_points": 27397.489162405138
+        },
+        {
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "method": "SA1693 inherited conditional capacity",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Mainland Numenoreans",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 2750,
+          "company_cost": 25,
+          "profile": "Numenorean Warriors",
+          "method": "Full island reference counted once; pre-fleet mainland pool unknown and excluded from numeric subtotal",
+          "points": 8593.75,
+          "melee_cost": 25,
+          "melee_points": 8593.75
+        },
+        {
+          "faction": "Native Eriador Men",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 61127.57969169987,
+          "company_cost": 20,
+          "profile": "Oathsworn Militia",
+          "method": "Full regional inherited proxy x Arnor land comparator; not actual allegiance",
+          "points": 152818.94922924967,
+          "melee_cost": 20,
+          "melee_points": 152818.94922924967
+        },
+        {
+          "faction": "Northmen",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 7238.539628229146,
+          "company_cost": 20,
+          "profile": "Oathsworn Militia",
+          "method": "Full regional inherited proxy x Arnor land comparator",
+          "points": 18096.349070572865,
+          "melee_cost": 20,
+          "melee_points": 18096.349070572865
+        },
+        {
+          "faction": "Mordor",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 152602.88945522974,
+          "company_cost": 20,
+          "profile": "Mordor Orc Warband",
+          "method": "Full inherited reference, no northern diversion",
+          "points": 381507.22363807436,
+          "melee_cost": 20,
+          "melee_points": 381507.22363807436
+        },
+        {
+          "faction": "Harad",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 101239.59023271756,
+          "company_cost": 30,
+          "profile": "Haradrim Warband",
+          "method": "owner-selected whole mapped Harad military-household reference",
+          "points": 379648.46337269084,
+          "melee_cost": 25,
+          "melee_points": 316373.7194772424
+        },
+        {
+          "faction": "Khand",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 84472.44363383472,
+          "company_cost": 25,
+          "profile": "Khandish Mercenary Warband",
+          "method": "Full inherited late capacity; Rhun split 50/50, Khand optional",
+          "points": 263976.3863557335,
+          "melee_cost": 25,
+          "melee_points": 263976.3863557335
+        },
+        {
+          "faction": "Dunlending ancestors",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 8345.250132452476,
+          "company_cost": 25,
+          "profile": "Dunlending Huscarls",
+          "method": "Full regional proxy, hypothetical allegiance",
+          "points": 26078.90666391399,
+          "melee_cost": 25,
+          "melee_points": 26078.90666391399
+        },
+        {
+          "faction": "Men of Eryn Vorn",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 4894.388985825237,
+          "company_cost": 15,
+          "profile": "Wild Men of Dunland",
+          "method": "Full regional proxy, hypothetical allegiance",
+          "points": 9176.97934842232,
+          "melee_cost": 15,
+          "melee_points": 9176.97934842232
+        },
+        {
+          "faction": "White Mountains and Calenardhon",
+          "side": "Evil",
+          "theatre": "Eriador",
+          "manpower": 32967.63384548566,
+          "company_cost": 15,
+          "profile": "Wild Men of Dunland",
+          "method": "Broad regional proxy, hypothetical allegiance",
+          "points": 61814.313460285615,
+          "melee_cost": 15,
+          "melee_points": 61814.313460285615
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 6910.616338860848,
+          "company_cost": 20,
+          "profile": "Moria Goblin Warband",
+          "points": 17276.540847152122,
+          "melee_cost": 20,
+          "melee_points": 17276.540847152122
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 28786.085315691373,
+          "company_cost": 20,
+          "profile": "Moria Goblin Warband",
+          "points": 71965.21328922843,
+          "melee_cost": 20,
+          "melee_points": 71965.21328922843
+        },
+        {
+          "faction": "Rhun",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 91015.71102182656,
+          "company_cost": 35,
+          "profile": "Easterling Cohort",
+          "points": 398193.7357204912,
+          "melee_cost": 35,
+          "melee_points": 398193.7357204912
+        },
+        {
+          "faction": "Greenwood",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 42093.77634632233,
+          "company_cost": 45,
+          "points": 236777.4919480631,
+          "melee_cost": 45,
+          "melee_points": 236777.4919480631
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 4084.357579215774,
+          "company_cost": 40,
+          "points": 20421.78789607887,
+          "melee_cost": 40,
+          "melee_points": 20421.78789607887
+        },
+        {
+          "faction": "Calenardhon allies",
+          "side": "Good",
+          "theatre": "Eriador",
+          "manpower": 4128.596432356991,
+          "company_cost": 20,
+          "points": 10321.491080892476,
+          "melee_cost": 20,
+          "melee_points": 10321.491080892476
+        }
+      ],
+      "current": {
+        "Good": {
+          "manpower": 270439.18329111964,
+          "points": 1436989.8022448586
+        },
+        "Evil": {
+          "manpower": 511234.6089619241,
+          "points": 1609637.7626959924
+        }
+      },
+      "melee": {
+        "Good": {
+          "manpower": 270439.18329111964,
+          "points": 1436989.8022448586
+        },
+        "Evil": {
+          "manpower": 511234.6089619241,
+          "points": 1546363.018800544
+        }
+      }
+    },
+    {
+      "name": "LA expanded all Eastern Dwarves hypothetical",
+      "rows": [
+        {
+          "preset": "Central",
+          "faction": "Arnor",
+          "side": "Good",
+          "manpower": 66021.96961724373,
+          "company_cost": 25,
+          "profile": "Warriors of Arnor",
+          "points": 206318.65505388664,
+          "melee_cost": 25,
+          "melee_points": 206318.65505388664
+        },
+        {
+          "preset": "Central",
+          "faction": "Gondor",
+          "side": "Good",
+          "manpower": 115562.77311919506,
+          "company_cost": 25,
+          "profile": "Númenórean Warriors",
+          "points": 361133.6659974846,
+          "melee_cost": 25,
+          "melee_points": 361133.6659974846
+        },
+        {
+          "preset": "Central",
+          "faction": "Greenwood",
+          "side": "Good",
+          "manpower": 42093.775918574305,
+          "company_cost": 45,
+          "profile": "Wood Elf Warband",
+          "points": 236777.48954198047,
+          "melee_cost": 45,
+          "melee_points": 236777.48954198047
+        },
+        {
+          "preset": "Central",
+          "faction": "Harad",
+          "side": "Evil",
+          "manpower": 101239.59023271756,
+          "company_cost": 30,
+          "profile": "Haradrim Warband",
+          "points": 379648.46337269084,
+          "method": "owner-selected whole mapped Harad military-household reference",
+          "melee_cost": 25,
+          "melee_points": 316373.7194772424
+        },
+        {
+          "preset": "Central",
+          "faction": "Imladris",
+          "side": "Good",
+          "manpower": 7245.437164898598,
+          "company_cost": 55,
+          "profile": "High Elf Regiment",
+          "points": 49812.38050867786,
+          "melee_cost": 55,
+          "melee_points": 49812.38050867786
+        },
+        {
+          "preset": "Central",
+          "faction": "Khand",
+          "side": "Evil",
+          "manpower": 84472.44363383472,
+          "company_cost": 25,
+          "profile": "Khandish Mercenary Warband",
+          "points": 263976.3863557335,
+          "melee_cost": 25,
+          "melee_points": 263976.3863557335
+        },
+        {
+          "preset": "Central",
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "manpower": 5651.122499969872,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.612499849358,
+          "melee_cost": 40,
+          "melee_points": 28255.612499849358
+        },
+        {
+          "preset": "Central",
+          "faction": "Lindon",
+          "side": "Good",
+          "manpower": 99571.21081188763,
+          "company_cost": 55,
+          "profile": "High Elf Regiment",
+          "points": 684552.0743317275,
+          "melee_cost": 55,
+          "melee_points": 684552.0743317275
+        },
+        {
+          "preset": "Central",
+          "faction": "Lorinand",
+          "side": "Good",
+          "manpower": 4383.598265984822,
+          "company_cost": 50,
+          "profile": "Galadhrim Regiment",
+          "points": 27397.489162405138,
+          "melee_cost": 50,
+          "melee_points": 27397.489162405138
+        },
+        {
+          "preset": "Central",
+          "faction": "Mordor",
+          "side": "Evil",
+          "manpower": 152602.88945522974,
+          "company_cost": 20,
+          "profile": "Mordor Orc Warband",
+          "points": 381507.22363807436,
+          "melee_cost": 20,
+          "melee_points": 381507.22363807436
+        },
+        {
+          "preset": "Central",
+          "faction": "Rhun",
+          "side": "Evil",
+          "manpower": 91015.71102182656,
+          "company_cost": 35,
+          "profile": "Easterling Cohort",
+          "points": 398193.7357204912,
+          "melee_cost": 35,
+          "melee_points": 398193.7357204912
+        },
+        {
+          "preset": "Central",
+          "faction": "Umbar",
+          "side": "Evil",
+          "manpower": 15148.756730703035,
+          "company_cost": 35,
+          "profile": "Corsair Raiding Party",
+          "points": 66275.81069682578,
+          "melee_cost": 35,
+          "melee_points": 66275.81069682578
+        },
+        {
+          "war": "LA",
+          "sector": "NE03",
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "status": "ADD_CONDITIONAL_CAPACITY",
+          "proxy_population": 782561.9557369545,
+          "rate": 0.008066666666666668,
+          "company_cost": 20,
+          "manpower": 6312.666442944767,
+          "points": 15781.666107361918,
+          "note": "UT III.I attests allies in victory; entire sector commitment not proven. Oathsworn Militia reference.",
+          "melee_cost": 20,
+          "melee_points": 15781.666107361918
+        },
+        {
+          "war": "LA",
+          "sector": "NE04",
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "status": "OPTIONAL",
+          "proxy_population": 114777.66759723704,
+          "rate": 0.008066666666666668,
+          "company_cost": 20,
+          "manpower": 925.873185284379,
+          "points": 2314.6829632109475,
+          "note": "Northern alliance attested EVS, no distinct LA muster. Same population proxy not propagated from EVS.",
+          "melee_cost": 20,
+          "melee_points": 2314.6829632109475
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "theatre": "West",
+          "manpower": 4084.3575792157735,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 20421.787896078866,
+          "melee_cost": 40,
+          "melee_points": 20421.787896078866
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 6910.616338860848,
+          "company_cost": 20,
+          "profile": "Moria Goblin Warband",
+          "points": 17276.540847152122,
+          "melee_cost": 20,
+          "melee_points": 17276.540847152122
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 28786.085315691373,
+          "company_cost": 20,
+          "profile": "Moria Goblin Warband",
+          "points": 71965.21328922843,
+          "melee_cost": 20,
+          "melee_points": 71965.21328922843
+        },
+        {
+          "faction": "Eastern Dwarves",
+          "side": "Evil",
+          "manpower": 28050.29839373774,
+          "company_cost": 40,
+          "points": 140251.49196868867,
+          "status": "hypothetical full commitment, not canonical",
+          "melee_cost": 40,
+          "melee_points": 140251.49196868867
+        }
+      ],
+      "current": {
+        "Good": {
+          "manpower": 363155.02874925727,
+          "points": 1689276.7247829547
+        },
+        "Evil": {
+          "manpower": 508226.3911226016,
+          "points": 1719094.8658888852
+        }
+      },
+      "melee": {
+        "Good": {
+          "manpower": 363155.02874925727,
+          "points": 1689276.7247829547
+        },
+        "Evil": {
+          "manpower": 508226.3911226016,
+          "points": 1655820.1219934365
+        }
+      }
+    },
+    {
+      "name": "LA expanded without Eastern Dwarves",
+      "rows": [
+        {
+          "preset": "Central",
+          "faction": "Arnor",
+          "side": "Good",
+          "manpower": 66021.96961724373,
+          "company_cost": 25,
+          "profile": "Warriors of Arnor",
+          "points": 206318.65505388664,
+          "melee_cost": 25,
+          "melee_points": 206318.65505388664
+        },
+        {
+          "preset": "Central",
+          "faction": "Gondor",
+          "side": "Good",
+          "manpower": 115562.77311919506,
+          "company_cost": 25,
+          "profile": "Númenórean Warriors",
+          "points": 361133.6659974846,
+          "melee_cost": 25,
+          "melee_points": 361133.6659974846
+        },
+        {
+          "preset": "Central",
+          "faction": "Greenwood",
+          "side": "Good",
+          "manpower": 42093.775918574305,
+          "company_cost": 45,
+          "profile": "Wood Elf Warband",
+          "points": 236777.48954198047,
+          "melee_cost": 45,
+          "melee_points": 236777.48954198047
+        },
+        {
+          "preset": "Central",
+          "faction": "Harad",
+          "side": "Evil",
+          "manpower": 101239.59023271756,
+          "company_cost": 30,
+          "profile": "Haradrim Warband",
+          "points": 379648.46337269084,
+          "method": "owner-selected whole mapped Harad military-household reference",
+          "melee_cost": 25,
+          "melee_points": 316373.7194772424
+        },
+        {
+          "preset": "Central",
+          "faction": "Imladris",
+          "side": "Good",
+          "manpower": 7245.437164898598,
+          "company_cost": 55,
+          "profile": "High Elf Regiment",
+          "points": 49812.38050867786,
+          "melee_cost": 55,
+          "melee_points": 49812.38050867786
+        },
+        {
+          "preset": "Central",
+          "faction": "Khand",
+          "side": "Evil",
+          "manpower": 84472.44363383472,
+          "company_cost": 25,
+          "profile": "Khandish Mercenary Warband",
+          "points": 263976.3863557335,
+          "melee_cost": 25,
+          "melee_points": 263976.3863557335
+        },
+        {
+          "preset": "Central",
+          "faction": "Khazad-dum",
+          "side": "Good",
+          "manpower": 5651.122499969872,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.612499849358,
+          "melee_cost": 40,
+          "melee_points": 28255.612499849358
+        },
+        {
+          "preset": "Central",
+          "faction": "Lindon",
+          "side": "Good",
+          "manpower": 99571.21081188763,
+          "company_cost": 55,
+          "profile": "High Elf Regiment",
+          "points": 684552.0743317275,
+          "melee_cost": 55,
+          "melee_points": 684552.0743317275
+        },
+        {
+          "preset": "Central",
+          "faction": "Lorinand",
+          "side": "Good",
+          "manpower": 4383.598265984822,
+          "company_cost": 50,
+          "profile": "Galadhrim Regiment",
+          "points": 27397.489162405138,
+          "melee_cost": 50,
+          "melee_points": 27397.489162405138
+        },
+        {
+          "preset": "Central",
+          "faction": "Mordor",
+          "side": "Evil",
+          "manpower": 152602.88945522974,
+          "company_cost": 20,
+          "profile": "Mordor Orc Warband",
+          "points": 381507.22363807436,
+          "melee_cost": 20,
+          "melee_points": 381507.22363807436
+        },
+        {
+          "preset": "Central",
+          "faction": "Rhun",
+          "side": "Evil",
+          "manpower": 91015.71102182656,
+          "company_cost": 35,
+          "profile": "Easterling Cohort",
+          "points": 398193.7357204912,
+          "melee_cost": 35,
+          "melee_points": 398193.7357204912
+        },
+        {
+          "preset": "Central",
+          "faction": "Umbar",
+          "side": "Evil",
+          "manpower": 15148.756730703035,
+          "company_cost": 35,
+          "profile": "Corsair Raiding Party",
+          "points": 66275.81069682578,
+          "melee_cost": 35,
+          "melee_points": 66275.81069682578
+        },
+        {
+          "war": "LA",
+          "sector": "NE03",
+          "faction": "Anduin Vales Men",
+          "side": "Good",
+          "status": "ADD_CONDITIONAL_CAPACITY",
+          "proxy_population": 782561.9557369545,
+          "rate": 0.008066666666666668,
+          "company_cost": 20,
+          "manpower": 6312.666442944767,
+          "points": 15781.666107361918,
+          "note": "UT III.I attests allies in victory; entire sector commitment not proven. Oathsworn Militia reference.",
+          "melee_cost": 20,
+          "melee_points": 15781.666107361918
+        },
+        {
+          "war": "LA",
+          "sector": "NE04",
+          "faction": "Other Rhovanion Northmen",
+          "side": "Good",
+          "status": "OPTIONAL",
+          "proxy_population": 114777.66759723704,
+          "rate": 0.008066666666666668,
+          "company_cost": 20,
+          "manpower": 925.873185284379,
+          "points": 2314.6829632109475,
+          "note": "Northern alliance attested EVS, no distinct LA muster. Same population proxy not propagated from EVS.",
+          "melee_cost": 20,
+          "melee_points": 2314.6829632109475
+        },
+        {
+          "faction": "Iron Hills",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Northern Longbeards",
+          "side": "Good",
+          "theatre": "North",
+          "manpower": 5651.122072029177,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 28255.61036014588,
+          "melee_cost": 40,
+          "melee_points": 28255.61036014588
+        },
+        {
+          "faction": "Blue Mountains Dwarves",
+          "side": "Good",
+          "theatre": "West",
+          "manpower": 4084.3575792157735,
+          "company_cost": 40,
+          "profile": "Dwarf Warrior Kinband",
+          "points": 20421.787896078866,
+          "melee_cost": 40,
+          "melee_points": 20421.787896078866
+        },
+        {
+          "faction": "Iron Hills Orcs",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 6910.616338860848,
+          "company_cost": 20,
+          "profile": "Moria Goblin Warband",
+          "points": 17276.540847152122,
+          "melee_cost": 20,
+          "melee_points": 17276.540847152122
+        },
+        {
+          "faction": "Northern mountain Orcs",
+          "side": "Evil",
+          "theatre": "North",
+          "manpower": 28786.085315691373,
+          "company_cost": 20,
+          "profile": "Moria Goblin Warband",
+          "points": 71965.21328922843,
+          "melee_cost": 20,
+          "melee_points": 71965.21328922843
+        }
+      ],
+      "current": {
+        "Good": {
+          "manpower": 363155.02874925727,
+          "points": 1689276.7247829547
+        },
+        "Evil": {
+          "manpower": 480176.0927288638,
+          "points": 1578843.3739201964
+        }
+      },
+      "melee": {
+        "Good": {
+          "manpower": 363155.02874925727,
+          "points": 1689276.7247829547
+        },
+        "Evil": {
+          "manpower": 480176.0927288638,
+          "points": 1515568.6300247477
+        }
+      }
+    }
+  ],
+  "exploratory": {
+    "currentNorth": {
+      "Good": {
+        "manpower": 60634.56011860983,
+        "points": 311385.06173892773
+      },
+      "Evil": {
+        "manpower": 90306.12826764816,
+        "points": 328157.9955686753
+      }
+    },
+    "currentEriador": {
+      "Good": {
+        "manpower": 209804.6231725098,
+        "points": 1125604.7405059312
+      },
+      "Evil": {
+        "manpower": 420928.480694276,
+        "points": 1281479.7671273171
+      }
+    },
+    "meleeNorth": {
+      "Good": {
+        "manpower": 60634.56011860983,
+        "points": 311385.06173892773
+      },
+      "Evil": {
+        "manpower": 90306.12826764816,
+        "points": 328157.9955686753
+      }
+    },
+    "meleeEriador": {
+      "Good": {
+        "manpower": 209804.6231725098,
+        "points": 1125604.7405059312
+      },
+      "Evil": {
+        "manpower": 420928.480694276,
+        "points": 1218205.0232318686
+      }
+    }
+  },
+  "limitations": "Prior exploratory coalition remains unadopted; pre-Ciryatur includes 2750 island-origin mainland troops, no relief double count. LA Eastern Dwarves hypothetical, Oathbreaker deduction pending. No new manpower changes or CI."
+}

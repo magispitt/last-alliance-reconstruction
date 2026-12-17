@@ -1,0 +1,119 @@
+{
+  "classification": "PROPOSED_GAMEPLAY_REFERENCE_CHANGE / SENSITIVITY",
+  "date": "2026-12-05",
+  "sources": [
+    {
+      "path": "research/proposals/EVS_LA_equality_ceiling_orc_allocation_20261205.json",
+      "blob": "86d507eb3d6e6ee301f29b6315e40bd19ce5785c"
+    },
+    {
+      "path": "research/proposals/SA3429_eastern_dwarves_all_evil_sensitivity_20261205.json",
+      "blob": "45141e229906db02438fb38bf456e2b22a1427fb"
+    },
+    {
+      "source": "Games Workshop War of the Ring (2009), supplied 17 War of the Ring.pdf, printed pp154,193,197, visually inspected local scan",
+      "profiles": {
+        "Mordor": {
+          "cost": 15,
+          "shield": 20,
+          "common": true,
+          "F": 3,
+          "S": 3,
+          "D": 3,
+          "mobRule": true
+        },
+        "Morannon": {
+          "cost": 20,
+          "shield": 25,
+          "common": true,
+          "F": 3,
+          "S": 4,
+          "D": 5,
+          "mobRule": false
+        },
+        "Corsair": {
+          "cost": 25,
+          "common": true
+        },
+        "BlackNumenorean": {
+          "cost": 35,
+          "rare": true,
+          "F": 4,
+          "S": 3,
+          "D": "5(7)",
+          "terror": true
+        }
+      }
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Umbar",
+      "note": "SA King's Men colony; fortified 2280; later Corsair state after Kin-strife."
+    },
+    {
+      "url": "https://www.warhammer-community.com/en-gb/articles/YckURLlw/are-you-a-budding-megalomaniac-heres-why-mordor-is-the-faction-for-you/",
+      "note": "Morannon stronger and better equipped than ordinary Orcs."
+    },
+    {
+      "url": "https://www.encyclopedia-of-arda.com/u/uruks.php",
+      "note": "Appendix A dates first appearance of great black Uruks to TA2475; Morannon profile not necessarily same as Uruk; Second Age analogue only."
+    }
+  ],
+  "assumptions": "Umbar 35-point Black Numenorean Regiment proposed working conversion, not actual ethnic share or all-Rare roster. Mordor alternatives 15–20 weighted company cost; ordinary Orc shield upgrade also costs 20, different combat rules. Regional Orcs remain unchanged. Manpower, Good, Rhun split unchanged. All-Eastern Dwarf case hypothetical. No adoption of Morannon share, no frozen changes.",
+  "mordorManpower": 152602.88945522974,
+  "umbarManpower": 15148.756730703035,
+  "umbarOld": 47339.86478344698,
+  "umbarNew": 66275.81069682578,
+  "umbarDelta": 18935.945913378793,
+  "cases": [
+    {
+      "morannonShare": 0,
+      "meanMordorCompanyCost": 15,
+      "mordorPoints": 286130.41772855574,
+      "EVSEvil": 1126298.1835310757,
+      "LAEvil": 1087762.6764446103,
+      "LAEvilAllEastern": 1228014.1684132991,
+      "EVSEriadorPreFleetEvil": 888712.4097628654
+    },
+    {
+      "morannonShare": 0.25,
+      "meanMordorCompanyCost": 16.25,
+      "mordorPoints": 309974.6192059354,
+      "EVSEvil": 1150142.3850084553,
+      "LAEvil": 1111606.87792199,
+      "LAEvilAllEastern": 1251858.3698906787,
+      "EVSEriadorPreFleetEvil": 912556.611240245
+    },
+    {
+      "morannonShare": 0.5,
+      "meanMordorCompanyCost": 17.5,
+      "mordorPoints": 333818.82068331505,
+      "EVSEvil": 1173986.586485835,
+      "LAEvil": 1135451.0793993697,
+      "LAEvilAllEastern": 1275702.5713680582,
+      "EVSEriadorPreFleetEvil": 936400.8127176247
+    },
+    {
+      "morannonShare": 0.75,
+      "meanMordorCompanyCost": 18.75,
+      "mordorPoints": 357663.0221606947,
+      "EVSEvil": 1197830.7879632146,
+      "LAEvil": 1159295.2808767492,
+      "LAEvilAllEastern": 1299546.7728454378,
+      "EVSEriadorPreFleetEvil": 960245.0141950044
+    },
+    {
+      "morannonShare": 1,
+      "meanMordorCompanyCost": 20,
+      "mordorPoints": 381507.22363807436,
+      "EVSEvil": 1221674.9894405943,
+      "LAEvil": 1183139.482354129,
+      "LAEvilAllEastern": 1323390.9743228178,
+      "EVSEriadorPreFleetEvil": 984089.215672384
+    }
+  ],
+  "good": {
+    "EVS": 1248394.1428775492,
+    "LA": 1660228.365917605
+  },
+  "validation": "Recomputed exact source manpower x cost/8; monotonic sensitivity and readback; no CI."
+}
