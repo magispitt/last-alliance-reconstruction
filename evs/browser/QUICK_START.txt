@@ -1,3 +1,7 @@
+EVS v77a — performance and validation update
+
+Extract EVS-v77a-offline.zip and open index.html. Import existing v76a/v75a campaign saves normally; the save format has not changed. A first import still replays and validates the journal. Repeated imports with the same verified history prefix can be faster in the same session. Preview/commit controls, diplomacy, campaign operations, logistics and battle handoff are unchanged.
+
 EVS v68a — Automated logistics
 
 EVS v68a — Campaign command milestone 1

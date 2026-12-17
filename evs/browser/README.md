@@ -1,3 +1,7 @@
+# EVS v77a - Campaign engine efficiency (consolidation steps 3–5)
+
+Same campaign rules, reference data and save format as v76a. Verified journal prefixes are privately retained within the current session; imported saves are still reconstructed and checked. Freight chains apply atomically with the original per-edge and per-leg conservation/permission checks. Calculation-scoped network indexes and route caches reduce repeated search, and are discarded or invalidated when the physical/access state changes. The engine does not raise food production, transport ratings or army counts. See the v77a run report and benchmark workflow; step 6 (player-loop simplification) is not included.
+
 # EVS v76a — Consolidated campaign play controls
 
 Preview-first right-click marching, optional quick orders with bounded Undo, clear access and supply status, explicit referee approval for changes to war and transit, automatically proposed source-priced tabletop rosters and printable sheets. Existing laws, terrain, rates, historical data and v75a campaign acceptance remain unchanged. Includes the report cache and privately trusted immutable roster journal entries; external frozen inputs are copied before reuse. The printable table scale is an explicit gameplay parameter, not a campaign loss conversion. See QUICK_START.txt.

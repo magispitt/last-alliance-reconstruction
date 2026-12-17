@@ -1,4 +1,4 @@
-/* EVS v76a: campaign facade over statically linked browser modules and local reference data. */
+/* EVS v77a: campaign facade over statically linked browser modules and local reference data. */
 (function(){
  "use strict";
  const modules=Object.create(null),data=Object.create(null);
@@ -40,6 +40,7 @@
   return C.create(S.replay(ledger,refs,d));
  }
  function order(w,input){const {C,ledger,refs}=init();return C.order(w,ledger,refs,input)}
+ function resourceBatch(w,inputs){const {C,ledger,refs}=init();return C.resourceBatch(w,ledger,refs,inputs)}
  function runVerification(){const {ledger,refs}=init();return modules["verify_v55b.cjs"](moduleAPI,ledger,refs,source)}
- globalThis.EVS=Object.freeze({version:"v76a",open,resume,order,serialize:w=>JSON.stringify(w),context:init,module:moduleAPI,runVerification});
+ globalThis.EVS=Object.freeze({version:"v77a",open,resume,order,resourceBatch,serialize:w=>JSON.stringify(w),context:init,module:moduleAPI,runVerification});
 })();

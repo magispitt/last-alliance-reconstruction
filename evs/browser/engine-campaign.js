@@ -864,8 +864,8 @@ const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:
 const defaults={monthDays:30,movement:30,terrainCost:terrain,roadCost:1,personFood:1,creatureFood:2,hardwareFood:0,attritionPermille:20,freightRange:12,edgeFreight:100000};
 const hexId=(q,r)=>q+","+r,dist=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));
 const indexes=new WeakMap(),places=new WeakMap(),verifiedHexes=new WeakMap(),verifiedPermissions=new WeakMap(),verifiedRosters=new WeakSet();
-function ix(a){if(!Object.isFrozen(a))return new Map(a.map(x=>[x.id,x]));let m=indexes.get(a);if(!m){m=new Map(a.map(x=>[x.id,x]));indexes.set(a,m)}return m}
-const find=(a,id)=>Object.isFrozen(a)?ix(a).get(id):a.find(x=>x.id===id),H=(s,id)=>find(s.hexes,id),G=(s,id)=>find(s.groups,id),D=(s,id)=>find(s.sites,id),C=(s,id)=>find(s.roster.cohorts,id),L=(s,id)=>find(s.roster.lots,id);
+function ix(a){if(!trustedFrozen.has(a))return new Map(a.map(x=>[x.id,x]));let m=indexes.get(a);if(!m){m=new Map(a.map(x=>[x.id,x]));indexes.set(a,m)}return m}
+const find=(a,id)=>trustedFrozen.has(a)?ix(a).get(id):a.find(x=>x.id===id),H=(s,id)=>find(s.hexes,id),G=(s,id)=>find(s.groups,id),D=(s,id)=>find(s.sites,id),C=(s,id)=>find(s.roster.cohorts,id),L=(s,id)=>find(s.roster.lots,id);
 const groupPlace=id=>"group:"+id,sitePlace=id=>"site:"+id,fieldPlace=id=>"field:"+id;
 function screenMap(csv){
  let rows=csv.trim().split(/\r?\n/);ok(rows.shift()==="column,row,terrain","unexpected terrain screen header");
@@ -883,7 +883,7 @@ const friendly=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="allied";
 // Explicit neutral supply access permits manual transfers; automatic monthly draws remain allied-only.
 const supplyFriend=(s,a,b)=>friendly(s,a,b)||a!==null&&b!==null&&!hostile(s,a,b)&&s.permissions.some(p=>p.actor===a&&p.owner===b&&p.supply);
 function access(s,a,h,freight=false){return h.owner===a||friendly(s,a,h.owner)||h.owner===null&&!freight||!freight&&hostile(s,a,h.owner)||s.permissions.some(p=>p.actor===a&&p.owner===h.owner&&(freight?p.supply:p.transit))}
-function lotsAt(s,p){let a=s.roster.lots;if(!Object.isFrozen(a))return a.filter(l=>l.place===p);let m=places.get(a);if(!m){m=new Map();for(let l of a){let v=m.get(l.place)??[];v.push(l);m.set(l.place,v)}places.set(a,m)}return m.get(p)??[]}
+function lotsAt(s,p){let a=s.roster.lots;if(!trustedFrozen.has(a))return a.filter(l=>l.place===p);let m=places.get(a);if(!m){m=new Map();for(let l of a){let v=m.get(l.place)??[];v.push(l);m.set(l.place,v)}places.set(a,m)}return m.get(p)??[]}
 function groupLots(s,id){return lotsAt(s,groupPlace(id))}
 const aboard=l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status);
 function lotDemand(s,ls){return sum(ls.filter(aboard),l=>{let c=C(s,l.cohortId);return l.quantity*(c.domain==="personnel"?s.rules.personFood:c.domain==="creature"?s.rules.creatureFood:c.domain==="hardware"?s.rules.hardwareFood:0)})}
@@ -899,9 +899,25 @@ function location(s,p){if(!p)return null;if(p.startsWith("group:"))return G(s,p.
 function validRelation(s,x){return txt(x.a)&&txt(x.b)&&x.a!==x.b&&s.factions.includes(x.a)&&s.factions.includes(x.b)&&["hostile","allied","neutral"].includes(x.kind)}
 const released=(s,owner)=>s.turn>=(s.genesis.releaseTurn?.[owner]??0);
 const foodTotal=s=>sum(s.sites,x=>x.stock)+sum(s.groups,x=>x.stock);
+const journalMeta=new WeakMap();
+function orderNumber(id){if(typeof id!=="string"||!/^order-[1-9][0-9]*$/.test(id))return 0;let n=Number(id.slice(6));return Number.isSafeInteger(n)?n:0}
+function journalFacts(events){
+ const memo=journalMeta.get(events);if(memo)return memo;
+ ok(Array.isArray(events),"duplicate strategic identity");
+ let ids=new Set(),lastTurn=-Infinity,maxOrder=0;
+ for(let e of events){ok(txt(e.id)&&!ids.has(e.id),"duplicate strategic identity");ids.add(e.id);ok(e.turn>=lastTurn&&txt(e.reason),"bad strategic journal");lastTurn=e.turn;maxOrder=Math.max(maxOrder,orderNumber(e.id))}
+ return {lastTurn,maxOrder}
+}
+function hasEventId(s,id){const n=orderNumber(id),meta=journalMeta.get(s.events);return n&&meta&&n>meta.maxOrder?false:s.events.some(e=>e.id===id)}
+function completeJournal(t,s){
+ const prior=journalFacts(s.events);let {lastTurn,maxOrder}=prior;
+ for(let i=s.events.length;i<t.events.length;i++){let e=t.events[i];ok(e.turn>=lastTurn&&e.turn<=t.turn&&txt(e.id)&&txt(e.reason),"bad strategic journal");lastTurn=e.turn;maxOrder=Math.max(maxOrder,orderNumber(e.id));deepFreeze(e)}
+ Object.freeze(t.events);trustedFrozen.add(t.events);journalMeta.set(t.events,{lastTurn,maxOrder});
+}
+function trustedImmutable(x){return !!x&&typeof x==="object"&&trustedFrozen.has(x)}
 function validate(s){
  ok(s?.schema==="EVS-strategy-v1"&&["setup","orders"].includes(s.phase)&&nat(s.turn)&&s.day===s.roster.day&&s.day===s.genesis.roster.day+s.turn*s.rules.monthDays,"bad calendar");if(!verifiedRosters.has(s.roster)){U.validate(s.roster);if(trustedFrozen.has(s.roster))verifiedRosters.add(s.roster)}
- for(let a of [s.sites,s.groups,s.sieges,s.engagements,s.events])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"duplicate strategic identity");
+ for(let a of [s.sites,s.groups,s.sieges,s.engagements])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"duplicate strategic identity");
  ok(new Set(s.factions).size===s.factions.length&&s.factions.every(txt),"invalid factions");
  let hexSignature=JSON.stringify([s.factions,Object.keys(s.rules.terrainCost).sort()]);if(verifiedHexes.get(s.hexes)!==hexSignature){ok(Array.isArray(s.hexes)&&new Set(s.hexes.map(h=>h.id)).size===s.hexes.length&&s.hexes.every(h=>txt(h.id)),"duplicate strategic identity");ok(s.hexes.every(h=>Number.isSafeInteger(h.q)&&Number.isSafeInteger(h.r)&&h.id===hexId(h.q,h.r)&&Object.hasOwn(s.rules.terrainCost,h.terrain)&&(h.owner===null||s.factions.includes(h.owner))),"invalid hex");if(trustedFrozen.has(s.hexes))verifiedHexes.set(s.hexes,hexSignature)}
  const hexBy=ix(s.hexes),groupBy=new Map(s.groups.map(g=>[g.id,g])),siteBy=new Map(s.sites.map(d=>[d.id,d]));
@@ -913,7 +929,7 @@ function validate(s){
  for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
  for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
- ok(s.events.every((e,i)=>e.turn<=s.turn&&(!i||e.turn>=s.events[i-1].turn)&&txt(e.reason)),"bad strategic journal");return true
+ ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
 function create(ledger,options){
  ok(txt(options?.assumption)&&Array.isArray(options.hexes)&&options.hexes.length&&Array.isArray(options.factions)&&nat(options.roster?.day??0),"explicit map and initial readiness required");
@@ -932,15 +948,49 @@ function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.s
 function activeSite(s,d,owner){return d&&d.owner===owner&&!contacts(s).some(c=>c.hex===d.hex)&&!besieged(s,d.id)&&!s.groups.some(g=>g.hex===d.hex&&present(s,g)&&hostile(s,owner,g.owner))}
 // Freeze only deep copies, never mutate or freeze a caller-owned input. Unchanged immutable geometry/genesis can safely be reused between order snapshots.
 const trustedFrozen=new WeakSet();
-function deepFreeze(o){if(o&&typeof o==="object"&&!Object.isFrozen(o)){for(const v of Object.values(o))deepFreeze(v);Object.freeze(o)}return o}
+function deepFreeze(o){if(o&&typeof o==="object"&&!trustedFrozen.has(o)){for(const v of Object.values(o))deepFreeze(v);Object.freeze(o);trustedFrozen.add(o)}return o}
 function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);deepFreeze(y);trustedFrozen.add(y);return y}
 // The historical journal is append-only. Share only copied, recursively frozen event objects; the array is always new and the input remains untouched.
-function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)?cp(s.hexes):frozenCopy(s.hexes);return t}
+function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)?cp(s.hexes):frozenCopy(s.hexes);return t}
 // The roster a completed order holds was deep-copied by the roster engine inside this call, so no caller owns it yet: freeze it in place once
 // rather than deep-copying it again at the start of every later order (that repeated copy made long journal replays quadratic).
-function apply(s,ledger,refs,e){const t=applyOrder(s,ledger,refs,e);if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
+function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
+// A resource-only transaction cannot change terrain, permissions, formations, calendar,
+// roster lots or engagements. Invariant checks on these fields are done at entry and exit;
+// each sequential stock transfer and each freight edge retains its original checks.
+const resourceKind=k=>k==="freight"||k==="load"||k==="unload";
+function resourceContext(t){
+ const siteMap=new Map(t.sites.map(d=>[d.id,d])),groupMap=new Map(t.groups.map(g=>[g.id,g])),contactHexes=new Set(contacts(t).map(c=>c.hex)),siegeSites=new Set(t.sieges.filter(z=>z.status==="active").map(z=>z.site)),siegeHexes=new Set([...siegeSites].map(id=>siteMap.get(id).hex)),occupied=new Map();
+ for(let g of t.groups)if(present(t,g)){let a=occupied.get(g.hex)??[];a.push(g.owner);occupied.set(g.hex,a)}
+ return {siteMap,groupMap,contactHexes,siegeSites,siegeHexes,occupied}
+}
+function applyResource(t,e,z){
+ const getD=id=>{let d=z.siteMap.get(id);ok(d,"unknown site");return d},getG=id=>{let g=z.groupMap.get(id);ok(g&&!locked(t,g),"unknown or locked group");return g};
+ const stockTransfer=(a,b,n)=>{ok(pos(n)&&a.stock>=n&&b.stock+n<=b.capacity,"insufficient food or storage");a.stock-=n;b.stock+=n};
+ const live=()=>ok(t.phase==="orders","seal initial deployment first");
+ switch(e.kind){
+ case "load":{
+  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&supplyFriend(t,g.owner,d.owner)&&!z.contactHexes.has(g.hex)&&(!z.siegeSites.has(d.id)||g.owner===d.owner),"load requires friendly or explicitly supply-permitted local depot");stockTransfer(d,g,e.quantity);break
+ }
+ case "unload":{
+  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&supplyFriend(t,g.owner,d.owner)&&!z.contactHexes.has(g.hex),"unload requires friendly or explicitly supply-permitted local depot");stockTransfer(g,d,e.quantity);break
+ }
+ case "freight":{
+  live();let a=getD(e.from),b=getD(e.to);ok(a!==b&&supplyFriend(t,a.owner,b.owner)&&!z.siegeSites.has(a.id)&&!z.siegeSites.has(b.id)&&Array.isArray(e.path)&&e.path[0]===a.hex&&e.path.at(-1)===b.hex&&e.path.length>1&&e.path.length-1<=t.rules.freightRange&&new Set(e.path).size===e.path.length&&pos(e.quantity),"invalid supply route");
+  for(let [i,h] of e.path.entries()){let x=H(t,h);ok(x&&access(t,a.owner,x,true)&&!(z.occupied.get(h)??[]).some(owner=>hostile(t,a.owner,owner))&&!z.siegeHexes.has(h),"blocked freight corridor");if(i){edge(t,e.path[i-1],h);let k=[e.path[i-1],h].sort().join("|");t.freight[k]=(t.freight[k]??0)+e.quantity;ok(t.freight[k]<=t.rules.edgeFreight,"shared edge freight capacity exceeded")}}
+  stockTransfer(a,b,e.quantity);break
+ }
+ default:throw Error("resource batch requires freight, load or unload");
+ }
+}
+function applyResourceBatch(s,events){
+ validate(s);ok(Array.isArray(events)&&events.length>0,"nonempty resource batch required");
+ const t=cloneForOrder(s,{kind:"freight"}),z=resourceContext(t),added=new Set();
+ for(let e of events){ok(resourceKind(e.kind)&&txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!hasEventId(s,e.id)&&!added.has(e.id),"invalid or repeated strategic order");added.add(e.id);applyResource(t,e,z);t.events.push(cp(e))}
+ completeJournal(t,s);validate(t);return t
+}
 function applyOrder(s,ledger,refs,e){
- validate(s);ok(txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!s.events.some(x=>x.id===e.id),"invalid or repeated strategic order");
+ validate(s);ok(txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!hasEventId(s,e.id),"invalid or repeated strategic order");
  let t=cloneForOrder(s,e),seq=0,event=(kind,x={})=>{t.roster=U.apply(t.roster,ledger,refs,kind,{...x,id:key("strategy",e.id,seq++),day:t.day,reason:e.reason})};
  const getG=id=>{let g=G(t,id);ok(g&&!locked(t,g),"unknown or locked group");return g},getD=id=>{let d=D(t,id);ok(d,"unknown site");return d};
  const place=moves=>{if(moves.length)event("place",{moves})};
@@ -1011,17 +1061,6 @@ function applyOrder(s,ledger,refs,e){
   live();let a=getG(e.group),b=getG(e.into);ok(a!==b&&a.hex===b.hex&&a.owner===b.owner,"merge requires same owner and hex");
   let clock=Math.max(a.marchDays,b.marchDays);for(let g of [a,b]){g.shortage+=consume(g,demand(t,g)*(clock-g.marchDays));g.marchDays=clock}b.spent=Math.max(a.spent,b.spent);
   place(groupLots(t,a.id).map(l=>({lotId:l.id,quantity:l.quantity,place:groupPlace(b.id)})));b.stock+=a.stock;b.capacity+=a.capacity;b.shortage+=a.shortage;t.groups=t.groups.filter(g=>g.id!==a.id);break
- }
- case "load":{
-  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&supplyFriend(t,g.owner,d.owner)&&!contacts(t).some(c=>c.hex===g.hex)&&(!besieged(t,d.id)||g.owner===d.owner),"load requires friendly or explicitly supply-permitted local depot");stockTransfer(d,g,e.quantity);break
- }
- case "unload":{
-  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&supplyFriend(t,g.owner,d.owner)&&!contacts(t).some(c=>c.hex===g.hex),"unload requires friendly or explicitly supply-permitted local depot");stockTransfer(g,d,e.quantity);break
- }
- case "freight":{
-  live();let a=getD(e.from),b=getD(e.to);ok(a!==b&&supplyFriend(t,a.owner,b.owner)&&!besieged(t,a.id)&&!besieged(t,b.id)&&Array.isArray(e.path)&&e.path[0]===a.hex&&e.path.at(-1)===b.hex&&e.path.length>1&&e.path.length-1<=t.rules.freightRange&&new Set(e.path).size===e.path.length&&pos(e.quantity),"invalid supply route");
-  for(let [i,h] of e.path.entries()){let x=H(t,h);ok(x&&access(t,a.owner,x,true)&&!t.groups.some(g=>g.hex===h&&hostile(t,a.owner,g.owner)&&present(t,g))&&!t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===h),"blocked freight corridor");if(i){edge(t,e.path[i-1],h);let k=[e.path[i-1],h].sort().join("|");t.freight[k]=(t.freight[k]??0)+e.quantity;ok(t.freight[k]<=t.rules.edgeFreight,"shared edge freight capacity exceeded")}}
-  stockTransfer(a,b,e.quantity);break
  }
  case "march":{
   live();let g=getG(e.group);ok(released(t,g.owner)&&present(t,g)&&!localControl(t,g)&&Array.isArray(e.path)&&e.path.length&&new Set([g.hex,...e.path]).size===e.path.length+1,"cannot march locked/contested group or invalid path");
@@ -1127,26 +1166,45 @@ function applyOrder(s,ledger,refs,e){
  }
  default:throw Error("unknown strategic order "+e.kind);
  }
- if(e.kind!=="march")t.events.push(cp(e));validate(t);return t
+ if(e.kind!=="march")t.events.push(cp(e));completeJournal(t,s);validate(t);return t
 }
 // Dijkstra route preview. Hostile forces/fortifications are terminal
 // destinations, not through routes. Freight uses explicit supply rights.
 function route(s,actor,from,to,{freight=false}={}){
  validate(s);ok(s.factions.includes(actor)&&H(s,from)&&H(s,to),"unknown route endpoints");
- let ix=new Map(s.hexes.map(h=>[h.id,h])),edgeKey=(a,b)=>[a,b].sort().join("|"),blocked=new Set(s.blocked.map(a=>edgeKey(...a))),roads=new Set(s.roads.map(a=>edgeKey(...a))),distances=new Map([[from,0]]),prev=new Map(),heap=[[0,from]],closed=new Set(),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+ let hexIndex=ix(s.hexes),edgeKey=(a,b)=>[a,b].sort().join("|"),blocked=new Set(s.blocked.map(a=>edgeKey(...a))),roads=new Set(s.roads.map(a=>edgeKey(...a))),distances=new Map([[from,0]]),prev=new Map(),heap=[[0,from]],closed=new Set(),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
  function push(x){heap.push(x);let i=heap.length-1;while(i){let p=(i-1)>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p;heap[i]=x}}
  function pop(){let a=heap[0],x=heap.pop();if(heap.length){let i=0;heap[0]=x;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=x[0])break;heap[i]=heap[j];i=j;heap[i]=x}}return a}
  const contested=id=>s.groups.some(g=>g.hex===id&&hostile(s,actor,g.owner)&&present(s,g))||s.sites.some(d=>d.hex===id&&(d.fort||defended(s,d))&&hostile(s,actor,d.owner));
  while(heap.length){let [cost,id]=pop();if(closed.has(id))continue;closed.add(id);if(id===to){let path=[id];while(path[0]!==from)path.unshift(prev.get(path[0]));return {path,cost,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
-  if(id!==from&&contested(id))continue;let h=ix.get(id);
-  for(let [dq,dr] of deltas){let n=ix.get(hexId(h.q+dq,h.r+dr));if(!n||closed.has(n.id)||!access(s,actor,n,freight)||freight&&(contested(n.id)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===n.id)))continue;
+  if(id!==from&&contested(id))continue;let h=hexIndex.get(id);
+  for(let [dq,dr] of deltas){let n=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!n||closed.has(n.id)||!access(s,actor,n,freight)||freight&&(contested(n.id)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===n.id)))continue;
    let k=edgeKey(id,n.id);if(blocked.has(k)||s.rules.terrainCost[h.terrain]===null||s.rules.terrainCost[n.terrain]===null)continue;let w=roads.has(k)?s.rules.roadCost:s.rules.terrainCost[n.terrain],d=cost+w;if(d<(distances.get(n.id)??Infinity)){distances.set(n.id,d);prev.set(n.id,id);push([d,n.id])}
   }
  }return null
 }
-function replay(ledger,refs,doc){let s=create(ledger,doc.genesis);for(let e of doc.events){let {traversed,halted,...input}=e;s=apply(s,ledger,refs,input)}ok(same(s,doc),"strategic journal/snapshot mismatch");return s}
+// Cache only a successful exact replay, as an independent serialized snapshot.
+// Imported documents must still prove an exact prefix and exact final state; a checksum
+// supplied inside a save is never a substitute for validation.
+let replayPrefix=null;
+function replay(ledger,refs,doc){
+ const ledgerKey=JSON.stringify(ledger),refsKey=JSON.stringify(refs);
+ let s=null,start=0;
+ if(replayPrefix&&replayPrefix.ledgerKey===ledgerKey&&replayPrefix.refsKey===refsKey&&Array.isArray(doc.events)&&doc.events.length>=replayPrefix.count){
+  const prior=JSON.parse(replayPrefix.snapshot);
+  if(same(prior.genesis,doc.genesis)&&prior.events.every((e,i)=>same(e,doc.events[i]))){s=prior;start=prior.events.length;validate(s)}
+ }
+ if(!s)s=create(ledger,doc.genesis);
+ for(let i=start;i<doc.events.length;){
+  if(resourceKind(doc.events[i].kind)){
+   const batch=[];while(i<doc.events.length&&batch.length<512&&resourceKind(doc.events[i].kind)){let {traversed,halted,...input}=doc.events[i++];batch.push(input)}s=applyResourceBatch(s,batch)
+  }else{let {traversed,halted,...input}=doc.events[i++];s=apply(s,ledger,refs,input)}
+ }
+ ok(same(s,doc),"strategic journal/snapshot mismatch");
+ const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
+}
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={create,validate,apply,replay,view,contacts,route,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,view,contacts,route,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
@@ -1479,8 +1537,21 @@ function authorize(w,e){
  }
 }
 function order(w,ledger,refs,input){
- let e={...cp(input),id:input.id??(()=>{let n=w.state.events.length+1;while(w.state.events.some(e=>e.id==="order-"+n))n++;return "order-"+n})(),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
+ let e={...cp(input),id:input.id??(()=>{let n=w.state.events.length+1;while(S.hasEventId(w.state,"order-"+n))n++;return "order-"+n})(),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
  authorize(w,e);let state=S.apply(w.state,ledger,refs,e);
+ return {...w,state,drafts:w.drafts.filter(d=>find(state.engagements,d.id)?.status==="reserved")}
+}
+// Atomic sequential freight/load/unload only; authority checked for every input.
+function resourceBatch(w,ledger,refs,inputs){
+ ok(Array.isArray(inputs)&&inputs.length>0,"nonempty resource batch required");
+ const prepared=[],added=new Set();
+ for(let input of inputs){
+  let n=w.state.events.length+prepared.length+1,id=input.id;
+  if(id==null){while(S.hasEventId(w.state,"order-"+n)||added.has("order-"+n))n++;id="order-"+n}
+  let e={...cp(input),id,turn:w.state.turn,reason:input.reason??"Manual campaign order"};
+  authorize(w,e);ok(!added.has(id),"invalid or repeated strategic order");added.add(id);prepared.push(e)
+ }
+ let state=S.applyResourceBatch(w.state,prepared);
  return {...w,state,drafts:w.drafts.filter(d=>find(state.engagements,d.id)?.status==="reserved")}
 }
 function lots(w,{place,owner,status,query}={}){
@@ -1582,7 +1653,7 @@ function replay(ledger,refs,w){
  for(let d of w.drafts){ok(!find(x.drafts,d.id),"duplicate draft");x=startDraft(x,d.id);for(let a of d.actions)x=draft(x,d.id,a,refs)}
  ok(same(x,w),"workspace snapshot/draft journal mismatch");return x
 }
-api={create,select,order,lots,map,manifest,battleOrder,ordinaryRequest,tabletopRequest,tactical,startDraft,draft,settle,replay};
+api={create,select,order,resourceBatch,lots,map,manifest,battleOrder,ordinaryRequest,tabletopRequest,tactical,startDraft,draft,settle,replay};
 
 return api;
 })();

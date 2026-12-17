@@ -24,8 +24,21 @@ function authorize(w,e){
  }
 }
 function order(w,ledger,refs,input){
- let e={...cp(input),id:input.id??(()=>{let n=w.state.events.length+1;while(w.state.events.some(e=>e.id==="order-"+n))n++;return "order-"+n})(),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
+ let e={...cp(input),id:input.id??(()=>{let n=w.state.events.length+1;while(S.hasEventId(w.state,"order-"+n))n++;return "order-"+n})(),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
  authorize(w,e);let state=S.apply(w.state,ledger,refs,e);
+ return {...w,state,drafts:w.drafts.filter(d=>find(state.engagements,d.id)?.status==="reserved")}
+}
+// Atomic sequential freight/load/unload only; authority checked for every input.
+function resourceBatch(w,ledger,refs,inputs){
+ ok(Array.isArray(inputs)&&inputs.length>0,"nonempty resource batch required");
+ const prepared=[],added=new Set();
+ for(let input of inputs){
+  let n=w.state.events.length+prepared.length+1,id=input.id;
+  if(id==null){while(S.hasEventId(w.state,"order-"+n)||added.has("order-"+n))n++;id="order-"+n}
+  let e={...cp(input),id,turn:w.state.turn,reason:input.reason??"Manual campaign order"};
+  authorize(w,e);ok(!added.has(id),"invalid or repeated strategic order");added.add(id);prepared.push(e)
+ }
+ let state=S.applyResourceBatch(w.state,prepared);
  return {...w,state,drafts:w.drafts.filter(d=>find(state.engagements,d.id)?.status==="reserved")}
 }
 function lots(w,{place,owner,status,query}={}){
@@ -127,4 +140,4 @@ function replay(ledger,refs,w){
  for(let d of w.drafts){ok(!find(x.drafts,d.id),"duplicate draft");x=startDraft(x,d.id);for(let a of d.actions)x=draft(x,d.id,a,refs)}
  ok(same(x,w),"workspace snapshot/draft journal mismatch");return x
 }
-module.exports={create,select,order,lots,map,manifest,battleOrder,ordinaryRequest,tabletopRequest,tactical,startDraft,draft,settle,replay};
+module.exports={create,select,order,resourceBatch,lots,map,manifest,battleOrder,ordinaryRequest,tabletopRequest,tactical,startDraft,draft,settle,replay};
