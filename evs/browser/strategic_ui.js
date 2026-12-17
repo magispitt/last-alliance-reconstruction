@@ -141,6 +141,7 @@ function quickOrders(p,sel,x){
 }
 function groupSupply(p,g,a){
  const days=a.dailyDemand?Math.floor(g.stock/a.dailyDemand):null;
+ const st=model.armySupply?.(g.id);if(st){const b=node("p",st.label,"supply-status supply-"+st.level);b.style.borderLeftColor=st.color;p.append(b)}
  meter(p,"Food stock",g.stock,g.capacity,M.fmt(g.stock)+" / "+M.fmt(g.capacity));kv(p,[["Stock at current demand",days===null?"No demand":days+" days"],["Daily demand",M.fmt(a.dailyDemand)],["Last month deficit",g.lastSupply?M.fmt(g.lastSupply.deficit):"Not assessed"],["Current shortage",M.fmt(g.shortage??0)]])
 }
 function details(){
@@ -162,7 +163,7 @@ function details(){
  }
  if(selection.type==="army"){
   title.textContent=x.id;owner(p,x.owner);quickOrders(p,selection,x);const a=model.tally("group:"+x.id);
-  const left=Math.max(0,s.rules.movement-(x.spent??0));metrics(p,[["Ready personnel",M.fmt(a.readyPersonnel)],["Movement remaining",left+" MP"],["Supply at current demand",a.dailyDemand?Math.floor(x.stock/a.dailyDemand)+" days":"No demand"],["Total personnel",M.fmt(a.personnel)]]);meter(p,"Monthly movement",left,s.rules.movement,left+" / "+s.rules.movement+" MP");
+  const left=Math.max(0,s.rules.movement-(x.spent??0));metrics(p,[["Ready personnel",M.fmt(a.readyPersonnel)],["Movement remaining",left+" MP"],["Supply",(({ok:"Fed",low:"Running low",out:"Short",none:"No demand"})[model.armySupply?.(x.id)?.level])??(a.dailyDemand?Math.floor(x.stock/a.dailyDemand)+" days":"No demand")],["Total personnel",M.fmt(a.personnel)]]);meter(p,"Monthly movement",left,s.rules.movement,left+" / "+s.rules.movement+" MP");
   row(p,"Location · "+x.hex,model.hexes.get(x.hex)?.terrain??"",{type:"hex",id:x.hex});
   kv(p,[["Movement spent",x.spent+" / "+s.rules.movement],["March days",x.marchDays??0],["Creatures aboard",M.fmt(a.creatures)],["Hardware aboard",M.fmt(a.hardware)]]);
   groupSupply(p,x,a);lots(p,a);return
@@ -188,6 +189,7 @@ function legends(){
  else if(mode==="logistics"){key("Stock ≥55% capacity","#78bf98");key("20–55%","#e8ba63");key("Low stock / actual deficit","#e17460");key("No capacity","#b4b6b3");key("Recorded freight flow","#80d3ed");key("Freight edge at capacity","#ff8f79");key("Road","#d4bf93");key("Blocked edge","#e4877a")}
  else if(mode==="military"){p.append(node("span","Circle size represents ready personnel; colour identifies first army’s faction. Stack count is shown."));key("Settlement","#e7d6ad");key("Contact","#ff8f79")}
  else if(mode==="economic"){key("Production marker","#e4bb6b");p.append(node("span","Larger squares indicate higher recorded monthly production. Values are abstract food units."))}
+ key("Army ring: fed",M.SUPPLY_COLORS.ok);key("Running low",M.SUPPLY_COLORS.low);key("Short at month end",M.SUPPLY_COLORS.out);key("! hostile contact",'#e0453a');key("! battle reserved",'#ffc95e');
  if(["terrain","military","economic","logistics"].includes(mode))for(const [name,color] of Object.entries(M.terrain).filter(([n])=>n!=="outside"))key(name==="review"?"Unresolved":name,color);
 }
 function alerts(){
@@ -196,6 +198,7 @@ function alerts(){
   for(const h of model.contacts){row(p,"Hostile contact · "+h,"Review battle or disengagement",{type:"hex",id:h},true);n++}for(const b of s.engagements.filter(b=>b.status==="reserved")){p.append(button("Reserved battle · "+b.id,()=>{choose({type:"hex",id:b.hex});setWorkspace("battles");if(!trial&&!busy&&w?.actor===null)battles.open(b.id)},"row-link"));n++}
   for(const z of s.sieges.filter(z=>z.status==="active")){row(p,"Active siege · "+z.site,z.attacker,{type:"site",id:z.site},true);n++}
   for(const g of s.groups.filter(g=>g.shortage>0||g.lastSupply?.deficit>0)){row(p,"Supply deficit · "+g.id,M.fmt(g.lastSupply?.deficit??g.shortage),{type:"army",id:g.id},true);n++}
+  for(const g of s.groups.filter(g=>!(g.shortage>0||g.lastSupply?.deficit>0)&&model.armySupply?.(g.id)?.level==="out")){row(p,"Short of food at month end · "+g.id,g.owner+" · "+M.fmt(model.armySupply(g.id).gap)+" units missing",{type:"army",id:g.id},true);n++}
   for(const d of s.sites.filter(d=>d.lastSupply?.deficit>0)){row(p,"Settlement deficit · "+(d.name??d.id),M.fmt(d.lastSupply.deficit),{type:"site",id:d.id},true);n++}
   for(const [f,t] of Object.entries(s.genesis.releaseTurn??{}))if(t===s.turn){row(p,"Recruitment unlocked",f,{type:"faction",id:f},true);n++}
   const reviews=E.module("./diplomacy.cjs").reviews(s);if(reviews.length){advisory.append(node("h3","Advisory"),button(reviews.length+" diplomatic reviews",()=>setWorkspace("diplomacy"),"row-link"),node("p","Passage reviews are not compulsory negotiations.","subtle"))}
@@ -249,7 +252,7 @@ el("zoom-in").addEventListener("click",()=>map.zoom(1.4));el("zoom-out").addEven
 el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm("Replace this campaign? Export your save first if needed."))return;const candidate=E.open();replaceWorkspace(candidate);msg("March S.A. 1693 campaign created.")},true));
 el("advance").addEventListener("click",()=>perform(()=>{
  const r=root.EVSLogistics.run(w);
- let month,stop=null;if(r.stop){if(!r.commands)throw Error(r.stopReason??"Supply preview stopped without progress");month=r.next;stop=r.stopReason??"Logistics preview stopped";}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
+ let month,stop=null;const named=r.risk?.length?" Short of food: "+r.risk.slice(0,8).map(x=>x.id+" ("+M.fmt(x.gap)+" missing)").join(", ")+(r.risk.length>8?" and "+(r.risk.length-8)+" more":"")+". Open Alerts to jump to each.":"";if(r.stop){if(!r.commands)throw Error((r.stopReason??"Supply preview stopped without progress")+named);month=r.next;stop=(r.stopReason??"Logistics preview stopped")+named;}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
  trial=month;const commandText=r.commands||r.issues.length?root.EVSCommand.summary(r)+"\n\n":"";
  el("order-summary").textContent=commandText+(stop?"Month not advanced: "+stop+"\nCommit the proposed orders to resolve the interruption.":root.EVSOrders.summarize(r.next,trial));el("order-summary").hidden=false;
  if(stop)setWorkspace("command","command");else setWorkspace("management","records");
