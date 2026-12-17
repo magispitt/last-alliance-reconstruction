@@ -2,7 +2,11 @@
 (function(root){
 "use strict";
 const E=root.EVS,M=root.EVSMapModel,el=id=>document.getElementById(id),status=el("status");
-let w=null,trial=null,model=null,selection=null,mode="terrain",reference="Lindon",busy=false,marchAccess=null;
+let w=null,trial=null,model=null,selection=null,mode="terrain",reference="Lindon",busy=false,marchAccess=null,history=[];
+// Undo: committed workspaces are immutable snapshots, so undo restores the previous one (keeping the current control selection).
+const UNDO_LIMIT=30,confirmKey="evs-confirm-orders";
+function remember(label){if(w){history.push({w,label});if(history.length>UNDO_LIMIT)history.shift()}}
+function confirmOrders(){return document.getElementById("confirm-orders")?.checked??false}
 let workspace="map",pane="inspect",mapHidden=false,dockHidden=false;
 const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n}
@@ -10,18 +14,64 @@ function append(parent,...children){parent.append(...children);return parent}
 function clear(parent){parent.replaceChildren();return parent}
 function button(text,action,cls){let b=node("button",text,cls);b.type="button";b.addEventListener("click",action);return b}
 function msg(s){status.textContent=s;status.classList.toggle("error-status",/^(Error|Import failed|Engine initialization failed|Management:)/.test(s))}
-const map=root.EVSMapView.create(el("map"),sel=>choose(sel,false),v=>{el("scale").textContent="100 px ≈ "+Math.max(1,Math.round(v.scaleMiles))+" miles · 12 mi/hex"});
+const map=root.EVSMapView.create(el("map"),sel=>choose(sel,false),v=>{el("scale").textContent="100 px ≈ "+Math.max(1,Math.round(v.scaleMiles))+" miles · 12 mi/hex"},hex=>marchHere(hex));
+// Right-click shortcut: march the army being ordered (or the selected army) to the clicked hex and open the preview.
+function marchHere(hex){
+ if(!w||!model||trial||busy)return;
+ const id=pane==="orders"?orders.march():null,g=w.state.groups.find(x=>x.id===(id??(selection?.type==="army"?selection.id:null)));
+ if(!g){msg("Select one of your armies first, then right-click a hex to march there.");return}
+ if(w.actor&&g.owner!==w.actor){msg(g.id+" belongs to "+g.owner+". Switch control to that faction or Referee to order it.");return}
+ if(hex===g.hex)return;
+ const foes=w.state.groups.filter(x=>x.hex===hex&&x.owner!==g.owner&&model.relation(g.owner,x.owner)!=="allied");
+ if(foes.length)return engage(g,hex,foes);
+ perform(()=>{activateOrder("march",{group:g.id,to:hex});if(el("route-info").textContent)orders.submit()})
+}
+// Playtest helpers. Every step is an ordinary engine order (relation / permission / march) with
+// referee evidence in the journal, committed together as one Undo step.
+function passageOrders(cur,actor,owners,why){
+ for(const owner of owners){const prior=cur.state.permissions.find(p=>p.actor===actor&&p.owner===owner);
+  cur=E.order(cur,{kind:"permission",reason:"Browser playtest passage",actor,owner,transit:true,supply:prior?.supply??false,...(prior?.construction?{construction:true}:{}),evidence:why})}
+ return cur
+}
+function grantPassage(actor,owners,group,to){
+ if(!w||trial||busy)throw Error("Finish the active preview first.");if(w.actor!==null)throw Error("Switch control to Referee to open passage.");
+ perform(()=>{const next=passageOrders(w,actor,owners,"Playtest: referee opened military passage for "+actor);remember("Playtest passage for "+actor+" through "+owners.join(", "));w=next;msg("Passage opened for "+actor+" through "+owners.join(", ")+". Use Undo to take it back.")});
+ orders.setKind("march",{group,to})
+}
+function engage(g,hex,foes){
+ const enemies=[...new Set(foes.map(x=>x.owner))],war=enemies.filter(o=>model.relation(g.owner,o)!=="hostile");
+ const passage=root.EVSOrders.passageOwners(w.state,g.owner,g.hex,hex).filter(o=>!war.includes(o));
+ if(w.actor!==null&&(war.length||passage.length)){msg("Engaging "+foes[0].id+" needs "+(war.length?"a declaration of war":"military passage")+". Switch control to Referee.");return}
+ const steps=[...war.map(o=>"Declare war: "+g.owner+" and "+o),...(passage.length?["Grant playtest passage from "+passage.join(", ")]:[]),"March "+g.id+" toward "+hex+" ("+foes.map(x=>x.id).join(", ")+")"];
+ if((war.length||passage.length)&&!root.confirm("Engage "+foes.map(x=>x.id+" ("+x.owner+")").join(", ")+"?\n\n• "+steps.join("\n• ")+"\n\nAll steps are recorded in the journal and can be taken back with Undo."))return;
+ perform(()=>{
+  let cur=w;for(const o of war)cur=E.order(cur,{kind:"relation",reason:"Browser engage",a:g.owner,b:o,relation:"hostile",evidence:"Engage (referee): "+g.id+" attacks "+o+" at "+hex});
+  cur=passageOrders(cur,g.owner,passage,"Playtest: referee opened passage for "+g.id+" to engage at "+hex);
+  const plan=root.EVSOrders.planMarch(cur,g.id,hex),e={kind:"march",reason:"Browser engage",group:g.id,path:plan.path};
+  try{cur=E.order(cur,e)}catch(x){if(!/transport/i.test(x.message))throw x;cur=E.order(cur,{...e,transportEvidence:"Engage (referee): hardware accompanies "+g.id})}
+  remember("Engage "+foes[0].id);w=cur;
+  const at=w.state.groups.find(x=>x.id===g.id).hex,fight=E.context().S.contacts(w.state).some(c=>c.hex===at);
+  if(fight){setWorkspace("battles");choose({type:"hex",id:at});msg("Engaged at "+at+": "+g.id+" is in contact with "+foes.map(x=>x.id).join(", ")+". Prepare the battle below; Undo takes it all back.")}
+  else msg(g.id+" marched to "+at+", "+(plan.route.path.length-1-plan.path.length)+" hexes short of "+hex+" (movement or food ran out this month)."+(war.length?" War is declared.":"")+" Use Undo to take it back.");
+ })
+}
 function previewOrder(e){
  if(!w||trial||busy)throw Error("Finish the active preview first.");
  const next=E.order(w,e),summary=root.EVSOrders.summarize(w,next);trial=next;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Order preview — review the consequences, then commit or cancel.");refresh()
 }
-const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),access:actor=>{marchAccess=actor;map.setAccess(actor);el("access-legend").hidden=!actor;el("access-legend").textContent=actor?"Rose overlay: land denying "+actor+" military passage. Not a movement-range overlay.":""},pending:()=>!!trial,preview:previewOrder});
+function issueOrder(e){
+ if(confirmOrders())return previewOrder(e);
+ if(!w||trial||busy)throw Error("Finish the active preview first.");
+ const next=E.order(w,e),lines=root.EVSOrders.summarize(w,next).split("\n"),march=lines.find(x=>x.startsWith("Actual march:"));
+ remember(lines[0]+(e.group?" · "+e.group:""));w=next;map.setRoute([],[]);msg("Done: "+lines[0]+(e.group?" · "+e.group:"")+(march?" · "+march.replace("Actual march: ",""):"")+". Use Undo to take it back.");refresh()
+}
+const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),access:actor=>{marchAccess=actor;map.setAccess(actor);el("access-legend").hidden=!actor;el("access-legend").textContent=actor?"Rose overlay: land denying "+actor+" military passage. Not a movement-range overlay.":""},pending:()=>!!trial,preview:issueOrder,grantPassage});
 const diplomacy=root.EVSDiplomacy.create(el("diplomacy-editor"),{pending:()=>!!trial,preview:previewOrder,commit:()=>el("confirm").click(),cancel:()=>el("cancel").click(),faction:sel=>{const x=M.selected(model,sel);return sel?.type==="faction"?x?.name:x?.owner}});
-const battles=root.EVSBattles.create(el("battle-editor"),{location:()=>location(selection),message:msg,preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");trial=candidate;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Battle preview — review the consequences, then commit or cancel.");refresh()},commit:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");w=candidate;msg(message);refresh()}});
-function replaceWorkspace(candidate){management.pause();commands.reset();logistics.reset();w=candidate;trial=null;selection=null;model=null;el("order-summary").hidden=true;map.setRoute([],[]);marchAccess=null;map.setAccess(null);setWorkspace("map","inspect");refresh(true)}
+const battles=root.EVSBattles.create(el("battle-editor"),{location:()=>location(selection),message:msg,preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");trial=candidate;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Battle preview — review the consequences, then commit or cancel.");refresh()},commit:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");remember("Battle record");w=candidate;msg(message);refresh()}});
+function replaceWorkspace(candidate){history=[];management.pause();commands.reset();logistics.reset();w=candidate;trial=null;selection=null;model=null;el("order-summary").hidden=true;map.setRoute([],[]);marchAccess=null;map.setAccess(null);setWorkspace("map","inspect");refresh(true)}
 const management=root.EVSManagement.create(el("management-editor"),{message:msg,replace:candidate=>{if(trial||busy)throw Error("Finish the preview first");replaceWorkspace(candidate)},inspect:sel=>{choose(sel);openInspector()},order:(kind,values,target)=>{if(!w||trial||busy)throw Error("Finish the preview first");if(target)choose(target);activateOrder(kind,values)},battle:id=>{if(!w||trial||busy||w.actor!==null)throw Error("Switch to referee");setWorkspace("battles","battle");battles.open(id)}});
-const commands=root.EVSCommandUI.create(el("command-editor"),{message:msg,location:()=>location(selection),inspect:sel=>{choose(sel);openInspector()},diplomacy:()=>setWorkspace("diplomacy"),logistics:()=>setWorkspace("economy","logistics"),replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");w=candidate;msg(message);refresh()},preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");trial=candidate;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Campaign command preview — commit or cancel all proposed orders.");refresh()}});
-const logistics=root.EVSLogisticsUI.create(el("logistics-editor"),{message:msg,inspect:sel=>{choose(sel);openInspector()},command:()=>setWorkspace("command","command"),map:()=>{selectMapMode("logistics");mapHidden=false;shell()},route:p=>{selectMapMode("logistics");mapHidden=false;map.setRoute(p,[]);if(p?.length)map.jump(p.at(-1));shell()},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");w=candidate;msg(message);refresh()},preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");trial=candidate;el("order-summary").textContent=summary;el("order-summary").hidden=false;selectMapMode("logistics");msg("Supply network preview — commit or cancel proposed freight and supply orders.");refresh()}});
+const commands=root.EVSCommandUI.create(el("command-editor"),{message:msg,location:()=>location(selection),inspect:sel=>{choose(sel);openInspector()},diplomacy:()=>setWorkspace("diplomacy"),logistics:()=>setWorkspace("economy","logistics"),replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");remember("Campaign command change");w=candidate;msg(message);refresh()},preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");trial=candidate;el("order-summary").textContent=summary;el("order-summary").hidden=false;msg("Campaign command preview — commit or cancel all proposed orders.");refresh()}});
+const logistics=root.EVSLogisticsUI.create(el("logistics-editor"),{message:msg,inspect:sel=>{choose(sel);openInspector()},command:()=>setWorkspace("command","command"),map:()=>{selectMapMode("logistics");mapHidden=false;shell()},route:p=>{selectMapMode("logistics");mapHidden=false;map.setRoute(p,[]);if(p?.length)map.jump(p.at(-1));shell()},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");remember("Supply network change");w=candidate;msg(message);refresh()},preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");trial=candidate;el("order-summary").textContent=summary;el("order-summary").hidden=false;selectMapMode("logistics");msg("Supply network preview — commit or cancel proposed freight and supply orders.");refresh()}});
 const workspaces={
  command:{title:"Campaign command",default:"command",panes:["command","logistics","orders","inspect"],mode:"military"},
  map:{title:"Map",default:"inspect",panes:["inspect","orders"],mode:"terrain"},
@@ -52,6 +102,7 @@ function shell(){
 function setPane(next){
  if(!panes[next])return;
  const changed=pane!==next;pane=next;dockHidden=false;
+ if(changed&&next!=="orders"&&marchAccess){marchAccess=null;map.setAccess(null);el("access-legend").hidden=true} // the no-passage shading belongs to the March form only
  if(next==="records")management.setView(workspaces[workspace].records??"Overview",workspace!=="management");
  shell();if(next==="command")commands.update(w,!!trial||busy);if(next==="logistics"){selectMapMode("logistics");logistics.update(w,!!trial||busy)}if(changed)el("dock-content").scrollTop=0
 }
@@ -78,7 +129,7 @@ function renderContext(){
 function date(c){return c?months[c.month-1]+" · "+c.era+" "+c.year:"Turn "+(active()?.state.turn??0)}
 function choose(sel,jump=true){
  if(!model||!M.selected(model,sel))return;
- selection=sel;map.setSelection(sel);const h=location(sel);if(jump&&h)map.jump(h);if(!trial)orders.selection(sel,sel.type==="hex"?h:null);details();renderContext();controls()
+ selection=sel;map.setSelection(sel);const h=location(sel);if(jump&&h)map.jump(h);if(!trial)orders.selection(sel,pane==="orders"?h:null);details();renderContext();controls()
 }
 function location(sel){
  const x=M.selected(model,sel);return sel?.type==="hex"?x?.id:sel?.type==="faction"?x?.sites[0]?.hex??x?.groups[0]?.hex??[...model.hexes.values()].find(h=>h.owner===x?.name)?.id:x?.hex
@@ -122,6 +173,7 @@ function quickOrders(p,sel,x){
 }
 function groupSupply(p,g,a){
  const days=a.dailyDemand?Math.floor(g.stock/a.dailyDemand):null;
+ const st=model.armySupply?.(g.id);if(st){const b=node("p",st.label,"supply-status supply-"+st.level);b.style.borderLeftColor=st.color;p.append(b)}
  meter(p,"Food stock",g.stock,g.capacity,M.fmt(g.stock)+" / "+M.fmt(g.capacity));kv(p,[["Stock at current demand",days===null?"No demand":days+" days"],["Daily demand",M.fmt(a.dailyDemand)],["Last month deficit",g.lastSupply?M.fmt(g.lastSupply.deficit):"Not assessed"],["Current shortage",M.fmt(g.shortage??0)]])
 }
 function details(){
@@ -143,7 +195,7 @@ function details(){
  }
  if(selection.type==="army"){
   title.textContent=x.id;owner(p,x.owner);quickOrders(p,selection,x);const a=model.tally("group:"+x.id);
-  const left=Math.max(0,s.rules.movement-(x.spent??0));metrics(p,[["Ready personnel",M.fmt(a.readyPersonnel)],["Movement remaining",left+" MP"],["Supply at current demand",a.dailyDemand?Math.floor(x.stock/a.dailyDemand)+" days":"No demand"],["Total personnel",M.fmt(a.personnel)]]);meter(p,"Monthly movement",left,s.rules.movement,left+" / "+s.rules.movement+" MP");
+  const left=Math.max(0,s.rules.movement-(x.spent??0));metrics(p,[["Ready personnel",M.fmt(a.readyPersonnel)],["Movement remaining",left+" MP"],["Supply",(({ok:"Fed",low:"Running low",out:"Short",none:"No demand"})[model.armySupply?.(x.id)?.level])??(a.dailyDemand?Math.floor(x.stock/a.dailyDemand)+" days":"No demand")],["Total personnel",M.fmt(a.personnel)]]);meter(p,"Monthly movement",left,s.rules.movement,left+" / "+s.rules.movement+" MP");
   row(p,"Location · "+x.hex,model.hexes.get(x.hex)?.terrain??"",{type:"hex",id:x.hex});
   kv(p,[["Movement spent",x.spent+" / "+s.rules.movement],["March days",x.marchDays??0],["Creatures aboard",M.fmt(a.creatures)],["Hardware aboard",M.fmt(a.hardware)]]);
   groupSupply(p,x,a);lots(p,a);return
@@ -169,6 +221,7 @@ function legends(){
  else if(mode==="logistics"){key("Stock ≥55% capacity","#78bf98");key("20–55%","#e8ba63");key("Low stock / actual deficit","#e17460");key("No capacity","#b4b6b3");key("Recorded freight flow","#80d3ed");key("Freight edge at capacity","#ff8f79");key("Road","#d4bf93");key("Blocked edge","#e4877a")}
  else if(mode==="military"){p.append(node("span","Circle size represents ready personnel; colour identifies first army’s faction. Stack count is shown."));key("Settlement","#e7d6ad");key("Contact","#ff8f79")}
  else if(mode==="economic"){key("Production marker","#e4bb6b");p.append(node("span","Larger squares indicate higher recorded monthly production. Values are abstract food units."))}
+ key("Army ring: fed",M.SUPPLY_COLORS.ok);key("Running low",M.SUPPLY_COLORS.low);key("Short at month end",M.SUPPLY_COLORS.out);key("! hostile contact",'#e0453a');key("! battle reserved",'#ffc95e');
  if(["terrain","military","economic","logistics"].includes(mode))for(const [name,color] of Object.entries(M.terrain).filter(([n])=>n!=="outside"))key(name==="review"?"Unresolved":name,color);
 }
 function alerts(){
@@ -177,6 +230,7 @@ function alerts(){
   for(const h of model.contacts){row(p,"Hostile contact · "+h,"Review battle or disengagement",{type:"hex",id:h},true);n++}for(const b of s.engagements.filter(b=>b.status==="reserved")){p.append(button("Reserved battle · "+b.id,()=>{choose({type:"hex",id:b.hex});setWorkspace("battles");if(!trial&&!busy&&w?.actor===null)battles.open(b.id)},"row-link"));n++}
   for(const z of s.sieges.filter(z=>z.status==="active")){row(p,"Active siege · "+z.site,z.attacker,{type:"site",id:z.site},true);n++}
   for(const g of s.groups.filter(g=>g.shortage>0||g.lastSupply?.deficit>0)){row(p,"Supply deficit · "+g.id,M.fmt(g.lastSupply?.deficit??g.shortage),{type:"army",id:g.id},true);n++}
+  for(const g of s.groups.filter(g=>!(g.shortage>0||g.lastSupply?.deficit>0)&&model.armySupply?.(g.id)?.level==="out")){row(p,"Short of food at month end · "+g.id,g.owner+" · "+M.fmt(model.armySupply(g.id).gap)+" units missing",{type:"army",id:g.id},true);n++}
   for(const d of s.sites.filter(d=>d.lastSupply?.deficit>0)){row(p,"Settlement deficit · "+(d.name??d.id),M.fmt(d.lastSupply.deficit),{type:"site",id:d.id},true);n++}
   for(const [f,t] of Object.entries(s.genesis.releaseTurn??{}))if(t===s.turn){row(p,"Recruitment unlocked",f,{type:"faction",id:f},true);n++}
   const reviews=E.module("./diplomacy.cjs").reviews(s);if(reviews.length){advisory.append(node("h3","Advisory"),button(reviews.length+" diplomatic reviews",()=>setWorkspace("diplomacy"),"row-link"),node("p","Passage reviews are not compulsory negotiations.","subtle"))}
@@ -198,7 +252,7 @@ function controls(){
  const has=!!w;for(const id of ["save","actor","reference","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;
  el("actor").disabled=!has||!!trial||busy;el("reference").disabled=!has||busy||!!w?.actor;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Switch to referee to advance the month":"Preview without committing";
- el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;const k=trial?.state.events.at(-1)?.kind;el("preview-tray").hidden=!trial;el("preview-title").textContent=k==="end-month"?"Month advancement preview":k==="diplomacy"?"Diplomatic decision preview":k==="battle"||k==="settle"||k==="cancel-battle"?"Battle preview":"Strategic order preview";
+ {const b=el("order-preview");if(b)b.textContent=confirmOrders()?"Preview order":"Issue order"}el("undo").disabled=!has||!history.length||!!trial||busy;el("undo").title=history.length?"Undo: "+history.at(-1).label:"Nothing to undo";el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;const k=trial?.state.events.at(-1)?.kind;el("preview-tray").hidden=!trial;el("preview-title").textContent=k==="end-month"?"Month advancement preview":k==="diplomacy"?"Diplomatic decision preview":k==="battle"||k==="settle"||k==="cancel-battle"?"Battle preview":"Strategic order preview";
  el("locate").disabled=!has||!selection||!location(selection)||busy;
  el("start").disabled=busy;el("load").disabled=busy;el("use-selection").disabled=!has||!selection||!!trial||busy;orders.update(w,selection,!!trial||busy);diplomacy.update(w,active(),selection,!!trial||busy);battles.update(w,!!trial||busy);management.update(w,trial,!!trial||busy);if(pane==="command")commands.update(w,!!trial||busy);if(pane==="logistics")logistics.update(w,!!trial||busy);for(const b of el("modes").children)b.disabled=!has||busy
 }
@@ -230,13 +284,15 @@ el("zoom-in").addEventListener("click",()=>map.zoom(1.4));el("zoom-out").addEven
 el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm("Replace this campaign? Export your save first if needed."))return;const candidate=E.open();replaceWorkspace(candidate);msg("March S.A. 1693 campaign created.")},true));
 el("advance").addEventListener("click",()=>perform(()=>{
  const r=root.EVSLogistics.run(w);
- let month,stop=null;if(r.stop){if(!r.commands)throw Error(r.stopReason??"Supply preview stopped without progress");month=r.next;stop=r.stopReason??"Logistics preview stopped";}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
+ let month,stop=null;const named=r.risk?.length?" Short of food: "+r.risk.slice(0,8).map(x=>x.id+" ("+M.fmt(x.gap)+" missing)").join(", ")+(r.risk.length>8?" and "+(r.risk.length-8)+" more":"")+". Open Alerts to jump to each.":"";if(r.stop){if(!r.commands)throw Error((r.stopReason??"Supply preview stopped without progress")+named);month=r.next;stop=(r.stopReason??"Logistics preview stopped")+named;}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
  trial=month;const commandText=r.commands||r.issues.length?root.EVSCommand.summary(r)+"\n\n":"";
  el("order-summary").textContent=commandText+(stop?"Month not advanced: "+stop+"\nCommit the proposed orders to resolve the interruption.":root.EVSOrders.summarize(r.next,trial));el("order-summary").hidden=false;
  if(stop)setWorkspace("command","command");else setWorkspace("management","records");
  msg(stop?"Campaign interrupted — preview executed orders; month not advanced.":"Preview only — review the operations and month report, then commit or cancel.");
 }));
-el("confirm").addEventListener("click",()=>perform(()=>{if(!trial)return;const k=trial.state.events.at(-1).kind;w=trial;trial=null;el("order-summary").hidden=true;map.setRoute([],[]);msg(k==="end-month"?"Month committed.":"Order committed.")}));
+el("confirm").addEventListener("click",()=>perform(()=>{if(!trial)return;const k=trial.state.events.at(-1).kind;remember(k==="end-month"?"Month advance":(el("order-summary").textContent.split("\n")[0]||el("preview-title").textContent.replace(" preview","")));w=trial;trial=null;el("order-summary").hidden=true;map.setRoute([],[]);msg(k==="end-month"?"Month committed.":"Order committed.")}));
+el("undo").addEventListener("click",()=>perform(()=>{if(!history.length||trial)return;const h=history.pop(),actor=w.actor;w=actor===h.w.actor?h.w:E.context().C.select(h.w,actor);map.setRoute([],[]);msg("Undone: "+h.label+".")}));
+{const box=el("confirm-orders");try{box.checked=root.localStorage?.getItem(confirmKey)==="1"}catch{}box.addEventListener("change",()=>{try{root.localStorage?.setItem(confirmKey,box.checked?"1":"0")}catch{}controls()})}
 el("cancel").addEventListener("click",()=>perform(()=>{trial=null;el("order-summary").hidden=true;map.setRoute([],[]);msg("Preview cancelled.")}));
 el("save").addEventListener("click",()=>perform(()=>{let url=URL.createObjectURL(new Blob([E.serialize(w)],{type:"application/json"})),a=node("a");a.href=url;a.download="EVS-turn-"+w.state.turn+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg("Current campaign exported.")}));
 el("load").addEventListener("change",async()=>{let f=el("load").files[0];if(!f)return;busy=true;controls();try{if(w&&!root.confirm("Replace this campaign with the imported save?"))return;let candidate=E.resume(await f.text());replaceWorkspace(candidate);msg("Save replayed and loaded.")}catch(e){msg("Import failed: "+e.message)}finally{el("load").value="";busy=false;controls()}});

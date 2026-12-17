@@ -21,12 +21,12 @@ function create(host,hooks){
  function requireRef(){if(!w||locked||w.actor!==null)throw Error("Switch to referee and finish any preview first")}
  function commit(candidate,label){requireRef();if(root.confirm(label)){hooks.commit(candidate,label)}}
  function draft(action,label){requireRef();let next=C().draft(w,activeId,action,ctx().refs);commit(next,label)}
- function download(name,obj){let url=URL.createObjectURL(new Blob([J(obj)],{type:"application/json"})),a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ function download(name,obj){let url=URL.createObjectURL(new Blob([typeof obj==="string"?obj:J(obj)],{type:typeof obj==="string"?"text/html":"application/json"})),a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  function table(p,headers,rows){let t=put(p,"table"),h=put(t,"thead"),r=put(h,"tr");headers.forEach(x=>put(r,"th",x));let b=put(t,"tbody");rows.forEach(row=>{let z=put(b,"tr");row.forEach(x=>{let c=put(z,"td");if(typeof x==="object"&&x!==null)c.append(x);else c.textContent=String(x??"—")})});return t}
  function reserve(p,evidence){requireRef();const {C,ledger,refs}=ctx();let q=C.battleOrder(w,ledger,refs,p.request,p.groups,p.componentGroups,evidence||undefined);activeId=q.manifest.battleId;scopeId="main";hooks.preview(C.startDraft(q.trial,activeId),"Reserve battle "+activeId+"\n"+J({scopes:q.manifest.scopes,physical:B().physicalTotals(q.manifest),components:q.manifest.components.map(c=>({side:c.side,profile:c.profile,quantity:c.quantity,scope:c.scope,group:p.componentGroups[c.id]}))}));}
  function setup(p){
   let box=details(p,"Prepare battle at a hostile contact"),s=w.state,contacts=ctx().S.contacts(s),hexes=[...new Set(contacts.map(c=>c.hex))];
-  if(!hexes.length){put(box,"p","No hostile contact. March into a hostile army's hex first. Existing reserved battles are below.");}
+  box.open=hexes.length>0;if(!hexes.length){put(box,"p","No hostile contact. Select your army and right-click an enemy army to engage it, or march into a hostile army's hex. Existing reserved battles are below.");}
   else{
    let h=select(box,"Encounter hex",hexes.map(x=>[x,x])),sys=select(box,"System",["LB","SBG","WotR"].map(x=>[x,x]),"SBG"),id=field(box,"Battle ID","battle-"+(s.engagements.length+1)),body=put(box,"div");
    btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;groups()});
@@ -38,8 +38,8 @@ function create(host,hooks){
      for(let [side,g] of [[0,a.value],[1,b.value]]){
       let ls=C().lots(w,{place:"group:"+g,status:"ready"});all.push(...ls.map(l=>({side,lotId:l.id,quantity:l.quantity,cohort:l.cohort})));
       put(lots,"h4","Side "+side+" — "+g);
-      let rows=ls.filter(l=>l.cohort.kind==="ordinary"&&!l.cohort.roleStockId||sys.value!=="LB"&&l.cohort.roleStockId).map(l=>{let x=node("input");x.type="number";x.min=0;x.max=l.quantity;x.step=1;x.value=0;selected.push({side,lotId:l.id,x,max:l.quantity});return [root.EVSMapModel.troopName(l.cohort),l.cohort.role||l.cohort.code,l.quantity,x]});
-      table(lots,["Profile","Role / class","Available","Commit"],rows);
+      let rows=ls.filter(l=>l.cohort.kind==="ordinary"&&!l.cohort.roleStockId||sys.value!=="LB"&&l.cohort.roleStockId).map(l=>{let x=node("input");x.type="number";x.min=0;x.max=l.quantity;x.step=1;x.value=l.quantity;selected.push({side,lotId:l.id,x,max:l.quantity});return [root.EVSMapModel.troopName(l.cohort),l.cohort.role||l.cohort.code,l.quantity,x]});
+      table(lots,["Profile","Role / class","Available","Commit"],rows);if(rows.length)put(lots,"p","Commit defaults to every available troop; lower any line to hold troops back.");
      }
      let scale=number(lots,"LB scale M",1,100000,1),rounding=select(lots,"LB rounding",[["strict","Strict"],["nearest","Nearest"]]),muster=check(lots,"Confirm actual paired mounts / packages"),evidence=field(lots,"Current muster evidence");
      let extra=details(lots,"Special assets / advanced configuration"),pk=area(extra,"Tabletop packages (explicit JSON array)",[]),cfg=area(extra,"Optional LB config (null = undeployed native counters)",null);
@@ -68,9 +68,40 @@ function create(host,hooks){
   for(let part of parts){let c=m.components.find(x=>x.id===part.componentId),d=details(p,"Side "+c.side+" · "+c.profile+" · "+part.quantity+" "+c.domain+(part.lineId?" · "+part.lineId:""));let evidence=field(d,"Evidence"),fields=B().allowed(c.domain).filter(k=>k!=="unassessed").map(k=>[k,number(d,k,0,part.quantity)]);entries.push({part,c,evidence,fields})}
   return ()=>entries.flatMap(({part,c,evidence,fields})=>{let counts=Object.fromEntries(fields.map(([k,x])=>[k,integer(x)]).filter(([k,v])=>v));if(!Object.keys(counts).length&&!evidence.value.trim())return [];if(!evidence.value.trim())throw Error("Evidence required for "+c.profile);if(Object.values(counts).reduce((a,b)=>a+b,0)>part.quantity)throw Error("Disposition exceeds component count");return [{componentId:c.id,counts,evidence:evidence.value,...(part.lineId?{lineId:part.lineId}:{})}]})
  }
+ // Automatic roster plan: for each principal component pick the bulk source row (largest
+ // item pool; matching role where the troops have one), pack as many whole items as the
+ // physical troops fill, attach paired mounts, and keep each line only if the canonical
+ // packer accepts it. Remainders stay as explicit residuals. Edit or extend lines afterwards.
+ function autoPlan(m,scopeId){
+  const P=ctx().P,refs=ctx().refs,system=m.scopes.find(x=>x.id===scopeId).system,cs=m.components.filter(c=>c.scope===scopeId),opts=P.options(m,scopeId,refs);
+  const left=new Map(cs.map(c=>[c.id,c.quantity])),used=new Map(),plan=[],skipped=[],companion=new Set(["pairedMount","draft","crew","mount","giant","marauderCrew"]);
+  for(const c of [...cs].filter(c=>!companion.has(c.kind)).sort((a,b)=>b.quantity-a.quantity)){
+   const choices=(opts.find(o=>o.componentId===c.id)?.choices??[]).filter(x=>x.points!==null).map(x=>({...x,ref:refs.find(r=>r.table===x.table&&r.line===x.line)})).filter(x=>x.ref)
+    .sort((a,b)=>(c.role?(P.roleMatch(c.role,b.role)?1:0)-(P.roleMatch(c.role,a.role)?1:0):0)||b.itemsAvailable-a.itemsAvailable);
+   const mounts=cs.filter(x=>x.kind==="pairedMount"&&x.riderComponent===c.id);let done=false,why="no priced "+system+" source row for "+c.profile;
+   for(const x of choices){
+    const key=x.table+":"+x.line,per=system==="SBG"?x.ref.dimensions:{personnel:0,creature:0,hardware:0,[x.ref.primaryDomain]:x.ref.size,...(x.ref.unit==="mounted"?{personnel:x.ref.size,creature:x.ref.size}:{})};
+    const own=per[c.domain]||0;if(!own){why="source row does not count "+c.domain;continue}
+    const mountPer=c.domain==="personnel"?per.creature||0:0,mountLeft=mounts.reduce((n,y)=>n+left.get(y.id),0);
+    const other=Object.entries(per).filter(([k,v])=>v&&k!==c.domain&&!(k==="creature"&&mountPer&&mounts.length));if(other.length){why=x.profile+" needs "+other.map(([k])=>k).join(", ")+" from other components";continue}
+    let items=Math.min(Math.floor(left.get(c.id)/own),x.itemsAvailable-(used.get(key)??0),mountPer?Math.floor(mountLeft/mountPer):Infinity);
+    while(items>0){
+     const members=[{componentId:c.id,quantity:items*own}];let need=items*mountPer;
+     for(const y of mounts){if(!need)break;const q=Math.min(need,left.get(y.id));if(q){members.push({componentId:y.id,quantity:q});need-=q}}
+     let k=plan.length+1;while(plan.some(l=>l.id==="auto-"+k))k++;
+     const line={id:"auto-"+k,items,members,reference:{table:x.table,line:x.line},roleEvidence:"Auto roster: "+(x.role??x.profile)+" chosen as the default representation of "+c.profile+"; edit if the referee rules otherwise"};
+     try{P.pack(m,scopeId,refs,[...plan,line]);plan.push(line);for(const mm of members)left.set(mm.componentId,left.get(mm.componentId)-mm.quantity);used.set(key,(used.get(key)??0)+items);done=true;break}
+     catch(e){why=e.message;if(/capacity|overdraw/.test(e.message)&&items>1){items=Math.floor(items/2);continue}break}
+    }
+    if(done)break;
+   }
+   if(!done)skipped.push({component:c.profile+" (side "+c.side+", "+c.quantity+")",reason:why});
+  }
+  return {plan,skipped,residual:[...left].filter(([,n])=>n>0).map(([id,n])=>{const c=cs.find(x=>x.id===id);return {component:(c?.profile??id)+" (side "+c?.side+")",quantity:n}})};
+ }
  function packing(p,d,scope){
   const m=d.fates.manifest,P=ctx().P,cs=m.components.filter(c=>c.scope===scope.id),opts=P.options(m,scope.id,ctx().refs),old=d.actions.filter(a=>a.kind==="pack"&&a.scope===scope.id).at(-1);
-  let box=details(p,"Pack "+scope.system+" roster — source references or explicit recipes"),plan=area(box,"Roster plan (editable JSON)",old?.plan??[]),principal=select(box,"Principal",cs.map(c=>[c.id,"Side "+c.side+" · "+c.profile+" · "+c.quantity+" "+c.domain])),editor=put(box,"div");
+  let box=details(p,"Pack "+scope.system+" roster — source references or explicit recipes"),output=node("div"),plan=area(box,"Roster plan (editable JSON)",old?.plan??[]),principal=select(box,"Principal",cs.map(c=>[c.id,"Side "+c.side+" · "+c.profile+" · "+c.quantity+" "+c.domain])),editor=put(box,"div");
   function line(){
    editor.replaceChildren();let c=cs.find(x=>x.id===principal.value);if(!c)return;
    let choices=opts.find(x=>x.componentId===c.id).choices.filter(x=>x.points!==null),r=select(editor,"Source profile",[["","Manual / unpriced"],...choices.map((x,i)=>[String(i),x.profile+" · "+(x.role??x.options??"")+" · "+x.points+" pts · size "+x.companySize])]),n=number(editor,"Models / companies / items",1,c.quantity,1),role=field(editor,"Role / recipe evidence"),profile=field(editor,"Manual profile",c.profile),members=[];
@@ -78,12 +109,26 @@ function create(host,hooks){
    btn(editor,"Add validated line to plan",()=>{let a=JSON.parse(plan.value),items=integer(n,1),ms=members.map(([x,v])=>({componentId:x.id,quantity:integer(v)})).filter(x=>x.quantity);if(!ms.some(x=>x.componentId===c.id))throw Error("Principal member required");let k=1;while(a.some(x=>x.id==="line-"+k))k++;let l={id:"line-"+k,items,members:ms};if(r.value!==""){let x=choices[Number(r.value)];l.reference={table:x.table,line:x.line};l.roleEvidence=role.value}else{l.profile=profile.value;l.reason=role.value;l.perItem=ms.map(x=>({componentId:x.componentId,quantity:x.quantity/items}))}a.push(l);P.pack(m,scope.id,ctx().refs,a);plan.value=J(a);hooks.message("Line validated; save the roster to keep the plan.")});
   }
   principal.addEventListener("change",line);line();
-  let output=put(box,"div");btn(box,"Preview roster",()=>{let r=P.pack(m,scope.id,ctx().refs,JSON.parse(plan.value));E.module("./unified_roster.cjs").validateRosterRoles(w.state.roster,m,r,ctx().refs);output.replaceChildren();pre(output,r)});
-  btn(box,"Keep roster in battle draft",()=>draft({kind:"pack",scope:scope.id,plan:JSON.parse(plan.value)},"Keep validated roster?"));
+  const auto=put(box,"div");auto.className="auto-roster";put(auto,"p","Auto-generate packs every troop type into whole source-priced "+(scope.system==="SBG"?"models":"companies")+" using the default (bulk) role; then edit only the exceptions.");
+  btn(auto,"Auto-generate roster",()=>{const a=autoPlan(m,scope.id);plan.value=J(a.plan);const r=P.pack(m,scope.id,ctx().refs,a.plan);output.replaceChildren();
+   put(output,"p",a.plan.length+" lines · side 0: "+r.points[0].known+" pts · side 1: "+r.points[1].known+" pts. Review, then Keep roster in battle draft.");
+   if(a.skipped.length)pre(details(output,a.skipped.length+" troop types need a manual line"),a.skipped);
+   if(a.residual.length)pre(details(output,"Left over after whole "+(scope.system==="SBG"?"models":"companies")+" ("+a.residual.reduce((n,x)=>n+x.quantity,0)+")"),a.residual);
+   hooks.message("Auto roster built: "+a.plan.length+" lines"+(a.skipped.length?"; "+a.skipped.length+" troop types need a manual line":"")+".")});
+  btn(box,"Preview roster",()=>{let r=P.pack(m,scope.id,ctx().refs,JSON.parse(plan.value));E.module("./unified_roster.cjs").validateRosterRoles(w.state.roster,m,r,ctx().refs);output.replaceChildren();pre(output,r)});
+  btn(box,"Keep roster in battle draft",()=>draft({kind:"pack",scope:scope.id,plan:JSON.parse(plan.value)},"Keep validated roster?"));box.append(output);
  }
  function tabletop(p,d,scope){
   packing(p,d,scope);let r=d.rosters[scope.id];if(!r)return;
-  table(p,["Side","Profile","Items","Known points"],r.lines.map(x=>[x.side,x.profile,x.items,x.points]));pre(details(p,"Roster totals and unrepresented residuals"),{points:r.points,residuals:r.residuals,notes:r.notes});btn(p,"Export tabletop roster",()=>download(activeId+"-"+scope.id+"-roster.json",r));
+  table(p,["Side","Profile","Items","Known points"],r.lines.map(x=>[x.side,x.profile,x.items,x.points]));pre(details(p,"Roster totals and unrepresented residuals"),{points:r.points,residuals:r.residuals,notes:r.notes});btn(p,"Export tabletop roster",()=>{const n=r.residuals.reduce((a,x)=>a+x.quantity,0);if(n&&!root.confirm(n+" physical troops are not represented on this roster (left over or needing a manual line). Export anyway?"))return;download(activeId+"-"+scope.id+"-roster.json",r)});
+  // Printable sheet. Table scale is an explicit gameplay parameter for the tabletop only; the campaign roster stays 1:1.
+  const sheet=put(p,"div");sheet.className="roster-sheet-tools";const scaleIn=number(sheet,"Table scale: 1 "+(scope.system==="SBG"?"model":"company")+" on the table per",1,100000,1);
+  btn(sheet,"Print roster sheet",()=>{const k=integer(scaleIn,1),esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),unit=scope.system==="SBG"?"Models":"Companies";
+   const side=i=>{const g=new Map();for(const l of r.lines.filter(l=>l.side===i)){const key=l.profile+"|"+(l.options??"");const x=g.get(key)??{profile:l.profile,options:l.options,items:0,points:l.points===null?null:0};x.items+=l.items;if(x.points!==null)x.points=l.points===null?null:x.points+l.points;g.set(key,x)}const ls=[...g.values()];const rows=ls.map(l=>{const t=Math.max(1,Math.round(l.items/k));return "<tr><td>"+esc(l.profile)+"</td><td>"+esc(l.options??"")+"</td><td class=n>"+l.items+"</td><td class=n>"+t+"</td><td class=n>"+(l.points===null?"—":Math.round(l.points/l.items*t))+"</td></tr>"}).join("");
+    const total=ls.reduce((a,l)=>a+(l.points===null?0:Math.round(l.points/l.items*Math.max(1,Math.round(l.items/k)))),0);
+    return "<h2>Side "+i+"</h2><table><thead><tr><th>Profile</th><th>Options</th><th class=n>Campaign "+unit.toLowerCase()+" (1:1)</th><th class=n>On table</th><th class=n>Points on table</th></tr></thead><tbody>"+rows+"</tbody><tfoot><tr><td colspan=4>Total</td><td class=n>"+total+"</td></tr></tfoot></table>"};
+   const res=r.residuals.reduce((a,x)=>a+x.quantity,0),html="<!doctype html><meta charset=utf-8><title>"+esc(activeId)+" roster</title><style>body{font:13px system-ui;margin:24px;color:#111}table{border-collapse:collapse;width:100%;margin-bottom:18px}th,td{border:1px solid #999;padding:4px 6px;text-align:left}.n{text-align:right}tfoot td{font-weight:700}h1{font-size:18px}p{color:#444}</style><h1>"+esc(activeId)+" · "+esc(scope.system)+" roster · hex "+esc(d.fates.manifest.location)+"</h1><p>Table scale 1:"+k+" (gameplay parameter; the campaign roster stays 1:1). "+(res?res+" physical troops are not on this roster and need a referee ruling.":"Every committed troop is represented.")+"</p>"+side(0)+side(1)+"<p>"+esc(r.notes.join(" "))+"</p>";
+   const win=root.open("","_blank");if(!win){download(activeId+"-"+scope.id+"-roster.html",html);return}win.document.write(html);win.document.close();win.focus();win.print?.()});
   let box=details(p,"Record tabletop outcome"),pos=select(box,"Field possession",[["","Unresolved"],["0","Side 0"],["1","Side 1"]]),status=field(box,"Field status / evidence"),rem=[];
   for(let l of r.lines)rem.push([l.id,number(box,l.profile+" removed (not deaths)",0,l.items)]);
   let reports=assessment(box,d.fates.manifest,r.lines.flatMap(l=>l.members.map(x=>({...x,lineId:l.id})))),residuals=assessment(box,d.fates.manifest,r.residuals),withdraw=area(box,"Withdrawal records (optional canonical JSON array)",[]);

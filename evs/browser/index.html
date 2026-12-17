@@ -10,7 +10,7 @@
  <div class="date-block"><span class="subtle">Campaign date</span><div class="date" id="date">No campaign loaded</div></div>
  <label>Control <select id="actor" disabled><option value="">Referee (all factions)</option></select></label>
  <label>Diplomatic reference <select id="reference" disabled><option>Lindon</option></select></label>
- <div class="command-actions"><button id="alerts-toggle" aria-controls="alerts-panel">Alerts <span id="alert-count" class="badge">0</span></button><button id="advance" class="primary" disabled>Preview next month</button></div>
+ <div class="command-actions"><label class="quick-toggle" title="When ticked, strategic orders open a preview that must be committed. When clear, orders take effect at once and can be undone."><input type="checkbox" id="confirm-orders"> Preview orders first</label><button id="undo" disabled title="Nothing to undo">Undo</button><button id="alerts-toggle" aria-controls="alerts-panel">Alerts <span id="alert-count" class="badge">0</span></button><button id="advance" class="primary" disabled>Preview next month</button></div>
 </section>
 <nav class="workspace-nav" id="workspace-nav" aria-label="Campaign workspaces">
  <div class="workspace-tabs">
@@ -30,7 +30,7 @@
    <div class="map-caption"><span id="mode-title">Terrain</span><span id="scale">12 miles per hex</span></div>
   </div>
   <p id="access-legend" hidden class="access-legend"></p>
-  <details class="map-legend" open><summary>Map legend <span class="subtle">■ settlement · ● army · red ring: contact</span></summary><div id="legend" class="legend" aria-label="Map legend"></div></details>
+  <details class="map-legend" open><summary>Map legend <span class="subtle">■ settlement · ● army · ring: supply · ! contact or battle</span></summary><div id="legend" class="legend" aria-label="Map legend"></div></details>
  </section>
  <aside class="dock" id="dock" aria-label="Campaign workspace panel">
   <header class="dock-head">

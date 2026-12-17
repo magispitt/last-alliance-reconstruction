@@ -1,7 +1,7 @@
 "use strict";
 // Browser-shaped DOM/canvas event harness. Not a real browser or rendering benchmark.
 async function verify(files){
- const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];
+ const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","campaign_command.js","logistics.js","command_ui.js","logistics_ui.js","strategic_ui.js","index.html"];
  const root={confirm:()=>true,devicePixelRatio:1};let queue=[],painted=0,downloads=[],blob;
  class Elem{
   constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.style={};this.attrs={};this._text="";this.value="";this.disabled=false;this.classList={toggle:(k,v)=>{this.attrs[k]=v}}}
@@ -41,7 +41,7 @@ async function verify(files){
  ids.actor.value="Mordor";await ids.actor.event("change");ok("referee authorization enforced",be.textContent.includes("Referee mode")&&!buttonB("Preview reservation"));ids.actor.value="";await ids.actor.event("change");
  async function prepare(system,qty,id){
   await setB("Encounter hex","1,0");await setB("System",system);await setB("Side 0 army","elves");await setB("Side 1 army","orcs");inputB("Battle ID").value=id;
-  const tables=walkB().filter(x=>x.tagName==="TABLE").slice(0,2);for(let i=0;i<2;i++)walk(tables[i]).find(x=>x.tagName==="INPUT").value=String(qty[i]);
+  const tables=walkB().filter(x=>x.tagName==="TABLE").slice(0,2);ok("commit defaults to every available troop",tables.every(t=>walk(t).filter(x=>x.tagName==="INPUT").every(x=>String(x.value)===String(x.max)&&Number(x.max)>0)));for(let i=0;i<2;i++){const inputs=walk(tables[i]).filter(x=>x.tagName==="INPUT");for(const x of inputs)x.value="0";inputs[0].value=String(qty[i])} // Commit now defaults to all available; this check reserves an exact partial quantity
   if(system==="LB"){await clickB("Generate native counter placement form");await clickB("Use these placements");ok("guided native counter configuration validates",JSON.parse(inputB("Optional LB config (null = undeployed native counters)").value).units.length===7)}
   await clickB("Preview reservation");ok(system+" reservation preview",!ids.confirm.disabled&&ids["order-summary"].textContent.includes(id))
  }
@@ -51,6 +51,7 @@ async function verify(files){
   let saved=await exported(),d=saved.drafts.find(x=>x.id===id),m=d.fates.manifest;
   ok(system+" draft and exact reservation created",m.components.reduce((n,c)=>n+c.quantity,0)===16);
   const size=system==="SBG"?1:8,plan=m.components.map((c,i)=>{let r=refs.find(r=>r.system===system&&r.faction===c.faction&&r.pool===c.profile&&r.maxItems>=c.quantity/size&&(system==="SBG"?["High Elf melee","Morannon shield infantry"].includes(r.role):r.size===size&&!r.host));if(!r)throw Error("Missing source-priced roster option");return {id:"line"+i,items:c.quantity/size,members:[{componentId:c.id,quantity:c.quantity}],reference:{table:r.table,line:r.line},roleEvidence:"Explicit source equipment diagnostic"}});
+  await clickB("Auto-generate roster");{const auto=JSON.parse(inputB("Roster plan (editable JSON)").value);ok(system+" auto roster builds validated source-priced lines",auto.length>0&&auto.every(l=>l.reference&&l.roleEvidence)&&be.textContent.includes(" lines · side 0: "))}
   inputB("Roster plan (editable JSON)").value=JSON.stringify(plan);await clickB("Preview roster");ok(system+" source-priced roster preview",be.textContent.includes("reference valuation")||be.textContent.includes("base only"));await clickB("Keep roster in battle draft");saved=await exported();d=saved.drafts.find(x=>x.id===id);ok(system+" roster retained",d.rosters.main.lines.every(l=>l.reference));
   inputB("Field possession").value="1";inputB("Field status / evidence").value="Disposable field result";
   let outcome=walkB().find(x=>x.tagName==="DETAILS"&&x.children[0]?.textContent==="Record tabletop outcome"),reports=walk(outcome).filter(x=>x.tagName==="DETAILS"&&x!==outcome);
@@ -69,4 +70,4 @@ async function verify(files){
  return {checks,paintCalls:painted,nativeActions:ld.transcript.journal.length}
 }
 module.exports=verify;
-if(require.main===module){const fs=require("node:fs"),path=require("node:path");const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","strategic_ui.js","index.html"];const files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]));verify(files).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path");const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","campaign_command.js","logistics.js","command_ui.js","logistics_ui.js","strategic_ui.js","index.html"];const files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]));verify(files).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}
