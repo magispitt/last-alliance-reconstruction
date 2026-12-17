@@ -13,7 +13,7 @@ function create(canvas,onSelect,onViewport){
   if(model&&!v)v=M.fit(model.bounds,width,height);draw()
  }
  function draw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})}
- function poly(x,y,k){ctx.moveTo(x+corners[0][0]*k,y+corners[0][1]*k);for(let i=1;i<6;i++)ctx.lineTo(x+corners[i][0]*k,y+corners[i][1]*k);ctx.closePath()}
+ function poly(x,y,k){ctx.moveTo(x+corners[0][0]*k,y+corners[0][1]*k);for(let i=1;i<6;i++)ctx.lineTo(x+corners[i][0]*k,y+corners[i][1]*k);ctx.lineTo(x+corners[0][0]*k,y+corners[0][1]*k)} // explicit return instead of closePath(): Chromium's closePath slows sharply as a path accumulates ~25k subpaths; fill() closes subpaths implicitly
  function visible(p,pad=40){return p.x>=-pad&&p.y>=-pad&&p.x<=width+pad&&p.y<=height+pad}
  function line(a,b,color,lw,dash=[]){
   let h=model.hexes.get(a),j=model.hexes.get(b);if(!h||!j)return;let p=M.screen(v,h),q=M.screen(v,j);
