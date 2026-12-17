@@ -1,0 +1,7 @@
+# LA-M4-SUPPLY — integrated siege draft
+
+Issue #4 / package A. Inspected actual alpha_engine.py, neutral_turn.py, neutral_policy.py, alpha_scenario.py, regression scripts, nine-sector manual packet and candidate route CSV. No new Tolkien source inspection or historical numerical adjustment.
+
+Gameplay-only choices: supply treaties authorize transit of supply but yield no independent income and no local recruitment; owned connected provinces earn tokens at turn start (legacy contract); next_income reports post-resolution income without double-crediting. Fortifications block enemy MOVE; a BESIEGE order requires adjacent enemy fortification, starts and ends supplied, and resets on interruption, abandonment or loss of supply. Two markers in the sample. Occupied final assault requires separate d6 rolls; loser loses one SP and defender retreats or is removed on capture. Attacker stays outside until subsequent MOVE. Simultaneous siege orders and contested neutral entry remain unsupported. Passage control preserved before resolution accounting. Victory remains the legacy alpha condition, not the manual scenario's special Evil victory.
+
+New JSON exercises passage, distinct supply grants, two-marker siege, occupied capture, and objective victory. New regression exercises invalid-order rollback, abandonment, supply loss, interruption and replay. GitHub workflow extended to run these. This report does not claim execution success; check CI on the exact draft commit before merging. No Step3Q or Step4D changes.

@@ -30,6 +30,8 @@ def replay(path):
     if any(not isinstance(strength,int) or isinstance(strength,bool) or strength<1 or province not in graph or init['control'][province]!=side for side,(province,strength) in armies.items()):
         raise ValueError('Invalid starting army')
     s=State(graph=graph,control=dict(init['control']),armies=armies,depots=dict(init['depots']))
+    s.fortifications=dict(obj.get('fortifications',{}))
+    s.supply_treaties={p:frozenset(sides) for p,sides in obj.get('supply_treaties',{}).items()}
     neutral = None
     if 'neutral_policy' in obj:
         raw = obj['neutral_policy']
@@ -43,10 +45,10 @@ def replay(path):
         if neutral is None:
             if 'neutral_actions' in step or 'neutral_rolls' in step:
                 raise ValueError('Neutral actions require neutral_policy')
-            result=play_turn(s,step['orders'],step.get('rolls'))
+            result=play_turn(s,step['orders'],step.get('rolls'),siege_rolls=step.get('siege_rolls'))
         else:
             result,neutral=play_neutral_turn(s,neutral,step['orders'],step.get('rolls'),
-                                              step.get('neutral_actions'),step.get('neutral_rolls'))
+                                              step.get('neutral_actions'),step.get('neutral_rolls'),siege_rolls=step.get('siege_rolls'))
             if 'expect_neutral_outcomes' in step and result['neutral_outcomes']!=step['expect_neutral_outcomes']:
                 raise AssertionError(f'Turn {i} neutral outcome mismatch')
             if 'expect_control' in step and result['control']!=step['expect_control']:
@@ -54,6 +56,9 @@ def replay(path):
         if result['turn']!=i: raise AssertionError('Turn mismatch')
         if 'expect_battle' in step and result['battle']!=step['expect_battle']:
             raise AssertionError(f'Turn {i} battle mismatch')
+        for key in ('siege','siege_outcomes','next_income','income'):
+            if 'expect_'+key in step and result[key]!=step['expect_'+key]:
+                raise AssertionError(f'Turn {i} {key} mismatch')
         trace.append(result)
     if s.winner!=obj['expected_winner']:
         raise AssertionError(f'Expected winner {obj["expected_winner"]}, got {s.winner}')

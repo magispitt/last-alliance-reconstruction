@@ -38,6 +38,17 @@ class NeutralTurnTests(unittest.TestCase):
             play_neutral_turn(s,p,{'Good':'MOVE:N','Evil':'HOLD'},neutral_actions={'Good':'PASS'})
         self.assertEqual(repr(s),before)
 
+    def test_nonadjacent_failed_neutral_attack_rejected(self):
+        s=self.setup_state()
+        s.graph['X']=set()
+        s.control['X']='Independent'
+        p=NeutralPolicy({'X':99},{})
+        before=repr(s)
+        with self.assertRaisesRegex(ValueError,'Nonadjacent'):
+            play_neutral_turn(s,p,{'Good':'MOVE:X','Evil':'HOLD'},
+                              neutral_actions={'Good':'ATTACK'},neutral_rolls={'Good':1})
+        self.assertEqual(repr(s),before)
+
     def test_simultaneous_neutral_entry_rejected(self):
         s=self.setup_state(); p=NeutralPolicy({}, {'N':frozenset({'Good','Evil'})})
         before=repr(s)
