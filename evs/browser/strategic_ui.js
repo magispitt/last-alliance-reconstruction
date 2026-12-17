@@ -102,6 +102,7 @@ function shell(){
 function setPane(next){
  if(!panes[next])return;
  const changed=pane!==next;pane=next;dockHidden=false;
+ if(changed&&next!=="orders"&&marchAccess){marchAccess=null;map.setAccess(null);el("access-legend").hidden=true} // the no-passage shading belongs to the March form only
  if(next==="records")management.setView(workspaces[workspace].records??"Overview",workspace!=="management");
  shell();if(next==="command")commands.update(w,!!trial||busy);if(next==="logistics"){selectMapMode("logistics");logistics.update(w,!!trial||busy)}if(changed)el("dock-content").scrollTop=0
 }

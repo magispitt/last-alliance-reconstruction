@@ -3,9 +3,11 @@
 "use strict";
 const SQ=Math.sqrt(3), modes=["terrain","political","diplomatic","military","economic","logistics"];
 const terrain={water:"#4c8ca3",open:"#d9e6a4",forest:"#638c55",hills:"#b7b08b",mountain:"#8b7f72",wetland:"#7ea79b",tundra:"#d9e2d5",desolation:"#9b9078",desert:"#dcc18a",review:"#b4a5a0",outside:"#4c8ca3"};
+// Display-only repair of place names whose accented letters were lost (U+FFFD) in the archived hydrography source.
+const placeNames={"Amon D\ufffdn": "Amon D\u00een", "Ann\ufffdminas": "Ann\u00faminas", "An\ufffdrien": "An\u00f3rien", "Barad-d\ufffdr": "Barad-d\u00fbr", "Carn D\ufffdm": "Carn D\u00fbm", "Dr\ufffdwaith Iaur": "Dr\u00fawaith Iaur", "Haudh-in-Gwan\ufffdr": "Haudh-in-Gwan\u00fbr", "Khazad D\ufffdm": "Khazad-d\u00fbm", "L\ufffdrien": "L\u00f3rien", "Nan Curun\ufffdr": "Nan Curun\u00edr", "Tiauar-in-Dr\ufffdedain": "Tiauar-in-Dr\u00faedain", "Ud\ufffdn": "Ud\u00fbn"};
 let recovered=null,hydro=null;
 function referenceData(){
- if(!recovered&&root.EVS){const source=root.EVS.context().source;recovered=JSON.parse(source("v63a_recovered_map.json"));hydro=JSON.parse(source("v63a_recovered_hydrography.json"))}
+ if(!recovered&&root.EVS){const source=root.EVS.context().source;recovered=JSON.parse(source("v63a_recovered_map.json"));hydro=JSON.parse(source("v63a_recovered_hydrography.json"));hydro.points=hydro.points.map(([n,...x])=>[placeNames[n]??n,...x])}
  return {recovered,hydro}
 }
 const aliases={"Lórinand":"Lorinand","Rhûn":"Rhun","Mainland Númenóreans":"Mainland Numenoreans","Native peoples of future Umbar":"Native coastal Men of future Umbar","Hostile Mountain Men":"White Mountains and Calenardhon","Khazad-dûm":"Longbeard Dwarves","Northern Longbeards":"Longbeard Dwarves","Iron Hills":"Longbeard Dwarves","Northern mountain Orcs":"Northern Orcs","Iron Hills Orcs":"Northern Orcs","Bruinen valley local inhabitants":"Native Eriador Men","Dunlending ancestors":"Men of Minhiriath and Enedwaith","Men of Eryn Vorn":"Men of Minhiriath and Enedwaith","Central Anduin frontier Men":"Native Men of the Southern Westlands","Harondor Men":"Native Men of the Southern Westlands","Lower Anduin Men":"Native Men of the Southern Westlands","Men of Anórien and Ithilien":"Native Men of the Southern Westlands","Western coastal Men":"Native Men of the Southern Westlands"};
