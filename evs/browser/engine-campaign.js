@@ -540,7 +540,8 @@ function validate(s){
 function begin(s,e,kind){
  validate(s);ok(txt(e.id)&&!s.events.some(x=>x.id===e.id)&&nat(e.day)&&e.day>=s.day&&txt(e.reason),"invalid event identity/date/reason");
  ok(kind==="advance"||!s.plans.some(p=>p.status==="pending"&&p.due<e.day),"advance due recoveries first");
- let t=cp(s);t.day=e.day;t.events.push({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)});return t
+ // Past journal entries are append-only: when they are already frozen, share them instead of re-copying the whole journal on every event.
+ let t=Object.isFrozen(s.events)&&s.events.every(Object.isFrozen)?Object.assign(cp({...s,events:[]}),{events:s.events.slice()}):cp(s);t.day=e.day;t.events.push({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)});return t
 }
 function finish(t){t.lots=t.lots.filter(l=>l.quantity);validate(t);return t}
 function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}
@@ -925,10 +926,14 @@ function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.s
 function activeSite(s,d,owner){return d&&d.owner===owner&&!contacts(s).some(c=>c.hex===d.hex)&&!besieged(s,d.id)&&!s.groups.some(g=>g.hex===d.hex&&present(s,g)&&hostile(s,owner,g.owner))}
 // Freeze only deep copies, never mutate or freeze a caller-owned input. Unchanged immutable geometry/genesis can safely be reused between order snapshots.
 const trustedFrozen=new WeakSet();
-function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);function freeze(o){if(o&&typeof o==="object"&&!Object.isFrozen(o)){for(const v of Object.values(o))freeze(v);Object.freeze(o)}return o}freeze(y);trustedFrozen.add(y);return y}
+function deepFreeze(o){if(o&&typeof o==="object"&&!Object.isFrozen(o)){for(const v of Object.values(o))deepFreeze(v);Object.freeze(o)}return o}
+function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);deepFreeze(y);trustedFrozen.add(y);return y}
 // The historical journal is append-only. Share only copied, recursively frozen event objects; the array is always new and the input remains untouched.
 function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)?cp(s.hexes):frozenCopy(s.hexes);return t}
-function apply(s,ledger,refs,e){
+// The roster a completed order holds was deep-copied by the roster engine inside this call, so no caller owns it yet: freeze it in place once
+// rather than deep-copying it again at the start of every later order (that repeated copy made long journal replays quadratic).
+function apply(s,ledger,refs,e){const t=applyOrder(s,ledger,refs,e);if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
+function applyOrder(s,ledger,refs,e){
  validate(s);ok(txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!s.events.some(x=>x.id===e.id),"invalid or repeated strategic order");
  let t=cloneForOrder(s,e),seq=0,event=(kind,x={})=>{t.roster=U.apply(t.roster,ledger,refs,kind,{...x,id:key("strategy",e.id,seq++),day:t.day,reason:e.reason})};
  const getG=id=>{let g=G(t,id);ok(g&&!locked(t,g),"unknown or locked group");return g},getD=id=>{let d=D(t,id);ok(d,"unknown site");return d};
