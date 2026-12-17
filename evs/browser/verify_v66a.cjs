@@ -31,6 +31,7 @@ async function verify(files,opening=null,{skipImport=false}={}){
  const nav=async key=>{await ids["ws-"+key].click();flush()},sub=async key=>{await ids["pane-"+key].click();flush()},visible=id=>!ids[id].hidden,active=p=>["logistics-panel","command-panel","inspector-panel","orders-panel","diplomacy-panel","battle-panel","management-panel","alerts-panel"].filter(visible).join(",")===p;
  const exportSave=async()=>{await ids.save.click();return blob.text},search=async q=>{ids.search.value=q;await ids.search.event("input");await ids.results.children[0].click();flush()};
  const order=id=>find("order-editor","order-"+id),dip=id=>find("diplomacy-editor","dip-"+id),field=(id,v)=>{order(id).value=String(v)};
+ ids["confirm-orders"].checked=true; // these checks exercise the optional preview-first order mode; one-step orders and Undo are checked below
  ok("initial shell and exactly one active inspector",ids.status.textContent.includes("Ready")&&active("inspector-panel")&&!ids.start.disabled&&ids["preview-tray"].hidden);
  await ids.start.click();flush();ok("real v64a opening visible in v66a",ids.date.textContent.includes("March")&&ids.details.textContent.includes("185,475")&&painted>0);
  let initial=await exportSave(),W=JSON.parse(initial);ok("opening counts and preserved geography",W.state.hexes.length===31128&&W.state.groups.length===31&&W.state.sites.length===72);
@@ -62,6 +63,9 @@ async function verify(files,opening=null,{skipImport=false}={}){
  let marched=await exportSave(),wm=JSON.parse(marched);ok("commit from other workspace updates exact location",wm.state.groups.find(g=>g.id==="army-home-06").hex==="75,19"&&wm.state.events.at(-1).kind==="march"&&ids["preview-tray"].hidden);
  await ids.advance.click();flush();ok("month preview opens report + global tray",active("management-panel")&&ids["management-editor"].textContent.includes("UNCOMMITTED month review")&&ids.date.textContent.includes("April")&&!ids.confirm.disabled);
  await nav("map");ok("month preview persists on map",!ids["preview-tray"].hidden&&ids.date.textContent.includes("PREVIEW"));await ids.cancel.click();flush();ok("month cancellation preserves March state",await exportSave()===marched&&ids.date.textContent.includes("March"));
+ ids["confirm-orders"].checked=false;await nav("military");await sub("orders");field("to","74,19");field("steps",1);await order("preview").click();flush();
+ const quickStatus=ids.status.textContent,quickUndo=!ids.undo.disabled,quick=JSON.parse(await exportSave());ok("one-step order commits without a preview tray",ids["preview-tray"].hidden&&quick.state.groups.find(g=>g.id==="army-home-06").hex==="74,19"&&quickStatus.startsWith("Done:")&&quickUndo);
+ await ids.undo.click();flush();const undoStatus=ids.status.textContent;ok("Undo restores the exact previous committed save",undoStatus.startsWith("Undone:")&&await exportSave()===marched);
  if(!skipImport){ids.load.files=[{text:async()=>marched}];await ids.load.event("change");flush();ok("import replay explicitly succeeded",ids.status.textContent.includes("replayed and loaded"));ok("actual v64a-compatible save replays after shell change",await exportSave()===marched)}
  return {checks,paintCalls:painted,sourceVersion:root.EVS.version};
 }
