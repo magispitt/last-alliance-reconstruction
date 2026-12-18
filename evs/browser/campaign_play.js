@@ -1,4 +1,4 @@
-/* EVS v80a: referee-approved objectives and bounded campaign progression. No new physical rules. */
+/* EVS v81a: referee-approved objectives and bounded campaign progression. No new physical rules. */
 (function(root){
 "use strict";
 const E=root.EVS,C=root.EVSCommand,L=root.EVSLogistics,S=()=>E.context().S;
@@ -9,12 +9,13 @@ function available(w){
  const assigned=new Set(p.operations.filter(o=>!o.paused&&o.kind!=="mobilize").flatMap(o=>o.members.map(m=>m.id))),reserved=new Set(s.engagements.filter(e=>e.status==="reserved").flatMap(e=>e.groups));
  return s.groups.filter(g=>!assigned.has(g.id)&&!reserved.has(g.id)&&S().demand(s,g)>0);
 }
+function scopeFactions(w,scope){const [kind,...tail]=String(scope).split(":"),id=tail.join(":"),factions=kind==="coalition"?by(C.data(w).coalitions,id)?.factions:kind==="faction"?[id]:kind==="factions"?id.split("|"):kind==="army"?[]:null;assert(Array.isArray(factions)&&factions.every(f=>w.state.factions.includes(f))&&(kind==="army"||factions.length),"Choose an army, faction or coalition");return {kind,id,factions};}
 function eligible(w,scope){
- const [kind,...tail]=String(scope).split(":"),id=tail.join(":"),factions=kind==="coalition"?by(C.data(w).coalitions,id)?.factions:kind==="faction"?[id]:null;
- assert(kind==="army"||((kind==="coalition"||kind==="faction")&&factions?.length),"Choose an army, faction or coalition");
+ const {kind,id,factions}=scopeFactions(w,scope);
  return available(w).filter(g=>kind==="army"?g.id===id:factions.includes(g.owner));
 }
-function scopes(w){const groups=available(w),owners=new Set(groups.map(g=>g.owner));return [...C.data(w).coalitions.filter(c=>c.factions.some(f=>owners.has(f))).map(c=>["coalition:"+c.id,c.name]),...w.state.factions.filter(f=>owners.has(f)).map(f=>["faction:"+f,f]),...groups.map(g=>["army:"+g.id,g.owner+" — "+(g.name??g.id)])];}
+function reserveSites(w,scope=null){const s=w.state,owners=scope?scopeFactions(w,scope).factions:s.factions,assigned=new Set(C.data(w).operations.filter(o=>o.kind==="mobilize"&&!o.paused).flatMap(o=>o.members.map(m=>m.id)));return s.sites.filter(d=>owners.includes(d.owner)&&!assigned.has(d.id)&&C.reserveCapacity(s,d)>0);}
+function scopes(w,{reserves=false}={}){const groups=available(w),owners=new Set([...groups.map(g=>g.owner),...(reserves?reserveSites(w).map(d=>d.owner):[])]);return [...C.data(w).coalitions.filter(c=>c.factions.some(f=>owners.has(f))).map(c=>["coalition:"+c.id,c.name]),...(reserves&&["Near Harad","Far Harad"].some(f=>owners.has(f))&&["Near Harad","Far Harad"].every(f=>w.state.factions.includes(f))?[["factions:Near Harad|Far Harad","Harad (Near and Far)"]]:[]),...w.state.factions.filter(f=>owners.has(f)).map(f=>["faction:"+f,f]),...groups.map(g=>["army:"+g.id,g.owner+" - "+(g.name??g.id)])];}
 function contacts(w){return S().contacts(w.state);}
 function prepareNetwork(w,id){
  editable(w);const o=by(C.data(w).operations,id);assert(o&&!o.paused,"Choose an active objective");
@@ -46,8 +47,19 @@ function draft(w,{scope,ids,target,radius=3,kind="assemble"}){
  const result=prepareNetwork(next,id);
  return {...result,id,summary:[`${label} ${ids.length} formation(s) to ${name}${radius?` (within ${radius} hexes)`:''}.`,"Enable automatic provisioning, lawful construction, staged departures and ration protection. No diplomatic rights or reserve mobilisation granted.",result.summary,...(march?["Finite journey: arrival does not guarantee indefinite provisioning at the destination."]:[]),...(result.issue?["HOLD: "+result.issue,"No complete supply plan has been established."]:[])].join("\n")};
 }
+function draftExpedition(w,{scope,ids=[],sites=[],recruits=1000,target}){
+ editable(w);const available=eligible(w,scope),sources=reserveSites(w,scope),allowed=new Set(available.map(g=>g.id)),sa=new Set(sources.map(d=>d.id));assert(ids.every(id=>allowed.has(id))&&new Set(ids).size===ids.length&&sites.length&&new Set(sites).size===sites.length&&sites.every(id=>sa.has(id)),"Select available armies and reserve muster sites");assert(Number.isSafeInteger(recruits)&&recruits>0&&recruits<=1000000,"Choose a positive maximum number of recruits per site");assert(w.state.hexes.some(h=>h.id===target&&w.state.rules.terrainCost[h.terrain]!=null),"Choose a traversable destination hex");
+ const requests=sites.map(id=>{const d=by(sources,id);return {id,quantity:Math.min(recruits,C.reserveCapacity(w.state,d))}});let next=w,existing;if(ids.length){const d=draft(w,{scope,ids,target,radius:0,kind:"march"});next=d.next;existing=d.id;}
+ next=C.add(next,{kind:"mobilize",name:"Mobilise & march to "+target,ids:sites,recruits,autoLoad:true,deployment:{target,requests,...(existing?{existing}:{})}});const id=C.data(next).operations.at(-1).id;next=L.configure(next,{enabled:true,build:true,infrastructureFirst:true,holdDeficit:true,fairRations:true,stagger:true});
+ return {next,id,issue:null,summary:["Mobilise ordinary foot and march to exact hex "+target+".",...requests.map(q=>{const d=by(sources,q.id);return `${d.owner} ${d.id}: ${q.quantity.toLocaleString('en-CA')} ordinary foot; ${d.stock.toLocaleString('en-CA')} food in store; ${d.production.toLocaleString('en-CA')} production/month; ${((q.quantity*60*w.state.rules.personFood)).toLocaleString('en-CA')} starting food required.`}),`${ids.length} existing formation(s) also assigned.`,"Exact listed reserve batches only; no unapproved reserves, new rights, food, production or troops. Actual construction and freight must be lawful."].join("\n")};
+}
 function status(w,o,{routes=false}={}){
- if(o.kind==="mobilize")return null;
+ if(o.kind==="mobilize"){
+  if(!o.deployment)return null;
+  let rows=[],p=C.data(w),existing=by(p.operations,o.deployment.existing);if(existing)rows.push(...status(w,existing,{routes}).rows);else if(o.deployment.existing)rows.push({id:o.deployment.existing,arrived:false,detail:"Linked standing-army march removed"});
+  for(const m of o.members){const c=by(o.completed,m.id),d=by(w.state.sites,m.id),q=by(o.deployment.requests,m.id),child=c&&by(p.operations,c.operation);if(child&&child.members.some(m=>m.id===c.group))rows.push(...status(w,child,{routes}).rows.map(r=>({...r,recruits:c.quantity,musterSite:m.id})));else rows.push({id:c?.group??m.id,hex:d?.hex,arrived:false,recruits:q.quantity,musterSite:m.id,detail:c?"Linked march missing":"Awaiting mobilisation and 60 days of actual food"});}
+  const arrived=rows.filter(r=>r.arrived).length;return {arrived,total:rows.length,rows,network:"Muster and route supply",pendingNetwork:false,eta:null,etaDate:null};
+ }
  const s=w.state,n=(L.data(w).networks??[]).find(n=>n.operation===o.id),target=o.target.type==="group"?by(s.groups,o.target.id)?.hex:o.target.id;
  const assigned=new Map((n?.assignments??[]).map(a=>[a.id,a.hex])),rows=[],contactHexes=new Set(contacts(w).map(a=>a.hex));
  for(const m of o.members){const g=by(s.groups,m.id),goal=assigned.get(m.id)??target;if(!g||g.owner!==m.owner||!goal){rows.push({id:m.id,arrived:false,detail:"Missing participant or objective"});continue}
@@ -74,12 +86,12 @@ function advance(w,{passes=3,budget=120}={}){
   if(contact){stopReason=`Hostile contact at ${contact.hex}; resolve the battle before advancing`;break;}
   // A physical supply/construction delay can resolve in a paid future month;
   // a missing authorization, target or explicit transport decision cannot.
-  if(r.issues.some(i=>/Attack requires an explicit hostile relationship|Objective or reinforcement army no longer exists|Hardware transport needs explicit evidence|participant missing or changed ownership|No safe retreat hex/i.test(i))){stopReason="A strategic decision is required; review blockers, resolve the issue or pause the affected operation.";break;}
+  if(r.issues.some(i=>/Attack requires an explicit hostile relationship|Objective or reinforcement army no longer exists|Hardware transport needs explicit evidence|participant missing or changed ownership|No safe retreat hex|Muster blocked:/i.test(i))){stopReason="A strategic decision is required; review blockers, resolve the issue or pause the affected operation.";break;}
   if(!r.stop){stopReason=null;break;}
   stopReason=r.stopReason??"Logistics preview stopped";
   if(!r.commands||!stopReason.startsWith("Logistics preview action limit"))break;
  }
- if(!stopReason){try{next=E.order(next,{kind:"end-month",reason:"Browser month preview after standing operations"});for(const o of C.data(next).operations.filter(o=>o.finiteMarch&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": finite march completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
+ if(!stopReason){try{next=E.order(next,{kind:"end-month",reason:"Browser month preview after standing operations"});for(const o of C.data(next).operations.filter(o=>(o.finiteMarch||o.deployment)&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": expedition completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
  return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:!!stopReason,stopReason,advanced:next.state.turn>w.state.turn,attempts};
 }
 function summary(w,r){
@@ -96,7 +108,7 @@ function date(s,turn){const a=s.genesis.calendarStart;if(!a)return `turn ${turn}
 // Never return the simulated workspace as the proposed commit. Time/batch
 // bounds are uncertainty, not evidence that an objective is impossible.
 function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=10000}={}){
- editable(w);const initial=w.state,o=by(C.data(w).operations,id);assert(o&&!o.paused&&o.kind!=="mobilize","Choose an active movement operation");
+ editable(w);const initial=w.state,o=by(C.data(w).operations,id);assert(o&&!o.paused&&(o.kind!=="mobilize"||o.deployment),"Choose an active movement or reserve expedition operation");
  let cur=w,previews=0,reason=null,outcome="limit",last=null,construction=[],freight=0,marches=0;const arrival=new Map(),start=Date.now(),initialSites=new Set(initial.sites.map(d=>d.id));
  function observe(){const p=status(cur,by(C.data(cur).operations,id));for(const r of p.rows){if(r.arrived&&!arrival.has(r.id))arrival.set(r.id,date(cur.state,cur.state.turn));if(!r.arrived)arrival.delete(r.id);}return p;}
  const complete=p=>p.arrived===p.total&&!p.pendingNetwork&&(!L.requiresInfrastructure(cur,o)||p.network==="Active supply network");
@@ -112,15 +124,16 @@ function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=10000}={}){
  }
  if(outcome==="limit")reason=`Forecast limit reached (${months} months, ${maxPreviews} previews or ${Math.round(maxMs/1000)} seconds). No verified arrival date.`;
  if(reason?.includes("or disable the explicit ration hold"))reason="Projected ration shortages remain under protected supply rules; the plan would strand forces.";
- const paidMonths=cur.state.turn-initial.turn,rows=status(cur,by(C.data(cur).operations,id)).rows.map(r=>{const g=by(cur.state.groups,r.id);return {...r,name:g?.name??r.id,paidArrival:arrival.get(r.id)??null,rationDays:g?Math.floor(g.stock/Math.max(1,S().demand(cur.state,g))):null}});
- return {outcome,reason,paidMonths,date:date(cur.state,cur.state.turn),rows,construction,freight,marches,previews,issues:last?.issues??[],risk:last?.risk??[]};
+ const paidMonths=cur.state.turn-initial.turn,rows=status(cur,by(C.data(cur).operations,id)).rows.map(r=>{const g=by(cur.state.groups,r.id);return {...r,name:g?.name??r.id,paidArrival:arrival.get(r.id)??null,rationDays:g?Math.floor(g.stock/Math.max(1,S().demand(cur.state,g))):null}}),mobilized=by(C.data(cur).operations,id)?.completed??[];
+ return {outcome,reason,paidMonths,date:date(cur.state,cur.state.turn),rows,construction,freight,marches,previews,mobilized,issues:last?.issues??[],risk:last?.risk??[]};
 }
 function forecastSummary(f){
- const lines=[f.outcome==="arrived"?`Projected arrival: by ${f.date} (${f.paidMonths} paid campaign month(s)).`:f.outcome==="contact"?`Projected first hostile contact: ${f.date} (${f.paidMonths} completed month(s)); battle outcome and final arrival unknown.`:`No confirmed arrival forecast: ${f.reason}`,`Simulated construction: ${f.construction.length} new depot(s); ${f.freight} freight order(s); ${f.marches} march order(s).`,...f.construction.slice(0,16).map(d=>`Build ${d.owner} depot at ${d.hex} in ${d.date}.`),...(f.construction.length>16?[`${f.construction.length-16} additional depots.`]:[]),...f.rows.map(r=>`${r.name} (${r.id}): ${r.paidArrival?"at objective by "+r.paidArrival:"last projected position "+(r.hex??"unknown")}; ${r.rationDays??"?"} carried ration-days.`)];
- if(f.outcome==="blocked"||f.outcome==="limit"){lines.push(...f.risk.slice(0,8).map(r=>`${r.id}: ${r.gap} food missing.`),...f.issues.slice(-8),"No orders committed. Change the destination or selected formations, or review supply and diplomacy. A forecast failure does not prove no alternative route exists.");}
+ const lines=[f.outcome==="arrived"?`Projected arrival: by ${f.date} (${f.paidMonths} paid campaign month(s)).`:f.outcome==="contact"?`Projected first hostile contact: ${f.date} (${f.paidMonths} completed month(s)); battle outcome and final arrival unknown.`:`No confirmed arrival forecast: ${f.reason}`,`Simulated construction: ${f.construction.length} new depot(s); ${f.freight} freight order(s); ${f.marches} march order(s).`,...f.construction.slice(0,16).map(d=>`Build ${d.owner} depot at ${d.hex} in ${d.date}.`),...(f.construction.length>16?[`${f.construction.length-16} additional depots.`]:[]),...f.rows.map(r=>r.musterSite&&r.rationDays===null?`${r.musterSite}: ${r.recruits} recruits awaiting mobilisation (${r.detail}).`:`${r.name} (${r.id}): ${r.paidArrival?"at objective by "+r.paidArrival:"last projected position "+(r.hex??"unknown")}; ${r.rationDays??"?"} carried ration-days.`)];
+ if(f.mobilized?.length)lines.push("Simulated mobilisation: "+f.mobilized.map(c=>`${c.id}: ${c.quantity} ordinary foot into ${c.group}`).join("; "));
+ if(f.outcome==="blocked"||f.outcome==="limit"){lines.push(...f.risk.slice(0,8).map(r=>`${r.id}: ${r.gap} food missing.`),...f.issues.slice(-12),"No orders committed. Change the destination or selected formations, or review supply and diplomacy. A forecast failure does not prove no alternative route exists.");}
  else lines.push("Forecast assumes no new orders or battle changes. Commit authorizes the plan only; construction, freight and movement occur in subsequent campaign advances.");
  return lines.join("\n");
 }
-function previewObjective(w,args,options){const d=draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
-root.EVSPlay=Object.freeze({eligible,scopes,contacts,draft,prepareNetwork,status,advance,summary,forecast,forecastSummary,previewObjective});
+function previewObjective(w,args,options){const d=args.kind==="mobilize-march"?draftExpedition(w,args):draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
+root.EVSPlay=Object.freeze({eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

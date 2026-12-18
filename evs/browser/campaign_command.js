@@ -16,12 +16,13 @@ function validate(s,p){
  for(let c of p.coalitions)assert(txt(c.id)&&txt(c.name)&&Array.isArray(c.factions)&&c.factions.length&&uniq(c.factions)&&c.factions.every(f=>s.factions.includes(f)),"Invalid coalition");
  const active=new Set();
  for(let o of p.operations){
-  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&(o.autoNetwork===undefined||typeof o.autoNetwork==="boolean")&&(o.finiteMarch===undefined||o.finiteMarch===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex"&&!o.autoNetwork)&&nat(o.createdTurn)&&o.createdTurn<=s.turn,"Invalid operation");
+  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&(o.autoNetwork===undefined||typeof o.autoNetwork==="boolean")&&(o.deployment===undefined||o.kind==="mobilize"&&o.deployment&&typeof o.deployment==="object")&&(o.finiteMarch===undefined||o.finiteMarch===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex"&&!o.autoNetwork)&&nat(o.createdTurn)&&o.createdTurn<=s.turn,"Invalid operation");
   assert(Array.isArray(o.members)&&o.members.length&&uniq(o.members.map(x=>x.id))&&o.members.every(x=>txt(x.id)&&s.factions.includes(x.owner)),"Invalid operation participants");
   if(!o.paused)for(let x of o.members){const k=(o.kind==="mobilize"?"site:":"army:")+x.id;assert(!active.has(k),"Participant already assigned to an active operation: "+x.id);active.add(k)}
-  if(o.kind==="mobilize"){assert(nat(o.recruits)&&o.recruits>0&&Array.isArray(o.completed)&&uniq(o.completed.map(x=>x.id))&&o.completed.every(x=>o.members.some(m=>m.id===x.id)&&nat(x.quantity)&&x.quantity>0&&x.quantity<=o.recruits&&txt(x.group)),"Invalid mobilization");}
+  if(o.kind==="mobilize"){assert(nat(o.recruits)&&o.recruits>0&&Array.isArray(o.completed)&&uniq(o.completed.map(x=>x.id))&&o.completed.every(x=>o.members.some(m=>m.id===x.id)&&nat(x.quantity)&&x.quantity>0&&x.quantity<=o.recruits&&txt(x.group)&&(x.operation===undefined||txt(x.operation))),"Invalid mobilization");if(o.deployment){const d=o.deployment;assert(d.target&&s.hexes.some(h=>h.id===d.target&&s.rules.terrainCost[h.terrain]!=null)&&Array.isArray(d.requests)&&d.requests.length===o.members.length&&uniq(d.requests.map(q=>q.id))&&d.requests.every(q=>o.members.some(m=>m.id===q.id)&&nat(q.quantity)&&q.quantity>0&&q.quantity<=o.recruits)&&(d.existing===undefined||txt(d.existing))&&o.completed.every(c=>c.quantity===d.requests.find(q=>q.id===c.id)?.quantity&&txt(c.operation)),"Invalid reserve expedition");}}
   else {assert(o.target&&["hex","group"].includes(o.target.type)&&txt(o.target.id)&&nat(o.radius)&&o.radius<=12,"Invalid operation objective");assert(o.target.type==="group"||s.hexes.some(h=>h.id===o.target.id),"Objective is not on this map")}
  }
+ for(const o of p.operations.filter(o=>o.deployment)){const d=o.deployment,links=[...(d.existing?[d.existing]:[]),...o.completed.map(c=>c.operation)];assert(uniq(links)&&!links.includes(o.id),"Invalid expedition operation links");for(const id of links){const child=by(p.operations,id),c=o.completed.find(c=>c.operation===id);assert(!child||child.finiteMarch&&child.target.id===d.target&&(!c||child.members.length===1&&child.members[0].id===c.group),"Invalid linked expedition march")}}
  return p
 }
 function edit(w,fn){assert(w.actor===null,"Switch to referee for campaign command");let p=cp(data(w));fn(p);validate(w.state,p);return {...w,command:p}}
@@ -35,10 +36,10 @@ function add(w,input){
  assert(uniq(input.ids)&&input.ids.every(id=>by(arr,id)),"Invalid or duplicate selected participant");
  let target=kind==="mobilize"?null:input.target,radius=kind==="mobilize"?0:input.radius;
  if(kind!=="mobilize"){assert(target?.type==="hex"?s.hexes.some(h=>h.id===target.id):target?.type==="group"&&!!by(s.groups,target.id),"Choose a valid objective");assert(!input.ids.includes(target.id)||target.type!=="group","An army cannot reinforce itself");}
- return edit(w,p=>{let n=1;while(p.operations.some(o=>o.id==="op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[]}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
+ return edit(w,p=>{const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1;while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
 }
-function pause(w,id,value){return edit(w,p=>{let o=by(p.operations,id);assert(o,"Unknown operation");o.paused=!!value})}
-function remove(w,id){return edit(w,p=>{assert(by(p.operations,id),"Unknown operation");p.operations=p.operations.filter(o=>o.id!==id)})}
+function pause(w,id,value){return edit(w,p=>{let o=by(p.operations,id);assert(o,"Unknown operation");o.paused=!!value;if(o.deployment)for(const child of [o.deployment.existing,...o.completed.map(c=>c.operation)]){const a=by(p.operations,child);if(a&&a.finiteMarch&&(value||a.members.some(m=>by(w.state.groups,m.id)?.hex!==a.target.id)))a.paused=!!value}})}
+function remove(w,id){return edit(w,p=>{const o=by(p.operations,id);assert(o,"Unknown operation");const linked=o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[];p.operations=p.operations.filter(o=>o.id!==id&&!linked.includes(o.id))})}
 function objectives(s){
  const points=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points,hex=new Map(s.hexes.map(h=>[h.id,h]));
  return points.filter(p=>p[3]==="campaign_objective").map(([name,q,r])=>({name,id:q+","+r})).filter(p=>hex.has(p.id)&&s.rules.terrainCost[hex.get(p.id).terrain]!=null)
@@ -99,7 +100,8 @@ function plan(s,g,o){
  return {...f,foodDays,segment,spent,waypoint,legDays,problem:segment.length?null:"Movement or carried food exhausted for this month."}
 }
 function eligibleFoot(s,d){let cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));return s.roster.lots.filter(l=>{let c=cs.get(l.cohortId);return l.place==="site:"+d.id&&l.owner===d.owner&&l.status==="inactive"&&c?.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1))})}
-function mobilization(s,o,d){const lots=eligibleFoot(s,d),days=60,cap=Math.max(0,Math.min(o.recruits,d.recruitCap-d.recruited,Math.floor(d.stock/days),lots.reduce((n,l)=>n+l.quantity,0)));return {lots,cap,days}}
+function reserveCapacity(s,d){return Math.max(0,Math.min(d.recruitCap-d.recruited,eligibleFoot(s,d).reduce((n,l)=>n+l.quantity,0)))}
+function mobilization(s,o,d){const lots=eligibleFoot(s,d),days=60*(o.deployment?s.rules.personFood:1),requested=o.deployment?.requests.find(q=>q.id===d.id)?.quantity??o.recruits,cap=Math.max(0,Math.min(requested,d.recruitCap-d.recruited,Math.floor(d.stock/days),lots.reduce((n,l)=>n+l.quantity,0)));return {lots,cap,days,requested}}
 function report(w,id=null){
  const s=w.state,rows=[];for(let o of data(w).operations.filter(o=>!id||o.id===id)){
   for(let m of o.members){let a=by(o.kind==="mobilize"?s.sites:s.groups,m.id),base={op:o.id,id:m.id,owner:m.owner,hex:a?.hex,status:o.paused?"Paused":"Pending",detail:""};
@@ -125,7 +127,7 @@ function execute(w,only=null,hooks=null,{stopOnContact=false}={}){
    let s=current.state,a=by(o.kind==="mobilize"?s.sites:s.groups,m.id);if(!a||a.owner!==m.owner){issues.push(o.name+" · "+m.id+": participant missing or changed ownership");continue}
    if(o.kind==="mobilize"){
     if(by(o.completed,m.id))continue;
-    let q=mobilization(s,o,a);if(!q.cap){issues.push(o.name+" · "+m.id+": no eligible foot recruits with opening food and recruitment capacity");continue}
+    let q=mobilization(s,o,a);if(o.deployment&&(q.cap<q.requested||!hooks?.recruitReady?.(current,o,m.id))){issues.push(o.name+" - "+m.id+": waiting for all "+q.requested+" authorised foot recruits and 60 days of protected food");continue}if(!q.cap){issues.push(o.name+" · "+m.id+": no eligible foot recruits with opening food and recruitment capacity");continue}
     let moves=[],left=q.cap;for(let l of q.lots){let n=Math.min(left,l.quantity);if(n)moves.push({lotId:l.id,quantity:n});left-=n;if(!left)break}
     // Both orders are atomic in the preview. Activate only explicitly selected ordinary foot.
     let before=current,oldCommands=commands;
@@ -133,7 +135,8 @@ function execute(w,only=null,hooks=null,{stopOnContact=false}={}){
      apply(o,{kind:"recruit",site:m.id,moves,evidence:"Referee-authorized campaign command; ordinary foot only"});
      let formed=current.state.roster.lots.filter(l=>l.place==="site:"+m.id&&l.status==="ready"&&!ready.has(l.id));assert(formed.reduce((n,l)=>n+l.quantity,0)===q.cap,"Recruited lots did not reconcile");
      apply(o,{kind:"form",site:m.id,group:gid,capacity:q.cap*q.days,stock:q.cap*q.days,moves:formed.map(l=>({lotId:l.id,quantity:l.quantity}))});
-     current=edit(current,p=>by(p.operations,o.id).completed.push({id:m.id,quantity:q.cap,group:gid}));push(o,m.id,"Mobilized "+q.cap+" into "+gid+" (60 ration-days)");
+     let operation;if(o.deployment){current=add(current,{kind:"reinforce",name:"Expedition march - "+m.id,ids:[gid],target:{type:"hex",id:o.deployment.target},radius:0,autoLoad:true,finiteMarch:true});operation=data(current).operations.at(-1).id;}
+     current=edit(current,p=>by(p.operations,o.id).completed.push({id:m.id,quantity:q.cap,group:gid,...(operation?{operation}:{})}));push(o,m.id,"Mobilized "+q.cap+" into "+gid+" (60 ration-days)"+(operation?"; assigned automatic march":""));
     }catch(e){current=before;commands=oldCommands;issues.push(o.name+" · "+m.id+": "+e.message)}
     continue
    }
@@ -158,5 +161,5 @@ function execute(w,only=null,hooks=null,{stopOnContact=false}={}){
  return {next:current,commands,results,issues,...(contact?{contact}:{})}
 }
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
-root.EVSCommand=Object.freeze({kinds,labels,data,validate,createCoalition,add,pause,remove,objectives,participants,report,execute,summary,plan,distance});
+root.EVSCommand=Object.freeze({kinds,labels,data,validate,createCoalition,add,pause,remove,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
 })(globalThis);

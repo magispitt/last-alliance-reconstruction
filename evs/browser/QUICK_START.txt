@@ -1,3 +1,7 @@
+EVS v81a - Reserve expeditions
+
+In Campaign command, select a faction even if it has no field army. Harad (Near and Far) commands both related factions. Choose Mobilise reserves & march (selected automatically for a dormant faction), a maximum ordinary-foot batch per site, and any traversable destination. The forecast lists exact recruit quantities, required starting rations, available stock/production, real freight, relay construction and projected arrival. Existing selected armies may also march. The full forecast must succeed before the metadata-only authorisation can be committed. Paid campaign advances gather food, recruit actual lots, form the new army and assign its finite march; no unapproved reserves, rights, production or food are created. Existing opening data is unchanged. The current Harad opening has zero monthly market and initial food at all three home sites, and no permitted donor, so forecasts explicitly hold. This is an unresolved economic-model assumption, not a historical claim that Harad had no food. Use a lower recruitment batch if storage is insufficient. Delayed release, capacity, ordinary-foot eligibility and ration protection remain enforced. The duration is a bounded simulation, not an exhaustive global optimality guarantee.
+
 EVS v80a - Forecasted movement and supply construction
 
 1. In Campaign command, choose the army, faction or coalition, and leave March to exact location selected. Click any traversable map hex and choose Use inspected map hex, or enter its q,r coordinates directly. Named shortcuts are optional.
