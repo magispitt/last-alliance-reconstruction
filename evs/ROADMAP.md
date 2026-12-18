@@ -143,8 +143,8 @@ Update this when each prompt is completed. Status options: NOT STARTED, IN PROGR
 
 | Prompt | Status | Evidence / next action |
 |---|---|---|
-| P01 | NOT STARTED — NEXT | Audit economic model and seek approval of provisional food-production policy. |
-| P02 | NOT STARTED | Requires P01 approval. |
+| P01 | COMPLETE — audit/design only | [Economic audit](runs/p01-economic-audit.md), [all 72 sites](runs/p01-site-audit.csv), [all 67 faction identities](runs/p01-faction-audit.csv). Read-only v81a diagnostic passed; 11 zero-market homes identified. Recommended q=0.50 common food floor; policy approval pending. No change to game. |
+| P02 | BLOCKED — NEXT | Explicit approval of P01 numerical policy required (q and stock/storage assumptions); otherwise remain on v81a. |
 | P03 | NOT STARTED | M1 gate. |
 | P04 | NOT STARTED | Requires M1. |
 | P05 | NOT STARTED | Requires P04. |
@@ -161,4 +161,4 @@ Update this when each prompt is completed. Status options: NOT STARTED, IN PROGR
 | P16 | NOT STARTED | Requires M4. |
 | P17 | NOT STARTED | M5 final release gate. |
 
-**Current instruction for next project chat:** Read this roadmap and v81a verification; execute only P01 unless Angus changes priorities. Do not infer approval of numerical economic assumptions merely from agreement with the roadmap.
+**Current instruction for next project chat:** Read this roadmap, [P01 audit](runs/p01-economic-audit.md), and v81a verification. P01 design is complete; do not implement P02 without Angus's explicit numerical policy approval. On approval, execute only P02 unless Angus changes priorities.
