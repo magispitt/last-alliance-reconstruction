@@ -47,7 +47,7 @@ For every prompt: inspect the relevant source and previous checkpoint, implement
 ### M1 — Deployable factions (P01–P03)
 
 **P01 — Audit and approve the economic assumptions (step 1; design only).**  
-Copy/paste: "Complete roadmap P01. Audit every inhabited faction and all home sites against the v81a source data, reserve populations, v43g military-market inputs, current stock, production, storage, and already committed demand. Identify which zero/insufficient productive capacities are genuine scenario constraints and which are model artifacts. Propose a parsimonious common method for plausible militarily available food production and storage, with traceable data, calibration, uncertainty and the effect on each faction. Retain the canonical roster and political geography. Explain the trade-offs and ask me to approve the numerical policy before changing the opening. Record the audit and decision-ready table. Stop before implementation."  
+Copy/paste: "Complete revised roadmap P01. Retain the verified v81a opening audit, but reconstruct each geographic region’s economy from our prior historical-analogue research and the S.A. 1693 geographic/economic ledger. Recover and trace the original land-use, historical analogue, net crop yield, population, non-cereal subsistence, livestock, storage, fiscal and trade inputs; reconcile v21/v22, v42 and v43g, including regions with zero military-market output. Establish annual regional physical food production independently of roster size, civilian use and reserves, net militarily procurable surplus, documented trade/import requirements, and unique legal depot/catchment allocation. Provide every region with a numerical central estimate and evidence-justified sensitivities where supported, or explicit unknowns and required evidence; distinguish physical food from SP or grain-value equivalents. Align geography and dates and prevent double-counting. Convert justified military-available food to engine units and explain storage assumptions. Include source references, reproducible calculations and comparisons to v81a; ask for approval of the derived inputs. Do not use a percentage of legacy staged forces or tune production to a desired army; no game changes, stop before P02."  
 Done when: one documented all-faction/site audit and an explicit numerical economic policy are ready for approval, including why all Harad sites are zero under the existing hybrid conservative market. No physical rule/seed changes. **Decision gate:** referee chooses the production/storage policy.
 
 **P02 — Implement approved economic opening (step 1).**  
@@ -143,8 +143,8 @@ Update this when each prompt is completed. Status options: NOT STARTED, IN PROGR
 
 | Prompt | Status | Evidence / next action |
 |---|---|---|
-| P01 | COMPLETE — audit/design only | [Economic audit](runs/p01-economic-audit.md), [all 72 sites](runs/p01-site-audit.csv), [all 67 faction identities](runs/p01-faction-audit.csv). Read-only v81a diagnostic passed; 11 zero-market homes identified. Recommended q=0.50 common food floor; policy approval pending. No change to game. |
-| P02 | BLOCKED — NEXT | Explicit approval of P01 numerical policy required (q and stock/storage assumptions); otherwise remain on v81a. |
+| P01 | IN PROGRESS — reopened | [Opening audit](runs/p01-economic-audit.md) and [site/faction data](runs/p01-site-audit.csv) remain valid diagnostics. Angus rejected army-size-based production floors. [Revised historical production requirements and source register](runs/p01-historical-production-revision.md); complete independent regional production reconstruction before approval. No game change. |
+| P02 | BLOCKED | Requires completion and Angus's explicit approval of reconstructed regional production, military surplus, storage and allocation model. No floor-based implementation. |
 | P03 | NOT STARTED | M1 gate. |
 | P04 | NOT STARTED | Requires M1. |
 | P05 | NOT STARTED | Requires P04. |
@@ -161,4 +161,4 @@ Update this when each prompt is completed. Status options: NOT STARTED, IN PROGR
 | P16 | NOT STARTED | Requires M4. |
 | P17 | NOT STARTED | M5 final release gate. |
 
-**Current instruction for next project chat:** Read this roadmap, [P01 audit](runs/p01-economic-audit.md), and v81a verification. P01 design is complete; do not implement P02 without Angus's explicit numerical policy approval. On approval, execute only P02 unless Angus changes priorities.
+**Current instruction for next project chat:** Read this roadmap, [revised historical production requirements](runs/p01-historical-production-revision.md), [P01 opening audit](runs/p01-economic-audit.md), and v81a verification. P01 has been reopened at Angus's direction. Complete the historical regional reconstruction; do not implement P02 without explicit approval of its derived inputs.
