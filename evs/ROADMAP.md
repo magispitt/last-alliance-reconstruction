@@ -1,0 +1,164 @@
+# EVS / Last Alliance — controlling development roadmap
+
+**Agreed:** 2026-12-17  
+**Baseline:** EVS v81a; source commit 0495c5ed22f6c4b87057a1bd86cafba8ed84440a; [reserve-expedition verification](runs/v81a-reserve-expedition-report.md). Both v81a GitHub browser engine and step 8 real-browser workflows passed. That is regression evidence, not acceptance of the complete game loop.
+
+## 1. Product definition
+
+The game is a strategic campaign simulator whose principal purpose is to generate playable tabletop encounters, not a comprehensive economic or political grand-strategy simulation.
+
+The player shall be able to:
+
+1. Select existing army/armies or a mobilisable faction/coalition and any traversable map hex.
+2. Receive a preview of the projected arrival date, elapsed time, and necessary mobilisation, freight, provisioning and physical supply construction.
+3. Confirm the order once and let the engine execute a shared campaign calendar until a meaningful arrival, new intelligence/contact, battle or genuine decision/blocker.
+4. Determine who spots whom, with stance and intelligence affecting interception, pursuit and evasion; use the agreed encounter matrix to classify the resulting engagement.
+5. Automatically generate the opposing force composition and battlefield setup for Lost Battles (LB), War of the Ring (WotR) or Strategy Battle Game (SBG), without manually reconstructing troops.
+6. Enter tabletop results, reconcile actual campaign losses and survivors, and continue the campaign.
+
+No requirement for the objective to appear in a manually curated list of named locations.
+
+### Guardrails
+
+- Keep the source roster and geographic evidence, ownership, permissions, capacity, food conservation, and exact journal replay authoritative. Never conjure food, builders, troops, diplomatic rights or additional infrastructure.
+- Explicitly document new scenario assumptions, including economic inputs and construction timing. Separate provisional parameters from canon/historical evidence. Preserve old saves and the conservative v81a opening where practical; migrate only deliberately. Do not change rules simply to force successful tests.
+- Finite arrival and sustainable concentration are different promises. Account for competing forces and supply commitments. A forecast is conditional and bounded, not a guarantee irrespective of new events. Report credible blockers/uncertainty and never label an exhausted search proof of impossibility.
+- Use the existing strategic engine, command/logistics layers, battle desk, roster conversion and settlement mechanisms wherever possible. Consolidate rather than create competing systems or redundant interfaces.
+- Keep manual advanced controls for referee decisions, but routine orders should not require manual monthly freight, depots, roster formation, or confirmation of individual transactions.
+- External LB/WotR/SBG play is the target. Do not spend the project building exact digital copies of proprietary tabletop systems or assets; interoperable force/scenario handoff is enough.
+- Scope exclusions: comprehensive civilian economy, broad political simulation, strategic opponent AI, complex settlement management, new digital tabletop combat features and purely cosmetic changes.
+
+## 2. Milestones and original 15 steps
+
+| Milestone | Original step(s) | Outcome | Status at v81a |
+|---|---|---|---|
+| M1 Deployable factions | 1 economic opening; 2 mobilisation | Plausibly raise and supply available forces | partial; Harad blocked by zero recorded military-market production |
+| M2 Movement and logistics | 3 route/supply planning; 4 infrastructure; 5 ETA; 6 chronological advance | Confirm hex orders, get supply-aware ETA, advance until meaningful event | partial; bounded v80/v81 simulation and relay construction exist; incomplete alternative search and monthly manual commits |
+| M3 Encounters | 7 spotting; 8 interception/evasion; 9 encounter matrix | Detection and actual encounter classification during movement | same-hex hostile contact only; original matrix designed, not implemented |
+| M4 Tabletop handoff | 10 participants; 11 setup; 12 conversion; 13 results | Generate force sheets, scenario, and resume campaign after losses | partial; battle desk, validated source-priced roster planning and settlement exist |
+| M5 Acceptance | 14 end-to-end scenarios; 15 consolidation | Verified user-playable offline campaign | not complete |
+
+## 3. Prompt-by-prompt execution queue
+
+These are suggested copy/paste prompts. Each is a bounded increment, not an unconditional promise that a complex implementation fits the model's usage limit. Start only when the preceding prerequisite is accepted. A prompt may finish early if an assumptions decision or demonstrated blocker requires the referee; report that rather than expanding scope. Do not silently skip steps or start the next prompt. Prefer one source commit and one focused test run per coding prompt; publish an offline package at each milestone gate (and at other checkpoints only if needed for a hands-on trial). Intermediate commits must still be reviewable and reproducible. Avoid unrelated re-research, repeated full-coalition benchmarks or unnecessary CI runs.
+
+For every prompt: inspect the relevant source and previous checkpoint, implement only the stated scope (except P01/P09 where design is deliberate), run targeted regressions, record measured evidence, known limitations and exact commit/test status in the roadmap progress register. At milestone gates, run the wider regression suite, validate save/replay and conservation, package the exact source, verify its provenance and actual browser behavior, then publish a verified offline release or clearly state the failing gate. Do not call an unverified forecast or blocked scenario a pass.
+
+### M1 — Deployable factions (P01–P03)
+
+**P01 — Audit and approve the economic assumptions (step 1; design only).**  
+Copy/paste: "Complete roadmap P01. Audit every inhabited faction and all home sites against the v81a source data, reserve populations, v43g military-market inputs, current stock, production, storage, and already committed demand. Identify which zero/insufficient productive capacities are genuine scenario constraints and which are model artifacts. Propose a parsimonious common method for plausible militarily available food production and storage, with traceable data, calibration, uncertainty and the effect on each faction. Retain the canonical roster and political geography. Explain the trade-offs and ask me to approve the numerical policy before changing the opening. Record the audit and decision-ready table. Stop before implementation."  
+Done when: one documented all-faction/site audit and an explicit numerical economic policy are ready for approval, including why all Harad sites are zero under the existing hybrid conservative market. No physical rule/seed changes. **Decision gate:** referee chooses the production/storage policy.
+
+**P02 — Implement approved economic opening (step 1).**  
+Copy/paste: "Complete roadmap P02 using the P01 economic policy I approved. Implement the auditable revised scenario inputs consistently across the affected factions; preserve a conservative baseline and existing save replay. Validate initial stock, monthly production, storage, military supply capacity, site ownership, resource accounting and historical roster conservation. Compare the v81a and revised openings, specifically Near and Far Harad. Do not add food by ad hoc site exception or grant diplomatic permissions. Stop before P03."  
+Done when: every relevant opening site's new values are derived from the approved method, source/assumption status is visible and old saves load unchanged; the revised Harad home sites have the approved support capacity.
+
+**P03 — Mobilisation and faction deployment acceptance (step 2, M1 gate).**  
+Copy/paste: "Complete roadmap P03. Build on v81a reserve expeditions: consolidate faction/coalition selection and automatic lawful mobilisation of actual available troops, commanders and supported mounted/equipment packages, staging and provisioning; do not activate conditional or incompatible assets without evidence or approval. Show exact amounts and ETA; test both Near/Far Harad, an already-fielded faction, delayed-release forces, selection of multiple armies, and unsupported/over-capacity requests. Verify conservation and save compatibility. Publish M1 only if the deployability gate passes. Stop before M2."  
+Done when: Harad can raise and provision a historically plausible requested expedition in an approved scenario. Current-v81a ordinary-foot mobilisation, depot constructor, protected ration and cancelled-preview behavior must remain intact. Actual marching through foreign territory to Umbar may still require explicit passage and M2 route planning; diagnose rather than fabricate permissions. Commander and mounted/hardware support must either be validated or explicitly listed as not ready, not silently excluded.
+
+### M2 — Strategic movement, infrastructure and arrival (P04–P08)
+
+**P04 — Integrated route and supply options (step 3).**  
+Copy/paste: "Complete roadmap P04. Profile and consolidate the existing command, path and logistics planners into a shared read-only candidate-route and supply feasibility assessment. Search bounded, meaningful alternative routes and forward stops, accounting for terrain, movement, carrying capacity, existing stock/production, storage, edge/range capacity, rights, multiple formations and competing commitments. Distinguish finite transit from sustained staging. Return structured blockers, candidate trade-offs, and cache/benchmark results. Preserve conservation and existing forecasts. Test actual Mordor and representative neutral/impassable routes. Stop before construction scheduling."  
+Done when: route candidates are lawful and resource-aware, a poor first corridor does not automatically rule out alternatives, and existing regression checkpoints are not degraded.
+
+**P05 — Construction and freight schedule (step 4).**  
+Copy/paste: "Complete roadmap P05. Reuse P04's feasible corridors to plan necessary depot endpoints, real eligible crews/detachments, mobilisation if authorised, construction time, provisioning, freight scheduling, commissioning and protected departure buffers. Recover documented construction timing/costs; if absent, propose a clearly configurable scenario assumption and obtain approval before making it authoritative. Search alternate lawful lines and staged departures when needed, accounting for shared bottlenecks; do not make food, troops, rights or storage appear without an actual validated order. Test an uninterrupted route, missing relay, two lines competing for capacity, and a real infeasible case. Stop before chronological scheduling."  
+Done when: a supply plan includes physical construction and freight dependencies, resource costs and build duration, and no army is allowed to depart on an incomplete necessary corridor without ration protection.
+
+**P06 — Shared time and chronological movement (step 6 foundation; larger, split if necessary).**  
+Copy/paste: "Complete roadmap P06. Introduce a single deterministic campaign chronology for concurrently ordered formations. Define movement start/arrival times, tie ordering for simultaneous movements, build/freight completion events and monthly upkeep boundaries. Preserve exact save replay, movement/food limits and existing calendar semantics or document a deliberate migration. Use an event-driven approach where practical; do not add a second competing authoritative simulator. Test crossing/parallel routes, same-time events, construction and month boundaries. Keep manual/old-save compatibility and record benchmark. Stop before UI and forecast integration."  
+Done when: two armies progress on the same global calendar rather than sequentially completing whole-month marches; repeat execution gives the same history and respects physical limits. This is a dependency for correct spotting and arrival dates.
+
+**P07 — Unified exact arrival forecast (step 5 and integration with step 6).**  
+Copy/paste: "Complete roadmap P07. Integrate P04–P06 and reserve mobilisation into one authoritative non-mutating movement forecast, reporting departure, construction, freight, elapsed time, destination arrival and uncertainties. Calculate overlaps using the real chronological schedule, not added durations. Test arbitrary map hexes, Western and Eastern Mordor to Mount Doom, and Harad to Umbar in a lawful approved scenario. Preserve complete-resource and arrival-vs-sustain distinctions. On confirmation execute only the approved plan, and ensure predicted and actual results match under unchanged assumptions. Stop before player-loop automation."  
+Done when: the same validated engine processes preview and execution, with meaningful time precision, clear alternative options, and no unverified arrival promise.
+
+**P08 — One approval and run to meaningful event (step 6, M2 gate).**  
+Copy/paste: "Complete roadmap P08. Simplify Campaign command so an army/faction/coalition can receive an arbitrary-hex destination, see the complete supply-aware forecast, confirm once, and run the shared calendar until an arrival, actual hostile contact, explicit decision or genuine blocker. Execute concurrent standing orders without forcing manual monthly logistics confirmations, keep advanced review/Undo/save controls, and make interrupted execution intelligible. Test both Mordor armies, Harad after agreed mobilisation and lawful access, another distant route, resource conservation, cancellation and import/replay, profile real offline browser performance; publish M2 only if the full movement gate passes. Stop before reconnaissance."  
+Done when: the player can make and execute meaningful movement orders without manual depot building or routine month approvals. If no lawful feasible plan exists, describe the exact reason and plausible next strategic decision, not a dead-end technical message. Forecast and actual arrival must agree within the explicitly reported granularity for unchanged conditions.
+
+### M3 — Discovery and encounters (P09–P12)
+
+**P09 — Recover detection/encounter design (steps 7–9; design only).**  
+Copy/paste: "Complete roadmap P09. Recover the original Last Alliance reconnaissance rules and exact stance/awareness encounter matrix from project sources. Reconcile existing LB/WotR/SBG selection thresholds with encounter classifications; identify the undecided spotting roll/range, terrain, size, screens, unilateral awareness, pursuit/evasion and optional skirmish rules. Propose a compact deterministic/replayable event model with a referee-facing contract and tests. Do not invent replacement matrix cells or thresholds. Obtain approval only for genuinely unresolved mechanics. Stop before implementation."  
+Done when: the exact matrix and intelligence-level rules are transcribed with provenance, conflicts and decisions identified, and a minimal approved detection/interception policy exists. Earlier notes identify Rumour, Contact, Identified, Observed; pitched battle/deep envelopment→LB, rearguard/envelopment/ambush→WotR, meeting/rearguard envelopment→SBG, skirmish→Battle Companies (confirm how the optional category should work). These are recovered summaries, not substitute matrix cells.
+
+**P10 — Strategic spotting and intelligence (step 7).**  
+Copy/paste: "Complete roadmap P10. Implement the approved spotting and reconnaissance mechanics on P06's chronological events, using applicable range, terrain, army size, stance and screening rules. Record who detects whom, asymmetric awareness, intelligence levels and last-known information; avoid player information leakage. Make detections deterministic or journal recorded, respect Referee visibility, and test no detection, mutual detection, unilateral detection, adjacent/crossing routes, terrain and screens, including save/replay. Stop before interception policy."  
+Done when: spotting can occur before same-hex contact and each faction's view accurately reflects what it knows.
+
+**P11 — Interception, pursuit, evasion (step 8).**  
+Copy/paste: "Complete roadmap P11. Link spotted formations to lawful chronological advance/interception, pursuit, screening, attempted evasion and refusal of battle under P09 rules. Freeze campaign at meaningful player choices, handle crossing routes and simultaneous interaction without duplicate encounters or extra movement after a stop, and debit actual time and food. Test mutual and unilateral detection, successful/failed evasion, encounter avoidance, and multi-army interception. Stop before matrix classification."  
+Done when: detected enemies do not necessarily fight, engagements reflect actual events and stances, and time/positions/history remain consistent.
+
+**P12 — Encounter matrix integration (step 9, M3 gate).**  
+Copy/paste: "Complete roadmap P12. Integrate the exact approved stance/awareness matrix and system-selection policy recovered in P09 with P10–P11 outcomes. Generate a single explainable encounter classification, recommended LB/WotR/SBG ruleset or agreed skirmish variant, and preserve override with recorded rationale. Test every matrix cell, role reversal, conflicting criteria, unequal armies and unresolved cases in chronological browser play. Publish M3 only after the detection-to-encounter gate passes. Stop before battle-packet automation."  
+Done when: a strategically generated encounter has the correct matrix result, with no need to manually infer the encounter type. Any unresolved category is explicit, not guessed.
+
+### M4 — Battle setup and return to campaign (P13–P15)
+
+**P13 — Automated encounter participants and briefing (steps 10–11).**  
+Copy/paste: "Complete roadmap P13. From a generated encounter create an authoritative battle manifest including participating armies, available commanders, troops, equipment, readiness/fatigue/supply, reserves, nearby allied reinforcements and arrival times, garrison, location and relevant terrain, deployment/awareness, scenario objectives and recommended system. Keep the physical source lots and nonparticipants distinct; do not auto-involve every army merely nearby. Reserve the validated participants and generate a readable printable/exportable setup brief with review of exceptions. Reuse the existing Battle Desk and test actual plus synthetic multi-army encounters. Stop before cross-system pricing/scale completion."  
+Done when: the player can inspect the two opposing forces and battle context without hand-selecting every troop lot.
+
+**P14 — LB, WotR and SBG force handoff (step 12).**  
+Copy/paste: "Complete roadmap P14. Consolidate validated automatic external tabletop roster conversion for LB, WotR and SBG using our existing mappings, legal role/formation constraints, source-price tables and explicitly agreed edition/scale. Keep physical personnel, commanders, mounts, hardware and residuals reconciled; expose unpriced/unmapped items and avoid silently inventing profiles, prices or copying proprietary materials. Confirm which WotR edition and source rules to use if unresolved. Generate editable/printable/exportable force sheets and test each system plus mixed/special packages, asymmetric and large armies. Stop before results integration."  
+Done when: every representable participant is mapped at the chosen scale, discrepancies/residuals are clearly explained, and three externally usable setup packets can be produced from physical campaign manifests. No forced digital combat implementation.
+
+**P15 — Battle results and campaign continuation (step 13, M4 gate).**  
+Copy/paste: "Complete roadmap P15. Reuse and simplify the existing settlement pipeline so a player can record external battle results, physical casualties, survivors, captured/missing/recovering troops, retreat, field possession and documented consequences; preserve reserves and unassessed residuals rather than treating them as lost. Verify one settlement only, correct positions, exact roster and food conservation, and continuation of surviving formations' strategic orders. Test LB/WotR/SBG exchanges and save/replay, including cancellation and bad/duplicate results. Publish M4 after battle handoff-to-campaign gate passes. Stop before final acceptance."  
+Done when: the player can prepare and play a battle externally, enter the result and resume the campaign with consistent physical troops and conditions.
+
+### M5 — Final acceptance and consolidation (P16–P17)
+
+**P16 — End-to-end scenario acceptance (step 14).**  
+Copy/paste: "Complete roadmap P16. Execute the acceptance scenarios from the roadmap, using the actual approved opening/checkpoints where relevant and clearly identified disposable fixtures for specific edge cases. Record projected vs actual arrival, mobilisation and construction, chronological detections and engagements, matrix classifications, exported setup packets, imported results, final campaign state, replay/conservation and performance. Address failures narrowly; do not change input history or loosen physical rules to pass a test. Stop and report critical blockers rather than certifying an incomplete loop."  
+Done when: all mandatory end-to-end cases below are reproduced with auditable outcomes. Any blocked strategic request must be explained with actual constraints; a successful legal campaign must run order-to-battle-to-continuation.
+
+**P17 — Release, UX and performance consolidation (step 15, M5 gate).**  
+Copy/paste: "Complete roadmap P17 after P16 passes. Simplify default player navigation to the core move/forecast/confirm/advance/spot/battle/result loop, retaining advanced controls. Profile and optimise save loading, event processing, route/supply forecast and roster handoff without rule changes. Verify real offline browser behavior, package provenance and all prior acceptance cases; create concise Quick Start and final verified offline release. Record the final status and remaining nonessential limitations. Stop."  
+Done when: the core loop can be played offline without manual logistics bookkeeping or roster reconstruction, with no known critical regression and with a verified, versioned user download.
+
+## 4. Mandatory acceptance scenarios and evidence
+
+| Scenario | Pass criterion |
+|---|---|
+| Actual opening: both Mordor formations toward Mount Doom | Legal shared route/supply and construction forecast, execution equals forecast under unchanged assumptions, or demonstrated physical impossibility with meaningful alternatives; at least one genuine multi-formation supported operation passes. |
+| Approved opening: Near/Far Harad to Umbar | Plausible mobilisation from actual source lots; food and lawful passage verified; physical supplier and crew orders rather than fabricated resources. |
+| Two opposing armies cross/approach | Chronological movement, correct asymmetric/mutual awareness, valid encounter or avoidance; no same-hex-only assumption. |
+| One army discovers unaware enemy | Correct intelligence and encounter matrix classification, not perfect information for both. |
+| Successful and unsuccessful evasion/interception | Valid outcome, positions/time/food and no duplicate or unavoidable arbitrary contact. |
+| Three or more armies converge | Correct participant/reserve and reinforcement assignment. |
+| LB, WotR and SBG tabletop handoffs | Correct represented physical force, source/scale disclosure, playable setup sheet; unsupported assets flagged. |
+| Battle results and renewed movement | Settlement once, actual conserved survivors/fates, save/replay, resumed valid movement. |
+| Cancel or modify forecast, save/reopen | Original committed bytes remain intact, validated portable save, deterministic result under unchanged orders. |
+| Performance and offline user test | Usable main workflow in the extracted release, no need for external service, no recurring lengthy planner calls for the same unchanged state; report measured wall times rather than fabricated speed guarantees. |
+
+## 5. Progress register
+
+Update this when each prompt is completed. Status options: NOT STARTED, IN PROGRESS, BLOCKED (include explicit required decision), COMPLETE (include test result), or GATE FAILED. A blocked status is not a completed milestone.
+
+| Prompt | Status | Evidence / next action |
+|---|---|---|
+| P01 | NOT STARTED — NEXT | Audit economic model and seek approval of provisional food-production policy. |
+| P02 | NOT STARTED | Requires P01 approval. |
+| P03 | NOT STARTED | M1 gate. |
+| P04 | NOT STARTED | Requires M1. |
+| P05 | NOT STARTED | Requires P04. |
+| P06 | NOT STARTED | Requires P05; chronological foundation. |
+| P07 | NOT STARTED | Requires P06. |
+| P08 | NOT STARTED | M2 gate. |
+| P09 | NOT STARTED | Requires M2; recover exact source matrix. |
+| P10 | NOT STARTED | Requires P09 approval. |
+| P11 | NOT STARTED | Requires P10. |
+| P12 | NOT STARTED | M3 gate. |
+| P13 | NOT STARTED | Requires M3. |
+| P14 | NOT STARTED | Requires P13; system edition/scale decisions. |
+| P15 | NOT STARTED | M4 gate. |
+| P16 | NOT STARTED | Requires M4. |
+| P17 | NOT STARTED | M5 final release gate. |
+
+**Current instruction for next project chat:** Read this roadmap and v81a verification; execute only P01 unless Angus changes priorities. Do not infer approval of numerical economic assumptions merely from agreement with the roadmap.
