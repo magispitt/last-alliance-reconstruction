@@ -1,0 +1,24 @@
+{
+  "version": "EVS-v75a",
+  "turn": 102,
+  "actualMonthsSinceTurn43": 59,
+  "coalitionPersonnel": 150423,
+  "arrived": 147191,
+  "files": [
+    {
+      "name": "deploy80-paid-turn102-save.json",
+      "bytes": 34567131,
+      "sha256": "02e379b6f85d30e095391f3048a41be72e7265ede4221a9277cf08042a356d41"
+    },
+    {
+      "name": "deployment-scenario.json",
+      "bytes": 4918,
+      "sha256": "54aaadee04c7e80b82b5406def7d0e6c839178603534a5cd3ee94e2dfe9e4287"
+    },
+    {
+      "name": "EVS-v75a-deployment-turn102-checkpoint.zip",
+      "bytes": 1932637,
+      "sha256": "e2d131ef5905d09780578ddc41848d2af72c7cf4ab09b63357ffd2fbd230000f"
+    }
+  ]
+}

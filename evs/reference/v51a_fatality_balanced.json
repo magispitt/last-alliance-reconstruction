@@ -1,0 +1,2975 @@
+{
+  "data": {
+    "status": "New policy-conditioned fatality diagnostics; observations reused from v47h, not newly source-audited.",
+    "style": "balanced",
+    "seedFormula": "Math.imul(i,2654435761)>>>0",
+    "cases": [
+      {
+        "scenario": "Marathon",
+        "winner": 0,
+        "source": "Herodotus 6.117; Sabin p95",
+        "dead": [
+          192,
+          6400
+        ],
+        "denominatorScope": [
+          "Athenians only, excludes Plataeans; use 9,000 Athenian hoplites vs 10,000 whole model as lower-bound proxy",
+          "Persian nominal model, not independently established headcount"
+        ],
+        "role": "out-of-domain stress test",
+        "confidence": "low for comparative rates",
+        "nominalPeople": [
+          10000,
+          18750
+        ],
+        "referencePeople": [
+          9000,
+          18750
+        ],
+        "runs": [
+          {
+            "policy": "balanced",
+            "seed": 1,
+            "rngSeed": 2654435761,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 2500,
+                "spent": 4000,
+                "withdrawn": 0,
+                "routed": 500,
+                "shattered": 3000
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2000,
+                "routed": 11750,
+                "shattered": 5000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 2,
+            "rngSeed": 1013904226,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 7000,
+                "shattered": 3000
+              },
+              {
+                "fresh": 9500,
+                "spent": 8500,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 3,
+            "rngSeed": 3668339987,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 2500,
+                "spent": 6000,
+                "withdrawn": 0,
+                "routed": 500,
+                "shattered": 1000
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 12250,
+                "shattered": 5000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 4,
+            "rngSeed": 2027808452,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 1500,
+                "spent": 7000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1500
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 750,
+                "routed": 13000,
+                "shattered": 5000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 5,
+            "rngSeed": 387276917,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 6000,
+                "shattered": 2500
+              },
+              {
+                "fresh": 5500,
+                "spent": 9750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 3500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 6,
+            "rngSeed": 3041712678,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2000,
+                "routed": 5000,
+                "shattered": 3000
+              },
+              {
+                "fresh": 4000,
+                "spent": 5000,
+                "withdrawn": 0,
+                "routed": 5000,
+                "shattered": 4750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 7,
+            "rngSeed": 1401181143,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 1000,
+                "spent": 8500,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 500
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1750,
+                "routed": 8500,
+                "shattered": 8500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 8,
+            "rngSeed": 4055616904,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 3000,
+                "spent": 5000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 2000
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 11250,
+                "shattered": 6000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 9,
+            "rngSeed": 2415085369,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 4500,
+                "routed": 3500,
+                "shattered": 2000
+              },
+              {
+                "fresh": 8500,
+                "spent": 4250,
+                "withdrawn": 0,
+                "routed": 2000,
+                "shattered": 4000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 10,
+            "rngSeed": 774553834,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 500,
+                "spent": 8000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1500
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2500,
+                "routed": 12000,
+                "shattered": 4250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 11,
+            "rngSeed": 3428989595,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1000,
+                "routed": 4000,
+                "shattered": 5000
+              },
+              {
+                "fresh": 7500,
+                "spent": 3500,
+                "withdrawn": 0,
+                "routed": 4000,
+                "shattered": 3750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 12,
+            "rngSeed": 1788458060,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 3000,
+                "spent": 6000,
+                "withdrawn": 0,
+                "routed": 500,
+                "shattered": 500
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 8750,
+                "routed": 6000,
+                "shattered": 4000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 13,
+            "rngSeed": 147926525,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2500,
+                "routed": 4000,
+                "shattered": 3500
+              },
+              {
+                "fresh": 6500,
+                "spent": 9000,
+                "withdrawn": 0,
+                "routed": 1000,
+                "shattered": 2250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 14,
+            "rngSeed": 2802362286,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 5000,
+                "routed": 3000,
+                "shattered": 2000
+              },
+              {
+                "fresh": 7250,
+                "spent": 9500,
+                "withdrawn": 0,
+                "routed": 1000,
+                "shattered": 1000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 15,
+            "rngSeed": 1161830751,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 7000,
+                "shattered": 3000
+              },
+              {
+                "fresh": 3250,
+                "spent": 5000,
+                "withdrawn": 0,
+                "routed": 4500,
+                "shattered": 6000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 16,
+            "rngSeed": 3816266512,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 7000,
+                "shattered": 1500
+              },
+              {
+                "fresh": 1750,
+                "spent": 15000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 2000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "scenario": "Delium",
+        "winner": 0,
+        "source": "Thucydides 4.101; Krentz 1985 pp16,19; Sabin p101",
+        "dead": [
+          500,
+          1000
+        ],
+        "denominatorScope": [
+          "near 500 Boeotian dead, rounded; 7,000 hoplite denominator per Krentz",
+          "near 1,000 Athenians plus uncounted light troops and camp followers; 7,000 hoplite denominator per Krentz"
+        ],
+        "role": "calibration/leave-one-out",
+        "confidence": "moderate for hoplite deaths",
+        "nominalPeople": [
+          9500,
+          7750
+        ],
+        "referencePeople": [
+          7000,
+          7000
+        ],
+        "runs": [
+          {
+            "policy": "balanced",
+            "seed": 1,
+            "rngSeed": 2654435761,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1000,
+                "routed": 5500,
+                "shattered": 3000
+              },
+              {
+                "fresh": 2750,
+                "spent": 2500,
+                "withdrawn": 0,
+                "routed": 1000,
+                "shattered": 1500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 2,
+            "rngSeed": 1013904226,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 2750,
+                "spent": 4250,
+                "withdrawn": 0,
+                "routed": 500,
+                "shattered": 2000
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 4000,
+                "shattered": 3750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 3,
+            "rngSeed": 3668339987,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 2000,
+                "spent": 4000,
+                "withdrawn": 0,
+                "routed": 1500,
+                "shattered": 2000
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2000,
+                "routed": 2500,
+                "shattered": 3250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 4,
+            "rngSeed": 2027808452,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 4000,
+                "routed": 4250,
+                "shattered": 1250
+              },
+              {
+                "fresh": 3000,
+                "spent": 4000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 5,
+            "rngSeed": 387276917,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 1250,
+                "spent": 1750,
+                "withdrawn": 0,
+                "routed": 4000,
+                "shattered": 2500
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1750,
+                "routed": 2500,
+                "shattered": 3500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 6,
+            "rngSeed": 3041712678,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2250,
+                "routed": 4500,
+                "shattered": 2750
+              },
+              {
+                "fresh": 1750,
+                "spent": 5250,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 7,
+            "rngSeed": 1401181143,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 1500,
+                "spent": 4000,
+                "withdrawn": 0,
+                "routed": 1500,
+                "shattered": 2500
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1000,
+                "routed": 4000,
+                "shattered": 2750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 8,
+            "rngSeed": 4055616904,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 4500,
+                "spent": 4500,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 500
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 3500,
+                "routed": 2750,
+                "shattered": 1500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 9,
+            "rngSeed": 2415085369,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 6000,
+                "spent": 3250,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 250
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1250,
+                "routed": 4750,
+                "shattered": 1750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 10,
+            "rngSeed": 774553834,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 3250,
+                "spent": 1250,
+                "withdrawn": 0,
+                "routed": 2500,
+                "shattered": 2500
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1000,
+                "routed": 5000,
+                "shattered": 1750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 11,
+            "rngSeed": 3428989595,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2000,
+                "routed": 5500,
+                "shattered": 2000
+              },
+              {
+                "fresh": 3250,
+                "spent": 4000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 12,
+            "rngSeed": 1788458060,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 3000,
+                "spent": 5000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1500
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 4500,
+                "routed": 2250,
+                "shattered": 1000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 13,
+            "rngSeed": 147926525,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 5750,
+                "shattered": 2250
+              },
+              {
+                "fresh": 1750,
+                "spent": 5000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 14,
+            "rngSeed": 2802362286,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 5000,
+                "routed": 3500,
+                "shattered": 1000
+              },
+              {
+                "fresh": 4750,
+                "spent": 2750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 15,
+            "rngSeed": 1161830751,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 3750,
+                "spent": 5750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2500,
+                "routed": 4500,
+                "shattered": 750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 16,
+            "rngSeed": 3816266512,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 3500,
+                "spent": 1750,
+                "withdrawn": 0,
+                "routed": 2250,
+                "shattered": 2000
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 4750,
+                "shattered": 3000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "scenario": "Nemea",
+        "winner": 1,
+        "source": "Diodorus 14.83.1; Xenophon Hellenica 4.3.1; Krentz 1985 pp18–19; Sabin p114",
+        "dead": [
+          2800,
+          1100
+        ],
+        "denominatorScope": [
+          "Krentz estimates 24,000; Diodorus and Xenophon differ on army sizes",
+          "Krentz estimates 22,500; Diodorus and Xenophon differ on army sizes"
+        ],
+        "role": "calibration/leave-one-out",
+        "confidence": "low to moderate",
+        "nominalPeople": [
+          27000,
+          21750
+        ],
+        "referencePeople": [
+          24000,
+          22500
+        ],
+        "runs": [
+          {
+            "policy": "balanced",
+            "seed": 1,
+            "rngSeed": 2654435761,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 6000,
+                "routed": 10500,
+                "shattered": 10500
+              },
+              {
+                "fresh": 8250,
+                "spent": 13500,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 2,
+            "rngSeed": 1013904226,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 18000,
+                "shattered": 9000
+              },
+              {
+                "fresh": 4500,
+                "spent": 9750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 7500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 3,
+            "rngSeed": 3668339987,
+            "field": null,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 13500,
+                "withdrawn": 0,
+                "routed": 4500,
+                "shattered": 9000
+              },
+              {
+                "fresh": 1500,
+                "spent": 4500,
+                "withdrawn": 3000,
+                "routed": 4500,
+                "shattered": 8250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 4,
+            "rngSeed": 2027808452,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 12000,
+                "routed": 7500,
+                "shattered": 7500
+              },
+              {
+                "fresh": 5250,
+                "spent": 15000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 5,
+            "rngSeed": 387276917,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 18000,
+                "shattered": 7500
+              },
+              {
+                "fresh": 3000,
+                "spent": 3750,
+                "withdrawn": 0,
+                "routed": 9000,
+                "shattered": 6000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 6,
+            "rngSeed": 3041712678,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 18000,
+                "shattered": 7500
+              },
+              {
+                "fresh": 7500,
+                "spent": 9750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 4500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 7,
+            "rngSeed": 1401181143,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 6000,
+                "routed": 12000,
+                "shattered": 9000
+              },
+              {
+                "fresh": 3750,
+                "spent": 2250,
+                "withdrawn": 0,
+                "routed": 7500,
+                "shattered": 8250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 8,
+            "rngSeed": 4055616904,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 10500,
+                "routed": 7500,
+                "shattered": 9000
+              },
+              {
+                "fresh": 3750,
+                "spent": 9750,
+                "withdrawn": 0,
+                "routed": 3000,
+                "shattered": 5250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 9,
+            "rngSeed": 2415085369,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 12000,
+                "routed": 6000,
+                "shattered": 9000
+              },
+              {
+                "fresh": 0,
+                "spent": 6000,
+                "withdrawn": 0,
+                "routed": 7500,
+                "shattered": 8250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 10,
+            "rngSeed": 774553834,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 18000,
+                "shattered": 7500
+              },
+              {
+                "fresh": 4500,
+                "spent": 15750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 11,
+            "rngSeed": 3428989595,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 3000,
+                "spent": 12000,
+                "withdrawn": 0,
+                "routed": 6000,
+                "shattered": 6000
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 3000,
+                "routed": 9000,
+                "shattered": 9750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 12,
+            "rngSeed": 1788458060,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 9000,
+                "routed": 12000,
+                "shattered": 6000
+              },
+              {
+                "fresh": 5250,
+                "spent": 12000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 4500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 13,
+            "rngSeed": 147926525,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 3000,
+                "routed": 18000,
+                "shattered": 6000
+              },
+              {
+                "fresh": 5250,
+                "spent": 12000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 4500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 14,
+            "rngSeed": 2802362286,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 12000,
+                "routed": 9000,
+                "shattered": 6000
+              },
+              {
+                "fresh": 4500,
+                "spent": 12750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 4500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 15,
+            "rngSeed": 1161830751,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 10500,
+                "routed": 12000,
+                "shattered": 4500
+              },
+              {
+                "fresh": 6750,
+                "spent": 10500,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 4500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 16,
+            "rngSeed": 3816266512,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 12000,
+                "routed": 7500,
+                "shattered": 7500
+              },
+              {
+                "fresh": 6750,
+                "spent": 15000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "scenario": "1st Mantinea",
+        "winner": 1,
+        "dead": [
+          1100,
+          300
+        ],
+        "source": "Thucydides 5.74; Sabin p105; Krentz p19",
+        "referencePeople": [
+          8000,
+          9000
+        ],
+        "denominatorScope": [
+          "Krentz estimated 8,000; Sabin nominal total differs",
+          "Krentz estimated 9,000; Sabin nominal total differs"
+        ],
+        "role": "out-of-sample typical hoplite check",
+        "confidence": "moderate; rounded reported dead",
+        "nominalPeople": [
+          10500,
+          10500
+        ],
+        "runs": [
+          {
+            "policy": "balanced",
+            "seed": 1,
+            "rngSeed": 2654435761,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 4125,
+                "shattered": 4875
+              },
+              {
+                "fresh": 4875,
+                "spent": 3375,
+                "withdrawn": 0,
+                "routed": 1500,
+                "shattered": 750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 2,
+            "rngSeed": 1013904226,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 6375,
+                "shattered": 4125
+              },
+              {
+                "fresh": 3750,
+                "spent": 3750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 3000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 3,
+            "rngSeed": 3668339987,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 750,
+                "routed": 6375,
+                "shattered": 3375
+              },
+              {
+                "fresh": 2625,
+                "spent": 5625,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 2250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 4,
+            "rngSeed": 2027808452,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2250,
+                "routed": 4875,
+                "shattered": 3375
+              },
+              {
+                "fresh": 4125,
+                "spent": 4125,
+                "withdrawn": 0,
+                "routed": 750,
+                "shattered": 1500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 5,
+            "rngSeed": 387276917,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2625,
+                "routed": 3000,
+                "shattered": 4875
+              },
+              {
+                "fresh": 2625,
+                "spent": 5625,
+                "withdrawn": 0,
+                "routed": 1500,
+                "shattered": 750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 6,
+            "rngSeed": 3041712678,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 7125,
+                "shattered": 3375
+              },
+              {
+                "fresh": 2625,
+                "spent": 5625,
+                "withdrawn": 0,
+                "routed": 1500,
+                "shattered": 750
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 7,
+            "rngSeed": 1401181143,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 6375,
+                "shattered": 4125
+              },
+              {
+                "fresh": 750,
+                "spent": 7875,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1875
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 8,
+            "rngSeed": 4055616904,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 5625,
+                "shattered": 4875
+              },
+              {
+                "fresh": 750,
+                "spent": 5250,
+                "withdrawn": 0,
+                "routed": 2250,
+                "shattered": 2250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 9,
+            "rngSeed": 2415085369,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 7500,
+                "shattered": 3000
+              },
+              {
+                "fresh": 2250,
+                "spent": 6000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 2250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 10,
+            "rngSeed": 774553834,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 6750,
+                "shattered": 3750
+              },
+              {
+                "fresh": 4875,
+                "spent": 5625,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 11,
+            "rngSeed": 3428989595,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 750,
+                "routed": 4500,
+                "shattered": 5250
+              },
+              {
+                "fresh": 3750,
+                "spent": 1875,
+                "withdrawn": 0,
+                "routed": 2250,
+                "shattered": 2625
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 12,
+            "rngSeed": 1788458060,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 7125,
+                "shattered": 3375
+              },
+              {
+                "fresh": 3000,
+                "spent": 6000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1500
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 13,
+            "rngSeed": 147926525,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 1500,
+                "spent": 2250,
+                "withdrawn": 0,
+                "routed": 2625,
+                "shattered": 4125
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2250,
+                "routed": 5625,
+                "shattered": 2625
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 14,
+            "rngSeed": 2802362286,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 2625,
+                "routed": 4875,
+                "shattered": 3000
+              },
+              {
+                "fresh": 4125,
+                "spent": 6375,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 15,
+            "rngSeed": 1161830751,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1125,
+                "routed": 6750,
+                "shattered": 2625
+              },
+              {
+                "fresh": 3375,
+                "spent": 4125,
+                "withdrawn": 0,
+                "routed": 750,
+                "shattered": 2250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 16,
+            "rngSeed": 3816266512,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1500,
+                "routed": 4500,
+                "shattered": 4500
+              },
+              {
+                "fresh": 750,
+                "spent": 7125,
+                "withdrawn": 0,
+                "routed": 750,
+                "shattered": 1875
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "scenario": "2nd Coronea",
+        "winner": 1,
+        "dead": [
+          600,
+          350
+        ],
+        "source": "Diodorus 14.84; Sabin pp116–117; Krentz pp18–19",
+        "referencePeople": [
+          20000,
+          20000
+        ],
+        "denominatorScope": [
+          "Approximate 20,000 in Krentz",
+          "Approximate 20,000 in Krentz"
+        ],
+        "role": "out-of-sample low-loss battle; historical withdrawal in good order",
+        "confidence": "low; Sabin explicitly doubts casualty figures and scenario reconstructibility",
+        "nominalPeople": [
+          20000,
+          18750
+        ],
+        "runs": [
+          {
+            "policy": "balanced",
+            "seed": 1,
+            "rngSeed": 2654435761,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 11250,
+                "spent": 7500,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1250
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 10625,
+                "routed": 7500,
+                "shattered": 625
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 2,
+            "rngSeed": 1013904226,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 5625,
+                "routed": 6875,
+                "shattered": 7500
+              },
+              {
+                "fresh": 7500,
+                "spent": 11250,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 3,
+            "rngSeed": 3668339987,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 5000,
+                "routed": 5000,
+                "shattered": 10000
+              },
+              {
+                "fresh": 5625,
+                "spent": 13125,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 4,
+            "rngSeed": 2027808452,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1250,
+                "routed": 10625,
+                "shattered": 8125
+              },
+              {
+                "fresh": 8125,
+                "spent": 10625,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 5,
+            "rngSeed": 387276917,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 5000,
+                "routed": 9375,
+                "shattered": 5625
+              },
+              {
+                "fresh": 7500,
+                "spent": 11250,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 6,
+            "rngSeed": 3041712678,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1250,
+                "routed": 13750,
+                "shattered": 5000
+              },
+              {
+                "fresh": 2500,
+                "spent": 15000,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 7,
+            "rngSeed": 1401181143,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1875,
+                "routed": 8750,
+                "shattered": 9375
+              },
+              {
+                "fresh": 10000,
+                "spent": 8750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 8,
+            "rngSeed": 4055616904,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 6250,
+                "routed": 7500,
+                "shattered": 6250
+              },
+              {
+                "fresh": 11250,
+                "spent": 7500,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 9,
+            "rngSeed": 2415085369,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 14375,
+                "shattered": 5625
+              },
+              {
+                "fresh": 3125,
+                "spent": 10000,
+                "withdrawn": 0,
+                "routed": 625,
+                "shattered": 5000
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 10,
+            "rngSeed": 774553834,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 5000,
+                "routed": 11250,
+                "shattered": 3750
+              },
+              {
+                "fresh": 9375,
+                "spent": 9375,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 11,
+            "rngSeed": 3428989595,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 3750,
+                "routed": 9375,
+                "shattered": 6875
+              },
+              {
+                "fresh": 6250,
+                "spent": 12500,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 12,
+            "rngSeed": 1788458060,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 3750,
+                "routed": 11250,
+                "shattered": 5000
+              },
+              {
+                "fresh": 5000,
+                "spent": 13750,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 13,
+            "rngSeed": 147926525,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 15000,
+                "shattered": 5000
+              },
+              {
+                "fresh": 5625,
+                "spent": 11875,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1250
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 14,
+            "rngSeed": 2802362286,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 1250,
+                "routed": 13750,
+                "shattered": 5000
+              },
+              {
+                "fresh": 9375,
+                "spent": 9375,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 0
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 15,
+            "rngSeed": 1161830751,
+            "field": 1,
+            "counts": [
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 13750,
+                "shattered": 6250
+              },
+              {
+                "fresh": 5625,
+                "spent": 11250,
+                "withdrawn": 0,
+                "routed": 0,
+                "shattered": 1875
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "seed": 16,
+            "rngSeed": 3816266512,
+            "field": 0,
+            "counts": [
+              {
+                "fresh": 625,
+                "spent": 13125,
+                "withdrawn": 0,
+                "routed": 2500,
+                "shattered": 3750
+              },
+              {
+                "fresh": 0,
+                "spent": 0,
+                "withdrawn": 0,
+                "routed": 13750,
+                "shattered": 5000
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "analysis": {
+    "observations": [
+      {
+        "scenario": "Marathon",
+        "side": 0,
+        "winner": true,
+        "N": 7,
+        "shares": {
+          "fresh": 0.2,
+          "spent": 0.6357142857142857,
+          "withdrawn": 0,
+          "routed": 0.02142857142857143,
+          "shattered": 0.14285714285714285
+        },
+        "modelPeople": 10000,
+        "observedDeaths": 192,
+        "observedRateModel": 0.0192,
+        "observedRateReference": 0.021333333333333333,
+        "denominatorScope": "Athenians only, excludes Plataeans; use 9,000 Athenian hoplites vs 10,000 whole model as lower-bound proxy"
+      },
+      {
+        "scenario": "Marathon",
+        "side": 1,
+        "winner": false,
+        "N": 7,
+        "shares": {
+          "fresh": 0,
+          "spent": 0,
+          "withdrawn": 0.14285714285714285,
+          "routed": 0.5695238095238095,
+          "shattered": 0.2876190476190476
+        },
+        "modelPeople": 18750,
+        "observedDeaths": 6400,
+        "observedRateModel": 0.3413333333333333,
+        "observedRateReference": 0.3413333333333333,
+        "denominatorScope": "Persian nominal model, not independently established headcount"
+      },
+      {
+        "scenario": "Delium",
+        "side": 0,
+        "winner": true,
+        "N": 10,
+        "shares": {
+          "fresh": 0.33157894736842103,
+          "spent": 0.3736842105263158,
+          "withdrawn": 0,
+          "routed": 0.12894736842105264,
+          "shattered": 0.16578947368421051
+        },
+        "modelPeople": 9500,
+        "observedDeaths": 500,
+        "observedRateModel": 0.05263157894736842,
+        "observedRateReference": 0.07142857142857142,
+        "denominatorScope": "near 500 Boeotian dead, rounded; 7,000 hoplite denominator per Krentz"
+      },
+      {
+        "scenario": "Delium",
+        "side": 1,
+        "winner": false,
+        "N": 10,
+        "shares": {
+          "fresh": 0,
+          "spent": 0,
+          "withdrawn": 0.22580645161290322,
+          "routed": 0.4774193548387097,
+          "shattered": 0.2967741935483871
+        },
+        "modelPeople": 7750,
+        "observedDeaths": 1000,
+        "observedRateModel": 0.12903225806451613,
+        "observedRateReference": 0.14285714285714285,
+        "denominatorScope": "near 1,000 Athenians plus uncounted light troops and camp followers; 7,000 hoplite denominator per Krentz"
+      },
+      {
+        "scenario": "Nemea",
+        "side": 0,
+        "winner": false,
+        "N": 14,
+        "shares": {
+          "fresh": 0,
+          "spent": 0,
+          "withdrawn": 0.25793650793650796,
+          "routed": 0.4603174603174603,
+          "shattered": 0.28174603174603174
+        },
+        "modelPeople": 27000,
+        "observedDeaths": 2800,
+        "observedRateModel": 0.1037037037037037,
+        "observedRateReference": 0.11666666666666667,
+        "denominatorScope": "Krentz estimates 24,000; Diodorus and Xenophon differ on army sizes"
+      },
+      {
+        "scenario": "Nemea",
+        "side": 1,
+        "winner": true,
+        "N": 14,
+        "shares": {
+          "fresh": 0.22660098522167488,
+          "spent": 0.4852216748768473,
+          "withdrawn": 0,
+          "routed": 0.08866995073891626,
+          "shattered": 0.19950738916256158
+        },
+        "modelPeople": 21750,
+        "observedDeaths": 1100,
+        "observedRateModel": 0.05057471264367816,
+        "observedRateReference": 0.04888888888888889,
+        "denominatorScope": "Krentz estimates 22,500; Diodorus and Xenophon differ on army sizes"
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 0,
+        "winner": false,
+        "N": 15,
+        "shares": {
+          "fresh": 0,
+          "spent": 0,
+          "withdrawn": 0.08333333333333333,
+          "routed": 0.5452380952380952,
+          "shattered": 0.37142857142857144
+        },
+        "modelPeople": 10500,
+        "observedDeaths": 1100,
+        "observedRateModel": 0.10476190476190476,
+        "observedRateReference": 0.1375,
+        "denominatorScope": "Krentz estimated 8,000; Sabin nominal total differs"
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 1,
+        "winner": true,
+        "N": 15,
+        "shares": {
+          "fresh": 0.28095238095238095,
+          "spent": 0.4976190476190476,
+          "withdrawn": 0,
+          "routed": 0.07142857142857142,
+          "shattered": 0.15
+        },
+        "modelPeople": 10500,
+        "observedDeaths": 300,
+        "observedRateModel": 0.02857142857142857,
+        "observedRateReference": 0.03333333333333333,
+        "denominatorScope": "Krentz estimated 9,000; Sabin nominal total differs"
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 0,
+        "winner": false,
+        "N": 14,
+        "shares": {
+          "fresh": 0,
+          "spent": 0,
+          "withdrawn": 0.14285714285714285,
+          "routed": 0.5379464285714286,
+          "shattered": 0.31919642857142855
+        },
+        "modelPeople": 20000,
+        "observedDeaths": 600,
+        "observedRateModel": 0.03,
+        "observedRateReference": 0.03,
+        "denominatorScope": "Approximate 20,000 in Krentz"
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 1,
+        "winner": true,
+        "N": 14,
+        "shares": {
+          "fresh": 0.36904761904761907,
+          "spent": 0.5928571428571429,
+          "withdrawn": 0,
+          "routed": 0.002380952380952381,
+          "shattered": 0.03571428571428571
+        },
+        "modelPeople": 18750,
+        "observedDeaths": 350,
+        "observedRateModel": 0.018666666666666668,
+        "observedRateReference": 0.0175,
+        "denominatorScope": "Approximate 20,000 in Krentz"
+      }
+    ],
+    "fit": {
+      "rates": {
+        "fresh": 0,
+        "spent": 0.01,
+        "withdrawn": 0.005,
+        "routed": 0.12,
+        "shattered": 0.2
+      },
+      "score": 0.0778690910371213,
+      "mse": 0.06505242437045464,
+      "prior": 0.012816666666666662,
+      "nearFitGridCount": 325,
+      "nearFitRange": {
+        "fresh": [
+          0,
+          0
+        ],
+        "spent": [
+          0.005,
+          0.02
+        ],
+        "withdrawn": [
+          0,
+          0.01
+        ],
+        "routed": [
+          0.06,
+          0.16
+        ],
+        "shattered": [
+          0.14,
+          0.3
+        ]
+      },
+      "excluded": null,
+      "reference": false,
+      "ratio": 10,
+      "predictions": [
+        {
+          "scenario": "Marathon",
+          "side": 0,
+          "observedRate": 0.0192,
+          "predictedRate": 0.0375,
+          "predictedDeaths": 375
+        },
+        {
+          "scenario": "Marathon",
+          "side": 1,
+          "observedRate": 0.3413333333333333,
+          "predictedRate": 0.12658095238095238,
+          "predictedDeaths": 2373.392857142857
+        },
+        {
+          "scenario": "Delium",
+          "side": 0,
+          "observedRate": 0.05263157894736842,
+          "predictedRate": 0.05236842105263158,
+          "predictedDeaths": 497.5
+        },
+        {
+          "scenario": "Delium",
+          "side": 1,
+          "observedRate": 0.12903225806451613,
+          "predictedRate": 0.1177741935483871,
+          "predictedDeaths": 912.75
+        },
+        {
+          "scenario": "Nemea",
+          "side": 0,
+          "observedRate": 0.1037037037037037,
+          "predictedRate": 0.11287698412698413,
+          "predictedDeaths": 3047.6785714285716
+        },
+        {
+          "scenario": "Nemea",
+          "side": 1,
+          "observedRate": 0.05057471264367816,
+          "predictedRate": 0.05539408866995074,
+          "predictedDeaths": 1204.8214285714287
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 0,
+          "observedRate": 0.10476190476190476,
+          "predictedRate": 0.14013095238095236,
+          "predictedDeaths": 1471.3749999999998
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 1,
+          "observedRate": 0.02857142857142857,
+          "predictedRate": 0.04354761904761904,
+          "predictedDeaths": 457.24999999999994
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 0,
+          "observedRate": 0.03,
+          "predictedRate": 0.12910714285714286,
+          "predictedDeaths": 2582.1428571428573
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 1,
+          "observedRate": 0.018666666666666668,
+          "predictedRate": 0.013357142857142857,
+          "predictedDeaths": 250.44642857142858
+        }
+      ]
+    },
+    "referenceDenominatorSensitivity": {
+      "rates": {
+        "fresh": 0,
+        "spent": 0.015,
+        "withdrawn": 0.005,
+        "routed": 0.14,
+        "shattered": 0.22
+      },
+      "score": 0.1659057466959919,
+      "mse": 0.15495574669599188,
+      "prior": 0.010950000000000003,
+      "nearFitGridCount": 377,
+      "nearFitRange": {
+        "fresh": [
+          0,
+          0
+        ],
+        "spent": [
+          0.005,
+          0.025
+        ],
+        "withdrawn": [
+          0,
+          0.01
+        ],
+        "routed": [
+          0.06,
+          0.18
+        ],
+        "shattered": [
+          0.16,
+          0.34
+        ]
+      },
+      "excluded": null,
+      "reference": true,
+      "ratio": 10,
+      "predictions": [
+        {
+          "scenario": "Marathon",
+          "side": 0,
+          "observedRate": 0.021333333333333333,
+          "predictedRate": 0.043964285714285706,
+          "predictedDeaths": 439.64285714285705
+        },
+        {
+          "scenario": "Marathon",
+          "side": 1,
+          "observedRate": 0.3413333333333333,
+          "predictedRate": 0.14372380952380953,
+          "predictedDeaths": 2694.821428571429
+        },
+        {
+          "scenario": "Delium",
+          "side": 0,
+          "observedRate": 0.07142857142857142,
+          "predictedRate": 0.06013157894736842,
+          "predictedDeaths": 571.25
+        },
+        {
+          "scenario": "Delium",
+          "side": 1,
+          "observedRate": 0.14285714285714285,
+          "predictedRate": 0.13325806451612904,
+          "predictedDeaths": 1032.75
+        },
+        {
+          "scenario": "Nemea",
+          "side": 0,
+          "observedRate": 0.11666666666666667,
+          "predictedRate": 0.12771825396825395,
+          "predictedDeaths": 3448.392857142857
+        },
+        {
+          "scenario": "Nemea",
+          "side": 1,
+          "observedRate": 0.04888888888888889,
+          "predictedRate": 0.06358374384236454,
+          "predictedDeaths": 1382.9464285714287
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 0,
+          "observedRate": 0.1375,
+          "predictedRate": 0.15846428571428572,
+          "predictedDeaths": 1663.875
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 1,
+          "observedRate": 0.03333333333333333,
+          "predictedRate": 0.05046428571428571,
+          "predictedDeaths": 529.875
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 0,
+          "observedRate": 0.03,
+          "predictedRate": 0.14625,
+          "predictedDeaths": 2925
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 1,
+          "observedRate": 0.0175,
+          "predictedRate": 0.017083333333333332,
+          "predictedDeaths": 320.3125
+        }
+      ]
+    },
+    "leaveOneBattleOut": [
+      {
+        "rates": {
+          "fresh": 0,
+          "spent": 0.01,
+          "withdrawn": 0.005,
+          "routed": 0.1,
+          "shattered": 0.2
+        },
+        "score": 0.015571705277202846,
+        "mse": 0.0051550386105361804,
+        "prior": 0.010416666666666664,
+        "nearFitGridCount": 290,
+        "nearFitRange": {
+          "fresh": [
+            0,
+            0
+          ],
+          "spent": [
+            0.005,
+            0.02
+          ],
+          "withdrawn": [
+            0,
+            0.01
+          ],
+          "routed": [
+            0.04,
+            0.14
+          ],
+          "shattered": [
+            0.14,
+            0.28
+          ]
+        },
+        "excluded": "Delium",
+        "reference": false,
+        "ratio": 10,
+        "predictions": [
+          {
+            "scenario": "Marathon",
+            "side": 0,
+            "observedRate": 0.0192,
+            "predictedRate": 0.037071428571428575,
+            "predictedDeaths": 370.7142857142857
+          },
+          {
+            "scenario": "Marathon",
+            "side": 1,
+            "observedRate": 0.3413333333333333,
+            "predictedRate": 0.1151904761904762,
+            "predictedDeaths": 2159.821428571429
+          },
+          {
+            "scenario": "Delium",
+            "side": 0,
+            "observedRate": 0.05263157894736842,
+            "predictedRate": 0.04978947368421052,
+            "predictedDeaths": 472.99999999999994
+          },
+          {
+            "scenario": "Delium",
+            "side": 1,
+            "observedRate": 0.12903225806451613,
+            "predictedRate": 0.10822580645161291,
+            "predictedDeaths": 838.75
+          },
+          {
+            "scenario": "Nemea",
+            "side": 0,
+            "observedRate": 0.1037037037037037,
+            "predictedRate": 0.10367063492063493,
+            "predictedDeaths": 2799.107142857143
+          },
+          {
+            "scenario": "Nemea",
+            "side": 1,
+            "observedRate": 0.05057471264367816,
+            "predictedRate": 0.053620689655172415,
+            "predictedDeaths": 1166.25
+          },
+          {
+            "scenario": "1st Mantinea",
+            "side": 0,
+            "observedRate": 0.10476190476190476,
+            "predictedRate": 0.1292261904761905,
+            "predictedDeaths": 1356.8750000000002
+          },
+          {
+            "scenario": "1st Mantinea",
+            "side": 1,
+            "observedRate": 0.02857142857142857,
+            "predictedRate": 0.04211904761904762,
+            "predictedDeaths": 442.25
+          },
+          {
+            "scenario": "2nd Coronea",
+            "side": 0,
+            "observedRate": 0.03,
+            "predictedRate": 0.11834821428571429,
+            "predictedDeaths": 2366.964285714286
+          },
+          {
+            "scenario": "2nd Coronea",
+            "side": 1,
+            "observedRate": 0.018666666666666668,
+            "predictedRate": 0.01330952380952381,
+            "predictedDeaths": 249.55357142857142
+          }
+        ]
+      },
+      {
+        "rates": {
+          "fresh": 0,
+          "spent": 0.01,
+          "withdrawn": 0.005,
+          "routed": 0.14,
+          "shattered": 0.2
+        },
+        "score": 0.024619932091487995,
+        "mse": 0.004603265424821321,
+        "prior": 0.020016666666666672,
+        "nearFitGridCount": 412,
+        "nearFitRange": {
+          "fresh": [
+            0,
+            0
+          ],
+          "spent": [
+            0.005,
+            0.025
+          ],
+          "withdrawn": [
+            0,
+            0.01
+          ],
+          "routed": [
+            0.04,
+            0.18
+          ],
+          "shattered": [
+            0.16,
+            0.34
+          ]
+        },
+        "excluded": "Nemea",
+        "reference": false,
+        "ratio": 10,
+        "predictions": [
+          {
+            "scenario": "Marathon",
+            "side": 0,
+            "observedRate": 0.0192,
+            "predictedRate": 0.03792857142857143,
+            "predictedDeaths": 379.2857142857143
+          },
+          {
+            "scenario": "Marathon",
+            "side": 1,
+            "observedRate": 0.3413333333333333,
+            "predictedRate": 0.13797142857142858,
+            "predictedDeaths": 2586.964285714286
+          },
+          {
+            "scenario": "Delium",
+            "side": 0,
+            "observedRate": 0.05263157894736842,
+            "predictedRate": 0.054947368421052634,
+            "predictedDeaths": 522
+          },
+          {
+            "scenario": "Delium",
+            "side": 1,
+            "observedRate": 0.12903225806451613,
+            "predictedRate": 0.1273225806451613,
+            "predictedDeaths": 986.7500000000001
+          },
+          {
+            "scenario": "Nemea",
+            "side": 0,
+            "observedRate": 0.1037037037037037,
+            "predictedRate": 0.12208333333333332,
+            "predictedDeaths": 3296.2499999999995
+          },
+          {
+            "scenario": "Nemea",
+            "side": 1,
+            "observedRate": 0.05057471264367816,
+            "predictedRate": 0.05716748768472907,
+            "predictedDeaths": 1243.3928571428573
+          },
+          {
+            "scenario": "1st Mantinea",
+            "side": 0,
+            "observedRate": 0.10476190476190476,
+            "predictedRate": 0.15103571428571427,
+            "predictedDeaths": 1585.8749999999998
+          },
+          {
+            "scenario": "1st Mantinea",
+            "side": 1,
+            "observedRate": 0.02857142857142857,
+            "predictedRate": 0.044976190476190475,
+            "predictedDeaths": 472.25
+          },
+          {
+            "scenario": "2nd Coronea",
+            "side": 0,
+            "observedRate": 0.03,
+            "predictedRate": 0.13986607142857144,
+            "predictedDeaths": 2797.321428571429
+          },
+          {
+            "scenario": "2nd Coronea",
+            "side": 1,
+            "observedRate": 0.018666666666666668,
+            "predictedRate": 0.013404761904761905,
+            "predictedDeaths": 251.33928571428572
+          }
+        ]
+      }
+    ],
+    "withoutRatioConstraint": {
+      "rates": {
+        "fresh": 0,
+        "spent": 0.01,
+        "withdrawn": 0.005,
+        "routed": 0.12,
+        "shattered": 0.2
+      },
+      "score": 0.0778690910371213,
+      "mse": 0.06505242437045464,
+      "prior": 0.012816666666666662,
+      "nearFitGridCount": 459,
+      "nearFitRange": {
+        "fresh": [
+          0,
+          0
+        ],
+        "spent": [
+          0.005,
+          0.03
+        ],
+        "withdrawn": [
+          0,
+          0.01
+        ],
+        "routed": [
+          0.06,
+          0.16
+        ],
+        "shattered": [
+          0.14,
+          0.3
+        ]
+      },
+      "excluded": null,
+      "reference": false,
+      "ratio": 0,
+      "predictions": [
+        {
+          "scenario": "Marathon",
+          "side": 0,
+          "observedRate": 0.0192,
+          "predictedRate": 0.0375,
+          "predictedDeaths": 375
+        },
+        {
+          "scenario": "Marathon",
+          "side": 1,
+          "observedRate": 0.3413333333333333,
+          "predictedRate": 0.12658095238095238,
+          "predictedDeaths": 2373.392857142857
+        },
+        {
+          "scenario": "Delium",
+          "side": 0,
+          "observedRate": 0.05263157894736842,
+          "predictedRate": 0.05236842105263158,
+          "predictedDeaths": 497.5
+        },
+        {
+          "scenario": "Delium",
+          "side": 1,
+          "observedRate": 0.12903225806451613,
+          "predictedRate": 0.1177741935483871,
+          "predictedDeaths": 912.75
+        },
+        {
+          "scenario": "Nemea",
+          "side": 0,
+          "observedRate": 0.1037037037037037,
+          "predictedRate": 0.11287698412698413,
+          "predictedDeaths": 3047.6785714285716
+        },
+        {
+          "scenario": "Nemea",
+          "side": 1,
+          "observedRate": 0.05057471264367816,
+          "predictedRate": 0.05539408866995074,
+          "predictedDeaths": 1204.8214285714287
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 0,
+          "observedRate": 0.10476190476190476,
+          "predictedRate": 0.14013095238095236,
+          "predictedDeaths": 1471.3749999999998
+        },
+        {
+          "scenario": "1st Mantinea",
+          "side": 1,
+          "observedRate": 0.02857142857142857,
+          "predictedRate": 0.04354761904761904,
+          "predictedDeaths": 457.24999999999994
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 0,
+          "observedRate": 0.03,
+          "predictedRate": 0.12910714285714286,
+          "predictedDeaths": 2582.1428571428573
+        },
+        {
+          "scenario": "2nd Coronea",
+          "side": 1,
+          "observedRate": 0.018666666666666668,
+          "predictedRate": 0.013357142857142857,
+          "predictedDeaths": 250.44642857142858
+        }
+      ]
+    },
+    "pursuitSensitivity": [
+      {
+        "scenario": "Marathon",
+        "side": 0,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.02192857142857143
+          },
+          {
+            "p": 1,
+            "rate": 0.0375
+          },
+          {
+            "p": 1.5,
+            "rate": 0.053071428571428575
+          },
+          {
+            "p": 2,
+            "rate": 0.06864285714285714
+          }
+        ]
+      },
+      {
+        "scenario": "Marathon",
+        "side": 1,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.06364761904761905
+          },
+          {
+            "p": 1,
+            "rate": 0.12658095238095238
+          },
+          {
+            "p": 1.5,
+            "rate": 0.18951428571428572
+          },
+          {
+            "p": 2,
+            "rate": 0.25244761904761903
+          }
+        ]
+      },
+      {
+        "scenario": "Delium",
+        "side": 0,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.028052631578947367
+          },
+          {
+            "p": 1,
+            "rate": 0.05236842105263158
+          },
+          {
+            "p": 1.5,
+            "rate": 0.0766842105263158
+          },
+          {
+            "p": 2,
+            "rate": 0.10099999999999999
+          }
+        ]
+      },
+      {
+        "scenario": "Delium",
+        "side": 1,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.05945161290322581
+          },
+          {
+            "p": 1,
+            "rate": 0.1177741935483871
+          },
+          {
+            "p": 1.5,
+            "rate": 0.17609677419354838
+          },
+          {
+            "p": 2,
+            "rate": 0.23441935483870968
+          }
+        ]
+      },
+      {
+        "scenario": "Nemea",
+        "side": 0,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.05708333333333333
+          },
+          {
+            "p": 1,
+            "rate": 0.11287698412698413
+          },
+          {
+            "p": 1.5,
+            "rate": 0.16867063492063494
+          },
+          {
+            "p": 2,
+            "rate": 0.2244642857142857
+          }
+        ]
+      },
+      {
+        "scenario": "Nemea",
+        "side": 1,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.03012315270935961
+          },
+          {
+            "p": 1,
+            "rate": 0.05539408866995074
+          },
+          {
+            "p": 1.5,
+            "rate": 0.08066502463054188
+          },
+          {
+            "p": 2,
+            "rate": 0.10593596059113301
+          }
+        ]
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 0,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.07027380952380952
+          },
+          {
+            "p": 1,
+            "rate": 0.14013095238095236
+          },
+          {
+            "p": 1.5,
+            "rate": 0.20998809523809525
+          },
+          {
+            "p": 2,
+            "rate": 0.2798452380952381
+          }
+        ]
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 1,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.024261904761904762
+          },
+          {
+            "p": 1,
+            "rate": 0.04354761904761904
+          },
+          {
+            "p": 1.5,
+            "rate": 0.06283333333333334
+          },
+          {
+            "p": 2,
+            "rate": 0.08211904761904762
+          }
+        ]
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 0,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.0649107142857143
+          },
+          {
+            "p": 1,
+            "rate": 0.12910714285714286
+          },
+          {
+            "p": 1.5,
+            "rate": 0.19330357142857144
+          },
+          {
+            "p": 2,
+            "rate": 0.2575
+          }
+        ]
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 1,
+        "pursuit": [
+          {
+            "p": 0.5,
+            "rate": 0.009642857142857142
+          },
+          {
+            "p": 1,
+            "rate": 0.013357142857142857
+          },
+          {
+            "p": 1.5,
+            "rate": 0.017071428571428574
+          },
+          {
+            "p": 2,
+            "rate": 0.020785714285714286
+          }
+        ]
+      }
+    ],
+    "oldPolicyComparison": [
+      {
+        "scenario": "Marathon",
+        "side": 0,
+        "oldMediumFatalityRate": 0.04014285714285714
+      },
+      {
+        "scenario": "Marathon",
+        "side": 1,
+        "oldMediumFatalityRate": 0.09804761904761905
+      },
+      {
+        "scenario": "Delium",
+        "side": 0,
+        "oldMediumFatalityRate": 0.04763157894736842
+      },
+      {
+        "scenario": "Delium",
+        "side": 1,
+        "oldMediumFatalityRate": 0.09274193548387097
+      },
+      {
+        "scenario": "Nemea",
+        "side": 0,
+        "oldMediumFatalityRate": 0.08882936507936508
+      },
+      {
+        "scenario": "Nemea",
+        "side": 1,
+        "oldMediumFatalityRate": 0.05270935960591133
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 0,
+        "oldMediumFatalityRate": 0.11089285714285713
+      },
+      {
+        "scenario": "1st Mantinea",
+        "side": 1,
+        "oldMediumFatalityRate": 0.042666666666666665
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 0,
+        "oldMediumFatalityRate": 0.10120535714285714
+      },
+      {
+        "scenario": "2nd Coronea",
+        "side": 1,
+        "oldMediumFatalityRate": 0.018476190476190476
+      }
+    ],
+    "notes": [
+      "Marathon, First Mantinea and Second Coronea held entirely out of fitting. Marathon is out-of-domain with asymmetric fatalities, denominator uncertain; Coronea is an atypical low-loss battle.",
+      "Two battles/four rows do not identify status-specific rates; grid ranges, prior and fatality-ratio constraint are subjective. Near-fit grid is sensitivity, not confidence interval.",
+      "Reference denominators sensitivity changes target rates but simulator denominators remain nominal whole armies; neither is exact exposure matching.",
+      "The historical observations are deaths, not permanent disability, wounded or missing. Policy first component is historical fatality proxy only; do not relabel disability estimates as observed.",
+      "Pursuit is external scenario input, not inferred from victor or cavalry count. No automatic pursuit penalty on uncommitted reserves. Terminal-state model cannot measure combat exposure or distinguish exhaustion from injury."
+    ]
+  },
+  "summary": [
+    {
+      "name": "Marathon",
+      "counts": [
+        7,
+        9,
+        0
+      ],
+      "errors": 0,
+      "matching": 7
+    },
+    {
+      "name": "Delium",
+      "counts": [
+        10,
+        6,
+        0
+      ],
+      "errors": 0,
+      "matching": 10
+    },
+    {
+      "name": "Nemea",
+      "counts": [
+        1,
+        14,
+        1
+      ],
+      "errors": 0,
+      "matching": 14
+    },
+    {
+      "name": "1st Mantinea",
+      "counts": [
+        1,
+        15,
+        0
+      ],
+      "errors": 0,
+      "matching": 15
+    },
+    {
+      "name": "2nd Coronea",
+      "counts": [
+        2,
+        14,
+        0
+      ],
+      "errors": 0,
+      "matching": 14
+    }
+  ],
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "f29383571a3da10df84b1e61b92dfb0bdb987fb4",
+    "campaign_outcome.cjs": "ed302e28bf1bae993fab91dd5797238d060a2790",
+    "tactical_ai.cjs": "f53fd8a32e0d7d966d63a63cb1095bcae355bc62",
+    "campaign_commitment.cjs": "75e06a6f321c400e4779f1b6dcfec0bd4747e443",
+    "historical_fixtures.cjs": "c8be153cc73f888039153afbaceb7c188ba3b166",
+    "historical_holdouts.cjs": "bae11891467a7172b9ee8a67570b933c4ee8970f",
+    "historical_casualty_calibration.cjs": "3e9b6552c2d04dd509033673d969d8c6af3bd1dd",
+    "historicalObservations": "85a1b239666c52d5a189b9b22d97a90968e47f8f"
+  }
+}

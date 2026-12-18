@@ -1,0 +1,5 @@
+Source,Destination,Quantity,Initial season route days,Fee,Turns until delivery,Delivered,Remaining shipment count
+home-07,home-06,100000,16,76013,1,100000,0
+home-20,home-19,100000,29,152026,1,100000,0
+home-28,fort-Barad,100000,32,152026,2,100000,0
+home-38,home-37,100000,54,342057,2,100000,0

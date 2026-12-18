@@ -1,0 +1,73 @@
+site,owner,kind,hex,v81_monthly_rations,candidate_direct_monthly_rations,candidate_eventual_monthly_rations_ceiling,current_monthly_demand,candidate_direct_margin,existing_depot_stock,existing_carried_stock,existing_capacity,two_month_candidate_reserve,two_month_reserve_covers_existing_carry,four_month_capacity_min100000,status
+home-00,Blue Mountains Dwarves,home,"20,10",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-01,Bruinen valley local inhabitants,home,"92,-5",16560,328142,860213,8280,319862,16560,16560,100000,656284,True,1312568,screened candidate not implemented
+home-02,Calenardhon allies,home,"103,14",66960,316156,454952,33480,282676,66960,66960,267840,632312,True,1264624,screened candidate not implemented
+home-03,Central Anduin frontier Men,home,"112,16",2160,155982,453144,1080,154902,2160,2160,100000,311964,True,623928,screened candidate not implemented
+home-04,Dorwinion,home,"163,-30",528480,2377868,2724874,264240,2113628,528480,528480,2113920,4755736,True,9511472,screened candidate not implemented
+home-05,Dunlending ancestors,home,"66,31",595440,550815,795767,297720,253095,595440,595440,2381760,1101630,True,2203260,screened candidate not implemented
+home-06,Eregion,home,"76,19",140269,140569,140569,70110,70459,140318,140220,561076,281138,True,562276,screened candidate not implemented
+home-07,Eregion,home,"81,11",230934,230633,230633,93900,136733,274068,187800,923736,461266,True,922532,screened candidate not implemented
+home-08,Greenwood,home,"120,-27",280081,62509,62509,140040,-77531,280082,280080,1120324,125018,False,250036,screened candidate not implemented
+home-09,Greenwood,home,"126,-38",420572,571939,596620,210270,361669,420604,420540,1682288,1143878,True,2287756,screened candidate not implemented
+home-10,Greenwood,home,"129,-22",140263,151857,181786,70110,81747,140306,140220,561052,303714,True,607428,screened candidate not implemented
+home-11,Near Harad,home,"103,71",0,244151,1371425,0,244151,0,0,100000,488302,True,976604,screened candidate not implemented
+home-12,Far Harad,home,"125,67",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-13,Far Harad,home,"159,50",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-14,Harondor Men,home,"117,45",34560,279139,696046,17280,261859,34560,34560,138240,558278,True,1116556,screened candidate not implemented
+home-15,Iron Hills,home,"150,-50",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-16,Iron Hills Orcs,home,"135,-51",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-17,Khand,home,"186,12",1239026,0,1239027,278850,-278850,1920352,557700,4956104,0,False,100000,screened candidate not implemented
+home-18,Khazad-dûm,home,"92,10",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-19,Lindon,home,"22,36",104551,89999,89999,52260,37739,104582,104520,418204,179998,True,359996,screened candidate not implemented
+home-20,Lindon,home,"30,26",1271457,986263,1285563,635700,350563,1271514,1271400,5085828,1972526,True,3945052,screened candidate not implemented
+home-21,Lórinand,home,"99,4",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-22,Lórinand,home,"103,1",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-23,Lower Anduin Men,home,"109,37",669600,3822197,4332252,334800,3487397,669600,669600,2678400,7644394,True,15288788,screened candidate not implemented
+home-24,Mainland Númenóreans,home,"45,45",37170,42246,42246,18570,23676,37200,37140,148680,84492,True,168984,screened candidate not implemented
+home-25,Men of Anórien and Ithilien,home,"118,18",342000,0,0,171000,-171000,342000,342000,1368000,0,False,100000,screened candidate not implemented
+home-26,Men of Eryn Vorn,home,"39,42",64080,17820,20671,32040,-14220,64080,64080,256320,35640,False,100000,screened candidate not implemented
+home-27,Mordor,home,"126,13",791640,16959,161496,395820,-378861,791640,791640,3166560,33918,False,100000,screened candidate not implemented
+home-28,Mordor,home,"151,4",801210,718978,2947122,400590,318388,801240,801180,3204840,1437956,True,2875912,screened candidate not implemented
+home-29,Native Eriador Men,home,"46,29",259200,1178974,1181321,129600,1049374,259200,259200,1036800,2357948,True,4715896,screened candidate not implemented
+home-30,Native Eriador Men,home,"51,19",518400,1927373,4219938,259200,1668173,518400,518400,2073600,3854746,True,7709492,screened candidate not implemented
+home-31,Native Eriador Men,home,"64,24",259920,1287384,1448958,129960,1157424,259920,259920,1039680,2574768,True,5149536,screened candidate not implemented
+home-32,Native peoples of future Umbar,home,"104,86",243360,1134124,1292859,121680,1012444,243360,243360,973440,2268248,True,4536496,screened candidate not implemented
+home-33,Northern Longbeards,home,"98,-29",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-34,Northern mountain Orcs,home,"124,-46",0,0,0,0,0,0,0,100000,0,True,100000,screened candidate not implemented
+home-35,Northmen,home,"105,-23",104400,371719,628612,21600,350119,165600,43200,417600,743438,True,1486876,screened candidate not implemented
+home-36,Northmen,home,"157,-46",114480,653698,3507441,15120,638578,198720,30240,457920,1307396,True,2614792,screened candidate not implemented
+home-37,Rhûn,home,"196,-43",1023840,1584326,4278110,319710,1264616,1408260,639420,4095360,3168652,True,6337304,screened candidate not implemented
+home-38,Rhûn,home,"201,-79",2759040,0,121782,863430,-863430,3791220,1726860,11036160,0,False,100000,screened candidate not implemented
+home-39,Western coastal Men,home,"89,47",266400,1552824,1799417,133200,1419624,266400,266400,1065600,3105648,True,6211296,screened candidate not implemented
+home-40,Hostile Mountain Men,home,"79,27",44778,12985,12985,22380,-9395,44796,44760,179112,25970,False,100000,screened candidate not implemented
+home-41,Hostile Mountain Men,home,"95,35",44491,44927,74467,22230,22697,44522,44460,177964,89854,True,179708,screened candidate not implemented
+relief-north,Númenórean relief (1700),delayed-relief,"21,37",0,,,0,,0,0,600000,,,,conditional/delayed; no new production or rights
+relief-south,Númenórean relief (1700),delayed-relief,"44,45",0,,,0,,0,0,600000,,,,conditional/delayed; no new production or rights
+conditional-44,Fangorn,conditional-proxy,"102,14",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-45,Western woods,conditional-proxy,"38,42",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-46,Gardens east of Anduin,conditional-proxy,"100,3",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-47,Western Drúedain refuge,conditional-proxy,"78,27",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-48,Eastern Drúedain refuge,conditional-proxy,"94,35",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-49,Northwestern Forodwaith,conditional-proxy,"97,-29",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-50,Northern Misty Mountains,conditional-proxy,"123,-45",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-51,Númenor off-map,conditional-proxy,"20,37",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-52,Western Ephel Dúath,conditional-proxy,"125,13",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-53,Northern Greenwood,conditional-proxy,"125,-37",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-54,Southern Greenwood,conditional-proxy,"128,-21",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-55,Central/southern Misty Mountains,conditional-proxy,"91,10",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-56,Grey Mountains,conditional-proxy,"123,-46",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-57,Southern Misty Mountains,conditional-proxy,"100,4",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-58,Grey Mountains / Withered Heath,conditional-proxy,"134,-50",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-59,Khazad-dûm depths,conditional-proxy,"91,11",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-60,Northern Ered Luin depths,conditional-proxy,"19,10",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-61,Grey Mountains depths,conditional-proxy,"124,-45",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-62,Northern Misty Mountains caves,conditional-proxy,"124,-47",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-63,Ered Lithui,conditional-proxy,"150,4",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-64,Mordor / Núrn,conditional-proxy,"150,5",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-65,Sauron external networks,conditional-proxy,"151,3",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-66,Barad-dûr,conditional-proxy,"151,5",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-67,Morannon,conditional-proxy,"125,14",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-68,Sammath Naur,conditional-proxy,"152,3",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-69,Old Forest,conditional-proxy,"50,19",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-70,Beyond mapped Middle-earth,conditional-proxy,"43,45",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights
+conditional-71,Harad trade network,conditional-proxy,"103,69",0,,,0,,0,0,60000,,,,conditional/delayed; no new production or rights

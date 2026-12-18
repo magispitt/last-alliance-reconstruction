@@ -1,0 +1,44 @@
+name: EVS step 8 real browser acceptance
+on:
+  push:
+    paths:
+      - 'evs/benchmarks/playtest_step8_browser.cjs'
+      - '.github/workflows/evs-step8-browser.yml'
+      - 'evs/browser/strategic_ui.js'
+      - 'evs/browser/index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [smoke, budget]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install development-only browser test driver
+        run: |
+          npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/evs-playwright" playwright-core@1.58.2
+          google-chrome --version
+      - name: Package and extract exact candidate source
+        run: |
+          node evs/browser/package_release.cjs "$RUNNER_TEMP/candidate.zip" "$(git rev-parse HEAD)"
+          unzip -q "$RUNNER_TEMP/candidate.zip" -d "$RUNNER_TEMP/candidate"
+          test "$(git hash-object evs/runs/checkpoints/EVS-v75a-deployment-turn102-checkpoint.zip)" = 75c85ba5ca53acf3ad8bab4bad6f986c73e65816
+          unzip -q evs/runs/checkpoints/EVS-v75a-deployment-turn102-checkpoint.zip -d "$RUNNER_TEMP/turn102"
+      - name: Play through actual candidate browser controls
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/evs-playwright/node_modules/playwright-core
+          CHROME_BIN: /usr/bin/google-chrome
+        run: node evs/benchmarks/playtest_step8_browser.cjs "$RUNNER_TEMP/candidate" '${{ matrix.test }}' "$RUNNER_TEMP/step8-${{ matrix.test }}" "$RUNNER_TEMP/turn102/deploy80-paid-turn102-save.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: step8-${{ matrix.test }}
+          path: ${{ runner.temp }}/step8-${{ matrix.test }}

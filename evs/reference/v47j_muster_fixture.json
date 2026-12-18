@@ -1,0 +1,383 @@
+{
+  "status": "Reported historical bounds, not predicted casualty rates; synthetic medical and muster events only",
+  "checks": [
+    "historical Macedonian minimum unavailable 13000",
+    "historical Roman maximum ready 25300; no invented captures",
+    "time alone changes no counts",
+    "medical recovery not readiness",
+    "muster releases only explicitly cleared personnel",
+    "initial residual is unknown",
+    "permanent loss includes delayed death and disability",
+    "overlapping/excess reported totals",
+    "no recovery without regrouping",
+    "all ledger balances conserved"
+  ],
+  "historical": {
+    "ledger": {
+      "schema": "EVS availability research v1",
+      "battleId": "Cynoscephalae-reported",
+      "day": 0,
+      "deathBasis": "historical-reported",
+      "assessmentSource": "Sabin, Lost Battles pp194–196; Plutarch Flamininus 7, Livy XXXIII.4, Polybius XVIII.27. Reported estimates; strength and casualty scopes uncertain; no profile allocation.",
+      "cohorts": [
+        {
+          "id": "Cynoscephalae-reported:roman-aggregate",
+          "faction": "Romans and allies",
+          "side": 0,
+          "counter": null,
+          "profile": "UNALLOCATED aggregate only",
+          "terminalStatus": null,
+          "input": 26000,
+          "counts": {
+            "ready": 0,
+            "regrouping": 0,
+            "wounded": 0,
+            "captured": 0,
+            "missing": 0,
+            "unassessed": 25300,
+            "disabled": 0,
+            "dead": 700
+          },
+          "reportedCategories": [
+            "dead"
+          ],
+          "source": "Sabin, Lost Battles pp194–196; Plutarch Flamininus 7, Livy XXXIII.4, Polybius XVIII.27. Reported estimates; strength and casualty scopes uncertain; no profile allocation."
+        },
+        {
+          "id": "Cynoscephalae-reported:macedonian-aggregate",
+          "faction": "Macedonians and allies",
+          "side": 1,
+          "counter": null,
+          "profile": "UNALLOCATED aggregate only",
+          "terminalStatus": null,
+          "input": 25500,
+          "counts": {
+            "ready": 0,
+            "regrouping": 0,
+            "wounded": 0,
+            "captured": 5000,
+            "missing": 0,
+            "unassessed": 12500,
+            "disabled": 0,
+            "dead": 8000
+          },
+          "reportedCategories": [
+            "dead",
+            "captured"
+          ],
+          "source": "Sabin, Lost Battles pp194–196; Plutarch Flamininus 7, Livy XXXIII.4, Polybius XVIII.27. Reported estimates; strength and casualty scopes uncertain; no profile allocation."
+        }
+      ],
+      "events": [],
+      "excludedPackages": [],
+      "reserves": []
+    },
+    "report": {
+      "battleId": "Cynoscephalae-reported",
+      "day": 0,
+      "deathBasis": "historical-reported",
+      "sides": [
+        {
+          "side": 0,
+          "input": 26000,
+          "ready": 0,
+          "regrouping": 0,
+          "wounded": 0,
+          "captured": 0,
+          "missing": 0,
+          "unassessed": 25300,
+          "disabled": 0,
+          "dead": 700,
+          "permanentLoss": 700,
+          "confirmedOrAssessedUnavailable": 700,
+          "notClearedForDeployment": 26000,
+          "confirmedReady": 0,
+          "possibleReadyUpperBound": 25300
+        },
+        {
+          "side": 1,
+          "input": 25500,
+          "ready": 0,
+          "regrouping": 0,
+          "wounded": 0,
+          "captured": 5000,
+          "missing": 0,
+          "unassessed": 12500,
+          "disabled": 0,
+          "dead": 8000,
+          "permanentLoss": 8000,
+          "confirmedOrAssessedUnavailable": 13000,
+          "notClearedForDeployment": 25500,
+          "confirmedReady": 0,
+          "possibleReadyUpperBound": 12500
+        }
+      ],
+      "profiles": [
+        {
+          "side": 0,
+          "faction": "Romans and allies",
+          "profile": "UNALLOCATED aggregate only",
+          "input": 26000,
+          "ready": 0,
+          "regrouping": 0,
+          "wounded": 0,
+          "captured": 0,
+          "missing": 0,
+          "unassessed": 25300,
+          "disabled": 0,
+          "dead": 700,
+          "permanentLoss": 700,
+          "confirmedOrAssessedUnavailable": 700,
+          "notClearedForDeployment": 26000,
+          "confirmedReady": 0,
+          "possibleReadyUpperBound": 25300
+        },
+        {
+          "side": 1,
+          "faction": "Macedonians and allies",
+          "profile": "UNALLOCATED aggregate only",
+          "input": 25500,
+          "ready": 0,
+          "regrouping": 0,
+          "wounded": 0,
+          "captured": 5000,
+          "missing": 0,
+          "unassessed": 12500,
+          "disabled": 0,
+          "dead": 8000,
+          "permanentLoss": 8000,
+          "confirmedOrAssessedUnavailable": 13000,
+          "notClearedForDeployment": 25500,
+          "confirmedReady": 0,
+          "possibleReadyUpperBound": 12500
+        }
+      ],
+      "excludedPackages": [],
+      "reserves": [],
+      "note": "Readiness bounds distinguish assessed unavailable from unknown. No inferred death, recovery, return from captivity, or inventory mutation."
+    }
+  },
+  "synthetic": [
+    {
+      "schema": "EVS availability research v1",
+      "battleId": "synthetic-muster",
+      "day": 1,
+      "deathBasis": "campaign-adjudicated",
+      "assessmentSource": "Invented verification fixture, not rates.",
+      "cohorts": [
+        {
+          "id": "synthetic-muster:A",
+          "faction": "Example",
+          "side": 0,
+          "counter": null,
+          "profile": "HI",
+          "terminalStatus": null,
+          "input": 1000,
+          "counts": {
+            "ready": 400,
+            "regrouping": 200,
+            "wounded": 100,
+            "captured": 50,
+            "missing": 0,
+            "unassessed": 150,
+            "disabled": 0,
+            "dead": 100
+          },
+          "reportedCategories": [
+            "dead",
+            "wounded",
+            "captured",
+            "regrouping",
+            "ready"
+          ],
+          "source": "Invented verification fixture, not rates."
+        }
+      ],
+      "events": [],
+      "excludedPackages": [],
+      "reserves": []
+    },
+    {
+      "schema": "EVS availability research v1",
+      "battleId": "synthetic-muster",
+      "day": 30,
+      "deathBasis": "campaign-adjudicated",
+      "assessmentSource": "Invented verification fixture, not rates.",
+      "cohorts": [
+        {
+          "id": "synthetic-muster:A",
+          "faction": "Example",
+          "side": 0,
+          "counter": null,
+          "profile": "HI",
+          "terminalStatus": null,
+          "input": 1000,
+          "counts": {
+            "ready": 400,
+            "regrouping": 200,
+            "wounded": 100,
+            "captured": 50,
+            "missing": 0,
+            "unassessed": 150,
+            "disabled": 0,
+            "dead": 100
+          },
+          "reportedCategories": [
+            "dead",
+            "wounded",
+            "captured",
+            "regrouping",
+            "ready"
+          ],
+          "source": "Invented verification fixture, not rates."
+        }
+      ],
+      "events": [],
+      "excludedPackages": [],
+      "reserves": []
+    },
+    {
+      "schema": "EVS availability research v1",
+      "battleId": "synthetic-muster",
+      "day": 30,
+      "deathBasis": "campaign-adjudicated",
+      "assessmentSource": "Invented verification fixture, not rates.",
+      "cohorts": [
+        {
+          "id": "synthetic-muster:A",
+          "faction": "Example",
+          "side": 0,
+          "counter": null,
+          "profile": "HI",
+          "terminalStatus": null,
+          "input": 1000,
+          "counts": {
+            "ready": 400,
+            "regrouping": 240,
+            "wounded": 45,
+            "captured": 50,
+            "missing": 0,
+            "unassessed": 150,
+            "disabled": 10,
+            "dead": 105
+          },
+          "reportedCategories": [
+            "dead",
+            "wounded",
+            "captured",
+            "regrouping",
+            "ready"
+          ],
+          "source": "Invented verification fixture, not rates."
+        }
+      ],
+      "events": [
+        {
+          "eventId": "medical",
+          "day": 30,
+          "reason": "Synthetic medical assessment",
+          "moves": [
+            {
+              "id": "synthetic-muster:A",
+              "from": "wounded",
+              "to": "regrouping",
+              "count": 40
+            },
+            {
+              "id": "synthetic-muster:A",
+              "from": "wounded",
+              "to": "disabled",
+              "count": 10
+            },
+            {
+              "id": "synthetic-muster:A",
+              "from": "wounded",
+              "to": "dead",
+              "count": 5
+            }
+          ]
+        }
+      ],
+      "excludedPackages": [],
+      "reserves": []
+    },
+    {
+      "schema": "EVS availability research v1",
+      "battleId": "synthetic-muster",
+      "day": 31,
+      "deathBasis": "campaign-adjudicated",
+      "assessmentSource": "Invented verification fixture, not rates.",
+      "cohorts": [
+        {
+          "id": "synthetic-muster:A",
+          "faction": "Example",
+          "side": 0,
+          "counter": null,
+          "profile": "HI",
+          "terminalStatus": null,
+          "input": 1000,
+          "counts": {
+            "ready": 520,
+            "regrouping": 120,
+            "wounded": 45,
+            "captured": 50,
+            "missing": 0,
+            "unassessed": 150,
+            "disabled": 10,
+            "dead": 105
+          },
+          "reportedCategories": [
+            "dead",
+            "wounded",
+            "captured",
+            "regrouping",
+            "ready"
+          ],
+          "source": "Invented verification fixture, not rates."
+        }
+      ],
+      "events": [
+        {
+          "eventId": "medical",
+          "day": 30,
+          "reason": "Synthetic medical assessment",
+          "moves": [
+            {
+              "id": "synthetic-muster:A",
+              "from": "wounded",
+              "to": "regrouping",
+              "count": 40
+            },
+            {
+              "id": "synthetic-muster:A",
+              "from": "wounded",
+              "to": "disabled",
+              "count": 10
+            },
+            {
+              "id": "synthetic-muster:A",
+              "from": "wounded",
+              "to": "dead",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "eventId": "muster",
+          "day": 31,
+          "reason": "Synthetic return-to-duty muster",
+          "moves": [
+            {
+              "id": "synthetic-muster:A",
+              "from": "regrouping",
+              "to": "ready",
+              "count": 120
+            }
+          ]
+        }
+      ],
+      "excludedPackages": [],
+      "reserves": []
+    }
+  ]
+}

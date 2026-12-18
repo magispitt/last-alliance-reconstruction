@@ -1,0 +1,942 @@
+{
+  "version": "v68a",
+  "sourceCommit": "999e367274bfb1b1de2e1e33305daadaeb36ced5",
+  "zipBlob": "5bc444c23b79c7dcfcddcd7e86110eccc3f26997",
+  "package": {
+    "entries": 26,
+    "bytes": 2712758,
+    "crc32": "a1327677"
+  },
+  "manifest": {
+    "version": "v68a",
+    "sourceCommit": "999e367274bfb1b1de2e1e33305daadaeb36ced5",
+    "entry": "index.html",
+    "diagnostics": "verify.html",
+    "format": "ZIP32 stored, UTF-8",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 7812,
+        "crc32": "0d10aba7"
+      },
+      {
+        "name": "strategic.css",
+        "bytes": 32528,
+        "crc32": "23e07087"
+      },
+      {
+        "name": "runtime.js",
+        "bytes": 2715,
+        "crc32": "6e86aeee"
+      },
+      {
+        "name": "engine-tactical.js",
+        "bytes": 82892,
+        "crc32": "a6cd4a2e"
+      },
+      {
+        "name": "engine-campaign.js",
+        "bytes": 193723,
+        "crc32": "4ed508f1"
+      },
+      {
+        "name": "data-ledger.js",
+        "bytes": 351385,
+        "crc32": "d4ac5690"
+      },
+      {
+        "name": "data-geography.js",
+        "bytes": 289914,
+        "crc32": "67056150"
+      },
+      {
+        "name": "data-map.js",
+        "bytes": 897329,
+        "crc32": "13ece2d2"
+      },
+      {
+        "name": "data-hydro.js",
+        "bytes": 273888,
+        "crc32": "c695b046"
+      },
+      {
+        "name": "data-prices.js",
+        "bytes": 302675,
+        "crc32": "a0c76f6d"
+      },
+      {
+        "name": "map_model.js",
+        "bytes": 10479,
+        "crc32": "9d526c0e"
+      },
+      {
+        "name": "map_view.js",
+        "bytes": 11118,
+        "crc32": "c989c2dd"
+      },
+      {
+        "name": "strategic_orders.js",
+        "bytes": 32406,
+        "crc32": "5fc6059b"
+      },
+      {
+        "name": "diplomacy_ui.js",
+        "bytes": 15363,
+        "crc32": "da9d17da"
+      },
+      {
+        "name": "battle_ui.js",
+        "bytes": 25103,
+        "crc32": "7a33aeba"
+      },
+      {
+        "name": "management_ui.js",
+        "bytes": 24884,
+        "crc32": "47b4e14e"
+      },
+      {
+        "name": "campaign_command.js",
+        "bytes": 17891,
+        "crc32": "167dad65"
+      },
+      {
+        "name": "logistics.js",
+        "bytes": 34909,
+        "crc32": "381a7b2c"
+      },
+      {
+        "name": "command_ui.js",
+        "bytes": 11958,
+        "crc32": "621245b4"
+      },
+      {
+        "name": "logistics_ui.js",
+        "bytes": 12339,
+        "crc32": "7c0ca989"
+      },
+      {
+        "name": "strategic_ui.js",
+        "bytes": 32180,
+        "crc32": "53b97704"
+      },
+      {
+        "name": "verify.html",
+        "bytes": 1698,
+        "crc32": "375bfe4a"
+      },
+      {
+        "name": "verification.js",
+        "bytes": 13789,
+        "crc32": "8e22c93f"
+      },
+      {
+        "name": "README.md",
+        "bytes": 22694,
+        "crc32": "5866132f"
+      },
+      {
+        "name": "QUICK_START.txt",
+        "bytes": 5849,
+        "crc32": "09435110"
+      }
+    ]
+  },
+  "core": {
+    "checks": [
+      "Unapproved corridor denied",
+      "Survey chooses owned relay with available builder",
+      "Real assigned builder constructs surveyed relay",
+      "Month 0 has no projected ration crisis",
+      "Month 0 food actually paid",
+      "Month 1 has no projected ration crisis",
+      "Month 1 food actually paid",
+      "Month 2 has no projected ration crisis",
+      "Month 2 food actually paid",
+      "Month 3 has no projected ration crisis",
+      "Month 3 food actually paid",
+      "Month 4 has no projected ration crisis",
+      "Month 4 food actually paid",
+      "Preview does not mutate prior save",
+      "Army reached Gundabad on first month with constructed relay",
+      "Recurring long-distance freight plans multi-leg relay",
+      "Counts final-leg arrival once",
+      "Repeat preview never exceeds policy monthly quantity",
+      "Shared edges respect exact capacity",
+      "Food conservation verified",
+      "Oversized foot group split conserved food and total personnel demand"
+    ],
+    "history": [
+      {
+        "turn": 0,
+        "loc": "98,-29",
+        "orders": 8,
+        "stock": 43200,
+        "issues": []
+      },
+      {
+        "turn": 1,
+        "loc": "98,-29",
+        "orders": 3,
+        "stock": 43200,
+        "issues": []
+      },
+      {
+        "turn": 2,
+        "loc": "98,-29",
+        "orders": 3,
+        "stock": 43200,
+        "issues": []
+      },
+      {
+        "turn": 3,
+        "loc": "98,-29",
+        "orders": 3,
+        "stock": 43200,
+        "issues": []
+      },
+      {
+        "turn": 4,
+        "loc": "98,-29",
+        "orders": 3,
+        "stock": 43200,
+        "issues": []
+      }
+    ],
+    "survey": {
+      "from": "home-35",
+      "to": "home-33",
+      "path": [
+        "105,-23",
+        "104,-23",
+        "103,-23",
+        "102,-23",
+        "101,-23",
+        "100,-23",
+        "99,-23",
+        "98,-23",
+        "98,-24",
+        "98,-25",
+        "98,-26",
+        "98,-27",
+        "98,-28",
+        "98,-29"
+      ],
+      "legs": [
+        {
+          "from": "105,-23",
+          "to": "98,-27",
+          "owner": "Northmen",
+          "recipient": "Northmen",
+          "path": [
+            "105,-23",
+            "104,-23",
+            "103,-23",
+            "102,-23",
+            "101,-23",
+            "100,-23",
+            "99,-23",
+            "98,-23",
+            "98,-24",
+            "98,-25",
+            "98,-26",
+            "98,-27"
+          ],
+          "edges": 11
+        },
+        {
+          "from": "98,-27",
+          "to": "98,-29",
+          "owner": "Northmen",
+          "recipient": "Northern Longbeards",
+          "path": [
+            "98,-27",
+            "98,-28",
+            "98,-29"
+          ],
+          "edges": 2
+        }
+      ],
+      "missing": [
+        {
+          "hex": "98,-27",
+          "owner": "Northmen",
+          "builders": [
+            "army-home-35",
+            "army-home-36"
+          ]
+        }
+      ],
+      "issue": null
+    },
+    "policySent": 50000,
+    "missingRelaySuggestion": true,
+    "exactReplay": true
+  },
+  "ui": {
+    "checks": [
+      "initial shell and exactly one active inspector",
+      "real v64a opening visible in v66a",
+      "opening counts and preserved geography",
+      "Military opens existing army register and military mode",
+      "Military register uses a focused card",
+      "army card shortcut preserves exact order target",
+      "Economy opens settlement register with production",
+      "Economy register uses a focused card",
+      "settlement card shortcut preserves exact target",
+      "Diplomacy opens existing negotiation form",
+      "Battles opens existing battle desk",
+      "Battle records available",
+      "Management opens full records and checkpoints",
+      "Journal still accessible",
+      "Map returns to inspector and terrain",
+      "expand panel hides map only",
+      "restore map",
+      "hide dock keeps map",
+      "navigation restores dock",
+      "panel width adjusts",
+      "alerts accessible regardless of workspace",
+      "settlement inspection and recruitment meter",
+      "contextual recruit opens Military orders linked to settlement",
+      "army inspector movement and food",
+      "logistical action opens Economy with linked army",
+      "March shortcut opens Military and retains exact army",
+      "actual engine march opens shared preview",
+      "pending march remains visible and locks other editor",
+      "pending preview exports committed save only",
+      "cancel from another workspace reverts preview",
+      "retains selected marching army on return",
+      "march still previewable after cancellation",
+      "commit from other workspace updates exact location",
+      "month preview opens report + global tray",
+      "month preview persists on map",
+      "month cancellation preserves March state",
+      "Campaign command workspace opens",
+      "Bulk faction assignment persisted without moving armies",
+      "Campaign order preview uses global commit tray",
+      "Campaign order preview still exports committed workspace",
+      "Cancel preserves plan and physical state",
+      "Commit actually concentrates Eregion forces",
+      "Month preview executes standing operation",
+      "Persistent operation moved Lindon and month progressed",
+      "Route dashboard reports progress",
+      "Economy supply network and overlay accessible",
+      "Logistics authorization persists without physical changes",
+      "Recurring policy persisted",
+      "Logistics preview uses existing shared tray",
+      "Preview does not export proposed supply changes",
+      "Cancel logistics preview preserves state",
+      "Committed recurring shipments recorded in actual engine journal",
+      "Supply network exposes freight status and operation priorities",
+      "Survey shows physical freight corridor and missing relay status",
+      "Supply gap planner offers recommended lines or an explicit no-gap result"
+    ],
+    "paintCalls": 1154,
+    "sourceVersion": "v68a"
+  },
+  "dual": [
+    {
+      "turn": 0,
+      "locations": [
+        [
+          "army-home-35",
+          "98,-29",
+          0,
+          60
+        ],
+        [
+          "army-home-40",
+          "77,26",
+          8,
+          60
+        ]
+      ],
+      "orders": 12,
+      "risk": [],
+      "holds": [],
+      "deficit": 0
+    },
+    {
+      "turn": 1,
+      "locations": [
+        [
+          "army-home-35",
+          "98,-29",
+          0,
+          60
+        ],
+        [
+          "army-home-40",
+          "77,26",
+          8,
+          60
+        ]
+      ],
+      "orders": 5,
+      "risk": [],
+      "holds": [],
+      "deficit": 0
+    },
+    {
+      "turn": 2,
+      "locations": [
+        [
+          "army-home-35",
+          "98,-29",
+          0,
+          60
+        ],
+        [
+          "army-home-40",
+          "77,26",
+          8,
+          60
+        ]
+      ],
+      "orders": 5,
+      "risk": [],
+      "holds": [],
+      "deficit": 0
+    },
+    {
+      "turn": 3,
+      "locations": [
+        [
+          "army-home-35",
+          "98,-29",
+          0,
+          60
+        ],
+        [
+          "army-home-40",
+          "77,26",
+          8,
+          60
+        ]
+      ],
+      "orders": 5,
+      "risk": [],
+      "holds": [],
+      "deficit": 0
+    },
+    {
+      "turn": 4,
+      "locations": [
+        [
+          "army-home-35",
+          "98,-29",
+          0,
+          60
+        ],
+        [
+          "army-home-40",
+          "77,26",
+          8,
+          60
+        ]
+      ],
+      "orders": 5,
+      "risk": [],
+      "holds": [],
+      "deficit": 0
+    }
+  ],
+  "western": [
+    {
+      "turn": 0,
+      "at": 2,
+      "groups": [
+        [
+          "army-home-06",
+          "75,19",
+          60,
+          2337
+        ],
+        [
+          "army-home-07",
+          "76,19",
+          60,
+          3130
+        ],
+        [
+          "army-home-19",
+          "35,29",
+          60,
+          1742
+        ],
+        [
+          "army-home-20",
+          "44,26",
+          46,
+          10595
+        ],
+        [
+          "army-home-20-supply-1",
+          "44,26",
+          44,
+          10595
+        ]
+      ],
+      "orders": 26,
+      "freight": 7,
+      "depots": [
+        [
+          "relay-75-19",
+          "75,19"
+        ],
+        [
+          "relay-35-29",
+          "35,29"
+        ],
+        [
+          "relay-37-26",
+          "37,26"
+        ]
+      ],
+      "issues": [
+        "army-home-20-supply-1: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to relay-37-26 (needs 17850)",
+        "Western concentration · army-home-19: Movement or carried food exhausted for this month."
+      ],
+      "limit": false,
+      "deficits": []
+    },
+    {
+      "turn": 1,
+      "at": 2,
+      "groups": [
+        [
+          "army-home-06",
+          "75,19",
+          60,
+          2337
+        ],
+        [
+          "army-home-07",
+          "76,19",
+          60,
+          3130
+        ],
+        [
+          "army-home-19",
+          "50,25",
+          52,
+          1742
+        ],
+        [
+          "army-home-20",
+          "58,24",
+          16,
+          10595
+        ],
+        [
+          "army-home-20-supply-1",
+          "58,24",
+          14,
+          10595
+        ]
+      ],
+      "orders": 10,
+      "freight": 2,
+      "depots": [
+        [
+          "relay-75-19",
+          "75,19"
+        ],
+        [
+          "relay-35-29",
+          "35,29"
+        ],
+        [
+          "relay-37-26",
+          "37,26"
+        ]
+      ],
+      "issues": [],
+      "limit": false,
+      "deficits": []
+    },
+    {
+      "turn": 2,
+      "at": 2,
+      "groups": [
+        [
+          "army-home-06",
+          "75,19",
+          60,
+          2337
+        ],
+        [
+          "army-home-07",
+          "76,19",
+          60,
+          3130
+        ],
+        [
+          "army-home-19",
+          "65,22",
+          22,
+          1742
+        ],
+        [
+          "army-home-20",
+          "72,20",
+          44,
+          10595
+        ],
+        [
+          "army-home-20-supply-1",
+          "64,24",
+          22,
+          10595
+        ]
+      ],
+      "orders": 25,
+      "freight": 11,
+      "depots": [
+        [
+          "relay-75-19",
+          "75,19"
+        ],
+        [
+          "relay-35-29",
+          "35,29"
+        ],
+        [
+          "relay-37-26",
+          "37,26"
+        ]
+      ],
+      "issues": [
+        "army-home-20: no eligible co-located supply depot",
+        "army-home-20-supply-1: no eligible co-located supply depot",
+        "army-home-20-supply-1: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-31 (needs 397070)",
+        "Western concentration · army-home-20-supply-1: Supply gap: needs 47 ration-days for the destination, carries 22; no nearer stocked eligible depot in range."
+      ],
+      "limit": false,
+      "deficits": []
+    },
+    {
+      "turn": 3,
+      "at": 4,
+      "groups": [
+        [
+          "army-home-06",
+          "75,19",
+          60,
+          2337
+        ],
+        [
+          "army-home-07",
+          "76,19",
+          60,
+          3130
+        ],
+        [
+          "army-home-19",
+          "75,19",
+          60,
+          1742
+        ],
+        [
+          "army-home-20",
+          "75,19",
+          60,
+          10595
+        ],
+        [
+          "army-home-20-supply-1",
+          "64,24",
+          30,
+          10595
+        ]
+      ],
+      "orders": 36,
+      "freight": 18,
+      "depots": [
+        [
+          "relay-75-19",
+          "75,19"
+        ],
+        [
+          "relay-35-29",
+          "35,29"
+        ],
+        [
+          "relay-37-26",
+          "37,26"
+        ]
+      ],
+      "issues": [
+        "army-home-19: no eligible co-located supply depot",
+        "army-home-20-supply-1: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-31 (needs 315687)",
+        "Western concentration · army-home-20-supply-1: Supply gap: needs 39 ration-days for the destination, carries 30; no nearer stocked eligible depot in range."
+      ],
+      "limit": false,
+      "deficits": []
+    },
+    {
+      "turn": 4,
+      "at": 5,
+      "groups": [
+        [
+          "army-home-06",
+          "75,19",
+          60,
+          2337
+        ],
+        [
+          "army-home-07",
+          "76,19",
+          60,
+          3130
+        ],
+        [
+          "army-home-19",
+          "75,19",
+          60,
+          1742
+        ],
+        [
+          "army-home-20",
+          "75,19",
+          60,
+          10595
+        ],
+        [
+          "army-home-20-supply-1",
+          "76,19",
+          7,
+          10595
+        ]
+      ],
+      "orders": 42,
+      "freight": 23,
+      "depots": [
+        [
+          "relay-75-19",
+          "75,19"
+        ],
+        [
+          "relay-35-29",
+          "35,29"
+        ],
+        [
+          "relay-37-26",
+          "37,26"
+        ]
+      ],
+      "issues": [
+        "army-home-20-supply-1: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-31 (needs 303577)",
+        "army-home-20-supply-1: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 553298)"
+      ],
+      "limit": false,
+      "deficits": []
+    },
+    {
+      "turn": 5,
+      "at": 5,
+      "groups": [
+        [
+          "army-home-06",
+          "75,19",
+          60,
+          2337
+        ],
+        [
+          "army-home-07",
+          "76,19",
+          59,
+          3130
+        ],
+        [
+          "army-home-19",
+          "76,19",
+          28,
+          1742
+        ],
+        [
+          "army-home-20",
+          "75,19",
+          30,
+          10595
+        ],
+        [
+          "army-home-20-supply-1",
+          "76,19",
+          30,
+          10595
+        ]
+      ],
+      "orders": 13,
+      "freight": 7,
+      "depots": [
+        [
+          "relay-75-19",
+          "75,19"
+        ],
+        [
+          "relay-35-29",
+          "35,29"
+        ],
+        [
+          "relay-37-26",
+          "37,26"
+        ]
+      ],
+      "issues": [
+        "army-home-07: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 1185)",
+        "army-home-19: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to relay-75-19 (needs 52260)",
+        "army-home-19: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 55744)",
+        "army-home-20: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to relay-75-19 (needs 317850)",
+        "army-home-20-supply-1: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 317850)"
+      ],
+      "limit": false,
+      "deficits": []
+    },
+    {
+      "turn": 6,
+      "at": 5,
+      "groups": [
+        [
+          "army-home-06",
+          "75,19",
+          30,
+          2337
+        ],
+        [
+          "army-home-07",
+          "76,19",
+          29,
+          3130
+        ],
+        [
+          "army-home-19",
+          "76,19",
+          0,
+          1742
+        ],
+        [
+          "army-home-20",
+          "75,19",
+          21,
+          10595
+        ],
+        [
+          "army-home-20-supply-1",
+          "76,19",
+          8,
+          10595
+        ]
+      ],
+      "orders": 5,
+      "freight": 3,
+      "depots": [
+        [
+          "relay-75-19",
+          "75,19"
+        ],
+        [
+          "relay-35-29",
+          "35,29"
+        ],
+        [
+          "relay-37-26",
+          "37,26"
+        ]
+      ],
+      "issues": [
+        "army-home-06: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to relay-75-19 (needs 70110)",
+        "army-home-07: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 95085)",
+        "army-home-19: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 104520)",
+        "army-home-20: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to relay-75-19 (needs 404766)",
+        "army-home-20-supply-1: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 548876)"
+      ],
+      "limit": false,
+      "deficits": [
+        [
+          "army-home-20",
+          86916
+        ],
+        [
+          "army-home-20-supply-1",
+          90757
+        ]
+      ]
+    }
+  ],
+  "westernFinalRationHold": {
+    "turn": 7,
+    "at": 5,
+    "days": [
+      [
+        "army-home-06",
+        28
+      ],
+      [
+        "army-home-07",
+        30
+      ],
+      [
+        "army-home-19",
+        30
+      ],
+      [
+        "army-home-20",
+        20
+      ],
+      [
+        "army-home-20-supply-1",
+        0
+      ]
+    ],
+    "orders": 19,
+    "risk": [
+      {
+        "id": "army-home-20",
+        "gap": 103186
+      },
+      {
+        "id": "army-home-20-supply-1",
+        "gap": 177581
+      }
+    ],
+    "stop": true,
+    "issues": [
+      "army-home-20: cannot cover remaining monthly rations; no stocked permitted relay chain / free storage / edge capacity to relay-75-19 (needs 103186)",
+      "army-home-20-supply-1: cannot cover remaining monthly rations; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 317850)",
+      "army-home-20: cannot cover remaining monthly rations; no stocked permitted relay chain / free storage / edge capacity to relay-75-19 (needs 103186)",
+      "army-home-20-supply-1: cannot cover remaining monthly rations; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 317850)",
+      "army-home-20: cannot cover remaining monthly rations; no stocked permitted relay chain / free storage / edge capacity to relay-75-19 (needs 103186)",
+      "army-home-20-supply-1: cannot cover remaining monthly rations; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 317850)",
+      "army-home-06: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 74784)",
+      "army-home-07: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 93900)",
+      "army-home-19: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to home-06 (needs 52260)",
+      "army-home-20: cannot fill reserve; no stocked permitted relay chain / free storage / edge capacity to relay-75-19 (needs 421036)"
+    ],
+    "stocks": [
+      [
+        "home-06",
+        0,
+        140269
+      ],
+      [
+        "home-07",
+        0,
+        230934
+      ],
+      [
+        "home-31",
+        319840,
+        259920
+      ],
+      [
+        "relay-75-19",
+        0,
+        0
+      ]
+    ]
+  },
+  "fullCoalitionAcceptance": "Not passed",
+  "realBrowser": "Not tested",
+  "ci": "Not run",
+  "historicalData": "Unchanged"
+}

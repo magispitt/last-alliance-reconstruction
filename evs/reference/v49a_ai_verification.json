@@ -1,0 +1,33 @@
+{
+  "status": "512 checks passed in separate JavaScript batches; 96 diagnostic games completed without execution errors.",
+  "priorNative": 491,
+  "ai": 21,
+  "total": 512,
+  "cannaeInterimVP": [
+    59,
+    44
+  ],
+  "paired": {
+    "games": 64,
+    "wins": 36,
+    "losses": 17,
+    "unresolved": 11,
+    "errors": 0,
+    "winRateResolved": 0.6792452830188679,
+    "files": [
+      "v49a_ai_benchmark_part1.json",
+      "v49a_ai_benchmark_part2.json"
+    ]
+  },
+  "selfplay": {
+    "games": 24,
+    "unresolved": 3,
+    "errors": 0
+  },
+  "legacySmoke": {
+    "games": 8,
+    "errors": 0
+  },
+  "selfplayFile": "v49a_ai_selfplay.json",
+  "limitations": "Constituent checks executed in JS tool environment; no local terminal/CI execution. No human strength or historical predictive claim."
+}

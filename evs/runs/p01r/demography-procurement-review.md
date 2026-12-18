@@ -1,0 +1,40 @@
+# P01 follow-up: historical population and provisioning calibration
+
+17 Dec 2026 — Angus asked whether Harad alone has problems, directed that better historically supported population estimates should supersede weaker ones, and challenged 70%/20%. This is a research addendum to [P01](README.md); not an approved economy or runtime change.
+
+## Deficits
+
+Five quantified macro jurisdictions have central civilian-cereal deficits (t/year before military provisioning): Harad −240,432; Northern Orcs −113,911; Longbeard Dwarves −35,420; Blue Mountains Dwarves −6,705; Lórinand −757. Anórien/Ithilien subregion −11,234 despite Southern Westlands aggregate surplus. Near Harad +69,943/Far Harad −310,232. Seven military home depots have direct-catchment delivery shortfalls, distinct from regional scarcity. [Macro](p01r-macro-production.csv), [region](p01r-region-production.csv), [depots](p01r-depot-production.csv). These are conditional cereal accounting results, not famine diagnoses. Dwarf specialist economic/trade dependence is plausible; Orc and woodland subsistence and noncereal diets remain uncertain. Do not reduce population solely to achieve food surplus.
+
+## Better historical demographic evidence
+
+Adeeb Khalid, [The Politics of Muslim Cultural Reform: Jadidism in Central Asia, table 1](https://publishing.cdlib.org/ucpressebooks/public/book/the-politics-of-muslim-cultural-reform-jadidism-in-central-asia.html) (1998): 1897 census Samarqand 860,021 / 33,850 sq mi = 9.80963/km²; Transcaspia 382,487 / 231,238 sq mi = 0.638645/km². Same date, same census, arid/irrigated macroregion comparators; not literal oasis densities. Tunisia independent comparison: Gallagher [Medicine and Power in Tunisia, Appendix C](https://doi.org/10.1017/CBO9780511523984.010) explains unreliable 19th-century estimates mostly 1–2m; Ganiage [La population de la Tunisie vers 1860](https://www.persee.fr/doc/pop_0032-4663_1966_num_21_5_13406) reconstructs population from fiscal registers; [IRD historical demographic synthesis](https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers17-12/010031580.pdf) reports ~1.1m. The latter / archive's ~163,610 km² = 6.7233/km²; old archive midpoint gives 9.168144/km². A later 1921 census is a separate date/boundary check ([UN yearbook](https://unstats.un.org/unsd/demographic-social/products/dyb/dybsets/1948%20DYB.pdf)).
+
+Reproduce from exact v42 archive: economic_review/v33/hex_land_and_water_screen.csv primary_claim==Harad matched by source hex to v81a opening map (evs/benchmarks/p01_export_map.cjs); v32/territorial_demography.csv gives 1,138,867.5067 km² / 3526 = 322.9913519 km² per hex. Near control 1444 hexes; Far 2042; exclude 39 disputed and 1 conditional trade-network hex. The archived reconstruct_capacity_v41.py classifies open/hill and dry desert/desolation within water-line buffer as denser; remaining cells arid. Population = area × (denser cells × 9.80963 + remaining × .638645). Buffers are geographic sensitivities, not actual irrigation; 12mi is one hex spacing. No army target input.
+
+| Region | Buffer miles | Denser cells | Candidate population | Cereal balance t under previous assumptions & fixed harvest |
+|---|---:|---:|---:|---:|
+| Near | 0 | 425 | 1,556,777 | +201,801 |
+| Near | 12 | 772 | 2,584,643 | +75,777 |
+| Near | 36 | 1099 | 3,553,265 | −42,984 |
+| Near | 72 | 1338 | 4,261,219 | −129,784 |
+| Far | 0/12/36 | 204 | 1,025,496 | +52,392 |
+| Far | 72 | 232 | 1,108,436 | +42,223 |
+
+At 12mi archive Tunisia midpoint gives Near 2,424,689, Far 983,228; 1860 Tunisian fiscal reconstruction gives Near 1,815,070, Far 822,137. Recommend matched-census 12-mile case as primary new demographic hypothesis to test, not adopted until land/labour/diet review. Far old 3.983m appears particularly weak; Near old 2.632m not obviously unreasonable. Apply similarly historical comparative demographic review to **all** regions, not only those with deficits. Non-human population/biology requires explicit limitations.
+
+## Consequences for food and manpower
+
+Near 44,028 / Far 55,117 existing conserved inactive personnel. Old population ratios 1.67%/1.38%; 12-mi matched census candidate 1.70%/5.37%. Keeping old ratios would imply 43,232/14,191 personnel, an arithmetic sensitivity, not proposed roster deletions or historically justified mobilisation rates. Do not confuse existing roster, recruit cap, demographic eligible manpower, approved mobilization and field army. Step3M historical military reference includes [Chapman’s medieval English military history](https://eprints.soton.ac.uk/169897/1/AJChapman_ethesis.pdf); historical field army size is different from total reserve. Fixed grain per resident in Far changes 63.9 to 248.1 kg/year; if harvest fell proportionally with population, gross grain becomes 65,515 t and old-policy deficit ~79,873 t, not a real production forecast. Population alone cannot determine food: reconstruct cultivable area, yield, crop labour and harvest season, noncereal/animal feed, civilian dietary needs, working age share and sustainable recruitment; avoid doubling resident soldier demand; retain fixed lore roster anchors and test feasibility. No automatic scaling.
+
+## Why 70% and 20% should not be adopted uncritically
+
+Exact v42 README_V37.md adopted 70% net-seed usable and .163477×.75 t annual civilian cereal/person; README_V39.md inherited them. economic_runtime.py after civilian consumption caps monthly market at int(stock × market_fraction), market_fraction=.20; v39 LP capped export pools at 20%. No historical measurement cited for either. Revised P01 used 20% of recurring surplus, not accumulated stocks. Neither is a validated historical rate or universal tax/procurement rule.
+
+Broadberry et al., [English agricultural output 1250–1450, Table 19](https://www.basvanleeuwen.net/bestanden/agricenglandpre1500.pdf#page=41), estimated net-seed cereal energy extraction after fodder/storage/processing at 51–56% in medieval cases (1300 54%); assumptions include 10% storage loss, wheat/rye bread conversion loss 20%, barley 22%, oats 44%, larger brewing losses. Raw grain mass vs processed food energy differ. 0.9×.8=72% only illustrates those wheat loss steps, not whole harvest disposition. At 54% in the old arithmetic, candidate Near −13,977 t/Far +11,677 t, sensitivity only; consistent energy/mass must be established. Civilian 122.6 kg cereal is also not independently validated across regions/species. Same study suggests ~1500 cereal kcal/day in grain-heavy medieval English diet; alternative foods and feeding animals must be accounted separately. Historical calibration, not personal dietary advice.
+
+Ilana Krug, [Feeding Mars: Military Purveyance in the Long Fourteenth Century](https://doi.org/10.1017/9781787442030.005) shows compulsory purchasing and administration, not a fixed fraction. Tunisian [1954 official history of taxation](https://cinumedpub.mmsh.fr/Best/Pdf/1954-087-1872.pdf#page=6) describes achour tenth levy originally in kind, subsequently cash. [1914 Senate report](https://www.senat.fr/comptes-rendus-seances/3eme/pdf/documents_parlementaires/1914/DP1914_413_512.pdf#page=60) describes 10% of gross land income, different denominator, and tax not all military food. Do not replace 20% with arbitrary universal 10%. Model available surplus, documented storage/reserve, legally collectable in-kind food and purchasing power/market availability, administration and freight, without converting fiscal value to food.
+
+## Decision gate
+
+Bounded P01 calibration follow-up: re-evaluate all region populations and physical food/diets, land and workforce constraints, grain disposition/loading, sustainable manpower, storage, actual historical forms of military procurement and lawful trade. Prefer better supported estimates, explicitly flag unknowns rather than invent percentages; compare alternatives. Preserve current audit and game, no revised numerical policy adopted. P02 remains blocked pending explicit approval.

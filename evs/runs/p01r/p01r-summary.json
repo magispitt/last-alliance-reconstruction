@@ -1,0 +1,22 @@
+{
+  "historical_archive_sha256": "b9cea0191c83242307b15fefe2c4afa4161ae405a784c1298ef794e42a2cecc4",
+  "historical_case": "v39 hybrid in v42",
+  "included_population": 54215317.905005,
+  "included_cereal_t": 11573408.641453,
+  "withheld_population": 4008695.78,
+  "withheld_cereal_t": 774654.3762,
+  "site_count": 72,
+  "home_count": 42,
+  "actors": 67,
+  "known_region_rows": 35,
+  "baseline_home_monthly_rations": 13415322,
+  "candidate_direct_home_monthly_rations": 20852556,
+  "candidate_eventual_home_monthly_rations_ceiling": 37252804,
+  "monthly_demand": 5564250,
+  "home_sites_with_direct_shortfall": 7,
+  "home_sites_carry_exceeds_two_month_candidate": 7,
+  "annual_procurement_cap_t": 384267.22803,
+  "annual_assigned_potential_t": 379978.752114,
+  "annual_unallocated_t": 4288.475917,
+  "annual_direct_t": 212696.199398
+}

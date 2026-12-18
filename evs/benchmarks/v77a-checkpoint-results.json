@@ -1,0 +1,70 @@
+{
+  "node": "v22.23.5",
+  "early": {
+    "sha": "e51de37996eebcba442f9ef67403a447a7390dab2e9412cb552c0a4eea066346",
+    "events": 12702
+  },
+  "mature": {
+    "sha": "aae8399377d775d3f77746f96895fbfb1e6e0e3a9d682ba1a7a1a80bc84f612f",
+    "events": 63835
+  },
+  "base": {
+    "version": "v76a",
+    "resume": {
+      "coldSeconds": 82.633550056,
+      "warmSeconds": 81.80559347,
+      "exact": true,
+      "outputSha": "e51de37996eebcba442f9ef67403a447a7390dab2e9412cb552c0a4eea066346"
+    },
+    "mature": {
+      "turn": 107,
+      "events": 63835,
+      "validation10Seconds": 0.5459613799999934,
+      "reportSeconds": 1.673207503999991,
+      "reportSha": "8ca770084c12b287c63d7943de944e0c8a070aedab4f64b22faf3d1937de1242",
+      "policies": 179,
+      "resource20Seconds": 1.508572776999994,
+      "resourceSha": "6660e1b3bb985bc8df6d5b3e523f3f66a2f99166f39fc33b9dfdc64553aeba56",
+      "trustedValidation10Seconds": 0.1323482409999997,
+      "surveySeconds": 0.08538011299999199,
+      "surveySha": "eb3465ff62b35b7b545cc07171b9fc2e7c31e17a7e8eda32ffaa9e70dfd221cf",
+      "previewSeconds": 0.8893929460000072,
+      "commands": 3,
+      "stop": "Logistics preview action limit; run another pass before advancing",
+      "stateSha": "c074a070de3b8e53330efe9920dec649915a429c731b605520629a06e37b331a",
+      "resultsSha": "e0e35e38d40346fe3bf621bb33360538fad8328d6d8cf8d92006c4a434dd0067",
+      "issuesSha": "a91beb04d90e116313284dc36952d131b94196cefc2be0f18f3dd49de587203a",
+      "riskSha": "5bcd9664bb06c7a4b0f637cdb1a9b20893440a888136333e308716a89bcce77a"
+    }
+  },
+  "next": {
+    "version": "v77a",
+    "resume": {
+      "coldSeconds": 22.842136865999986,
+      "warmSeconds": 1.5337651710000064,
+      "exact": true,
+      "outputSha": "e51de37996eebcba442f9ef67403a447a7390dab2e9412cb552c0a4eea066346"
+    },
+    "mature": {
+      "turn": 107,
+      "events": 63835,
+      "validation10Seconds": 0.8890922569999821,
+      "reportSeconds": 1.138959351999976,
+      "reportSha": "8ca770084c12b287c63d7943de944e0c8a070aedab4f64b22faf3d1937de1242",
+      "policies": 179,
+      "resource20Seconds": 0.9262085200000146,
+      "resourceSha": "6660e1b3bb985bc8df6d5b3e523f3f66a2f99166f39fc33b9dfdc64553aeba56",
+      "trustedValidation10Seconds": 0.02179014999998617,
+      "surveySeconds": 0.07977083100000164,
+      "surveySha": "eb3465ff62b35b7b545cc07171b9fc2e7c31e17a7e8eda32ffaa9e70dfd221cf",
+      "previewSeconds": 0.9181540970000206,
+      "commands": 3,
+      "stop": "Logistics preview action limit; run another pass before advancing",
+      "stateSha": "c074a070de3b8e53330efe9920dec649915a429c731b605520629a06e37b331a",
+      "resultsSha": "e0e35e38d40346fe3bf621bb33360538fad8328d6d8cf8d92006c4a434dd0067",
+      "issuesSha": "a91beb04d90e116313284dc36952d131b94196cefc2be0f18f3dd49de587203a",
+      "riskSha": "5bcd9664bb06c7a4b0f637cdb1a9b20893440a888136333e308716a89bcce77a"
+    }
+  },
+  "allComparedOutputsMatch": true
+}

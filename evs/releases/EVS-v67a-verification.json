@@ -1,0 +1,243 @@
+{
+  "version": "v67a",
+  "sourceCommit": "2f90cfd274cd9f928e8dfe268eb5645d4c67bdfb",
+  "zipBlob": "6b00d7f4c492ab7a5fe25b5e64ffc6829593270d",
+  "package": {
+    "entries": 24,
+    "bytes": 2659440,
+    "crc32": "deb25c58"
+  },
+  "manifest": {
+    "version": "v67a",
+    "sourceCommit": "2f90cfd274cd9f928e8dfe268eb5645d4c67bdfb",
+    "entry": "index.html",
+    "diagnostics": "verify.html",
+    "format": "ZIP32 stored, UTF-8",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 7528,
+        "crc32": "8e889cb0"
+      },
+      {
+        "name": "strategic.css",
+        "bytes": 32008,
+        "crc32": "05406a90"
+      },
+      {
+        "name": "runtime.js",
+        "bytes": 2430,
+        "crc32": "ce5d54a2"
+      },
+      {
+        "name": "engine-tactical.js",
+        "bytes": 82892,
+        "crc32": "a6cd4a2e"
+      },
+      {
+        "name": "engine-campaign.js",
+        "bytes": 193723,
+        "crc32": "4ed508f1"
+      },
+      {
+        "name": "data-ledger.js",
+        "bytes": 351385,
+        "crc32": "d4ac5690"
+      },
+      {
+        "name": "data-geography.js",
+        "bytes": 289914,
+        "crc32": "67056150"
+      },
+      {
+        "name": "data-map.js",
+        "bytes": 897329,
+        "crc32": "13ece2d2"
+      },
+      {
+        "name": "data-hydro.js",
+        "bytes": 273888,
+        "crc32": "c695b046"
+      },
+      {
+        "name": "data-prices.js",
+        "bytes": 302675,
+        "crc32": "a0c76f6d"
+      },
+      {
+        "name": "map_model.js",
+        "bytes": 10479,
+        "crc32": "9d526c0e"
+      },
+      {
+        "name": "map_view.js",
+        "bytes": 11079,
+        "crc32": "120be5d5"
+      },
+      {
+        "name": "strategic_orders.js",
+        "bytes": 32406,
+        "crc32": "5fc6059b"
+      },
+      {
+        "name": "diplomacy_ui.js",
+        "bytes": 15363,
+        "crc32": "da9d17da"
+      },
+      {
+        "name": "battle_ui.js",
+        "bytes": 25103,
+        "crc32": "7a33aeba"
+      },
+      {
+        "name": "management_ui.js",
+        "bytes": 24884,
+        "crc32": "47b4e14e"
+      },
+      {
+        "name": "campaign_command.js",
+        "bytes": 17516,
+        "crc32": "aa9935d2"
+      },
+      {
+        "name": "command_ui.js",
+        "bytes": 11806,
+        "crc32": "b769b87f"
+      },
+      {
+        "name": "strategic_ui.js",
+        "bytes": 30875,
+        "crc32": "fb66eac6"
+      },
+      {
+        "name": "verify.html",
+        "bytes": 1698,
+        "crc32": "375bfe4a"
+      },
+      {
+        "name": "verification.js",
+        "bytes": 13789,
+        "crc32": "8e22c93f"
+      },
+      {
+        "name": "README.md",
+        "bytes": 21913,
+        "crc32": "094836f1"
+      },
+      {
+        "name": "QUICK_START.txt",
+        "bytes": 3911,
+        "crc32": "ceb6266e"
+      }
+    ]
+  },
+  "core": {
+    "checks": [
+      "Recovered objective anchors",
+      "Custom coalition is planning only; bulk selection",
+      "Region selection is spatial",
+      "Transactional preview does not change old workspace",
+      "Duplicate active assignment prevented",
+      "Paused operation issues no orders",
+      "Referee-only bulk commands",
+      "Turn 1 conserved and fed",
+      "Turn 2 conserved and fed",
+      "Turn 3 conserved and fed",
+      "One persistent command reached Ost-in-Edhil",
+      "Neutral territory held without granting passage",
+      "Attack requires explicit hostility",
+      "Attack stops at actual hostile contact",
+      "Engine prevents unresolved month advance",
+      "Withdraw either safely retreats or explicitly holds",
+      "Defend inside staging radius stays put",
+      "Reinforce follows target army",
+      "Mobilization recruits actual ordinary foot and forms funded group",
+      "Mobilization is one-time, not repeated",
+      "Malformed plan rejected",
+      "New save replays strategic journal and retains command plan"
+    ],
+    "history": [
+      {
+        "turn": 0,
+        "at": 2,
+        "orders": 4,
+        "issues": []
+      },
+      {
+        "turn": 1,
+        "at": 2,
+        "orders": 8,
+        "issues": []
+      },
+      {
+        "turn": 2,
+        "at": 2,
+        "orders": 6,
+        "issues": []
+      },
+      {
+        "turn": 3,
+        "at": 4,
+        "orders": 5,
+        "issues": []
+      }
+    ],
+    "version": "v67a",
+    "foodBalanced": true
+  },
+  "ui": {
+    "checks": [
+      "initial shell and exactly one active inspector",
+      "real v64a opening visible in v66a",
+      "opening counts and preserved geography",
+      "Military opens existing army register and military mode",
+      "Military register uses a focused card",
+      "army card shortcut preserves exact order target",
+      "Economy opens settlement register with production",
+      "Economy register uses a focused card",
+      "settlement card shortcut preserves exact target",
+      "Diplomacy opens existing negotiation form",
+      "Battles opens existing battle desk",
+      "Battle records available",
+      "Management opens full records and checkpoints",
+      "Journal still accessible",
+      "Map returns to inspector and terrain",
+      "expand panel hides map only",
+      "restore map",
+      "hide dock keeps map",
+      "navigation restores dock",
+      "panel width adjusts",
+      "alerts accessible regardless of workspace",
+      "settlement inspection and recruitment meter",
+      "contextual recruit opens Military orders linked to settlement",
+      "army inspector movement and food",
+      "logistical action opens Economy with linked army",
+      "March shortcut opens Military and retains exact army",
+      "actual engine march opens shared preview",
+      "pending march remains visible and locks other editor",
+      "pending preview exports committed save only",
+      "cancel from another workspace reverts preview",
+      "retains selected marching army on return",
+      "march still previewable after cancellation",
+      "commit from other workspace updates exact location",
+      "month preview opens report + global tray",
+      "month preview persists on map",
+      "month cancellation preserves March state",
+      "Campaign command workspace opens",
+      "Bulk faction assignment persisted without moving armies",
+      "Campaign order preview uses global commit tray",
+      "Campaign order preview still exports committed workspace",
+      "Cancel preserves plan and physical state",
+      "Commit actually concentrates Eregion forces",
+      "Month preview executes standing operation",
+      "Persistent operation moved Lindon and month progressed",
+      "Route dashboard reports progress"
+    ],
+    "paintCalls": 965,
+    "sourceVersion": "v67a"
+  },
+  "legacyImportUI": "not repeated; legacy replay branch unchanged; new metadata save replay passed",
+  "realBrowser": "not tested",
+  "ci": "not run",
+  "historicalData": "unchanged"
+}

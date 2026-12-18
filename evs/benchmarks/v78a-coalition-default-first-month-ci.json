@@ -1,0 +1,157 @@
+{
+  "version": "v78a",
+  "mode": "default",
+  "budget": 120,
+  "node": "v22.23.5",
+  "openingSha": "02e379b6f85d30e095391f3048a41be72e7265ede4221a9277cf08042a356d41",
+  "scenarioSha": "54aaadee04c7e80b82b5406def7d0e6c839178603534a5cd3ee94e2dfe9e4287",
+  "referenceSha": "aae8399377d775d3f77746f96895fbfb1e6e0e3a9d682ba1a7a1a80bc84f612f",
+  "initialArrival": [
+    {
+      "name": "evil:98,-29",
+      "arrived": 36206,
+      "total": 39438,
+      "groups": 25
+    },
+    {
+      "name": "good:76,19",
+      "arrived": 47426,
+      "total": 47426,
+      "groups": 27
+    },
+    {
+      "name": "evil:76,19",
+      "arrived": 48321,
+      "total": 48321,
+      "groups": 24
+    },
+    {
+      "name": "good:98,-29",
+      "arrived": 15238,
+      "total": 15238,
+      "groups": 12
+    }
+  ],
+  "initialStock": 49924458,
+  "rows": [
+    {
+      "paidTurn": 102,
+      "resultingTurn": 103,
+      "arrivals": [
+        {
+          "name": "evil:98,-29",
+          "arrived": 39438,
+          "total": 39438,
+          "groups": 25
+        },
+        {
+          "name": "good:76,19",
+          "arrived": 47426,
+          "total": 47426,
+          "groups": 27
+        },
+        {
+          "name": "evil:76,19",
+          "arrived": 48321,
+          "total": 48321,
+          "groups": 24
+        },
+        {
+          "name": "good:98,-29",
+          "arrived": 15238,
+          "total": 15238,
+          "groups": 12
+        }
+      ],
+      "worldRationDeficit": 0,
+      "worldRationNeed": 5564250,
+      "contacts": 0,
+      "missingEndpoints": 0,
+      "sites": 899,
+      "stock": 49816061,
+      "food": {
+        "initial": 26830644,
+        "produced": 596103167,
+        "consumed": 573117750,
+        "discarded": 0
+      },
+      "physicalOrders": 2635,
+      "passes": 23,
+      "previews": 8,
+      "holds": 7,
+      "plannerSeconds": 29.826171037999995,
+      "wallSeconds": 32.230515567000005,
+      "startingSha": "f05ed14378fd81cfbae0ec60283a7d22d002376a2e4a84e531ad7f7605e820b6",
+      "endingSha": "01d353091078096e65aea4524c3f73543d683af4137073054d816445550e6fea"
+    }
+  ],
+  "fullArrivals": 150423,
+  "paidMonths": 1,
+  "totalPhysicalOrders": 2635,
+  "totalPasses": 23,
+  "totalPreviews": 8,
+  "plannerSeconds": 29.826171037999995,
+  "wallSeconds": 32.41323925299999,
+  "final": {
+    "turn": 103,
+    "groups": "ad25b21ea5a65ea0021d8e6f81d3d78abfc5be20238bac8391406b601e036322",
+    "positions": "0236853c44b6ff9d6f21fb9d772a5ba07cccfae805db43702c7cded4d3a8c233",
+    "sites": "1eefd4d894a8edcb0843d31311ab28851398ad023ddb220826b8832e32deea4f",
+    "food": "ad673a9e640db42c273757e84c38acb9cc4b88c4af14a4e15d995822079b094b",
+    "rosterLots": "fcd5e04f0db5d7d4bdb906a14e0d381a95ccfc43bf5d585f95ddeefeb5c8c99a",
+    "cohorts": "691256e9e63f05dbf9474ca7cda5631d3c15dfe68f59e879c664f1603b8a6906",
+    "rules": "5338a5ad93534f28fa6e4f44c5ae75120e9f27bf079592f34bede3af5da81bf6",
+    "relations": "eac2feb2577ca7dfeeaa1cb22a19edd8b60745163a5a94f08c8905126242f74f",
+    "permissions": "6b2012febc52655d0ff2e2e31f6678827bc1b1d815b486afd8aa0731bd4d83f9",
+    "hexes": "a504489b00aff70365fbc0c9a264ee3bc89a5acff168c78a58195ced814ee83a",
+    "freight": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "command": "ff44c95cd148a1889f25d236fe294f05f9b43ab6c8bd1f589b51e488201e3389",
+    "logistics": "c355fbe42b296d815084ba7e6bb4e25bb8b0c769800f7dd457b686e15613e7cf",
+    "stock": 49816061,
+    "sitesCount": 899,
+    "worldGroups": 96,
+    "events": 53030
+  },
+  "reference": {
+    "turn": 107,
+    "groups": "6661a8eeaba17f2db139364f004755572d2ef43ff0ac53e4a01f202b13bdd11b",
+    "positions": "0236853c44b6ff9d6f21fb9d772a5ba07cccfae805db43702c7cded4d3a8c233",
+    "sites": "7633694b63e466e527e643551a0d3bba4b4a452a9bb067b126afd6127cf2da37",
+    "food": "522a22812bf514c9031ed3c84ffc48260e8df7626820380d4ad1ab7cc5e0239b",
+    "rosterLots": "fcd5e04f0db5d7d4bdb906a14e0d381a95ccfc43bf5d585f95ddeefeb5c8c99a",
+    "cohorts": "691256e9e63f05dbf9474ca7cda5631d3c15dfe68f59e879c664f1603b8a6906",
+    "rules": "5338a5ad93534f28fa6e4f44c5ae75120e9f27bf079592f34bede3af5da81bf6",
+    "relations": "eac2feb2577ca7dfeeaa1cb22a19edd8b60745163a5a94f08c8905126242f74f",
+    "permissions": "6b2012febc52655d0ff2e2e31f6678827bc1b1d815b486afd8aa0731bd4d83f9",
+    "hexes": "a504489b00aff70365fbc0c9a264ee3bc89a5acff168c78a58195ced814ee83a",
+    "freight": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "command": "ff44c95cd148a1889f25d236fe294f05f9b43ab6c8bd1f589b51e488201e3389",
+    "logistics": "a6de617574e2bdf56dec608434583e9090bddb62ee4a65b3d9f68177d5ce1165",
+    "stock": 49559421,
+    "sitesCount": 899,
+    "worldGroups": 96,
+    "events": 63835
+  },
+  "referenceComparison": {
+    "turn": false,
+    "groups": false,
+    "positions": true,
+    "sites": false,
+    "food": false,
+    "rosterLots": true,
+    "cohorts": true,
+    "rules": true,
+    "relations": true,
+    "permissions": true,
+    "hexes": true,
+    "freight": true,
+    "command": true,
+    "logistics": false,
+    "stock": false,
+    "sitesCount": true,
+    "worldGroups": true,
+    "events": false
+  },
+  "finalSha": "01d353091078096e65aea4524c3f73543d683af4137073054d816445550e6fea",
+  "exactReferenceSave": false
+}

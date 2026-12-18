@@ -1,0 +1,51 @@
+{
+  "status": "Historical context for casualty availability, not fitted wound/capture or recovery parameters",
+  "sources": [
+    {
+      "id": "sabin2000",
+      "citation": "Philip Sabin, The Face of Roman Battle, Journal of Roman Studies 90 (2000), pp1–17, especially pp5–6.",
+      "url": "https://gwern.net/doc/history/2000-sabin.pdf",
+      "finding": "Distinguishes danger of combat from losses incurred during defeat, including pursuit and inability to escape. Emphasizes that the relative importance of these mechanisms varies among battles; reported Roman winners' fatalities often modest, losers' deaths plus captivity can be much higher."
+    },
+    {
+      "id": "caesarBC146",
+      "citation": "Caesar, Bellum Civile 1.46–47",
+      "url": "https://adfonteslibrary.org/work-caesar-civil-war",
+      "case": "Ilerda",
+      "reported": {
+        "CaesarianDeadApprox": 70,
+        "CaesarianWoundedMoreThan": 600
+      },
+      "woundsPerDeathApproxLower": 8.571428571428571,
+      "scope": "Reported wounded of all severities; not a measure of soldiers temporarily or permanently unfit. Caesar self-report; unclear subsequent deaths and duration; contested outcome. No army denominator used."
+    },
+    {
+      "id": "polybius1827",
+      "citation": "Polybius, Histories 18.27",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/18%2A.html",
+      "case": "Cynoscephalae",
+      "reported": {
+        "MacedonianKilledApprox": 8000,
+        "MacedonianCapturedAtLeast": 5000
+      },
+      "armyStrengthAsUsedBySabin": 25500,
+      "reportedDeadOrCapturedFractionApprox": 0.5098039215686274,
+      "scope": "Ancient estimates; captures are additional unavailable survivors, not deaths. Denominator from Sabin 2000 p5. No wounded or eventual repatriation estimate."
+    },
+    {
+      "id": "salazar2013",
+      "citation": "Christine F. Salazar, Treating the Sick and Wounded, Oxford Handbook of Warfare in the Classical World (2013), pp294–311.",
+      "url": "https://doi.org/10.1093/oxfordhb/9780195304657.013.0015",
+      "scope": "Accessible abstract only",
+      "finding": "Wound location and treatment materially affect survival. Does not provide population return-to-duty percentages in abstract."
+    },
+    {
+      "id": "salazar2000review",
+      "citation": "Rachel Sternberg, review of Christine F. Salazar, The Treatment of War Wounds in Graeco-Roman Antiquity, BMCR 2000.08.17.",
+      "url": "https://bmcr.brynmawr.edu/2000/2000.08.17/",
+      "scope": "Review, not direct full monograph",
+      "finding": "Evidence of both recovery and serious complications; individual literary cases cannot establish an army-wide return-to-duty schedule."
+    }
+  ],
+  "conclusion": "Historical records justify separate injury, prisoner, missing and death categories; they do not justify converting every wounded survivor into fit troops, or a universal fixed wounded-to-dead ratio or recovery time."
+}

@@ -1,0 +1,40 @@
+{
+  "version": "v58a",
+  "baseline": "33f2fd32994e914c6d39499921d1cdf6560717b5",
+  "candidate": "261fec5e6971727eed757c79a4e7b163f37a9d0a",
+  "execution": "Exact candidate UI and generated engine/data loaded through GitHub in V8, browser-shaped DOM/canvas harness; extended harness stored with report",
+  "checks": {
+    "priorMap": 42,
+    "newStrategicForms": 49,
+    "total": 91,
+    "passed": true
+  },
+  "liveOrderForms": 26,
+  "setupOnlyForms": 2,
+  "executedOrderTypes": [
+    "recruit",
+    "form",
+    "march",
+    "relation",
+    "split",
+    "merge",
+    "load",
+    "unload",
+    "permission"
+  ],
+  "rejectionChecks": [
+    "overdraw lot (initial fixture)",
+    "invalid route",
+    "cancelled relation preserves committed save",
+    "foreign army excluded from faction choices"
+  ],
+  "mockedCanvasFills": 3512,
+  "limitations": [
+    "Other live orders and setup-only forms not individually executed end-to-end",
+    "Real browser DOM, rendering, downloads, performance and independent Node parity not executed",
+    "Battle preparation/settlement UI deferred to Step 13",
+    "Rich diplomacy deferred to Step 12",
+    "Provisional geography unchanged",
+    "No live orders, CI or main/frozen changes"
+  ]
+}

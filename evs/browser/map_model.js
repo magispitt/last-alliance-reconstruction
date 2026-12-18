@@ -1,0 +1,151 @@
+/* EVS v57a — read-only strategic presentation model. No parallel game state. */
+(function(root){
+"use strict";
+const SQ=Math.sqrt(3), modes=["terrain","political","diplomatic","military","economic","logistics"];
+const terrain={water:"#4c8ca3",open:"#d9e6a4",forest:"#638c55",hills:"#b7b08b",mountain:"#8b7f72",wetland:"#7ea79b",tundra:"#d9e2d5",desolation:"#9b9078",desert:"#dcc18a",review:"#b4a5a0",outside:"#4c8ca3"};
+// Display-only repair of place names whose accented letters were lost (U+FFFD) in the archived hydrography source.
+const placeNames={"Amon D\ufffdn": "Amon D\u00een", "Ann\ufffdminas": "Ann\u00faminas", "An\ufffdrien": "An\u00f3rien", "Barad-d\ufffdr": "Barad-d\u00fbr", "Carn D\ufffdm": "Carn D\u00fbm", "Dr\ufffdwaith Iaur": "Dr\u00fawaith Iaur", "Haudh-in-Gwan\ufffdr": "Haudh-in-Gwan\u00fbr", "Khazad D\ufffdm": "Khazad-d\u00fbm", "L\ufffdrien": "L\u00f3rien", "Nan Curun\ufffdr": "Nan Curun\u00edr", "Tiauar-in-Dr\ufffdedain": "Tiauar-in-Dr\u00faedain", "Ud\ufffdn": "Ud\u00fbn"};
+let recovered=null,hydro=null;
+function referenceData(){
+ if(!recovered&&root.EVS){const source=root.EVS.context().source;recovered=JSON.parse(source("v63a_recovered_map.json"));hydro=JSON.parse(source("v63a_recovered_hydrography.json"));hydro.points=hydro.points.map(([n,...x])=>[placeNames[n]??n,...x])}
+ return {recovered,hydro}
+}
+const aliases={"Lórinand":"Lorinand","Rhûn":"Rhun","Mainland Númenóreans":"Mainland Numenoreans","Native peoples of future Umbar":"Native coastal Men of future Umbar","Hostile Mountain Men":"White Mountains and Calenardhon","Khazad-dûm":"Longbeard Dwarves","Northern Longbeards":"Longbeard Dwarves","Iron Hills":"Longbeard Dwarves","Northern mountain Orcs":"Northern Orcs","Iron Hills Orcs":"Northern Orcs","Bruinen valley local inhabitants":"Native Eriador Men","Dunlending ancestors":"Men of Minhiriath and Enedwaith","Men of Eryn Vorn":"Men of Minhiriath and Enedwaith","Central Anduin frontier Men":"Native Men of the Southern Westlands","Harondor Men":"Native Men of the Southern Westlands","Lower Anduin Men":"Native Men of the Southern Westlands","Men of Anórien and Ithilien":"Native Men of the Southern Westlands","Western coastal Men":"Native Men of the Southern Westlands"};
+const shortName={"Forodwaith":"Forodwaith","Native Eriador Men":"Eriador peoples","Men of Minhiriath and Enedwaith":"Minhiriath / Enedwaith","Native Men of the Southern Westlands":"Southern Westlands","Druedain":"Drúedain","Entwives of the gardens and Dagorlad":"Entwives’ gardens","Native coastal Men of future Umbar":"Umbar peoples","Mainland Numenoreans":"Númenórean colony","White Mountains and Calenardhon":"Hostile Mountain Men","Fangorn Ents":"Fangorn","Rhun":"Rhûn","Lorinand":"Lórinand"};
+const dip={own:"#3c8c90",allied:"#6b9a77",hostile:"#b76055",neutral:"#b9b4a5",friendly:"#8daa91",unfriendly:"#bf9474",unassigned:"#777b78"};
+const labels={terrain:"Terrain",political:"Territorial control",diplomatic:"Diplomatic relations",military:"Military forces",economic:"Settlement production",logistics:"Supply and freight"};
+const fmt=n=>Number(n??0).toLocaleString("en-US"), bound=(n,a,b)=>Math.max(a,Math.min(b,n));
+const point=(q,r)=>({x:1.5*q,y:SQ*(r+q/2)});
+function axial(x,y){
+ const q=2*x/3,r=y/SQ-q/2,s=-q-r;let a=Math.round(q),b=Math.round(r),c=Math.round(s);
+ const dq=Math.abs(a-q),dr=Math.abs(b-r),ds=Math.abs(c-s);
+ if(dq>dr&&dq>ds)a=-b-c;else if(dr>ds)b=-a-c;
+ return {q:a,r:b,id:a+","+b}
+}
+function factionColor(name){
+ if(name==null)return "#e6e4df";
+ if(name==="Near Harad")return "#c99b4d";if(name==="Far Harad")return "#b3843f";
+ const palette=referenceData().recovered?.palette,c=palette?.[aliases[name]??name];if(c)return c;
+ let h=2166136261;for(let i=0;i<name.length;i++){h^=name.charCodeAt(i);h=Math.imul(h,16777619)}
+ return "hsl("+((h>>>0)%360)+" "+(34+((h>>>8)%21))+"% "+(42+((h>>>16)%19))+"%)";
+}
+// Display names use source roster references, without changing physical IDs.
+let troopRefs=null;
+function troopName(c){
+ if(!c)return "Unknown asset";
+ if(!troopRefs){troopRefs=new Map();for(const r of root.EVS.context().refs){let k=JSON.stringify([r.faction,r.pool]),a=troopRefs.get(k)??[];a.push(r);troopRefs.set(k,a)}}
+ const pool=c.sourceRolePool??c.profile??"",refs=troopRefs.get(JSON.stringify([c.faction,pool]))??[];
+ const parent=refs.find(r=>r.system==="SBG"&&r.role&&!/captain|banner|musician|stormcaller|champion|scribe/i.test(r.role))?.role??refs.find(r=>r.system==="WotR")?.profile??pool??c.kind;
+ const label=c.label??c.profile??c.kind??"Asset",suffix=(pool?" ["+pool+"]":"")+(c.code?" · "+c.code:"");
+ if(label==="ordinary remainder")return (parent||"Ordinary personnel")+suffix;
+ if(c.domain==="creature"&&c.kind==="pairedMount")return "Mounts for "+parent+suffix;
+ if(c.roleStockId)return label+" — "+parent+suffix;
+ return label+(pool&&label!==pool?" ["+pool+"]":"")+(c.code?" · "+c.code:"");
+}
+function groupBy(a,key){const m=new Map();for(const x of a){let k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m}
+// Army supply status for display (map rings, inspector, alerts). DISPLAY ONLY: it reads
+// the current engine state and the logistics month-end forecast and never changes food.
+// This is the single seam to replace when the supply rules are redesigned.
+// level: "out" = projected short of food at month end (or already short),
+//        "low" = no friendly depot here and under two months of carried food,
+//        "ok"  = fed from a friendly co-located depot or two+ months carried,
+//        "none" = no ration demand.
+const SUPPLY_COLORS={ok:"#5fd08a",low:"#f0b847",out:"#ff5a4a",none:"#9aa3a3",unknown:"#9aa3a3"};
+function armySupply(w,S,relation){
+ const s=w.state,month=s.rules.monthDays,out=new Map(),contacts=new Set(S.contacts(s).map(c=>c.hex)),sieges=new Set(s.sieges.filter(z=>z.status==="active").map(z=>s.sites.find(d=>d.id===z.site)?.hex));let risk=null;
+ try{if(root.EVSLogistics?.projectedRisk)risk=new Map(root.EVSLogistics.projectedRisk(w,s.groups.map(g=>g.id)).map(r=>[r.id,r.gap]))}catch{risk=null}
+ for(const g of s.groups){
+  const daily=S.demand(s,g),carried=daily?Math.floor(g.stock/daily):null;
+  // Match automatic month-end draws: supply-only neutral permissions enable explicit loads, not automatic allied draws.
+  const depot=s.sites.find(d=>d.hex===g.hex&&["own","allied"].includes(relation(g.owner,d.owner))&&(!sieges.has(d.hex)||g.owner===d.owner)&&(!contacts.has(g.hex)||sieges.has(d.hex)));
+  const gap=risk?risk.get(g.id)??0:null;
+  const name=depot?(depot.name??depot.id):null,depotDays=depot&&daily?Math.floor(depot.stock/daily):null;
+  let level,label;
+  if(!daily){level="none";label="No ration demand"}
+  else if(gap===null){level="unknown";label="Supply forecast unavailable; "+fmt(carried)+" days carried"}
+  else if(gap>0){level="out";label="Short of food at month end: "+fmt(gap)+" units missing"+(depot?" even after drawing on "+name:"")}
+  else if(depot){level="ok";label="Fed from "+name+" ("+fmt(depot.stock)+" shared stock units, "+fmt(carried)+" days carried; projected)"}
+  else if(carried<2*month){level="low";label=fmt(carried)+" days of food carried, no friendly depot here"}
+  else{level="ok";label=fmt(carried)+" days of food carried"}
+  out.set(g.id,{level,label,color:SUPPLY_COLORS[level],daily,carried,depot:name,depotDays,gap})
+ }
+ return out
+}
+function make(w,S){
+ const s=w.state,hexes=new Map(s.hexes.map(h=>[h.id,{...h,...point(h.q,h.r)}])),sites=new Map(s.sites.map(d=>[d.id,d])),groups=new Map(s.groups.map(g=>[g.id,g])),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),byPlace=groupBy(s.roster.lots,l=>l.place),sitesAt=groupBy(s.sites,x=>x.hex),groupsAt=groupBy(s.groups,x=>x.hex);
+ const openingOwners=new Map((s.genesis.hexes??[]).map(h=>[h.id,h.owner])),openingSites=new Map((s.genesis.sites??[]).map(d=>[d.id,d.owner]));
+ const changed=new Set(s.hexes.filter(h=>openingOwners.has(h.id)&&openingOwners.get(h.id)!==h.owner).map(h=>h.id));
+ const owners=new Map();for(const h of s.hexes)if(h.owner!=null)owners.set(h.owner,(owners.get(h.owner)??0)+1);
+ const rel=new Map();for(const r of s.relations){rel.set(JSON.stringify([r.a,r.b]),r.kind);rel.set(JSON.stringify([r.b,r.a]),r.kind)}
+ const relation=(a,b)=>b==null?"unassigned":a===b?"own":rel.get(JSON.stringify([a,b]))??"neutral";
+ const goodwill=root.EVS?.module("./diplomacy.cjs").view(s);
+ const diplomaticColor=(a,b)=>{let r=relation(a,b);if(r!=="neutral")return r;let n=goodwill?.attitude(a,b)??0;return n>0?"friendly":n<0?"unfriendly":"neutral"};
+ const permissions=new Map(s.permissions.map(p=>[JSON.stringify([p.actor,p.owner]),p]));
+ const stats=new Map();
+ function tally(place){
+  if(stats.has(place))return stats.get(place);
+  const a={ready:0,inactive:0,personnel:0,readyPersonnel:0,creatures:0,hardware:0,dailyDemand:0,byStatus:{},lots:[]};
+  for(const l of byPlace.get(place)??[]){
+   const c=cohorts.get(l.cohortId);if(!c)continue;
+   const n=l.quantity;a.byStatus[l.status]=(a.byStatus[l.status]??0)+n;
+   if(l.status==="ready"){a.ready+=n;if(c.domain==="personnel")a.readyPersonnel+=n}
+   if(l.status==="inactive")a.inactive+=n;
+   if(!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)){
+    if(c.domain==="personnel"){a.personnel+=n;a.dailyDemand+=n*s.rules.personFood}
+    if(c.domain==="creature"){a.creatures+=n;a.dailyDemand+=n*s.rules.creatureFood}
+    if(c.domain==="hardware"){a.hardware+=n;a.dailyDemand+=n*s.rules.hardwareFood}
+   }
+   a.lots.push({id:l.id,owner:l.owner,status:l.status,quantity:n,label:troopName(c),profile:c.profile??"",code:c.code??"",domain:c.domain,kind:c.kind});
+  }
+  stats.set(place,a);return a
+ }
+ const restored=["v42-restored-v63a","v42-restored-v63b","v42-restored-v64a"].includes(s.genesis.geographyRevision);
+ const {recovered,hydro}=referenceData();
+ const xy=[...hexes.values()].filter(h=>h.terrain!=="outside"),xs=xy.map(h=>h.x),ys=xy.map(h=>h.y);
+ const bounds={minX:Math.min(...xs)-1,maxX:Math.max(...xs)+1,minY:Math.min(...ys)-SQ/2,maxY:Math.max(...ys)+SQ/2};
+ const factionIndex=new Map(s.factions.map(f=>[f,{name:f,hexes:owners.get(f)??0,sites:[],groups:[],ready:0,inactive:0}]));
+ for(const d of s.sites)factionIndex.get(d.owner)?.sites.push(d);
+ for(const g of s.groups)factionIndex.get(g.owner)?.groups.push(g);
+ for(const l of s.roster.lots){let f=factionIndex.get(l.owner),c=cohorts.get(l.cohortId);if(f&&c?.domain==="personnel"){if(l.status==="ready")f.ready+=l.quantity;if(l.status==="inactive")f.inactive+=l.quantity}}
+ const contacts=new Set(S.contacts(s).map(c=>c.hex));
+ let supplyMemo=null;const supply=()=>supplyMemo??=armySupply(w,S,relation);
+ const battles=new Set((s.engagements??[]).filter(b=>b.status==="reserved").map(b=>b.hex));
+ return {s,restored,mapData:restored?recovered:null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,battles,armySupply:id=>supply().get(id),calendar:S.calendar(s)}
+}
+function fit(bounds,w,h,pad=24){
+ const k=Math.min(Math.max(1,w-2*pad)/(bounds.maxX-bounds.minX),Math.max(1,h-2*pad)/(bounds.maxY-bounds.minY));
+ return {k,x:w/2-k*(bounds.minX+bounds.maxX)/2,y:h/2-k*(bounds.minY+bounds.maxY)/2,minK:k*.65,maxK:Math.max(65,k*2)}
+}
+const screen=(v,p)=>({x:v.x+p.x*v.k,y:v.y+p.y*v.k});
+function zoom(v,f,x,y){let k=bound(v.k*f,v.minK,v.maxK);return {...v,k,x:x-(x-v.x)*k/v.k,y:y-(y-v.y)*k/v.k}}
+function focus(v,h,w,height,k=18){let scale=bound(Math.max(v.k,k),v.minK,v.maxK);return {...v,k:scale,x:w/2-h.x*scale,y:height/2-h.y*scale}}
+function hit(m,v,x,y){let p=axial((x-v.x)/v.k,(y-v.y)/v.k);return m.hexes.get(p.id)??null}
+function fill(m,h,mode,ref){
+ if(h.terrain==="water"||h.terrain==="outside")return terrain[h.terrain];
+ if(mode==="political")return factionColor(m.restored&&!m.changed.has(h.id)?h.claim??h.archiveOwner??h.owner:h.owner);
+ if(h.terrain==="review")return terrain[h.displayTerrain??"review"];
+ if(mode==="diplomatic")return dip[m.diplomaticColor(ref,h.owner)]??dip.neutral;
+ return terrain[h.terrain]??terrain.review
+}
+function supply(d){return d.capacity>0?bound(d.stock/d.capacity,0,1):null}
+function supplyColor(d){if(d.lastSupply?.deficit>0||d.shortage>0)return "#e17460";const x=supply(d);return x===null?"#b4b6b3":x<.2?"#e17460":x<.55?"#e8ba63":"#78bf98"}
+function search(m,query,limit=80){
+ let q=query.trim().toLowerCase();if(!q)return [];
+ let out=[],add=(type,id,name,detail,hex)=>{if([id,name,detail].join(" ").toLowerCase().includes(q))out.push({type,id,name,detail,hex})};
+ for(const d of m.s.sites)add("site",d.id,d.name??d.id,d.owner,d.hex);
+ for(const g of m.s.groups)add("army",g.id,g.id,g.owner,g.hex);
+ if(m.hydro)for(const [name,q,r,status] of m.hydro.points){let id=q+","+r;add("hex",id,name,status,id)}
+ for(const f of m.factionIndex.values())add("faction",f.name,f.name,"Faction",f.sites[0]?.hex??f.groups[0]?.hex??[...m.hexes.values()].find(h=>h.owner===f.name)?.id);
+ const h=m.hexes.get(q.replace(/\s/g,""));if(h)out.unshift({type:"hex",id:h.id,name:"Hex "+h.id,detail:h.terrain,hex:h.id});
+ return out.filter((x,i)=>out.findIndex(y=>y.type===x.type&&y.id===x.id&&y.name===x.name)===i).slice(0,limit)
+}
+function selected(m,sel){
+ if(!sel)return null;
+ if(sel.type==="hex")return m.hexes.get(sel.id);
+ if(sel.type==="site")return m.sites.get(sel.id);
+ if(sel.type==="army")return m.groups.get(sel.id);
+ if(sel.type==="faction")return m.factionIndex.get(sel.id);
+ return null
+}
+root.EVSMapModel=Object.freeze({SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected});
+})(globalThis);

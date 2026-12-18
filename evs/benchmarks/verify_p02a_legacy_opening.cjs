@@ -1,0 +1,10 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+const root=process.argv[2]??path.join(__dirname,"../browser"),input=JSON.parse(fs.readFileSync(process.argv[3]??path.join(__dirname,"../reference/p02a_economic_input.json"),"utf8"));
+const r={};for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js"])new Function("globalThis",fs.readFileSync(path.join(root,n),"utf8"))(r);
+const E=r.EVS,w=E.open(),s=E.serialize(w);
+assert.equal(E.version,"v81a");assert.equal(E.serialize(E.resume(s)),s);
+assert.equal(w.state.sites.filter(d=>d.id.startsWith("home-")).reduce((n,d)=>n+d.production,0),13415322);
+assert.equal(w.state.sites.filter(d=>["home-11","home-12","home-13"].includes(d.id)).reduce((n,d)=>n+d.production,0),0);
+const A=require("../lb/economic_allocation_p02a.cjs");A.allocate(input);A.monthlyIssuePlan(input,0);assert.equal(E.serialize(w),s);
+console.log("PASS exact v81a opening, legacy production, save replay, pure component does not mutate baseline; serialized SHA256 "+crypto.createHash("sha256").update(s).digest("hex"));

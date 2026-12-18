@@ -1,0 +1,10 @@
+Front,Actor,Source,Destination,March edges,Summer movement points,Freight days fixed season
+Gundabad,Northern mountain Orcs,home-34,home-33,29,92,60
+Gundabad,Iron Hills Orcs,home-16,home-33,37,109,66
+Gundabad,Iron Hills Dwarves,home-15,home-33,52,123,79
+Gundabad,Khazad-dum,home-18,home-33,54,139,109
+Eregion,Khazad-dum,home-18,home-06,16,71,44
+Eregion,Lorinand,home-21,home-06,23,96,60
+Eregion,Eregion outer force,home-07,home-06,8,19,16
+Eregion,Lindon,home-20,home-06,46,109,92
+Eregion,Mordor conditional southern access,home-27,home-06,66,175,

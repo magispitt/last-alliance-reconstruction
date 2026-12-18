@@ -1,0 +1,52 @@
+{
+  "version": "v62a",
+  "sourceCommit": "2682c77db850b9961ffc2562f33d6ccfbb615321",
+  "packageCommit": "f2e114d9ef6cbb766b71766a51e1fa7907c076a7",
+  "package": {
+    "path": "evs/releases/EVS-v62a-offline.zip",
+    "blob": "3294afa784f4ad5fecfddaa803787aa60e4d128d",
+    "bytes": 1385257,
+    "crc32": "ef296a2a",
+    "entries": 20,
+    "localHeaderAndDirectoryVerified": true,
+    "remoteReadbackCRCVerified": true,
+    "allHtmlLocalDependenciesPresent": true
+  },
+  "sourceFidelity": {
+    "method": "Independently read canonical evs/lb and evs/reference sources and reconstructed all six generated bundles; exact text equality.",
+    "modules": 21,
+    "referenceInputs": 8,
+    "bundles": [
+      "engine-campaign.js",
+      "engine-tactical.js",
+      "verification.js",
+      "data-ledger.js",
+      "data-geography.js",
+      "data-prices.js"
+    ]
+  },
+  "regression": {
+    "method": "Downloaded committed ZIP bytes through GitHub connector, extracted actual packaged JS/HTML from central-directory offsets, ran each test harness independently in V8 with browser-shaped DOM/canvas and in-memory IndexedDB double.",
+    "mapOrdersDiplomacy": 110,
+    "battle": 31,
+    "management": 42,
+    "totalPassed": 183,
+    "nativeActions": 70,
+    "opening": {
+      "hexes": 20679,
+      "sites": 72,
+      "groups": 31,
+      "factions": 59
+    },
+    "storageStubTransactions": 14
+  },
+  "acceptance": {
+    "distribution": "published and integrity-checked",
+    "realBrowser": "not run: local browser environment cannot resolve GitHub or download public repository files; connector bytes unavailable in browser container",
+    "nativeNodeParity": "not run: independent native Node filesystem unavailable for repository",
+    "fullEngineRerun": "timed out; earlier v55b and v59a evidence retained, not counted as current run",
+    "historicalPlaythrough": "not claimed",
+    "ci": "none initiated; all commits use [skip ci]"
+  },
+  "gate": "Step 15 distribution and package regression complete; real-browser acceptance outstanding"
+}
