@@ -143,8 +143,8 @@ Update this when each prompt is completed. Status options: NOT STARTED, IN PROGR
 
 | Prompt | Status | Evidence / next action |
 |---|---|---|
-| P01 | IN PROGRESS — reopened | [Opening audit](runs/p01-economic-audit.md) and [site/faction data](runs/p01-site-audit.csv) remain valid diagnostics. Angus rejected army-size-based production floors. [Revised historical production requirements and source register](runs/p01-historical-production-revision.md); complete independent regional production reconstruction before approval. No game change. |
-| P02 | BLOCKED | Requires completion and Angus's explicit approval of reconstructed regional production, military surplus, storage and allocation model. No floor-based implementation. |
+| P01 | COMPLETE — audit / decision-ready | [Reconstructed historical production ledger and decision](runs/p01r/README.md), [all regions](runs/p01r/p01r-region-production.csv), [all depots](runs/p01r/p01r-depot-production.csv), [summary](runs/p01r/p01r-summary.json). Exact v42 archive hash, v39 jurisdiction/partition conservation, v81a geography/site checks and deterministic regeneration passed; no army-size floors, no game change. Approval still required. |
+| P02 | BLOCKED | Requires Angus's explicit approval of the documented v39 hybrid provisional cereal policy or an alternative historically supported reconstruction, storage treatment, and approach to unresolved Far Harad deficits. No automatic rights or floor-based implementation. |
 | P03 | NOT STARTED | M1 gate. |
 | P04 | NOT STARTED | Requires M1. |
 | P05 | NOT STARTED | Requires P04. |
@@ -161,4 +161,4 @@ Update this when each prompt is completed. Status options: NOT STARTED, IN PROGR
 | P16 | NOT STARTED | Requires M4. |
 | P17 | NOT STARTED | M5 final release gate. |
 
-**Current instruction for next project chat:** Read this roadmap, [revised historical production requirements](runs/p01-historical-production-revision.md), [P01 opening audit](runs/p01-economic-audit.md), and v81a verification. P01 has been reopened at Angus's direction. Complete the historical regional reconstruction; do not implement P02 without explicit approval of its derived inputs.
+**Current instruction for next project chat:** Read this roadmap, [revised P01 historical audit and decision](runs/p01r/README.md), [regional ledger](runs/p01r/p01r-region-production.csv), [depot ledger](runs/p01r/p01r-depot-production.csv), and v81a verification. P01 audit is complete; P02 is blocked until Angus explicitly approves the proposed economic/storage policy or requests a different historical reconstruction. Do not implement later prompts before that gate.
