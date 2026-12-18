@@ -1,3 +1,10 @@
+EVS v80a - Forecasted movement and supply construction
+
+1. In Campaign command, choose the army, faction or coalition, and leave March to exact location selected. Click any traversable map hex and choose Use inspected map hex, or enter its q,r coordinates directly. Named shortcuts are optional.
+2. Select the formations and choose Forecast arrival & supply construction. The forecast runs actual legal supply, construction, freight, marching and paid month orders on a disposable copy. It reports the date, physical depots, shipment counts and remaining carried rations. It never advances your committed save.
+3. A successful forecast opens the commit tray. Commit only authorizes the plan; Advance campaign and confirm subsequent monthly previews to execute it. A completed finite march frees the formations for their next assignment. Concentrate (sustained supply) still requires an approved network. Attack forecasts stop at first actual hostile contact.
+4. A held or bounded forecast does not authorize movement. Review the precise blocker and revise the scope or destination. A finite journey is not a promise to sustain the army indefinitely after its arrival. No new rights, food, construction crews or capacity are invented. The bounded planner is not an exhaustive search for all possible supply routes; forecast limit: 12 months, 48 previews or 10 seconds checked between previews.
+
 EVS v79a - Interactive preview size
 
 Use Preview size beside the campaign controls. Standard (120 orders per pass) stays the default. Large (1,000 orders per pass) reduces the number of confirmations for many standing formations, but each calculation may take longer and the tab can remain busy. The advance button shows Calculating preview before the bounded calculation; the planner still runs on the main thread. Changing the setting affects only the next preview; it does not alter rules, food, movement, permission or the save format. If a partial batch holds the calendar, commit it and preview again. Always resolve actual hostile contact before another month can advance.

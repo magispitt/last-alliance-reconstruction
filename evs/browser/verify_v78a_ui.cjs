@@ -50,6 +50,10 @@ async function verify(files){
  await ids.cancel.click();flush();ok("Cancel contact preview retains plan and march origin",JSON.stringify(await exported())===JSON.stringify(planned));
  await click("quick-advance");await commit();ok("Commit contact opens battle desk and selects encounter",!ids["battle-panel"].hidden&&ids["battle-editor"].textContent.includes("Prepare battle at a hostile contact")&&ids.status.textContent.includes("1,0"));
  const contact=await exported();await ids.advance.click();flush();ok("Unresolved contact prevents further order or turn advancement",JSON.stringify(await exported())===JSON.stringify(contact)&&ids["preview-tray"].hidden);
+ const opening=E.open();await loadB(opening);await ids["ws-command"].click();flush();await set("quick-scope","faction:Mordor");await set("quick-kind","march");await set("quick-hex","133,14");const openingBytes=JSON.stringify(await exported());await click("quick-create");
+ ok("Arbitrary destination forecast reports real eastern Mordor shortage without a commit tray",ids["preview-tray"].hidden&&ce.textContent.includes("100590 food missing")&&ce.textContent.includes("No confirmed arrival forecast")&&JSON.stringify(await exported())===openingBytes);
+ await set("quick-scope","army:army-home-27");await set("quick-hex","133,14");await click("quick-create");ok("Single-army direct coordinate forecast reports verified date and actual depots",!ids["preview-tray"].hidden&&ids["order-summary"].textContent.includes("May S.A. 1693")&&ids["order-summary"].textContent.includes("2 new depot(s)"));
+ await commit();const order=await exported();ok("Confirmation authorizes only the plan, not its simulated physical events",order.command.operations[0].finiteMarch&&JSON.stringify(order.state)===JSON.stringify(opening.state));
  return {version:E.version,checks};
 }
 module.exports=verify;

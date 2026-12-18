@@ -1,4 +1,4 @@
-/* EVS v79a: referee-approved objectives and bounded campaign progression. No new physical rules. */
+/* EVS v80a: referee-approved objectives and bounded campaign progression. No new physical rules. */
 (function(root){
 "use strict";
 const E=root.EVS,C=root.EVSCommand,L=root.EVSLogistics,S=()=>E.context().S;
@@ -30,18 +30,21 @@ function prepareNetwork(w,id){
  }catch(e){return {next:w,issue:e.message,summary:"No incomplete network authorized."};}
 }
 function draft(w,{scope,ids,target,radius=3,kind="assemble"}){
- editable(w);assert(["assemble","attack","defend"].includes(kind),"Choose a concentration, defence or attack objective");
+ editable(w);assert(["march","assemble","attack","defend"].includes(kind),"Choose a march, concentration, defence or attack objective");
  const available=eligible(w,scope),allowed=new Set(available.map(g=>g.id));assert(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length&&ids.every(id=>allowed.has(id)),"Select available, unassigned armies; battle-reserved formations cannot be reassigned");
  assert(w.state.hexes.some(h=>h.id===target&&w.state.rules.terrainCost[h.terrain]!=null),"Choose a traversable map objective");
  assert(Number.isSafeInteger(radius)&&radius>=0&&radius<=12,"Staging radius must be 0–12 hexes");
- const name=C.objectives(w.state).find(x=>x.id===target)?.name??target,autoNetwork=!(kind==="attack"&&radius===0);
- let next=C.add(w,{name:C.labels[kind]+" — "+name,kind,ids,target:{type:"hex",id:target},radius,autoLoad:true,autoNetwork});
+ const march=kind==="march";if(march)radius=0;
+ const point=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points.find(p=>p[1]+","+p[2]===target),name=point?`${point[0]} (${target})`:target,autoNetwork=!march&&!(kind==="attack"&&radius===0),label=march?"March":C.labels[kind];
+ // A finite move uses the existing exact-hex reinforcement and relay rules;
+ // unlike concentration it does not promise a permanent full-army berth.
+ let next=C.add(w,{name:label+" - "+name,kind:march?"reinforce":kind,ids,target:{type:"hex",id:target},radius,autoLoad:true,autoNetwork,finiteMarch:march});
  const id=C.data(next).operations.at(-1).id;
  // This is an explicit referee preview, never a grant of diplomatic rights,
  // invented construction crews, capacity or permission to split formations.
  next=L.configure(next,{enabled:true,build:true,infrastructureFirst:true,holdDeficit:true,fairRations:true,stagger:true});
  const result=prepareNetwork(next,id);
- return {...result,id,summary:[`${C.labels[kind]} ${ids.length} formation(s) at ${name}${radius?` (within ${radius} hexes)`:''}.`,"Enable automatic provisioning, lawful construction, staged departures and ration protection. No diplomatic rights or reserve mobilisation granted.",result.summary,...(result.issue?["HOLD: "+result.issue,"The objective may be committed, but the operation cannot depart until its supply plan is ready. Retry the survey or review the advanced controls."]:[])].join("\n")};
+ return {...result,id,summary:[`${label} ${ids.length} formation(s) to ${name}${radius?` (within ${radius} hexes)`:''}.`,"Enable automatic provisioning, lawful construction, staged departures and ration protection. No diplomatic rights or reserve mobilisation granted.",result.summary,...(march?["Finite journey: arrival does not guarantee indefinite provisioning at the destination."]:[]),...(result.issue?["HOLD: "+result.issue,"No complete supply plan has been established."]:[])].join("\n")};
 }
 function status(w,o,{routes=false}={}){
  if(o.kind==="mobilize")return null;
@@ -76,7 +79,7 @@ function advance(w,{passes=3,budget=120}={}){
   stopReason=r.stopReason??"Logistics preview stopped";
   if(!r.commands||!stopReason.startsWith("Logistics preview action limit"))break;
  }
- if(!stopReason){try{next=E.order(next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){stopReason=e.message;}}
+ if(!stopReason){try{next=E.order(next,{kind:"end-month",reason:"Browser month preview after standing operations"});for(const o of C.data(next).operations.filter(o=>o.finiteMarch&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": finite march completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
  return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:!!stopReason,stopReason,advanced:next.state.turn>w.state.turn,attempts};
 }
 function summary(w,r){
@@ -88,5 +91,36 @@ function summary(w,r){
  if(r.contact)lines.push("Commit to open the battle desk. No additional automated operations or month advance after contact.");
  if(r.advanced)lines.push("",root.EVSOrders.summarize(w,r.next));return lines.join("\n");
 }
-root.EVSPlay=Object.freeze({eligible,scopes,contacts,draft,prepareNetwork,status,advance,summary});
+function date(s,turn){const a=s.genesis.calendarStart;if(!a)return `turn ${turn}`;const i=a.month-1+turn;return `${["January","February","March","April","May","June","July","August","September","October","November","December"][i%12]} ${a.era??"S.A."} ${a.year+Math.floor(i/12)}`;}
+// Forecast with exactly the same physical orders as a real campaign advance.
+// Never return the simulated workspace as the proposed commit. Time/batch
+// bounds are uncertainty, not evidence that an objective is impossible.
+function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=10000}={}){
+ editable(w);const initial=w.state,o=by(C.data(w).operations,id);assert(o&&!o.paused&&o.kind!=="mobilize","Choose an active movement operation");
+ let cur=w,previews=0,reason=null,outcome="limit",last=null,construction=[],freight=0,marches=0;const arrival=new Map(),start=Date.now(),initialSites=new Set(initial.sites.map(d=>d.id));
+ function observe(){const p=status(cur,by(C.data(cur).operations,id));for(const r of p.rows){if(r.arrived&&!arrival.has(r.id))arrival.set(r.id,date(cur.state,cur.state.turn));if(!r.arrived)arrival.delete(r.id);}return p;}
+ const complete=p=>p.arrived===p.total&&!p.pendingNetwork&&(!L.requiresInfrastructure(cur,o)||p.network==="Active supply network");
+ let p=observe();if(complete(p)){outcome="arrived";reason="Already at objective";}
+ else while(cur.state.turn-initial.turn<months&&previews<maxPreviews&&Date.now()-start<maxMs){
+  const prev=cur;last=advance(cur,{budget});previews++;cur=last.next;
+  for(const e of cur.state.events.slice(prev.state.events.length)){if(e.kind==="freight")freight++;if(e.kind==="march")marches++;}
+  for(const d of cur.state.sites)if(!initialSites.has(d.id)){initialSites.add(d.id);construction.push({hex:d.hex,owner:d.owner,date:date(initial,prev.state.turn)});}
+  if(last.contact){outcome=o.kind==="attack"&&o.members.some(m=>by(cur.state.groups,m.id)?.hex===last.contact.hex)?"contact":"blocked";reason=last.stopReason;break;}
+  if(last.advanced){p=observe();if(complete(p)){outcome="arrived";break;}}
+  if(last.stop&&!(last.commands&&last.stopReason?.startsWith("Logistics preview action limit"))){outcome="blocked";reason=last.stopReason;break;}
+  if(cur===prev){outcome="blocked";reason="The planner made no further progress.";break;}
+ }
+ if(outcome==="limit")reason=`Forecast limit reached (${months} months, ${maxPreviews} previews or ${Math.round(maxMs/1000)} seconds). No verified arrival date.`;
+ if(reason?.includes("or disable the explicit ration hold"))reason="Projected ration shortages remain under protected supply rules; the plan would strand forces.";
+ const paidMonths=cur.state.turn-initial.turn,rows=status(cur,by(C.data(cur).operations,id)).rows.map(r=>{const g=by(cur.state.groups,r.id);return {...r,name:g?.name??r.id,paidArrival:arrival.get(r.id)??null,rationDays:g?Math.floor(g.stock/Math.max(1,S().demand(cur.state,g))):null}});
+ return {outcome,reason,paidMonths,date:date(cur.state,cur.state.turn),rows,construction,freight,marches,previews,issues:last?.issues??[],risk:last?.risk??[]};
+}
+function forecastSummary(f){
+ const lines=[f.outcome==="arrived"?`Projected arrival: by ${f.date} (${f.paidMonths} paid campaign month(s)).`:f.outcome==="contact"?`Projected first hostile contact: ${f.date} (${f.paidMonths} completed month(s)); battle outcome and final arrival unknown.`:`No confirmed arrival forecast: ${f.reason}`,`Simulated construction: ${f.construction.length} new depot(s); ${f.freight} freight order(s); ${f.marches} march order(s).`,...f.construction.slice(0,16).map(d=>`Build ${d.owner} depot at ${d.hex} in ${d.date}.`),...(f.construction.length>16?[`${f.construction.length-16} additional depots.`]:[]),...f.rows.map(r=>`${r.name} (${r.id}): ${r.paidArrival?"at objective by "+r.paidArrival:"last projected position "+(r.hex??"unknown")}; ${r.rationDays??"?"} carried ration-days.`)];
+ if(f.outcome==="blocked"||f.outcome==="limit"){lines.push(...f.risk.slice(0,8).map(r=>`${r.id}: ${r.gap} food missing.`),...f.issues.slice(-8),"No orders committed. Change the destination or selected formations, or review supply and diplomacy. A forecast failure does not prove no alternative route exists.");}
+ else lines.push("Forecast assumes no new orders or battle changes. Commit authorizes the plan only; construction, freight and movement occur in subsequent campaign advances.");
+ return lines.join("\n");
+}
+function previewObjective(w,args,options){const d=draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
+root.EVSPlay=Object.freeze({eligible,scopes,contacts,draft,prepareNetwork,status,advance,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
