@@ -102,7 +102,7 @@ Checkpoint: verified reviewable revised opening, report and decision-ready limit
 
 | P02 subprompt | Status |
 |---|---|
-| P02A | NOT STARTED |
+| P02A | COMPLETE — verified isolated component |
 | P02B | NOT STARTED |
 | P02C | NOT STARTED |
 | P02D | NOT STARTED |
@@ -202,7 +202,7 @@ Update this when each prompt is completed. Status options: NOT STARTED, IN PROGR
 | Prompt | Status | Evidence / next action |
 |---|---|---|
 | P01 | COMPLETE — numerical design candidate / decision-ready | [Completed reconciled dataset and policy](runs/p01r/reconciled/README.md), [source cohorts](runs/p01r/reconciled/source-groups.csv), [actors](runs/p01r/reconciled/actor-accounts.csv), [depots](runs/p01r/reconciled/depot-allocation.csv), [summary](runs/p01r/reconciled/summary.json). All seven demographic checklist items reconciled at working-scenario scope, deterministic/conservation tests passed; explicit uncertainties preserved; existing roster unchanged. 2.25%, proportional population/value scaling, GVE/SP and domestic full-roster network criterion approved; old stock/capacity candidate superseded. See [opening-network decision](runs/p01r/reconciled/opening-network-decision.md). |
-| P02 | NOT STARTED — design approved | [Opening-network decision](runs/p01r/reconciled/opening-network-decision.md) supersedes old stock and opening muster assumptions. Implement approved economic inputs, fully mobilised ordinary home rosters and demand-derived domestic network; no historical roster edits or automatic diplomatic rights. Numerical network calculation and implementation remain outstanding; execute P02A–P02F in sequence (subdivision above). |
+| P02 | IN PROGRESS — P02A complete | [Opening-network decision](runs/p01r/reconciled/opening-network-decision.md) supersedes old stock and opening muster assumptions. Implement approved economic inputs, fully mobilised ordinary home rosters and demand-derived domestic network; no historical roster edits or automatic diplomatic rights. [P02A input and allocation verification](runs/p02a/README.md) complete: all 42 site and 30 faction monthly totals match P01; corrected 1 annual unissued SP from floating point. v81a unchanged. Next P02B; domestic network calculation and opening integration remain outstanding. |
 | P03 | NOT STARTED | M1 gate; voluntary demobilisation/remobilisation and lawful donor provisioning included. |
 | P04 | NOT STARTED | Requires M1. |
 | P05 | NOT STARTED | Requires P04. |
@@ -219,4 +219,4 @@ Update this when each prompt is completed. Status options: NOT STARTED, IN PROGR
 | P16 | NOT STARTED | Requires M4. |
 | P17 | NOT STARTED | M5 final release gate. |
 
-**Current instruction for next project chat:** P01 demographic/economic working-candidate reconciliation complete. Read [completed P01 report](runs/p01r/reconciled/README.md) and exact accounts; read [the approved domestic opening network decision](runs/p01r/reconciled/opening-network-decision.md). P02 is now divided into six bounded subprompts P02A–P02F; begin only P02A on the owner's next instruction, then stop at each stated boundary. No legacy opening-stock multipliers. Do not repeat historical research or revert to cereal-only provisioning; 2.25% direct rate is already approved. No engine changes made by the design update.
+**Current instruction for next project chat:** P01 demographic/economic working-candidate reconciliation complete. Read [completed P01 report](runs/p01r/reconciled/README.md) and exact accounts; read [the approved domestic opening network decision](runs/p01r/reconciled/opening-network-decision.md). P02 is now divided into six bounded subprompts P02A–P02F; P02A complete, read [its verified checkpoint](runs/p02a/README.md), begin only P02B on the owner's next instruction, then stop at each stated boundary. No legacy opening-stock multipliers. Do not repeat historical research or revert to cereal-only provisioning; 2.25% direct rate is already approved. No engine changes made by the design update.
