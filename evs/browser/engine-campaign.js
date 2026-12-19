@@ -636,7 +636,28 @@ function partition(ledger,options){
 function create(ledger,options){
  ok(txt(options?.assumption)&&["inactive","ready"].includes(options.baseline)&&nat(options.day??0),"explicit baseline readiness assumption required");
  let cohorts=partition(ledger,options),s={schema:"EVS-unified-roster-v1",day:options.day??0,genesis:cp(options),cohorts,lots:cohorts.map(c=>({id:key("baseline",c.id),cohortId:c.id,owner:c.faction,custodian:c.faction,status:c.conditional||c.kind==="administrative"||options.baseline==="inactive"?"inactive":"ready",quantity:c.quantity,origin:"baseline"})),battles:[],plans:[],events:[]};
+ if(options.openingDeployment)deployOpening(s,options.openingDeployment);
  validate(s);return s
+}
+// P02E projection: preserve every baseline cohort, and audit every source-lot
+// allocation independently. No existing ordinary mount funds the draught purchase.
+function deployOpening(s,d){
+ const x=d.draft;
+ ok(x.owner==="Khand"&&x.quantity===2348&&x.priceSP===720&&txt(x.evidence),"unapproved external team");
+ const c={id:cid(x.stockId),stockId:x.stockId,roleStockId:null,faction:x.owner,profile:"draft horse",label:"external draft team",kind:"draft",domain:"creature",quantity:x.quantity,conditional:false,external:true,evidence:x.evidence};
+ ok(!s.cohorts.some(y=>y.id===c.id),"draft already exists");s.cohorts.push(c);
+ const by=new Map(s.cohorts.map(c=>[c.id,c])),used=d.refs.map(()=>0);
+ s.lots=[];
+ function add(rows,location,status){
+  for(const r of rows){ok(txt(r.owner)&&txt(r[location]),"bad P02E deployment");for(const [i,n] of r.parts){
+   const ref=d.refs[i];ok(ref&&pos(n)&&r.owner===ref[1],"bad source deployment");
+   const id=ref[0]===x.stockId?c.id:ref[0],co=by.get(id);ok(co&&co.faction===r.owner,"unknown source cohort");
+   ok(status!=="ready"||(!co.conditional&&co.domain!=="nonfield"&&co.kind!=="administrative"),"conditional/nonfield stock activated");
+   used[i]+=n;s.lots.push({id:key("p02e",i,s.lots.length),cohortId:id,owner:r.owner,custodian:r.owner,status,quantity:n,origin:"p02e-source:"+i,place:(location==="id"?"group:":"site:")+r[location]});
+  }}
+ }
+ add(d.groups,"id","ready");add(d.fixed,"site","ready");add(d.reserves,"site","inactive");
+ ok(used.every((n,i)=>n===d.refs[i][2]),"source lot not conserved");
 }
 const cohort=(s,id)=>s.cohorts.find(c=>c.id===id),lot=(s,id)=>s.lots.find(l=>l.id===id);
 function validate(s){
@@ -965,12 +986,68 @@ api={profile,requests,circumstances,attitudes,levels,political,view,diceOutcome,
 
 return api;
 })();
+globalThis.EVSModules["economic_allocation_p02e.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// A single conserved SP budget, split into physical provisions and
+// unconverted local military purchasing power. No credits for capture,
+// construction or conditional/delayed sites. All spending is journalled
+// by the strategic order that causes it.
+const ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+const MODULE=100000,MODULE_PRICE=15000; // recovered v42 campaign.py build_depot
+function create(s){
+ const policy=s.genesis.p02e;
+ ok(Array.isArray(policy.accounts)&&new Set(policy.accounts.map(a=>a.site)).size===policy.accounts.length,"duplicate issue site");
+ return {schema:"EVS-military-sp-v1",lastIssueTurn:0,accounts:policy.accounts.map(a=>{
+  const d=s.sites.find(x=>x.id===a.site);
+  ok(d&&d.owner===a.owner&&d.production===a.monthlySP&&nat(a.monthlySP)&&nat(a.firstIssueDebitSP)&&a.firstIssueDebitSP<=a.monthlySP,"invalid military allocation "+a.site);
+  return {...a,issuedSP:0,convertedSP:0,constructionSP:0,purchaseSP:0,balanceSP:0,suspendedSP:0};
+ })};
+}
+function issue(s,active){
+ const m=s.military;ok(m.lastIssueTurn===s.turn,"duplicate/early military issue");
+ for(const a of m.accounts){
+  const d=s.sites.find(x=>x.id===a.site),eligible=d?.owner===a.owner&&active(d,a.owner);
+  if(!eligible){a.suspendedSP+=a.monthlySP;continue}
+  a.issuedSP+=a.monthlySP;a.balanceSP+=a.monthlySP;
+  const charge=a.firstIssueDebitSP-a.purchaseSP;ok(charge<=a.balanceSP,"unfunded approved purchase");
+  a.purchaseSP+=charge;a.balanceSP-=charge;
+  const n=Math.min(a.balanceSP,d.capacity-d.stock);
+  a.balanceSP-=n;a.convertedSP+=n;d.stock+=n;s.food.produced+=n;
+ }
+ m.lastIssueTurn=s.turn+1;
+}
+function constructionCost(capacity){return MODULE_PRICE*Math.ceil(capacity/MODULE)}
+function payConstruction(s,owner,capacity,active){
+ const price=constructionCost(capacity),a=s.military.accounts.filter(x=>x.owner===owner&&active(s.sites.find(d=>d.id===x.site),owner));
+ ok(nat(price)&&price>0&&sum(a,x=>x.balanceSP)>=price,"insufficient unconverted military SP for paid depot construction ("+price+" SP)");
+ let need=price;for(const x of a){const n=Math.min(need,x.balanceSP);x.balanceSP-=n;x.constructionSP+=n;need-=n;if(!need)break}
+}
+function validate(s){
+ const m=s.military,p=s.genesis.p02e;
+ ok(m?.schema==="EVS-military-sp-v1"&&m.lastIssueTurn===s.turn&&m.accounts.length===p.accounts.length,"invalid military ledger calendar");
+ for(let i=0;i<m.accounts.length;i++){
+  const a=m.accounts[i],b=p.accounts[i],d=s.sites.find(x=>x.id===a.site);
+  ok(a.site===b.site&&a.owner===b.owner&&a.monthlySP===b.monthlySP&&a.firstIssueDebitSP===b.firstIssueDebitSP&&d,"military issue identity changed");
+  ok([a.issuedSP,a.convertedSP,a.constructionSP,a.purchaseSP,a.balanceSP,a.suspendedSP].every(nat),"negative/invalid military credit");
+  ok(a.issuedSP+a.suspendedSP===s.turn*a.monthlySP&&a.issuedSP===a.convertedSP+a.constructionSP+a.purchaseSP+a.balanceSP&&a.purchaseSP===(a.issuedSP?a.firstIssueDebitSP:0),"military account not conserved "+a.site);
+  ok(d.production===(d.owner===a.owner?a.monthlySP:0),"captured/foreign production credit");
+ }
+ ok(sum(m.accounts,a=>a.convertedSP)===s.food.produced,"duplicate/unfunded provision issue");
+ ok(s.sites.every(d=>m.accounts.some(a=>a.site===d.id)||d.production===0),"unauthorised production");
+ return true;
+}
+api={create,issue,payConstruction,constructionCost,validate};
+
+return api;
+})();
 globalThis.EVSModules["strategic_campaign.cjs"] = (function(){
 "use strict";
 let api;
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"];
+const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"];
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 const defaults={monthDays:30,movement:30,terrainCost:terrain,roadCost:1,personFood:1,creatureFood:2,hardwareFood:0,attritionPermille:20,freightRange:12,edgeFreight:100000};
@@ -1041,6 +1118,7 @@ function validate(s){
  for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
  for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
+ if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
 function create(ledger,options){
@@ -1051,6 +1129,15 @@ function create(ledger,options){
  ok(!options.calendarStart||pos(options.calendarStart.year)&&pos(options.calendarStart.month)&&options.calendarStart.month<=12,"invalid calendar start");
  let genesis=cp(options);genesis.roster.day=genesis.roster.day??0;
  let s={schema:"EVS-strategy-v1",genesis,rules,turn:0,day:genesis.roster.day,phase:"setup",factions:cp(options.factions),hexes:cp(options.hexes),sites:(options.sites??[]).map(d=>({...cp(d),recruited:0})),groups:[],relations:cp(options.relations??[]),permissions:cp(options.permissions??[]),roads:cp(options.roads??[]),blocked:cp(options.blocked??[]),sieges:[],engagements:[],freight:{},food:{initial:sum(options.sites??[],d=>d.stock),produced:0,consumed:0,discarded:0},roster:U.create(ledger,genesis.roster),events:[]};
+ if(genesis.p02e){
+  s.groups=genesis.p02e.groups.map(({slots,dailySP,...g})=>({...cp(g),spent:0,marchDays:0,shortage:0}));
+  s.phase="orders";s.food.initial=foodTotal(s);s.military=Military.create(s);
+  for(const g of genesis.p02e.groups){
+   const a=s.groups.find(x=>x.id===g.id),ls=groupLots(s,g.id);
+   ok(released(s,g.owner)&&H(s,g.hex).owner===g.owner&&g.slots===sum(ls,l=>l.quantity)&&g.slots<=genesis.p02e.slotCap&&g.dailySP===lotDemand(s,ls)&&g.stock===60*g.dailySP&&g.capacity===g.stock,"invalid full-roster opening group "+g.id);
+  }
+  for(const d of s.sites)ok(!siteLots(s,d.id).some(l=>l.status==="ready"&&(!released(s,l.owner)||l.owner!==d.owner)),"unlawful opening garrison");
+ }
  for(let a of [...s.roads,...s.blocked])ok(Array.isArray(a)&&a.length===2&&H(s,a[0])&&H(s,a[1])&&dist(H(s,a[0]),H(s,a[1]))===1,"bad edge override");
  validate(s);return s
 }
@@ -1134,6 +1221,7 @@ function applyOrder(s,ledger,refs,e){
   t.permissions=t.permissions.filter(p=>p.actor!==e.actor||p.owner!==e.owner);t.permissions.push({actor:e.actor,owner:e.owner,transit:e.transit,supply:e.supply,...(e.construction===undefined?{}:{construction:e.construction})});break
  }
  case "draft":{
+  ok(!t.military,"new external draft acquisition requires an approved paid procurement rule");
   let d=getD(e.site);ok(activeSite(t,d,e.faction)&&txt(e.evidence),"draft acquisition needs controlled site and evidence");event("draft",{stockId:e.stockId,faction:e.faction,quantity:e.quantity,evidence:e.evidence});
   let l=t.roster.lots.find(l=>C(t,l.cohortId).stockId===e.stockId);place([{lotId:l.id,quantity:l.quantity,place:sitePlace(d.id)}]);break
  }
@@ -1157,6 +1245,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "depot":{
   live();let g=getG(e.group),h=H(t,g.hex);ok(constructionFriend(t,g.owner,h.owner)&&!localControl(t,g)&&!t.groups.some(a=>a.hex===h.id&&hostile(t,h.owner,a.owner)&&present(t,a))&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex and explicit foreign construction rights");
+  if(t.military)Military.payConstruction(t,g.owner,e.capacity,(d,owner)=>activeSite(t,d,owner));
   let d={id:e.site,hex:h.id,owner:h.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
  }
  case "disband":{
@@ -1218,7 +1307,7 @@ function applyOrder(s,ledger,refs,e){
   // Garrison/reserve stocks do not become conqueror's troops. Explicitly
   // evacuate or assess them before control changes.
   ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"active defender stocks need evacuation or disposition first");
-  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(z)z.status="captured";break
+  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(t.military){const a=t.military.accounts.find(a=>a.site===d.id);d.production=a&&a.owner===d.owner?a.monthlySP:0}if(z)z.status="captured";break
  }
  case "battle":{
   live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
@@ -1258,7 +1347,8 @@ function applyOrder(s,ledger,refs,e){
   // Local production at unblocked depots. Group ration demand is based on
   // current physical consumers; marching days already paid. No automatic
   // replacement of lost horses or casualties.
-  for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
+  if(t.military){Military.issue(t,(d,owner)=>activeSite(t,d,owner));for(const d of t.sites)d.recruited=0}
+  else for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
   let attrition=[];
   function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
   // Existing garrison/active reserves consume food too. Inactive population
@@ -2143,6 +2233,38 @@ function make(ledger,source){
  return {options,alloc};
 }
 function opening(ledger,refs,source){return Old.opening(ledger,refs,source,make)}
+api={make,opening};
+
+return api;
+})();
+globalThis.EVSModules["evs_opening_p02e.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// The optional P02E genesis is independent of the legacy v81a staged opening.
+const S=globalThis.EVSModules["strategic_campaign.cjs"],Old=globalThis.EVSModules["evs_opening_v64a.cjs"];
+const assert=(v,m)=>{if(!v)throw Error(m)},copy=x=>JSON.parse(JSON.stringify(x));
+function make(ledger,source){
+ const {options}=Old.make(ledger,source),input=JSON.parse(source("p02e_genesis_input.json"));
+ assert(input.schema==="EVS-P02E-input-v1","wrong P02E input");
+ const sites=new Map(options.sites.map(x=>[x.id,x])),hexes=new Map(options.hexes.map(x=>[x.id,x]));
+ // All legacy POI/recruitment locations remain, but only approved sites
+ // receive opening provisions and issue. Delayed/conditional stocks remain inactive.
+ for(const site of options.sites){site.stock=0;site.production=0}
+ for(const d of input.depots){
+  const h=hexes.get(d.hex);assert(h?.owner===d.owner&&h.terrain!=="water"&&h.terrain!=="review","unlawful P02E depot "+d.id);
+  let site=sites.get(d.id);
+  if(!site){assert(!options.sites.some(s=>s.hex===d.hex),"duplicate P02E site "+d.id);site={id:d.id,owner:d.owner,hex:d.hex,recruitCap:0,fort:0};options.sites.push(site);sites.set(d.id,site)}
+  assert(site.hex===d.hex&&site.owner===d.owner,"P02E site changed "+d.id);
+  Object.assign(site,{stock:d.stock,capacity:d.capacity,production:d.production});
+ }
+ options.openingVersion="p02e-v1";options.assumption+=" P02E: owner-approved economic-value regional allocation, fully mobilised ordinary roster, revised local supply endowment, finite military SP accounts. Finite route readiness has unresolved P02D shortfalls.";
+ options.rules=copy(input.rules);
+ options.roster.openingDeployment={refs:input.refs,draft:input.draft,groups:input.groups.map(g=>({id:g.id,owner:g.owner,parts:g.parts})),fixed:input.fixed,reserves:input.reserves};
+ options.p02e={sources:input.sources,slotCap:input.slotCap,groups:input.groups.map(({parts,...g})=>g),accounts:input.depots.map(d=>({site:d.id,owner:d.owner,monthlySP:d.production,firstIssueDebitSP:d.firstIssueDebitSP}))};
+ return options;
+}
+function opening(ledger,refs,source){return S.create(ledger,make(ledger,source))}
 api={make,opening};
 
 return api;

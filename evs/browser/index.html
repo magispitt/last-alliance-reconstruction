@@ -4,7 +4,7 @@
 </head><body class="campaign-shell">
 <header class="mast">
  <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v81a</div></div>
- <div class="session"><div class="toolbar"><button id="start" disabled>New campaign</button><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label><button id="save" disabled>Export save</button></div></div>
+ <div class="session"><div class="toolbar"><label for="opening-choice">Opening</label><select id="opening-choice"><option value="v81a">v81a (legacy)</option><option value="p02e-v1">P02E (full mobilisation)</option></select><button id="start" disabled>New campaign</button><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label><button id="save" disabled>Export save</button></div></div>
 </header>
 <section class="command" aria-label="Campaign controls">
  <div class="date-block"><span class="subtle">Campaign date</span><div class="date" id="date">No campaign loaded</div></div>
@@ -64,7 +64,7 @@
  <pre id="order-summary" hidden aria-live="polite"></pre>
 </section>
 <footer class="status-footer"><span id="status" role="status">Loading the local engine…</span><details class="campaign-info"><summary>Campaign information</summary><div id="warning">Provisional Second Age geography.</div><p>Offline · manual referee control · export a JSON save before closing.</p><a href="verify.html" target="_blank" rel="noopener">Diagnostics</a></details></footer>
-<script src="runtime.js"></script><script src="engine-tactical.js"></script><script src="engine-campaign.js"></script><script src="data-ledger.js"></script><script src="data-geography.js"></script>
+<script src="runtime.js"></script><script src="engine-tactical.js"></script><script src="engine-campaign.js"></script><script src="data-ledger.js"></script><script src="data-opening.js"></script><script src="data-geography.js"></script>
 <script src="data-map.js"></script>
 <script src="data-hydro.js"></script><script src="data-prices.js"></script><script src="map_model.js"></script><script src="map_view.js"></script><script src="strategic_orders.js"></script><script src="diplomacy_ui.js"></script><script src="battle_ui.js"></script><script src="management_ui.js"></script><script src="campaign_command.js"></script><script src="logistics.js"></script><script src="campaign_play.js"></script><script src="command_ui.js"></script><script src="logistics_ui.js"></script><script src="strategic_ui.js"></script>
 </body></html>

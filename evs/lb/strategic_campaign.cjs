@@ -1,6 +1,6 @@
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs");
+const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs"),Military=require("./economic_allocation_p02e.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 const defaults={monthDays:30,movement:30,terrainCost:terrain,roadCost:1,personFood:1,creatureFood:2,hardwareFood:0,attritionPermille:20,freightRange:12,edgeFreight:100000};
@@ -71,6 +71,7 @@ function validate(s){
  for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
  for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
+ if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
 function create(ledger,options){
@@ -81,6 +82,15 @@ function create(ledger,options){
  ok(!options.calendarStart||pos(options.calendarStart.year)&&pos(options.calendarStart.month)&&options.calendarStart.month<=12,"invalid calendar start");
  let genesis=cp(options);genesis.roster.day=genesis.roster.day??0;
  let s={schema:"EVS-strategy-v1",genesis,rules,turn:0,day:genesis.roster.day,phase:"setup",factions:cp(options.factions),hexes:cp(options.hexes),sites:(options.sites??[]).map(d=>({...cp(d),recruited:0})),groups:[],relations:cp(options.relations??[]),permissions:cp(options.permissions??[]),roads:cp(options.roads??[]),blocked:cp(options.blocked??[]),sieges:[],engagements:[],freight:{},food:{initial:sum(options.sites??[],d=>d.stock),produced:0,consumed:0,discarded:0},roster:U.create(ledger,genesis.roster),events:[]};
+ if(genesis.p02e){
+  s.groups=genesis.p02e.groups.map(({slots,dailySP,...g})=>({...cp(g),spent:0,marchDays:0,shortage:0}));
+  s.phase="orders";s.food.initial=foodTotal(s);s.military=Military.create(s);
+  for(const g of genesis.p02e.groups){
+   const a=s.groups.find(x=>x.id===g.id),ls=groupLots(s,g.id);
+   ok(released(s,g.owner)&&H(s,g.hex).owner===g.owner&&g.slots===sum(ls,l=>l.quantity)&&g.slots<=genesis.p02e.slotCap&&g.dailySP===lotDemand(s,ls)&&g.stock===60*g.dailySP&&g.capacity===g.stock,"invalid full-roster opening group "+g.id);
+  }
+  for(const d of s.sites)ok(!siteLots(s,d.id).some(l=>l.status==="ready"&&(!released(s,l.owner)||l.owner!==d.owner)),"unlawful opening garrison");
+ }
  for(let a of [...s.roads,...s.blocked])ok(Array.isArray(a)&&a.length===2&&H(s,a[0])&&H(s,a[1])&&dist(H(s,a[0]),H(s,a[1]))===1,"bad edge override");
  validate(s);return s
 }
@@ -164,6 +174,7 @@ function applyOrder(s,ledger,refs,e){
   t.permissions=t.permissions.filter(p=>p.actor!==e.actor||p.owner!==e.owner);t.permissions.push({actor:e.actor,owner:e.owner,transit:e.transit,supply:e.supply,...(e.construction===undefined?{}:{construction:e.construction})});break
  }
  case "draft":{
+  ok(!t.military,"new external draft acquisition requires an approved paid procurement rule");
   let d=getD(e.site);ok(activeSite(t,d,e.faction)&&txt(e.evidence),"draft acquisition needs controlled site and evidence");event("draft",{stockId:e.stockId,faction:e.faction,quantity:e.quantity,evidence:e.evidence});
   let l=t.roster.lots.find(l=>C(t,l.cohortId).stockId===e.stockId);place([{lotId:l.id,quantity:l.quantity,place:sitePlace(d.id)}]);break
  }
@@ -187,6 +198,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "depot":{
   live();let g=getG(e.group),h=H(t,g.hex);ok(constructionFriend(t,g.owner,h.owner)&&!localControl(t,g)&&!t.groups.some(a=>a.hex===h.id&&hostile(t,h.owner,a.owner)&&present(t,a))&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex and explicit foreign construction rights");
+  if(t.military)Military.payConstruction(t,g.owner,e.capacity,(d,owner)=>activeSite(t,d,owner));
   let d={id:e.site,hex:h.id,owner:h.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
  }
  case "disband":{
@@ -248,7 +260,7 @@ function applyOrder(s,ledger,refs,e){
   // Garrison/reserve stocks do not become conqueror's troops. Explicitly
   // evacuate or assess them before control changes.
   ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"active defender stocks need evacuation or disposition first");
-  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(z)z.status="captured";break
+  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(t.military){const a=t.military.accounts.find(a=>a.site===d.id);d.production=a&&a.owner===d.owner?a.monthlySP:0}if(z)z.status="captured";break
  }
  case "battle":{
   live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
@@ -288,7 +300,8 @@ function applyOrder(s,ledger,refs,e){
   // Local production at unblocked depots. Group ration demand is based on
   // current physical consumers; marching days already paid. No automatic
   // replacement of lost horses or casualties.
-  for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
+  if(t.military){Military.issue(t,(d,owner)=>activeSite(t,d,owner));for(const d of t.sites)d.recruited=0}
+  else for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
   let attrition=[];
   function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
   // Existing garrison/active reserves consume food too. Inactive population
