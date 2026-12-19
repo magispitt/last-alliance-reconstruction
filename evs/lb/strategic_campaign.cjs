@@ -325,6 +325,13 @@ function route(s,actor,from,to,{freight=false}={}){
   }
  }return null
 }
+// Read-only access rules used by route(), exposed for route-option planners (P04): whether the
+// actor may enter a hex (march or freight) and whether a hex is held by hostile forces.
+function routeRules(s,actor,freight=false){
+ const contested=id=>s.groups.some(g=>g.hex===id&&hostile(s,actor,g.owner)&&present(s,g))||s.sites.some(d=>d.hex===id&&(d.fort||defended(s,d))&&hostile(s,actor,d.owner));
+ const besieged=id=>s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===id);
+ return {contested,besieged,access:h=>access(s,actor,h,freight),enter:h=>access(s,actor,h,freight)&&(!freight||!contested(h.id)&&!besieged(h.id)),relation:o=>o===actor?"self":o===null?"unassigned":relation(s,actor,o)};
+}
 // Cache only a successful exact replay, as an independent serialized snapshot.
 // Imported documents must still prove an exact prefix and exact final state; a checksum
 // supplied inside a save is never a substitute for validation.
@@ -346,4 +353,4 @@ function replay(ledger,refs,doc){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,view,contacts,route,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,view,contacts,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
