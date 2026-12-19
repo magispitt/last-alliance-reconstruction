@@ -30,12 +30,11 @@ t("Eastern Mordor: forecast refuses confirmation and the supply planner explains
  const west=r.forecast.supplyPlan.find(p=>p.from==="126,13"),east=r.forecast.supplyPlan.find(p=>p.from==="151,4");
  assert.ok(west.feasible&&west.relays.length===0);assert.ok(!east.feasible&&east.blockers.some(b=>/eating [\d,]+ rations a month, more than the 100,000/.test(b)));
  assert.match(r.summary,/What it would take \(Mordor from 126,13\)/);assert.match(r.summary,/No supplied line found for Mordor from 151,4/);assert.equal(E.serialize(w),before)});
-t("Harad to Umbar on the P02E opening: passage named when denied; with Umbar's approved passage the planner finds a line on carried food while the automatic logistics still hold the army (known gap for P08)",()=>{
+t("Harad to Umbar on the P02E opening: passage named when denied; with Umbar's approved passage the army marches on carried food and the forecast matches the real run",()=>{
  let h=E.open("p02e-v1");const id="p02b-home-11-001";
  const denied=P.previewObjective(h,{scope:"army:"+id,ids:[id],target:"104,85",kind:"march"});assert.ok(!denied.canCommit);assert.equal(denied.forecast.supplyPlan[0].feasible,false);assert.match(denied.summary,/Passage needed from Native peoples of future Umbar/);
  h=E.order(h,{kind:"permission",actor:"Near Harad",owner:"Native peoples of future Umbar",transit:true,supply:true,evidence:"P07 lawful approved scenario (regression only)"});
- const r=P.previewObjective(h,{scope:"army:"+id,ids:[id],target:"104,85",kind:"march"}),plan=r.forecast.supplyPlan[0];
- assert.ok(plan.feasible&&plan.relays.length===0&&plan.departureMonth===0&&plan.arrivalMonth===2,"carried rations reach Umbar without relays");
- assert.ok(!r.canCommit&&r.forecast.outcome==="blocked",r.summary);assert.match(r.summary,/What it would take \(Near Harad from 103,71\): no new depots/);
- assert.ok(r.forecast.construction.length===1,"the legacy planner insists on a relay the line does not need")});
+ const r=P.previewObjective(h,{scope:"army:"+id,ids:[id],target:"104,85",kind:"march"}),row=r.forecast.rows.find(x=>x.id===id);
+ assert.ok(r.canCommit&&r.forecast.outcome==="arrived",r.summary);assert.equal(r.forecast.construction.length,0,"no unneeded relay");
+ const {last}=actual(h,r,id,r.forecast.paidMonths);assert.deepEqual([last.turn,last.day,last.hex],[row.arrivalTurn,row.arrivalDay,"104,85"])});
 console.log(n+" P07 forecast checks passed");

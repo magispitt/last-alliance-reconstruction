@@ -38,7 +38,10 @@ const fundedMonth=(f,cost)=>!f?0:cost<=f.balance?0:f.monthly>0?Math.ceil((cost-f
 
 // Place relays along the path. Stops are existing friendly sites on the path plus new relays.
 function placeRelays(s,g,actor,path,forms,sites,freightRules){
- const acc=[0];for(let i=1;i<path.length;i++)acc.push(acc[i-1]+g.cost(g.ix.get(path[i-1]),g.ix.get(path[i])));
+ // Elapsed days, not movement points: a step that does not fit in what is left of the month waits
+ // for the next one, and the army eats on those idle days too (as the engine charges them).
+ const acc=[0],cap=Math.min(s.rules.monthDays,s.rules.movement);let used=0;
+ for(let i=1;i<path.length;i++){const c=g.cost(g.ix.get(path[i-1]),g.ix.get(path[i]));let t=acc[i-1];if(used+c>cap){t+=s.rules.monthDays-used;used=0}acc.push(t+c);used+=c}
  const demand=sum(forms,f=>f.demandPerDay),carryFull=forms.length?Math.min(...forms.map(f=>f.demandPerDay>0?Math.floor(f.capacity/f.demandPerDay):Infinity)):Infinity;
  const carryNow=forms.length?Math.min(...forms.map(f=>f.demandPerDay>0?Math.floor(f.stock/f.demandPerDay):Infinity)):Infinity;
  const range=s.rules.freightRange,rules=S.routeRules(s,actor,false);
@@ -140,12 +143,12 @@ function scheduleCandidate(s,actor,cand,forms,{builders,buildDays=0,bufferDays=0
   if(!problems.length){fr=scheduleFreight(s,path,stops,openMonth,maxMonths,L);
    const late=stops.filter((x,k)=>fr.done[k]===null);if(late.length)problems.push({kind:"horizon",stops:late.map(x=>x.hex),text:"Freight cannot stock "+late.map(x=>x.hex).join(", ")+" within "+maxMonths+" months under the shared edge cap"})}
   stops.forEach((x,k)=>{x.openMonth=openMonth[k];x.commissionedMonth=fr.done[k]});
-  const feasible=!problems.length,months=Math.ceil(cand.mp/s.rules.movement);let departure=null,arrival=null,waits=new Map();
+  const feasible=!problems.length,elapsed=placed.acc.at(-1),months=Math.ceil(elapsed/md);let departure=null,arrival=null,waits=new Map();
   if(feasible&&!selfLine){const p=Math.max(0,...fr.done),st=Math.max(0,...stops.map((x,k)=>fr.done[k]-Math.floor(x.atDay/md)));departure={protected:p,staged:st};arrival={protected:p+months,staged:st+months}}
   else if(feasible){ // The army leaves now and waits at each self-built relay until it is stocked.
    let day=0,prev=0;for(const x of stops){day+=x.atDay-prev;prev=x.atDay;if(x.builder?.self&&x.commissionedMonth*md>day){waits.set(x.hex,x.commissionedMonth*md-day);day=x.commissionedMonth*md}}
-   day+=cand.mp-prev;departure={protected:0,staged:0};arrival={protected:Math.ceil(day/md),staged:Math.ceil(day/md)}}
-  result={route:cand.id,path,days:cand.mp,edges:path.length-1,carryDays:placed.carry,demandPerDay:placed.demand,feasible,problems,selfBuilt:selfLine,
+   day+=elapsed-prev;departure={protected:0,staged:0};arrival={protected:Math.ceil(day/md),staged:Math.ceil(day/md)}}
+  result={route:cand.id,path,days:cand.mp,elapsedDays:elapsed,edges:path.length-1,carryDays:placed.carry,demandPerDay:placed.demand,feasible,problems,selfBuilt:selfLine,
    stops:stops.map(x=>({hex:x.hex,site:x.site,existing:x.existing,atDay:x.atDay,need:x.need,stock:x.stock,capacity:x.capacity,modules:x.existing?0:x.capacity/MODULE,costSP:x.cost,builder:x.builder??null,fundedMonth:x.fundedMonth??0,openMonth:x.openMonth,commissionedMonth:x.commissionedMonth,waitDays:waits.get(x.hex)??0})),
    relaysToBuild:relays.length,constructionSP:sum(relays,x=>x.cost),freight:fr.moves,sharedBottleneck:fr.bottleneck,departure,arrival,_local:fr.local};
   // Waiting at a relay eats rations there too: add them to the relay's stock and replan.
