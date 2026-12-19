@@ -34,18 +34,23 @@ t("two lines competing for the same corridor: the second is staged later and the
  const builders=[a,b].flatMap(p=>line(p).stops.filter(x=>x.builder).map(x=>x.builder.builder)),armies=[...a.groups,...b.groups];
  assert.ok(builders.every(id=>!armies.includes(id)));assert.equal(new Set(builders).size,builders.length,"a builder serves one line");
  assert.throws(()=>P.planMany(s,[{...q,groups:[east[0].id]},{...q,groups:[east[0].id]}]),/already committed/)});
-t("real infeasible case: v81a eastern Mordor army has no formation outside it to build the relay it needs",()=>{
+t("real infeasible case: v81a eastern Mordor army must build its own relay and would starve waiting for capped freight",()=>{
  const w0=E.open(),s0=w0.state,g=s0.groups.find(x=>x.owner==="Mordor"&&x.hex==="151,4"),p=P.plan(s0,{actor:"Mordor",from:g.hex,to:"133,14",groups:[g.id]});
- assert.equal(p.best,null);assert.equal(p.blockers[0].kind,"unsupplied");assert.ok(p.lines.length>0&&p.lines.every(l=>!l.feasible&&l.problems.some(x=>x.kind==="no-builder")))});
+ assert.equal(p.best,null);assert.equal(p.blockers[0].kind,"unsupplied");assert.ok(p.lines.length>0&&p.lines.every(l=>!l.feasible&&l.selfBuilt&&l.problems.some(x=>x.kind==="self-build-starves")));
+ assert.ok(S.demand(s0,g)*s0.rules.monthDays>s0.rules.edgeFreight,"its monthly rations exceed what one corridor can carry");
+ const strict=P.plan(s0,{actor:"Mordor",from:g.hex,to:"133,14",groups:[g.id],selfBuild:false});assert.ok(strict.lines.every(l=>l.problems.some(x=>x.kind==="no-builder")))});
+t("with builders withheld, a P02E formation eating more than one corridor carries cannot self-build its relay",()=>{
+ const g=east[0],p=P.plan(s,{actor:"Mordor",from:g.hex,to:"140,23",groups:[g.id],builders:[]});
+ assert.ok(S.demand(s,g)*s.rules.monthDays>s.rules.edgeFreight);assert.ok(p.lines.every(l=>l.relaysToBuild===0||l.problems.some(q=>q.kind==="self-build-starves")))});
 t("no lawful route passes P04's passage diagnosis through",()=>{
  const p=P.plan(s,{actor:"Mordor",from:"126,13",to:"76,19",groups:[west[0].id]});assert.equal(p.best,null);assert.equal(p.blockers[0].kind,"passage");assert.ok(p.permissionRoutes.length>0)});
 t("construction time is a configurable assumption that delays commissioning",()=>{
  const q={actor:"Mordor",from:"126,13",to:"140,23",groups:[west[0].id]},a=line(P.plan(s,q)),b=line(P.plan(s,{...q,buildDays:60}));
  const ra=a.stops.find(x=>!x.existing),rb=b.stops.find(x=>!x.existing);assert.ok(rb.openMonth>=ra.openMonth+2);assert.ok(b.departure.protected>=a.departure.protected);
  assert.throws(()=>P.plan(s,{...q,buildDays:1.5}),/whole days/)});
-t("P02E coverage: single formations to every own depot; failures are only a missing builder; state untouched",()=>{
+t("P02E coverage: single formations to every own depot; failures are only armies that would starve building their own relay; state untouched",()=>{
  let pairs=0,ok=0;const kinds={},seen=new Set(),t0=performance.now();
  for(const g of s.groups){if(seen.has(g.owner+g.hex))continue;seen.add(g.owner+g.hex);for(const d of s.sites.filter(d=>d.owner===g.owner&&d.hex!==g.hex)){pairs++;const p=P.plan(s,{actor:g.owner,from:g.hex,to:d.hex,groups:[g.id]});if(p.best)ok++;else for(const l of p.lines)for(const x of l.problems)kinds[x.kind]=(kinds[x.kind]??0)+1}}
  console.log("  "+ok+"/"+pairs+" supplied; problems "+JSON.stringify(kinds)+" in "+Math.round(performance.now()-t0)+" ms");
- assert.ok(ok/pairs>0.8);assert.deepEqual(Object.keys(kinds),["no-builder"]);assert.equal(E.serialize(w),before)});
+ assert.ok(ok/pairs>0.8);assert.ok(Object.keys(kinds).every(k=>["self-build-starves","horizon"].includes(k)),JSON.stringify(kinds));assert.equal(E.serialize(w),before)});
 console.log(n+" P05 supply schedule checks passed");
