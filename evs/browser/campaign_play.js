@@ -125,13 +125,40 @@ function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=10000}={}){
  if(outcome==="limit")reason=`Forecast limit reached (${months} months, ${maxPreviews} previews or ${Math.round(maxMs/1000)} seconds). No verified arrival date.`;
  if(reason?.includes("or disable the explicit ration hold"))reason="Projected ration shortages remain under protected supply rules; the plan would strand forces.";
  const paidMonths=cur.state.turn-initial.turn,rows=status(cur,by(C.data(cur).operations,id)).rows.map(r=>{const g=by(cur.state.groups,r.id);return {...r,name:g?.name??r.id,paidArrival:arrival.get(r.id)??null,rationDays:g?Math.floor(g.stock/Math.max(1,S().demand(cur.state,g))):null}}),mobilized=by(C.data(cur).operations,id)?.completed??[];
- return {outcome,reason,paidMonths,date:date(cur.state,cur.state.turn),rows,construction,freight,marches,previews,mobilized,issues:last?.issues??[],risk:last?.risk??[]};
+ const timeline=marchTimeline(initial,cur.state),md=initial.rules.monthDays;
+ for(const r of rows){const x=timeline.get(r.id);if(!x)continue;r.departure=date(initial,x.departTurn);r.departureDay=x.departDay;if(r.paidArrival){r.arrivalTurn=x.lastTurn;r.arrivalDay=x.lastDay;r.arrivalDate=date(initial,x.lastTurn);r.elapsedDays=(x.lastTurn-initial.turn)*md+x.lastDay}}
+ const uncertainties=["Assumes no new orders, diplomacy changes or battles beyond those simulated; battle outcomes are not predicted.","Freight and construction are resolved month by month; march days within a month follow the shared calendar."];
+ if(outcome==="limit")uncertainties.unshift("The forecast stopped at its limit before every formation arrived.");
+ const supplyPlan=outcome==="blocked"||outcome==="limit"?whatItTakes(initial,o):null;
+ return {outcome,reason,paidMonths,date:date(cur.state,cur.state.turn),rows,construction,freight,marches,previews,mobilized,issues:last?.issues??[],risk:last?.risk??[],uncertainties,supplyPlan};
+}
+// Per formation: the month and march day it first moves and the month and march day of its last
+// step, read from the simulated journal (P07). Days count from the start of each month.
+function marchTimeline(initial,s){
+ const out=new Map(),pos=new Map(initial.groups.map(g=>[g.id,g.hex]));
+ for(const e of s.events.slice(initial.events.length)){if(e.kind==="form"){const d=by(s.sites,e.site);if(d)pos.set(e.group,d.hex);continue}if(e.kind!=="march"&&e.kind!=="retreat")continue;const steps=e.kind==="march"?e.traversed??[]:[e.to];if(!steps.length)continue;
+  let x=out.get(e.group);if(!x){x={departTurn:e.turn,departDay:null,lastTurn:e.turn,lastDay:0,day:new Map()};out.set(e.group,x)}
+  if(!pos.has(e.group))continue;let at=pos.get(e.group),d=x.day.get(e.turn)??0;if(x.departDay===null)x.departDay=d;for(const h of steps){d+=S().edge(s,at,h);at=h}x.day.set(e.turn,d);pos.set(e.group,at);x.lastTurn=e.turn;x.lastDay=d}
+ return out;
+}
+// When the real simulation cannot confirm arrival, the P05 planner says what supply work would
+// make it possible: relays, builders, construction SP and the earliest departure and arrival.
+function whatItTakes(s,o){
+ if(o?.target?.type!=="hex")return null;const SS=E.module("./supply_schedule.cjs"),groups=o.members.map(m=>by(s.groups,m.id)).filter(Boolean);if(!groups.length)return null;
+ const byOrigin=new Map();for(const g of groups){const k=g.owner+"|"+g.hex;byOrigin.set(k,[...(byOrigin.get(k)??[]),g])}
+ try{return SS.planMany(s,[...byOrigin.values()].map(gs=>({actor:gs[0].owner,from:gs[0].hex,to:o.target.id,groups:gs.map(g=>g.id)}))).map(p=>{const l=p.lines.find(x=>x.route===p.best);
+  return {actor:p.actor,from:p.from,groups:p.groups,feasible:!!l,departureMonth:l?.departure.protected??null,arrivalMonth:l?.arrival.protected??null,relays:l?l.stops.filter(x=>!x.existing).map(x=>({hex:x.hex,builder:x.builder?.builder??null,capacity:x.capacity,costSP:x.costSP,stockedMonth:x.commissionedMonth})):[],constructionSP:l?.constructionSP??0,blockers:l?[]:[...p.blockers.map(b=>b.text),...p.lines.flatMap(x=>x.problems.map(q=>x.route+": "+q.text))].slice(0,4)}})}
+ catch(e){return [{error:e.message}]}
 }
 function forecastSummary(f){
- const lines=[f.outcome==="arrived"?`Projected arrival: by ${f.date} (${f.paidMonths} paid campaign month(s)).`:f.outcome==="contact"?`Projected first hostile contact: ${f.date} (${f.paidMonths} completed month(s)); battle outcome and final arrival unknown.`:`No confirmed arrival forecast: ${f.reason}`,`Simulated construction: ${f.construction.length} new depot(s); ${f.freight} freight order(s); ${f.marches} march order(s).`,...f.construction.slice(0,16).map(d=>`Build ${d.owner} depot at ${d.hex} in ${d.date}.`),...(f.construction.length>16?[`${f.construction.length-16} additional depots.`]:[]),...f.rows.map(r=>r.musterSite&&r.rationDays===null?`${r.musterSite}: ${r.recruits} recruits awaiting mobilisation (${r.detail}).`:`${r.name} (${r.id}): ${r.paidArrival?"at objective by "+r.paidArrival:"last projected position "+(r.hex??"unknown")}; ${r.rationDays??"?"} carried ration-days.`)];
+ const lines=[f.outcome==="arrived"?`Projected arrival: by ${f.date} (${f.paidMonths} paid campaign month(s)).`:f.outcome==="contact"?`Projected first hostile contact: ${f.date} (${f.paidMonths} completed month(s)); battle outcome and final arrival unknown.`:`No confirmed arrival forecast: ${f.reason}`,`Simulated construction: ${f.construction.length} new depot(s); ${f.freight} freight order(s); ${f.marches} march order(s).`,...f.construction.slice(0,16).map(d=>`Build ${d.owner} depot at ${d.hex} in ${d.date}.`),...(f.construction.length>16?[`${f.construction.length-16} additional depots.`]:[]),...f.rows.map(r=>r.musterSite&&r.rationDays===null?`${r.musterSite}: ${r.recruits} recruits awaiting mobilisation (${r.detail}).`:`${r.name} (${r.id}): ${r.paidArrival?(r.arrivalDate?"departs "+r.departure+" (march day "+r.departureDay+"), arrives "+r.arrivalDate+" on march day "+r.arrivalDay+", "+r.elapsedDays+" days in all":"at objective by "+r.paidArrival):"last projected position "+(r.hex??"unknown")}; ${r.rationDays??"?"} carried ration-days.`)];
  if(f.mobilized?.length)lines.push("Simulated mobilisation: "+f.mobilized.map(c=>`${c.id}: ${c.quantity} ordinary foot into ${c.group}`).join("; "));
- if(f.outcome==="blocked"||f.outcome==="limit"){lines.push(...f.risk.slice(0,8).map(r=>`${r.id}: ${r.gap} food missing.`),...f.issues.slice(-12),"No orders committed. Change the destination or selected formations, or review supply and diplomacy. A forecast failure does not prove no alternative route exists.");}
+ if(f.outcome==="blocked"||f.outcome==="limit"){lines.push(...f.risk.slice(0,8).map(r=>`${r.id}: ${r.gap} food missing.`),...f.issues.slice(-12));
+  for(const p of f.supplyPlan??[]){if(p.error){lines.push("Supply plan unavailable: "+p.error);continue}
+   lines.push(p.feasible?`What it would take (${p.actor} from ${p.from}): ${p.relays.length?p.relays.length+" relay depot(s) ("+p.constructionSP.toLocaleString("en-US")+" SP): "+p.relays.map(r=>r.hex+" built by "+r.builder+", stocked in month "+r.stockedMonth).join("; ")+". ":"no new depots. "}Earliest protected departure in month ${p.departureMonth}, arrival in month ${p.arrivalMonth} (months from now).`:`No supplied line found for ${p.actor} from ${p.from}: ${p.blockers.join(" ")}`)}
+  lines.push("No orders committed. Change the destination or selected formations, or review supply and diplomacy. A forecast failure does not prove no alternative route exists.");}
  else lines.push("Forecast assumes no new orders or battle changes. Commit authorizes the plan only; construction, freight and movement occur in subsequent campaign advances.");
+ if(f.uncertainties?.length)lines.push("Uncertainties: "+f.uncertainties.join(" "));
  return lines.join("\n");
 }
 function previewObjective(w,args,options){const d=args.kind==="mobilize-march"?draftExpedition(w,args):draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}

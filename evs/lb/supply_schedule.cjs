@@ -107,54 +107,70 @@ function scheduleFreight(s,path,stops,openMonth,maxMonths,L){
  return {done,moves,bottleneck,local};
 }
 
-function scheduleCandidate(s,actor,cand,forms,{builders,buildDays=0,bufferDays=0,maxMonths=24,ledger:L=null}={}){
+function scheduleCandidate(s,actor,cand,forms,{builders,buildDays=0,bufferDays=0,maxMonths=24,ledger:L=null,selfBuild=true}={}){
  const g=R.graph(s),sites=new Map(cand.forwardStops.map(x=>[x.hex,s.sites.find(d=>d.id===x.site)]));
  for(const d of s.sites){const r=S.routeRules(s,actor,true);const rel=r.relation(d.owner);if((rel==="self"||rel==="allied")&&!r.besieged(d.hex)&&!r.contested(d.hex))sites.set(d.hex,d)}
- const freightRules=S.routeRules(s,actor,true),path=cand.path;
- const placed=placeRelays(s,g,actor,path,forms,sites,freightRules),problems=[...placed.problems];
- const totalCap=sum(forms,f=>f.capacity),stops=placed.stops.map((st,k)=>{
-  const d=st.site?s.sites.find(x=>x.id===st.site):null,last=k?placed.stops[k-1].atDay:0,isSource=k===0;
-  const need=isSource?0:Math.min(placed.demand*(st.atDay-last),totalCap)+placed.demand*bufferDays;
-  const capacity=d?d.capacity:Math.max(MODULE,Math.ceil(need/MODULE)*MODULE);
-  return {...st,need,stock:d?d.stock:0,capacity,production:d?d.production??0:0,cost:d?0:M.constructionCost(capacity)}});
- for(const st of stops)if(st.existing&&st.need>st.capacity)problems.push({kind:"stop-capacity",site:st.site,text:"Depot "+st.site+" can store "+fmt(st.capacity)+", short of the "+fmt(st.need)+" refill the army needs there"});
- const relays=stops.filter(x=>!x.existing),exclude=new Set([...forms.map(f=>f.id),...(L?.groups??[])]);
- const built=relays.length?assignBuilders(s,actor,relays,exclude,{builders,buildDays}):{assignments:[],problems:[]};problems.push(...built.problems);
- // Funds: relays are paid in build order; each waits for the SP to be issued if need be.
- const f=funds(s,actor);let spent=L?.sp.get(actor)??0;const md=s.rules.monthDays;
- relays.forEach((r,i)=>{const a=built.assignments[i];spent+=r.cost;const pay=fundedMonth(f,spent),ready=a?Math.ceil(a.readyDay/md):Infinity;r.builder=a;r.fundedMonth=pay;r.openMonth=Math.max(ready,pay);
-  if(pay===Infinity)problems.push({kind:"insufficient-sp",hex:r.hex,cost:r.cost,text:actor+" has no military SP income to pay "+fmt(r.cost)+" SP for the relay at "+r.hex})});
- const openMonth=stops.map(x=>x.existing?0:x.openMonth);
- // The whole line must be fed from somewhere: source stock and production over the horizon.
- const supply=sum(stops,x=>x.stock+x.production*maxMonths),demandAll=sum(stops,x=>x.need);
- if(supply<demandAll)problems.push({kind:"source-stock",need:demandAll,available:supply,text:"Stops on the line hold and produce "+fmt(supply)+" over "+maxMonths+" months, short of the "+fmt(demandAll)+" the relays need"});
- let fr={done:stops.map(()=>0),moves:[],bottleneck:false,local:null};
- if(!problems.length){fr=scheduleFreight(s,path,stops,openMonth,maxMonths,L);
-  const late=stops.filter((x,k)=>fr.done[k]===null);if(late.length)problems.push({kind:"horizon",stops:late.map(x=>x.hex),text:"Freight cannot stock "+late.map(x=>x.hex).join(", ")+" within "+maxMonths+" months under the shared edge cap"})}
- stops.forEach((x,k)=>{x.openMonth=openMonth[k];x.commissionedMonth=fr.done[k]});
- const feasible=!problems.length,protectedDeparture=feasible?Math.max(0,...fr.done):null;
- const staged=feasible?Math.max(0,...stops.map((x,k)=>fr.done[k]-Math.floor(x.atDay/md))):null,months=Math.ceil(cand.mp/s.rules.movement);
- return {route:cand.id,path,days:cand.mp,edges:path.length-1,carryDays:placed.carry,demandPerDay:placed.demand,feasible,problems,
-  stops:stops.map(x=>({hex:x.hex,site:x.site,existing:x.existing,atDay:x.atDay,need:x.need,stock:x.stock,capacity:x.capacity,modules:x.existing?0:x.capacity/MODULE,costSP:x.cost,builder:x.builder??null,fundedMonth:x.fundedMonth??0,openMonth:x.openMonth,commissionedMonth:x.commissionedMonth})),
-  relaysToBuild:relays.length,constructionSP:sum(relays,x=>x.cost),freight:fr.moves,sharedBottleneck:fr.bottleneck,
-  departure:{protected:protectedDeparture,staged},arrival:feasible?{protected:protectedDeparture+months,staged:staged+months}:null,_local:fr.local};
+ const freightRules=S.routeRules(s,actor,true),path=cand.path,md=s.rules.monthDays;
+ const placed=placeRelays(s,g,actor,path,forms,sites,freightRules),totalCap=sum(forms,f=>f.capacity);
+ const base=placed.stops.map((st,k)=>{const d=st.site?s.sites.find(x=>x.id===st.site):null,last=k?placed.stops[k-1].atDay:0;
+  return {...st,baseNeed:k===0?0:Math.min(placed.demand*(st.atDay-last),totalCap)+placed.demand*bufferDays,stock:d?d.stock:0,siteCapacity:d?d.capacity:null,production:d?d.production??0:0}});
+ const relays0=base.filter(x=>!x.existing),exclude=new Set([...forms.map(f=>f.id),...(L?.groups??[])]);
+ const built=relays0.length?assignBuilders(s,actor,relays0,exclude,{builders,buildDays}):{assignments:[],problems:[]};
+ // With no formation to spare, the army builds its own relays as it reaches them and waits
+ // there, eating, until freight has stocked them (what the engine's own logistics does).
+ const assignments=built.assignments.map((a,i)=>a??(selfBuild&&forms.length?{builder:forms[0].id,self:true,from:path[0],marchDays:relays0[i].atDay,startDay:0,readyDay:relays0[i].atDay+buildDays}:null));
+ const builderProblems=built.problems;
+ const selfLine=assignments.some(a=>a?.self);
+ let extra=new Map(),result=null;
+ for(let pass=0;pass<4;pass++){
+  const problems=[...placed.problems,...(selfBuild&&forms.length?[]:builderProblems)];
+  if(selfLine&&placed.demand*md>=s.rules.edgeFreight){const r=relays0[assignments.findIndex(a=>a?.self)];problems.push({kind:"self-build-starves",hex:r.hex,text:"No spare formation can build the relay at "+r.hex+"; the army would have to build it and wait there, eating "+fmt(placed.demand*md)+" rations a month, more than the "+fmt(s.rules.edgeFreight)+" a month freight can bring"})}
+  const stops=base.map(st=>{const need=st.baseNeed+(extra.get(st.hex)??0),capacity=st.existing?st.siteCapacity:Math.max(MODULE,Math.ceil(need/MODULE)*MODULE);return {...st,need,capacity,cost:st.existing?0:M.constructionCost(capacity)}});
+  for(const st of stops)if(st.existing&&st.need>st.capacity)problems.push({kind:"stop-capacity",site:st.site,text:"Depot "+st.site+" can store "+fmt(st.capacity)+", short of the "+fmt(st.need)+" refill the army needs there"});
+  const relays=stops.filter(x=>!x.existing);
+  // Funds: relays are paid in build order; each waits for the SP to be issued if need be.
+  const f=funds(s,actor);let spent=L?.sp.get(actor)??0;
+  relays.forEach((r,i)=>{const a=assignments[i];spent+=r.cost;const pay=fundedMonth(f,spent),ready=a?Math.ceil(a.readyDay/md):Infinity;r.builder=a;r.fundedMonth=pay;r.openMonth=Math.max(ready,pay);
+   if(pay===Infinity)problems.push({kind:"insufficient-sp",hex:r.hex,cost:r.cost,text:actor+" has no military SP income to pay "+fmt(r.cost)+" SP for the relay at "+r.hex})});
+  const openMonth=stops.map(x=>x.existing?0:x.openMonth);
+  // The whole line must be fed from somewhere: source stock and production over the horizon.
+  const supply=sum(stops,x=>x.stock+x.production*maxMonths),demandAll=sum(stops,x=>x.need);
+  if(supply<demandAll)problems.push({kind:"source-stock",need:demandAll,available:supply,text:"Stops on the line hold and produce "+fmt(supply)+" over "+maxMonths+" months, short of the "+fmt(demandAll)+" the relays need"});
+  let fr={done:stops.map(()=>0),moves:[],bottleneck:false,local:null};
+  if(!problems.length){fr=scheduleFreight(s,path,stops,openMonth,maxMonths,L);
+   const late=stops.filter((x,k)=>fr.done[k]===null);if(late.length)problems.push({kind:"horizon",stops:late.map(x=>x.hex),text:"Freight cannot stock "+late.map(x=>x.hex).join(", ")+" within "+maxMonths+" months under the shared edge cap"})}
+  stops.forEach((x,k)=>{x.openMonth=openMonth[k];x.commissionedMonth=fr.done[k]});
+  const feasible=!problems.length,months=Math.ceil(cand.mp/s.rules.movement);let departure=null,arrival=null,waits=new Map();
+  if(feasible&&!selfLine){const p=Math.max(0,...fr.done),st=Math.max(0,...stops.map((x,k)=>fr.done[k]-Math.floor(x.atDay/md)));departure={protected:p,staged:st};arrival={protected:p+months,staged:st+months}}
+  else if(feasible){ // The army leaves now and waits at each self-built relay until it is stocked.
+   let day=0,prev=0;for(const x of stops){day+=x.atDay-prev;prev=x.atDay;if(x.builder?.self&&x.commissionedMonth*md>day){waits.set(x.hex,x.commissionedMonth*md-day);day=x.commissionedMonth*md}}
+   day+=cand.mp-prev;departure={protected:0,staged:0};arrival={protected:Math.ceil(day/md),staged:Math.ceil(day/md)}}
+  result={route:cand.id,path,days:cand.mp,edges:path.length-1,carryDays:placed.carry,demandPerDay:placed.demand,feasible,problems,selfBuilt:selfLine,
+   stops:stops.map(x=>({hex:x.hex,site:x.site,existing:x.existing,atDay:x.atDay,need:x.need,stock:x.stock,capacity:x.capacity,modules:x.existing?0:x.capacity/MODULE,costSP:x.cost,builder:x.builder??null,fundedMonth:x.fundedMonth??0,openMonth:x.openMonth,commissionedMonth:x.commissionedMonth,waitDays:waits.get(x.hex)??0})),
+   relaysToBuild:relays.length,constructionSP:sum(relays,x=>x.cost),freight:fr.moves,sharedBottleneck:fr.bottleneck,departure,arrival,_local:fr.local};
+  // Waiting at a relay eats rations there too: add them to the relay's stock and replan.
+  const next=new Map([...waits].map(([h,d])=>[h,placed.demand*d]));
+  if(!feasible||[...next].every(([h,q])=>(extra.get(h)??0)>=q))break;
+  for(const [h,q] of next)extra.set(h,Math.max(extra.get(h)??0,q));
+ }
+ return result;
 }
 
 // Plan one army's move: every lawful P04 candidate is scheduled and the earliest protected
 // arrival wins. A shared ledger, when given, is updated with the winning line's freight.
-function plan(s,{actor,from,to,groups=[],builders=null,buildDays=0,bufferDays=0,maxMonths=24,ledger:L=null,k=3}={}){
+function plan(s,{actor,from,to,groups=[],builders=null,buildDays=0,bufferDays=0,maxMonths=24,ledger:L=null,k=3,selfBuild=true}={}){
  ok(Number.isInteger(buildDays)&&buildDays>=0&&Number.isInteger(bufferDays)&&bufferDays>=0,"buildDays and bufferDays must be whole days");
  ok(!groups.some(id=>L?.groups.has(id)),"a formation is already committed to another line in this plan");
  const o=R.options(s,{actor,from,to,groups,k,permissions:true}),forms=groups.map(id=>{const x=s.groups.find(g=>g.id===id);return {id,demandPerDay:S.demand(s,x),stock:x.stock??0,capacity:x.capacity??0}});
- const lines=o.candidates.map(c=>scheduleCandidate(s,actor,c,forms,{builders,buildDays,bufferDays,maxMonths,ledger:L}));
+ const lines=o.candidates.map(c=>scheduleCandidate(s,actor,c,forms,{builders,buildDays,bufferDays,maxMonths,ledger:L,selfBuild}));
  const feasible=lines.filter(l=>l.feasible).sort((a,b)=>a.arrival.protected-b.arrival.protected||a.constructionSP-b.constructionSP||a.days-b.days);
  const best=feasible[0]??null;
  if(best&&L&&best._local){for(const [m,es] of best._local.months)for(const [e,q] of es)commit(L,m,e,q);for(const [h,q] of best._local.sites)promise(L,h,q);for(const id of groups)L.groups.add(id);L.sp.set(actor,(L.sp.get(actor)??0)+best.constructionSP);for(const x of best.stops)if(x.builder)L.groups.add(x.builder.builder)}
  for(const l of lines)delete l._local;
  const blockers=o.blockers.length?o.blockers:best?[]:[{kind:"unsupplied",text:"No lawful candidate can be supplied: "+[...new Set(lines.flatMap(l=>l.problems.map(p=>p.kind)))].join(", ")}];
- return {schema:"EVS-supply-schedule-v1",actor,from,to,groups,assumptions:{buildDays,bufferDays,maxMonths,edgeFreight:s.rules.edgeFreight,freightRange:s.rules.freightRange,module:MODULE,modulePriceSP:M.constructionCost(MODULE)},
+ return {schema:"EVS-supply-schedule-v1",actor,from,to,groups,assumptions:{buildDays,bufferDays,maxMonths,selfBuild,edgeFreight:s.rules.edgeFreight,freightRange:s.rules.freightRange,module:MODULE,modulePriceSP:M.constructionCost(MODULE)},
   best:best?best.route:null,lines,permissionRoutes:o.permissionRoutes.map(r=>({id:r.id,needs:r.needs,days:r.mp})),blockers,
-  notes:["Read-only plan: no depots, freight or orders are created and nothing is reserved in the campaign.","Construction time beyond the builder's march is the scenario assumption buildDays (engine rule: 0). Relays are fed from the stop before them; freight through an unbuilt relay is not assumed.","Mobilising new formations as builders is not modelled; only existing formations outside the marching army build."]};
+  notes:["Read-only plan: no depots, freight or orders are created and nothing is reserved in the campaign.","Construction time beyond the builder's march is the scenario assumption buildDays (engine rule: 0). Relays are fed from the stop before them; freight through an unbuilt relay is not assumed.","Builders are existing formations outside the marching army; with none to spare, the army builds its own relays and waits at each until it is stocked (selfBuild). Mobilising new builders is not modelled."]};
 }
 // Several moves competing for the same corridors, planned in the order given.
 function planMany(s,requests,opts={}){const L=ledger();return requests.map(r=>plan(s,{...opts,...r,ledger:L}))}
