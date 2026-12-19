@@ -137,10 +137,31 @@ function create(host,hooks){
   packing(p,d,scope);let r=d.rosters[scope.id];if(!r)return;
   table(p,["Side","Profile","Items","Known points"],r.lines.map(x=>[x.side,x.profile,x.items,x.points]));pre(details(p,"Roster totals and unrepresented residuals"),{points:r.points,residuals:r.residuals,notes:r.notes});btn(p,"Export tabletop roster",()=>{const n=r.residuals.reduce((a,x)=>a+x.quantity,0);if(n&&!root.confirm(n+" physical troops are not represented on this roster (left over or needing a manual line). Export anyway?"))return;download(activeId+"-"+scope.id+"-roster.json",r)});
   setupPacket(p,d,r);
+  quickResult(p,d,scope,r);
   let box=details(p,"Record tabletop outcome"),pos=select(box,"Field possession",[["","Unresolved"],["0","Side 0"],["1","Side 1"]]),status=field(box,"Field status / evidence"),rem=[];
   for(let l of r.lines)rem.push([l.id,number(box,l.profile+" removed (not deaths)",0,l.items)]);
   let reports=assessment(box,d.fates.manifest,r.lines.flatMap(l=>l.members.map(x=>({...x,lineId:l.id})))),residuals=assessment(box,d.fates.manifest,r.residuals),withdraw=area(box,"Withdrawal records (optional canonical JSON array)",[]);
   btn(box,"Record explicit tabletop result",()=>draft({kind:"tabletop",scope:scope.id,event:{fieldPossession:pos.value===""?null:Number(pos.value),fieldStatus:status.value,removals:rem.map(([lineId,x])=>({lineId,removed:integer(x)})),reports:reports(),residualReports:residuals(),withdrawals:JSON.parse(withdraw.value)}},"Record outcome? Unreported physical members remain unavailable."));
+ }
+ // P15: enter the table's totals per side once; the campaign records, finalizes and previews the
+ // one-time settlement in a single step (cancel discards all of it).
+ function quickResult(p,d,scope,r){
+  const R=E.module("./battle_result.cjs"),tot=R.totals(d.fates.manifest,r),rb=w.state.roster.battles.find(x=>x.id===activeId);
+  let box=details(p,"Quick result: record totals and settle"),pos=select(box,"Quick field possession",[["","Unresolved"],["0","Side 0 holds the field"],["1","Side 1 holds the field"]]),ev=field(box,"Quick result evidence","Tabletop game result");
+  const inputs=[0,1].map(side=>{const t=tot[side],name=rb?.sides?.[side]?.join(", ")??"Side "+side;put(box,"h4","Side "+side+" · "+name+" · engaged "+Object.entries(t).map(([k,v])=>v.toLocaleString("en-US")+" "+k).join(", "));
+   const x={};for(const [k,label] of [["dead","Personnel killed"],["wounded","Personnel wounded"],["captured","Personnel captured"],["missing","Personnel missing"]])if(t.personnel)x[k]=number(box,label+" (side "+side+")",0,t.personnel);
+   if(t.creature)x.creaturesDead=number(box,"Mounts/creatures killed (side "+side+")",0,t.creature);if(t.hardware)x.hardwareDestroyed=number(box,"Hardware destroyed (side "+side+")",0,t.hardware);
+   x.survivors=select(box,"Other engaged troops (side "+side+")",[["ready","Ready"],["regrouping","Regrouping"],["unassessed","Leave unassessed"]]);return x});
+  const reserves=check(box,"Uncommitted reserves return ready");reserves.checked=true;
+  btn(box,"Record result and preview settlement",()=>{requireRef();const {C:Cx,ledger,refs}=ctx();
+   const sides=inputs.map(x=>Object.fromEntries(Object.entries(x).filter(([k])=>k!=="survivors").map(([k,v])=>[k,integer(v)]))),q=R.quick(d.fates.manifest,r,{sides,survivors:inputs.map(x=>x.survivors.value)});
+   let next=C().draft(w,activeId,{kind:"tabletop",scope:scope.id,event:{fieldPossession:pos.value===""?null:Number(pos.value),fieldStatus:ev.value,removals:[],reports:q.reports,residualReports:q.residualReports,withdrawals:[]}},refs),f=()=>next.drafts.find(x=>x.id===activeId).fates;
+   if(f().scopes.some(x=>x.status==="open"))return hooks.commit(next,"Result recorded for "+scope.id+"; record the other open scopes, then settle.");
+   if(!f().reserveAssessed)next=C().draft(next,activeId,{kind:"reserves",event:{reports:reserves.checked?f().manifest.components.filter(c=>c.scope==="reserve").map(c=>({componentId:c.id,counts:{ready:c.quantity},evidence:"Uncommitted reserve returns ready"})):[]}},refs);
+   next=C().draft(next,activeId,{kind:"finalize"},refs);
+   const custody=Object.fromEntries(f().rows.filter(x=>x.counts.captured).map(x=>[x.componentId,"unknown"]));
+   hooks.preview(Cx.settle(next,ledger,refs,activeId,custody,{}),"Quick result for "+activeId+": recorded, finalized and settled once. Captives are held in unknown custody at the battlefield; reassign them with prisoner orders if needed.");
+  });
  }
  function tactical(p,d){
   let m=d.fates.manifest,{M,A,Q}=C().tactical(m.config),session=d.transcript?M.replay(d.transcript):M.create(m.config),v=M.view(session);
