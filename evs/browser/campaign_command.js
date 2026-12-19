@@ -114,14 +114,17 @@ function report(w,id=null){
  }
  return rows
 }
-function execute(w,only=null,hooks=null,{stopOnContact=false}={}){
+// On the shared calendar, operations of equal priority act in formation-id order within a day,
+// so the outcome never depends on which operation was created first.
+const firstId=o=>o.members.map(m=>m.id).sort()[0]??o.id;
+function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null}={}){
  assert(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let current=w,results=[],issues=[],commands=0,contact=stopOnContact?S().contacts(w.state)[0]:null;
  const halt=()=>!!contact||!!hooks?.stop();
  const checkContact=()=>{if(stopOnContact)contact=S().contacts(current.state)[0]??null;return !!contact};
  const push=(o,id,action)=>{results.push(o.name+" · "+id+" — "+action)};
  function apply(o,e){current=E.order(current,{...e,reason:"Campaign command "+o.id+" ("+o.kind+"): "+o.name});commands++}
  function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(d.stock,g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
- operations: for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0))){
+ operations: for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0)||(capOf?firstId(a).localeCompare(firstId(b)):0))){
   for(let m of (hooks?.members?hooks.members(current,o):o.members)){
    if(halt())break operations;
    let s=current.state,a=by(o.kind==="mobilize"?s.sites:s.groups,m.id);if(!a||a.owner!==m.owner){issues.push(o.name+" · "+m.id+": participant missing or changed ownership");continue}
@@ -144,6 +147,9 @@ function execute(w,only=null,hooks=null,{stopOnContact=false}={}){
     // Local refills only; no automatic freighting, treaties or fictional stocks.
     if(!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
     let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt())break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);
+     // Shared calendar (P06): march only up to today's march day; the rest waits for later days.
+     if(capOf&&!p.arrived&&!p.retreat&&!p.problem&&p.segment?.length){const lim=capOf(m.id);let t=a.marchDays,at=a.hex,k=0;for(const h of p.segment){const c=S().edge(s,at,h);if(t+c>lim)break;t+=c;at=h;k++}
+      if(k<p.segment.length){if(!k)break;p={...p,segment:p.segment.slice(0,k),spent:t-a.marchDays,waypoint:null}}}
      if(p.arrived){push(o,m.id,"At objective "+a.hex);break}
      if(p.retreat){apply(o,{kind:"retreat",group:m.id,to:p.retreat});push(o,m.id,"Retreated to "+p.retreat);if(checkContact())break operations;continue}
      if(p.problem){issues.push(o.name+" · "+m.id+": "+p.problem);break}
@@ -159,6 +165,39 @@ function execute(w,only=null,hooks=null,{stopOnContact=false}={}){
   }
  }
  return {next:current,commands,results,issues,...(contact?{contact}:{})}
+}
+// One deterministic month for all ordered formations (P06 shared calendar). Operations are
+// first worked out in priority order. If no marching formation passed within one hex of a hostile
+// one, that single run stands. Otherwise the month is replayed day by day:
+// on each march day every formation may march only up to that day (in priority order within the
+// day; equal priorities in formation-id order), so armies move side by side and meet where and when their timings bring them together,
+// not where the processing order put them. Unused march days stay available after a stop.
+function mayMeet(s,r){
+ // Hexes each formation held during the single pass: where it started and every hex it marched
+ // through. Hostile formations whose hexes come within one hex of each other may have met at a
+ // different time than the processing order suggests, so only then is the day-by-day replay run.
+ const held=new Map(s.groups.filter(g=>S().present(s,g)).map(g=>[g.id,new Set([g.hex])])),moved=new Set();
+ for(const e of r.events.slice(s.events.length)){const h=held.get(e.group);if(!h)continue;const xs=e.kind==="march"?e.traversed??[]:e.kind==="retreat"?[e.to]:[];if(xs.length)moved.add(e.group);for(const x of xs)h.add(x)}
+ if(!moved.size)return false;const owner=new Map(s.groups.map(g=>[g.id,g.owner]));
+ for(const a of moved)for(const [b,hb] of held){if(a===b||rel(s,owner.get(a),owner.get(b))!=="hostile")continue;
+  for(const x of held.get(a))for(const y of hb)if(distance(x,y)<=1)return true}
+ return false;
+}
+function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true}={}){
+ if(!chronology||S().contacts(w.state).length)return executeOnce(w,only,hooks,{stopOnContact});
+ const first=executeOnce(w,only,hooks,{stopOnContact});if(!mayMeet(w.state,first.next.state))return {...first,calendar:{mode:"single pass",days:null,meeting:null}};
+ hooks?.reset?.();let cur=w,commands=0,results=[],issues=[],meeting=null,day=0;const marched=new Map();
+ for(day=1;day<=w.state.rules.monthDays;day++){
+  const r=executeOnce(cur,only,hooks,{stopOnContact,capOf:()=>day});commands+=r.commands;
+  for(const e of r.next.state.events.slice(cur.state.events.length))if(e.kind==="march"&&e.traversed?.length){const g=r.next.state.groups.find(x=>x.id===e.group);marched.set(e.group,{hex:g.hex,day:g.marchDays})}
+  for(const x of r.results)if(!/ — Marched /.test(x)&&!results.includes(x))results.push(x);{const key=x=>x.split(": ")[0],fresh=new Set(r.issues.map(key));issues=issues.filter(x=>!fresh.has(key(x)));for(const x of r.issues)if(!issues.includes(x))issues.push(x)}
+  cur=r.next;const c=S().contacts(cur.state);if(c.length&&!meeting){meeting={day,hex:c[0].hex,groups:c[0].groups};if(stopOnContact)break}
+  if(hooks?.stop?.())break;
+ }
+ for(const [id,m] of [...marched].sort((a,b)=>a[0].localeCompare(b[0])))results.push(id+" — Marched to "+m.hex+" (march day "+m.day+")");
+ if(meeting)results.unshift("Shared calendar: "+meeting.groups.join(" and ")+" meet at "+meeting.hex+" on march day "+meeting.day+(stopOnContact?"; all formations stop at that day":""));
+ const out={next:cur,commands,results,issues,calendar:{mode:"day by day",days:Math.min(day,w.state.rules.monthDays),meeting}};
+ if(stopOnContact&&meeting)out.contact={hex:meeting.hex,groups:meeting.groups};return out;
 }
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
 root.EVSCommand=Object.freeze({kinds,labels,data,validate,createCoalition,add,pause,remove,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
