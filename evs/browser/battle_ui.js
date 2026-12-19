@@ -21,7 +21,7 @@ function create(host,hooks){
  function requireRef(){if(!w||locked||w.actor!==null)throw Error("Switch to referee and finish any preview first")}
  function commit(candidate,label){requireRef();if(root.confirm(label)){hooks.commit(candidate,label)}}
  function draft(action,label){requireRef();let next=C().draft(w,activeId,action,ctx().refs);commit(next,label)}
- function download(name,obj){let url=URL.createObjectURL(new Blob([typeof obj==="string"?obj:J(obj)],{type:typeof obj==="string"?"text/html":"application/json"})),a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ function download(name,obj){let url=URL.createObjectURL(new Blob([typeof obj==="string"?obj:J(obj)],{type:typeof obj!=="string"?"application/json":/\.csv$/.test(name)?"text/csv":"text/html"})),a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  function table(p,headers,rows){let t=put(p,"table"),h=put(t,"thead"),r=put(h,"tr");headers.forEach(x=>put(r,"th",x));let b=put(t,"tbody");rows.forEach(row=>{let z=put(b,"tr");row.forEach(x=>{let c=put(z,"td");if(typeof x==="object"&&x!==null)c.append(x);else c.textContent=String(x??"—")})});return t}
  function reserve(p,evidence){requireRef();const {C,ledger,refs}=ctx();let q=C.battleOrder(w,ledger,refs,p.request,p.groups,p.componentGroups,evidence||undefined);activeId=q.manifest.battleId;scopeId="main";hooks.preview(C.startDraft(q.trial,activeId),"Reserve battle "+activeId+"\n"+J({scopes:q.manifest.scopes,physical:B().physicalTotals(q.manifest),components:q.manifest.components.map(c=>({side:c.side,profile:c.profile,quantity:c.quantity,scope:c.scope,group:p.componentGroups[c.id]}))}));}
  function setup(p){
@@ -118,17 +118,25 @@ function create(host,hooks){
   btn(box,"Preview roster",()=>{let r=P.pack(m,scope.id,ctx().refs,JSON.parse(plan.value));E.module("./unified_roster.cjs").validateRosterRoles(w.state.roster,m,r,ctx().refs);output.replaceChildren();pre(output,r)});
   btn(box,"Keep roster in battle draft",()=>draft({kind:"pack",scope:scope.id,plan:JSON.parse(plan.value)},"Keep validated roster?"));box.append(output);
  }
+ // Setup packet (P14): one printable / CSV / JSON packet per scope from the validated roster or LB
+ // allocation. Table scale (or a points target) is a gameplay parameter for the packet only.
+ function packetContext(d){const m=d.fates.manifest,rb=w.state.roster.battles.find(x=>x.id===activeId),h=w.state.hexes.find(x=>x.id===m.location);
+  return {sides:[0,1].map(i=>rb?.sides?.[i]?.length?rb.sides[i].join(" + "):"Side "+i),terrain:h?.terrain??null,date:root.document?.getElementById?.("date")?.textContent??null}}
+ function setupPacket(p,d,r){
+  const T=E.module("./tabletop_packet.cjs"),lb=!r,unit=lb?"counter":r.system==="SBG"?"model":"company",box=put(p,"div");box.className="roster-sheet-tools";
+  put(box,"h4","Setup packet"+(lb?"":" — 1 "+unit+" on the table per N campaign "+T.plural(unit)));
+  let scaleIn=lb?null:number(box,"Table scale N",1,100000,1),pts=lb?null:number(box,"…or fit the larger side to points (0 = use scale)",0,1000000,0),keep=lb?null:check(box,"Keep at least one of every profile");if(keep)keep.checked=true;
+  const make=()=>{const ctx=packetContext(d);if(lb)return T.packet(d.fates.manifest,null,{context:ctx});const target=integer(pts,0);return T.tabletop(d.fates.manifest,r,{scale:integer(scaleIn,1),targetPoints:target||undefined,keepEveryProfile:keep.checked,context:ctx})};
+  const warnResidual=x=>{const n=x.sides.reduce((a,s)=>a+(s.totals.residualTroops??s.totals.unrepresented??0),0);return !n||root.confirm(n+" physical troops are not represented in this packet (listed on the sheet). Continue?")};
+  btn(box,"Print setup sheet",()=>{const x=make();if(!warnResidual(x))return;const html=T.html(x),win=root.open?.("","_blank");if(!win){download(activeId+"-"+x.scope+"-setup.html",html);return}win.document.write(html);win.document.close();win.focus();win.print?.();hooks.message("Setup sheet opened"+(x.system==="LB"?"":" at 1:"+x.scale)+".")});
+  btn(box,"Download setup CSV",()=>{const x=make();download(activeId+"-"+x.scope+"-setup.csv",T.csv(x))});
+  btn(box,"Download setup packet (JSON)",()=>{const x=make();download(activeId+"-"+x.scope+"-setup.json",x)});
+  if(!lb){const preview=put(box,"p");btn(box,"Preview table counts",()=>{const x=make();preview.textContent="1:"+x.scale+" · "+x.sides.map(s=>(x.context.sides[s.side])+": "+s.totals.tableItems+" "+T.plural(unit)+", "+s.totals.tablePoints+" pts"+(s.totals.unpricedLines?" + "+s.totals.unpricedLines+" unpriced":"")).join(" · ")})}
+ }
  function tabletop(p,d,scope){
   packing(p,d,scope);let r=d.rosters[scope.id];if(!r)return;
   table(p,["Side","Profile","Items","Known points"],r.lines.map(x=>[x.side,x.profile,x.items,x.points]));pre(details(p,"Roster totals and unrepresented residuals"),{points:r.points,residuals:r.residuals,notes:r.notes});btn(p,"Export tabletop roster",()=>{const n=r.residuals.reduce((a,x)=>a+x.quantity,0);if(n&&!root.confirm(n+" physical troops are not represented on this roster (left over or needing a manual line). Export anyway?"))return;download(activeId+"-"+scope.id+"-roster.json",r)});
-  // Printable sheet. Table scale is an explicit gameplay parameter for the tabletop only; the campaign roster stays 1:1.
-  const sheet=put(p,"div");sheet.className="roster-sheet-tools";const scaleIn=number(sheet,"Table scale: 1 "+(scope.system==="SBG"?"model":"company")+" on the table per",1,100000,1);
-  btn(sheet,"Print roster sheet",()=>{const k=integer(scaleIn,1),esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),unit=scope.system==="SBG"?"Models":"Companies";
-   const side=i=>{const g=new Map();for(const l of r.lines.filter(l=>l.side===i)){const key=l.profile+"|"+(l.options??"");const x=g.get(key)??{profile:l.profile,options:l.options,items:0,points:l.points===null?null:0};x.items+=l.items;if(x.points!==null)x.points=l.points===null?null:x.points+l.points;g.set(key,x)}const ls=[...g.values()];const rows=ls.map(l=>{const t=Math.max(1,Math.round(l.items/k));return "<tr><td>"+esc(l.profile)+"</td><td>"+esc(l.options??"")+"</td><td class=n>"+l.items+"</td><td class=n>"+t+"</td><td class=n>"+(l.points===null?"—":Math.round(l.points/l.items*t))+"</td></tr>"}).join("");
-    const total=ls.reduce((a,l)=>a+(l.points===null?0:Math.round(l.points/l.items*Math.max(1,Math.round(l.items/k)))),0);
-    return "<h2>Side "+i+"</h2><table><thead><tr><th>Profile</th><th>Options</th><th class=n>Campaign "+unit.toLowerCase()+" (1:1)</th><th class=n>On table</th><th class=n>Points on table</th></tr></thead><tbody>"+rows+"</tbody><tfoot><tr><td colspan=4>Total</td><td class=n>"+total+"</td></tr></tfoot></table>"};
-   const res=r.residuals.reduce((a,x)=>a+x.quantity,0),html="<!doctype html><meta charset=utf-8><title>"+esc(activeId)+" roster</title><style>body{font:13px system-ui;margin:24px;color:#111}table{border-collapse:collapse;width:100%;margin-bottom:18px}th,td{border:1px solid #999;padding:4px 6px;text-align:left}.n{text-align:right}tfoot td{font-weight:700}h1{font-size:18px}p{color:#444}</style><h1>"+esc(activeId)+" · "+esc(scope.system)+" roster · hex "+esc(d.fates.manifest.location)+"</h1><p>Table scale 1:"+k+" (gameplay parameter; rounded per represented profile, minimum one; campaign roster stays 1:1. Do not feed these scaled counts directly into campaign casualty records.) "+(res?res+" physical troops are not on this roster and need a referee ruling.":"Every committed troop is represented.")+"</p>"+side(0)+side(1)+"<p>"+esc(r.notes.join(" "))+"</p>";
-   const win=root.open("","_blank");if(!win){download(activeId+"-"+scope.id+"-roster.html",html);return}win.document.write(html);win.document.close();win.focus();win.print?.()});
+  setupPacket(p,d,r);
   let box=details(p,"Record tabletop outcome"),pos=select(box,"Field possession",[["","Unresolved"],["0","Side 0"],["1","Side 1"]]),status=field(box,"Field status / evidence"),rem=[];
   for(let l of r.lines)rem.push([l.id,number(box,l.profile+" removed (not deaths)",0,l.items)]);
   let reports=assessment(box,d.fates.manifest,r.lines.flatMap(l=>l.members.map(x=>({...x,lineId:l.id})))),residuals=assessment(box,d.fates.manifest,r.residuals),withdraw=area(box,"Withdrawal records (optional canonical JSON array)",[]);
@@ -178,7 +186,7 @@ function create(host,hooks){
   let sc=select(p,"Battle scope",f.scopes.map(x=>[x.id,x.id+" · "+x.system+" · "+x.status]),scopeId);if(!sc.value)sc.value=f.scopes[0].id;scopeId=sc.value;sc.addEventListener("change",()=>{scopeId=sc.value;render()});
   let scope=f.scopes.find(x=>x.id===scopeId);
   if(scope.status==="open"){
-   if(scope.system==="LB"){tactical(p,d);let imp=details(p,"Import native transcript (JSON)"),t=area(imp,"Transcript",{});btn(imp,"Validate and retain transcript",()=>draft({kind:"transcript",document:JSON.parse(t.value)},"Import validated transcript?"))}
+   if(scope.system==="LB"){tactical(p,d);if(d.fates.manifest.config)setupPacket(p,d,null);let imp=details(p,"Import native transcript (JSON)"),t=area(imp,"Transcript",{});btn(imp,"Validate and retain transcript",()=>draft({kind:"transcript",document:JSON.parse(t.value)},"Import validated transcript?"))}
    else tabletop(p,d,scope);
    let cancel=details(p,"Cancel this unplayed scope"),reports=assessment(cancel,m,m.components.filter(c=>c.scope===scope.id).map(c=>({componentId:c.id,quantity:c.quantity})));btn(cancel,"Cancel scope with explicit fates",()=>draft({kind:"cancel-scope",scope:scope.id,event:{reports:reports()}},"Cancel this scope? Unreported assets remain unassessed."));
   }
