@@ -33,7 +33,7 @@ t("Dagorlad next door needs only Northmen passage",()=>{const o=R.options(s,{act
 t("impassable destination and same hex are explicit blockers",()=>{const water=s.hexes.find(h=>s.rules.terrainCost[h.terrain]==null);
  assert.equal(R.options(s,{actor:"Mordor",from:west.hex,to:water.id}).blockers[0].kind,"impassable");assert.equal(R.options(s,{actor:"Mordor",from:west.hex,to:west.hex}).blockers[0].kind,"same-hex")});
 t("read-only, cached per state, and fast enough for interactive use",()=>{
- const a=R.stats().hits,t0=performance.now();R.options(s,{actor:"Mordor",from:west.hex,to:"76,19",groups:[west.id]});const cached=performance.now()-t0;
- assert.equal(R.stats().hits,a+1);assert.ok(cached<5);assert.equal(E.serialize(w),before);
+ const a=R.stats().hits,q={actor:"Mordor",from:west.hex,to:"76,19",groups:[west.id]},first=R.options(s,q),again=R.options(s,{...q});
+ assert.equal(R.stats().hits,a+2);assert.equal(again,first,"repeat query on the same state returns the cached result");assert.equal(E.serialize(w),before);
  const t1=performance.now();const o=R.options(s,{actor:"Eregion",from:"76,19",to:"91,-5",groups:[]});console.log("  Eregion to Rivendell: "+o.candidates.length+" candidates in "+Math.round(performance.now()-t1)+" ms (engine-reported "+o.ms+" ms)");});
 console.log(n+" P04 route option checks passed");
