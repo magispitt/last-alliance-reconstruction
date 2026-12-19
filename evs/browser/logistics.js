@@ -227,6 +227,13 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
  if(rounds>24){issues.push(id+": shipment pass limit reached; preview again this month");x.stopped=true}
  return cur
 }
+// Carried rations cover the whole remaining march, idle days at month ends included, and the rest
+// of the arrival month (P08 finite-march rule).
+function finiteCarry(s,g,p){
+ const cap=Math.min(s.rules.monthDays,s.rules.movement-g.spent+g.marchDays),md=s.rules.monthDays;let used=g.marchDays,t=0;
+ for(let i=1;i<p.path.length;i++){const c=p.tree.cost(p.path[i-1],p.path[i]);if(c==null)return false;if(used+c>cap){t+=md-used;used=0}t+=c;used+=c}
+ return g.stock>=S().demand(s,g)*(t+md-used);
+}
 function adjust(w,o,g,p,x){
  if(o.infrastructureReady)return infrastructureLeg(w,o,g,p,x);if(o.constructionProject)return constructionLeg(w,o,g,p,x);
  const cfg=data(w);if(!cfg.enabled||!cfg.build||o.autoLoad===false||!p.path||!p.tree||p.arrived||p.retreat||p.contact||p.problem&&!p.problem.startsWith("Supply gap"))return p;
@@ -236,6 +243,11 @@ function adjust(w,o,g,p,x){
  // Earlier legs still use the regular relay planner and every march still
  // goes through EVS.order. This also allows the automatic battle handoff.
  if(x.stopOnContact&&o.kind==="attack"&&o.radius===0&&!p.problem&&p.segment?.at(-1)===o.target.id&&g.stock>=S().demand(w.state,g)*Math.max(0,w.state.rules.monthDays-g.marchDays))return p;
+
+ // P08: a finite march (no promise of indefinite provisioning at the destination) may make its
+ // final leg on carried rations when they cover the march and the rest of this month. Holding
+ // short of the goal would eat the same rations without reaching it.
+ if(o.finiteMarch&&!p.problem&&p.path?.length>1&&p.path.at(-1)===o.target?.id&&finiteCarry(w.state,g,p))return p;
  const s=w.state,z=index(s),demand=z.gDem(g),allowed=members(w,g,o),limit=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays,Math.floor(g.stock/demand));
  if(!demand||x.remaining<=0||limit<=0)return p;
  const connect=connector(w,g,allowed),startDist=C.distance(g.hex,p.stage),q0=z.hex.get(g.hex),max=Math.floor(limit/Math.min(...Object.values(s.rules.terrainCost).filter(n=>n>0),s.rules.roadCost));
