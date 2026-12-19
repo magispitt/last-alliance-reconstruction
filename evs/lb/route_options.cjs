@@ -77,7 +77,9 @@ function describe(s,g,actor,path,forms,sites,rules){
  // Finite transit: each formation must carry the longest unsupported stretch; sites on the way
  // must hold enough to top everyone up. A screen, not a schedule: no freight or construction.
  const transit=forms.map(f=>{const need=f.demandPerDay*longest;return {id:f.id,need,canCarry:f.capacity,carried:f.stock,ok:f.capacity>=need}});
- const refill=stops.slice(stops[0]?.atDay===0?1:0).map(st=>({site:st.site,stock:st.stock,need:Math.min(demand*longest,sum(forms,f=>f.capacity))}));
+ // Each stop past the origin must replace what was eaten since the previous one (capped by what
+ // the formations can hold); the final hex is the destination, not a stop on the way.
+ const refill=[];for(let i=0;i<stops.length;i++){const st=stops[i];if(st.atDay===0||st.hex===path.at(-1))continue;const since=st.atDay-(i?stops[i-1].atDay:0);refill.push({site:st.site,stock:st.stock,need:Math.min(demand*since,sum(forms,f=>f.capacity))})}
  // Staging at the destination: sustained monthly need vs local production plus one freight
  // corridor (engine edge cap) from the nearest producing friendly site within freight range.
  const end=path.at(-1),local=sites.get(end)?.production??0,need=demand*monthDays;

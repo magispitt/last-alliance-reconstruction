@@ -2,7 +2,7 @@
 // P04 route and supply options on the real S.A. 1693 opening (v81a). Read-only planner checks.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const root={};
-for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","data-opening.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
 const E=root.EVS,S=E.context().S,R=E.module("./route_options.cjs"),w=E.open(),s=w.state,before=E.serialize(w);
 let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const mordor=s.groups.filter(g=>g.owner==="Mordor"),west=mordor.find(g=>g.hex==="126,13");
@@ -36,4 +36,11 @@ t("read-only, cached per state, and fast enough for interactive use",()=>{
  const a=R.stats().hits,q={actor:"Mordor",from:west.hex,to:"76,19",groups:[west.id]},first=R.options(s,q),again=R.options(s,{...q});
  assert.equal(R.stats().hits,a+2);assert.equal(again,first,"repeat query on the same state returns the cached result");assert.equal(E.serialize(w),before);
  const t1=performance.now();const o=R.options(s,{actor:"Eregion",from:"76,19",to:"91,-5",groups:[]});console.log("  Eregion to Rivendell: "+o.candidates.length+" candidates in "+Math.round(performance.now()-t1)+" ms (engine-reported "+o.ms+" ms)");});
+t("P02E full-mobilisation opening: every formation reaches every own depot lawfully except the known disconnected regions; transit gaps reported",()=>{
+ const w2=E.open("p02e-v1"),s2=w2.state,before2=E.serialize(w2);let pairs=0,lawful=0,ok=0;const none=new Set(),kinds={};
+ for(const g of s2.groups)for(const d of s2.sites.filter(d=>d.owner===g.owner&&d.hex!==g.hex)){pairs++;const o=R.options(s2,{actor:g.owner,from:g.hex,to:d.hex,groups:[g.id],k:1,permissions:false});
+  if(!o.candidates.length){none.add(g.owner);continue}lawful++;if(o.candidates[0].transit.ok)ok++;for(const b of o.candidates[0].blockers)kinds[b.kind]=(kinds[b.kind]??0)+1}
+ assert.deepEqual([...none].sort(),["Hostile Mountain Men","Lórinand","Northmen"],"only the disconnected home regions lack a lawful internal route");
+ assert.ok(lawful/pairs>0.95);assert.equal(E.serialize(w2),before2);
+ console.log("  "+pairs+" formation-to-own-depot pairs: "+lawful+" lawful, "+ok+" pass the carried-food transit screen; gaps "+JSON.stringify(kinds)+" (forward stocking is P05)")});
 console.log(n+" P04 route option checks passed");
