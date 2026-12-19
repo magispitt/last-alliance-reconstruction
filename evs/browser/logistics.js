@@ -765,7 +765,8 @@ function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnCont
  let risk=cfg.holdDeficit!==false?projectedRisk(cur):[]
  if(risk.length)issues.push("Projected ration deficits after monthly local production/allied draws: "+risk.map(g=>g.id+" "+g.gap).join(", "));
  if(x.stopped)issues.push("Logistics action limit reached. Commit this preview and run another pass before advancing the month.");
- const stopReason=x.stopped?"Logistics preview action limit; run another pass before advancing":cfg.holdDeficit!==false&&risk.length?"Exposed forces or garrisons have projected ration deficits even after eligible local draws; resolve supply or disable the explicit ration hold for referee-approved risk":null;
+ const short=[...risk].sort((a,b)=>b.gap-a.gap||a.id.localeCompare(b.id)),named=short.slice(0,3).map(a=>(a.site?"site ":"")+a.id+" ("+Math.round(a.gap).toLocaleString("en-US")+" short)").join(", ")+(short.length>3?" and "+(short.length-3)+" more":"");
+ const stopReason=x.stopped?"Logistics preview action limit; run another pass before advancing":cfg.holdDeficit!==false&&risk.length?"Ration deficit blocks the month: "+named+". Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk":null;
  return {next:cur,commands:cur.state.events.length-start,results,issues:[...new Set(issues)],stop:!!stopReason,stopReason,risk}
 }
 root.EVSLogistics=Object.freeze({data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
