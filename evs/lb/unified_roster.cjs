@@ -38,7 +38,28 @@ function partition(ledger,options){
 function create(ledger,options){
  ok(txt(options?.assumption)&&["inactive","ready"].includes(options.baseline)&&nat(options.day??0),"explicit baseline readiness assumption required");
  let cohorts=partition(ledger,options),s={schema:"EVS-unified-roster-v1",day:options.day??0,genesis:cp(options),cohorts,lots:cohorts.map(c=>({id:key("baseline",c.id),cohortId:c.id,owner:c.faction,custodian:c.faction,status:c.conditional||c.kind==="administrative"||options.baseline==="inactive"?"inactive":"ready",quantity:c.quantity,origin:"baseline"})),battles:[],plans:[],events:[]};
+ if(options.openingDeployment)deployOpening(s,options.openingDeployment);
  validate(s);return s
+}
+// P02E projection: preserve every baseline cohort, and audit every source-lot
+// allocation independently. No existing ordinary mount funds the draught purchase.
+function deployOpening(s,d){
+ const x=d.draft;
+ ok(x.owner==="Khand"&&x.quantity===2348&&x.priceSP===720&&txt(x.evidence),"unapproved external team");
+ const c={id:cid(x.stockId),stockId:x.stockId,roleStockId:null,faction:x.owner,profile:"draft horse",label:"external draft team",kind:"draft",domain:"creature",quantity:x.quantity,conditional:false,external:true,evidence:x.evidence};
+ ok(!s.cohorts.some(y=>y.id===c.id),"draft already exists");s.cohorts.push(c);
+ const by=new Map(s.cohorts.map(c=>[c.id,c])),used=d.refs.map(()=>0);
+ s.lots=[];
+ function add(rows,location,status){
+  for(const r of rows){ok(txt(r.owner)&&txt(r[location]),"bad P02E deployment");for(const [i,n] of r.parts){
+   const ref=d.refs[i];ok(ref&&pos(n)&&r.owner===ref[1],"bad source deployment");
+   const id=ref[0]===x.stockId?c.id:ref[0],co=by.get(id);ok(co&&co.faction===r.owner,"unknown source cohort");
+   ok(status!=="ready"||(!co.conditional&&co.domain!=="nonfield"&&co.kind!=="administrative"),"conditional/nonfield stock activated");
+   used[i]+=n;s.lots.push({id:key("p02e",i,s.lots.length),cohortId:id,owner:r.owner,custodian:r.owner,status,quantity:n,origin:"p02e-source:"+i,place:(location==="id"?"group:":"site:")+r[location]});
+  }}
+ }
+ add(d.groups,"id","ready");add(d.fixed,"site","ready");add(d.reserves,"site","inactive");
+ ok(used.every((n,i)=>n===d.refs[i][2]),"source lot not conserved");
 }
 const cohort=(s,id)=>s.cohorts.find(c=>c.id===id),lot=(s,id)=>s.lots.find(l=>l.id===id);
 function validate(s){

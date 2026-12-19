@@ -3,6 +3,7 @@
 const fs=require("node:fs"),path=require("node:path");
 const {link}=require("./static_link.cjs");
 const data={
+  "data-opening.js":["p02e_genesis_input.json"],
   "data-ledger.js": [
     "v47a_lb_reconstruction.json"
   ],
