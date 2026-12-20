@@ -172,8 +172,8 @@ function detailLocation(p,h){
 function quickOrders(p,sel,x){
  if(trial||busy||!w||w.actor&&x.owner!==w.actor)return;
  const actions=node("div",undefined,"quick-orders"),go=(label,kind,values={})=>actions.append(button(label,()=>perform(()=>activateOrder(kind,values)),"quick-action"));
- if(sel.type==="army"){go("March","march",{group:x.id});go("Load food","load",{group:x.id});go("Split","split",{group:x.id});go("Occupy","occupy",{group:x.id})}
- if(sel.type==="site"){go("Recruit","recruit",{site:x.id});go("Form army","form",{site:x.id});go("Send freight","freight",{from:x.id})}
+ if(sel.type==="army"){go("March","march",{group:x.id});go("Load food","load",{group:x.id});go("Split","split",{group:x.id});go("Occupy","occupy",{group:x.id});if(model.s.sites.some(d=>d.hex===x.hex&&d.owner===x.owner))go("Stand down","demobilize",{group:x.id})}
+ if(sel.type==="site"){go("Recruit","recruit",{site:x.id});go("Form army","form",{site:x.id});go("Send freight","freight",{from:x.id});if((model.s.packages??[]).some(p=>p.status==="reserve"&&p.site===x.id))go("Recall reserve","remobilize-package",{});go("Send allied aid","aid",{from:x.id})}
  if(actions.children.length)p.append(actions)
 }
 function groupSupply(p,g,a){
@@ -210,6 +210,7 @@ function details(){
   metrics(p,[["Monthly production",M.fmt(x.production)],["Stock",M.fmt(x.stock)],["Recruitment remaining",M.fmt(x.recruitCap-x.recruited)],["Inactive local assets",M.fmt(a.inactive)]]);meter(p,"Recruitment remaining",x.recruitCap-x.recruited,x.recruitCap,M.fmt(x.recruitCap-x.recruited)+" / "+M.fmt(x.recruitCap));
   row(p,"Location · "+x.hex,model.hexes.get(x.hex)?.terrain??"",{type:"hex",id:x.hex});
   kv(p,[["Fort level",x.fort],["Site ID",x.id],["Opening control",model.openingSites.has(x.id)?model.openingSites.get(x.id)??"Unassigned":"New site"],["Recruitment this month",M.fmt(x.recruited)+" / "+M.fmt(x.recruitCap)],["Ready personnel at site",M.fmt(a.readyPersonnel)],["Release turn",s.genesis.releaseTurn?.[x.owner]??"No restriction"]]);
+  const pk=root.EVSPlay?.reserves?root.EVSPlay.reserves(w).filter(r=>r.site===x.id):[];if(pk.length){const r=section(p,"Reserve packages ("+pk.length+")");for(const z of pk)desc(r,z.id+": "+M.fmt(z.personnel)+" personnel, "+M.fmt(z.creatures)+" animals, "+M.fmt(z.hardware)+" equipment. "+(z.canRecall?"Ready to recall (60-day carry "+M.fmt(z.needSP)+" SP).":"Not yet: "+z.blockers.join("; ")+"."))}
   groupSupply(p,x,a);if(x.evidence)p.append(node("p",x.evidence,"notice"));lots(p,a);return
  }
  title.textContent=x.name;metrics(p,[["Controlled hexes",M.fmt(x.hexes)],["Settlements",x.sites.length],["Armies",x.groups.length],["Ready personnel",M.fmt(x.ready)],["Inactive personnel",M.fmt(x.inactive)]]);

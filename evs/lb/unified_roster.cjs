@@ -223,6 +223,21 @@ function advance(s,e){
 }
 function availability(s){validate(s);return s.cohorts.map(c=>({...cp(c),owners:[...new Set(s.lots.filter(l=>l.cohortId===c.id).map(l=>l.owner))].map(owner=>({owner,counts:Object.fromEntries(["inactive","committed",...B.statuses].map(k=>[k,sum(s.lots.filter(l=>l.cohortId===c.id&&l.owner===owner&&l.status===k),l=>l.quantity)]))}))}))}
 function inspect(s){validate(s);let out=new Map();for(let l of s.lots){let c=cohort(s,l.cohortId),k=key(l.owner,c.domain,l.status),x=out.get(k)??{owner:l.owner,domain:c.domain,status:l.status,quantity:0};x.quantity+=l.quantity;out.set(k,x)}return [...out.values()]}
-function apply(s,ledger,refs,kind,e){switch(kind){case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
+// P03 (owner-approved 2026-12-20): stand a reserve package down or recall it. Whole lots keep their
+// identity; a partial lot becomes a deterministic child with this event as origin. The package tag is a
+// reference to physical lots, not a second inventory. Only ready<->inactive (personnel/hardware) or
+// ready->ready (package animals, which stay fed on the military ledger) is allowed.
+function packageLots(s,e){
+ let t=begin(s,e,"package");ok(Array.isArray(e.moves)&&e.moves.length&&new Set(e.moves.map(m=>m.lotId)).size===e.moves.length&&txt(e.package)&&["stand-down","recall"].includes(e.mode),"explicit package moves required");
+ for(let [i,m] of e.moves.entries()){
+  let l=lot(t,m.lotId),c=l&&cohort(t,l.cohortId),down=e.mode==="stand-down";
+  ok(l&&txt(m.place)&&pos(m.quantity)&&m.quantity<=l.quantity-held(t,l.id)&&!c.conditional&&c.domain!=="nonfield"&&c.kind!=="administrative","package lot unavailable");
+  ok(down?l.status==="ready"&&!l.package:l.package===e.package&&l.status===(c.domain==="creature"?"ready":"inactive"),"invalid package transition");
+  let status=c.domain==="creature"?"ready":down?"inactive":"ready",apply=x=>{x.status=status;x.place=m.place;if(down)x.package=e.package;else delete x.package};
+  if(m.quantity===l.quantity){apply(l);continue}
+  debit(t,l,m.quantity);let n={...l,id:key(e.id,i),quantity:m.quantity,origin:e.id};apply(n);add(t,n);
+ }return finish(t)
+}
+function apply(s,ledger,refs,kind,e){switch(kind){case "package":return packageLots(s,e);case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
 function replay(ledger,refs,document){let s=create(ledger,document.genesis);for(let event of document.events)s=apply(s,ledger,refs,event.kind,event.input);ok(same(s,document),"campaign snapshot/journal mismatch");return s}
 module.exports={create,validate,partition,place,surrender,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort,validateRosterRoles};
