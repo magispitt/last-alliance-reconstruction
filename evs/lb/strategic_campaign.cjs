@@ -74,6 +74,7 @@ function validate(s){
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(s.roster.lots.every(l=>l.package===undefined||pk.get(l.package)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(s.roster.lots.every(l=>l.package===undefined),"package lot without package record");
+ ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP),"invalid supply train settings");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
@@ -96,6 +97,29 @@ function create(ledger,options){
  }
  for(let a of [...s.roads,...s.blocked])ok(Array.isArray(a)&&a.length===2&&H(s,a[0])&&H(s,a[1])&&dist(H(s,a[0]),H(s,a[1]))===1,"bad edge override");
  validate(s);return s
+}
+// Supply trains (owner decision 2026-12-20). Angus's baseline: direct overland supply range 100 km measured
+// along the actual route, and 10% of the cargo consumed by the train per 100 km one-way (return trip
+// included; Erdkamp 1998, Roth 1999). Set by a journalled "supply-trains" order; absent = off, so older
+// saves replay unchanged. At month end an army is fed from friendly depots it can reach along hexes it may
+// use for supply, nearest first (its own hex first, at no loss). Route length = hex steps x 12 miles
+// (19,312 m). Train consumption is tallied separately (consumedByTrainsSP); trains do not use the
+// depot-to-depot freight edge capacity, and there is no river or sea haulage here.
+const TRAIN_POLICY="supply-trains-2026-12-20",METRES_PER_HEX=19312;
+function trainSources(s,g){
+ const T=s.trains;if(!T||!T.rangeKm)return [];const reach=Math.floor(T.rangeKm*1000/T.metresPerHex);const hexIndex=ix(s.hexes),seen=new Map([[g.hex,0]]),queue=[g.hex],deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],out=[];
+ const blocked=new Set(s.blocked.map(a=>[...a].sort().join("|"))),cut=id=>s.groups.some(x=>x.hex===id&&present(s,x)&&hostile(s,g.owner,x.owner))||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===id);
+ while(queue.length){const id=queue.shift(),n=seen.get(id),h=hexIndex.get(id);if(n>=reach)continue;
+  for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!x||seen.has(x.id)||s.rules.terrainCost[x.terrain]==null||s.rules.terrainCost[h.terrain]==null||blocked.has([id,x.id].sort().join("|"))||!access(s,g.owner,x,true)||cut(x.id))continue;seen.set(x.id,n+1);queue.push(x.id)}}
+ for(const d of s.sites)if(seen.has(d.hex)&&friendly(s,g.owner,d.owner)&&activeSite(s,d,d.owner))out.push({site:d.id,hexes:seen.get(d.hex)});
+ return out.sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site))
+}
+function trainDraw(s,g,gap,stockOf,debit){
+ let got=0,lost=0;if(!s.trains||gap<=0)return {got,lost};
+ // keep / 1e8 is the share delivered: 1 - (permille per 100 km / 1000) x (route metres / 100,000).
+ for(const x of trainSources(s,g)){if(gap<=0)break;const keep=1e8-s.trains.lossPermillePer100km*x.hexes*s.trains.metresPerHex,have=stockOf(x.site);if(keep<=0||have<=0)continue;
+  const take=Math.min(have,Math.ceil(gap*1e8/keep)),n=Math.min(gap,Math.floor(take*keep/1e8));debit(x.site,take);gap-=n;got+=n;lost+=take-n}
+ return {got,lost}
 }
 function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain]}
 function locked(s,g){return s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))}
@@ -269,6 +293,10 @@ function applyOrder(s,ledger,refs,e){
   ok(pos(e.quantity)&&e.quantity<=a.stock-protect,"aid would breach the donor's protected stock ("+protect+" SP)");
   applyResource(t,{kind:"freight",from:a.id,to:b.id,quantity:e.quantity,path:e.path},resourceContext(t));break
  }
+ case "supply-trains":{
+  live();ok(e.policy===TRAIN_POLICY&&nat(e.rangeKm)&&e.rangeKm<=400&&nat(e.lossPermillePer100km)&&e.lossPermillePer100km<=1000&&txt(e.evidence),"supply train settings need policy, range 0-400 km, loss per 100 km in permille and the owner's decision");
+  t.trains={policy:TRAIN_POLICY,rangeKm:e.rangeKm,lossPermillePer100km:e.lossPermillePer100km,metresPerHex:METRES_PER_HEX,consumedByTrainsSP:t.trains?.consumedByTrainsSP??0};break
+ }
  case "split":{
   live();let a=getG(e.group);ok(!localControl(t,a)&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
   let b=newGroup(e.newGroup,a.owner,a.hex,e.capacity,e.stock,a.spent,a.marchDays);a.capacity-=e.capacity;a.stock-=e.stock;
@@ -372,7 +400,9 @@ function applyOrder(s,ledger,refs,e){
   // is not a military ration charge. Site upkeep precedes automatic group draw.
   for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
   for(let g of t.groups){let need=demand(t,g)*(t.rules.monthDays-g.marchDays),d=t.sites.find(d=>d.hex===g.hex&&friendly(t,g.owner,d.owner)&&(!besieged(t,d.id)||g.owner===d.owner)&&(!contacts(t).some(c=>c.hex===g.hex)||besieged(t,d.id)));
-   if(d){let n=Math.min(Math.max(0,need-g.stock),d.stock);d.stock-=n;g.stock+=n}
+   const start=g.stock;if(d){let n=Math.min(Math.max(0,need-g.stock),d.stock);d.stock-=n;g.stock+=n}
+   // A train feeds the month's rations directly, so the army's carried food stays in reserve for later marches.
+   if(t.trains&&!contacts(t).some(c=>c.hex===g.hex)){let r=trainDraw(t,g,need-(g.stock-start),id=>D(t,id).stock,(id,n)=>{D(t,id).stock-=n});g.stock+=r.got;t.food.consumed+=r.lost;if(r.lost)t.trains.consumedByTrainsSP+=r.lost}
    let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
@@ -430,4 +460,4 @@ function replay(ledger,refs,doc){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
