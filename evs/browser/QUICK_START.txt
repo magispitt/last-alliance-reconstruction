@@ -1,3 +1,39 @@
+START HERE - THE CORE LOOP (December 2026)
+
+Extract the whole ZIP and open index.html. No install or network is needed.
+Click New campaign (or Import save). Keep Control on Referee.
+
+Open Campaign command. The "next step" box at the top shows where you are in
+the loop and offers one button for the next action:
+
+  Order > Forecast > Confirm > Run > Spotted > Battle > Result
+
+1. Order: under Move armies, pick who moves and where. Choose "Use inspected
+   map hex" after clicking a hex on the map, or type q,r.
+2. Forecast: "Forecast arrival & supply construction" shows the arrival date,
+   the depots to build and the food needed. Nothing changes yet.
+   "Compare routes" and "Plan supply line" are read-only helpers.
+3. Confirm: commit the forecast to give the order.
+4. Run: "Run to next event" runs month after month and stops at the first
+   arrival, sighting, contact, decision or blocker. Commit to accept the run.
+   New depots take about 30 days on site with 40 builders per 100,000-ration
+   module, so short marches may arrive before their depot is ready.
+5. Spotted: when a side sees an enemy, the month stops on that march day.
+   Open Intelligence and choose Intercept, Evade or Hold for the observing
+   formation, or simply run on. Each side only knows what it has seen.
+6. Battle: when hostile armies meet, the Battle desk shows the encounter type
+   (pitched battle, ambush, rearguard action and so on) and the recommended
+   ruleset (Lost Battles, War of the Ring or SBG). "Record classification"
+   keeps it; a referee override needs a reason. If neither side wants to
+   fight, "No battle: step back" separates them. Open "Battle brief and
+   automatic participants" to see both forces, nearby reinforcements and the
+   objectives, then "Reserve all participants". Print the setup sheet.
+7. Result: play the battle on the table, then enter it on the Battle desk
+   ("Quick result" for the short path). The campaign continues from there.
+
+Export your save regularly. Undo takes back recent steps.
+The sections below are earlier release notes, kept for reference.
+
 EVS v81a - Reserve expeditions
 
 In Campaign command, select a faction even if it has no field army. Harad (Near and Far) commands both related factions. Choose Mobilise reserves & march (selected automatically for a dormant faction), a maximum ordinary-foot batch per site, and any traversable destination. The forecast lists exact recruit quantities, required starting rations, available stock/production, real freight, relay construction and projected arrival. Existing selected armies may also march. The full forecast must succeed before the metadata-only authorisation can be committed. Paid campaign advances gather food, recruit actual lots, form the new army and assign its finite march; no unapproved reserves, rights, production or food are created. Existing opening data is unchanged. The current Harad opening has zero monthly market and initial food at all three home sites, and no permitted donor, so forecasts explicitly hold. This is an unresolved economic-model assumption, not a historical claim that Harad had no food. Use a lower recruitment batch if storage is insufficient. Delayed release, capacity, ordinary-foot eligibility and ration protection remain enforced. The duration is a bounded simulation, not an exhaustive global optimality guarantee.
