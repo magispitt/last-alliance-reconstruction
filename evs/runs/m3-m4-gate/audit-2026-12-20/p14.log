@@ -1,0 +1,12 @@
+ok 1:1 packet keeps every campaign item and point
+ok scaling keeps lone heroes and engines and conserves the scaled total
+ok without keep-every-profile, sub-scale lines can drop to zero but rounding stays fair
+ok largest remainder distributes seats by fractional share
+ok target points picks one shared scale that fits the larger side
+ok large armies scale without blowing up
+ok WotR packets carry the base-points caveat and company unit
+ok mounted packages report riders and mounts together
+ok rejects roster from another battle and bad scale
+ok HTML and CSV render both sides, sources and residual warnings, escaped
+ok LB packet groups counters by code with generals, reserves and unrepresented troops
+11 tabletop packet tests passed

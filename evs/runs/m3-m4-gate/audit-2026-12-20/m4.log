@@ -1,0 +1,69 @@
+PASS real P02F v2 mid-month contact, physical brief, four-hex reinforcements and bystanders {"day":16,"participants":[[["audit-dunland",1200]],[["audit-eregion",1200]]],"reinforcements":[{"id":"audit-support","owner":"Eregion","side":1,"hex":"74,23","distance":1,"days":2,"note":null}],"nonparticipants":[],"exception":[]}
+PASS LB real opening request, one reservation, actual physical counts and shared table scale {"system":"LB","scale":1,"totals":[{"counters":5,"personnel":2500,"generals":0,"unrepresented":500},{"counters":12,"personnel":3000,"generals":0,"unrepresented":0}],"rosterLines":null,"uncommittedReinforcements":0}
+PASS WotR real opening request, one reservation, actual physical counts and shared table scale {"system":"WotR","scale":6,"totals":[{"campaignItems":150,"tableItems":25,"knownPoints":3750,"tablePoints":625,"unpricedLines":0,"personnel":1200,"creatures":0,"hardware":0,"residualTroops":0},{"campaignItems":150,"tableItems":25,"knownPoints":9000,"tablePoints":1500,"unpricedLines":0,"personnel":1200,"creatures":0,"hardware":0,"residualTroops":0}],"rosterLines":2,"uncommittedReinforcements":1}
+PASS SBG real opening request, one reservation, actual physical counts and shared table scale {"system":"SBG","scale":9,"totals":[{"campaignItems":1200,"tableItems":133,"knownPoints":9600,"tablePoints":1064,"unpricedLines":0,"personnel":1200,"creatures":0,"hardware":0,"residualTroops":0},{"campaignItems":1200,"tableItems":133,"knownPoints":13200,"tablePoints":1463,"unpricedLines":0,"personnel":1200,"creatures":0,"hardware":0,"residualTroops":0}],"rosterLines":2,"uncommittedReinforcements":1}
+PASS a below-minimum LB force is refused with an explicit alternative {"reason":"Automatic roster request failed: LB minimum not met; change scale or use tabletop"}
+FAIL impossible points target is flagged instead of claiming that the packet fits AssertionError [ERR_ASSERTION]: packet claims fits 1 pts, actual larger side 11 pts
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:65:81
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:63:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS cancel reservation restores all physical ready quantities and stock, keeps cancelled history; replay {"battle":"audit-SBG","restored":2400}
+PASS quick result actual TTRPG roster: exact per-side casualties once, wounded/captives/regrouping, settlement and replay {"battle":"audit-SBG","dead":[7,11],"wounded":5,"captured":3,"regrouping":1186,"field":0}
+FAIL post-settlement campaign does not immediately repeat the same resolved encounter AssertionError [ERR_ASSERTION]: settlement left same hostile contact at 74,24; run stops again despite recorded field possession; no withdrawal applied
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:88:9
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:86:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS explicit lawful retreat and dated recovery preserve captives, allow real standing march and month payment {"event":"limit","turn":1,"winner":"73,25","retreat":"73,24","recovery":"applied"}
+PASS same troop source across two local armies is responsibly blocked rather than double counted {"groups":[["audit-dunland"],["audit-eregion","audit-eregion-2"]],"exception":"Automatic roster request failed: same source must be in one participating group; merge first (two armies on one side share a troop source; merge them first or use the advanced request)"}
+FAIL meeting engagement/skirmish requires actual designated vanguard/rearguard, not automatic full-roster commitment AssertionError [ERR_ASSERTION]: skirmish identifies vanguard/rearguard but auto-requests 96 people/items, both whole armies
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:102:2
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:100:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS nearby neutral formation is listed but not committed {"bystanders":[{"id":"0-third","owner":"Dunlending ancestors","hex":"1,-1","distance":1}]}
+PASS allied hostile-to-opponent third party joins correct side {"sides":[["0-third","a-army"],["b-army"]],"exceptions":["Side 1 has current reports on only some of the opposing formations"]}
+FAIL neutral third party sorted first does not hide actual two-sided contact; listed as bystander Error: No hostile contact at 1,0
+    at assert (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:1:1), <anonymous>:7:38)
+    at encounter (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:1:1), <anonymous>:164:131)
+    at Object.brief (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:1:1), <anonymous>:215:10)
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:113:12
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:111:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+FAIL sieged depot brief accounts for actual unformed defenders (not just depot stock) and reserve links siege AssertionError [ERR_ASSERTION]: garrison list has no physical defender counts: [{"id":"b","owner":"Mordor","stock":57120,"capacity":120000}]
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:118:2
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4.cjs:115:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS stood-down reserve package at battle hex is never committed or activated {"reservePersonnel":8,"reserved":88}
+PASS enemy army cuts actual train line; isolated army consumes carry, not depot stock {"cutHex":"1,0","isolatedCarryBefore":2688,"after":1440,"depotStock":57120}
+{"PASS":13,"FAIL":5,"NOT TESTED":0}
