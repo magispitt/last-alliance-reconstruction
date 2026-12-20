@@ -1,0 +1,177 @@
+[
+  {
+    "name": "B1 impossible and attainable targets report exact fit/overage",
+    "status": "PASS",
+    "detail": {
+      "impossible": 11,
+      "overage": 10,
+      "attainable": [
+        1064,
+        1463
+      ]
+    }
+  },
+  {
+    "name": "B2 afterBattle decision, real retreat, paused loser and resumed winner",
+    "status": "PASS",
+    "detail": {
+      "decision": "decision",
+      "retreat": "73,24",
+      "winner": "73,25",
+      "turn": 1
+    }
+  },
+  {
+    "name": "B3 one neutral in the hex is listed exactly once, cannot block or join",
+    "status": "PASS",
+    "detail": {
+      "rows": [
+        {
+          "id": "0-third",
+          "owner": "Dunlending ancestors",
+          "hex": "1,0",
+          "distance": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "B3 hostile-to-both third party holds automatic reservation pending a ruling",
+    "status": "PASS",
+    "detail": [
+      "Formations hostile to both sides are present: b-army"
+    ]
+  },
+  {
+    "name": "B4 meeting-engagement actual natural hold and exact partial lot reservation",
+    "status": "PASS",
+    "detail": {
+      "restricted": [
+        0,
+        1
+      ],
+      "picks": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "committed": 16
+    }
+  },
+  {
+    "name": "B4 skirmish actual natural hold and exact partial lot reservation",
+    "status": "PASS",
+    "detail": {
+      "restricted": [
+        0,
+        1
+      ],
+      "picks": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "committed": 16
+    }
+  },
+  {
+    "name": "B4 rearguard-action actual natural hold and exact partial lot reservation",
+    "status": "PASS",
+    "detail": {
+      "restricted": [
+        1
+      ],
+      "picks": [
+        [
+          0,
+          48
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "committed": 56
+    }
+  },
+  {
+    "name": "B4 rearguard-envelopment actual natural hold and exact partial lot reservation",
+    "status": "PASS",
+    "detail": {
+      "restricted": [
+        1
+      ],
+      "picks": [
+        [
+          0,
+          48
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "committed": 56
+    }
+  },
+  {
+    "name": "R6 recorded class override restricts even a naturally unrestricted contact",
+    "status": "PASS",
+    "detail": {
+      "class": "meeting-engagement",
+      "restricted": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "R6 override to rearguard action without an evasive side cannot silently reserve whole armies",
+    "status": "PASS",
+    "detail": {
+      "restricted": [],
+      "exceptions": [
+        "Referee ruling recorded: Rearguard action with SBG (Audit explicit referee ruling)",
+        "Rearguard action: the stances and awareness do not show which side is the rearguard; name it (rearguard side 0 or 1) before anything is reserved."
+      ]
+    }
+  },
+  {
+    "name": "R6 override to rearguard envelopment with both aware needs an explicit restricted side",
+    "status": "PASS",
+    "detail": {
+      "restricted": []
+    }
+  },
+  {
+    "name": "B4 separate arriving formations designated, co-located main body remains ready",
+    "status": "PASS",
+    "detail": {
+      "groups": [
+        "a-vanguard",
+        "b-vanguard"
+      ],
+      "quantity": 16,
+      "mainBodies": 80
+    }
+  },
+  {
+    "name": "B5 garrison simultaneously lists ready held defenders and excluded reserve package",
+    "status": "PASS",
+    "detail": {
+      "ready": 24,
+      "reserves": 8,
+      "committed": 88
+    }
+  }
+]

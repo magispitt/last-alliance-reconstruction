@@ -1,0 +1,137 @@
+[
+  {
+    "name": "R4 setup independent clocks across three genuine preview freezes",
+    "status": "PASS",
+    "detail": {
+      "freezes": [
+        4,
+        9,
+        14
+      ],
+      "clocks": [
+        13,
+        8
+      ],
+      "hex": "0,0"
+    }
+  },
+  {
+    "name": "R4 merge a-child into a-army keeps later clock and legal subsequent movement",
+    "status": "PASS",
+    "detail": {
+      "from": "a-child",
+      "into": "a-army",
+      "mergedClock": 13,
+      "departure": 14,
+      "arrival": 16
+    }
+  },
+  {
+    "name": "R4 merge a-army into a-child keeps later clock and legal subsequent movement",
+    "status": "PASS",
+    "detail": {
+      "from": "a-army",
+      "into": "a-child",
+      "mergedClock": 13,
+      "departure": 14,
+      "arrival": 16
+    }
+  },
+  {
+    "name": "R5a multiple natural same-day first sight/contact ties commit journal, no reroll",
+    "status": "PASS",
+    "detail": [
+      {
+        "variant": 9,
+        "day": 3,
+        "rolls": 4,
+        "successful": 1
+      },
+      {
+        "variant": 11,
+        "day": 3,
+        "rolls": 4,
+        "successful": 1
+      },
+      {
+        "variant": 14,
+        "day": 3,
+        "rolls": 4,
+        "successful": 1
+      }
+    ]
+  },
+  {
+    "name": "R5b actual late contact following two calendar freezes, dates and reports agree",
+    "status": "PASS",
+    "detail": {
+      "freezes": [
+        4,
+        8
+      ],
+      "marchDays": 3,
+      "contactDay": 11,
+      "recordDay": 11
+    }
+  },
+  {
+    "name": "R5a bounded calendar preview stopping at contact must not journal beyond contact",
+    "status": "FAIL",
+    "detail": "bounded preview stopped on day 3 but committed recon through day 12\n\n12 !== 3\n"
+  },
+  {
+    "name": "R6 rearguard-action explicit side 0 via brief and persisted ruling, then exact designation",
+    "status": "PASS",
+    "detail": {
+      "class": "rearguard-action",
+      "restricted": 0,
+      "committed": 56
+    }
+  },
+  {
+    "name": "R6 rearguard-action explicit side 1 via brief and persisted ruling, then exact designation",
+    "status": "PASS",
+    "detail": {
+      "class": "rearguard-action",
+      "restricted": 1,
+      "committed": 56
+    }
+  },
+  {
+    "name": "R6 rearguard-envelopment explicit side 0 via brief and persisted ruling, then exact designation",
+    "status": "PASS",
+    "detail": {
+      "class": "rearguard-envelopment",
+      "restricted": 0,
+      "committed": 56
+    }
+  },
+  {
+    "name": "R6 rearguard-envelopment explicit side 1 via brief and persisted ruling, then exact designation",
+    "status": "PASS",
+    "detail": {
+      "class": "rearguard-envelopment",
+      "restricted": 1,
+      "committed": 56
+    }
+  },
+  {
+    "name": "B3 neutral once, triple hostility held, explicit recorded two-side ruling permits only named participants",
+    "status": "PASS",
+    "detail": {
+      "ruled": [
+        "0-third",
+        "a-army"
+      ],
+      "excluded": [
+        "b-army"
+      ],
+      "committed": 96
+    }
+  },
+  {
+    "name": "B3 prior two-sided ruling must not authorize newly hostile third party",
+    "status": "FAIL",
+    "detail": "old two-sided ruling bypassed new three-way hold: [\"a-army\",\"b-army\"]"
+  }
+]

@@ -1,0 +1,36 @@
+PASS R4 setup independent clocks across three genuine preview freezes {"freezes":[4,9,14],"clocks":[13,8],"hex":"0,0"}
+PASS R4 merge a-child into a-army keeps later clock and legal subsequent movement {"from":"a-child","into":"a-army","mergedClock":13,"departure":14,"arrival":16}
+PASS R4 merge a-army into a-child keeps later clock and legal subsequent movement {"from":"a-army","into":"a-child","mergedClock":13,"departure":14,"arrival":16}
+PASS R5a multiple natural same-day first sight/contact ties commit journal, no reroll [{"variant":9,"day":3,"rolls":4,"successful":1},{"variant":11,"day":3,"rolls":4,"successful":1},{"variant":14,"day":3,"rolls":4,"successful":1}]
+PASS R5b actual late contact following two calendar freezes, dates and reports agree {"freezes":[4,8],"marchDays":3,"contactDay":11,"recordDay":11}
+FAIL R5a bounded calendar preview stopping at contact must not journal beyond contact AssertionError [ERR_ASSERTION]: bounded preview stopped on day 3 but committed recon through day 12
+
+12 !== 3
+
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/calendar-encounter.cjs:32:163
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/calendar-encounter.cjs:31:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS R6 rearguard-action explicit side 0 via brief and persisted ruling, then exact designation {"class":"rearguard-action","restricted":0,"committed":56}
+PASS R6 rearguard-action explicit side 1 via brief and persisted ruling, then exact designation {"class":"rearguard-action","restricted":1,"committed":56}
+PASS R6 rearguard-envelopment explicit side 0 via brief and persisted ruling, then exact designation {"class":"rearguard-envelopment","restricted":0,"committed":56}
+PASS R6 rearguard-envelopment explicit side 1 via brief and persisted ruling, then exact designation {"class":"rearguard-envelopment","restricted":1,"committed":56}
+PASS B3 neutral once, triple hostility held, explicit recorded two-side ruling permits only named participants {"ruled":["0-third","a-army"],"excluded":["b-army"],"committed":96}
+FAIL B3 prior two-sided ruling must not authorize newly hostile third party AssertionError [ERR_ASSERTION]: old two-sided ruling bypassed new three-way hold: ["a-army","b-army"]
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/calendar-encounter.cjs:61:109
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/calendar-encounter.cjs:56:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+{"PASS":10,"FAIL":2,"NOT TESTED":0}
