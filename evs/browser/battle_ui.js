@@ -39,6 +39,14 @@ function create(host,hooks){
     const X=E.module("./encounter_matrix.cjs"),ov=details(enc,"Referee override"),cls=select(ov,"Encounter class",[["","Use the matrix result"],...Object.entries(X.CLASSES).map(([k,v])=>[k,v.label])],""),osys=select(ov,"Ruleset",[["","Class default"],...Object.keys(X.SYSTEMS).map(k=>[k,X.SYSTEMS[k]])],""),why=field(ov,"Reason for override");
     function settle(label){requireRef();const o=cls.value||osys.value?{id:cls.value||undefined,system:osys.value||undefined}:null,r=P.settleEncounter(w,h.value,{override:o,reason:why.value});commit(r.next,r.summary+"\n\n"+label)}
     btn(enc,"Record classification",()=>settle("Record this encounter?"));
+    // P13: participants, reinforcements, objectives and exceptions without hand-picking lots.
+    if(P.brief&&e.classification?.id!=="no-battle"){const bx=details(enc,"Battle brief and automatic participants"),muster=check(bx,"Confirm actual paired mounts for cavalry"),out=put(bx,"pre","");out.style.maxHeight="24rem";out.style.overflow="auto";
+     const make=()=>P.brief(w,h.value,{system:sys.value,id:id.value,muster:muster.checked}),show=()=>{try{out.textContent=P.briefText(make())}catch(x){out.textContent="Brief unavailable: "+x.message}};
+     bx.addEventListener("toggle",()=>{if(bx.open)show()});muster.addEventListener("change",show);sys.addEventListener("change",()=>{if(bx.open)show()});
+     btn(bx,"Reserve all participants",()=>{requireRef();const b=make();if(!b.request)throw Error("No automatic reservation: "+(b.exceptions.slice(-1)[0]??"see the brief"));if(b.exceptions.length&&!root.confirm("Reserve despite these points?\n- "+b.exceptions.join("\n- ")))return;reserve(b.request,"")});
+     btn(bx,"Print battle brief",()=>{const b=make(),esc=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]),html="<!doctype html><meta charset=utf-8><title>Battle brief "+esc(b.hex)+"</title><pre style='font:12pt/1.4 serif;white-space:pre-wrap'>"+esc(P.briefText(b))+"</pre>",win=root.open?.("","_blank");if(!win){download("battle-brief-"+b.hex.replace(",","_")+".html",html);return}win.document.write(html);win.document.close();win.focus();win.print?.()});
+     btn(bx,"Download battle brief (JSON)",()=>{const b=make(),{request,...rest}=b;download("battle-brief-"+b.hex.replace(",","_")+".json",{...rest,request:request?{request:request.request,groups:request.groups,componentGroups:request.componentGroups}:null})});
+    }
     if(e.classification?.id==="no-battle"||!e.classification)btn(enc,"No battle: step back",()=>{if(!cls.value&&e.classification?.id!=="no-battle")cls.value="no-battle";settle("Record no battle and step the evading side back?")});
    }
    btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;touched=false;assess();groups()});
