@@ -818,5 +818,15 @@ function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnCont
  const stopReason=x.stopped?"Logistics preview action limit; run another pass before advancing":cfg.holdDeficit!==false&&risk.length?"Ration deficit blocks the month: "+named+". Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk":null;
  return {next:cur,commands:cur.state.events.length-start,results,issues:[...new Set(issues)],stop:!!stopReason,stopReason,risk}
 }
-root.EVSLogistics=Object.freeze({BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
+// P03 M1 gate fixes. Live obligations a donor depot already owes: active recurring freight policies sent
+// from it (when logistics runs) plus pending relay-berth reserves there. Used to protect aid.
+function obligations(w,siteId){const p=data(w),s=w.state,d=by(s.sites,siteId);if(!d)return 0;const z=index(s);return (p.enabled?sum(p.policies.filter(a=>!a.paused&&a.from===siteId),a=>a.quantity):0)+pendingBerthReserve(w,z,d,null,true)}
+// Workspace-level guard for orders that would break live plans; the strategic engine does not see them.
+function orderConflicts(w,e){
+ if(e?.kind==="demobilize"){const ops=C.data(w).operations.filter(o=>!o.paused&&o.kind!=="mobilize"&&o.members.some(m=>m.id===e.group)),jobs=(data(w).projects??[]).filter(j=>j.group===e.group&&j.done<j.hexes.length&&C.data(w).operations.some(o=>o.id===j.operation));
+  if(ops.length||jobs.length)return "Pause or remove "+[...ops.map(o=>o.name),...jobs.map(j=>"construction "+j.id)].join(", ")+" first: "+e.group+" is assigned to it"}
+ if(e?.kind==="aid"){const owed=obligations(w,e.from);if((e.committedSP??0)<owed)return "Aid must protect "+owed+" SP the donor depot already owes (active freight and relay berths); pause or reduce those first"}
+ return null
+}
+root.EVSLogistics=Object.freeze({obligations,orderConflicts,BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
 })(globalThis);

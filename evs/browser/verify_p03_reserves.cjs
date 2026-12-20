@@ -104,4 +104,22 @@ t("allied aid: donor authorisation, protected donor reserve, single use, revoked
  const r=P.aidQuote(revoked,args);if(!s.relations.some(z=>z.kind==="allied"&&[z.a,z.b].includes("Native Eriador Men")&&[z.a,z.b].includes("Bruinen valley local inhabitants")))assert.equal(r.canCommit,false);
  const save=E.serialize(w);assert.equal(E.serialize(E.resume(save)),save);
 });
+t("M1 gate fixes: mixed partial recall, direct orders on assigned armies, and aid that would spend live freight obligations are refused",()=>{
+ const cs=new Map(nh2.state.roster.cohorts.map(c=>[c.id,c])),foot=nh2.state.roster.lots.find(l=>l.package==="pkg-nh"&&cs.get(l.cohortId).kind==="ordinary"&&["HI","LI","AR","PH","LE","HO"].includes(cs.get(l.cohortId).code.slice(1)));
+ rejects(()=>order(nh2,{kind:"remobilize-package",package:"pkg-nh",site:NHsite,group:"x",moves:[{lotId:foot.id,quantity:1}]}),/mixed package recalls whole/);
+ const g=by(base.state.groups,NH),op=Cmd.add(base,{kind:"defend",name:"Hold",ids:[NH],target:{type:"hex",id:g.hex},radius:0});
+ rejects(()=>order(op,{kind:"demobilize",group:NH,site:NHsite,package:"px"}),/Pause or remove Hold first/);
+ let w=root.EVSLogistics.configure(base,{enabled:true});w=root.EVSLogistics.addPolicy(w,{from:"home-01",to:"p02c-84,-6",quantity:by(base.state.sites,"home-01").stock,priority:5});
+ const q=P.aidQuote(w,{from:"home-01",to:"p02c-84,-6",quantity:1000,evidence:"consent",authorization:"aid-x"});assert.equal(q.canCommit,false);assert.equal(q.existingCommitmentsSP,by(base.state.sites,"home-01").stock);
+ rejects(()=>E.order(w,{...q.order,committedSP:0}),/already owes/);
+});
+t("a mixed package whose mounts are lost (missing) is held, not recalled as lone riders",()=>{
+ // Capture is covered by runs/p03/m1-gate-audit.cjs; here the mounts are adjudicated missing after stand-down.
+ const s=base.state,cs=new Map(s.roster.cohorts.map(c=>[c.id,c])),lots=s.roster.lots.filter(l=>l.place==="group:"+NH),horse=lots.find(l=>cs.get(l.cohortId).domain==="creature");
+ let w=order(base,{kind:"demobilize",group:NH,site:NHsite,package:"pkg-cap"});w=month(w);
+ const tagged=w.state.roster.lots.find(l=>l.package==="pkg-cap"&&cs.get(l.cohortId).domain==="creature");
+ w=order(w,{kind:"disposition",moves:[{lotId:tagged.id,quantity:tagged.quantity,to:"missing"}],evidence:"mounts lost"});
+ rejects(()=>P.recall(w,{package:"pkg-cap",group:"lonely"}),/mixed package recalls whole/);
+ const r=P.reserves(w,"Near Harad").find(x=>x.id==="pkg-cap");assert.equal(r.canRecall,false);assert.match(r.blockers.join(";"),/cannot be recalled whole/);
+});
 console.log(n+" P03 reserve checks passed");
