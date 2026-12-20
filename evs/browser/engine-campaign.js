@@ -727,12 +727,14 @@ function validate(s){
 const trustedJournalEntries=new WeakSet();
 function freezeJournalEntry(x){function freeze(v){if(v&&typeof v==="object"){for(const child of Object.values(v))freeze(child);Object.freeze(v)}}freeze(x);trustedJournalEntries.add(x);return x}
 function safeJournalEntry(x){return trustedJournalEntries.has(x)?x:freezeJournalEntry(cp(x))}
+function deepFrozen(o){if(!o||typeof o!=="object")return true;if(!Object.isFrozen(o))return false;for(const k in o)if(!deepFrozen(o[k]))return false;return true}
 function begin(s,e,kind){
  validate(s);ok(txt(e.id)&&!s.events.some(x=>x.id===e.id)&&nat(e.day)&&e.day>=s.day&&txt(e.reason),"invalid event identity/date/reason");
  ok(kind==="advance"||!s.plans.some(p=>p.status==="pending"&&p.due<e.day),"advance due recoveries first");
  // Keep fresh arrays and privately trusted, recursively frozen entries. Copy external
  // entries before freezing, so an input snapshot is never mutated or aliased.
- let t=cp({...s,events:[]});t.events=s.events.map(safeJournalEntry);t.day=e.day;t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t
+ // P17: cohorts are never mutated here; a recursively frozen cohort (strategic snapshots) is shared, any other is copied.
+ let t=cp({...s,events:[],cohorts:[]});t.cohorts=s.cohorts.map(c=>deepFrozen(c)?c:cp(c));t.events=s.events.map(safeJournalEntry);t.day=e.day;t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t
 }
 function finish(t){t.lots=t.lots.filter(l=>l.quantity);validate(t);return t}
 function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}
