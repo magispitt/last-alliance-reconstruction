@@ -16,9 +16,10 @@
 //  - tries every lawful P04 candidate and returns the earliest arrival, with structured reasons for
 //    each candidate that cannot be supplied.
 // It stops before chronological scheduling (P06): no orders are issued and nothing is reserved in
-// the state. The engine has no documented construction duration: a depot is founded by an order in
-// the month its builder stands on the hex. `buildDays` (default 0, i.e. the engine rule) is the
-// configurable scenario assumption for extra construction time.
+// the state. Construction time follows the owner-approved rule (2026-12-20): 40 builders per
+// 100,000-ration module, about 30 days on site, more builders building more modules side by side
+// (a gameplay assumption, 1,120 builder-days per Shirley 1996). `buildDays` overrides it with a
+// fixed number of days for every relay (0 = the old instant rule).
 const S=require("./strategic_campaign.cjs"),R=require("./route_options.cjs"),M=require("./economic_allocation_p02e.cjs");
 const ok=(v,m)=>{if(!v)throw Error(m)},sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 const MODULE=100000,edgeKey=(a,b)=>a<b?a+"|"+b:b+"|"+a,fmt=n=>Math.round(n).toLocaleString("en-US");
@@ -74,16 +75,19 @@ function placeRelays(s,g,actor,path,forms,sites,freightRules){
 
 // Builders: the actor's own present formations outside the marching army, each able to reach
 // its relays on its own carried food. Greedy assignment by earliest finish.
-function assignBuilders(s,actor,relays,exclude,{builders=null,buildDays=0}={}){
+const PER_MODULE=40,MODULE_DAYS=30;
+function people(s,g){return sum(s.roster.lots.filter(l=>l.place==="group:"+g.id&&["ready","regrouping"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="personnel"),l=>l.quantity)}
+function constructionDays(s,g,capacity,buildDays=null){if(buildDays!==null)return buildDays;const crews=Math.floor(people(s,g)/PER_MODULE);return crews?MODULE_DAYS*Math.ceil(Math.ceil(capacity/MODULE)/crews):null}
+function assignBuilders(s,actor,relays,exclude,{builders=null,buildDays=null}={}){
  const g=R.graph(s),rules=S.routeRules(s,actor,false),memo=new Map();
  const route=(a,b)=>{const k=a+">"+b;if(!memo.has(k)){const p=R.search(s,g,rules,a,b);let c=0;if(p)for(let i=1;i<p.length;i++)c+=g.cost(g.ix.get(p[i-1]),g.ix.get(p[i]));memo.set(k,p?{cost:c,path:p}:null)}return memo.get(k)};
  const pool=(builders??s.groups.filter(x=>x.owner===actor&&!exclude.has(x.id)).map(x=>x.id)).map(id=>{const x=s.groups.find(g=>g.id===id);ok(x,"unknown builder "+id);return x})
-  .filter(x=>x.owner===actor&&!exclude.has(x.id)).map(x=>({id:x.id,hex:x.hex,day:0,stock:x.stock,demand:S.demand(s,x)}));
+  .filter(x=>x.owner===actor&&!exclude.has(x.id)).map(x=>({id:x.id,g:x,hex:x.hex,day:0,stock:x.stock,demand:S.demand(s,x)}));
  const out=[],problems=[];
  for(const r of relays){let best=null;
   // Only the nearest few formations by map distance are routed, to keep the plan interactive.
   const near=[...pool].sort((a,b)=>S.dist(g.ix.get(a.hex),g.ix.get(r.hex))-S.dist(g.ix.get(b.hex),g.ix.get(r.hex))||a.id.localeCompare(b.id)).slice(0,8);
-  for(const b of near){const p=b.hex===r.hex?{cost:0,path:[r.hex]}:route(b.hex,r.hex);if(!p)continue;const need=b.demand*p.cost;if(need>b.stock)continue;const done=b.day+p.cost+buildDays;if(!best||done<best.done||done===best.done&&b.id<best.b.id)best={b,p,done,need}}
+  for(const b of near){const p=b.hex===r.hex?{cost:0,path:[r.hex]}:route(b.hex,r.hex);if(!p)continue;const work=constructionDays(s,b.g,r.capacity??MODULE,buildDays);if(work===null)continue;const need=b.demand*(p.cost+work);if(need>b.stock)continue;const done=b.day+p.cost+work;if(!best||done<best.done||done===best.done&&b.id<best.b.id)best={b,p,done,need}}
   if(!best){problems.push({kind:"no-builder",hex:r.hex,text:"No "+actor+" formation outside the army can reach "+r.hex+" on its own rations to build"});out.push(null);continue}
   const b=best.b;out.push({builder:b.id,from:b.hex,marchDays:best.p.cost,startDay:b.day,readyDay:best.done});b.hex=r.hex;b.day=best.done;b.stock-=best.need}
  return {assignments:out,problems};
@@ -110,7 +114,7 @@ function scheduleFreight(s,path,stops,openMonth,maxMonths,L){
  return {done,moves,bottleneck,local};
 }
 
-function scheduleCandidate(s,actor,cand,forms,{builders,buildDays=0,bufferDays=0,maxMonths=24,ledger:L=null,selfBuild=true}={}){
+function scheduleCandidate(s,actor,cand,forms,{builders,buildDays=null,bufferDays=0,maxMonths=24,ledger:L=null,selfBuild=true}={}){
  const g=R.graph(s),sites=new Map(cand.forwardStops.map(x=>[x.hex,s.sites.find(d=>d.id===x.site)]));
  for(const d of s.sites){const r=S.routeRules(s,actor,true);const rel=r.relation(d.owner);if((rel==="self"||rel==="allied")&&!r.besieged(d.hex)&&!r.contested(d.hex))sites.set(d.hex,d)}
  const freightRules=S.routeRules(s,actor,true),path=cand.path,md=s.rules.monthDays;
@@ -121,7 +125,7 @@ function scheduleCandidate(s,actor,cand,forms,{builders,buildDays=0,bufferDays=0
  const built=relays0.length?assignBuilders(s,actor,relays0,exclude,{builders,buildDays}):{assignments:[],problems:[]};
  // With no formation to spare, the army builds its own relays as it reaches them and waits
  // there, eating, until freight has stocked them (what the engine's own logistics does).
- const assignments=built.assignments.map((a,i)=>a??(selfBuild&&forms.length?{builder:forms[0].id,self:true,from:path[0],marchDays:relays0[i].atDay,startDay:0,readyDay:relays0[i].atDay+buildDays}:null));
+ const assignments=built.assignments.map((a,i)=>a??(selfBuild&&forms.length?{builder:forms[0].id,self:true,from:path[0],marchDays:relays0[i].atDay,startDay:0,readyDay:relays0[i].atDay+(constructionDays(s,s.groups.find(x=>x.id===forms[0].id),relays0[i].capacity??MODULE,buildDays)??Infinity)}:null));
  const builderProblems=built.problems;
  const selfLine=assignments.some(a=>a?.self);
  let extra=new Map(),result=null;
@@ -161,8 +165,8 @@ function scheduleCandidate(s,actor,cand,forms,{builders,buildDays=0,bufferDays=0
 
 // Plan one army's move: every lawful P04 candidate is scheduled and the earliest protected
 // arrival wins. A shared ledger, when given, is updated with the winning line's freight.
-function plan(s,{actor,from,to,groups=[],builders=null,buildDays=0,bufferDays=0,maxMonths=24,ledger:L=null,k=3,selfBuild=true}={}){
- ok(Number.isInteger(buildDays)&&buildDays>=0&&Number.isInteger(bufferDays)&&bufferDays>=0,"buildDays and bufferDays must be whole days");
+function plan(s,{actor,from,to,groups=[],builders=null,buildDays=null,bufferDays=0,maxMonths=24,ledger:L=null,k=3,selfBuild=true}={}){
+ ok(buildDays===null||Number.isInteger(buildDays)&&buildDays>=0,"buildDays must be whole days");ok(Number.isInteger(bufferDays)&&bufferDays>=0,"buildDays and bufferDays must be whole days");
  ok(!groups.some(id=>L?.groups.has(id)),"a formation is already committed to another line in this plan");
  const o=R.options(s,{actor,from,to,groups,k,permissions:true}),forms=groups.map(id=>{const x=s.groups.find(g=>g.id===id);return {id,demandPerDay:S.demand(s,x),stock:x.stock??0,capacity:x.capacity??0}});
  const lines=o.candidates.map(c=>scheduleCandidate(s,actor,c,forms,{builders,buildDays,bufferDays,maxMonths,ledger:L,selfBuild}));
@@ -173,7 +177,7 @@ function plan(s,{actor,from,to,groups=[],builders=null,buildDays=0,bufferDays=0,
  const blockers=o.blockers.length?o.blockers:best?[]:[{kind:"unsupplied",text:"No lawful candidate can be supplied: "+[...new Set(lines.flatMap(l=>l.problems.map(p=>p.kind)))].join(", ")}];
  return {schema:"EVS-supply-schedule-v1",actor,from,to,groups,assumptions:{buildDays,bufferDays,maxMonths,selfBuild,edgeFreight:s.rules.edgeFreight,freightRange:s.rules.freightRange,module:MODULE,modulePriceSP:M.constructionCost(MODULE)},
   best:best?best.route:null,lines,permissionRoutes:o.permissionRoutes.map(r=>({id:r.id,needs:r.needs,days:r.mp})),blockers,
-  notes:["Read-only plan: no depots, freight or orders are created and nothing is reserved in the campaign.","Construction time beyond the builder's march is the scenario assumption buildDays (engine rule: 0). Relays are fed from the stop before them; freight through an unbuilt relay is not assumed.","Builders are existing formations outside the marching army; with none to spare, the army builds its own relays and waits at each until it is stocked (selfBuild). Mobilising new builders is not modelled."]};
+  notes:["Read-only plan: no depots, freight or orders are created and nothing is reserved in the campaign.","Construction takes 30 days per round of modules, with 40 builders per module working at once (owner-approved gameplay assumption, 2026-12-20)"+(buildDays!==null?"; overridden here by a fixed "+buildDays+" days":"")+". Relays are fed from the stop before them; freight through an unbuilt relay is not assumed.","Builders are existing formations outside the marching army; with none to spare, the army builds its own relays and waits at each until it is stocked (selfBuild). Mobilising new builders is not modelled."]};
 }
 // Several moves competing for the same corridors, planned in the order given.
 function planMany(s,requests,opts={}){const L=ledger();return requests.map(r=>plan(s,{...opts,...r,ledger:L}))}

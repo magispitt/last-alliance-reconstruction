@@ -41,7 +41,7 @@
  }
  // P10: the month's reconnaissance is worked out from the month's actual movements just before the
  // month closes, and the new month's starting positions are remembered for the next one.
- function order(w,input){const {C,S,ledger,refs}=init(),R=modules["reconnaissance.cjs"];if(!R)return C.order(w,ledger,refs,input);w=R.prime(w);if(input?.kind!=="end-month")return C.order(w,ledger,refs,input);const next=C.order(w,ledger,refs,input),m=R.month(w,S);return {...next,recon:R.startOf(m.recon,next.state)}}
+ function order(w,input){const {C,S,ledger,refs}=init(),R=modules["reconnaissance.cjs"];if(!R)return C.order(w,ledger,refs,input);w=R.prime(w);if(input?.kind!=="end-month")return C.order(w,ledger,refs,input);if(globalThis.EVSLogistics?.monthEnd)w=globalThis.EVSLogistics.monthEnd(w);const next=C.order(w,ledger,refs,input),m=R.month(w,S);return {...next,recon:R.startOf(m.recon,next.state)}}
  function resourceBatch(w,inputs){const {C,ledger,refs}=init();return C.resourceBatch(w,ledger,refs,inputs)}
  function runVerification(){const {ledger,refs}=init();return modules["verify_v55b.cjs"](moduleAPI,ledger,refs,source)}
  globalThis.EVS=Object.freeze({version:"v81a",open,resume,order,resourceBatch,serialize:w=>JSON.stringify(w),context:init,module:moduleAPI,runVerification});
