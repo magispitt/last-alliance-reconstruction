@@ -1,0 +1,90 @@
+{
+  "version": "p02f-v2",
+  "actual": {
+    "id": "Blue Mountains Dwarves/18,10/concentrate/25,8",
+    "owner": "Blue Mountains Dwarves",
+    "component": "18,10",
+    "kind": "concentration",
+    "poi": true,
+    "target": "25,8",
+    "months": 3,
+    "pass": false,
+    "unmetSP": 5516,
+    "edgeLimited": 2,
+    "capacityLimited": 0,
+    "shortSites": "p02c-25,8",
+    "first": {
+      "month": 2,
+      "site": "p02c-25,8",
+      "needSP": 122370,
+      "availableSP": 119612,
+      "shortSP": 2758,
+      "edgeLimited": 1,
+      "capacityLimited": 0,
+      "saturatedEdges": "20,10|21,9;21,9|22,8;22,8|23,8;23,8|24,8;24,8|25,8"
+    }
+  },
+  "edgeRelaxed": {
+    "id": "Blue Mountains Dwarves/18,10/concentrate/25,8",
+    "owner": "Blue Mountains Dwarves",
+    "component": "18,10",
+    "kind": "concentration",
+    "poi": true,
+    "target": "25,8",
+    "months": 3,
+    "pass": false,
+    "unmetSP": 5516,
+    "edgeLimited": 0,
+    "capacityLimited": 2,
+    "shortSites": "p02c-25,8",
+    "first": {
+      "month": 2,
+      "site": "p02c-25,8",
+      "needSP": 122370,
+      "availableSP": 119612,
+      "shortSP": 2758,
+      "edgeLimited": 0,
+      "capacityLimited": 1,
+      "saturatedEdges": "20,10|21,9;21,9|22,8;22,8|23,8;23,8|24,8;24,8|25,8"
+    }
+  },
+  "storageRelaxed": {
+    "id": "Blue Mountains Dwarves/18,10/concentrate/25,8",
+    "owner": "Blue Mountains Dwarves",
+    "component": "18,10",
+    "kind": "concentration",
+    "poi": true,
+    "target": "25,8",
+    "months": 3,
+    "pass": false,
+    "unmetSP": 5516,
+    "edgeLimited": 2,
+    "capacityLimited": 0,
+    "shortSites": "p02c-25,8",
+    "first": {
+      "month": 2,
+      "site": "p02c-25,8",
+      "needSP": 122370,
+      "availableSP": 119612,
+      "shortSP": 2758,
+      "edgeLimited": 1,
+      "capacityLimited": 0,
+      "saturatedEdges": "20,10|21,9;21,9|22,8;22,8|23,8;23,8|24,8;24,8|25,8"
+    }
+  },
+  "bothRelaxed": {
+    "id": "Blue Mountains Dwarves/18,10/concentrate/25,8",
+    "owner": "Blue Mountains Dwarves",
+    "component": "18,10",
+    "kind": "concentration",
+    "poi": true,
+    "target": "25,8",
+    "months": 3,
+    "pass": true,
+    "unmetSP": 0,
+    "edgeLimited": 0,
+    "capacityLimited": 0,
+    "shortSites": "",
+    "first": null
+  }
+}

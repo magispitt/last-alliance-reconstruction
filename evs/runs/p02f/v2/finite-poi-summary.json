@@ -1,0 +1,41 @@
+{
+  "v1": {
+    "scenarios": 204,
+    "failed": 120,
+    "poi": 120,
+    "poiFailed": 73,
+    "underflowDepots": 51
+  },
+  "v2": {
+    "scenarios": 204,
+    "failed": 121,
+    "poi": 120,
+    "poiFailed": 74,
+    "underflowDepots": 51
+  },
+  "v1Causes": {
+    "denied passage": 0,
+    "build-while-starving": 0,
+    "100,000 SP edge cap": 2,
+    "depot underflow": 71,
+    "data error": 0,
+    "other": 0
+  },
+  "v2Causes": {
+    "denied passage": 0,
+    "build-while-starving": 0,
+    "100,000 SP edge cap": 3,
+    "depot underflow": 71,
+    "data error": 0,
+    "other": 0
+  },
+  "v1MixedEdgeUnderflows": 26,
+  "v2MixedEdgeUnderflows": 27,
+  "v1StorageContributes": 8,
+  "v2StorageContributes": 8,
+  "poiImproved": 0,
+  "poiRegressed": 1,
+  "baselineExactUnmetParity": true,
+  "v1ExactUnmetParity": true,
+  "domesticPathChecks": 157
+}
