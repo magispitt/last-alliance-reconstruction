@@ -82,8 +82,10 @@ function html(p){
  const head="<!doctype html><meta charset=utf-8><title>"+esc(p.battleId)+" · "+esc(p.system)+" setup</title><style>body{font:13px system-ui,sans-serif;margin:24px;color:#111}h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 6px}table{border-collapse:collapse;width:100%;margin-bottom:10px}th,td{border:1px solid #999;padding:3px 6px;text-align:left;vertical-align:top}.n{text-align:right}tfoot td{font-weight:700}.meta,.note{color:#444}.warn{color:#8a2b0b}@media print{h2{break-after:avoid}table{break-inside:auto}}</style>";
  const ctx=p.context??{},meta=[["Battle",p.battleId],["System",p.system],["Location (hex)",p.location],["Campaign day",p.day],...(ctx.date?[["Date",ctx.date]]:[]),...(ctx.terrain?[["Terrain",ctx.terrain]]:[]),...(ctx.encounter?[["Encounter",ctx.encounter]]:[]),["Scale",p.system==="LB"?"M = "+p.scale:"1:"+p.scale+(p.targetPoints?" (fits "+p.targetPoints+" pts)":"")]];
  let body="<h1>"+esc(p.system)+" setup · "+esc(p.battleId)+"</h1><p class=meta>"+meta.map(([k,v])=>esc(k)+": <b>"+esc(v)+"</b>").join(" · ")+"</p>";
+ if(ctx.objectives?.length)body+="<h2>Objectives</h2><ul>"+ctx.objectives.map(o=>"<li>"+esc(o)+"</li>").join("")+"</ul>"+(ctx.objectivesNote?"<p class=note>"+esc(ctx.objectivesNote)+"</p>":"");
+ if(ctx.reinforcements?.length)body+="<p class=note>Possible reinforcements (not on the table): "+ctx.reinforcements.map(r=>esc(sideName(p,r.side))+": "+esc(r.id)+(r.days!=null?" in about "+r.days+" day(s)":" cannot arrive")).join("; ")+"</p>";
  for(const s of p.sides){
-  body+="<h2>"+esc(sideName(p,s.side))+"</h2>";
+  body+="<h2>"+esc(sideName(p,s.side))+"</h2>"+(ctx.sideNotes?.[s.side]?"<p class=note>"+esc(ctx.sideNotes[s.side])+"</p>":"");
   if(p.system==="LB"){
    body+="<table><thead><tr><th>Counter</th><th class=n>Counters</th><th class=n>Personnel</th><th class=n>Placed</th></tr></thead><tbody>"+s.counters.map(c=>"<tr><td>"+esc(c.code)+"</td><td class=n>"+c.counters+"</td><td class=n>"+fmt(c.personnel)+"</td><td class=n>"+c.placed+"</td></tr>").join("")+"</tbody><tfoot><tr><td>Total</td><td class=n>"+s.totals.counters+"</td><td class=n>"+fmt(s.totals.personnel)+"</td><td></td></tr></tfoot></table>";
    if(s.generals.length)body+="<p>Generals: "+s.generals.map(g=>esc(g.id)+(g.code?" ("+esc(g.code)+")":"")).join(", ")+"</p>";

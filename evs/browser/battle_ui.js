@@ -141,7 +141,10 @@ function create(host,hooks){
  // Setup packet (P14): one printable / CSV / JSON packet per scope from the validated roster or LB
  // allocation. Table scale (or a points target) is a gameplay parameter for the packet only.
  function packetContext(d){const m=d.fates.manifest,rb=w.state.roster.battles.find(x=>x.id===activeId),h=w.state.hexes.find(x=>x.id===m.location);
-  return {sides:[0,1].map(i=>rb?.sides?.[i]?.length?rb.sides[i].join(" + "):"Side "+i),terrain:h?.terrain??null,date:root.document?.getElementById?.("date")?.textContent??null}}
+  const base={sides:[0,1].map(i=>rb?.sides?.[i]?.length?rb.sides[i].join(" + "):"Side "+i),terrain:h?.terrain??null,date:root.document?.getElementById?.("date")?.textContent??null};
+  // P14 polish: carry the encounter brief (class, objectives, stance and awareness, reinforcements) onto the sheet.
+  let extra={};try{const P=root.EVSPlay;if(P?.brief){const b=P.brief(w,m.location,{system:d.fates.manifest.system??null,request:false}),rec=(w.recon?.encounters??[]).filter(x=>x.hex===m.location).pop();extra=P.packetContext(b);if(rec){const X=E.module("./encounter_matrix.cjs");extra.encounter=(X.CLASSES[rec.class]?.label??rec.class)+(rec.reason?" (referee: "+rec.reason+")":"")}}}catch{extra={}}
+  return {...base,...extra,sides:base.sides,terrain:base.terrain??extra.terrain??null,date:base.date??extra.date}}
  function setupPacket(p,d,r){
   const T=E.module("./tabletop_packet.cjs"),lb=!r,unit=lb?"counter":r.system==="SBG"?"model":"company",box=put(p,"div");box.className="roster-sheet-tools";
   put(box,"h4","Setup packet"+(lb?"":" — 1 "+unit+" on the table per N campaign "+T.plural(unit)));
