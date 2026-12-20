@@ -8,7 +8,9 @@ assert(!C.objectives(w.state).some(d=>d.id===args.target));
 const start=performance.now(),single=P.previewObjective(w,{...args,ids:[ids[0]]}),t1=performance.now()-start;
 assert(single.canCommit&&single.forecast.outcome==="arrived");
 assert.equal(single.forecast.paidMonths,2);assert.equal(single.forecast.date,"May S.A. 1693");
-assert.equal(single.forecast.construction.length,2);assert.equal(single.forecast.freight,5);
+// With the 2026-12-20 construction time (40 builders, ~30 days per module) the relays would not be
+// ready in time, so the army marches on its carried rations and still arrives in May.
+assert.equal(single.forecast.construction.length,0);assert.equal(single.forecast.freight,0);
 assert.equal(single.next.state,w.state);assert.equal(E.serialize(w),before);
 assert(single.next.command.operations[0].finiteMarch);
 let actual=E.resume(E.serialize(single.next));
@@ -20,7 +22,7 @@ assert(actual.command.operations[0].paused&&P.eligible(actual,"army:"+ids[0]).le
 assert.equal(E.serialize(E.resume(E.serialize(actual))),E.serialize(actual));
 console.log("PASS Western Mordor exact-hex forecast matches real construction, freight, 2 paid months, arrival, conservation, replay and release of assignment in",Math.round(t1),"ms");
 const t2=performance.now(),both=P.previewObjective(w,{...args,ids});
-assert(!both.canCommit&&both.forecast.outcome==="blocked");assert(both.forecast.risk.some(r=>r.id===ids[1]&&r.gap===100590));
+assert(!both.canCommit&&both.forecast.outcome==="blocked");assert(both.forecast.risk.some(r=>r.id===ids[1]&&r.gap===300590)); // was 100,590 with instant relays
 assert(both.forecast.rows.some(r=>r.id===ids[0]&&r.paidArrival));
 assert.equal(E.serialize(w),before);assert.equal(both.next.state,w.state);
 console.log("PASS Both Mordor armies: forecast identifies eastern shortfall and refuses confirmation without changing campaign in",Math.round(performance.now()-t2),"ms");

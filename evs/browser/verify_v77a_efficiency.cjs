@@ -4,7 +4,7 @@ function verify(files){
  const root={},names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js"];
  for(const n of names)new Function("globalThis",files[n])(root);
  const E=root.EVS,S=E.context().S,L=root.EVSLogistics,copy=x=>JSON.parse(JSON.stringify(x)),checks=[],check=(label,ok)=>{if(!ok)throw Error(label);checks.push(label)},fails=fn=>{try{fn();return false}catch{return true}};
- const base=E.open(),original=E.serialize(base);
+ const base=L.configure(E.open(),{instantRelays:true}), /* legacy instant-relay rule */original=E.serialize(base);
  let w=L.configure(base,{enabled:true,build:true,targetDays:60,reserveDays:30,relayCapacity:100000,holdDeficit:true,infrastructureFirst:false});
  check("Neutral corridor still denied",!L.route(w.state,"home-35","home-33"));
  for(const owner of ["Longbeard Dwarves","Northern Longbeards"])w=E.order(w,{kind:"permission",actor:"Northmen",owner,transit:true,supply:true,evidence:"v77 route cache regression"});

@@ -35,7 +35,7 @@ function verify(files){
  check("Attack needing explicit diplomatic decision cannot silently consume a month",blockedAdvance.stop&&!blockedAdvance.advanced&&blockedAdvance.issues.some(i=>i.includes("Attack requires an explicit hostile relationship"))&&!S.contacts(blockedAdvance.next.state).length);
  const network=P.draft(local,{scope:"army:elves",ids:["elves"],target:"0,1",radius:0});
  check("Quick concentration automatically schedules a complete legal network",!network.issue&&network.next.logistics.networks?.length===1&&network.next.logistics.projects?.some(j=>j.group==="other"));
- let supplied=network.next,paidMonths=0;for(let k=0;k<3;k++){const result=P.advance(supplied);if(result.stop)throw Error("Quick network: "+result.stopReason+" "+result.issues.join("; "));supplied=result.next;if(result.advanced)paidMonths++;if(supplied.state.groups.find(g=>g.id==="elves").hex==="0,1")break;}
+ let supplied=network.next,paidMonths=0;for(let k=0;k<6;k++){const result=P.advance(supplied);if(result.stop)throw Error("Quick network: "+result.stopReason+" "+result.issues.join("; "));supplied=result.next;if(result.advanced)paidMonths++;if(supplied.state.groups.find(g=>g.id==="elves").hex==="0,1")break;}
  check("Actual construction, delivery and movement complete without manual freight",paidMonths>0&&supplied.state.groups.find(g=>g.id==="elves").hex==="0,1"&&supplied.state.sites.some(d=>d.hex==="0,1")&&supplied.state.events.some(e=>e.kind==="freight"));
  check("Quick deployed campaign remains valid and fully ration-paid",S.validate(supplied.state)&&supplied.state.groups.every(g=>g.lastSupply?.deficit===0));
  bw=C.add(bw,{name:"First contact",kind:"attack",ids:["elves"],target:{type:"hex",id:"1,0"},radius:0,autoLoad:false});
