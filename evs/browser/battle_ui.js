@@ -28,8 +28,20 @@ function create(host,hooks){
   let box=details(p,"Prepare battle at a hostile contact"),s=w.state,contacts=ctx().S.contacts(s),hexes=[...new Set(contacts.map(c=>c.hex))];
   box.open=hexes.length>0&&!s.engagements.some(e=>e.status==="reserved");if(!hexes.length){put(box,"p","No hostile contact. Select your army and right-click an enemy army to engage it, or march into a hostile army's hex. Existing reserved battles are below.");}
   else{
-   let h=select(box,"Encounter hex",hexes.map(x=>[x,x])),sys=select(box,"System",["LB","SBG","WotR"].map(x=>[x,x]),"SBG"),id=field(box,"Battle ID","battle-"+(s.engagements.length+1)),body=put(box,"div");
-   btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;groups()});
+   let h=select(box,"Encounter hex",hexes.map(x=>[x,x])),sys=select(box,"System",["LB","SBG","WotR"].map(x=>[x,x]),"SBG"),id=field(box,"Battle ID","battle-"+(s.engagements.length+1)),enc=put(box,"div"),body=put(box,"div");let touched=false;
+   enc.className="encounter-assessment";
+   // P12: encounter class from stance and awareness (DAW p.67 matrix); referee may override with a reason.
+   function assess(){
+    enc.replaceChildren();const P=root.EVSPlay;if(!P?.encounter)return;let e;try{e=P.encounter(w,h.value)}catch(x){put(enc,"p","Encounter assessment unavailable: "+x.message);return}
+    put(enc,"h4","Encounter assessment");put(enc,"pre",P.encounterSummary(e));
+    if(e.recommended&&["LB","SBG","WotR"].includes(e.recommended)&&!touched&&sys.value!==e.recommended){sys.value=e.recommended;groups()}
+    const done=(w.recon?.encounters??[]).filter(x=>x.hex===h.value&&x.turn===e.turn);if(done.length)put(enc,"p","Already recorded this month: "+done.map(x=>x.class+(x.system?" ("+x.system+")":"")).join(", ")+".");
+    const X=E.module("./encounter_matrix.cjs"),ov=details(enc,"Referee override"),cls=select(ov,"Encounter class",[["","Use the matrix result"],...Object.entries(X.CLASSES).map(([k,v])=>[k,v.label])],""),osys=select(ov,"Ruleset",[["","Class default"],...Object.keys(X.SYSTEMS).map(k=>[k,X.SYSTEMS[k]])],""),why=field(ov,"Reason for override");
+    function settle(label){requireRef();const o=cls.value||osys.value?{id:cls.value||undefined,system:osys.value||undefined}:null,r=P.settleEncounter(w,h.value,{override:o,reason:why.value});commit(r.next,r.summary+"\n\n"+label)}
+    btn(enc,"Record classification",()=>settle("Record this encounter?"));
+    if(e.classification?.id==="no-battle"||!e.classification)btn(enc,"No battle: step back",()=>{if(!cls.value&&e.classification?.id!=="no-battle")cls.value="no-battle";settle("Record no battle and step the evading side back?")});
+   }
+   btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;touched=false;assess();groups()});
    function groups(){
     body.replaceChildren();let gs=s.groups.filter(g=>g.hex===h.value),a=select(body,"Side 0 army",gs.map(g=>[g.id,g.id+" · "+g.owner])),b=select(body,"Side 1 army",[]),lots=put(body,"div");
     function sides(){b.replaceChildren();for(let g of gs.filter(g=>g.owner!==gs.find(x=>x.id===a.value)?.owner)){let o=put(b,"option",g.id+" · "+g.owner);o.value=g.id}b.value=b.children[0]?.value??"";renderLots()}
@@ -57,7 +69,7 @@ function create(host,hooks){
     }
     a.addEventListener("change",sides);b.addEventListener("change",renderLots);sides()
    }
-   h.addEventListener("change",groups);sys.addEventListener("change",groups);groups();
+   h.addEventListener("change",()=>{touched=false;assess();groups()});sys.addEventListener("change",()=>{touched=true;groups()});assess();groups();
   }
   let adv=details(box,"Advanced source request / multi-army / adapted LB"),req=area(adv,"Canonical request, groups and componentGroups",{request:{system:"SBG",id:"battle-"+(s.engagements.length+1),day:s.day,location:hexes[0]??"",ordinary:[]},groups:[],componentGroups:{}}),ev=field(adv,"Current package muster evidence");
   btn(adv,"Inspect manifest and assign local groups",()=>{let q=JSON.parse(req.value),m=E.module("./unified_roster.cjs").buildManifest(ctx().ledger,q.request);let gs=s.groups.filter(g=>g.hex===m.location);let d=put(adv,"div"),pairs=m.components.map(c=>[c,select(d,c.id+" · side "+c.side+" · "+c.profile+" × "+c.quantity,gs.map(g=>[g.id,g.id+" · "+g.owner]),q.componentGroups?.[c.id])]);btn(d,"Copy assignments into request",()=>{q.componentGroups=Object.fromEntries(pairs.map(([c,x])=>[c.id,x.value]));q.groups=[...new Set(Object.values(q.componentGroups))];req.value=J(q);d.remove()})});

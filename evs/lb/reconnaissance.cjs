@@ -37,7 +37,7 @@ function validate(s,r){
  ok(r&&r.schema==="EVS-recon-v1"&&r.policy===POLICY.id&&typeof r.seed==="string"&&r.seed.length>0&&r.seed.length<=100,"Invalid reconnaissance record");
  ok(r.postures&&typeof r.postures==="object"&&Object.entries(r.postures).every(([id,p])=>typeof id==="string"&&p&&(p.stance===undefined||STANCES.includes(p.stance))&&(p.scout===undefined||typeof p.scout==="boolean")&&(p.screen===undefined||typeof p.screen==="boolean")),"Invalid formation posture");
  ok(r.start===null||Number.isSafeInteger(r.start?.turn)&&Number.isSafeInteger(r.start.index)&&r.start.hexes&&typeof r.start.hexes==="object","Invalid reconnaissance month start");
- ok(r.episodes&&typeof r.episodes==="object"&&r.intel&&typeof r.intel==="object"&&Array.isArray(r.log)&&(r.cursor===undefined||Number.isSafeInteger(r.cursor)),"Invalid reconnaissance record");
+ ok(r.episodes&&typeof r.episodes==="object"&&r.intel&&typeof r.intel==="object"&&Array.isArray(r.log)&&(r.cursor===undefined||Number.isSafeInteger(r.cursor))&&(r.encounters===undefined||Array.isArray(r.encounters)&&r.encounters.every(e=>typeof e.hex==="string"&&typeof e.class==="string"&&Number.isSafeInteger(e.turn))),"Invalid reconnaissance record");
  for(const [f,known] of Object.entries(r.intel)){ok(s.factions.includes(f)&&known&&typeof known==="object","Invalid intelligence owner");for(const x of Object.values(known))ok(Number.isSafeInteger(x.level)&&x.level>=0&&x.level<=POLICY.cap&&Number.isSafeInteger(x.abs),"Invalid intelligence report")}
  return r;
 }
