@@ -268,11 +268,16 @@ function applyOrder(s,ledger,refs,e){
   live();ok(e.policy===P03_POLICY,"unknown recall policy");let p=(t.packages??[]).find(p=>p.id===e.package),d=getD(e.site);
   ok(p&&p.status==="reserve"&&p.site===d.id&&d.owner===p.owner&&released(t,p.owner)&&activeSite(t,d,d.owner),"recall requires the package's own secure depot");
   ok(t.turn>=p.eligibleTurn,"recall becomes eligible one paid month after stand-down (turn "+p.eligibleTurn+")");
-  let pool=siteLots(t,d.id).filter(l=>l.package===p.id),moves=Array.isArray(e.moves)&&e.moves.length?e.moves:pool.map(l=>({lotId:l.id,quantity:l.quantity}));
-  ok(new Set(moves.map(m=>m.lotId)).size===moves.length,"duplicate lot selection");
-  let rows=moves.map(m=>{let l=L(t,m.lotId),c=l&&C(t,l.cohortId);ok(l&&l.package===p.id&&l.place===sitePlace(d.id)&&l.owner===p.owner&&l.custodian===p.owner&&l.status===(c.domain==="creature"?"ready":"inactive")&&pos(m.quantity)&&m.quantity<=l.quantity,"lot is not an available part of this package");return {l,c,q:m.quantity}});
-  let whole=pool.every(l=>rows.some(r=>r.l===l&&r.q===l.quantity));
-  ok(whole?pool.every(l=>l.status===(C(t,l.cohortId).domain==="creature"?"ready":"inactive")):rows.every(r=>p03Foot(r.c)),"a mixed package recalls whole (riders with mounts, crews with equipment); damaged or regrouping stock holds it");
+  // Judge the package by every lot that carries its tag, wherever it is now (a captured or relocated
+  // companion still counts). Mixed packages recall whole and only when every part is home and fit;
+  // an all-ordinary-foot package may recall any fit part.
+  const fit=l=>l.place===sitePlace(d.id)&&l.owner===p.owner&&l.custodian===p.owner&&l.status===(C(t,l.cohortId).domain==="creature"?"ready":"inactive");
+  let tagged=t.roster.lots.filter(l=>l.package===p.id),allFoot=tagged.every(l=>p03Foot(C(t,l.cohortId)));
+  let moves=Array.isArray(e.moves)&&e.moves.length?e.moves:tagged.filter(fit).map(l=>({lotId:l.id,quantity:l.quantity}));
+  ok(moves.length&&new Set(moves.map(m=>m.lotId)).size===moves.length,"duplicate lot selection or nothing fit to recall");
+  let rows=moves.map(m=>{let l=L(t,m.lotId),c=l&&C(t,l.cohortId);ok(l&&l.package===p.id&&fit(l)&&pos(m.quantity)&&m.quantity<=l.quantity,"lot is not an available part of this package");return {l,c,q:m.quantity}});
+  let whole=tagged.every(l=>rows.some(r=>r.l===l&&r.q===l.quantity));
+  ok(allFoot||whole,"a mixed package recalls whole, with every rider, mount, crew and item home and fit; part of it is captured, missing, damaged or regrouping, or the selection is partial");
   let slots=sum(rows,r=>r.q),cap=t.genesis.p02e?.slotCap;ok(cap==null||slots<=cap,"recall exceeds the formation slot cap");
   let daily=sum(rows,r=>r.q*(r.c.domain==="personnel"?t.rules.personFood:r.c.domain==="creature"?t.rules.creatureFood:t.rules.hardwareFood)),need=daily*2*t.rules.monthDays;
   ok(e.stock===undefined||e.stock===need,"recall loads exactly the 60-day carry");ok(d.stock>=need,"depot lacks the 60-day carry ("+need+" SP) for this recall");

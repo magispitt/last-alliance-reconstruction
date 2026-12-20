@@ -373,10 +373,12 @@ function standDown(w,args){editable(w);const q=standDownQuote(w,args);assert(q.c
 function reserves(w,owner=null){
  const s=w.state,cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));
  return (s.packages??[]).filter(p=>p.status==="reserve"&&(!owner||p.owner===owner)).map(p=>{
-  const d=by(s.sites,p.site),lots=s.roster.lots.filter(l=>l.package===p.id),here=lots.filter(l=>l.place==="site:"+p.site&&l.custodian===p.owner),n=dom=>sum(here.filter(l=>cs.get(l.cohortId).domain===dom),l=>l.quantity);
+  const d=by(s.sites,p.site),tagged=s.roster.lots.filter(l=>l.package===p.id),fit=l=>l.place==="site:"+p.site&&l.owner===p.owner&&l.custodian===p.owner&&l.status===(cs.get(l.cohortId).domain==="creature"?"ready":"inactive"),here=tagged.filter(fit),n=dom=>sum(here.filter(l=>cs.get(l.cohortId).domain===dom),l=>l.quantity);
+  const isFoot=c=>c.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1)),allFoot=tagged.every(l=>isFoot(cs.get(l.cohortId)));
   const need=sum(here,l=>l.quantity*food(s,cs.get(l.cohortId)))*2*s.rules.monthDays,blockers=[];
   if(s.turn<p.eligibleTurn)blockers.push("eligible "+date(s,p.eligibleTurn));if(!d||d.owner!==p.owner)blockers.push("depot lost");else if(d.stock<need)blockers.push("depot holds "+d.stock+" of the "+need+" SP 60-day carry");
-  if(here.some(l=>l.status!==(cs.get(l.cohortId).domain==="creature"?"ready":"inactive")))blockers.push("part of the package is not fit (regrouping or damaged)");
+  if(here.length<tagged.length&&!allFoot)blockers.push("part of this mixed package is captured, away, damaged or regrouping, so it cannot be recalled whole");
+  if(!here.length)blockers.push("nothing in the package is home and fit");
   return {id:p.id,owner:p.owner,site:p.site,siteName:d?.name??p.site,hex:d?.hex??null,fromGroup:p.fromGroup,personnel:n("personnel"),creatures:n("creature"),hardware:n("hardware"),stoodDown:date(s,p.turn),eligibleTurn:p.eligibleTurn,eligibleDate:date(s,p.eligibleTurn),needSP:need,depotSP:d?.stock??0,canRecall:!blockers.length,blockers};
  })
 }
@@ -386,14 +388,17 @@ function recall(w,{package:pkg,group,moves}){
 }
 // Donor protection mirrors the engine: site upkeep and co-located allied armies for reserveDays, plus
 // declared commitments. The route is the existing freight route (supply rights, range, shared edges).
-function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP=0,authorization,evidence}){
+function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authorization,evidence}){
+ // Live obligations (active recurring freight from the donor depot and pending relay berths) are always
+ // protected; a caller's committedSP is extra on top.
+ const committed=(L?.obligations?L.obligations(w,from):0),committedSP=committed+extra;
  const s=w.state,a=by(s.sites,from),b=by(s.sites,to);assert(a&&b,"Choose donor and recipient depots");const St=S(),cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));
  const live=l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status),site=sum(s.roster.lots.filter(l=>l.place==="site:"+a.id&&live(l)),l=>l.quantity*food(s,cs.get(l.cohortId)))*reserveDays;
  const local=sum(s.groups.filter(g=>g.hex===a.hex&&(g.owner===a.owner||s.relations.some(r=>r.kind==="allied"&&[r.a,r.b].includes(g.owner)&&[r.a,r.b].includes(a.owner)))),g=>Math.max(0,St.demand(s,g)*Math.max(0,reserveDays-g.marchDays)-g.stock)),protectedSP=site+local+committedSP;
  let path=null,error=null;try{const r=St.route(s,a.owner,a.hex,b.hex,{freight:true});assert(r,"No lawful freight route");assert(r.edges<=s.rules.freightRange,"Recipient beyond freight range ("+r.edges+" > "+s.rules.freightRange+" hexes)");path=r.path}catch(x){error=x.message}
  const e={kind:"aid",policy:P03_POLICY,from,to,quantity,path,reserveDays,committedSP,authorization:authorization??"aid-"+from+"-"+to+"-t"+s.turn,consent:{donor:a.owner,evidence:evidence??""},reason:"Allied aid from "+a.owner+" to "+b.owner+" (P03)"};
  const r=error?{next:null,error}:tryOrder(w,e);
- return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
+ return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
 root.EVSPlay=Object.freeze({standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
