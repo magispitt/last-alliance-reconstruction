@@ -1,0 +1,52 @@
+PASS R5 exact contact horizon and later bounds commit identical same-day sighting rolls [{"horizon":3,"cursor":3,"rolls":4},{"horizon":4,"cursor":3,"rolls":4},{"horizon":12,"cursor":3,"rolls":4},{"horizon":30,"cursor":3,"rolls":4}]
+PASS R5 two freezes then exact or later contact horizon preserve cursor and journal {"freezes":[4,8],"bounds":[10,11,20],"contact":11}
+PASS B3 new neutral arrival invalidates recorded context and can be ruled afresh {"old":"{\"groups\":[\"a-army\",\"b-army\"],\"relations\":[\"Eregion|Mordor|hostile\"]}","new":"{\"groups\":[\"0-third\",\"a-army\",\"b-army\"],\"relations\":[\"Dunlending ancestors|Eregion|neutral\",\"Dunlending ancestors|Mordor|neutral\",\"Eregion|Mordor|hostile\"]}"}
+PASS B3 neutral departure invalidates ruling {"old":"{\"groups\":[\"0-third\",\"a-army\",\"b-army\"],\"relations\":[\"Dunlending ancestors|Eregion|neutral\",\"Dunlending ancestors|Mordor|neutral\",\"Eregion|Mordor|hostile\"]}","new":"{\"groups\":[\"a-army\",\"b-army\"],\"relations\":[\"Eregion|Mordor|hostile\"]}"}
+PASS B3 all splits in contested contact hex lawfully held; retreat/split/rearrival changes context {"old":"{\"groups\":[\"0-third\",\"a-army\",\"b-army\"],\"relations\":[\"Dunlending ancestors|Eregion|neutral\",\"Dunlending ancestors|Mordor|neutral\",\"Eregion|Mordor|hostile\"]}","new":"{\"groups\":[\"0-third\",\"a-army\",\"b-army\",\"third-child\"],\"relations\":[\"Dunlending ancestors|Eregion|neutral\",\"Dunlending ancestors|Mordor|neutral\",\"Eregion|Mordor|hostile\"]}"}
+PASS B3 hostile side merge reduces exact formation context {"old":"{\"groups\":[\"a-army\",\"b-army\",\"b-child\"],\"relations\":[\"Eregion|Mordor|hostile\"]}","new":"{\"groups\":[\"a-army\",\"b-army\"],\"relations\":[\"Eregion|Mordor|hostile\"]}"}
+FAIL B3 escalation and de-escalation each invalidate previous ruling AssertionError [ERR_ASSERTION]: prior neutral ruling resurrected after intervening three-way conflict
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/contact-context.cjs:35:362
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/contact-context.cjs:34:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL B3 hostile ruling not resurrected after relations change away and back AssertionError [ERR_ASSERTION]: old triple-party ruling resurrects after intervening diplomacy
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/contact-context.cjs:38:262
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/contact-context.cjs:37:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL B3 a bystander leaving and returning does not resurrect earlier ruling AssertionError [ERR_ASSERTION]: old ruling resurrected after a lawful departure and return
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/contact-context.cjs:41:233
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/contact-context.cjs:40:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS B3 actual PR39 contextless two-side ruling still loads; cannot clear triple-party hold {"legacy":true,"mixed":["b-army"]}
+FAIL B3 legacy contextless ruling cannot carry over after a named defender merges out AssertionError [ERR_ASSERTION]: legacy subset check accepted a ruling naming a formation no longer present
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/contact-context.cjs:50:191
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/contact-context.cjs:49:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+{"PASS":7,"FAIL":4,"NOT TESTED":0}
