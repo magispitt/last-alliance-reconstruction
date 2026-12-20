@@ -58,7 +58,12 @@ function manifest(w,id){let b=find(w.state.roster.battles,id);ok(b?.status==="re
 function battleOrder(w,ledger,refs,request,groups,componentGroups,musterEvidence){
  let m=U.buildManifest(ledger,request),s=w.state,owners={},sides=[[],[]];
  for(let c of m.components){let g=group(s,componentGroups[c.id]);ok(g&&groups.includes(g.id),"assign each component to actual group");if(!sides[c.side].includes(g.owner))sides[c.side].push(g.owner);if(g.owner!==c.faction)owners[c.id]=g.owner}
- let input={kind:"battle",request,groups,sides,componentGroups,owners,musterEvidence:musterEvidence??null};
+ // The guided brief records the referee's cavalry confirmation on every mounted line (mountReadinessConfirmed).
+ // That recorded confirmation is the muster statement for riders and their paired mounts; special packages
+ // (crews, escorts, draught teams) still need explicit evidence, and unconfirmed lines are still refused.
+ if(!(typeof musterEvidence==="string"&&musterEvidence.trim())){const rows=(request.ordinary??[]).filter(o=>Object.hasOwn(o,"mountReadinessConfirmed")),pk=(m.specialAssignments??[]).some(a=>a.parts.some(p=>p.crewPer||p.kind==="marauder")||a.packageParts?.length||a.escort||a.draught);
+  if(rows.length&&rows.every(o=>o.mountReadinessConfirmed===true)&&!pk)musterEvidence="Referee confirmed rider and paired-mount readiness on all "+rows.length+" cavalry line(s) of this request (guided battle brief, day "+request.day+")"}
+ let input={kind:"battle",request,groups,sides,componentGroups,owners,musterEvidence:musterEvidence||null};
  // Full engine dry run, not a second independent availability rule.
  let trial=order(w,ledger,refs,input);return {input,manifest:m,trial}
 }

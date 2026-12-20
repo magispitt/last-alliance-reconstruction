@@ -23,6 +23,7 @@ t("scaling keeps lone heroes and engines and conserves the scaled total",()=>{co
 t("without keep-every-profile, sub-scale lines can drop to zero but rounding stays fair",()=>{const {manifest,roster}=fixture();const p=T.tabletop(manifest,roster,{scale:100,keepEveryProfile:false});
  assert.equal(p.sides[0].lines.find(l=>l.profile==="Elf captain").tableItems,0);assert.equal(p.sides[0].totals.tableItems,Math.round(1261/100))});
 t("largest remainder distributes seats by fractional share",()=>{assert.deepEqual(T.apportion([{items:150},{items:149},{items:1}],100,false),[2,1,0]);assert.deepEqual(T.apportion([{items:150},{items:149},{items:1}],100,true),[2,1,1])});
+t("an impossible points target is reported, never labelled as fitting",()=>{const {manifest,roster}=fixture();const p=T.tabletop(manifest,roster,{targetPoints:1}),max=Math.max(...p.sides.map(x=>x.totals.tablePoints));if(!(max>1&&p.targetFits===false&&p.targetOverage===max-1&&!T.html(p).includes("fits 1 pts")&&T.html(p).includes("cannot fit 1 pts")))throw Error("impossible target not reported")});
 t("target points picks one shared scale that fits the larger side",()=>{const {manifest,roster}=fixture();const p=T.tabletop(manifest,roster,{targetPoints:700});
  assert.ok(Math.max(...p.sides.map(s=>s.totals.tablePoints))<=700);const tighter=T.tabletop(manifest,roster,{scale:p.scale-1});assert.ok(Math.max(...tighter.sides.map(s=>s.totals.tablePoints))>700,"smallest fitting scale");
  assert.ok(p.sides[1].totals.tablePoints>p.sides[0].totals.tablePoints,"asymmetry survives scaling")});

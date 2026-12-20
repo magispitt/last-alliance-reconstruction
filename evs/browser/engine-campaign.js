@@ -365,15 +365,17 @@ function tabletop(manifest,roster,opt={}){
  const scale=opt.targetPoints?scaleForPoints(manifest,roster,opt.targetPoints,keep):(opt.scale??1);
  ok(pos(scale),"table scale must be a positive whole number");
  const sides=tabletopSides(manifest,roster,scale,keep),unit=roster.system==="SBG"?"model":"company";
+ // An impossible target is reported, never claimed: even the smallest table (one per profile) may exceed it.
+ const largest=Math.max(...sides.map(s=>s.totals.tablePoints)),targetFits=opt.targetPoints?largest<=opt.targetPoints:null;
  const notes=[
   "Table scale 1:"+scale+" (1 "+unit+" on the table per "+scale+" campaign "+plural(unit)+"); a gameplay parameter for this packet only. The campaign roster stays 1:1: record outcomes against campaign lines, not scaled counts.",
   "On-table counts use largest-remainder rounding per side"+(keep?", at least one per profile":"")+"; points scale with the counts.",
-  ...(opt.targetPoints?["Scale chosen as the smallest whole scale keeping the larger side within "+opt.targetPoints+" points; both sides share it so the campaign force ratio is kept."]:[]),
+  ...(opt.targetPoints?[targetFits?"Scale chosen as the smallest whole scale keeping the larger side within "+opt.targetPoints+" points; both sides share it so the campaign force ratio is kept.":"The "+opt.targetPoints+"-point target cannot be met: at the largest useful scale (1:"+scale+") the larger side is still "+largest+" points, "+(largest-opt.targetPoints)+" over"+(keep?", because every profile keeps at least one "+unit+". Raise the target, or allow profiles to drop out (keepEveryProfile false)":"")+". No cheaper units are invented."]:[]),
   ...(roster.system==="WotR"?["WotR values are base company/item points only; upgrades, formations and battlehost premiums are not included."]:[]),
   "Profiles and points come from the project's reference tables (see each line's source row). Use your own rulebooks for statlines and special rules.",
   ...roster.notes
  ];
- return {schema:"EVS-tabletop-packet-v1",battleId:manifest.battleId,scope:roster.scope,system:roster.system,day:manifest.day,location:manifest.location,context:opt.context??null,scale,targetPoints:opt.targetPoints??null,unit,sides,notes};
+ return {schema:"EVS-tabletop-packet-v1",battleId:manifest.battleId,scope:roster.scope,system:roster.system,day:manifest.day,location:manifest.location,context:opt.context??null,scale,targetPoints:opt.targetPoints??null,targetFits,...(targetFits===false?{targetOverage:largest-opt.targetPoints,smallestTablePoints:largest}:{}),unit,sides,notes};
 }
 // Native LB packet: the counters already placed by the campaign allocation, at scale M.
 function lb(manifest,opt={}){
@@ -396,7 +398,7 @@ const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 function sideName(p,i){return p.context?.sides?.[i]??("Side "+i)}
 function html(p){
  const head="<!doctype html><meta charset=utf-8><title>"+esc(p.battleId)+" · "+esc(p.system)+" setup</title><style>body{font:13px system-ui,sans-serif;margin:24px;color:#111}h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 6px}table{border-collapse:collapse;width:100%;margin-bottom:10px}th,td{border:1px solid #999;padding:3px 6px;text-align:left;vertical-align:top}.n{text-align:right}tfoot td{font-weight:700}.meta,.note{color:#444}.warn{color:#8a2b0b}@media print{h2{break-after:avoid}table{break-inside:auto}}</style>";
- const ctx=p.context??{},meta=[["Battle",p.battleId],["System",p.system],["Location (hex)",p.location],["Campaign day",p.day],...(ctx.date?[["Date",ctx.date]]:[]),...(ctx.terrain?[["Terrain",ctx.terrain]]:[]),...(ctx.encounter?[["Encounter",ctx.encounter]]:[]),["Scale",p.system==="LB"?"M = "+p.scale:"1:"+p.scale+(p.targetPoints?" (fits "+p.targetPoints+" pts)":"")]];
+ const ctx=p.context??{},meta=[["Battle",p.battleId],["System",p.system],["Location (hex)",p.location],["Campaign day",p.day],...(ctx.date?[["Date",ctx.date]]:[]),...(ctx.terrain?[["Terrain",ctx.terrain]]:[]),...(ctx.encounter?[["Encounter",ctx.encounter]]:[]),["Scale",p.system==="LB"?"M = "+p.scale:"1:"+p.scale+(p.targetPoints?(p.targetFits===false?" (cannot fit "+p.targetPoints+" pts: smallest table "+p.smallestTablePoints+" pts)":" (fits "+p.targetPoints+" pts)"):"")]];
  let body="<h1>"+esc(p.system)+" setup · "+esc(p.battleId)+"</h1><p class=meta>"+meta.map(([k,v])=>esc(k)+": <b>"+esc(v)+"</b>").join(" · ")+"</p>";
  if(ctx.objectives?.length)body+="<h2>Objectives</h2><ul>"+ctx.objectives.map(o=>"<li>"+esc(o)+"</li>").join("")+"</ul>"+(ctx.objectivesNote?"<p class=note>"+esc(ctx.objectivesNote)+"</p>":"");
  if(ctx.reinforcements?.length)body+="<p class=note>Possible reinforcements (not on the table): "+ctx.reinforcements.map(r=>esc(sideName(p,r.side))+": "+esc(r.id)+(r.days!=null?" in about "+r.days+" day(s)":" cannot arrive")).join("; ")+"</p>";
@@ -1181,7 +1183,7 @@ function validate(s){
  let hexSignature=JSON.stringify([s.factions,Object.keys(s.rules.terrainCost).sort()]);if(verifiedHexes.get(s.hexes)!==hexSignature){ok(Array.isArray(s.hexes)&&new Set(s.hexes.map(h=>h.id)).size===s.hexes.length&&s.hexes.every(h=>txt(h.id)),"duplicate strategic identity");ok(s.hexes.every(h=>Number.isSafeInteger(h.q)&&Number.isSafeInteger(h.r)&&h.id===hexId(h.q,h.r)&&Object.hasOwn(s.rules.terrainCost,h.terrain)&&(h.owner===null||s.factions.includes(h.owner))),"invalid hex");if(trustedFrozen.has(s.hexes))verifiedHexes.set(s.hexes,hexSignature)}
  const hexBy=ix(s.hexes),groupBy=new Map(s.groups.map(g=>[g.id,g])),siteBy=new Map(s.sites.map(d=>[d.id,d]));
  ok(s.sites.every(d=>hexBy.has(d.hex)&&nat(d.stock)&&nat(d.capacity)&&d.stock<=d.capacity&&nat(d.production)&&nat(d.recruitCap)&&nat(d.recruited)&&d.recruited<=d.recruitCap&&nat(d.fort)&&d.owner===hexBy.get(d.hex).owner&&txt(d.owner))&&new Set(s.sites.map(d=>d.hex)).size===s.sites.length,"invalid site");
- ok(s.groups.every(g=>hexBy.has(g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays),"invalid group");
+ ok(s.groups.every(g=>hexBy.has(g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays&&(g.clock===undefined||nat(g.clock)&&g.clock>=g.marchDays&&g.clock<=s.rules.monthDays)),"invalid group");
  ok(s.relations.every(x=>validRelation(s,x))&&new Set(s.relations.map(x=>[x.a,x.b].sort().join("|"))).size===s.relations.length,"invalid relations");
  let permissionSignature=JSON.stringify(s.factions);if(verifiedPermissions.get(s.permissions)!==permissionSignature){ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"&&(p.construction===undefined||typeof p.construction==="boolean"&&(!p.construction||p.transit&&p.supply))),"invalid permissions");if(trustedFrozen.has(s.permissions))verifiedPermissions.set(s.permissions,permissionSignature)}
  for(let l of s.roster.lots.filter(l=>l.place)){let p=l.place.startsWith("group:")?groupBy.get(l.place.slice(6)):l.place.startsWith("site:")?siteBy.get(l.place.slice(5)):l.place.startsWith("field:")?hexBy.get(l.place.slice(6)):null;ok(p,"orphan physical location");if(l.place.startsWith("group:"))ok(p.owner===(l.status==="captured"?l.custodian:l.owner),"group custody/owner mismatch");if(l.status==="committed")ok(l.place.startsWith("group:")||l.place.startsWith("site:"),"committed outside physical formation")}
@@ -1420,7 +1422,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "split":{
   live();let a=getG(e.group);ok(!localControl(t,a)&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
-  let b=newGroup(e.newGroup,a.owner,a.hex,e.capacity,e.stock,a.spent,a.marchDays);a.capacity-=e.capacity;a.stock-=e.stock;
+  let b=newGroup(e.newGroup,a.owner,a.hex,e.capacity,e.stock,a.spent,a.marchDays);if(a.clock!==undefined)b.clock=a.clock;a.capacity-=e.capacity;a.stock-=e.stock;
   relocate(e.moves,groupPlace(a.id),groupPlace(b.id),a.owner,["ready","regrouping","wounded","damaged","disabled"]);ok(present(t,a)&&present(t,b),"split needs two nonempty groups");
   let load=demand(t,a)+demand(t,b),share=load?Math.floor(a.shortage*demand(t,b)/load):0;a.shortage-=share;b.shortage=share;break
  }
@@ -1433,15 +1435,19 @@ function applyOrder(s,ledger,refs,e){
   live();let g=getG(e.group);ok(released(t,g.owner)&&present(t,g)&&!localControl(t,g)&&Array.isArray(e.path)&&e.path.length&&new Set([g.hex,...e.path]).size===e.path.length+1,"cannot march locked/contested group or invalid path");
   ok(demand(t,g)>0,"march needs a physical ration-consuming group");
   if(groupLots(t,g.id).some(l=>aboard(l)&&C(t,l.cohortId).domain==="hardware"))ok(txt(e.transportEvidence),"marching hardware requires explicit feasible transport statement");
-  let traversed=[];for(let next of e.path){let h=H(t,next),cost=edge(t,g.hex,next);ok(access(t,g.owner,h)&&g.spent+cost<=t.rules.movement&&g.marchDays+cost<=t.rules.monthDays,"movement budget or access denied");
+  // Shared calendar: depart (optional) is the month day the march starts; a formation that sat idle while
+  // the month ran on cannot reclaim those days. clock is created lazily and cleared at month end.
+  ok(e.depart===undefined||Number.isSafeInteger(e.depart)&&e.depart>=(g.clock??0)&&e.depart<=t.rules.monthDays,"invalid departure day");
+  let clock=e.depart??g.clock??null;
+  let traversed=[];for(let next of e.path){let h=H(t,next),cost=edge(t,g.hex,next);ok(access(t,g.owner,h)&&g.spent+cost<=t.rules.movement&&g.marchDays+cost<=t.rules.monthDays&&(clock===null||clock+cost<=t.rules.monthDays),"movement budget or access denied");if(clock!==null)clock+=cost;
    let n=demand(t,g)*cost;ok(g.stock>=n,"insufficient carried march supplies");consume(g,n);g.spent+=cost;g.marchDays+=cost;g.hex=next;traversed.push(next);
    if(t.groups.some(a=>a!==g&&a.hex===next&&present(t,a)&&hostile(t,g.owner,a.owner))||t.sites.some(d=>d.hex===next&&(d.fort||defended(t,d))&&hostile(t,g.owner,d.owner)))break
-  }t.events.push({...cp(e),traversed,halted:traversed.length<e.path.length});break
+  }if(clock!==null)g.clock=clock;t.events.push({...cp(e),traversed,halted:traversed.length<e.path.length});break
  }
  case "retreat":{
   live();let g=getG(e.group),h=H(t,e.to),cost=edge(t,g.hex,e.to);
   ok(localControl(t,g)&&h&&!hostile(t,g.owner,h.owner)&&access(t,g.owner,h)&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner)),"retreat needs adjacent safe controlled/permitted hex");
-  let n=demand(t,g)*cost;g.shortage+=consume(g,n);g.spent=Math.min(t.rules.movement,g.spent+cost);g.marchDays=Math.min(t.rules.monthDays,g.marchDays+cost);g.hex=h.id;siegeCleanup();break
+  let n=demand(t,g)*cost;g.shortage+=consume(g,n);g.spent=Math.min(t.rules.movement,g.spent+cost);g.marchDays=Math.min(t.rules.monthDays,g.marchDays+cost);if(g.clock!==undefined)g.clock=Math.min(t.rules.monthDays,g.clock+cost);g.hex=h.id;siegeCleanup();break
  }
  case "occupy":{
   live();let g=getG(e.group),h=H(t,g.hex),d=t.sites.find(x=>x.hex===h.id);
@@ -1528,7 +1534,7 @@ function applyOrder(s,ledger,refs,e){
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
    losses(groupLots(t,g.id),g.lastSupply.ratio);
-   g.spent=0;g.marchDays=0;g.shortage=0
+   g.spent=0;g.marchDays=0;g.shortage=0;delete g.clock
   }
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
   for(let z of t.sieges.filter(z=>z.status==="active"))z.months++;
@@ -1629,6 +1635,20 @@ function validate(s,r){
  ok(r.start===null||Number.isSafeInteger(r.start?.turn)&&Number.isSafeInteger(r.start.index)&&r.start.hexes&&typeof r.start.hexes==="object","Invalid reconnaissance month start");
  ok(r.episodes&&typeof r.episodes==="object"&&r.intel&&typeof r.intel==="object"&&Array.isArray(r.log)&&(r.cursor===undefined||Number.isSafeInteger(r.cursor))&&(r.encounters===undefined||Array.isArray(r.encounters)&&r.encounters.every(e=>typeof e.hex==="string"&&typeof e.class==="string"&&Number.isSafeInteger(e.turn))),"Invalid reconnaissance record");
  for(const [f,known] of Object.entries(r.intel)){ok(s.factions.includes(f)&&known&&typeof known==="object","Invalid intelligence owner");for(const x of Object.values(known))ok(Number.isSafeInteger(x.level)&&x.level>=0&&x.level<=POLICY.cap&&Number.isSafeInteger(x.abs),"Invalid intelligence report")}
+ // Journal integrity: every logged roll must be the deterministic die for its pair and day, its total and
+ // gain must follow from the die and the listed modifiers, and rows must be in calendar order. Reports must
+ // be the last successful roll of their pair. Rolls are never recomputed against today's roster.
+ if(s.genesis)ok(r.seed===seedOf(s),"Reconnaissance journal seed does not match this campaign");
+ const md=s.rules?.monthDays??30,seen=new Set(),levels=new Map(),lastGain=new Map();let prev=-Infinity;
+ for(const x of r.log){
+  ok(x&&Number.isSafeInteger(x.abs)&&Number.isSafeInteger(x.turn)&&Number.isSafeInteger(x.day)&&x.day>=0&&x.day<=md&&x.abs===x.turn*md+x.day&&x.abs>=prev,"Reconnaissance journal row out of calendar order");prev=x.abs;
+  ok(typeof x.observer==="string"&&typeof x.target==="string"&&typeof x.by==="string"&&Array.isArray(x.mods)&&x.mods.every(m=>m&&Number.isSafeInteger(m.value)&&typeof m.label==="string"),"Invalid reconnaissance journal row");
+  const k=x.observer+"|"+x.target;ok(!seen.has(k+"|"+x.abs),"Repeated reconnaissance roll in journal");seen.add(k+"|"+x.abs);
+  ok(x.roll===die(r.seed,x.observer,x.target,x.abs),"Reconnaissance journal roll mismatch: logged die is not the campaign's die for that day");
+  ok(x.total===x.roll+sum(x.mods,m=>m.value)&&x.gain===(x.total>=POLICY.major?2:x.total>=POLICY.success?1:0),"Reconnaissance journal total or gain mismatch");
+  if(r.log.length<5000){const before=levels.get(k)??null,level=x.gain?Math.min(POLICY.cap,(before??0)+x.gain):before;ok((x.level??null)===level,"Reconnaissance journal level mismatch");levels.set(k,level);if(x.gain)lastGain.set(k,x)}
+ }
+ if(r.log.length<5000)for(const [f,known] of Object.entries(r.intel))for(const [id,x] of Object.entries(known)){const g=lastGain.get(f+"|"+id);ok(g&&g.abs===x.abs&&g.level===x.level,"Intelligence report has no matching journal roll")}
  return r;
 }
 // Physical facts about one formation, read from its actual roster lots.
@@ -1660,7 +1680,7 @@ function timeline(s,S,start){
  const steps=new Map(),clock=new Map(),at=new Map();
  for(const [id,hex] of Object.entries(known)){steps.set(id,[[0,hex]]);clock.set(id,0);at.set(id,hex)}
  for(const e of events){
-  if(e.kind==="march"){if(!at.has(e.group))continue;let t=clock.get(e.group),h=at.get(e.group);for(const x of e.traversed??[]){let c;try{c=S.edge(s,h,x)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);h=x;steps.get(e.group).push([t,x])}clock.set(e.group,t);at.set(e.group,h)}
+  if(e.kind==="march"){if(!at.has(e.group))continue;let t=Math.max(clock.get(e.group),Number.isSafeInteger(e.depart)?e.depart:0),h=at.get(e.group);for(const x of e.traversed??[]){let c;try{c=S.edge(s,h,x)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);h=x;steps.get(e.group).push([t,x])}clock.set(e.group,t);at.set(e.group,h)}
   else if(e.kind==="retreat"){if(!at.has(e.group))continue;let t=clock.get(e.group),c;try{c=S.edge(s,at.get(e.group),e.to)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);steps.get(e.group).push([t,e.to]);clock.set(e.group,t);at.set(e.group,e.to)}
   else if(e.kind==="split"&&at.has(e.group)){const t=clock.get(e.group);steps.set(e.newGroup,[[t,at.get(e.group)]]);clock.set(e.newGroup,t);at.set(e.newGroup,at.get(e.group))}
   else if(e.kind==="form"||e.kind==="garrison"){const d=s.sites.find(d=>d.id===e.site);if(d){steps.set(e.group,[[0,d.hex]]);clock.set(e.group,0);at.set(e.group,d.hex)}}
@@ -1680,6 +1700,10 @@ function month(w,S,{untilDay=null}={}){
  const days=(tl.exact?[...Array(s.rules.monthDays+1).keys()]:[s.rules.monthDays]).filter(d=>d<=last&&(r.cursor==null||base+d>r.cursor));
  const factions=[...new Set(live.map(g=>g.owner))].sort(),fresh=[],relc=new Map(),allied=(a,b)=>{const k=a+"|"+b;let v=relc.get(k);if(v===undefined){v=rel(s,a,b)==="allied";relc.set(k,v)}return v};
  const mounted=id=>info.get(id).mounted>0;
+ // A formation split off in the same hex is the same physical presence: it inherits its parent's watch
+ // (episode), so a split alone never earns a fresh roll. Only closing in or the 7-day refresh does.
+ const parent=new Map();for(const e of s.events)if(e.kind==="split"&&e.newGroup&&e.group)parent.set(e.newGroup,e.group);
+ const inherit=(f,tid,th,pos,abs)=>{let p=parent.get(tid);const seenIds=new Set();while(p&&!seenIds.has(p)){seenIds.add(p);const ep=r.episodes[f+"|"+p];if(ep?.active&&ep.out!==abs&&(!pos.has(p)||pos.get(p)===th||!s.groups.some(g=>g.id===p)))return {...ep};p=parent.get(p)}return null};
  let sig=null,cands=[];
  for(const day of days){
   const abs=s.turn*s.rules.monthDays+day,pos=new Map();
@@ -1697,7 +1721,7 @@ function month(w,S,{untilDay=null}={}){
      cands.push({f,tid,th,to,c,range,key,best})}}
   }
   for(const {f,tid,th,to,c,range,key,best} of cands){
-    const ep=r.episodes[key];
+    let ep=r.episodes[key];if(!ep){const inh=inherit(f,tid,th,pos,abs);if(inh){ep=r.episodes[key]=inh}}
     const band=bandOf(best.d);let trigger=null;
     if(!ep||!ep.active){if(ep&&ep.out===abs){ep.active=true;continue}trigger="entered range"}
     else if(band<ep.band)trigger="closed to "+(band===0?"the same hex":band===1?"an adjacent hex":band+" hexes");
@@ -1744,7 +1768,7 @@ function posture(w,id,patch){
  if(Object.keys(p).length)r.postures[id]=p;else delete r.postures[id];return {...w,recon:r};
 }
 function reports(w,faction){
- const known=w.recon?.intel?.[faction]??{},now=w.state.turn*w.state.rules.monthDays;
+ const known=w.recon?.intel?.[faction]??{},now=Math.max(w.state.turn*w.state.rules.monthDays,w.recon?.cursor??-Infinity);
  return Object.entries(known).map(([id,x])=>({id,...x,ageDays:now-x.abs,stale:now-x.abs>POLICY.refreshDays})).sort((a,b)=>b.abs-a.abs||a.id.localeCompare(b.id));
 }
 api={prime,POLICY,LEVELS,STANCES,blank,validate,profile,stance,timeline,month,startOf,posture,reports,rangeFor,bandOf,sizeBand,die,dist};
@@ -2487,7 +2511,12 @@ function manifest(w,id){let b=find(w.state.roster.battles,id);ok(b?.status==="re
 function battleOrder(w,ledger,refs,request,groups,componentGroups,musterEvidence){
  let m=U.buildManifest(ledger,request),s=w.state,owners={},sides=[[],[]];
  for(let c of m.components){let g=group(s,componentGroups[c.id]);ok(g&&groups.includes(g.id),"assign each component to actual group");if(!sides[c.side].includes(g.owner))sides[c.side].push(g.owner);if(g.owner!==c.faction)owners[c.id]=g.owner}
- let input={kind:"battle",request,groups,sides,componentGroups,owners,musterEvidence:musterEvidence??null};
+ // The guided brief records the referee's cavalry confirmation on every mounted line (mountReadinessConfirmed).
+ // That recorded confirmation is the muster statement for riders and their paired mounts; special packages
+ // (crews, escorts, draught teams) still need explicit evidence, and unconfirmed lines are still refused.
+ if(!(typeof musterEvidence==="string"&&musterEvidence.trim())){const rows=(request.ordinary??[]).filter(o=>Object.hasOwn(o,"mountReadinessConfirmed")),pk=(m.specialAssignments??[]).some(a=>a.parts.some(p=>p.crewPer||p.kind==="marauder")||a.packageParts?.length||a.escort||a.draught);
+  if(rows.length&&rows.every(o=>o.mountReadinessConfirmed===true)&&!pk)musterEvidence="Referee confirmed rider and paired-mount readiness on all "+rows.length+" cavalry line(s) of this request (guided battle brief, day "+request.day+")"}
+ let input={kind:"battle",request,groups,sides,componentGroups,owners,musterEvidence:musterEvidence||null};
  // Full engine dry run, not a second independent availability rule.
  let trial=order(w,ledger,refs,input);return {input,manifest:m,trial}
 }
