@@ -76,3 +76,57 @@ Do not modify historical inputs, stock, slot or freight caps, or waive compatibi
 1. Per Angus's previous explicit decision, 74/120 finite controlled-POI failures, 20 passage and 18 builder-feeding paired cases remain **UNPASSED**, assigned to real engine forecast remeasurement in M2.
 2. Multi-depot, one-confirmation reserve-package recall+march orchestration (known gap 1) is **not implemented**. Recommend/assign it to M2 forecast and shared-calendar integration as authorized by this gate task: manually recalling valid identified packages from multiple depots and selecting the resulting armies is demonstrated. M2 must use real package eligibility/physical deliveries, disclose ETA/holds and preserve concurrent donor commitments. Gap 2 is now tested PASS; Far Harad split-then-whole partial (gap 3) is tested PASS within approved restriction, no new split rule.
 3. No new owner numerical decisions. All A–D can be resolved under already approved policy. If Angus wants to permit automatic partial recall of mixed mounted/crew packages without verified subtype entitlement, that would be a new policy and is not recommended. Actual M1 certification awaits repairs and retest, not an additional parameter approval. No new M2 work or offline package published in this audit turn.
+
+---
+
+## 2026-12-20 — M1 re-gate after PR #36 and supply trains
+
+**Verdict: M1 PASS (stationary deployability, physical reserve and donor-aid gate).** No remaining A–D blockers. This certifies the scoped M1 gate, **not** movement/ETA acceptance, not M2 or later milestones, and not a new offline release. Angus's prior transfer of finite movement cases to M2 remains in effect.
+
+Research branch pulled at `6c07f1f` (PR #35); PR #36 was open when the tests started, so checked out its actual head `41c40ddee72c2d4a6a4768da71c2eb9b01280573`. PR #36 merged during testing; pulled squash `817f10b` and verified both Git trees were exactly `6a37d8c56499bea22483b17b9b8b1a0eeee63ebc`, with no code/data difference. Tested engine and opening files are therefore those of the merged branch. No engine/UI file changes in this re-gate. All disposable branches, temporary diplomatic rights and fixture quantities are test-only, not changes to the campaign assumptions.
+
+### Commands and observed results
+
+All from `evs/`; raw logs are in [regate-2026-12-20/](regate-2026-12-20/). No result inferred from Claude's earlier run.
+
+| Command | Observed |
+|---|---|
+| `node runs/p03/m1-gate-audit.cjs` | 10 PASS, 0 FAIL, 0 NOT TESTED |
+| `node browser/verify_p03_reserves.cjs` | 10 checks passed |
+| `node browser/verify_supply_trains.cjs` | 6 checks passed |
+| `EVS_TEST_JOBS=4 node run_tests.cjs` | 69 passed, 0 failed; 6 explicitly skipped stress/superseded scripts as in runner log |
+| `node runs/p03/m1-regate-adversarial.cjs` | 6 PASS, 0 FAIL, 0 NOT TESTED |
+| `node scripts/verify_p03_readiness.cjs` | 12 PASS; obsolete missing-order assertion replaced by genuine whole stand-down, paid month, animal upkeep, recall and replay; real consented aid order also checked |
+
+The earlier failed audit and pre-implementation readiness outputs remain untouched (including `m1-gate-audit-results.json` and `focused-results.json`). Current [audit JSON](regate-2026-12-20/m1-gate-audit-results.json), [focused results](focused-results-regate.json), and [adversarial reproduction](m1-regate-adversarial.cjs) are separate evidence. The original audit exits zero even on failed probe results; its recorded 10/0/0 matters, not simply its exit code. The added adversarial script exits nonzero if any check fails. Two intermediate fixture corrections (the hostile presence also made the depot insecure, and monthly issue filled the intended aid recipient) were made only in the tests; the final fixture uses an explicit on-map domestic freight shipment to make storage room, not edited stocks.
+
+### Acceptance and repairs
+
+| Gate requirement | Result | Evidence |
+|---|---|---|
+| Full opening activation and paid stationary provision | PASS | Maintained 144 formations; ready 1,041,952 personnel, 122,677 creatures, 1,623 hardware; 38,619,180 SP first-month ration demand, no deficit. Trains-enabled six-month idle passes. |
+| Near/Far Harad 18,000 expedition benchmark, multiple-army selection | PASS for M1 provisioning | Readiness: selected two ready formations per Harad faction (19,914 Near Harad and 19,198 Far Harad personnel), with 60-day carry each. Both factions jointly selectable; no route proof. Harad does not need fictitious reserve recruits. |
+| Whole Near/Far Harad round trip, recall after paid month only | PASS | Audit: 7,878 and 8,311 people returned to their original compatible packages after paid month; no deficit; exact whole-lot IDs/origins/quantities; combined selection after separate recalls. |
+| Partial ordinary foot, no mixed partial stand-down/recall | PASS | Reserve suite: actual Far Harad split then a 1,000-person stand-down/recall; direct mixed partial refused. Greenwood partial stand-down with lineage, all-foot partial recall 1 then 47, rejects overdraw, no duplicate tag or food. |
+| Relief only from inactive personnel, animal upkeep retained | PASS | Near Harad: 7,878 personnel and 79 animals, 482,160 SP returned then recalled from real stock; 236,340 SP personnel relief per month; 4,740 SP animal ration remains at depot. Legacy disband gives no relief. With trains on, identical relief and carry. |
+| Dwarven economy; no cereal-only gate | PASS | home-00 monthly issue 202,033 SP, group demand 122,370 SP; unified economic allocation unchanged. |
+| Greenwood zero recruit cap and storage/stock/slot holds | PASS | Full depot refuses stand-down, actual freight makes room, 1,000 recall uses no recruit capacity; actual over-slot rejection and zero-stock aid case verified. |
+| Khand coupled chariot package | PASS | 2,348 crews/personnel, 2,348 draught animals, 1,174 hardware; all conserved; partial selection, damaged hardware stand-down/recall refused. No new teams or free SP. |
+| Wounded, captured, damaged, missing, regrouping, conditional and delayed stock | PASS | Reserve suite and gate probes refuse unfit lots and conditional/delayed relief without release; actual surrender and recovery tests below. |
+| A: mixed recall cannot omit companions | PASS | All tagged lots, not just chosen rows. Near Harad one-foot recall refused; Khand partial refused. |
+| B: missing/away captured companion holds mixed package | PASS | Real surrender of separate paired horse to enemy, enemy marches away; default recall holds. Added test: explicit local prisoner release to owner requires regrouping; hold until actual scheduled recovery, then whole recall restores one rider and one mount with 180 SP carry. Reserve UI readout reflects hold/recovery. Missing and damaged cases also pass. |
+| C: direct runtime stand-down honors live operations/jobs | PASS | Actual active defend order and real relay project at 104,71 both hold. Pausing unfinished construction still holds; explicit operation removal releases builder for legal stand-down. Runtime and quote agree; rejected orders leave workspace unchanged. |
+| D: aid protect actual obligations | PASS | Active recurring policy 61,680 SP is reserved; forged committedSP=0 direct order rejected. Pause permits real consented 1,000 SP aid, duplicate authorisation refused, resume restores obligation. Separate actual 8-edge Eregion network to a pending berth protects 30,000 SP before policy activation; one-SP underdeclaration rejected; 1,000 SP lawful aid still leaves berth protected. |
+| Aid stock/permission/edge/range/consent/storage holds | PASS | 100,000 SP real shipment, next SP held by shared edge; 60,001 SP rejected against 60,000 recipient capacity; revoked rights, nonconsent, duplicate authorisation and donor reserve holds. Physical conservation verified. |
+| Aid enables recall at depleted depot only when delivered | PASS | 48 Lórinand foot; actual orders reduce home-22 to zero; recall denied until actual 2,880 SP received, then exact 2,880 SP carry, zero depot stock afterward. Former gap 2 closed. |
+| Exact conservation and old replay | PASS | Cohort, identity, custody, physical stock and military ledger checks, new journal replay, previous v81a / p02e-v1 / p02f-v1 / p02f-v2 opening and paid-save replay against pre-PR34 code. Trains are separately journalled, no retroactive rule injection. |
+
+The independent actual surrender-to-recovery test uses a small disposable ledger fixture (one rider, one mount and opposing formation); the rest use the full real P02F v2 opening. Test-created quantities/dates are fixtures, not proposed campaign rules.
+
+### PR #35 — effect on M1 and M2
+
+The owner-approved direct supply train rule (100 km along lawful routes, 10% of cargo eaten per 100 km, 19,312 m/hex, effectively at most five route hexes at the default range) is journalled at new browser campaign creation when the default train option is selected. Bare historical `EVS.open(version)` and resumed old saves remain unchanged. The train tests verify a three-hex (~58 km) march's ~5.8% carriage loss, accounting for that loss as consumed SP, protected carry, fallback to carry beyond range, forecast/engine agreement, validation and byte-exact replay; the six-month P02F v2 stationary test remains deficit-free with trains. Added actual Near Harad stand-down and recall with trains on agrees with prior ration relief and 60-day carry. No change to economic output, the 100,000 SP freight edge cap, rights or construction rule. No new numerical assumptions or decision needed for M1.
+
+**M2 remains unpassed.** Direct trains alter the provisioning model used for actual ETA forecasts (may reduce dependence on relays, but have a limited lawful reach and consume real SP). Re-measure the 162 paired coverage lines and 120 controlled-POI finite deployment screens with default train policy enabled, including the previously unpassed 74 POI screens (3 edge-cap-only / 71 underflow) and prior 20 denied-passage / 18 builder-feeding paired cases. Old counts are historical screens, not results under the new rule. Confirm the real forecast handles shared stock/competing demand, hauling losses, builder feeding, route rights, staging and event-stop chronology; long-distance relief requires real delivered stock, not assumed train access. No train-on finite network or scenario remeasurement was performed in this re-gate. Single-confirmation multi-depot reserve-package recall + march remains M2 carry-over; manual multiple valid recalls and combined army selection are verified. No changes made to planner lane or beginning M2 here.
+
+**Owner decisions:** none outstanding for M1. Keep the six approved P03 settings and train setting. If the owner later wants new mixed-package splitting/recomposition rules, those would be separate explicit decisions (not needed for gate passage). Final M2 acceptance and any new policy proposals remain separate.

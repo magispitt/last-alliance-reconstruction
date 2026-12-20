@@ -1,5 +1,6 @@
 "use strict";
 // Actual engine tests plus explicitly non-authoritative read-only P03 quotes.
+// Updated after PR #36: the pre-implementation results remain archived in focused-results.json.
 // No fabricated status transition or adjusted opening.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{execFileSync}=require("node:child_process"),r={};
 const B=require("./build_p02f_v2.cjs"),O=require("../lb/evs_opening_p02f_v2.cjs"),Q=require("../lb/economic_readiness_p03.cjs");
@@ -33,9 +34,23 @@ const beforeLots=lots(s,"group:"+g.id),dis=order(w,{kind:"disband",group:g.id,si
 assert(!by(dis.state.groups,g.id));assert.equal(by(dis.state.sites,d.id).stock,d.stock+g.stock);
 for(const l of beforeLots)assert.deepEqual(by(dis.state.roster.lots,l.id),{...l,place:"site:"+d.id});
 const after=month(dis);assert.equal(need(after.state),need(stationary.state));assert.equal(deficit(after.state),0);conservation(after);assert.equal(E.serialize(E.resume(E.serialize(after))),E.serialize(after));assert.equal(Cmd.reserveCapacity(dis.state,by(dis.state.sites,d.id)),0);
-assert.throws(()=>order(w,{kind:"demobilize",group:g.id,site:d.id,moves:q.moves}),/unknown strategic order/);
 assert.throws(()=>Q.remobilization(dis.state,{site:d.id,moves:q.moves}),/lot unavailable/);
-check("actual disband preserves ready status and upkeep; new demobilize order missing",{group:g.id,people:q.personnel,creatures:q.creatures,monthlyUpkeepStillSP:q.monthlyAllInactiveReliefSP,proposedReliefIfAnimalsRemainMilitarySP:q.monthlyReliefIfAnimalsRemainMilitarySP,globalUpkeepSP:need(after.state)});
+check("legacy disband preserves ready status and upkeep; not demobilization",{group:g.id,people:q.personnel,creatures:q.creatures,monthlyUpkeepStillSP:q.monthlyAllInactiveReliefSP,proposedReliefIfAnimalsRemainMilitarySP:q.monthlyReliefIfAnimalsRemainMilitarySP,globalUpkeepSP:need(after.state)});
+// The previously absent P03 order now exists. Use the runtime (workspace guards)
+// under the approved policy and compare to the real legacy disband baseline above.
+const policy="p03-owner-2026-12-20",pkg="readiness-near-harad",backId="readiness-near-harad-back";
+const stand=P.standDownQuote(w,{group:g.id,site:d.id,package:pkg});assert(stand.canCommit,stand.issue);assert.equal(stand.returnSP,g.stock);
+const stood=E.order(w,stand.order);assert(!by(stood.state.groups,g.id));assert.equal(by(stood.state.sites,d.id).stock,d.stock+g.stock);
+const held=stood.state.roster.lots.filter(l=>l.package===pkg);assert.equal(held.length,beforeLots.length);
+for(const l of beforeLots){const r=by(held,l.id);assert(r);assert.equal(r.quantity,l.quantity);assert.equal(r.status,cs.get(l.cohortId).domain==="creature"?"ready":"inactive");assert.equal(r.place,"site:"+d.id);}
+assert.throws(()=>P.recall(stood,{package:pkg,group:backId}),/one paid month/);
+const paid=E.order(stood,{kind:"end-month",reason:"P03 readiness paid month"});assert.equal(deficit(paid.state),0);assert.equal(need(stationary.state)-need(paid.state),q.monthlyReliefIfAnimalsRemainMilitarySP);
+assert.equal(P.reserves(paid).find(p=>p.id===pkg).canRecall,true);
+const recalled=P.recall(paid,{package:pkg,group:backId}).next;const back=by(recalled.state.groups,backId);
+assert.equal(back.stock,60*S.demand(recalled.state,back));
+for(const l of beforeLots){const restored=by(recalled.state.roster.lots,l.id);assert.equal(restored.quantity,l.quantity);assert.equal(restored.status,"ready");assert.equal(restored.place,"group:"+backId);assert(!restored.package);}
+assert.equal(by(paid.state.sites,d.id).stock-by(recalled.state.sites,d.id).stock,back.stock);assert.deepEqual(recalled.state.military,paid.state.military);conservation(recalled);
+assert.equal(E.serialize(E.resume(E.serialize(recalled))),E.serialize(recalled));check("actual approved demobilization, paid relief with animals fed, 60-day recall and conserved replay",{policy,group:g.id,people:q.personnel,animals:q.creatures,exactReturnSP:g.stock,monthlyReliefSP:q.monthlyReliefIfAnimalsRemainMilitarySP,recallSP:back.stock});
 // Whole group quote at depot with zero recruitment capacity; carried stock
 // can't be consumed or magically stored. Khand preserves entire chariot package.
 const gw=by(s.groups,"p02b-home-08-003"),gwsite=site("p02c-124,-22"),eq=Q.demobilization(s,{group:gw.id,site:gwsite.id});
@@ -65,10 +80,10 @@ assert(Q.aid(s,{...args,committedSP:a.stock}).blockers.includes("donor protected
 assert(Q.aid(s,{...args,quantity:b.capacity-b.stock+1}).blockers.includes("recipient storage"));
 assert(Q.aid(s,{...args,quantity:a.stock+1}).blockers.includes("donor protected stock"));
 const revoke=order(w,{kind:"permission",actor:a.owner,owner:b.owner,transit:false,supply:false,evidence:"Disposable refused aid test"});assert(Q.aid(revoke.state,args).blockers.includes("invalid supply route"));
-const gift=order(w,{kind:"freight",from:a.id,to:b.id,quantity:args.quantity,path:route.path});assert.equal(by(gift.state.sites,a.id).stock,a.stock-1000);assert.equal(by(gift.state.sites,b.id).stock,b.stock+1000);assert.deepEqual(gift.state.military,s.military);assert.deepEqual(gift.state.food,s.food);const gm=month(gift);conservation(gm);assert.equal(deficit(gm.state),0);assert.equal(E.serialize(E.resume(E.serialize(gm))),E.serialize(gm));
-check("actual lawful cross-faction aid, donor protection quotation, refusal, inadequate storage/funds, paid month and replay",{...aq,path:route.path,fullWorldDeficitSP:deficit(gm.state)});
+const aidArgs={from:a.id,to:b.id,quantity:args.quantity,authorization:"readiness-regate-aid",evidence:"Disposable explicit donor consent for regression"};const actualQuote=P.aidQuote(w,aidArgs);assert(actualQuote.canCommit,actualQuote.issue);assert.equal(actualQuote.protectedSP,aq.protectedSP);assert.throws(()=>E.order(w,{...actualQuote.order,consent:{donor:a.owner,evidence:""}}),/authorisation/);const gift=P.aid(w,aidArgs).next;assert.equal(gift.state.events.at(-1).kind,"aid");assert.equal(by(gift.state.sites,a.id).stock,a.stock-1000);assert.equal(by(gift.state.sites,b.id).stock,b.stock+1000);assert.deepEqual(gift.state.military,s.military);assert.deepEqual(gift.state.food,s.food);const gm=month(gift);conservation(gm);assert.equal(deficit(gm.state),0);assert.equal(E.serialize(E.resume(E.serialize(gm))),E.serialize(gm));
+check("actual lawful cross-faction aid, donor protection quotation, refusal, inadequate storage/funds, paid month and replay",{quote:aq,actualOrder:gift.state.events.at(-1).kind,path:route.path,fullWorldDeficitSP:deficit(gm.state)});
 // Prior genesis/save replay. Existing legacy expedition tests run in full suite.
 for(const version of ["v81a","p02e-v1","p02f-v1"]){const old=E.open(version),bytes=E.serialize(old),paid=E.serialize(month(old));assert.equal(E.serialize(E.resume(bytes)),bytes);assert.equal(E.serialize(E.resume(paid)),paid);assert.equal(E.serialize(E.open(version)),bytes)}
 assert.equal(E.serialize(w),base);check("exact old opening and paid save replay; p02f-v2 input immutable");
-result.gate="BLOCKED: true demobilization and compatible remobilization require new journal orders and owner decisions; donor approval/protection integration outstanding";
-fs.writeFileSync(path.join(B.B.root,"runs/p03/focused-results.json"),JSON.stringify(result,null,2)+"\n");
+result.gate="Focused readiness checks only; see appended runs/p03/m1-gate.md for gate verdict.";
+fs.writeFileSync(path.join(B.B.root,"runs/p03/focused-results-regate.json"),JSON.stringify(result,null,2)+"\n");

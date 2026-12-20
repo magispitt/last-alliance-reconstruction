@@ -1,0 +1,7 @@
+PASS off by default: openings have no trains and month end is unchanged
+PASS an army 3 hexes (58 km) out is fed by train from its depot; 5.8% of the cargo is eaten; its carry is kept
+PASS beyond reach the army lives on its carried food, as before
+PASS the month-end forecast matches the engine with trains on
+PASS settings are validated and journalled; saves replay byte-exactly
+PASS P02F v2 stays fully fed for six months with trains on, and armies keep their carried reserve
+6 supply train checks passed
