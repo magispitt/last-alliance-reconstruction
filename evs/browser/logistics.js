@@ -585,7 +585,9 @@ function projectedRisk(w,groupIds){
  let s=w.state,z=index(s),stock=new Map(),selected=new Set(groupIds??s.groups.map(g=>g.id)),risks=[],contacts=new Set(S().contacts(s).map(c=>c.hex));
  for(let d of s.sites){let produce=z.clear(d.owner,d.hex)&&!z.sieges.has(d.hex)&&!contacts.has(d.hex)?Math.min(d.production,d.capacity-d.stock):0;let need=z.dDem(d)*s.rules.monthDays;if(groupIds===undefined&&need>d.stock+produce)risks.push({id:d.id,gap:need-d.stock-produce,site:true});stock.set(d.id,Math.max(0,d.stock+produce-need))}
  for(let g of s.groups){let need=z.gDem(g)*Math.max(0,s.rules.monthDays-g.marchDays),d=s.sites.find(d=>d.hex===g.hex&&z.relation(g.owner,d.owner)==="allied"&&(!z.sieges.has(d.hex)||g.owner===d.owner)&&(!contacts.has(g.hex)||z.sieges.has(d.hex)));let gap=Math.max(0,need-g.stock);
-  if(d){let draw=Math.min(gap,stock.get(d.id)??0);stock.set(d.id,stock.get(d.id)-draw);gap-=draw}
+  let have=g.stock;if(d){let draw=Math.min(gap,stock.get(d.id)??0);stock.set(d.id,stock.get(d.id)-draw);gap-=draw;have+=draw}
+  // Supply trains (when switched on): the same nearest-first draw with haulage loss as the engine.
+  if(s.trains&&!contacts.has(g.hex)&&S().trainDraw){const got=S().trainDraw(s,g,need-(have-g.stock),id=>stock.get(id)??0,(id,n)=>stock.set(id,(stock.get(id)??0)-n)).got;gap=Math.max(0,gap-got)}
   if(selected.has(g.id)&&gap+g.shortage)risks.push({id:g.id,gap:gap+g.shortage})
  }
  return risks

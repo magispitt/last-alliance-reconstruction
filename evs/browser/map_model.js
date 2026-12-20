@@ -59,12 +59,13 @@ function armySupply(w,S,relation){
   // Match automatic month-end draws: supply-only neutral permissions enable explicit loads, not automatic allied draws.
   const depot=s.sites.find(d=>d.hex===g.hex&&["own","allied"].includes(relation(g.owner,d.owner))&&(!sieges.has(d.hex)||g.owner===d.owner)&&(!contacts.has(g.hex)||sieges.has(d.hex)));
   const gap=risk?risk.get(g.id)??0:null;
-  const name=depot?(depot.name??depot.id):null,depotDays=depot&&daily?Math.floor(depot.stock/daily):null;
+  let train=null;const name=depot?(depot.name??depot.id):null,depotDays=depot&&daily?Math.floor(depot.stock/daily):null;
   let level,label;
   if(!daily){level="none";label="No ration demand"}
   else if(gap===null){level="unknown";label="Supply forecast unavailable; "+fmt(carried)+" days carried"}
   else if(gap>0){level="out";label="Short of food at month end: "+fmt(gap)+" units missing"+(depot?" even after drawing on "+name:"")}
   else if(depot){level="ok";label="Fed from "+name+" ("+fmt(depot.stock)+" shared stock units, "+fmt(carried)+" days carried; projected)"}
+  else if(s.trains&&!contacts.has(g.hex)&&S.trainSources&&(train=S.trainSources(s,g)[0])){const d=s.sites.find(x=>x.id===train.site);level="ok";label="Supply train from "+(d?.name??train.site)+" ("+Math.round(train.hexes*s.trains.metresPerHex/1000)+" km, "+(Math.round(s.trains.lossPermillePer100km*train.hexes*s.trains.metresPerHex/100000)/10)+"% eaten by the train); "+fmt(carried)+" days carried kept in reserve (projected)"}
   else if(carried<2*month){level="low";label=fmt(carried)+" days of food carried, no friendly depot here"}
   else{level="ok";label=fmt(carried)+" days of food carried"}
   out.set(g.id,{level,label,color:SUPPLY_COLORS[level],daily,carried,depot:name,depotDays,gap})
