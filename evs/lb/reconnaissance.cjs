@@ -34,6 +34,7 @@ function hash(text){let h=0x811c9dc5;for(let i=0;i<text.length;i++){h^=text.char
 // recon.trimmed with its digest, row count and the pair levels it reached), and each successful row
 // carries a digest of the report it produced. No secret key: this detects edits, it is not a lock.
 const h2=t=>hash(t).toString(36)+hash("x"+t).toString(36);
+const checkOf=t=>h2(JSON.stringify({count:t.count,digest:t.digest,levels:t.levels,lastAbs:t.lastAbs,reports:t.reports}));
 function digestOf(start,rows){let d=start??"0";for(const x of rows)d=h2(d+"|"+JSON.stringify(x));return d}
 function die(seed,...parts){return 1+hash(seed+"|"+parts.join("|"))%POLICY.die}
 function seedOf(s){return "seed-"+hash(JSON.stringify(s.genesis??{})).toString(36)}
@@ -51,6 +52,9 @@ function validate(s,r){
  const md=s.rules?.monthDays??30,seen=new Set(),levels=new Map(Object.entries(r.trimmed?.levels??{})),lastGain=new Map(),full=r.digest!==undefined;let prev=r.trimmed?.lastAbs??-Infinity;
  ok(r.trimmed===undefined||r.trimmed&&Number.isSafeInteger(r.trimmed.count)&&typeof r.trimmed.digest==="string"&&r.trimmed.levels&&typeof r.trimmed.levels==="object","Invalid reconnaissance journal checkpoint");
  if(full)ok(r.digest===digestOf(r.trimmed?.digest,r.log),"Reconnaissance journal digest mismatch: rows were added, removed or edited");
+ // The archive checkpoint (count, digest, levels, last day and the latest report of each archived pair) is
+ // itself digested, so editing any of it is detected; archived reports are checked like retained ones.
+ if(full&&r.trimmed)ok(r.trimmed.reports&&typeof r.trimmed.reports==="object"&&r.trimmed.check===checkOf(r.trimmed),"Reconnaissance journal checkpoint mismatch");
  for(const x of r.log){
   ok(x&&Number.isSafeInteger(x.abs)&&Number.isSafeInteger(x.turn)&&Number.isSafeInteger(x.day)&&x.day>=0&&x.day<=md&&x.abs===x.turn*md+x.day&&x.abs>=prev,"Reconnaissance journal row out of calendar order");prev=x.abs;
   ok(typeof x.observer==="string"&&typeof x.target==="string"&&typeof x.by==="string"&&Array.isArray(x.mods)&&x.mods.every(m=>m&&Number.isSafeInteger(m.value)&&typeof m.label==="string"),"Invalid reconnaissance journal row");
@@ -61,8 +65,9 @@ function validate(s,r){
   if(full||r.log.length<5000){const before=levels.get(k)??null,level=x.gain?Math.min(POLICY.cap,(before??0)+x.gain):before;ok((x.level??null)===level,"Reconnaissance journal level mismatch");levels.set(k,level);if(x.gain)lastGain.set(k,x)}
  }
  if(full||r.log.length<5000){
-  for(const [f,known] of Object.entries(r.intel))for(const [id,x] of Object.entries(known)){const g=lastGain.get(f+"|"+id);if(!g&&full&&r.trimmed)continue;ok(g&&g.abs===x.abs&&g.level===x.level&&(typeof g.report!=="string"||g.report===h2(JSON.stringify(x))),"Intelligence report does not match its journal roll")}
-  for(const [k,g] of lastGain){const [f,id]=k.split("|");ok(r.intel[f]?.[id],"Intelligence report missing for a successful journal roll")}}
+  const expect=new Map(full&&r.trimmed?Object.entries(r.trimmed.reports):[]);for(const [k,g] of lastGain)expect.set(k,g);
+  for(const [f,known] of Object.entries(r.intel))for(const [id,x] of Object.entries(known)){const g=expect.get(f+"|"+id);ok(g&&g.abs===x.abs&&g.level===x.level&&(typeof g.report!=="string"||g.report===h2(JSON.stringify(x))),"Intelligence report does not match its journal roll")}
+  for(const k of expect.keys()){const i=k.indexOf("|"),f=k.slice(0,i),id=k.slice(i+1);ok(r.intel[f]?.[id],"Intelligence report missing for a successful journal roll")}}
  return r;
 }
 // Physical facts about one formation, read from its actual roster lots.
@@ -165,8 +170,8 @@ function month(w,S,{untilDay=null}={}){
  }
  if(days.length)r.cursor=base+days.at(-1);
  if(r.digest!==undefined){r.digest=digestOf(r.digest,r.log.slice(nLog))}
- if(r.log.length>5000){const cut=r.log.slice(0,-5000),lv={...(r.trimmed?.levels??{})};for(const x of cut)lv[x.observer+"|"+x.target]=x.level;
-  r.trimmed={count:(r.trimmed?.count??0)+cut.length,digest:digestOf(r.trimmed?.digest,cut),levels:lv,lastAbs:cut.at(-1).abs};r.log=r.log.slice(-5000)}
+ if(r.log.length>5000){const cut=r.log.slice(0,-5000),lv={...(r.trimmed?.levels??{})},rp={...(r.trimmed?.reports??{})};for(const x of cut){const k=x.observer+"|"+x.target;lv[k]=x.level;if(x.gain)rp[k]={abs:x.abs,level:x.level,...(typeof x.report==="string"?{report:x.report}:{})}}
+  r.trimmed={count:(r.trimmed?.count??0)+cut.length,digest:digestOf(r.trimmed?.digest,cut),levels:lv,lastAbs:cut.at(-1).abs,reports:rp};r.trimmed.check=checkOf(r.trimmed);r.log=r.log.slice(-5000)}
  return {recon:r,fresh,exact:tl.exact};
 }
 // After end-month: remember where every formation starts the new month.
