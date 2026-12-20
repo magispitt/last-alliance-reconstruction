@@ -40,6 +40,8 @@ function verify(files){
  check("Quick deployed campaign remains valid and fully ration-paid",S.validate(supplied.state)&&supplied.state.groups.every(g=>g.lastSupply?.deficit===0));
  bw=C.add(bw,{name:"First contact",kind:"attack",ids:["elves"],target:{type:"hex",id:"1,0"},radius:0,autoLoad:false});
  bw=C.add(bw,{name:"Second army",kind:"assemble",ids:["other"],target:{type:"hex",id:"0,1"},radius:0,autoLoad:false});
+ // M3 R5: the two armies start within scouting range; the first advance freezes on the day-0 sighting.
+ {const z=P.advance(bw,{passes:3});if(z.spotted?.length&&!z.contact)bw=z.next}
  const prior=E.serialize(bw),r=P.advance(bw,{passes:3});
  check("Automatic advance stops at first actual hostile contact",r.contact?.hex==="1,0"&&r.stop&&!r.advanced&&r.next.state.turn===bw.state.turn);
  check("No further army march or month order follows contact",r.next.state.groups.find(g=>g.id==="other").hex==="0,0"&&r.next.state.events.at(-1).kind==="march"&&r.commands===1);

@@ -49,15 +49,17 @@ function tabletop(manifest,roster,opt={}){
  const scale=opt.targetPoints?scaleForPoints(manifest,roster,opt.targetPoints,keep):(opt.scale??1);
  ok(pos(scale),"table scale must be a positive whole number");
  const sides=tabletopSides(manifest,roster,scale,keep),unit=roster.system==="SBG"?"model":"company";
+ // An impossible target is reported, never claimed: even the smallest table (one per profile) may exceed it.
+ const largest=Math.max(...sides.map(s=>s.totals.tablePoints)),targetFits=opt.targetPoints?largest<=opt.targetPoints:null;
  const notes=[
   "Table scale 1:"+scale+" (1 "+unit+" on the table per "+scale+" campaign "+plural(unit)+"); a gameplay parameter for this packet only. The campaign roster stays 1:1: record outcomes against campaign lines, not scaled counts.",
   "On-table counts use largest-remainder rounding per side"+(keep?", at least one per profile":"")+"; points scale with the counts.",
-  ...(opt.targetPoints?["Scale chosen as the smallest whole scale keeping the larger side within "+opt.targetPoints+" points; both sides share it so the campaign force ratio is kept."]:[]),
+  ...(opt.targetPoints?[targetFits?"Scale chosen as the smallest whole scale keeping the larger side within "+opt.targetPoints+" points; both sides share it so the campaign force ratio is kept.":"The "+opt.targetPoints+"-point target cannot be met: at the largest useful scale (1:"+scale+") the larger side is still "+largest+" points, "+(largest-opt.targetPoints)+" over"+(keep?", because every profile keeps at least one "+unit+". Raise the target, or allow profiles to drop out (keepEveryProfile false)":"")+". No cheaper units are invented."]:[]),
   ...(roster.system==="WotR"?["WotR values are base company/item points only; upgrades, formations and battlehost premiums are not included."]:[]),
   "Profiles and points come from the project's reference tables (see each line's source row). Use your own rulebooks for statlines and special rules.",
   ...roster.notes
  ];
- return {schema:"EVS-tabletop-packet-v1",battleId:manifest.battleId,scope:roster.scope,system:roster.system,day:manifest.day,location:manifest.location,context:opt.context??null,scale,targetPoints:opt.targetPoints??null,unit,sides,notes};
+ return {schema:"EVS-tabletop-packet-v1",battleId:manifest.battleId,scope:roster.scope,system:roster.system,day:manifest.day,location:manifest.location,context:opt.context??null,scale,targetPoints:opt.targetPoints??null,targetFits,...(targetFits===false?{targetOverage:largest-opt.targetPoints,smallestTablePoints:largest}:{}),unit,sides,notes};
 }
 // Native LB packet: the counters already placed by the campaign allocation, at scale M.
 function lb(manifest,opt={}){
@@ -80,7 +82,7 @@ const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 function sideName(p,i){return p.context?.sides?.[i]??("Side "+i)}
 function html(p){
  const head="<!doctype html><meta charset=utf-8><title>"+esc(p.battleId)+" · "+esc(p.system)+" setup</title><style>body{font:13px system-ui,sans-serif;margin:24px;color:#111}h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 6px}table{border-collapse:collapse;width:100%;margin-bottom:10px}th,td{border:1px solid #999;padding:3px 6px;text-align:left;vertical-align:top}.n{text-align:right}tfoot td{font-weight:700}.meta,.note{color:#444}.warn{color:#8a2b0b}@media print{h2{break-after:avoid}table{break-inside:auto}}</style>";
- const ctx=p.context??{},meta=[["Battle",p.battleId],["System",p.system],["Location (hex)",p.location],["Campaign day",p.day],...(ctx.date?[["Date",ctx.date]]:[]),...(ctx.terrain?[["Terrain",ctx.terrain]]:[]),...(ctx.encounter?[["Encounter",ctx.encounter]]:[]),["Scale",p.system==="LB"?"M = "+p.scale:"1:"+p.scale+(p.targetPoints?" (fits "+p.targetPoints+" pts)":"")]];
+ const ctx=p.context??{},meta=[["Battle",p.battleId],["System",p.system],["Location (hex)",p.location],["Campaign day",p.day],...(ctx.date?[["Date",ctx.date]]:[]),...(ctx.terrain?[["Terrain",ctx.terrain]]:[]),...(ctx.encounter?[["Encounter",ctx.encounter]]:[]),["Scale",p.system==="LB"?"M = "+p.scale:"1:"+p.scale+(p.targetPoints?(p.targetFits===false?" (cannot fit "+p.targetPoints+" pts: smallest table "+p.smallestTablePoints+" pts)":" (fits "+p.targetPoints+" pts)"):"")]];
  let body="<h1>"+esc(p.system)+" setup · "+esc(p.battleId)+"</h1><p class=meta>"+meta.map(([k,v])=>esc(k)+": <b>"+esc(v)+"</b>").join(" · ")+"</p>";
  if(ctx.objectives?.length)body+="<h2>Objectives</h2><ul>"+ctx.objectives.map(o=>"<li>"+esc(o)+"</li>").join("")+"</ul>"+(ctx.objectivesNote?"<p class=note>"+esc(ctx.objectivesNote)+"</p>":"");
  if(ctx.reinforcements?.length)body+="<p class=note>Possible reinforcements (not on the table): "+ctx.reinforcements.map(r=>esc(sideName(p,r.side))+": "+esc(r.id)+(r.days!=null?" in about "+r.days+" day(s)":" cannot arrive")).join("; ")+"</p>";

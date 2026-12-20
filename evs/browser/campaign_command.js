@@ -131,7 +131,7 @@ function report(w,id=null){
 // On the shared calendar, operations of equal priority act in formation-id order within a day,
 // so the outcome never depends on which operation was created first.
 const firstId=o=>o.members.map(m=>m.id).sort()[0]??o.id;
-function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null}={}){
+function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,since=0}={}){
  assert(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let current=w,results=[],issues=[],commands=0,contact=stopOnContact?S().contacts(w.state)[0]:null;
  const halt=()=>!!contact||!!hooks?.stop();
  const checkContact=()=>{if(stopOnContact)contact=S().contacts(current.state)[0]??null;return !!contact};
@@ -162,12 +162,14 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null}={})
     if(!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
     let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt())break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);p=trainTrim(s,a,p,(x,y)=>S().edge(s,x,y));
      // Shared calendar (P06): march only up to today's march day; the rest waits for later days.
-     if(capOf&&!p.arrived&&!p.retreat&&!p.problem&&p.segment?.length){const lim=capOf(m.id);let t=a.marchDays,at=a.hex,k=0;for(const h of p.segment){const c=S().edge(s,at,h);if(t+c>lim)break;t+=c;at=h;k++}
-      if(k<p.segment.length){if(!k)break;p={...p,segment:p.segment.slice(0,k),spent:t-a.marchDays,waypoint:null}}}
+     // A formation's calendar clock: it cannot start before the shared elapsed day (time it sat idle is gone).
+     const t0=Math.max(a.clock??a.marchDays,since),timed=a.clock!==undefined||t0!==a.marchDays;
+     if((capOf||timed)&&!p.arrived&&!p.retreat&&!p.problem&&p.segment?.length){const lim=capOf?capOf(m.id):s.rules.monthDays;let t=t0,at=a.hex,k=0;for(const h of p.segment){const c=S().edge(s,at,h);if(t+c>lim)break;t+=c;at=h;k++}
+      if(k<p.segment.length){if(!k)break;p={...p,segment:p.segment.slice(0,k),spent:t-t0,waypoint:null}}}
      if(p.arrived){push(o,m.id,"At objective "+a.hex);break}
      if(p.retreat){apply(o,{kind:"retreat",group:m.id,to:p.retreat});push(o,m.id,"Retreated to "+p.retreat);if(checkContact())break operations;continue}
      if(p.problem){issues.push(o.name+" · "+m.id+": "+p.problem);break}
-     apply(o,{kind:"march",group:m.id,path:p.segment,...(o.transportEvidence?{transportEvidence:o.transportEvidence}:{})});if(hooks?.onMarch)current=hooks.onMarch(current,planned,m.id,p);
+     apply(o,{kind:"march",group:m.id,path:p.segment,...(timed?{depart:t0}:{}),...(o.transportEvidence?{transportEvidence:o.transportEvidence}:{})});if(hooks?.onMarch)current=hooks.onMarch(current,planned,m.id,p);
      let next=by(current.state.groups,m.id);push(o,m.id,"Marched "+p.spent+" MP to "+next.hex+" ("+Math.floor(next.stock/S().demand(current.state,next))+" ration-days remain)");
      if(checkContact()){issues.push("Hostile contact at "+contact.hex+" - resolve battle before continuing");break operations}
      let z=O.accessDiagnostic(current.state,next.owner);if(blockedGroup(current.state,next,z)){issues.push(o.name+" · "+m.id+": hostile contact at "+next.hex+" — resolve battle/siege before continuing");break}
@@ -198,13 +200,13 @@ function mayMeet(s,r){
  return false;
 }
 function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,untilDay=null}={}){
- if(!chronology||S().contacts(w.state).length)return executeOnce(w,only,hooks,{stopOnContact});
+ if(!chronology||S().contacts(w.state).length){const md=w.state.rules.monthDays;return executeOnce(w,only,hooks,{stopOnContact,since:Math.max(0,Math.min(md,(w.recon?.cursor??-1)-w.state.turn*md))})}
  // P11: untilDay stops every formation at that march day (an actionable sighting freezes the month there).
- const last=untilDay??w.state.rules.monthDays;
- if(untilDay===null){const first=executeOnce(w,only,hooks,{stopOnContact});if(!mayMeet(w.state,first.next.state))return {...first,calendar:{mode:"single pass",days:null,meeting:null}};hooks?.reset?.()}
+ const last=untilDay??w.state.rules.monthDays,md=w.state.rules.monthDays,since=Math.max(0,Math.min(md,(w.recon?.cursor??-1)-w.state.turn*md));
+ if(untilDay===null){const first=executeOnce(w,only,hooks,{stopOnContact,since});if(!mayMeet(w.state,first.next.state))return {...first,calendar:{mode:"single pass",days:null,meeting:null}};hooks?.reset?.()}
  let cur=w,commands=0,results=[],issues=[],meeting=null,day=0;const marched=new Map();
  for(day=1;day<=last;day++){
-  const r=executeOnce(cur,only,hooks,{stopOnContact,capOf:()=>day});commands+=r.commands;
+  if(day<=since)continue;const r=executeOnce(cur,only,hooks,{stopOnContact,capOf:()=>day,since});commands+=r.commands;
   for(const e of r.next.state.events.slice(cur.state.events.length))if(e.kind==="march"&&e.traversed?.length){const g=r.next.state.groups.find(x=>x.id===e.group);marched.set(e.group,{hex:g.hex,day:g.marchDays})}
   for(const x of r.results)if(!/ — Marched /.test(x)&&!results.includes(x))results.push(x);{const key=x=>x.split(": ")[0],fresh=new Set(r.issues.map(key));issues=issues.filter(x=>!fresh.has(key(x)));for(const x of r.issues)if(!issues.includes(x))issues.push(x)}
   cur=r.next;const c=S().contacts(cur.state);if(c.length&&!meeting){meeting={day,hex:c[0].hex,groups:c[0].groups};if(stopOnContact)break}

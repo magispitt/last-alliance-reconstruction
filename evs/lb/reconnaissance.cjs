@@ -39,6 +39,20 @@ function validate(s,r){
  ok(r.start===null||Number.isSafeInteger(r.start?.turn)&&Number.isSafeInteger(r.start.index)&&r.start.hexes&&typeof r.start.hexes==="object","Invalid reconnaissance month start");
  ok(r.episodes&&typeof r.episodes==="object"&&r.intel&&typeof r.intel==="object"&&Array.isArray(r.log)&&(r.cursor===undefined||Number.isSafeInteger(r.cursor))&&(r.encounters===undefined||Array.isArray(r.encounters)&&r.encounters.every(e=>typeof e.hex==="string"&&typeof e.class==="string"&&Number.isSafeInteger(e.turn))),"Invalid reconnaissance record");
  for(const [f,known] of Object.entries(r.intel)){ok(s.factions.includes(f)&&known&&typeof known==="object","Invalid intelligence owner");for(const x of Object.values(known))ok(Number.isSafeInteger(x.level)&&x.level>=0&&x.level<=POLICY.cap&&Number.isSafeInteger(x.abs),"Invalid intelligence report")}
+ // Journal integrity: every logged roll must be the deterministic die for its pair and day, its total and
+ // gain must follow from the die and the listed modifiers, and rows must be in calendar order. Reports must
+ // be the last successful roll of their pair. Rolls are never recomputed against today's roster.
+ if(s.genesis)ok(r.seed===seedOf(s),"Reconnaissance journal seed does not match this campaign");
+ const md=s.rules?.monthDays??30,seen=new Set(),levels=new Map(),lastGain=new Map();let prev=-Infinity;
+ for(const x of r.log){
+  ok(x&&Number.isSafeInteger(x.abs)&&Number.isSafeInteger(x.turn)&&Number.isSafeInteger(x.day)&&x.day>=0&&x.day<=md&&x.abs===x.turn*md+x.day&&x.abs>=prev,"Reconnaissance journal row out of calendar order");prev=x.abs;
+  ok(typeof x.observer==="string"&&typeof x.target==="string"&&typeof x.by==="string"&&Array.isArray(x.mods)&&x.mods.every(m=>m&&Number.isSafeInteger(m.value)&&typeof m.label==="string"),"Invalid reconnaissance journal row");
+  const k=x.observer+"|"+x.target;ok(!seen.has(k+"|"+x.abs),"Repeated reconnaissance roll in journal");seen.add(k+"|"+x.abs);
+  ok(x.roll===die(r.seed,x.observer,x.target,x.abs),"Reconnaissance journal roll mismatch: logged die is not the campaign's die for that day");
+  ok(x.total===x.roll+sum(x.mods,m=>m.value)&&x.gain===(x.total>=POLICY.major?2:x.total>=POLICY.success?1:0),"Reconnaissance journal total or gain mismatch");
+  if(r.log.length<5000){const before=levels.get(k)??null,level=x.gain?Math.min(POLICY.cap,(before??0)+x.gain):before;ok((x.level??null)===level,"Reconnaissance journal level mismatch");levels.set(k,level);if(x.gain)lastGain.set(k,x)}
+ }
+ if(r.log.length<5000)for(const [f,known] of Object.entries(r.intel))for(const [id,x] of Object.entries(known)){const g=lastGain.get(f+"|"+id);ok(g&&g.abs===x.abs&&g.level===x.level,"Intelligence report has no matching journal roll")}
  return r;
 }
 // Physical facts about one formation, read from its actual roster lots.
@@ -70,7 +84,7 @@ function timeline(s,S,start){
  const steps=new Map(),clock=new Map(),at=new Map();
  for(const [id,hex] of Object.entries(known)){steps.set(id,[[0,hex]]);clock.set(id,0);at.set(id,hex)}
  for(const e of events){
-  if(e.kind==="march"){if(!at.has(e.group))continue;let t=clock.get(e.group),h=at.get(e.group);for(const x of e.traversed??[]){let c;try{c=S.edge(s,h,x)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);h=x;steps.get(e.group).push([t,x])}clock.set(e.group,t);at.set(e.group,h)}
+  if(e.kind==="march"){if(!at.has(e.group))continue;let t=Math.max(clock.get(e.group),Number.isSafeInteger(e.depart)?e.depart:0),h=at.get(e.group);for(const x of e.traversed??[]){let c;try{c=S.edge(s,h,x)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);h=x;steps.get(e.group).push([t,x])}clock.set(e.group,t);at.set(e.group,h)}
   else if(e.kind==="retreat"){if(!at.has(e.group))continue;let t=clock.get(e.group),c;try{c=S.edge(s,at.get(e.group),e.to)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);steps.get(e.group).push([t,e.to]);clock.set(e.group,t);at.set(e.group,e.to)}
   else if(e.kind==="split"&&at.has(e.group)){const t=clock.get(e.group);steps.set(e.newGroup,[[t,at.get(e.group)]]);clock.set(e.newGroup,t);at.set(e.newGroup,at.get(e.group))}
   else if(e.kind==="form"||e.kind==="garrison"){const d=s.sites.find(d=>d.id===e.site);if(d){steps.set(e.group,[[0,d.hex]]);clock.set(e.group,0);at.set(e.group,d.hex)}}
@@ -90,6 +104,10 @@ function month(w,S,{untilDay=null}={}){
  const days=(tl.exact?[...Array(s.rules.monthDays+1).keys()]:[s.rules.monthDays]).filter(d=>d<=last&&(r.cursor==null||base+d>r.cursor));
  const factions=[...new Set(live.map(g=>g.owner))].sort(),fresh=[],relc=new Map(),allied=(a,b)=>{const k=a+"|"+b;let v=relc.get(k);if(v===undefined){v=rel(s,a,b)==="allied";relc.set(k,v)}return v};
  const mounted=id=>info.get(id).mounted>0;
+ // A formation split off in the same hex is the same physical presence: it inherits its parent's watch
+ // (episode), so a split alone never earns a fresh roll. Only closing in or the 7-day refresh does.
+ const parent=new Map();for(const e of s.events)if(e.kind==="split"&&e.newGroup&&e.group)parent.set(e.newGroup,e.group);
+ const inherit=(f,tid,th,pos,abs)=>{let p=parent.get(tid);const seenIds=new Set();while(p&&!seenIds.has(p)){seenIds.add(p);const ep=r.episodes[f+"|"+p];if(ep?.active&&ep.out!==abs&&(!pos.has(p)||pos.get(p)===th||!s.groups.some(g=>g.id===p)))return {...ep};p=parent.get(p)}return null};
  let sig=null,cands=[];
  for(const day of days){
   const abs=s.turn*s.rules.monthDays+day,pos=new Map();
@@ -107,7 +125,7 @@ function month(w,S,{untilDay=null}={}){
      cands.push({f,tid,th,to,c,range,key,best})}}
   }
   for(const {f,tid,th,to,c,range,key,best} of cands){
-    const ep=r.episodes[key];
+    let ep=r.episodes[key];if(!ep){const inh=inherit(f,tid,th,pos,abs);if(inh){ep=r.episodes[key]=inh}}
     const band=bandOf(best.d);let trigger=null;
     if(!ep||!ep.active){if(ep&&ep.out===abs){ep.active=true;continue}trigger="entered range"}
     else if(band<ep.band)trigger="closed to "+(band===0?"the same hex":band===1?"an adjacent hex":band+" hexes");
@@ -154,7 +172,7 @@ function posture(w,id,patch){
  if(Object.keys(p).length)r.postures[id]=p;else delete r.postures[id];return {...w,recon:r};
 }
 function reports(w,faction){
- const known=w.recon?.intel?.[faction]??{},now=w.state.turn*w.state.rules.monthDays;
+ const known=w.recon?.intel?.[faction]??{},now=Math.max(w.state.turn*w.state.rules.monthDays,w.recon?.cursor??-Infinity);
  return Object.entries(known).map(([id,x])=>({id,...x,ageDays:now-x.abs,stale:now-x.abs>POLICY.refreshDays})).sort((a,b)=>b.abs-a.abs||a.id.localeCompare(b.id));
 }
 module.exports={prime,POLICY,LEVELS,STANCES,blank,validate,profile,stance,timeline,month,startOf,posture,reports,rangeFor,bandOf,sizeBand,die,dist};

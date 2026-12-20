@@ -17,6 +17,20 @@ function eligible(w,scope){
 function reserveSites(w,scope=null){const s=w.state,owners=scope?scopeFactions(w,scope).factions:s.factions,assigned=new Set(C.data(w).operations.filter(o=>o.kind==="mobilize"&&!o.paused).flatMap(o=>o.members.map(m=>m.id)));return s.sites.filter(d=>owners.includes(d.owner)&&!assigned.has(d.id)&&C.reserveCapacity(s,d)>0);}
 function scopes(w,{reserves=false}={}){const groups=available(w),owners=new Set([...groups.map(g=>g.owner),...(reserves?reserveSites(w).map(d=>d.owner):[])]);return [...C.data(w).coalitions.filter(c=>c.factions.some(f=>owners.has(f))).map(c=>["coalition:"+c.id,c.name]),...(reserves&&["Near Harad","Far Harad"].some(f=>owners.has(f))&&["Near Harad","Far Harad"].every(f=>w.state.factions.includes(f))?[["factions:Near Harad|Far Harad","Harad (Near and Far)"]]:[]),...w.state.factions.filter(f=>owners.has(f)).map(f=>["faction:"+f,f]),...groups.map(g=>["army:"+g.id,g.owner+" - "+(g.name??g.id)])];}
 function contacts(w){return S().contacts(w.state);}
+// A contact whose hostile formations all fought a battle here that is now settled: the same encounter,
+// already resolved. It needs an after-the-battle decision, not a second automatic stop as a new contact.
+function settledAt(w,c){const gs=new Set(c.groups);return [...(w.state.engagements??[])].reverse().find(x=>x.hex===c.hex&&x.status==="settled"&&[...gs].every(id=>x.groups.includes(id)))??null}
+// After the battle: the referee steps formations back to the nearest safe adjacent hex (real retreat
+// orders: real time and rations) and pauses their orders. Default: the side that did not hold the field.
+function afterBattle(w,hex,{groups=null,reason=""}={}){
+ editable(w);const c=contacts(w).find(c=>c.hex===hex);assert(c,"No hostile contact at "+hex);const x=settledAt(w,c);assert(x,"No settled battle at "+hex+" for these formations");
+ let ids=groups;if(!ids){const b=(w.state.roster.battles??[]).find(b=>b.id===x.id);assert(Number.isSafeInteger(x.field)&&b?.sides,"No side holds the field; name the formations that step back");const keep=b.sides[x.field];ids=x.groups.filter(id=>{const g=by(w.state.groups,id);return g&&g.hex===hex&&S().present(w.state,g)&&!keep.includes(g.owner)})}
+ assert(Array.isArray(ids)&&ids.length,"Name the formations that step back");let next=w;const moved=[];
+ for(const gid of ids){const g=by(next.state.groups,gid);assert(g&&g.hex===hex,gid+" is not in "+hex);const p=C.plan(next.state,g,{kind:"withdraw",target:{type:"hex",id:hex},radius:0,autoLoad:true});assert(p.retreat,gid+": "+(p.problem??"no safe hex to step back to")+"; the referee must rule");
+  next=E.order(next,{kind:"retreat",group:gid,to:p.retreat,reason:"After battle "+x.id+" at "+hex+": "+gid+" steps back"+(reason?" ("+reason+")":"")});moved.push(gid+" to "+p.retreat);
+  for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true)}
+ return {next,moved,summary:"After battle "+x.id+" at "+hex+": "+moved.join("; ")+" (their orders paused)."};
+}
 function prepareNetwork(w,id){
  editable(w);const o=by(C.data(w).operations,id);assert(o&&!o.paused,"Choose an active objective");
  if(!o.autoNetwork)return {next:w,issue:null,summary:"Local and route supply will be handled by the existing planner."};
@@ -73,7 +87,9 @@ function status(w,o,{routes=false}={}){
 }
 function advance(w,{passes=3,budget=120,untilDay=null}={}){
  editable(w);assert(Number.isSafeInteger(passes)&&passes>=1&&passes<=5,"Invalid preview pass limit");
- const initial=contacts(w)[0];if(initial)return {next:w,contact:initial,stop:true,stopReason:`Hostile contact at ${initial.hex}; resolve the battle before advancing`,advanced:false,commands:0,results:[],issues:[],risk:[]};
+ const initial=contacts(w)[0];const done=initial&&settledAt(w,initial);
+ if(done)return {next:w,contact:null,settled:{hex:initial.hex,battleId:done.id},stop:true,stopReason:`A strategic decision is required: the battle at ${initial.hex} (${done.id}) is settled but both sides are still in the hex. Choose what happens after the battle (step the side that lost the field back with After the battle), or reserve a new battle.`,advanced:false,commands:0,results:[],issues:[],risk:[]};
+ if(initial)return {next:w,contact:initial,stop:true,stopReason:`Hostile contact at ${initial.hex}; resolve the battle before advancing`,advanced:false,commands:0,results:[],issues:[],risk:[]};
  let next=w,results=[],issues=[],risk=[],stopReason=null,contact=null,attempts=0;
  // Quick plans explicitly authorize lawful automated surveys. Never expand
  // an incomplete survey or automatically change diplomatic permissions.
@@ -94,6 +110,9 @@ function advance(w,{passes=3,budget=120,untilDay=null}={}){
  // P11: the month freezes on the march day a side first spots a hostile formation, so the referee
  // can choose to intercept, evade, hold or carry on before anyone moves further.
  const R=E.module("./reconnaissance.cjs");
+ // A contact later in the month must not hide an earlier first sighting: cut the month at the sighting.
+ if(contact&&untilDay===null){const cday=Math.max(0,...next.state.groups.filter(g=>g.hex===contact.hex).map(g=>g.clock??g.marchDays)),probe=R.month(next,S(),{untilDay:cday}),hit=probe.fresh.filter(x=>x.first&&x.hostile&&x.day<cday).sort((a,b)=>a.day-b.day)[0];
+  if(hit){const cut=advance(w,{passes,budget,untilDay:hit.day});if(cut.spotted?.length&&!cut.contact)return cut}}
  if(untilDay!==null){const m=R.month(next,S(),{untilDay});next={...next,recon:m.recon};const seen=m.fresh.filter(x=>x.first&&x.hostile);
   return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:true,stopReason:stopReason??(seen.length?`Enemy spotted on march day ${untilDay}: `+seen.map(x=>`${x.observer} (${x.by}) saw ${x.target} of ${x.owner}`).join("; ")+". Choose to intercept, evade, hold or carry on.":null),spotted:seen,spottedDay:untilDay,advanced:false,attempts};}
  if(!stopReason&&!contact){const probe=R.month(next,S()),hit=probe.fresh.filter(x=>x.first&&x.hostile).sort((a,b)=>a.day-b.day)[0];
@@ -159,16 +178,16 @@ function respond(w,{group,target,choice}){
 function encounter(w,hex){
  const R=E.module("./reconnaissance.cjs"),X=E.module("./encounter_matrix.cjs"),s=w.state,here=s.groups.filter(g=>g.hex===hex&&S().present(s,g)).sort((a,b)=>a.id.localeCompare(b.id));
  const rel=(a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral";
- assert(here.length>=2,"No hostile contact at "+hex);const first=here[0].owner,enemy=here.find(g=>rel(first,g.owner)==="hostile");assert(enemy,"No hostile contact at "+hex);
+ assert(here.length>=2,"No hostile contact at "+hex);let pair=null;for(const g of here){const o=here.find(x=>rel(g.owner,x.owner)==="hostile");if(o){pair=[g,o];break}}assert(pair,"No hostile contact at "+hex);const first=pair[0].owner,enemy=pair[1];
  const sideOf=g=>rel(g.owner,first)!=="hostile"&&rel(g.owner,enemy.owner)==="hostile"?0:rel(g.owner,enemy.owner)!=="hostile"&&rel(g.owner,first)==="hostile"?1:null;
  const day=Math.max(...here.map(g=>g.marchDays)),now=s.turn*s.rules.monthDays+day,m=R.month(w,S(),{untilDay:day}),view={...w,recon:m.recon};
  const sides=[0,1].map(k=>{const gs=here.filter(g=>sideOf(g)===k),others=here.filter(g=>sideOf(g)===1-k),owners=[...new Set(gs.map(g=>g.owner))];
   const stances=gs.map(g=>({id:g.id,...R.stance(view,g.id)})),known=others.map(o=>({id:o.id,report:owners.map(f=>view.recon.intel?.[f]?.[o.id]).filter(Boolean).sort((a,b)=>b.abs-a.abs)[0]??null}));
   const fresh=known.filter(x=>x.report&&now-x.report.abs<=R.POLICY.refreshDays),people=gs.reduce((n,g)=>n+R.profile(s,g,new Map(s.roster.cohorts.map(c=>[c.id,c]))).people,0);
   return {side:k,owners,groups:gs.map(g=>g.id),people,stances,stance:new Set(stances.map(x=>x.stance)).size===1?stances[0].stance:null,aware:fresh.length===others.length&&others.length>0?true:fresh.length?null:false,known}});
- const neutral=here.filter(g=>sideOf(g)===null).map(g=>g.id),unresolved=[];
+ const odd=here.filter(g=>sideOf(g)===null),neutral=odd.filter(g=>!here.some(x=>rel(g.owner,x.owner)==="hostile")).map(g=>g.id),mixed=odd.filter(g=>!neutral.includes(g.id)).map(g=>g.id),unresolved=[];
  for(const x of sides){if(x.stance===null)unresolved.push(`Side ${x.side} (${x.owners.join(", ")}) has mixed stances: ${x.stances.map(y=>y.id+" "+y.stance).join(", ")}`);if(x.aware===null)unresolved.push(`Side ${x.side} has current reports on only some of the opposing formations`)}
- if(neutral.length)unresolved.push("Formations not clearly on either side are present: "+neutral.join(", "));
+ if(mixed.length)unresolved.push("Formations hostile to both sides are present: "+mixed.join(", "));
  const result=unresolved.length?null:X.classify(sides.map(x=>({stance:x.stance,aware:x.aware})));
  return {hex,turn:s.turn,day,sides,neutral,classification:result,unresolved,recon:m.recon,
   recommended:result?(result.system==="BC"?"SBG":result.system):null};
@@ -209,9 +228,12 @@ const OBJECTIVES=Object.freeze({
  "rearguard-envelopment":["Aware side: cut off the unaware rearguard.","Rearguard: escape to rejoin the main body."],
  "skirmish":["Offensive vanguard: scout or harass.","Evasive rearguard: screen the withdrawal."]
 });
-function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantRequest=true}={}){
+function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantRequest=true,detachments=null,picks:designated=null}={}){
  const e=encounter(w,hex),s=w.state,X=E.module("./encounter_matrix.cjs"),ctx=E.context(),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),M=root.EVSMapModel;
- const cls=e.classification?.id??null,sys=system??e.recommended??"SBG",exceptions=[...e.unresolved];
+ // The referee's recorded ruling for this contact (with any override) is authoritative over the matrix.
+ const ids=new Set(e.sides.flatMap(x=>x.groups)),rec=[...(e.recon.encounters??[])].reverse().find(r=>r.hex===hex&&r.turn===s.turn&&[...ids].every(g=>r.sides.some(x=>x.groups.includes(g))))??null;
+ const cls=rec?rec.class:e.classification?.id??null,sys=system??(rec?rec.system??(X.CLASSES[cls]?.system==="BC"?"SBG":X.CLASSES[cls]?.system):null)??e.recommended??"SBG",exceptions=rec?[]:[...e.unresolved];
+ if(rec?.override)exceptions.push(`Referee ruling recorded: ${X.CLASSES[cls].label}${rec.system?" with "+rec.system:""} (${rec.reason})`);
  const lotsOf=g=>s.roster.lots.filter(l=>l.place==="group:"+g.id&&l.quantity>0).map(l=>({l,c:cohorts.get(l.cohortId)}));
  const commit=c=>c.kind==="ordinary"&&!c.roleStockId||sys!=="LB"&&!!c.roleStockId;
  const describe=g=>{const lots=lotsOf(g),demand=S().demand(s,g),stance=E.module("./reconnaissance.cjs").stance({...w,recon:e.recon},g.id);
@@ -229,23 +251,38 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantReque
   if(side===null){nonparticipants.push({id:g.id,owner:g.owner,hex:g.hex,distance:d});continue}
   let p=null;try{p=C.plan(s,g,{kind:"attack",target:{type:"hex",id:hex},radius:0,autoLoad:true})}catch(x){p={problem:x.message}}
   reinforcements.push({id:g.id,owner:g.owner,side,hex:g.hex,distance:d,days:p?.problem&&!Number.isFinite(p?.days)?null:p?.days??null,note:p?.problem??null})}
- const site=s.sites.filter(d=>d.hex===hex).map(d=>({id:d.id,owner:d.owner,stock:d.stock,capacity:d.capacity}));
+ for(const gid of e.neutral){const g=by(s.groups,gid);nonparticipants.unshift({id:g.id,owner:g.owner,hex:g.hex,distance:0})}
+ // Garrison facts: ready military lots held at the site (not in a formation) and stood-down reserves.
+ const site=s.sites.filter(d=>d.hex===hex).map(d=>{const ls=s.roster.lots.filter(l=>l.place==="site:"+d.id&&l.quantity>0).map(l=>({l,c:cohorts.get(l.cohortId)}));const nm=x=>M?.troopName?M.troopName(x.c):x.c.profile??x.c.code??x.c.id;
+  const troops=ls.filter(x=>x.l.status==="ready"&&!x.l.package&&x.c?.domain==="personnel").map(x=>({lot:x.l.id,name:nm(x),quantity:x.l.quantity})),reserves=ls.filter(x=>x.l.package).map(x=>({lot:x.l.id,name:nm(x),status:x.l.status,quantity:x.l.quantity}));
+  return {id:d.id,owner:d.owner,stock:d.stock,capacity:d.capacity,fort:d.fort??0,siege:s.sieges?.find(z=>z.site===d.id&&z.status==="active")?.id??null,ready:troops.reduce((n,t)=>n+t.quantity,0),troops,reserves}});
+ for(const d of site){if(d.ready)exceptions.push(`${d.id}: ${d.ready} ready defenders at the site are not in a formation and are not reserved; form them into a garrison (Garrison order) if they fight, or reserve without them`);if(d.reserves.length)exceptions.push(`${d.id}: ${d.reserves.reduce((n,r)=>n+r.quantity,0)} stood-down reserves stay out of the battle`)}
  const h=s.hexes.find(x=>x.id===hex);
  for(const x of sides)for(const g of x.groups){if(g.shortage>0)exceptions.push(`${g.id} is short of food (${g.shortage} ration-days)`);if(g.foodDays!==null&&g.foodDays<3)exceptions.push(`${g.id} has ${g.foodDays} day(s) of food`);
-  if(g.special.length)exceptions.push(`${g.id}: ${g.special.length} special asset line(s) not auto-committed (${g.special.slice(0,3).map(y=>y.name).join(", ")}${g.special.length>3?", …":""}); add them under Special assets if they fight`);
+  const mounts=g.special.filter(y=>y.kind==="pairedMount"),other=g.special.filter(y=>y.kind!=="pairedMount");
+  if(mounts.length)exceptions.push(muster?`${g.id}: paired mounts are committed with their riders (cavalry muster confirmed)`:`${g.id}: ${mounts.reduce((n,y)=>n+y.quantity,0)} paired mounts are committed only with their riders once you confirm the cavalry muster`);
+  if(other.length)exceptions.push(`${g.id}: ${other.length} special asset line(s) not auto-committed (${other.slice(0,3).map(y=>y.name).join(", ")}${other.length>3?", …":""}); add them under Special assets if they fight`);
   if(g.held.length)exceptions.push(`${g.id}: ${g.held.reduce((n,y)=>n+y.quantity,0)} troops not ready (${[...new Set(g.held.map(y=>y.status))].join(", ")}); held back`)}
  if(nonparticipants.length)exceptions.push("Formations nearby that are on neither side: "+nonparticipants.map(x=>x.id+" ("+x.owner+")").join(", "));
+ // Restricted classes commit only detachments: vanguards (meeting engagement, skirmish), the evasive
+ // rearguard (rearguard action) or the unaware rearguard (rearguard envelopment). No invented split.
+ const restricted=cls==="meeting-engagement"||cls==="skirmish"?[0,1]:cls==="rearguard-action"?e.sides.filter(x=>x.stance==="evasive").map(x=>x.side):cls==="rearguard-envelopment"?e.sides.filter(x=>x.aware===false).map(x=>x.side):[];
+ if(designated)assert(Array.isArray(designated)&&designated.length&&designated.every(p=>[0,1].includes(p?.side)&&sides[p.side].groups.some(g=>g.troops.some(t=>t.lot===p.lotId&&Number.isSafeInteger(p.quantity)&&p.quantity>0&&p.quantity<=t.quantity))),"Designated troops must be ready troops of that side in this battle");
+ if(detachments)assert(Array.isArray(detachments)&&detachments.every(d=>sides.some(x=>x.groups.some(g=>g.id===d))),"Detachments must be formations in this battle");
  let request=null;
  if(!wantRequest){}
- else if(cls!=="no-battle"&&sides.every(x=>x.groups.some(g=>g.troops.length))){
-  const picks=sides.flatMap(x=>x.groups.flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))),bid=id??"battle-"+(s.engagements.length+1);
-  try{request=sys==="LB"?ctx.C.ordinaryRequest(w,ctx.ledger,"LB",bid,hex,picks,{muster}):ctx.C.tabletopRequest(w,ctx.ledger,sys,bid,hex,picks,[],muster)}
+ else{if(cls!=="no-battle"&&restricted.length&&!detachments&&!designated)exceptions.push(`${X.CLASSES[cls].label}: only ${X.CLASSES[cls].participants} fight. Designate the ${restricted.map(k=>"side "+k).join(" and ")} detachment(s): select their troops in the advanced request (formations cannot split while in contact), or name formations that arrived separately as detachments. Main bodies stay out of the battle.`);
+ if(cls!=="no-battle"&&sides.every(x=>x.groups.some(g=>g.troops.length&&(!restricted.includes(x.side)||!detachments||detachments.includes(g.id))))){
+  const picks=designated??sides.flatMap(x=>x.groups.filter(g=>!restricted.includes(x.side)||!detachments||detachments.includes(g.id)).flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))),bid=id??"battle-"+(s.engagements.length+1);
+  try{request=sys==="LB"?ctx.C.ordinaryRequest(w,ctx.ledger,"LB",bid,hex,picks,{muster}):ctx.C.tabletopRequest(w,ctx.ledger,sys,bid,hex,picks,[],muster);if(muster)request={...request,musterEvidence:`Referee confirmed actual paired mounts with their riders at ${hex} on campaign day ${s.day} (guided battle brief)`}}
   catch(x){exceptions.push("Automatic roster request failed: "+x.message+(/one source|same source|merge/.test(x.message)?" (two armies on one side share a troop source; merge them first or use the advanced request)":""))}
  }else if(cls==="no-battle")exceptions.push("No battle: record the encounter and step back instead of reserving a battle");
- else exceptions.push("A side has no ready troops to commit");
- return {hex,turn:s.turn,day:e.day,date:date(s,s.turn),terrain:h?.terrain??null,hexOwner:h?.owner??null,encounter:e.classification?{id:cls,label:e.classification.label,table:e.classification.table,explanation:e.classification.explanation,participants:X.CLASSES[cls].participants,surprised:e.classification.surprised}:null,
+ else exceptions.push(restricted.length&&detachments?"A designated detachment list leaves a side with no ready troops":"A side has no ready troops to commit");
+ // Undesignated restricted class: the whole-army request above only surfaces other blockers; nothing is reserved.
+ if(restricted.length&&!detachments&&!designated)request=null}
+ return {hex,turn:s.turn,day:e.day,date:date(s,s.turn),terrain:h?.terrain??null,hexOwner:h?.owner??null,encounter:cls?{id:cls,label:X.CLASSES[cls].label,table:rec?.matrix?.table??e.classification?.table??null,explanation:rec?.override?"Referee override: "+rec.reason:e.classification?.explanation??"",participants:X.CLASSES[cls].participants,surprised:e.classification?.surprised??null,...(rec?{recorded:true,override:!!rec.override}:{})}:null,
   system:sys,recommended:e.recommended,objectives:cls?OBJECTIVES[cls]??[]:[],objectivesNote:"Objectives are gameplay parameters for the tabletop game, not historical claims.",
-  sides,reinforcements,nonparticipants,garrison:site,exceptions,request};
+  sides,restricted,detachments,designated,reinforcements,nonparticipants,garrison:site,exceptions,request};
 }
 // Battle context for setup packets (P14 polish): encounter, objectives, side notes, reinforcements.
 function packetContext(b){
@@ -401,5 +438,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
