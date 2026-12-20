@@ -30,7 +30,7 @@ function prepareNetwork(w,id){
   return {next,issue:null,summary:`Supply plan: ${survey.lines.length} recurring route(s), ${missing} required relay endpoint(s), ${survey.operationDemand.toLocaleString('en-CA')} food/month. Real construction, freight and buffers must precede departure.`};
  }catch(e){return {next:w,issue:e.message,summary:"No incomplete network authorized."};}
 }
-function draft(w,{scope,ids,target,radius=3,kind="assemble"}){
+function draft(w,{scope,ids,target,radius=3,kind="assemble",transportEvidence}){
  editable(w);assert(["march","assemble","attack","defend"].includes(kind),"Choose a march, concentration, defence or attack objective");
  const available=eligible(w,scope),allowed=new Set(available.map(g=>g.id));assert(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length&&ids.every(id=>allowed.has(id)),"Select available, unassigned armies; battle-reserved formations cannot be reassigned");
  assert(w.state.hexes.some(h=>h.id===target&&w.state.rules.terrainCost[h.terrain]!=null),"Choose a traversable map objective");
@@ -39,7 +39,7 @@ function draft(w,{scope,ids,target,radius=3,kind="assemble"}){
  const point=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points.find(p=>p[1]+","+p[2]===target),name=point?`${point[0]} (${target})`:target,autoNetwork=!march&&!(kind==="attack"&&radius===0),label=march?"March":C.labels[kind];
  // A finite move uses the existing exact-hex reinforcement and relay rules;
  // unlike concentration it does not promise a permanent full-army berth.
- let next=C.add(w,{name:label+" - "+name,kind:march?"reinforce":kind,ids,target:{type:"hex",id:target},radius,autoLoad:true,autoNetwork,finiteMarch:march});
+ let next=C.add(w,{name:label+" - "+name,kind:march?"reinforce":kind,ids,target:{type:"hex",id:target},radius,autoLoad:true,autoNetwork,finiteMarch:march,transportEvidence});
  const id=C.data(next).operations.at(-1).id;
  // This is an explicit referee preview, never a grant of diplomatic rights,
  // invented construction crews, capacity or permission to split formations.
