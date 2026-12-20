@@ -113,7 +113,7 @@ function run(w,{maxMonths=12,budget=120}={}){
   const r=advance(cur,{budget});commands+=r.commands;
   monthly.push({turn:cur.state.turn,date:date(cur.state,cur.state.turn),advanced:r.advanced,results:r.results,issues:r.issues,stopReason:r.stopReason});
   cur=r.next;
-  if(r.contact){event={kind:"contact",hex:r.contact.hex,groups:r.contact.groups,text:"Hostile contact at "+r.contact.hex+": resolve the battle."};break}
+  if(r.contact){let cls="";try{const e=encounter(cur,r.contact.hex);cls=e.classification?` ${e.classification.label}${e.classification.system?" ("+e.classification.system+")":""}: ${e.classification.explanation}`:" Needs a referee ruling: "+e.unresolved.join("; ")+"."}catch{}event={kind:"contact",hex:r.contact.hex,groups:r.contact.groups,text:"Hostile contact at "+r.contact.hex+"."+cls+" Resolve it on the battle desk."};break}
   if(!r.advanced&&r.spotted?.length){event={kind:"spotted",day:r.spottedDay,text:r.stopReason};break}
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
   months++;
@@ -151,6 +151,49 @@ function respond(w,{group,target,choice}){
  assert(best,"No reachable own or allied hex leads away from "+target);
  next=C.add(next,{name:"Evade "+target,kind:"withdraw",ids:[group],target:{type:"hex",id:best.id},radius:0,autoLoad:true});next=R.posture(next,group,{stance:null});
  return {next,summary:`${group} withdraws to ${best.id}, ${best.away} hexes from where ${target} was last reported; evasive stance.`};
+}
+// P12: classify a hostile contact with the approved stance/awareness matrix. Each side's awareness
+// is whether its faction holds a report on an opposing formation there no older than 7 days, after
+// the final reconnaissance checks up to the day they met; each side's stance is its formations'
+// stance (P10). Mixed stances or partial awareness on one side are left to the referee, never guessed.
+function encounter(w,hex){
+ const R=E.module("./reconnaissance.cjs"),X=E.module("./encounter_matrix.cjs"),s=w.state,here=s.groups.filter(g=>g.hex===hex&&S().present(s,g)).sort((a,b)=>a.id.localeCompare(b.id));
+ const rel=(a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral";
+ assert(here.length>=2,"No hostile contact at "+hex);const first=here[0].owner,enemy=here.find(g=>rel(first,g.owner)==="hostile");assert(enemy,"No hostile contact at "+hex);
+ const sideOf=g=>rel(g.owner,first)!=="hostile"&&rel(g.owner,enemy.owner)==="hostile"?0:rel(g.owner,enemy.owner)!=="hostile"&&rel(g.owner,first)==="hostile"?1:null;
+ const day=Math.max(...here.map(g=>g.marchDays)),now=s.turn*s.rules.monthDays+day,m=R.month(w,S(),{untilDay:day}),view={...w,recon:m.recon};
+ const sides=[0,1].map(k=>{const gs=here.filter(g=>sideOf(g)===k),others=here.filter(g=>sideOf(g)===1-k),owners=[...new Set(gs.map(g=>g.owner))];
+  const stances=gs.map(g=>({id:g.id,...R.stance(view,g.id)})),known=others.map(o=>({id:o.id,report:owners.map(f=>view.recon.intel?.[f]?.[o.id]).filter(Boolean).sort((a,b)=>b.abs-a.abs)[0]??null}));
+  const fresh=known.filter(x=>x.report&&now-x.report.abs<=R.POLICY.refreshDays),people=gs.reduce((n,g)=>n+R.profile(s,g,new Map(s.roster.cohorts.map(c=>[c.id,c]))).people,0);
+  return {side:k,owners,groups:gs.map(g=>g.id),people,stances,stance:new Set(stances.map(x=>x.stance)).size===1?stances[0].stance:null,aware:fresh.length===others.length&&others.length>0?true:fresh.length?null:false,known}});
+ const neutral=here.filter(g=>sideOf(g)===null).map(g=>g.id),unresolved=[];
+ for(const x of sides){if(x.stance===null)unresolved.push(`Side ${x.side} (${x.owners.join(", ")}) has mixed stances: ${x.stances.map(y=>y.id+" "+y.stance).join(", ")}`);if(x.aware===null)unresolved.push(`Side ${x.side} has current reports on only some of the opposing formations`)}
+ if(neutral.length)unresolved.push("Formations not clearly on either side are present: "+neutral.join(", "));
+ const result=unresolved.length?null:X.classify(sides.map(x=>({stance:x.stance,aware:x.aware})));
+ return {hex,turn:s.turn,day,sides,neutral,classification:result,unresolved,recon:m.recon,
+  recommended:result?(result.system==="BC"?"SBG":result.system):null};
+}
+function encounterSummary(e){
+ const side=x=>`side ${x.side} ${x.owners.join("/")} (${x.groups.join(", ")}; ${x.people.toLocaleString("en-CA")} people): ${x.stance??"mixed stances"}, ${x.aware===true?"aware":x.aware===false?"unaware":"partly aware"}`;
+ return [`Encounter at ${e.hex} on march day ${e.day}: `+(e.classification?e.classification.label+(e.classification.system?" ("+e.classification.system+")":""):"needs a referee ruling"),...e.sides.map(side),e.classification?e.classification.explanation:e.unresolved.join(". ")].join("\n");
+}
+// Record the encounter (with an optional referee override and reason). A No battle result also steps
+// the side that avoids battle (evasive side, otherwise side 1) back to the nearest safe adjacent hex
+// and pauses its orders, so the two do not walk straight back into each other.
+function settleEncounter(w,hex,{override=null,reason=""}={}){
+ editable(w);const X=E.module("./encounter_matrix.cjs"),e=encounter(w,hex);
+ if(override){assert(X.CLASSES[override.id??e.classification?.id]&&(override.system===undefined||override.system===null||X.SYSTEMS[override.system]),"Unknown class or system");assert(typeof reason==="string"&&reason.trim().length>=3,"Give a reason for the override")}
+ assert(e.classification||override,"This encounter needs a referee ruling: "+e.unresolved.join("; "));
+ const id=override?.id??e.classification.id,system=override?.system!==undefined?override.system:id===e.classification?.id?e.recommended:X.CLASSES[id].system;
+ const record={hex,turn:e.turn,day:e.day,sides:e.sides.map(x=>({owners:x.owners,groups:x.groups,stance:x.stance,aware:x.aware,people:x.people})),matrix:e.classification?{table:e.classification.table,rowSide:e.classification.rowSide,id:e.classification.id}:null,class:id,system,...(override?{override:{...override},reason:reason.trim()}:{}),resolution:id==="no-battle"?"separated":"battle"};
+ let next={...w,recon:{...e.recon,encounters:[...(e.recon.encounters??[]),record]}},moved=[];
+ if(id==="no-battle"){
+  const back=e.sides.find(x=>x.stance==="evasive")??e.sides[1];
+  for(const gid of back.groups){const g=by(next.state.groups,gid),p=C.plan(next.state,g,{kind:"withdraw",target:{type:"hex",id:g.hex},radius:0,autoLoad:true});assert(p.retreat,gid+": "+(p.problem??"no safe hex to step back to")+"; the referee must rule");
+   next=E.order(next,{kind:"retreat",group:gid,to:p.retreat,reason:"No battle at "+hex+" (P12): "+gid+" steps back"});moved.push(gid+" to "+p.retreat);
+   for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true)}
+ }
+ return {next,record,summary:encounterSummary(e)+"\n"+(override?`Referee override: ${X.CLASSES[id].label}${system?" with "+system:""}. Reason: ${reason.trim()}`:`Recorded: ${X.CLASSES[id].label}${system?", "+system:""}.`)+(moved.length?"\nNo battle: "+moved.join("; ")+" (orders paused).":"")};
 }
 // New or improved reconnaissance reports between two workspaces (P10).
 function spotted(a,b){
@@ -238,5 +281,5 @@ function forecastSummary(f){
  return lines.join("\n");
 }
 function previewObjective(w,args,options){const d=args.kind==="mobilize-march"?draftExpedition(w,args):draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
-root.EVSPlay=Object.freeze({respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
