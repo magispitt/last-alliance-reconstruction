@@ -3,8 +3,8 @@
 // An army is fed at month end from friendly depots within range, nearest first, and keeps its carried food.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const root={};
-for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","data-opening.js","map_model.js","campaign_command.js","logistics.js","campaign_play.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
-const E=root.EVS,S=E.context().S,L=root.EVSLogistics,by=(a,id)=>a.find(x=>x.id===id),sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","data-opening.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,P=root.EVSPlay,S=E.context().S,L=root.EVSLogistics,by=(a,id)=>a.find(x=>x.id===id),sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const o=(w,e)=>E.order(w,{reason:"supply train verification",...e}),month=w=>o(w,{kind:"end-month"});
 const on=(w,rangeKm=100,loss=100)=>o(w,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm,lossPermillePer100km:loss,evidence:"Angus baseline 2026-12-20: 100 km, 10% per 100 km"});
@@ -28,4 +28,9 @@ t("settings are validated and journalled; saves replay byte-exactly",()=>{
  assert.equal(on(on(base),0).state.trains.rangeKm,0);assert.equal(Math.floor(100000/19312),5,"100 km reaches 5 hexes along the route");
 });
 t("P02F v2 stays fully fed for six months with trains on, and armies keep their carried reserve",()=>{let w=on(base),def=0;for(let i=0;i<6;i++){w=month(w);def+=sum(w.state.groups,g=>g.lastSupply?.deficit??0)+sum(w.state.sites,d=>d.lastSupply?.deficit??0)}assert.equal(def,0);assert.ok(sum(w.state.groups,g=>g.stock)>0)});
+t("a long march (NEM home-29 to 84,-6, 39 edges) halts where the train still reaches instead of starving on the road",()=>{
+ const A="p02b-home-29-001",T="84,-6";let cur=P.draft(on(base),{scope:"faction:"+by(base.state.groups,A).owner,ids:[A],target:T,radius:0,kind:"march"}).next,arrived=false;
+ for(let i=0;i<8&&!arrived;i++){const x=P.advance(cur,{budget:120});assert.ok(!/Ration deficit/.test(x.stopReason??""),x.stopReason);cur=x.next;const g=by(cur.state.groups,A);assert.equal(g.lastSupply?.deficit??0,0);arrived=g.hex===T}
+ assert.ok(arrived,"the army reaches its target");
+});
 console.log(n+" supply train checks passed");
