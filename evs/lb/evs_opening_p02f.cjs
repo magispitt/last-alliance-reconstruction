@@ -1,6 +1,8 @@
 "use strict";
 // Independent opening variant. Never modify the source P02E input or its genesis.
-const assert=require("node:assert/strict"),P02E=require("./evs_opening_p02e.cjs"),S=require("./strategic_campaign.cjs");
+const P02E=require("./evs_opening_p02e.cjs"),S=require("./strategic_campaign.cjs");
+// Browser-linkable checks (no node:assert); JSON plain data only, so key-ordered JSON equality is exact.
+const assert=(v,m)=>{if(!v)throw Error(m||"P02F restationing check failed")};assert.equal=(a,b,m)=>assert(a===b,m||"P02F expected "+b+", got "+a);assert.deepEqual=(a,b,m)=>assert(JSON.stringify(a)===JSON.stringify(b),m||"P02F restationing changed protected data");
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 function project(base,manifest){
  assert.equal(base.schema,"EVS-P02E-input-v1");assert.equal(manifest.schema,"EVS-P02F-restationing-v1");
