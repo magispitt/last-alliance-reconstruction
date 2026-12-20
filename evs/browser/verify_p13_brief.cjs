@@ -58,4 +58,10 @@ t("bystanders on neither side are listed, never involved",()=>{
 t("No battle gives no reservation",()=>{
  const calm=R.posture(R.posture(base.w,"army-home-05",{stance:"defensive"}),"army-home-06",{stance:"defensive"}),bb=P.brief(calm,base.hex);
  assert.equal(bb.request,null);assert.ok(bb.exceptions.some(e=>/^No battle/.test(e)));assert.deepEqual(bb.objectives,[])});
+t("setup sheets carry the brief: encounter, objectives, each side's stance and awareness, reinforcements (P14 polish)",()=>{
+ const q=K.C.battleOrder(base.w,K.ledger,K.refs,b.request.request,b.request.groups,b.request.componentGroups),after=P.brief(q.trial,base.hex,{request:false});
+ assert.equal(after.request,null);assert.equal(after.encounter.id,"pitched-battle");
+ const c=P.packetContext(after);assert.match(c.encounter,/Pitched battle/);assert.equal(c.objectives.length,1);assert.match(c.sideNotes[0],/offensive, aware of the enemy; army-home-05, 44 days of food/);
+ const T=E.module("./tabletop_packet.cjs"),html=T.html(T.packet(q.manifest,null,{context:{sides:["Dunland","Eregion"],...c}}));
+ assert.match(html,/<h2>Objectives<\/h2><ul><li>Both sides: hold the field/);assert.match(html,/Encounter: <b>Pitched battle \(all vs all\)<\/b>/);assert.match(html,/<h2>Eregion<\/h2><p class=note>offensive, aware of the enemy; army-home-06/)});
 console.log(n+" P13 brief checks passed");

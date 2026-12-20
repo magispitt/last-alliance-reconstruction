@@ -209,7 +209,7 @@ const OBJECTIVES=Object.freeze({
  "rearguard-envelopment":["Aware side: cut off the unaware rearguard.","Rearguard: escape to rejoin the main body."],
  "skirmish":["Offensive vanguard: scout or harass.","Evasive rearguard: screen the withdrawal."]
 });
-function brief(w,hex,{system=null,id=null,reach=4,muster=false}={}){
+function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantRequest=true}={}){
  const e=encounter(w,hex),s=w.state,X=E.module("./encounter_matrix.cjs"),ctx=E.context(),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),M=root.EVSMapModel;
  const cls=e.classification?.id??null,sys=system??e.recommended??"SBG",exceptions=[...e.unresolved];
  const lotsOf=g=>s.roster.lots.filter(l=>l.place==="group:"+g.id&&l.quantity>0).map(l=>({l,c:cohorts.get(l.cohortId)}));
@@ -236,7 +236,8 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false}={}){
   if(g.held.length)exceptions.push(`${g.id}: ${g.held.reduce((n,y)=>n+y.quantity,0)} troops not ready (${[...new Set(g.held.map(y=>y.status))].join(", ")}); held back`)}
  if(nonparticipants.length)exceptions.push("Formations nearby that are on neither side: "+nonparticipants.map(x=>x.id+" ("+x.owner+")").join(", "));
  let request=null;
- if(cls!=="no-battle"&&sides.every(x=>x.groups.some(g=>g.troops.length))){
+ if(!wantRequest){}
+ else if(cls!=="no-battle"&&sides.every(x=>x.groups.some(g=>g.troops.length))){
   const picks=sides.flatMap(x=>x.groups.flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))),bid=id??"battle-"+(s.engagements.length+1);
   try{request=sys==="LB"?ctx.C.ordinaryRequest(w,ctx.ledger,"LB",bid,hex,picks,{muster}):ctx.C.tabletopRequest(w,ctx.ledger,sys,bid,hex,picks,[],muster)}
   catch(x){exceptions.push("Automatic roster request failed: "+x.message+(/one source|same source|merge/.test(x.message)?" (two armies on one side share a troop source; merge them first or use the advanced request)":""))}
@@ -245,6 +246,12 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false}={}){
  return {hex,turn:s.turn,day:e.day,date:date(s,s.turn),terrain:h?.terrain??null,hexOwner:h?.owner??null,encounter:e.classification?{id:cls,label:e.classification.label,table:e.classification.table,explanation:e.classification.explanation,participants:X.CLASSES[cls].participants,surprised:e.classification.surprised}:null,
   system:sys,recommended:e.recommended,objectives:cls?OBJECTIVES[cls]??[]:[],objectivesNote:"Objectives are gameplay parameters for the tabletop game, not historical claims.",
   sides,reinforcements,nonparticipants,garrison:site,exceptions,request};
+}
+// Battle context for setup packets (P14 polish): encounter, objectives, side notes, reinforcements.
+function packetContext(b){
+ return {terrain:b.terrain,date:b.date+", march day "+b.day,encounter:b.encounter?b.encounter.label+" ("+b.encounter.participants+")":"Referee ruling",objectives:b.objectives,objectivesNote:b.objectivesNote,
+  sideNotes:b.sides.map(x=>`${x.stance??"mixed stances"}, ${x.aware===true?"aware of the enemy":x.aware===false?"unaware of the enemy (surprised)":"partly aware"}; ${x.groups.map(g=>g.id+(g.commanders.length?" led by "+g.commanders.join(", "):"")+", "+(g.foodDays===null?"no ration demand":g.foodDays+" days of food")).join("; ")}`),
+  reinforcements:b.reinforcements.map(r=>({side:r.side,id:r.id,owner:r.owner,days:r.days,note:r.note}))};
 }
 function briefText(b){
  const L=[`Battle brief: ${b.hex}, ${b.date}, march day ${b.day}`,`Terrain: ${b.terrain??"unknown"}${b.hexOwner?"; ground held by "+b.hexOwner:""}`,
@@ -346,5 +353,5 @@ function forecastSummary(f){
  return lines.join("\n");
 }
 function previewObjective(w,args,options){const d=args.kind==="mobilize-march"?draftExpedition(w,args):draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
-root.EVSPlay=Object.freeze({brief,briefText,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
