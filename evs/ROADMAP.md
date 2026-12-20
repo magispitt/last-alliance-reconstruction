@@ -209,7 +209,7 @@ Update this when each prompt is completed. Status options: NOT STARTED, IN PROGR
 | P06 | NOT STARTED | Requires P05; chronological foundation. |
 | P07 | NOT STARTED | Requires P06. |
 | P08 | NOT STARTED | M2 gate. |
-| P09 | NOT STARTED | Requires M2; recover exact source matrix. |
+| P09 | DESIGN COMPLETE — OWNER APPROVAL PENDING | [P09 design, exact 27-cell table, source/threshold reconciliation, chronological event contract and acceptance tests](runs/p09/README.md); [matrix data](runs/p09/encounter-matrix.json). Reviewed latest P04–P08 code; earlier unspecified reconnaissance adaptation not recoverable, new detection/interception/visibility policy requires approval. No engine changes or P10–P12 started. |
 | P10 | NOT STARTED | Requires P09 approval. |
 | P11 | NOT STARTED | Requires P10. |
 | P12 | NOT STARTED | M3 gate. |
