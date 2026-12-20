@@ -1,0 +1,63 @@
+/* EVS P10: intelligence pane. Each side sees only its own reconnaissance reports; the referee can
+   look at any side's reports and the full roll log, and sets formation stance, scouting and screening. */
+(function(root){
+"use strict";
+const E=root.EVS,R=()=>E.module("./reconnaissance.cjs");
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function date(s,turn,day){const a=s.genesis.calendarStart;const d=day?` day ${day}`:"";if(!a)return `turn ${turn}${d}`;const i=a.month-1+turn;return `${MONTHS[i%12]} ${a.era??"S.A."} ${a.year+Math.floor(i/12)}${d}`}
+function create(host,ctx){
+ let w=null,locked=true,side=null,army="",last=null,lastLock=null,lastPreview=null,preview=false;
+ const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
+ const btn=(text,fn,disabled=false)=>{const b=node("button",text);b.type="button";b.disabled=disabled;b.addEventListener("click",()=>{try{fn()}catch(e){ctx.message("Intelligence: "+e.message)}});return b};
+ function select(label,values,current,change,disabled=false){const l=node("label",undefined,"command-field"),x=node("select");x.setAttribute("aria-label",label);x.disabled=disabled;for(const [v,t] of values){const o=node("option",t);o.value=v;x.append(o)}x.value=values.some(v=>v[0]===current)?current:values[0]?.[0]??"";x.addEventListener("change",()=>change(x.value));l.append(node("span",label),x);return l}
+ function where(x){return x.where.hex?"at "+x.where.hex:"within "+x.where.within+" hexes of "+x.where.near}
+ function reportList(s,faction){
+  const box=node("section",undefined,"command-editor");box.append(node("h3","What "+faction+" knows"));
+  const rows=R().reports(w,faction);
+  if(!rows.length){box.append(node("p","No reports. Enemy and neutral formations are spotted when they come within scouting range (2 to 8 hexes, by size).","subtle"));return box}
+  const table=node("table","","intel-table");const head=node("tr");for(const h of ["Formation","Owner","Level","Last report","Where","Size"])head.append(node("th",h));table.append(head);
+  for(const x of rows){const tr=node("tr");tr.id="intel-"+x.id;
+   tr.append(node("td",x.level>=2?x.name:"Unidentified formation"),node("td",x.owner),node("td",x.label),node("td",date(s,x.turn,x.day)+(x.stale?" (stale, "+x.ageDays+" days old)":"")),node("td",where(x)),node("td",x.size));
+   table.append(tr);
+   if(x.types||x.roster||x.note){const d=node("tr"),td=node("td");td.colSpan=6;td.className="subtle";
+    td.textContent=[x.types?"Seen: "+x.types.join(", "):"",x.roster?"Roster: "+x.roster.map(r=>r.quantity.toLocaleString("en-CA")+" "+r.name).join("; "):"",x.note??""].filter(Boolean).join(". ");d.append(td);table.append(d)}
+   const act=node("tr"),td=node("td");td.colSpan=6;td.append(btn("Show on map",()=>ctx.inspect({type:"hex",id:x.where.hex??x.where.near})));act.append(td);table.append(act);
+  }
+  box.append(table);return box;
+ }
+ function postureEditor(s){
+  const box=node("section",undefined,"command-editor");box.append(node("h3","Formation stance, scouts and screens"));
+  const groups=s.groups.filter(g=>E.context().S.present(s,g)).sort((a,b)=>a.owner.localeCompare(b.owner)||a.id.localeCompare(b.id));
+  if(!groups.some(g=>g.id===army))army=ctx.selectedArmy?.()??groups[0]?.id??"";
+  box.append(select("Formation",groups.map(g=>[g.id,g.owner+" - "+(g.name??g.id)]),army,v=>{army=v;render()}));
+  const g=groups.find(g=>g.id===army);if(!g)return box;
+  const cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),info=R().profile(s,g,cohorts),p=w.recon?.postures?.[g.id]??{},st=R().stance(w,g.id);
+  const edit=patch=>ctx.replace(R().posture(w,g.id,patch),"Posture updated for "+g.id);
+  box.append(select("Stance",[["","Automatic: "+st.stance+" ("+st.source+")"],["offensive","Offensive: seek battle"],["defensive","Defensive: fight if challenged"],["evasive","Evasive: avoid battle"]],p.stance??"",v=>edit({stance:v||null}),locked));
+  const mounted=info.mounted>0;
+  for(const [k,text] of [["scout","Scouting order (+1 to its spotting rolls)"],["screen","Screen (-1 to enemy rolls against it)"]]){const l=node("label",undefined,"command-check"),c=node("input");c.type="checkbox";c.id="intel-"+k;c.checked=!!p[k];c.disabled=locked||!mounted&&!p[k];c.addEventListener("change",()=>{try{edit({[k]:c.checked})}catch(e){ctx.message("Intelligence: "+e.message)}});l.append(c,node("span",text));box.append(l)}
+  box.append(node("p",(mounted?info.mounted.toLocaleString("en-CA")+" mounted troops can scout and screen.":"No mounted troops: scouting and screening need them.")+" "+info.people.toLocaleString("en-CA")+" people; "+(info.fighters&&info.mounted*2>info.fighters?"cavalry majority (+1 when spotting).":"no cavalry majority."),"subtle"));
+  return box;
+ }
+ function rollLog(s,faction){
+  const d=node("details",undefined,"command-editor");d.append(node("summary","Roll log (referee only)"));
+  const rows=(w.recon?.log??[]).filter(x=>!faction||x.observer===faction).slice(-60).reverse();
+  if(!rows.length){d.append(node("p","No rolls yet.","subtle"));return d}
+  d.append(node("pre",rows.map(x=>`${date(s,x.turn,x.day)} · ${x.observer} (${x.by}) on ${x.target}, ${x.distance} hexes, ${x.trigger}: D6 ${x.roll}${x.mods.map(m=>(m.value>0?" +":" ")+m.value+" "+m.label).join("")} = ${x.total} -> ${x.gain?"+"+x.gain+" level"+(x.gain>1?"s":"")+" ("+R().LEVELS[x.level]+")":"nothing learned"}`).join("\n")));
+  return d;
+ }
+ function render(){
+  host.replaceChildren();if(!w){host.append(node("p","No campaign loaded.","subtle"));return}
+  const s=w.state,referee=w.actor===null;
+  if(preview)host.append(node("p","Showing the uncommitted preview.","subtle"));
+  host.append(node("p","Spotting rolls use one D6 with the Last Alliance modifiers: 4+ learns one level, 6+ two (Contact, Identified, Observed). Rolls happen when a formation comes within range, closes in, or after 7 days in range. "+(referee?"As referee you can view any side.":"You see only your own reports."),"subtle"));
+  const factions=s.factions.filter(f=>s.groups.some(g=>g.owner===f));
+  if(referee){if(!factions.includes(side))side=factions[0]??null;host.append(select("Side",factions.map(f=>[f,f]),side,v=>{side=v;render()}))}else side=w.actor;
+  if(side)host.append(reportList(s,side));
+  if(referee){host.append(postureEditor(s),rollLog(s,side))}
+ }
+ function update(workspace,pending,isPreview=false){w=workspace;locked=pending;preview=isPreview;if(last===w&&lastLock===locked&&lastPreview===preview)return;last=w;lastLock=locked;lastPreview=preview;render()}
+ return {update,reset:()=>{side=null;army=""}};
+}
+root.EVSIntelUI=Object.freeze({create,date});
+})(globalThis);

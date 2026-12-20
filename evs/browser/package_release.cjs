@@ -1,7 +1,7 @@
 "use strict";
 // Deterministic ZIP32 (stored, no compression). No player dependencies.
 // Run: node evs/browser/package_release.cjs [output.zip] [source-commit]
-const names=["index.html","strategic.css","runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","campaign_command.js","logistics.js","campaign_play.js","command_ui.js","logistics_ui.js","strategic_ui.js","verify.html","verification.js","README.md","QUICK_START.txt"];
+const names=["index.html","strategic.css","runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","campaign_command.js","logistics.js","campaign_play.js","command_ui.js","logistics_ui.js","intel_ui.js","strategic_ui.js","verify.html","verification.js","README.md","QUICK_START.txt"];
 function utf8(s){let out=[];for(let c of s){let n=c.codePointAt(0);if(n<128)out.push(n);else if(n<2048)out.push(192|n>>6,128|n&63);else if(n<65536)out.push(224|n>>12,128|n>>6&63,128|n&63);else out.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|n&63)}return Uint8Array.from(out)}
 const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let b=0;b<8;b++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
 function crc32(bytes){let c=0xffffffff;for(let b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}

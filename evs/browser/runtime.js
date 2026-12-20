@@ -32,14 +32,16 @@
  function resume(document){
   const {C,S,ledger,refs}=init(),d=typeof document==="string"?JSON.parse(document.replace(/^\uFEFF/,"")):document;
   if(d?.schema==="EVS-player-workspace-v1"){
-   if(!Object.hasOwn(d,"command")&&!Object.hasOwn(d,"logistics"))return C.replay(ledger,refs,d);
-   const {command,logistics,...base}=d,x=C.replay(ledger,refs,base);
-   for(const k of Object.keys(d)){if(k==="command"){if(!globalThis.EVSCommand)throw Error("Campaign command module required to load this save");globalThis.EVSCommand.validate(x.state,command);x.command=command}if(k==="logistics"){if(!globalThis.EVSLogistics)throw Error("Logistics module required to load this save");globalThis.EVSLogistics.validate(x.state,logistics);x.logistics=logistics}}
+   if(!Object.hasOwn(d,"command")&&!Object.hasOwn(d,"logistics")&&!Object.hasOwn(d,"recon"))return C.replay(ledger,refs,d);
+   const {command,logistics,recon,...base}=d,x=C.replay(ledger,refs,base);
+   for(const k of Object.keys(d)){if(k==="command"){if(!globalThis.EVSCommand)throw Error("Campaign command module required to load this save");globalThis.EVSCommand.validate(x.state,command);x.command=command}if(k==="logistics"){if(!globalThis.EVSLogistics)throw Error("Logistics module required to load this save");globalThis.EVSLogistics.validate(x.state,logistics);x.logistics=logistics}if(k==="recon"){const R=modules["reconnaissance.cjs"];if(!R)throw Error("Reconnaissance module required to load this save");R.validate(x.state,recon);x.recon=recon}}
    return x;
   }
   return C.create(S.replay(ledger,refs,d));
  }
- function order(w,input){const {C,ledger,refs}=init();return C.order(w,ledger,refs,input)}
+ // P10: the month's reconnaissance is worked out from the month's actual movements just before the
+ // month closes, and the new month's starting positions are remembered for the next one.
+ function order(w,input){const {C,S,ledger,refs}=init(),R=modules["reconnaissance.cjs"];if(!R)return C.order(w,ledger,refs,input);w=R.prime(w);if(input?.kind!=="end-month")return C.order(w,ledger,refs,input);const next=C.order(w,ledger,refs,input),m=R.month(w,S);return {...next,recon:R.startOf(m.recon,next.state)}}
  function resourceBatch(w,inputs){const {C,ledger,refs}=init();return C.resourceBatch(w,ledger,refs,inputs)}
  function runVerification(){const {ledger,refs}=init();return modules["verify_v55b.cjs"](moduleAPI,ledger,refs,source)}
  globalThis.EVS=Object.freeze({version:"v81a",open,resume,order,resourceBatch,serialize:w=>JSON.stringify(w),context:init,module:moduleAPI,runVerification});
