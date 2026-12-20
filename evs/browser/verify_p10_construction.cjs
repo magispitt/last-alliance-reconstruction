@@ -20,7 +20,7 @@ t("build time: 30 days per round of modules, 40 builders per module working at o
 t("a relay is started, not founded, when its builder arrives; it is founded once the builder has stood 30 days on the site",()=>{
  const network=P.draft(local,{scope:"army:elves",ids:["elves"],target:"0,1",radius:0});assert.ok(!network.issue&&network.next.logistics.projects.some(j=>j.group==="other"));
  let w=network.next,months=[];
- for(let k=0;k<6;k++){const r=P.advance(w);assert.ok(!r.stop,r.stopReason);w=r.next;const job=w.logistics.building?.find(b=>b.hex==="0,1");months.push({turn:w.state.turn,site:w.state.sites.some(d=>d.hex==="0,1"),days:job?.days??null,need:job?.need??null,arrived:w.state.groups.find(g=>g.id==="elves").hex==="0,1"});if(months.at(-1).arrived)break}
+ for(let k=0;k<10;k++){const r=P.advance(w);assert.ok(!r.stop||r.spotted?.length,r.stopReason);w=r.next;if(!r.advanced)continue;const job=w.logistics.building?.find(b=>b.hex==="0,1");months.push({turn:w.state.turn,site:w.state.sites.some(d=>d.hex==="0,1"),days:job?.days??null,need:job?.need??null,arrived:w.state.groups.find(g=>g.id==="elves").hex==="0,1"});if(months.at(-1).arrived)break}
  const first=months.findIndex(m=>m.site);assert.ok(first>=1,"no depot in the builder's first month: "+JSON.stringify(months));
  assert.ok(months.slice(0,first).every(m=>m.need===30&&m.days<30),JSON.stringify(months));
  assert.ok(months.at(-1).arrived&&months.at(-1).site);assert.ok(!w.logistics.building?.some(b=>b.hex==="0,1"),"finished work is cleared");

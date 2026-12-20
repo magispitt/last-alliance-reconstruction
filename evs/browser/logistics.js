@@ -771,7 +771,7 @@ function observeCorridors(w,only=null){
 }
 
 function run(w,options={}){return withMemo(()=>runNow(w,options))}
-function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnContact=false}={}){
+function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnContact=false,untilDay=null}={}){
  ok(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let cur=w,results=[],issues=[],x={remaining:Math.max(1,Math.min(1000,budget)),stopped:false,claims:new Map(),stopOnContact},start=w.state.events.length;
  const contactResult=(contact)=>({next:cur,commands:cur.state.events.length-start,results,issues:[...new Set(issues)],stop:true,stopReason:"Hostile contact at "+contact.hex+"; resolve battle before continuing",contact,risk:[]});
  if(stopOnContact){const contact=S().contacts(cur.state)[0];if(contact)return contactResult(contact)}
@@ -804,7 +804,7 @@ function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnCont
   const hooks=cfg.enabled?{priority:o=>priority(cur,o.id),members:(w,o)=>orderedMembers(w,o),recruitReady,onMarch:(w,o,id,p)=>recordAdmission(w,o,id,p),before:(w,o,id)=>{if(requiresInfrastructure(w,o)&&!x.deployments.get(o.id)?.ready)return w;let v=service(executeProject(w,o,id,x,results,issues),o,id,x,results,issues,true);if(data(v).projects?.some(j=>j.operation===o.id&&j.done<j.hexes.length)&&!projectedRisk(v).length)v=service(v,o,id,x,results,issues,false);return prepareInfrastructureLeg(v,o,id,x,results,issues)},after:(w,o,id)=>service(executeProject(w,o,id,x,results,issues),o,id,x,results,issues,true),adjust:(w,o,g,p)=>adjust(w,o,g,p,x),operation:(w,o,id)=>stageOperation(w,o,id,x,issues),stop:()=>x.stopped,managed:o=>o.autoLoad}:null;
   // A shared-calendar re-run starts from the same state: restore the run's counters and messages.
   if(hooks){const snap={remaining:x.remaining,stopped:x.stopped,claims:new Map(x.claims)},r0=results.length,i0=issues.length;hooks.reset=()=>{x.remaining=snap.remaining;x.stopped=snap.stopped;x.claims=new Map(snap.claims);results.length=r0;issues.length=i0}}
-  let r=C.execute(cur,only,hooks,{stopOnContact});cur=r.next;results.push(...r.results);issues.push(...r.issues);if(r.contact)return contactResult(r.contact);
+  let r=C.execute(cur,only,hooks,{stopOnContact,untilDay});cur=r.next;results.push(...r.results);issues.push(...r.issues);if(r.contact)return contactResult(r.contact);
  }
  if(cfg.enabled&&!x.stopped&&cfg.fairRations!==false)cur=rationAllocation(cur,only,x,results,issues);
  if(cfg.enabled&&!x.stopped)for(let minimum of (cfg.fairRations===false?[true,false]:[false])){if(!minimum&&projectedRisk(cur).length)break;for(let g of [...assigned(),...(minimum&&!only?cur.state.groups.filter(g=>!opFor(cur,g)):[])]){let o=opFor(cur,g);if(!minimum&&cfg.fairRations!==false&&(o&&requiresInfrastructure(cur,o)&&!x.deployments?.get(o.id)?.ready||(cfg.projects??[]).some(j=>j.group===g.id&&j.operation===o?.id&&j.done===j.hexes.length)))continue;cur=service(cur,o,g.id,x,results,issues,minimum);if(x.stopped)break}if(x.stopped)break}

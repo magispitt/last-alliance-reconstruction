@@ -183,11 +183,13 @@ function mayMeet(s,r){
   for(const x of held.get(a))for(const y of hb)if(distance(x,y)<=1)return true}
  return false;
 }
-function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true}={}){
+function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,untilDay=null}={}){
  if(!chronology||S().contacts(w.state).length)return executeOnce(w,only,hooks,{stopOnContact});
- const first=executeOnce(w,only,hooks,{stopOnContact});if(!mayMeet(w.state,first.next.state))return {...first,calendar:{mode:"single pass",days:null,meeting:null}};
- hooks?.reset?.();let cur=w,commands=0,results=[],issues=[],meeting=null,day=0;const marched=new Map();
- for(day=1;day<=w.state.rules.monthDays;day++){
+ // P11: untilDay stops every formation at that march day (an actionable sighting freezes the month there).
+ const last=untilDay??w.state.rules.monthDays;
+ if(untilDay===null){const first=executeOnce(w,only,hooks,{stopOnContact});if(!mayMeet(w.state,first.next.state))return {...first,calendar:{mode:"single pass",days:null,meeting:null}};hooks?.reset?.()}
+ let cur=w,commands=0,results=[],issues=[],meeting=null,day=0;const marched=new Map();
+ for(day=1;day<=last;day++){
   const r=executeOnce(cur,only,hooks,{stopOnContact,capOf:()=>day});commands+=r.commands;
   for(const e of r.next.state.events.slice(cur.state.events.length))if(e.kind==="march"&&e.traversed?.length){const g=r.next.state.groups.find(x=>x.id===e.group);marched.set(e.group,{hex:g.hex,day:g.marchDays})}
   for(const x of r.results)if(!/ — Marched /.test(x)&&!results.includes(x))results.push(x);{const key=x=>x.split(": ")[0],fresh=new Set(r.issues.map(key));issues=issues.filter(x=>!fresh.has(key(x)));for(const x of r.issues)if(!issues.includes(x))issues.push(x)}
@@ -196,7 +198,7 @@ function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true}={}
  }
  for(const [id,m] of [...marched].sort((a,b)=>a[0].localeCompare(b[0])))results.push(id+" — Marched to "+m.hex+" (march day "+m.day+")");
  if(meeting)results.unshift("Shared calendar: "+meeting.groups.join(" and ")+" meet at "+meeting.hex+" on march day "+meeting.day+(stopOnContact?"; all formations stop at that day":""));
- const out={next:cur,commands,results,issues,calendar:{mode:"day by day",days:Math.min(day,w.state.rules.monthDays),meeting}};
+ const out={next:cur,commands,results,issues,calendar:{mode:"day by day",days:Math.min(day,last),meeting,...(untilDay!==null?{untilDay}:{})}};
  if(stopOnContact&&meeting)out.contact={hex:meeting.hex,groups:meeting.groups};return out;
 }
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}

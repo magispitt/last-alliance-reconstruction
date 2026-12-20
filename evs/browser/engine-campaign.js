@@ -1497,6 +1497,10 @@ const rel=(s,a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&
 const rangeFor=n=>POLICY.ranges.find(([max])=>n<=max)[1];
 const bandOf=d=>POLICY.bands.find(b=>d<=b);
 const sizeBand=n=>POLICY.sizeBands.find(([max])=>n<=max)[1];
+// A distant report gives only a rough position: the observer's hex moved the report's distance band
+// along the nearest of the six hex directions toward the target.
+const DIRS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+function estimate(from,to,band){const [q,r]=xy(from),d=dist(from,to);let best=null;for(const [a,b] of DIRS){const e=(q+a*d)+","+(r+b*d),x=dist(e,to);if(!best||x<best.x)best={a,b,x}}return (q+best.a*band)+","+(r+best.b*band)}
 function hash(text){let h=0x811c9dc5;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}h^=h>>>16;h=Math.imul(h,0x85ebca6b)>>>0;h^=h>>>13;h=Math.imul(h,0xc2b2ae35)>>>0;h^=h>>>16;return h>>>0}
 function die(seed,...parts){return 1+hash(seed+"|"+parts.join("|"))%POLICY.die}
 function seedOf(s){return "seed-"+hash(JSON.stringify(s.genesis??{})).toString(36)}
@@ -1505,7 +1509,7 @@ function validate(s,r){
  ok(r&&r.schema==="EVS-recon-v1"&&r.policy===POLICY.id&&typeof r.seed==="string"&&r.seed.length>0&&r.seed.length<=100,"Invalid reconnaissance record");
  ok(r.postures&&typeof r.postures==="object"&&Object.entries(r.postures).every(([id,p])=>typeof id==="string"&&p&&(p.stance===undefined||STANCES.includes(p.stance))&&(p.scout===undefined||typeof p.scout==="boolean")&&(p.screen===undefined||typeof p.screen==="boolean")),"Invalid formation posture");
  ok(r.start===null||Number.isSafeInteger(r.start?.turn)&&Number.isSafeInteger(r.start.index)&&r.start.hexes&&typeof r.start.hexes==="object","Invalid reconnaissance month start");
- ok(r.episodes&&typeof r.episodes==="object"&&r.intel&&typeof r.intel==="object"&&Array.isArray(r.log),"Invalid reconnaissance record");
+ ok(r.episodes&&typeof r.episodes==="object"&&r.intel&&typeof r.intel==="object"&&Array.isArray(r.log)&&(r.cursor===undefined||Number.isSafeInteger(r.cursor)),"Invalid reconnaissance record");
  for(const [f,known] of Object.entries(r.intel)){ok(s.factions.includes(f)&&known&&typeof known==="object","Invalid intelligence owner");for(const x of Object.values(known))ok(Number.isSafeInteger(x.level)&&x.level>=0&&x.level<=POLICY.cap&&Number.isSafeInteger(x.abs),"Invalid intelligence report")}
  return r;
 }
@@ -1549,10 +1553,13 @@ function timeline(s,S,start){
 }
 function positionOn(steps,day){let hex;for(const [t,h] of steps){if(t>day)break;hex=h}return hex}
 // One month of reconnaissance for the workspace w (orders already carried out, before end-month).
-function month(w,S){
+// untilDay: check only up to that march day (an interrupted month). Days already checked earlier in
+// the month (r.cursor) are never checked again.
+function month(w,S,{untilDay=null}={}){
  const s=w.state,r=cp(w.recon??blank(s)),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),hexes=new Map(s.hexes.map(h=>[h.id,h]));
  const live=s.groups.filter(g=>S.present(s,g)),byGroup=lotsByGroup(s),info=new Map(live.map(g=>[g.id,profile(s,g,cohorts,byGroup)])),owner=new Map(live.map(g=>[g.id,g.owner]));
- const tl=timeline(s,S,r.start),days=tl.exact?[...Array(s.rules.monthDays+1).keys()]:[s.rules.monthDays];
+ const tl=timeline(s,S,r.start),base=s.turn*s.rules.monthDays,last=untilDay??s.rules.monthDays;
+ const days=(tl.exact?[...Array(s.rules.monthDays+1).keys()]:[s.rules.monthDays]).filter(d=>d<=last&&(r.cursor==null||base+d>r.cursor));
  const factions=[...new Set(live.map(g=>g.owner))].sort(),fresh=[],relc=new Map(),allied=(a,b)=>{const k=a+"|"+b;let v=relc.get(k);if(v===undefined){v=rel(s,a,b)==="allied";relc.set(k,v)}return v};
  const mounted=id=>info.get(id).mounted>0;
  let sig=null,cands=[];
@@ -1592,13 +1599,14 @@ function month(w,S){
     if(!gain)continue;
     const ti=info.get(tid),near=best.d<=1;
     const report={level,label:LEVELS[level],abs,turn:s.turn,day,owner:to,by:best.id,distance:best.d,
-     where:near?{hex:th}:{near:best.hex,within:bandOf(best.d)},size:sizeBand(c.people),
+     where:near?{hex:th}:{near:best.hex,within:bandOf(best.d),estimate:estimate(best.hex,th,bandOf(best.d))},size:sizeBand(c.people),
      ...(level>=2?{types:ti.types,name:live.find(g=>g.id===tid).name??tid}:{}),
      ...(level>=3?{roster:ti.roster,people:ti.people}:{}),
      ...(ti.creatures&&level>=1?{note:"Creature visibility is not modelled; size counts people only."}:{})};
-    (r.intel[f]??={})[tid]=report;fresh.push({observer:f,target:tid,owner:to,level,first:!before,hostile:rel(s,f,to)==="hostile"});
+    (r.intel[f]??={})[tid]=report;fresh.push({observer:f,by:best.id,target:tid,owner:to,level,day,first:!before,hostile:rel(s,f,to)==="hostile"});
   }
  }
+ if(days.length)r.cursor=base+days.at(-1);
  if(r.log.length>5000)r.log=r.log.slice(-5000);
  return {recon:r,fresh,exact:tl.exact};
 }

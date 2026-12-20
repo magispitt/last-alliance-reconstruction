@@ -6,11 +6,11 @@ const E=root.EVS,R=()=>E.module("./reconnaissance.cjs");
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function date(s,turn,day){const a=s.genesis.calendarStart;const d=day?` day ${day}`:"";if(!a)return `turn ${turn}${d}`;const i=a.month-1+turn;return `${MONTHS[i%12]} ${a.era??"S.A."} ${a.year+Math.floor(i/12)}${d}`}
 function create(host,ctx){
- let w=null,locked=true,side=null,army="",last=null,lastLock=null,lastPreview=null,preview=false;
+ let w=null,locked=true,side=null,army="",choice={},last=null,lastLock=null,lastPreview=null,preview=false;
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
  const btn=(text,fn,disabled=false)=>{const b=node("button",text);b.type="button";b.disabled=disabled;b.addEventListener("click",()=>{try{fn()}catch(e){ctx.message("Intelligence: "+e.message)}});return b};
  function select(label,values,current,change,disabled=false){const l=node("label",undefined,"command-field"),x=node("select");x.setAttribute("aria-label",label);x.disabled=disabled;for(const [v,t] of values){const o=node("option",t);o.value=v;x.append(o)}x.value=values.some(v=>v[0]===current)?current:values[0]?.[0]??"";x.addEventListener("change",()=>change(x.value));l.append(node("span",label),x);return l}
- function where(x){return x.where.hex?"at "+x.where.hex:"within "+x.where.within+" hexes of "+x.where.near}
+ function where(x){return x.where.hex?"at "+x.where.hex:(x.where.estimate?"around "+x.where.estimate+", ":"")+"within "+x.where.within+" hexes of "+x.where.near}
  function reportList(s,faction){
   const box=node("section",undefined,"command-editor");box.append(node("h3","What "+faction+" knows"));
   const rows=R().reports(w,faction);
@@ -21,7 +21,12 @@ function create(host,ctx){
    table.append(tr);
    if(x.types||x.roster||x.note){const d=node("tr"),td=node("td");td.colSpan=6;td.className="subtle";
     td.textContent=[x.types?"Seen: "+x.types.join(", "):"",x.roster?"Roster: "+x.roster.map(r=>r.quantity.toLocaleString("en-CA")+" "+r.name).join("; "):"",x.note??""].filter(Boolean).join(". ");d.append(td);table.append(d)}
-   const act=node("tr"),td=node("td");td.colSpan=6;td.append(btn("Show on map",()=>ctx.inspect({type:"hex",id:x.where.hex??x.where.near})));act.append(td);table.append(act);
+   const act=node("tr"),td=node("td");td.colSpan=6;td.append(btn("Show on map",()=>ctx.inspect({type:"hex",id:x.where.hex??x.where.estimate??x.where.near})));
+   // P11: the referee answers a sighting for the observing side with ordinary orders.
+   if(w.actor===null&&root.EVSPlay?.respond){const at=x.where.hex??x.where.estimate??x.where.near,own=s.groups.filter(g=>g.owner===faction&&E.context().S.present(s,g)).sort((a,b)=>root.EVSCommand.distance(a.hex,at)-root.EVSCommand.distance(b.hex,at)||a.id.localeCompare(b.id));
+    if(own.length){const pick=select("Respond with",own.map(g=>[g.id,(g.name??g.id)+" ("+root.EVSCommand.distance(g.hex,at)+" hexes)"]),choice[x.id]??own[0].id,v=>{choice[x.id]=v},locked);pick.querySelector?.("select")?.setAttribute("id","intel-respond-"+x.id);td.append(pick);
+     for(const [c,label] of [["intercept","Intercept"],["evade","Evade"],["hold","Hold"]])td.append(btn(label,()=>{const r=root.EVSPlay.respond(w,{group:choice[x.id]??own[0].id,target:x.id,choice:c});ctx.replace(r.next,r.summary)},locked||c==="intercept"&&x.stale))}}
+   act.append(td);table.append(act);
   }
   box.append(table);return box;
  }

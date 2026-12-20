@@ -32,7 +32,7 @@ t("only the observing side learns anything, and exact positions only from an adj
  const er=R.reports(closed,"Eregion"),du=R.reports(closed,"Dunlending ancestors");
  assert.ok(er.every(x=>x.owner!=="Eregion")&&du.every(x=>x.owner!=="Dunlending ancestors"));
  assert.ok(er.some(x=>x.id==="army-home-05")&&!er.some(x=>x.id==="army-home-06"));assert.ok(du.some(x=>x.id==="army-home-06")&&!du.some(x=>x.id==="army-home-05"));
- const x=er.find(x=>x.id==="army-home-05");assert.equal(x.level,3);assert.deepEqual(x.where,{near:"74,23",within:2});assert.ok(x.roster.length&&x.people===9924);
+ const x=er.find(x=>x.id==="army-home-05");assert.equal(x.level,3);assert.deepEqual(x.where,{near:"74,23",within:2,estimate:"76,21"});assert.ok(x.roster.length&&x.people===9924);
  for(const [f,known] of Object.entries(closed.recon.intel))for(const x of Object.values(known)){const rel=closed.state.relations.find(r=>r.a===f&&r.b===x.owner||r.a===x.owner&&r.b===f)?.kind;assert.notEqual(rel,"allied")}});
 t("dice are deterministic and logged: the same month gives the same rolls, and saves keep them",()=>{
  const again=E.order(C.execute(w,null,null,{stopOnContact:true}).next,{kind:"end-month",reason:"P10 month"});
@@ -50,7 +50,8 @@ t("stance follows the order unless the referee sets one; scouts and screens need
  assert.ok(base.mods.some(m=>m.label==="target in wetland"),"wetland conceals");
  const foot=R.month(R.posture(R.prime(E.open()),"army-home-06",{scout:true}),S).recon.log.filter(x=>x.by==="army-home-06");assert.ok(foot.every(x=>!x.mods.some(m=>m.label==="scouting order")),"no mounted troops, no scouting bonus")});
 t("Run to next event stops when a side first spots a hostile formation",()=>{
- const r=P.run(w,{maxMonths:3});assert.equal(r.event.kind,"spotted");assert.equal(r.months,1);
- assert.ok(r.event.text.includes("Eregion spotted army-home-05 of Dunlending ancestors"));assert.ok(P.runSummary(w,r).startsWith("Enemy spotted: "));
+ // P11: the month freezes on the march day of the first sighting.
+ const r=P.run(w,{maxMonths:3});assert.equal(r.event.kind,"spotted");assert.equal(r.months,0);assert.equal(r.event.day,6);
+ assert.ok(r.event.text.includes("Eregion (army-home-06) saw army-home-05 of Dunlending ancestors"));assert.ok(P.runSummary(w,r).startsWith("Enemy spotted on march day 6: "));
  assert.ok(P.spotted(w,r.next).some(x=>x.hostile&&x.first))});
 console.log(n+" P10 spotting checks passed");

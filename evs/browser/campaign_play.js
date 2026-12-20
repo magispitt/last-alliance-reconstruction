@@ -71,7 +71,7 @@ function status(w,o,{routes=false}={}){
  const start=s.genesis.calendarStart,monthIndex=eta===null||!start?null:start.month-1+s.turn+eta-1,etaDate=eta===null?null:monthIndex===null?`turn ${s.turn+eta-1}`:`${["January","February","March","April","May","June","July","August","September","October","November","December"][monthIndex%12]} ${start.era??"S.A."} ${start.year+Math.floor(monthIndex/12)}`;
  return {arrived,total:rows.length,rows,eta,etaDate,network:n?.activated?"Active supply network":n?"Supply construction / commissioning":o.autoNetwork||L.requiresInfrastructure(w,o)?"No approved network":"Local / route supply",pendingNetwork:!o.paused&&o.autoNetwork&&!n};
 }
-function advance(w,{passes=3,budget=120}={}){
+function advance(w,{passes=3,budget=120,untilDay=null}={}){
  editable(w);assert(Number.isSafeInteger(passes)&&passes>=1&&passes<=5,"Invalid preview pass limit");
  const initial=contacts(w)[0];if(initial)return {next:w,contact:initial,stop:true,stopReason:`Hostile contact at ${initial.hex}; resolve the battle before advancing`,advanced:false,commands:0,results:[],issues:[],risk:[]};
  let next=w,results=[],issues=[],risk=[],stopReason=null,contact=null,attempts=0;
@@ -82,7 +82,7 @@ function advance(w,{passes=3,budget=120}={}){
   const p=prepareNetwork(next,o.id);next=p.next;if(p.issue){issues.push(o.name+": "+p.issue);stopReason="An objective needs a feasible supply network; review the blocker or pause the objective.";break}results.push(o.name+": "+p.summary);
  }
  if(!stopReason)for(let i=0;i<passes;i++){
-  const r=L.run(next,{budget,stopOnContact:true});attempts++;next=r.next;results.push(...r.results);issues.push(...r.issues);risk=r.risk??[];contact=r.contact??contacts(next)[0]??null;
+  const r=L.run(next,{budget,stopOnContact:true,untilDay});attempts++;next=r.next;results.push(...r.results);issues.push(...r.issues);risk=r.risk??[];contact=r.contact??contacts(next)[0]??null;
   if(contact){stopReason=`Hostile contact at ${contact.hex}; resolve the battle before advancing`;break;}
   // A physical supply/construction delay can resolve in a paid future month;
   // a missing authorization, target or explicit transport decision cannot.
@@ -91,6 +91,13 @@ function advance(w,{passes=3,budget=120}={}){
   stopReason=r.stopReason??"Logistics preview stopped";
   if(!r.commands||!stopReason.startsWith("Logistics preview action limit"))break;
  }
+ // P11: the month freezes on the march day a side first spots a hostile formation, so the referee
+ // can choose to intercept, evade, hold or carry on before anyone moves further.
+ const R=E.module("./reconnaissance.cjs");
+ if(untilDay!==null){const m=R.month(next,S(),{untilDay});next={...next,recon:m.recon};const seen=m.fresh.filter(x=>x.first&&x.hostile);
+  return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:true,stopReason:stopReason??(seen.length?`Enemy spotted on march day ${untilDay}: `+seen.map(x=>`${x.observer} (${x.by}) saw ${x.target} of ${x.owner}`).join("; ")+". Choose to intercept, evade, hold or carry on.":null),spotted:seen,spottedDay:untilDay,advanced:false,attempts};}
+ if(!stopReason&&!contact){const probe=R.month(next,S()),hit=probe.fresh.filter(x=>x.first&&x.hostile).sort((a,b)=>a.day-b.day)[0];
+  if(hit&&hit.day<w.state.rules.monthDays){const cut=advance(w,{passes,budget,untilDay:hit.day});if(cut.spotted?.length&&!cut.contact)return cut;}}
  if(!stopReason){try{next=E.order(next,{kind:"end-month",reason:"Browser month preview after standing operations"});for(const o of C.data(next).operations.filter(o=>(o.finiteMarch||o.deployment)&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": expedition completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
  return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:!!stopReason,stopReason,advanced:next.state.turn>w.state.turn,attempts};
 }
@@ -107,6 +114,7 @@ function run(w,{maxMonths=12,budget=120}={}){
   monthly.push({turn:cur.state.turn,date:date(cur.state,cur.state.turn),advanced:r.advanced,results:r.results,issues:r.issues,stopReason:r.stopReason});
   cur=r.next;
   if(r.contact){event={kind:"contact",hex:r.contact.hex,groups:r.contact.groups,text:"Hostile contact at "+r.contact.hex+": resolve the battle."};break}
+  if(!r.advanced&&r.spotted?.length){event={kind:"spotted",day:r.spottedDay,text:r.stopReason};break}
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
   months++;
   // P10: a side first spotting a hostile formation may want to change orders or stance.
@@ -120,6 +128,30 @@ function run(w,{maxMonths=12,budget=120}={}){
  }
  return {next:cur,months,commands,event,monthly,contact:event.kind==="contact"?{hex:event.hex,groups:event.groups}:null,from:date(w.state,w.state.turn),to:date(cur.state,cur.state.turn)};
 }
+// P11 responses to a sighting. Each acts only on what the formation's own side knows (its report on
+// the target) and only through ordinary orders, so movement, time and food are the real ones.
+//  intercept: attack the spotted formation (pursuit follows it each march day while it is reported);
+//  evade: withdraw to the reachable own or allied hex up to 6 hexes away that is farthest from where
+//         the enemy was last reported; hold: stop and stand (defensive); carry on: change nothing.
+function respond(w,{group,target,choice}){
+ editable(w);const R=E.module("./reconnaissance.cjs"),s=w.state,g=by(s.groups,group);assert(g,"Choose one of your formations");
+ assert(["intercept","evade","hold"].includes(choice),"Choose intercept, evade or hold");
+ const report=R.reports(w,g.owner).find(x=>x.id===target);if(choice!=="hold")assert(report,g.owner+" has no report on "+target);
+ if(choice==="intercept")assert(report.ageDays<=R.POLICY.refreshDays,"The report on "+target+" is "+report.ageDays+" days old; spot it again before intercepting");
+ let next=w;const ops=C.data(w).operations.filter(o=>!o.paused&&o.kind!=="mobilize"&&o.members.some(m=>m.id===group));
+ for(const o of ops){assert(o.members.length===1,group+" marches with others in "+o.name+"; split it off first");next=C.pause(next,o.id,true)}
+ const known=report?.where.hex??report?.where.estimate??report?.where.near;
+ if(choice==="hold"){next=R.posture(next,group,{stance:"defensive"});return {next,summary:`${group} holds at ${g.hex} (defensive)${ops.length?"; paused "+ops.map(o=>o.name).join(", "):""}.`}}
+ if(choice==="intercept"){next=C.add(next,{name:"Intercept "+target,kind:"attack",ids:[group],target:{type:"group",id:target},radius:0,autoLoad:true});next=R.posture(next,group,{stance:null});return {next,summary:`${group} moves to intercept ${target} (last reported ${report.where.hex?"at "+known:"around "+known}); offensive stance.`}}
+ const SS=S(),near=C.distance(g.hex,known),cands=[];
+ for(const h of s.hexes){const d=C.distance(g.hex,h.id);if(d<1||d>6||s.rules.terrainCost[h.terrain]==null||!h.owner||h.owner!==g.owner&&(s.relations.find(r=>r.a===g.owner&&r.b===h.owner||r.b===g.owner&&r.a===h.owner)?.kind??"neutral")!=="allied")continue;
+  const away=C.distance(h.id,known);if(away>near)cands.push({id:h.id,away,d})}
+ cands.sort((a,b)=>b.away-a.away||a.d-b.d||a.id.localeCompare(b.id));let best=null;
+ for(const c of cands.slice(0,40)){let path=null;try{path=SS.route(s,g.owner,g.hex,c.id)}catch{}if(path){best=c;break}}
+ assert(best,"No reachable own or allied hex leads away from "+target);
+ next=C.add(next,{name:"Evade "+target,kind:"withdraw",ids:[group],target:{type:"hex",id:best.id},radius:0,autoLoad:true});next=R.posture(next,group,{stance:null});
+ return {next,summary:`${group} withdraws to ${best.id}, ${best.away} hexes from where ${target} was last reported; evasive stance.`};
+}
 // New or improved reconnaissance reports between two workspaces (P10).
 function spotted(a,b){
  const R=E.module("./reconnaissance.cjs"),out=[],s=b.state;if(!b.recon)return out;
@@ -130,7 +162,7 @@ function spotted(a,b){
 }
 function runSummary(w,r){
  const head={spotted:"Enemy spotted",arrival:"Arrival",contact:"Hostile contact",decision:"Decision needed",blocker:"Stopped by a blocker",idle:"Nothing left to run",limit:"Month limit reached"}[r.event.kind];
- const lines=[`${head}: ${r.event.text}`,`Ran ${r.months} month(s), ${r.from} to ${r.to}; ${r.commands} strategic order(s).`];
+ const lines=[/^Enemy spotted/.test(r.event.text)?r.event.text:`${head}: ${r.event.text}`,`Ran ${r.months} month(s), ${r.from} to ${r.to}; ${r.commands} strategic order(s).`];
  for(const m of r.monthly){const moves=m.results.filter(x=>/Marched|Reached|expedition completed|Established|Shared calendar/.test(x));lines.push("",`${m.date}${m.advanced?"":" (not completed)"}:`,...moves.slice(0,8),...(moves.length>8?[`… ${moves.length-8} more`]:[]));if(!m.advanced&&m.stopReason)lines.push("Stopped: "+m.stopReason,...m.issues.slice(-6));const hostile=(m.intel??[]).filter(x=>x.hostile);if(hostile.length)lines.push(...hostile.slice(0,5).map(x=>"Intelligence: "+x.text),...(hostile.length>5?[`… ${hostile.length-5} more hostile report(s) in Intelligence`]:[]))}
  for(const o of C.data(r.next).operations.filter(o=>!o.paused)){const p=status(r.next,o);if(p)lines.push(`${o.name}: ${p.arrived}/${p.total} formations at objective`)}
  lines.push("","Commit to accept every month of this run, or cancel to discard it."+(r.contact?" Committing opens the battle desk.":""));
@@ -161,6 +193,7 @@ function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=10000}={}){
   for(const e of cur.state.events.slice(prev.state.events.length)){if(e.kind==="freight")freight++;if(e.kind==="march")marches++;}
   for(const d of cur.state.sites)if(!initialSites.has(d.id)){initialSites.add(d.id);construction.push({hex:d.hex,owner:d.owner,date:date(initial,prev.state.turn)});}
   if(last.contact){outcome=o.kind==="attack"&&o.members.some(m=>by(cur.state.groups,m.id)?.hex===last.contact.hex)?"contact":"blocked";reason=last.stopReason;break;}
+  if(last.spotted?.length&&!last.contact)continue; // a sighting pauses play for a decision; the forecast assumes no change of orders
   if(last.advanced){p=observe();if(complete(p)){outcome="arrived";break;}}
   if(last.stop&&!(last.commands&&last.stopReason?.startsWith("Logistics preview action limit"))){outcome="blocked";reason=last.stopReason;break;}
   if(cur===prev){outcome="blocked";reason="The planner made no further progress.";break;}
@@ -205,5 +238,5 @@ function forecastSummary(f){
  return lines.join("\n");
 }
 function previewObjective(w,args,options){const d=args.kind==="mobilize-march"?draftExpedition(w,args):draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
-root.EVSPlay=Object.freeze({spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

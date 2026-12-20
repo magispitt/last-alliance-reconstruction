@@ -35,7 +35,7 @@ function verify(files){
  check("Attack needing explicit diplomatic decision cannot silently consume a month",blockedAdvance.stop&&!blockedAdvance.advanced&&blockedAdvance.issues.some(i=>i.includes("Attack requires an explicit hostile relationship"))&&!S.contacts(blockedAdvance.next.state).length);
  const network=P.draft(local,{scope:"army:elves",ids:["elves"],target:"0,1",radius:0});
  check("Quick concentration automatically schedules a complete legal network",!network.issue&&network.next.logistics.networks?.length===1&&network.next.logistics.projects?.some(j=>j.group==="other"));
- let supplied=network.next,paidMonths=0;for(let k=0;k<6;k++){const result=P.advance(supplied);if(result.stop)throw Error("Quick network: "+result.stopReason+" "+result.issues.join("; "));supplied=result.next;if(result.advanced)paidMonths++;if(supplied.state.groups.find(g=>g.id==="elves").hex==="0,1")break;}
+ let supplied=network.next,paidMonths=0;for(let k=0;k<10;k++){const result=P.advance(supplied);if(result.stop&&!result.spotted?.length)throw Error("Quick network: "+result.stopReason+" "+result.issues.join("; "));supplied=result.next;if(result.advanced)paidMonths++;if(supplied.state.groups.find(g=>g.id==="elves").hex==="0,1")break;}
  check("Actual construction, delivery and movement complete without manual freight",paidMonths>0&&supplied.state.groups.find(g=>g.id==="elves").hex==="0,1"&&supplied.state.sites.some(d=>d.hex==="0,1")&&supplied.state.events.some(e=>e.kind==="freight"));
  check("Quick deployed campaign remains valid and fully ration-paid",S.validate(supplied.state)&&supplied.state.groups.every(g=>g.lastSupply?.deficit===0));
  bw=C.add(bw,{name:"First contact",kind:"attack",ids:["elves"],target:{type:"hex",id:"1,0"},radius:0,autoLoad:false});
@@ -48,7 +48,9 @@ function verify(files){
  check("Actual contact state validates and conserves food",S.validate(r.next.state)&&r.next.state.sites.reduce((n,d)=>n+d.stock,0)+r.next.state.groups.reduce((n,g)=>n+g.stock,0)===r.next.state.food.initial+r.next.state.food.produced-r.next.state.food.consumed-r.next.state.food.discarded);
  const movement=C.add(local,{name:"Safe reposition",kind:"assemble",ids:["other"],target:{type:"hex",id:"0,1"},radius:0,autoLoad:false}),eta=P.status(movement,movement.command.operations[0],{routes:true});
  check("ETA is based on an actual route and movement limit",eta.eta===1&&eta.rows[0].earliestMonths===1);
- const paid=P.advance(movement);check("Without contact a real paid month advances",paid.advanced&&!paid.stop&&paid.next.state.turn===movement.state.turn+1&&paid.next.state.events.at(-1).kind==="end-month");
+ const first=P.advance(movement);check("P11: neighbours first spotted at the start of the month pause it at march day 0 before anyone moves",first.spotted?.length&&first.spottedDay===0&&!first.advanced&&first.next.state.groups.find(g=>g.id==="other").hex==="0,0");
+ let paid=P.advance(first.next);for(let k=0;k<5&&paid.spotted?.length;k++)paid=P.advance(paid.next); // carry on after each sighting
+ check("Without contact a real paid month advances",paid.advanced&&!paid.stop&&paid.next.state.turn===movement.state.turn+1&&paid.next.state.events.at(-1).kind==="end-month");
  check("No contact mode preserves existing advanced operation behavior",!L.run(bw).contact);
  return {version:E.version,checks};
 }
