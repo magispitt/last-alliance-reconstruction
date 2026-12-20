@@ -28,7 +28,7 @@
    SBGIndependent:source("v46b_sbg_independent_points.csv"),WotRIndependent:source("v46a_wotr_independent_points.csv")});
   context={C,S,P,O,ledger,refs,source};return context;
  }
- function open(selection){const {C,O,ledger,refs}=init();const choice=selection??globalThis.document?.getElementById("opening-choice")?.value??"v81a";if(!["v81a","p02e-v1"].includes(choice))throw Error("Unknown opening");const opening=choice==="p02e-v1"?modules["evs_opening_p02e.cjs"]:O;return C.create(opening.opening(ledger,refs,source))}
+ function open(selection){const {C,O,ledger,refs}=init();const choice=selection??globalThis.document?.getElementById("opening-choice")?.value??"v81a";if(!["v81a","p02e-v1","p02f-v1"].includes(choice))throw Error("Unknown opening");const opening=choice==="p02e-v1"?modules["evs_opening_p02e.cjs"]:choice==="p02f-v1"?modules["evs_opening_p02f.cjs"]:O;return C.create(opening.opening(ledger,refs,source))}
  function resume(document){
   const {C,S,ledger,refs}=init(),d=typeof document==="string"?JSON.parse(document.replace(/^\uFEFF/,"")):document;
   if(d?.schema==="EVS-player-workspace-v1"){
