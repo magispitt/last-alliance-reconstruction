@@ -10,7 +10,7 @@ const E=sandbox.EVS,C=require("../lb/campaign_player.cjs"),O=require("../lb/evs_
 const ledger=JSON.parse(source("v47a_lb_reconstruction.json")),refs=P.references({SBG:source("v46b_sbg_points_by_model.csv"),WotR:source("v46a_wotr_points_by_profile.csv"),SBGIndependent:source("v46b_sbg_independent_points.csv"),WotRIndependent:source("v46a_wotr_independent_points.csv")});
 const same=(a,b)=>assert.equal(JSON.stringify(a),JSON.stringify(b));
 let b=E.open(),n=C.create(O.opening(ledger,refs,source));same(b,n);
-const input={kind:"end-month",reason:"Parity diagnostic"},before=E.serialize(b),p=E.order(b,input);same(p,C.order(n,ledger,refs,input));assert.equal(E.serialize(b),before);
+const input={kind:"end-month",reason:"Parity diagnostic"},before=E.serialize(b),p=E.order(b,input);{const {recon,...core}=p;same(core,C.order(n,ledger,refs,input));assert.equal(recon?.schema,"EVS-recon-v1","browser end-month adds the P10 reconnaissance record")}assert.equal(E.serialize(b),before);
 same(E.resume(E.serialize(p)),p);same(E.resume(JSON.stringify(n.state)),n);
 assert.throws(()=>E.order(b,{kind:"invalid"}));assert.equal(E.serialize(b),before);
 assert.throws(()=>E.resume('{"schema":"EVS-player-workspace-v1","drafts":[]}'));

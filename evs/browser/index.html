@@ -41,6 +41,7 @@
     <button id="pane-diplomacy" aria-pressed="false" hidden>Negotiation</button>
     <button id="pane-battle" aria-pressed="false" hidden>Battle desk</button>
     <button id="pane-records" aria-pressed="false" hidden>Records</button>
+    <button id="pane-intel" aria-pressed="false" hidden>Intelligence</button>
     <button id="pane-alerts" aria-pressed="false" hidden>Alerts</button>
    </nav>
    <div id="selection-context" class="selection-context" hidden></div>
@@ -55,6 +56,7 @@
    <section class="workspace-pane order-panel" id="diplomacy-panel" hidden><h2>Diplomatic decisions</h2><p class="subtle">Negotiated commitments are recorded by the referee. Only explicit rights and political changes take effect automatically.</p><div id="diplomacy-editor"></div></section>
    <section class="workspace-pane order-panel" id="battle-panel" hidden><h2>Battle desk</h2><div id="battle-editor"></div></section>
    <section class="workspace-pane order-panel" id="management-panel" hidden><h2 id="records-heading">Campaign records</h2><div id="management-editor"></div></section>
+   <section class="workspace-pane order-panel" id="intel-panel" hidden><h2>Intelligence</h2><div id="intel-editor"></div></section>
    <section class="workspace-pane" id="alerts-panel" hidden><h2>Campaign alerts</h2><div id="alerts"><p>No campaign loaded.</p></div><div id="advisory-alerts"></div></section>
   </div>
  </aside>
@@ -66,5 +68,5 @@
 <footer class="status-footer"><span id="status" role="status">Loading the local engine…</span><details class="campaign-info"><summary>Campaign information</summary><div id="warning">Provisional Second Age geography.</div><p>Offline · manual referee control · export a JSON save before closing.</p><a href="verify.html" target="_blank" rel="noopener">Diagnostics</a></details></footer>
 <script src="runtime.js"></script><script src="engine-tactical.js"></script><script src="engine-campaign.js"></script><script src="data-ledger.js"></script><script src="data-opening.js"></script><script src="data-geography.js"></script>
 <script src="data-map.js"></script>
-<script src="data-hydro.js"></script><script src="data-prices.js"></script><script src="map_model.js"></script><script src="map_view.js"></script><script src="strategic_orders.js"></script><script src="diplomacy_ui.js"></script><script src="battle_ui.js"></script><script src="management_ui.js"></script><script src="campaign_command.js"></script><script src="logistics.js"></script><script src="campaign_play.js"></script><script src="command_ui.js"></script><script src="logistics_ui.js"></script><script src="strategic_ui.js"></script>
+<script src="data-hydro.js"></script><script src="data-prices.js"></script><script src="map_model.js"></script><script src="map_view.js"></script><script src="strategic_orders.js"></script><script src="diplomacy_ui.js"></script><script src="battle_ui.js"></script><script src="management_ui.js"></script><script src="campaign_command.js"></script><script src="logistics.js"></script><script src="campaign_play.js"></script><script src="command_ui.js"></script><script src="logistics_ui.js"></script><script src="intel_ui.js"></script><script src="strategic_ui.js"></script>
 </body></html>
