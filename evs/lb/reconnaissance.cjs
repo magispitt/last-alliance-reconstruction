@@ -30,6 +30,11 @@ const sizeBand=n=>POLICY.sizeBands.find(([max])=>n<=max)[1];
 const DIRS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
 function estimate(from,to,band){const [q,r]=xy(from),d=dist(from,to);let best=null;for(const [a,b] of DIRS){const e=(q+a*d)+","+(r+b*d),x=dist(e,to);if(!best||x<best.x)best={a,b,x}}return (q+best.a*band)+","+(r+best.b*band)}
 function hash(text){let h=0x811c9dc5;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}h^=h>>>16;h=Math.imul(h,0x85ebca6b)>>>0;h^=h>>>13;h=Math.imul(h,0xc2b2ae35)>>>0;h^=h>>>16;return h>>>0}
+// Tamper-evident journal: a running digest over every logged row (a trimmed prefix is folded into
+// recon.trimmed with its digest, row count and the pair levels it reached), and each successful row
+// carries a digest of the report it produced. No secret key: this detects edits, it is not a lock.
+const h2=t=>hash(t).toString(36)+hash("x"+t).toString(36);
+function digestOf(start,rows){let d=start??"0";for(const x of rows)d=h2(d+"|"+JSON.stringify(x));return d}
 function die(seed,...parts){return 1+hash(seed+"|"+parts.join("|"))%POLICY.die}
 function seedOf(s){return "seed-"+hash(JSON.stringify(s.genesis??{})).toString(36)}
 function blank(s){return {schema:"EVS-recon-v1",policy:POLICY.id,seed:seedOf(s),postures:{},start:null,episodes:{},intel:{},log:[]}}
@@ -43,16 +48,21 @@ function validate(s,r){
  // gain must follow from the die and the listed modifiers, and rows must be in calendar order. Reports must
  // be the last successful roll of their pair. Rolls are never recomputed against today's roster.
  if(s.genesis)ok(r.seed===seedOf(s),"Reconnaissance journal seed does not match this campaign");
- const md=s.rules?.monthDays??30,seen=new Set(),levels=new Map(),lastGain=new Map();let prev=-Infinity;
+ const md=s.rules?.monthDays??30,seen=new Set(),levels=new Map(Object.entries(r.trimmed?.levels??{})),lastGain=new Map(),full=r.digest!==undefined;let prev=r.trimmed?.lastAbs??-Infinity;
+ ok(r.trimmed===undefined||r.trimmed&&Number.isSafeInteger(r.trimmed.count)&&typeof r.trimmed.digest==="string"&&r.trimmed.levels&&typeof r.trimmed.levels==="object","Invalid reconnaissance journal checkpoint");
+ if(full)ok(r.digest===digestOf(r.trimmed?.digest,r.log),"Reconnaissance journal digest mismatch: rows were added, removed or edited");
  for(const x of r.log){
   ok(x&&Number.isSafeInteger(x.abs)&&Number.isSafeInteger(x.turn)&&Number.isSafeInteger(x.day)&&x.day>=0&&x.day<=md&&x.abs===x.turn*md+x.day&&x.abs>=prev,"Reconnaissance journal row out of calendar order");prev=x.abs;
   ok(typeof x.observer==="string"&&typeof x.target==="string"&&typeof x.by==="string"&&Array.isArray(x.mods)&&x.mods.every(m=>m&&Number.isSafeInteger(m.value)&&typeof m.label==="string"),"Invalid reconnaissance journal row");
   const k=x.observer+"|"+x.target;ok(!seen.has(k+"|"+x.abs),"Repeated reconnaissance roll in journal");seen.add(k+"|"+x.abs);
   ok(x.roll===die(r.seed,x.observer,x.target,x.abs),"Reconnaissance journal roll mismatch: logged die is not the campaign's die for that day");
   ok(x.total===x.roll+sum(x.mods,m=>m.value)&&x.gain===(x.total>=POLICY.major?2:x.total>=POLICY.success?1:0),"Reconnaissance journal total or gain mismatch");
-  if(r.log.length<5000){const before=levels.get(k)??null,level=x.gain?Math.min(POLICY.cap,(before??0)+x.gain):before;ok((x.level??null)===level,"Reconnaissance journal level mismatch");levels.set(k,level);if(x.gain)lastGain.set(k,x)}
+  if(x.gain&&full)ok(typeof x.report==="string","Reconnaissance journal row lacks its report digest");
+  if(full||r.log.length<5000){const before=levels.get(k)??null,level=x.gain?Math.min(POLICY.cap,(before??0)+x.gain):before;ok((x.level??null)===level,"Reconnaissance journal level mismatch");levels.set(k,level);if(x.gain)lastGain.set(k,x)}
  }
- if(r.log.length<5000)for(const [f,known] of Object.entries(r.intel))for(const [id,x] of Object.entries(known)){const g=lastGain.get(f+"|"+id);ok(g&&g.abs===x.abs&&g.level===x.level,"Intelligence report has no matching journal roll")}
+ if(full||r.log.length<5000){
+  for(const [f,known] of Object.entries(r.intel))for(const [id,x] of Object.entries(known)){const g=lastGain.get(f+"|"+id);if(!g&&full&&r.trimmed)continue;ok(g&&g.abs===x.abs&&g.level===x.level&&(typeof g.report!=="string"||g.report===h2(JSON.stringify(x))),"Intelligence report does not match its journal roll")}
+  for(const [k,g] of lastGain){const [f,id]=k.split("|");ok(r.intel[f]?.[id],"Intelligence report missing for a successful journal roll")}}
  return r;
 }
 // Physical facts about one formation, read from its actual roster lots.
@@ -100,7 +110,8 @@ function positionOn(steps,day){let hex;for(const [t,h] of steps){if(t>day)break;
 function month(w,S,{untilDay=null}={}){
  const s=w.state,r=cp(w.recon??blank(s)),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),hexes=new Map(s.hexes.map(h=>[h.id,h]));
  const live=s.groups.filter(g=>S.present(s,g)),byGroup=lotsByGroup(s),info=new Map(live.map(g=>[g.id,profile(s,g,cohorts,byGroup)])),owner=new Map(live.map(g=>[g.id,g.owner]));
- const tl=timeline(s,S,r.start),base=s.turn*s.rules.monthDays,last=untilDay??s.rules.monthDays;
+ const tl=timeline(s,S,r.start),base=s.turn*s.rules.monthDays,last=untilDay??s.rules.monthDays,nLog=r.log.length;
+ if(r.digest===undefined&&!nLog&&!r.trimmed)r.digest="0"; // new journals are digest-chained; legacy ones keep the older checks
  const days=(tl.exact?[...Array(s.rules.monthDays+1).keys()]:[s.rules.monthDays]).filter(d=>d<=last&&(r.cursor==null||base+d>r.cursor));
  const factions=[...new Set(live.map(g=>g.owner))].sort(),fresh=[],relc=new Map(),allied=(a,b)=>{const k=a+"|"+b;let v=relc.get(k);if(v===undefined){v=rel(s,a,b)==="allied";relc.set(k,v)}return v};
  const mounted=id=>info.get(id).mounted>0;
@@ -149,11 +160,13 @@ function month(w,S,{untilDay=null}={}){
      ...(level>=2?{types:ti.types,name:live.find(g=>g.id===tid).name??tid}:{}),
      ...(level>=3?{roster:ti.roster,people:ti.people}:{}),
      ...(ti.creatures&&level>=1?{note:"Creature visibility is not modelled; size counts people only."}:{})};
-    (r.intel[f]??={})[tid]=report;fresh.push({observer:f,by:best.id,target:tid,owner:to,level,day,first:!before,hostile:rel(s,f,to)==="hostile"});
+    (r.intel[f]??={})[tid]=report;r.log.at(-1).report=h2(JSON.stringify(report));fresh.push({observer:f,by:best.id,target:tid,owner:to,level,day,first:!before,hostile:rel(s,f,to)==="hostile"});
   }
  }
  if(days.length)r.cursor=base+days.at(-1);
- if(r.log.length>5000)r.log=r.log.slice(-5000);
+ if(r.digest!==undefined){r.digest=digestOf(r.digest,r.log.slice(nLog))}
+ if(r.log.length>5000){const cut=r.log.slice(0,-5000),lv={...(r.trimmed?.levels??{})};for(const x of cut)lv[x.observer+"|"+x.target]=x.level;
+  r.trimmed={count:(r.trimmed?.count??0)+cut.length,digest:digestOf(r.trimmed?.digest,cut),levels:lv,lastAbs:cut.at(-1).abs};r.log=r.log.slice(-5000)}
  return {recon:r,fresh,exact:tl.exact};
 }
 // After end-month: remember where every formation starts the new month.

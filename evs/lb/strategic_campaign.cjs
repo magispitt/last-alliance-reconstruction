@@ -311,6 +311,7 @@ function applyOrder(s,ledger,refs,e){
  case "merge":{
   live();let a=getG(e.group),b=getG(e.into);ok(a!==b&&a.hex===b.hex&&a.owner===b.owner,"merge requires same owner and hex");
   let clock=Math.max(a.marchDays,b.marchDays);for(let g of [a,b]){g.shortage+=consume(g,demand(t,g)*(clock-g.marchDays));g.marchDays=clock}b.spent=Math.max(a.spent,b.spent);
+  if(a.clock!==undefined||b.clock!==undefined)b.clock=Math.max(a.clock??a.marchDays,b.clock??b.marchDays,b.marchDays); // the merged body cannot move before the later clock
   place(groupLots(t,a.id).map(l=>({lotId:l.id,quantity:l.quantity,place:groupPlace(b.id)})));b.stock+=a.stock;b.capacity+=a.capacity;b.shortage+=a.shortage;t.groups=t.groups.filter(g=>g.id!==a.id);break
  }
  case "march":{
@@ -368,7 +369,7 @@ function applyOrder(s,ledger,refs,e){
   let gs=e.groups.map(getG);ok(gs.every(g=>released(t,g.owner)&&g.hex===m.location&&present(t,g)&&e.sides.flat().includes(g.owner))&&e.sides.every(a=>gs.some(g=>a.includes(g.owner)))&&e.sides[0].every(a=>e.sides[1].every(b=>hostile(t,a,b))),"battle groups must be co-located and opposing");
   let locations={},owners=e.owners??{};for(let c of m.components){let g=G(t,e.componentGroups?.[c.id]);ok(g&&gs.includes(g)&&g.owner===(owners[c.id]??c.faction)&&e.sides[c.side].includes(g.owner),"explicit component-to-local-group assignment required");locations[c.id]=groupPlace(g.id)}
   ok(Object.keys(e.componentGroups??{}).length===m.components.length&&gs.every(g=>Object.values(locations).includes(groupPlace(g.id))),"unused group or component assignment");
-  event("reserve",{request:e.request,sides:e.sides,owners,locations,musterEvidence:e.musterEvidence??null});
+  event("reserve",{request:e.request,sides:e.sides,owners,locations,musterEvidence:e.musterEvidence??null,...(e.request.lotPicks?{lotPicks:e.request.lotPicks}:{})});
   t.engagements.push({id,hex:m.location,groups:cp(e.groups),status:"reserved",siege:t.sieges.find(z=>z.status==="active"&&D(t,z.site).hex===m.location)?.id??null});break
  }
  case "cancel-battle":{

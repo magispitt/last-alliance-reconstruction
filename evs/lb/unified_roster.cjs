@@ -128,6 +128,8 @@ function buildManifest(ledger,request){
 function reserve(s,ledger,e){
  let t=begin(s,e,"reserve"),m=buildManifest(ledger,e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
  ok(Array.isArray(e.sides)&&e.sides.length===2&&e.sides.every(a=>Array.isArray(a)&&a.length&&a.every(txt))&&new Set(e.sides.flat()).size===e.sides.flat().length,"explicit disjoint side owners required");
+ ok(e.lotPicks==null||Array.isArray(e.lotPicks)&&e.lotPicks.every(p=>txt(p?.lotId)&&pos(p.quantity)),"invalid designated lots");
+ let picks=e.lotPicks?new Map():null;if(picks)e.lotPicks.forEach((p,i)=>{const x=picks.get(p.lotId);if(x){x.left+=p.quantity}else picks.set(p.lotId,{left:p.quantity,order:i})});
  let overrides=e.owners??{},locations=e.locations??{},usedLocations=new Set(),usedOwners=new Set(),allocations=[];
  // A current muster attests exact selected physical package and rider pairing;
  // no stale per-battle readiness certificate is reusable.
@@ -139,6 +141,11 @@ function reserve(s,ledger,e){
   ok(e.sides[c.side].includes(owner)&&p.kind!=="nonfield"&&p.kind!=="administrative","owner/side or nonfield commitment mismatch");
   let location=locations[c.id];if(Object.hasOwn(locations,c.id)){ok(txt(location),"invalid commitment location");usedLocations.add(c.id)}
   let eligible=t.lots.filter(l=>(location===undefined||l.place===location)&&l.cohortId===id&&l.owner===owner&&l.custodian===owner&&l.status==="ready"),left=c.quantity,sources=[];
+  // Designated lots (guided picks) are debited first, exactly as picked; other ready lots of the same
+  // source only make up a part the picks do not cover. Old requests carry no picks and are unchanged.
+  if(picks){const mine=eligible.filter(l=>picks.has(l.id)).sort((a,b)=>picks.get(a.id).order-picks.get(b.id).order);
+   for(let l of mine){let p=picks.get(l.id),n=Math.min(left,p.left,l.quantity-held(t,l.id));if(n){debit(t,l,n);sources.push({lotId:l.id,quantity:n,prior:cp(l)});left-=n;p.left-=n}if(!left)break}
+   eligible=eligible.filter(l=>!picks.has(l.id))}
   for(let l of eligible){let n=Math.min(left,l.quantity-held(t,l.id));if(n){debit(t,l,n);sources.push({lotId:l.id,quantity:n,prior:cp(l)});left-=n}if(!left)break}
   ok(left===0,"insufficient ready stock "+c.stockId+(c.roleStockId?" / "+c.roleStockId:""));
   let lid=key("commitment",m.battleId,c.id);add(t,{id:lid,cohortId:id,owner,custodian:owner,status:"committed",quantity:c.quantity,origin:e.id,battleId:m.battleId,...(location!==undefined?{place:location}:{})});allocations.push({componentId:c.id,lotId:lid,owner,sources});

@@ -780,6 +780,8 @@ function buildManifest(ledger,request){
 function reserve(s,ledger,e){
  let t=begin(s,e,"reserve"),m=buildManifest(ledger,e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
  ok(Array.isArray(e.sides)&&e.sides.length===2&&e.sides.every(a=>Array.isArray(a)&&a.length&&a.every(txt))&&new Set(e.sides.flat()).size===e.sides.flat().length,"explicit disjoint side owners required");
+ ok(e.lotPicks==null||Array.isArray(e.lotPicks)&&e.lotPicks.every(p=>txt(p?.lotId)&&pos(p.quantity)),"invalid designated lots");
+ let picks=e.lotPicks?new Map():null;if(picks)e.lotPicks.forEach((p,i)=>{const x=picks.get(p.lotId);if(x){x.left+=p.quantity}else picks.set(p.lotId,{left:p.quantity,order:i})});
  let overrides=e.owners??{},locations=e.locations??{},usedLocations=new Set(),usedOwners=new Set(),allocations=[];
  // A current muster attests exact selected physical package and rider pairing;
  // no stale per-battle readiness certificate is reusable.
@@ -791,6 +793,11 @@ function reserve(s,ledger,e){
   ok(e.sides[c.side].includes(owner)&&p.kind!=="nonfield"&&p.kind!=="administrative","owner/side or nonfield commitment mismatch");
   let location=locations[c.id];if(Object.hasOwn(locations,c.id)){ok(txt(location),"invalid commitment location");usedLocations.add(c.id)}
   let eligible=t.lots.filter(l=>(location===undefined||l.place===location)&&l.cohortId===id&&l.owner===owner&&l.custodian===owner&&l.status==="ready"),left=c.quantity,sources=[];
+  // Designated lots (guided picks) are debited first, exactly as picked; other ready lots of the same
+  // source only make up a part the picks do not cover. Old requests carry no picks and are unchanged.
+  if(picks){const mine=eligible.filter(l=>picks.has(l.id)).sort((a,b)=>picks.get(a.id).order-picks.get(b.id).order);
+   for(let l of mine){let p=picks.get(l.id),n=Math.min(left,p.left,l.quantity-held(t,l.id));if(n){debit(t,l,n);sources.push({lotId:l.id,quantity:n,prior:cp(l)});left-=n;p.left-=n}if(!left)break}
+   eligible=eligible.filter(l=>!picks.has(l.id))}
   for(let l of eligible){let n=Math.min(left,l.quantity-held(t,l.id));if(n){debit(t,l,n);sources.push({lotId:l.id,quantity:n,prior:cp(l)});left-=n}if(!left)break}
   ok(left===0,"insufficient ready stock "+c.stockId+(c.roleStockId?" / "+c.roleStockId:""));
   let lid=key("commitment",m.battleId,c.id);add(t,{id:lid,cohortId:id,owner,custodian:owner,status:"committed",quantity:c.quantity,origin:e.id,battleId:m.battleId,...(location!==undefined?{place:location}:{})});allocations.push({componentId:c.id,lotId:lid,owner,sources});
@@ -1429,6 +1436,7 @@ function applyOrder(s,ledger,refs,e){
  case "merge":{
   live();let a=getG(e.group),b=getG(e.into);ok(a!==b&&a.hex===b.hex&&a.owner===b.owner,"merge requires same owner and hex");
   let clock=Math.max(a.marchDays,b.marchDays);for(let g of [a,b]){g.shortage+=consume(g,demand(t,g)*(clock-g.marchDays));g.marchDays=clock}b.spent=Math.max(a.spent,b.spent);
+  if(a.clock!==undefined||b.clock!==undefined)b.clock=Math.max(a.clock??a.marchDays,b.clock??b.marchDays,b.marchDays); // the merged body cannot move before the later clock
   place(groupLots(t,a.id).map(l=>({lotId:l.id,quantity:l.quantity,place:groupPlace(b.id)})));b.stock+=a.stock;b.capacity+=a.capacity;b.shortage+=a.shortage;t.groups=t.groups.filter(g=>g.id!==a.id);break
  }
  case "march":{
@@ -1486,7 +1494,7 @@ function applyOrder(s,ledger,refs,e){
   let gs=e.groups.map(getG);ok(gs.every(g=>released(t,g.owner)&&g.hex===m.location&&present(t,g)&&e.sides.flat().includes(g.owner))&&e.sides.every(a=>gs.some(g=>a.includes(g.owner)))&&e.sides[0].every(a=>e.sides[1].every(b=>hostile(t,a,b))),"battle groups must be co-located and opposing");
   let locations={},owners=e.owners??{};for(let c of m.components){let g=G(t,e.componentGroups?.[c.id]);ok(g&&gs.includes(g)&&g.owner===(owners[c.id]??c.faction)&&e.sides[c.side].includes(g.owner),"explicit component-to-local-group assignment required");locations[c.id]=groupPlace(g.id)}
   ok(Object.keys(e.componentGroups??{}).length===m.components.length&&gs.every(g=>Object.values(locations).includes(groupPlace(g.id))),"unused group or component assignment");
-  event("reserve",{request:e.request,sides:e.sides,owners,locations,musterEvidence:e.musterEvidence??null});
+  event("reserve",{request:e.request,sides:e.sides,owners,locations,musterEvidence:e.musterEvidence??null,...(e.request.lotPicks?{lotPicks:e.request.lotPicks}:{})});
   t.engagements.push({id,hex:m.location,groups:cp(e.groups),status:"reserved",siege:t.sieges.find(z=>z.status==="active"&&D(t,z.site).hex===m.location)?.id??null});break
  }
  case "cancel-battle":{
@@ -1626,6 +1634,11 @@ const sizeBand=n=>POLICY.sizeBands.find(([max])=>n<=max)[1];
 const DIRS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
 function estimate(from,to,band){const [q,r]=xy(from),d=dist(from,to);let best=null;for(const [a,b] of DIRS){const e=(q+a*d)+","+(r+b*d),x=dist(e,to);if(!best||x<best.x)best={a,b,x}}return (q+best.a*band)+","+(r+best.b*band)}
 function hash(text){let h=0x811c9dc5;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}h^=h>>>16;h=Math.imul(h,0x85ebca6b)>>>0;h^=h>>>13;h=Math.imul(h,0xc2b2ae35)>>>0;h^=h>>>16;return h>>>0}
+// Tamper-evident journal: a running digest over every logged row (a trimmed prefix is folded into
+// recon.trimmed with its digest, row count and the pair levels it reached), and each successful row
+// carries a digest of the report it produced. No secret key: this detects edits, it is not a lock.
+const h2=t=>hash(t).toString(36)+hash("x"+t).toString(36);
+function digestOf(start,rows){let d=start??"0";for(const x of rows)d=h2(d+"|"+JSON.stringify(x));return d}
 function die(seed,...parts){return 1+hash(seed+"|"+parts.join("|"))%POLICY.die}
 function seedOf(s){return "seed-"+hash(JSON.stringify(s.genesis??{})).toString(36)}
 function blank(s){return {schema:"EVS-recon-v1",policy:POLICY.id,seed:seedOf(s),postures:{},start:null,episodes:{},intel:{},log:[]}}
@@ -1639,16 +1652,21 @@ function validate(s,r){
  // gain must follow from the die and the listed modifiers, and rows must be in calendar order. Reports must
  // be the last successful roll of their pair. Rolls are never recomputed against today's roster.
  if(s.genesis)ok(r.seed===seedOf(s),"Reconnaissance journal seed does not match this campaign");
- const md=s.rules?.monthDays??30,seen=new Set(),levels=new Map(),lastGain=new Map();let prev=-Infinity;
+ const md=s.rules?.monthDays??30,seen=new Set(),levels=new Map(Object.entries(r.trimmed?.levels??{})),lastGain=new Map(),full=r.digest!==undefined;let prev=r.trimmed?.lastAbs??-Infinity;
+ ok(r.trimmed===undefined||r.trimmed&&Number.isSafeInteger(r.trimmed.count)&&typeof r.trimmed.digest==="string"&&r.trimmed.levels&&typeof r.trimmed.levels==="object","Invalid reconnaissance journal checkpoint");
+ if(full)ok(r.digest===digestOf(r.trimmed?.digest,r.log),"Reconnaissance journal digest mismatch: rows were added, removed or edited");
  for(const x of r.log){
   ok(x&&Number.isSafeInteger(x.abs)&&Number.isSafeInteger(x.turn)&&Number.isSafeInteger(x.day)&&x.day>=0&&x.day<=md&&x.abs===x.turn*md+x.day&&x.abs>=prev,"Reconnaissance journal row out of calendar order");prev=x.abs;
   ok(typeof x.observer==="string"&&typeof x.target==="string"&&typeof x.by==="string"&&Array.isArray(x.mods)&&x.mods.every(m=>m&&Number.isSafeInteger(m.value)&&typeof m.label==="string"),"Invalid reconnaissance journal row");
   const k=x.observer+"|"+x.target;ok(!seen.has(k+"|"+x.abs),"Repeated reconnaissance roll in journal");seen.add(k+"|"+x.abs);
   ok(x.roll===die(r.seed,x.observer,x.target,x.abs),"Reconnaissance journal roll mismatch: logged die is not the campaign's die for that day");
   ok(x.total===x.roll+sum(x.mods,m=>m.value)&&x.gain===(x.total>=POLICY.major?2:x.total>=POLICY.success?1:0),"Reconnaissance journal total or gain mismatch");
-  if(r.log.length<5000){const before=levels.get(k)??null,level=x.gain?Math.min(POLICY.cap,(before??0)+x.gain):before;ok((x.level??null)===level,"Reconnaissance journal level mismatch");levels.set(k,level);if(x.gain)lastGain.set(k,x)}
+  if(x.gain&&full)ok(typeof x.report==="string","Reconnaissance journal row lacks its report digest");
+  if(full||r.log.length<5000){const before=levels.get(k)??null,level=x.gain?Math.min(POLICY.cap,(before??0)+x.gain):before;ok((x.level??null)===level,"Reconnaissance journal level mismatch");levels.set(k,level);if(x.gain)lastGain.set(k,x)}
  }
- if(r.log.length<5000)for(const [f,known] of Object.entries(r.intel))for(const [id,x] of Object.entries(known)){const g=lastGain.get(f+"|"+id);ok(g&&g.abs===x.abs&&g.level===x.level,"Intelligence report has no matching journal roll")}
+ if(full||r.log.length<5000){
+  for(const [f,known] of Object.entries(r.intel))for(const [id,x] of Object.entries(known)){const g=lastGain.get(f+"|"+id);if(!g&&full&&r.trimmed)continue;ok(g&&g.abs===x.abs&&g.level===x.level&&(typeof g.report!=="string"||g.report===h2(JSON.stringify(x))),"Intelligence report does not match its journal roll")}
+  for(const [k,g] of lastGain){const [f,id]=k.split("|");ok(r.intel[f]?.[id],"Intelligence report missing for a successful journal roll")}}
  return r;
 }
 // Physical facts about one formation, read from its actual roster lots.
@@ -1696,7 +1714,8 @@ function positionOn(steps,day){let hex;for(const [t,h] of steps){if(t>day)break;
 function month(w,S,{untilDay=null}={}){
  const s=w.state,r=cp(w.recon??blank(s)),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),hexes=new Map(s.hexes.map(h=>[h.id,h]));
  const live=s.groups.filter(g=>S.present(s,g)),byGroup=lotsByGroup(s),info=new Map(live.map(g=>[g.id,profile(s,g,cohorts,byGroup)])),owner=new Map(live.map(g=>[g.id,g.owner]));
- const tl=timeline(s,S,r.start),base=s.turn*s.rules.monthDays,last=untilDay??s.rules.monthDays;
+ const tl=timeline(s,S,r.start),base=s.turn*s.rules.monthDays,last=untilDay??s.rules.monthDays,nLog=r.log.length;
+ if(r.digest===undefined&&!nLog&&!r.trimmed)r.digest="0"; // new journals are digest-chained; legacy ones keep the older checks
  const days=(tl.exact?[...Array(s.rules.monthDays+1).keys()]:[s.rules.monthDays]).filter(d=>d<=last&&(r.cursor==null||base+d>r.cursor));
  const factions=[...new Set(live.map(g=>g.owner))].sort(),fresh=[],relc=new Map(),allied=(a,b)=>{const k=a+"|"+b;let v=relc.get(k);if(v===undefined){v=rel(s,a,b)==="allied";relc.set(k,v)}return v};
  const mounted=id=>info.get(id).mounted>0;
@@ -1745,11 +1764,13 @@ function month(w,S,{untilDay=null}={}){
      ...(level>=2?{types:ti.types,name:live.find(g=>g.id===tid).name??tid}:{}),
      ...(level>=3?{roster:ti.roster,people:ti.people}:{}),
      ...(ti.creatures&&level>=1?{note:"Creature visibility is not modelled; size counts people only."}:{})};
-    (r.intel[f]??={})[tid]=report;fresh.push({observer:f,by:best.id,target:tid,owner:to,level,day,first:!before,hostile:rel(s,f,to)==="hostile"});
+    (r.intel[f]??={})[tid]=report;r.log.at(-1).report=h2(JSON.stringify(report));fresh.push({observer:f,by:best.id,target:tid,owner:to,level,day,first:!before,hostile:rel(s,f,to)==="hostile"});
   }
  }
  if(days.length)r.cursor=base+days.at(-1);
- if(r.log.length>5000)r.log=r.log.slice(-5000);
+ if(r.digest!==undefined){r.digest=digestOf(r.digest,r.log.slice(nLog))}
+ if(r.log.length>5000){const cut=r.log.slice(0,-5000),lv={...(r.trimmed?.levels??{})};for(const x of cut)lv[x.observer+"|"+x.target]=x.level;
+  r.trimmed={count:(r.trimmed?.count??0)+cut.length,digest:digestOf(r.trimmed?.digest,cut),levels:lv,lastAbs:cut.at(-1).abs};r.log=r.log.slice(-5000)}
  return {recon:r,fresh,exact:tl.exact};
 }
 // After end-month: remember where every formation starts the new month.
@@ -2533,6 +2554,7 @@ function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",
   allocation=K.allocate(base,id,scale);ok(allocation.eligible,"LB minimum not met; change scale or use tabletop");
   request={system,reservation,scale,config:config??{startTurn:1,AL:4,units:allocation.units}}
  }
+ request.lotPicks=selected.map(x=>({lotId:x.lotId,quantity:x.quantity}));
  let m=U.buildManifest(ledger,request),componentGroups={};
  for(let c of m.components){let g=mapping.get(c.stockId);if(c.riderComponent)g=componentGroups[c.riderComponent];ok(g,"guided component mapping failed");componentGroups[c.id]=g}
  return {request,allocation,manifest:m,componentGroups,groups:[...new Set(mapping.values())]}
@@ -2561,7 +2583,7 @@ function tabletopRequest(w,ledger,system,id,hex,selected,packages=[],muster=fals
   if(p.parentEncounter)a.parentEncounter=p.parentEncounter;
   allocations.push(a)
  }
- let request={system,id,day:s.day,location:hex,ordinary,specialCommitments:commitments,specialAllocations:allocations,options:{embeddedLinks:links,draftTeams}},m=U.buildManifest(ledger,request),componentGroups={};
+ let request={system,id,day:s.day,location:hex,ordinary,specialCommitments:commitments,specialAllocations:allocations,options:{embeddedLinks:links,draftTeams},lotPicks:[...used].map(([lotId,quantity])=>({lotId,quantity}))},m=U.buildManifest(ledger,request),componentGroups={};
  for(let c of m.components){let g=c.riderComponent?componentGroups[c.riderComponent]:groupMap.get(JSON.stringify([c.roleStockId??c.stockId,c.side]));ok(g,"unmapped special component");componentGroups[c.id]=g}
  return {request,manifest:m,componentGroups,groups:[...new Set(Object.values(componentGroups))]}
 }
