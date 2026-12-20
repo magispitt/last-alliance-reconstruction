@@ -22,6 +22,8 @@ function verify(files){
  check("Strategic journal immutable and append-only",b.state.events!==a.state.events&&b.state.events[0]===a.state.events[0]&&b.state.events.length===a.state.events.length+1);
  check("Actual conserved validated state",S.validate(b.state)&&b.state.turn===2);
  check("Exact strategic replay",E.serialize(E.resume(E.serialize(b)))===E.serialize(b));
+ check("P17: mutable caller cohorts are copied, never aliased",first.cohorts.every((c,i)=>c!==raw.cohorts[i])&&JSON.stringify(raw)===original);
+ {const frozen=E.order(opened,{kind:"relation",a:"Dunlending ancestors",b:"Eregion",relation:"hostile",evidence:"P17 sharing regression"}).state.roster;check("P17: strategic roster cohorts frozen",frozen.cohorts.every(c=>Object.isFrozen(c)));{const next=U.advance(frozen,{id:"v76a-shared",day:frozen.day+1,reason:"Frozen cohort sharing"});check("P17: recursively frozen cohorts are shared without copying",next.cohorts.every((c,i)=>c===frozen.cohorts[i]))}}
  // P17: leaf objects are frozen without a WeakSet entry; every reachable object of an ordered state must still be frozen.
  {const seen=new Set(),walk=o=>{if(!o||typeof o!=="object"||seen.has(o))return true;seen.add(o);if(!Object.isFrozen(o))return false;for(const k in o)if(!walk(o[k]))return false;return true};
   const ordered=E.order(opened,{kind:"relation",a:"Dunlending ancestors",b:"Eregion",relation:"hostile",evidence:"P17 freeze regression"});
