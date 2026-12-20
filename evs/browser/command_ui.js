@@ -53,10 +53,27 @@ function create(host,ctx){
      node("div",l.freight.length?"Freight: "+fmt(l.freight.reduce((a,m)=>a+m.quantity,0))+" rations in "+new Set(l.freight.map(m=>m.month)).size+" monthly shipments under the "+fmt(p.assumptions.edgeFreight)+"/month edge cap"+(l.sharedBottleneck?" · shares a corridor with a line above":""):"No freight needed","subtle"));out.append(card)}
    out.append(node("p",quickSupply[0].notes.join(" "),"subtle"));box.append(out)}if(quickReport)box.append(node("h4","Forecast held - revise the order"),append(node("div",undefined,"command-result"),node("pre",quickReport)));return box;
  }
+ // P17: the core loop (order, forecast, confirm, run, spotted, battle, result) with the one next step highlighted.
+ function nextStep(s,p){
+  const E=root.EVS,S=E?.context?.().S;if(!S)return null;const loop=["Order","Forecast","Confirm","Run","Spotted","Battle","Result"];
+  const reserved=s.engagements.filter(e=>e.status==="reserved"),contacts=S.contacts(s),active=p.operations.filter(o=>!o.paused);
+  const now=s.turn*s.rules.monthDays+(w.recon?.cursor??0),hostile=(a,b)=>s.relations.some(r=>(r.a===a&&r.b===b||r.a===b&&r.b===a)&&r.kind==="hostile");
+  const sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?id:"a formation of "+x.owner));
+  let stage,text,action=null;
+  if(reserved.length){stage="Result";text="Battle reserved at "+reserved.map(e=>e.hex).join(", ")+". Play it on the tabletop, then enter the result on the battle desk.";if(ctx.battles)action=["Open battle desk",ctx.battles]}
+  else if(contacts.length){stage="Battle";text="Hostile contact at "+contacts.map(c=>c.hex).join(", ")+". The battle desk shows the encounter type, the brief and one-click reservation.";action=["Open battle desk",()=>ctx.contact(contacts[0])]}
+  else if(sighted.length){stage="Spotted";text="Enemy spotted: "+sighted.slice(0,3).join("; ")+(sighted.length>3?"; and "+(sighted.length-3)+" more":"")+". Intercept, evade or hold in Intelligence, or run on.";if(ctx.intel)action=["Respond in Intelligence",ctx.intel]}
+  else if(active.length){stage="Run";text=active.length+" active operation(s). Run to the next event: arrival, sighting, contact or blocker.";if(ctx.runToEvent)action=["Run to next event",ctx.runToEvent]}
+  else{stage="Order";text="Order an army below: choose who and where, then Forecast. Confirm the forecast to give the order."}
+  const box=node("section",undefined,"next-step"),crumbs=node("p",undefined,"loop-steps");box.id="next-step";
+  loop.forEach((x,i)=>{const b=node(x===stage?"strong":"span",x);crumbs.append(b);if(i<loop.length-1)crumbs.append(node("span"," › ","subtle"))});
+  box.append(crumbs,node("p",text));if(action){const b=btn(action[0],action[1],"primary");b.id="next-step-action";b.disabled=locked&&stage!=="Spotted"&&stage!=="Battle"&&stage!=="Result";box.append(b)}return box;
+ }
  function render(){
   host.replaceChildren();if(!w){host.append(node("p","Start or import a campaign to issue commands.","empty"));return}
   const s=w.state,p=C.data(w),referee=w.actor===null;
   if(!referee){host.append(node("p","Switch Control to Referee to create or execute campaign-wide operations.","notice"));return}
+  const nx=nextStep(s,p);if(nx)host.append(nx);
   const qp=quickPanel(s);if(qp)host.append(qp);
   const active=p.operations.filter(o=>!o.paused),ready=node("div",undefined,"command-overview");append(ready,node("div",active.length+" active operation(s)","command-stat"),node("div",p.operations.reduce((n,o)=>n+o.members.length,0)+" assignments","command-stat"),node("div","Turn "+s.turn,"command-stat"));host.append(ready);
   const actions=node("div",undefined,"command-actions-row"),runAll=btn("Preview active operations",()=>run(),"primary");runAll.id="cc-preview";runAll.disabled=locked||!active.length;if(ctx.advance){const advance=btn("Advance campaign",ctx.advance,"primary");advance.id="quick-advance";actions.append(advance)}if(ctx.runToEvent){const go=btn("Run to next event",ctx.runToEvent,"primary");go.id="quick-run";go.disabled=locked||!active.length;go.title="Advance month after month until an arrival, hostile contact, decision or blocker; one preview to commit";actions.append(go)}
