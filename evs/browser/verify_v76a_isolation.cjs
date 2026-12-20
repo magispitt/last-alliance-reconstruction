@@ -22,6 +22,10 @@ function verify(files){
  check("Strategic journal immutable and append-only",b.state.events!==a.state.events&&b.state.events[0]===a.state.events[0]&&b.state.events.length===a.state.events.length+1);
  check("Actual conserved validated state",S.validate(b.state)&&b.state.turn===2);
  check("Exact strategic replay",E.serialize(E.resume(E.serialize(b)))===E.serialize(b));
+ // P17: leaf objects are frozen without a WeakSet entry; every reachable object of an ordered state must still be frozen.
+ {const seen=new Set(),walk=o=>{if(!o||typeof o!=="object"||seen.has(o))return true;seen.add(o);if(!Object.isFrozen(o))return false;for(const k in o)if(!walk(o[k]))return false;return true};
+  const ordered=E.order(opened,{kind:"relation",a:"Dunlending ancestors",b:"Eregion",relation:"hostile",evidence:"P17 freeze regression"});
+  check("Ordered strategic state recursively frozen (hexes, roster, journal)",walk(ordered.state.hexes)&&walk(ordered.state.roster)&&walk(ordered.state.events)&&seen.size>40000);}
  return {checks,sourceVersion:E.version};
 }
 module.exports=verify;

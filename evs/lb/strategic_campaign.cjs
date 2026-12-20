@@ -100,7 +100,9 @@ function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.s
 function activeSite(s,d,owner){return d&&d.owner===owner&&!contacts(s).some(c=>c.hex===d.hex)&&!besieged(s,d.id)&&!s.groups.some(g=>g.hex===d.hex&&present(s,g)&&hostile(s,owner,g.owner))}
 // Freeze only deep copies, never mutate or freeze a caller-owned input. Unchanged immutable geometry/genesis can safely be reused between order snapshots.
 const trustedFrozen=new WeakSet();
-function deepFreeze(o){if(o&&typeof o==="object"&&!trustedFrozen.has(o)){for(const v of Object.values(o))deepFreeze(v);Object.freeze(o);trustedFrozen.add(o)}return o}
+// P17: a frozen object whose values are all primitives is already deeply frozen, so leaves (hexes, lots,
+// cohorts, most event fields) are frozen without a WeakSet entry; containers stay registered as before.
+function deepFreeze(o){if(o&&typeof o==="object"&&!trustedFrozen.has(o)){let leaf=true;for(const k in o){const v=o[k];if(v&&typeof v==="object"){leaf=false;deepFreeze(v)}}if(leaf&&Object.isFrozen(o))return o;Object.freeze(o);if(!leaf||Array.isArray(o))trustedFrozen.add(o)}return o}
 function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);deepFreeze(y);trustedFrozen.add(y);return y}
 // The historical journal is append-only. Share only copied, recursively frozen event objects; the array is always new and the input remains untouched.
 function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)?cp(s.hexes):frozenCopy(s.hexes);return t}
