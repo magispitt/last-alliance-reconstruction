@@ -195,6 +195,71 @@ function settleEncounter(w,hex,{override=null,reason=""}={}){
  }
  return {next,record,summary:encounterSummary(e)+"\n"+(override?`Referee override: ${X.CLASSES[id].label}${system?" with "+system:""}. Reason: ${reason.trim()}`:`Recorded: ${X.CLASSES[id].label}${system?", "+system:""}.`)+(moved.length?"\nNo battle: "+moved.join("; ")+" (orders paused).":"")};
 }
+// P13: battle brief from a generated encounter. Participants are the formations in the contact hex on
+// each side; allied formations within reach are listed as possible reinforcements with arrival days but
+// are never auto-involved. The guided request commits every ready troop lot of the participants;
+// special assets, held lots and any request failure are listed as exceptions for the referee.
+const OBJECTIVES=Object.freeze({
+ "pitched-battle":["Both sides: hold the field at the end of the battle; the holder keeps the hex."],
+ "meeting-engagement":["Both sides: vanguards meet; win the field before the main bodies arrive."],
+ "deep-envelopment":["Aware side: destroy or capture the surprised army.","Surprised side: break out and preserve the army."],
+ "envelopment":["Aware side: encircle and defeat the surprised army.","Surprised side: break out and preserve the army."],
+ "ambush":["Ambushing side: inflict maximum loss before the enemy forms.","Ambushed side: form up, then hold or withdraw."],
+ "rearguard-action":["Pursuing side: break the rearguard before the main body escapes.","Withdrawing side: hold with the rearguard so the main body gets away."],
+ "rearguard-envelopment":["Aware side: cut off the unaware rearguard.","Rearguard: escape to rejoin the main body."],
+ "skirmish":["Offensive vanguard: scout or harass.","Evasive rearguard: screen the withdrawal."]
+});
+function brief(w,hex,{system=null,id=null,reach=4,muster=false}={}){
+ const e=encounter(w,hex),s=w.state,X=E.module("./encounter_matrix.cjs"),ctx=E.context(),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),M=root.EVSMapModel;
+ const cls=e.classification?.id??null,sys=system??e.recommended??"SBG",exceptions=[...e.unresolved];
+ const lotsOf=g=>s.roster.lots.filter(l=>l.place==="group:"+g.id&&l.quantity>0).map(l=>({l,c:cohorts.get(l.cohortId)}));
+ const commit=c=>c.kind==="ordinary"&&!c.roleStockId||sys!=="LB"&&!!c.roleStockId;
+ const describe=g=>{const lots=lotsOf(g),demand=S().demand(s,g),stance=E.module("./reconnaissance.cjs").stance({...w,recon:e.recon},g.id);
+  const name=x=>M?.troopName?M.troopName(x.c):x.c.profile??x.c.code??x.c.id;
+  return {id:g.id,owner:g.owner,marchDays:g.marchDays,foodDays:demand?Math.floor(g.stock/demand):null,shortage:g.shortage??0,stance:stance.stance,stanceSource:stance.source,
+   commanders:lots.filter(x=>["hero","magic"].includes(x.c.kind)&&x.l.status==="ready").map(x=>name(x)+(x.l.quantity>1?" × "+x.l.quantity:"")),
+   troops:lots.filter(x=>x.l.status==="ready"&&commit(x.c)).map(x=>({lot:x.l.id,name:name(x),quantity:x.l.quantity})),
+   special:lots.filter(x=>x.l.status==="ready"&&!commit(x.c)&&!["hero","magic"].includes(x.c.kind)).map(x=>({lot:x.l.id,name:name(x),kind:x.c.kind,quantity:x.l.quantity})),
+   held:lots.filter(x=>x.l.status!=="ready").map(x=>({lot:x.l.id,name:name(x),status:x.l.status,quantity:x.l.quantity}))}};
+ const sides=e.sides.map(x=>({side:x.side,owners:x.owners,stance:x.stance,aware:x.aware,people:x.people,groups:x.groups.map(id=>describe(by(s.groups,id)))}));
+ const sideOfOwner=o=>e.sides.find(x=>x.owners.includes(o))?.side??e.sides.find(x=>{const r=s.relations.find(r=>(r.a===o&&x.owners.includes(r.b))||(r.b===o&&x.owners.includes(r.a)));return r&&r.kind==="allied"})?.side??null;
+ const here=new Set(e.sides.flatMap(x=>x.groups)),near=s.groups.filter(g=>!here.has(g.id)&&S().present(s,g)&&C.distance(g.hex,hex)<=reach);
+ const reinforcements=[],nonparticipants=[];
+ for(const g of near.sort((a,b)=>C.distance(a.hex,hex)-C.distance(b.hex,hex)||a.id.localeCompare(b.id))){const side=sideOfOwner(g.owner),d=C.distance(g.hex,hex);
+  if(side===null){nonparticipants.push({id:g.id,owner:g.owner,hex:g.hex,distance:d});continue}
+  let p=null;try{p=C.plan(s,g,{kind:"attack",target:{type:"hex",id:hex},radius:0,autoLoad:true})}catch(x){p={problem:x.message}}
+  reinforcements.push({id:g.id,owner:g.owner,side,hex:g.hex,distance:d,days:p?.problem&&!Number.isFinite(p?.days)?null:p?.days??null,note:p?.problem??null})}
+ const site=s.sites.filter(d=>d.hex===hex).map(d=>({id:d.id,owner:d.owner,stock:d.stock,capacity:d.capacity}));
+ const h=s.hexes.find(x=>x.id===hex);
+ for(const x of sides)for(const g of x.groups){if(g.shortage>0)exceptions.push(`${g.id} is short of food (${g.shortage} ration-days)`);if(g.foodDays!==null&&g.foodDays<3)exceptions.push(`${g.id} has ${g.foodDays} day(s) of food`);
+  if(g.special.length)exceptions.push(`${g.id}: ${g.special.length} special asset line(s) not auto-committed (${g.special.slice(0,3).map(y=>y.name).join(", ")}${g.special.length>3?", …":""}); add them under Special assets if they fight`);
+  if(g.held.length)exceptions.push(`${g.id}: ${g.held.reduce((n,y)=>n+y.quantity,0)} troops not ready (${[...new Set(g.held.map(y=>y.status))].join(", ")}); held back`)}
+ if(nonparticipants.length)exceptions.push("Formations nearby that are on neither side: "+nonparticipants.map(x=>x.id+" ("+x.owner+")").join(", "));
+ let request=null;
+ if(cls!=="no-battle"&&sides.every(x=>x.groups.some(g=>g.troops.length))){
+  const picks=sides.flatMap(x=>x.groups.flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))),bid=id??"battle-"+(s.engagements.length+1);
+  try{request=sys==="LB"?ctx.C.ordinaryRequest(w,ctx.ledger,"LB",bid,hex,picks,{muster}):ctx.C.tabletopRequest(w,ctx.ledger,sys,bid,hex,picks,[],muster)}
+  catch(x){exceptions.push("Automatic roster request failed: "+x.message+(/one source|same source|merge/.test(x.message)?" (two armies on one side share a troop source; merge them first or use the advanced request)":""))}
+ }else if(cls==="no-battle")exceptions.push("No battle: record the encounter and step back instead of reserving a battle");
+ else exceptions.push("A side has no ready troops to commit");
+ return {hex,turn:s.turn,day:e.day,date:date(s,s.turn),terrain:h?.terrain??null,hexOwner:h?.owner??null,encounter:e.classification?{id:cls,label:e.classification.label,table:e.classification.table,explanation:e.classification.explanation,participants:X.CLASSES[cls].participants,surprised:e.classification.surprised}:null,
+  system:sys,recommended:e.recommended,objectives:cls?OBJECTIVES[cls]??[]:[],objectivesNote:"Objectives are gameplay parameters for the tabletop game, not historical claims.",
+  sides,reinforcements,nonparticipants,garrison:site,exceptions,request};
+}
+function briefText(b){
+ const L=[`Battle brief: ${b.hex}, ${b.date}, march day ${b.day}`,`Terrain: ${b.terrain??"unknown"}${b.hexOwner?"; ground held by "+b.hexOwner:""}`,
+  b.encounter?`Encounter: ${b.encounter.label} (${b.encounter.participants}). ${b.encounter.explanation}`:"Encounter: needs a referee ruling",`Ruleset: ${b.system}${b.recommended&&b.recommended!==b.system?" (recommended "+b.recommended+")":""}`];
+ for(const x of b.sides){L.push("",`Side ${x.side}: ${x.owners.join(" + ")}, ${x.people.toLocaleString("en-CA")} people, ${x.stance??"mixed stances"}, ${x.aware===true?"aware of the enemy":x.aware===false?"unaware of the enemy":"partly aware"}`);
+  for(const g of x.groups){L.push(`  ${g.id}: march day ${g.marchDays}, ${g.foodDays===null?"no ration demand":g.foodDays+" days of food"}${g.shortage?", SHORT "+g.shortage:""}; stance ${g.stance} (${g.stanceSource})`);
+   if(g.commanders.length)L.push("    Commanders: "+g.commanders.join(", "));
+   L.push("    Troops: "+(g.troops.map(t=>t.name+" "+t.quantity.toLocaleString("en-CA")).join("; ")||"none ready"))}}
+ if(b.objectives.length)L.push("","Objectives ("+b.objectivesNote+"):",...b.objectives.map(o=>"  "+o));
+ if(b.garrison.length)L.push("","Garrison/depot here: "+b.garrison.map(d=>d.id+" ("+d.owner+", "+d.stock.toLocaleString("en-CA")+" food)").join("; "));
+ L.push("","Possible reinforcements (not committed): "+(b.reinforcements.length?"":"none within reach"),...b.reinforcements.map(r=>`  side ${r.side}: ${r.id} (${r.owner}) at ${r.hex}, ${r.distance} hex(es), ${r.days!=null?"about "+r.days+" day(s) to arrive":"cannot arrive: "+(r.note??"no route")}`));
+ if(b.exceptions.length)L.push("","Review before reserving:",...b.exceptions.map(x=>"  - "+x));
+ L.push("",b.request?"Ready to reserve: "+b.request.manifest.components.length+" roster component(s) from "+b.sides.reduce((n,x)=>n+x.groups.length,0)+" formation(s).":"No automatic reservation available.");
+ return L.join("\n");
+}
 // New or improved reconnaissance reports between two workspaces (P10).
 function spotted(a,b){
  const R=E.module("./reconnaissance.cjs"),out=[],s=b.state;if(!b.recon)return out;
@@ -281,5 +346,5 @@ function forecastSummary(f){
  return lines.join("\n");
 }
 function previewObjective(w,args,options){const d=args.kind==="mobilize-march"?draftExpedition(w,args):draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
-root.EVSPlay=Object.freeze({encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({brief,briefText,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
