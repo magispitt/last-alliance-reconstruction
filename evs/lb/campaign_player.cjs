@@ -80,6 +80,7 @@ function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",
   allocation=K.allocate(base,id,scale);ok(allocation.eligible,"LB minimum not met; change scale or use tabletop");
   request={system,reservation,scale,config:config??{startTurn:1,AL:4,units:allocation.units}}
  }
+ request.lotPicks=selected.map(x=>({lotId:x.lotId,quantity:x.quantity}));
  let m=U.buildManifest(ledger,request),componentGroups={};
  for(let c of m.components){let g=mapping.get(c.stockId);if(c.riderComponent)g=componentGroups[c.riderComponent];ok(g,"guided component mapping failed");componentGroups[c.id]=g}
  return {request,allocation,manifest:m,componentGroups,groups:[...new Set(mapping.values())]}
@@ -108,7 +109,7 @@ function tabletopRequest(w,ledger,system,id,hex,selected,packages=[],muster=fals
   if(p.parentEncounter)a.parentEncounter=p.parentEncounter;
   allocations.push(a)
  }
- let request={system,id,day:s.day,location:hex,ordinary,specialCommitments:commitments,specialAllocations:allocations,options:{embeddedLinks:links,draftTeams}},m=U.buildManifest(ledger,request),componentGroups={};
+ let request={system,id,day:s.day,location:hex,ordinary,specialCommitments:commitments,specialAllocations:allocations,options:{embeddedLinks:links,draftTeams},lotPicks:[...used].map(([lotId,quantity])=>({lotId,quantity}))},m=U.buildManifest(ledger,request),componentGroups={};
  for(let c of m.components){let g=c.riderComponent?componentGroups[c.riderComponent]:groupMap.get(JSON.stringify([c.roleStockId??c.stockId,c.side]));ok(g,"unmapped special component");componentGroups[c.id]=g}
  return {request,manifest:m,componentGroups,groups:[...new Set(Object.values(componentGroups))]}
 }
