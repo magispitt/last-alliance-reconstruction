@@ -31,7 +31,7 @@ const aboard=l=>!["inactive","dead","destroyed","missing","unassessed"].includes
 function lotDemand(s,ls){return sum(ls.filter(aboard),l=>{let c=C(s,l.cohortId);return l.quantity*(c.domain==="personnel"?s.rules.personFood:c.domain==="creature"?s.rules.creatureFood:c.domain==="hardware"?s.rules.hardwareFood:0)})}
 function demand(s,g){return lotDemand(s,groupLots(s,g.id))}
 const siteLots=(s,id)=>lotsAt(s,sitePlace(id));
-const defended=(s,d)=>siteLots(s,d.id).some(l=>l.owner===d.owner&&l.status==="ready"&&["personnel","creature"].includes(C(s,l.cohortId).domain));
+const defended=(s,d)=>siteLots(s,d.id).some(l=>l.owner===d.owner&&l.status==="ready"&&!l.package&&["personnel","creature"].includes(C(s,l.cohortId).domain));
 function present(s,g){return groupLots(s,g.id).some(l=>aboard(l)&&l.status!=="captured")}
 function combatReady(s,g){return groupLots(s,g.id).some(l=>{let c=C(s,l.cohortId);return l.status==="ready"&&(c.domain==="personnel"&&!["crew","administrative","marauderCrew"].includes(c.kind)||c.domain==="creature"&&!["pairedMount","draft","mount"].includes(c.kind))})}
 function calendar(s){let x=s.genesis.calendarStart;if(!x)return null;let n=x.month-1+s.turn;return {year:x.year+Math.floor(n/12),month:n%12+1,era:x.era??"S.A."}}
@@ -39,6 +39,7 @@ function contacts(s){let by=new Map();for(let g of s.groups.filter(g=>present(s,
 function besieged(s,id){return s.sieges.some(z=>z.site===id&&z.status==="active")}
 function location(s,p){if(!p)return null;if(p.startsWith("group:"))return G(s,p.slice(6));if(p.startsWith("site:"))return D(s,p.slice(5));if(p.startsWith("field:")){let h=H(s,p.slice(6));return h?{hex:h.id,owner:null}:null}return null}
 function validRelation(s,x){return txt(x.a)&&txt(x.b)&&x.a!==x.b&&s.factions.includes(x.a)&&s.factions.includes(x.b)&&["hostile","allied","neutral"].includes(x.kind)}
+const P03_POLICY="p03-owner-2026-12-20",p03Foot=c=>c.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1));
 const released=(s,owner)=>s.turn>=(s.genesis.releaseTurn?.[owner]??0);
 const foodTotal=s=>sum(s.sites,x=>x.stock)+sum(s.groups,x=>x.stock);
 const journalMeta=new WeakMap();
@@ -71,6 +72,8 @@ function validate(s){
  for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
  for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
+ if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(s.roster.lots.every(l=>l.package===undefined||pk.get(l.package)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
+ else ok(s.roster.lots.every(l=>l.package===undefined),"package lot without package record");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
@@ -150,7 +153,7 @@ function applyOrder(s,ledger,refs,e){
  const place=moves=>{if(moves.length)event("place",{moves})};
  const consume=(g,n)=>{let paid=Math.min(g.stock,n);g.stock-=paid;t.food.consumed+=paid;return n-paid};
  const newGroup=(id,owner,hex,capacity,stock=0,spent=0,marchDays=0)=>{ok(txt(id)&&!G(t,id)&&nat(capacity)&&nat(stock)&&stock<=capacity,"invalid new group");let g={id,owner,hex,capacity,stock,spent,marchDays,shortage:0};t.groups.push(g);return g};
- const relocate=(moves,from,to,owner,allowed)=>{ok(Array.isArray(moves)&&moves.length&&new Set(moves.map(x=>x.lotId)).size===moves.length,"explicit distinct physical lots required");place(moves.map(m=>{let l=L(t,m.lotId);ok(l&&l.place===from&&l.owner===owner&&allowed.includes(l.status)&&pos(m.quantity)&&m.quantity<=l.quantity,"lot not available at origin");return {...m,place:to}}))};
+ const relocate=(moves,from,to,owner,allowed)=>{ok(Array.isArray(moves)&&moves.length&&new Set(moves.map(x=>x.lotId)).size===moves.length,"explicit distinct physical lots required");place(moves.map(m=>{let l=L(t,m.lotId);ok(l&&l.place===from&&l.owner===owner&&allowed.includes(l.status)&&!l.package&&pos(m.quantity)&&m.quantity<=l.quantity,"lot not available at origin");return {...m,place:to}}))};
  const stockTransfer=(a,b,n)=>{ok(pos(n)&&a.stock>=n&&b.stock+n<=b.capacity,"insufficient food or storage");a.stock-=n;b.stock+=n};
  const live=()=>ok(t.phase==="orders","seal initial deployment first");
  const siegeCleanup=()=>{for(let z of t.sieges.filter(z=>z.status==="active")){let d=D(t,z.site);if(!t.groups.some(g=>g.owner===z.attacker&&g.hex===d.hex&&present(t,g)))z.status="lifted"}};
@@ -183,7 +186,7 @@ function applyOrder(s,ledger,refs,e){
  case "recruit":{
   let d=getD(e.site);ok(released(t,d.owner)&&activeSite(t,d,d.owner)&&Array.isArray(e.moves)&&e.moves.length&&txt(e.evidence),"recruit requires secure site and evidence");
   let n=sum(e.moves,m=>m.quantity);ok(pos(n)&&d.recruited+n<=d.recruitCap,"local recruitment capacity exceeded");
-  for(let m of e.moves){let l=L(t,m.lotId);ok(l?.place===sitePlace(d.id)&&l.owner===d.owner&&l.status==="inactive","recruits must come from located inactive stock")}
+  for(let m of e.moves){let l=L(t,m.lotId);ok(l?.place===sitePlace(d.id)&&l.owner===d.owner&&l.status==="inactive"&&!l.package,"recruits must come from located inactive stock (reserve packages use recall)")}
   event("activate",{moves:e.moves,evidence:e.evidence});d.recruited+=n;break
  }
  case "form":{
@@ -206,6 +209,65 @@ function applyOrder(s,ledger,refs,e){
  case "disband":{
   live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&g.owner===d.owner&&activeSite(t,d,d.owner)&&g.stock+d.stock<=d.capacity,"disband requires secure own site with storage");
   place(groupLots(t,g.id).map(l=>({lotId:l.id,quantity:l.quantity,place:sitePlace(d.id)})));d.stock+=g.stock;t.groups=t.groups.filter(x=>x.id!==g.id);break
+ }
+ // P03 (owner-approved 2026-12-20, policy "p03-owner-2026-12-20"): stand a ready formation down into an
+ // identified reserve package at its own secure co-located depot, at a clean month boundary. Personnel and
+ // hardware become inactive; animals stay ready with the package and keep eating at the depot (2 SP/day).
+ // Carried SP returns exactly (no fee, no refund beyond the physical stock); storage overflow refuses.
+ case "demobilize":{
+  live();ok(e.policy===P03_POLICY,"unknown demobilisation policy");let g=getG(e.group),d=getD(e.site);
+  ok(released(t,g.owner)&&g.hex===d.hex&&g.owner===d.owner&&activeSite(t,d,d.owner)&&!localControl(t,g)&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===d.hex),"stand-down requires a secure own co-located depot with no contact, siege or battle");
+  ok(!g.marchDays&&!g.spent&&!g.shortage,"stand down only at a clean month boundary (no marching or shortfall this month)");
+  ok(txt(e.package)&&!(t.packages??[]).some(p=>p.id===e.package),"new reserve package identity required");
+  let all=groupLots(t,g.id),moves=Array.isArray(e.moves)&&e.moves.length?e.moves:all.map(l=>({lotId:l.id,quantity:l.quantity}));
+  ok(new Set(moves.map(m=>m.lotId)).size===moves.length,"duplicate lot selection");
+  let rows=moves.map(m=>{let l=L(t,m.lotId),c=l&&C(t,l.cohortId);ok(l&&l.place===groupPlace(g.id)&&l.owner===g.owner&&l.custodian===g.owner&&l.status==="ready"&&pos(m.quantity)&&m.quantity<=l.quantity&&!c.conditional&&c.domain!=="nonfield"&&c.kind!=="administrative","selected lot not ready in this formation");ok(!t.roster.plans.some(p=>p.status==="pending"&&p.lotId===l.id),"pending recovery");return {l,c,q:m.quantity}});
+  let full=all.every(l=>rows.some(r=>r.l===l&&r.q===l.quantity));
+  ok(!full||all.every(l=>l.status==="ready"),"whole formation must be ready; wounded, regrouping or captured stock holds the stand-down");
+  ok(full||rows.every(r=>p03Foot(r.c))&&all.every(l=>C(t,l.cohortId).domain==="personnel"),"partial stand-down is ordinary foot only, from an all-personnel formation");
+  let before=demand(t,g),relief=lotDemand(t,rows.map(r=>({...r.l,quantity:r.q}))),remaining=before-relief;
+  ok(full||all.some(l=>l.status==="ready"&&l.quantity>(rows.find(r=>r.l===l)?.q??0)),"partial stand-down cannot empty the formation");
+  let keep=full?0:Math.min(g.capacity,remaining*2*t.rules.monthDays),minimum=Math.max(0,g.stock-keep),back=e.returnSP??minimum;
+  ok(nat(back)&&back>=minimum&&back<=g.stock&&(!full||back===g.stock),"returned provisions must empty a full stand-down and keep a partial formation within its capacity");
+  ok(full||g.stock-back>=remaining*t.rules.monthDays,"partial stand-down must leave the remaining formation one month of rations");
+  ok(d.stock+back<=d.capacity,"depot lacks storage for the returned provisions");
+  if(back)stockTransfer(g,d,back);
+  event("package",{package:e.package,mode:"stand-down",moves:rows.map(r=>({lotId:r.l.id,quantity:r.q,place:sitePlace(d.id)}))});
+  if(full)t.groups=t.groups.filter(x=>x.id!==g.id);else g.capacity=keep;
+  const n=(dom)=>sum(rows.filter(r=>r.c.domain===dom),r=>r.q);
+  t.packages=[...(t.packages??[]),{id:e.package,policy:P03_POLICY,owner:g.owner,site:d.id,fromGroup:g.id,full,turn:t.turn,eligibleTurn:t.turn+1,returnSP:back,personnel:n("personnel"),creatures:n("creature"),hardware:n("hardware"),status:"reserve"}];break
+ }
+ // Recall a reserve package (whole, or ordinary foot only) into a new formation after one paid month, at
+ // its depot, loading the existing 60-day carry from real depot stock. Bounded by the formation slot cap,
+ // not by the depot's new-recruit cap. No new people, no conversion of wounded or captured stock.
+ case "remobilize-package":{
+  live();ok(e.policy===P03_POLICY,"unknown recall policy");let p=(t.packages??[]).find(p=>p.id===e.package),d=getD(e.site);
+  ok(p&&p.status==="reserve"&&p.site===d.id&&d.owner===p.owner&&released(t,p.owner)&&activeSite(t,d,d.owner),"recall requires the package's own secure depot");
+  ok(t.turn>=p.eligibleTurn,"recall becomes eligible one paid month after stand-down (turn "+p.eligibleTurn+")");
+  let pool=siteLots(t,d.id).filter(l=>l.package===p.id),moves=Array.isArray(e.moves)&&e.moves.length?e.moves:pool.map(l=>({lotId:l.id,quantity:l.quantity}));
+  ok(new Set(moves.map(m=>m.lotId)).size===moves.length,"duplicate lot selection");
+  let rows=moves.map(m=>{let l=L(t,m.lotId),c=l&&C(t,l.cohortId);ok(l&&l.package===p.id&&l.place===sitePlace(d.id)&&l.owner===p.owner&&l.custodian===p.owner&&l.status===(c.domain==="creature"?"ready":"inactive")&&pos(m.quantity)&&m.quantity<=l.quantity,"lot is not an available part of this package");return {l,c,q:m.quantity}});
+  let whole=pool.every(l=>rows.some(r=>r.l===l&&r.q===l.quantity));
+  ok(whole?pool.every(l=>l.status===(C(t,l.cohortId).domain==="creature"?"ready":"inactive")):rows.every(r=>p03Foot(r.c)),"a mixed package recalls whole (riders with mounts, crews with equipment); damaged or regrouping stock holds it");
+  let slots=sum(rows,r=>r.q),cap=t.genesis.p02e?.slotCap;ok(cap==null||slots<=cap,"recall exceeds the formation slot cap");
+  let daily=sum(rows,r=>r.q*(r.c.domain==="personnel"?t.rules.personFood:r.c.domain==="creature"?t.rules.creatureFood:t.rules.hardwareFood)),need=daily*2*t.rules.monthDays;
+  ok(e.stock===undefined||e.stock===need,"recall loads exactly the 60-day carry");ok(d.stock>=need,"depot lacks the 60-day carry ("+need+" SP) for this recall");
+  let g=newGroup(e.group,p.owner,d.hex,need);
+  event("package",{package:p.id,mode:"recall",moves:rows.map(r=>({lotId:r.l.id,quantity:r.q,place:groupPlace(g.id)}))});
+  if(need)stockTransfer(d,g,need);
+  if(!t.roster.lots.some(l=>l.package===p.id))t.packages=t.packages.map(x=>x.id===p.id?{...x,status:"recalled",recalledTurn:t.turn}:x);break
+ }
+ // Lawful allied aid: a single-use, donor-authorised freight shipment that leaves the donor depot its own
+ // reserve (site upkeep and co-located allied formations for reserveDays >= 30) plus declared commitments.
+ // The physical move is the existing freight rule (route, rights, range, shared edge capacity, storage).
+ case "aid":{
+  live();let a=getD(e.from),b=getD(e.to);ok(a.owner!==b.owner&&activeSite(t,a,a.owner)&&activeSite(t,b,b.owner),"aid needs distinct secure donor and recipient depots");
+  ok(e.policy===P03_POLICY&&e.consent?.donor===a.owner&&txt(e.consent.evidence)&&txt(e.authorization),"explicit donor authorisation required");
+  ok(!t.events.some(x=>x.kind==="aid"&&x.authorization===e.authorization),"aid authorisation already used");
+  ok(nat(e.reserveDays)&&e.reserveDays>=t.rules.monthDays&&nat(e.committedSP??0),"donor reserve horizon of at least one month required");
+  let site=lotDemand(t,siteLots(t,a.id))*e.reserveDays,local=sum(t.groups.filter(g=>g.hex===a.hex&&friendly(t,g.owner,a.owner)),g=>Math.max(0,demand(t,g)*Math.max(0,e.reserveDays-g.marchDays)-g.stock)),protect=site+local+(e.committedSP??0);
+  ok(pos(e.quantity)&&e.quantity<=a.stock-protect,"aid would breach the donor's protected stock ("+protect+" SP)");
+  applyResource(t,{kind:"freight",from:a.id,to:b.id,quantity:e.quantity,path:e.path},resourceContext(t));break
  }
  case "split":{
   live();let a=getG(e.group);ok(!localControl(t,a)&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
@@ -261,7 +323,7 @@ function applyOrder(s,ledger,refs,e){
   let z=t.sieges.find(z=>z.site===d.id&&z.status==="active");ok(!d.fort||z&&z.attacker===g.owner,"fortified capture requires siege");
   // Garrison/reserve stocks do not become conqueror's troops. Explicitly
   // evacuate or assess them before control changes.
-  ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"active defender stocks need evacuation or disposition first");
+  ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&!l.package&&["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"active defender stocks need evacuation or disposition first");
   H(t,d.hex).owner=g.owner;d.owner=g.owner;if(t.military){const a=t.military.accounts.find(a=>a.site===d.id);d.production=a&&a.owner===d.owner?a.monthlySP:0}if(z)z.status="captured";break
  }
  case "battle":{

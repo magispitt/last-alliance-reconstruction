@@ -353,5 +353,48 @@ function forecastSummary(f){
  return lines.join("\n");
 }
 function previewObjective(w,args,options){const d=args.kind==="mobilize-march"?draftExpedition(w,args):draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
-root.EVSPlay=Object.freeze({brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+// P03 (owner-approved 2026-12-20): stand-down, recall and allied aid. Every quote is a real preview of the
+// engine order on the current save (nothing is committed); legality stays in the strategic engine.
+const P03_POLICY="p03-owner-2026-12-20";
+function food(s,c){return c.domain==="personnel"?s.rules.personFood:c.domain==="creature"?s.rules.creatureFood:s.rules.hardwareFood}
+function operationsUsing(w,group){return C.data(w).operations.filter(o=>!o.paused&&o.kind!=="mobilize"&&o.members.some(m=>m.id===group))}
+function tryOrder(w,e){try{return {next:E.order(w,e),error:null}}catch(x){return {next:null,error:x.message}}}
+function standDownOrder(w,{group,site,package:pkg,moves,returnSP}){const s=w.state,g=by(s.groups,group);site=site??s.sites.find(d=>d.hex===g?.hex&&d.owner===g?.owner)?.id;return {kind:"demobilize",policy:P03_POLICY,group,site,package:pkg??"reserve-"+group+"-t"+s.turn,...(moves?.length?{moves}:{}),...(returnSP!==undefined&&returnSP!==null?{returnSP}:{}),reason:"Stand down "+group+" into reserve (P03)"}}
+function standDownQuote(w,args){
+ const s=w.state,g=by(s.groups,args.group);assert(g,"Choose an army");const e=standDownOrder(w,args),d=by(s.sites,e.site),cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));
+ const ops=operationsUsing(w,g.id),r=ops.length?{next:null,error:"Remove or pause "+ops.map(o=>o.name).join(", ")+" first: the army is assigned to an active operation"}:tryOrder(w,e);
+ const lots=s.roster.lots.filter(l=>l.place==="group:"+g.id),chosen=e.moves?e.moves.map(m=>({l:lots.find(l=>l.id===m.lotId),q:m.quantity})).filter(x=>x.l):lots.map(l=>({l,q:l.quantity}));
+ const n=dom=>sum(chosen.filter(x=>cs.get(x.l.cohortId).domain===dom),x=>x.q),month=s.rules.monthDays;
+ const after=r.next?.state,returned=after?by(after.sites,e.site).stock-d.stock:null;
+ return {order:e,canCommit:!!r.next,issue:r.error,group:g.id,site:d?.id??null,siteName:d?.name??d?.id??null,package:e.package,carriedSP:g.stock,depotRoomSP:d?d.capacity-d.stock:0,returnSP:returned,personnel:n("personnel"),creatures:n("creature"),hardware:n("hardware"),
+  reliefPerMonthSP:(n("personnel")*s.rules.personFood+n("hardware")*s.rules.hardwareFood)*month,animalUpkeepPerMonthSP:n("creature")*s.rules.creatureFood*month,eligibleTurn:s.turn+1,eligibleDate:date(s,s.turn+1),full:!e.moves}
+}
+function standDown(w,args){editable(w);const q=standDownQuote(w,args);assert(q.canCommit,q.issue??"Stand-down not possible");return {next:E.order(w,q.order),quote:q}}
+function reserves(w,owner=null){
+ const s=w.state,cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));
+ return (s.packages??[]).filter(p=>p.status==="reserve"&&(!owner||p.owner===owner)).map(p=>{
+  const d=by(s.sites,p.site),lots=s.roster.lots.filter(l=>l.package===p.id),here=lots.filter(l=>l.place==="site:"+p.site&&l.custodian===p.owner),n=dom=>sum(here.filter(l=>cs.get(l.cohortId).domain===dom),l=>l.quantity);
+  const need=sum(here,l=>l.quantity*food(s,cs.get(l.cohortId)))*2*s.rules.monthDays,blockers=[];
+  if(s.turn<p.eligibleTurn)blockers.push("eligible "+date(s,p.eligibleTurn));if(!d||d.owner!==p.owner)blockers.push("depot lost");else if(d.stock<need)blockers.push("depot holds "+d.stock+" of the "+need+" SP 60-day carry");
+  if(here.some(l=>l.status!==(cs.get(l.cohortId).domain==="creature"?"ready":"inactive")))blockers.push("part of the package is not fit (regrouping or damaged)");
+  return {id:p.id,owner:p.owner,site:p.site,siteName:d?.name??p.site,hex:d?.hex??null,fromGroup:p.fromGroup,personnel:n("personnel"),creatures:n("creature"),hardware:n("hardware"),stoodDown:date(s,p.turn),eligibleTurn:p.eligibleTurn,eligibleDate:date(s,p.eligibleTurn),needSP:need,depotSP:d?.stock??0,canRecall:!blockers.length,blockers};
+ })
+}
+function recall(w,{package:pkg,group,moves}){
+ editable(w);const s=w.state,p=(s.packages??[]).find(x=>x.id===pkg);assert(p,"Unknown reserve package");let id=group??"recalled-"+p.fromGroup,i=2;if(!group)while(by(s.groups,id))id="recalled-"+p.fromGroup+"-"+i++;
+ return {next:E.order(w,{kind:"remobilize-package",policy:P03_POLICY,package:pkg,site:p.site,group:id,...(moves?.length?{moves}:{}),reason:"Recall reserve package "+pkg+" (P03)"}),group:id}
+}
+// Donor protection mirrors the engine: site upkeep and co-located allied armies for reserveDays, plus
+// declared commitments. The route is the existing freight route (supply rights, range, shared edges).
+function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP=0,authorization,evidence}){
+ const s=w.state,a=by(s.sites,from),b=by(s.sites,to);assert(a&&b,"Choose donor and recipient depots");const St=S(),cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));
+ const live=l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status),site=sum(s.roster.lots.filter(l=>l.place==="site:"+a.id&&live(l)),l=>l.quantity*food(s,cs.get(l.cohortId)))*reserveDays;
+ const local=sum(s.groups.filter(g=>g.hex===a.hex&&(g.owner===a.owner||s.relations.some(r=>r.kind==="allied"&&[r.a,r.b].includes(g.owner)&&[r.a,r.b].includes(a.owner)))),g=>Math.max(0,St.demand(s,g)*Math.max(0,reserveDays-g.marchDays)-g.stock)),protectedSP=site+local+committedSP;
+ let path=null,error=null;try{const r=St.route(s,a.owner,a.hex,b.hex,{freight:true});assert(r,"No lawful freight route");assert(r.edges<=s.rules.freightRange,"Recipient beyond freight range ("+r.edges+" > "+s.rules.freightRange+" hexes)");path=r.path}catch(x){error=x.message}
+ const e={kind:"aid",policy:P03_POLICY,from,to,quantity,path,reserveDays,committedSP,authorization:authorization??"aid-"+from+"-"+to+"-t"+s.turn,consent:{donor:a.owner,evidence:evidence??""},reason:"Allied aid from "+a.owner+" to "+b.owner+" (P03)"};
+ const r=error?{next:null,error}:tryOrder(w,e);
+ return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
+}
+function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
+root.EVSPlay=Object.freeze({standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

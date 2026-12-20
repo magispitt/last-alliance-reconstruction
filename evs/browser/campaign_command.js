@@ -99,7 +99,7 @@ function plan(s,g,o){
  for(let i=1;i<p.length;i++){let c=f.tree.cost(p[i-1],p[i]);if(c+spent>budget)break;spent+=c;segment.push(p[i])}
  return {...f,foodDays,segment,spent,waypoint,legDays,problem:segment.length?null:"Movement or carried food exhausted for this month."}
 }
-function eligibleFoot(s,d){let cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));return s.roster.lots.filter(l=>{let c=cs.get(l.cohortId);return l.place==="site:"+d.id&&l.owner===d.owner&&l.status==="inactive"&&c?.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1))})}
+function eligibleFoot(s,d){let cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));return s.roster.lots.filter(l=>{let c=cs.get(l.cohortId);return l.place==="site:"+d.id&&l.owner===d.owner&&l.status==="inactive"&&!l.package&&c?.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1))})}
 function reserveCapacity(s,d){return Math.max(0,Math.min(d.recruitCap-d.recruited,eligibleFoot(s,d).reduce((n,l)=>n+l.quantity,0)))}
 function mobilization(s,o,d){const lots=eligibleFoot(s,d),days=60*(o.deployment?s.rules.personFood:1),requested=o.deployment?.requests.find(q=>q.id===d.id)?.quantity??o.recruits,cap=Math.max(0,Math.min(requested,d.recruitCap-d.recruited,Math.floor(d.stock/days),lots.reduce((n,l)=>n+l.quantity,0)));return {lots,cap,days,requested}}
 function report(w,id=null){
