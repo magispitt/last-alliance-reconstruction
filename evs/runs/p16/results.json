@@ -12,7 +12,7 @@
     "deficitFormations": []
    }
   },
-  "ms": 1568
+  "ms": 1601
  },
  {
   "name": "Actual opening: two Mordor formations toward Mount Doom",
@@ -37,7 +37,7 @@
    "target": "Mt Doom 133,14",
    "formations": 2
   },
-  "ms": 4448
+  "ms": 4518
  },
  {
   "name": "Approved opening: Near and Far Harad to Umbar",
@@ -83,7 +83,7 @@
     }
    }
   },
-  "ms": 6710
+  "ms": 6853
  },
  {
   "name": "Approved opening: 18,000-person Haradrim expedition toward Minas Tirith",
@@ -114,7 +114,7 @@
    "withoutPassage": "stops at once: military passage needed from Native Men of the Southern Westlands",
    "passage": "test grant (transit, supply, construction)"
   },
-  "ms": 12414
+  "ms": 12455
  },
  {
   "name": "Approved opening: specialist Dwarven economy",
@@ -127,16 +127,17 @@
    "formation": "p02b-home-18-001",
    "deficit": 0
   },
-  "ms": 1522
+  "ms": 1495
  },
  {
   "name": "Cancel or modify forecast, save and reopen",
   "criterion": "Committed bytes intact after preview/cancel; portable save validates; same orders give the same result.",
   "status": "PASS",
   "detail": {
-   "bytes": 20709859
+   "saveBytes": 27994,
+   "workspaceBytes": 20709859
   },
-  "ms": 10014
+  "ms": 5445
  },
  {
   "name": "Two opposing armies cross or approach",
@@ -231,30 +232,30 @@
   "status": "PASS",
   "detail": {
    "nodeMs": {
-    "open": 785,
-    "draftAndForecast": 2708,
-    "advanceMonth": 1199
+    "open": 1098,
+    "draftAndForecast": 2427,
+    "advanceMonth": 1231
    },
    "forecast": "blocked",
    "offline": {
     "checks": 7,
     "browser": "158.0.8127.88",
     "seconds": {
-     "bootSeconds": 0.15189104599999997,
-     "startSeconds": 1.2338084790000001,
-     "forecastSeconds": 2.011942263,
+     "bootSeconds": 0.15508702399999993,
+     "startSeconds": 1.523526457,
+     "forecastSeconds": 2.118003906,
      "monthSeconds": [
-      0.6708264160000008,
-      0.6343229440000004,
-      0.655787276
+      0.6949392609999996,
+      0.6853275299999987,
+      0.5579619439999988
      ],
-     "reopenSeconds": 0.11536471199999869,
-     "importSeconds": 2.385263384
+     "reopenSeconds": 0.13196490699999958,
+     "importSeconds": 2.890437397
     },
     "blockedRequests": 0,
     "pageErrors": 0
    }
   },
-  "ms": 16853
+  "ms": 25546
  }
 ]

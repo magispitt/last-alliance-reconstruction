@@ -1,0 +1,35 @@
+# P17 final status (Claude lane, 2026-12-21)
+
+Release: `evs/releases/EVS-v82a-offline.zip`
+- sha256 `899368d7ff4e8e8800629955218737b0245a0cc3f6dbafb3c418d3ad09975b45`
+- 30 entries, built from 5252885
+- Provenance: `EVS-v82a-offline.json`
+
+## What P17 changed (no rule changes)
+| Item | PR | Result |
+|---|---|---|
+| Core loop by default | 51 | The P02F v3 opening is preselected and older openings are grouped. Military, Diplomacy, Economy and Management sit behind an "Advanced" button, which is remembered and switched on automatically when needed. |
+| Quick Start | 51 | `QUICK_START.txt` is now one page covering start, move/forecast, confirm, advance, spot, battle, result and save. Older notes moved to `RELEASE_NOTES.txt`. |
+| Save size and loading | 52 | Saves use a new compact format, `EVS-save-v2`. It stores the opening id, a genesis fingerprint, the event journal, a final-state fingerprint and the workspace extras. A 6-month v3 save went from 20.8 MB to about 0.1 MB. All 5 shipped openings round-trip, and old full saves still load. |
+| Forecast speed | 50 | `trainSources` is now indexed and cached. A v3 forecast went from 36 s to under 4 s. |
+
+## Acceptance evidence
+- Full suite: 73/73.
+- CI: 17/17 on PR 52, including browser smoke and budget.
+- P16 runner: 13/13 on 5252885, including the offline Chromium file:// test (7 checks: boot, start, forecast, march to Mount Doom, export/reimport, no network, no page errors).
+- v3 deployment screens: 120/120 with haulage and 120/120 with construction off. The 162-line paired forecast matched actual on every line. These ran on PR 50; PRs 51–52 changed no rules.
+
+## Measured times (P02F v3, Node, container CPU)
+| Step | Time |
+|---|---|
+| Open | about 1.0 s |
+| Forecast | 2–4 s |
+| Month advance | 0.4–1.3 s |
+| First import after page load | about 2 s (rebuilds the opening, then replays) |
+| Re-import in the same session | 0.35 s |
+
+## Remaining nonessential limits
+- Supply trains use the 100 km / 10% baseline only. The terrain and forage tiers and river/sea transport are not built.
+- The first import still rebuilds the opening (about 0.75 s). This could be cut by caching a prebuilt genesis in the bundle.
+- The planner is bounded (12 months, 48 previews), not an exhaustive search.
+- The historical opening data stay provisional as labelled in the openings. Gameplay parameters are labelled as such.
