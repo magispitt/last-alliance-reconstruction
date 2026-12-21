@@ -7,7 +7,7 @@ const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],edge=(a,b)=>[a,b].sort().jo
 function rel(s,a,b){return a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral"}
 function buildRight(s,a,b){return S().constructionFriend(s,a,b)}
 function supply(s,a,b){return rel(s,a,b)==="allied"||rel(s,a,b)!=="hostile"&&s.permissions.some(p=>p.actor===a&&p.owner===b&&p.supply)}
-function defaults(s){return {schema:"EVS-logistics-plan-v1",enabled:false,build:false,split:false,infrastructureFirst:true,repairBuilders:true,stagger:true,fairRations:true,autoReplan:true,holdDeficit:true,targetDays:60,reserveDays:30,relayCapacity:s.rules.edgeFreight,stageEdges:3,contributors:[],priorities:[],policies:[],nextPolicy:1,projects:[],nextProject:1}}
+function defaults(s){return {schema:"EVS-logistics-plan-v1",enabled:false,build:false,split:false,infrastructureFirst:true,repairBuilders:true,stagger:true,fairRations:true,autoReplan:true,holdDeficit:true,targetDays:60,reserveDays:30,relayCapacity:Math.min(s.rules.edgeFreight,100000),stageEdges:3,contributors:[],priorities:[],policies:[],nextPolicy:1,projects:[],nextProject:1}}
 function data(w){return w.logistics??defaults(w.state)}
 function validate(s,p){
  ok(p?.schema==="EVS-logistics-plan-v1"&&typeof p.enabled==="boolean"&&typeof p.build==="boolean"&&(p.split===undefined||typeof p.split==="boolean")&&(p.infrastructureFirst===undefined||typeof p.infrastructureFirst==="boolean")&&["repairBuilders","stagger","fairRations","autoReplan","instantRelays"].every(k=>p[k]===undefined||typeof p[k]==="boolean")&&(p.holdDeficit===undefined||typeof p.holdDeficit==="boolean")&&nat(p.targetDays)&&p.targetDays>=s.rules.monthDays&&p.targetDays<=360&&nat(p.reserveDays)&&p.reserveDays<=360&&(p.stageEdges===undefined||nat(p.stageEdges)&&p.stageEdges>=1&&p.stageEdges<=6)&&nat(p.relayCapacity)&&p.relayCapacity>0&&p.relayCapacity<=100000000,"Invalid logistics settings");
@@ -186,10 +186,13 @@ function ensureRelay(w,g,x,results,issues){
   if(job){if(job.group===g.id||by(s.groups,job.group)?.hex===g.hex)return w;
    // The original builder left: a formation now on the site takes over the work done so far.
    return {...w,logistics:{...p,building:p.building.map(b=>b.hex===g.hex?{...b,group:g.id,owner:g.owner,lastTurn:Math.max(b.lastTurn,s.turn),fromDay:b.lastTurn>s.turn?b.fromDay:g.marchDays}:b)}};}
-  const people=builders(s,g),need=buildDays(people,p.relayCapacity);
+  // With train haulage (no flat edge cap) a relay is sized to hold a month for the owner's formations it can
+  // feed: on the hex, or off-depot within train range.
+  const reach=s.trains?.haulage?Math.floor(s.trains.rangeKm*1000/s.trains.metresPerHex):0,local=sum(s.groups.filter(a=>a.owner===g.owner&&C.distance(a.hex,g.hex)<=reach),a=>z.gDem(a))*s.rules.monthDays,haul=s.trains?.haulage?1e8/Math.max(1,1e8-s.trains.lossPermillePer100km*reach*s.trains.metresPerHex):1,capacity=s.trains?.haulage?Math.max(p.relayCapacity,Math.min(1e8,Math.ceil(local*haul/BUILD.module)*BUILD.module)):p.relayCapacity;
+  const people=builders(s,g),need=buildDays(people,capacity);
   if(need===null){issues.push(g.id+": needs at least "+BUILD.perModule+" people to build a relay at "+g.hex);return w}
-  results.push("Started building a relay at "+g.hex+": "+Math.ceil(p.relayCapacity/BUILD.module)+" module(s), "+people.toLocaleString("en-CA")+" builders from "+g.id+", "+need+" days on site");
-  return {...w,logistics:{...p,building:[...(p.building??[]),{hex:g.hex,group:g.id,owner:g.owner,capacity:p.relayCapacity,need,days:0,startTurn:s.turn,lastTurn:s.turn,fromDay:g.marchDays}]}};
+  results.push("Started building a relay at "+g.hex+": "+Math.ceil(capacity/BUILD.module)+" module(s), "+people.toLocaleString("en-CA")+" builders from "+g.id+", "+need+" days on site");
+  return {...w,logistics:{...p,building:[...(p.building??[]),{hex:g.hex,group:g.id,owner:g.owner,capacity,need,days:0,startTurn:s.turn,lastTurn:s.turn,fromDay:g.marchDays}]}};
  }
  let gid="relay-"+g.hex.replace(",","-"),n=1;while(by(s.sites,gid))gid="relay-"+g.hex.replace(",","-")+"-"+n++;
  if(job)w={...w,logistics:{...p,building:p.building.filter(b=>b.hex!==g.hex)}};
@@ -208,8 +211,11 @@ function connector(w,g,allowed){
 function connected(w,g,hex,allowed){return connector(w,g,allowed)(hex)}
 function ship(w,chain,quantity,x,results,policy=null){
  if(chain.length>x.remaining){x.stopped=true;return w}
- let next=E.resourceBatch(w,chain.map((l,i)=>({kind:"freight",from:l.from,to:l.to,path:l.path,quantity,reason:policy?(i===chain.length-1?RECUR+policy:"Recurring relay "+policy):"Automated logistics: supply relay shipment"})));
- x.remaining-=chain.length;for(let l of chain)results.push("Freight "+quantity+" · "+l.from+" → "+l.to+" ("+(l.path.length-1)+" hexes)");return next
+ // Train haulage: each leg forwards what actually arrived from the leg before.
+ const T=w.state.trains,qs=[];let q=quantity;for(const l of chain){qs.push(q);if(T?.haulage)q-=Math.floor(q*T.lossPermillePer100km*(l.path.length-1)*T.metresPerHex/1e8)}
+ if(qs.some(n=>n<=0))return w;
+ let next=E.resourceBatch(w,chain.map((l,i)=>({kind:"freight",from:l.from,to:l.to,path:l.path,quantity:qs[i],reason:policy?(i===chain.length-1?RECUR+policy:"Recurring relay "+policy):"Automated logistics: supply relay shipment"})));
+ x.remaining-=chain.length;chain.forEach((l,i)=>results.push("Freight "+qs[i]+" · "+l.from+" → "+l.to+" ("+(l.path.length-1)+" hexes)"));return next
 }
 // Mobilise only exact referee-approved batches, with the entire 60-day
 // allocation physically present after protecting existing ration commitments.
@@ -246,6 +252,18 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
  let depot=z.sites.get(g.hex);
  if(!depot&&o&&p.build&&z.canBuild(g.owner,z.hex.get(g.hex)?.owner)){try{cur=ensureRelay(cur,g,x,results,issues);s=cur.state;z=index(s);depot=z.sites.get(g.hex)}catch(e){issues.push(id+": relay construction failed: "+e.message)}}
  if(g.stock>=goal)return cur;
+ // Train haulage: an army off a depot is fed at month end by trains from nearby relays (nearest first).
+ // Keep those relays stocked for the month by freight; relays produce nothing. Claims stop two formations
+ // counting the same relay stock twice in one logistics pass.
+ if(!depot&&s.trains?.haulage){const T=s.trains,claims=x.trainClaims??=new Map(),keep=h=>Math.max(1,1e8-T.lossPermillePer100km*h*T.metresPerHex)/1e8;
+  let left=demand*Math.max(0,s.rules.monthDays-g.marchDays);
+  for(const src of S().trainSources(s,g)){if(left<=0)break;let d=z.byId.get(src.site);if(!d||!z.friendly(g.owner,d.owner))continue;const k=keep(src.hexes),key=s.turn+"|"+d.id;
+   let avail=Math.max(0,d.stock-(claims.get(key)??0));
+   if(!d.production&&avail*k<left&&d.capacity>d.stock&&x.remaining>0){const want=Math.min(d.capacity-d.stock,Math.ceil(left/k)-avail),plan=want>0?findChain(cur,d.id,allowed,want,id):null;
+    if(plan){try{const next=ship(cur,plan.chain,plan.quantity,x,results);if(next!==cur){cur=next;s=cur.state;z=index(s);d=z.byId.get(d.id);avail=Math.max(0,d.stock-(claims.get(key)??0))}}catch(e){issues.push(id+": freight chain held: "+e.message)}}}
+   const use=Math.min(avail,Math.ceil(left/k));claims.set(key,(claims.get(key)??0)+use);left-=Math.floor(use*k)}
+  if(left>0&&g.stock<left)issues.push(id+": supply trains in range cannot cover the month ("+Math.ceil(left).toLocaleString("en-CA")+" short)");
+  return cur}
  if(!depot||!z.friendly(g.owner,depot.owner)){if(g.stock<demand*Math.max(0,s.rules.monthDays-g.marchDays))issues.push(id+": no eligible co-located supply depot");return cur}
  let rounds=0;while(rounds++<24){
   s=cur.state;z=index(s);g=by(s.groups,id);depot=z.byId.get(depot.id);let need=goal-g.stock;if(need<=0)break;if(x.remaining<=0){x.stopped=true;break}

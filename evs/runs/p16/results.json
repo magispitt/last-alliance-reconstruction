@@ -12,7 +12,7 @@
     "deficitFormations": []
    }
   },
-  "ms": 1307
+  "ms": 1378
  },
  {
   "name": "Actual opening: two Mordor formations toward Mount Doom",
@@ -24,7 +24,7 @@
     "months": 6,
     "reason": "",
     "construction": 4,
-    "freight": 14,
+    "freight": 31,
     "mobilized": 0
    },
    "actual": {
@@ -37,84 +37,84 @@
    "target": "Mt Doom 133,14",
    "formations": 2
   },
-  "ms": 7412
+  "ms": 7725
  },
  {
   "name": "Approved opening: Near and Far Harad to Umbar",
   "criterion": "Mobilisation from actual lots; food and lawful passage verified; no fabricated resources.",
-  "status": "BLOCKER",
+  "status": "PASS",
   "detail": {
    "target": "Umbar 104,85",
    "withoutPassage": "stops at once: military passage needed from Native peoples of future Umbar",
    "withTestGrant": {
     "nearHarad": {
      "forecast": {
-      "outcome": "blocked",
+      "outcome": "arrived",
       "months": 2,
-      "reason": "Projected ration shortages remain under protected supply rules; the plan would strand forces.",
+      "reason": "",
       "construction": 0,
       "freight": 0,
       "mobilized": 0
      },
      "actual": {
-      "arrived": false,
+      "arrived": true,
       "months": 2,
       "deficit": 0,
-      "reason": "Ration deficit blocks the month: p02b-home-11-002 (241,080 short). Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk"
+      "reason": ""
      },
      "match": true
     },
     "farHarad": {
      "forecast": {
-      "outcome": "blocked",
+      "outcome": "arrived",
       "months": 2,
-      "reason": "Projected ration shortages remain under protected supply rules; the plan would strand forces.",
+      "reason": "",
       "construction": 0,
       "freight": 0,
       "mobilized": 0
      },
      "actual": {
-      "arrived": false,
+      "arrived": true,
       "months": 2,
       "deficit": 0,
-      "reason": "Ration deficit blocks the month: p02b-home-12-002 (396,570 short). Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk"
+      "reason": ""
      },
      "match": true
     }
    }
   },
-  "ms": 7682
+  "ms": 6880
  },
  {
   "name": "Approved opening: 18,000-person Haradrim expedition toward Minas Tirith",
   "criterion": "Pelennor-inspired benchmark (not canonical): SP from unified outputs; forecast construction, stock and travel; actual march or genuine blockers.",
-  "status": "BLOCKER",
+  "status": "PASS",
   "detail": {
    "forecast": {
-    "outcome": "limit",
-    "months": 4,
-    "reason": "Forecast limit reached (4 months, 60 previews or 120 seconds). No verified arrival date.",
-    "construction": 2,
-    "freight": 16,
+    "outcome": "arrived",
+    "months": 13,
+    "reason": "",
+    "construction": 7,
+    "freight": 376,
     "mobilized": 0
    },
    "actual": {
-    "arrived": false,
-    "months": 4,
+    "arrived": true,
+    "months": 13,
     "deficit": 0,
-    "reason": "limit"
+    "reason": ""
    },
    "match": true,
    "target": "Minas Tirith location 119,26",
    "people": 18000,
    "positions": [
-    "p02b-home-11-004@116,57",
-    "p16-harad-8000@120,56"
+    "p02b-home-11-004@119,26",
+    "p16-harad-8000@119,26"
    ],
    "withoutPassage": "stops at once: military passage needed from Native Men of the Southern Westlands",
    "passage": "test grant (transit + supply)"
   },
-  "ms": 7089
+  "ms": 24441
  },
  {
   "name": "Approved opening: specialist Dwarven economy",
@@ -127,16 +127,16 @@
    "formation": "p02b-home-18-001",
    "deficit": 0
   },
-  "ms": 1383
+  "ms": 1434
  },
  {
   "name": "Cancel or modify forecast, save and reopen",
   "criterion": "Committed bytes intact after preview/cancel; portable save validates; same orders give the same result.",
   "status": "PASS",
   "detail": {
-   "bytes": 20709427
+   "bytes": 20709696
   },
-  "ms": 9739
+  "ms": 11069
  },
  {
   "name": "Two opposing armies cross or approach",
@@ -194,7 +194,7 @@
     "PASS neutral third party sorted first does not hide actual two-sided contact; listed as bystander"
    ]
   },
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "LB, WotR and SBG tabletop handoffs",
@@ -231,13 +231,13 @@
   "status": "PARTIAL",
   "detail": {
    "nodeMs": {
-    "open": 822,
-    "draftAndForecast": 1001,
-    "advanceMonth": 596
+    "open": 801,
+    "draftAndForecast": 950,
+    "advanceMonth": 538
    },
    "forecast": "blocked",
    "offline": "Browser run of the extracted offline release is CI workflow evs-step8-browser (browser/browser_smoke.py); not repeated here."
   },
-  "ms": 2419
+  "ms": 2289
  }
 ]

@@ -86,7 +86,8 @@ function fullPath(s,g,o){
 // a full month of food after the march; otherwise it stops at the last fed hex of the march (or holds).
 // A hex is train-fed when its depots in range, after haulage loss, plus the food still carried on
 // arrival cover a full month's rations (the engine draws trains first, then carried food).
-function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h}))got+=(s.sites.find(d=>d.id===x.site)?.stock??0)*Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8;return got>=demand*s.rules.monthDays}
+// With train haulage a relay (no production) is refilled by freight each month, so its storage counts.
+function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h})){const d=s.sites.find(d=>d.id===x.site);got+=(T.haulage&&d&&!d.production?Math.max(d.stock,d.capacity):d?.stock??0)*Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8}return got>=demand*s.rules.monthDays}
 function trainTrim(s,g,p,cost){
  if(!s.trains?.rangeKm||p.problem||p.arrived||p.retreat||!p.segment?.length)return p;const demand=S().demand(s,g);if(!demand)return p;
  const carry=Math.floor(g.stock/demand),at=[g.hex,...p.segment];let spent=0;const steps=[];for(let i=1;i<at.length;i++){spent+=cost(at[i-1],at[i]);steps.push(spent)}
