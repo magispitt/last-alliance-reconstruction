@@ -19,13 +19,14 @@ function scopes(w,{reserves=false}={}){const groups=available(w),owners=new Set(
 function contacts(w){return S().contacts(w.state);}
 // A ruling belongs to one continuing encounter: any journalled change since it was recorded to the
 // formations it covered (movement, split, merge, disband, retreat), an arrival in its hex, or a relation
-// change between their factions ends it for good, even if the old situation later comes back.
+// change between their factions (direct or by any diplomatic agreement) ends it for good, even if the old situation later comes back.
 function rulingUnbroken(s,r){
  if(!Number.isSafeInteger(r.eventIndex)||r.eventIndex>s.events.length)return false;let c;try{c=JSON.parse(r.context)}catch{return false}
  const gs=new Set(c.groups),owners=new Set(c.groups.map(id=>s.groups.find(g=>g.id===id)?.owner).filter(Boolean));for(const x of c.relations??[]){const [a,b]=x.split("|");owners.add(a);owners.add(b)}
  const site=new Set(s.sites.filter(d=>d.hex===r.hex).map(d=>d.id));
  for(const e of s.events.slice(r.eventIndex)){
   if(e.kind==="relation"&&(owners.has(e.a)||owners.has(e.b)))return false;
+  if(e.kind==="diplomacy")return false; // negotiated agreements (truce, join-war, alliance...) can change relations indirectly
   if([e.group,e.into,e.newGroup].some(id=>id&&gs.has(id)))return false;
   if(e.kind==="march"&&(e.traversed??e.path??[]).includes(r.hex)||e.kind==="retreat"&&e.to===r.hex||["form","garrison"].includes(e.kind)&&site.has(e.site))return false}
  return true}
