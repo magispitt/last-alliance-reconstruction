@@ -141,9 +141,10 @@ function draft(w,id,action,refs){manifest(w,id);let x=startDraft(w,id),d=find(x.
 function settle(w,ledger,refs,id,custody,capturePlaces){
  let d=find(w.drafts,id);ok(d?.fates.finalized,"finalize draft first");return order(w,ledger,refs,{kind:"settle",battleId:id,settlement:F.exportSettlement(d.fates),custody,capturePlaces})
 }
-function replay(ledger,refs,w){
- ok(w?.schema==="EVS-player-workspace-v1"&&Array.isArray(w.drafts),"unsupported workspace");let s=S.replay(ledger,refs,w.state),x=select(create(s),w.actor);
+// state: an already proven strategic state (compact saves replay the journal first).
+function replay(ledger,refs,w,state){
+ ok(w?.schema==="EVS-player-workspace-v1"&&Array.isArray(w.drafts),"unsupported workspace");let s=state??S.replay(ledger,refs,w.state),x=select(state?(S.validate(state),{schema:"EVS-player-workspace-v1",state,actor:null,drafts:[]}):create(s),w.actor);
  for(let d of w.drafts){ok(!find(x.drafts,d.id),"duplicate draft");x=startDraft(x,d.id);for(let a of d.actions)x=draft(x,d.id,a,refs)}
- ok(same(x,w),"workspace snapshot/draft journal mismatch");return x
+ ok(state?same({...x,state:null},{...w,state:null}):same(x,w),"workspace snapshot/draft journal mismatch");return x
 }
 module.exports={create,select,order,resourceBatch,lots,map,manifest,battleOrder,ordinaryRequest,tabletopRequest,tactical,startDraft,draft,settle,replay};

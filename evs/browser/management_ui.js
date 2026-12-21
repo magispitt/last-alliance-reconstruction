@@ -53,7 +53,7 @@ function create(host,hooks,store){
  function pageRows(p,rows){let size=40,max=Math.max(0,Math.ceil(rows.length/size)-1);page=Math.min(page,max);let a=put(p,"div");a.className="management-pagination";btn(a,"Previous",()=>{page--;render()},page===0);put(a,"span",rows.length+" records · page "+(page+1)+" / "+(max+1));btn(a,"Next",()=>{page++;render()},page>=max);return rows.slice(page*size,(page+1)*size)}
  const matches=(...values)=>!filter||values.join(" ").toLowerCase().includes(filter.toLowerCase()),own=f=>!faction||f===faction;
  function getModel(){if(cacheW!==w){cacheW=w;cache=model(w)}return cache}
- function checkpoint(key,workspace){return {key,turn:workspace.state.turn,date:date(workspace.state),actor:workspace.actor,orders:workspace.state.events.length,drafts:workspace.drafts.length,savedAt:new Date().toISOString(),document:E.serialize(workspace)}}
+ function checkpoint(key,workspace){return {key,turn:workspace.state.turn,date:date(workspace.state),actor:workspace.actor,orders:workspace.state.events.length,drafts:workspace.drafts.length,savedAt:new Date().toISOString(),document:E.save(workspace)}}
  function pause(){auto=false;epoch++;saveState="Autosave paused; previous checkpoint retained.";if(autoCheck)autoCheck.checked=false}
  function autoWrite(workspace){let generation=epoch,record=checkpoint("autosave",workspace);msg("Autosave pending…");return store.put(record).then(()=>{if(epoch===generation&&auto)msg("Autosaved committed "+record.date+" · "+record.orders+" orders · "+record.drafts+" battle drafts")},e=>{if(epoch===generation){pause();msg("Autosave stopped: "+e.message+". Export a JSON save.")}})}
  function saves(p){
