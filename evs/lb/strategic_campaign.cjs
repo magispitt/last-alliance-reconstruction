@@ -74,7 +74,7 @@ function validate(s){
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(s.roster.lots.every(l=>l.package===undefined||pk.get(l.package)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(s.roster.lots.every(l=>l.package===undefined),"package lot without package record");
- ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP),"invalid supply train settings");
+ ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP),"invalid supply train settings");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
@@ -105,7 +105,11 @@ function create(ledger,options){
 // use for supply, nearest first (its own hex first, at no loss). Route length = hex steps x 12 miles
 // (19,312 m). Train consumption is tallied separately (consumedByTrainsSP); trains do not use the
 // depot-to-depot freight edge capacity, and there is no river or sea haulage here.
-const TRAIN_POLICY="supply-trains-2026-12-20",METRES_PER_HEX=19312;
+// Train haulage (owner decision 2026-12-21: the flat 100,000 SP per edge per month freight cap had no
+// source). With haulage on, depot-to-depot freight pays the same train loss per hex of its path and has
+// no flat monthly cap; rules.edgeFreight is set to HAUL_CAP so every planner sees no edge limit.
+const TRAIN_POLICY="supply-trains-2026-12-20",METRES_PER_HEX=19312,HAUL_CAP=1e12;
+function haulLoss(t,quantity,hexes){return t.trains?.haulage?Math.floor(quantity*t.trains.lossPermillePer100km*hexes*t.trains.metresPerHex/1e8):0}
 function trainSources(s,g){
  const T=s.trains;if(!T||!T.rangeKm)return [];const reach=Math.floor(T.rangeKm*1000/T.metresPerHex);const hexIndex=ix(s.hexes),seen=new Map([[g.hex,0]]),queue=[g.hex],deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],out=[];
  const blocked=new Set(s.blocked.map(a=>[...a].sort().join("|"))),cut=id=>s.groups.some(x=>x.hex===id&&present(s,x)&&hostile(s,g.owner,x.owner))||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===id);
@@ -159,7 +163,8 @@ function applyResource(t,e,z){
  case "freight":{
   live();let a=getD(e.from),b=getD(e.to);ok(a!==b&&supplyFriend(t,a.owner,b.owner)&&!z.siegeSites.has(a.id)&&!z.siegeSites.has(b.id)&&Array.isArray(e.path)&&e.path[0]===a.hex&&e.path.at(-1)===b.hex&&e.path.length>1&&e.path.length-1<=t.rules.freightRange&&new Set(e.path).size===e.path.length&&pos(e.quantity),"invalid supply route");
   for(let [i,h] of e.path.entries()){let x=H(t,h);ok(x&&access(t,a.owner,x,true)&&!(z.occupied.get(h)??[]).some(owner=>hostile(t,a.owner,owner))&&!z.siegeHexes.has(h),"blocked freight corridor");if(i){edge(t,e.path[i-1],h);let k=[e.path[i-1],h].sort().join("|");t.freight[k]=(t.freight[k]??0)+e.quantity;ok(t.freight[k]<=t.rules.edgeFreight,"shared edge freight capacity exceeded")}}
-  stockTransfer(a,b,e.quantity);break
+  // Train haulage: the train eats its share of the cargo on the way; the rest arrives.
+  const lost=haulLoss(t,e.quantity,e.path.length-1);stockTransfer(a,b,e.quantity-lost);if(lost){a.stock-=lost;t.food.consumed+=lost;t.trains.consumedByTrainsSP+=lost}break
  }
  default:throw Error("resource batch requires freight, load or unload");
  }
@@ -300,7 +305,9 @@ function applyOrder(s,ledger,refs,e){
  }
  case "supply-trains":{
   live();ok(e.policy===TRAIN_POLICY&&nat(e.rangeKm)&&e.rangeKm<=400&&nat(e.lossPermillePer100km)&&e.lossPermillePer100km<=1000&&txt(e.evidence),"supply train settings need policy, range 0-400 km, loss per 100 km in permille and the owner's decision");
-  t.trains={policy:TRAIN_POLICY,rangeKm:e.rangeKm,lossPermillePer100km:e.lossPermillePer100km,metresPerHex:METRES_PER_HEX,consumedByTrainsSP:t.trains?.consumedByTrainsSP??0};break
+  ok(e.haulage===undefined||typeof e.haulage==="boolean","haulage must be true or false");
+  const wasHaul=!!t.trains?.haulage;t.trains={policy:TRAIN_POLICY,rangeKm:e.rangeKm,lossPermillePer100km:e.lossPermillePer100km,metresPerHex:METRES_PER_HEX,consumedByTrainsSP:t.trains?.consumedByTrainsSP??0};
+  if(e.haulage){ok(Object.keys(t.freight).length===0||wasHaul,"switch on train haulage at a month start, before this month's freight");t.trains.haulage=true;t.rules.edgeFreight=HAUL_CAP}else if(wasHaul)t.rules.edgeFreight=defaults.edgeFreight;break
  }
  case "split":{
   live();let a=getG(e.group);ok(!localControl(t,a)&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");

@@ -12,7 +12,7 @@
     "deficitFormations": []
    }
   },
-  "ms": 1307
+  "ms": 1461
  },
  {
   "name": "Actual opening: two Mordor formations toward Mount Doom",
@@ -24,7 +24,7 @@
     "months": 6,
     "reason": "",
     "construction": 4,
-    "freight": 14,
+    "freight": 31,
     "mobilized": 0
    },
    "actual": {
@@ -37,7 +37,7 @@
    "target": "Mt Doom 133,14",
    "formations": 2
   },
-  "ms": 7412
+  "ms": 7689
  },
  {
   "name": "Approved opening: Near and Far Harad to Umbar",
@@ -49,18 +49,18 @@
    "withTestGrant": {
     "nearHarad": {
      "forecast": {
-      "outcome": "blocked",
-      "months": 2,
-      "reason": "Projected ration shortages remain under protected supply rules; the plan would strand forces.",
-      "construction": 0,
-      "freight": 0,
+      "outcome": "limit",
+      "months": 12,
+      "reason": "Forecast limit reached (12 months, 60 previews or 120 seconds). No verified arrival date.",
+      "construction": 1,
+      "freight": 88,
       "mobilized": 0
      },
      "actual": {
       "arrived": false,
-      "months": 2,
+      "months": 12,
       "deficit": 0,
-      "reason": "Ration deficit blocks the month: p02b-home-11-002 (241,080 short). Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk"
+      "reason": "limit"
      },
      "match": true
     },
@@ -83,7 +83,7 @@
     }
    }
   },
-  "ms": 7682
+  "ms": 14027
  },
  {
   "name": "Approved opening: 18,000-person Haradrim expedition toward Minas Tirith",
@@ -92,15 +92,15 @@
   "detail": {
    "forecast": {
     "outcome": "limit",
-    "months": 4,
-    "reason": "Forecast limit reached (4 months, 60 previews or 120 seconds). No verified arrival date.",
+    "months": 12,
+    "reason": "Forecast limit reached (12 months, 60 previews or 120 seconds). No verified arrival date.",
     "construction": 2,
-    "freight": 16,
+    "freight": 176,
     "mobilized": 0
    },
    "actual": {
     "arrived": false,
-    "months": 4,
+    "months": 12,
     "deficit": 0,
     "reason": "limit"
    },
@@ -108,13 +108,13 @@
    "target": "Minas Tirith location 119,26",
    "people": 18000,
    "positions": [
-    "p02b-home-11-004@116,57",
-    "p16-harad-8000@120,56"
+    "p02b-home-11-004@117,52",
+    "p16-harad-8000@118,52"
    ],
    "withoutPassage": "stops at once: military passage needed from Native Men of the Southern Westlands",
    "passage": "test grant (transit + supply)"
   },
-  "ms": 7089
+  "ms": 16234
  },
  {
   "name": "Approved opening: specialist Dwarven economy",
@@ -127,16 +127,16 @@
    "formation": "p02b-home-18-001",
    "deficit": 0
   },
-  "ms": 1383
+  "ms": 1351
  },
  {
   "name": "Cancel or modify forecast, save and reopen",
   "criterion": "Committed bytes intact after preview/cancel; portable save validates; same orders give the same result.",
   "status": "PASS",
   "detail": {
-   "bytes": 20709427
+   "bytes": 20709696
   },
-  "ms": 9739
+  "ms": 9920
  },
  {
   "name": "Two opposing armies cross or approach",
@@ -151,7 +151,7 @@
     "PASS earlier spotting must stop advance even when full-month speculative march reaches contact"
    ]
   },
-  "ms": 0
+  "ms": 1
  },
  {
   "name": "One army discovers an unaware enemy",
@@ -194,7 +194,7 @@
     "PASS neutral third party sorted first does not hide actual two-sided contact; listed as bystander"
    ]
   },
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "LB, WotR and SBG tabletop handoffs",
@@ -231,13 +231,13 @@
   "status": "PARTIAL",
   "detail": {
    "nodeMs": {
-    "open": 822,
-    "draftAndForecast": 1001,
-    "advanceMonth": 596
+    "open": 825,
+    "draftAndForecast": 1021,
+    "advanceMonth": 580
    },
    "forecast": "blocked",
    "offline": "Browser run of the extracted offline release is CI workflow evs-step8-browser (browser/browser_smoke.py); not repeated here."
   },
-  "ms": 2419
+  "ms": 2426
  }
 ]

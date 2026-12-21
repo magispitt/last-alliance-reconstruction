@@ -20,4 +20,11 @@ t("an army returning from a far march halts only where trains plus carried food 
  const id="p02d-valueMicro-home-36-001",home=by(base.state.groups,id).hex;const leg=(w,target)=>{let cur=P.draft(w,{scope:"faction:Northmen",ids:[id],target,radius:0,kind:"march"}).next;
   for(let i=0;i<6&&by(cur.state.groups,id).hex!==target;i++){const x=P.advance(cur,{budget:120});assert(!x.stop,x.stopReason);cur=x.next}assert.equal(by(cur.state.groups,id).hex,target);return cur};
  const back=leg(leg(base,"136,-41"),home);assert(back.state.turn<=6)});
+t("train haulage (owner 2026-12-21): depot freight has no flat edge cap and loses the train's share per hex",()=>{
+ const S=E.context().S,w=E.order(base,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"Owner decision 2026-12-21",reason:"M2 close"});
+ assert.equal(w.state.rules.edgeFreight,1e12);const a=by(w.state.sites,"p02c-117,62"),b=by(w.state.sites,"p02c-110,71"),r=S.route(w.state,"Near Harad",a.hex,b.hex,{});assert(r&&r.path.length-1<=w.state.rules.freightRange);
+ const q=250000,hexes=r.path.length-1,lost=Math.floor(q*100*hexes*19312/1e8),v=E.order(w,{kind:"freight",from:a.id,to:b.id,quantity:q,path:r.path,reason:"M2 close"});
+ assert.equal(by(v.state.sites,b.id).stock-b.stock,q-lost);assert.equal(a.stock-by(v.state.sites,a.id).stock,q);assert.equal(v.state.trains.consumedByTrainsSP-w.state.trains.consumedByTrainsSP,lost);
+ const capped=E.order(base,{kind:"freight",from:a.id,to:b.id,quantity:50000,path:r.path,reason:"M2 close"});assert.throws(()=>E.order(capped,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"x",reason:"x"}),/month start/);
+ const s=E.serialize(v);assert.equal(E.serialize(E.resume(s)),s)});
 console.log(n+" M2 close-out checks passed");

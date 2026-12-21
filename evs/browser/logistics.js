@@ -7,7 +7,7 @@ const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],edge=(a,b)=>[a,b].sort().jo
 function rel(s,a,b){return a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral"}
 function buildRight(s,a,b){return S().constructionFriend(s,a,b)}
 function supply(s,a,b){return rel(s,a,b)==="allied"||rel(s,a,b)!=="hostile"&&s.permissions.some(p=>p.actor===a&&p.owner===b&&p.supply)}
-function defaults(s){return {schema:"EVS-logistics-plan-v1",enabled:false,build:false,split:false,infrastructureFirst:true,repairBuilders:true,stagger:true,fairRations:true,autoReplan:true,holdDeficit:true,targetDays:60,reserveDays:30,relayCapacity:s.rules.edgeFreight,stageEdges:3,contributors:[],priorities:[],policies:[],nextPolicy:1,projects:[],nextProject:1}}
+function defaults(s){return {schema:"EVS-logistics-plan-v1",enabled:false,build:false,split:false,infrastructureFirst:true,repairBuilders:true,stagger:true,fairRations:true,autoReplan:true,holdDeficit:true,targetDays:60,reserveDays:30,relayCapacity:Math.min(s.rules.edgeFreight,100000),stageEdges:3,contributors:[],priorities:[],policies:[],nextPolicy:1,projects:[],nextProject:1}}
 function data(w){return w.logistics??defaults(w.state)}
 function validate(s,p){
  ok(p?.schema==="EVS-logistics-plan-v1"&&typeof p.enabled==="boolean"&&typeof p.build==="boolean"&&(p.split===undefined||typeof p.split==="boolean")&&(p.infrastructureFirst===undefined||typeof p.infrastructureFirst==="boolean")&&["repairBuilders","stagger","fairRations","autoReplan","instantRelays"].every(k=>p[k]===undefined||typeof p[k]==="boolean")&&(p.holdDeficit===undefined||typeof p.holdDeficit==="boolean")&&nat(p.targetDays)&&p.targetDays>=s.rules.monthDays&&p.targetDays<=360&&nat(p.reserveDays)&&p.reserveDays<=360&&(p.stageEdges===undefined||nat(p.stageEdges)&&p.stageEdges>=1&&p.stageEdges<=6)&&nat(p.relayCapacity)&&p.relayCapacity>0&&p.relayCapacity<=100000000,"Invalid logistics settings");
@@ -186,10 +186,12 @@ function ensureRelay(w,g,x,results,issues){
   if(job){if(job.group===g.id||by(s.groups,job.group)?.hex===g.hex)return w;
    // The original builder left: a formation now on the site takes over the work done so far.
    return {...w,logistics:{...p,building:p.building.map(b=>b.hex===g.hex?{...b,group:g.id,owner:g.owner,lastTurn:Math.max(b.lastTurn,s.turn),fromDay:b.lastTurn>s.turn?b.fromDay:g.marchDays}:b)}};}
-  const people=builders(s,g),need=buildDays(people,p.relayCapacity);
+  // With train haulage (no flat edge cap) a relay is sized to hold a month for the owner's formations on the hex.
+  const local=sum(s.groups.filter(a=>a.hex===g.hex&&a.owner===g.owner),a=>z.gDem(a))*s.rules.monthDays,capacity=s.trains?.haulage?Math.max(p.relayCapacity,Math.min(1e8,Math.ceil(local/BUILD.module)*BUILD.module)):p.relayCapacity;
+  const people=builders(s,g),need=buildDays(people,capacity);
   if(need===null){issues.push(g.id+": needs at least "+BUILD.perModule+" people to build a relay at "+g.hex);return w}
-  results.push("Started building a relay at "+g.hex+": "+Math.ceil(p.relayCapacity/BUILD.module)+" module(s), "+people.toLocaleString("en-CA")+" builders from "+g.id+", "+need+" days on site");
-  return {...w,logistics:{...p,building:[...(p.building??[]),{hex:g.hex,group:g.id,owner:g.owner,capacity:p.relayCapacity,need,days:0,startTurn:s.turn,lastTurn:s.turn,fromDay:g.marchDays}]}};
+  results.push("Started building a relay at "+g.hex+": "+Math.ceil(capacity/BUILD.module)+" module(s), "+people.toLocaleString("en-CA")+" builders from "+g.id+", "+need+" days on site");
+  return {...w,logistics:{...p,building:[...(p.building??[]),{hex:g.hex,group:g.id,owner:g.owner,capacity,need,days:0,startTurn:s.turn,lastTurn:s.turn,fromDay:g.marchDays}]}};
  }
  let gid="relay-"+g.hex.replace(",","-"),n=1;while(by(s.sites,gid))gid="relay-"+g.hex.replace(",","-")+"-"+n++;
  if(job)w={...w,logistics:{...p,building:p.building.filter(b=>b.hex!==g.hex)}};

@@ -12,7 +12,7 @@ owner-approved supply trains on (100 km, 10% per 100 km). It writes `results.jso
   historical`), recorded as ordinary permission orders. No snapshot is edited.
 
 ## Result (2026-12-21)
-10 pass, 2 genuine blockers, 1 partial, 0 fail.
+10 pass, 2 blockers, 1 partial, 0 fail (with train haulage on).
 
 | Scenario | Result |
 |---|---|
@@ -26,17 +26,15 @@ owner-approved supply trains on (100 km, 10% per 100 km). It writes `results.jso
 | Performance and offline | PARTIAL: node timings recorded; the offline browser run is CI workflow `evs-step8-browser`. |
 
 ## The two blockers
-Both marches now stop at once as a strategic decision when military passage is missing (they used to
-wait out the 12-month limit). With a test grant of transit and supply:
+Both marches stop at once as a strategic decision when military passage is missing. The runner then
+uses a labelled test grant of transit, supply and construction rights.
 
-- **Umbar.** The route and the target belong to the Native peoples of future Umbar. Near Harad reaches
-  101,80 (Far Harad 113,84) in month 1, fed by the natives' own depot. That depot is then drawn down by
-  its own garrison, the army eats its carried food, and month 2 is short (241,080 / 396,570 SP).
-  Harad's own depots are out of train range.
-- **Minas Tirith location.** 36 hexes, 30 of them in Native Men of the Southern Westlands land. The two
-  formations (18,000) hold at 116,57, the last hex their own depots' trains reach. No forward relay can be
-  provisioned: a new relay fills only by freight, capped at 100,000 SP per edge per month (the provisional,
-  unsourced Dec 12 rule), against roughly 540,000 SP a month for 18,000 people.
+Owner decision 2026-12-21: depot freight now uses train haulage (about 1.93% of the cargo per hex, no
+flat 100,000 SP per edge per month cap). The runner uses it by default; `--cap` keeps the old cap.
 
-Both are physical outcomes of the current rules, not engine faults. The binding rule is the flat freight
-cap between depots, which predates the approved supply-train model.
+- **Minas Tirith location (18,000).** With haulage, the two formations reach 117,52 and 118,52, build
+  relays sized to a month's food, and are kept fed there by monthly freight. They do not move on: the
+  planner will not leave a train-fed relay for the next berth when the next berth is beyond its own
+  depots' train range and carried food. This is the next engine fix (leapfrogging relays).
+- **Umbar.** Near Harad builds one relay and is then held the same way; Far Harad starves in month 2 at
+  113,84 because the natives' depot it hopped to is drawn down by its own garrison.

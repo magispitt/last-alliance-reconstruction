@@ -5,10 +5,12 @@
 // Usage: node evs/runs/p16/run.cjs [--quick]   (--quick skips the subprocess gate scripts)
 // Writes results.json and report.md next to this file. Nothing here edits a snapshot.
 const H=require("../m3-m4-gate/common.cjs"),F=require("../m3-m4-gate/fixtures.cjs"),cp=require("node:child_process");
-const {fs,path,assert,E,P,Cmd,L,S,base,baseBytes,by,sum,group,lots,order,replay,conserved}=H;
+const {fs,path,assert,E,P,Cmd,L,S,by,sum,group,lots,order,replay,conserved}=H;
+// Owner decision 2026-12-21: depot freight uses train haulage (no flat edge cap). --cap keeps the old 100k cap.
+const cap=process.argv.includes("--cap"),base=cap?H.base:E.order(H.base,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"Owner decision 2026-12-21: depot freight hauled by trains, no flat cap",reason:"P16 runner"}),baseBytes=E.serialize(base);
 // Scenario-only passage grant, recorded as an order with evidence; it is a labelled test assumption,
 // not a claim that the S.A. 1693 holders of these places granted passage.
-const grant=(w,actor,owner)=>E.order(w,{kind:"permission",actor,owner,transit:true,supply:true,reason:"P16 scenario assumption",evidence:"P16 runner: test passage grant, not historical"});
+const grant=(w,actor,owner)=>E.order(w,{kind:"permission",actor,owner,transit:true,supply:true,construction:true,reason:"P16 scenario assumption",evidence:"P16 runner: test passage grant, not historical"});
 const quick=process.argv.includes("--quick"),TE="Hardware moved by the formation's own crews and draught teams (P16 runner)";
 const POI={doom:"133,14",umbar:"104,85",minasTirith:"119,26"};// runs/p02c/poi-audit.csv poi-175, poi-120, poi-137
 const rows=[];
@@ -42,13 +44,13 @@ scenario("Actual opening: two Mordor formations toward Mount Doom","Shared route
 scenario("Approved opening: Near and Far Harad to Umbar","Mobilisation from actual lots; food and lawful passage verified; no fabricated resources.",()=>{
  // Without passage the march must stop at once as a decision; with a labelled test grant the logistics are measured.
  const lawful=leg(base,"Near Harad",["p02b-home-11-002"],POI.umbar,3);assert(!lawful.arrived&&lawful.months===0&&/strategic decision/.test(lawful.reason),"passage-denied march did not stop as a decision: "+lawful.reason);
- const U="Native peoples of future Umbar",n=leg(grant(base,"Near Harad",U),"Near Harad",["p02b-home-11-002"],POI.umbar,4),f=leg(grant(base,"Far Harad",U),"Far Harad",["p02b-home-12-002"],POI.umbar,4);for(const x of [n,f])if(x.w)check(x.w);
+ const U="Native peoples of future Umbar",n=leg(grant(base,"Near Harad",U),"Near Harad",["p02b-home-11-002"],POI.umbar,12),f=leg(grant(base,"Far Harad",U),"Far Harad",["p02b-home-12-002"],POI.umbar,12);for(const x of [n,f])if(x.w)check(x.w);
  const a=verdict(n),b=verdict(f);return {status:a.status===b.status?a.status:a.status==="FAIL"||b.status==="FAIL"?"FAIL":"BLOCKER",detail:{target:"Umbar "+POI.umbar,withoutPassage:"stops at once: military passage needed from "+U,withTestGrant:{nearHarad:a.detail,farHarad:b.detail}}}
 });
 scenario("Approved opening: 18,000-person Haradrim expedition toward Minas Tirith","Pelennor-inspired benchmark (not canonical): SP from unified outputs; forecast construction, stock and travel; actual march or genuine blockers.",()=>{
  const lawful=leg(base,"Near Harad",["p02b-home-11-004"],POI.minasTirith,3);assert(/strategic decision/.test(lawful.reason),"passage-denied march did not stop: "+lawful.reason);
  let w=F.splitFoot(grant(base,"Near Harad","Native Men of the Southern Westlands"),"p02b-home-11-005","p16-harad-8000",8000);const ids=["p02b-home-11-004","p16-harad-8000"],people=sum(ids.flatMap(id=>lots(w,id)),l=>l.quantity);assert.equal(people,18000);
- const x=leg(w,"Near Harad",ids,POI.minasTirith,4),at=ids.map(id=>id+"@"+group(x.w,id)?.hex);if(x.w)check(x.w);return verdict(x,{target:"Minas Tirith location "+POI.minasTirith,people,positions:at,withoutPassage:"stops at once: military passage needed from Native Men of the Southern Westlands",passage:"test grant (transit + supply)"})
+ const x=leg(w,"Near Harad",ids,POI.minasTirith,12),at=ids.map(id=>id+"@"+group(x.w,id)?.hex);if(x.w)check(x.w);return verdict(x,{target:"Minas Tirith location "+POI.minasTirith,people,positions:at,withoutPassage:"stops at once: military passage needed from Native Men of the Southern Westlands",passage:"test grant (transit + supply)"})
 });
 scenario("Approved opening: specialist Dwarven economy","Provisioning derives from unified economic value, not a cereal-only veto; conservation and transport limits remain.",()=>{
  const x0=P.advance(base,{budget:120}),w=x0.next,acc=w.state.military.accounts.find(a=>a.owner==="Khazad-dûm"),g=group(w,"p02b-home-18-001");check(w);
@@ -84,9 +86,9 @@ scenario("Performance and offline user test","Main workflow usable offline; repo
  const t0=Date.now(),w=E.open("p02f-v2"),open=Date.now()-t0,t1=Date.now(),d=P.draft(w,{scope:"faction:Mordor",ids:["p02b-home-27-001"],target:POI.doom,radius:0,kind:"march",transportEvidence:TE}),f=P.forecast(d.next,d.id,{months:6}),fc=Date.now()-t1,t2=Date.now();P.advance(d.next,{budget:120});const adv=Date.now()-t2;
  return {status:"PARTIAL",detail:{nodeMs:{open,draftAndForecast:fc,advanceMonth:adv},forecast:f.outcome,offline:"Browser run of the extracted offline release is CI workflow evs-step8-browser (browser/browser_smoke.py); not repeated here."}}
 });
-assert.equal(E.serialize(base),baseBytes,"runner changed the base opening");
+assert.equal(E.serialize(base),baseBytes,"runner changed the base opening");assert.equal(E.serialize(H.base),H.baseBytes);
 fs.writeFileSync(path.join(__dirname,"results.json"),JSON.stringify(rows,null,1)+"\n");
-const md=["# P16 acceptance run","",`Opening: P02F v2, supply trains on (100 km, 10% per 100 km). ${new Date().toISOString().slice(0,10)}.`,"","| Scenario | Status | Key result | ms |","|---|---|---|---:|",
+const md=["# P16 acceptance run","",`Opening: P02F v2, supply trains on (100 km, 10% per 100 km)${cap?", old 100k/edge freight cap":", depot freight by train haulage (no flat cap)"}. ${new Date().toISOString().slice(0,10)}.`,"","| Scenario | Status | Key result | ms |","|---|---|---|---:|",
  ...rows.map(r=>`| ${r.name} | ${r.status} | ${JSON.stringify(r.detail??"").replace(/\|/g,"/").slice(0,220)} | ${r.ms} |`)];
 fs.writeFileSync(path.join(__dirname,"report.md"),md.join("\n")+"\n");
 const n=s=>rows.filter(r=>r.status===s).length;console.log(`\n${rows.length} scenarios: ${n("PASS")} pass, ${n("BLOCKER")} blocker, ${n("PARTIAL")} partial, ${n("FAIL")} fail, ${n("NOT RUN")} not run`);
