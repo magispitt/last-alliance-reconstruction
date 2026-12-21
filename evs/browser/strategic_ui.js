@@ -279,7 +279,7 @@ function refresh(reset=false){
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
 for(const m of M.modes){let b=button(M.labels[m].replace("Territorial control","Political").replace("Diplomatic relations","Diplomatic").replace("Military forces","Military").replace("Settlement production","Economic").replace("Supply and freight","Logistics"),()=>selectMapMode(m));b.setAttribute("aria-pressed",String(m===mode));el("modes").append(b)}
 for(const key of Object.keys(workspaces))el("ws-"+key).addEventListener("click",()=>setWorkspace(key));
-el("ws-advanced").addEventListener("click",()=>{showAdvanced(!advanced);if(!advanced&&ADVANCED.includes(workspace))setWorkspace("command","command")});showAdvanced(advanced);
+el("ws-advanced").addEventListener("click",()=>{const on=!advanced;if(!on&&ADVANCED.includes(workspace))setWorkspace("command","command");showAdvanced(on)});showAdvanced(advanced);
 for(const key of Object.keys(panes))el("pane-"+key).addEventListener("click",()=>setPane(key));
 el("map-toggle").addEventListener("click",()=>{mapHidden=!mapHidden;dockHidden=false;shell()});
 el("dock-toggle").addEventListener("click",()=>{dockHidden=!dockHidden;mapHidden=false;shell()});
@@ -301,12 +301,12 @@ function runPreview(){perform(()=>{
  msg(r.event.kind==="spotted"?"Run stopped: an enemy formation was spotted - review Intelligence, then commit.":r.event.kind==="arrival"?"Run reached an arrival - review and commit.":r.event.kind==="contact"?"Run stopped at hostile contact - commit to open the battle desk.":"Run stopped: "+r.event.text);
 })}
 function advancePreview(){perform(()=>{
- if(root.EVSPlay){const budget=Number(el("preview-budget")?.value)===1000?1000:120,r=root.EVSPlay.advance(w,{budget});if(r.next===w){if(r.contact)openContact(r.contact);else {setWorkspace("command","command");commands.report(r);msg(r.stopReason??"Campaign unchanged; review blockers.")}return}trial=r.next;pendingContact=r.contact??null;el("order-summary").textContent=root.EVSPlay.summary(w,r);el("order-summary").hidden=false;if(r.advanced)setWorkspace("management","records");else setWorkspace("command","command");msg(r.stop?"Campaign interrupted — review the proposed orders and blockers.":"Review and commit the next campaign month.");return}
+ if(root.EVSPlay){const budget=Number(el("preview-budget")?.value)===1000?1000:120,r=root.EVSPlay.advance(w,{budget});if(r.next===w){if(r.contact)openContact(r.contact);else {setWorkspace("command","command");commands.report(r);msg(r.stopReason??"Campaign unchanged; review blockers.")}return}trial=r.next;pendingContact=r.contact??null;el("order-summary").textContent=root.EVSPlay.summary(w,r);el("order-summary").hidden=false;if(r.advanced&&advanced)setWorkspace("management","records");else setWorkspace("command","command");msg(r.stop?"Campaign interrupted — review the proposed orders and blockers.":"Review and commit the next campaign month.");return}
  const r=root.EVSLogistics.run(w);
  let month,stop=null;const named=r.risk?.length?" Short of food: "+r.risk.slice(0,8).map(x=>x.id+" ("+M.fmt(x.gap)+" missing)").join(", ")+(r.risk.length>8?" and "+(r.risk.length-8)+" more":"")+". Open Alerts to jump to each.":"";if(r.stop){if(!r.commands)throw Error((r.stopReason??"Supply preview stopped without progress")+named);month=r.next;stop=(r.stopReason??"Logistics preview stopped")+named;}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
  trial=month;const commandText=r.commands||r.issues.length?root.EVSCommand.summary(r)+"\n\n":"";
  el("order-summary").textContent=commandText+(stop?"Month not advanced: "+stop+"\nCommit the proposed orders to resolve the interruption.":root.EVSOrders.summarize(r.next,trial));el("order-summary").hidden=false;
- if(stop)setWorkspace("command","command");else setWorkspace("management","records");
+ if(stop||!advanced)setWorkspace("command","command");else setWorkspace("management","records");
  msg(stop?"Campaign interrupted — preview executed orders; month not advanced.":"Preview only — review the operations and month report, then commit or cancel.");
 })}
 el("advance").addEventListener("click",()=>{

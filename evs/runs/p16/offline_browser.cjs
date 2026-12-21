@@ -24,7 +24,7 @@ async function main(){
   const waitStatus=re=>page.waitForFunction(re=>new RegExp(re).test(document.getElementById("status").textContent),re,{timeout:180000});
   const click=async s=>{await $(s).click();await clean()};
   const shot=n=>page.screenshot({path:path.join(n==="03-arrived"?out:tmp,n+".png")});
-  const exportSave=async n=>{const dp=page.waitForEvent("download");await $("#save").click();const d=await dp;const p=path.join(tmp,n+".json");await d.saveAs(p);return page.evaluate(t=>EVS.serialize(EVS.resume(t)),fs.readFileSync(p,"utf8"))};
+  const exportSave=async n=>{const dp=page.waitForEvent("download");await $("#save").click();const d=await dp;const p=path.join(tmp,n+".json");await d.saveAs(p);return fs.readFileSync(p,"utf8")},expand=t=>page.evaluate(x=>EVS.serialize(EVS.resume(x)),t);
   const advance=async()=>{const t=performance.now();await click("#advance");await page.waitForFunction(()=>document.getElementById("advance").getAttribute("aria-busy")!=="true",{},{timeout:180000});await clean();const text=await $("#order-summary").innerText();return {seconds:(performance.now()-t)/1000,text}};
   times.bootSeconds=await open();check("Extracted offline release boots from disk in real Chromium",await $("#start").isEnabled());
   await $("#opening-choice").selectOption("p02f-v3");if(!await $("#trains-choice").isChecked())await $("#trains-choice").check();
@@ -36,11 +36,12 @@ async function main(){
   await page.waitForSelector("#preview-tray",{state:"visible"});times.forecastSeconds=(performance.now()-t)/1000;
   const forecast=await $("#order-summary").innerText();check("Forecast shows an arrival for the Mordor march",/arriv/i.test(forecast));await shot("02-forecast");
   await click("#confirm");const months=[];let arrived=false;
-  for(let i=0;i<8&&!arrived;i++){const r=await advance();months.push(r.seconds);await click("#confirm");const w=JSON.parse(await exportSave("month-"+i));arrived=w.state.groups.find(g=>g.id===ARMY)?.hex===DOOM}
+  for(let i=0;i<8&&!arrived;i++){const r=await advance();months.push(r.seconds);await click("#confirm");const w=JSON.parse(await expand(await exportSave("month-"+i)));arrived=w.state.groups.find(g=>g.id===ARMY)?.hex===DOOM}
   times.monthSeconds=months;check("Army reaches Mount Doom through the page's own controls",arrived);await shot("03-arrived");
   const saved=await exportSave("final");await page.close();times.reopenSeconds=await open();
   t=performance.now();const p=path.join(tmp,"reimport.json");fs.writeFileSync(p,saved);await $("#load").setInputFiles(p);await waitStatus("Save replayed and loaded|Import failed");await clean();times.importSeconds=(performance.now()-t)/1000;
-  check("Exported save reopens in a fresh page and replays byte for byte",await exportSave("reexported")===saved);
+  const head=JSON.parse(saved);check("Export is a compact save that names its opening and omits the map",head.schema==="EVS-save-v2"&&head.opening==="p02f-v3"&&!("genesis" in head)&&!("state" in head)&&saved.length<500000);
+  check("Compact save file reopens in a fresh page and re-exports byte for byte",await exportSave("reexported")===saved);
   check("No network request left the machine",blocked.length===0);check("No uncaught page errors",errors.length===0);
  }finally{fs.writeFileSync(path.join(out,"result.json"),JSON.stringify({sourceCommit:sha,browser:browser.version(),checks,times,blocked,errors},null,1)+"\n");await browser.close();fs.rmSync(tmp,{recursive:true,force:true})}
  console.log("RESULT "+JSON.stringify({checks:checks.length,times}));

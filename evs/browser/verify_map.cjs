@@ -54,10 +54,13 @@ async function verify(files){
  ids.actor.value="Mordor";await ids.actor.event("change");flush();ok("faction control binds reference and blocks month commit",ids.reference.value==="Mordor"&&ids.advance.disabled);
  ids.actor.value="";await ids.actor.event("change");flush();ok("referee re-enables month preview",!ids.advance.disabled);
  ids.reference.value="Lindon";await ids.reference.event("change");flush();ok("independent referee diplomatic reference",ids.reference.value==="Lindon");
+ if(ids["ws-advanced"].textContent!=="Advanced"){await ids["ws-advanced"].click();flush()}
  await ids.advance.click();flush();ok("month preview shows April and commit controls",ids.date.textContent.includes("PREVIEW")&&ids.date.textContent.includes("April")&&!ids.confirm.disabled);
  await ids.save.click();ok("save during preview exports authoritative March",root.EVS.resume(blob.text).state.turn===0&&downloads[0]==="EVS-turn-0.json");
  await ids.cancel.click();flush();ok("cancel returns March",ids.date.textContent.includes("March")&&!ids.date.textContent.includes("PREVIEW"));
  await ids.advance.click();await ids.confirm.click();flush();ok("commit advances April",ids.date.textContent.includes("April")&&!ids.date.textContent.includes("PREVIEW"));
+ok("ordinary month preview and commit keep Advanced off",ids["ws-management"].hidden===true&&ids["ws-advanced"].textContent==="Advanced");
+ await ids["ws-advanced"].click();await ids["ws-management"].click();flush();await ids["ws-advanced"].click();flush();ok("hiding Advanced from an advanced workspace hides every advanced tab",["military","diplomacy","economy","management"].every(k=>ids["ws-"+k].hidden===true));
  await ids.save.click();const saved=blob.text;ok("committed export advances turn",root.EVS.resume(saved).state.turn===1);
  ids.load.files=[{text:async()=>saved}];await ids.load.event("change");flush();ok("import exact workspace returns April",ids.date.textContent.includes("April")&&ids.status.textContent.includes("replayed"));
  ids.load.files=[{text:async()=>"{bad"}];await ids.load.event("change");flush();ok("invalid import retains campaign",ids.date.textContent.includes("April")&&ids.status.textContent.includes("Import failed"));
