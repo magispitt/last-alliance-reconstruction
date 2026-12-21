@@ -1104,6 +1104,17 @@ function issue(s,active){
  }
  m.lastIssueTurn=s.turn+1;
 }
+// The provisions issue() would convert this month, without changing anything: monthly SP plus
+// previously saved balance, less any approved purchase still owed, up to free storage.
+function forecast(s,active){
+ const out=new Map();
+ for(const a of s.military.accounts){
+  const d=s.sites.find(x=>x.id===a.site);if(!(d?.owner===a.owner&&active(d,a.owner)))continue;
+  const balance=a.balanceSP+a.monthlySP-(a.firstIssueDebitSP-a.purchaseSP);
+  out.set(d.id,(out.get(d.id)??0)+Math.max(0,Math.min(balance,d.capacity-d.stock)));
+ }
+ return out;
+}
 function constructionCost(capacity){return MODULE_PRICE*Math.ceil(capacity/MODULE)}
 function payConstruction(s,owner,capacity,active){
  const price=constructionCost(capacity),a=s.military.accounts.filter(x=>x.owner===owner&&active(s.sites.find(d=>d.id===x.site),owner));
@@ -1124,7 +1135,7 @@ function validate(s){
  ok(s.sites.every(d=>m.accounts.some(a=>a.site===d.id)||d.production===0),"unauthorised production");
  return true;
 }
-api={create,issue,payConstruction,constructionCost,validate};
+api={create,issue,forecast,payConstruction,constructionCost,validate};
 
 return api;
 })();
@@ -1273,6 +1284,11 @@ function trainDraw(s,g,gap,stockOf,debit){
 function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain]}
 function locked(s,g){return s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))}
 function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===g.hex)||s.sites.some(d=>d.hex===g.hex&&(d.fort>0||defended(s,d))&&hostile(s,g.owner,d.owner))}
+// Food each depot will produce at the next month end, exactly as end-month issues it.
+function issueForecast(s){
+ if(s.military)return Military.forecast(s,(d,owner)=>activeSite(s,d,owner));
+ return new Map(s.sites.filter(d=>!besieged(s,d.id)&&activeSite(s,d,d.owner)).map(d=>[d.id,Math.min(d.production,d.capacity-d.stock)]));
+}
 function activeSite(s,d,owner){return d&&d.owner===owner&&!contacts(s).some(c=>c.hex===d.hex)&&!besieged(s,d.id)&&!s.groups.some(g=>g.hex===d.hex&&present(s,g)&&hostile(s,owner,g.owner))}
 // Freeze only deep copies, never mutate or freeze a caller-owned input. Unchanged immutable geometry/genesis can safely be reused between order snapshots.
 const trustedFrozen=new WeakSet();
@@ -1622,7 +1638,7 @@ function replay(ledger,refs,doc){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();

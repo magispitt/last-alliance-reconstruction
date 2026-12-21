@@ -115,19 +115,19 @@ function plan(s,g,o){
  if(!txt(o.transportEvidence)&&s.roster.lots.some(l=>l.place==="group:"+g.id&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
  const trained=!!s.trains?.rangeKm,fedMemo=new Map(),fed=(h,left)=>{const k=h+"|"+left;if(!fedMemo.has(k))fedMemo.set(k,trainFed(s,g,h,left));return fedMemo.get(k)};
  const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:Math.max(f.rest,15));
- let p=f.path,waypoint=f.stage,legDays=f.days;
+ let p=f.path,waypoint=f.stage,legDays=f.days,trainHop=false;
  if(need>foodDays){
   if(!o.autoLoad)return {...f,problem:"Carried food insufficient for a provisioned leg; enable local resupply or load in Advanced Orders.",foodDays};
   // Supply trains: hop to the farthest hex on the route, within carried food, that a train can feed.
   const hop=trained?(()=>{for(let j=f.path.length-1;j>0;j--){const q=f.path.slice(0,j+1);{const t=timing(s,g,q,f.tree.cost).days;if(t<=foodDays&&fed(f.path[j],foodDays-t))return q}}return null})():null;
-  if(hop){p=hop;waypoint=hop.at(-1);legDays=timing(s,g,p,f.tree.cost).days}else{
+  if(hop){p=hop;waypoint=hop.at(-1);legDays=timing(s,g,p,f.tree.cost).days;trainHop=true}else{
   const candidates=s.sites.filter(d=>d.hex!==g.hex&&d.hex!==f.stage&&d.stock>=demand*10&&supply(s,g.owner,d.owner)&&!f.z.contacts.has(d.hex)&&!f.z.sieges.has(d.hex)&&distance(d.hex,f.stage)<distance(g.hex,f.stage)).map(d=>({d,p:f.tree.path(d.hex)})).filter(x=>x.p&&timing(s,g,x.p,f.tree.cost).days<=foodDays).sort((a,b)=>distance(a.d.hex,f.stage)-distance(b.d.hex,f.stage)||f.tree.ds.get(a.d.hex)-f.tree.ds.get(b.d.hex));
   if(!candidates.length)return {...f,problem:"Supply gap: needs "+need+" ration-days for the destination, carries "+foodDays+"; no nearer stocked eligible depot in range.",foodDays};
   p=candidates[0].p;waypoint=candidates[0].d.hex;legDays=timing(s,g,p,f.tree.cost).days}
  }
  const segment=[];let spent=0,budget=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays,foodDays);
  for(let i=1;i<p.length;i++){let c=f.tree.cost(p[i-1],p[i]);if(c+spent>budget)break;spent+=c;segment.push(p[i])}
- return {...f,foodDays,segment,spent,waypoint,legDays,problem:segment.length?null:"Movement or carried food exhausted for this month."}
+ return {...f,foodDays,segment,spent,waypoint,legDays,trainHop,problem:segment.length?null:"Movement or carried food exhausted for this month."}
 }
 function eligibleFoot(s,d){let cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));return s.roster.lots.filter(l=>{let c=cs.get(l.cohortId);return l.place==="site:"+d.id&&l.owner===d.owner&&l.status==="inactive"&&!l.package&&c?.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1))})}
 function reserveCapacity(s,d){return Math.max(0,Math.min(d.recruitCap-d.recruited,eligibleFoot(s,d).reduce((n,l)=>n+l.quantity,0)))}

@@ -27,6 +27,17 @@ function issue(s,active){
  }
  m.lastIssueTurn=s.turn+1;
 }
+// The provisions issue() would convert this month, without changing anything: monthly SP plus
+// previously saved balance, less any approved purchase still owed, up to free storage.
+function forecast(s,active){
+ const out=new Map();
+ for(const a of s.military.accounts){
+  const d=s.sites.find(x=>x.id===a.site);if(!(d?.owner===a.owner&&active(d,a.owner)))continue;
+  const balance=a.balanceSP+a.monthlySP-(a.firstIssueDebitSP-a.purchaseSP);
+  out.set(d.id,(out.get(d.id)??0)+Math.max(0,Math.min(balance,d.capacity-d.stock)));
+ }
+ return out;
+}
 function constructionCost(capacity){return MODULE_PRICE*Math.ceil(capacity/MODULE)}
 function payConstruction(s,owner,capacity,active){
  const price=constructionCost(capacity),a=s.military.accounts.filter(x=>x.owner===owner&&active(s.sites.find(d=>d.id===x.site),owner));
@@ -47,4 +58,4 @@ function validate(s){
  ok(s.sites.every(d=>m.accounts.some(a=>a.site===d.id)||d.production===0),"unauthorised production");
  return true;
 }
-module.exports={create,issue,payConstruction,constructionCost,validate};
+module.exports={create,issue,forecast,payConstruction,constructionCost,validate};

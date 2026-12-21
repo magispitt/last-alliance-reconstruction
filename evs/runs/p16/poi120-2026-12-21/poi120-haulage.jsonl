@@ -1,120 +1,120 @@
-{"id":"Blue Mountains Dwarves/18,10/concentrate/25,8","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":5084}
-{"id":"Dorwinion/146,-15/concentrate/160,-29","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":4283}
-{"id":"Eregion/72,21/concentrate/75,23","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":5942}
-{"id":"Eregion/72,21/concentrate/76,18","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":5546}
-{"id":"Eregion/72,21/concentrate/76,19","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":3716}
-{"id":"Eregion/72,21/concentrate/79,13","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":4463}
-{"id":"Far Harad/101,81/concentrate/121,80","out":{"ok":true,"months":10,"reason":""},"back":{"ok":true,"months":8,"reason":""},"pass":true,"ms":45434}
-{"id":"Greenwood/110,-29/concentrate/121,-29","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":13,"reason":""},"pass":true,"ms":29664}
-{"id":"Greenwood/110,-29/concentrate/132,-35","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":9,"reason":""},"pass":true,"ms":20494}
-{"id":"Greenwood/110,-29/concentrate/133,-27","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":10,"reason":""},"pass":true,"ms":27266}
-{"id":"Greenwood/110,-29/concentrate/135,-40","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":17,"reason":""},"pass":true,"ms":39293}
-{"id":"Greenwood/110,-29/concentrate/137,-36","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":18,"reason":""},"pass":true,"ms":41652}
-{"id":"Hostile Mountain Men/100,27/concentrate/104,27","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":8821}
-{"id":"Hostile Mountain Men/100,27/concentrate/105,27","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":6730}
-{"id":"Hostile Mountain Men/100,27/concentrate/107,26","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":9484}
-{"id":"Hostile Mountain Men/100,27/concentrate/91,38","out":{"ok":false,"months":12,"reason":"limit"},"pass":false,"ms":14527}
-{"id":"Hostile Mountain Men/100,27/concentrate/95,36","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2486}
-{"id":"Hostile Mountain Men/100,27/concentrate/98,34","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2935}
-{"id":"Hostile Mountain Men/76,28/concentrate/80,30","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2467}
-{"id":"Hostile Mountain Men/76,28/concentrate/81,26","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2284}
-{"id":"Iron Hills Orcs/135,-51/concentrate/135,-51","out":{"ok":true,"months":0,"reason":""},"back":{"ok":true,"months":0,"reason":""},"pass":true,"ms":16}
-{"id":"Khand/162,23/concentrate/203,0","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":60813}
-{"id":"Lindon/10,17/concentrate/12,23","out":{"ok":false,"months":12,"reason":"limit"},"pass":false,"ms":34746}
-{"id":"Lindon/10,17/concentrate/12,36","out":{"ok":false,"months":12,"reason":"limit"},"pass":false,"ms":24627}
-{"id":"Lindon/10,17/concentrate/15,31","out":{"ok":false,"months":12,"reason":"limit"},"pass":false,"ms":24163}
-{"id":"Lindon/10,17/concentrate/17,41","out":{"ok":false,"months":12,"reason":"limit"},"pass":false,"ms":26304}
-{"id":"Lindon/10,17/concentrate/22,35","out":{"ok":true,"months":4,"reason":""},"back":{"ok":false,"months":10,"reason":"Ration deficit blocks the month: p02b-home-20-008 (4,847 short). Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk"},"pass":false,"ms":30231}
-{"id":"Lindon/10,17/concentrate/29,28","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":16179}
-{"id":"Lindon/10,17/concentrate/30,26","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8148}
-{"id":"Lindon/10,17/concentrate/36,23","out":{"ok":true,"months":3,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":19561}
-{"id":"Lórinand/100,1/concentrate/98,4","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":4069}
-{"id":"Lórinand/100,1/concentrate/99,5","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":4323}
-{"id":"Lórinand/111,-1/concentrate/115,-4","out":{"ok":true,"months":0,"reason":""},"back":{"ok":true,"months":0,"reason":""},"pass":true,"ms":8}
-{"id":"Mainland Númenóreans/42,45/concentrate/46,44","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2791}
-{"id":"Mordor/124,13/concentrate/124,15","out":{"ok":true,"months":7,"reason":""},"back":{"ok":true,"months":14,"reason":""},"pass":true,"ms":298628}
-{"id":"Mordor/124,13/concentrate/126,12","out":{"ok":true,"months":7,"reason":""},"back":{"ok":true,"months":16,"reason":""},"pass":true,"ms":281532}
-{"id":"Mordor/124,13/concentrate/126,21","out":{"ok":true,"months":8,"reason":""},"back":{"ok":true,"months":14,"reason":""},"pass":true,"ms":113424}
-{"id":"Mordor/124,13/concentrate/127,13","out":{"ok":true,"months":7,"reason":""},"back":{"ok":true,"months":15,"reason":""},"pass":true,"ms":177377}
-{"id":"Mordor/124,13/concentrate/128,19","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":13,"reason":""},"pass":true,"ms":81086}
-{"id":"Mordor/124,13/concentrate/128,24","out":{"ok":true,"months":7,"reason":""},"back":{"ok":true,"months":11,"reason":""},"pass":true,"ms":60370}
-{"id":"Mordor/124,13/concentrate/133,14","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":10,"reason":""},"pass":true,"ms":98629}
-{"id":"Mordor/124,13/concentrate/135,13","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":10,"reason":""},"pass":true,"ms":87488}
-{"id":"Mordor/124,13/concentrate/136,12","out":{"ok":true,"months":3,"reason":""},"back":{"ok":true,"months":11,"reason":""},"pass":true,"ms":74135}
-{"id":"Mordor/124,13/concentrate/136,14","out":{"ok":true,"months":3,"reason":""},"back":{"ok":true,"months":11,"reason":""},"pass":true,"ms":45404}
-{"id":"Mordor/124,13/concentrate/136,9","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":12,"reason":""},"pass":true,"ms":85509}
-{"id":"Mordor/124,13/concentrate/140,23","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":8,"reason":""},"pass":true,"ms":16147}
-{"id":"Mordor/124,13/concentrate/145,15","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":9,"reason":""},"pass":true,"ms":17909}
-{"id":"Native Eriador Men/31,35/concentrate/40,23","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":7478}
-{"id":"Native Eriador Men/31,35/concentrate/41,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":11106}
-{"id":"Native Eriador Men/31,35/concentrate/42,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8228}
-{"id":"Native Eriador Men/31,35/concentrate/43,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8273}
-{"id":"Native Eriador Men/31,35/concentrate/43,23","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8353}
-{"id":"Native Eriador Men/31,35/concentrate/44,16","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8173}
-{"id":"Native Eriador Men/31,35/concentrate/44,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8077}
-{"id":"Native Eriador Men/31,35/concentrate/44,21","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8035}
-{"id":"Native Eriador Men/31,35/concentrate/45,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8451}
-{"id":"Native Eriador Men/31,35/concentrate/45,23","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8160}
-{"id":"Native Eriador Men/31,35/concentrate/46,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8484}
-{"id":"Native Eriador Men/31,35/concentrate/46,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8208}
-{"id":"Native Eriador Men/31,35/concentrate/46,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8094}
-{"id":"Native Eriador Men/31,35/concentrate/47,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":16005}
-{"id":"Native Eriador Men/31,35/concentrate/47,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12069}
-{"id":"Native Eriador Men/31,35/concentrate/47,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":13493}
-{"id":"Native Eriador Men/31,35/concentrate/47,22","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12414}
-{"id":"Native Eriador Men/31,35/concentrate/47,23","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12477}
-{"id":"Native Eriador Men/31,35/concentrate/48,13","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":8,"reason":""},"pass":true,"ms":19743}
-{"id":"Native Eriador Men/31,35/concentrate/48,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":13712}
-{"id":"Native Eriador Men/31,35/concentrate/48,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12232}
-{"id":"Native Eriador Men/31,35/concentrate/48,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":14304}
-{"id":"Native Eriador Men/31,35/concentrate/48,6","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":21995}
-{"id":"Native Eriador Men/31,35/concentrate/49,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":11040}
-{"id":"Native Eriador Men/31,35/concentrate/50,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":15981}
-{"id":"Native Eriador Men/31,35/concentrate/50,17","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":11654}
-{"id":"Native Eriador Men/31,35/concentrate/51,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":16506}
-{"id":"Native Eriador Men/31,35/concentrate/51,17","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12894}
-{"id":"Native Eriador Men/31,35/concentrate/51,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12320}
-{"id":"Native Eriador Men/31,35/concentrate/51,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12326}
-{"id":"Native Eriador Men/31,35/concentrate/52,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12768}
-{"id":"Native Eriador Men/31,35/concentrate/52,16","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12864}
-{"id":"Native Eriador Men/31,35/concentrate/52,17","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12677}
-{"id":"Native Eriador Men/31,35/concentrate/52,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":14441}
-{"id":"Native Eriador Men/31,35/concentrate/53,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":14521}
-{"id":"Native Eriador Men/31,35/concentrate/53,16","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":13542}
-{"id":"Native Eriador Men/31,35/concentrate/53,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":13661}
-{"id":"Native Eriador Men/31,35/concentrate/53,28","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7545}
-{"id":"Native Eriador Men/31,35/concentrate/53,5","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":8,"reason":""},"pass":true,"ms":26208}
-{"id":"Native Eriador Men/31,35/concentrate/56,16","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":11376}
-{"id":"Native Eriador Men/31,35/concentrate/57,11","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":12886}
-{"id":"Native Eriador Men/31,35/concentrate/57,13","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":16712}
-{"id":"Native Eriador Men/31,35/concentrate/57,17","out":{"ok":true,"months":1,"reason":""},"back":{"ok":false,"months":1,"reason":"Ration deficit blocks the month: p02b-home-30-002 (300,090 short), p02b-home-31-002 (259,290 short), p02b-home-31-001 (246,810 short) and 3 more. Resolve supply (see Alerts) or disable the explicit ra"},"pass":false,"ms":5348}
-{"id":"Native Eriador Men/31,35/concentrate/58,12","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":16810}
-{"id":"Native Eriador Men/31,35/concentrate/58,21","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":6707}
-{"id":"Native Eriador Men/31,35/concentrate/58,7","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":9,"reason":""},"pass":true,"ms":22517}
-{"id":"Native Eriador Men/31,35/concentrate/59,3","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":6,"reason":""},"pass":true,"ms":15180}
-{"id":"Native Eriador Men/31,35/concentrate/60,-1","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":11,"reason":""},"pass":true,"ms":34149}
-{"id":"Native Eriador Men/31,35/concentrate/60,11","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":14715}
-{"id":"Native Eriador Men/31,35/concentrate/62,7","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":9,"reason":""},"pass":true,"ms":21615}
-{"id":"Native Eriador Men/31,35/concentrate/63,10","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":16633}
-{"id":"Native Eriador Men/31,35/concentrate/63,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":7274}
-{"id":"Native Eriador Men/31,35/concentrate/63,25","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":10711}
-{"id":"Native Eriador Men/31,35/concentrate/66,24","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":22593}
-{"id":"Native Eriador Men/31,35/concentrate/67,7","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":6,"reason":""},"pass":true,"ms":15844}
-{"id":"Native Eriador Men/31,35/concentrate/73,-23","out":{"ok":true,"months":7,"reason":""},"back":{"ok":true,"months":17,"reason":""},"pass":true,"ms":92195}
-{"id":"Native Eriador Men/31,35/concentrate/84,-2","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":10,"reason":""},"pass":true,"ms":48098}
-{"id":"Native Eriador Men/31,35/concentrate/84,-6","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":12,"reason":""},"pass":true,"ms":55571}
-{"id":"Native Eriador Men/31,35/concentrate/85,-13","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":19,"reason":""},"pass":true,"ms":70781}
-{"id":"Native Eriador Men/31,35/concentrate/85,-24","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":18,"reason":""},"pass":true,"ms":63555}
-{"id":"Native Eriador Men/31,35/concentrate/91,-5","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":11,"reason":""},"pass":true,"ms":35350}
-{"id":"Native Eriador Men/31,35/concentrate/94,-16","out":{"ok":true,"months":7,"reason":""},"back":{"ok":true,"months":19,"reason":""},"pass":true,"ms":72212}
-{"id":"Native peoples of future Umbar/100,86/concentrate/104,85","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":1951}
-{"id":"Near Harad/100,66/concentrate/113,71","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":8841}
-{"id":"Near Harad/100,66/concentrate/117,62","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":4123}
-{"id":"Northern Longbeards/98,-29/concentrate/98,-29","out":{"ok":true,"months":0,"reason":""},"back":{"ok":true,"months":0,"reason":""},"pass":true,"ms":3}
-{"id":"Northmen/100,-1/concentrate/107,-11","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":4841}
-{"id":"Northmen/100,-1/concentrate/107,-29","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":1979}
-{"id":"Northmen/100,-1/concentrate/110,-18","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2009}
-{"id":"Northmen/123,10/concentrate/128,8","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":10913}
-{"id":"Northmen/123,10/concentrate/136,-41","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":5326}
-{"id":"Northmen/123,10/concentrate/139,-12","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":9053}
-{"id":"Rhûn/158,-60/concentrate/199,-46","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":18764}
+{"id":"Blue Mountains Dwarves/18,10/concentrate/25,8","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":3057}
+{"id":"Dorwinion/146,-15/concentrate/160,-29","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2354}
+{"id":"Eregion/72,21/concentrate/75,23","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":3118}
+{"id":"Eregion/72,21/concentrate/76,18","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2742}
+{"id":"Eregion/72,21/concentrate/76,19","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2346}
+{"id":"Eregion/72,21/concentrate/79,13","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2830}
+{"id":"Far Harad/101,81/concentrate/121,80","out":{"ok":true,"months":9,"reason":""},"back":{"ok":true,"months":8,"reason":""},"pass":true,"ms":30239}
+{"id":"Greenwood/110,-29/concentrate/121,-29","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":13476}
+{"id":"Greenwood/110,-29/concentrate/132,-35","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":8041}
+{"id":"Greenwood/110,-29/concentrate/133,-27","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":12507}
+{"id":"Greenwood/110,-29/concentrate/135,-40","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":17843}
+{"id":"Greenwood/110,-29/concentrate/137,-36","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":14055}
+{"id":"Hostile Mountain Men/100,27/concentrate/104,27","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":8182}
+{"id":"Hostile Mountain Men/100,27/concentrate/105,27","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":4520}
+{"id":"Hostile Mountain Men/100,27/concentrate/107,26","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":7989}
+{"id":"Hostile Mountain Men/100,27/concentrate/91,38","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":13360}
+{"id":"Hostile Mountain Men/100,27/concentrate/95,36","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":1993}
+{"id":"Hostile Mountain Men/100,27/concentrate/98,34","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":1949}
+{"id":"Hostile Mountain Men/76,28/concentrate/80,30","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":1948}
+{"id":"Hostile Mountain Men/76,28/concentrate/81,26","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":1900}
+{"id":"Iron Hills Orcs/135,-51/concentrate/135,-51","out":{"ok":true,"months":0,"reason":""},"back":{"ok":true,"months":0,"reason":""},"pass":true,"ms":4}
+{"id":"Khand/162,23/concentrate/203,0","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":28697}
+{"id":"Lindon/10,17/concentrate/12,23","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":33354}
+{"id":"Lindon/10,17/concentrate/12,36","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":19633}
+{"id":"Lindon/10,17/concentrate/15,31","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":21853}
+{"id":"Lindon/10,17/concentrate/17,41","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":20766}
+{"id":"Lindon/10,17/concentrate/22,35","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":16109}
+{"id":"Lindon/10,17/concentrate/29,28","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8773}
+{"id":"Lindon/10,17/concentrate/30,26","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":5932}
+{"id":"Lindon/10,17/concentrate/36,23","out":{"ok":true,"months":3,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":9997}
+{"id":"Lórinand/100,1/concentrate/98,4","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":3065}
+{"id":"Lórinand/100,1/concentrate/99,5","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2454}
+{"id":"Lórinand/111,-1/concentrate/115,-4","out":{"ok":true,"months":0,"reason":""},"back":{"ok":true,"months":0,"reason":""},"pass":true,"ms":4}
+{"id":"Mainland Númenóreans/42,45/concentrate/46,44","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2110}
+{"id":"Mordor/124,13/concentrate/124,15","out":{"ok":true,"months":8,"reason":""},"back":{"ok":true,"months":9,"reason":""},"pass":true,"ms":121043}
+{"id":"Mordor/124,13/concentrate/126,12","out":{"ok":true,"months":7,"reason":""},"back":{"ok":true,"months":8,"reason":""},"pass":true,"ms":118603}
+{"id":"Mordor/124,13/concentrate/126,21","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":6,"reason":""},"pass":true,"ms":58751}
+{"id":"Mordor/124,13/concentrate/127,13","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":9,"reason":""},"pass":true,"ms":87696}
+{"id":"Mordor/124,13/concentrate/128,19","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":9,"reason":""},"pass":true,"ms":54309}
+{"id":"Mordor/124,13/concentrate/128,24","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":32604}
+{"id":"Mordor/124,13/concentrate/133,14","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":6,"reason":""},"pass":true,"ms":53964}
+{"id":"Mordor/124,13/concentrate/135,13","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":50542}
+{"id":"Mordor/124,13/concentrate/136,12","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":51557}
+{"id":"Mordor/124,13/concentrate/136,14","out":{"ok":true,"months":3,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":23089}
+{"id":"Mordor/124,13/concentrate/136,9","out":{"ok":true,"months":3,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":44322}
+{"id":"Mordor/124,13/concentrate/140,23","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":19536}
+{"id":"Mordor/124,13/concentrate/145,15","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":17061}
+{"id":"Native Eriador Men/31,35/concentrate/40,23","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":6516}
+{"id":"Native Eriador Men/31,35/concentrate/41,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7592}
+{"id":"Native Eriador Men/31,35/concentrate/42,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7611}
+{"id":"Native Eriador Men/31,35/concentrate/43,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7261}
+{"id":"Native Eriador Men/31,35/concentrate/43,23","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":6990}
+{"id":"Native Eriador Men/31,35/concentrate/44,16","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":5685}
+{"id":"Native Eriador Men/31,35/concentrate/44,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7169}
+{"id":"Native Eriador Men/31,35/concentrate/44,21","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7492}
+{"id":"Native Eriador Men/31,35/concentrate/45,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7023}
+{"id":"Native Eriador Men/31,35/concentrate/45,23","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7183}
+{"id":"Native Eriador Men/31,35/concentrate/46,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7937}
+{"id":"Native Eriador Men/31,35/concentrate/46,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":6933}
+{"id":"Native Eriador Men/31,35/concentrate/46,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":6912}
+{"id":"Native Eriador Men/31,35/concentrate/47,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":9572}
+{"id":"Native Eriador Men/31,35/concentrate/47,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7803}
+{"id":"Native Eriador Men/31,35/concentrate/47,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7318}
+{"id":"Native Eriador Men/31,35/concentrate/47,22","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8263}
+{"id":"Native Eriador Men/31,35/concentrate/47,23","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8025}
+{"id":"Native Eriador Men/31,35/concentrate/48,13","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8954}
+{"id":"Native Eriador Men/31,35/concentrate/48,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8433}
+{"id":"Native Eriador Men/31,35/concentrate/48,19","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":6296}
+{"id":"Native Eriador Men/31,35/concentrate/48,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7888}
+{"id":"Native Eriador Men/31,35/concentrate/48,6","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":13695}
+{"id":"Native Eriador Men/31,35/concentrate/49,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8115}
+{"id":"Native Eriador Men/31,35/concentrate/50,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8069}
+{"id":"Native Eriador Men/31,35/concentrate/50,17","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8226}
+{"id":"Native Eriador Men/31,35/concentrate/51,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8531}
+{"id":"Native Eriador Men/31,35/concentrate/51,17","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8179}
+{"id":"Native Eriador Men/31,35/concentrate/51,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8204}
+{"id":"Native Eriador Men/31,35/concentrate/51,20","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7307}
+{"id":"Native Eriador Men/31,35/concentrate/52,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7741}
+{"id":"Native Eriador Men/31,35/concentrate/52,16","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7998}
+{"id":"Native Eriador Men/31,35/concentrate/52,17","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8182}
+{"id":"Native Eriador Men/31,35/concentrate/52,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7112}
+{"id":"Native Eriador Men/31,35/concentrate/53,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7445}
+{"id":"Native Eriador Men/31,35/concentrate/53,16","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7503}
+{"id":"Native Eriador Men/31,35/concentrate/53,18","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7459}
+{"id":"Native Eriador Men/31,35/concentrate/53,28","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2941}
+{"id":"Native Eriador Men/31,35/concentrate/53,5","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":15585}
+{"id":"Native Eriador Men/31,35/concentrate/56,16","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7875}
+{"id":"Native Eriador Men/31,35/concentrate/57,11","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":6559}
+{"id":"Native Eriador Men/31,35/concentrate/57,13","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8410}
+{"id":"Native Eriador Men/31,35/concentrate/57,17","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2864}
+{"id":"Native Eriador Men/31,35/concentrate/58,12","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":10083}
+{"id":"Native Eriador Men/31,35/concentrate/58,21","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2923}
+{"id":"Native Eriador Men/31,35/concentrate/58,7","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":9011}
+{"id":"Native Eriador Men/31,35/concentrate/59,3","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":6848}
+{"id":"Native Eriador Men/31,35/concentrate/60,-1","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":21667}
+{"id":"Native Eriador Men/31,35/concentrate/60,11","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":9602}
+{"id":"Native Eriador Men/31,35/concentrate/62,7","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8637}
+{"id":"Native Eriador Men/31,35/concentrate/63,10","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":9207}
+{"id":"Native Eriador Men/31,35/concentrate/63,15","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":6089}
+{"id":"Native Eriador Men/31,35/concentrate/63,25","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":8979}
+{"id":"Native Eriador Men/31,35/concentrate/66,24","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":9695}
+{"id":"Native Eriador Men/31,35/concentrate/67,7","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":7259}
+{"id":"Native Eriador Men/31,35/concentrate/73,-23","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":33257}
+{"id":"Native Eriador Men/31,35/concentrate/84,-2","out":{"ok":true,"months":3,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":19619}
+{"id":"Native Eriador Men/31,35/concentrate/84,-6","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":23466}
+{"id":"Native Eriador Men/31,35/concentrate/85,-13","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":40705}
+{"id":"Native Eriador Men/31,35/concentrate/85,-24","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":9,"reason":""},"pass":true,"ms":49157}
+{"id":"Native Eriador Men/31,35/concentrate/91,-5","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":31179}
+{"id":"Native Eriador Men/31,35/concentrate/94,-16","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":7,"reason":""},"pass":true,"ms":44650}
+{"id":"Native peoples of future Umbar/100,86/concentrate/104,85","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":1909}
+{"id":"Near Harad/100,66/concentrate/113,71","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7835}
+{"id":"Near Harad/100,66/concentrate/117,62","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":2,"reason":""},"pass":true,"ms":5239}
+{"id":"Northern Longbeards/98,-29/concentrate/98,-29","out":{"ok":true,"months":0,"reason":""},"back":{"ok":true,"months":0,"reason":""},"pass":true,"ms":6}
+{"id":"Northmen/100,-1/concentrate/107,-11","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":6410}
+{"id":"Northmen/100,-1/concentrate/107,-29","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2130}
+{"id":"Northmen/100,-1/concentrate/110,-18","out":{"ok":true,"months":1,"reason":""},"back":{"ok":true,"months":1,"reason":""},"pass":true,"ms":2254}
+{"id":"Northmen/123,10/concentrate/128,8","out":{"ok":true,"months":6,"reason":""},"back":{"ok":true,"months":6,"reason":""},"pass":true,"ms":15953}
+{"id":"Northmen/123,10/concentrate/136,-41","out":{"ok":true,"months":2,"reason":""},"back":{"ok":true,"months":3,"reason":""},"pass":true,"ms":7077}
+{"id":"Northmen/123,10/concentrate/139,-12","out":{"ok":true,"months":4,"reason":""},"back":{"ok":true,"months":5,"reason":""},"pass":true,"ms":11834}
+{"id":"Rhûn/158,-60/concentrate/199,-46","out":{"ok":true,"months":5,"reason":""},"back":{"ok":true,"months":4,"reason":""},"pass":true,"ms":19601}
