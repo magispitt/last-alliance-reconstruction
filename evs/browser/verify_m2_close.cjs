@@ -29,4 +29,9 @@ t("train haulage (owner 2026-12-21): depot freight has no flat edge cap and lose
  // Each leg needs the gross quantity on hand (ChatGPT P16 gate): a later leg in the batch cannot fund an earlier one.
  const back=S.route(w.state,"Near Harad",b.hex,a.hex,{});assert.throws(()=>E.resourceBatch(w,[{kind:"freight",from:a.id,to:b.id,quantity:a.stock+1,path:r.path,reason:"x"},{kind:"freight",from:b.id,to:a.id,quantity:100,path:back.path,reason:"x"}]),/insufficient/);
  const s=E.serialize(v);assert.equal(E.serialize(E.resume(s)),s)});
+t("haulage: intermediate depots extend train supply; loss is charged on the whole route",()=>{
+ const S=E.context().S,plain=base,haul=E.order(base,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"Owner decision 2026-12-21",reason:"M2 close"});
+ const g=by(plain.state.groups,"p02b-home-27-001"),direct=S.trainSources(plain.state,g),net=S.trainSources(haul.state,g);
+ assert(direct.every(x=>x.hexes<=5&&net.some(y=>y.site===x.site&&y.hexes===x.hexes)));assert(net.some(y=>y.hexes>5),"no depot beyond direct range reached through the network");
+ assert(net.every((y,i)=>!i||net[i-1].hexes<=y.hexes))});
 console.log(n+" M2 close-out checks passed");

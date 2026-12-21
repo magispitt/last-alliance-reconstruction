@@ -12,12 +12,12 @@ owner-approved supply trains on (100 km, 10% per 100 km). It writes `results.jso
   historical`), recorded as ordinary permission orders. No snapshot is edited.
 
 ## Result (2026-12-21, train haulage on)
-12 pass, 1 partial, 0 fail.
+12 pass, 1 partial, 0 fail. Whole-faction screen: see poi120-2026-12-21/README.md (113/120).
 
 | Scenario | Result |
 |---|---|
 | Full ordinary readiness | PASS: 144 formations, 30 factions, 1,166,228 personnel; month 1 with no deficit. |
-| Two Mordor formations to Mt Doom (133,14) | PASS: forecast = actual, 6 months, 4 depots built. |
+| Two Mordor formations to Mt Doom (133,14) | PASS: forecast = actual, 4 months, 2 depots built. |
 | Near and Far Harad to Umbar (104,85) | PASS with a test passage grant: both arrive in 2 months, forecast = actual. Without passage the march stops at once as a decision. |
 | 18,000 Haradrim toward the Minas Tirith location (119,26) | PASS with a test passage grant: arrives in month 13, 7 relays built, forecast = actual. Counts 18,000 people (personnel only; ChatGPT gate fix), re-measured 2026-12-21. |
 | Specialist Dwarven economy | PASS: Khazad-dûm issues its full unified-output budget (353,036 SP/month); army fed. |

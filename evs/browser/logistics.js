@@ -252,18 +252,6 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
  let depot=z.sites.get(g.hex);
  if(!depot&&o&&p.build&&z.canBuild(g.owner,z.hex.get(g.hex)?.owner)){try{cur=ensureRelay(cur,g,x,results,issues);s=cur.state;z=index(s);depot=z.sites.get(g.hex)}catch(e){issues.push(id+": relay construction failed: "+e.message)}}
  if(g.stock>=goal)return cur;
- // Train haulage: an army off a depot is fed at month end by trains from nearby relays (nearest first).
- // Keep those relays stocked for the month by freight; relays produce nothing. Claims stop two formations
- // counting the same relay stock twice in one logistics pass.
- if(!depot&&s.trains?.haulage){const T=s.trains,claims=x.trainClaims??=new Map(),keep=h=>Math.max(1,1e8-T.lossPermillePer100km*h*T.metresPerHex)/1e8;
-  let left=demand*Math.max(0,s.rules.monthDays-g.marchDays);
-  for(const src of S().trainSources(s,g)){if(left<=0)break;let d=z.byId.get(src.site);if(!d||!z.friendly(g.owner,d.owner))continue;const k=keep(src.hexes),key=s.turn+"|"+d.id;
-   let avail=Math.max(0,d.stock-(claims.get(key)??0));
-   if(!d.production&&avail*k<left&&d.capacity>d.stock&&x.remaining>0){const want=Math.min(d.capacity-d.stock,Math.ceil(left/k)-avail),plan=want>0?findChain(cur,d.id,allowed,want,id):null;
-    if(plan){try{const next=ship(cur,plan.chain,plan.quantity,x,results);if(next!==cur){cur=next;s=cur.state;z=index(s);d=z.byId.get(d.id);avail=Math.max(0,d.stock-(claims.get(key)??0))}}catch(e){issues.push(id+": freight chain held: "+e.message)}}}
-   const use=Math.min(avail,Math.ceil(left/k));claims.set(key,(claims.get(key)??0)+use);left-=Math.floor(use*k)}
-  if(left>0&&g.stock<left)issues.push(id+": supply trains in range cannot cover the month ("+Math.ceil(left).toLocaleString("en-CA")+" short)");
-  return cur}
  if(!depot||!z.friendly(g.owner,depot.owner)){if(g.stock<demand*Math.max(0,s.rules.monthDays-g.marchDays))issues.push(id+": no eligible co-located supply depot");return cur}
  let rounds=0;while(rounds++<24){
   s=cur.state;z=index(s);g=by(s.groups,id);depot=z.byId.get(depot.id);let need=goal-g.stock;if(need<=0)break;if(x.remaining<=0){x.stopped=true;break}

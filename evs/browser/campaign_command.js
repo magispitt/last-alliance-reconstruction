@@ -86,8 +86,20 @@ function fullPath(s,g,o){
 // a full month of food after the march; otherwise it stops at the last fed hex of the march (or holds).
 // A hex is train-fed when its depots in range, after haulage loss, plus the food still carried on
 // arrival cover a full month's rations (the engine draws trains first, then carried food).
-// With train haulage a relay (no production) is refilled by freight each month, so its storage counts.
-function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h})){const d=s.sites.find(d=>d.id===x.site);got+=(T.haulage&&d&&!d.production?Math.max(d.stock,d.capacity):d?.stock??0)*Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8}return got>=demand*s.rules.monthDays}
+// Train food a depot can still give: its stock less what other formations planning this month have already
+// counted on (trainClaims). With haulage the sources include depots reached through the depot network.
+let trainClaims=null;
+function trainBase(s,d){return d.stock}
+function claimedBy(siteId,except){let n=0;if(trainClaims)for(const [gid,m] of trainClaims)if(gid!==except)n+=m.get(siteId)??0;return n}
+function trainKeep(T,hexes){return Math.max(0,1e8-T.lossPermillePer100km*hexes*T.metresPerHex)/1e8}
+// A hex is train-fed when its depots in range, after haulage loss and other formations' claims, plus the
+// food still carried on arrival cover a full month's rations (the engine draws trains first, then carried food).
+function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h})){const d=s.sites.find(d=>d.id===x.site);if(d)got+=Math.max(0,trainBase(s,d)-claimedBy(d.id,g.id))*trainKeep(T,x.hexes)}return got>=demand*s.rules.monthDays}
+// Record what a formation at hex h will draw from trains this month (nearest first, as the engine does).
+function claimTrains(s,g,h){if(!trainClaims||!s.trains?.rangeKm)return;const T=s.trains,m=new Map();let left=S().demand(s,g)*s.rules.monthDays;
+ if(s.sites.some(d=>d.hex===h&&d.owner===g.owner))left=0;
+ for(const x of S().trainSources(s,{...g,hex:h})){if(left<=0)break;const d=s.sites.find(d=>d.id===x.site),k=trainKeep(T,x.hexes);if(!d||!k)continue;const take=Math.min(Math.max(0,trainBase(s,d)-claimedBy(d.id,g.id)),Math.ceil(left/k));if(take>0){m.set(d.id,take);left-=take*k}}
+ trainClaims.set(g.id,m)}
 function trainTrim(s,g,p,cost){
  if(!s.trains?.rangeKm||p.problem||p.arrived||p.retreat||!p.segment?.length)return p;const demand=S().demand(s,g);if(!demand)return p;
  const carry=Math.floor(g.stock/demand),at=[g.hex,...p.segment];let spent=0;const steps=[];for(let i=1;i<at.length;i++){spent+=cost(at[i-1],at[i]);steps.push(spent)}
@@ -140,6 +152,8 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
  const halt=()=>!!contact||!!hooks?.stop();
  const checkContact=()=>{if(stopOnContact)contact=S().contacts(current.state)[0]??null;return !!contact};
  const push=(o,id,action)=>{results.push(o.name+" · "+id+" — "+action)};
+ // Every present formation first claims the train food it would draw where it stands now.
+ trainClaims=w.state.trains?.rangeKm?new Map():null;if(trainClaims)for(const g of w.state.groups)if(S().present(w.state,g)&&S().demand(w.state,g))claimTrains(w.state,g,g.hex);
  function apply(o,e){current=E.order(current,{...e,reason:"Campaign command "+o.id+" ("+o.kind+"): "+o.name});commands++}
  function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(d.stock,g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
  operations: for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0)||(capOf?firstId(a).localeCompare(firstId(b)):0))){
@@ -164,7 +178,7 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
    try{
     // Local refills only; no automatic freighting, treaties or fictional stocks.
     if(!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
-    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt())break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);p=trainTrim(s,a,p,(x,y)=>S().edge(s,x,y));
+    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt())break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);p=trainTrim(s,a,p,(x,y)=>S().edge(s,x,y));claimTrains(s,a,p.segment?.length&&!p.problem?p.segment.at(-1):a.hex);
      // Shared calendar (P06): march only up to today's march day; the rest waits for later days.
      // A formation's calendar clock: it cannot start before the shared elapsed day (time it sat idle is gone).
      const t0=Math.max(a.clock??a.marchDays,since),timed=a.clock!==undefined||t0!==a.marchDays;
