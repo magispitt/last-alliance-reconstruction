@@ -115,7 +115,7 @@ function advance(w,{passes=3,budget=120,untilDay=null}={}){
   if(contact){stopReason=`Hostile contact at ${contact.hex}; resolve the battle before advancing`;break;}
   // A physical supply/construction delay can resolve in a paid future month;
   // a missing authorization, target or explicit transport decision cannot.
-  if(r.issues.some(i=>/Attack requires an explicit hostile relationship|Objective or reinforcement army no longer exists|Hardware transport needs explicit evidence|participant missing or changed ownership|No safe retreat hex|Muster blocked:/i.test(i))){stopReason="A strategic decision is required; review blockers, resolve the issue or pause the affected operation.";break;}
+  if(r.issues.some(i=>/Attack requires an explicit hostile relationship|Objective or reinforcement army no longer exists|Hardware transport needs explicit evidence|participant missing or changed ownership|No safe retreat hex|Muster blocked:|No permitted route/i.test(i))){stopReason="A strategic decision is required; review blockers, resolve the issue or pause the affected operation.";break;}
   if(!r.stop){stopReason=null;break;}
   stopReason=r.stopReason??"Logistics preview stopped";
   if(!r.commands||!stopReason.startsWith("Logistics preview action limit"))break;
@@ -372,7 +372,7 @@ function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=10000}={}){
   if(last.contact){outcome=o.kind==="attack"&&o.members.some(m=>by(cur.state.groups,m.id)?.hex===last.contact.hex)?"contact":"blocked";reason=last.stopReason;break;}
   if(last.spotted?.length&&!last.contact)continue; // a sighting pauses play for a decision; the forecast assumes no change of orders
   if(last.advanced){p=observe();if(complete(p)){outcome="arrived";break;}}
-  if(last.stop&&!(last.commands&&last.stopReason?.startsWith("Logistics preview action limit"))){outcome="blocked";reason=last.stopReason;break;}
+  if(last.stop&&!(last.commands&&last.stopReason?.startsWith("Logistics preview action limit"))){outcome="blocked";reason=last.stopReason+(/strategic decision/i.test(last.stopReason)&&last.issues?.length?" "+last.issues[0]:"");break;}
   if(cur===prev){outcome="blocked";reason="The planner made no further progress.";break;}
  }
  if(outcome==="limit")reason=`Forecast limit reached (${months} months, ${maxPreviews} previews or ${Math.round(maxMs/1000)} seconds). No verified arrival date.`;
@@ -414,7 +414,16 @@ function forecastSummary(f){
  if(f.uncertainties?.length)lines.push("Uncertainties: "+f.uncertainties.join(" "));
  return lines.join("\n");
 }
-function previewObjective(w,args,options){const d=args.kind==="mobilize-march"?draftExpedition(w,args):draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
+// M2: one confirmation recalls stood-down reserve packages (several depots, P03 rules unchanged:
+// eligibility month, 60-day carry, whole mixed packages) and marches them with the chosen armies.
+function recallMarch(w,{scope,ids=[],packages=null,target,radius=0,kind="march",transportEvidence}){
+ editable(w);const owners=new Set(scopeFactions(w,scope).factions),list=packages??reserves(w).filter(p=>owners.has(p.owner)&&p.canRecall).map(p=>p.id);
+ if(!list.length)return {issue:"No stood-down reserve package in this command can be recalled now (see each depot's reserve list for the reason)."};
+ let next=w;const groups=[];for(const id of list){const p=(w.state.packages??[]).find(x=>x.id===id);assert(p&&owners.has(p.owner),"Package "+id+" is not in this command");const r=recall(next,{package:id});next=r.next;groups.push(r.group)}
+ const d=draft(next,{scope,ids:[...ids,...groups],target,radius,kind:kind==="recall-march"?"march":kind,transportEvidence});if(d.issue)return d;
+ return {...d,recalled:groups,summary:"Recalled "+list.length+" reserve package(s) into "+groups.join(", ")+".\n"+(d.summary??"")};
+}
+function previewObjective(w,args,options){const d=args.kind==="mobilize-march"?draftExpedition(w,args):args.kind==="recall-march"?recallMarch(w,args):draft(w,args);if(d.issue)return {...d,canCommit:false};const f=forecast(d.next,d.id,options);return {...d,forecast:f,canCommit:f.outcome==="arrived"||f.outcome==="contact",summary:d.summary+"\n\n"+forecastSummary(f)};}
 // P03 (owner-approved 2026-12-20): stand-down, recall and allied aid. Every quote is a real preview of the
 // engine order on the current save (nothing is committed); legality stays in the strategic engine.
 const P03_POLICY="p03-owner-2026-12-20";
@@ -463,5 +472,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
