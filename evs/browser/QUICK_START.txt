@@ -1,166 +1,49 @@
-START HERE - THE CORE LOOP (December 2026)
+WAR OF THE ELVES AND SAURON - QUICK START (P17, December 2026)
 
-Extract the whole ZIP and open index.html. No install or network is needed.
-Click New campaign (or Import save). Keep Control on Referee.
+Extract the whole ZIP and open index.html in a modern browser. Nothing is
+installed and nothing is sent over the network.
 
-Open Campaign command. The "next step" box at the top shows where you are in
-the loop and offers one button for the next action:
+START
+- Opening: keep "P02F v3" (recommended): every faction fully mobilised, with
+  depots across its home territory. Older openings are listed below it.
+- Supply trains: keep ticked. Armies draw food from depots within 100 km
+  (10% of the cargo eaten per 100 km hauled) and trains refill the food they
+  carry.
+- Click New campaign (or Import save). Keep Control on Referee to run every
+  side; pick a faction to play only its orders.
+
+THE CORE LOOP (Campaign command; the box at the top shows the next step)
 
   Order > Forecast > Confirm > Run > Spotted > Battle > Result
 
-1. Order: under Move armies, pick who moves and where. Choose "Use inspected
-   map hex" after clicking a hex on the map, or type q,r.
-2. Forecast: "Forecast arrival & supply construction" shows the arrival date,
-   the depots to build and the food needed. Nothing changes yet.
-   "Compare routes" and "Plan supply line" are read-only helpers.
-3. Confirm: commit the forecast to give the order.
-4. Run: "Run to next event" runs month after month and stops at the first
-   arrival, sighting, contact, decision or blocker. Commit to accept the run.
-   New depots take about 30 days on site with 40 builders per 100,000-ration
-   module, so short marches may arrive before their depot is ready.
-5. Spotted: when a side sees an enemy, the month stops on that march day.
-   Open Intelligence and choose Intercept, Evade or Hold for the observing
-   formation, or simply run on. Each side only knows what it has seen.
-6. Battle: when hostile armies meet, the Battle desk shows the encounter type
-   (pitched battle, ambush, rearguard action and so on) and the recommended
-   ruleset (Lost Battles, War of the Ring or SBG). "Record classification"
-   keeps it; a referee override needs a reason. If neither side wants to
-   fight, "No battle: step back" separates them. Open "Battle brief and
-   automatic participants" to see both forces, nearby reinforcements and the
-   objectives, then "Reserve all participants". Print the setup sheet.
-7. Result: play the battle on the table, then enter it on the Battle desk
-   ("Quick result" for the short path). The campaign continues from there.
+1. Order: under "Move armies", choose the army, faction or coalition, the
+   intent (march, assemble, defend, attack) and the destination: type q,r,
+   pick a named shortcut, or click a map hex and "Use inspected map hex".
+   Armies with engines or other hardware need a line on how they are moved.
+2. Forecast: "Forecast arrival & supply construction" gives the arrival
+   month, depots or freight needed, and any blocker (for example military
+   passage you do not have). Nothing changes yet.
+3. Confirm: "Commit preview" gives the order ("Cancel preview" drops it).
+4. Run: "Preview next month" (or "Run to next event") marches every ordered
+   army day by day and stops at the first arrival, sighting, contact,
+   decision or blocker. Commit the preview to accept it. Army rings on the
+   map: green fed, amber running low, red short at month end.
+5. Spotted: the month stops on the day a side sees an enemy. In Intelligence
+   choose Intercept, Evade or Hold, or simply run on. Each side only knows
+   what it has seen.
+6. Battle: when hostile armies meet, the Battle desk shows the encounter
+   type and recommended ruleset (Lost Battles, War of the Ring 1st edition or
+   SBG). Open the battle brief, "Reserve all participants", and print the
+   setup sheet; or "No battle: step back" if neither side fights.
+7. Result: play it on the table, then enter it on the Battle desk ("Quick
+   result" is the short path). Survivors, wounded and captives return to the
+   campaign and movement resumes.
 
-Export your save regularly. Undo takes back recent steps.
-The sections below are earlier release notes, kept for reference.
+SAVE: "Export save" downloads a file; "Import save" replays it exactly.
+Undo takes back recent steps.
 
-EVS v81a - Reserve expeditions
+ADVANCED: the "Advanced" button shows the Military, Diplomacy, Economy &
+logistics and Management workspaces (manual orders, negotiations, depots,
+freight, registers and the journal). The core loop never needs them.
 
-In Campaign command, select a faction even if it has no field army. Harad (Near and Far) commands both related factions. Choose Mobilise reserves & march (selected automatically for a dormant faction), a maximum ordinary-foot batch per site, and any traversable destination. The forecast lists exact recruit quantities, required starting rations, available stock/production, real freight, relay construction and projected arrival. Existing selected armies may also march. The full forecast must succeed before the metadata-only authorisation can be committed. Paid campaign advances gather food, recruit actual lots, form the new army and assign its finite march; no unapproved reserves, rights, production or food are created. Existing opening data is unchanged. The current Harad opening has zero monthly market and initial food at all three home sites, and no permitted donor, so forecasts explicitly hold. This is an unresolved economic-model assumption, not a historical claim that Harad had no food. Use a lower recruitment batch if storage is insufficient. Delayed release, capacity, ordinary-foot eligibility and ration protection remain enforced. The duration is a bounded simulation, not an exhaustive global optimality guarantee.
-
-EVS v80a - Forecasted movement and supply construction
-
-1. In Campaign command, choose the army, faction or coalition, and leave March to exact location selected. Click any traversable map hex and choose Use inspected map hex, or enter its q,r coordinates directly. Named shortcuts are optional.
-2. Select the formations and choose Forecast arrival & supply construction. The forecast runs actual legal supply, construction, freight, marching and paid month orders on a disposable copy. It reports the date, physical depots, shipment counts and remaining carried rations. It never advances your committed save.
-3. A successful forecast opens the commit tray. Commit only authorizes the plan; Advance campaign and confirm subsequent monthly previews to execute it. A completed finite march frees the formations for their next assignment. Concentrate (sustained supply) still requires an approved network. Attack forecasts stop at first actual hostile contact.
-4. A held or bounded forecast does not authorize movement. Review the precise blocker and revise the scope or destination. A finite journey is not a promise to sustain the army indefinitely after its arrival. No new rights, food, construction crews or capacity are invented. The bounded planner is not an exhaustive search for all possible supply routes; forecast limit: 12 months, 48 previews or 10 seconds checked between previews.
-
-EVS v79a - Interactive preview size
-
-Use Preview size beside the campaign controls. Standard (120 orders per pass) stays the default. Large (1,000 orders per pass) reduces the number of confirmations for many standing formations, but each calculation may take longer and the tab can remain busy. The advance button shows Calculating preview before the bounded calculation; the planner still runs on the main thread. Changing the setting affects only the next preview; it does not alter rules, food, movement, permission or the save format. If a partial batch holds the calendar, commit it and preview again. Always resolve actual hostile contact before another month can advance.
-
-EVS v78a - Campaign objectives and automatic battle handoff
-
-Extract the entire offline ZIP and open index.html; import an existing save or start a campaign. Use Referee control for automatic campaign orders.
-
-1. Open Campaign command. Choose an army, faction or coalition under Assign strategic objective. Select a named destination or inspect any map hex and use it as the objective. Concentrate/Defend uses a staging radius; Attack with radius 0 targets an explicitly hostile hex.
-2. Choose included formations; leave real construction armies unassigned when building is required. Preview objective & supply plan. Commit the plan to authorize lawful construction, freight and staged departures. Existing diplomatic rights are never silently expanded. If the survey is infeasible, review the precise blocker, change the plan or retry the survey.
-3. Click Advance campaign (or Preview next month). The planner automatically handles legal provisioning, construction and movement. Review and commit the entire preview, or cancel. If a bounded pass or shortage holds the calendar, review its blockers and run another pass; never bypass the actual food conservation checks.
-4. On contact, the preview stops before a new month or further movement. Commit to open the Battle desk; resolve the encounter using the existing battle workflow. An unresolved contact prevents another automatic advance. After resolution, continue advancing.
-5. Review routes & blockers shows a movement-only earliest ETA on available routes, not a promise of arrival or a forecast of construction delays. Assigned formations and approved staging positions are tracked separately from supply readiness. Advanced controls remain available for detailed diplomacy, logistics, mobilisation and orders.
-
-Save/export and Undo still work. No historical resource, map or movement constants changed. See the v78a report for verified tests and limitations.
-
-EVS v77a - performance and validation update
-
-Extract EVS-v77a-offline.zip and open index.html. Import existing v76a/v75a campaign saves normally; the save format has not changed. A first import still replays and validates the journal. Repeated imports with the same verified history prefix can be faster in the same session. Preview/commit controls, diplomacy, campaign operations, logistics and battle handoff are unchanged.
-
-EVS v68a — Automated logistics
-
-EVS v68a — Campaign command milestone 1
-
-WAR OF THE ELVES AND SAURON — EVS v68a portable alpha
-Second Age 1693–1701 | Manual grand campaign
-
-1. Extract the entire EVS-v68a-offline.zip into a folder you can keep.
-2. Double-click index.html (open in a modern desktop browser).
-3. Click New campaign and allow the restored map time to initialize.
-   The opening is March S.A. 1693. Old saves keep their old geography;
-   v64a/v65a saves continue in v68a. Start fresh only if you need v64a geography.
-4. Use Referee to control both sides; select a faction for its own orders.
-5. Use the workspace tabs: Map, Military, Diplomacy, Economy & logistics,
-   Battles and Management. Military and Economy open focused army and
-   settlement registers. Select a location on the map or search above it;
-   contextual buttons open the Orders view. Use the grouped Orders menu for
-   other actions. The map remains visible on desktop; Expand panel gives the
-   active workspace more room, Hide panel enlarges the map. March previews
-   explain passage and terrain failures;
-   enable the denied-passage overlay if needed. Recruit lots have named roles,
-   search, domain filters and capacity feedback. Diplomacy shows the dice outcome
-   immediately; preview and commit it to record the result.
-6. Preview orders and review the shared preview tray below the workspaces.
-   Switch workspaces without losing the preview; Commit preview or Cancel
-   in the tray. Preview next month opens Management's projected month report
-   and advances only after confirmation.
-7. At a hostile contact, use the Battles workspace as Referee. Reserve real physical
-   troops, play native Lost Battles (manual/AI), or export an SBG/WotR
-   roster for external tabletop play. Record physical fates, finalize
-   all scopes and reserves, then commit a settlement. Retreat, occupation
-   and recovery remain separate strategic orders.
-8. Management includes army, faction, settlement, roster,
-   recovery, custody, battle and journal views. Export save regularly.
-   Import save replays and validates the whole committed campaign.
-   Optional browser-local autosave/checkpoints may not work for file://
-   in every browser. Keep portable JSON saves as your backup.
-9. Read README.md for detailed player instructions. The Diagnostics link in
-   Campaign information opens verify.html; it runs disposable engine tests only.
-
-NO installation, account, network connection, server, Node.js or Git
-is required to play the extracted files. Keep all files together.
-The game uses no automatic strategic faction AI. SBG/WotR are external
-tabletop systems; their browser interface is for preparation and results.
-Source geography, logistics, mobilization and estimate policies remain
-provisional. This is an alpha, not a historically certified simulation.
-Actual browser acceptance remains to be verified; if a feature fails,
-retain the last JSON save and report the browser, version, exact steps
-and error. Do not edit save journals or the bundled data.
-
-CAMPAIGN COMMAND
-Open Campaign command as Referee. Select an order and named objective, choose a coalition or faction (optionally a map region), Select visible, then Create standing operation. A radius of 0 means the exact hex; a larger radius permits nearby legal staging. Preview active operations to move now, or Preview next month to execute the standing operations before monthly upkeep. Review and commit or cancel. Hold messages explain passage, battle, movement and food blockers. Local resupply is automatic only when enabled and permitted; freight and diplomatic agreements remain manual in this milestone. Use Orders for advanced actions. Export the JSON to retain operation and coalition definitions; old saves import normally. Mobilize recruits up to the requested ordinary foot count per selected site once, with 60 days' actual food, and does not recruit special assets or cavalry.
-
-SUPPLY NETWORK
-As Referee open Economy & logistics > Supply network, or Campaign command > Supply network. Enable provisioning and optionally authorize forward depot establishment, set target carried ration-days, protected donor reserve and relay storage. Save settings. Own, planning-coalition and explicitly selected additional contributor factions are potential donors, subject to actual supply permissions. Review coalition production versus demand, supply gaps and operation priorities. Set recurring freight source, destination, month total and priority; actual relay routes may use intermediate existing depots. Preview logistics only or advance a month (logistics + standing operation marches + monthly upkeep); commit or cancel. Supply map shows executed edges, saturated edges and selected policy paths. Automated construction requires the army physically occupying its own clear hex, and produces no food; routes needing other controllers' depots may still require diplomacy and construction. Oversized concentrations may need regional staging or splitting. No unlimited or artificial food, automatic diplomacy, remote depots or one-click multi-month advancement.
-
-For longer routes use Survey relay line, review the necessary controlled hexes, select an unassigned real army owned by the relay territory's faction, and Schedule relay construction. The builder marches under standing orders and constructs each authorized relay when it reaches the hex. Re-run previews or advance months. The planner cannot build in a foreign faction's territory using your army. Enable split only if you approve proportional division of oversized ordinary-foot groups on regional operations; the original and new groups retain conserved personnel and food and remain assigned. Monthly ration hold is enabled by default when supply automation is enabled; the referee may explicitly disable it to accept risk.
-
-
-v69a: In Diplomacy / permissions, explicitly authorize foreign depot construction alongside transit and supply. In Logistics, enable construction, leave real eligible builders unassigned, survey a regional operation network, review capacity and routes, then approve. New depots create no food; month-end ration holds include every force. Full-coalition acceptance remains outstanding.
-
-
-v70a: Enable logistics and Infrastructure first, create a standing fixed-region operation, leave authorized builders unassigned, open Logistics / Survey operation supply network, approve a complete survey, then preview and commit monthly preparation. Watch Deployment readiness. Field armies wait for built depots, actual freight commissioning and ration buffers. The referee can cancel a network without deleting physical depots. Preview regional splitting before survey if needed.
-
-
-v71a: Logistics settings now include repair stalled construction, stagger departures, ration-first allocation and automatically replan inadequate approved corridors. The defaults are protected. Review the recorded current-month departure reservations and replan results in Logistics. Existing rights and explicit approvals continue to govern construction and freight.
-
-
-v72a: If a nearest-berth survey conflicts with existing corridors, alternate legal staging berths can be selected inside the same objective radius. Commissioning counts actual accumulated deliveries, but all monthly freight and ration limits remain in force. A complete survey is not a guarantee of sustained full-coalition deployment.
-
-Departure clearance can now be partial: only formations with physically funded assigned berths and reachable monthly relay stops may march. An already full receiving depot may be buffer-ready with rated but not yet demonstrated freight; monitor actual monthly payments. Construction crews cannot skip the physical freight connection merely because they carry reserves.
-
-
-v73a: Infrastructure-first commissioning protects actual remaining rations and counts genuinely carried next-month food toward physical staging buffers. Whole-army rated berth reservations, production, shared freight edges and movement remain unchanged. Recurring ration-critical lines can receive priority freight, and the engine rechecks rations before dispatch. Previously funded stationary groups are not double-counted against independent rated networks. Full-coalition arrival and five-month sustainment still require the separate stress acceptance test.
-
-
-v74a: Strategic order journals keep their historical immutable entries and use fresh arrays for each new order. This avoids repeatedly deep-copying the entire append-only journal without changing movement, supply, validation, or replay. The same turn-78 stress input produced byte-identical turn-79 saves after 633 orders, with reduced processing time.
-
-
-v75a: Infrastructure-first march planning checks alternate actual commissioned stops when the nearest forward depot has insufficient remaining monthly berth throughput. A bounded search preserves the original route if no admissible alternative exists; physical rations, freight, movement costs and actual admission checks remain mandatory. No route grants extra production or freight capacity.
-
-
-FASTER PLAY (Claude usability update, December 2026)
-- Move: select your army, right-click a hex. By default, review the
-  preview, then commit or cancel. Uncheck "Preview orders first" for
-  immediate permitted orders; Undo takes back up to 30 steps. In the
-  March form, clicking the map sets the destination and draws the route.
-- Supply at a glance: ring on every army marker. Green fed, amber
-  running low, red short at month end, grey unavailable. "!" = hostile contact (red) or
-  reserved battle (gold).
-- Fight: select your army, right-click a non-allied army. A change of
-  war status or playtest passage always requires an explicit referee
-  preview/commit, even in quick mode. Actual hostile contact opens the
-  Battle desk after commit. Blocked marches offer a separate, explicit
-  "Grant passage for playtest" preview; this grants transit only.
-- Rosters: in the Battle desk, Commit defaults to all troops. After
-  reserving, "Auto-generate roster" builds SBG/WotR lines; "Print
-  roster sheet" applies a table scale (print only; campaign stays 1:1).
-- Developers: run "npm test" in the evs folder.
+Earlier release notes: RELEASE_NOTES.txt. Diagnostics: verify.html.

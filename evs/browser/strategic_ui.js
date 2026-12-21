@@ -111,8 +111,12 @@ function setPane(next){
  if(next==="records")management.setView(workspaces[workspace].records??"Overview",workspace!=="management");
  shell();if(next==="command")commands.update(w,!!trial||busy);if(next==="intel"&&intel&&w)intel.update(active(),!!trial||busy,!!trial);if(next==="logistics"){selectMapMode("logistics");logistics.update(w,!!trial||busy)}if(changed)el("dock-content").scrollTop=0
 }
+// P17: the core loop (Campaign command, Map, Battles) is the default; the other workspaces stay one click away.
+const ADVANCED=["military","diplomacy","economy","management"];let advanced=false;
+try{advanced=globalThis.localStorage?.getItem("evs-advanced")==="1"}catch{}
+function showAdvanced(on){advanced=!!on;try{globalThis.localStorage?.setItem("evs-advanced",advanced?"1":"0")}catch{}for(const k of ADVANCED)el("ws-"+k).hidden=!advanced&&workspace!==k;el("ws-advanced").setAttribute("aria-pressed",String(advanced));el("ws-advanced").textContent=advanced?"Hide advanced":"Advanced"}
 function setWorkspace(key,next=workspaces[key]?.default){
- if(!workspaces[key])return;
+ if(!workspaces[key])return;if(ADVANCED.includes(key)&&!advanced)showAdvanced(true);
  const changed=workspace!==key;workspace=key;mapHidden=false;dockHidden=false;
  if(changed&&workspaces[key].mode)selectMapMode(workspaces[key].mode);
  setPane(next);if(changed)el("dock-content").scrollTop=0
@@ -275,6 +279,7 @@ function refresh(reset=false){
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
 for(const m of M.modes){let b=button(M.labels[m].replace("Territorial control","Political").replace("Diplomatic relations","Diplomatic").replace("Military forces","Military").replace("Settlement production","Economic").replace("Supply and freight","Logistics"),()=>selectMapMode(m));b.setAttribute("aria-pressed",String(m===mode));el("modes").append(b)}
 for(const key of Object.keys(workspaces))el("ws-"+key).addEventListener("click",()=>setWorkspace(key));
+el("ws-advanced").addEventListener("click",()=>{showAdvanced(!advanced);if(!advanced&&ADVANCED.includes(workspace))setWorkspace("command","command")});showAdvanced(advanced);
 for(const key of Object.keys(panes))el("pane-"+key).addEventListener("click",()=>setPane(key));
 el("map-toggle").addEventListener("click",()=>{mapHidden=!mapHidden;dockHidden=false;shell()});
 el("dock-toggle").addEventListener("click",()=>{dockHidden=!dockHidden;mapHidden=false;shell()});

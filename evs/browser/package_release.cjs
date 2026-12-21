@@ -1,7 +1,7 @@
 "use strict";
 // Deterministic ZIP32 (stored, no compression). No player dependencies.
 // Run: node evs/browser/package_release.cjs [output.zip] [source-commit]
-const names=["index.html","strategic.css","runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","campaign_command.js","logistics.js","campaign_play.js","command_ui.js","logistics_ui.js","intel_ui.js","strategic_ui.js","verify.html","verification.js","README.md","QUICK_START.txt"];
+const names=["index.html","strategic.css","runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","battle_ui.js","management_ui.js","campaign_command.js","logistics.js","campaign_play.js","command_ui.js","logistics_ui.js","intel_ui.js","strategic_ui.js","verify.html","verification.js","README.md","QUICK_START.txt","RELEASE_NOTES.txt"];
 function utf8(s){let out=[];for(let c of s){let n=c.codePointAt(0);if(n<128)out.push(n);else if(n<2048)out.push(192|n>>6,128|n&63);else if(n<65536)out.push(224|n>>12,128|n>>6&63,128|n&63);else out.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|n&63)}return Uint8Array.from(out)}
 const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let b=0;b<8;b++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
 function crc32(bytes){let c=0xffffffff;for(let b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
@@ -11,7 +11,7 @@ function header(n,fields){let a=new Uint8Array(n),v=new DataView(a.buffer);for(l
 function packageFiles(files,sourceCommit){
  if(!/^[0-9a-f]{40}$/.test(sourceCommit))throw Error("A full source commit SHA is required");
  for(let n of names)if(typeof files[n]!=="string")throw Error("Missing text resource: "+n);
- let manifest={version:"v81a",sourceCommit,entry:"index.html",diagnostics:"verify.html",format:"ZIP32 stored, UTF-8",files:names.map(n=>{let b=utf8(files[n]);return {name:n,bytes:b.length,crc32:hex(crc32(b))}})};
+ let manifest={version:"v82a",sourceCommit,entry:"index.html",diagnostics:"verify.html",format:"ZIP32 stored, UTF-8",files:names.map(n=>{let b=utf8(files[n]);return {name:n,bytes:b.length,crc32:hex(crc32(b))}})};
  let entries=[...names.map(n=>[n,utf8(files[n])]),["MANIFEST.json",utf8(JSON.stringify(manifest,null,2)+"\n")]],parts=[],central=[],offset=0;
  for(let [name,bytes] of entries){let fn=utf8(name),crc=crc32(bytes),size=bytes.length;
   let local=header(30,[[0,4,0x04034b50],[4,2,20],[6,2,0x800],[8,2,0],[10,2,0],[12,2,0x5d8f],[14,4,crc],[18,4,size],[22,4,size],[26,2,fn.length],[28,2,0]]);
