@@ -17,6 +17,18 @@ function eligible(w,scope){
 function reserveSites(w,scope=null){const s=w.state,owners=scope?scopeFactions(w,scope).factions:s.factions,assigned=new Set(C.data(w).operations.filter(o=>o.kind==="mobilize"&&!o.paused).flatMap(o=>o.members.map(m=>m.id)));return s.sites.filter(d=>owners.includes(d.owner)&&!assigned.has(d.id)&&C.reserveCapacity(s,d)>0);}
 function scopes(w,{reserves=false}={}){const groups=available(w),owners=new Set([...groups.map(g=>g.owner),...(reserves?reserveSites(w).map(d=>d.owner):[])]);return [...C.data(w).coalitions.filter(c=>c.factions.some(f=>owners.has(f))).map(c=>["coalition:"+c.id,c.name]),...(reserves&&["Near Harad","Far Harad"].some(f=>owners.has(f))&&["Near Harad","Far Harad"].every(f=>w.state.factions.includes(f))?[["factions:Near Harad|Far Harad","Harad (Near and Far)"]]:[]),...w.state.factions.filter(f=>owners.has(f)).map(f=>["faction:"+f,f]),...groups.map(g=>["army:"+g.id,g.owner+" - "+(g.name??g.id)])];}
 function contacts(w){return S().contacts(w.state);}
+// A ruling belongs to one continuing encounter: any journalled change since it was recorded to the
+// formations it covered (movement, split, merge, disband, retreat), an arrival in its hex, or a relation
+// change between their factions ends it for good, even if the old situation later comes back.
+function rulingUnbroken(s,r){
+ if(!Number.isSafeInteger(r.eventIndex)||r.eventIndex>s.events.length)return false;let c;try{c=JSON.parse(r.context)}catch{return false}
+ const gs=new Set(c.groups),owners=new Set(c.groups.map(id=>s.groups.find(g=>g.id===id)?.owner).filter(Boolean));for(const x of c.relations??[]){const [a,b]=x.split("|");owners.add(a);owners.add(b)}
+ const site=new Set(s.sites.filter(d=>d.hex===r.hex).map(d=>d.id));
+ for(const e of s.events.slice(r.eventIndex)){
+  if(e.kind==="relation"&&(owners.has(e.a)||owners.has(e.b)))return false;
+  if([e.group,e.into,e.newGroup].some(id=>id&&gs.has(id)))return false;
+  if(e.kind==="march"&&(e.traversed??e.path??[]).includes(r.hex)||e.kind==="retreat"&&e.to===r.hex||["form","garrison"].includes(e.kind)&&site.has(e.site))return false}
+ return true}
 // A contact whose hostile formations all fought a battle here that is now settled: the same encounter,
 // already resolved. It needs an after-the-battle decision, not a second automatic stop as a new contact.
 function settledAt(w,c){const gs=new Set(c.groups);return [...(w.state.engagements??[])].reverse().find(x=>x.hex===c.hex&&x.status==="settled"&&[...gs].every(id=>x.groups.includes(id)))??null}
@@ -208,7 +220,7 @@ function settleEncounter(w,hex,{override=null,reason=""}={}){
  if(override){assert(X.CLASSES[override.id??e.classification?.id]&&(override.system===undefined||override.system===null||X.SYSTEMS[override.system])&&(override.rearguardSide===undefined||[0,1].includes(override.rearguardSide)),"Unknown class, system or rearguard side");assert(typeof reason==="string"&&reason.trim().length>=3,"Give a reason for the override")}
  assert(e.classification||override,"This encounter needs a referee ruling: "+e.unresolved.join("; "));
  const id=override?.id??e.classification.id,system=override?.system!==undefined?override.system:id===e.classification?.id?e.recommended:X.CLASSES[id].system;
- const record={hex,turn:e.turn,day:e.day,context:e.context,sides:e.sides.map(x=>({owners:x.owners,groups:x.groups,stance:x.stance,aware:x.aware,people:x.people})),matrix:e.classification?{table:e.classification.table,rowSide:e.classification.rowSide,id:e.classification.id}:null,class:id,system,...(override?{override:{...override},reason:reason.trim()}:{}),resolution:id==="no-battle"?"separated":"battle"};
+ const record={hex,turn:e.turn,day:e.day,context:e.context,eventIndex:w.state.events.length,sides:e.sides.map(x=>({owners:x.owners,groups:x.groups,stance:x.stance,aware:x.aware,people:x.people})),matrix:e.classification?{table:e.classification.table,rowSide:e.classification.rowSide,id:e.classification.id}:null,class:id,system,...(override?{override:{...override},reason:reason.trim()}:{}),resolution:id==="no-battle"?"separated":"battle"};
  let next={...w,recon:{...e.recon,encounters:[...(e.recon.encounters??[]),record]}},moved=[];
  if(id==="no-battle"){
   const back=e.sides.find(x=>x.stance==="evasive")??e.sides[1];
@@ -236,7 +248,7 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantReque
  const e=encounter(w,hex),s=w.state,X=E.module("./encounter_matrix.cjs"),ctx=E.context(),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),M=root.EVSMapModel;
  // The referee's recorded ruling for this contact (with any override) is authoritative over the matrix.
  // A ruling only stands while the same formations are present under the same relations; any change needs a fresh one.
- const ids=new Set(e.sides.flatMap(x=>x.groups)),rec=[...(e.recon.encounters??[])].reverse().find(r=>r.hex===hex&&r.turn===s.turn&&(r.context!==undefined?r.context===e.context:!e.mixed.length&&[...ids].every(g=>r.sides.some(x=>x.groups.includes(g)))))??null;
+ const ids=new Set(e.sides.flatMap(x=>x.groups)),rec=[...(e.recon.encounters??[])].reverse().find(r=>r.hex===hex&&r.turn===s.turn&&(r.context===e.context&&rulingUnbroken(s,r)))??null;
  const cls=rec?rec.class:e.classification?.id??null,sys=system??(rec?rec.system??(X.CLASSES[cls]?.system==="BC"?"SBG":X.CLASSES[cls]?.system):null)??e.recommended??"SBG",exceptions=rec?[]:[...e.unresolved];
  if(rec?.override)exceptions.push(`Referee ruling recorded: ${X.CLASSES[cls].label}${rec.system?" with "+rec.system:""} (${rec.reason})`);
  const lotsOf=g=>s.roster.lots.filter(l=>l.place==="group:"+g.id&&l.quantity>0).map(l=>({l,c:cohorts.get(l.cohortId)}));
