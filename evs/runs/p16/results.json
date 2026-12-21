@@ -12,7 +12,7 @@
     "deficitFormations": []
    }
   },
-  "ms": 2179
+  "ms": 2270
  },
  {
   "name": "Actual opening: two Mordor formations toward Mount Doom",
@@ -21,15 +21,15 @@
   "detail": {
    "forecast": {
     "outcome": "arrived",
-    "months": 5,
+    "months": 3,
     "reason": "",
-    "construction": 2,
-    "freight": 20,
+    "construction": 0,
+    "freight": 0,
     "mobilized": 0
    },
    "actual": {
     "arrived": true,
-    "months": 5,
+    "months": 3,
     "deficit": 0,
     "reason": ""
    },
@@ -37,7 +37,7 @@
    "target": "Mt Doom 133,14",
    "formations": 2
   },
-  "ms": 16940
+  "ms": 15876
  },
  {
   "name": "Approved opening: Near and Far Harad to Umbar",
@@ -83,7 +83,7 @@
     }
    }
   },
-  "ms": 13558
+  "ms": 17192
  },
  {
   "name": "Approved opening: 18,000-person Haradrim expedition toward Minas Tirith",
@@ -92,15 +92,15 @@
   "detail": {
    "forecast": {
     "outcome": "arrived",
-    "months": 13,
+    "months": 6,
     "reason": "",
-    "construction": 6,
-    "freight": 358,
+    "construction": 4,
+    "freight": 186,
     "mobilized": 0
    },
    "actual": {
     "arrived": true,
-    "months": 13,
+    "months": 6,
     "deficit": 0,
     "reason": ""
    },
@@ -114,7 +114,7 @@
    "withoutPassage": "stops at once: military passage needed from Native Men of the Southern Westlands",
    "passage": "test grant (transit, supply, construction)"
   },
-  "ms": 56256
+  "ms": 37668
  },
  {
   "name": "Approved opening: specialist Dwarven economy",
@@ -127,16 +127,16 @@
    "formation": "p02b-home-18-001",
    "deficit": 0
   },
-  "ms": 1716
+  "ms": 1955
  },
  {
   "name": "Cancel or modify forecast, save and reopen",
   "criterion": "Committed bytes intact after preview/cancel; portable save validates; same orders give the same result.",
   "status": "PASS",
   "detail": {
-   "bytes": 20709698
+   "bytes": 20709859
   },
-  "ms": 30584
+  "ms": 32970
  },
  {
   "name": "Two opposing armies cross or approach",
@@ -151,7 +151,7 @@
     "PASS earlier spotting must stop advance even when full-month speculative march reaches contact"
    ]
   },
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "One army discovers an unaware enemy",
@@ -231,13 +231,13 @@
   "status": "PARTIAL",
   "detail": {
    "nodeMs": {
-    "open": 913,
-    "draftAndForecast": 2215,
-    "advanceMonth": 1431
+    "open": 790,
+    "draftAndForecast": 2219,
+    "advanceMonth": 1513
    },
    "forecast": "blocked",
    "offline": "Browser run of the extracted offline release is CI workflow evs-step8-browser (browser/browser_smoke.py); not repeated here."
   },
-  "ms": 4560
+  "ms": 4522
  }
 ]

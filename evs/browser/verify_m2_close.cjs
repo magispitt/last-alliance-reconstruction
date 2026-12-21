@@ -3,7 +3,7 @@
 // recalls stood-down reserves from several depots and marches them; forecast equals the committed run.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
 for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","data-opening.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
-const E=root.EVS,P=root.EVSPlay,C=root.EVSCommand,by=(a,id)=>a.find(x=>x.id===id);let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const E=root.EVS,P=root.EVSPlay,C=root.EVSCommand,by=(a,id)=>a.find(x=>x.id===id),sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const base=E.order(E.open("p02f-v2"),{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,evidence:"Owner baseline 2026-12-20",reason:"M2 close"});
 t("a march that needs military passage stops at once as a decision and the forecast names the passage",()=>{
  const d=P.draft(base,{scope:"faction:Hostile Mountain Men",ids:["p02d-valueMicro-home-40-001"],target:"95,35",radius:0,kind:"march"}),x=P.advance(d.next,{budget:120});
@@ -34,6 +34,14 @@ t("the month-end forecast issues exactly what end-month converts, saved military
  for(let i=0;i<3;i++){const f=S.issueForecast(w.state),before=new Map(w.state.military.accounts.map(a=>[a.site,a.convertedSP]));saved+=w.state.military.accounts.filter(a=>a.balanceSP>0).length;
   w=E.order(w,{kind:"end-month",reason:"M2 close"});for(const a of w.state.military.accounts)assert.equal(a.convertedSP-before.get(a.site),f.get(a.site)??0,a.site)}
  assert(saved>0,"some accounts carry saved SP")});
+t("supply trains refill an army's carried reserve from depots in range, paying haulage (owner 2026-12-21)",()=>{
+ const S=E.context().S,id="p02d-valueMicro-home-36-001";let cur=P.draft(base,{scope:"faction:Northmen",ids:[id],target:"136,-41",radius:0,kind:"march"}).next;
+ for(let i=0;i<4&&by(cur.state.groups,id).hex!=="136,-41";i++)cur=P.advance(cur,{budget:120}).next;
+ const s=cur.state,g=by(s.groups,id);assert(!s.sites.some(d=>d.hex===g.hex));const src=S.trainSources(s,g);assert(src.length);
+ const q=Math.min(g.capacity-g.stock,50000),v=E.order(cur,{kind:"train-load",group:id,quantity:q,reason:"M2 close"}),debit=sum(s.sites,d=>d.stock)-sum(v.state.sites,d=>d.stock);
+ assert.equal(by(v.state.groups,id).stock-g.stock,q);assert(debit>q);assert.equal(v.state.food.consumed-s.food.consumed,debit-q);assert.equal(v.state.trains.consumedByTrainsSP-s.trains.consumedByTrainsSP,debit-q);
+ assert.throws(()=>E.order(cur,{kind:"train-load",group:id,quantity:g.capacity-g.stock+1,reason:"x"}),/train/);
+ const s2=E.serialize(v);assert.equal(E.serialize(E.resume(s2)),s2)});
 t("haulage: intermediate depots extend train supply; loss is charged on the whole route",()=>{
  const S=E.context().S,plain=base,haul=E.order(base,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"Owner decision 2026-12-21",reason:"M2 close"});
  const g=by(plain.state.groups,"p02b-home-27-001"),direct=S.trainSources(plain.state,g),net=S.trainSources(haul.state,g);

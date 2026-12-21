@@ -253,6 +253,7 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
  let depot=z.sites.get(g.hex);
  if(!depot&&o&&p.build&&z.canBuild(g.owner,z.hex.get(g.hex)?.owner)){try{cur=ensureRelay(cur,g,x,results,issues);s=cur.state;z=index(s);depot=z.sites.get(g.hex)}catch(e){issues.push(id+": relay construction failed: "+e.message)}}
  if(g.stock>=goal)return cur;
+ if((!depot||!z.friendly(g.owner,depot.owner))&&s.trains?.rangeKm)return trainRefill(cur,g,Math.max(goal,demand*p.targetDays)-g.stock,x,results,issues);
  if(!depot||!z.friendly(g.owner,depot.owner)){if(g.stock<demand*Math.max(0,s.rules.monthDays-g.marchDays))issues.push(id+": no eligible co-located supply depot");return cur}
  let rounds=0;while(rounds++<24){
   s=cur.state;z=index(s);g=by(s.groups,id);depot=z.byId.get(depot.id);let need=goal-g.stock;if(need<=0)break;if(x.remaining<=0){x.stopped=true;break}
@@ -266,6 +267,16 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
  }
  if(rounds>24){issues.push(id+": shipment pass limit reached; preview again this month");x.stopped=true}
  return cur
+}
+// Supply trains refill the carried reserve (owner 2026-12-21) from depots in train range, but never so far that
+// a month-end ration the depots already owe would go short: the refill shrinks until the forecast deficit stays put.
+function trainRefill(w,g,want,x,results,issues){
+ const s=w.state;want=Math.min(want,g.capacity-g.stock);if(want<=0||S().contacts(s).some(c=>c.hex===g.hex))return w;if(x.remaining<=0){x.stopped=true;return w}
+ const left=new Map(s.sites.map(d=>[d.id,d.stock]));let q=S().trainDraw(s,g,want,id=>left.get(id)??0,(id,n)=>left.set(id,left.get(id)-n)).got;if(q<=0)return w;
+ const gap=v=>sum(projectedRisk(v),a=>a.gap),before=gap(w);
+ for(let k=0;k<6&&q>0;k++){let v;try{v=E.order(w,{kind:"train-load",group:g.id,quantity:q,reason:"Automated logistics: supply trains refill carried rations"})}catch(e){issues.push(g.id+": "+e.message);return w}
+  if(gap(v)<=before){x.remaining--;results.push("Trains refilled "+q.toLocaleString("en-CA")+" · "+g.id);return v}q=Math.floor(q/2)}
+ return w;
 }
 // Carried rations cover the whole remaining march, idle days at month ends included, and the rest
 // of the arrival month (P08 finite-march rule).
