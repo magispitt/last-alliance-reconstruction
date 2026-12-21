@@ -14,7 +14,8 @@ START
 
 THE CORE LOOP (Campaign command; the box at the top shows the next step)
 
-  Order > Forecast > Confirm > Run > Spotted > Battle > Result
+  Order > Forecast > Confirm > Run > Spotted > Battle > Roster > Result
+  > Step back
 
 1. Order: under "Move armies", choose the army, faction or coalition, the
    intent (march, assemble, defend, attack) and the destination: type q,r,
@@ -33,12 +34,22 @@ THE CORE LOOP (Campaign command; the box at the top shows the next step)
    what it has seen.
 6. Battle: when hostile armies meet, the Battle desk shows the encounter
    type and recommended ruleset (Lost Battles, War of the Ring 1st edition or
-   SBG). Open the battle brief, "Reserve all participants", and print the
-   setup sheet; or "No battle: step back" if neither side fights.
-7. Result: play it on the table, then enter it on the Battle desk ("Quick
-   result" is the short path). Survivors, wounded and captives return to the
-   campaign and movement resumes.
-
+   SBG). Open the battle brief, "Reserve all participants" and commit; or
+   "No battle: step back" if neither side fights. Some encounter types (for
+   example a rearguard action, meeting engagement or skirmish) use only a
+   vanguard or rearguard: the brief then asks you to designate those
+   troops, or name a separately arrived formation as the detachment.
+7. Roster (SBG or WotR): "Auto-generate roster", then "Keep roster in battle
+   draft". This builds the tabletop lists and setup packet from the reserved
+   troops; print the setup sheet. Lost Battles uses its own counters
+   instead: generate the native counter placement and, after play, "Import
+   native transcript (JSON)".
+8. Result: play it on the table. For SBG or WotR enter it with "Quick
+   result: record totals and settle" and commit. Survivors, wounded and
+   captives return to the campaign.
+9. After the battle: if both sides are still in the same hex, use "After the
+   battle: step the side that lost the field back" and commit. Then run on;
+   movement resumes.
 SAVE: "Export save" downloads a small file that names the opening and lists
 every order; "Import save" rebuilds the opening and replays it exactly.
 Undo takes back recent steps.

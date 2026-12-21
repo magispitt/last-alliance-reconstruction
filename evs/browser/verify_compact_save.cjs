@@ -15,6 +15,7 @@ assert(b.length<200000,"compact save too large: "+b.length);
 assert.equal(JSON.stringify(E.resume(b)),JSON.stringify(w));
 // Tampering with the journal or the opening is refused.
 const cut=JSON.parse(b);cut.events.pop();assert.throws(()=>E.resume(JSON.stringify(cut)),/mismatch/);
+const forged=JSON.parse(b);forged.events.at(-1).traversed=["forged,hex"];assert.throws(()=>E.resume(JSON.stringify(forged)),/mismatch/);
 const other=JSON.parse(b);other.opening="p02f-v2";assert.throws(()=>E.resume(JSON.stringify(other)),/different version/);
 // A campaign whose genesis matches no shipped opening keeps its genesis in the save.
 const s=JSON.parse(JSON.stringify(E.open("p02f-v2").state));s.genesis.assumption+=" (custom)";
