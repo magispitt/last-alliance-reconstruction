@@ -58,4 +58,8 @@ t("B3 a ruling broken by a relation change does not come back when the relation 
 t("B4 a designation that leaves out a whole troop type is refused, not filled from unselected troops",()=>{let w=tiny({variant:1});w=order(w,{kind:"march",group:"a-army",path:["1,0"]});w=R.posture(R.posture(w,"a-army",{stance:"offensive"}),"b-army",{stance:"offensive"});
  const la=lots(w,"a-army")[0],lb=lots(w,"b-army")[0],b=P.brief(w,"1,0",{system:"SBG",picks:[{side:0,lotId:la.id,quantity:4},{side:1,lotId:lb.id,quantity:4}]});
  assert.throws(()=>C.battleOrder(w,ledger,refs,{...b.request.request,lotPicks:[{lotId:la.id,quantity:4}]},b.request.groups,b.request.componentGroups),/no designated lots/)});
+t("B3 a negotiated truce then join-war does not revive an old ruling",()=>{let w=tiny({third:true,variant:2});w=permission(w,"Dunlending ancestors","Mordor");w=order(w,{kind:"march",group:"0-third",path:["1,0"]});w=order(w,{kind:"march",group:"a-army",path:["1,0"]});
+ w=H.relation(H.relation(w,"Dunlending ancestors","Eregion","hostile"),"Dunlending ancestors","Mordor","hostile");w=P.settleEncounter(w,"1,0",{override:{id:"pitched-battle",system:"SBG"},reason:"Referee ruling on three sides"}).next;
+ const Dip=E.module("./diplomacy.cjs"),neg=(a,b,request,opponent)=>{const e={kind:"diplomacy",action:"negotiate",a,b,request,method:"direct",direct:"agreement",dice:null,coercion:false,circumstances:[],acceptCounteroffer:false,terms:"test",level:0,expires:null,evidence:"test",...(opponent?{opponent}:{})};w=order(w,{...e,result:Dip.preview(w.state,e)})};
+ neg("Dunlending ancestors","Eregion","truce");neg("Mordor","Dunlending ancestors","join-war","Eregion");assert.equal(P.brief(w,"1,0",{system:"SBG"}).request,null)});
 console.log(n+" M3/M4 gate fix checks passed");
