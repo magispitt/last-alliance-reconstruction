@@ -1,5 +1,12 @@
 # P17 final status (Claude lane, 2026-12-21)
 
+**Current release: v82b** — `evs/releases/EVS-v82b-offline.zip`
+- sha256 `32c4492ad93ee188396924f792dc2c1fa060d1463a5be9645ffe513a80e212e3`
+- built from e2f207f
+- PR 54 fixed the four M5 gate items (a8db059): a strict compact journal, Month advance keeping Advanced off, the Quick Start battle steps, and a raw compact-save reimport in Chromium (8/8).
+
+The v82a notes below still apply.
+
 Release: `evs/releases/EVS-v82a-offline.zip`
 - sha256 `899368d7ff4e8e8800629955218737b0245a0cc3f6dbafb3c418d3ad09975b45`
 - 30 entries, built from 5252885

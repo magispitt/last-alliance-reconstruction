@@ -1,26 +1,27 @@
 {
- "sourceCommit": "5252885652bd30661003e1db005683ab5b1c23c6",
+ "sourceCommit": "e2f207f8937eb37492387fec75d82233b6455191",
  "browser": "158.0.8127.88",
  "checks": [
   "Extracted offline release boots from disk in real Chromium",
   "P02F v3 opening with supply trains starts",
   "Forecast shows an arrival for the Mordor march",
   "Army reaches Mount Doom through the page's own controls",
-  "Exported save reopens in a fresh page and replays byte for byte",
+  "Export is a compact save that names its opening and omits the map",
+  "Compact save file reopens in a fresh page and re-exports byte for byte",
   "No network request left the machine",
   "No uncaught page errors"
  ],
  "times": {
-  "bootSeconds": 0.15508702399999993,
-  "startSeconds": 1.523526457,
-  "forecastSeconds": 2.118003906,
+  "bootSeconds": 0.1777045119999998,
+  "startSeconds": 1.7850001700000002,
+  "forecastSeconds": 2.179036027,
   "monthSeconds": [
-   0.6949392609999996,
-   0.6853275299999987,
-   0.5579619439999988
+   0.8331389129999998,
+   0.8374327380000013,
+   0.9163791529999998
   ],
-  "reopenSeconds": 0.13196490699999958,
-  "importSeconds": 2.890437397
+  "reopenSeconds": 0.10856731900000159,
+  "importSeconds": 2.361350563
  },
  "blocked": [],
  "errors": []
