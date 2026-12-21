@@ -149,6 +149,9 @@ function reserve(s,ledger,e){
   if(picks){const mine=eligible.filter(l=>picks.has(l.id)).sort((a,b)=>picks.get(a.id).order-picks.get(b.id).order);
    for(let l of mine){let p=picks.get(l.id),n=Math.min(left,p.left,l.quantity-held(t,l.id));if(n){debit(t,l,n);sources.push({lotId:l.id,quantity:n,prior:cp(l)});left-=n;p.left-=n}if(!left)break}
    // A source with designated lots is never made up from unselected lots of that source.
+   // With a designation, every ordinary personnel component must be designated; only implicit companions
+   // (paired mounts with their riders, creatures and hardware of packages) are still allocated by source.
+   ok(mine.length||c.riderComponent||c.domain!=="personnel","no designated lots for "+c.stockId+": designate its troops or use a source-only request");
    if(mine.length){ok(left===0,"designated lots do not cover "+c.stockId+": "+left+" more needed; designate them or use a source-only request");eligible=[]}else eligible=eligible.filter(l=>!picks.has(l.id))}
   for(let l of eligible){let n=Math.min(left,l.quantity-held(t,l.id));if(n){debit(t,l,n);sources.push({lotId:l.id,quantity:n,prior:cp(l)});left-=n}if(!left)break}
   ok(left===0,"insufficient ready stock "+c.stockId+(c.roleStockId?" / "+c.roleStockId:""));
