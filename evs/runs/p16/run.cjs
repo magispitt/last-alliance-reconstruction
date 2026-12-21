@@ -61,8 +61,8 @@ scenario("Approved opening: specialist Dwarven economy","Provisioning derives fr
 });
 scenario("Cancel or modify forecast, save and reopen","Committed bytes intact after preview/cancel; portable save validates; same orders give the same result.",()=>{
  const d=P.draft(base,{scope:"faction:Mordor",ids:["p02b-home-27-001"],target:POI.doom,radius:0,kind:"march",transportEvidence:TE});P.forecast(d.next,d.id,{months:6});assert.equal(E.serialize(base),baseBytes,"forecast changed committed bytes");
- const a=P.advance(d.next,{budget:120}).next,b=P.advance(E.resume(E.serialize(d.next)),{budget:120}).next;assert.equal(E.serialize(a),E.serialize(b),"same orders gave different bytes");
- const m=Cmd.pause(d.next,d.id,true);assert.equal(E.serialize(base),baseBytes);check(m);check(a);return {status:"PASS",detail:{bytes:E.serialize(a).length}}
+ const a=P.advance(d.next,{budget:120}).next,b=P.advance(E.resume(E.save(d.next)),{budget:120}).next;assert.equal(E.serialize(a),E.serialize(b),"same orders gave different bytes");
+ const m=Cmd.pause(d.next,d.id,true);assert.equal(E.serialize(base),baseBytes);check(m);check(a);return {status:"PASS",detail:{saveBytes:E.save(a).length,workspaceBytes:E.serialize(a).length}}
 });
 // Encounter and battle-loop scenarios: the M3/M4 gate scripts already run these on P02F v2.
 const gateMap=[

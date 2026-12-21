@@ -14,7 +14,7 @@
  el("advance").addEventListener("click",()=>action(()=>{trial=EVS.order(w,{kind:"end-month",reason:"Browser preview"});status.textContent="Preview only. Confirm to advance."}));
  el("confirm").addEventListener("click",()=>action(()=>{w=trial;trial=null;status.textContent="Month advanced."}));
  el("cancel").addEventListener("click",()=>action(()=>{trial=null;status.textContent="Preview cancelled."}));
- el("save").addEventListener("click",()=>action(()=>{const url=URL.createObjectURL(new Blob([EVS.serialize(w)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="EVS-turn-"+w.state.turn+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Save exported."}));
+ el("save").addEventListener("click",()=>action(()=>{const url=URL.createObjectURL(new Blob([EVS.save(w)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="EVS-turn-"+w.state.turn+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Save exported."}));
  el("load").addEventListener("change",async()=>{try{const f=el("load").files[0];if(!f)return;if(w&&!window.confirm("Replace this session with the imported save?"))return;const candidate=EVS.resume(await f.text());w=candidate;trial=null;status.textContent="Save replayed and loaded."}catch(e){status.textContent="Import failed: "+e.message}finally{el("load").value="";sync()}});
  try{EVS.context();el("start").disabled=false;el("load").disabled=false;status.textContent="Local engine ready."}catch(e){status.textContent="Engine load failed: "+e.message}
  sync();

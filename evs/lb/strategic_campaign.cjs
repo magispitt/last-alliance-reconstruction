@@ -494,7 +494,13 @@ function routeRules(s,actor,freight=false){
 // supplied inside a save is never a substitute for validation.
 let replayPrefix=null;
 function replay(ledger,refs,doc){
- const ledgerKey=JSON.stringify(ledger),refsKey=JSON.stringify(refs);
+ const s=journal(ledger,refs,doc.genesis,doc.events);
+ ok(same(s,doc),"strategic journal/snapshot mismatch");return s
+}
+// P17 compact saves: rebuild the state from its genesis and event journal alone. The caller
+// checks the result against the save's own state signature.
+function journal(ledger,refs,genesis,events){
+ const doc={genesis,events},ledgerKey=JSON.stringify(ledger),refsKey=JSON.stringify(refs);
  let s=null,start=0;
  if(replayPrefix&&replayPrefix.ledgerKey===ledgerKey&&replayPrefix.refsKey===refsKey&&Array.isArray(doc.events)&&doc.events.length>=replayPrefix.count){
   const prior=JSON.parse(replayPrefix.snapshot);
@@ -506,8 +512,7 @@ function replay(ledger,refs,doc){
    const batch=[];while(i<doc.events.length&&batch.length<512&&resourceKind(doc.events[i].kind)){let {traversed,halted,...input}=doc.events[i++];batch.push(input)}s=applyResourceBatch(s,batch)
   }else{let {traversed,halted,...input}=doc.events[i++];s=apply(s,ledger,refs,input)}
  }
- ok(same(s,doc),"strategic journal/snapshot mismatch");
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};

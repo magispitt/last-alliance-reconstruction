@@ -1638,7 +1638,13 @@ function routeRules(s,actor,freight=false){
 // supplied inside a save is never a substitute for validation.
 let replayPrefix=null;
 function replay(ledger,refs,doc){
- const ledgerKey=JSON.stringify(ledger),refsKey=JSON.stringify(refs);
+ const s=journal(ledger,refs,doc.genesis,doc.events);
+ ok(same(s,doc),"strategic journal/snapshot mismatch");return s
+}
+// P17 compact saves: rebuild the state from its genesis and event journal alone. The caller
+// checks the result against the save's own state signature.
+function journal(ledger,refs,genesis,events){
+ const doc={genesis,events},ledgerKey=JSON.stringify(ledger),refsKey=JSON.stringify(refs);
  let s=null,start=0;
  if(replayPrefix&&replayPrefix.ledgerKey===ledgerKey&&replayPrefix.refsKey===refsKey&&Array.isArray(doc.events)&&doc.events.length>=replayPrefix.count){
   const prior=JSON.parse(replayPrefix.snapshot);
@@ -1650,11 +1656,10 @@ function replay(ledger,refs,doc){
    const batch=[];while(i<doc.events.length&&batch.length<512&&resourceKind(doc.events[i].kind)){let {traversed,halted,...input}=doc.events[i++];batch.push(input)}s=applyResourceBatch(s,batch)
   }else{let {traversed,halted,...input}=doc.events[i++];s=apply(s,ledger,refs,input)}
  }
- ok(same(s,doc),"strategic journal/snapshot mismatch");
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
@@ -2679,10 +2684,11 @@ function draft(w,id,action,refs){manifest(w,id);let x=startDraft(w,id),d=find(x.
 function settle(w,ledger,refs,id,custody,capturePlaces){
  let d=find(w.drafts,id);ok(d?.fates.finalized,"finalize draft first");return order(w,ledger,refs,{kind:"settle",battleId:id,settlement:F.exportSettlement(d.fates),custody,capturePlaces})
 }
-function replay(ledger,refs,w){
- ok(w?.schema==="EVS-player-workspace-v1"&&Array.isArray(w.drafts),"unsupported workspace");let s=S.replay(ledger,refs,w.state),x=select(create(s),w.actor);
+// state: an already proven strategic state (compact saves replay the journal first).
+function replay(ledger,refs,w,state){
+ ok(w?.schema==="EVS-player-workspace-v1"&&Array.isArray(w.drafts),"unsupported workspace");let s=state??S.replay(ledger,refs,w.state),x=select(state?(S.validate(state),{schema:"EVS-player-workspace-v1",state,actor:null,drafts:[]}):create(s),w.actor);
  for(let d of w.drafts){ok(!find(x.drafts,d.id),"duplicate draft");x=startDraft(x,d.id);for(let a of d.actions)x=draft(x,d.id,a,refs)}
- ok(same(x,w),"workspace snapshot/draft journal mismatch");return x
+ ok(state?same({...x,state:null},{...w,state:null}):same(x,w),"workspace snapshot/draft journal mismatch");return x
 }
 api={create,select,order,resourceBatch,lots,map,manifest,battleOrder,ordinaryRequest,tabletopRequest,tactical,startDraft,draft,settle,replay};
 
