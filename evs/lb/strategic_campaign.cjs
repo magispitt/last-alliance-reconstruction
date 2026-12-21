@@ -110,16 +110,25 @@ function create(ledger,options){
 // no flat monthly cap; rules.edgeFreight is set to HAUL_CAP so every planner sees no edge limit.
 const TRAIN_POLICY="supply-trains-2026-12-20",METRES_PER_HEX=19312,HAUL_CAP=1e12;
 function haulLoss(t,quantity,hexes){return t.trains?.haulage?Math.floor(quantity*t.trains.lossPermillePer100km*hexes*t.trains.metresPerHex/1e8):0}
-const trainMemo=new WeakMap();
+const trainMemo=new WeakMap(),trainShared=new WeakMap();
 function trainSources(s,g){
  const T=s.trains;if(!T||!T.rangeKm)return [];const reach=Math.floor(T.rangeKm*1000/T.metresPerHex);const hexIndex=ix(s.hexes),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
- const blocked=new Set(s.blocked.map(a=>[...a].sort().join("|"))),cut=id=>s.groups.some(x=>x.hex===id&&present(s,x)&&hostile(s,g.owner,x.owner))||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===id);
- // Hex searches depend only on the map, blocked edges, rights and hostile positions: memoised per state.
+ // Hex searches depend only on the map, blocked edges, rights and hostile positions: memoised per state, with the
+ // state's present formations, contacts and sieges indexed once (these scans dominated openings with many depots).
  let memo=trainMemo.get(s);if(!memo){memo=new Map();trainMemo.set(s,memo)}
- const bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;let hit=memo.get(key);if(!hit){hit=bfsNow(from,limit);memo.set(key,hit)}return hit};
+ let X=memo.get("#ctx");if(!X){const owners=new Map();for(const x of s.groups)if(present(s,x)){const a=owners.get(x.hex)??[];a.push(x.owner);owners.set(x.hex,a)}
+  const sieged=new Set(s.sieges.filter(z=>z.status==="active").map(z=>z.site));
+  X={owners,sieged,siegeHexes:new Set([...sieged].map(id=>D(s,id).hex)),contactHexes:new Set(contacts(s).map(c=>c.hex)),blocked:new Set(s.blocked.map(a=>[...a].sort().join("|")))};memo.set("#ctx",X)}
+ const blocked=X.blocked,cut=id=>(X.owners.get(id)??[]).some(o=>hostile(s,g.owner,o))||X.siegeHexes.has(id);
+ // Searches are also shared between states that agree on everything they read (the same frozen map, and equal
+ // relations, permissions, blocked edges and hostile-held hexes for this owner), so a month's previews reuse them.
+ const sig=memo.get("#sig|"+g.owner)??(()=>{const h=[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id).sort();const v=JSON.stringify([s.relations,s.permissions,s.blocked,h,[...X.siegeHexes].sort()]);memo.set("#sig|"+g.owner,v);return v})();
+ let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>4000){shared=new Map();trainShared.set(s.hexes,shared)}}
+ const bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;let hit=memo.get(key);if(!hit){const k2=key+"|"+sig;hit=shared?.get(k2);if(!hit){hit=bfsNow(from,limit);shared?.set(k2,hit)}memo.set(key,hit)}return hit};
  const bfsNow=(from,limit)=>{const seen=new Map([[from,0]]),queue=[from];while(queue.length){const id=queue.shift(),n=seen.get(id),h=hexIndex.get(id);if(n>=limit)continue;
   for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!x||seen.has(x.id)||s.rules.terrainCost[x.terrain]==null||s.rules.terrainCost[h.terrain]==null||blocked.has([id,x.id].sort().join("|"))||!access(s,g.owner,x,true)||cut(x.id))continue;seen.set(x.id,n+1);queue.push(x.id)}}return seen};
- const usable=d=>supplyFriend(s,g.owner,d.owner)&&activeSite(s,d,d.owner),seen=bfs(g.hex,reach),best=new Map();
+ // Same test as activeSite(s,d,d.owner), on the indexed state.
+ const usable=d=>supplyFriend(s,g.owner,d.owner)&&!X.contactHexes.has(d.hex)&&!X.sieged.has(d.id)&&!(X.owners.get(d.hex)??[]).some(o=>hostile(s,d.owner,o)),seen=bfs(g.hex,reach),best=new Map();
  for(const d of s.sites)if(seen.has(d.hex)&&usable(d))best.set(d.id,seen.get(d.hex));
  // Train haulage (owner 2026-12-21): intermediate depots extend the network. Food may come from any depot
  // linked to a depot in direct range by depot-to-depot legs of at most freightRange hexes; the train's loss

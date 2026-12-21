@@ -1,7 +1,7 @@
 const fs=require("fs"),path=require("path");const dir=path.join(__dirname,"../../../browser");const root={};
 for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","data-opening.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js"])new Function("globalThis",fs.readFileSync(path.join(dir,n),"utf8"))(root);
 const E=root.EVS,P=root.EVSPlay,C=root.EVSCommand,L=root.EVSLogistics;const [,,kind,trains,from,to,outFile]=process.argv;
-let w0=E.open("p02f-v2");if(trains!=="off")w0=E.order(w0,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,...(trains==="haul"?{haulage:true}:{}),evidence:"Owner baseline 2026-12-20",reason:"M2 re-measure"});
+let w0=E.open(process.env.EVS_OPENING||"p02f-v2");if(trains!=="off")w0=E.order(w0,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,...(trains==="haul"?{haulage:true}:{}),evidence:"Owner baseline 2026-12-20",reason:"M2 re-measure"});
 let list;if(kind==="poi")list=JSON.parse(fs.readFileSync(path.join(__dirname,"poi120.json")));else{const csv=fs.readFileSync(path.join(__dirname,"../../p02f/v2/paired-162-coverage.csv"),"utf8").trim().split("\n");const h=JSON.parse("["+csv[0]+"]");list=csv.slice(1).map(l=>{const v=JSON.parse("["+l+"]");const o=Object.fromEntries(h.map((k,i)=>[k,v[i]]));return {id:o.owner+"/"+o.group+"->"+o.to,owner:o.owner,ids:[o.group],target:o.to,prior:o.timed==="true"?"timed":o.alreadyAtTarget==="true"?"at":o.blockers}})}
 list=list.slice(+from,+to);const TE="Hardware moved by the formation's own crews and draught teams (M2 screen)";
 const by=(a,id)=>a.find(x=>x.id===id);

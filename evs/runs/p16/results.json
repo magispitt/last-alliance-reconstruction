@@ -12,7 +12,7 @@
     "deficitFormations": []
    }
   },
-  "ms": 2270
+  "ms": 1568
  },
  {
   "name": "Actual opening: two Mordor formations toward Mount Doom",
@@ -37,7 +37,7 @@
    "target": "Mt Doom 133,14",
    "formations": 2
   },
-  "ms": 15876
+  "ms": 4448
  },
  {
   "name": "Approved opening: Near and Far Harad to Umbar",
@@ -83,7 +83,7 @@
     }
    }
   },
-  "ms": 17192
+  "ms": 6710
  },
  {
   "name": "Approved opening: 18,000-person Haradrim expedition toward Minas Tirith",
@@ -114,7 +114,7 @@
    "withoutPassage": "stops at once: military passage needed from Native Men of the Southern Westlands",
    "passage": "test grant (transit, supply, construction)"
   },
-  "ms": 37668
+  "ms": 12414
  },
  {
   "name": "Approved opening: specialist Dwarven economy",
@@ -127,7 +127,7 @@
    "formation": "p02b-home-18-001",
    "deficit": 0
   },
-  "ms": 1955
+  "ms": 1522
  },
  {
   "name": "Cancel or modify forecast, save and reopen",
@@ -136,7 +136,7 @@
   "detail": {
    "bytes": 20709859
   },
-  "ms": 32970
+  "ms": 10014
  },
  {
   "name": "Two opposing armies cross or approach",
@@ -228,16 +228,33 @@
  {
   "name": "Performance and offline user test",
   "criterion": "Main workflow usable offline; report measured wall times.",
-  "status": "PARTIAL",
+  "status": "PASS",
   "detail": {
    "nodeMs": {
-    "open": 790,
-    "draftAndForecast": 2219,
-    "advanceMonth": 1513
+    "open": 785,
+    "draftAndForecast": 2708,
+    "advanceMonth": 1199
    },
    "forecast": "blocked",
-   "offline": "Browser run of the extracted offline release is CI workflow evs-step8-browser (browser/browser_smoke.py); not repeated here."
+   "offline": {
+    "checks": 7,
+    "browser": "158.0.8127.88",
+    "seconds": {
+     "bootSeconds": 0.15189104599999997,
+     "startSeconds": 1.2338084790000001,
+     "forecastSeconds": 2.011942263,
+     "monthSeconds": [
+      0.6708264160000008,
+      0.6343229440000004,
+      0.655787276
+     ],
+     "reopenSeconds": 0.11536471199999869,
+     "importSeconds": 2.385263384
+    },
+    "blockedRequests": 0,
+    "pageErrors": 0
+   }
   },
-  "ms": 4522
+  "ms": 16853
  }
 ]

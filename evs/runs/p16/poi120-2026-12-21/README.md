@@ -20,3 +20,15 @@ not march into dead ends on carried food. Owner 2026-12-21: factions may build d
 - `node fva.cjs single haul FROM TO out.jsonl`: forecast vs committed run on the 162 single-army lines. Result
   `paired162-haulage.jsonl`: 142 arrive, 20 blocked (passage decisions); every forecast equals the committed run.
 - P16 runner: 12 pass, 1 partial; the 18,000 Haradrim reach the Minas Tirith location in 6 months (was 13).
+
+P02F v3 opening (owner decision 2026-12-21, free starting depots): P02F v2 plus 69 empty depots at the own-territory
+hexes where the screens above had to build (`reference/p02f_depots_v3.json`, capacity only, no food or economy). Run
+with `EVS_OPENING=p02f-v3`:
+- `poi120-v3-haulage.jsonl`: **120 / 120 pass, 0 depots built**. Mordor 3-5 months out and back.
+- `poi120-v3-no-construction.jsonl` (ChatGPT's `gate/opening-network-only.cjs`): **120 / 120**.
+- `paired162-v3-haulage.jsonl`: 142 arrive, 20 blocked (passage decisions); every forecast equals the committed run.
+
+P16 §4 offline user test: `runs/p16/offline_browser.cjs` packages the release, extracts it, opens `index.html` from disk
+in Chromium with every non-file request aborted, starts P02F v3 with supply trains, forecasts and runs a Mordor march
+to Mount Doom through the page's controls, then exports, reopens and re-imports the save byte for byte (7/7; result in
+`runs/p16/offline-browser/`). The P16 runner now runs it: 13 / 13 pass.
