@@ -87,7 +87,13 @@ for(const [name,criterion,src,re] of gateMap)scenario(name,criterion,()=>{
 });
 scenario("Performance and offline user test","Main workflow usable offline; report measured wall times.",()=>{
  const t0=Date.now(),w=E.open("p02f-v2"),open=Date.now()-t0,t1=Date.now(),d=P.draft(w,{scope:"faction:Mordor",ids:["p02b-home-27-001"],target:POI.doom,radius:0,kind:"march",transportEvidence:TE}),f=P.forecast(d.next,d.id,{months:6}),fc=Date.now()-t1,t2=Date.now();P.advance(d.next,{budget:120});const adv=Date.now()-t2;
- return {status:"PARTIAL",detail:{nodeMs:{open,draftAndForecast:fc,advanceMonth:adv},forecast:f.outcome,offline:"Browser run of the extracted offline release is CI workflow evs-step8-browser (browser/browser_smoke.py); not repeated here."}}
+ // Real offline run: the packaged release extracted and opened from disk in Chromium, every non-file request aborted
+ // (offline_browser.cjs). Skipped with --quick or when Playwright is missing.
+ const nodeMs={open,draftAndForecast:fc,advanceMonth:adv},dir=path.join(__dirname,"offline-browser");
+ if(quick)return {status:"PARTIAL",detail:{nodeMs,forecast:f.outcome,offline:"not run (--quick)"}};
+ const r=cp.spawnSync(process.execPath,[path.join(__dirname,"offline_browser.cjs"),dir],{encoding:"utf8",timeout:900000});let res=null;try{res=JSON.parse(fs.readFileSync(path.join(dir,"result.json"),"utf8"))}catch{}
+ if(r.status!==0||!res)return {status:/Cannot find module/.test(r.stderr??"")?"PARTIAL":"FAIL",detail:{nodeMs,forecast:f.outcome,offline:(r.stderr||r.stdout||"no result").split("\n").slice(-3).join(" ").slice(0,300)}};
+ return {status:"PASS",detail:{nodeMs,forecast:f.outcome,offline:{checks:res.checks.length,browser:res.browser,seconds:res.times,blockedRequests:res.blocked.length,pageErrors:res.errors.length}}}
 });
 assert.equal(E.serialize(base),baseBytes,"runner changed the base opening");assert.equal(E.serialize(H.base),H.baseBytes);
 fs.writeFileSync(path.join(__dirname,"results.json"),JSON.stringify(rows,null,1)+"\n");
