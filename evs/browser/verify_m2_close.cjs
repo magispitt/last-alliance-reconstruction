@@ -8,6 +8,9 @@ const base=E.order(E.open("p02f-v2"),{kind:"supply-trains",policy:"supply-trains
 t("a march that needs military passage stops at once as a decision and the forecast names the passage",()=>{
  const d=P.draft(base,{scope:"faction:Hostile Mountain Men",ids:["p02d-valueMicro-home-40-001"],target:"95,35",radius:0,kind:"march"}),x=P.advance(d.next,{budget:120});
  assert(x.stop&&!x.advanced&&/strategic decision/.test(x.stopReason));const f=P.forecast(d.next,d.id,{months:12});assert.equal(f.outcome,"blocked");assert(/passage/i.test(f.reason))});
+t("a march into land whose holder denies military passage stops at once instead of waiting out the month limit",()=>{
+ const d=P.draft(base,{scope:"faction:Near Harad",ids:["p02b-home-11-002"],target:"104,85",radius:0,kind:"march"}),x=P.advance(d.next,{budget:120});
+ assert(x.stop&&!x.advanced&&/strategic decision/.test(x.stopReason));assert(x.issues.some(i=>/Military passage denied/.test(i)))});
 t("one confirmation recalls reserves from two depots and marches them; the forecast equals the committed run",()=>{
  let w=base;const picked=["p02b-home-19-002","p02b-home-20-001"];for(const id of picked)w=P.standDown(w,{group:id}).next;w=E.order(w,{kind:"end-month",reason:"M2 close"});
  const target=by(base.state.groups,picked[1]).hex,r=P.previewObjective(w,{scope:"faction:Lindon",kind:"recall-march",target,radius:0},{months:6});assert(r.canCommit,r.summary);assert.equal(r.recalled.length,2);
