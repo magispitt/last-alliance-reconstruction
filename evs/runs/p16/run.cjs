@@ -49,8 +49,11 @@ scenario("Approved opening: Near and Far Harad to Umbar","Mobilisation from actu
 });
 scenario("Approved opening: 18,000-person Haradrim expedition toward Minas Tirith","Pelennor-inspired benchmark (not canonical): SP from unified outputs; forecast construction, stock and travel; actual march or genuine blockers.",()=>{
  const lawful=leg(base,"Near Harad",["p02b-home-11-004"],POI.minasTirith,3);assert(/strategic decision/.test(lawful.reason),"passage-denied march did not stop: "+lawful.reason);
- let w=F.splitFoot(grant(base,"Near Harad","Native Men of the Southern Westlands"),"p02b-home-11-005","p16-harad-8000",8000);const ids=["p02b-home-11-004","p16-harad-8000"],people=sum(ids.flatMap(id=>lots(w,id)),l=>l.quantity);assert.equal(people,18000);
- const x=leg(w,"Near Harad",ids,POI.minasTirith,15),at=ids.map(id=>id+"@"+group(x.w,id)?.hex);if(x.w)check(x.w);return verdict(x,{target:"Minas Tirith location "+POI.minasTirith,people,positions:at,withoutPassage:"stops at once: military passage needed from Native Men of the Southern Westlands",passage:"test grant (transit + supply)"})
+ // 18,000 people (personnel domain only; mounts and equipment are not people): 11-004's personnel plus
+ // ordinary foot split from 11-005 to make up the rest.
+ const persons=(w,id)=>sum(lots(w,id).filter(l=>H.cohort(w,l).domain==="personnel"),l=>l.quantity),w0=grant(base,"Near Harad","Native Men of the Southern Westlands");
+ let w=F.splitFoot(w0,"p02b-home-11-005","p16-harad-18k",18000-persons(w0,"p02b-home-11-004"));const ids=["p02b-home-11-004","p16-harad-18k"],people=sum(ids,id=>persons(w,id));assert.equal(people,18000);
+ const x=leg(w,"Near Harad",ids,POI.minasTirith,15),at=ids.map(id=>id+"@"+group(x.w,id)?.hex);if(x.w)check(x.w);return verdict(x,{target:"Minas Tirith location "+POI.minasTirith,people,positions:at,withoutPassage:"stops at once: military passage needed from Native Men of the Southern Westlands",passage:"test grant (transit, supply, construction)"})
 });
 scenario("Approved opening: specialist Dwarven economy","Provisioning derives from unified economic value, not a cereal-only veto; conservation and transport limits remain.",()=>{
  const x0=P.advance(base,{budget:120}),w=x0.next,acc=w.state.military.accounts.find(a=>a.owner==="Khazad-dûm"),g=group(w,"p02b-home-18-001");check(w);
@@ -74,9 +77,9 @@ const gate={};
 if(!quick)for(const f of ["m3","m4","m4-extra"]){const out=path.join(require("node:os").tmpdir(),"p16-"+f+".json"),src=path.join(__dirname,"../m3-m4-gate",f+".cjs");
  const t=Date.now(),r=cp.spawnSync(process.execPath,[src],{encoding:"utf8",maxBuffer:1<<26,cwd:path.join(__dirname,"../m3-m4-gate")});
  const results=path.join(__dirname,"../m3-m4-gate",f+"-results.json");let parsed=[];try{parsed=JSON.parse(fs.readFileSync(results,"utf8"))}catch{}
- gate[f]={ms:Date.now()-t,rows:parsed};if(fs.existsSync(results))fs.renameSync(results,out)}
+ gate[f]={ms:Date.now()-t,rows:parsed};if(fs.existsSync(results)){fs.copyFileSync(results,out);fs.unlinkSync(results)}}
 // The gate scripts also leave a matrix dump; keep the gate folder as committed.
-if(!quick){const m=path.join(__dirname,"../m3-m4-gate/matrix-contact-cells.json");if(fs.existsSync(m))fs.renameSync(m,path.join(require("node:os").tmpdir(),"p16-matrix-contact-cells.json"))}
+if(!quick){const m=path.join(__dirname,"../m3-m4-gate/matrix-contact-cells.json");if(fs.existsSync(m)){fs.copyFileSync(m,path.join(require("node:os").tmpdir(),"p16-matrix-contact-cells.json"));fs.unlinkSync(m)}}
 for(const [name,criterion,src,re] of gateMap)scenario(name,criterion,()=>{
  if(quick)return {status:"NOT RUN",detail:"--quick"};const pool=[...(gate[src]?.rows??[]),...(src==="m4"?gate["m4-extra"]?.rows??[]:[])].filter(r=>re.test(r.name));
  if(!pool.length)return {status:"FAIL",detail:"no gate checks matched"};const bad=pool.filter(r=>r.status!=="PASS");

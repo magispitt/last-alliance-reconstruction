@@ -12,7 +12,7 @@
     "deficitFormations": []
    }
   },
-  "ms": 1378
+  "ms": 1509
  },
  {
   "name": "Actual opening: two Mordor formations toward Mount Doom",
@@ -37,7 +37,7 @@
    "target": "Mt Doom 133,14",
    "formations": 2
   },
-  "ms": 7725
+  "ms": 8334
  },
  {
   "name": "Approved opening: Near and Far Harad to Umbar",
@@ -83,7 +83,7 @@
     }
    }
   },
-  "ms": 6880
+  "ms": 7380
  },
  {
   "name": "Approved opening: 18,000-person Haradrim expedition toward Minas Tirith",
@@ -95,7 +95,7 @@
     "months": 13,
     "reason": "",
     "construction": 7,
-    "freight": 376,
+    "freight": 360,
     "mobilized": 0
    },
    "actual": {
@@ -109,12 +109,12 @@
    "people": 18000,
    "positions": [
     "p02b-home-11-004@119,26",
-    "p16-harad-8000@119,26"
+    "p16-harad-18k@119,26"
    ],
    "withoutPassage": "stops at once: military passage needed from Native Men of the Southern Westlands",
-   "passage": "test grant (transit + supply)"
+   "passage": "test grant (transit, supply, construction)"
   },
-  "ms": 24441
+  "ms": 25475
  },
  {
   "name": "Approved opening: specialist Dwarven economy",
@@ -127,7 +127,7 @@
    "formation": "p02b-home-18-001",
    "deficit": 0
   },
-  "ms": 1434
+  "ms": 1421
  },
  {
   "name": "Cancel or modify forecast, save and reopen",
@@ -136,7 +136,7 @@
   "detail": {
    "bytes": 20709696
   },
-  "ms": 11069
+  "ms": 11141
  },
  {
   "name": "Two opposing armies cross or approach",
@@ -151,7 +151,7 @@
     "PASS earlier spotting must stop advance even when full-month speculative march reaches contact"
    ]
   },
-  "ms": 0
+  "ms": 1
  },
  {
   "name": "One army discovers an unaware enemy",
@@ -231,13 +231,13 @@
   "status": "PARTIAL",
   "detail": {
    "nodeMs": {
-    "open": 801,
-    "draftAndForecast": 950,
-    "advanceMonth": 538
+    "open": 856,
+    "draftAndForecast": 1074,
+    "advanceMonth": 588
    },
    "forecast": "blocked",
    "offline": "Browser run of the extracted offline release is CI workflow evs-step8-browser (browser/browser_smoke.py); not repeated here."
   },
-  "ms": 2289
+  "ms": 2518
  }
 ]

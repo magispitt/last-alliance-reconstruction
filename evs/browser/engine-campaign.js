@@ -1297,7 +1297,7 @@ function applyResource(t,e,z){
   live();let a=getD(e.from),b=getD(e.to);ok(a!==b&&supplyFriend(t,a.owner,b.owner)&&!z.siegeSites.has(a.id)&&!z.siegeSites.has(b.id)&&Array.isArray(e.path)&&e.path[0]===a.hex&&e.path.at(-1)===b.hex&&e.path.length>1&&e.path.length-1<=t.rules.freightRange&&new Set(e.path).size===e.path.length&&pos(e.quantity),"invalid supply route");
   for(let [i,h] of e.path.entries()){let x=H(t,h);ok(x&&access(t,a.owner,x,true)&&!(z.occupied.get(h)??[]).some(owner=>hostile(t,a.owner,owner))&&!z.siegeHexes.has(h),"blocked freight corridor");if(i){edge(t,e.path[i-1],h);let k=[e.path[i-1],h].sort().join("|");t.freight[k]=(t.freight[k]??0)+e.quantity;ok(t.freight[k]<=t.rules.edgeFreight,"shared edge freight capacity exceeded")}}
   // Train haulage: the train eats its share of the cargo on the way; the rest arrives.
-  const lost=haulLoss(t,e.quantity,e.path.length-1);stockTransfer(a,b,e.quantity-lost);if(lost){a.stock-=lost;t.food.consumed+=lost;t.trains.consumedByTrainsSP+=lost}break
+  const lost=haulLoss(t,e.quantity,e.path.length-1);ok(a.stock>=e.quantity,"insufficient food or storage");stockTransfer(a,b,e.quantity-lost);if(lost){a.stock-=lost;t.food.consumed+=lost;t.trains.consumedByTrainsSP+=lost}break
  }
  default:throw Error("resource batch requires freight, load or unload");
  }

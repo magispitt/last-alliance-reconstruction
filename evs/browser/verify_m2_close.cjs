@@ -26,5 +26,7 @@ t("train haulage (owner 2026-12-21): depot freight has no flat edge cap and lose
  const q=250000,hexes=r.path.length-1,lost=Math.floor(q*100*hexes*19312/1e8),v=E.order(w,{kind:"freight",from:a.id,to:b.id,quantity:q,path:r.path,reason:"M2 close"});
  assert.equal(by(v.state.sites,b.id).stock-b.stock,q-lost);assert.equal(a.stock-by(v.state.sites,a.id).stock,q);assert.equal(v.state.trains.consumedByTrainsSP-w.state.trains.consumedByTrainsSP,lost);
  const capped=E.order(base,{kind:"freight",from:a.id,to:b.id,quantity:50000,path:r.path,reason:"M2 close"});assert.throws(()=>E.order(capped,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"x",reason:"x"}),/month start/);
+ // Each leg needs the gross quantity on hand (ChatGPT P16 gate): a later leg in the batch cannot fund an earlier one.
+ const back=S.route(w.state,"Near Harad",b.hex,a.hex,{});assert.throws(()=>E.resourceBatch(w,[{kind:"freight",from:a.id,to:b.id,quantity:a.stock+1,path:r.path,reason:"x"},{kind:"freight",from:b.id,to:a.id,quantity:100,path:back.path,reason:"x"}]),/insufficient/);
  const s=E.serialize(v);assert.equal(E.serialize(E.resume(s)),s)});
 console.log(n+" M2 close-out checks passed");
