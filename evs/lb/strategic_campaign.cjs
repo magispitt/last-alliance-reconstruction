@@ -115,7 +115,7 @@ function trainSources(s,g){
  const blocked=new Set(s.blocked.map(a=>[...a].sort().join("|"))),cut=id=>s.groups.some(x=>x.hex===id&&present(s,x)&&hostile(s,g.owner,x.owner))||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===id);
  while(queue.length){const id=queue.shift(),n=seen.get(id),h=hexIndex.get(id);if(n>=reach)continue;
   for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!x||seen.has(x.id)||s.rules.terrainCost[x.terrain]==null||s.rules.terrainCost[h.terrain]==null||blocked.has([id,x.id].sort().join("|"))||!access(s,g.owner,x,true)||cut(x.id))continue;seen.set(x.id,n+1);queue.push(x.id)}}
- for(const d of s.sites)if(seen.has(d.hex)&&friendly(s,g.owner,d.owner)&&activeSite(s,d,d.owner))out.push({site:d.id,hexes:seen.get(d.hex)});
+ for(const d of s.sites)if(seen.has(d.hex)&&supplyFriend(s,g.owner,d.owner)&&activeSite(s,d,d.owner))out.push({site:d.id,hexes:seen.get(d.hex)});
  return out.sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site))
 }
 function trainDraw(s,g,gap,stockOf,debit){

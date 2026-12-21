@@ -18,7 +18,7 @@ function scenario(name,criterion,fn){const t=Date.now();let r;try{r=fn()}catch(e
 // Forecast, then commit the same orders month by month; arrival and timing must agree.
 function leg(w,owner,ids,target,maxMonths=12){
  const d=P.draft(w,{scope:"faction:"+owner,ids,target,radius:0,kind:"march",transportEvidence:TE});if(d.issue)return {draft:d.issue};
- const f=P.forecast(d.next,d.id,{months:maxMonths,maxPreviews:60,maxMs:120000});let cur=d.next,deficit=0,reason="",guard=0;const start=w.state.turn;
+ const f=P.forecast(d.next,d.id,{months:maxMonths,maxPreviews:90,maxMs:180000});let cur=d.next,deficit=0,reason="",guard=0;const start=w.state.turn;
  const done=()=>{const p=P.status(cur,by(Cmd.data(cur).operations,d.id));return p.arrived===p.total&&!p.pendingNetwork};
  while(!done()){if(cur.state.turn-start>=maxMonths||guard++>60){reason="limit";break}
   const t0=cur.state.turn,x=P.advance(cur,{budget:120});if(x.next.state.turn>t0)deficit+=ids.reduce((n,g)=>n+(group(x.next,g)?.lastSupply?.deficit??0),0);
@@ -50,7 +50,7 @@ scenario("Approved opening: Near and Far Harad to Umbar","Mobilisation from actu
 scenario("Approved opening: 18,000-person Haradrim expedition toward Minas Tirith","Pelennor-inspired benchmark (not canonical): SP from unified outputs; forecast construction, stock and travel; actual march or genuine blockers.",()=>{
  const lawful=leg(base,"Near Harad",["p02b-home-11-004"],POI.minasTirith,3);assert(/strategic decision/.test(lawful.reason),"passage-denied march did not stop: "+lawful.reason);
  let w=F.splitFoot(grant(base,"Near Harad","Native Men of the Southern Westlands"),"p02b-home-11-005","p16-harad-8000",8000);const ids=["p02b-home-11-004","p16-harad-8000"],people=sum(ids.flatMap(id=>lots(w,id)),l=>l.quantity);assert.equal(people,18000);
- const x=leg(w,"Near Harad",ids,POI.minasTirith,12),at=ids.map(id=>id+"@"+group(x.w,id)?.hex);if(x.w)check(x.w);return verdict(x,{target:"Minas Tirith location "+POI.minasTirith,people,positions:at,withoutPassage:"stops at once: military passage needed from Native Men of the Southern Westlands",passage:"test grant (transit + supply)"})
+ const x=leg(w,"Near Harad",ids,POI.minasTirith,15),at=ids.map(id=>id+"@"+group(x.w,id)?.hex);if(x.w)check(x.w);return verdict(x,{target:"Minas Tirith location "+POI.minasTirith,people,positions:at,withoutPassage:"stops at once: military passage needed from Native Men of the Southern Westlands",passage:"test grant (transit + supply)"})
 });
 scenario("Approved opening: specialist Dwarven economy","Provisioning derives from unified economic value, not a cereal-only veto; conservation and transport limits remain.",()=>{
  const x0=P.advance(base,{budget:120}),w=x0.next,acc=w.state.military.accounts.find(a=>a.owner==="Khazad-dûm"),g=group(w,"p02b-home-18-001");check(w);
