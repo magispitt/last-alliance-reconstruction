@@ -5,12 +5,15 @@ and under train haulage armies draw through chains of depots (legs of at most fr
 train loss charged on the whole route.
 
 - `node m2rt.cjs poi haul FROM TO out.jsonl`: each of ChatGPT's 120 controlled-POI concentrations (poi120.json) marches the
-  whole faction to the target and back; pass = both legs with zero ration deficit. Result `poi120-haulage.jsonl`:
-  **113 / 120 pass** (78 before this change, 77 before haulage).
+  whole faction to the target and back; pass = both legs with zero ration deficit. The return sends every formation home
+  at once (one march per home hex). Result `poi120-haulage.jsonl`: **120 / 120 pass** (113 after PR 47, 78 before it,
+  77 before haulage). Mordor concentrations take 3-8 months out and 4-9 back.
 - `node fva.cjs single haul FROM TO out.jsonl`: forecast vs committed run on the 162 single-army lines. Result
-  `paired162-haulage.jsonl`: 141 arrive, 20 blocked (passage decisions and ration holds), 1 month limit; every forecast
-  equals the committed run.
+  `paired162-haulage.jsonl`: 142 arrive, 20 blocked (passage decisions), 0 month limits; every forecast equals the
+  committed run.
 
-Remaining 7 POI failures: Lindon to 12,23 / 12,36 / 15,31 / 17,41 and Hostile Mountain Men to 91,38 hit the 12-month
-limit (held, not starving); Lindon to 22,35 is 4,847 SP short on the return; Native Eriador Men to 57,17 is short on
-the first return month. Long concentrations are slow: Mordor's whole army takes 7-8 months out and up to 16 back.
+Re-gate fixes (ChatGPT 2795f55, PR 48): the month-end forecast uses the engine's exact provision issue (saved military
+SP included) and founds relays whose construction finishes that month; a supply-train hop that already reaches a fed
+hex within carried food is no longer overridden by the older relay-berth hold (cause of the five 12-month holds); the
+runner's return leg no longer sends home hexes one after another, which left waiting formations eating the train food
+the marching ones needed.

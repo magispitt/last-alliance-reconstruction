@@ -166,6 +166,7 @@ const BUILD=Object.freeze({perModule:40,moduleDays:30,module:100000});
 function builders(s,g){let n=0;for(const l of s.roster.lots)if(l.place==="group:"+g.id&&["ready","regrouping"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="personnel")n+=l.quantity;return n}
 function buildDays(people,capacity){const crews=Math.floor(people/BUILD.perModule),modules=Math.ceil(capacity/BUILD.module);return crews?BUILD.moduleDays*Math.ceil(modules/crews):null}
 // End of month: every builder still on its site adds the days it stood there this month.
+function finishesThisMonth(s,b){const g=by(s.groups,b.group);if(!g||g.hex!==b.hex||b.lastTurn>s.turn)return b.days>=b.need;const from=b.lastTurn===s.turn?b.fromDay:0;return b.days+Math.max(0,s.rules.monthDays-Math.max(from,g.marchDays))>=b.need}
 function monthEnd(w){
  const p=w.logistics;if(!p?.building?.length)return w;const s=w.state;
  const building=p.building.map(b=>{const g=by(s.groups,b.group);if(!g||g.hex!==b.hex||b.lastTurn>s.turn)return b;const from=b.lastTurn===s.turn?b.fromDay:0;return {...b,days:b.days+Math.max(0,s.rules.monthDays-Math.max(from,g.marchDays)),lastTurn:s.turn+1,fromDay:0}});
@@ -276,6 +277,8 @@ function finiteCarry(s,g,p){
 function adjust(w,o,g,p,x){
  if(o.infrastructureReady)return infrastructureLeg(w,o,g,p,x);if(o.constructionProject)return constructionLeg(w,o,g,p,x);
  const cfg=data(w);if(!cfg.enabled||!cfg.build||o.autoLoad===false||!p.path||!p.tree||p.arrived||p.retreat||p.contact||p.problem&&!p.problem.startsWith("Supply gap"))return p;
+ // A supply-train hop already found a fed hex within carried food; relay berths are not needed.
+ if(p.trainHop&&!p.problem)return p;
  // A final, explicitly hostile attack is not a friendly freight berth.
  // Permit the already-validated march only when the whole remaining month's
  // ration is physically carried; never count enemy stock or build in contact.
@@ -587,9 +590,11 @@ function executeProject(w,o,id,x,results,issues){
 function projectedRisk(w,groupIds){
  // Reproduce only the food component of end-month's site production, local
  // garrison upkeep and allied co-located automatic group draws, in engine order.
- // No actual food or readiness is modified by this forecast.
- let s=w.state,z=index(s),stock=new Map(),selected=new Set(groupIds??s.groups.map(g=>g.id)),risks=[],contacts=new Set(S().contacts(s).map(c=>c.hex));
- for(let d of s.sites){let produce=z.clear(d.owner,d.hex)&&!z.sieges.has(d.hex)&&!contacts.has(d.hex)?Math.min(d.production,d.capacity-d.stock):0;let need=z.dDem(d)*s.rules.monthDays;if(groupIds===undefined&&need>d.stock+produce)risks.push({id:d.id,gap:need-d.stock-produce,site:true});stock.set(d.id,Math.max(0,d.stock+produce-need))}
+ // No actual food or readiness is modified by this forecast. Relays whose construction
+ // finishes this month are founded first, as end-month does (and pay for themselves).
+ if(w.logistics?.building?.some(b=>finishesThisMonth(w.state,b))){try{w=monthEnd(w)}catch{}}
+ let s=w.state,z=index(s),stock=new Map(),selected=new Set(groupIds??s.groups.map(g=>g.id)),risks=[],contacts=new Set(S().contacts(s).map(c=>c.hex)),issued=S().issueForecast(s);
+ for(let d of s.sites){let produce=issued.get(d.id)??0;let need=z.dDem(d)*s.rules.monthDays;if(groupIds===undefined&&need>d.stock+produce)risks.push({id:d.id,gap:need-d.stock-produce,site:true});stock.set(d.id,Math.max(0,d.stock+produce-need))}
  for(let g of s.groups){let need=z.gDem(g)*Math.max(0,s.rules.monthDays-g.marchDays),d=s.sites.find(d=>d.hex===g.hex&&z.relation(g.owner,d.owner)==="allied"&&(!z.sieges.has(d.hex)||g.owner===d.owner)&&(!contacts.has(g.hex)||z.sieges.has(d.hex)));let gap=Math.max(0,need-g.stock);
   let have=g.stock;if(d){let draw=Math.min(gap,stock.get(d.id)??0);stock.set(d.id,stock.get(d.id)-draw);gap-=draw;have+=draw}
   // Supply trains (when switched on): the same nearest-first draw with haulage loss as the engine.

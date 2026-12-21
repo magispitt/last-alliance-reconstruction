@@ -12,7 +12,7 @@
     "deficitFormations": []
    }
   },
-  "ms": 1911
+  "ms": 2179
  },
  {
   "name": "Actual opening: two Mordor formations toward Mount Doom",
@@ -21,15 +21,15 @@
   "detail": {
    "forecast": {
     "outcome": "arrived",
-    "months": 4,
+    "months": 5,
     "reason": "",
     "construction": 2,
-    "freight": 10,
+    "freight": 20,
     "mobilized": 0
    },
    "actual": {
     "arrived": true,
-    "months": 4,
+    "months": 5,
     "deficit": 0,
     "reason": ""
    },
@@ -37,7 +37,7 @@
    "target": "Mt Doom 133,14",
    "formations": 2
   },
-  "ms": 10319
+  "ms": 16940
  },
  {
   "name": "Approved opening: Near and Far Harad to Umbar",
@@ -83,7 +83,7 @@
     }
    }
   },
-  "ms": 12021
+  "ms": 13558
  },
  {
   "name": "Approved opening: 18,000-person Haradrim expedition toward Minas Tirith",
@@ -94,7 +94,7 @@
     "outcome": "arrived",
     "months": 13,
     "reason": "",
-    "construction": 7,
+    "construction": 6,
     "freight": 358,
     "mobilized": 0
    },
@@ -114,7 +114,7 @@
    "withoutPassage": "stops at once: military passage needed from Native Men of the Southern Westlands",
    "passage": "test grant (transit, supply, construction)"
   },
-  "ms": 44894
+  "ms": 56256
  },
  {
   "name": "Approved opening: specialist Dwarven economy",
@@ -127,16 +127,16 @@
    "formation": "p02b-home-18-001",
    "deficit": 0
   },
-  "ms": 1765
+  "ms": 1716
  },
  {
   "name": "Cancel or modify forecast, save and reopen",
   "criterion": "Committed bytes intact after preview/cancel; portable save validates; same orders give the same result.",
   "status": "PASS",
   "detail": {
-   "bytes": 20709696
+   "bytes": 20709698
   },
-  "ms": 28564
+  "ms": 30584
  },
  {
   "name": "Two opposing armies cross or approach",
@@ -151,7 +151,7 @@
     "PASS earlier spotting must stop advance even when full-month speculative march reaches contact"
    ]
   },
-  "ms": 0
+  "ms": 1
  },
  {
   "name": "One army discovers an unaware enemy",
@@ -231,13 +231,13 @@
   "status": "PARTIAL",
   "detail": {
    "nodeMs": {
-    "open": 758,
-    "draftAndForecast": 974,
-    "advanceMonth": 483
+    "open": 913,
+    "draftAndForecast": 2215,
+    "advanceMonth": 1431
    },
    "forecast": "blocked",
    "offline": "Browser run of the extracted offline release is CI workflow evs-step8-browser (browser/browser_smoke.py); not repeated here."
   },
-  "ms": 2215
+  "ms": 4560
  }
 ]
