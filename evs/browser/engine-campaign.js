@@ -1304,7 +1304,7 @@ function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatc
 // A resource-only transaction cannot change terrain, permissions, formations, calendar,
 // roster lots or engagements. Invariant checks on these fields are done at entry and exit;
 // each sequential stock transfer and each freight edge retains its original checks.
-const resourceKind=k=>k==="freight"||k==="load"||k==="unload";
+const resourceKind=k=>k==="freight"||k==="load"||k==="unload"||k==="train-load";
 function resourceContext(t){
  const siteMap=new Map(t.sites.map(d=>[d.id,d])),groupMap=new Map(t.groups.map(g=>[g.id,g])),contactHexes=new Set(contacts(t).map(c=>c.hex)),siegeSites=new Set(t.sieges.filter(z=>z.status==="active").map(z=>z.site)),siegeHexes=new Set([...siegeSites].map(id=>siteMap.get(id).hex)),occupied=new Map();
  for(let g of t.groups)if(present(t,g)){let a=occupied.get(g.hex)??[];a.push(g.owner);occupied.set(g.hex,a)}
@@ -1327,7 +1327,14 @@ function applyResource(t,e,z){
   // Train haulage: the train eats its share of the cargo on the way; the rest arrives.
   const lost=haulLoss(t,e.quantity,e.path.length-1);ok(a.stock>=e.quantity,"insufficient food or storage");stockTransfer(a,b,e.quantity-lost);if(lost){a.stock-=lost;t.food.consumed+=lost;t.trains.consumedByTrainsSP+=lost}break
  }
- default:throw Error("resource batch requires freight, load or unload");
+ // Supply trains refill an army's carried reserve from depots in train range (owner 2026-12-21: "fill up the
+ // reserve if it depletes"), nearest first, paying the same haulage loss as the monthly ration draw.
+ case "train-load":{
+  live();const g=getG(e.group);ok(t.trains?.rangeKm&&present(t,g)&&!z.contactHexes.has(g.hex)&&pos(e.quantity)&&g.stock+e.quantity<=g.capacity,"supply-train refill needs trains, a present army outside contact and free carrying capacity");
+  const r=trainDraw(t,g,e.quantity,id=>getD(id).stock,(id,n)=>{getD(id).stock-=n});ok(r.got===e.quantity,"depots in train range cannot deliver "+e.quantity);
+  g.stock+=r.got;if(r.lost){t.food.consumed+=r.lost;t.trains.consumedByTrainsSP+=r.lost}break
+ }
+ default:throw Error("resource batch requires freight, load, unload or train-load");
  }
 }
 function applyResourceBatch(s,events){
@@ -2531,7 +2538,7 @@ function authorize(w,e){
  let a=w.actor,s=w.state;if(a===null)return;
  let own=x=>ok(x===a,"switch to owning faction or referee for this order"),lots=ms=>{for(let m of ms??[])own(lot(s,m.lotId)?.owner)};
  switch(e.kind){
- case "march":case "retreat":case "occupy":case "siege":case "depot":case "split":own(group(s,e.group)?.owner);break;
+ case "march":case "retreat":case "occupy":case "siege":case "depot":case "split":case "train-load":own(group(s,e.group)?.owner);break;
  case "merge":own(group(s,e.group)?.owner);own(group(s,e.into)?.owner);break;
  case "form":case "garrison":case "recruit":case "deploy":case "draft":own(site(s,e.site)?.owner);lots(e.moves);break;
  case "load":case "unload":case "disband":own(group(s,e.group)?.owner);own(site(s,e.site)?.owner);break;

@@ -9,7 +9,7 @@ function authorize(w,e){
  let a=w.actor,s=w.state;if(a===null)return;
  let own=x=>ok(x===a,"switch to owning faction or referee for this order"),lots=ms=>{for(let m of ms??[])own(lot(s,m.lotId)?.owner)};
  switch(e.kind){
- case "march":case "retreat":case "occupy":case "siege":case "depot":case "split":own(group(s,e.group)?.owner);break;
+ case "march":case "retreat":case "occupy":case "siege":case "depot":case "split":case "train-load":own(group(s,e.group)?.owner);break;
  case "merge":own(group(s,e.group)?.owner);own(group(s,e.into)?.owner);break;
  case "form":case "garrison":case "recruit":case "deploy":case "draft":own(site(s,e.site)?.owner);lots(e.moves);break;
  case "load":case "unload":case "disband":own(group(s,e.group)?.owner);own(site(s,e.site)?.owner);break;

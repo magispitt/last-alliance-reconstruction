@@ -119,7 +119,9 @@ function plan(s,g,o){
  if(need>foodDays){
   if(!o.autoLoad)return {...f,problem:"Carried food insufficient for a provisioned leg; enable local resupply or load in Advanced Orders.",foodDays};
   // Supply trains: hop to the farthest hex on the route, within carried food, that a train can feed.
-  const hop=trained?(()=>{for(let j=f.path.length-1;j>0;j--){const q=f.path.slice(0,j+1);{const t=timing(s,g,q,f.tree.cost).days;if(t<=foodDays&&fed(f.path[j],foodDays-t))return q}}return null})():null;
+  // Short of the destination the depots in range must cover the month on their own, so trains can also refill the
+  // carried reserve there; carried food alone would only march the army into a dead end.
+  const hop=trained?(()=>{for(let j=f.path.length-1;j>0;j--){const q=f.path.slice(0,j+1);{const t=timing(s,g,q,f.tree.cost).days;if(t<=foodDays&&fed(f.path[j],j===f.path.length-1?foodDays-t:0))return q}}return null})():null;
   if(hop){p=hop;waypoint=hop.at(-1);legDays=timing(s,g,p,f.tree.cost).days;trainHop=true}else{
   const candidates=s.sites.filter(d=>d.hex!==g.hex&&d.hex!==f.stage&&d.stock>=demand*10&&supply(s,g.owner,d.owner)&&!f.z.contacts.has(d.hex)&&!f.z.sieges.has(d.hex)&&distance(d.hex,f.stage)<distance(g.hex,f.stage)).map(d=>({d,p:f.tree.path(d.hex)})).filter(x=>x.p&&timing(s,g,x.p,f.tree.cost).days<=foodDays).sort((a,b)=>distance(a.d.hex,f.stage)-distance(b.d.hex,f.stage)||f.tree.ds.get(a.d.hex)-f.tree.ds.get(b.d.hex));
   if(!candidates.length)return {...f,problem:"Supply gap: needs "+need+" ration-days for the destination, carries "+foodDays+"; no nearer stocked eligible depot in range.",foodDays};
