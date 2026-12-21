@@ -1,0 +1,243 @@
+[
+ {
+  "name": "Revised opening: full ordinary faction domestic readiness",
+  "criterion": "All home factions' rosters active and accounted for concurrently; one month passes with no deficit and no invented access.",
+  "status": "PASS",
+  "detail": {
+   "formations": 144,
+   "factions": 30,
+   "personnel": 1166228,
+   "month1": {
+    "stop": null,
+    "deficitFormations": []
+   }
+  },
+  "ms": 1307
+ },
+ {
+  "name": "Actual opening: two Mordor formations toward Mount Doom",
+  "criterion": "Shared route/supply forecast equals execution, or physical impossibility with alternatives; one multi-formation operation passes.",
+  "status": "PASS",
+  "detail": {
+   "forecast": {
+    "outcome": "arrived",
+    "months": 6,
+    "reason": "",
+    "construction": 4,
+    "freight": 14,
+    "mobilized": 0
+   },
+   "actual": {
+    "arrived": true,
+    "months": 6,
+    "deficit": 0,
+    "reason": ""
+   },
+   "match": true,
+   "target": "Mt Doom 133,14",
+   "formations": 2
+  },
+  "ms": 7412
+ },
+ {
+  "name": "Approved opening: Near and Far Harad to Umbar",
+  "criterion": "Mobilisation from actual lots; food and lawful passage verified; no fabricated resources.",
+  "status": "BLOCKER",
+  "detail": {
+   "target": "Umbar 104,85",
+   "withoutPassage": "stops at once: military passage needed from Native peoples of future Umbar",
+   "withTestGrant": {
+    "nearHarad": {
+     "forecast": {
+      "outcome": "blocked",
+      "months": 2,
+      "reason": "Projected ration shortages remain under protected supply rules; the plan would strand forces.",
+      "construction": 0,
+      "freight": 0,
+      "mobilized": 0
+     },
+     "actual": {
+      "arrived": false,
+      "months": 2,
+      "deficit": 0,
+      "reason": "Ration deficit blocks the month: p02b-home-11-002 (241,080 short). Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk"
+     },
+     "match": true
+    },
+    "farHarad": {
+     "forecast": {
+      "outcome": "blocked",
+      "months": 2,
+      "reason": "Projected ration shortages remain under protected supply rules; the plan would strand forces.",
+      "construction": 0,
+      "freight": 0,
+      "mobilized": 0
+     },
+     "actual": {
+      "arrived": false,
+      "months": 2,
+      "deficit": 0,
+      "reason": "Ration deficit blocks the month: p02b-home-12-002 (396,570 short). Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk"
+     },
+     "match": true
+    }
+   }
+  },
+  "ms": 7682
+ },
+ {
+  "name": "Approved opening: 18,000-person Haradrim expedition toward Minas Tirith",
+  "criterion": "Pelennor-inspired benchmark (not canonical): SP from unified outputs; forecast construction, stock and travel; actual march or genuine blockers.",
+  "status": "BLOCKER",
+  "detail": {
+   "forecast": {
+    "outcome": "limit",
+    "months": 4,
+    "reason": "Forecast limit reached (4 months, 60 previews or 120 seconds). No verified arrival date.",
+    "construction": 2,
+    "freight": 16,
+    "mobilized": 0
+   },
+   "actual": {
+    "arrived": false,
+    "months": 4,
+    "deficit": 0,
+    "reason": "limit"
+   },
+   "match": true,
+   "target": "Minas Tirith location 119,26",
+   "people": 18000,
+   "positions": [
+    "p02b-home-11-004@116,57",
+    "p16-harad-8000@120,56"
+   ],
+   "withoutPassage": "stops at once: military passage needed from Native Men of the Southern Westlands",
+   "passage": "test grant (transit + supply)"
+  },
+  "ms": 7089
+ },
+ {
+  "name": "Approved opening: specialist Dwarven economy",
+  "criterion": "Provisioning derives from unified economic value, not a cereal-only veto; conservation and transport limits remain.",
+  "status": "PASS",
+  "detail": {
+   "site": "home-18",
+   "monthlySP": 353036,
+   "issuedSP": 353036,
+   "formation": "p02b-home-18-001",
+   "deficit": 0
+  },
+  "ms": 1383
+ },
+ {
+  "name": "Cancel or modify forecast, save and reopen",
+  "criterion": "Committed bytes intact after preview/cancel; portable save validates; same orders give the same result.",
+  "status": "PASS",
+  "detail": {
+   "bytes": 20709427
+  },
+  "ms": 9739
+ },
+ {
+  "name": "Two opposing armies cross or approach",
+  "criterion": "Chronological movement, asymmetric/mutual awareness, valid encounter or avoidance.",
+  "status": "PASS",
+  "detail": {
+   "gate": "m3",
+   "checks": [
+    "PASS P02F v2 train-enabled first sighting stops exactly on day 8, no monthly payment, directional deterministic reports",
+    "PASS report clock uses actual interrupted march day, not month-start day",
+    "PASS idle army ordered after sighting cannot reclaim the eight elapsed calendar days",
+    "PASS earlier spotting must stop advance even when full-month speculative march reaches contact"
+   ]
+  },
+  "ms": 0
+ },
+ {
+  "name": "One army discovers an unaware enemy",
+  "criterion": "Correct intelligence and matrix class, not perfect information for both.",
+  "status": "PASS",
+  "detail": {
+   "gate": "m3",
+   "checks": [
+    "PASS approved range bands and exact 27 matrix lookup cells including unilateral orientation",
+    "PASS all 27 cells exercised through physical contact and natural dice, not synthetic awareness edits",
+    "PASS size, cavalry, screen, own-ground and concealment modifiers use physical evidence",
+    "PASS actual mounted-scout majority and small target modifiers; no foot-only scouting or screen bonus"
+   ]
+  },
+  "ms": 0
+ },
+ {
+  "name": "Successful and unsuccessful evasion/interception",
+  "criterion": "Valid outcome, positions, time and food; no duplicate contact.",
+  "status": "PASS",
+  "detail": {
+   "gate": "m3",
+   "checks": [
+    "PASS No battle steps evasive side back with actual lawful retreat, pauses order, records and replays",
+    "PASS referee override is authoritative in subsequent battle brief and persists on resume"
+   ]
+  },
+  "ms": 0
+ },
+ {
+  "name": "Three or more armies converge",
+  "criterion": "Correct participants, reserves and reinforcements.",
+  "status": "PASS",
+  "detail": {
+   "gate": "m4",
+   "checks": [
+    "PASS real P02F v2 mid-month contact, physical brief, four-hex reinforcements and bystanders",
+    "PASS nearby neutral formation is listed but not committed",
+    "PASS allied hostile-to-opponent third party joins correct side",
+    "PASS neutral third party sorted first does not hide actual two-sided contact; listed as bystander"
+   ]
+  },
+  "ms": 1
+ },
+ {
+  "name": "LB, WotR and SBG tabletop handoffs",
+  "criterion": "Represented force, scale disclosure, setup sheet; unsupported assets flagged.",
+  "status": "PASS",
+  "detail": {
+   "gate": "m4",
+   "checks": [
+    "PASS a below-minimum LB force is refused with an explicit alternative",
+    "PASS impossible points target is flagged instead of claiming that the packet fits",
+    "PASS full mixed P02F formations: ordinary troops, embedded specialists and paired mounts reconciled with explicit muster evidence",
+    "PASS guided reserve-all with cavalry checkbox supplies actual muster evidence"
+   ]
+  },
+  "ms": 0
+ },
+ {
+  "name": "Battle results and renewed movement",
+  "criterion": "Settle once, conserved survivors and fates, replay, resumed movement.",
+  "status": "PASS",
+  "detail": {
+   "gate": "m4",
+   "checks": [
+    "PASS quick result actual TTRPG roster: exact per-side casualties once, wounded/captives/regrouping, settlement and replay",
+    "PASS post-settlement campaign does not immediately repeat the same resolved encounter",
+    "PASS explicit lawful retreat and dated recovery preserve captives, allow real standing march and month payment"
+   ]
+  },
+  "ms": 0
+ },
+ {
+  "name": "Performance and offline user test",
+  "criterion": "Main workflow usable offline; report measured wall times.",
+  "status": "PARTIAL",
+  "detail": {
+   "nodeMs": {
+    "open": 822,
+    "draftAndForecast": 1001,
+    "advanceMonth": 596
+   },
+   "forecast": "blocked",
+   "offline": "Browser run of the extracted offline release is CI workflow evs-step8-browser (browser/browser_smoke.py); not repeated here."
+  },
+  "ms": 2419
+ }
+]
