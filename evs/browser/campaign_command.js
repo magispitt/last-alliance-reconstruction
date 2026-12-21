@@ -84,26 +84,29 @@ function fullPath(s,g,o){
 }
 // Supply trains: an army must not end its month's march on a hex no train can feed unless it still carries
 // a full month of food after the march; otherwise it stops at the last fed hex of the march (or holds).
-function trainFed(s,g,h){const demand=S().demand(s,g);return S().trainSources(s,{...g,hex:h}).some(x=>(s.sites.find(d=>d.id===x.site)?.stock??0)>=demand*15)}
+// A hex is train-fed when its depots in range, after haulage loss, plus the food still carried on
+// arrival cover a full month's rations (the engine draws trains first, then carried food).
+function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h}))got+=(s.sites.find(d=>d.id===x.site)?.stock??0)*Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8;return got>=demand*s.rules.monthDays}
 function trainTrim(s,g,p,cost){
  if(!s.trains?.rangeKm||p.problem||p.arrived||p.retreat||!p.segment?.length)return p;const demand=S().demand(s,g);if(!demand)return p;
  const carry=Math.floor(g.stock/demand),at=[g.hex,...p.segment];let spent=0;const steps=[];for(let i=1;i<at.length;i++){spent+=cost(at[i-1],at[i]);steps.push(spent)}
- if(carry-steps.at(-1)>=s.rules.monthDays||trainFed(s,g,at.at(-1)))return p;
- for(let k=p.segment.length-1;k>=1;k--)if(trainFed(s,g,p.segment[k-1]))return {...p,segment:p.segment.slice(0,k),spent:p.spent!==undefined?steps[k-1]:undefined,waypoint:null,trainHold:true};
- return trainFed(s,g,g.hex)?{...p,segment:[],problem:"Holding where the supply train reaches: the next fed hex is beyond the food carried. A forward depot would let it go on."}:p
+ // A leg that ends at its own staging depot is provisioned there by the logistics service.
+ if(carry-steps.at(-1)>=s.rules.monthDays||at.at(-1)===p.waypoint&&s.sites.some(d=>d.hex===p.waypoint&&d.owner===g.owner)||trainFed(s,g,at.at(-1),carry-steps.at(-1)))return p;
+ for(let k=p.segment.length-1;k>=1;k--)if(trainFed(s,g,p.segment[k-1],carry-steps[k-1]))return {...p,segment:p.segment.slice(0,k),spent:p.spent!==undefined?steps[k-1]:undefined,waypoint:null,trainHold:true};
+ return trainFed(s,g,g.hex,carry)?{...p,segment:[],problem:"Holding where the supply train reaches: the next fed hex is beyond the food carried. A forward depot would let it go on."}:p
 }
 function plan(s,g,o){
  const f=fullPath(s,g,o),demand=S().demand(s,g),foodDays=demand?Math.floor(g.stock/demand):0;
  if(f.problem||f.arrived||f.retreat)return {...f,foodDays};
  if(!demand)return {...f,problem:"No physical ration-consuming group",foodDays};
  if(!txt(o.transportEvidence)&&s.roster.lots.some(l=>l.place==="group:"+g.id&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
- const trained=!!s.trains?.rangeKm,fedMemo=new Map(),fed=h=>{if(!fedMemo.has(h))fedMemo.set(h,S().trainSources(s,{...g,hex:h}).some(x=>(s.sites.find(d=>d.id===x.site)?.stock??0)>=demand*15));return fedMemo.get(h)};
+ const trained=!!s.trains?.rangeKm,fedMemo=new Map(),fed=(h,left)=>{const k=h+"|"+left;if(!fedMemo.has(k))fedMemo.set(k,trainFed(s,g,h,left));return fedMemo.get(k)};
  const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:Math.max(f.rest,15));
  let p=f.path,waypoint=f.stage,legDays=f.days;
  if(need>foodDays){
   if(!o.autoLoad)return {...f,problem:"Carried food insufficient for a provisioned leg; enable local resupply or load in Advanced Orders.",foodDays};
   // Supply trains: hop to the farthest hex on the route, within carried food, that a train can feed.
-  const hop=trained?(()=>{for(let j=f.path.length-1;j>0;j--){const q=f.path.slice(0,j+1);if(timing(s,g,q,f.tree.cost).days<=foodDays&&fed(f.path[j]))return q}return null})():null;
+  const hop=trained?(()=>{for(let j=f.path.length-1;j>0;j--){const q=f.path.slice(0,j+1);{const t=timing(s,g,q,f.tree.cost).days;if(t<=foodDays&&fed(f.path[j],foodDays-t))return q}}return null})():null;
   if(hop){p=hop;waypoint=hop.at(-1);legDays=timing(s,g,p,f.tree.cost).days}else{
   const candidates=s.sites.filter(d=>d.hex!==g.hex&&d.hex!==f.stage&&d.stock>=demand*10&&supply(s,g.owner,d.owner)&&!f.z.contacts.has(d.hex)&&!f.z.sieges.has(d.hex)&&distance(d.hex,f.stage)<distance(g.hex,f.stage)).map(d=>({d,p:f.tree.path(d.hex)})).filter(x=>x.p&&timing(s,g,x.p,f.tree.cost).days<=foodDays).sort((a,b)=>distance(a.d.hex,f.stage)-distance(b.d.hex,f.stage)||f.tree.ds.get(a.d.hex)-f.tree.ds.get(b.d.hex));
   if(!candidates.length)return {...f,problem:"Supply gap: needs "+need+" ration-days for the destination, carries "+foodDays+"; no nearer stocked eligible depot in range.",foodDays};
