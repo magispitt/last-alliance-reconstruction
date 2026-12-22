@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82f** — `evs/releases/EVS-v82f-offline.zip`
+**Current release: v82g** — `evs/releases/EVS-v82g-offline.zip`
+- sha256 `618ce30e407075596fa125bfae9fdf546d78e19cc5283177381c0dce57693f83`
+- built from d3817ad
+- PR 63: the campaign saves itself in the browser; three map views (Armies, Realms, Supply).
+- PR 62: Mordor can suggest its own orders. PR 64: armies under one attack order join the battle together, and an attack that lands this month needs only that month's food.
+- PR 65: scattered troops return after one full fed month, wounded after two. These times are gameplay parameters, not yet confirmed by the owner.
+
+**Previous release: v82f** — `evs/releases/EVS-v82f-offline.zip`
 - sha256 `989321d457d152ca2acdb01834173ba24bb0dd7817269c1ca4e3f97b06da5805`
 - built from 9ecb828
 - PR 60: when a war starts, the preview asks which allies of the faction attacked join it.
