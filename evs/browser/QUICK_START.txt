@@ -83,6 +83,11 @@ THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
    a gameplay choice. Change the times, or keep recovery to your own orders,
    under Advanced, Management, Recovery & custody. Captives never return this way.
 
+HOW THE WARS ARE GOING: with nothing selected, Details on the Campaign tab lists
+each war: who is on each side, soldiers lost, soldiers under arms, land won or
+lost, and the main battles and captures. If something is selected, press
+Overview there. Click a realm or an event to see it on the map.
+
 DIPLOMACY: choose who you speak for and who you talk to (or click them on the
 map). There are five proposals: passage, supplies, peace, alliance and join a
 war. Only those that would change something are offered. The odds are shown
