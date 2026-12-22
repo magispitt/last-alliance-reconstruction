@@ -59,7 +59,7 @@ Each panel now has one home (the separate Map, Military and Economy & logistics 
 
 | Workspace | Default view | Other views |
 |---|---|---|
-| Campaign | Armies | Details, Supply, Intelligence; manual Orders with Advanced on |
+| Campaign | Armies, with a box for whatever needs you now | Details, Supply, Intelligence; manual Orders with Advanced on |
 | Diplomacy | Negotiation and agreement register | None |
 | Battles | Battle desk | Battle records |
 | Management (Advanced) | Full campaign records: armies, settlements, roster, recovery, journal and checkpoints | None |

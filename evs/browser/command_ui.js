@@ -143,7 +143,7 @@ function create(host,ctx){
   const id=ctx.selectedArmy?.(),g=s.groups.find(x=>x.id===id),box=node("section",undefined,"command-editor army-card");box.id="army-card";
   if(!g){if(mv.lead){mv=freshMove();ctx.pickMode?.(false)}
    const owners=s.factions.filter(f=>s.groups.some(x=>x.owner===f)&&(!w.actor||f===w.actor));if(!owners.includes(listFaction))listFaction=owners[0]??"";
-   box.append(node("h3","Armies"),node("p","Click an army on the map, or pick one here."));
+   box.append(node("h3","Armies"));
    const f=select("army-faction",owners.map(o=>[o,o+" ("+s.groups.filter(x=>x.owner===o).length+")"]),listFaction,v=>listFaction=v);f.disabled=false;box.append(label("Faction",f));
    const list=node("div",undefined,"army-list");for(const x of s.groups.filter(x=>x.owner===listFaction))list.append(armyRow(x));if(!list.children.length)list.append(node("p","No armies.","empty"));box.append(list);return box}
   follow(g.id);listFaction=g.owner;
@@ -200,9 +200,11 @@ function create(host,ctx){
      node("div",l.freight.length?"Freight: "+fmt(l.freight.reduce((a,m)=>a+m.quantity,0))+" rations in "+new Set(l.freight.map(m=>m.month)).size+" monthly shipments under the "+fmt(p.assumptions.edgeFreight)+"/month edge cap"+(l.sharedBottleneck?" · shares a corridor with a line above":""):"No freight needed","subtle"));out.append(card)}
    out.append(node("p",quickSupply[0].notes.join(" "),"subtle"));box.append(out)}if(quickReport)box.append(node("h4","Forecast held - revise the order"),append(node("div",undefined,"command-result"),node("pre",quickReport)));return box;
  }
- // P17: the core loop (order, forecast, confirm, run, spotted, battle, result) with the one next step highlighted.
+ // What needs the player now, with a button that goes there. Teaching the first steps is hints.js.
+ let deciding=false;
  function nextStep(s,p){
-  const E=root.EVS,S=E?.context?.().S;if(!S)return null;const loop=["Order","Forecast","Confirm","Run","Spotted","Battle","Result"];
+  deciding=false;
+  const E=root.EVS,S=E?.context?.().S;if(!S)return null;
   const reserved=s.engagements.filter(e=>e.status==="reserved"),contacts=S.contacts(s),active=p.operations.filter(o=>!o.paused);
   const now=s.turn*s.rules.monthDays+(w.recon?.cursor??0),hostile=(a,b)=>s.relations.some(r=>(r.a===a&&r.b===b||r.a===b&&r.b===a)&&r.kind==="hostile");
   const sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?nameOf(id):"a force of "+x.owner));
@@ -216,10 +218,9 @@ function create(host,ctx){
   else if(hungry.length){stage="Run";text=(hungry.length===1?nameOf(hungry[0].id)+" will":hungry.length+" armies will")+" run out of food this month. See why, and what to do about it.";action=["Open Supply",ctx.logistics]}
   else if(claim){stage="Result";text=nameOf(claim.g.id)+(claim.z.siege?" stands before the walls of ":" holds undefended ")+claim.z.name+". "+(claim.z.siege?"Besiege it?":"Take it for "+claim.g.owner+"?");action=["Show the army",()=>ctx.select({type:"army",id:claim.g.id})];if(ctx.selectedArmy?.()===claim.g.id)action=null}
   else if(active.length){stage="Run";text=(active.length===1?"1 order is":active.length+" orders are")+" under way. Continue until something happens (an arrival, a sighting, contact with the enemy or a food shortage), or give more orders first.";if(ctx.advance)action=["Continue",ctx.advance]}
-  else{if(ctx.selectedArmy?.())return null;stage="Order";text="Give an order: click an army on the map, then Move army, then its destination."}
-  const box=node("section",undefined,"next-step"),crumbs=node("p",undefined,"loop-steps");box.id="next-step";
-  loop.forEach((x,i)=>{const b=node(x===stage?"strong":"span",x);crumbs.append(b);if(i<loop.length-1)crumbs.append(node("span"," › ","subtle"))});
-  box.append(crumbs,node("p",text));if(action){const b=btn(action[0],action[1],"primary");b.id="next-step-action";b.disabled=locked&&stage!=="Spotted"&&stage!=="Battle"&&stage!=="Result";box.append(b)}return box;
+  else return null;
+  deciding=stage!=="Run"||hungry.length>0;
+  const box=node("section",undefined,"next-step");box.id="next-step";box.append(node("p",text));if(action){const b=btn(action[0],action[1],"primary");b.id="next-step-action";b.disabled=locked&&stage!=="Spotted"&&stage!=="Battle"&&stage!=="Result";box.append(b)}return box;
  }
  function render(){
   host.replaceChildren();if(!w){host.append(node("p","Start or import a campaign to issue commands.","empty"));return}
@@ -279,7 +280,7 @@ function create(host,ctx){
  function update(next,disabled){if(next&&w&&next.state.genesis!==w.state.genesis&&next.state.turn===0&&next.state.events.length< w.state.events.length){form.ids.clear();analysis=null;cache=null}if(w!==next){analysis=null;cache=null;quickAnalysis=null;quickReport=null;mv.plan=null;mv.fail=null;if(next&&w&&mv.lead){const was=opOf(mv.lead)?.id;w=next;const now=opOf(mv.lead);if(now&&now.id!==was||!next.state.groups.some(g=>g.id===mv.lead)){const id=mv.lead;mv=freshMove();mv.lead=id}}}w=next;pending=!!disabled;locked=disabled||!w||w.actor!==null;render()}
  // A suggested order opened for changes: the same armies and destination in the ordinary move form.
  function planFor(ids,hex){follow(ids[0]);mv.with=new Set(ids.slice(1));mv.withOpen=ids.length>1;setDestination(hex);mv.supply=true;render()}
- return {update,setDestination,planFor,picking:()=>mv.pick,startMove:id=>{follow(id);mv.to="";mv.plan=null;mv.fail=null;picking(true);render()},cancelPick:()=>{if(mv.pick){picking(false);render()}},report:r=>{analysis=r;render()},reset:()=>{mv=freshMove();ctx.pickMode?.(false);form.ids.clear();analysis=null;cache=null;quickAnalysis=null;quickReport=null;quick={scope:"",kind:"march",target:"",radius:0,recruits:1000,excluded:new Set()}}}
+ return {update,setDestination,planFor,picking:()=>mv.pick,moving:()=>mv.pick||!!mv.to,deciding:()=>deciding,startMove:id=>{follow(id);mv.to="";mv.plan=null;mv.fail=null;picking(true);render()},cancelPick:()=>{if(mv.pick){picking(false);render()}},report:r=>{analysis=r;render()},reset:()=>{mv=freshMove();ctx.pickMode?.(false);form.ids.clear();analysis=null;cache=null;quickAnalysis=null;quickReport=null;quick={scope:"",kind:"march",target:"",radius:0,recruits:1000,excluded:new Set()}}}
 }
 root.EVSCommandUI=Object.freeze({create});
 })(globalThis);

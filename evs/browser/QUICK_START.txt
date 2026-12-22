@@ -1,10 +1,16 @@
-WAR OF THE ELVES AND SAURON - QUICK START (P17, December 2026)
+WAR OF THE ELVES AND SAURON - QUICK START (December 2026)
 
 Extract the whole ZIP and open index.html in a modern browser. Nothing is
 installed and nothing is sent over the network.
 
+IN SHORT: press Start new campaign, click an army, press Move army, click
+where it should go, press March, then Commit preview, then Continue. The
+page itself shows one short hint at a time until you have done each step
+once. "Turn off hints" hides them; Campaign information, at the bottom
+right, brings them back. The rest of this page is for looking things up.
+
 START ("New campaign" shows these choices)
-- Opening: keep "P02F v4" (recommended): every faction fully mobilised, one
+- Opening: keep the recommended one: every faction fully mobilised, one
   supply hub per region of its land, and border disputes settled at the
   midline, so there is no unowned land. Older openings are listed below it.
 - Supply trains: keep ticked. Armies draw food from depots within 100 km
@@ -33,9 +39,8 @@ LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
 - A big attack that couldn't be fed at its target leaves one army a few hexes
   short of it to build a supply depot. The Move army form offers the same.
 
-THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
-
-  Order > Forecast > Confirm > Run > Spotted > Battle > Result
+THE CORE LOOP (the Campaign tab; when something needs you, a box at the top
+says what, with a button that goes there)
 
 1. Order: click an army on the map (or pick it from the list), click "Move
    army", then click its destination. Click a stack again for its next army,

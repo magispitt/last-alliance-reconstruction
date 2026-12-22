@@ -249,9 +249,11 @@
 #logistics-panel h2{margin-bottom:9px}.log-row{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--edge);min-width:0}.log-row strong{color:var(--gold);font-size:13px}.log-row>span{font-size:12px;overflow-wrap:anywhere}.log-row .command-field{max-width:240px}.log-row>button{justify-self:start}.log-row .row-link{justify-self:stretch;text-align:left;justify-content:flex-start}.log-row .notice{margin:0;padding:4px 6px}.command-stat strong{display:block;font-size:15px}.command-stat p{margin:0;font-size:11px}
 
 .route-option{border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:6px 8px;margin:6px 0}.route-option.blocked{border-style:dashed;opacity:.9}.route-option strong{display:block}
-/* P17: core-loop next step */
+/* What needs the player now, and the first-steps hint */
+.hint{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:10px 0 0;padding:8px 10px;border-left:4px solid var(--gold);border-radius:6px;background:rgba(198,171,118,.12)}
+.hint[hidden]{display:none}.hint button{flex:none;margin:0;padding:4px 8px;font-size:12px}
 .next-step{border:1px solid var(--line,#c9c4b8);border-left:4px solid #3c6e8f;border-radius:6px;padding:8px 10px;margin:0 0 12px;background:rgba(60,110,143,.06)}
-.next-step p{margin:4px 0}.next-step .loop-steps{font-size:.85em;opacity:.75}.next-step .loop-steps strong{color:#8cc4e8;opacity:1}
+.next-step p{margin:4px 0}
 
 /* Campaign panel: select an army, choose where it goes, approve the march. */
 .map-wrap canvas.picking,.map-wrap canvas.picking:active{cursor:crosshair}
