@@ -12,9 +12,10 @@ function names(b,model){const M=root.EVSMapModel.make(b,E.context().S);return {a
 function days(s,g){const d=E.context().S.demand(s,g);return d>0?Math.floor(g.stock/d):null}
 // The orders and movements between two states of the same campaign.
 function changes(a,b,model,{food=true,arrived=[]}={}){
- const s=b.state,n=names(b,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
+ const s=b.state,n=names(b,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),freed=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
  for(const e of s.events.slice(a.state.events.length)){
   if(e.kind==="march")marched.set(e.group,e);
+  else if(e.kind==="repatriate"){for(const m of e.moves){const id=m.place.slice(m.place.indexOf(":")+1),home=m.place.startsWith("group:")?before.get(id)??s.groups.find(g=>g.id===id):sites.get(id);if(home)freed.set(home.owner,(freed.get(home.owner)??0)+m.quantity)}}
   else if(e.kind==="schedule"){if(!e.plans.every(p=>p.id.startsWith(root.EVSPlay?.AUTO)))other.push("Recovery planned for "+plural(e.plans.length,"group")+" of troops.");for(const p of e.plans)if(p.to==="ready"&&p.place&&domains.get(p.cohortId)==="personnel")fit.set(p.place,(fit.get(p.place)??0)+p.quantity)}
   else if(e.kind==="freight")freight+=e.quantity??0;
   else if(["load","train-load"].includes(e.kind))loaded.add(e.group);
@@ -27,12 +28,13 @@ function changes(a,b,model,{food=true,arrived=[]}={}){
   else if(e.kind==="aid")other.push("Allied food is on its way.");
   else if(e.kind==="retreat")other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".");
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+".");
-  else if(!["end-month","supply-trains","battle","settle","schedule"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
+  else if(!["end-month","supply-trains","battle","settle","schedule","repatriate"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
  out.push(...cap([...new Set(other.filter(Boolean))],"change"));
  // Armies that ended in the same place share a sentence.
  const ended=new Map();for(const [id,e] of marched){const g=s.groups.find(g=>g.id===id);if(!g)continue;const d=food?days(s,g):null,k=g.hex+"|"+!!e.halted+"|"+d;ended.set(k,[...(ended.get(k)??[]),{id,hex:g.hex,halted:e.halted,d}])}
  out.push(...cap([...ended.values()].map(xs=>({text:group(xs.map(x=>n.army(x.id)))+" marched to "+n.place(xs[0].hex)+(xs[0].halted?" and met the enemy there":"")+(xs[0].d===null?"":", with "+plural(xs[0].d,"day")+" of food")+".",ids:xs.map(x=>x.id)})).filter(x=>!x.ids.every(id=>arrived.includes(id))).map(x=>x.text),"march"));
+ out.push(...cap([...freed].map(([f,q])=>plural(q,"prisoner")+(q===1?" has":" have")+" come home to "+short(f)+" after the peace."),"homecoming"));
  out.push(...cap([...fit].map(([place,q])=>{const id=place.slice(place.indexOf(":")+1);return plural(q,"scattered or wounded soldier")+(q===1?" is":" are")+" fit to fight again in "+(place.startsWith("group:")?n.army(id):n.place(sites.get(id)?.hex))+"."}),"recovery"));
  if(freight)out.push(count(freight)+" food moved between depots.");
  const only=[...loaded].filter(id=>!marched.has(id));if(only.length)out.push(only.length>2?only.length+" armies took on food.":group(only.map(n.army))+" took on food.");

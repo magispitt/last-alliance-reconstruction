@@ -179,7 +179,24 @@ function recoveryPlans(w){
  }
  return out;
 }
+// Prisoners go home at the month's end once their people are at peace with whoever holds them, however that peace came
+// about. They return scattered to their nearest safe settlement, one with a month of food for them if there is one, and
+// join an army of theirs standing there. With no settlement they go to their nearest army; with neither they wait.
+function homecoming(w){
+ const s=w.state,A=S(),domain=new Map(s.roster.cohorts.map(c=>[c.id,c.domain])),held=s.roster.lots.filter(l=>l.status==="captured"&&l.place&&domain.get(l.cohortId)==="personnel");if(!held.length)return [];
+ const hostile=(a,b)=>A.relation(s,a,b)==="hostile",unsafe=new Set([...A.contacts(s).map(c=>c.hex),...s.sieges.filter(z=>z.status==="active").map(z=>by(s.sites,z.site).hex),...s.engagements.filter(x=>x.status==="reserved").map(x=>x.hex)]);
+ const at=p=>p.startsWith("group:")?by(s.groups,p.slice(6))?.hex:p.startsWith("site:")?by(s.sites,p.slice(5))?.hex:p.slice(6),moves=[];
+ for(const l of held){
+  const keepers=A.captors(s,l),from=at(l.place);if(!from||!keepers.length||keepers.some(k=>hostile(l.owner,k))||unsafe.has(from)&&s.engagements.some(x=>x.status==="reserved"&&x.hex===from))continue;
+  const near=(a,b)=>C.distance(a.hex,from)-C.distance(b.hex,from)||a.id.localeCompare(b.id),need=l.quantity*s.rules.personFood*s.rules.monthDays,safe=x=>x.owner===l.owner&&!unsafe.has(x.hex);
+  const homes=s.sites.filter(safe).sort(near),home=homes.find(d=>d.stock>=need)??homes[0],army=s.groups.filter(g=>safe(g)&&A.present(s,g)&&(!home||g.hex===home.hex)).sort(near)[0],place=army?"group:"+army.id:home?"site:"+home.id:null;
+  if(place)moves.push({lotId:l.id,quantity:l.quantity,place});
+ }
+ return moves;
+}
+function releasePrisoners(w){const moves=homecoming(w);return moves.length?E.order(w,{kind:"repatriate",moves,evidence:"Their peoples are no longer at war",reason:"Prisoners return at peace"}):w}
 function endMonth(w){
+ w=releasePrisoners(w);
  const close=x=>E.order(x,{kind:"end-month",reason:"Browser month preview after standing operations"}),plans=recoveryPlans(w),plain=close(w);if(!plans.length)return plain;
  // Only troops who ate this month recover, which is known once the month has been worked out.
  const fed=new Set([...plain.state.groups.map(g=>["group:"+g.id,g]),...plain.state.sites.map(d=>["site:"+d.id,d])].filter(([,x])=>x.lastSupply?.deficit===0).map(([k])=>k)),due=plans.filter(p=>fed.has(p.place));
@@ -568,5 +585,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({AUTO,recovering,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
