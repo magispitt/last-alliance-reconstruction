@@ -141,8 +141,9 @@ function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
 // orders left, or the month limit. Each month is the same audited advance a single click makes;
 // the whole run is one preview the referee commits or cancels (Undo and saves are unchanged).
 // idleMonth: with no orders under way, let one month pass instead of stopping at once.
+// pause: asked after each month; an event it returns stops the run.
 // watchFood: stop when an army goes hungry, or would before the month is out.
-function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFood=false}={}){
+function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFood=false,pause=null}={}){
  editable(w);assert(Number.isSafeInteger(maxMonths)&&maxMonths>=1&&maxMonths<=60,"Run length must be 1-60 months");
  let cur=w,months=0,commands=0,event=null,prevMonth=w;const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused).map(o=>[o.id,status(w,o)?.arrived??0]));
  while(!event){
@@ -163,6 +164,8 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   if(done.length||arrived.length){event={kind:"arrival",text:[...done,...arrived.map(({o})=>o.name+": all formations at objective.")].join(" ")};break}
   for(const o of C.data(cur).operations.filter(o=>!o.paused))arrivedBefore.set(o.id,status(cur,o)?.arrived??0);
   const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!hungry.has(g.id)):[];if(starved.length){event={kind:"shortage",text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
+  // A faction handed over to suggested orders has something new to propose.
+  if(pause){event=pause(cur);if(event)break}
   if(months>=maxMonths){event={kind:"limit",text:"Ran "+months+" month(s) without an arrival, contact or blocker."};break}
  }
  return {next:cur,months,commands,event,monthly,contact:event.kind==="contact"?{hex:event.hex,groups:event.groups}:null,from:date(w.state,w.state.turn),to:date(cur.state,cur.state.turn)};
@@ -343,7 +346,7 @@ function spotted(a,b){
  return out.sort((p,q)=>Number(q.hostile)-Number(p.hostile)||p.observer.localeCompare(q.observer)||p.target.localeCompare(q.target));
 }
 function runSummary(w,r,{done=false}={}){
- const head={spotted:"Enemy spotted",arrival:"Arrival",contact:"Hostile contact",decision:"Decision needed",blocker:"Stopped by a blocker",idle:done?"Orders":"Nothing left to run",shortage:"Food shortage",limit:"Month limit reached"}[r.event.kind];
+ const head={spotted:"Enemy spotted",arrival:"Arrival",contact:"Hostile contact",decision:"Decision needed",blocker:"Stopped by a blocker",idle:done?"Orders":"Nothing left to run",shortage:"Food shortage",suggestion:"Suggested orders",limit:"Month limit reached"}[r.event.kind];
  const lines=[done||/^Enemy spotted/.test(r.event.text)?r.event.text:`${head}: ${r.event.text}`,done?(r.months?`${r.from} to ${r.to}.`:`Still ${r.to}.`):`Ran ${r.months} month(s), ${r.from} to ${r.to}; ${r.commands} strategic order(s).`];
  for(const m of r.monthly){const moves=m.results.filter(x=>/Marched|Reached|expedition completed|Established|Shared calendar/.test(x));if(done&&!moves.length&&m.advanced)continue;if(!done||moves.length)lines.push("",`${m.date}${m.advanced?"":done?"":" (not completed)"}:`,...moves.slice(0,8),...(moves.length>8?[`… ${moves.length-8} more`]:[]));if(!m.advanced&&m.stopReason&&!done)lines.push("Stopped: "+m.stopReason,...m.issues.slice(-6));const hostile=(m.intel??[]).filter(x=>x.hostile);if(hostile.length)lines.push(...hostile.slice(0,5).map(x=>"Intelligence: "+x.text),...(hostile.length>5?[`… ${hostile.length-5} more hostile report(s) in Intelligence`]:[]))}
  for(const o of C.data(r.next).operations.filter(o=>!o.paused)){const p=status(r.next,o);if(p)lines.push(`${o.name}: ${p.arrived}/${p.total} formations at objective`)}

@@ -62,6 +62,7 @@ function run(a,r,model){
   if(p.total&&p.arrived===p.total&&(!was||was.arrived<was.total)){arrived.push(...o.members.map(m=>m.id));lines.push(group(o.members.map(m=>n.army(m.id)))+(o.members.length>1?" have":" has")+" reached "+n.place(o.target.id)+".")}}if(!lines.length)lines.push("The new army has arrived.")}
  if(k==="shortage"&&!r.months&&b===a)lines.push("Some forces would run out of food before the month ends.");
  if(k==="decision"||k==="blocker"){const why=(r.monthly.at(-1)?.issues??[]).at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"")+".")}
+ if(k==="suggestion")lines.push(r.event.text);
  if(k==="idle")lines.push(b.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A quiet month. No orders are under way.");
  if(k==="limit")lines.push(r.months===1?"A month passed.":r.months+" months passed and nothing needs you yet.");
  lines.push(...sightings(a,b,model),...hungry(b,model,a),...changes(a,b,model,{food:false}).filter(x=>!arrived.some(id=>x.startsWith(n.army(id)+" marched"))),...(k==="arrival"||k==="contact"?[]:underWay(b,model)));
