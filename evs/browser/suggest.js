@@ -61,20 +61,24 @@ function draft(w,x){
   cur=E.order(cur,{kind:"permission",reason:"Suggested orders: passage",actor:x.faction,owner,transit:true,supply:true,...(prior?.construction?{construction:true}:{}),evidence:"Referee approved "+x.faction+"'s suggested march to "+x.to+" (ruling, not a negotiated agreement)"})}
  if(x.kind==="take")return E.order(cur,x.order);
  const freed=C.release(cur,x.ids);cur=freed.next;for(const n of L.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=L.cancelNetwork(cur,n.id);
- const attack=["attack","offensive"].includes(x.kind);
- cur=C.add(cur,{name:x.name,kind:attack?"attack":x.kind==="withdraw"?"withdraw":"reinforce",ids:x.ids,target:x.target?{type:"group",id:x.target}:{type:"hex",id:x.to},radius:0,autoLoad:true,finiteMarch:!attack&&x.kind!=="withdraw",transportEvidence:x.hard?TEAMS:undefined});
+ const attack=["attack","offensive"].includes(x.kind),rest=x.ids.filter(id=>!x.base?.ids.includes(id));
+ if(rest.length)cur=C.add(cur,{name:x.name,kind:attack?"attack":x.kind==="withdraw"?"withdraw":"reinforce",ids:rest,target:x.target?{type:"group",id:x.target}:{type:"hex",id:x.to},radius:0,autoLoad:true,finiteMarch:!attack&&x.kind!=="withdraw",transportEvidence:x.hard?TEAMS:undefined});
+ // One army builds the depot that keeps the others fed. The logistics planner starts the work when it gets there.
+ if(x.base)cur=L.sendBuilder(cur,{id:x.base.ids[0],hex:x.base.hex,name:"Supply depot for "+x.name.replace(/^March on /,""),transportEvidence:x.hard?TEAMS:undefined,evidence:"Referee approved "+x.faction+"'s suggested supply depot (ruling, not a negotiated agreement)"});
  return L.configure(cur,{enabled:true,build:true,infrastructureFirst:true,holdDeficit:true,fairRations:true,stagger:true});
 }
 // Try an offensive with one army: can it be fed all the way to within striking distance? The result is only "gets
 // there" or "stalls"; anything the trial meets on the way ends it as "gets there" and is not told to the faction.
 const probes=new WeakMap();
 function keepsMoving(w,x,lead){
+ x={...x,base:undefined};
  const memo=probes.get(w.state.genesis)??new Map();probes.set(w.state.genesis,memo);const k=x.faction+"|"+lead.hex+"|"+x.to,was=memo.get(k);if(was&&w.state.turn-was.turn<POLICY.probeMonths&&w.state.turn>=was.turn)return was.ok;
  let good=false;try{let cur=draft(w,{...x,ids:[lead.id]}),last=lead.hex;
   for(let m=0;m<POLICY.probeMonths;m++){const r=P.run(cur,{maxMonths:1});cur=r.next;const at=by(cur.state.groups,lead.id)?.hex;if(["contact","spotted","arrival"].includes(r.event.kind)||at&&C.distance(at,x.to)<=POLICY.strikeHexes){good=true;break}if(at===last)break;last=at}
  }catch{good=false}
  memo.set(k,{ok:good,turn:w.state.turn});return good;
 }
+const lasts=o=>o.months>=L.OUTLOOK_MONTHS?"for as long as it stays":"for about "+o.months+(o.months===1?" month":" months");
 const cache=new WeakMap();
 // All suggestions for one faction, most pressing first. names: {army(id), place(hex)} for the wording.
 function build(w,faction,names){
@@ -107,9 +111,14 @@ function build(w,faction,names){
   const siege=d.fort>0&&!s.sieges.some(z=>z.site===d.id&&z.status==="active"),a=st.armies[0],order=siege?{kind:"siege",group:a.id,site:d.id,siege:"siege-"+(s.events.length+1),reason:"Suggested orders: siege"}:{kind:"capture-site",group:a.id,site:d.id,evidence:"Referee approved "+faction+"'s suggestion: no enemy force holds "+(d.name??d.id),reason:"Suggested orders: capture"};
   try{E.order(w,order)}catch{continue}
   push({kind:"take",key:(siege?"siege:":"capture:")+d.id,ids:st.armies.map(a=>a.id),to:d.hex,order,title:(siege?"Besiege ":"Take ")+names.place(d.hex),why:who(st.armies)+" ("+troops(st.armies)+") "+(siege?"stand before its walls.":"hold the ground and nobody defends it.")});break}
- // 4. Hungry armies go back to food.
+ // 4. Hungry armies get a depot built behind them, or go back to food.
+ const granted=o=>s.permissions.some(p=>p.actor===faction&&p.owner===o&&p.transit&&p.supply),reach=s.trains?.haulage?Math.floor(s.trains.rangeKm*1000/s.trains.metresPerHex):0;
  const gaps=new Map(L.projectedRisk(w,all.map(a=>a.id)).map(r=>[r.id,r.gap]));
  for(const st of stacks(free().filter(a=>gaps.get(a.id)>0||!a.op&&a.g.stock<S().demand(s,a.g)*POLICY.foodDays&&!homes.some(d=>d.hex===a.hex)&&!S().trainSources(s,a.g).length))){
+  // A depot already being built close by will feed them; otherwise one army of several can step back and build it.
+  if(reach&&all.some(a=>a.op?.base&&near(a.op.target.id,st.hex)<=reach&&!s.sites.some(d=>d.hex===a.op.target.id)))continue;
+  const spare=st.armies.length>1&&st.armies.every(a=>!a.op||a.op.target?.id===st.hex)?st.armies.slice().sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))[0]:null,plan=spare?L.supplyBase(w,st.armies.map(a=>a.id),st.hex):null;
+  if(plan){push({kind:"base",key:"base:"+st.hex,ids:[spare.id],to:plan.hex,passage:plan.rights.filter(o=>!granted(o)),base:{hex:plan.hex,owner:plan.owner,ids:[spare.id]},title:"Build a supply depot at "+names.place(plan.hex),name:names.place(st.hex),why:who([spare])+" steps back to build it. Supply trains can then feed the force at "+names.place(st.hex)+" "+lasts(plan.outlook)+". It goes hungry until the depot is ready, about a month."});for(const a of st.armies)used.add(a.id);continue}
   const back=refuge(st,()=>true);if(!back||st.armies.every(a=>a.op?.target?.id===back.d.hex))continue;
   push({kind:"food",key:"food:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Fall back to food at "+names.place(back.d.hex),why:who(st.armies)+" will run out of food where "+(st.armies.length>1?"they stand":"it stands")+". "+back.cost+" days' march."})}
  // 5. One offensive at a time against the nearest enemy settlement, from the strongest idle stack, leaving a home guard.
@@ -125,8 +134,14 @@ function build(w,faction,names){
     if(tried++>=3)break search;
     const x={kind:"offensive",key:"offensive:"+goal.hex,faction,ids:force.map(a=>a.id),to:goal.hex,passage:goal.way.passage,days:goal.way.route.cost,name:"Suggested offensive",hard:force.some(a=>a.hard)};
     if(!keepsMoving(w,x,force[0]))continue;
+    // Can the force be fed once it is there? If not, its smallest army stops a few hexes short and builds a depot.
+    let stay=L.outlook(w,x.ids,goal.hex,{rights:x.passage}),plan=null;
+    if(force.length>1&&stay&&stay.months<L.OUTLOOK_MONTHS){plan=L.supplyBase(w,x.ids,goal.hex,{path:goal.way.route.path,rights:x.passage,from:st.hex,minMonths:Math.max(3,stay.months+1)});
+     if(plan){x.passage=[...new Set([...x.passage,...plan.rights])].filter(o=>!granted(o));x.base={hex:plan.hex,owner:plan.owner,ids:[force.at(-1).id]}}}
     const owner=s.sites.find(d=>d.hex===goal.hex&&rel(s,faction,d.owner)==="hostile").owner;
     x.title=x.name="March on "+names.place(goal.hex);x.why=who(force)+" ("+troops(force)+") from "+names.place(st.hex)+" against "+owner+". About "+fmt(x.days)+" days' march. "+fmt(total-n)+" troops stay behind. "+(foe?"Reported there: "+people(foe)+".":"Nothing is known of its garrison.");
+    if(plan)x.why+=" "+names.army(x.base.ids[0])+" stops at "+names.place(plan.hex)+" to build a supply depot. Once that is ready, about a month later, the force can be fed "+lasts(plan.outlook)+".";
+    else if(stay&&stay.months<L.OUTLOOK_MONTHS)x.why+=stay.months?" The force can be fed there "+lasts(stay)+".":" Warning: nothing can feed the force once it is there. It has only the food it carries, a few weeks at most.";
     if(halted.size)x.why="The present offensive is stuck for lack of food. "+x.why;
     push(x);break search}
   }

@@ -74,7 +74,7 @@ function validate(s){
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(s.roster.lots.every(l=>l.package===undefined||pk.get(l.package)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(s.roster.lots.every(l=>l.package===undefined),"package lot without package record");
- ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP),"invalid supply train settings");
+ ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
@@ -112,21 +112,29 @@ const TRAIN_POLICY="supply-trains-2026-12-20",METRES_PER_HEX=19312,HAUL_CAP=1e12
 function haulLoss(t,quantity,hexes){return t.trains?.haulage?Math.floor(quantity*t.trains.lossPermillePer100km*hexes*t.trains.metresPerHex/1e8):0}
 const trainMemo=new WeakMap(),trainShared=new WeakMap();
 function trainSources(s,g){
- const T=s.trains;if(!T||!T.rangeKm)return [];const reach=Math.floor(T.rangeKm*1000/T.metresPerHex);const hexIndex=ix(s.hexes),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+ const T=s.trains;if(!T||!T.rangeKm)return [];
+ let known=trainMemo.get(s);if(!known){known=new Map();trainMemo.set(s,known)}const ask="#src|"+g.owner+"|"+g.hex,was=known.get(ask);if(was)return was.slice();
+ const answer=trainSourcesNow(s,g,T);known.set(ask,answer);return answer.slice();
+}
+function trainSourcesNow(s,g,T){
+ const reach=Math.floor(T.rangeKm*1000/T.metresPerHex);const hexIndex=ix(s.hexes),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
  // Hex searches depend only on the map, blocked edges, rights and hostile positions: memoised per state, with the
  // state's present formations, contacts and sieges indexed once (these scans dominated openings with many depots).
- let memo=trainMemo.get(s);if(!memo){memo=new Map();trainMemo.set(s,memo)}
+ const memo=trainMemo.get(s);
  let X=memo.get("#ctx");if(!X){const owners=new Map();for(const x of s.groups)if(present(s,x)){const a=owners.get(x.hex)??[];a.push(x.owner);owners.set(x.hex,a)}
   const sieged=new Set(s.sieges.filter(z=>z.status==="active").map(z=>z.site));
   X={owners,sieged,siegeHexes:new Set([...sieged].map(id=>D(s,id).hex)),contactHexes:new Set(contacts(s).map(c=>c.hex)),blocked:new Set(s.blocked.map(a=>[...a].sort().join("|")))};memo.set("#ctx",X)}
- const blocked=X.blocked,cut=id=>(X.owners.get(id)??[]).some(o=>hostile(s,g.owner,o))||X.siegeHexes.has(id);
+ // Trains in enemy land (T.enemyLand): a train may cross enemy-owned hexes where no enemy army stands and no
+ // unbesieged enemy fortress or garrison holds the ground. Without it, trains never enter enemy land.
+ const guarded=T.enemyLand?new Set(s.sites.filter(d=>hostile(s,g.owner,d.owner)&&(d.fort>0||defended(s,d))).map(d=>d.hex)):null;
+ const blocked=X.blocked,cut=id=>(X.owners.get(id)??[]).some(o=>hostile(s,g.owner,o))||X.siegeHexes.has(id)||!!guarded?.has(id),mayCross=h=>access(s,g.owner,h,true)||!!guarded&&hostile(s,g.owner,h.owner);
  // Searches are also shared between states that agree on everything they read (the same frozen map, and equal
  // relations, permissions, blocked edges and hostile-held hexes for this owner), so a month's previews reuse them.
- const sig=memo.get("#sig|"+g.owner)??(()=>{const h=[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id).sort();const v=JSON.stringify([s.relations,s.permissions,s.blocked,h,[...X.siegeHexes].sort()]);memo.set("#sig|"+g.owner,v);return v})();
+ const sig=memo.get("#sig|"+g.owner)??(()=>{const h=[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id).sort();const v=JSON.stringify([s.relations,s.permissions,s.blocked,h,[...X.siegeHexes].sort(),...(guarded?[[...guarded].sort()]:[])]);memo.set("#sig|"+g.owner,v);return v})();
  let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>4000){shared=new Map();trainShared.set(s.hexes,shared)}}
  const bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;let hit=memo.get(key);if(!hit){const k2=key+"|"+sig;hit=shared?.get(k2);if(!hit){hit=bfsNow(from,limit);shared?.set(k2,hit)}memo.set(key,hit)}return hit};
  const bfsNow=(from,limit)=>{const seen=new Map([[from,0]]),queue=[from];while(queue.length){const id=queue.shift(),n=seen.get(id),h=hexIndex.get(id);if(n>=limit)continue;
-  for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!x||seen.has(x.id)||s.rules.terrainCost[x.terrain]==null||s.rules.terrainCost[h.terrain]==null||blocked.has([id,x.id].sort().join("|"))||!access(s,g.owner,x,true)||cut(x.id))continue;seen.set(x.id,n+1);queue.push(x.id)}}return seen};
+  for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!x||seen.has(x.id)||s.rules.terrainCost[x.terrain]==null||s.rules.terrainCost[h.terrain]==null||blocked.has([id,x.id].sort().join("|"))||!mayCross(x)||cut(x.id))continue;seen.set(x.id,n+1);queue.push(x.id)}}return seen};
  // Same test as activeSite(s,d,d.owner), on the indexed state.
  const usable=d=>supplyFriend(s,g.owner,d.owner)&&!X.contactHexes.has(d.hex)&&!X.sieged.has(d.id)&&!(X.owners.get(d.hex)??[]).some(o=>hostile(s,d.owner,o)),seen=bfs(g.hex,reach),best=new Map();
  for(const d of s.sites)if(seen.has(d.hex)&&usable(d))best.set(d.id,seen.get(d.hex));
@@ -338,8 +346,8 @@ function applyOrder(s,ledger,refs,e){
  }
  case "supply-trains":{
   live();ok(e.policy===TRAIN_POLICY&&nat(e.rangeKm)&&e.rangeKm<=400&&nat(e.lossPermillePer100km)&&e.lossPermillePer100km<=1000&&txt(e.evidence),"supply train settings need policy, range 0-400 km, loss per 100 km in permille and the owner's decision");
-  ok(e.haulage===undefined||typeof e.haulage==="boolean","haulage must be true or false");
-  const wasHaul=!!t.trains?.haulage;t.trains={policy:TRAIN_POLICY,rangeKm:e.rangeKm,lossPermillePer100km:e.lossPermillePer100km,metresPerHex:METRES_PER_HEX,consumedByTrainsSP:t.trains?.consumedByTrainsSP??0};
+  ok(e.haulage===undefined||typeof e.haulage==="boolean","haulage must be true or false");ok(e.enemyLand===undefined||typeof e.enemyLand==="boolean","enemyLand must be true or false");
+  const wasHaul=!!t.trains?.haulage;t.trains={policy:TRAIN_POLICY,rangeKm:e.rangeKm,lossPermillePer100km:e.lossPermillePer100km,metresPerHex:METRES_PER_HEX,consumedByTrainsSP:t.trains?.consumedByTrainsSP??0,...(e.enemyLand?{enemyLand:true}:{})};
   if(e.haulage){ok(Object.keys(t.freight).length===0||wasHaul,"switch on train haulage at a month start, before this month's freight");t.trains.haulage=true;t.rules.edgeFreight=HAUL_CAP}else if(wasHaul)t.rules.edgeFreight=defaults.edgeFreight;break
  }
  case "split":{
@@ -465,6 +473,7 @@ function applyOrder(s,ledger,refs,e){
  }
  default:throw Error("unknown strategic order "+e.kind);
  }
+ trainMemo.delete(t); // the draft changed after its train sources were worked out
  if(e.kind!=="march")t.events.push(cp(e));completeJournal(t,s);validate(t);return t
 }
 // Dijkstra route preview. Hostile forces/fortifications are terminal
