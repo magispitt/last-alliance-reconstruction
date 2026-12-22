@@ -32,8 +32,8 @@ const priority=(w,id)=>by(data(w).priorities,id)?.priority??5;
 const opFor=(w,g)=>C.data(w).operations.find(o=>!o.paused&&o.kind!=="mobilize"&&o.members.some(m=>m.id===g.id&&m.owner===g.owner));
 function members(w,g,o=opFor(w,g)){let a=new Set([g.owner,...data(w).contributors]);for(let c of C.data(w).coalitions)if(c.factions.includes(g.owner))for(let f of c.factions)a.add(f);if(o)for(let m of o.members)a.add(m.owner);return a}
 function sumDemand(s,lots){const ix=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));return sum(lots.filter(l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)),l=>l.quantity*({personnel:s.rules.personFood,creature:s.rules.creatureFood,hardware:s.rules.hardwareFood}[ix.get(l.cohortId)]??0))}
-let indexMemo=null,bfsMemo=null,hexMemo=null,rosterMemo=null,pendingMemo=null,policyMemo=null,freshMemo=null;
-function withMemo(fn){if(indexMemo)return fn();graphMemo=new WeakMap();indexMemo=new WeakMap();bfsMemo=new WeakMap();hexMemo=new WeakMap();rosterMemo=new WeakMap();pendingMemo=new WeakMap();policyMemo=new WeakMap();freshMemo=new WeakMap();try{return fn()}finally{graphMemo=indexMemo=bfsMemo=hexMemo=rosterMemo=pendingMemo=policyMemo=freshMemo=null}}
+let indexMemo=null,bfsMemo=null,hexMemo=null,rosterMemo=null,pendingMemo=null,policyMemo=null;
+function withMemo(fn){if(indexMemo)return fn();graphMemo=new WeakMap();indexMemo=new WeakMap();bfsMemo=new WeakMap();hexMemo=new WeakMap();rosterMemo=new WeakMap();pendingMemo=new WeakMap();policyMemo=new WeakMap();try{return fn()}finally{graphMemo=indexMemo=bfsMemo=hexMemo=rosterMemo=pendingMemo=policyMemo=null}}
 function hexIndex(s){const a=s.hexes;if(!hexMemo||!S().trustedImmutable(a))return new Map(a.map(h=>[h.id,h]));let ix=hexMemo.get(a);if(!ix){ix=new Map(a.map(h=>[h.id,h]));hexMemo.set(a,ix)}return ix}
 function index(s){if(indexMemo?.has(s))return indexMemo.get(s);
  const hex=hexIndex(s),sites=new Map(s.sites.map(d=>[d.hex,d])),byId=new Map(s.sites.map(d=>[d.id,d])),blocked=new Set(s.blocked.map(x=>edge(...x))),sieges=new Set(s.sieges.filter(z=>z.status==="active").map(z=>byId.get(z.site)?.hex));
@@ -58,20 +58,29 @@ function index(s){if(indexMemo?.has(s))return indexMemo.get(s);
 // Trees are scoped to one synchronous calculation. Capacity-aware trees are
 // tied to a state snapshot; fresh nominal trees may be shared across stock-only
 // changes only when the exact access/terrain/occupation/siege signature matches.
+// Without a binding freight capacity a tree depends only on the map, the owner's supply rights and the hexes closed
+// to it, so months and armies that agree on those share it (freeTrees, newest signatures kept).
+const freeTrees=new WeakMap(),nearHexes=new WeakMap(),FREE_TREES=1200;
+function neighbours(s,z,h){let m=nearHexes.get(s.hexes);if(!m)nearHexes.set(s.hexes,m=new Map());let a=m.get(h.id);if(!a)m.set(h.id,a=dirs.map(([dq,dr])=>z.hex.get((h.q+dq)+","+(h.r+dr))).filter(Boolean));return a}
+function passKey(s,z,owner){z.passKeys??=new Map();let k=z.passKeys.get(owner);if(k===undefined){const friends=[...new Set([owner,...s.factions])].filter(f=>z.friendly(owner,f)),closed=[...new Set([...z.sieges,...z.occupied.keys()])].filter(h=>h&&!z.clear(owner,h)).sort();z.passKeys.set(owner,k=JSON.stringify([s.rules.terrainCost,s.blocked,friends,closed]))}return k}
 function bfs(s,z,owner,origin,min=1,range=s.rules.freightRange,fresh=false){
  if(!bfsMemo)return bfsNow(s,z,owner,origin,min,range,fresh);
- let memo,key=JSON.stringify([owner,origin,min,range,fresh]);
- if(fresh&&S().trustedImmutable(s.hexes)){
-  if(z.freshSignature===undefined)z.freshSignature=JSON.stringify([s.rules.terrainCost,s.rules.edgeFreight,s.blocked,s.relations,s.permissions,[...z.occupied],[...z.sieges]]);
-  memo=freshMemo.get(s.hexes);if(!memo){memo=new Map();freshMemo.set(s.hexes,memo)}key=z.freshSignature+"|"+key
- }else{memo=bfsMemo.get(s);if(!memo){memo=new Map();bfsMemo.set(s,memo)}}
+ if(S().trustedImmutable(s.hexes)&&s.rules.edgeFreight>=min){
+  z.maxFreight??=Object.values(s.freight).reduce((a,b)=>Math.max(a,b),0);
+  if(fresh||s.rules.edgeFreight-z.maxFreight>=min){
+   let m=freeTrees.get(s.hexes);if(!m)freeTrees.set(s.hexes,m={n:0,by:new Map()});const sig=passKey(s,z,owner);let a=m.by.get(sig);if(!a)m.by.set(sig,a=new Map());
+   const key=origin+"|"+range;let v=a.get(key);if(v)return v;
+   v=bfsNow(s,z,owner,origin,min,range,true);while(m.n>=FREE_TREES){const [old,x]=m.by.entries().next().value;if(old===sig&&m.by.size===1){m.n=0;a.clear();break}if(old===sig){m.by.delete(old);m.by.set(old,x);continue}m.by.delete(old);m.n-=x.size}
+   a.set(key,v);m.n++;return v
+  }
+ }
+ let memo=bfsMemo.get(s);if(!memo){memo=new Map();bfsMemo.set(s,memo)}const key=JSON.stringify([owner,origin,min,range,fresh]);
  if(memo.has(key))return memo.get(key);
- const value=bfsNow(s,z,owner,origin,min,range,fresh),limit=fresh?16:48;
- if(memo.size>=limit)memo.delete(memo.keys().next().value);memo.set(key,value);return value
+ const value=bfsNow(s,z,owner,origin,min,range,fresh);if(memo.size>=48)memo.delete(memo.keys().next().value);memo.set(key,value);return value
 }
 function bfsNow(s,z,owner,origin,min,range,fresh){
- const prev=new Map(),hops=new Map(),queue=[];if(!z.pass(owner,z.hex.get(origin)))return {hops,path:()=>null};hops.set(origin,0);queue.push(origin);
- for(let i=0;i<queue.length;i++){let h=z.hex.get(queue[i]),n=hops.get(h.id);if(n>=range)continue;for(let [dq,dr] of dirs){let k=(h.q+dq)+","+(h.r+dr),v=z.hex.get(k),ed=edge(h.id,k);if(hops.has(k)||z.blocked.has(ed)||!z.pass(owner,v)||s.rules.edgeFreight-(fresh?0:s.freight[ed]??0)<min)continue;hops.set(k,n+1);prev.set(k,h.id);queue.push(k)}}
+ const prev=new Map(),hops=new Map(),queue=[],edges=!fresh||z.blocked.size>0;if(!z.pass(owner,z.hex.get(origin))||fresh&&s.rules.edgeFreight<min)return {hops:new Map(z.pass(owner,z.hex.get(origin))?[[origin,0]]:[]),path:k=>k===origin&&z.pass(owner,z.hex.get(origin))?[origin]:null};hops.set(origin,0);queue.push(origin);
+ for(let i=0;i<queue.length;i++){let h=z.hex.get(queue[i]),n=hops.get(h.id);if(n>=range)continue;for(let v of neighbours(s,z,h)){let k=v.id;if(hops.has(k))continue;if(edges){let ed=edge(h.id,k);if(z.blocked.has(ed)||s.rules.edgeFreight-(fresh?0:s.freight[ed]??0)<min)continue}if(!z.pass(owner,v))continue;hops.set(k,n+1);prev.set(k,h.id);queue.push(k)}}
  return {hops,path:k=>{if(!hops.has(k))return null;let a=[k];while(a[0]!==origin)a.unshift(prev.get(a[0]));return a}}
 }
 // Enumerate the exact same nearby depots in original site order, without
@@ -840,6 +849,46 @@ function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnCont
  const stopReason=x.stopped?"Logistics preview action limit; run another pass before advancing":cfg.holdDeficit!==false&&risk.length?"Ration deficit blocks the month: "+named+". Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk":null;
  return {next:cur,commands:cur.state.events.length-start,results,issues:[...new Set(issues)],stop:!!stopReason,stopReason,risk}
 }
+// How long these armies could be fed at a hex once they are there, by supply train and any depot on the spot.
+// rights: owners whose depots they would be allowed to draw on besides today's; site: a depot not built yet.
+// Food the depots' owners need for their own armies is left to them. Uses no enemy position: hostile armies are
+// left out, so the answer tells nothing the caller does not know. months is capped at OUTLOOK_MONTHS.
+const OUTLOOK_MONTHS=24;
+function outlook(w,ids,hex,{rights=[],site=null}={}){
+ const s=w.state,gs=ids.map(id=>by(s.groups,id)).filter(Boolean),g=gs[0];if(!g)return null;const T=s.trains,mine=new Set(ids),hostile=o=>rel(s,g.owner,o)==="hostile",md=s.rules.monthDays;
+ const permissions=[...s.permissions.filter(p=>!(p.actor===g.owner&&rights.includes(p.owner))),...rights.map(owner=>({actor:g.owner,owner,transit:true,supply:true}))];
+ const view={...s,permissions,groups:s.groups.filter(a=>!hostile(a.owner)),sites:site?[...s.sites,{id:"planned-depot",hex:site,owner:by(s.hexes,site).owner,stock:0,capacity:1,production:0,fort:0}]:s.sites};
+ const need=sum(gs,a=>S().demand(s,a))*md,sources=T?.rangeKm?S().trainSources(view,{...g,hex}):s.sites.filter(d=>d.hex===hex&&supply(view,g.owner,d.owner)).map(d=>({site:d.id,hexes:0})),own=new Map(),from=new Map();
+ for(const x of sources){const d=by(s.sites,x.site),keep=T?Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8:1;if(!d||!keep)continue;const o=own.get(d.owner)??{stock:0,production:0,got:0,gotStock:0};o.stock+=d.stock;o.production+=d.production??0;o.got+=(d.production??0)*keep;o.gotStock+=d.stock*keep;own.set(d.owner,o)}
+ let monthly=0,stock=0;for(const [owner,o] of own){const eat=sum(s.groups.filter(a=>a.owner===owner&&!mine.has(a.id)),a=>S().demand(s,a))*md,left=o.production?Math.max(0,1-eat/o.production):0;const m=o.got*left;monthly+=m;stock+=o.gotStock;if(m||o.gotStock)from.set(owner,m)}
+ const months=!need?OUTLOOK_MONTHS:monthly>=need?OUTLOOK_MONTHS:Math.min(OUTLOOK_MONTHS,Math.floor(stock/(need-monthly)));
+ return {need,monthly:Math.floor(monthly),stock:Math.floor(stock),months,from:[...from].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+}
+// Where one army could build a depot so that supply trains reach the others at a target: within train range of it,
+// on land that is not the enemy's, close to the way there. Asks for food only from neighbours not allied with an
+// enemy, and only from those it takes. Returns {hex,owner,cost,rights,outlook} or null.
+function supplyBase(w,ids,to,{path=[],rights=[],from=null,minMonths=3}={}){
+ const s=w.state,T=s.trains;if(!T?.haulage)return null;const g=by(s.groups,ids[0]),reach=Math.floor(T.rangeKm*1000/T.metresPerHex),start=from??g.hex,foes=s.factions.filter(f=>rel(s,g.owner,f)==="hostile"),shy=o=>o===null||foes.includes(o)||rel(s,g.owner,o)!=="allied"&&foes.some(f=>rel(s,f,o)==="allied");
+ const ix=new Map(s.hexes.map(h=>[h.id,h])),sites=new Set(s.sites.map(d=>d.hex)),near=h=>path.length?Math.min(...path.map(p=>C.distance(p,h))):0;
+ const cells=s.hexes.filter(h=>h.id!==to&&C.distance(h.id,to)<=reach&&s.rules.terrainCost[h.terrain]!=null&&!sites.has(h.id)&&!shy(h.owner)).map(h=>({h,off:near(h.id),d:C.distance(h.id,to)})).sort((a,b)=>a.off-b.off||b.d-a.d||a.h.id.localeCompare(b.h.id)).slice(0,10);if(!cells.length)return null;
+ let best=null;
+ for(const c of cells){
+  const around=[...new Set(s.sites.filter(d=>!shy(d.owner)&&d.owner!==g.owner&&rel(s,g.owner,d.owner)!=="allied"&&C.distance(d.hex,c.h.id)<=s.rules.freightRange&&(d.production??0)>0).map(d=>d.owner))],base=[...new Set([...rights,...(c.h.owner===g.owner?[]:[c.h.owner])])];
+  let give=base,o=outlook(w,ids,to,{rights:give,site:c.h.id});
+  for(let k=0;k<3&&o.months<OUTLOOK_MONTHS;k++){let pick=null;for(const f of around.filter(f=>!give.includes(f)&&!supply(s,g.owner,f))){const v=outlook(w,ids,to,{rights:[...give,f],site:c.h.id});if(v.months>(pick?.v??o).months)pick={f,v}}if(!pick)break;give=[...give,pick.f];o=pick.v}
+  if(o.months<minMonths)continue;const open=[...new Set([...give,...O.passageOwners(s,g.owner,start,c.h.id)])],granted={...s,permissions:[...s.permissions.filter(p=>!(p.actor===g.owner&&open.includes(p.owner))),...open.map(owner=>({actor:g.owner,owner,transit:true,supply:true}))]},r=S().route(granted,g.owner,start,c.h.id);if(!r?.edges)continue;
+  const x={hex:c.h.id,owner:c.h.owner,cost:r.cost,rights:open,outlook:o};if(!best||o.months>best.outlook.months||o.months===best.outlook.months&&open.length<best.rights.length)best=x;if(best.outlook.months>=OUTLOOK_MONTHS&&best===x)break
+ }
+ return best
+}
+// Send one army to build that depot: the rights it needs (a referee ruling the caller has shown) and its order.
+// The planner starts the work when the army gets there; the army then stays and is fed from it.
+function sendBuilder(w,{id,hex,rights=[],name,transportEvidence,evidence}){
+ let cur=w;const faction=by(w.state.groups,id).owner,owner=by(w.state.hexes,hex).owner;
+ for(const o of new Set([...rights,owner])){if(o===faction)continue;const p=cur.state.permissions.find(p=>p.actor===faction&&p.owner===o),construction=o===owner||!!p?.construction;if(p?.transit&&p.supply&&!!p.construction===construction)continue;
+  cur=E.order(cur,{kind:"permission",reason:"Supply depot at "+hex,actor:faction,owner:o,transit:true,supply:true,...(construction?{construction:true}:{}),evidence})}
+ return C.add(cur,{name,kind:"reinforce",ids:[id],target:{type:"hex",id:hex},radius:0,autoLoad:true,base:true,transportEvidence})
+}
 // P03 M1 gate fixes. Live obligations a donor depot already owes: active recurring freight policies sent
 // from it (when logistics runs) plus pending relay-berth reserves there. Used to protect aid.
 function obligations(w,siteId){const p=data(w),s=w.state,d=by(s.sites,siteId);if(!d)return 0;const z=index(s);return (p.enabled?sum(p.policies.filter(a=>!a.paused&&a.from===siteId),a=>a.quantity):0)+pendingBerthReserve(w,z,d,null,true)}
@@ -850,5 +899,5 @@ function orderConflicts(w,e){
  if(e?.kind==="aid"){const owed=obligations(w,e.from);if((e.committedSP??0)<owed)return "Aid must protect "+owed+" SP the donor depot already owes (active freight and relay berths); pause or reduce those first"}
  return null
 }
-root.EVSLogistics=Object.freeze({obligations,orderConflicts,BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
+root.EVSLogistics=Object.freeze({outlook,supplyBase,sendBuilder,OUTLOOK_MONTHS,obligations,orderConflicts,BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
 })(globalThis);

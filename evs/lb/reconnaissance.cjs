@@ -132,11 +132,12 @@ function month(w,S,{untilDay=null}={}){
   // Only movement changes who is within range; on a quiet day just the 7-day refreshes are due.
   if(now!==sig){sig=now;cands=[];
    const conc=new Map();for(const [id,h] of pos){const k=owner.get(id)+"@"+h;const c=conc.get(k)??{people:0,ids:[]};c.people+=info.get(id).people;c.ids.push(id);conc.set(k,c)}
+   const byOwner=new Map();for(const [id,h] of pos){const o=owner.get(id),[q,r]=h.split(",").map(Number);let a=byOwner.get(o);if(!a)byOwner.set(o,a=[]);a.push({id,hex:h,q,r})}
    for(const f of factions){
-    const mine=[...pos].filter(([id])=>owner.get(id)===f);if(!mine.length)continue;
+    const mine=byOwner.get(f);if(!mine)continue;
     for(const [tid,th] of pos){const to=owner.get(tid);if(to===f||allied(f,to))continue;
-     const c=conc.get(to+"@"+th),range=rangeFor(c.people),key=f+"|"+tid;let best=null;
-     for(const [oid,oh] of mine){const d=dist(oh,th);if(!best||d<best.d||d===best.d&&oid<best.id)best={id:oid,hex:oh,d}}
+     const c=conc.get(to+"@"+th),range=c.range??=rangeFor(c.people),key=f+"|"+tid,[tq,tr]=th.split(",").map(Number);let best=null;
+     for(const o of mine){const d=(Math.abs(o.q-tq)+Math.abs(o.r-tr)+Math.abs(o.q+o.r-tq-tr))/2;if(!best||d<best.d||d===best.d&&o.id<best.id)best={id:o.id,hex:o.hex,d}}
      if(best.d>range){const ep=r.episodes[key];if(ep&&ep.active){ep.active=false;ep.out=abs}continue}
      cands.push({f,tid,th,to,c,range,key,best})}}
   }

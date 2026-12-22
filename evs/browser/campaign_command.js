@@ -16,7 +16,7 @@ function validate(s,p){
  for(let c of p.coalitions)assert(txt(c.id)&&txt(c.name)&&Array.isArray(c.factions)&&c.factions.length&&uniq(c.factions)&&c.factions.every(f=>s.factions.includes(f)),"Invalid coalition");
  const active=new Set();
  for(let o of p.operations){
-  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&(o.autoNetwork===undefined||typeof o.autoNetwork==="boolean")&&(o.deployment===undefined||o.kind==="mobilize"&&o.deployment&&typeof o.deployment==="object")&&(o.finiteMarch===undefined||o.finiteMarch===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex"&&!o.autoNetwork)&&nat(o.createdTurn)&&o.createdTurn<=s.turn&&(o.transportEvidence===undefined||txt(o.transportEvidence)),"Invalid operation");
+  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&(o.autoNetwork===undefined||typeof o.autoNetwork==="boolean")&&(o.deployment===undefined||o.kind==="mobilize"&&o.deployment&&typeof o.deployment==="object")&&(o.finiteMarch===undefined||o.finiteMarch===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex"&&!o.autoNetwork)&&(o.base===undefined||o.base===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex")&&nat(o.createdTurn)&&o.createdTurn<=s.turn&&(o.transportEvidence===undefined||txt(o.transportEvidence)),"Invalid operation");
   assert(Array.isArray(o.members)&&o.members.length&&uniq(o.members.map(x=>x.id))&&o.members.every(x=>txt(x.id)&&s.factions.includes(x.owner)),"Invalid operation participants");
   if(!o.paused)for(let x of o.members){const k=(o.kind==="mobilize"?"site:":"army:")+x.id;assert(!active.has(k),"Participant already assigned to an active operation: "+x.id);active.add(k)}
   if(o.kind==="mobilize"){assert(nat(o.recruits)&&o.recruits>0&&Array.isArray(o.completed)&&uniq(o.completed.map(x=>x.id))&&o.completed.every(x=>o.members.some(m=>m.id===x.id)&&nat(x.quantity)&&x.quantity>0&&x.quantity<=o.recruits&&txt(x.group)&&(x.operation===undefined||txt(x.operation))),"Invalid mobilization");if(o.deployment){const d=o.deployment;assert(d.target&&s.hexes.some(h=>h.id===d.target&&s.rules.terrainCost[h.terrain]!=null)&&Array.isArray(d.requests)&&d.requests.length===o.members.length&&uniq(d.requests.map(q=>q.id))&&d.requests.every(q=>o.members.some(m=>m.id===q.id)&&nat(q.quantity)&&q.quantity>0&&q.quantity<=o.recruits)&&(d.existing===undefined||txt(d.existing))&&o.completed.every(c=>c.quantity===d.requests.find(q=>q.id===c.id)?.quantity&&txt(c.operation)),"Invalid reserve expedition");}}
@@ -37,7 +37,7 @@ function add(w,input){
  assert(uniq(input.ids)&&input.ids.every(id=>by(arr,id)),"Invalid or duplicate selected participant");
  let target=kind==="mobilize"?null:input.target,radius=kind==="mobilize"?0:input.radius;
  if(kind!=="mobilize"){assert(target?.type==="hex"?s.hexes.some(h=>h.id===target.id):target?.type==="group"&&!!by(s.groups,target.id),"Choose a valid objective");assert(!input.ids.includes(target.id)||target.type!=="group","An army cannot reinforce itself");}
- return edit(w,p=>{const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1;while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
+ return edit(w,p=>{const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1;while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(input.base===true?{base:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
 }
 function pause(w,id,value){return edit(w,p=>{let o=by(p.operations,id);assert(o,"Unknown operation");o.paused=!!value;if(o.deployment)for(const child of [o.deployment.existing,...o.completed.map(c=>c.operation)]){const a=by(p.operations,child);if(a&&a.finiteMarch&&(value||a.members.some(m=>by(w.state.groups,m.id)?.hex!==a.target.id)))a.paused=!!value}})}
 function remove(w,id){return edit(w,p=>{const o=by(p.operations,id);assert(o,"Unknown operation");const linked=o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[];p.operations=p.operations.filter(o=>o.id!==id&&!linked.includes(o.id))})}
@@ -58,16 +58,27 @@ function participants(w,{kind="assemble",factions=[],center=null,radius=null}={}
  return arr.filter(x=>(!factions.length||factions.includes(x.owner))&&(!center||radius===null||distance(x.hex,center)<=radius))
 }
 function blockedGroup(s,g,z){return s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))?"Reserved battle":z.contacts.has(g.hex)||z.sieges.has(g.hex)||S().contacts(s).some(c=>c.hex===g.hex)?"Hostile contact / siege":null}
-function tree(s,g,z,ignoreAccess=false){
- const roads=new Set(s.roads.map(x=>key(...x))),ds=new Map([[g.hex,0]]),prev=new Map(),heap=[[0,g.hex]],closed=new Set();
- function push(x){heap.push(x);let i=heap.length-1;while(i){let p=(i-1)>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p;heap[i]=x}}
- function pop(){let a=heap[0],x=heap.pop();if(heap.length){let i=0;heap[0]=x;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=x[0])break;heap[i]=heap[j];i=j;heap[i]=x}}return a}
- while(heap.length){let [cost,id]=pop();if(closed.has(id))continue;closed.add(id);if(id!==g.hex&&(z.contacts.has(id)||z.sieges.has(id)))continue;let h=z.ix.get(id);
-  for(let [dq,dr] of dir){let k=(h.q+dq)+","+(h.r+dr),n=z.ix.get(k),ed=key(id,k);if(z.imp(n)||closed.has(k)||z.blocked.has(ed)||!ignoreAccess&&z.denied(n))continue;
-   let c=cost+(roads.has(ed)?s.rules.roadCost:s.rules.terrainCost[n.terrain]);if(c<(ds.get(k)??Infinity)){ds.set(k,c);prev.set(k,id);push([c,k])}}
- }
- const path=k=>{if(!ds.has(k))return null;let a=[k];while(a[0]!==g.hex)a.unshift(prev.get(a[0]));return a};
- return {ds,path,cost:(a,b)=>roads.has(key(a,b))?s.rules.roadCost:s.rules.terrainCost[z.ix.get(b).terrain]}
+// Hex neighbours and march costs of one map, shared by every route search on it (the hex list is frozen).
+const grids=new WeakMap();
+function grid(s,z){
+ const trusted=S().trustedImmutable(s.hexes),sig=trusted?JSON.stringify([s.rules.terrainCost,s.rules.roadCost,s.roads,s.blocked]):null;let m=trusted?grids.get(s.hexes):null;if(m?.sig===sig&&m)return m;
+ const n=s.hexes.length,at=new Map(s.hexes.map((h,i)=>[h.id,i])),near=new Int32Array(n*6).fill(-1),step=new Float64Array(n*6),roads=new Set(s.roads.map(x=>key(...x))),owners=[...new Set(s.hexes.map(h=>h.owner))],own=new Map(owners.map((o,i)=>[o,i])),owner=Int32Array.from(s.hexes,h=>own.get(h.owner));
+ for(let i=0;i<n;i++){const h=s.hexes[i];for(let d=0;d<6;d++){const j=at.get((h.q+dir[d][0])+","+(h.r+dir[d][1]));if(j===undefined)continue;const v=s.hexes[j],ed=key(h.id,v.id);if(z.imp(v)||z.blocked.has(ed))continue;near[i*6+d]=j;step[i*6+d]=roads.has(ed)?s.rules.roadCost:s.rules.terrainCost[v.terrain]}}
+ m={sig,at,near,step,owner,owners,roads,trees:new Map()};if(trusted)grids.set(s.hexes,m);return m;
+}
+// Cheapest march from the army's hex to every hex. The search runs only as far as it is asked about, and armies
+// that start from one hex under the same rights and enemy positions share it.
+function tree(s,g,z){
+ const G=grid(s,z),n=G.owner.length,start=G.at.get(g.hex),denied=G.owners.map(o=>z.denied({owner:o})),stop=[...z.contacts,...z.sieges].map(h=>G.at.get(h)).filter(i=>i!==undefined).sort((a,b)=>a-b),k=start+"|"+denied.map(Number).join("")+"|"+stop.join();
+ let t=G.trees.get(k);if(t)return t;
+ const best=new Float64Array(n).fill(Infinity),prev=new Int32Array(n).fill(-1),closed=new Uint8Array(n),wall=new Uint8Array(n),cs=[0],is=[start];best[start]=0;for(const i of stop)wall[i]=1;
+ function push(c,v){let i=cs.length;cs.push(c);is.push(v);while(i){const p=(i-1)>>1;if(cs[p]<=c)break;cs[i]=cs[p];is[i]=is[p];i=p;cs[i]=c;is[i]=v}}
+ function pop(){const v=is[0],c=cs.pop(),x=is.pop();if(cs.length){let i=0;cs[0]=c;is[0]=x;while(2*i+1<cs.length){let j=2*i+1;if(j+1<cs.length&&cs[j+1]<cs[j])j++;if(cs[j]>=c)break;cs[i]=cs[j];is[i]=is[j];i=j;cs[i]=c;is[i]=x}}return v}
+ function reach(target){while(!closed[target]&&cs.length){const i=pop();if(closed[i])continue;closed[i]=1;if(i!==start&&wall[i])continue;
+  for(let e=i*6;e<i*6+6;e++){const j=G.near[e];if(j<0||closed[j]||denied[G.owner[j]])continue;const c=best[i]+G.step[e];if(c<best[j]){best[j]=c;prev[j]=i;push(c,j)}}}return closed[target]===1}
+ const has=id=>{const i=G.at.get(id);return i!==undefined&&reach(i)};
+ t={ds:{has,get:id=>has(id)?best[G.at.get(id)]:undefined},path:id=>{if(!has(id))return null;const a=[];for(let i=G.at.get(id);i>=0;i=prev[i])a.push(s.hexes[i].id);return a.reverse()},cost:(a,b)=>G.roads.has(key(a,b))?s.rules.roadCost:s.rules.terrainCost[z.ix.get(b).terrain]};
+ if(G.trees.size>=64)G.trees.delete(G.trees.keys().next().value);G.trees.set(k,t);return t;
 }
 function timing(s,g,path,cost){let mp=g.spent,md=g.marchDays,days=0,months=0;for(let i=1;i<path.length;i++){let n=cost(path[i-1],path[i]);if(mp+n>s.rules.movement||md+n>s.rules.monthDays){days+=s.rules.monthDays-md;mp=0;md=0;months++}days+=n;mp+=n;md+=n}return {days,months,rest:s.rules.monthDays-md}}
 function localDepot(s,g){let d=s.sites.find(d=>d.hex===g.hex&&d.stock>0&&supply(s,g.owner,d.owner)&&!S().contacts(s).some(c=>c.hex===g.hex)&&!s.sieges.some(z=>z.site===d.id&&z.status==="active"&&d.owner!==g.owner));return d}
@@ -83,7 +94,7 @@ function fullPath(s,g,o){
   const h=z.ix.get(g.hex),safe=dir.map(([q,r])=>z.ix.get((h.q+q)+","+(h.r+r))).filter(x=>x&&eligible(x)&&!z.blocked.has(key(g.hex,x.id))).sort((a,b)=>distance(a.id,target)-distance(b.id,target)||a.id.localeCompare(b.id));
   return safe.length?{target,retreat:safe[0].id,problem:null}:{target,problem:"No safe retreat hex",contact:true}
  }
- const t=tree(s,g,z),cells=[...z.ix.values()].filter(h=>distance(h.id,target)<=o.radius&&eligible(h));
+ const t=tree(s,g,z),cells=(o.radius?[...z.ix.values()].filter(h=>distance(h.id,target)<=o.radius):[z.ix.get(target)]).filter(eligible);
  const ranked=cells.filter(h=>t.ds.has(h.id)).sort((a,b)=>t.ds.get(a.id)-t.ds.get(b.id)||distance(a.id,target)-distance(b.id,target)||a.id.localeCompare(b.id));
  if(!ranked.length){let nearest=cells.sort((a,b)=>distance(g.hex,a.id)-distance(g.hex,b.id))[0],dest=nearest?.id??target;return {target,problem:O.routeDiagnosis(s,g.owner,g.hex,dest)}}
  let stage=ranked[0].id,path=t.path(stage),eta=timing(s,g,path,t.cost);
@@ -117,14 +128,16 @@ function trainTrim(s,g,p,cost){
 }
 // An attack that reaches its target this month with the rest of the month's food in hand needs no fed hex to stop on:
 // the whole stack goes in together instead of the best-fed army arriving alone.
-function landsThisMonth(s,g,o,p){return o.kind==="attack"&&o.radius===0&&!p.problem&&!!p.segment?.length&&p.segment.at(-1)===targetHex(s,o)&&g.stock>=S().demand(s,g)*Math.max(0,s.rules.monthDays-g.marchDays)}
+// So does the army sent to build a supply depot for it (base).
+const lands=o=>o.kind==="attack"&&o.radius===0||o.base===true;
+function landsThisMonth(s,g,o,p){return lands(o)&&!p.problem&&!!p.segment?.length&&p.segment.at(-1)===targetHex(s,o)&&g.stock>=S().demand(s,g)*Math.max(0,s.rules.monthDays-g.marchDays)}
 function plan(s,g,o){
  const f=fullPath(s,g,o),demand=S().demand(s,g),foodDays=demand?Math.floor(g.stock/demand):0;
  if(f.problem||f.arrived||f.retreat)return {...f,foodDays};
  if(!demand)return {...f,problem:"No physical ration-consuming group",foodDays};
  if(!txt(o.transportEvidence)&&s.roster.lots.some(l=>l.place==="group:"+g.id&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
  const trained=!!s.trains?.rangeKm,fedMemo=new Map(),fed=(h,left)=>{const k=h+"|"+left;if(!fedMemo.has(k))fedMemo.set(k,trainFed(s,g,h,left));return fedMemo.get(k)};
- const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:o.kind==="attack"&&o.radius===0&&f.months===0?f.rest:Math.max(f.rest,15)); // an attack that lands this month needs this month's food, no more
+ const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:lands(o)&&f.months===0?f.rest:Math.max(f.rest,15)); // an attack that lands this month needs this month's food, no more
  let p=f.path,waypoint=f.stage,legDays=f.days,trainHop=false;
  if(need>foodDays){
   if(!o.autoLoad)return {...f,problem:"Carried food insufficient for a provisioned leg; enable local resupply or load in Advanced Orders.",foodDays};
@@ -171,6 +184,9 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
  trainClaims=w.state.trains?.rangeKm?new Map():null;if(trainClaims)for(const g of w.state.groups)if(S().present(w.state,g)&&S().demand(w.state,g))claimTrains(w.state,g,g.hex);
  function apply(o,e){current=E.order(current,{...e,reason:"Campaign command "+o.id+" ("+o.kind+"): "+o.name});commands++}
  function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(d.stock,g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
+ // The armies of one attack that can all reach the target this month wait for the last of them one step short of it.
+ const strike=new Map();if(capOf)for(const o of data(w).operations)if(!o.paused&&o.kind==="attack"&&o.radius===0&&o.members.length>1&&(!only||o.id===only)){let last=0;
+  for(const m of o.members){const g=by(w.state.groups,m.id);if(!g||g.owner!==m.owner||distance(g.hex,targetHex(w.state,o)??g.hex)>w.state.rules.monthDays)continue;const p=plan(w.state,g,o);if(landsThisMonth(w.state,g,o,p))last=Math.max(last,Math.max(g.clock??g.marchDays,since)+p.spent)}if(last)strike.set(o.id,last)}
  operations: for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0)||(capOf?firstId(a).localeCompare(firstId(b)):0))){
   for(let m of (hooks?.members?hooks.members(current,o):o.members)){
    if(halt(o))break operations;
@@ -197,7 +213,7 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
      // Shared calendar (P06): march only up to today's march day; the rest waits for later days.
      // A formation's calendar clock: it cannot start before the shared elapsed day (time it sat idle is gone).
      const t0=Math.max(a.clock??a.marchDays,since),timed=a.clock!==undefined||t0!==a.marchDays;
-     if((capOf||timed)&&!p.arrived&&!p.retreat&&!p.problem&&p.segment?.length){const lim=capOf?capOf(m.id):s.rules.monthDays;let t=t0,at=a.hex,k=0;for(const h of p.segment){const c=S().edge(s,at,h);if(t+c>lim)break;t+=c;at=h;k++}
+     if((capOf||timed)&&!p.arrived&&!p.retreat&&!p.problem&&p.segment?.length){const lim=capOf?capOf(m.id):s.rules.monthDays;let t=t0,at=a.hex,k=0;for(const h of p.segment){const c=S().edge(s,at,h);if(t+c>lim||h===targetHex(s,o)&&lim<(strike.get(o.id)??0))break;t+=c;at=h;k++}
       if(k<p.segment.length){if(!k)break;p={...p,segment:p.segment.slice(0,k),spent:t-t0,waypoint:null}}}
      if(joining&&(p.arrived||p.retreat||p.problem||p.segment?.at(-1)!==joining.hex))break;
      if(p.arrived){push(o,m.id,"At objective "+a.hex);break}
