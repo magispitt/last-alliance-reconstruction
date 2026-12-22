@@ -1843,7 +1843,7 @@ function month(w,S,{untilDay=null}={}){
      ...(level>=2?{types:ti.types,name:live.find(g=>g.id===tid).name??tid}:{}),
      ...(level>=3?{roster:ti.roster,people:ti.people}:{}),
      ...(ti.creatures&&level>=1?{note:"Creature visibility is not modelled; size counts people only."}:{})};
-    (r.intel[f]??={})[tid]=report;r.log.at(-1).report=h2(JSON.stringify(report));fresh.push({observer:f,by:best.id,target:tid,owner:to,level,day,first:!before,hostile:rel(s,f,to)==="hostile"});
+    (r.intel[f]??={})[tid]=report;r.log.at(-1).report=h2(JSON.stringify(report));fresh.push({observer:f,by:best.id,target:tid,owner:to,level,day,size:report.size,first:!before,hostile:rel(s,f,to)==="hostile"});
   }
  }
  if(days.length)r.cursor=base+days.at(-1);
@@ -1871,7 +1871,9 @@ function reports(w,faction){
  const known=w.recon?.intel?.[faction]??{},now=Math.max(w.state.turn*w.state.rules.monthDays,w.recon?.cursor??-Infinity);
  return Object.entries(known).map(([id,x])=>({id,...x,ageDays:now-x.abs,stale:now-x.abs>POLICY.refreshDays})).sort((a,b)=>b.abs-a.abs||a.id.localeCompare(b.id));
 }
-api={prime,POLICY,LEVELS,STANCES,blank,validate,profile,stance,timeline,month,startOf,posture,reports,rangeFor,bandOf,sizeBand,die,dist};
+// Reported size bands become one working number: the middle of the band ("more than" bands count half as much again).
+function sizeOf(x){if(Number.isSafeInteger(x.people))return x.people;const n=(x.size??"").match(/\d[\d,]*/g)?.map(v=>Number(v.replace(/,/g,"")))??[0];return /more than/.test(x.size)?n[0]*1.5:n.length>1?(n[0]+n[1])/2:n[0]}
+api={sizeOf,prime,POLICY,LEVELS,STANCES,blank,validate,profile,stance,timeline,month,startOf,posture,reports,rangeFor,bandOf,sizeBand,die,dist};
 
 return api;
 })();

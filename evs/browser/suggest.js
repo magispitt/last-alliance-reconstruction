@@ -29,8 +29,7 @@ const handed=w=>w?.command?.advice?.factions??[];
 const offered=w=>w.state.factions.filter(f=>w.state.groups.some(g=>g.owner===f));
 function hand(w,faction,on){const fs=[faction].flat(),can=offered(w);if(on)for(const f of fs)if(!can.includes(f))throw Error(f+" has no armies to give orders to");return C.setAdvice(w,a=>{a.factions=a.factions.filter(f=>!fs.includes(f));if(on)a.factions.push(...fs)})}
 function skip(w,x){const key=x.faction+"|"+x.key;return C.setAdvice(w,a=>{if(!a.skipped.some(x=>x.key===key))a.skipped.push({key,turn:w.state.turn})})}
-// Reported size bands become one working number: the middle of the band ("more than" bands count half as much again).
-function sizeOf(x){if(Number.isSafeInteger(x.people))return x.people;const n=(x.size??"").match(/\d[\d,]*/g)?.map(v=>Number(v.replace(/,/g,"")))??[0];return /more than/.test(x.size)?n[0]*1.5:n.length>1?(n[0]+n[1])/2:n[0]}
+const sizeOf=x=>R().sizeOf(x);
 // Enemies as the faction knows them, one entry per owner and reported place. A size band already covers every
 // formation of that owner in the hex, so bands are not added up; exact counts are.
 function enemies(w,faction){
