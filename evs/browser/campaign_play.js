@@ -32,7 +32,12 @@ function rulingUnbroken(s,r){
  return true}
 // A contact whose hostile formations all fought a battle here that is now settled: the same encounter,
 // already resolved. It needs an after-the-battle decision, not a second automatic stop as a new contact.
-function settledAt(w,c){const gs=new Set(c.groups);return [...(w.state.engagements??[])].reverse().find(x=>x.hex===c.hex&&x.status==="settled"&&[...gs].every(id=>x.groups.includes(id)))??null}
+// Armies that have marched since that battle have come back for another.
+function settledAt(w,c){
+ const gs=new Set(c.groups),x=[...(w.state.engagements??[])].reverse().find(x=>x.hex===c.hex&&x.status==="settled"&&[...gs].every(id=>x.groups.includes(id)));if(!x)return null;
+ const es=w.state.events;for(let i=es.length-1;i>=0;i--){if(es[i].kind==="settle"&&es[i].battleId===x.id)return x;if(["march","retreat"].includes(es[i].kind)&&gs.has(es[i].group))return null}
+ return x;
+}
 // After the battle: the referee steps formations back to the nearest safe adjacent hex (real retreat
 // orders: real time and rations) and pauses their orders. Default: the side that did not hold the field.
 // Where a beaten army falls back to: the way it came in, else toward its own nearest settlement elsewhere.
