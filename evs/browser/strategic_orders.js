@@ -139,7 +139,7 @@ function create(panel,hooks){
  function render(keep={}){
   body.replaceChildren();help.textContent=orderHelp[kind]??"Choose the applicable location or physical assets, then preview before committing.";notice.textContent="";fix.replaceChildren();routeInfo.textContent="";fields={};moves=[];route=null;marchRoute=null;hooks.route([],[]);hooks.access?.(null);
   if(!base)return;const s=base.state,C=E.context().C,S=E.context().S,actor=base.actor,own=x=>!actor||x.owner===actor,allLots=C.lots(base),gs=s.groups.filter(own),ds=s.sites.filter(own);
-  const labelG=g=>g.owner+" · "+g.id+" @ "+g.hex,labelD=d=>(d.name??d.id)+" · "+d.owner+" @ "+d.hex;
+  const names=root.EVSMapModel?.armyNames(s),labelG=g=>(names?.get(g.id)??g.owner)+" · "+g.id+" @ "+g.hex,labelD=d=>(d.name??d.id)+" · "+d.owner+" @ "+d.hex;
   const opts=(a,label)=>a.map(x=>[x.id,label(x)]),preferred=(key,defaultVal)=>keep[key]??defaultVal;
   const changed=()=>render(Object.fromEntries(Object.entries(fields).map(([k,n])=>[k,n.type==="checkbox"?n.checked:n.value])));
   const group=(key="group",list=gs,label="Army")=>{let n=choice(key,label,opts([...list].sort((a,b)=>a.owner.localeCompare(b.owner)||a.id.localeCompare(b.id,undefined,{numeric:true})),labelG),preferred(key,context?.type==="army"?context.id:undefined),changed);return list.find(x=>x.id===n.value)};
