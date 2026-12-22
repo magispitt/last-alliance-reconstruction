@@ -1,6 +1,11 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82m** — `evs/releases/EVS-v82m-offline.zip`
+**Current release: v82n** — `evs/releases/EVS-v82n-offline.zip`
+- sha256 `0cdde364598c945d146ae8d63157da1594acfe3c816d1d04e4d1586ed698d45f`
+- built from 38a65df
+- PR 89: an approved suggestion that can no longer be carried out is dropped with a line in the report, so Continue goes on; orders given by hand still stop and ask.
+
+**Previous release: v82m** — `evs/releases/EVS-v82m-offline.zip`
 - sha256 `80efd0c45fb7a92477b8e55219267212d05842b8394371e47a011eb1c4193dae`
 - built from 5e31a3c
 - PR 86: one plain name for each thing across the interface.
