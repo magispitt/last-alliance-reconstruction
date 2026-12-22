@@ -4,34 +4,46 @@
 "use strict";
 const G=root.EVSSuggest;
 function create(host,ctx){
- let w=null,locked=true,waiting=false;
+ let w=null,locked=true,waiting=false,choosing=false,settled="";
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
  const btn=(text,fn,cls)=>{const b=node("button",text,cls);b.type="button";b.disabled=locked;b.addEventListener("click",()=>{try{fn()}catch(e){ctx.message("Error: "+e.message)}});return b};
  const names=()=>{const m=ctx.model();return {army:m.armyName,place:m.placeName}};
+ // The list is worked out a couple of seconds at a time, so the page stays usable while many factions think.
  function work(){
-  waiting=true;const go=()=>{waiting=false;if(!w||locked||G.ready(w))return;const was=ctx.status();try{ctx.busy(G.handed(w).join(", ")+" is weighing its options. This can take up to half a minute.",()=>{G.list(w,names());ctx.message(was)})}catch(e){ctx.message("Error: "+e.message)}};
+  waiting=true;const go=()=>{waiting=false;if(!w||locked||G.ready(w))return;const was=ctx.status(),left=G.waitingFor(w);try{ctx.busy((left.length===1?left[0]+" is weighing its options.":left.length+" factions are weighing their options, "+left[0]+" next.")+" This can take up to half a minute.",()=>{G.work(w,names());if(G.ready(w))ctx.message(settled)})}catch(e){ctx.message("Error: "+e.message)}
+   if(!/weighing/.test(was))settled=was};
   if(typeof root.setTimeout==="function")root.setTimeout(go,0);else go();
  }
+ // Who suggests orders: every faction at once, or any choice of them.
+ const changeTo=fs=>{const was=G.handed(w),off=was.filter(f=>!fs.includes(f)),on=fs.filter(f=>!was.includes(f));let next=w;if(off.length)next=G.hand(next,off,false);if(on.length)next=G.hand(next,on,true);
+  const text=on.length?big(title(on))+" will suggest orders each month. You approve, change or skip each one.":"You give "+title(off)+"'s orders again. Orders already approved stay in force.";ctx.replace(next,on.length?"Hand over "+title(on):"Take back "+title(off),text)};
+ const title=fs=>fs.length===G.offered(w).length?"every faction":fs.length>3?fs.length+" factions":fs.join(", "),big=s=>s[0].toUpperCase()+s.slice(1);
+ function chooser(){
+  const d=node("details",undefined,"suggest-sides"),on=new Set(G.handed(w)),grid=node("div",undefined,"suggest-grid");d.id="suggest-sides";d.open=choosing;d.addEventListener("toggle",()=>{choosing=d.open});d.append(node("summary","Choose factions"));
+  for(const f of G.offered(w)){const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.checked=on.has(f);i.disabled=locked;i.addEventListener("change",()=>{try{changeTo(i.checked?[...on,f]:[...on].filter(x=>x!==f))}catch(e){ctx.message("Error: "+e.message)}});l.append(i,node("span",f));grid.append(l)}
+  d.append(grid);return d
+ }
  function card(x){
-  const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row");c.append(node("strong",x.title),node("p",x.why));
+  const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row");c.append(node("strong",(G.handed(w).length>1?x.faction+": ":"")+x.title),node("p",x.why));
   if(x.passage.length)c.append(node("p","Needs passage and supplies through "+x.passage.join(", ")+". Approving grants them as your ruling, after a preview.","subtle"));
   row.append(btn("Approve",()=>{const a=G.approve(w,x,names());if(a.confirm)ctx.preview(a.next,a.summary);else ctx.replace(a.next,x.faction+": "+x.title,"Approved: "+x.title+". Continue carries it out.")},"primary"));
   if(x.kind!=="take")row.append(btn("Change",()=>ctx.change(x.ids,x.to)));
-  row.append(btn("Skip",()=>ctx.replace(G.skip(w,x.key),"Skip "+x.title,"Skipped for this month: "+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));
+  row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,"Skipped for this month: "+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));
   c.append(row);return c
  }
  function render(){
   host.replaceChildren();if(!w||w.actor!==null||w.state.phase!=="orders")return;const on=G.handed(w);
-  if(!on.length){if(ctx.selectedArmy())return;
-   for(const f of G.POLICY.factions.filter(f=>w.state.groups.some(g=>g.owner===f))){const b=node("section",undefined,"suggest-offer"),go=btn("Let "+f+" suggest its orders",()=>ctx.replace(G.hand(w,f,true),"Hand over "+f,f+" will suggest orders each month. You approve, change or skip each one."));go.id="suggest-on";b.append(node("p","Don't want to run every side yourself?"),go);host.append(b)}
-   return}
-  const box=node("section",undefined,"command-editor suggestions"),head=node("div",undefined,"army-head");box.id="suggestions";
-  if(!G.ready(w)){box.append(node("h3",on.join(", ")+" suggests"),node("p","Working out this month's suggestions…","subtle"));host.append(box);if(!locked&&!waiting&&ctx.model()?.s===w.state)work();return}
+  if(!on.length){if(ctx.selectedArmy())return;const all=G.offered(w);if(!all.length)return;
+   const b=node("section",undefined,"suggest-offer"),go=btn("Let every faction suggest its orders",()=>changeTo(all));go.id="suggest-on";b.append(node("p","Don't want to run every side yourself?"),go,chooser());host.append(b);return}
+  const box=node("section",undefined,"command-editor suggestions"),head=node("div",undefined,"army-head"),name=big(title(on)),verb=on.length===1||name==="Every faction"?" suggests":" suggest";box.id="suggestions";
+  if(!G.ready(w)){box.append(node("h3",name+verb),node("p","Working out this month's suggestions…","subtle"));host.append(box);if(!locked&&!waiting&&ctx.model()?.s===w.state)work();return}
   const rows=G.list(w,names());
-  if(ctx.selectedArmy()){if(!rows.length)return;box.append(btn(on.join(", ")+" suggests "+rows.length+(rows.length===1?" order":" orders")+". See "+(rows.length===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
-  const stop=btn("Stop suggestions",()=>{let next=w;for(const f of on)next=G.hand(next,f,false);ctx.replace(next,"Take back "+on.join(", "),"You give "+on.join(", ")+"'s orders again. Orders already approved stay in force.")});stop.id="suggest-off";
-  head.append(node("h3",on.join(", ")+" suggests"),stop);box.append(head);
-  for(const x of rows)box.append(card(x));if(!rows.length)box.append(node("p","No more suggestions this month.","subtle"));host.append(box)
+  if(ctx.selectedArmy()){if(!rows.length)return;box.append(btn(rows.length+(rows.length===1?" suggested order":" suggested orders")+". See "+(rows.length===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
+  const stop=btn("Stop suggestions",()=>changeTo([]));stop.id="suggest-off";head.append(node("h3",name+verb),stop);box.append(head);
+  if(rows.length>1){const go=btn("Approve all "+rows.length,()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
+  for(const x of rows)box.append(card(x));
+  if(!rows.length)box.append(node("p","Nothing more to suggest this month."+(on.length>1?" Factions at peace, or with nothing in reach, keep their armies at home.":""),"subtle"));
+  box.append(chooser());host.append(box)
  }
  return {update:(next,disabled)=>{w=next;locked=!!disabled;render()}}
 }
