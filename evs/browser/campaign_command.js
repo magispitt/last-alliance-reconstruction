@@ -23,6 +23,7 @@ function validate(s,p){
   else {assert(o.target&&["hex","group"].includes(o.target.type)&&txt(o.target.id)&&nat(o.radius)&&o.radius<=12,"Invalid operation objective");assert(o.target.type==="group"||s.hexes.some(h=>h.id===o.target.id),"Objective is not on this map")}
  }
  for(const o of p.operations.filter(o=>o.deployment)){const d=o.deployment,links=[...(d.existing?[d.existing]:[]),...o.completed.map(c=>c.operation)];assert(uniq(links)&&!links.includes(o.id),"Invalid expedition operation links");for(const id of links){const child=by(p.operations,id),c=o.completed.find(c=>c.operation===id);assert(!child||child.finiteMarch&&child.target.id===d.target&&(!c||child.members.length===1&&child.members[0].id===c.group),"Invalid linked expedition march")}}
+ if(p.advice!==undefined)assert(p.advice&&Array.isArray(p.advice.factions)&&uniq(p.advice.factions)&&p.advice.factions.every(f=>s.factions.includes(f))&&Array.isArray(p.advice.skipped)&&p.advice.skipped.length<=200&&p.advice.skipped.every(x=>txt(x?.key)&&nat(x.turn)),"Invalid suggested-orders record");
  return p
 }
 function edit(w,fn){assert(w.actor===null,"Switch to referee for campaign command");let p=cp(data(w));fn(p);validate(w.state,p);return {...w,command:p}}
@@ -114,13 +115,16 @@ function trainTrim(s,g,p,cost){
  for(let k=p.segment.length-1;k>=1;k--)if(trainFed(s,g,p.segment[k-1],carry-steps[k-1]))return {...p,segment:p.segment.slice(0,k),spent:p.spent!==undefined?steps[k-1]:undefined,waypoint:null,trainHold:true};
  return trainFed(s,g,g.hex,carry)?{...p,segment:[],problem:"Holding where the supply train reaches: the next fed hex is beyond the food carried. A forward depot would let it go on."}:p
 }
+// An attack that reaches its target this month with the rest of the month's food in hand needs no fed hex to stop on:
+// the whole stack goes in together instead of the best-fed army arriving alone.
+function landsThisMonth(s,g,o,p){return o.kind==="attack"&&o.radius===0&&!p.problem&&!!p.segment?.length&&p.segment.at(-1)===targetHex(s,o)&&g.stock>=S().demand(s,g)*Math.max(0,s.rules.monthDays-g.marchDays)}
 function plan(s,g,o){
  const f=fullPath(s,g,o),demand=S().demand(s,g),foodDays=demand?Math.floor(g.stock/demand):0;
  if(f.problem||f.arrived||f.retreat)return {...f,foodDays};
  if(!demand)return {...f,problem:"No physical ration-consuming group",foodDays};
  if(!txt(o.transportEvidence)&&s.roster.lots.some(l=>l.place==="group:"+g.id&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
  const trained=!!s.trains?.rangeKm,fedMemo=new Map(),fed=(h,left)=>{const k=h+"|"+left;if(!fedMemo.has(k))fedMemo.set(k,trainFed(s,g,h,left));return fedMemo.get(k)};
- const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:Math.max(f.rest,15));
+ const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:o.kind==="attack"&&o.radius===0&&f.months===0?f.rest:Math.max(f.rest,15)); // an attack that lands this month needs this month's food, no more
  let p=f.path,waypoint=f.stage,legDays=f.days,trainHop=false;
  if(need>foodDays){
   if(!o.autoLoad)return {...f,problem:"Carried food insufficient for a provisioned leg; enable local resupply or load in Advanced Orders.",foodDays};
@@ -186,7 +190,7 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
    try{
     // Local refills only; no automatic freighting, treaties or fictional stocks.
     if(!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
-    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt())break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);p=trainTrim(s,a,p,(x,y)=>S().edge(s,x,y));claimTrains(s,a,p.segment?.length&&!p.problem?p.segment.at(-1):a.hex);
+    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt())break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);if(!landsThisMonth(s,a,planned,p))p=trainTrim(s,a,p,(x,y)=>S().edge(s,x,y));claimTrains(s,a,p.segment?.length&&!p.problem?p.segment.at(-1):a.hex);
      // Shared calendar (P06): march only up to today's march day; the rest waits for later days.
      // A formation's calendar clock: it cannot start before the shared elapsed day (time it sat idle is gone).
      const t0=Math.max(a.clock??a.marchDays,since),timed=a.clock!==undefined||t0!==a.marchDays;
@@ -244,5 +248,7 @@ function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,unt
  if(stopOnContact&&meeting)out.contact={hex:meeting.hex,groups:meeting.groups};return out;
 }
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
-root.EVSCommand=Object.freeze({kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
+// Suggested orders (suggest.js): which factions are handed over, and what was skipped this month.
+function setAdvice(w,fn){return edit(w,p=>{const a=p.advice??{factions:[],skipped:[]};a.skipped=a.skipped.filter(x=>x.turn===w.state.turn);fn(a);if(a.factions.length)p.advice=a;else delete p.advice})}
+root.EVSCommand=Object.freeze({setAdvice,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
 })(globalThis);
