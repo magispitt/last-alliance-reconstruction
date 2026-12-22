@@ -62,11 +62,11 @@ async function verify(files,opening=null,{skipImport=false}={}){
  await nav("command");await sub("orders");ok("retains selected marching army on return",order("group").value==="army-home-06");
  field("to","75,19");field("steps",1);await order("preview").click();flush();ok("march still previewable after cancellation",!ids.confirm.disabled);await nav("management");await ids.confirm.click();flush();
  let marched=await exportSave(),wm=JSON.parse(marched);ok("commit from other workspace updates exact location",wm.state.groups.find(g=>g.id==="army-home-06").hex==="75,19"&&wm.state.events.at(-1).kind==="march"&&ids["preview-tray"].hidden);
- await ids.advance.click();flush();ok("month preview opens report + global tray",active("management-panel")&&ids["management-editor"].textContent.includes("UNCOMMITTED month review")&&ids.date.textContent.includes("April")&&!ids.confirm.disabled);
- await nav("command");await sub("inspect");ok("month preview persists on map",!ids["preview-tray"].hidden&&ids.date.textContent.includes("PREVIEW"));await ids.cancel.click();flush();ok("month cancellation preserves March state",await exportSave()===marched&&ids.date.textContent.includes("March"));
+ await ids.advance.click();flush();ok("month preview opens report + global tray",active("management-panel")&&ids["management-editor"].textContent.includes("The month you have not confirmed yet")&&ids.date.textContent.includes("April")&&!ids.confirm.disabled);
+ await nav("command");await sub("inspect");ok("month preview persists on map",!ids["preview-tray"].hidden&&ids.date.textContent.includes("PLAN"));await ids.cancel.click();flush();ok("month cancellation preserves March state",await exportSave()===marched&&ids.date.textContent.includes("March"));
  if(!skipImport){ids.load.files=[{text:async()=>marched}];await ids.load.event("change");flush();ok("import replay explicitly succeeded",ids.status.textContent.includes("replayed and loaded"));ok("actual v64a-compatible save replays after shell change",await exportSave()===marched)}
 
- await nav("command");ok("Campaign command workspace opens",active("command-panel")&&ids["command-editor"].textContent.includes("New operation"));
+ await nav("command");ok("Campaign command workspace opens",active("command-panel")&&ids["command-editor"].textContent.includes("New order with every setting"));
  const cc=id=>find("command-editor","cc-"+id),cb=text=>byText("command-editor",text);
  cc("filter").value="faction:Eregion";await cc("filter").event("change");await cb("Select visible").click();await cc("create").click();flush();
  let assigned=await exportSave(),plan=JSON.parse(assigned).command.operations[0];ok("Bulk faction assignment persisted without moving armies",plan.members.length===2&&JSON.parse(assigned).state.groups.find(g=>g.id==="army-home-07").hex==="81,11");
@@ -78,7 +78,7 @@ async function verify(files,opening=null,{skipImport=false}={}){
  cc("filter").value="faction:Lindon";await cc("filter").event("change");await cb("Select visible").click();await cc("create").click();flush();
  let beforeMonth=await exportSave();await ids.advance.click();flush();ok("Month preview executes standing operation",!ids["preview-tray"].hidden&&ids["order-summary"].textContent.includes("Campaign command")&&ids["order-summary"].textContent.includes("army-home-19"));
  await ids.confirm.click();flush();let afterMonth=JSON.parse(await exportSave());ok("Persistent operation moved Lindon and month progressed",afterMonth.state.turn===1&&afterMonth.state.groups.find(g=>g.id==="army-home-19").hex!=="22,36"&&afterMonth.command.operations.length===2);
- await nav("command");await cb("Review routes & blockers").click();flush();ok("Route dashboard reports progress",ids["command-editor"].textContent.includes("Route")||ids["command-editor"].textContent.includes("Supply gap"));
+ await nav("command");await cb("See routes and what is in the way").click();flush();ok("Route dashboard reports progress",ids["command-editor"].textContent.includes("Route")||ids["command-editor"].textContent.includes("Supply gap"));
 
  await nav("command");await sub("logistics");ok("Campaign supply network and overlay accessible",active("logistics-panel")&&ids["logistics-editor"].textContent.includes("Coalition economy")&&ids["mode-title"].textContent===M.labels.logistics);
  const lg=id=>find("logistics-editor","log-"+id),lb=text=>byText("logistics-editor",text);
@@ -91,7 +91,7 @@ async function verify(files,opening=null,{skipImport=false}={}){
  await ids.cancel.click();flush();ok("Cancel logistics preview preserves state",await exportSave()===planned);
  await lg("preview").click();flush();await ids.confirm.click();flush();let supplied=JSON.parse(await exportSave());
  ok("Committed recurring shipments recorded in actual engine journal",supplied.state.events.some(e=>e.kind==="freight"&&e.reason==="Recurring freight freight-1"&&e.quantity>0));
- ok("Supply network exposes freight status and operation priorities",ids["logistics-editor"].textContent.includes("Operation supply priorities")&&ids["logistics-editor"].textContent.includes("Shared freight edges at capacity"));
+ ok("Supply network exposes freight status and operation priorities",ids["logistics-editor"].textContent.includes("Which orders are fed first")&&ids["logistics-editor"].textContent.includes("Shared freight edges at capacity"));
  await lg("survey").click();flush();ok("Survey shows physical freight corridor and missing relay status",ids["logistics-editor"].textContent.includes("Relay survey"));
  await lb("Plan missing supply lines").click();flush();ok("Supply gap planner offers recommended lines or an explicit no-gap result",ids["logistics-editor"].textContent.includes("No currently identified missing relay lines")||ids["logistics-editor"].textContent.includes("requested food"));
  ok("Global starvation protection is visible",!!lg("global-hold"));

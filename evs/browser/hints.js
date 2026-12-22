@@ -5,7 +5,7 @@
 "use strict";
 const KEY="evs-hints";
 const TEXT={
- commit:"Nothing has happened yet. Read the plan at the bottom of the page, then press Commit preview.",
+ commit:"Nothing has happened yet. Read the plan at the bottom of the page, then press Confirm.",
  diplomacy:"Choose who speaks, then click another realm on the map. You see the odds before you roll.",
  undo:"Undo, next to Continue, takes all of that back. Your campaign saves itself as you go.",
  select:"You run every side. Click an army on the map to give it an order.",

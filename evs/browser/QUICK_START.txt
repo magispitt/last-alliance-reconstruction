@@ -4,7 +4,7 @@ Extract the whole ZIP and open index.html in a modern browser. Nothing is
 installed and nothing is sent over the network.
 
 IN SHORT: press Start new campaign, click an army, press Move army, click
-where it should go, press March, then Commit preview, then Continue. The
+where it should go, press March, then Confirm, then Continue. The
 page itself shows one short hint at a time until you have done each step
 once. "Turn off hints" hides them; Campaign information, at the bottom
 right, brings them back. The rest of this page is for looking things up.
@@ -55,8 +55,8 @@ says what, with a button that goes there)
    - An army already there: march peacefully, or attack and declare war.
 2. Forecast: "March" works out the arrival date and food. If the march can't
    be confirmed the panel says why, and nothing is ordered.
-3. Confirm: "Commit preview" gives the order, with any passage or war listed
-   in it ("Cancel preview" drops it all).
+3. Confirm: "Confirm" gives the order, with any passage or war listed
+   in it ("Cancel" drops it all).
    Factions, coalitions, reserves, supply lines and route comparison are
    under "More orders" at the bottom of the panel.
 4. Run: "Continue" carries out every order, day by day and month by month,

@@ -17,10 +17,10 @@ function create(host,ctx){
  function reportList(s,faction){
   const box=node("section",undefined,"command-editor");box.append(node("h3","What "+faction+" knows"));
   const rows=R().reports(w,faction);
-  if(!rows.length){box.append(node("p","No reports. Enemy and neutral formations are spotted when they come within scouting range (2 to 8 hexes, by size).","subtle"));return box}
-  const table=node("table","","intel-table");const head=node("tr");for(const h of ["Formation","Owner","Level","Last report","Where","Size"])head.append(node("th",h));table.append(head);
+  if(!rows.length){box.append(node("p","No reports. Enemy and neutral armies are spotted when they come within scouting range (2 to 8 hexes, by size).","subtle"));return box}
+  const table=node("table","","intel-table");const head=node("tr");for(const h of ["Army","Owner","Level","Last report","Where","Size"])head.append(node("th",h));table.append(head);
   for(const x of rows){const tr=node("tr");tr.id="intel-"+x.id;
-   tr.append(node("td",x.level>=2?name(x.id,x.name):"Unidentified formation"),node("td",x.owner),node("td",x.label),node("td",date(s,x.turn,x.day)+(x.stale?" (stale, "+x.ageDays+" days old)":"")),node("td",where(x)),node("td",x.size));
+   tr.append(node("td",x.level>=2?name(x.id,x.name):"Unidentified army"),node("td",x.owner),node("td",x.label),node("td",date(s,x.turn,x.day)+(x.stale?" (stale, "+x.ageDays+" days old)":"")),node("td",where(x)),node("td",x.size));
    table.append(tr);
    if(x.types||x.roster||x.note){const d=node("tr"),td=node("td");td.colSpan=6;td.className="subtle";
     td.textContent=[x.types?"Seen: "+x.types.join(", "):"",x.roster?"Roster: "+x.roster.map(r=>r.quantity.toLocaleString("en-CA")+" "+r.name).join("; "):"",x.note??""].filter(Boolean).join(". ");d.append(td);table.append(d)}
@@ -34,10 +34,10 @@ function create(host,ctx){
   box.append(table);return box;
  }
  function postureEditor(s){
-  const box=node("section",undefined,"command-editor");box.append(node("h3","Formation stance, scouts and screens"));
+  const box=node("section",undefined,"command-editor");box.append(node("h3","Army stance, scouts and screens"));
   const groups=s.groups.filter(g=>E.context().S.present(s,g)).sort((a,b)=>a.owner.localeCompare(b.owner)||a.id.localeCompare(b.id));
   if(!groups.some(g=>g.id===army))army=ctx.selectedArmy?.()??groups[0]?.id??"";
-  box.append(select("Formation",groups.map(g=>[g.id,name(g.id,g.owner+" - "+(g.name??g.id))]),army,v=>{army=v;render()}));
+  box.append(select("Army",groups.map(g=>[g.id,name(g.id,g.owner+" - "+(g.name??g.id))]),army,v=>{army=v;render()}));
   const g=groups.find(g=>g.id===army);if(!g)return box;
   const cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),info=R().profile(s,g,cohorts),p=w.recon?.postures?.[g.id]??{},st=R().stance(w,g.id);
   const edit=patch=>ctx.replace(R().posture(w,g.id,patch),"Posture updated for "+g.id);
@@ -48,7 +48,7 @@ function create(host,ctx){
   return box;
  }
  function rollLog(s,faction){
-  const d=node("details",undefined,"command-editor");d.append(node("summary","Roll log (referee only)"));
+  const d=node("details",undefined,"command-editor");d.append(node("summary","Spotting rolls"));
   const rows=(w.recon?.log??[]).filter(x=>!faction||x.observer===faction).slice(-60).reverse();
   if(!rows.length){d.append(node("p","No rolls yet.","subtle"));return d}
   d.append(node("pre",rows.map(x=>`${date(s,x.turn,x.day)} · ${x.observer} (${x.by}) on ${x.target}, ${x.distance} hexes, ${x.trigger}: D6 ${x.roll}${x.mods.map(m=>(m.value>0?" +":" ")+m.value+" "+m.label).join("")} = ${x.total} -> ${x.gain?"+"+x.gain+" level"+(x.gain>1?"s":"")+" ("+R().LEVELS[x.level]+")":"nothing learned"}`).join("\n")));
@@ -57,8 +57,8 @@ function create(host,ctx){
  function render(){
   host.replaceChildren();if(!w){host.append(node("p","No campaign loaded.","subtle"));return}
   const s=w.state,referee=w.actor===null;
-  if(preview)host.append(node("p","Showing the uncommitted preview.","subtle"));
-  host.append(node("p","Spotting rolls use one D6 with the Last Alliance modifiers: 4+ learns one level, 6+ two (Contact, Identified, Observed). Rolls happen when a formation comes within range, closes in, or after 7 days in range. "+(referee?"As referee you can view any side.":"You see only your own reports."),"subtle"));
+  if(preview)host.append(node("p","Showing the plan you have not confirmed yet.","subtle"));
+  host.append(node("p","Spotting rolls use one D6 with the Last Alliance modifiers: 4+ learns one level, 6+ two (Contact, Identified, Observed). Rolls happen when an army comes within range, closes in, or after 7 days in range. "+(referee?"You can look at any side.":"You see only your own reports."),"subtle"));
   const factions=s.factions.filter(f=>s.groups.some(g=>g.owner===f));
   if(referee){const seen=newest(),own=s.groups.find(g=>g.id===ctx.selectedArmy?.())?.owner;if(chosen<(seen?.abs??0)||!factions.includes(side))side=factions.includes(seen?.side)?seen.side:factions.includes(own)?own:factions[0]??null;host.append(select("Side",factions.map(f=>[f,f]),side,v=>{side=v;chosen=newest()?.abs??0;render()}))}else side=w.actor;
   if(side)host.append(reportList(s,side));
