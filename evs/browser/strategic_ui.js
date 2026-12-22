@@ -191,8 +191,8 @@ function activateOrder(kind,values={}){
 }
 function renderContext(){
  const p=clear(el("selection-context")),x=model&&M.selected(model,selection);p.hidden=!x||pane==="inspect"||pane==="command"&&selection.type==="army";if(p.hidden)return;
- let name=selection.type==="hex"?"Hex "+x.id:selection.type==="faction"?x.name:selection.type==="army"?model.armyName(x.id)+" ("+x.id+")":x.name??x.id,summary="";
- if(selection.type==="army"){const a=model.tally("group:"+x.id);summary=x.owner+" · "+M.fmt(a.readyPersonnel)+" ready · "+Math.max(0,model.s.rules.movement-(x.spent??0))+" MP left"}
+ let name=selection.type==="hex"?"Hex "+x.id:selection.type==="faction"?x.name:selection.type==="army"?model.armyName(x.id)+(advanced?" ("+x.id+")":""):selection.type==="site"?model.siteName(x):x.name??x.id,summary="";
+ if(selection.type==="army"){const a=model.tally("group:"+x.id);summary=x.owner+" · "+M.fmt(a.readyPersonnel)+" ready · "+Math.max(0,model.s.rules.movement-(x.spent??0))+" marching days left"}
  else if(selection.type==="site"){summary=x.owner+" · "+M.fmt(x.stock)+" food · "+M.fmt(x.recruitCap-x.recruited)+" recruit capacity left"}
  else if(selection.type==="hex"){summary=(x.owner??"Unassigned")+" · "+x.terrain}
  else summary=M.fmt(x.ready)+" ready · "+x.sites.length+" settlements";

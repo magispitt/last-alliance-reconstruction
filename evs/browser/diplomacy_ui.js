@@ -92,7 +92,7 @@ function create(panel,hooks){
   body.replaceChildren();notice.textContent="";fields={};checks=[];outcomeBox=null;if(!base){profiles.hidden=true;return}
   const s=base.state,v=D.view(s),factions=s.factions.map(f=>[f,f]),retained=k=>keep[k];
   const state=()=>{let a={};for(const [k,n] of Object.entries(fields))a[k]=n.type==="checkbox"?n.checked:n.value;for(const c of checks)a["circ:"+c.key]=c.input.checked;return a},rerender=()=>render(state());
-  select("a","Speaking for",factions,retained("a")??base.actor??"Lindon",()=>{hooks.speaker?.(val("a"));rerender()});const a=val("a");
+  select("a","Speaking for",factions,retained("a")??base.actor??"Lindon",()=>{chosen=true;hooks.speaker?.(val("a"));rerender()});const a=val("a");
   body.append(relationsList(s,a));
   select("b","Talking to (or click them on the map)",factions.filter(x=>x[0]!==a),retained("b")??hooks.faction(context)??"Dorwinion",()=>render({a,b:val("b")}));const b=val("b"),status=D.political(s,a,b);
   const line=el("p",({hostile:"At war",allied:"Allied",neutral:"Neutral"})[status]+" · goodwill "+signed(v.attitude(a,b))+" ("+D.attitudes[v.attitude(a,b)+2].toLowerCase()+")","dip-status");body.append(line);
@@ -134,18 +134,20 @@ function create(panel,hooks){
   if(!events.length)log.append(el("p","Nothing yet."));lock()
  }
  function lock(){const all=[...body.querySelectorAll("input,select,button,textarea"),...record.querySelectorAll("input,select,button")];for(const n of all)n.disabled=wasLocked}
+ let chosen=false;
  function update(w,active,sel,pending){
   const changed=w!==base,refresh=active!==shown,moved=JSON.stringify(sel??null)!==JSON.stringify(context??null);wasLocked=!w||w.actor!==null||pending;base=w;shown=active;context=sel;
   if(changed)render(w?{a:val("a")||undefined,b:val("b")||undefined}:{});
   else if(refresh)renderProfiles();
   if(changed||refresh)renderRecord();
   // Inspecting a faction, army, settlement or hex on the map makes its owner the other party.
-  if(moved&&w&&!pending&&!val("die1")){const f=hooks.faction(sel);if(f&&f!==val("a")&&f!==val("b")&&w.state.factions.includes(f))render({a:val("a"),b:f})}
+  // Until a speaker is chosen, a selected army speaks for its own side.
+  if(moved&&w&&!pending&&!val("die1")){const f=hooks.faction(sel);if(!chosen&&sel?.type==="army"&&f&&w.state.factions.includes(f)){if(f!==val("a")){render({a:f});hooks.speaker?.(f)}}else if(f&&f!==val("a")&&f!==val("b")&&w.state.factions.includes(f))render({a:val("a"),b:f})}
   localPreview.replaceChildren();if(w&&active!==w&&["diplomacy","relation"].includes(active?.state.events.at(-1)?.kind))localPreview.append(el("p","UNCOMMITTED: approve or cancel this decision below the map.","notice"));
   lock();if(w&&w.actor!==null)notice.textContent="Switch Control to Referee to speak for both sides."
  }
  // Open the form already filled in, e.g. passage for a march planned on the campaign panel.
- function preset(a,b,request){render({a,b,request});hooks.speaker?.(a)}
+ function preset(a,b,request){chosen=true;render({a,b,request});hooks.speaker?.(a)}
  return {update,build,submit,preset};
 }
 // The decision in plain words, shown above the journal details in the shared preview.

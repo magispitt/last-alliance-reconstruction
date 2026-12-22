@@ -33,8 +33,7 @@ function create(ui,hooks){
  function warnings(b,muster){
   const out=[];for(const x of b.sides)for(const g of x.groups){
    if(g.shortage>0||g.foodDays!==null&&g.foodDays<3)out.push(army(g.id)+" is short of food.");
-   const held=g.held.reduce((n,y)=>n+y.quantity,0);if(held)out.push(people(held)+" of "+army(g.id)+" are not fit to fight and stay out.");
-   const other=g.special.filter(y=>!["pairedMount","ordinary"].includes(y.kind));if(other.length)out.push(army(g.id)+" also has "+list(other.slice(0,3).map(y=>bare(y.name)))+(other.length>3?" and more":"")+", which this setup leaves out. Add them under More options if they fight.")}
+   const held=g.held.reduce((n,y)=>n+(y.people&&["wounded","regrouping"].includes(y.status)?y.quantity:0),0);if(held)out.push(people(held)+" of "+army(g.id)+" are wounded or scattered and stay out.");}
   for(const d of b.garrison)if(d.ready)out.push(people(d.ready)+" at the "+short(d.owner)+" depot here are not in an army, so they do not fight.");
   if(b.nonparticipants.length)out.push(armies(b.nonparticipants.map(x=>x.id))+(b.nonparticipants.length>1?" are":" is")+" nearby but on neither side.");
   return out;
@@ -49,7 +48,7 @@ function create(ui,hooks){
   const one=step(host,1,"Who is fighting at "+place(hex));
   put(one,"p",cls?STORY[cls]:"The armies on one side are not acting together, so treat this as an open battle or rule otherwise under More options.");
   for(const x of sides){const card=put(one,"div");card.className="battle-side";put(card,"strong",label[x.side]);
-   put(card,"span",armies(x.groups.map(g=>g.id))+": "+people(x.people)+", "+(STANCE[x.stance]??"of mixed intentions")+", "+(x.aware===true?"aware of the enemy":x.aware===false?"taken by surprise":"aware of only part of the enemy")+".")}
+   put(card,"span",armies(x.groups.map(g=>g.id))+": "+people(x.groups.reduce((n,g)=>n+g.troops.reduce((k,t)=>k+t.quantity,0),0))+", "+(STANCE[x.stance]??"of mixed intentions")+", "+(x.aware===true?"aware of the enemy":x.aware===false?"taken by surprise":"aware of only part of the enemy")+".")}
   for(const t of warnings(b))note(one,t);
   const friends=b.reinforcements.filter(r=>r.days!=null);if(friends.length)note(one,"Could arrive later: "+list(friends.slice(0,4).map(r=>army(r.id)+" (about "+people(Math.ceil(r.days),"day","days")+")"))+".");
   if(cls==="no-battle"){
@@ -59,9 +58,12 @@ function create(ui,hooks){
   if(e.mixed.length&&!b.encounter?.recorded){note(one,armies(e.mixed)+" is hostile to both sides. Decide who it fights for under More options first.");return}
   // Rearguard fights need to know who is withdrawing when their orders do not say.
   let rear=null;if(["rearguard-action","rearguard-envelopment"].includes(cls)&&!b.restricted.length)rear=select(one,"Who is withdrawing?",[["","Choose"],...sides.map(x=>[String(x.side),label[x.side]])]);
-  const troops=[],fighters=details(one,b.restricted.length||rear?"How many of each troop type fight":"Change who fights");fighters.open=b.restricted.length>0||!!rear;
+  const troops=[],specials=[],can=P.fieldable(w),fighters=details(one,b.restricted.length||rear?"How many of each troop type fight":"Change who fights");fighters.open=b.restricted.length>0||!!rear;
   if(b.restricted.length||rear)note(fighters,"In this kind of fight only "+(b.encounter.participants||"part of the army")+" fight. Lower the numbers for the troops that stay behind.");
-  for(const x of sides)for(const g of x.groups){put(fighters,"h4",army(g.id));for(const t of g.troops)troops.push([x.side,t,number(fighters,bare(t.name),t.quantity,t.quantity)])}
+  for(const x of sides)for(const g of x.groups){put(fighters,"h4",army(g.id));for(const t of g.troops)troops.push([x.side,t,number(fighters,bare(t.name),t.quantity,t.quantity)]);
+   // Heroes, trolls, beasts and engines. Rams have no gate to break in an open battle, so they start at 0.
+   for(const t of [...g.heroes,...g.special]){const r=can.get(t.cohort);if(r)specials.push([x.side,t,number(fighters,bare(t.name),r.kind==="ram"?0:t.quantity,t.quantity)])}}
+  if(specials.length)note(one,"Fighting alongside the troops: "+sides.map(x=>{const mine=specials.filter(([s,,q])=>s===x.side&&Number(q.value)>0);return mine.length?label[x.side]+" with "+list(mine.slice(0,4).map(([,t,q])=>bare(t.name)+(Number(q.value)>1?" ("+count(Number(q.value))+")":"")))+(mine.length>4?" and "+(mine.length-4)+" more":""):""}).filter(Boolean).join("; ")+". Lost Battles leaves them out.");
   const mounts=sides.some(x=>x.groups.some(g=>g.special.some(y=>y.kind==="pairedMount")));let muster=null;if(mounts){muster=check(one,"Cavalry fight mounted");muster.checked=true}
   const none=details(one,"No battle: one side backs off");for(const x of sides)btn(none,"Send "+label[x.side]+" back",()=>separate(hex,"no-battle",x.side));
 
@@ -70,23 +72,23 @@ function create(ui,hooks){
   const go=btn(two,"Set up the battle",()=>{
    const picks=troops.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return {side,lotId:t.lot,quantity:n}}).filter(p=>p.quantity);
    if(rear&&!rear.value)throw Error("Choose who is withdrawing");for(const x of sides)if(!picks.some(p=>p.side===x.side))throw Error("Nobody from "+label[x.side]+" is fighting");
-   setup(hex,picks,b.restricted.length>0||!!rear||troops.some(([,t,x])=>Number(x.value)!==t.quantity),muster?.checked??false,rear?Number(rear.value):null,label)});
+   setup(hex,picks,b.restricted.length>0||!!rear||troops.some(([,t,x])=>Number(x.value)!==t.quantity),muster?.checked??false,rear?Number(rear.value):null,label,specials.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return [side+"|"+t.cohort,n]}))});
   go.className="primary";go.id="battle-setup";step(host,3,"What happened?","waiting");
  }
  function separate(hex,override,back=null){const r=root.EVSPlay.settleEncounter(w,hex,{override:override?{id:override}:null,reason:override?"Referee: no battle":"",back});
   commit(r.next,"No battle at "+place(hex)+".",{title:"No battle",text:"The armies at "+place(hex)+" do not fight. "+moved(w,r.next),log:r.summary})}
  function moved(a,b){return b.state.events.slice(a.state.events.length).filter(e=>e.kind==="retreat").map(e=>army(e.group)+" falls back to "+place(e.to)+" and its orders are paused.").join(" ")}
- function setup(hex,picks,limited,muster,rearguardSide,label){
+ function setup(hex,picks,limited,muster,rearguardSide,label,specials=[]){
   if(system==="LB"){const lots=new Map(w.state.roster.lots.map(l=>[l.id,l])),ranks=new Set(w.state.roster.cohorts.filter(c=>c.roleStockId).map(c=>c.id));picks=picks.filter(p=>!ranks.has(lots.get(p.lotId).cohortId))}
-  const {C,ledger,refs}=ctx();let from=w,joined="",b=root.EVSPlay.brief(w,hex,{system,muster,picks:limited?picks:null,rearguardSide});
-  if(!b.request&&b.exceptions.some(x=>/same source|one source/.test(x))){const j=join(hex,b,picks,limited);from=j.next;joined=j.text;b=root.EVSPlay.brief(from,hex,{system,muster,picks:j.picks,rearguardSide})}
+  const {C,ledger,refs}=ctx();let from=w,joined="",b=root.EVSPlay.brief(w,hex,{system,muster,picks:limited?picks:null,rearguardSide,specials});
+  if(!b.request&&b.exceptions.some(x=>/same source|one source/.test(x))||b.assets?.skipped.some(x=>/same source/.test(x.reason))){const j=join(hex,b,picks,limited);from=j.next;joined=j.text;b=root.EVSPlay.brief(from,hex,{system,muster,picks:j.picks,rearguardSide,specials})}
   if(!b.request)throw Error(plain(b.exceptions.at(-1)??"these armies cannot be set up automatically")+" Use More options.");
   const q=C.battleOrder(from,ledger,refs,b.request.request,b.request.groups,b.request.componentGroups,b.request.musterEvidence),id=q.manifest.battleId;let next=C.startDraft(q.trial,id),skipped=[];
   if(system!=="LB"){const plan=autoPlan(q.manifest,"main",next.state.roster);if(![0,1].every(s=>plan.plan.some(l=>q.manifest.components.find(c=>c.id===l.members[0].componentId)?.side===s)))throw Error("There is no "+GAMES[system]+" entry for the troops on one side. Pick another game, or build the roster under More options.");
    next=C.draft(next,id,{kind:"pack",scope:"main",plan:plan.plan},refs);skipped=plan.skipped}
   const used=q.manifest.components.reduce((n,c)=>n+(c.scope==="main"&&c.domain==="personnel"?c.quantity:0),0),stay=(limited?picks.reduce((n,p)=>n+p.quantity,0):b.sides.reduce((n,x)=>n+x.groups.reduce((k,g)=>k+g.troops.reduce((j,t)=>j+t.quantity,0),0),0))-used;
   hooks.open(id);const lb=system==="LB";system=null;
-  commit(next,GAMES[b.system]+" battle set up at "+place(hex)+". Play it, then enter the result.",{title:"Battle set up",text:label.join(" against ")+" at "+place(hex)+", played with "+GAMES[b.system]+"."+joined+(lb&&stay>0?" "+people(stay)+" stay out, because the board takes whole units.":"")+(skipped.length?" "+(skipped.length===1?"One troop type has":skipped.length+" troop types have")+" no entry in that game, so your campaign counts them but the table does not.":"")+"\nPlay the game, then enter the result in step 3.",log:root.EVSPlay.briefText(b)+(skipped.length?"\n\nNo table entry:\n"+skipped.map(x=>x.component+": "+x.reason).join("\n"):"")});
+  commit(next,GAMES[b.system]+" battle set up at "+place(hex)+". Play it, then enter the result.",{title:"Battle set up",text:label.join(" against ")+" at "+place(hex)+", played with "+GAMES[b.system]+"."+joined+(lb&&stay>0?" "+people(stay)+" stay out, because the board takes whole units.":"")+(b.assets?.skipped.length?" "+list(b.assets.skipped.map(x=>bare(x.name)))+(b.assets.skipped.length===1&&b.assets.skipped[0].quantity===1?" stays":" stay")+" out, because this setup cannot field them.":"")+(skipped.length?" "+count(skipped.reduce((n,x)=>n+x.quantity,0))+" fighters or creatures of "+(skipped.length===1?"one troop type":skipped.length+" troop types")+" have no entry in that game, so your campaign counts them but the table does not.":"")+"\nPlay the game, then enter the result in step 3.",log:root.EVSPlay.briefText(b)+(b.assets?.skipped.length?"\n\nSpecial troops left out:\n"+b.assets.skipped.map(x=>x.name+": "+x.reason).join("\n"):"")+(skipped.length?"\n\nNo table entry:\n"+skipped.map(x=>x.component+": "+x.reason).join("\n"):"")});
  }
  // Armies of one people drawn from the same muster cannot be told apart in a roster, so they fight as one army.
  function join(hex,b,picks,limited){
