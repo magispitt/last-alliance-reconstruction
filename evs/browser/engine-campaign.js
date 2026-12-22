@@ -1523,7 +1523,8 @@ function applyOrder(s,ledger,refs,e){
  }
  case "retreat":{
   live();let g=getG(e.group),h=H(t,e.to),cost=edge(t,g.hex,e.to);
-  ok(localControl(t,g)&&h&&!hostile(t,g.owner,h.owner)&&access(t,g.owner,h)&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner)),"retreat needs adjacent safe controlled/permitted hex");
+  // A beaten army may fall back over open enemy country, the way it came, but not into an enemy settlement.
+  ok(localControl(t,g)&&h&&(!hostile(t,g.owner,h.owner)||!t.sites.some(d=>d.hex===h.id))&&access(t,g.owner,h)&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner)),"retreat needs an adjacent safe hex: no enemy army or settlement, and passage where it is due");
   let n=demand(t,g)*cost;g.shortage+=consume(g,n);g.spent=Math.min(t.rules.movement,g.spent+cost);g.marchDays=Math.min(t.rules.monthDays,g.marchDays+cost);if(g.clock!==undefined)g.clock=Math.min(t.rules.monthDays,g.clock+cost);g.hex=h.id;siegeCleanup();break
  }
  case "occupy":{
