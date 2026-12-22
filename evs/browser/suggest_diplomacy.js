@@ -40,7 +40,7 @@ function build(w,faction,{foes,guard,names,rough=Math.round}){
  // Who presses it: enemies holding its land, then reported enemies too strong for the troops beside a settlement.
  const press=new Map(),add=(owner,weight,text)=>{const p=press.get(owner)??{owner,weight:0,text:[]};p.weight+=weight;p.text.push(text);press.set(owner,p)};
  for(const owner of new Set(lost.takers.map(x=>x.owner)))if(rel(faction,owner)==="hostile"){const at=s.sites,held=lost.gone.filter(d=>at.find(x=>x.id===d.id).owner===owner);add(owner,1e9+sum(held,d=>d.production),owner+" holds "+list(held.map(d=>names.place(d.hex)))+".")}
- for(const f of foes){const d=own.filter(d=>near(d.hex,f.hex)<=POLICY.threatHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex))[0];if(d&&f.people>guard(d.hex))add(f.owner,f.people,"About "+rough(f.people).toLocaleString("en-US")+" "+f.owner+" troops are reported near "+names.place(d.hex)+", more than stand there to defend it.")}
+ for(const f of foes){const d=own.filter(d=>near(d.hex,f.hex)<=POLICY.threatHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex))[0];if(d&&f.might>guard(d.hex))add(f.owner,f.might,"About "+rough(f.people).toLocaleString("en-US")+" "+f.owner+" troops are reported near "+names.place(d.hex)+", stronger than the troops there to defend it.")}
  const foe=[...press.values()].sort((a,b)=>b.weight-a.weight||a.owner.localeCompare(b.owner))[0];if(!foe)return [];
  const betrayed=b=>D.view(s).agreements.some(a=>a.status==="breached"&&[a.a,a.b].includes(faction)&&[a.a,a.b].includes(b))?["prior-betrayal"]:[];
  const offer=(request,b,opponent,circumstances)=>{

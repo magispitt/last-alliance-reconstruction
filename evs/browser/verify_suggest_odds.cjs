@@ -1,0 +1,39 @@
+"use strict";
+// Suggested orders judge an attack by the strength of the troops, not by their number, and say the odds in words.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","suggest.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,L=root.EVSLogistics,G=root.EVSSuggest,R=E.module("./reconnaissance.cjs"),K=E.module("./campaign_commitment.cjs");
+let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const names={army:id=>id,place:h=>h},cp=x=>JSON.parse(JSON.stringify(x));
+const base=E.order(L.configure(E.open("p02f-v4"),{enabled:true,build:true}),{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"suggested odds regression"}),army=(w,id)=>w.state.groups.find(g=>g.id===id);
+const at=(w,id,hex)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>g.id===id?{...g,hex}:g)}});
+const report=(w,f,id,x)=>{const g=army(w,id),recon=cp(w.recon??R.blank(w.state));recon.cursor=w.state.turn*30+(x.later??0);(recon.intel[f]??={})[id]={level:1,label:"Contact",abs:w.state.turn*30,turn:w.state.turn,day:0,owner:g.owner,by:"x",distance:1,where:{hex:x.hex},size:x.size};return {...w,recon}};
+t("an ordinary foot soldier is worth 1, a veteran 2 2/3, a levy 1/3, and a rider twice that",()=>{
+ for(const [code,v] of [["AHI",1],["VHI",8/3],["LLI",1/3],["AHC",2],["VHC",16/3]])assert.ok(Math.abs(G.worth(code)-v)<1e-9,code);assert.equal(G.worth(undefined),0);assert.equal(G.worth("hero"),0)});
+t("a people's reputation comes from its whole establishment, so moving or losing troops gives nothing away",()=>{
+ const elf=G.reputation(base.state,"Lindon"),orc=G.reputation(base.state,"Mordor");assert.ok(elf>2.5&&orc<1);
+ const w={...base,state:{...base.state,roster:{...base.state.roster,lots:base.state.roster.lots.filter(l=>l.place!=="group:p02b-home-20-001")}}};assert.equal(G.reputation(w.state,"Lindon"),elf)});
+// The same reported number of enemies beside the same army: Elves are too strong, hill tribes are not.
+const west="p02b-home-27-006",near="124,14",seen=(id,size,kind)=>{let w=at(G.hand(base,"Mordor",true),id,near);const o=army(w,id).owner,rs=w.state.relations;
+ w={...w,state:{...w.state,relations:[...rs.filter(r=>!([r.a,r.b].includes("Mordor")&&[r.a,r.b].includes(o))),{...rs[0],a:"Mordor",b:o,kind:"hostile"}]}};return G.list(report(w,"Mordor",id,{hex:near,size}),names)};
+t("the same number of enemies is attacked or avoided by what they are worth",()=>{
+ const elves="p02b-home-20-001",hill=base.state.groups.find(g=>g.owner==="Dunlending ancestors").id;
+ const easy=seen(hill,"601-3,000").find(x=>x.kind==="attack"&&x.ids.includes(west)),hard=seen(elves,"3,001-12,000");
+ assert.ok(!seen(elves,"601-3,000").some(x=>x.kind==="attack"));
+ assert.equal(!!easy,true);assert.match(easy.why,/The odds are (strongly )?in its favour/);
+ assert.ok(!hard.some(x=>x.kind==="attack"));assert.match(hard.find(x=>["withdraw","defend"].includes(x.kind)).why,/one of the enemy's soldiers is worth about/)});
+t("a garrison seen months ago still counts when choosing where to march, for a year",()=>{
+ const on=G.hand(base,"Mordor",true),goal=G.list(on,names)[0];assert.equal(goal.kind,"offensive");assert.match(goal.why,/Nothing is known of its garrison, but one of the enemy's soldiers/);
+ const id=base.state.groups.find(g=>g.hex===goal.to&&g.owner==="Eregion")?.id??base.state.groups.find(g=>g.owner==="Eregion").id,w=late=>report(at(on,id,goal.to),"Mordor",id,{hex:goal.to,size:"more than 36,000",later:late});
+ assert.ok(!G.list(w(200),names).some(x=>x.kind==="offensive"&&x.to===goal.to));assert.ok(G.list(w(G.POLICY.memoryDays+1),names).some(x=>x.kind==="offensive"&&x.to===goal.to));
+ const few=report(at(on,id,goal.to),"Mordor",id,{hex:goal.to,size:"601-3,000",later:90});assert.match(G.list(few,names).find(x=>x.to===goal.to).why,/Last seen there, 3 months ago: about .* The odds are strongly in its favour/)});
+// The measure has to agree with the battles the computer plays: a sample of small ones, both sides moving first in turn.
+t("the side that is twice as strong does not lose the battles the computer plays, whatever the numbers",()=>{
+ const {M,A,Q}=E.context().C.tactical({}),units=(by,side)=>Object.entries(by).flatMap(([code,q])=>Array.from({length:Math.floor(q/K.nominal(code,1))},(_,i)=>({id:side+":"+code+":"+i,code,side,zone:null,facing:null})));
+ const might=by=>Object.entries(by).reduce((n,[c,q])=>n+q*G.worth(c),0),men=by=>Object.values(by).reduce((a,b)=>a+b,0);
+ const elves={VHI:2000,VAR:1000},host={LLI:7000,LHI:1000,ALI:500},guard={AHI:3000,ALI:1000},few={AHI:1500,ALI:500};
+ for(const [strong,weak] of [[elves,host],[guard,few]]){assert.ok(might(strong)>=2*might(weak));let won=0;
+  for(let i=0;i<6;i++){const k=i%2,s=M.create({startTurn:1,AL:4,units:[...units(k?weak:strong,0),...units(k?strong:weak,1)]});Q.auto(s,{aiSides:[0,1],die:A.dice(100+i),human:()=>null});const lost=M.view(s).fieldLoser;assert.notEqual(lost,k);if(lost===1-k)won++}
+  assert.ok(won>=4,won+" of 6")}
+ assert.ok(men(host)>2*men(elves),"and the winners of the first set were outnumbered")});
+console.log(n+" suggested-odds checks passed");
