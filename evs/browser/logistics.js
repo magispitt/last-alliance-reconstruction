@@ -142,7 +142,7 @@ function findChain(w,target,allowed,quantity,except=null,sourceId=null,urgent=fa
     let path=t.path(a.hex);if(!path||path.length<2)continue;path.reverse();
     next.set(a.id,{from:a.id,to:d.id,path,cap:pathCapacity(s,path)});steps.set(a.id,depth+1);
     if(a.capacity-a.stock>=min)queue.push(a.id);
-    if((donors.get(a.id)??0)>=min){let chain=[],k=a.id;while(k!==target){let l=next.get(k);if(!l)break;chain.push(l);k=l.to}if(k===target){let q=chainCapacity(s,z,chain,Math.min(donors.get(a.id),quantity));if(q>=min)candidates.push({chain,quantity:q,donor:a.id,legs:chain.length,distance:sum(chain,l=>l.path.length-1)})}}
+    if((donors.get(a.id)??0)>=min){let chain=[],k=a.id;while(k!==target){let l=next.get(k);if(!l)break;chain.push(l);k=l.to}if(k===target){let q=chainCapacity(s,z,chain,Math.min(donors.get(a.id),quantity));if(q>=min)candidates.push({chain,quantity:q,donor:a.id,except,urgent,legs:chain.length,distance:sum(chain,l=>l.path.length-1)})}}
    }
   }
   if(candidates.length){candidates.sort((a,b)=>b.quantity-a.quantity||a.legs-b.legs||a.distance-b.distance||a.donor.localeCompare(b.donor));return candidates[0]}
@@ -224,10 +224,21 @@ function connector(w,g,allowed){
  }
 }
 function connected(w,g,hex,allowed){return connector(w,g,allowed)(hex)}
+// What each leg of a chain carries: the trains eat part of the cargo, and a leg forwards what reached it.
+function legLoads(s,chain,quantity){const T=s.trains,loads=[];let q=quantity;for(const l of chain){loads.push(q);if(T?.haulage)q-=Math.floor(q*T.lossPermillePer100km*(l.path.length-1)*T.metresPerHex/1e8)}return {loads,arrives:q}}
+// How much to send so that the quantity wanted arrives. Sending only the quantity wanted leaves a gap after every trip,
+// and closing it takes dozens of ever smaller shipments. Limited by the donor, the storage on the way and the roads.
+function sendFor(w,plan,wanted){
+ const s=w.state;if(!s.trains?.haulage)return plan.quantity;const z=index(s),stock=donorStock(w,z,z.byId.get(plan.donor),plan.except,plan.urgent);
+ const fits=q=>{const {loads,arrives}=legLoads(s,plan.chain,q),used=new Map();return plan.chain.every((l,i)=>{const d=z.byId.get(l.to);if((loads[i+1]??arrives)>d.capacity-d.stock)return false;
+  for(let j=1;j<l.path.length;j++){const k=edge(l.path[j-1],l.path[j]),n=(used.get(k)??0)+loads[i];if(n>s.rules.edgeFreight-(s.freight[k]??0))return false;used.set(k,n)}return true})};
+ let low=plan.quantity,high=Math.max(low,stock);
+ while(low<high){const q=low+Math.ceil((high-low)/2);if(legLoads(s,plan.chain,q-1).arrives<wanted&&fits(q))low=q;else high=q-1}
+ return low;
+}
 function ship(w,chain,quantity,x,results,policy=null){
  if(chain.length>x.remaining){x.stopped=true;return w}
- // Train haulage: each leg forwards what actually arrived from the leg before.
- const T=w.state.trains,qs=[];let q=quantity;for(const l of chain){qs.push(q);if(T?.haulage)q-=Math.floor(q*T.lossPermillePer100km*(l.path.length-1)*T.metresPerHex/1e8)}
+ const qs=legLoads(w.state,chain,quantity).loads;
  if(qs.some(n=>n<=0))return w;
  let next=E.resourceBatch(w,chain.map((l,i)=>({kind:"freight",from:l.from,to:l.to,path:l.path,quantity:qs[i],reason:policy?(i===chain.length-1?RECUR+policy:"Recurring relay "+policy):"Automated logistics: supply relay shipment"})));
  x.remaining-=chain.length;chain.forEach((l,i)=>results.push("Freight "+qs[i]+" · "+l.from+" → "+l.to+" ("+(l.path.length-1)+" hexes)"));return next
@@ -247,7 +258,7 @@ function prepareRecruitment(w,only,x,results,issues){
   if(d.stock<food+reserve(cur,z,d)&&d.production===0&&!potential.length){issues.push(tag+"Muster blocked: no permitted food source; local production is zero, stock "+d.stock+", requires "+food+" plus protected reserves.");continue;}
   for(let i=0;i<24&&!recruitReady(cur,o,d.id);i++){
    s=cur.state;z=index(s);d=z.byId.get(m.id);let need=food+reserve(cur,z,d)-d.stock;if(need<=0||x.remaining<=0)break;
-   const plan=findChain(cur,d.id,allowed,need);if(plan){try{const next=ship(cur,plan.chain,plan.quantity,x,results);if(next===cur)break;cur=next;continue}catch(e){issues.push(tag+e.message);break;}}
+   const plan=findChain(cur,d.id,allowed,need);if(plan){try{const next=ship(cur,plan.chain,sendFor(cur,plan,need),x,results);if(next===cur)break;cur=next;continue}catch(e){issues.push(tag+e.message);break;}}
    // Existing production can accumulate in the depot at the next paid month.
    // Where a donor exists but relays are missing, use a real available builder
    // belonging to an expressly selected faction; never claim a neutral army.
@@ -279,10 +290,12 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
   if(!plan){issues.push(id+": cannot "+(minimum?"cover remaining monthly rations":"fill reserve")+"; no stocked permitted relay chain / free storage / edge capacity to "+depot.id+" (needs "+need+")");break}
   // A nearly full depot on the way lets only its last free space through each time. One shipment of less than a day's
   // food is sent; repeating it hundreds of times would only use up the month's orders and stop the campaign.
-  if(plan.quantity<Math.min(need,demand)){if(trickled){issues.push(id+": only small shipments get through to "+depot.id+" this month (needs "+need+")");break}trickled=true}
-  try{let next=ship(cur,plan.chain,plan.quantity,x,results);if(next===cur)break;cur=next}catch(e){issues.push(id+": freight chain held: "+e.message);break}
+  const send=sendFor(cur,plan,q);
+  if(legLoads(s,plan.chain,send).arrives<Math.min(need,demand)){if(trickled){issues.push(id+": only small shipments get through to "+depot.id+" this month (needs "+need+")");break}trickled=true}
+  try{let next=ship(cur,plan.chain,send,x,results);if(next===cur)break;cur=next}catch(e){issues.push(id+": freight chain held: "+e.message);break}
  }
- if(rounds>24){issues.push(id+": shipment pass limit reached; preview again this month");x.stopped=true}
+ // Another pass is worth stopping for only while the army lacks food for the rest of the month.
+ if(rounds>24&&by(cur.state.groups,id).stock<demand*Math.max(0,s.rules.monthDays-g.marchDays)){issues.push(id+": shipment pass limit reached; preview again this month");x.stopped=true}
  return cur
 }
 // Supply trains refill the carried reserve (owner 2026-12-21) from depots in train range, but never so far that
@@ -709,7 +722,7 @@ function rationAllocation(w,only,x,results,issues){
   risks.sort((a,b)=>Number(b.site)-Number(a.site)||rank(b)-rank(a)||b.gap-a.gap||a.id.localeCompare(b.id));let count=risks.length;
   for(let a of risks){if(x.remaining<=0){x.stopped=true;break}let z=index(cur.state),live=projectedRisk(cur).find(b=>b.id===a.id&&!!b.site===!!a.site);if(!live)continue;
    if(a.site){let d=z.byId.get(a.id),q=Math.min(live.gap,d.capacity-d.stock);if(q<=0)continue;let allowed=members(cur,{owner:d.owner},null),plan=findChain(cur,d.id,allowed,q)??findChain(cur,d.id,allowed,q,null,null,true);
-    if(plan)try{cur=ship(cur,plan.chain,plan.quantity,x,results);results.push("Priority garrison ration freight "+d.id+" "+plan.quantity)}catch(e){issues.push(d.id+": emergency ration held: "+e.message)}
+    if(plan)try{const send=sendFor(cur,plan,q);cur=ship(cur,plan.chain,send,x,results);results.push("Priority garrison ration freight "+d.id+" "+send)}catch(e){issues.push(d.id+": emergency ration held: "+e.message)}
    }else{let g=by(cur.state.groups,a.id),o=opFor(cur,g);if(o?.autoLoad===false)continue;cur=service(cur,o,g.id,x,results,issues,true,g.stock+live.gap,true)}
   }
   if(cur.state.events.length===start)break;
@@ -761,7 +774,7 @@ function prepareInfrastructureLeg(w,o,id,x,results,issues){
  g=by(cur.state.groups,id);let planned={...o,kind:"assemble",target:{type:"hex",id:goal},radius:0,infrastructureReady:true,networkDepots:readiness.routes.find(a=>a.id===id)?.stops??[]},p=C.plan(cur.state,g,planned);let opts=infrastructureOptions(cur,planned,g,p);
  opts=opts.filter(a=>a.admission.ready);if(opts.some(a=>!a.gap)||!opts.length)return cur;
  // Stage a real shipment to the best legal forward depot BEFORE moving.
- for(let a of opts.slice(0,3)){let plan=findChain(cur,a.id,members(cur,g,o),a.gap,g.id);if(!plan)continue;try{let next=ship(cur,plan.chain,plan.quantity,x,results);if(next!==cur){cur=next;results.push("Pre-positioned "+plan.quantity+" food for "+id+" at "+a.id);break}}catch(e){issues.push(id+": forward provisioning held: "+e.message)}}
+ for(let a of opts.slice(0,3)){let plan=findChain(cur,a.id,members(cur,g,o),a.gap,g.id);if(!plan)continue;try{const send=sendFor(cur,plan,a.gap);let next=ship(cur,plan.chain,send,x,results);if(next!==cur){cur=next;results.push("Pre-positioned "+send+" food for "+id+" at "+a.id);break}}catch(e){issues.push(id+": forward provisioning held: "+e.message)}}
  return cur
 }
 
