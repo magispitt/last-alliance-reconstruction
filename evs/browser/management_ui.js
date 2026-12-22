@@ -38,7 +38,7 @@ function storage(factory){
 }
 function create(host,hooks,store){
  if(!store){let factory;try{factory=root.indexedDB}catch{}store=storage(factory)}
- let w=null,trial=null,locked=false,auto=false,tab="Overview",compactView=false,checkpointOpen=false,filter="",faction="",status="",domain="",page=0,recordId="",checkpointName="checkpoint-1",last=null,lastTrial=null,lastLock=null,saveState="",busyStore=false,renderedStatus=null,autoCheck=null,cache=null,cacheW=null,epoch=0;
+ let w=null,trial=null,locked=false,tab="Overview",compactView=false,checkpointOpen=false,filter="",faction="",status="",domain="",page=0,recordId="",checkpointName="checkpoint-1",last=null,lastTrial=null,lastLock=null,saveState="",busyStore=false,renderedStatus=null,cache=null,cacheW=null;
  const node=(tag,t)=>{let x=document.createElement(tag);if(t!==undefined)x.textContent=String(t);return x},put=(p,tag,t)=>{let x=node(tag,t);p.append(x);return x};
  const msg=t=>{saveState=t;if(renderedStatus)renderedStatus.textContent=t;hooks.message(t)};
  function btn(p,t,fn,disabled=false){let x=put(p,"button",t);x.type="button";x.disabled=disabled;x.addEventListener("click",async()=>{try{await fn()}catch(e){msg("Management: "+e.message)}});return x}
@@ -54,20 +54,15 @@ function create(host,hooks,store){
  const matches=(...values)=>!filter||values.join(" ").toLowerCase().includes(filter.toLowerCase()),own=f=>!faction||f===faction;
  function getModel(){if(cacheW!==w){cacheW=w;cache=model(w)}return cache}
  function checkpoint(key,workspace){return {key,turn:workspace.state.turn,date:date(workspace.state),actor:workspace.actor,orders:workspace.state.events.length,drafts:workspace.drafts.length,savedAt:new Date().toISOString(),document:E.save(workspace)}}
- function pause(){auto=false;epoch++;saveState="Autosave paused; previous checkpoint retained.";if(autoCheck)autoCheck.checked=false}
- function autoWrite(workspace){let generation=epoch,record=checkpoint("autosave",workspace);msg("Autosave pending…");return store.put(record).then(()=>{if(epoch===generation&&auto)msg("Autosaved committed "+record.date+" · "+record.orders+" orders · "+record.drafts+" battle drafts")},e=>{if(epoch===generation){pause();msg("Autosave stopped: "+e.message+". Export a JSON save.")}})}
  function saves(p){
-  let box=put(p,"details");box.open=checkpointOpen;box.addEventListener("toggle",()=>{checkpointOpen=box.open});put(box,"summary","Local checkpoints and optional autosave");put(box,"p","JSON export is the portable backup. Local checkpoints are specific to this browser/origin and may be unavailable under file:// or cleared by the browser. No cloud sync. Preview orders are never saved.");
-  let l=put(box,"label","Autosave committed changes to local recovery slot "),a=put(l,"input");a.type="checkbox";a.checked=auto;a.disabled=!w||locked||busyStore;autoCheck=a;
-  a.addEventListener("change",async()=>{if(!a.checked){pause();msg("Autosave paused; previous checkpoint retained.");return}if(!w||locked)return;let before=w,generation=epoch;try{let prior=await store.get("autosave");if(prior&&!root.confirm("Replace existing local autosave with the current committed campaign?")){a.checked=false;return}if(!w||locked||w!==before||epoch!==generation||!a.checked){a.checked=false;if(autoCheck)autoCheck.checked=auto;return}auto=true;epoch++;await autoWrite(w)}catch(e){pause();msg("Autosave unavailable: "+e.message+". Export a JSON save.")}});
+  let box=put(p,"details");box.open=checkpointOpen;box.addEventListener("toggle",()=>{checkpointOpen=box.open});put(box,"summary","Local checkpoints");put(box,"p","The campaign saves itself in this browser as you play, and the campaign you had open before it is kept too. Checkpoints are extra copies you name yourself. They stay in this browser and are lost if its data is cleared, so use Export save for a backup file.");
   let name=input(box,"Named checkpoint",checkpointName);name.addEventListener("input",()=>{checkpointName=name.value});let key=()=>{let k=name.value.trim();if(!k||k==="autosave"||k.length>80)throw Error("Choose a nonempty checkpoint name other than autosave (≤80 characters)");return "named:"+k};
   let list=put(box,"p");btn(box,"List local checkpoints",async()=>{let keys=await store.keys();list.textContent=keys.length?keys.map(k=>k.replace(/^named:/,"")).join(" · "):"No local checkpoints."});
   btn(box,"Save named checkpoint",async()=>{if(!w||locked)throw Error("Finish the preview first");let k=key(),snapshot=w,existing=await store.get(k);if(existing&&!root.confirm("Overwrite named checkpoint "+name.value+"?"))return;await store.put(checkpoint(k,snapshot));msg("Named checkpoint saved: "+k.slice(6))},!w||locked||busyStore);
-  async function load(k){if(locked||busyStore)throw Error("Finish the preview first");let before=w;busyStore=true;try{let r=await store.get(k);if(!r)throw Error("No such checkpoint");if(!root.confirm("Load "+r.key+" ("+r.date+", "+r.orders+" orders)? Export your current campaign first if needed."))return;let candidate=E.resume(r.document);if(w!==before||locked)throw Error("Campaign changed while loading; retry");pause();hooks.replace(candidate);msg("Checkpoint replayed and loaded. Autosave paused.")}finally{busyStore=false;render()}}
-  btn(box,"Restore named checkpoint",()=>load(key()),locked||busyStore);btn(box,"Restore autosave",()=>load("autosave"),locked||busyStore);
+  async function load(k){if(locked||busyStore)throw Error("Finish the preview first");let before=w;busyStore=true;try{let r=await store.get(k);if(!r)throw Error("No such checkpoint");if(!root.confirm("Load "+r.key.replace(/^named:/,"")+" ("+r.date+", "+r.orders+" orders)? Export your current campaign first if needed."))return;let candidate=E.resume(r.document);if(w!==before||locked)throw Error("Campaign changed while loading; retry");hooks.replace(candidate);msg("Checkpoint replayed and loaded.")}finally{busyStore=false;render()}}
+  btn(box,"Restore named checkpoint",()=>load(key()),locked||busyStore);btn(box,"Restore previous campaign",()=>load("named:previous campaign"),locked||busyStore);
   btn(box,"Delete named checkpoint",async()=>{let k=key();if(root.confirm("Delete only this local checkpoint?")){await store.remove(k);msg("Named checkpoint removed.")}},locked||busyStore);
-  btn(box,"Delete autosave",async()=>{if(root.confirm("Delete local autosave and pause automatic saving?")){pause();await store.remove("autosave");msg("Local autosave removed.")}},locked||busyStore);
-  renderedStatus=put(box,"p",saveState||"Autosave off by default. Export before closing.");renderedStatus.setAttribute("role","status");
+  renderedStatus=put(box,"p",saveState);renderedStatus.setAttribute("role","status");
  }
  function overview(p,m){
   let s=m.s,ready=sum([...m.factions.keys()],f=>m.counts(m.factions,f,"personnel","ready")),inactive=sum([...m.factions.keys()],f=>m.counts(m.factions,f,"personnel","inactive"));
@@ -79,7 +74,7 @@ function create(host,hooks,store){
   let month=s.events.filter(e=>e.kind==="end-month").at(-1);if(month){put(p,"h3","Last completed month · "+date(s,month.turn));let rows=[...s.groups.map(g=>({...g,type:"army"})),...s.sites.map(d=>({...d,type:"site"}))].filter(x=>x.lastSupply?.deficit>0);table(p,["Location","Faction","Last recorded deficit"],rows.map(x=>[link(x.id,{type:x.type,id:x.id}),x.owner,fmt(x.lastSupply.deficit)]));put(p,"p","Current locations and most recent upkeep records; later orders may have changed stock or readiness.")}
  }
  function render(){
-  host.replaceChildren();renderedStatus=null;autoCheck=null;
+  host.replaceChildren();renderedStatus=null;
   if(!compactView)saves(host);if(!w){put(host,"p","Start or restore a campaign to inspect management records.");return}
   let m=getModel(),s=m.s;put(host,"p",locked?"Committed campaign only — preview is not saved.":"Committed campaign · "+m.date+" · "+(w.actor??"Referee"));
   if(trial&&trial.state.turn!==s.turn){let d=delta(w,trial),box=put(host,"details");box.open=true;put(box,"summary","UNCOMMITTED month review: "+d.from+" → "+d.to);put(box,"p","Food "+fmt(d.foodBefore)+" → "+fmt(d.foodAfter)+"; produced "+fmt(d.produced)+", consumed "+fmt(d.consumed)+", discarded "+fmt(d.discarded));table(box,["Faction","Physical domain","Status","Before","After","Change"],d.rows.map(r=>[r.faction,r.domain,r.status,fmt(r.before),fmt(r.after),fmt(r.delta)]));table(box,["Supply deficit location","Owner","Deficit"],d.supplies.map(r=>[r.id,r.owner,fmt(r.deficit)]));put(box,"p","Changes are net physical-status deltas, not inferred deaths or gross casualties. Commit or cancel using the campaign controls.")}
@@ -114,7 +109,7 @@ function create(host,hooks,store){
    let rows=s.events.filter(e=>matches(e.id,e.kind,e.reason,e.turn,date(s,e.turn))).slice().reverse();table(host,["Turn","Date","Order","ID","Reason","Details"],pageRows(host,rows).map(e=>{let b=node("button","Inspect");b.addEventListener("click",()=>{recordId=e.id;render()});return [e.turn,date(s,e.turn),e.kind,e.id,e.reason,b]}));let e=s.events.find(e=>e.id===recordId);if(e)pre(host,e);btn(host,"Export full strategic journal",()=>dl(host,"EVS-journal-turn-"+s.turn+".json",s.events));return
   }
  }
- return {setView(next,compact=false){if(!["Overview","Armies","Settlements","Factions","Roster","Recovery & custody","Battles","Journal"].includes(next))throw Error("Unknown records view");if(tab===next&&compactView===compact)return;tab=next;compactView=compact;filter=faction=status=domain=recordId="";page=0;render()},update(workspace,preview,pending){let changed=workspace!==w;w=workspace;trial=preview;locked=pending;if(changed&&w&&auto)autoWrite(w);if(last===w&&lastTrial===trial&&lastLock===locked)return;last=w;lastTrial=trial;lastLock=locked;render()},pause};
+ return {setView(next,compact=false){if(!["Overview","Armies","Settlements","Factions","Roster","Recovery & custody","Battles","Journal"].includes(next))throw Error("Unknown records view");if(tab===next&&compactView===compact)return;tab=next;compactView=compact;filter=faction=status=domain=recordId="";page=0;render()},update(workspace,preview,pending){w=workspace;trial=preview;locked=pending;if(last===w&&lastTrial===trial&&lastLock===locked)return;last=w;lastTrial=trial;lastLock=locked;render()},store,checkpoint};
 }
 root.EVSManagement=Object.freeze({model,delta,storage,create,date});
 })(globalThis);

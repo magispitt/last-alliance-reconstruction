@@ -1,7 +1,7 @@
 "use strict";
 // Browser-shaped DOM/canvas event harness. Not a real browser or rendering benchmark.
 async function verify(files){
- const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","report_text.js","battle_guide.js","battle_ui.js","management_ui.js","campaign_command.js","logistics.js","campaign_play.js","command_ui.js","logistics_ui.js","intel_ui.js","strategic_ui.js","index.html"];
+ const names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","report_text.js","battle_guide.js","battle_ui.js","autosave.js","management_ui.js","campaign_command.js","logistics.js","campaign_play.js","command_ui.js","logistics_ui.js","intel_ui.js","strategic_ui.js","index.html"];
  const root={confirm:()=>true,devicePixelRatio:1};let queue=[],painted=0,downloads=[],blob;
  class Elem{
   constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.style={};this.attrs={};this._text="";this.value="";this.disabled=false;this.classList={toggle:(k,v)=>{this.attrs[k]=v}}}
@@ -104,4 +104,4 @@ async function verify(files){
  return {version:E.version,checks};
 }
 module.exports=verify;
-if(require.main===module){let fs=require("node:fs"),path=require("node:path"),names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","report_text.js","battle_guide.js","battle_ui.js","management_ui.js","campaign_command.js","logistics.js","campaign_play.js","command_ui.js","logistics_ui.js","intel_ui.js","strategic_ui.js","index.html"];verify(Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]))).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}
+if(require.main===module){let fs=require("node:fs"),path=require("node:path"),names=["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","map_view.js","strategic_orders.js","diplomacy_ui.js","report_text.js","battle_guide.js","battle_ui.js","autosave.js","management_ui.js","campaign_command.js","logistics.js","campaign_play.js","command_ui.js","logistics_ui.js","intel_ui.js","strategic_ui.js","index.html"];verify(Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")]))).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1})}
