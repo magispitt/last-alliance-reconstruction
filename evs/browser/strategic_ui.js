@@ -25,7 +25,7 @@ function marchHere(hex){
  if(pane!=="orders"&&root.EVSPlay&&selection?.type==="army"&&hex!==M.selected(model,selection)?.hex){openArmy();commands.setDestination(hex);return}
  const id=pane==="orders"?orders.march():null,g=w.state.groups.find(x=>x.id===(id??(selection?.type==="army"?selection.id:null)));
  if(!g){msg("Select one of your armies first, then right-click a hex to march there.");return}
- if(w.actor&&g.owner!==w.actor){msg(g.id+" belongs to "+g.owner+". Switch control to that faction or Referee to order it.");return}
+ if(w.actor&&g.owner!==w.actor){msg(g.id+" belongs to "+g.owner+". Set Control to that faction or to Referee to order it.");return}
  if(hex===g.hex)return;
  const foes=w.state.groups.filter(x=>x.hex===hex&&x.owner!==g.owner&&model.relation(g.owner,x.owner)!=="allied");
  if(foes.length)return engage(g,hex,foes);
@@ -55,31 +55,31 @@ function passageOrders(cur,actor,owners,why,supply=false){
 }
 // Campaign panel: the war declarations and passage a march needs, applied to a candidate the referee then approves.
 function prepareMarch({owner,war=[],passage=[],supply=false,why}){
- if((war.length||passage.length)&&w.actor!==null)throw Error("Switch control to Referee to declare war or grant passage.");
+ if((war.length||passage.length)&&w.actor!==null)throw Error("Set Control to Referee to declare war or allow passage.");
  let cur=w;for(const o of war)cur=E.order(cur,{kind:"relation",reason:"Browser engage",a:owner,b:o,relation:"hostile",evidence:"Referee: "+why});
  return passageOrders(cur,owner,passage,"Playtest: referee opened passage. "+why,supply)
 }
 function marchNow({ids,to,war=[],passage=[],supply=false,evidence}){
- if(!w||trial||busy)throw Error("Finish the active preview first.");
+ if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
  perform(()=>{
   const g=w.state.groups.find(x=>x.id===ids[0]),names=ids.map(model.armyName),why=names.join(", ")+" to "+to,lines=[...war.map(o=>"Declares war: "+g.owner+" on "+o),...(passage.length?["Grants "+g.owner+" military passage"+(supply?" and supplies":"")+" through "+passage.join(", ")+" (referee ruling)"]:[])];
   let cur=prepareMarch({owner:g.owner,war,passage,supply,why});
   for(const id of ids){const plan=root.EVSOrders.planMarch(cur,id,to),hard=evidence&&cur.state.roster.lots.some(l=>l.place==="group:"+id&&model.cohorts.get(l.cohortId)?.domain==="hardware");
    cur=E.order(cur,{kind:"march",reason:"Browser march",group:id,path:plan.path,...(hard?{transportEvidence:evidence}:{})});
    const at=cur.state.groups.find(x=>x.id===id);lines.push(model.armyName(id)+" marches "+plan.path.length+" hexes to "+model.placeName(at.hex)+(at.hex===to?"":" (short of "+model.placeName(to)+")")+" and has "+M.fmt(at.stock)+" food left.")}
-  trial=cur;if(w.state.groups.some(x=>x.hex===to&&x.owner!==g.owner))pendingEngage={group:ids[0],hex:to};tray(lines.join("\n"));msg("Review this month's march, then commit or cancel.")
+  trial=cur;if(w.state.groups.some(x=>x.hex===to&&x.owner!==g.owner))pendingEngage={group:ids[0],hex:to};tray(lines.join("\n"));msg("Check this month's march, then confirm or cancel.")
  })
 }
 // Show a busy state before a calculation that can take a few seconds.
 function calculating(text,fn){
- if(!w||trial||busy)throw Error("Finish the active preview first.");
+ if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
  busy=true;msg(text);controls();let started=false;const run=()=>{if(started)return;started=true;busy=false;perform(fn)};
  if(typeof root.requestAnimationFrame!=="function"||typeof root.setTimeout!=="function")return run();
  root.requestAnimationFrame(()=>root.requestAnimationFrame(run));root.setTimeout(run,250)
 }
 function grantPassage(actor,owners,group,to){
- if(!w||trial||busy)throw Error("Finish the active preview first.");if(w.actor!==null)throw Error("Switch control to Referee to open passage.");
- perform(()=>{trial=passageOrders(w,actor,owners,"Playtest: referee opened military passage for "+actor);tray("Referee playtest passage: "+actor+" through "+owners.join(", ")+"\nTransit only; existing supply/construction rights are unchanged. This is not a negotiated agreement.\nCommit to approve these rights, or cancel.");msg("Review proposed playtest passage, then commit or cancel. Recalculate the march after commit.")})
+ if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");if(w.actor!==null)throw Error("Set Control to Referee to allow passage.");
+ perform(()=>{trial=passageOrders(w,actor,owners,"Playtest: referee opened military passage for "+actor);tray("Referee playtest passage: "+actor+" through "+owners.join(", ")+"\nTransit only; existing supply/construction rights are unchanged. This is not a negotiated agreement.\nCommit to approve these rights, or cancel.");msg("Check the passage, then confirm or cancel. Work out the march again afterwards.")})
 }
 function finishEngage(info){
  const at=w.state.groups.find(x=>x.id===info.group)?.hex,fight=E.context().S.contacts(w.state).some(c=>c.hex===at);
@@ -89,7 +89,7 @@ function finishEngage(info){
 function engage(g,hex,foes){
  const enemies=[...new Set(foes.map(x=>x.owner))],war=enemies.filter(o=>model.relation(g.owner,o)!=="hostile");
  const passage=root.EVSOrders.passageOwners(w.state,g.owner,g.hex,hex).filter(o=>!war.includes(o));
- if(w.actor!==null&&(war.length||passage.length)){msg("Engaging "+foes[0].id+" needs "+(war.length?"a declaration of war":"military passage")+". Switch control to Referee.");return}
+ if(w.actor!==null&&(war.length||passage.length)){msg("Engaging "+foes[0].id+" needs "+(war.length?"a declaration of war":"military passage")+". Set Control to Referee.");return}
  const steps=[...war.map(o=>"Declare war: "+g.owner+" and "+o),...(passage.length?["Grant playtest transit from "+passage.join(", ")+" (not a negotiated agreement)"]:[]),"March "+g.id+" toward "+hex+" ("+foes.map(x=>x.id).join(", ")+")"];
  perform(()=>{
   let cur=w;for(const o of war)cur=E.order(cur,{kind:"relation",reason:"Browser engage",a:g.owner,b:o,relation:"hostile",evidence:"Engage (referee): "+g.id+" attacks "+o+" at "+hex});
@@ -98,25 +98,25 @@ function engage(g,hex,foes){
   // No inferred transport evidence; a rejected order leaves the committed state unchanged.
   cur=E.order(cur,e);
   const info={group:g.id,hex};
-  if(confirmOrders()||war.length||passage.length){trial=cur;pendingEngage=info;{const log=steps.join("\n")+"\n"+root.EVSOrders.summarize(w,cur)+"\nCommit explicitly approves every listed step; cancel changes nothing.";if(root.EVSReport)tray(root.EVSReport.order(w,cur,model),log);else tray(log)};msg("Engagement preview — review and commit or cancel.")}
+  if(confirmOrders()||war.length||passage.length){trial=cur;pendingEngage=info;{const log=steps.join("\n")+"\n"+root.EVSOrders.summarize(w,cur)+"\nCommit explicitly approves every listed step; cancel changes nothing.";if(root.EVSReport)tray(root.EVSReport.order(w,cur,model),log);else tray(log)};msg("Check the attack, then confirm or cancel.")}
   else{remember("Engage "+foes[0].id);w=cur;finishEngage(info)}
  })
 }
 function previewOrder(e,first=[]){
- if(!w||trial||busy)throw Error("Finish the active preview first.");
- const next=E.order(first.reduce((cur,x)=>E.order(cur,x),w),e),summary=root.EVSOrders.summarize(w,next);trial=next;if(root.EVSReport)tray(root.EVSReport.order(w,next,model),summary);else tray((["diplomacy","relation"].includes(e.kind)&&root.EVSDiplomacy.describe?root.EVSDiplomacy.describe(e)+"\n\nDetails\n":"")+summary);msg("Order preview — review the consequences, then commit or cancel.");refresh()
+ if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
+ const next=E.order(first.reduce((cur,x)=>E.order(cur,x),w),e),summary=root.EVSOrders.summarize(w,next);trial=next;if(root.EVSReport)tray(root.EVSReport.order(w,next,model),summary);else tray((["diplomacy","relation"].includes(e.kind)&&root.EVSDiplomacy.describe?root.EVSDiplomacy.describe(e)+"\n\nDetails\n":"")+summary);msg("Check what the order does, then confirm or cancel.");refresh()
 }
 function issueOrder(e){
  if(confirmOrders()||["permission","relation","diplomacy"].includes(e.kind))return previewOrder(e);
- if(!w||trial||busy)throw Error("Finish the active preview first.");
+ if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
  const next=E.order(w,e),lines=root.EVSOrders.summarize(w,next).split("\n"),march=lines.find(x=>x.startsWith("Actual march:"));
  remember(lines[0]+(e.group?" · "+e.group:""));w=next;map.setRoute([],[]);msg("Done: "+lines[0]+(e.group?" · "+e.group:"")+(march?" · "+march.replace("Actual march: ",""):"")+". Use Undo to take it back.");refresh()
 }
 const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),access:actor=>{marchAccess=actor;map.setAccess(actor);el("access-legend").hidden=!actor;el("access-legend").textContent=actor?"Rose overlay: land denying "+actor+" military passage. Not a movement-range overlay.":""},pending:()=>!!trial,preview:issueOrder,grantPassage});
 const diplomacy=root.EVSDiplomacy.create(el("diplomacy-editor"),{pending:()=>!!trial,preview:previewOrder,speaker:f=>{reference=f;map.setMode(mode,reference);legends()},commit:()=>el("confirm").click(),cancel:()=>el("cancel").click(),faction:sel=>{const x=M.selected(model,sel);return sel?.type==="faction"?x?.name:x?.owner}});
-const battles=root.EVSBattles.create(el("battle-editor"),{location:()=>location(selection),message:msg,preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");trial=candidate;tray(summary);msg("Battle preview — review the consequences, then commit or cancel.");refresh()},names:()=>model,commit:(candidate,message,note)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");remember("Battle record");w=candidate;map.setRoute([],[]);refresh();report=note?{changed:true,...note}:null;controls();msg(message)}});
+const battles=root.EVSBattles.create(el("battle-editor"),{location:()=>location(selection),message:msg,preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;tray(summary);msg("Check what this does to the battle, then confirm or cancel.");refresh()},names:()=>model,commit:(candidate,message,note)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Battle record");w=candidate;map.setRoute([],[]);refresh();report=note?{changed:true,...note}:null;controls();msg(message)}});
 function replaceWorkspace(candidate,same=false){autosave?.replaced(same);openingShown=false;history=[];pendingEngage=null;pendingContact=null;commands.reset();logistics.reset();w=candidate;trial=null;report=null;negotiating=false;selection=null;model=null;el("order-summary").hidden=true;map.setRoute([],[]);marchAccess=null;map.setAccess(null);setWorkspace("command","command");selectMapMode("military");refresh(true)}
-const management=root.EVSManagement.create(el("management-editor"),{message:msg,replace:candidate=>{if(trial||busy)throw Error("Finish the preview first");replaceWorkspace(candidate)},change:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish the preview and switch to referee");remember("Recovery setting");w=candidate;msg(message);refresh()},inspect:sel=>{choose(sel);openInspector()},order:(kind,values,target)=>{if(!w||trial||busy)throw Error("Finish the preview first");if(target)choose(target);activateOrder(kind,values)},battle:id=>{if(!w||trial||busy||w.actor!==null)throw Error("Switch to referee");setWorkspace("battles","battle");battles.open(id)}});
+const management=root.EVSManagement.create(el("management-editor"),{message:msg,replace:candidate=>{if(trial||busy)throw Error("Confirm or cancel the plan below the map first");replaceWorkspace(candidate)},change:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Recovery setting");w=candidate;msg(message);refresh()},inspect:sel=>{choose(sel);openInspector()},order:(kind,values,target)=>{if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first");if(target)choose(target);activateOrder(kind,values)},battle:id=>{if(!w||trial||busy||w.actor!==null)throw Error("Set Control to Referee first");setWorkspace("battles","battle");battles.open(id)}});
 // Autosave: every committed change goes to this browser's own storage, and the start screen offers it back.
 let openingShown=false,savedCampaign=null;
 const autosave=root.EVSAutosave&&management.store?root.EVSAutosave.create({store:management.store,record:management.checkpoint,onState:(state,why)=>{const x=el("saved-state");x.textContent=state==="failed"?"Not saved here: use Export save":state==="saved"?"Saved in this browser":"Saving…";x.title=state==="failed"?why:"The campaign is kept in this browser. Export save makes a backup file.";x.classList.toggle("error-status",state==="failed")}}):null;
@@ -128,7 +128,7 @@ function sessionControls(){const has=!!w;el("resume").hidden=has||!savedCampaign
 function openContact(contact){if(!contact)return;setWorkspace("battles","battle");choose({type:"hex",id:contact.hex});msg("Hostile contact at "+contact.hex+". Resolve the battle on the battle desk before continuing.")}
 const commands=root.EVSCommandUI.create(el("command-editor"),{message:msg,location:()=>location(selection),inspect:sel=>{choose(sel);openInspector()},logistics:()=>setWorkspace("command","logistics"),advance:()=>el("advance").click(),intel:()=>setWorkspace("command","intel"),battles:()=>setWorkspace("battles","battle"),selectedArmy:()=>selection?.type==="army"?selection.id:null,contact:openContact,
  model:()=>model,select:sel=>{if(sel){choose(sel);openArmy();return}selection=null;map.setSelection(null);map.setRoute([],[]);details();renderContext();controls()},route:p=>map.setRoute(p,[]),pickMode:on=>{el("map").classList?.toggle("picking",!!on);hintNow()},busy:calculating,prepare:prepareMarch,marchNow,
- negotiate:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"passage");negotiating=true},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");remember("Campaign command change");w=candidate;msg(message);refresh()},preview:(candidate,summary,contact)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");trial=candidate;pendingContact=contact??null;{const [text,log=""]=summary.split("\n\nFull forecast\n");tray(text,log)}msg("Campaign command preview — commit or cancel all proposed orders.");refresh()}});
+ negotiate:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"passage");negotiating=true},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Campaign command change");w=candidate;msg(message);refresh()},preview:(candidate,summary,contact)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;pendingContact=contact??null;{const [text,log=""]=summary.split("\n\nFull forecast\n");tray(text,log)}msg("Check the plan, then confirm or cancel.");refresh()}});
 // One line of help while a first campaign is being learned; it reads the page and never changes the campaign.
 let hints=null;function hintNow(){hints?.update()}
 if(root.EVSHints)hints=root.EVSHints.create(el("hint"),el("hints-again"),()=>({campaign:w,referee:!!w&&w.actor===null,busy,trial:!!trial,pane,army:selection?.type==="army",moving:commands.moving(),orders:!!w?.command?.operations?.some(o=>!o.paused),urgent:commands.deciding(),ran:!!history.at(-1)?.label.startsWith("Continue (")}),(()=>{try{return globalThis.localStorage}catch{return null}})());
@@ -136,10 +136,10 @@ const suggest=root.EVSSuggestUI&&el("suggest-editor")?root.EVSSuggestUI.create(e
  show:()=>{selection=null;map.setSelection(null);map.setRoute([],[]);setWorkspace("command","command");refresh()},inspect:hex=>{map.jump(hex)},
  talk:x=>{setWorkspace("diplomacy");diplomacy.preset(x.faction,x.b,x.request,{opponent:x.opponent??undefined,changedCircumstance:x.changed,reasonsOpen:true,...Object.fromEntries(x.circumstances.map(k=>["circ:"+k,true]))})},
  change:(ids,hex)=>{choose({type:"army",id:ids[0]},false);openArmy();commands.planFor(ids,hex);map.jump(hex)},
- replace:(candidate,label,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish the preview and switch to Referee");remember(label);w=candidate;msg(message);refresh()},
- preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish the preview and switch to Referee");trial=candidate;tray(summary);msg("Review the suggested order, then commit or cancel.");refresh()}}):null;
-const intel=root.EVSIntelUI?root.EVSIntelUI.create(el("intel-editor"),{message:msg,armyName:id=>model?.armyName(id),inspect:sel=>{choose(sel);openInspector()},selectedArmy:()=>selection?.type==="army"?selection.id:null,replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");remember("Formation posture change");w=candidate;msg(message);refresh()}}):null;
-const logistics=root.EVSLogisticsUI.create(el("logistics-editor"),{message:msg,inspect:sel=>{choose(sel);openInspector()},model:()=>model,advanced:()=>advanced,moveTo:(id,hex)=>{moveArmy(id);commands.setDestination(hex);map.jump(hex)},battle:hex=>openContact({hex}),askSupplies:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"supply")},freight:site=>{showAdvanced(true);activateOrder("freight",{to:site})},continueShort:()=>continueCampaign(true),route:p=>{selectMapMode("logistics");mapHidden=false;map.setRoute(p,[]);if(p?.length)map.jump(p.at(-1));shell()},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");remember("Supply network change");w=candidate;msg(message);refresh()},preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");trial=candidate;tray(summary);selectMapMode("logistics");msg("Supply network preview — commit or cancel proposed freight and supply orders.");refresh()}});
+ replace:(candidate,label,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember(label);w=candidate;msg(message);refresh()},
+ preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;tray(summary);msg("Check the suggested order, then confirm or cancel.");refresh()}}):null;
+const intel=root.EVSIntelUI?root.EVSIntelUI.create(el("intel-editor"),{message:msg,armyName:id=>model?.armyName(id),inspect:sel=>{choose(sel);openInspector()},selectedArmy:()=>selection?.type==="army"?selection.id:null,replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Army stance change");w=candidate;msg(message);refresh()}}):null;
+const logistics=root.EVSLogisticsUI.create(el("logistics-editor"),{message:msg,inspect:sel=>{choose(sel);openInspector()},model:()=>model,advanced:()=>advanced,moveTo:(id,hex)=>{moveArmy(id);commands.setDestination(hex);map.jump(hex)},battle:hex=>openContact({hex}),askSupplies:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"supply")},freight:site=>{showAdvanced(true);activateOrder("freight",{to:site})},continueShort:()=>continueCampaign(true),route:p=>{selectMapMode("logistics");mapHidden=false;map.setRoute(p,[]);if(p?.length)map.jump(p.at(-1));shell()},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Supply network change");w=candidate;msg(message);refresh()},preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;tray(summary);selectMapMode("logistics");msg("Check the supply orders, then confirm or cancel.");refresh()}});
 // Each panel has one home. Details, Orders, Alerts and Intelligence can still be opened from another workspace
 // (an Inspect button, say) and then show their tab there until it is left.
 const VISITING=["inspect","orders","intel","alerts"];
@@ -226,7 +226,7 @@ function meter(p,title,current,total,display){
 }
 function desc(p,text){p.append(node("p",text,"empty"))}
 function lots(p,a){
- const container=disclosure(p,"Physical roster at this location ("+a.lots.length+" lots)");
+ const container=disclosure(p,"Troops and equipment here ("+a.lots.length+" lots)");
  if(!a.lots.length){desc(container,"No recorded lots.");return}
  const box=node("div",undefined,"lots"),t=node("table"),head=node("thead"),tr=node("tr");
  for(const k of ["Profile / asset","Status","Qty"])tr.append(node("th",k));head.append(tr);t.append(head);
@@ -322,7 +322,7 @@ function alerts(){
   for(const h of model.contacts){row(p,"Hostile contact · "+h,"Review battle or disengagement",{type:"hex",id:h},true);n++}for(const b of s.engagements.filter(b=>b.status==="reserved")){p.append(button("Reserved battle · "+b.id,()=>{choose({type:"hex",id:b.hex});setWorkspace("battles");if(!trial&&!busy&&w?.actor===null)battles.open(b.id)},"row-link"));n++}
   for(const z of s.sieges.filter(z=>z.status==="active")){row(p,"Active siege · "+z.site,z.attacker,{type:"site",id:z.site},true);n++}
   for(const g of s.groups.filter(g=>g.shortage>0||g.lastSupply?.deficit>0)){row(p,"Supply deficit · "+model.armyName(g.id),M.fmt(g.lastSupply?.deficit??g.shortage),{type:"army",id:g.id},true);n++}
-  for(const g of s.groups.filter(g=>!(g.shortage>0||g.lastSupply?.deficit>0)&&model.armySupply?.(g.id)?.level==="out")){row(p,"Short of food at month end · "+model.armyName(g.id),g.owner+" · "+M.fmt(model.armySupply(g.id).gap)+" rations missing",{type:"army",id:g.id},true);n++}
+  for(const g of s.groups.filter(g=>!(g.shortage>0||g.lastSupply?.deficit>0)&&model.armySupply?.(g.id)?.level==="out")){row(p,"Short of food at month end · "+model.armyName(g.id),g.owner+" · "+M.fmt(model.armySupply(g.id).gap)+" food missing",{type:"army",id:g.id},true);n++}
   for(const d of s.sites.filter(d=>d.lastSupply?.deficit>0)){row(p,"Settlement deficit · "+model.siteName(d),M.fmt(d.lastSupply.deficit),{type:"site",id:d.id},true);n++}
   for(const [f,t] of Object.entries(s.genesis.releaseTurn??{}))if(t===s.turn){row(p,"Recruitment unlocked",f,{type:"faction",id:f},true);n++}
   const reviews=E.module("./diplomacy.cjs").reviews(s);if(reviews.length){advisory.append(node("h3","Advisory"),button(reviews.length+" diplomatic reviews",()=>setWorkspace("diplomacy"),"row-link"),node("p","Passage reviews are not compulsory negotiations.","subtle"))}
@@ -367,8 +367,8 @@ function controls(){
  askAllies();
  const has=!!w;for(const id of ["save","actor","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;
  if(el("preview-budget"))el("preview-budget").disabled=!has||!!trial||busy||w.actor!==null;el("actor").disabled=!has||!!trial||busy;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
- el("advance").title=has&&w.actor!==null?"Switch to Referee to continue the campaign":"Carry out the orders, month by month, until something needs you";
- {const b=el("order-preview");if(b)b.textContent=confirmOrders()?"Preview order":"Issue order"}el("undo").disabled=!has||!history.length||!!trial||busy||(w.actor!==null&&history.at(-1).w.actor!==w.actor);el("undo").title=history.length?"Undo: "+history.at(-1).label:"Nothing to undo";el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;const k=trial?.state.events.at(-1)?.kind;if(trial)report=null;el("preview-tray").hidden=!trial&&!report;el("order-summary").hidden=!trial&&!report;el("confirm").hidden=el("cancel").hidden=!trial;el("report-close").hidden=!!trial||!report;el("preview-note").textContent=trial?"Not yet committed":report?.changed===false?"Nothing has changed yet":"Undo takes it back";if(report)el("order-summary").textContent=report.text;showLog();el("preview-title").textContent=!trial&&report?report.title:k==="end-month"?"Month advancement preview":k==="diplomacy"?"Diplomatic decision preview":k==="battle"||k==="settle"||k==="cancel-battle"?"Battle preview":"Strategic order preview";
+ el("advance").title=has&&w.actor!==null?"Set Control to Referee to continue the campaign":"Carry out the orders, month by month, until something needs you";
+ {const b=el("order-preview");if(b)b.textContent=confirmOrders()?"Check order":"Give order"}el("undo").disabled=!has||!history.length||!!trial||busy||(w.actor!==null&&history.at(-1).w.actor!==w.actor);el("undo").title=history.length?"Undo: "+history.at(-1).label:"Nothing to undo";el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;const k=trial?.state.events.at(-1)?.kind;if(trial)report=null;el("preview-tray").hidden=!trial&&!report;el("order-summary").hidden=!trial&&!report;el("confirm").hidden=el("cancel").hidden=!trial;el("report-close").hidden=!!trial||!report;el("preview-note").textContent=trial?"Nothing has happened yet":report?.changed===false?"Nothing has changed yet":"Undo takes it back";if(report)el("order-summary").textContent=report.text;showLog();el("preview-title").textContent=!trial&&report?report.title:k==="end-month"?"Check the month":k==="diplomacy"?"Check the agreement":k==="battle"||k==="settle"||k==="cancel-battle"?"Check the battle":"Check the order";
  el("locate").disabled=!has||!selection||!location(selection)||busy;
  sessionControls();el("start").disabled=busy;el("load").disabled=busy;el("use-selection").disabled=!has||!selection||!!trial||busy;orders.update(w,selection,!!trial||busy);diplomacy.update(w,active(),selection,!!trial||busy);battles.update(w,!!trial||busy);management.update(w,trial,!!trial||busy);if(pane==="command"){commands.update(w,!!trial||busy);suggest?.update(w,!!trial||busy)}if(pane==="intel"&&intel)intel.update(active(),!!trial||busy,!!trial);if(pane==="logistics")logistics.update(w,!!trial||busy);for(const b of el("modes").children)b.disabled=!has||busy;hintNow()
 }
@@ -378,8 +378,8 @@ function refresh(reset=false){
  if(selection&&!M.selected(model,selection))selection=null;
  if(a.actor!==null)reference=a.actor;
  options();map.setMode(mode,reference);map.setSelection(selection);el("mode-title").textContent=M.labels[mode];
- el("date").textContent=(trial?"PREVIEW · ":"")+date(model.calendar);
- el("date").classList.toggle("preview",!!trial);el("warning").textContent=(trial?"UNCOMMITTED ORDER PREVIEW — export still saves the current campaign. ":"")+(model?.restored?"Restored v42 geography · archived affiliations and current control; historical boundaries remain provisional.":"Legacy provisional geography: imported save retains its original map.");
+ el("date").textContent=(trial?"PLAN · ":"")+date(model.calendar);
+ el("date").classList.toggle("preview",!!trial);el("warning").textContent=(trial?"This plan is not confirmed yet. Export save still saves the campaign without it. ":"")+(model?.restored?"Borders of the Second Age are our best estimate.":"This save keeps the older map it was started on.");
  details();legends();alerts();search();renderContext();controls()
 }
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
@@ -393,21 +393,21 @@ el("dock-toggle").addEventListener("click",()=>{dockHidden=!dockHidden;mapHidden
 el("dock-width").addEventListener("input",()=>el("layout").style.setProperty?.("--dock-width",Math.max(32,Math.min(62,Number(el("dock-width").value)||41))+"%"));
 el("alerts-toggle").addEventListener("click",()=>setPane("alerts"));
 shell();
-el("actor").addEventListener("change",()=>perform(()=>{w=E.context().C.select(w,el("actor").value||null);msg(w.actor?"Controlling "+w.actor:"Referee control")}));
+el("actor").addEventListener("change",()=>perform(()=>{w=E.context().C.select(w,el("actor").value||null);msg(w.actor?"Controlling "+w.actor:"You now run every side.")}));
 el("search").addEventListener("input",search);el("search").addEventListener("keydown",e=>{if(e.key==="Enter"&&el("results").firstElementChild?.tagName==="BUTTON")el("results").firstElementChild.click()});
 el("use-selection").addEventListener("click",()=>orders.use(selection));
 el("overview").addEventListener("click",()=>{selection=null;map.setSelection(null);details();renderContext();controls()});
 el("zoom-in").addEventListener("click",()=>map.zoom(1.4));el("zoom-out").addEventListener("click",()=>map.zoom(1/1.4));el("fit").addEventListener("click",()=>map.reset());el("locate").addEventListener("click",()=>map.jump(location(selection)));
-el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm(root.EVSAutosave?"Start a new campaign? The one you are playing is kept: Advanced, Management, Restore previous campaign.":"Replace this campaign? Export your save first if needed."))return;let candidate=E.open();const trains=el("trains-choice")?.checked&&candidate.state.phase==="orders";if(trains&&root.EVSLogistics)candidate=root.EVSLogistics.configure(candidate,{enabled:true,build:true});if(trains)candidate=E.order(candidate,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,enemyLand:true,evidence:"Owner baseline 2026-12-20: 100 km direct overland supply, 10% of cargo eaten per 100 km (Erdkamp 1998; Roth 1999); 2026-12-21: depot freight uses the same train haulage, no flat edge cap; 2026-12-22 gameplay parameter: trains may cross enemy land no enemy army or fortress guards",reason:"New campaign: supply trains on"});replaceWorkspace(candidate);msg("March S.A. 1693 campaign created"+(trains?" with supply trains (100 km, 10% per 100 km; depot freight hauled the same way).":"."))},true));
+el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm(root.EVSAutosave?"Start a new campaign? The one you are playing is kept: Advanced, Management, Restore previous campaign.":"Replace this campaign? Export your save first if needed."))return;let candidate=E.open();const trains=el("trains-choice")?.checked&&candidate.state.phase==="orders";if(trains&&root.EVSLogistics)candidate=root.EVSLogistics.configure(candidate,{enabled:true,build:true});if(trains)candidate=E.order(candidate,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,enemyLand:true,evidence:"Owner baseline 2026-12-20: 100 km direct overland supply, 10% of cargo eaten per 100 km (Erdkamp 1998; Roth 1999); 2026-12-21: depot freight uses the same train haulage, no flat edge cap; 2026-12-22 gameplay parameter: trains may cross enemy land no enemy army or fortress guards",reason:"New campaign: supply trains on"});replaceWorkspace(candidate);msg("March S.A. 1693 campaign created"+(trains?" with supply trains.":"."))},true));
 // Continue: carry out the orders under way, month after month, until something needs the referee. With no orders under
 // way, one month passes. It takes effect at once and Undo takes the whole run back; "Preview Continue first" (Advanced)
 // asks for a commit instead. It only ever carries out orders already approved, so it never declares war or grants passage.
 function named(text){return text.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>model?.groups.has(id)?model.armyName(id):id)}
 function continueCampaign(allowShort=false){perform(()=>{
- if(!w||trial||busy)throw Error("Finish the active preview first.");
+ if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
  const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120,r=P.run(w,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:12,allowShort,idleMonth:true,watchFood:true,pause:root.EVSSuggest?.watcher(w,{army:model.armyName,place:model.placeName})??null}),kind=r.event.kind,changed=r.next!==w;
  report=null;const show=()=>{if(kind==="suggestion"){selection=null;map.setSelection(null)}if(kind==="shortage")setWorkspace("command","logistics");else if(["spotted","decision","blocker","suggestion"].includes(kind))setWorkspace("command","command")};
- if(changed&&el("preview-turns")?.checked){trial=r.next;pendingContact=r.contact??null;{const log=P.runSummary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,r,model),named(log));else tray(log)}show();msg("Review what happens, then commit or cancel.");return}
+ if(changed&&el("preview-turns")?.checked){trial=r.next;pendingContact=r.contact??null;{const log=P.runSummary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,r,model),named(log));else tray(log)}show();msg("Check what happens, then confirm or cancel.");return}
  const log=named(P.runSummary(w,r,{done:true})),text=root.EVSReport?root.EVSReport.run(w,r,model):log;
  if(changed){remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
  if(r.contact){openContact(r.contact);if(!changed)return}else show();
@@ -416,13 +416,13 @@ function continueCampaign(allowShort=false){perform(()=>{
  if(!r.contact)msg(kind==="shortage"?"Stopped: some forces will run out of food. The Supply panel shows which, and what to do.":kind==="spotted"?"An enemy has been spotted. Intercept, evade or hold in Intelligence, or continue.":(r.months?"Now "+r.to+". ":"")+text.split("\n")[0])
 })}
 function advancePreview(){perform(()=>{
- if(root.EVSPlay){const budget=Number(el("preview-budget")?.value)===1000?1000:120,r=root.EVSPlay.advance(w,{budget});if(r.next===w){if(r.contact)openContact(r.contact);else {setWorkspace("command","command");commands.report(r);msg(r.stopReason??"Campaign unchanged; review blockers.")}return}trial=r.next;pendingContact=r.contact??null;{const log=root.EVSPlay.summary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,{...r,months:r.advanced?1:0,monthly:[{issues:r.issues??[]}],event:{kind:r.contact?"contact":r.advanced?"limit":r.spotted?.length?"spotted":"decision",text:r.stopReason??""},to:root.EVSPlay.date(r.next.state,r.next.state.turn)},model),named(log));else tray(log)}if(r.advanced&&advanced)setWorkspace("management","records");else setWorkspace("command","command");msg(r.stop?"Campaign interrupted — review the proposed orders and blockers.":"Review and commit the next campaign month.");return}
+ if(root.EVSPlay){const budget=Number(el("preview-budget")?.value)===1000?1000:120,r=root.EVSPlay.advance(w,{budget});if(r.next===w){if(r.contact)openContact(r.contact);else {setWorkspace("command","command");commands.report(r);msg(r.stopReason??"Nothing changed. See what is in the way.")}return}trial=r.next;pendingContact=r.contact??null;{const log=root.EVSPlay.summary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,{...r,months:r.advanced?1:0,monthly:[{issues:r.issues??[]}],event:{kind:r.contact?"contact":r.advanced?"limit":r.spotted?.length?"spotted":"decision",text:r.stopReason??""},to:root.EVSPlay.date(r.next.state,r.next.state.turn)},model),named(log));else tray(log)}if(r.advanced&&advanced)setWorkspace("management","records");else setWorkspace("command","command");msg(r.stop?"The month stopped early. Check the orders and what is in the way.":"Check the month, then confirm or cancel.");return}
  const r=root.EVSLogistics.run(w);
- let month,stop=null;const gaps=r.risk?.length?" Short of food: "+r.risk.slice(0,8).map(x=>x.id+" ("+M.fmt(x.gap)+" missing)").join(", ")+(r.risk.length>8?" and "+(r.risk.length-8)+" more":"")+". Open Alerts to jump to each.":"";if(r.stop){if(!r.commands)throw Error((r.stopReason??"Supply preview stopped without progress")+gaps);month=r.next;stop=(r.stopReason??"Logistics preview stopped")+gaps;}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
+ let month,stop=null;const gaps=r.risk?.length?" Short of food: "+r.risk.slice(0,8).map(x=>x.id+" ("+M.fmt(x.gap)+" missing)").join(", ")+(r.risk.length>8?" and "+(r.risk.length-8)+" more":"")+". Open Alerts to jump to each.":"";if(r.stop){if(!r.commands)throw Error((r.stopReason??"Supply could not be worked out")+gaps);month=r.next;stop=(r.stopReason??"Supply stopped early")+gaps;}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
  trial=month;const commandText=r.commands||r.issues.length?root.EVSCommand.summary(r)+"\n\n":"";
  tray(commandText+(stop?"Month not advanced: "+stop+"\nCommit the proposed orders to resolve the interruption.":root.EVSOrders.summarize(r.next,trial)));
  if(stop||!advanced)setWorkspace("command","command");else setWorkspace("management","records");
- msg(stop?"Campaign interrupted — preview executed orders; month not advanced.":"Preview only — review the operations and month report, then commit or cancel.");
+ msg(stop?"The month stopped early. These orders were carried out, but the month did not end.":"Check the month, then confirm or cancel.");
 })}
 el("advance").addEventListener("click",()=>{
  if(!w||trial||busy||w.actor!==null)return;
@@ -438,10 +438,10 @@ el("advance").addEventListener("click",()=>{
  root.requestAnimationFrame(()=>root.requestAnimationFrame(run));root.setTimeout(run,250);
 });
 el("report-close").addEventListener("click",()=>{report=null;controls()});
-el("confirm").addEventListener("click",()=>perform(()=>{if(!trial)return;const k=trial.state.events.length>w.state.events.length?trial.state.events.at(-1)?.kind:null;remember(k==="end-month"?"Month advance":(el("order-summary").textContent.split("\n")[0]||el("preview-title").textContent.replace(" preview","")));w=trial;trial=null;el("order-summary").hidden=true;map.setRoute([],[]);const engage=pendingEngage,contact=pendingContact;pendingEngage=null;pendingContact=null;if(contact)openContact(contact);else if(engage)finishEngage(engage);else if(negotiating&&k==="diplomacy"){negotiating=false;setWorkspace("command","command");msg("Negotiation recorded. Back to the march you were planning.")}else msg(k==="end-month"?"Month committed.":"Order committed.")}));
+el("confirm").addEventListener("click",()=>perform(()=>{if(!trial)return;const k=trial.state.events.length>w.state.events.length?trial.state.events.at(-1)?.kind:null;remember(k==="end-month"?"Month advance":(el("order-summary").textContent.split("\n")[0]||el("preview-title").textContent.replace("Check the ","")));w=trial;trial=null;el("order-summary").hidden=true;map.setRoute([],[]);const engage=pendingEngage,contact=pendingContact;pendingEngage=null;pendingContact=null;if(contact)openContact(contact);else if(engage)finishEngage(engage);else if(negotiating&&k==="diplomacy"){negotiating=false;setWorkspace("command","command");msg("Negotiation recorded. Back to the march you were planning.")}else msg(k==="end-month"?"The month is over.":"Order confirmed.")}));
 el("undo").addEventListener("click",()=>perform(()=>{if(!history.length||trial||w.actor!==null&&history.at(-1).w.actor!==w.actor)return;const h=history.pop(),actor=w.actor;report=null;w=actor===h.w.actor?h.w:E.context().C.select(h.w,actor);map.setRoute([],[]);msg("Undone: "+h.label+".")}));
 {const box=el("confirm-orders");try{box.checked=root.localStorage?.getItem(confirmKey)!=="0"}catch{}box.addEventListener("change",()=>{try{root.localStorage?.setItem(confirmKey,box.checked?"1":"0")}catch{}controls()})}
-el("cancel").addEventListener("click",()=>perform(()=>{trial=null;pendingEngage=null;pendingContact=null;el("order-summary").hidden=true;map.setRoute([],[]);msg("Preview cancelled.")}));
+el("cancel").addEventListener("click",()=>perform(()=>{trial=null;pendingEngage=null;pendingContact=null;el("order-summary").hidden=true;map.setRoute([],[]);msg("Cancelled. Nothing changed.")}));
 el("save").addEventListener("click",()=>perform(()=>{let url=URL.createObjectURL(new Blob([E.save(w)],{type:"application/json"})),a=node("a");a.href=url;a.download="EVS-turn-"+w.state.turn+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg("Current campaign exported.")}));
 el("load").addEventListener("change",async()=>{let f=el("load").files[0];if(!f)return;busy=true;controls();try{if(w&&!root.confirm("Replace this campaign with the imported save?"))return;let candidate=E.resume(await f.text());replaceWorkspace(candidate);msg("Save replayed and loaded.")}catch(e){msg("Import failed: "+e.message)}finally{el("load").value="";busy=false;controls()}});
 try{E.context();msg("Ready. Start a campaign or import a save.");controls();legends();shell()}catch(e){msg("Engine initialization failed: "+e.message)}

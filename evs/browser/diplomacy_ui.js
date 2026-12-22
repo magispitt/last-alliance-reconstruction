@@ -37,7 +37,7 @@ function create(panel,hooks){
  }
  function preview(e,first=[]){
   try{
-   notice.textContent="";if(!base||base.actor!==null||hooks.pending())throw Error("Use Referee control and finish any existing preview.");
+   notice.textContent="";if(!base||base.actor!==null||hooks.pending())throw Error("Set Control to Referee, and confirm or cancel the plan below the map first.");
    let cur=base;const before=first.map(a=>{const x={kind:"diplomacy",action:"end",agreement:a.id,breach:false,reason:"Browser diplomacy: end",evidence:"Referee: superseded by a new proposal"};x.result=D.preview(cur.state,x);cur=E.order(cur,x);return x});
    if(e.kind==="diplomacy")e.result=D.preview(cur.state,e);hooks.preview(e,before);return e
   }catch(x){notice.textContent=x.message;return null}
@@ -143,8 +143,8 @@ function create(panel,hooks){
   // Inspecting a faction, army, settlement or hex on the map makes its owner the other party.
   // Until a speaker is chosen, a selected army speaks for its own side.
   if(moved&&w&&!pending&&!val("die1")){const f=hooks.faction(sel);if(!chosen&&sel?.type==="army"&&f&&w.state.factions.includes(f)){if(f!==val("a")){render({a:f});hooks.speaker?.(f)}}else if(f&&f!==val("a")&&f!==val("b")&&w.state.factions.includes(f))render({a:val("a"),b:f})}
-  localPreview.replaceChildren();if(w&&active!==w&&["diplomacy","relation"].includes(active?.state.events.at(-1)?.kind))localPreview.append(el("p","UNCOMMITTED: approve or cancel this decision below the map.","notice"));
-  lock();if(w&&w.actor!==null)notice.textContent="Switch Control to Referee to speak for both sides."
+  localPreview.replaceChildren();if(w&&active!==w&&["diplomacy","relation"].includes(active?.state.events.at(-1)?.kind))localPreview.append(el("p","Confirm or cancel this below the map.","notice"));
+  lock();if(w&&w.actor!==null)notice.textContent="Set Control to Referee to speak for both sides."
  }
  // Open the form already filled in, e.g. passage for a march planned on the campaign panel.
  function preset(a,b,request,more={}){chosen=true;render({a,b,request,...more});hooks.speaker?.(a)}

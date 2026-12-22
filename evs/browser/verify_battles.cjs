@@ -38,12 +38,12 @@ async function verify(files){
  }
  go("seal");go("march",{group:"elves",path:["1,0"]});ok("synthetic local contact uses actual conserved source cohorts",S.contacts(bw.state).length===1);await loadB(bw);
  ok("battle desk renders local contact",be.textContent.includes("Prepare battle at a hostile contact"));
- ids.actor.value="Mordor";await ids.actor.event("change");ok("referee authorization enforced",be.textContent.includes("Referee mode")&&!buttonB("Preview reservation"));ids.actor.value="";await ids.actor.event("change");
+ ids.actor.value="Mordor";await ids.actor.event("change");ok("referee authorization enforced",be.textContent.includes("set Control to Referee")&&!buttonB("Check the battle"));ids.actor.value="";await ids.actor.event("change");
  async function prepare(system,qty,id){
   await setB("Encounter hex","1,0");await setB("System",system);await setB("Side 0 army","elves");await setB("Side 1 army","orcs");inputB("Battle ID").value=id;
   const tables=walkB().filter(x=>x.tagName==="TABLE").slice(0,2);ok("commit defaults to every available troop",tables.every(t=>walk(t).filter(x=>x.tagName==="INPUT").every(x=>String(x.value)===String(x.max)&&Number(x.max)>0)));for(let i=0;i<2;i++){const inputs=walk(tables[i]).filter(x=>x.tagName==="INPUT");for(const x of inputs)x.value="0";inputs[0].value=String(qty[i])} // Commit now defaults to all available; this check reserves an exact partial quantity
   if(system==="LB"){await clickB("Generate native counter placement form");await clickB("Use these placements");ok("guided native counter configuration validates",JSON.parse(inputB("Optional LB config (null = undeployed native counters)").value).units.length===7)}
-  await clickB("Preview reservation");ok(system+" reservation preview",!ids.confirm.disabled&&ids["order-summary"].textContent.includes(id))
+  await clickB("Check the battle");ok(system+" reservation preview",!ids.confirm.disabled&&ids["order-summary"].textContent.includes(id))
  }
  let before=await exported();await prepare("SBG",[8,8],"browser-SBG");ok("reservation preview leaves export unchanged",JSON.stringify(before)===JSON.stringify(await exported()));await ids.cancel.click();ok("reservation cancellation leaves original workspace",!(await exported()).state.engagements.length);
  await prepare("SBG",[8,8],"browser-SBG");await commit();
@@ -60,14 +60,14 @@ async function verify(files){
   let outcome=walkB().find(x=>x.tagName==="DETAILS"&&x.children[0]?.textContent==="Record tabletop outcome"),reports=walk(outcome).filter(x=>x.tagName==="DETAILS"&&x!==outcome);
   for(let row of reports){inputB("Evidence",row).value="Explicit test fate";inputB("ready",row).value="6";inputB("dead",row).value="1";inputB("wounded",row).value="1"}
   await clickB("Record explicit tabletop result");saved=await exported();ok(system+" casualties explicitly assessed",saved.drafts.find(x=>x.id===id).fates.rows.every(r=>r.counts.dead===1&&r.counts.wounded===1));
-  await clickB("Record reserve assessment");await clickB("Finalize battle fates");await clickB("Preview one-time settlement");ok(system+" settlement preview leaves reserved battle in saved workspace",!ids.confirm.disabled&&(await exported()).state.engagements.find(x=>x.id===id).status==="reserved");await commit();saved=await exported();ok(system+" settlement posts once and removes draft",saved.state.engagements.find(x=>x.id===id).status==="settled"&&!saved.drafts.some(x=>x.id===id));ok(system+" casualty ledger conserved",saved.state.roster.lots.filter(l=>l.battleId===id&&l.status==="dead").reduce((n,l)=>n+l.quantity,0)===2);
+  await clickB("Record reserve assessment");await clickB("Finalize battle fates");await clickB("Check the final result");ok(system+" settlement preview leaves reserved battle in saved workspace",!ids.confirm.disabled&&(await exported()).state.engagements.find(x=>x.id===id).status==="reserved");await commit();saved=await exported();ok(system+" settlement posts once and removes draft",saved.state.engagements.find(x=>x.id===id).status==="settled"&&!saved.drafts.some(x=>x.id===id));ok(system+" casualty ledger conserved",saved.state.roster.lots.filter(l=>l.battleId===id&&l.status==="dead").reduce((n,l)=>n+l.quantity,0)===2);
  }
  await finishTable("SBG","browser-SBG");await prepare("WotR",[8,8],"browser-WotR");await commit();await finishTable("WotR","browser-WotR");
  // P15 quick result: per-side totals, one click records, finalizes and previews the single settlement.
  {await prepare("SBG",[8,8],"browser-quick");await commit();await clickB("Auto-generate roster");await clickB("Preview roster");await clickB("Keep roster in battle draft");
   ok("P15 quick result shows engaged totals per side",be.textContent.includes("Quick result: record totals and settle")&&/Side 0 · .* · engaged 8 personnel/.test(be.textContent));
   await setB("Quick field possession","0");await setB("Personnel killed (side 0)",2);await setB("Personnel wounded (side 0)",1);await setB("Personnel killed (side 1)",3);await setB("Personnel captured (side 1)",1);await setB("Other engaged troops (side 1)","regrouping");
-  const pre=await exported();await clickB("Record result and preview settlement");ok("P15 quick result previews one settlement without touching the saved campaign",!ids.confirm.disabled&&JSON.stringify(await exported())===JSON.stringify(pre));
+  const pre=await exported();await clickB("Record the result and check it");ok("P15 quick result previews one settlement without touching the saved campaign",!ids.confirm.disabled&&JSON.stringify(await exported())===JSON.stringify(pre));
   await commit();const q=await exported(),lots=st=>q.state.roster.lots.filter(l=>l.battleId==="browser-quick"&&l.status===st).reduce((n,l)=>n+l.quantity,0);
   ok("P15 quick result settles once with exact casualties, captives and regrouping survivors",q.state.engagements.find(x=>x.id==="browser-quick").status==="settled"&&!q.drafts.some(x=>x.id==="browser-quick")&&lots("dead")===5&&lots("wounded")===1&&lots("captured")===1&&lots("regrouping")===4);
   ok("P15 survivors are free for further strategic orders",!q.state.engagements.some(x=>x.status==="reserved")&&q.state.groups.some(g=>g.id==="elves"));}
@@ -76,7 +76,7 @@ async function verify(files){
  const ts=ld.transcript.finalState,first=ts.units.find(u=>u.side===ts.side&&u.zone===null&&!u.activated);inputB("Native command (board counters toggle activation selection)").value=JSON.stringify({kind:"activate",ids:[first.id],actions:[{kind:"deploy",zone:ts.side?17:2,facing:ts.side?0:2}],options:{mode:"normal"}});await clickB("Preview activation");await clickB("Execute command");lb=await exported();ld=lb.drafts.find(x=>x.id==="browser-LB");ok("manual native deployment validated and journaled",ld.transcript.journal.length===2&&ld.transcript.finalState.units.find(u=>u.id===first.id).zone!==null);
  await loadB(lb);ok("unfinished LB battle resumes from workspace",be.textContent.includes("Lost Battles")&&be.textContent.includes("acting"));
  await setB("AI controls","0,1");await clickB("Run AI until human turn / battle end");lb=await exported();ld=lb.drafts.find(x=>x.id==="browser-LB");ok("both AI sides execute terminal native transcript",ld.transcript.finalState.ended&&ld.transcript.journal.length>1);
- await clickB("Record LB outcome");await clickB("Record reserve assessment");await clickB("Finalize battle fates");await clickB("Preview one-time settlement");await commit();lb=await exported();ok("LB settlement posts to same ledger",lb.state.engagements.find(x=>x.id==="browser-LB").status==="settled");
+ await clickB("Record LB outcome");await clickB("Record reserve assessment");await clickB("Finalize battle fates");await clickB("Check the final result");await commit();lb=await exported();ok("LB settlement posts to same ledger",lb.state.engagements.find(x=>x.id==="browser-LB").status==="settled");
  ok("all three browser outcomes replay exactly",JSON.stringify(E.resume(E.serialize(lb)))===JSON.stringify(lb));
  return {checks,paintCalls:painted,nativeActions:ld.transcript.journal.length}
 }
