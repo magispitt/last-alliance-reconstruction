@@ -1,6 +1,12 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82e** — `evs/releases/EVS-v82e-offline.zip`
+**Current release: v82f** — `evs/releases/EVS-v82f-offline.zip`
+- sha256 `989321d457d152ca2acdb01834173ba24bb0dd7817269c1ca4e3f97b06da5805`
+- built from 9ecb828
+- PR 60: when a war starts, the preview asks which allies of the faction attacked join it.
+- Battle desk in three steps (who is fighting, which game, what happened); every earlier control is under More options. Reports are plain sentences with army names, with the engine's record under Full log. No rule changes.
+
+**Previous release: v82e** — `evs/releases/EVS-v82e-offline.zip`
 - sha256 `43def85a85e176cc99ab1b7d03a37d679234400c1f68f5425394218c6b63927f`
 - built from 349b534
 - PR 59: five diplomatic proposals in their own tab, one Continue button, supply that runs itself.

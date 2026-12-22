@@ -3,7 +3,7 @@
 <title>EVS — War of the Elves and Sauron</title><link rel="stylesheet" href="strategic.css">
 </head><body class="campaign-shell">
 <header class="mast">
- <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v82e (P17)</div></div>
+ <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v82f (P17)</div></div>
  <div class="session"><div class="toolbar"><label for="opening-choice">Opening</label><select id="opening-choice"><option value="p02f-v4" selected>P02F v4 (recommended: full mobilisation, one supply hub per region)</option><optgroup label="Older openings"><option value="p02f-v3">P02F v3 (clustered free depots)</option><option value="p02f-v2">P02F v2 (self-sufficient home depots)</option><option value="p02f-v1">P02F v1 (restationed)</option><option value="p02e-v1">P02E (full mobilisation)</option><option value="v81a">v81a (legacy)</option></optgroup></select><label for="trains-choice" title="Approved baseline: 100 km direct supply range along the route, 10% of the cargo eaten by the train per 100 km"><input id="trains-choice" type="checkbox" checked> Supply trains</label><button id="start" disabled>New campaign</button><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label><button id="save" disabled>Export save</button></div></div>
 </header>
 <section class="command" aria-label="Campaign controls">
@@ -65,9 +65,10 @@
  <div class="preview-head"><h2 id="preview-title">Pending preview</h2><span id="preview-note">Not yet committed</span><div class="turn-controls"><button id="confirm" class="primary" disabled>Commit preview</button><button id="cancel" disabled>Cancel preview</button><button id="report-close" hidden>Close</button></div></div>
  <div id="ally-calls" class="ally-calls" hidden></div>
  <pre id="order-summary" hidden aria-live="polite"></pre>
+ <details id="order-log-box" hidden><summary>Full log</summary><pre id="order-log"></pre></details>
 </section>
 <footer class="status-footer"><span id="status" role="status">Loading the local engine…</span><details class="campaign-info"><summary>Campaign information</summary><div id="warning">Provisional Second Age geography.</div><p>Offline · manual referee control · export a JSON save before closing.</p><a href="verify.html" target="_blank" rel="noopener">Diagnostics</a></details></footer>
 <script src="runtime.js"></script><script src="engine-tactical.js"></script><script src="engine-campaign.js"></script><script src="data-ledger.js"></script><script src="data-opening.js"></script><script src="data-geography.js"></script>
 <script src="data-map.js"></script>
-<script src="data-hydro.js"></script><script src="data-prices.js"></script><script src="map_model.js"></script><script src="map_view.js"></script><script src="strategic_orders.js"></script><script src="diplomacy_ui.js"></script><script src="battle_ui.js"></script><script src="management_ui.js"></script><script src="campaign_command.js"></script><script src="logistics.js"></script><script src="campaign_play.js"></script><script src="suggest.js"></script><script src="command_ui.js"></script><script src="suggest_ui.js"></script><script src="logistics_ui.js"></script><script src="intel_ui.js"></script><script src="strategic_ui.js"></script>
+<script src="data-hydro.js"></script><script src="data-prices.js"></script><script src="map_model.js"></script><script src="map_view.js"></script><script src="strategic_orders.js"></script><script src="diplomacy_ui.js"></script><script src="report_text.js"></script><script src="battle_guide.js"></script><script src="battle_ui.js"></script><script src="management_ui.js"></script><script src="campaign_command.js"></script><script src="logistics.js"></script><script src="campaign_play.js"></script><script src="suggest.js"></script><script src="command_ui.js"></script><script src="suggest_ui.js"></script><script src="logistics_ui.js"></script><script src="intel_ui.js"></script><script src="strategic_ui.js"></script>
 </body></html>

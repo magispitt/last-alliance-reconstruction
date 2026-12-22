@@ -1,0 +1,14 @@
+{
+  "version": "v82f",
+  "entries": 32,
+  "bytes": 3648330,
+  "crc32": "74c63bcf",
+  "sha256": "989321d457d152ca2acdb01834173ba24bb0dd7817269c1ca4e3f97b06da5805",
+  "sourceCommit": "9ecb828584123b9d8cd00d1521753858828e85ae",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82f-offline.zip 9ecb828584123b9d8cd00d1521753858828e85ae",
+  "changes": "Battle desk in three steps, reports in plain sentences with a full log; includes allies joining a war (PR 60)",
+  "acceptance": {
+    "fullSuite": "74/74 locally before merging PR 60; full suite rerun by CI on the PR",
+    "offlineChromium": "8/8 on 9ecb828"
+  }
+}

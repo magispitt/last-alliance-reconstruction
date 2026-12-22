@@ -171,11 +171,11 @@ function create(host,ctx){
   const E=root.EVS,S=E?.context?.().S;if(!S)return null;const loop=["Order","Forecast","Confirm","Run","Spotted","Battle","Result"];
   const reserved=s.engagements.filter(e=>e.status==="reserved"),contacts=S.contacts(s),active=p.operations.filter(o=>!o.paused);
   const now=s.turn*s.rules.monthDays+(w.recon?.cursor??0),hostile=(a,b)=>s.relations.some(r=>(r.a===a&&r.b===b||r.a===b&&r.b===a)&&r.kind==="hostile");
-  const sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?id:"a formation of "+x.owner));
+  const sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?nameOf(id):"a force of "+x.owner));
   const hungry=mdl()?.armySupply?s.groups.filter(g=>mdl().armySupply(g.id)?.level==="out"):[];
   let stage,text,action=null;
-  if(reserved.length){stage="Result";text="Battle reserved at "+reserved.map(e=>e.hex).join(", ")+". Play it on the tabletop, then enter the result on the battle desk.";if(ctx.battles)action=["Open battle desk",ctx.battles]}
-  else if(contacts.length){stage="Battle";text="Hostile contact at "+contacts.map(c=>c.hex).join(", ")+". The battle desk shows the encounter type, the brief and one-click reservation.";action=["Open battle desk",()=>ctx.contact(contacts[0])]}
+  if(reserved.length){stage="Result";text="A battle is set up at "+reserved.map(e=>placeOf(e.hex)).join(", ")+". Play it, then enter the result on the battle desk.";if(ctx.battles)action=["Open battle desk",ctx.battles]}
+  else if(contacts.length){stage="Battle";text="Armies are facing each other at "+[...new Set(contacts.map(c=>placeOf(c.hex)))].join(", ")+". The battle desk takes you through it in three steps.";action=["Open battle desk",()=>ctx.contact(contacts[0])]}
   else if(sighted.length){stage="Spotted";text="Enemy spotted: "+sighted.slice(0,3).join("; ")+(sighted.length>3?"; and "+(sighted.length-3)+" more":"")+". Intercept, evade or hold in Intelligence, or continue.";if(ctx.intel)action=["Respond in Intelligence",ctx.intel]}
   else if(hungry.length){stage="Run";text=(hungry.length===1?nameOf(hungry[0].id)+" will":hungry.length+" armies will")+" run out of food this month. See why, and what to do about it.";action=["Open Supply",ctx.logistics]}
   else if(active.length){stage="Run";text=(active.length===1?"1 order is":active.length+" orders are")+" under way. Continue until something happens (an arrival, a sighting, contact with the enemy or a food shortage), or give more orders first.";if(ctx.advance)action=["Continue",ctx.advance]}

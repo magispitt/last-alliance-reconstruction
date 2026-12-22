@@ -94,7 +94,7 @@ function create(host,hooks){
  // item pool; matching role where the troops have one), pack as many whole items as the
  // physical troops fill, attach paired mounts, and keep each line only if the canonical
  // packer accepts it. Remainders stay as explicit residuals. Edit or extend lines afterwards.
- function autoPlan(m,scopeId){
+ function autoPlan(m,scopeId,stock=w.state.roster){
   const P=ctx().P,refs=ctx().refs,system=m.scopes.find(x=>x.id===scopeId).system,cs=m.components.filter(c=>c.scope===scopeId),opts=P.options(m,scopeId,refs);
   const left=new Map(cs.map(c=>[c.id,c.quantity])),used=new Map(),plan=[],skipped=[],companion=new Set(["pairedMount","draft","crew","mount","giant","marauderCrew"]);
   for(const c of [...cs].filter(c=>!companion.has(c.kind)).sort((a,b)=>b.quantity-a.quantity)){
@@ -112,7 +112,7 @@ function create(host,hooks){
      for(const y of mounts){if(!need)break;const q=Math.min(need,left.get(y.id));if(q){members.push({componentId:y.id,quantity:q});need-=q}}
      let k=plan.length+1;while(plan.some(l=>l.id==="auto-"+k))k++;
      const line={id:"auto-"+k,items,members,reference:{table:x.table,line:x.line},roleEvidence:"Auto roster: "+(x.role??x.profile)+" chosen as the default representation of "+c.profile+"; edit if the referee rules otherwise"};
-     try{const packed=P.pack(m,scopeId,refs,[...plan,line]);E.module("./unified_roster.cjs").validateRosterRoles(w.state.roster,m,packed,refs);plan.push(line);for(const mm of members)left.set(mm.componentId,left.get(mm.componentId)-mm.quantity);used.set(key,(used.get(key)??0)+items);done=true;break}
+     try{const packed=P.pack(m,scopeId,refs,[...plan,line]);E.module("./unified_roster.cjs").validateRosterRoles(stock,m,packed,refs);plan.push(line);for(const mm of members)left.set(mm.componentId,left.get(mm.componentId)-mm.quantity);used.set(key,(used.get(key)??0)+items);done=true;break}
      catch(e){why=e.message;if(/capacity|overdraw/.test(e.message)&&items>1){items=Math.floor(items/2);continue}break}
     }
     if(done)break;
@@ -245,10 +245,16 @@ function create(host,hooks){
   }
   btn(p,"Preview cancellation of whole battle",()=>{requireRef();hooks.preview(E.order(w,{kind:"cancel-battle",battleId:activeId}),"Cancel whole battle reservation and discard draft?")})
  }
+ // The three-step guide sits on top; the full desk stays below it, folded, for special cases.
+ const guide=root.EVSBattleGuide&&root.EVSPlay?root.EVSBattleGuide.create({put,btn,field,number,select,details,check,autoPlan,setupPacket},{names:hooks.names,commit:(candidate,message,report)=>{requireRef();hooks.commit(candidate,message,report)},open:id=>{activeId=id;scopeId="main"},rerender:()=>render()}):null;
+ let moreOpen=false;
  function render(){
   host.replaceChildren();if(!w){put(host,"p","Load a campaign to prepare battles.");return}if(locked||w.actor!==null){put(host,"p","Battle desk is available in Referee mode after the active preview is finished.");return}
-  setup(host);let battles=w.state.engagements.filter(b=>b.status==="reserved");if(!battles.length){put(host,"p","No reserved battles.");return}
-  if(!battles.some(b=>b.id===activeId))activeId=battles[0].id;
+  let battles=w.state.engagements.filter(b=>b.status==="reserved");if(battles.length&&!battles.some(b=>b.id===activeId))activeId=battles[0].id;
+  if(guide){run(()=>guide.render(host,w,{battles,activeId,contacts:root.EVSPlay.contacts(w),location:hooks.location()}));const more=details(host,"More options");more.id="battle-more";more.open=moreOpen;more.addEventListener("toggle",()=>{moreOpen=more.open});full(more,battles)}else full(host,battles)
+ }
+ function full(host,battles){
+  setup(host);if(!battles.length){put(host,"p","No reserved battles.");return}
   let sel=select(host,"Reserved battle",battles.map(b=>[b.id,b.id+" · "+b.hex]),activeId);sel.addEventListener("change",()=>{activeId=sel.value;scopeId="main";render()});let b=battles.find(x=>x.id===activeId),d=w.drafts.find(x=>x.id===activeId);
   if(!d)btn(host,"Open battle draft",()=>{requireRef();hooks.commit(C().startDraft(w,activeId),"Battle draft opened.")});else desk(host,d,b)
  }
