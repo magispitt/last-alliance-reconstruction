@@ -1,6 +1,12 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82j** — `evs/releases/EVS-v82j-offline.zip`
+**Current release: v82k** — `evs/releases/EVS-v82k-offline.zip`
+- sha256 `0abc5cd0031af6ebf1019895baea217164046f444e09f913447563c37d0c33d0`
+- built from 745b2d9
+- PR 81: the Advanced area is tidied so each panel has one home; `WHERE_THINGS_MOVED.md` lists what moved. No rule changes.
+- PR 80: armies that joined for a battle separate again afterwards, sharing losses in proportion.
+
+**Previous release: v82j** — `evs/releases/EVS-v82j-offline.zip`
 - sha256 `0e031f2f879c2338ff521a10b41a5885eba09de30b51d031f65f4341608b01f5`
 - built from ff90430
 - PR 77: prisoners come home at the first month end after a peace (a gameplay parameter, not yet confirmed by the owner).
