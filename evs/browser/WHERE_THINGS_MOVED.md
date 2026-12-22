@@ -10,6 +10,7 @@ anything can be brought back.
 | Economy & logistics workspace: settlement register cards | Advanced > Management > Settlements. Recruit is in the table; Form army and Send freight are under Campaign > Details with the settlement selected. |
 | Economy & logistics workspace: Supply tab | Campaign > Supply (the same panel). |
 | Copies of the Details and Orders tabs in Diplomacy, Battles and Management | Campaign > Details and Campaign > Orders. An Inspect button still opens Details beside whatever you are doing. |
+| Diplomatic reference (top bar) | Diplomacy > Speaking for. It sets whose relations the map and Details show. |
 | Buttons that only opened another tab: Diplomacy and Supply network (Campaign > Armies > More orders), Campaign command and Supply map (Campaign > Supply) | The Diplomacy tab, Campaign > Supply and Campaign > Armies. Opening Supply already switches the map to the Supply view. |
 | Copies of the Intelligence tab in Military and Battles | Campaign > Intelligence. |
 

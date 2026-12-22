@@ -113,7 +113,7 @@ function issueOrder(e){
  remember(lines[0]+(e.group?" · "+e.group:""));w=next;map.setRoute([],[]);msg("Done: "+lines[0]+(e.group?" · "+e.group:"")+(march?" · "+march.replace("Actual march: ",""):"")+". Use Undo to take it back.");refresh()
 }
 const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),access:actor=>{marchAccess=actor;map.setAccess(actor);el("access-legend").hidden=!actor;el("access-legend").textContent=actor?"Rose overlay: land denying "+actor+" military passage. Not a movement-range overlay.":""},pending:()=>!!trial,preview:issueOrder,grantPassage});
-const diplomacy=root.EVSDiplomacy.create(el("diplomacy-editor"),{pending:()=>!!trial,preview:previewOrder,speaker:f=>{reference=f;el("reference").value=f;map.setMode(mode,reference);legends()},commit:()=>el("confirm").click(),cancel:()=>el("cancel").click(),faction:sel=>{const x=M.selected(model,sel);return sel?.type==="faction"?x?.name:x?.owner}});
+const diplomacy=root.EVSDiplomacy.create(el("diplomacy-editor"),{pending:()=>!!trial,preview:previewOrder,speaker:f=>{reference=f;map.setMode(mode,reference);legends()},commit:()=>el("confirm").click(),cancel:()=>el("cancel").click(),faction:sel=>{const x=M.selected(model,sel);return sel?.type==="faction"?x?.name:x?.owner}});
 const battles=root.EVSBattles.create(el("battle-editor"),{location:()=>location(selection),message:msg,preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");trial=candidate;tray(summary);msg("Battle preview — review the consequences, then commit or cancel.");refresh()},names:()=>model,commit:(candidate,message,note)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");remember("Battle record");w=candidate;map.setRoute([],[]);refresh();report=note?{changed:true,...note}:null;controls();msg(message)}});
 function replaceWorkspace(candidate,same=false){autosave?.replaced(same);openingShown=false;history=[];pendingEngage=null;pendingContact=null;commands.reset();logistics.reset();w=candidate;trial=null;report=null;negotiating=false;selection=null;model=null;el("order-summary").hidden=true;map.setRoute([],[]);marchAccess=null;map.setAccess(null);setWorkspace("command","command");selectMapMode("military");refresh(true)}
 const management=root.EVSManagement.create(el("management-editor"),{message:msg,replace:candidate=>{if(trial||busy)throw Error("Finish the preview first");replaceWorkspace(candidate)},change:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish the preview and switch to referee");remember("Recovery setting");w=candidate;msg(message);refresh()},inspect:sel=>{choose(sel);openInspector()},order:(kind,values,target)=>{if(!w||trial||busy)throw Error("Finish the preview first");if(target)choose(target);activateOrder(kind,values)},battle:id=>{if(!w||trial||busy||w.actor!==null)throw Error("Switch to referee");setWorkspace("battles","battle");battles.open(id)}});
@@ -177,7 +177,7 @@ function setPane(next){
  shell();if(next==="command"){commands.update(w,!!trial||busy);suggest?.update(w,!!trial||busy)}if(next==="intel"&&intel&&w)intel.update(active(),!!trial||busy,!!trial);if(next==="logistics"){selectMapMode("logistics");logistics.update(w,!!trial||busy)}if(changed)el("dock-content").scrollTop=0
 }
 // The core loop (Campaign, Diplomacy, Battles) is the default; Management and the fine controls stay one click away.
-const ADVANCED=["management"],FINE=["reference-field","preview-field","turns-field","span-field","orders-field"];let advanced=false;
+const ADVANCED=["management"],FINE=["preview-field","turns-field","span-field","orders-field"];let advanced=false;
 try{advanced=globalThis.localStorage?.getItem("evs-advanced")==="1"}catch{}
 function showAdvanced(on){advanced=!!on;try{globalThis.localStorage?.setItem("evs-advanced",advanced?"1":"0")}catch{}for(const k of ADVANCED)el("ws-"+k).hidden=!advanced&&workspace!==k;for(const id of FINE)el(id).hidden=!advanced;el("ws-advanced").setAttribute("aria-pressed",String(advanced));el("ws-advanced").textContent=advanced?"Hide advanced":"Advanced";mapViews()}
 function setWorkspace(key,next=workspaces[key]?.default){
@@ -275,7 +275,7 @@ function details(){
  }
  if(selection.type==="hex"){
   title.textContent="Hex "+x.id;owner(p,x.owner);metrics(p,[["Terrain",x.terrain],["Movement cost",s.rules.terrainCost[x.terrain]??"Blocked"]]);
-  kv(p,[["Diplomatic status",model.relation(reference,x.owner)],["Hostile contact",model.contacts.has(x.id)?"Yes":"No"],["Opening control",model.openingOwners.get(x.id)??"Unassigned"],["Control changed",model.changed.has(x.id)?"Yes":"No"]]);const evidence=disclosure(p,"Geography & source evidence");kv(evidence,[["Axial coordinates",x.id],["Source hex",x.sourceId??(x.sourceColumn===undefined?"Extension":x.sourceColumn+", "+x.sourceRow)],["Starting territorial affiliation",x.claim??"Unassigned"],["Archived owner / controller",(x.archiveOwner??"Unassigned")+" / "+(x.archiveController??"Unassigned")],["Claim status",x.claimStatus??"—"],["Alternate claim",x.alternateClaim??"—"],["Mountain grade",x.mountainGrade??"—"]]);
+  kv(p,[["Relations with "+reference,model.relation(reference,x.owner)],["Hostile contact",model.contacts.has(x.id)?"Yes":"No"],["Opening control",model.openingOwners.get(x.id)??"Unassigned"],["Control changed",model.changed.has(x.id)?"Yes":"No"]]);const evidence=disclosure(p,"Geography & source evidence");kv(evidence,[["Axial coordinates",x.id],["Source hex",x.sourceId??(x.sourceColumn===undefined?"Extension":x.sourceColumn+", "+x.sourceRow)],["Starting territorial affiliation",x.claim??"Unassigned"],["Archived owner / controller",(x.archiveOwner??"Unassigned")+" / "+(x.archiveController??"Unassigned")],["Claim status",x.claimStatus??"—"],["Alternate claim",x.alternateClaim??"—"],["Mountain grade",x.mountainGrade??"—"]]);
   if(marchAccess){const z=root.EVSOrders.accessDiagnostic(s,marchAccess);if(z.imp(x)||z.denied(x))p.append(node("p",z.imp(x)?"Impassable land or water: "+x.terrain:"Military passage denied to "+marchAccess+" by "+x.owner+". Negotiate passage before marching.","notice"))}
   if(x.evidence||x.adjudication)evidence.append(node("p",[x.evidence,x.adjudication].filter(Boolean).join(" · "),"notice"));
   detailLocation(p,x);neighbors(p,x);return
@@ -297,7 +297,7 @@ function details(){
   groupSupply(p,x,a);if(x.evidence)p.append(node("p",x.evidence,"notice"));lots(p,a);return
  }
  title.textContent=x.name;metrics(p,[["Controlled hexes",M.fmt(x.hexes)],["Settlements",x.sites.length],["Armies",x.groups.length],["Ready personnel",M.fmt(x.ready)],["Inactive personnel",M.fmt(x.inactive)]]);
- const rel=model.relation(reference,x.name),access=model.permissions.get(JSON.stringify([reference,x.name]));kv(p,[["Reference faction",reference],["Relationship",rel],["Explicit transit permission",access?.transit?"Yes":"None recorded"],["Explicit supply permission",access?.supply?"Yes":"None recorded"]]);
+ const rel=model.relation(reference,x.name),access=model.permissions.get(JSON.stringify([reference,x.name]));kv(p,[["Relations with "+reference,rel],["Explicit transit permission",access?.transit?"Yes":"None recorded"],["Explicit supply permission",access?.supply?"Yes":"None recorded"]]);
  const D=E.module("./diplomacy.cjs"),profile=D.profile(x.name),standing=D.standing(s,x.name),v=D.view(s);kv(p,[["Disposition",profile.alignment],["Goodwill",D.attitudes[v.attitude(reference,x.name)+2]+" ("+v.attitude(reference,x.name)+")"],["Political standing",standing.status],["Opening sites retained",standing.retained+"/"+standing.home]]);desc(p,"Objective: "+profile.ambition);desc(p,"Grievance: "+profile.grievance);desc(p,"Goodwill and actual allegiance differ. Explicit supply and transit rights are not the full movement legality rule.");
  const a=section(p,"Settlements");for(const d of x.sites)row(a,model.siteName(d),d.hex,{type:"site",id:d.id});if(!x.sites.length)desc(a,"None controlled.");
  const b=section(p,"Armies");for(const g of x.groups)row(b,model.armyName(g.id),M.fmt(model.tally("group:"+g.id).readyPersonnel)+" ready",{type:"army",id:g.id});if(!x.groups.length)desc(b,"None controlled.");
@@ -306,7 +306,7 @@ function details(){
 function legends(){
  const p=clear(el("legend")),key=(name,color)=>{let a=node("span",undefined,"key"),s=node("span",undefined,"swatch");s.style.background=color;append(a,s,node("span",name));p.append(a)};
  if(mode==="political"){key("Water",M.terrain.water);key("Unassigned",M.factionColor(null));key("Unresolved terrain",M.terrain.review);key("Changed control outline","#fff1a4");if(model){const names=model.restored?new Set([...model.hexes.values()].map(h=>model.changed.has(h.id)?h.owner:h.claim??h.archiveOwner??h.owner).filter(Boolean)):new Set(model.owners.keys());for(const name of [...names].sort())key(name,M.factionColor(name));if(model.restored)p.append(node("span","Hatching: disputed affiliation · opening map shows archived claims; changed control outlined; inspect hex for controller."))}}
- else if(mode==="diplomatic"){key("Water",M.terrain.water);key("Unresolved terrain",M.terrain.review);for(const [name,color] of Object.entries(M.dip))key(name,color);p.append(node("span","Reference: "+reference+" · actual war/alliance takes precedence; friendly/unfriendly indicate goodwill while politically neutral."))}
+ else if(mode==="diplomatic"){key("Water",M.terrain.water);key("Unresolved terrain",M.terrain.review);for(const [name,color] of Object.entries(M.dip))key(name,color);p.append(node("span","Relations of "+reference+" (choose under Speaking for, on the Diplomacy tab) · actual war/alliance takes precedence; friendly/unfriendly indicate goodwill while politically neutral."))}
  else if(mode==="logistics"){p.append(node("span","Zoomed in, larger squares are depots with more monthly production."));key("Stock ≥55% capacity","#78bf98");key("20–55%","#e8ba63");key("Low stock / actual deficit","#e17460");key("No capacity","#b4b6b3");key("Recorded freight flow","#80d3ed");key("Freight edge at capacity","#ff8f79");key("Road","#d4bf93");key("Blocked edge","#e4877a")}
  else if(mode==="military"){p.append(node("span","Circle size represents ready personnel; colour identifies first army’s faction. Stack count is shown."));key("Settlement","#e7d6ad");key("Contact","#ff8f79")}
  else if(mode==="economic"){key("Production marker","#e4bb6b");p.append(node("span","Larger squares indicate higher recorded monthly production. Values are abstract food units."))}
@@ -331,11 +331,11 @@ function search(){
  const r=M.search(model,q);for(const x of r){const b=button("",()=>{if(commands.picking()&&location(x)){const hex=location(x);commands.setDestination(hex);map.jump(hex);el("search").value="";clear(p);return}choose(x);if(pane==="records"||pane==="alerts")openInspector();el("search").value="";clear(p)},"row-link");append(b,node("span",x.name),node("span",x.type+" · "+x.detail));p.append(b)}if(!r.length)desc(p,"No matches.")
 }
 function options(){
- const a=el("actor"),r=el("reference"),s=active()?.state;clear(a);clear(r);
+ const a=el("actor"),s=active()?.state;clear(a);
  let o=node("option","Referee (all factions)");o.value="";a.append(o);
- if(s)for(const f of s.factions){for(const select of [a,r]){let n=node("option",f);n.value=f;select.append(n)}}
+ if(s)for(const f of s.factions){let n=node("option",f);n.value=f;a.append(n)}
  if(s&&!s.factions.includes(reference))reference=s.factions[0]??"";
- a.value=active()?.actor??"";r.value=reference
+ a.value=active()?.actor??""
 }
 // When the preview starts a war, the tray asks which allies of the faction attacked join it. Each one ticked adds an
 // ordinary relation order to the same preview, so one commit approves it all and one Undo takes it all back.
@@ -362,8 +362,8 @@ function drawAllies(box){
 }
 function controls(){
  askAllies();
- const has=!!w;for(const id of ["save","actor","reference","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;
- if(el("preview-budget"))el("preview-budget").disabled=!has||!!trial||busy||w.actor!==null;el("actor").disabled=!has||!!trial||busy;el("reference").disabled=!has||busy||!!w?.actor;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
+ const has=!!w;for(const id of ["save","actor","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;
+ if(el("preview-budget"))el("preview-budget").disabled=!has||!!trial||busy||w.actor!==null;el("actor").disabled=!has||!!trial||busy;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Switch to Referee to continue the campaign":"Carry out the orders, month by month, until something needs you";
  {const b=el("order-preview");if(b)b.textContent=confirmOrders()?"Preview order":"Issue order"}el("undo").disabled=!has||!history.length||!!trial||busy||(w.actor!==null&&history.at(-1).w.actor!==w.actor);el("undo").title=history.length?"Undo: "+history.at(-1).label:"Nothing to undo";el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;const k=trial?.state.events.at(-1)?.kind;if(trial)report=null;el("preview-tray").hidden=!trial&&!report;el("order-summary").hidden=!trial&&!report;el("confirm").hidden=el("cancel").hidden=!trial;el("report-close").hidden=!!trial||!report;el("preview-note").textContent=trial?"Not yet committed":report?.changed===false?"Nothing has changed yet":"Undo takes it back";if(report)el("order-summary").textContent=report.text;showLog();el("preview-title").textContent=!trial&&report?report.title:k==="end-month"?"Month advancement preview":k==="diplomacy"?"Diplomatic decision preview":k==="battle"||k==="settle"||k==="cancel-battle"?"Battle preview":"Strategic order preview";
  el("locate").disabled=!has||!selection||!location(selection)||busy;
@@ -391,7 +391,6 @@ el("dock-width").addEventListener("input",()=>el("layout").style.setProperty?.("
 el("alerts-toggle").addEventListener("click",()=>setPane("alerts"));
 shell();
 el("actor").addEventListener("change",()=>perform(()=>{w=E.context().C.select(w,el("actor").value||null);msg(w.actor?"Controlling "+w.actor:"Referee control")}));
-el("reference").addEventListener("change",()=>{reference=el("reference").value;if(w?.actor&&reference!==w.actor){el("reference").value=w.actor;msg("Switch to referee to use another diplomatic reference.");return}refresh()});
 el("search").addEventListener("input",search);el("search").addEventListener("keydown",e=>{if(e.key==="Enter"&&el("results").firstElementChild?.tagName==="BUTTON")el("results").firstElementChild.click()});
 el("use-selection").addEventListener("click",()=>orders.use(selection));
 el("overview").addEventListener("click",()=>{selection=null;map.setSelection(null);details();renderContext();controls()});

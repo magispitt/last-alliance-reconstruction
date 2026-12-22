@@ -51,9 +51,9 @@ async function verify(files){
  await ids.results.children[0].click();flush();ok("settlement detail includes stocks and roster",ids["detail-title"].textContent.includes("Ost-in-Edhil")&&ids.details.textContent.includes("Monthly production")&&ids.details.textContent.includes("Physical roster"));
  ids.search.value="army-home-06";await ids.search.event("input");await ids.results.children[0].click();flush();ok("army detail shows actual 2337 personnel",ids.details.textContent.includes("2,337")&&ids.details.textContent.includes("Daily demand"));
  ids.search.value="76,19";await ids.search.event("input");await ids.results.children[0].click();flush();ok("hex detail and adjacent cells",ids["detail-title"].textContent==="Hex 76,19"&&ids.details.textContent.includes("Adjacent hexes"));
- ids.actor.value="Mordor";await ids.actor.event("change");flush();ok("faction control binds reference and blocks month commit",ids.reference.value==="Mordor"&&ids.advance.disabled);
+ ids.actor.value="Mordor";await ids.actor.event("change");flush();ok("faction control colours relations for that faction and blocks month commit",ids.details.textContent.includes("Relations with Mordor")&&ids.advance.disabled);
  ids.actor.value="";await ids.actor.event("change");flush();ok("referee re-enables month preview",!ids.advance.disabled);
- ids.reference.value="Lindon";await ids.reference.event("change");flush();ok("independent referee diplomatic reference",ids.reference.value==="Lindon");
+ await ids["ws-diplomacy"].click();flush();{const dipWalk=n=>[n,...n.children.flatMap(dipWalk)],speak=dipWalk(ids["diplomacy-editor"]).find(x=>x.id==="dip-a");speak.value="Lindon";await speak.event("change");flush();await ids.modes.children[3].click();flush();ok("Speaking for sets whose relations the map shows",dipWalk(ids.legend).some(x=>x.textContent.includes("Relations of Lindon")))}await ids["ws-command"].click();await ids["pane-inspect"].click();flush();
  if(ids["ws-advanced"].textContent!=="Advanced"){await ids["ws-advanced"].click();flush()}
  await ids.advance.click();flush();ok("month preview shows April and commit controls",ids.date.textContent.includes("PREVIEW")&&ids.date.textContent.includes("April")&&!ids.confirm.disabled);
  await ids.save.click();ok("save during preview exports authoritative March",root.EVS.resume(blob.text).state.turn===0&&downloads[0]==="EVS-turn-0.json");
