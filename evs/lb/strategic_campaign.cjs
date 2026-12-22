@@ -3,6 +3,9 @@
 const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs"),Military=require("./economic_allocation_p02e.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
+// Gameplay parameter (owner choice, 2026-12): each day marched without food costs this many times the readiness an
+// idle unfed day does, on top of the ordinary shortfall loss.
+const HUNGRY_MARCH_EXTRA=2;
 const defaults={monthDays:30,movement:30,terrainCost:terrain,roadCost:1,personFood:1,creatureFood:2,hardwareFood:0,attritionPermille:20,freightRange:12,edgeFreight:100000};
 const hexId=(q,r)=>q+","+r,dist=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));
 const indexes=new WeakMap(),places=new WeakMap(),verifiedHexes=new WeakMap(),verifiedPermissions=new WeakMap(),verifiedRosters=new WeakSet();
@@ -65,7 +68,7 @@ function validate(s){
  let hexSignature=JSON.stringify([s.factions,Object.keys(s.rules.terrainCost).sort()]);if(verifiedHexes.get(s.hexes)!==hexSignature){ok(Array.isArray(s.hexes)&&new Set(s.hexes.map(h=>h.id)).size===s.hexes.length&&s.hexes.every(h=>txt(h.id)),"duplicate strategic identity");ok(s.hexes.every(h=>Number.isSafeInteger(h.q)&&Number.isSafeInteger(h.r)&&h.id===hexId(h.q,h.r)&&Object.hasOwn(s.rules.terrainCost,h.terrain)&&(h.owner===null||s.factions.includes(h.owner))),"invalid hex");if(trustedFrozen.has(s.hexes))verifiedHexes.set(s.hexes,hexSignature)}
  const hexBy=ix(s.hexes),groupBy=new Map(s.groups.map(g=>[g.id,g])),siteBy=new Map(s.sites.map(d=>[d.id,d]));
  ok(s.sites.every(d=>hexBy.has(d.hex)&&nat(d.stock)&&nat(d.capacity)&&d.stock<=d.capacity&&nat(d.production)&&nat(d.recruitCap)&&nat(d.recruited)&&d.recruited<=d.recruitCap&&nat(d.fort)&&d.owner===hexBy.get(d.hex).owner&&txt(d.owner))&&new Set(s.sites.map(d=>d.hex)).size===s.sites.length,"invalid site");
- ok(s.groups.every(g=>hexBy.has(g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays&&(g.clock===undefined||nat(g.clock)&&g.clock>=g.marchDays&&g.clock<=s.rules.monthDays)),"invalid group");
+ ok(s.groups.every(g=>hexBy.has(g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays&&(g.clock===undefined||nat(g.clock)&&g.clock>=g.marchDays&&g.clock<=s.rules.monthDays)&&(g.hungry===undefined||nat(g.hungry)&&g.hungry<=s.rules.monthDays)),"invalid group");
  ok(s.relations.every(x=>validRelation(s,x))&&new Set(s.relations.map(x=>[x.a,x.b].sort().join("|"))).size===s.relations.length,"invalid relations");
  let permissionSignature=JSON.stringify(s.factions);if(verifiedPermissions.get(s.permissions)!==permissionSignature){ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"&&(p.construction===undefined||typeof p.construction==="boolean"&&(!p.construction||p.transit&&p.supply))),"invalid permissions");if(trustedFrozen.has(s.permissions))verifiedPermissions.set(s.permissions,permissionSignature)}
  for(let l of s.roster.lots.filter(l=>l.place)){let p=l.place.startsWith("group:")?groupBy.get(l.place.slice(6)):l.place.startsWith("site:")?siteBy.get(l.place.slice(5)):l.place.startsWith("field:")?hexBy.get(l.place.slice(6)):null;ok(p,"orphan physical location");if(l.place.startsWith("group:"))ok(p.owner===(l.status==="captured"?l.custodian:l.owner),"group custody/owner mismatch");if(l.status==="committed")ok(l.place.startsWith("group:")||l.place.startsWith("site:"),"committed outside physical formation")}
@@ -352,7 +355,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "split":{
   live();let a=getG(e.group);ok(!localControl(t,a)&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
-  let b=newGroup(e.newGroup,a.owner,a.hex,e.capacity,e.stock,a.spent,a.marchDays);if(a.clock!==undefined)b.clock=a.clock;a.capacity-=e.capacity;a.stock-=e.stock;
+  let b=newGroup(e.newGroup,a.owner,a.hex,e.capacity,e.stock,a.spent,a.marchDays);if(a.clock!==undefined)b.clock=a.clock;if(a.hungry)b.hungry=a.hungry;a.capacity-=e.capacity;a.stock-=e.stock;
   relocate(e.moves,groupPlace(a.id),groupPlace(b.id),a.owner,["ready","regrouping","wounded","damaged","disabled"]);ok(present(t,a)&&present(t,b),"split needs two nonempty groups");
   let load=demand(t,a)+demand(t,b),share=load?Math.floor(a.shortage*demand(t,b)/load):0;a.shortage-=share;b.shortage=share;break
  }
@@ -360,7 +363,7 @@ function applyOrder(s,ledger,refs,e){
   live();let a=getG(e.group),b=getG(e.into);ok(a!==b&&a.hex===b.hex&&a.owner===b.owner,"merge requires same owner and hex");
   let clock=Math.max(a.marchDays,b.marchDays);for(let g of [a,b]){g.shortage+=consume(g,demand(t,g)*(clock-g.marchDays));g.marchDays=clock}b.spent=Math.max(a.spent,b.spent);
   if(a.clock!==undefined||b.clock!==undefined)b.clock=Math.max(a.clock??a.marchDays,b.clock??b.marchDays,b.marchDays); // the merged body cannot move before the later clock
-  place(groupLots(t,a.id).map(l=>({lotId:l.id,quantity:l.quantity,place:groupPlace(b.id)})));b.stock+=a.stock;b.capacity+=a.capacity;b.shortage+=a.shortage;t.groups=t.groups.filter(g=>g.id!==a.id);break
+  place(groupLots(t,a.id).map(l=>({lotId:l.id,quantity:l.quantity,place:groupPlace(b.id)})));b.stock+=a.stock;b.capacity+=a.capacity;b.shortage+=a.shortage;if(a.hungry)b.hungry=Math.max(a.hungry,b.hungry??0);t.groups=t.groups.filter(g=>g.id!==a.id);break
  }
  case "march":{
   live();let g=getG(e.group);ok(released(t,g.owner)&&present(t,g)&&!localControl(t,g)&&Array.isArray(e.path)&&e.path.length&&new Set([g.hex,...e.path]).size===e.path.length+1,"cannot march locked/contested group or invalid path");
@@ -368,10 +371,11 @@ function applyOrder(s,ledger,refs,e){
   if(groupLots(t,g.id).some(l=>aboard(l)&&C(t,l.cohortId).domain==="hardware"))ok(txt(e.transportEvidence),"marching hardware requires explicit feasible transport statement");
   // Shared calendar: depart (optional) is the month day the march starts; a formation that sat idle while
   // the month ran on cannot reclaim those days. clock is created lazily and cleared at month end.
+  ok(e.hungry===undefined||e.hungry===true,"invalid hungry march");
   ok(e.depart===undefined||Number.isSafeInteger(e.depart)&&e.depart>=(g.clock??0)&&e.depart<=t.rules.monthDays,"invalid departure day");
   let clock=e.depart??g.clock??null;
   let traversed=[];for(let next of e.path){let h=H(t,next),cost=edge(t,g.hex,next);ok(access(t,g.owner,h)&&g.spent+cost<=t.rules.movement&&g.marchDays+cost<=t.rules.monthDays&&(clock===null||clock+cost<=t.rules.monthDays),"movement budget or access denied");if(clock!==null)clock+=cost;
-   let n=demand(t,g)*cost;ok(g.stock>=n,"insufficient carried march supplies");consume(g,n);g.spent+=cost;g.marchDays+=cost;g.hex=next;traversed.push(next);
+   let n=demand(t,g)*cost;ok(g.stock>=n||e.hungry===true,"insufficient carried march supplies");if(g.stock<n)g.hungry=(g.hungry??0)+cost;g.shortage+=consume(g,n);g.spent+=cost;g.marchDays+=cost;g.hex=next;traversed.push(next);
    if(t.groups.some(a=>a!==g&&a.hex===next&&present(t,a)&&hostile(t,g.owner,a.owner))||t.sites.some(d=>d.hex===next&&(d.fort||defended(t,d))&&hostile(t,g.owner,d.owner)))break
   }if(clock!==null)g.clock=clock;t.events.push({...cp(e),traversed,halted:traversed.length<e.path.length});break
  }
@@ -464,8 +468,8 @@ function applyOrder(s,ledger,refs,e){
    let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
-   losses(groupLots(t,g.id),g.lastSupply.ratio);
-   g.spent=0;g.marchDays=0;g.shortage=0;delete g.clock
+   losses(groupLots(t,g.id),g.lastSupply.ratio+HUNGRY_MARCH_EXTRA*(g.hungry??0)/t.rules.monthDays);
+   g.spent=0;g.marchDays=0;g.shortage=0;delete g.clock;delete g.hungry
   }
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
   for(let z of t.sieges.filter(z=>z.status==="active"))z.months++;

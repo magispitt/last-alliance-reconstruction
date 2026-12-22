@@ -58,11 +58,13 @@ function create(host,ctx){
  const monthsText=n=>n>=root.EVSLogistics.OUTLOOK_MONTHS?"for as long as they stay":"for about "+n+(n===1?" month":" months");
  // Offered ticked for a march on the enemy, unticked elsewhere.
  const wantsDepot=p=>mv.depot??(p.attack||mdl().relation(w.state.groups.find(x=>x.id===mv.lead).owner,w.state.hexes.find(h=>h.id===mv.to)?.owner)==="hostile");
+ // Would marching on without food take the army farther this month than the food it carries?
+ function farther(g){const s=w.state,left=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays),cost=(chosenWay(mv.plan)==="direct"?mv.plan.direct:mv.plan.open).cost;return g.stock<E.context().S.demand(s,g)*Math.min(left,cost)}
  const chosenWay=p=>p.direct&&(!p.open||mv.way==="direct")?"direct":"open";
  function march(kind){
   const p=mv.plan,all=members(),stay=staying(p),depot=kind!=="now"&&stay.plan&&wantsDepot(p)?stay:null,ids=depot?all.filter(id=>id!==depot.builder):all,g=w.state.groups.find(x=>x.id===mv.lead),passage=chosenWay(p)==="direct"?p.direct.owners:[],supply=mv.supply&&passage.length>0,to=mv.to;
   const evidence=hardware(ids)?"Referee: engines and other hardware move broken down with the army's own draught teams and crews":undefined;
-  if(kind==="now"){ctx.marchNow({ids,to,war:p.war,passage,supply,evidence});return}
+  if(kind==="now"||kind==="hungry"){ctx.marchNow({ids,to,war:p.war,passage,supply,evidence,hungry:kind==="hungry"});return}
   const names=ids.map(nameOf).join(", "),steps=[(p.attack?"Attack at ":"March to ")+placeOf(to)+": "+names,...p.war.map(o=>"Declares war: "+g.owner+" on "+o),...(passage.length?["Grants "+g.owner+" military passage"+(supply?" and supplies":"")+" through "+passage.join(", ")+" (referee ruling, not a negotiated agreement)"]:[]),...(depot?[nameOf(depot.builder)+" stops at "+placeOf(depot.plan.hex)+" to build a supply depot."+(depot.extra.length?" This grants "+g.owner+" passage and supplies through "+depot.extra.join(", ")+" (referee ruling).":"")+" Once it is ready, about a month later, the others can be fed "+monthsText(depot.plan.outlook.months)+"."]:[])];
   ctx.busy("Working out the march and its food…",()=>{
    const freed=C.release(ctx.prepare({owner:g.owner,war:p.war,passage,supply,why:"Campaign panel: "+names+" to "+to}),all);let cur=freed.next;
@@ -129,6 +131,7 @@ function create(host,ctx){
    if(mv.fail){const f=node("div",undefined,"move-fail");f.id="move-fail";f.append(node("strong","This march can't be confirmed"),node("p",mv.fail.reason));
     if(way==="direct"&&!mv.supply&&referee)f.append(node("p","Letting the army draw supplies on the way (above) may help.","subtle"));
     const now=btn("March as far as this month allows",()=>march("now"));now.id="move-now";now.disabled=blocked;f.append(now,node("p","This moves the army once, using the food it carries, without a plan to feed it afterwards.","subtle"));
+    if(farther(g)){const more=btn("March hungry",()=>march("hungry"));more.id="move-hungry";more.disabled=blocked;f.append(more,node("p","Goes on without food for the rest of the month. More soldiers drop out than if it stayed put.","subtle"))}
     const d=node("details");d.append(node("summary","Full forecast"),append(node("div",undefined,"command-result"),node("pre",mv.fail.detail)));f.append(d);box.append(f);if(mv.fail.show){mv.fail.show=false;(root.requestAnimationFrame??(x=>x()))(()=>f.scrollIntoView?.({block:"nearest"}))}}
   }
   if(p.error){const row=node("div",undefined,"command-actions-row"),b=btn("Pick another destination",()=>{mv.to="";mv.plan=null;picking(true);render()},"primary");b.disabled=pending;row.append(b,clearButton());box.append(row)}

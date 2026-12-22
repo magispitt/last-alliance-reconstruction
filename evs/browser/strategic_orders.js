@@ -71,15 +71,16 @@ function passageOwners(s,actor,from,to){
    for(const [dq,dr] of directions){let n=(h.q+dq)+","+(h.r+dr),v=z.ix.get(n);if(prev.has(n)||z.imp(v)||!ignoreEdges&&z.blocked.has([k,n].sort().join("|")))continue;prev.set(n,k);queue.push(n)}}return null}
  const p=path(false)??path(true)??[];return [...new Set(p.slice(1).map(id=>z.ix.get(id)).filter(h=>h.owner&&z.denied(h)).map(h=>h.owner))];
 }
-function planMarch(w,group,to){
+// hungry: march on past the food the army carries, at the engine's price in soldiers.
+function planMarch(w,group,to,{hungry=false}={}){
  const s=w.state,S=E.context().S,g=s.groups.find(x=>x.id===group);assert(g,"Choose an army");
  const z=accessDiagnostic(s,g.owner);if(!z.ix.has(to)||g.hex===to||z.imp(z.ix.get(to))||z.denied(z.ix.get(to)))throw Error(routeDiagnosis(s,g.owner,g.hex,to));
  if(z.contacts.has(g.hex)||z.sieges.has(g.hex))throw Error("Army at "+g.hex+" is in hostile contact or a siege. Resolve contact or use Retreat army first.");
  const r=S.route(s,g.owner,g.hex,to);if(!r?.edges)throw Error(routeDiagnosis(s,g.owner,g.hex,to));
  let path=[],cost=0,demand=S.demand(s,g),budget=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays);
- for(let i=1;i<r.path.length;i++){let n=S.edge(s,r.path[i-1],r.path[i]);if(cost+n>budget||(cost+n)*demand>g.stock)break;cost+=n;path.push(r.path[i])}
+ for(let i=1;i<r.path.length;i++){let n=S.edge(s,r.path[i-1],r.path[i]);if(cost+n>budget||!hungry&&(cost+n)*demand>g.stock)break;cost+=n;path.push(r.path[i])}
  if(!path.length){const first=S.edge(s,r.path[0],r.path[1]);throw Error(budget<first?"Not enough movement: first hex costs "+first+" MP; "+budget+" remain this month.":"Not enough carried food: first hex needs "+M.fmt(first*demand)+" units; army carries "+M.fmt(g.stock)+". Load supplies at a permitted depot.")}
- return {route:r,path,cost,food:cost*demand,demand,budget};
+ return {route:r,path,cost,hungry:cost*demand>g.stock,food:cost*demand,demand,budget};
 }
 function routeFreight(w,a,b){
  const s=w.state,S=E.context().S,r=S.route(s,a.owner,a.hex,b.hex,{freight:true});if(!r?.edges)throw Error(routeDiagnosis(s,a.owner,a.hex,b.hex,true));assert(r.edges<=s.rules.freightRange,"Route exceeds freight range ("+s.rules.freightRange+" hexes)");return r
