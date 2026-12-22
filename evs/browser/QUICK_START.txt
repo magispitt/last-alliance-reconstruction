@@ -15,8 +15,7 @@ START
 
 THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
 
-  Order > Forecast > Confirm > Run > Spotted > Battle > Roster > Result
-  > Step back
+  Order > Forecast > Confirm > Run > Spotted > Battle > Result
 
 1. Order: click an army on the map (or pick it from the list), click "Move
    army", then click its destination. Click a stack again for its next army,
@@ -41,24 +40,21 @@ THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
 5. Spotted: the month stops on the day a side sees an enemy. In Intelligence
    choose Intercept, Evade or Hold, or simply continue. Each side only knows
    what it has seen.
-6. Battle: when hostile armies meet, the Battle desk shows the encounter
-   type and recommended ruleset (Lost Battles, War of the Ring 1st edition or
-   SBG). Open the battle brief, "Reserve all participants" and commit; or
-   "No battle: step back" if neither side fights. Some encounter types (for
-   example a rearguard action, meeting engagement or skirmish) use only a
-   vanguard or rearguard: the brief then asks you to designate those
-   troops, or name a separately arrived formation as the detachment.
-7. Roster (SBG or WotR): "Auto-generate roster", then "Keep roster in battle
-   draft". This builds the tabletop lists and setup packet from the reserved
-   troops; print the setup sheet. Lost Battles uses its own counters
-   instead: generate the native counter placement and, after play, "Import
-   native transcript (JSON)".
-8. Result: play it on the table. For SBG or WotR enter it with "Quick
-   result: record totals and settle" and commit. Survivors, wounded and
-   captives return to the campaign.
-9. After the battle: if both sides are still in the same hex, use "After the
-   battle: step the side that lost the field back" and commit. Then continue;
-   movement resumes.
+   Reports are a few plain sentences. "Full log" under them opens the
+   engine's complete record.
+6. Battle: when hostile armies meet, the Battle desk takes you through three
+   steps. First, who is fighting: both sides, their armies and whether either
+   is surprised ("Change who fights" lowers the numbers; "No battle" lets one
+   side back off). Second, which game: Lost Battles, War of the Ring (1st
+   edition) or Strategy Battle Game, with one suggested. "Set up the battle"
+   does the rest, including the table roster. Armies of one people in the
+   same hex may be joined into one army, and the report says so.
+7. Result: print the setup sheet if you want one, play, then enter who held
+   the field and each side's losses, as percentages or numbers. "Record the
+   result" returns the survivors to the campaign and the losing side falls
+   back. For Lost Battles the computer can also play the battle for you.
+   Each step is one Undo. "More options" holds every detailed control: exact
+   troops, rosters, special assets, the Lost Battles board, and rulings.
 
 DIPLOMACY: choose who you speak for and who you talk to (or click them on the
 map). There are five proposals: passage, supplies, peace, alliance and join a
