@@ -55,20 +55,20 @@ Steps 9–14 functional alpha implemented. v64a makes all 659 formerly unresolve
 
 v66a changes presentation and navigation only. The engine modules, data, opening roster, movement and diplomatic rules, 41 blocked edges, and v64a genesis revision are unchanged. Import an exported v64a or v65a campaign JSON; there is no need to restart because of this release.
 
+Each panel now has one home (the separate Map, Military and Economy & logistics workspaces were folded in; see [WHERE_THINGS_MOVED.md](WHERE_THINGS_MOVED.md)):
+
 | Workspace | Default view | Other views |
 |---|---|---|
-| Map | Inspector and terrain | Strategic orders; all six map modes |
-| Military | Army register cards | Orders and inspector |
-| Diplomacy | Negotiation and agreement register | Orders and inspector |
-| Economy & logistics | Settlement register cards, including production and recruitment | Orders and inspector; switch map mode to Logistics for supply |
-| Battles | Battle desk | Battle records, orders, inspector |
-| Management | Full campaign records, including journal and checkpoints | Orders and inspector |
+| Campaign | Armies | Details, Supply, Intelligence; manual Orders with Advanced on |
+| Diplomacy | Negotiation and agreement register | None |
+| Battles | Battle desk | Battle records |
+| Management (Advanced) | Full campaign records: armies, settlements, roster, recovery, journal and checkpoints | None |
 
-The same strategic map stays in place when switching desktop workspaces. Search above the map, inspect a location, or use a register card's contextual March, Recruit, Form army or supply actions. The panel-width slider changes the map/panel split; **Expand panel** temporarily hides the map for large records or battle grids, and **Hide panel** gives the map full width. Selecting a workspace restores the two-pane layout. Smaller displays stack the map and panel.
+The same strategic map stays in place when switching desktop workspaces. Search above the map, inspect a location, and use its March, Recruit, Form army or supply actions. The panel-width slider changes the map/panel split; **Expand panel** temporarily hides the map for large records or battle grids, and **Hide panel** gives the map full width. Selecting a workspace restores the two-pane layout. Smaller displays stack the map and panel.
 
 A **single shared preview tray** appears underneath the workspaces for strategic orders, diplomacy, battles, and month advancement. Switching workspaces does not commit, cancel, or change a pending preview. Review its consequences, then commit or cancel in the tray; other editors remain locked while a preview is pending. Month advancement opens Management's projected month review. Export still exports the currently committed campaign, even while a preview is visible.
 
-Movement, recruitment and food indicators in the inspector and compact registers are display-only summaries of existing values. Expand the roster or source-evidence disclosures for the detailed technical records. Full Management tables remain available. The Alerts button opens the existing current-condition alerts and links to the advisory diplomatic reviews.
+Movement, recruitment and food indicators in the inspector are display-only summaries of existing values. Expand the roster or source-evidence disclosures for the detailed technical records. Full Management tables remain available. The Alerts button opens the existing current-condition alerts and links to the advisory diplomatic reviews.
 
 ## v65a improvements retained
 

@@ -112,9 +112,10 @@ previous campaign). Clearing the browser's data deletes these, so "Export
 save" now and then: it downloads a small file, and "Import save" replays it
 exactly. Undo takes back recent steps.
 
-ADVANCED: the "Advanced" button shows the Military, Economy & logistics, Map
-and Management workspaces (manual orders, supply settings, freight, registers
-and the journal), and lets Continue run one month at a time or show a preview
-first. The core loop never needs them.
+ADVANCED: the "Advanced" button adds Management (registers of every army and
+settlement, recovery, the journal, checkpoints), manual orders (Campaign >
+Orders), supply settings and freight (Campaign > Supply), and lets Continue
+run one month at a time or show a preview first. The core loop never needs
+them. WHERE_THINGS_MOVED.md lists what older releases kept elsewhere.
 
 Earlier release notes: RELEASE_NOTES.txt. Diagnostics: verify.html.

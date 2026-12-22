@@ -182,5 +182,5 @@ function selected(m,sel){
  if(sel.type==="faction")return m.factionIndex.get(sel.id);
  return null
 }
-root.EVSMapModel=Object.freeze({fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected});
+root.EVSMapModel=Object.freeze({fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected,armyNames});
 })(globalThis);

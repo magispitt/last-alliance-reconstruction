@@ -42,7 +42,7 @@ function mapPick(sel,kind,under){
   const here=(model.groupsAt.get(hex)??[]).slice().sort((a,b)=>(b.owner===w?.actor)-(a.owner===w?.actor)||model.tally("group:"+b.id).readyPersonnel-model.tally("group:"+a.id).readyPersonnel);
   if(here.length){const at=selection?.type==="army"?here.findIndex(g=>g.id===selection.id):-1;sel={type:"army",id:here[(at+1)%here.length].id}}
  }
- choose(sel,false);if(sel.type==="army"&&["command","map"].includes(workspace)&&pane!=="orders")openArmy()
+ choose(sel,false);if(sel.type==="army"&&workspace==="command"&&pane!=="orders")openArmy()
 }
 function openArmy(){if(workspace!=="command"||pane!=="command")setWorkspace("command","command")}
 function moveArmy(id){choose({type:"army",id},false);openArmy();commands.startMove(id)}
@@ -137,14 +137,14 @@ const suggest=root.EVSSuggestUI&&el("suggest-editor")?root.EVSSuggestUI.create(e
  preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish the preview and switch to Referee");trial=candidate;tray(summary);msg("Review the suggested order, then commit or cancel.");refresh()}}):null;
 const intel=root.EVSIntelUI?root.EVSIntelUI.create(el("intel-editor"),{message:msg,armyName:id=>model?.armyName(id),inspect:sel=>{choose(sel);openInspector()},selectedArmy:()=>selection?.type==="army"?selection.id:null,replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");remember("Formation posture change");w=candidate;msg(message);refresh()}}):null;
 const logistics=root.EVSLogisticsUI.create(el("logistics-editor"),{message:msg,inspect:sel=>{choose(sel);openInspector()},command:()=>setWorkspace("command","command"),model:()=>model,advanced:()=>advanced,moveTo:(id,hex)=>{moveArmy(id);commands.setDestination(hex);map.jump(hex)},battle:hex=>openContact({hex}),askSupplies:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"supply")},freight:site=>{showAdvanced(true);activateOrder("freight",{to:site})},continueShort:()=>continueCampaign(true),map:()=>{selectMapMode("logistics");mapHidden=false;shell()},route:p=>{selectMapMode("logistics");mapHidden=false;map.setRoute(p,[]);if(p?.length)map.jump(p.at(-1));shell()},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");remember("Supply network change");w=candidate;msg(message);refresh()},preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish preview and switch to referee");trial=candidate;tray(summary);selectMapMode("logistics");msg("Supply network preview — commit or cancel proposed freight and supply orders.");refresh()}});
+// Each panel has one home. Details, Orders, Alerts and Intelligence can still be opened from another workspace
+// (an Inspect button, say) and then show their tab there until it is left.
+const VISITING=["inspect","orders","intel","alerts"];
 const workspaces={
  command:{title:"Campaign",default:"command",panes:["command","inspect","logistics","intel","orders"],mode:"military"},
- map:{title:"Map",default:"inspect",panes:["inspect","orders"],mode:"terrain"},
- military:{title:"Military",default:"records",panes:["records","intel","orders","inspect"],records:"Armies",mode:"military"},
- diplomacy:{title:"Diplomacy",default:"diplomacy",panes:["diplomacy","inspect","orders"],mode:"diplomatic"},
- economy:{title:"Economy & logistics",default:"records",panes:["logistics","records","orders","inspect"],records:"Settlements",mode:"logistics"},
- battles:{title:"Battles",default:"battle",panes:["battle","records","intel","orders","inspect"],records:"Battles",mode:"military"},
- management:{title:"Management",default:"records",panes:["records","orders","inspect"],records:"Overview"}
+ diplomacy:{title:"Diplomacy",default:"diplomacy",panes:["diplomacy"],mode:"diplomatic"},
+ battles:{title:"Battles",default:"battle",panes:["battle","records"],records:"Battles",mode:"military"},
+ management:{title:"Management",default:"records",panes:["records"]}
 };
 const panes={logistics:"logistics-panel",command:"command-panel",inspect:"inspector-panel",orders:"orders-panel",diplomacy:"diplomacy-panel",battle:"battle-panel",records:"management-panel",intel:"intel-panel",alerts:"alerts-panel"};
 function active(){return trial||w}
@@ -159,9 +159,10 @@ function selectMapMode(next){
 }
 function shell(){
  const ws=workspaces[workspace];for(const key of Object.keys(workspaces))el("ws-"+key).setAttribute("aria-pressed",String(workspace===key));
- for(const [key,id] of Object.entries(panes)){el(id).hidden=pane!==key;let b=el("pane-"+key);b.hidden=(!ws.panes.includes(key)||key==="orders"&&!advanced&&pane!=="orders")&&!(key==="alerts"&&pane==="alerts");b.setAttribute("aria-pressed",String(pane===key))}
- el("pane-records").textContent=workspace==="military"?"Armies":workspace==="economy"?"Settlements":workspace==="battles"?"Battle records":"Records";
- el("records-heading").textContent=workspace==="military"?"Army register":workspace==="economy"?"Settlement register":workspace==="battles"?"Battle records":"Campaign records";
+ for(const [key,id] of Object.entries(panes)){el(id).hidden=pane!==key;let b=el("pane-"+key);b.hidden=(!ws.panes.includes(key)||key==="orders"&&!advanced)&&!(VISITING.includes(key)&&pane===key);b.setAttribute("aria-pressed",String(pane===key))}
+ el("dock-tabs").hidden=Object.keys(panes).filter(k=>!el("pane-"+k).hidden).length<2;
+ el("pane-records").textContent=workspace==="battles"?"Battle records":"Records";
+ el("records-heading").textContent=workspace==="battles"?"Battle records":"Campaign records";
  el("dock-title").textContent=ws.title;
  el("map-panel").hidden=mapHidden;el("dock").hidden=dockHidden;el("layout").setAttribute("data-map-hidden",String(mapHidden));el("layout").setAttribute("data-dock-hidden",String(dockHidden));
  el("map-toggle").textContent=mapHidden?"Show map":"Expand panel";el("map-toggle").setAttribute("aria-expanded",String(!mapHidden));
@@ -172,23 +173,22 @@ function setPane(next){
  if(!panes[next])return;
  const changed=pane!==next;pane=next;dockHidden=false;
  if(changed&&next!=="orders"&&marchAccess){marchAccess=null;map.setAccess(null);el("access-legend").hidden=true} // the no-passage shading belongs to the March form only
- if(next==="records")management.setView(workspaces[workspace].records??"Overview",workspace!=="management");
+ if(next==="records")management.setView(workspaces[workspace].records,workspace!=="management");
  shell();if(next==="command"){commands.update(w,!!trial||busy);suggest?.update(w,!!trial||busy)}if(next==="intel"&&intel&&w)intel.update(active(),!!trial||busy,!!trial);if(next==="logistics"){selectMapMode("logistics");logistics.update(w,!!trial||busy)}if(changed)el("dock-content").scrollTop=0
 }
-// The core loop (Campaign, Diplomacy, Battles) is the default; the other workspaces stay one click away.
-const ADVANCED=["map","military","economy","management"],FINE=["reference-field","preview-field","turns-field","span-field","orders-field"];let advanced=false;
+// The core loop (Campaign, Diplomacy, Battles) is the default; Management and the fine controls stay one click away.
+const ADVANCED=["management"],FINE=["reference-field","preview-field","turns-field","span-field","orders-field"];let advanced=false;
 try{advanced=globalThis.localStorage?.getItem("evs-advanced")==="1"}catch{}
 function showAdvanced(on){advanced=!!on;try{globalThis.localStorage?.setItem("evs-advanced",advanced?"1":"0")}catch{}for(const k of ADVANCED)el("ws-"+k).hidden=!advanced&&workspace!==k;for(const id of FINE)el(id).hidden=!advanced;el("ws-advanced").setAttribute("aria-pressed",String(advanced));el("ws-advanced").textContent=advanced?"Hide advanced":"Advanced";mapViews()}
 function setWorkspace(key,next=workspaces[key]?.default){
- if(!workspaces[key])return;if(ADVANCED.includes(key)&&key!=="map"&&!advanced)showAdvanced(true);
+ if(!workspaces[key])return;if(ADVANCED.includes(key)&&!advanced)showAdvanced(true);
  const changed=workspace!==key;workspace=key;mapHidden=false;dockHidden=false;
  if(changed&&workspaces[key].mode)selectMapMode(workspaces[key].mode);else if(changed&&mode==="diplomatic")selectMapMode("military");
  setPane(next);if(changed)el("dock-content").scrollTop=0
 }
 function openInspector(){mapHidden=false;setPane("inspect")}
 function activateOrder(kind,values={}){
- const key=["load","unload","freight","depot","draft"].includes(kind)?"economy":["relation","permission"].includes(kind)?"diplomacy":["siege","lift-siege","surrender-site","cancel-battle","capture-site"].includes(kind)?"battles":["schedule","cancel-plan","prisoner","disposition","deploy","seal"].includes(kind)?"management":"military";
- setWorkspace(advanced?key:"command","orders");orders.setKind(kind,values)
+ setWorkspace("command","orders");orders.setKind(kind,values)
 }
 function renderContext(){
  const p=clear(el("selection-context")),x=model&&M.selected(model,selection);p.hidden=!x||pane==="inspect"||pane==="command"&&selection.type==="army";if(p.hidden)return;

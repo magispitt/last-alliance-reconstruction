@@ -60,7 +60,7 @@ async function verify(files){
  await ids.cancel.click();flush();ok("cancel returns March",ids.date.textContent.includes("March")&&!ids.date.textContent.includes("PREVIEW"));
  await ids.advance.click();await ids.confirm.click();flush();ok("commit advances April",ids.date.textContent.includes("April")&&!ids.date.textContent.includes("PREVIEW"));
 ok("ordinary month preview and commit keep Advanced off",ids["ws-management"].hidden===true&&ids["ws-advanced"].textContent==="Advanced");
- await ids["ws-advanced"].click();await ids["ws-management"].click();flush();await ids["ws-advanced"].click();flush();ok("hiding Advanced from an advanced workspace hides every advanced tab",["military","economy","management"].every(k=>ids["ws-"+k].hidden===true)&&!ids["ws-diplomacy"].hidden);
+ await ids["ws-advanced"].click();await ids["ws-management"].click();flush();await ids["ws-advanced"].click();flush();ok("hiding Advanced from an advanced workspace hides it",ids["ws-management"].hidden===true&&!ids["ws-diplomacy"].hidden);
  await ids.save.click();const saved=blob.text;ok("committed export advances turn",root.EVS.resume(saved).state.turn===1);
  ids.load.files=[{text:async()=>saved}];await ids.load.event("change");flush();ok("import exact workspace returns April",ids.date.textContent.includes("April")&&ids.status.textContent.includes("replayed"));
  ids.load.files=[{text:async()=>"{bad"}];await ids.load.event("change");flush();ok("invalid import retains campaign",ids.date.textContent.includes("April")&&ids.status.textContent.includes("Import failed"));
