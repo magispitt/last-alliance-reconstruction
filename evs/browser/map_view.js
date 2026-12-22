@@ -5,7 +5,7 @@ const M=root.EVSMapModel;
 const corners=Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]);
 function create(canvas,onSelect,onViewport,onContext){
  const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas 2D unavailable");
- let model=null,mode="terrain",ref="Lindon",selection=null,v=null,width=1,height=1,markers=[],frame=0,drag=null,planned=[],affordable=[],accessActor=null,accessInfo=null;
+ let model=null,mode="terrain",ref="Lindon",selection=null,v=null,width=1,height=1,markers=[],labels=[],frame=0,drag=null,planned=[],affordable=[],accessActor=null,accessInfo=null;
  function resize(){
   const r=canvas.getBoundingClientRect();if(r.width<2||r.height<2)return;const w=r.width,h=r.height,dpr=Math.min(2,root.devicePixelRatio||1);
   if(v){v={...v,x:v.x+(w-width)/2,y:v.y+(h-height)/2}}
@@ -27,10 +27,10 @@ function create(canvas,onSelect,onViewport,onContext){
   else{ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.stroke()}
   if(count>1)text(String(count),x,y,"center","#fff",10);
   markers.push({type,id,hex,x,y,r:Math.max(7,r+3)});
-  if(label)text(label,x+r+4,y)
+  if(label)labels.push([type==="army"?0:1,label,x+r+4,type==="army"?y-2:y+3])
  }
  function paint(){
-  ctx.clearRect(0,0,width,height);ctx.fillStyle=model?.restored?"#4c8ca3":"#202b31";ctx.fillRect(0,0,width,height);markers=[];
+  ctx.clearRect(0,0,width,height);ctx.fillStyle=model?.restored?"#4c8ca3":"#202b31";ctx.fillRect(0,0,width,height);markers=[];labels=[];
   if(!model||!v){text("Start or load a campaign to explore Middle-earth",width/2,height/2,"center","#e9e1ce",15);return}
   const k=v.k,buckets=new Map(),visibleHexes=[];
   for(const h of model.hexes.values()){let p=M.screen(v,h);if(!visible(p,k+2)||h.terrain==="outside")continue;let color=M.fill(model,h,mode,ref);if(!buckets.has(color))buckets.set(color,[]);buckets.get(color).push(p);if(k>=9)visibleHexes.push(p)}
@@ -59,7 +59,7 @@ function create(canvas,onSelect,onViewport,onContext){
    const ds=model.sitesAt.get(h.id)??[],gs=model.groupsAt.get(h.id)??[];if(!ds.length&&!gs.length&&!model.contacts.has(h.id))continue;
    const p=M.screen(v,h);if(!visible(p,80))continue;let offset=ds.length&&gs.length?Math.max(5,Math.min(10,k*.42)):0;
    if(ds.length){const d=ds[0],a=mode==="economic"||mode==="logistics"?Math.min(mode==="logistics"&&k<6?6:13,3+Math.sqrt(d.production??0)/65):k<6?3:5.2;
-    const label=k>=13?(d.name??d.id):"";marker("site",ds.length===1?d.id:h.id,h.id,p.x-offset,p.y+offset,a,label,mode==="logistics"?M.supplyColor(d):mode==="economic"?"#e4bb6b":"#e7d6ad",ds.length)}
+    const label=k>=13?model.siteName(d).replace(/ depot -?\d+,-?\d+$/," depot"):"";marker("site",ds.length===1?d.id:h.id,h.id,p.x-offset,p.y+offset,a,label,mode==="logistics"?M.supplyColor(d):mode==="economic"?"#e4bb6b":"#e7d6ad",ds.length)}
    if(gs.length){const g=gs[0],n=gs.reduce((a,x)=>a+model.tally("group:"+x.id).readyPersonnel,0),r=mode==="military"?Math.max(4,Math.min(17,3+Math.sqrt(n)/13)):k<6?3.5:6;
     const label=k>=17?(gs.length===1?g.owner+" · "+M.fmt(n):gs.length+" armies · "+M.fmt(n)):"";
     marker("army",gs.length===1?g.id:h.id,h.id,p.x+offset,p.y-offset,r,label,mode==="logistics"?M.supplyColor(g):M.factionColor(g.owner),gs.length);
@@ -70,9 +70,12 @@ function create(canvas,onSelect,onViewport,onContext){
     if(fight){const bx=p.x+offset+r+1.5,by=p.y-offset-r-1.5,br=Math.max(4.5,Math.min(7,k*.3));ctx.beginPath();ctx.arc(bx,by,br,0,Math.PI*2);ctx.fillStyle=model.battles?.has(h.id)?"#ffc95e":"#e0453a";ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle="#192426";ctx.stroke();ctx.font="700 "+Math.round(br*1.5)+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#192426";ctx.fillText("!",bx,by+.5)}}
    if(model.contacts.has(h.id)){ctx.beginPath();ctx.arc(p.x,p.y,Math.max(9,k*.85),0,Math.PI*2);ctx.lineWidth=3;ctx.strokeStyle="#e0453a";ctx.stroke()}
   }
+  // Armies' labels first, then settlements', then geography: a label that would cover another is left out.
+  const taken=[],free=(l,t,r,b)=>{if(taken.some(o=>l<o.r&&r>o.l&&t<o.b&&b>o.t))return false;taken.push({l,t,r,b});return true};ctx.font="600 11px system-ui";
+  for(const [,s,x,y] of labels.sort((a,b)=>a[0]-b[0]))if(free(x-2,y-6,x+ctx.measureText(s).width+2,y+6))text(s,x,y);
   // Restore territorial component and original named geographic labels.
   if(model.restored){
-   const placed=[],label=(name,q,r,size=11)=>{let p=M.screen(v,M.point(q,r)),x=p.x,y=p.y;ctx.font="600 "+size+"px system-ui";let w=ctx.measureText(name).width+7;
+   const placed=taken,label=(name,q,r,size=11)=>{let p=M.screen(v,M.point(q,r)),x=p.x,y=p.y;ctx.font="600 "+size+"px system-ui";let w=ctx.measureText(name).width+7;
     const box={l:x-w/2,r:x+w/2,t:y-size*.65,b:y+size*.65};if(box.l<0||box.r>width||box.t<0||box.b>height||placed.some(b=>box.l<b.r&&box.r>b.l&&box.t<b.b&&box.b>b.t))return;placed.push(box);text(name,x,y,"center","#f8ebcb",size)};
    if(mode==="political"||mode==="diplomatic")for(const [name,q,r,n] of model.mapData.labels){if(n>=45||k>=6)label(M.shortName[name]??name,q,r,n>800?12:10)}
    else{

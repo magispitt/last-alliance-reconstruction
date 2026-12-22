@@ -233,7 +233,7 @@ function neighbors(p,h){
 }
 function detailLocation(p,h){
  const ds=model.sitesAt.get(h.id)??[],gs=model.groupsAt.get(h.id)??[];
- let a=section(p,"Settlements ("+ds.length+")");for(const d of ds)row(a,d.name??d.id,d.owner,{type:"site",id:d.id});if(!ds.length)desc(a,"No settlement in this hex.");
+ let a=section(p,"Settlements ("+ds.length+")");for(const d of ds)row(a,model.siteName(d),d.owner,{type:"site",id:d.id});if(!ds.length)desc(a,"No settlement in this hex.");
  a=section(p,"Armies ("+gs.length+")");for(const g of gs)row(a,g.id,M.fmt(model.tally("group:"+g.id).readyPersonnel)+" ready",{type:"army",id:g.id});if(!gs.length)desc(a,"No army in this hex.")
 }
 function quickOrders(p,sel,x){
@@ -284,7 +284,7 @@ function details(){
  title.textContent=x.name;metrics(p,[["Controlled hexes",M.fmt(x.hexes)],["Settlements",x.sites.length],["Armies",x.groups.length],["Ready personnel",M.fmt(x.ready)],["Inactive personnel",M.fmt(x.inactive)]]);
  const rel=model.relation(reference,x.name),access=model.permissions.get(JSON.stringify([reference,x.name]));kv(p,[["Reference faction",reference],["Relationship",rel],["Explicit transit permission",access?.transit?"Yes":"None recorded"],["Explicit supply permission",access?.supply?"Yes":"None recorded"]]);
  const D=E.module("./diplomacy.cjs"),profile=D.profile(x.name),standing=D.standing(s,x.name),v=D.view(s);kv(p,[["Disposition",profile.alignment],["Goodwill",D.attitudes[v.attitude(reference,x.name)+2]+" ("+v.attitude(reference,x.name)+")"],["Political standing",standing.status],["Opening sites retained",standing.retained+"/"+standing.home]]);desc(p,"Objective: "+profile.ambition);desc(p,"Grievance: "+profile.grievance);desc(p,"Goodwill and actual allegiance differ. Explicit supply and transit rights are not the full movement legality rule.");
- const a=section(p,"Settlements");for(const d of x.sites)row(a,d.name??d.id,d.hex,{type:"site",id:d.id});if(!x.sites.length)desc(a,"None controlled.");
+ const a=section(p,"Settlements");for(const d of x.sites)row(a,model.siteName(d),d.hex,{type:"site",id:d.id});if(!x.sites.length)desc(a,"None controlled.");
  const b=section(p,"Armies");for(const g of x.groups)row(b,model.armyName(g.id),M.fmt(model.tally("group:"+g.id).readyPersonnel)+" ready",{type:"army",id:g.id});if(!x.groups.length)desc(b,"None controlled.");
  const c=section(p,"Recorded relations");for(const r of s.relations.filter(r=>r.a===x.name||r.b===x.name)){const other=r.a===x.name?r.b:r.a;row(c,other,r.kind,{type:"faction",id:other})}if(!c.children.length)desc(c,"No explicit relationships; neutral by default.")
 }
@@ -304,8 +304,8 @@ function alerts(){
   for(const h of model.contacts){row(p,"Hostile contact · "+h,"Review battle or disengagement",{type:"hex",id:h},true);n++}for(const b of s.engagements.filter(b=>b.status==="reserved")){p.append(button("Reserved battle · "+b.id,()=>{choose({type:"hex",id:b.hex});setWorkspace("battles");if(!trial&&!busy&&w?.actor===null)battles.open(b.id)},"row-link"));n++}
   for(const z of s.sieges.filter(z=>z.status==="active")){row(p,"Active siege · "+z.site,z.attacker,{type:"site",id:z.site},true);n++}
   for(const g of s.groups.filter(g=>g.shortage>0||g.lastSupply?.deficit>0)){row(p,"Supply deficit · "+model.armyName(g.id),M.fmt(g.lastSupply?.deficit??g.shortage),{type:"army",id:g.id},true);n++}
-  for(const g of s.groups.filter(g=>!(g.shortage>0||g.lastSupply?.deficit>0)&&model.armySupply?.(g.id)?.level==="out")){row(p,"Short of food at month end · "+model.armyName(g.id),g.owner+" · "+M.fmt(model.armySupply(g.id).gap)+" units missing",{type:"army",id:g.id},true);n++}
-  for(const d of s.sites.filter(d=>d.lastSupply?.deficit>0)){row(p,"Settlement deficit · "+(d.name??d.id),M.fmt(d.lastSupply.deficit),{type:"site",id:d.id},true);n++}
+  for(const g of s.groups.filter(g=>!(g.shortage>0||g.lastSupply?.deficit>0)&&model.armySupply?.(g.id)?.level==="out")){row(p,"Short of food at month end · "+model.armyName(g.id),g.owner+" · "+M.fmt(model.armySupply(g.id).gap)+" rations missing",{type:"army",id:g.id},true);n++}
+  for(const d of s.sites.filter(d=>d.lastSupply?.deficit>0)){row(p,"Settlement deficit · "+model.siteName(d),M.fmt(d.lastSupply.deficit),{type:"site",id:d.id},true);n++}
   for(const [f,t] of Object.entries(s.genesis.releaseTurn??{}))if(t===s.turn){row(p,"Recruitment unlocked",f,{type:"faction",id:f},true);n++}
   const reviews=E.module("./diplomacy.cjs").reviews(s);if(reviews.length){advisory.append(node("h3","Advisory"),button(reviews.length+" diplomatic reviews",()=>setWorkspace("diplomacy"),"row-link"),node("p","Passage reviews are not compulsory negotiations.","subtle"))}
  }

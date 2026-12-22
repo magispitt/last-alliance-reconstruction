@@ -14,17 +14,17 @@ function create(host,ctx){
  function routeShow(p){let path=p.chain?.chain.flatMap((l,i)=>i?l.path.slice(1):l.path)??p.route?.path;if(!path?.length){ctx.message("No currently permitted freight route. Review the supply rights, storage and shared edge capacities.");return}ctx.route(path);ctx.message("Planned freight route: "+(path.length-1)+" hex traversals in "+(p.chain?.chain.length??1)+" permitted leg(s).")}
  // The everyday view: only forces that need attention, each with its cause and one suggested fix.
  function diagnose(s,g,st){
-  const S=root.EVS.context().S,m=ctx.model(),name=d=>d.name??d.id,friendly=d=>d.owner===g.owner||m.relation(g.owner,d.owner)==="allied";
+  const S=root.EVS.context().S,m=ctx.model(),name=d=>m.siteName(d),friendly=d=>d.owner===g.owner||m.relation(g.owner,d.owner)==="allied";
   if(m.contacts.has(g.hex))return {why:"The enemy is in the same place, so no food gets through.",fix:["Open the battle desk",()=>ctx.battle(g.hex)]};
   const here=s.sites.find(d=>d.hex===g.hex&&friendly(d)),near=S.trainSources?S.trainSources(s,g):[],reach=new Set(near.map(x=>x.site));
   const why=here?name(here)+" can't feed everyone who draws on it.":near.length?"The depots in reach ("+near.slice(0,2).map(x=>name(s.sites.find(d=>d.id===x.site))).join(", ")+") don't hold enough food.":"No friendly depot is close enough to feed it"+(s.trains?.rangeKm?" (supply trains reach "+s.trains.rangeKm+" km).":".");
   // Nearest friendly depot that could feed this army for a month beyond what it already owes its garrison.
   const need=(st.daily??0)*s.rules.monthDays,spare=d=>d.stock+(d.production??0)>=need,byDistance=a=>a.map(d=>({d,n:C.distance(g.hex,d.hex)})).sort((a,b)=>a.n-b.n);
   let best=null;for(const {d} of byDistance(s.sites.filter(d=>d.hex!==g.hex&&!reach.has(d.id)&&friendly(d)&&spare(d))).slice(0,4)){const r=S.route(s,g.owner,g.hex,d.hex);if(r?.edges&&(!best||r.cost<best.cost))best={d,cost:r.cost}}
-  const left=Math.max(0,s.rules.movement-(g.spent??0)),march=best&&{text:"March to "+name(best.d)+", "+fmt(best.cost)+" days away"+(best.cost>left?" (more than this month's marching)":""),fix:["Plan that march",()=>ctx.moveTo(g.id,best.d.hex)]};
+  const left=Math.max(0,s.rules.movement-(g.spent??0)),stuck=best&&!(g.stock>0)&&!here&&!reach.size,march=stuck?{text:"It has no food left to march on, so it can't leave until someone feeds it. Friendly supplies nearest: "+name(best.d)}:best&&{text:"March to "+name(best.d)+", "+fmt(best.cost)+" days away"+(best.cost>left?" (more than this month's marching)":""),fix:["Plan that march",()=>ctx.moveTo(g.id,best.d.hex)]};
   const host=byDistance(s.sites.filter(d=>!friendly(d)&&m.relation(g.owner,d.owner)==="neutral"&&spare(d)&&!s.permissions.some(p=>p.actor===g.owner&&p.owner===d.owner&&p.supply)))[0];
   const range=s.trains?.rangeKm?Math.floor(s.trains.rangeKm*1000/s.trains.metresPerHex):s.rules.freightRange;
-  if(host&&host.n<=range&&(!best||best.cost>left))return {why,text:"Ask "+host.d.owner+" for supplies; "+name(host.d)+" is close by",fix:["Ask "+host.d.owner,()=>ctx.askSupplies(g.owner,host.d.owner)]};
+  if(host&&host.n<=range&&(!best||stuck||best.cost>left))return {why,text:"Ask "+host.d.owner+" for supplies; "+name(host.d)+" is close by",fix:["Ask "+host.d.owner,()=>ctx.askSupplies(g.owner,host.d.owner)]};
   return {why,...(march||{text:"No friendly depot with enough food can be reached. Split the army, or make peace or an ally on the way."})}
  }
  function needs(){
@@ -35,7 +35,7 @@ function create(host,ctx){
     card.append(put(node("p"),name,node("span",urgent?" is short "+fmt(st.gap)+" rations this month.":" has "+fmt(st.carried)+" days of food left.")),node("p",d.why,"subtle"));if(d.text)card.append(node("p",d.text+"."));if(d.fix)card.append(btn(d.fix[0],d.fix[1],urgent?"primary":""));box.append(card)}
    if(items.length>8)box.append(node("p","And "+(items.length-8)+" more, ringed "+(urgent?"red":"amber")+" on the map.","subtle"));host.append(box)};
   if(out.length)list(out.length===1?"1 army will run out of food this month":out.length+" armies will run out of food this month",out,true);
-  if(sites.length){const box=node("section",undefined,"command-editor supply-needs urgent");box.append(node("h3",sites.length===1?"1 garrison will go hungry":sites.length+" garrisons will go hungry"));for(const {d,gap} of sites.slice(0,8)){const card=node("div",undefined,"supply-need"),b=btn("Send it food",()=>ctx.freight(d.id));card.append(node("p",(d.name??d.id)+" ("+d.owner+") is short "+fmt(gap)+" rations. It eats more than it grows and holds."),b);box.append(card)}host.append(box)}
+  if(sites.length){const box=node("section",undefined,"command-editor supply-needs urgent");box.append(node("h3",sites.length===1?"1 garrison will go hungry":sites.length+" garrisons will go hungry"));for(const {d,gap} of sites.slice(0,8)){const card=node("div",undefined,"supply-need"),b=btn("Send it food",()=>ctx.freight(d.id));card.append(node("p",m.siteName(d)+" ("+d.owner+") is short "+fmt(gap)+" rations. It eats more than it grows and holds."),b);box.append(card)}host.append(box)}
   if(low.length)list(low.length===1?"1 army is running low":low.length+" armies are running low",low,false);
   if(!out.length&&!low.length&&!sites.length)host.append(node("p",w.actor?"Every "+w.actor+" army is fed.":"Every army is fed.","supply-fine"));
   if((out.length||sites.length)&&w.actor===null){const box=node("section",undefined,"command-editor"),b=btn("Continue one month anyway",ctx.continueShort);b.id="supply-anyway";box.append(node("p","The campaign stops here so you can act. You can also let them go hungry: part of each hungry force drops out to regroup."),b);host.append(box)}

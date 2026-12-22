@@ -6,12 +6,14 @@ const E=root.EVS,R=()=>E.module("./reconnaissance.cjs");
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function date(s,turn,day){const a=s.genesis.calendarStart;const d=day?` day ${day}`:"";if(!a)return `turn ${turn}${d}`;const i=a.month-1+turn;return `${MONTHS[i%12]} ${a.era??"S.A."} ${a.year+Math.floor(i/12)}${d}`}
 function create(host,ctx){
- let w=null,locked=true,side=null,army="",choice={},last=null,lastLock=null,lastPreview=null,preview=false;
+ let w=null,locked=true,side=null,chosen=-1,army="",choice={},last=null,lastLock=null,lastPreview=null,preview=false;
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
  const btn=(text,fn,disabled=false)=>{const b=node("button",text);b.type="button";b.disabled=disabled;b.addEventListener("click",()=>{try{fn()}catch(e){ctx.message("Intelligence: "+e.message)}});return b};
  function select(label,values,current,change,disabled=false){const l=node("label",undefined,"command-field"),x=node("select");x.setAttribute("aria-label",label);x.disabled=disabled;for(const [v,t] of values){const o=node("option",t);o.value=v;x.append(o)}x.value=values.some(v=>v[0]===current)?current:values[0]?.[0]??"";x.addEventListener("change",()=>change(x.value));l.append(node("span",label),x);return l}
  const name=(id,other)=>ctx.armyName?.(id)??other??id;
  function where(x){return x.where.hex?"at "+x.where.hex:(x.where.estimate?"around "+x.where.estimate+", ":"")+"within "+x.where.within+" hexes of "+x.where.near}
+ // The side with something to answer: whoever last saw an enemy, else the selected army's side.
+ function newest(){let best=null;for(const [f,known] of Object.entries(w.recon?.intel??{}))for(const x of Object.values(known))if(w.state.relations.some(r=>r.kind==="hostile"&&(r.a===f&&r.b===x.owner||r.a===x.owner&&r.b===f))&&(!best||x.abs>best.abs))best={side:f,abs:x.abs};return best}
  function reportList(s,faction){
   const box=node("section",undefined,"command-editor");box.append(node("h3","What "+faction+" knows"));
   const rows=R().reports(w,faction);
@@ -58,12 +60,12 @@ function create(host,ctx){
   if(preview)host.append(node("p","Showing the uncommitted preview.","subtle"));
   host.append(node("p","Spotting rolls use one D6 with the Last Alliance modifiers: 4+ learns one level, 6+ two (Contact, Identified, Observed). Rolls happen when a formation comes within range, closes in, or after 7 days in range. "+(referee?"As referee you can view any side.":"You see only your own reports."),"subtle"));
   const factions=s.factions.filter(f=>s.groups.some(g=>g.owner===f));
-  if(referee){if(!factions.includes(side))side=factions[0]??null;host.append(select("Side",factions.map(f=>[f,f]),side,v=>{side=v;render()}))}else side=w.actor;
+  if(referee){const seen=newest(),own=s.groups.find(g=>g.id===ctx.selectedArmy?.())?.owner;if(chosen<(seen?.abs??0)||!factions.includes(side))side=factions.includes(seen?.side)?seen.side:factions.includes(own)?own:factions[0]??null;host.append(select("Side",factions.map(f=>[f,f]),side,v=>{side=v;chosen=newest()?.abs??0;render()}))}else side=w.actor;
   if(side)host.append(reportList(s,side));
   if(referee){host.append(postureEditor(s),rollLog(s,side))}
  }
  function update(workspace,pending,isPreview=false){w=workspace;locked=pending;preview=isPreview;if(last===w&&lastLock===locked&&lastPreview===preview)return;last=w;lastLock=locked;lastPreview=preview;render()}
- return {update,reset:()=>{side=null;army=""}};
+ return {update,reset:()=>{side=null;chosen=-1;army=""}};
 }
 root.EVSIntelUI=Object.freeze({create,date});
 })(globalThis);

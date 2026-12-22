@@ -63,7 +63,7 @@ function armySupply(w,S,relation){
   let level,label;
   if(!daily){level="none";label="No ration demand"}
   else if(gap===null){level="unknown";label="Supply forecast unavailable; "+fmt(carried)+" days carried"}
-  else if(gap>0){level="out";label="Short of food at month end: "+fmt(gap)+" units missing"+(depot?" even after drawing on "+name:"")}
+  else if(gap>0){level="out";label="Short of food at month end: "+fmt(gap)+" rations missing"+(depot?" even after drawing on "+name:"")}
   else if(depot){level="ok";label="Fed from "+name+" ("+fmt(depot.stock)+" shared stock units, "+fmt(carried)+" days carried; projected)"}
   else if(s.trains&&!contacts.has(g.hex)&&S.trainSources&&(train=S.trainSources(s,g)[0])){const d=s.sites.find(x=>x.id===train.site);level="ok";label="Supply train from "+(d?.name??train.site)+" ("+Math.round(train.hexes*s.trains.metresPerHex/1000)+" km, "+(Math.round(s.trains.lossPermillePer100km*train.hexes*s.trains.metresPerHex/100000)/10)+"% eaten by the train); "+fmt(carried)+" days carried kept in reserve (projected)"}
   else if(carried<2*month){level="low";label=fmt(carried)+" days of food carried, no friendly depot here"}
@@ -113,7 +113,7 @@ function make(w,S){
  const battles=new Set((s.engagements??[]).filter(b=>b.status==="reserved").map(b=>b.hex));
  let nameMemo=null,placeMemo=null;
  const armyName=id=>(nameMemo??=armyNames(s)).get(id)??id,placeName=hex=>(placeMemo??=hexNames(s,restored?hydro.points:[])).get(hex)??((h=>h?.owner?shortName[h.owner]??h.owner:"unowned land")(hexes.get(hex))+" "+hex);
- return {armyName,placeName,s,restored,mapData:restored?recovered:null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,battles,armySupply:id=>supply().get(id),calendar:S.calendar(s)}
+ return {armyName,placeName,siteName:d=>placeName(d.hex),s,restored,mapData:restored?recovered:null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,battles,armySupply:id=>supply().get(id),calendar:S.calendar(s)}
 }
 // Display names only; orders, saves and records keep the engine IDs. Numbers follow the opening order of a
 // faction's formations, then creation order, and count merged or disbanded ones, so a name never shifts.
@@ -125,9 +125,24 @@ function armyNames(s){
  for(const id of all){const f=ownerOf(id);if(f)lists.set(f,[...(lists.get(f)??[]),id])}
  const names=new Map();for(const [f,ids] of lists)ids.forEach((id,i)=>names.set(id,(shortName[f]??f)+" army"+(ids.length>1?" "+(i+1):"")));return names
 }
+// Settlements in plain words. The source register names many of them after its own rows ("Greenwood home-08",
+// "Fangorn conditional reserve proxy", "p02c-136,2"); saves and records keep those.
+function siteName(s,d){
+ const who=shortName[d.owner]??d.owner,raw=d.name??d.id;
+ if(/ conditional reserve proxy$/.test(raw))return raw.replace(/ conditional reserve proxy$/," outpost");
+ if(/ landing proxy$/.test(raw))return raw.replace(/ landing proxy$/," landing");
+ if(/ home-\d+$/.test(raw)){
+  const at=x=>{const [q,r]=x.hex.split(",").map(Number);return [q*1.5,(r+q/2)*Math.sqrt(3)]},from=raw.replace(/ home-\d+$/,""),all=s.sites.filter(x=>(x.name??"").replace(/ home-\d+$/,"")===from&&x.name!==from),here=at(d);
+  const people=shortName[from]??from;if(all.length<2)return people+" main depot";
+  // Several main depots: tell them apart by the side of the realm they are on.
+  const pts=all.map(x=>[x.id,at(x)]),mid=[0,1].map(i=>(Math.min(...pts.map(x=>x[1][i]))+Math.max(...pts.map(x=>x[1][i])))/2),side=([x,y])=>{const dx=x-mid[0],dy=y-mid[1];if(Math.hypot(dx,dy)<2)return "central";const a=Math.round(Math.atan2(dy,dx)/(Math.PI/4));return ["eastern","south-eastern","southern","south-western","western","north-western","northern","north-eastern"][(a+8)%8]};
+  const mine=side(here),same=pts.filter(x=>side(x[1])===mine).map(x=>x[0]).sort();return people+" "+mine+" depot"+(same.length>1?" "+(same.indexOf(d.id)+1):"")}
+ if(!d.name||/^p\d+[a-z]+-/.test(raw)||raw===d.id)return who+" depot "+d.hex;
+ return raw.replace(/ \(regional anchor\)$/,"")
+}
 function hexNames(s,points=[]){
  const names=new Map();for(const [name,q,r,status] of points)if(!names.has(q+","+r)||status==="campaign_objective")names.set(q+","+r,name);
- for(const d of s.sites)if(d.name&&!names.has(d.hex))names.set(d.hex,d.name.replace(/ home-\d+$/," home depot").replace(/ \(regional anchor\)$/,""));
+ for(const d of s.sites)if(!names.has(d.hex))names.set(d.hex,siteName(s,d));
  return names
 }
 function fit(bounds,w,h,pad=24){
@@ -150,7 +165,7 @@ function supplyColor(d){if(d.lastSupply?.deficit>0||d.shortage>0)return "#e17460
 function search(m,query,limit=80){
  let q=query.trim().toLowerCase();if(!q)return [];
  let out=[],add=(type,id,name,detail,hex)=>{if([id,name,detail].join(" ").toLowerCase().includes(q))out.push({type,id,name,detail,hex})};
- for(const d of m.s.sites)add("site",d.id,d.name??d.id,d.owner,d.hex);
+ for(const d of m.s.sites)add("site",d.id,m.siteName?m.siteName(d):d.name??d.id,d.owner,d.hex);
  for(const g of m.s.groups)add("army",g.id,m.armyName?m.armyName(g.id):g.id,g.id+" · "+g.owner,g.hex);
  if(m.hydro)for(const [name,q,r,status] of m.hydro.points){let id=q+","+r;add("hex",id,name,status,id)}
  for(const f of m.factionIndex.values())add("faction",f.name,f.name,"Faction",f.sites[0]?.hex??f.groups[0]?.hex??[...m.hexes.values()].find(h=>h.owner===f.name)?.id);
