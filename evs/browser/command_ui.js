@@ -47,12 +47,13 @@ function create(host,ctx){
   const open=S.route(view,g.owner,g.hex,to),owners=O.passageOwners(view,g.owner,g.hex,to);let direct=null;
   if(owners.length){const granted={...view,permissions:[...view.permissions.filter(p=>!(p.actor===g.owner&&owners.includes(p.owner))),...owners.map(o=>({...view.permissions.find(p=>p.actor===g.owner&&p.owner===o),actor:g.owner,owner:o,transit:true,supply:false}))]},r=S.route(granted,g.owner,g.hex,to);if(r?.edges&&(!open?.edges||r.cost<open.cost))direct={...r,owners}}
   if(!open?.edges&&!direct)return {error:O.routeDiagnosis(view,g.owner,g.hex,to),others,hostile};
-  return {open:open?.edges?open:null,direct,others,hostile,attack,war}
+  return {open:open?.edges?open:null,direct,others,hostile,attack,war,view}
  }
  // Can the force be fed once it is there? If not, one army of several can stop short of it and build a depot.
  function staying(p){
   const L=root.EVSLogistics,ids=members(),way=chosenWay(p),rights=way==="direct"&&mv.supply?p.direct.owners:[],k=JSON.stringify([ids,way,rights]);if(p.stay?.k===k)return p.stay;
-  const out=L.outlook(w,ids,mv.to,{rights}),short=!!out&&out.months<3,plan=short&&ids.length>1&&w.actor===null?L.supplyBase(w,ids,mv.to,{path:(way==="direct"?p.direct:p.open).path,rights}):null;
+  const at=p.view===w.state?w:{...w,state:p.view}; // a war this order declares already counts
+  const out=L.outlook(at,ids,mv.to,{rights}),short=!!out&&out.months<3,plan=short&&ids.length>1&&w.actor===null?L.supplyBase(at,ids,mv.to,{path:(way==="direct"?p.direct:p.open).path,rights}):null;
   const men=id=>readyOf(id),builder=plan?ids.slice().sort((a,b)=>men(a)-men(b)||a.localeCompare(b))[0]:null;const extra=plan?plan.rights.filter(o=>!(way==="direct"&&p.direct.owners.includes(o)&&mv.supply)):[];return p.stay={k,out,short,plan,builder,extra}
  }
  const monthsText=n=>n>=root.EVSLogistics.OUTLOOK_MONTHS?"for as long as they stay":"for about "+n+(n===1?" month":" months");
