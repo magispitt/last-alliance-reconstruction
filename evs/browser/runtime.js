@@ -1,4 +1,4 @@
-/* EVS v82b: campaign facade over statically linked browser modules and local reference data. */
+/* EVS v82c: campaign facade over statically linked browser modules and local reference data. */
 (function(){
  "use strict";
  const modules=Object.create(null),data=Object.create(null);
@@ -28,8 +28,8 @@
    SBGIndependent:source("v46b_sbg_independent_points.csv"),WotRIndependent:source("v46a_wotr_independent_points.csv")});
   context={C,S,P,O,ledger,refs,source};return context;
  }
- const OPENINGS=["v81a","p02e-v1","p02f-v1","p02f-v2","p02f-v3"];
- function build(choice){const {C,O,ledger,refs}=init();if(!OPENINGS.includes(choice))throw Error("Unknown opening");const opening=choice==="p02e-v1"?modules["evs_opening_p02e.cjs"]:choice==="p02f-v1"?modules["evs_opening_p02f.cjs"]:choice==="p02f-v2"?modules["evs_opening_p02f_v2.cjs"]:choice==="p02f-v3"?modules["evs_opening_p02f_v3.cjs"]:O;return opening.opening(ledger,refs,source)}
+ const OPENINGS=["v81a","p02e-v1","p02f-v1","p02f-v2","p02f-v3","p02f-v4"];
+ function build(choice){const {C,O,ledger,refs}=init();if(!OPENINGS.includes(choice))throw Error("Unknown opening");const opening=choice==="p02e-v1"?modules["evs_opening_p02e.cjs"]:choice==="p02f-v1"?modules["evs_opening_p02f.cjs"]:choice==="p02f-v2"?modules["evs_opening_p02f_v2.cjs"]:choice==="p02f-v3"?modules["evs_opening_p02f_v3.cjs"]:choice==="p02f-v4"?modules["evs_opening_p02f_v4.cjs"]:O;return opening.opening(ledger,refs,source)}
  // P17 compact saves name their opening and carry signatures instead of copying the whole map.
  // Two independent 32-bit FNV-1a passes: tamper-evident fingerprints, not a secret key.
  function sig(text){let a=0x811c9dc5,b=0x9747b28c;for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c^(i&255),16777619)}return (a>>>0).toString(36)+"-"+(b>>>0).toString(36)+"-"+text.length.toString(36)}
@@ -66,5 +66,5 @@
  function order(w,input){const {C,S,ledger,refs}=init(),R=modules["reconnaissance.cjs"];const conflict=globalThis.EVSLogistics?.orderConflicts?.(w,input);if(conflict)throw Error(conflict);if(!R)return C.order(w,ledger,refs,input);w=R.prime(w);if(input?.kind!=="end-month")return C.order(w,ledger,refs,input);if(globalThis.EVSLogistics?.monthEnd)w=globalThis.EVSLogistics.monthEnd(w);const next=C.order(w,ledger,refs,input),m=R.month(w,S);return {...next,recon:R.startOf(m.recon,next.state)}}
  function resourceBatch(w,inputs){const {C,ledger,refs}=init();return C.resourceBatch(w,ledger,refs,inputs)}
  function runVerification(){const {ledger,refs}=init();return modules["verify_v55b.cjs"](moduleAPI,ledger,refs,source)}
- globalThis.EVS=Object.freeze({version:"v82b",open,resume,order,resourceBatch,serialize:w=>JSON.stringify(w),save,context:init,module:moduleAPI,runVerification});
+ globalThis.EVS=Object.freeze({version:"v82c",open,resume,order,resourceBatch,serialize:w=>JSON.stringify(w),save,context:init,module:moduleAPI,runVerification});
 })();

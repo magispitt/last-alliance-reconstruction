@@ -1,9 +1,9 @@
 {
- "sourceCommit": "e2f207f8937eb37492387fec75d82233b6455191",
+ "sourceCommit": "5bd1cabe6e533e00a269e0bd1f1c63b4257fc659",
  "browser": "158.0.8127.88",
  "checks": [
   "Extracted offline release boots from disk in real Chromium",
-  "P02F v3 opening with supply trains starts",
+  "P02F v4 opening with supply trains starts",
   "Forecast shows an arrival for the Mordor march",
   "Army reaches Mount Doom through the page's own controls",
   "Export is a compact save that names its opening and omits the map",
@@ -12,16 +12,16 @@
   "No uncaught page errors"
  ],
  "times": {
-  "bootSeconds": 0.1777045119999998,
-  "startSeconds": 1.7850001700000002,
-  "forecastSeconds": 2.179036027,
+  "bootSeconds": 0.11810423700000001,
+  "startSeconds": 1.4318190679999998,
+  "forecastSeconds": 0.9793449340000002,
   "monthSeconds": [
-   0.8331389129999998,
-   0.8374327380000013,
-   0.9163791529999998
+   0.4682393479999996,
+   0.47115386599999964,
+   0.39249692700000016
   ],
-  "reopenSeconds": 0.10856731900000159,
-  "importSeconds": 2.361350563
+  "reopenSeconds": 0.08706869100000039,
+  "importSeconds": 2.0588870339999996
  },
  "blocked": [],
  "errors": []

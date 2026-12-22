@@ -4,8 +4,9 @@ Extract the whole ZIP and open index.html in a modern browser. Nothing is
 installed and nothing is sent over the network.
 
 START
-- Opening: keep "P02F v3" (recommended): every faction fully mobilised, with
-  depots across its home territory. Older openings are listed below it.
+- Opening: keep "P02F v4" (recommended): every faction fully mobilised, one
+  supply hub per region of its land, and border disputes settled at the
+  midline, so there is no unowned land. Older openings are listed below it.
 - Supply trains: keep ticked. Armies draw food from depots within 100 km
   (10% of the cargo eaten per 100 km hauled) and trains refill the food they
   carry.

@@ -32,3 +32,9 @@ P16 §4 offline user test: `runs/p16/offline_browser.cjs` packages the release, 
 in Chromium with every non-file request aborted, starts P02F v3 with supply trains, forecasts and runs a Mordor march
 to Mount Doom through the page's controls, then exports, reopens and re-imports the save byte for byte (7/7; result in
 `runs/p16/offline-browser/`). The P16 runner now runs it: 13 / 13 pass.
+
+## P02F v4 (2026-12-22)
+The owner asked for fewer supply hubs ("as few as necessary") and for border disputes settled at the midline.
+- `poi120-v4-no-construction.jsonl`: run with `EVS_OPENING=p02f-v4` through `gate/opening-network-only.cjs` (construction off): **120 / 120**.
+- Depots: v3's 69 free depots cut to 1 (Native Eriador Men at 85,-13). With no free depots, 119/120 pass; only the Eriador march 31,35 → 85,-13 runs short of rations.
+- Borders: all 478 unowned disputed hexes now belong to one of their two claimants.
