@@ -13,6 +13,12 @@ function calculate(s,a,b,request,selected,coercion,method,dice,direct){
 const PROPOSALS=["passage","supply","truce","alliance","join-war"],LABELS={passage:"Passage",supply:"Supplies",truce:"Peace",alliance:"Alliance","join-war":"Join a war"},label=k=>LABELS[k]??D.requests[k].label;
 const PICK_THREE="Choose at most three reasons. A shared threat and credible protection count as one, and overwhelming force needs a threat.";
 function effect(k,a,b,foe){return ({passage:a+"'s armies may cross "+b+"'s land.",supply:a+"'s armies may draw food from "+b+"'s depots.",truce:"The war between "+a+" and "+b+" ends.",alliance:a+" and "+b+" may cross each other's land and share food.","join-war":b+" goes to war with "+(foe||"the enemy you name")+"."})[k]??""}
+// The engine keeps one live agreement of a kind per pair. An offered proposal has no effect in force, so a live
+// agreement of the same kind is a leftover (for example a peace since broken by war) and is closed first.
+function leftovers(s,a,b,request){
+ const mutual=["alliance","truce"].includes(request);
+ return D.view(s).agreements.filter(x=>x.status==="active"&&x.type===request&&(x.a===a&&x.b===b||mutual&&x.a===b&&x.b===a)&&request!=="join-war")
+}
 function create(panel,hooks){
  const doc=document,el=(tag,text,cls)=>{let n=doc.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n},btn=(text,fn,cls)=>{let n=el("button",text,cls);n.type="button";n.addEventListener("click",fn);return n};
  let base=null,shown=null,context=null,fields={},checks=[],outcomeBox=null,rollButton=null,wasLocked=false;
@@ -28,12 +34,6 @@ function create(panel,hooks){
  function offers(s,a,b){
   const status=D.political(s,a,b),p=permission(s,a,b);if(status==="hostile")return ["truce"];if(status==="allied")return ["join-war"];
   return PROPOSALS.filter(k=>k!=="truce"&&!(k==="passage"&&p?.transit)&&!(k==="supply"&&p?.supply))
- }
- // The engine keeps one live agreement of a kind per pair. An offered proposal has no effect in force, so a live
- // agreement of the same kind is a leftover (for example a peace since broken by war) and is closed first.
- function leftovers(s,a,b,request){
-  const mutual=["alliance","truce"].includes(request);
-  return D.view(s).agreements.filter(x=>x.status==="active"&&x.type===request&&(x.a===a&&x.b===b||mutual&&x.a===b&&x.b===a)&&request!=="join-war")
  }
  function preview(e,first=[]){
   try{
@@ -147,7 +147,7 @@ function create(panel,hooks){
   lock();if(w&&w.actor!==null)notice.textContent="Switch Control to Referee to speak for both sides."
  }
  // Open the form already filled in, e.g. passage for a march planned on the campaign panel.
- function preset(a,b,request){chosen=true;render({a,b,request});hooks.speaker?.(a)}
+ function preset(a,b,request,more={}){chosen=true;render({a,b,request,...more});hooks.speaker?.(a)}
  return {update,build,submit,preset};
 }
 // The decision in plain words, shown above the journal details in the shared preview.
@@ -175,5 +175,5 @@ function allyCalls(before,after){
  return [...rows.values()]
 }
 function allyJoins(row){return {kind:"relation",reason:"Browser ally joins war",a:row.ally,b:row.attacker,relation:"hostile",evidence:"Referee: "+row.ally+" joins the war beside its ally "+row.targets.join(" and ")}}
-root.EVSDiplomacy=Object.freeze({create,describe,calculate,PROPOSALS,allyCalls,allyJoins});
+root.EVSDiplomacy=Object.freeze({create,describe,calculate,label,leftovers,PROPOSALS,allyCalls,allyJoins});
 })(globalThis);

@@ -274,6 +274,6 @@ function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,unt
 }
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
 // Suggested orders (suggest.js): which factions are handed over, and what was skipped this month.
-function setAdvice(w,fn){return edit(w,p=>{const a=p.advice??{factions:[],skipped:[]};a.skipped=a.skipped.filter(x=>x.turn===w.state.turn);fn(a);if(a.factions.length)p.advice=a;else delete p.advice})}
+function setAdvice(w,fn){return edit(w,p=>{const a=p.advice??{factions:[],skipped:[]};a.skipped=a.skipped.filter(x=>x.turn===w.state.turn||x.until>w.state.turn);fn(a);if(a.factions.length)p.advice=a;else delete p.advice})}
 root.EVSCommand=Object.freeze({setAdvice,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
 })(globalThis);
