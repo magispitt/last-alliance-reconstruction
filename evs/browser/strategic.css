@@ -292,3 +292,9 @@
 .war-table th:first-child,.war-table td:first-child{text-align:left}.war-table .chip{margin:0 4px 4px 0;padding:3px 8px}
 .war-table td:not(:first-child){white-space:nowrap}
 .war-event{display:block;width:100%;text-align:left;margin:4px 0;font-size:12px;padding:6px 8px}
+#chronicle{width:min(720px,92vw);max-height:88vh;overflow:auto;padding:0 28px 24px;background:#18282b;color:inherit;border:1px solid #64787a;border-radius:8px}
+#chronicle::backdrop{background:#000a}
+#chronicle h2{font-size:20px;margin:8px 0}#chronicle h3{font-size:14px;margin:14px 0 2px;color:var(--gold)}#chronicle p{margin:0;line-height:1.5}
+.chronicle-bar{position:sticky;top:0;display:flex;gap:8px;justify-content:flex-end;padding:12px 0;background:inherit}
+@media print{body:has(#chronicle)>:not(#chronicle){display:none!important}body:has(#chronicle){display:block;height:auto;overflow:visible;background:#fff}html:has(#chronicle){height:auto;overflow:visible;background:#fff}
+ #chronicle{position:static;display:block;width:auto;max-width:none;max-height:none;height:auto;overflow:visible;border:0;padding:0;margin:0;background:#fff;color:#111}#chronicle h2,#chronicle h3{color:#111;break-after:avoid}.chronicle-bar{display:none}}
