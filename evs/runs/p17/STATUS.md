@@ -1,6 +1,12 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82i** — `evs/releases/EVS-v82i-offline.zip`
+**Current release: v82j** — `evs/releases/EVS-v82j-offline.zip`
+- sha256 `0e031f2f879c2338ff521a10b41a5885eba09de30b51d031f65f4341608b01f5`
+- built from ff90430
+- PR 77: prisoners come home at the first month end after a peace (a gameplay parameter, not yet confirmed by the owner).
+- PR 78: fixes from a 34-month war run on suggested orders. A beaten army may now fall back over open enemy land (a rule change), a second battle in the same place is no longer skipped, and suggestions no longer loop.
+
+**Previous release: v82i** — `evs/releases/EVS-v82i-offline.zip`
 - sha256 `0668229b841d5b099e95df47b47fa1281ab811da0b96106600610ecb5191e075`
 - built from 938dea8
 - PR 75: the campaign overview shows how each war is going. PR 74: factions that suggest their own orders also suggest peace, alliances and joining a war.
