@@ -219,9 +219,9 @@ function encounterSummary(e){
  return [`Encounter at ${e.hex} on march day ${e.day}: `+(e.classification?e.classification.label+(e.classification.system?" ("+e.classification.system+")":""):"needs a referee ruling"),...e.sides.map(side),e.classification?e.classification.explanation:e.unresolved.join(". ")].join("\n");
 }
 // Record the encounter (with an optional referee override and reason). A No battle result also steps
-// the side that avoids battle (evasive side, otherwise side 1) back to the nearest safe adjacent hex
+// the side that avoids battle (the referee's choice, else the evasive side, else side 1) back to the nearest safe adjacent hex
 // and pauses its orders, so the two do not walk straight back into each other.
-function settleEncounter(w,hex,{override=null,reason=""}={}){
+function settleEncounter(w,hex,{override=null,reason="",back:chosen=null}={}){
  editable(w);const X=E.module("./encounter_matrix.cjs"),e=encounter(w,hex);
  if(override){assert(X.CLASSES[override.id??e.classification?.id]&&(override.system===undefined||override.system===null||X.SYSTEMS[override.system])&&(override.rearguardSide===undefined||[0,1].includes(override.rearguardSide)),"Unknown class, system or rearguard side");assert(typeof reason==="string"&&reason.trim().length>=3,"Give a reason for the override")}
  assert(e.classification||override,"This encounter needs a referee ruling: "+e.unresolved.join("; "));
@@ -229,7 +229,7 @@ function settleEncounter(w,hex,{override=null,reason=""}={}){
  const record={hex,turn:e.turn,day:e.day,context:e.context,eventIndex:w.state.events.length,sides:e.sides.map(x=>({owners:x.owners,groups:x.groups,stance:x.stance,aware:x.aware,people:x.people})),matrix:e.classification?{table:e.classification.table,rowSide:e.classification.rowSide,id:e.classification.id}:null,class:id,system,...(override?{override:{...override},reason:reason.trim()}:{}),resolution:id==="no-battle"?"separated":"battle"};
  let next={...w,recon:{...e.recon,encounters:[...(e.recon.encounters??[]),record]}},moved=[];
  if(id==="no-battle"){
-  const back=e.sides.find(x=>x.stance==="evasive")??e.sides[1];
+  const back=e.sides[chosen]??e.sides.find(x=>x.stance==="evasive")??e.sides[1];
   for(const gid of back.groups){const g=by(next.state.groups,gid),p=C.plan(next.state,g,{kind:"withdraw",target:{type:"hex",id:g.hex},radius:0,autoLoad:true});assert(p.retreat,gid+": "+(p.problem??"no safe hex to step back to")+"; the referee must rule");
    next=E.order(next,{kind:"retreat",group:gid,to:p.retreat,reason:"No battle at "+hex+" (P12): "+gid+" steps back"});moved.push(gid+" to "+p.retreat);
    for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true)}
@@ -477,5 +477,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

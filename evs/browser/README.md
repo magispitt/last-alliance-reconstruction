@@ -129,7 +129,9 @@ For an actual browser verification, open verify.html for the engine suite, and c
 
 v64a retains v62b’s static module architecture, with explicit build-time static module linking instead of a runtime CommonJS-style loader. Microsoft Defender detected runtime.js in v62a; the revised architecture is simpler to audit, but Microsoft malware classification and actual Windows acceptance are still unverified. Keep security protection enabled; do not restore or allow a quarantined download. Native Node and browser-shaped checks are not actual Windows browser rendering, security acceptance or performance benchmarks. See [v59a report](../runs/2026-12-12-v59a-neutral-diplomacy.md), [v58a report](../runs/2026-12-12-v58a-strategic-orders.md), [v57a report](../runs/2026-12-12-v57a-strategic-map.md) and [v56a report](../runs/2026-12-12-v56a-browser-engine.md).
 
-## Battle desk (v60a)
+## Battle desk (v60a; three-step guide v82f)
+
+Since v82f the desk opens on three steps: who is fighting, which game, what happened (`battle_guide.js`). It reserves every ready soldier present, builds the table roster, records totals entered by the referee, settles once and moves the losing side back. The controls described below are unchanged and sit under **More options**. `report_text.js` writes the short reports in the tray; the engine's own text is behind **Full log**.
 
 Use **Referee**. March into a hostile contact, then open **Battle desk → Prepare battle at a hostile contact**. Select hex (or use the inspected map hex), the system, both armies and exact quantities of ready physical lots. For mounted troops or special packages supply actual muster evidence. For ordinary LB, choose scale and rounding; optionally generate a placement form and set native zones/facing before previewing the reservation. Advanced JSON package and source request fields expose the existing special/adapted LB and multi-army schemas, with a local component assignment helper. The shared strategic preview is immutable until **Commit preview**.
 
