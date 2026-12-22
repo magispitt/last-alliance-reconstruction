@@ -119,7 +119,8 @@ function make(w,S){
 // faction's formations, then creation order, and count merged or disbanded ones, so a name never shifts.
 function armyNames(s){
  const made=[],gone=new Map(),natural=(a,b)=>a.localeCompare(b,"en",{numeric:true}),owner=new Map(s.groups.map(g=>[g.id,g.owner])),site=new Map(s.sites.map(d=>[d.id,d.owner]));
- for(const e of s.events){if(e.kind==="split")made.push(e.newGroup);else if(["form","garrison","remobilize-package"].includes(e.kind)&&e.group)made.push(e.group);else if(["merge","disband","demobilize"].includes(e.kind)&&e.group&&!owner.has(e.group))gone.set(e.group,e)}
+ const joined=new Set();
+ for(const e of s.events){if(e.kind==="merge")joined.add(e.group);if(e.kind==="split"){if(!joined.has(e.newGroup))made.push(e.newGroup)}else if(["form","garrison","remobilize-package"].includes(e.kind)&&e.group)made.push(e.group);else if(["merge","disband","demobilize"].includes(e.kind)&&e.group&&!owner.has(e.group))gone.set(e.group,e)}
  const ownerOf=(id,depth=0)=>{if(owner.has(id))return owner.get(id);const e=gone.get(id);return !e||depth>50?null:e.into?ownerOf(e.into,depth+1):site.get(e.site)??null};
  const born=new Set(made),all=[...[...new Set([...owner.keys(),...gone.keys()])].filter(id=>!born.has(id)).sort(natural),...[...born].filter(id=>owner.has(id)||gone.has(id))],lists=new Map();
  for(const id of all){const f=ownerOf(id);if(f)lists.set(f,[...(lists.get(f)??[]),id])}
