@@ -30,7 +30,7 @@ async function main(){
   await $("#opening-choice").selectOption("p02f-v4");if(!await $("#trains-choice").isChecked())await $("#trains-choice").check();
   let t=performance.now();await click("#start");await waitStatus("campaign created");times.startSeconds=(performance.now()-t)/1000;
   check("P02F v4 opening with supply trains starts",(await $("#date").innerText()).length>0&&await $("#map").isVisible());await shot("01-opening");
-  await click("#ws-command");await $("#quick-scope").selectOption("army:"+ARMY);await $("#quick-kind").selectOption("march");await $("#quick-hex").fill(DOOM);
+  await click("#ws-command");await page.evaluate(()=>{document.getElementById("more-orders").open=true});await $("#quick-scope").selectOption("army:"+ARMY);await $("#quick-kind").selectOption("march");await $("#quick-hex").fill(DOOM);
   if(await $("#quick-transport").count())await $("#quick-transport").fill("Hardware moved by the formation's own crews and draught teams (P16 offline test)");
   t=performance.now();await page.getByRole("button",{name:"Forecast arrival & supply construction",exact:true}).click();await clean();
   await page.waitForSelector("#preview-tray",{state:"visible"});times.forecastSeconds=(performance.now()-t)/1000;
