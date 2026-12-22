@@ -46,8 +46,9 @@ t("a threatened settlement is reinforced from the nearest idle armies",()=>{
  const a=G.approve(w,x,names);assert.equal(a.confirm,false);assert.equal(C.data(a.next).operations[0].kind,"reinforce")});
 t("old reports are ignored",()=>{const hex="126,22";let w=report(at(on,foe,hex),foe,{hex,size:"3,001-12,000"});w={...w,recon:{...w.recon,cursor:w.recon.cursor+G.POLICY.reportDays+1}};assert.deepEqual(G.enemies(w,F),[])});
 t("a hungry army is sent back to a depot that can feed it",()=>{
- // Far down the road the offensive uses, with nothing left to eat; passage home is open.
- const id="p02b-home-28-001",go=G.approve(on,first[0],names).next,eaten=army(go,id).stock;
+ // Far down the road the offensive uses, with nothing left to eat and no right to buy food there; passage home is open.
+ let go=on;for(const owner of first[0].passage)go=E.order(go,{kind:"permission",reason:"suggested orders regression",actor:F,owner,transit:true,supply:false,evidence:"passage only"});
+ const id="p02b-home-28-001",eaten=army(go,id).stock;
  const w={...go,state:{...go.state,food:{...go.state.food,consumed:go.state.food.consumed+eaten},groups:go.state.groups.map(g=>g.id===id?{...g,hex:"95,27",stock:0}:g)}},x=G.list(w,names).find(x=>x.kind==="food");
  assert.ok(x);assert.deepEqual(x.ids,[id]);assert.ok(w.state.sites.some(d=>d.hex===x.to&&d.owner===F))});
 t("Continue stops when a new suggestion appears, not for one already on the list",()=>{
