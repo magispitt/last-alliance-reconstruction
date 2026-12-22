@@ -281,3 +281,9 @@
 .more-orders{margin:14px 0}.more-orders>summary,.finished-orders>summary,.army-stack>summary{cursor:pointer;color:var(--gold);font-weight:600}
 .move-box .command-check,.passage .command-check{padding:0;font-size:13px}
 @container(max-width:400px){#command-editor .army-card .metrics{grid-template-columns:1fr}}
+/* Diplomacy, supply needs and the Continue report. */
+.workspace-pane #dip-fields{display:flex;flex-direction:column;gap:9px}#dip-fields .dip-effect,#dip-fields .dip-status{margin:0}.dip-status{color:var(--gold)}
+.dip-relations{display:grid;gap:6px;background:#1d292e;border:1px solid var(--edge);border-radius:6px;padding:9px;max-height:210px;overflow:auto}.dip-relation{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.dip-relation strong{flex:1 1 100%;font-size:12px;color:var(--muted)}.chip{padding:3px 9px;font-size:12px;border-radius:12px}
+#diplomacy-panel summary{cursor:pointer;color:var(--gold);font-weight:600}.dip-own-fields{display:grid;gap:8px;margin-top:8px;justify-items:start}.dip-own-fields label{justify-self:stretch}.dip-reasons .dip-circumstances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dip-fold{margin:10px 0}.dip-agreement{border-top:1px solid var(--edge);padding:8px 0}.dip-agreement p{margin:3px 0}
+#dip-roll{align-self:flex-start}#diplomacy-panel #dip-profiles{display:block;margin:12px 0}
+.supply-need{border-top:1px solid var(--edge);padding:8px 0}.supply-need p{margin:3px 0 6px}.supply-need .link{padding:0;border:0;background:none;color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}.supply-needs.urgent{border-color:#a4674f}.supply-needs.urgent h3{color:#ffb3a8}.supply-fine{font-size:16px;color:#9fd8b5}

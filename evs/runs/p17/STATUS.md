@@ -1,6 +1,11 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82d** — `evs/releases/EVS-v82d-offline.zip`
+**Current release: v82e** — `evs/releases/EVS-v82e-offline.zip`
+- sha256 `43def85a85e176cc99ab1b7d03a37d679234400c1f68f5425394218c6b63927f`
+- built from 349b534
+- PR 59: five diplomatic proposals in their own tab, one Continue button, supply that runs itself.
+
+**Previous release: v82d** — `evs/releases/EVS-v82d-offline.zip`
 - sha256 `86c4771d6d28ac716bdf3ca89ba452a385fb62f8e4c60eab45b94f449944e40c`
 - built from 6e39e45 (same tree as 1ae565b)
 - PR 56: P02F v4 opening. PR 57: click an army, choose its destination, approve march and passage together.

@@ -1,4 +1,4 @@
-/* v59a: event-driven referee diplomacy; all effects pass through the strategic journal. */
+/* Referee diplomacy: five proposals, each of which changes play; all effects pass through the strategic journal. */
 (function(root){
 "use strict";
 const E=root.EVS,D=E.module("./diplomacy.cjs"),M=root.EVSMapModel;
@@ -9,115 +9,152 @@ function calculate(s,a,b,request,selected,coercion,method,dice,direct){
  const total=method==="dice"&&validDice?dice[0]+dice[1]+modifier:null,outcome=validCirc?(method==="direct"?direct:total===null?null:D.diceOutcome(total)):null;
  return {entries,modifier,total,outcome,validCirc,validDice}
 }
+// The five proposals that change play. Agreements of other kinds in older saves still load and are listed as records.
+const PROPOSALS=["passage","supply","truce","alliance","join-war"],LABELS={passage:"Passage",supply:"Supplies",truce:"Peace",alliance:"Alliance","join-war":"Join a war"},label=k=>LABELS[k]??D.requests[k].label;
+const PICK_THREE="Choose at most three reasons. A shared threat and credible protection count as one, and overwhelming force needs a threat.";
+function effect(k,a,b,foe){return ({passage:a+"'s armies may cross "+b+"'s land.",supply:a+"'s armies may draw food from "+b+"'s depots.",truce:"The war between "+a+" and "+b+" ends.",alliance:a+" and "+b+" may cross each other's land and share food.","join-war":b+" goes to war with "+(foe||"the enemy you name")+"."})[k]??""}
 function create(panel,hooks){
- const doc=document,el=(tag,text)=>{let n=doc.createElement(tag);if(text!==undefined)n.textContent=String(text);return n},btn=(text,fn)=>{let n=el("button",text);n.type="button";n.addEventListener("click",fn);return n};
- let base=null,shown=null,context=null,action="negotiate",fields={},checks=[],mode="dice",outcomeBox=null;
- const actions=el("select"),body=el("div"),profiles=el("div"),record=el("div"),notice=el("p"),localPreview=el("div"),submitButton=btn("Preview diplomatic decision",submit),use=btn("Use inspected faction as recipient",()=>{if(!context)return;const f=hooks.faction(context);if(f&&fields.b&&f!==val("a")){fields.b.value=f;renderProfiles();refreshOutcome()}else notice.textContent="Inspect a faction, army, settlement or owned hex first."});
- actions.id="dip-action";body.id="dip-fields";profiles.id="dip-profiles";record.id="dip-record";notice.id="dip-error";localPreview.id="dip-result";submitButton.id="dip-preview";use.id="dip-use";notice.setAttribute("role","status");
- for(const [v,t] of [["negotiate","Negotiate agreement"],["incident","Record diplomatic incident"],["end","End / breach agreement"]]){let n=el("option",t);n.value=v;actions.append(n)}actions.value=action;
- panel.append(actions,use,profiles,body,notice,submitButton,localPreview,record);
- actions.addEventListener("change",()=>{action=actions.value;render()});
- function row(label,n){let l=el("label");l.className="order-field";l.append(el("span",label),n);body.append(l);n._row=l;return n}
- function select(key,label,options,preferred,fn){let n=el("select");n.id="dip-"+key;for(const [v,t] of options){let o=el("option",t);o.value=String(v);n.append(o)}n.value=options.some(([v])=>String(v)===String(preferred))?String(preferred):String(options[0]?.[0]??"");fields[key]=n;row(label,n);if(fn)n.addEventListener("change",fn);return n}
- function input(key,label,value="",type="text"){let n=el(type==="textarea"?"textarea":"input");n.id="dip-"+key;if(type!=="textarea")n.type=type;n.value=String(value);fields[key]=n;row(label,n);return n}
- function tick(key,label){let n=el("input");n.type="checkbox";n.id="dip-"+key;fields[key]=n;row(label,n);return n}
- const val=k=>fields[k]?.value??"",checked=k=>!!fields[k]?.checked;
- function renderProfiles(){
-  profiles.replaceChildren();if(!base)return;const s=(shown??base).state,v=D.view(s);
-  if(action==="end")return;
-  for(const [key,title] of [["a","Proposer / initiating faction"],["b","Recipient / affected faction"]]){
-   let f=val(key);if(!f)continue;let p=D.profile(f),st=D.standing(s,f),box=el("section");box.className="dip-profile";
-   box.append(el("h3",title+": "+f),el("p",p.alignment+" · "+p.ambition),el("p","Fear: "+p.fear),el("p","Affinity: "+p.affinity),el("p","Grievance: "+p.grievance),el("p",st.status+(st.patrons.length?" · "+st.patrons.map(x=>x.faction+" ("+x.type+")").join(", "):"")+"; opening sites retained "+st.retained+"/"+st.home),el("small",p.note));profiles.append(box)
-  }
-  if(val("a")&&val("b")&&val("a")!==val("b"))profiles.append(el("p","Political status: "+D.political(s,val("a"),val("b"))+" · Goodwill: "+D.attitudes[v.attitude(val("a"),val("b"))+2]+" ("+v.attitude(val("a"),val("b"))+")"));
+ const doc=document,el=(tag,text,cls)=>{let n=doc.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n},btn=(text,fn,cls)=>{let n=el("button",text,cls);n.type="button";n.addEventListener("click",fn);return n};
+ let base=null,shown=null,context=null,fields={},checks=[],outcomeBox=null,rollButton=null,wasLocked=false;
+ const body=el("div"),notice=el("p"),localPreview=el("div"),profiles=el("details"),record=el("div");
+ body.id="dip-fields";profiles.id="dip-profiles";record.id="dip-record";notice.id="dip-error";localPreview.id="dip-result";notice.setAttribute("role","status");
+ panel.append(body,notice,localPreview,profiles,record);
+ function row(label,n,parent=body){let l=el("label");l.className="order-field";l.append(el("span",label),n);parent.append(l);n._row=l;return n}
+ function select(key,label,options,preferred,fn,parent){let n=el("select");n.id="dip-"+key;for(const [v,t] of options){let o=el("option",t);o.value=String(v);n.append(o)}n.value=options.some(([v])=>String(v)===String(preferred))?String(preferred):String(options[0]?.[0]??"");fields[key]=n;row(label,n,parent);if(fn)n.addEventListener("change",fn);return n}
+ function input(key,label,value="",type="text",parent){let n=el(type==="textarea"?"textarea":"input");n.id="dip-"+key;if(type!=="textarea")n.type=type;n.value=String(value);fields[key]=n;row(label,n,parent);return n}
+ const val=k=>fields[k]?.value??"",checked=k=>!!fields[k]?.checked,signed=n=>(n>0?"+":"")+n;
+ const permission=(s,a,b)=>s.permissions.find(p=>p.actor===a&&p.owner===b);
+ // Only proposals that would change something between these two factions are offered.
+ function offers(s,a,b){
+  const status=D.political(s,a,b),p=permission(s,a,b);if(status==="hostile")return ["truce"];if(status==="allied")return ["join-war"];
+  return PROPOSALS.filter(k=>k!=="truce"&&!(k==="passage"&&p?.transit)&&!(k==="supply"&&p?.supply))
+ }
+ // The engine keeps one live agreement of a kind per pair. An offered proposal has no effect in force, so a live
+ // agreement of the same kind is a leftover (for example a peace since broken by war) and is closed first.
+ function leftovers(s,a,b,request){
+  const mutual=["alliance","truce"].includes(request);
+  return D.view(s).agreements.filter(x=>x.status==="active"&&x.type===request&&(x.a===a&&x.b===b||mutual&&x.a===b&&x.b===a)&&request!=="join-war")
+ }
+ function preview(e,first=[]){
+  try{
+   notice.textContent="";if(!base||base.actor!==null||hooks.pending())throw Error("Use Referee control and finish any existing preview.");
+   let cur=base;const before=first.map(a=>{const x={kind:"diplomacy",action:"end",agreement:a.id,breach:false,reason:"Browser diplomacy: end",evidence:"Referee: superseded by a new proposal"};x.result=D.preview(cur.state,x);cur=E.order(cur,x);return x});
+   if(e.kind==="diplomacy")e.result=D.preview(cur.state,e);hooks.preview(e,before);return e
+  }catch(x){notice.textContent=x.message;return null}
  }
  function rollResult(){
   return calculate(base.state,val("a"),val("b"),val("request"),checks.filter(c=>c.input.checked).map(c=>c.key),checked("coercion"),val("method"),[Number(val("die1")),Number(val("die2"))],val("direct"))
  }
+ const rolled=()=>val("method")==="direct"||val("die1")!==""&&val("die2")!=="";
+ function build(accept=false){
+  const r=rollResult(),request=val("request"),a=val("a"),b=val("b"),direct=val("method")==="direct",accepted=["agreement","enthusiastic-agreement"].includes(r.outcome)||r.outcome==="counteroffer"&&accept,note=val("terms").trim(),what=label(request)+(request==="join-war"?" against "+val("opponent"):"");
+  return {kind:"diplomacy",action:"negotiate",reason:"Browser diplomacy: negotiate",evidence:"Referee: "+a+" proposed "+what.toLowerCase()+" to "+b+(direct?" (referee decision)":" (2D6)"),a,b,request,opponent:request==="join-war"?val("opponent")||null:null,coercion:checked("coercion"),circumstances:checks.filter(c=>c.input.checked).map(c=>c.key),method:val("method"),dice:direct?null:[Number(val("die1")),Number(val("die2"))],direct:direct?val("direct"):null,acceptCounteroffer:r.outcome==="counteroffer"&&accept,terms:accepted?note||what+(r.outcome==="counteroffer"?", on limited terms":""):"",level:0,expires:null,changedCircumstance:val("changedCircumstance").trim()}
+ }
+ function submit(accept=false){
+  if(!base)return;const r=rollResult();
+  if(!r.outcome){notice.textContent=r.validCirc?"Roll the dice first.":PICK_THREE;return}
+  if(r.outcome==="counteroffer"&&accept===null){refreshOutcome();return}
+  preview(build(accept),leftovers(base.state,val("a"),val("b"),val("request")))
+ }
+ function roll(){
+  if(!base||rollButton.disabled)return;const r=rollResult();if(!r.validCirc){notice.textContent=PICK_THREE;return}
+  if(repeated()&&!val("changedCircumstance").trim()){notice.textContent="This was proposed before. Say what has changed since, then roll.";return}
+  if(!rolled()){fields.die1.value=String(1+Math.floor(Math.random()*6));fields.die2.value=String(1+Math.floor(Math.random()*6))}
+  notice.textContent="";refreshOutcome();submit(null)
+ }
+ const repeated=()=>D.view(base.state).attempts.has(JSON.stringify([val("a"),val("b"),val("request"),val("request")==="join-war"?val("opponent")||null:null]));
  function refreshOutcome(){
-  if(!base||action!=="negotiate"||!outcomeBox||!fields.method)return;
-  const r=rollResult(),accepted=["agreement","enthusiastic-agreement"].includes(r.outcome)||r.outcome==="counteroffer"&&checked("acceptCounteroffer");
-  outcomeBox.replaceChildren();
-  outcomeBox.append(el("strong",r.outcome?r.outcome.replaceAll("-"," ").replace(/^./,x=>x.toUpperCase()):r.validCirc?"Awaiting two D6 results":"Check modifiers"));
-  const fmt=n=>(n>=0?"+":"")+n;
-  outcomeBox.append(el("p",r.entries.map(([name,n])=>name+" "+fmt(n)).join(" · ")+" · Total modifier "+fmt(r.modifier)));
-  if(r.total!==null)outcomeBox.append(el("p",val("die1")+" + "+val("die2")+" "+fmt(r.modifier)+" = "+r.total));
-  if(!r.validCirc)outcomeBox.append(el("p","Select no more than three circumstances; do not combine shared threat and credible protection. Overwhelming force requires coercion."));
-  if(r.outcome)outcomeBox.append(el("p",accepted?"Agreement terms must be recorded before previewing.":r.outcome==="counteroffer"?"Decide whether to accept limited terms.":"Record the refusal; no agreement or participation is created."));
-  const thresholds=el("p","≤2 outraged refusal · 3–5 refusal · 6–8 counteroffer · 9–11 agreement · 12+ enthusiastic agreement");thresholds.className="dip-threshold";outcomeBox.append(thresholds);
-  if(fields.acceptCounteroffer)fields.acceptCounteroffer._row.hidden=r.outcome!=="counteroffer";
-  for(const k of ["terms","level","expires"])if(fields[k])fields[k]._row.hidden=!accepted;
-  if(fields.changedCircumstance){const key=JSON.stringify([val("a"),val("b"),val("request"),val("request")==="join-war"?val("opponent")||null:null]);fields.changedCircumstance._row.hidden=!D.view(base.state).attempts.has(key)}
+  if(!base||!outcomeBox)return;const r=rollResult(),sum=r.modifier;outcomeBox.replaceChildren();
+  if(!r.validCirc)outcomeBox.append(el("strong","Too many reasons"),el("p",PICK_THREE));
+  else if(!r.outcome){
+   const n=[0,0,0];for(let a=1;a<=6;a++)for(let b=1;b<=6;b++){const o=D.diceOutcome(a+b+sum);n[o.endsWith("refusal")?2:o==="counteroffer"?1:0]++}
+   const pct=k=>Math.round(n[k]*100/36)+"%";outcomeBox.append(el("strong",pct(0)+" yes, "+pct(1)+" counteroffer, "+pct(2)+" no"))
+  }else outcomeBox.append(el("strong",({"outraged-refusal":"Outraged refusal (goodwill falls by 1)",refusal:"Refusal",counteroffer:"Counteroffer: yes, on limited terms",agreement:"Agreement","enthusiastic-agreement":"Enthusiastic agreement (goodwill rises by 1)"})[r.outcome]));
+  if(r.validCirc&&val("method")==="dice"){
+   outcomeBox.append(el("p",(r.total===null?"2D6 ":val("die1")+" + "+val("die2")+" ")+signed(sum)+(r.total===null?"":" = "+r.total)+" · "+r.entries.filter((x,i)=>x[1]||i<2).map(([k,n])=>k+" "+signed(n)).join(" · ")));
+   if(r.total===null)outcomeBox.append(el("p","9 or more is a yes, 6 to 8 a counteroffer.","dip-threshold"))
+  }
+  if(r.outcome==="counteroffer"){const accept=btn("Accept the limited terms",()=>submit(true),"primary"),decline=btn("Decline",()=>submit(false));accept.id="dip-accept";decline.id="dip-decline";accept.disabled=decline.disabled=wasLocked;const p=el("div",undefined,"command-actions-row");p.append(accept,decline);outcomeBox.append(p)}
+  rollButton.textContent=rolled()?"Show the result":"Roll the dice";rollButton.hidden=r.outcome==="counteroffer";fields.changedCircumstance._row.hidden=!repeated()
  }
- function stage(t){const h=el("h3",t);h.className="dip-stage";body.append(h)}
+ function relationsList(s,a){
+  const v=D.view(s),box=el("div",undefined,"dip-relations"),groups=[["At war",[]],["Allied",[]],["Passage or supplies",[]]];
+  for(const f of s.factions)if(f!==a){const st=D.political(s,a,f),mine=permission(s,a,f),theirs=permission(s,f,a),has=p=>p&&(p.transit||p.supply);if(st==="hostile")groups[0][1].push([f,""]);else if(st==="allied")groups[1][1].push([f,""]);else if(has(mine)||has(theirs)){const what=p=>[p.transit?"passage":"",p.supply?"supplies":""].filter(Boolean).join(" and ");groups[2][1].push([f,[has(mine)?"gives "+what(mine):"",has(theirs)?"gets "+what(theirs):""].filter(Boolean).join(", ")])}}
+  for(const [title,list] of groups){if(!list.length)continue;const p=el("div",undefined,"dip-relation");p.append(el("strong",title));for(const [f,note] of list){const g=v.attitude(a,f),b=btn(f+(note?" ("+note+")":""),()=>render({a,b:f}),"chip");b.title="Goodwill "+signed(g);b.disabled=wasLocked;p.append(b)}box.append(p)}
+  if(!box.children.length)box.append(el("p","No wars, alliances or agreements.","subtle"));return box
+ }
+ function renderProfiles(){
+  const open=profiles.open;profiles.replaceChildren();profiles.hidden=!base;if(!base)return;const s=(shown??base).state,f=val("b"),p=D.profile(f),st=D.standing(s,f);profiles.open=open;
+  profiles.append(el("summary","About "+f));const box=el("section",undefined,"dip-profile");
+  box.append(el("p",p.alignment+" · "+p.ambition),el("p","Fears: "+p.fear),el("p","Leans towards: "+p.affinity),el("p","Resents: "+p.grievance),el("p",(st.patrons.length?st.patrons.map(x=>st.status+" of "+x.faction).join(", ")+" · ":"")+"Holds "+st.retained+" of its "+st.home+" opening settlements"),el("small",p.note));profiles.append(box)
+ }
  function render(keep={}){
-  body.replaceChildren();notice.textContent="";fields={};checks=[];outcomeBox=null;
-  if(!base){profiles.replaceChildren();return}
-  const s=base.state,v=D.view(s),factions=s.factions.map(f=>[f,f]),retained=k=>keep[k],f=hooks.faction(context);
-  const rerender=()=>{let a={};for(const [k,n] of Object.entries(fields))a[k]=n.type==="checkbox"?n.checked:n.value;for(const c of checks)a["circ:"+c.key]=c.input.checked;render(a)};
-  if(action==="end"){
-   select("agreement","Active agreement",v.agreements.filter(a=>a.status==="active").map(a=>[a.id,a.a+" → "+a.b+" · "+D.requests[a.type].label]),retained("agreement"));
-   tick("breach","Treat this as breach of agreement (−2 goodwill)").checked=!!retained("breach");
-   input("evidence","Termination / breach rationale",retained("evidence")??"","textarea");renderProfiles();return
-  }
-  if(action==="negotiate")stage("1. Proposal and circumstances");
-  select("a",action==="incident"?"Faction A":"Proposer",factions,retained("a")??base.actor??"Lindon",rerender);
-  select("b",action==="incident"?"Faction B":"Recipient",factions.filter(x=>x[0]!==val("a")),retained("b")??f??"Dorwinion",rerender);
-  if(action==="incident"){
-   select("change","Goodwill change",[-2,-1,0,1,2].map(x=>[x,String(x)]),retained("change")??0);
-   input("evidence","Incident / event and rationale",retained("evidence")??"","textarea");renderProfiles();return
-  }
-  select("request","Proposal",Object.entries(D.requests).map(([k,r])=>[k,r.label+" ("+(r.mod>0?"+":"")+r.mod+")"]),retained("request")??"passage",rerender);
-  if(val("request")==="join-war")select("opponent","Opponent of intervention",factions.filter(x=>![val("a"),val("b")].includes(x[0])),retained("opponent")??"Mordor");
-  tick("coercion","Coercion / ultimatum (+1 leverage, −1 goodwill)").checked=!!retained("coercion");
-  const cbox=el("div");cbox.className="dip-circumstances";cbox.append(el("h3","Relevant circumstances (maximum three, no double-counting)"));
-  for(const [k,n] of Object.entries(D.circumstances)){let l=el("label"),c=el("input");c.type="checkbox";c.id="dip-circ-"+k;c.checked=!!retained("circ:"+k);checks.push({key:k,input:c});l.title=circumstancesHelp[k];c.setAttribute("aria-label",k+": "+circumstancesHelp[k]);l.append(c,el("span",k.replaceAll("-"," ")+" ("+(n>0?"+":"")+n+")"),el("small",circumstancesHelp[k]));cbox.append(l)}body.append(cbox);
-  stage("2. Resolve the proposal");
-  select("method","Resolution method",[["dice","2D6 (optional referee roll)"],["direct","Direct referee decision"]],retained("method")??mode,rerender);mode=val("method");
-  if(mode==="dice"){
-   const d1=input("die1","First D6",retained("die1")??"","number"),d2=input("die2","Second D6",retained("die2")??"","number");for(const n of [d1,d2]){n.min="1";n.max="6";n.step="1"}
-   body.append(btn("Roll two D6",()=>{if(d1.value||d2.value){notice.textContent="Use the recorded dice for this proposal; clear both only to correct an entry.";return}d1.value=String(1+Math.floor(Math.random()*6));d2.value=String(1+Math.floor(Math.random()*6));notice.textContent="Dice recorded. Review the result, then preview and commit.";refreshOutcome()}))
-  }else select("direct","Referee outcome",["outraged-refusal","refusal","counteroffer","agreement","enthusiastic-agreement"].map(x=>[x,x.replaceAll("-"," ")]),retained("direct")??"agreement");
-  outcomeBox=el("div");outcomeBox.className="dip-outcome";outcomeBox.setAttribute("role","status");body.append(outcomeBox);stage("3. Record decision");
-  tick("acceptCounteroffer","If counteroffer, accept the explicitly limited terms below").checked=!!retained("acceptCounteroffer");
-  input("terms","Agreement / conditional terms (required if accepted)",retained("terms")??"","textarea");
-  select("level","Participation commitment",D.levels.map((x,i)=>[i,i+" · "+x]),retained("level")??0);
-  input("expires","Review at campaign turn (optional; not automatic expiry)",retained("expires")??"","number");
-  input("changedCircumstance","Material change since prior attempt (required on repeat)",retained("changedCircumstance")??"","textarea");
-  input("evidence","Referee rationale / circumstances",retained("evidence")??"","textarea");
-  renderProfiles();for(const n of Object.values(fields)){n.addEventListener("input",refreshOutcome);n.addEventListener("change",refreshOutcome)}for(const c of checks)c.input.addEventListener("change",refreshOutcome);refreshOutcome();
+  body.replaceChildren();notice.textContent="";fields={};checks=[];outcomeBox=null;if(!base){profiles.hidden=true;return}
+  const s=base.state,v=D.view(s),factions=s.factions.map(f=>[f,f]),retained=k=>keep[k];
+  const state=()=>{let a={};for(const [k,n] of Object.entries(fields))a[k]=n.type==="checkbox"?n.checked:n.value;for(const c of checks)a["circ:"+c.key]=c.input.checked;return a},rerender=()=>render(state());
+  select("a","Speaking for",factions,retained("a")??base.actor??"Lindon",()=>{hooks.speaker?.(val("a"));rerender()});const a=val("a");
+  body.append(relationsList(s,a));
+  select("b","Talking to (or click them on the map)",factions.filter(x=>x[0]!==a),retained("b")??hooks.faction(context)??"Dorwinion",()=>render({a,b:val("b")}));const b=val("b"),status=D.political(s,a,b);
+  const line=el("p",({hostile:"At war",allied:"Allied",neutral:"Neutral"})[status]+" · goodwill "+signed(v.attitude(a,b))+" ("+D.attitudes[v.attitude(a,b)+2].toLowerCase()+")","dip-status");body.append(line);
+  const options=offers(s,a,b);select("request","Proposal",options.map(k=>[k,label(k)+" ("+signed(D.requests[k].mod)+")"]),retained("request"),rerender);const request=val("request");
+  if(request==="join-war"){const foes=s.factions.filter(f=>f!==a&&f!==b),mine=foes.filter(f=>D.political(s,a,f)==="hostile"&&D.political(s,b,f)!=="hostile");select("opponent","Against",(mine.length?mine:foes).map(f=>[f,f]),retained("opponent")??"Mordor",rerender)}
+  body.append(el("p",effect(request,a,b,val("opponent")),"dip-effect"));
+  input("changedCircumstance","You proposed this before. What has changed since?",retained("changedCircumstance")??"");
+  const reasons=el("details",undefined,"dip-reasons"),picked=()=>checks.filter(c=>c.input.checked).length+(checked("coercion")?1:0),sum=el("summary"),title=()=>{sum.textContent="Reasons that change the odds"+(picked()?" ("+picked()+" chosen)":" (optional)")};reasons.append(sum);reasons.open=!!retained("reasonsOpen")||Object.keys(D.circumstances).some(k=>retained("circ:"+k))||!!retained("coercion");
+  const grid=el("div",undefined,"dip-circumstances"),tick=(id,text,help,on)=>{let l=el("label"),c=el("input");c.type="checkbox";c.id=id;c.checked=!!on;l.title=help;c.setAttribute("aria-label",text+": "+help);l.append(c,el("span",text),el("small",help));grid.append(l);return c};
+  fields.coercion=tick("dip-coercion","Threaten them (+1)","Always costs 1 goodwill. Needed for overwhelming force.",retained("coercion"));
+  for(const [k,n] of Object.entries(D.circumstances))checks.push({key:k,input:tick("dip-circ-"+k,k.replaceAll("-"," ").replace(/^./,x=>x.toUpperCase())+" ("+signed(n)+")",circumstancesHelp[k],retained("circ:"+k))});
+  reasons.append(el("p","Up to three, plus a threat.","subtle"),grid);body.append(reasons);
+  outcomeBox=el("div",undefined,"dip-outcome");outcomeBox.setAttribute("role","status");body.append(outcomeBox);
+  rollButton=btn("Roll the dice",roll,"primary big");rollButton.id="dip-roll";body.append(rollButton);
+  const own=el("details",undefined,"dip-own");own.append(el("summary","Use your own dice, or decide it yourself"));own.open=retained("method")==="direct"||!!retained("ownOpen");const holder=el("div",undefined,"dip-own-fields");own.append(holder);
+  select("method","How",[["dice","My own 2D6"],["direct","I decide"]],retained("method")??"dice",()=>render({...state(),ownOpen:true}),holder);
+  if(val("method")==="direct")select("direct","Answer",["agreement","enthusiastic-agreement","counteroffer","refusal","outraged-refusal"].map(x=>[x,x.replaceAll("-"," ").replace(/^./,c=>c.toUpperCase())]),retained("direct"),null,holder);
+  for(const [k,t] of [["die1","First die"],["die2","Second die"]]){const d=input(k,t,retained(k)??"","number",holder);d.min="1";d.max="6";d.step="1";d._row.hidden=val("method")==="direct"}
+  input("terms","Terms or notes (optional)",retained("terms")??"","text",holder);
+  const show=btn("Show the result",()=>submit(null));show.id="dip-preview";holder.append(show);body.append(own);
+  const change=el("div",undefined,"command-actions-row"),relation=(text,to,why)=>{const x=btn(text,()=>preview({kind:"relation",reason:"Browser diplomacy",a,b,relation:to,evidence:"Referee: "+why}));x.id="dip-"+to;change.append(x)};
+  if(status!=="hostile")relation("Declare war on "+b,"hostile",a+" declares war on "+b);
+  if(status==="allied"&&!v.agreements.some(x=>x.status==="active"&&x.type==="alliance"&&[x.a,x.b].includes(a)&&[x.a,x.b].includes(b)))relation("End the alliance","neutral",a+" ends its alliance with "+b);
+  body.append(change);
+  title();const watch=()=>{title();refreshOutcome()};for(const n of [...Object.values(fields),...checks.map(c=>c.input)]){n.addEventListener("input",watch);n.addEventListener("change",watch)}
+  renderProfiles();refreshOutcome();lock()
  }
- function build(){
-  let e={kind:"diplomacy",action,reason:"Browser diplomacy: "+action,evidence:val("evidence").trim()};
-  if(action==="end"){e.agreement=val("agreement");e.breach=checked("breach")}
-  else{e.a=val("a");e.b=val("b");if(action==="incident")e.change=Number(val("change"));
-   else Object.assign(e,{request:val("request"),opponent:val("opponent")||null,coercion:checked("coercion"),circumstances:checks.filter(c=>c.input.checked).map(c=>c.key),method:val("method"),dice:val("method")==="dice"?[Number(val("die1")),Number(val("die2"))]:null,direct:val("method")==="direct"?val("direct"):null,acceptCounteroffer:checked("acceptCounteroffer"),terms:val("terms").trim(),level:Number(val("level")),expires:val("expires").trim()===""?null:Number(val("expires")),changedCircumstance:val("changedCircumstance").trim()})
-  }
-  if(action==="negotiate"){const r=rollResult(),accepted=["agreement","enthusiastic-agreement"].includes(r.outcome)||r.outcome==="counteroffer"&&e.acceptCounteroffer;if(!accepted){e.terms="";e.level=0;e.expires=null}if(r.outcome!=="counteroffer")e.acceptCounteroffer=false}
-  e.result=D.preview(base.state,e);return e
- }
- function submit(){try{notice.textContent="";if(!base||base.actor!==null||hooks.pending())throw Error("Use Referee control and finish any existing preview.");const e=build();hooks.preview(e)}catch(e){notice.textContent=e.message}}
  function renderRecord(){
-  record.replaceChildren();if(!shown)return;const s=shown.state,v=D.view(s),rs=D.reviews(s);record.append(el("h3","Diplomatic reviews ("+rs.length+")"));
-  const reviewList=el("div");reviewList.className="dip-scroll";if(!rs.length)reviewList.append(el("p","No current review triggers. No compulsory monthly negotiation."));
-  for(const r of rs){let p=el("p",r.text);reviewList.append(p)}record.append(reviewList);
-  record.append(el("h3","Agreement register ("+v.agreements.filter(a=>a.status==="active").length+" active)"));
-  const list=el("div");list.className="dip-scroll";if(!v.agreements.length)list.append(el("p","No new agreements recorded. Opening alliances and permissions remain in force."));
-  for(const a of v.agreements.slice().reverse()){let p=el("section");p.className="dip-agreement";p.append(el("strong",a.a+" → "+a.b+" · "+D.requests[a.type].label),el("p",a.status+(a.conditional?" · conditional":"")+(a.coerced?" · coerced":"")+(a.reviewDue?" · REVIEW DUE":"")),el("p",a.terms),el("small","Turn "+a.turn+" · participation "+a.level+" · review "+(a.expires??"unscheduled")+(a.opponent?" · against "+a.opponent:"")));list.append(p)}record.append(list);
-  record.append(el("h3","Diplomatic journal"));let log=el("div");log.className="dip-scroll";
-  for(const e of s.events.filter(e=>e.kind==="diplomacy").slice().reverse().slice(0,40)){let p=el("p","Turn "+e.turn+" · "+(e.action==="end"?e.agreement:e.a+" / "+e.b)+" · "+(e.result.outcome??e.action)+" · goodwill "+e.result.attitudeAfter+" · "+e.evidence);log.append(p)}if(!log.children.length)log.append(el("p","No decisions recorded."));record.append(log);
+  record.replaceChildren();if(!shown)return;const s=shown.state,v=D.view(s),live=v.agreements.filter(a=>a.status==="active"),fold=(title)=>{const d=el("details",undefined,"dip-fold");d.append(el("summary",title));record.append(d);return d};
+  const name=a=>D.requests[a.type].label;
+  record.append(el("h3","Agreements made in play ("+live.length+")"));if(!live.length)record.append(el("p","None yet. Alliances and rights from the opening are in the list at the top.","subtle"));
+  for(const a of live.slice().reverse()){let p=el("section",undefined,"dip-agreement");p.append(el("strong",a.a+" and "+a.b+": "+(PROPOSALS.includes(a.type)?label(a.type):name(a)+" (a record only)")),el("p",a.terms+(a.opponent?" · against "+a.opponent:"")+(a.reviewDue?" · REVIEW DUE":"")));
+   const end=(text,breach)=>{const x=btn(text,()=>preview({kind:"diplomacy",action:"end",agreement:a.id,breach,reason:"Browser diplomacy: end",evidence:"Referee: "+(breach?"agreement broken":"agreement ended")}));x.className="dip-end";return x},row=el("div",undefined,"command-actions-row");row.append(end("End it",false),end("Break it (goodwill falls by 2)",true));p.append(row);record.append(p)}
+  const notable=D.reviews(s).filter(r=>r.kind!=="border");if(notable.length){const d=fold("Worth a look ("+notable.length+")");for(const r of notable.slice(0,40))d.append(el("p",r.text))}
+  const g=fold("Change goodwill by ruling"),n=el("select"),why=el("input");n.id="dip-change";why.id="dip-evidence";why.placeholder="What happened";for(const x of [2,1,-1,-2]){const o=el("option",signed(x));o.value=String(x);n.append(o)}n.value="1";
+  const post=btn("Change goodwill between the two factions above",()=>{if(!why.value.trim()){notice.textContent="Say what happened first.";return}preview({kind:"diplomacy",action:"incident",a:val("a"),b:val("b"),change:Number(n.value),reason:"Browser diplomacy: incident",evidence:why.value.trim()})});post.id="dip-incident";g.append(n,why,post);
+  const events=s.events.filter(e=>e.kind==="diplomacy").slice().reverse(),log=fold("History ("+events.length+")");
+  for(const e of events.slice(0,40)){const x=e.action==="end"?v.agreements.find(a=>a.id===e.agreement):e;log.append(el("p","Turn "+e.turn+" · "+x.a+" and "+x.b+" · "+(e.action==="end"?(e.breach?"broke ":"ended ")+name(x):e.action==="incident"?"goodwill changed: "+e.evidence:D.requests[e.request].label+": "+e.result.outcome.replaceAll("-"," "))+" · goodwill now "+signed(e.result.attitudeAfter)))}
+  if(!events.length)log.append(el("p","Nothing yet."));lock()
  }
+ function lock(){const all=[...body.querySelectorAll("input,select,button,textarea"),...record.querySelectorAll("input,select,button")];for(const n of all)n.disabled=wasLocked}
  function update(w,active,sel,pending){
-  const changed=w!==base;const refresh=active!==shown;base=w;shown=active;context=sel;
-  if(changed)render();else if(refresh)renderProfiles();
+  const changed=w!==base,refresh=active!==shown,moved=JSON.stringify(sel??null)!==JSON.stringify(context??null);wasLocked=!w||w.actor!==null||pending;base=w;shown=active;context=sel;
+  if(changed)render(w?{a:val("a")||undefined,b:val("b")||undefined}:{});
+  else if(refresh)renderProfiles();
   if(changed||refresh)renderRecord();
-  localPreview.replaceChildren();if(w&&active!==w&&active?.state.events.at(-1)?.kind==="diplomacy"){localPreview.append(el("h3","UNCOMMITTED DIPLOMATIC DECISION"),el("p","Review the shared preview below the workspaces. Commit or cancel there."))}
-  const locked=!w||w.actor!==null||pending;actions.disabled=locked;use.disabled=locked||!sel;submitButton.disabled=locked;for(const n of body.querySelectorAll("input,select,button,textarea"))n.disabled=locked;
-  if(w?.actor!==null&&w)notice.textContent="Switch to Referee to adjudicate both parties.";
+  // Inspecting a faction, army, settlement or hex on the map makes its owner the other party.
+  if(moved&&w&&!pending&&!val("die1")){const f=hooks.faction(sel);if(f&&f!==val("a")&&f!==val("b")&&w.state.factions.includes(f))render({a:val("a"),b:f})}
+  localPreview.replaceChildren();if(w&&active!==w&&["diplomacy","relation"].includes(active?.state.events.at(-1)?.kind))localPreview.append(el("p","UNCOMMITTED: approve or cancel this decision below the map.","notice"));
+  lock();if(w&&w.actor!==null)notice.textContent="Switch Control to Referee to speak for both sides."
  }
  // Open the form already filled in, e.g. passage for a march planned on the campaign panel.
- function preset(a,b,request){action="negotiate";actions.value=action;render({a,b,request})}
+ function preset(a,b,request){render({a,b,request});hooks.speaker?.(a)}
  return {update,build,submit,preset};
 }
-root.EVSDiplomacy=Object.freeze({create,calculate});
+// The decision in plain words, shown above the journal details in the shared preview.
+function describe(e){
+ if(e.kind==="relation")return {hostile:e.a+" and "+e.b+" will be at war.",neutral:e.a+" and "+e.b+" will no longer be allied.",allied:e.a+" and "+e.b+" will be allied."}[e.relation];
+ const g=e.result?.attitudeAfter,mood=g===undefined?"":" Goodwill will be "+(g>0?"+":"")+g+".";
+ if(e.action==="incident")return "Goodwill between "+e.a+" and "+e.b+" changes."+mood;
+ if(e.action==="end")return (e.breach?"The agreement is broken.":"The agreement ends.")+mood;
+ const yes=e.result.agreement;return e.b+(yes?" agrees to ":" turns down ")+e.a+"'s proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,e.a,e.b,e.opponent):" Nothing changes between them.")+mood
+}
+root.EVSDiplomacy=Object.freeze({create,describe,calculate,PROPOSALS});
 })(globalThis);

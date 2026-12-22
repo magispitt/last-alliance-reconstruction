@@ -98,7 +98,8 @@ function status(w,o,{routes=false}={}){
  const start=s.genesis.calendarStart,monthIndex=eta===null||!start?null:start.month-1+s.turn+eta-1,etaDate=eta===null?null:monthIndex===null?`turn ${s.turn+eta-1}`:`${["January","February","March","April","May","June","July","August","September","October","November","December"][monthIndex%12]} ${start.era??"S.A."} ${start.year+Math.floor(monthIndex/12)}`;
  return {arrived,total:rows.length,rows,eta,etaDate,network:n?.activated?"Active supply network":n?"Supply construction / commissioning":o.autoNetwork||L.requiresInfrastructure(w,o)?"No approved network":"Local / route supply",pendingNetwork:!o.paused&&o.autoNetwork&&!n};
 }
-function advance(w,{passes=3,budget=120,untilDay=null}={}){
+// allowShort: the referee accepts this month's hunger, so the ration hold does not stop the month.
+function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
  editable(w);assert(Number.isSafeInteger(passes)&&passes>=1&&passes<=5,"Invalid preview pass limit");
  const initial=contacts(w)[0];const done=initial&&settledAt(w,initial);
  if(done)return {next:w,contact:null,settled:{hex:initial.hex,battleId:done.id},stop:true,stopReason:`A strategic decision is required: the battle at ${initial.hex} (${done.id}) is settled but both sides are still in the hex. Choose what happens after the battle (step the side that lost the field back with After the battle), or reserve a new battle.`,advanced:false,commands:0,results:[],issues:[],risk:[]};
@@ -116,7 +117,7 @@ function advance(w,{passes=3,budget=120,untilDay=null}={}){
   // A physical supply/construction delay can resolve in a paid future month;
   // a missing authorization, target or explicit transport decision cannot.
   if(r.issues.some(i=>/Attack requires an explicit hostile relationship|Objective or reinforcement army no longer exists|Hardware transport needs explicit evidence|participant missing or changed ownership|No safe retreat hex|Muster blocked:|No permitted route|Military passage denied/i.test(i))){stopReason="A strategic decision is required; review blockers, resolve the issue or pause the affected operation.";break;}
-  if(!r.stop){stopReason=null;break;}
+  if(!r.stop||allowShort&&/^Ration deficit/.test(r.stopReason??"")){stopReason=null;break;}
   stopReason=r.stopReason??"Logistics preview stopped";
   if(!r.commands||!stopReason.startsWith("Logistics preview action limit"))break;
  }
@@ -125,13 +126,13 @@ function advance(w,{passes=3,budget=120,untilDay=null}={}){
  const R=E.module("./reconnaissance.cjs");
  // A contact later in the month must not hide an earlier first sighting: cut the month at the sighting.
  if(contact&&untilDay===null){const cday=Math.max(0,...next.state.groups.filter(g=>g.hex===contact.hex).map(g=>g.clock??g.marchDays)),probe=R.month(next,S(),{untilDay:cday}),hit=probe.fresh.filter(x=>x.first&&x.hostile&&x.day<cday).sort((a,b)=>a.day-b.day)[0];
-  if(hit){const cut=advance(w,{passes,budget,untilDay:hit.day});if(cut.spotted?.length&&!cut.contact)return cut}
+  if(hit){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort});if(cut.spotted?.length&&!cut.contact)return cut}
   // No earlier sighting: commit the reconnaissance through the contact day (same-day sightings included).
   next={...next,recon:probe.recon}}
  if(untilDay!==null){const stopDay=contact?Math.min(untilDay,Math.max(0,...next.state.groups.filter(g=>g.hex===contact.hex).map(g=>g.clock??g.marchDays))):untilDay,m=R.month(next,S(),{untilDay:stopDay});next={...next,recon:m.recon};const seen=m.fresh.filter(x=>x.first&&x.hostile);
   return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:true,stopReason:stopReason??(seen.length?`Enemy spotted on march day ${untilDay}: `+seen.map(x=>`${x.observer} (${x.by}) saw ${x.target} of ${x.owner}`).join("; ")+". Choose to intercept, evade, hold or carry on.":null),spotted:seen,spottedDay:untilDay,advanced:false,attempts};}
  if(!stopReason&&!contact){const probe=R.month(next,S()),hit=probe.fresh.filter(x=>x.first&&x.hostile).sort((a,b)=>a.day-b.day)[0];
-  if(hit&&hit.day<w.state.rules.monthDays){const cut=advance(w,{passes,budget,untilDay:hit.day});if(cut.spotted?.length&&!cut.contact)return cut;}}
+  if(hit&&hit.day<w.state.rules.monthDays){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort});if(cut.spotted?.length&&!cut.contact)return cut;}}
  if(!stopReason){try{next=E.order(next,{kind:"end-month",reason:"Browser month preview after standing operations"});for(const o of C.data(next).operations.filter(o=>(o.finiteMarch||o.deployment)&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": expedition completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
  return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:!!stopReason,stopReason,advanced:next.state.turn>w.state.turn,attempts};
 }
@@ -139,16 +140,19 @@ function advance(w,{passes=3,budget=120,untilDay=null}={}){
 // referee: an arrival, actual hostile contact, a strategic decision, a genuine blocker, no active
 // orders left, or the month limit. Each month is the same audited advance a single click makes;
 // the whole run is one preview the referee commits or cancels (Undo and saves are unchanged).
-function run(w,{maxMonths=12,budget=120}={}){
+// idleMonth: with no orders under way, let one month pass instead of stopping at once.
+// watchFood: stop when an army goes hungry, or would before the month is out.
+function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFood=false}={}){
  editable(w);assert(Number.isSafeInteger(maxMonths)&&maxMonths>=1&&maxMonths<=60,"Run length must be 1-60 months");
  let cur=w,months=0,commands=0,event=null,prevMonth=w;const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused).map(o=>[o.id,status(w,o)?.arrived??0]));
  while(!event){
-  const active=C.data(cur).operations.filter(o=>!o.paused);if(!active.length){event={kind:"idle",text:"No active orders remain."};break}
-  const r=advance(cur,{budget});commands+=r.commands;
+  const active=C.data(cur).operations.filter(o=>!o.paused);if(!active.length&&(!idleMonth||months)){event={kind:"idle",text:idleMonth?(w.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A month passed. No orders are under way."):"No active orders remain."};break}
+  const hungry=new Set(cur.state.groups.filter(g=>g.lastSupply?.deficit>0).map(g=>g.id)),r=advance(cur,{budget,allowShort});commands+=r.commands;
   monthly.push({turn:cur.state.turn,date:date(cur.state,cur.state.turn),advanced:r.advanced,results:r.results,issues:r.issues,stopReason:r.stopReason});
   cur=r.next;
   if(r.contact){let cls="";try{const e=encounter(cur,r.contact.hex);cls=e.classification?` ${e.classification.label}${e.classification.system?" ("+e.classification.system+")":""}: ${e.classification.explanation}`:" Needs a referee ruling: "+e.unresolved.join("; ")+"."}catch{}event={kind:"contact",hex:r.contact.hex,groups:r.contact.groups,text:"Hostile contact at "+r.contact.hex+"."+cls+" Resolve it on the battle desk."};break}
   if(!r.advanced&&r.spotted?.length){event={kind:"spotted",day:r.spottedDay,text:r.stopReason};break}
+  if(!r.advanced&&watchFood&&/^Ration deficit/.test(r.stopReason??"")){event={kind:"shortage",text:"Food would run out before the month ends."};break}
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
   months++;
   // P10: a side first spotting a hostile formation may want to change orders or stance.
@@ -158,6 +162,7 @@ function run(w,{maxMonths=12,budget=120}={}){
   const arrived=C.data(cur).operations.filter(o=>!o.paused).map(o=>({o,p:status(cur,o)})).filter(({o,p})=>p&&p.arrived===p.total&&p.total>0&&(arrivedBefore.get(o.id)??0)<p.total);
   if(done.length||arrived.length){event={kind:"arrival",text:[...done,...arrived.map(({o})=>o.name+": all formations at objective.")].join(" ")};break}
   for(const o of C.data(cur).operations.filter(o=>!o.paused))arrivedBefore.set(o.id,status(cur,o)?.arrived??0);
+  const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!hungry.has(g.id)):[];if(starved.length){event={kind:"shortage",text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
   if(months>=maxMonths){event={kind:"limit",text:"Ran "+months+" month(s) without an arrival, contact or blocker."};break}
  }
  return {next:cur,months,commands,event,monthly,contact:event.kind==="contact"?{hex:event.hex,groups:event.groups}:null,from:date(w.state,w.state.turn),to:date(cur.state,cur.state.turn)};
@@ -337,12 +342,12 @@ function spotted(a,b){
   out.push({observer:f,target:id,owner:x.owner,level:x.level,first:!old,hostile:kind==="hostile",text:`${f} spotted ${x.level>=2?x.name:"a formation"} of ${x.owner} (${R.LEVELS[x.level]}, ${x.size} people) ${where}.`})}}
  return out.sort((p,q)=>Number(q.hostile)-Number(p.hostile)||p.observer.localeCompare(q.observer)||p.target.localeCompare(q.target));
 }
-function runSummary(w,r){
- const head={spotted:"Enemy spotted",arrival:"Arrival",contact:"Hostile contact",decision:"Decision needed",blocker:"Stopped by a blocker",idle:"Nothing left to run",limit:"Month limit reached"}[r.event.kind];
- const lines=[/^Enemy spotted/.test(r.event.text)?r.event.text:`${head}: ${r.event.text}`,`Ran ${r.months} month(s), ${r.from} to ${r.to}; ${r.commands} strategic order(s).`];
- for(const m of r.monthly){const moves=m.results.filter(x=>/Marched|Reached|expedition completed|Established|Shared calendar/.test(x));lines.push("",`${m.date}${m.advanced?"":" (not completed)"}:`,...moves.slice(0,8),...(moves.length>8?[`… ${moves.length-8} more`]:[]));if(!m.advanced&&m.stopReason)lines.push("Stopped: "+m.stopReason,...m.issues.slice(-6));const hostile=(m.intel??[]).filter(x=>x.hostile);if(hostile.length)lines.push(...hostile.slice(0,5).map(x=>"Intelligence: "+x.text),...(hostile.length>5?[`… ${hostile.length-5} more hostile report(s) in Intelligence`]:[]))}
+function runSummary(w,r,{done=false}={}){
+ const head={spotted:"Enemy spotted",arrival:"Arrival",contact:"Hostile contact",decision:"Decision needed",blocker:"Stopped by a blocker",idle:done?"Orders":"Nothing left to run",shortage:"Food shortage",limit:"Month limit reached"}[r.event.kind];
+ const lines=[done||/^Enemy spotted/.test(r.event.text)?r.event.text:`${head}: ${r.event.text}`,done?(r.months?`${r.from} to ${r.to}.`:`Still ${r.to}.`):`Ran ${r.months} month(s), ${r.from} to ${r.to}; ${r.commands} strategic order(s).`];
+ for(const m of r.monthly){const moves=m.results.filter(x=>/Marched|Reached|expedition completed|Established|Shared calendar/.test(x));if(done&&!moves.length&&m.advanced)continue;if(!done||moves.length)lines.push("",`${m.date}${m.advanced?"":done?"":" (not completed)"}:`,...moves.slice(0,8),...(moves.length>8?[`… ${moves.length-8} more`]:[]));if(!m.advanced&&m.stopReason&&!done)lines.push("Stopped: "+m.stopReason,...m.issues.slice(-6));const hostile=(m.intel??[]).filter(x=>x.hostile);if(hostile.length)lines.push(...hostile.slice(0,5).map(x=>"Intelligence: "+x.text),...(hostile.length>5?[`… ${hostile.length-5} more hostile report(s) in Intelligence`]:[]))}
  for(const o of C.data(r.next).operations.filter(o=>!o.paused)){const p=status(r.next,o);if(p)lines.push(`${o.name}: ${p.arrived}/${p.total} formations at objective`)}
- lines.push("","Commit to accept every month of this run, or cancel to discard it."+(r.contact?" Committing opens the battle desk.":""));
+ if(!done)lines.push("","Commit to accept every month of this run, or cancel to discard it."+(r.contact?" Committing opens the battle desk.":""));
  return lines.join("\n");
 }
 function summary(w,r){

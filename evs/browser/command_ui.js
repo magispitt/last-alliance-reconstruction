@@ -121,7 +121,7 @@ function create(host,ctx){
   box.append(append(node("div",undefined,"army-head"),append(node("div"),node("h3",nameOf(g.id)),node("p",g.owner+" · at "+placeOf(g.hex),"subtle")),back));
   const m=node("div",undefined,"metrics");for(const [k,v] of [["Ready troops",fmt(readyOf(g.id))],["Food",({ok:"Fed",low:"Running low",out:"Short",none:"Not needed",unknown:"Unknown"})[st?.level]??"Unknown"],["Marching days left this month",left]])m.append(append(node("div",undefined,"metric"),node("strong",v),node("span",k)));box.append(m);
   if(st&&["low","out"].includes(st.level))box.append(node("p",st.label,"notice"));
-  if(o){const p=append(node("p",undefined,"army-order"),node("strong",(o.kind==="attack"?"Attacking ":o.kind==="defend"?"Defending ":"Marching to ")+goalOf(o)),node("span"," Run the campaign to carry it out. "));if(w.actor===null)p.append(btn("Stop",()=>{const freed=C.release(w,[g.id]);let cur=freed.next;for(const n of root.EVSLogistics?.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);refreshPlan(cur,nameOf(g.id)+" stops and awaits orders.")}));box.append(p)}
+  if(o){const p=append(node("p",undefined,"army-order"),node("strong",(o.kind==="attack"?"Attacking ":o.kind==="defend"?"Defending ":"Marching to ")+goalOf(o)),node("span"," Continue to carry it out. "));if(w.actor===null)p.append(btn("Stop",()=>{const freed=C.release(w,[g.id]);let cur=freed.next;for(const n of root.EVSLogistics?.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);refreshPlan(cur,nameOf(g.id)+" stops and awaits orders.")}));box.append(p)}
   const own=here.filter(x=>x.owner===g.owner),rest=here.filter(x=>x.owner!==g.owner);
   if(own.length&&mine){const d=node("details",undefined,"army-stack"),n=node("summary",mv.with.size?members().length+" armies move together":own.length+" more "+g.owner+(own.length>1?" armies":" army")+" here");d.open=mv.withOpen===true;d.addEventListener("toggle",()=>{mv.withOpen=d.open});d.append(n);
    const changed=()=>{mv.withOpen=true;mv.fail=null;render()};if(own.length>1){const all=check("Move all of them together",own.every(x=>mv.with.has(x.id)),v=>{mv.with=new Set(v?own.map(x=>x.id):[]);changed()});all.children[0].disabled=pending;d.append(all)}
@@ -172,11 +172,13 @@ function create(host,ctx){
   const reserved=s.engagements.filter(e=>e.status==="reserved"),contacts=S.contacts(s),active=p.operations.filter(o=>!o.paused);
   const now=s.turn*s.rules.monthDays+(w.recon?.cursor??0),hostile=(a,b)=>s.relations.some(r=>(r.a===a&&r.b===b||r.a===b&&r.b===a)&&r.kind==="hostile");
   const sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?id:"a formation of "+x.owner));
+  const hungry=mdl()?.armySupply?s.groups.filter(g=>mdl().armySupply(g.id)?.level==="out"):[];
   let stage,text,action=null;
   if(reserved.length){stage="Result";text="Battle reserved at "+reserved.map(e=>e.hex).join(", ")+". Play it on the tabletop, then enter the result on the battle desk.";if(ctx.battles)action=["Open battle desk",ctx.battles]}
   else if(contacts.length){stage="Battle";text="Hostile contact at "+contacts.map(c=>c.hex).join(", ")+". The battle desk shows the encounter type, the brief and one-click reservation.";action=["Open battle desk",()=>ctx.contact(contacts[0])]}
-  else if(sighted.length){stage="Spotted";text="Enemy spotted: "+sighted.slice(0,3).join("; ")+(sighted.length>3?"; and "+(sighted.length-3)+" more":"")+". Intercept, evade or hold in Intelligence, or run on.";if(ctx.intel)action=["Respond in Intelligence",ctx.intel]}
-  else if(active.length){stage="Run";text=(active.length===1?"1 order is":active.length+" orders are")+" under way. Run until something happens (an arrival, a sighting, contact with the enemy or a problem), or give more orders first.";if(ctx.runToEvent)action=["Run to next event",ctx.runToEvent]}
+  else if(sighted.length){stage="Spotted";text="Enemy spotted: "+sighted.slice(0,3).join("; ")+(sighted.length>3?"; and "+(sighted.length-3)+" more":"")+". Intercept, evade or hold in Intelligence, or continue.";if(ctx.intel)action=["Respond in Intelligence",ctx.intel]}
+  else if(hungry.length){stage="Run";text=(hungry.length===1?nameOf(hungry[0].id)+" will":hungry.length+" armies will")+" run out of food this month. See why, and what to do about it.";action=["Open Supply",ctx.logistics]}
+  else if(active.length){stage="Run";text=(active.length===1?"1 order is":active.length+" orders are")+" under way. Continue until something happens (an arrival, a sighting, contact with the enemy or a food shortage), or give more orders first.";if(ctx.advance)action=["Continue",ctx.advance]}
   else{if(ctx.selectedArmy?.())return null;stage="Order";text="Give an order: click an army on the map, then Move army, then its destination."}
   const box=node("section",undefined,"next-step"),crumbs=node("p",undefined,"loop-steps");box.id="next-step";
   loop.forEach((x,i)=>{const b=node(x===stage?"strong":"span",x);crumbs.append(b);if(i<loop.length-1)crumbs.append(node("span"," › ","subtle"))});
@@ -188,16 +190,16 @@ function create(host,ctx){
   if(!referee){host.append(armyCard(s),node("p","Switch Control to Referee to run the campaign or grant passage.","subtle"));return}
   const nx=nextStep(s,p);if(nx)host.append(nx);
   host.append(armyCard(s));
-  const active=p.operations.filter(o=>!o.paused),outer=host,go=node("div",undefined,"command-actions-row"),orders=node("section",undefined,"standing-orders"),more=node("details",undefined,"more-orders");
+  const active=p.operations.filter(o=>!o.paused),outer=host,orders=node("section",undefined,"standing-orders"),more=node("details",undefined,"more-orders");
   more.id="more-orders";more.open=moreOpen;more.addEventListener("toggle",()=>{moreOpen=more.open});more.append(node("summary","More orders: groups of armies, reserves, supply lines, coalitions"));
-  outer.append(orders,go,more);renderMore(s,p,active,go,orders,more)
+  outer.append(orders,more);renderMore(s,p,active,orders,more)
  }
- function renderMore(s,p,active,go,orders,host){
+ function renderMore(s,p,active,orders,host){
   const qp=quickPanel(s);if(qp)host.append(qp);
   const ready=node("div",undefined,"command-overview");append(ready,node("div",active.length+" active operation(s)","command-stat"),node("div",p.operations.reduce((n,o)=>n+o.members.length,0)+" assignments","command-stat"),node("div","Turn "+s.turn,"command-stat"));host.append(ready);
-  const actions=node("div",undefined,"command-actions-row"),runAll=btn("Preview active operations",()=>run(),"primary");runAll.id="cc-preview";runAll.disabled=locked||!active.length;if(ctx.advance){const advance=btn("Next month",ctx.advance);advance.id="quick-advance";go.append(advance)}if(ctx.runToEvent){const run=btn("Run to next event",ctx.runToEvent,active.length?"primary":"");run.id="quick-run";run.disabled=locked||!active.length;run.title="Advance month after month until an arrival, hostile contact, decision or blocker; one preview to commit";go.append(run)}
+  const actions=node("div",undefined,"command-actions-row"),runAll=btn("Preview active operations",()=>run(),"primary");runAll.id="cc-preview";runAll.disabled=locked||!active.length;
   append(actions,runAll,btn("Review routes & blockers",()=>{cache={state:s,command:w.command,rows:C.report(w)};quickAnalysis=root.EVSPlay?new Map(p.operations.filter(o=>o.kind!=="mobilize"||o.deployment).map(o=>[o.id,root.EVSPlay.status(w,o,{routes:true})])):null;render()}),btn("Diplomacy",ctx.diplomacy),btn("Supply network",ctx.logistics));host.append(actions);
-  host.append(node("p","Operations persist across turns. The month preview executes active operations first. Enable Supply network automation to automatically provision and relay food. Actual rights, stocks and capacity remain authoritative.","subtle"));
+  host.append(node("p","Operations persist across turns. Continue carries out active operations. Actual rights, stocks and capacity remain authoritative.","subtle"));
   if(analysis&&!locked){let a=node("details",undefined,"command-result");a.open=true;a.append(node("summary","Latest operation preview / holds"),node("pre",C.summary(analysis)));host.append(a)}
   if(p.operations.length){let list=node("div",undefined,"command-operations"),old=node("details",undefined,"finished-orders");for(let o of p.operations){
     let card=node("article",undefined,"command-card"),head=node("div",undefined,"command-card-head"),title=node("div");append(title,node("strong",o.name),node("span",(o.deployment?"Mobilise & march":o.finiteMarch?"March":C.labels[o.kind])+(o.paused?" · Paused":" · Active"),"subtle"));append(head,title,btn(o.paused?"Resume":"Pause",()=>refreshPlan(C.pause(w,o.id,!o.paused),o.paused?"Operation resumed":"Operation paused")),btn("Remove",()=>{if(root.confirm("Remove this standing operation? Existing army movement and orders remain.")){let next=w;for(let n of root.EVSLogistics?.data(w).networks??[])if(n.operation===o.id)next=root.EVSLogistics.cancelNetwork(next,n.id);refreshPlan(C.remove(next,o.id),"Operation removed; associated network authorization cancelled") }}));card.append(head);
@@ -228,7 +230,7 @@ function create(host,ctx){
   const add=btn("Create standing operation",()=>{
     const ids=[...form.ids],target=form.target==="custom"?{type:"hex",id:form.custom.trim()}:{type:form.target.split(":")[0],id:form.target.slice(form.target.indexOf(":")+1)};
     const op=C.labels[form.kind],objective=target.type==="hex"?C.objectives(s).find(x=>x.id===target.id)?.name??target.id:target.id;
-    const next=C.add(w,{name:form.name.trim()||op+(form.kind==="mobilize"?" reserves":" — "+objective),kind:form.kind,ids,target,radius:Number(form.radius),autoLoad:form.autoLoad,recruits:Number(form.recruits)});form.ids.clear();form.name="";refreshPlan(next,"Standing operation created. Preview operations or advance the month.")
+    const next=C.add(w,{name:form.name.trim()||op+(form.kind==="mobilize"?" reserves":" — "+objective),kind:form.kind,ids,target,radius:Number(form.radius),autoLoad:form.autoLoad,recruits:Number(form.recruits)});form.ids.clear();form.name="";refreshPlan(next,"Standing operation created. Continue carries it out.")
    },"primary");add.id="cc-create";editor.append(add);host.append(editor);
   const co=node("details",undefined,"command-editor");co.append(node("summary","Configure coalitions (planning groups, not alliances)"));
   const cf=select("cc-coalition",[["","New coalition"],...p.coalitions.map(c=>[c.id,c.name])],coalitionId,v=>{coalitionId=v;let c=p.coalitions.find(x=>x.id===v);coalitionName=c?.name??"";coalitionFactions=new Set(c?.factions??[])});
