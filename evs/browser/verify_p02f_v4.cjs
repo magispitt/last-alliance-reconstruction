@@ -1,5 +1,5 @@
 "use strict";
-// P02F-v4 (owner decisions 2026-12-22): v3's free depots merged to one per 5-hex supply-train cluster, and every
+// P02F-v4 (owner decisions 2026-12-22): v3's free depots cut to the one the 120 POI screens still need, and every
 // unowned disputed hex settled at the midline between its two claimants. Economy, armies and held land unchanged.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
 for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","data-opening.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
@@ -16,4 +16,4 @@ assert.equal(s.hexes.filter(h=>h.owner===null&&land(h)&&h.claimStatus==="dispute
 assert.deepEqual(s.food,v2.state.food);assert.deepEqual(s.groups,v2.state.groups);assert.deepEqual(s.military.accounts,v2.state.military.accounts);
 const b=E.save(v4);assert.equal(E.save(E.resume(b)),b);
 const x=E.order(v4,{kind:"end-month",reason:"P02F-v4 check"});assert(!x.state.groups.some(g=>g.lastSupply?.deficit>0));
-console.log("P02F-v4: "+m.depots.length+" free depots (one per train-range cluster), "+settled+" disputed hexes settled at the midline; food, armies and economy unchanged.");
+assert(m.depots.length<=3,"too many free hubs");console.log("P02F-v4: "+m.depots.length+" free depot(s), "+settled+" disputed hexes settled at the midline; food, armies and economy unchanged.");

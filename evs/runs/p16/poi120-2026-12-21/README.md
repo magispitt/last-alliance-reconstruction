@@ -36,5 +36,5 @@ to Mount Doom through the page's controls, then exports, reopens and re-imports 
 ## P02F v4 (2026-12-22)
 The owner asked for fewer supply hubs ("as few as necessary") and for border disputes settled at the midline.
 - `poi120-v4-no-construction.jsonl`: run with `EVS_OPENING=p02f-v4` through `gate/opening-network-only.cjs` (construction off): **120 / 120**.
-- Depots: the v3 free depots are merged to one per 5-hex supply-train cluster, 69 → 29.
+- Depots: v3's 69 free depots cut to 1 (Native Eriador Men at 85,-13). With no free depots, 119/120 pass; only the Eriador march 31,35 → 85,-13 runs short of rations.
 - Borders: all 478 unowned disputed hexes now belong to one of their two claimants.

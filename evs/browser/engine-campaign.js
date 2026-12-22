@@ -3080,8 +3080,8 @@ globalThis.EVSModules["evs_opening_p02f_v4.cjs"] = (function(){
 "use strict";
 let api;
 "use strict";
-// P02F-v4 (owner decision 2026-12-22): the P02F-v2 opening plus free, empty starting depots, one per cluster of the
-// P02F-v3 depots (merged within the 5-hex supply-train range), so each faction crosses its land with few hubs.
+// P02F-v4 (owner decision 2026-12-22): the P02F-v2 opening plus one free, empty starting depot (the only one the 120 POI
+// screens still need once borders are settled), so each faction crosses its land with as few hubs as necessary.
 // No food, production or military SP is added; capacity only. P02F-v2 and P02F-v3 remain untouched.
 const V2=globalThis.EVSModules["evs_opening_p02f_v2.cjs"],S=globalThis.EVSModules["strategic_campaign.cjs"];
 const ok=(v,m)=>{if(!v)throw Error(m||"Invalid P02F-v4 depot manifest")};
@@ -3113,7 +3113,7 @@ function make(ledger,source){
  }
  options.openingVersion="p02f-v4";
  options.assumption+=" P02F-v4 borders: owner decision (2026-12-22) settles every unowned disputed hex at the midline between its two claimants ("+settled+" hexes): each goes to the claimant whose held land is nearer, ties alternating; gameplay parameter, not a historical boundary.";
- options.assumption+=" P02F-v4: owner-approved (2026-12-22) free empty starting depots at "+m.depots.length+" own-territory hexes, one per cluster of the P02F-v3 depots; capacity only, no food or economy added.";
+ options.assumption+=" P02F-v4: owner-approved (2026-12-22) free empty starting depots at "+m.depots.length+" own-territory hexes, the minimum the 120 controlled-POI screens need with construction off; capacity only, no food or economy added.";
  return options;
 }
 function opening(ledger,refs,source){return S.create(ledger,make(ledger,source))}

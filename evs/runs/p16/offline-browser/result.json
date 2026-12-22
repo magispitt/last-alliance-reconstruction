@@ -1,5 +1,5 @@
 {
- "sourceCommit": "d275a9f14e29480f59c323e92685ae12dccd78ce",
+ "sourceCommit": "5bd1cabe6e533e00a269e0bd1f1c63b4257fc659",
  "browser": "158.0.8127.88",
  "checks": [
   "Extracted offline release boots from disk in real Chromium",
@@ -12,16 +12,16 @@
   "No uncaught page errors"
  ],
  "times": {
-  "bootSeconds": 0.15261533299999996,
-  "startSeconds": 1.717459684,
-  "forecastSeconds": 1.2538514330000003,
+  "bootSeconds": 0.11810423700000001,
+  "startSeconds": 1.4318190679999998,
+  "forecastSeconds": 0.9793449340000002,
   "monthSeconds": [
-   0.5829058999999998,
-   0.5604968309999995,
-   0.48907597800000074
+   0.4682393479999996,
+   0.47115386599999964,
+   0.39249692700000016
   ],
-  "reopenSeconds": 0.08958155299999998,
-  "importSeconds": 2.2214079770000006
+  "reopenSeconds": 0.08706869100000039,
+  "importSeconds": 2.0588870339999996
  },
  "blocked": [],
  "errors": []
