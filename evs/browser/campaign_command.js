@@ -40,6 +40,12 @@ function add(w,input){
 }
 function pause(w,id,value){return edit(w,p=>{let o=by(p.operations,id);assert(o,"Unknown operation");o.paused=!!value;if(o.deployment)for(const child of [o.deployment.existing,...o.completed.map(c=>c.operation)]){const a=by(p.operations,child);if(a&&a.finiteMarch&&(value||a.members.some(m=>by(w.state.groups,m.id)?.hex!==a.target.id)))a.paused=!!value}})}
 function remove(w,id){return edit(w,p=>{const o=by(p.operations,id);assert(o,"Unknown operation");const linked=o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[];p.operations=p.operations.filter(o=>o.id!==id&&!linked.includes(o.id))})}
+// Take formations out of every active operation so they can be given a new one; an operation left empty is removed.
+// Returns the operations that changed so the caller can cancel their supply networks.
+function release(w,ids){
+ const gone=new Set(ids),changed=data(w).operations.filter(o=>!o.paused&&o.kind!=="mobilize"&&o.members.some(m=>gone.has(m.id))).map(o=>o.id);if(!changed.length)return {next:w,changed};
+ return {changed,next:edit(w,p=>{for(const o of p.operations)if(changed.includes(o.id))o.members=o.members.filter(m=>!gone.has(m.id));p.operations=p.operations.filter(o=>o.members.length)})}
+}
 function objectives(s){
  const points=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points,hex=new Map(s.hexes.map(h=>[h.id,h]));
  return points.filter(p=>p[3]==="campaign_objective").map(([name,q,r])=>({name,id:q+","+r})).filter(p=>hex.has(p.id)&&s.rules.terrainCost[hex.get(p.id).terrain]!=null)
@@ -238,5 +244,5 @@ function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,unt
  if(stopOnContact&&meeting)out.contact={hex:meeting.hex,groups:meeting.groups};return out;
 }
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
-root.EVSCommand=Object.freeze({kinds,labels,data,validate,createCoalition,add,pause,remove,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
+root.EVSCommand=Object.freeze({kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
 })(globalThis);

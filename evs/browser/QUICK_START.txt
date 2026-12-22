@@ -12,19 +12,26 @@ START
 - Click New campaign (or Import save). Keep Control on Referee to run every
   side; pick a faction to play only its orders.
 
-THE CORE LOOP (Campaign command; the box at the top shows the next step)
+THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
 
   Order > Forecast > Confirm > Run > Spotted > Battle > Roster > Result
   > Step back
 
-1. Order: under "Move armies", choose the army, faction or coalition, the
-   intent (march, assemble, defend, attack) and the destination: type q,r,
-   pick a named shortcut, or click a map hex and "Use inspected map hex".
-   Armies with engines or other hardware need a line on how they are moved.
-2. Forecast: "Forecast arrival & supply construction" gives the arrival
-   month, depots or freight needed, and any blocker (for example military
-   passage you do not have). Nothing changes yet.
-3. Confirm: "Commit preview" gives the order ("Cancel preview" drops it).
+1. Order: click an army on the map (or pick it from the list), click "Move
+   army", then click its destination. Click a stack again for its next army,
+   or open "more armies here" to move several together. With an army selected
+   you can also just right-click the destination.
+   The panel shows the distance and anything the march needs:
+   - Neutral land: "Allow passage and march" grants passage as your ruling.
+     "Negotiate with ..." opens the 2D6 negotiation instead.
+   - An army already there: march peacefully, or attack and declare war.
+   - Engines and other hardware: tick how they are moved.
+2. Forecast: "March" works out the arrival date and food. If the march can't
+   be confirmed the panel says why, and nothing is ordered.
+3. Confirm: "Commit preview" gives the order, with any passage or war listed
+   in it ("Cancel preview" drops it all).
+   Factions, coalitions, reserves, supply lines and route comparison are
+   under "More orders" at the bottom of the panel.
 4. Run: "Preview next month" (or "Run to next event") marches every ordered
    army day by day and stops at the first arrival, sighting, contact,
    decision or blocker. Commit the preview to accept it. Army rings on the
@@ -55,7 +62,7 @@ every order; "Import save" rebuilds the opening and replays it exactly.
 Undo takes back recent steps.
 
 ADVANCED: the "Advanced" button shows the Military, Diplomacy, Economy &
-logistics and Management workspaces (manual orders, negotiations, depots,
+logistics, Map and Management workspaces (manual orders, negotiations, depots,
 freight, registers and the journal). The core loop never needs them.
 
 Earlier release notes: RELEASE_NOTES.txt. Diagnostics: verify.html.
