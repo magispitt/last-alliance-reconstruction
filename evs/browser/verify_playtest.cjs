@@ -36,6 +36,14 @@ t("a starving army elsewhere does not refuse other marches",()=>{
  // The starving army itself is still refused.
  const own=P.previewObjective(hungry,{scope:"faction:Mordor",ids:[A],sites:[],target:"120,16",radius:0,kind:"march",transportEvidence:"regression"});assert.equal(own.canCommit,false)});
 
+t("an army without food may march on hungry, and loses more soldiers than if it had stayed",()=>{
+ let x=hungry;for(const o of ["Western Ephel Dúath","Morannon","Native Men of the Southern Westlands"])x=E.order(x,{kind:"permission",actor:"Mordor",owner:o,transit:true,supply:false,evidence:"regression"});
+ const to="126,13",M=root.EVSOrders;assert.throws(()=>M.planMarch(x,A,to),/Not enough carried food/);
+ const p=M.planMarch(x,A,to,{hungry:true}),order={kind:"march",group:A,path:p.path,reason:"regression",transportEvidence:"regression"};assert.throws(()=>E.order(x,order),/insufficient carried march supplies/);
+ const y=E.order(x,{...order,hungry:true}),ready=z=>z.state.roster.lots.filter(l=>l.place==="group:"+A&&l.status==="ready").reduce((n,l)=>n+l.quantity,0),end=z=>E.order(z,{kind:"end-month",reason:"regression"});
+ assert.equal(group(y,A).hex,to);assert.equal(group(y,A).hungry,p.cost);const stay=ready(x)-ready(end(x)),march=ready(x)-ready(end(y));assert.ok(stay>0&&march>stay*2&&march<=stay*3,stay+" "+march);
+ assert.equal(group(end(y),A).hungry,undefined)});
+
 // Heroes, trolls, mûmakil and engines join the guided battle setup, whichever side they are on.
 const meet=(a,ga,b,gb)=>{let x=E.order(base,{kind:"relation",a,b,relation:"hostile",evidence:"regression"});const hex=group(x,gb).hex;
  x={...x,state:{...x.state,groups:x.state.groups.map(g=>g.id===ga?{...g,hex}:g.hex===hex&&g.id!==gb?{...g,hex:"0,0"}:g)}};

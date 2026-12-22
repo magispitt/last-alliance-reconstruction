@@ -59,14 +59,14 @@ function prepareMarch({owner,war=[],passage=[],supply=false,why}){
  let cur=w;for(const o of war)cur=E.order(cur,{kind:"relation",reason:"Browser engage",a:owner,b:o,relation:"hostile",evidence:"Referee: "+why});
  return passageOrders(cur,owner,passage,"Playtest: referee opened passage. "+why,supply)
 }
-function marchNow({ids,to,war=[],passage=[],supply=false,evidence}){
+function marchNow({ids,to,war=[],passage=[],supply=false,evidence,hungry=false}){
  if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
  perform(()=>{
   const g=w.state.groups.find(x=>x.id===ids[0]),names=ids.map(model.armyName),why=names.join(", ")+" to "+to,lines=[...war.map(o=>"Declares war: "+g.owner+" on "+o),...(passage.length?["Grants "+g.owner+" military passage"+(supply?" and supplies":"")+" through "+passage.join(", ")+" (referee ruling)"]:[])];
   let cur=prepareMarch({owner:g.owner,war,passage,supply,why});
-  for(const id of ids){const plan=root.EVSOrders.planMarch(cur,id,to),hard=evidence&&cur.state.roster.lots.some(l=>l.place==="group:"+id&&model.cohorts.get(l.cohortId)?.domain==="hardware");
-   cur=E.order(cur,{kind:"march",reason:"Browser march",group:id,path:plan.path,...(hard?{transportEvidence:evidence}:{})});
-   const at=cur.state.groups.find(x=>x.id===id);lines.push(model.armyName(id)+" marches "+plan.path.length+" hexes to "+model.placeName(at.hex)+(at.hex===to?"":" (short of "+model.placeName(to)+")")+" and has "+M.fmt(at.stock)+" food left.")}
+  for(const id of ids){const plan=root.EVSOrders.planMarch(cur,id,to,{hungry}),hard=evidence&&cur.state.roster.lots.some(l=>l.place==="group:"+id&&model.cohorts.get(l.cohortId)?.domain==="hardware");
+   cur=E.order(cur,{kind:"march",reason:"Browser march",group:id,path:plan.path,...(plan.hungry?{hungry:true}:{}),...(hard?{transportEvidence:evidence}:{})});
+   const at=cur.state.groups.find(x=>x.id===id);lines.push(model.armyName(id)+" marches "+plan.path.length+" hexes to "+model.placeName(at.hex)+(at.hex===to?"":" (short of "+model.placeName(to)+")")+" and has "+M.fmt(at.stock)+" food left.");if(plan.hungry)lines.push(model.armyName(id)+" marches hungry. Soldiers drop out when the month ends, up to three times as many as from an unfed army that stays put.")}
   trial=cur;if(w.state.groups.some(x=>x.hex===to&&x.owner!==g.owner))pendingEngage={group:ids[0],hex:to};tray(lines.join("\n"));msg("Check this month's march, then confirm or cancel.")
  })
 }
