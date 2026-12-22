@@ -66,7 +66,8 @@ THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
    troops, rosters, special assets, the Lost Battles board, and rulings.
    A beaten army goes back the way it came.
    With the field cleared, select the army: "Take ..." claims an enemy
-   settlement nobody defends, and "Besiege ..." starts a siege of a fortified one.
+   settlement nobody defends, and "Besiege ..." surrounds a fortress that
+   soldiers still hold from inside.
 8. Recovery: scattered troops are ready again after one full month and wounded
    troops after two, counting only months in which their army was fed. This is
    a gameplay choice. Change the times, or keep recovery to your own orders,
