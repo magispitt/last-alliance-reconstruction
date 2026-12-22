@@ -621,12 +621,12 @@ function projectedRisk(w,groupIds){
  // No actual food or readiness is modified by this forecast. Relays whose construction
  // finishes this month are founded first, as end-month does (and pay for themselves).
  if(w.logistics?.building?.some(b=>finishesThisMonth(w.state,b))){try{w=monthEnd(w)}catch{}}
- let s=w.state,z=index(s),stock=new Map(),selected=new Set(groupIds??s.groups.map(g=>g.id)),risks=[],contacts=new Set(S().contacts(s).map(c=>c.hex)),issued=S().issueForecast(s);
+ let s=w.state,z=index(s),stock=new Map(),selected=new Set(groupIds??s.groups.map(g=>g.id)),risks=[],met=S().contacts(s),contacts=new Set(met.map(c=>c.hex)),inside=(g,d)=>{const q=s.sieges.find(q=>q.site===d.id&&q.status==="active");return !!q?.groups?.includes(g.id)&&z.relation(g.owner,q.attacker)==="hostile"},issued=S().issueForecast(s);
  for(let d of s.sites){let produce=issued.get(d.id)??0;let need=z.dDem(d)*s.rules.monthDays;if(groupIds===undefined&&need>d.stock+produce)risks.push({id:d.id,gap:need-d.stock-produce,site:true});stock.set(d.id,Math.max(0,d.stock+produce-need))}
- for(let g of s.groups){let need=z.gDem(g)*Math.max(0,s.rules.monthDays-g.marchDays),d=s.sites.find(d=>d.hex===g.hex&&z.relation(g.owner,d.owner)==="allied"&&(!z.sieges.has(d.hex)||g.owner===d.owner)&&(!contacts.has(g.hex)||z.sieges.has(d.hex)));let gap=Math.max(0,need-g.stock);
+ for(let g of s.groups){let need=z.gDem(g)*Math.max(0,s.rules.monthDays-g.marchDays),d=s.sites.find(d=>d.hex===g.hex&&z.relation(g.owner,d.owner)==="allied"&&(!z.sieges.has(d.hex)||g.owner===d.owner||inside(g,d))&&(!contacts.has(g.hex)||z.sieges.has(d.hex)));let gap=Math.max(0,need-g.stock);
   let have=g.stock;if(d){let draw=Math.min(gap,stock.get(d.id)??0);stock.set(d.id,stock.get(d.id)-draw);gap-=draw;have+=draw}
   // Supply trains (when switched on): the same nearest-first draw with haulage loss as the engine.
-  if(s.trains&&!contacts.has(g.hex)&&S().trainDraw){const got=S().trainDraw(s,g,need-(have-g.stock),id=>stock.get(id)??0,(id,n)=>stock.set(id,(stock.get(id)??0)-n)).got;gap=Math.max(0,gap-got)}
+  if(s.trains&&S().trainsReach(s,g,met)&&S().trainDraw){const got=S().trainDraw(s,g,need-(have-g.stock),id=>stock.get(id)??0,(id,n)=>stock.set(id,(stock.get(id)??0)-n)).got;gap=Math.max(0,gap-got)}
   if(selected.has(g.id)&&gap+g.shortage)risks.push({id:g.id,gap:gap+g.shortage})
  }
  return risks
@@ -815,7 +815,7 @@ function run(w,options={}){return withMemo(()=>runNow(w,options))}
 function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnContact=false,untilDay=null}={}){
  ok(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let cur=w,results=[],issues=[],x={remaining:Math.max(1,Math.min(1000,budget)),stopped:false,claims:new Map(),stopOnContact},start=w.state.events.length;
  const contactResult=(contact)=>({next:cur,commands:cur.state.events.length-start,results,issues:[...new Set(issues)],stop:true,stopReason:"Hostile contact at "+contact.hex+"; resolve battle before continuing",contact,risk:[]});
- if(stopOnContact){const contact=S().contacts(cur.state)[0];if(contact)return contactResult(contact)}
+ if(stopOnContact){const contact=S().waiting(cur.state)[0];if(contact)return contactResult(contact)}
  if(data(cur).enabled&&data(cur).fairRations!==false)cur=rationAllocation(cur,only,x,results,issues);
  if(policies&&!x.stopped)cur=replanCorridors(cur,only,results,issues);
  if(policies&&!x.stopped){for(let n of data(cur).networks??[]){if(n.activated)continue;let z=index(cur.state);if(n.lines.every(l=>l.legs.every(a=>z.sites.has(a.from)&&z.sites.has(a.to)))&&(n.marchStops??[]).every(h=>z.sites.has(h))){try{let old=new Set(data(cur).policies.map(a=>a.id));cur=activateNetwork(cur,n);let added=data(cur).policies.filter(a=>!old.has(a.id)),i=0;cur=edit(cur,p=>{let q=by(p.networks,n.id);q.activated=true;q.policyIds=n.lines.map(l=>l.legs.length?added[i++].id:null)});results.push("Activated recurring deliveries for "+n.id)}catch(e){issues.push(n.id+": "+e.message)}}}

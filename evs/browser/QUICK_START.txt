@@ -90,6 +90,10 @@ says what, with a button that goes there)
    With the field cleared, select the army: "Take ..." claims an enemy
    settlement nobody defends, and "Besiege ..." surrounds a fortress that
    soldiers still hold from inside.
+   An army in its own fortress may refuse battle: "Shut the gates". Both sides
+   then eat what they have, and Continue goes on around the siege. Storm the
+   walls, lift the siege, or wait: after a month without food the defenders
+   are ready to surrender. A relief army brings the fight back.
 8. Recovery: scattered troops are ready again after one full month and wounded
    troops after two, counting only months in which their army was fed. This is
    a gameplay choice. Change the times, or keep recovery to your own orders,

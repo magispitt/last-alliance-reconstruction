@@ -1185,6 +1185,13 @@ function calendar(s){let x=s.genesis.calendarStart;if(!x)return null;let n=x.mon
 function contacts(s){let by=new Map();for(let g of s.groups.filter(g=>present(s,g))){let a=by.get(g.hex)??[];a.push(g);by.set(g.hex,a)}return [...by].flatMap(([hex,gs])=>gs.some(g=>gs.some(h=>hostile(s,g.owner,h.owner)))?[{hex,groups:gs.map(g=>g.id)}]:[])}
 // Who holds a prisoner: the recorded custodian, or the other side of the battle when custody was left open.
 function captors(s,l){return l.custodian!=="unknown"?[l.custodian]:(s.roster.battles.find(b=>b.id===l.battleId)?.sides??[]).filter(x=>!x.includes(l.owner)).flat()}
+// A siege with defenders inside records who faced each other when the gates shut. That meeting is settled for now:
+// it no longer waits for a battle, until an enemy of the besieger who was not there (a relief army) arrives.
+const siegeAt=(s,hex)=>s.sieges.find(z=>z.status==="active"&&D(s,z.site).hex===hex);
+function heldBySiege(s,c){const z=siegeAt(s,c.hex);return !!z?.groups&&c.groups.every(id=>z.groups.includes(id)||!hostile(s,G(s,id).owner,z.attacker))}
+const waiting=s=>contacts(s).filter(c=>!heldBySiege(s,c));
+// Supply trains reach an army unless it faces an enemy. A besieger's camp is reached; the besieged are cut off.
+function trainsReach(s,g,cs=contacts(s)){const c=cs.find(c=>c.hex===g.hex);if(!c)return true;const z=siegeAt(s,g.hex);return !!z&&heldBySiege(s,c)&&!hostile(s,g.owner,z.attacker)}
 function besieged(s,id){return s.sieges.some(z=>z.site===id&&z.status==="active")}
 function location(s,p){if(!p)return null;if(p.startsWith("group:"))return G(s,p.slice(6));if(p.startsWith("site:"))return D(s,p.slice(5));if(p.startsWith("field:")){let h=H(s,p.slice(6));return h?{hex:h.id,owner:null}:null}return null}
 function validRelation(s,x){return txt(x.a)&&txt(x.b)&&x.a!==x.b&&s.factions.includes(x.a)&&s.factions.includes(x.b)&&["hostile","allied","neutral"].includes(x.kind)}
@@ -1537,7 +1544,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "siege":{
   live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&combatReady(t,g)&&d.fort>0&&hostile(t,g.owner,d.owner)&&!besieged(t,d.id)&&txt(e.siege)&&!find(t.sieges,e.siege),"invalid siege");
-  t.sieges.push({id:e.siege,site:d.id,attacker:g.owner,months:0,status:"active"});break
+  {const c=contacts(t).find(c=>c.hex===d.hex);t.sieges.push({id:e.siege,site:d.id,attacker:g.owner,months:0,status:"active",...(c?{groups:c.groups.slice()}:{})})}break
  }
  case "lift-siege":{
   live();let z=find(t.sieges,e.siege);ok(z?.status==="active"&&e.actor===z.attacker&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===D(t,z.site).hex),"invalid lift");z.status="lifted";break
@@ -1547,7 +1554,7 @@ function applyOrder(s,ledger,refs,e){
   ok(g.hex===d.hex&&combatReady(t,g)&&hostile(t,g.owner,d.owner)&&(!d.fort||z?.attacker===g.owner)&&txt(e.evidence)&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===d.hex),"explicit local surrender requires cleared battle reservations");
   // Only existing located enemy military stock is surrendered. Inactive
   // civilians/nonfield stocks stay in place, not converted into prisoners.
-  let candidates=t.roster.lots.filter(l=>l.owner===d.owner&&location(t,l.place)?.hex===d.hex&&["ready","regrouping","wounded","damaged","disabled","inactive"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative");
+  let candidates=t.roster.lots.filter(l=>(l.owner===d.owner||hostile(t,g.owner,l.owner))&&location(t,l.place)?.hex===d.hex&&["ready","regrouping","wounded","damaged","disabled","inactive"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative");
   ok(Array.isArray(e.moves)&&e.moves.length&&new Set(e.moves.map(m=>m.lotId)).size===e.moves.length&&e.moves.every(m=>candidates.some(l=>l.id===m.lotId)&&pos(m.quantity)),"explicit surrender lots required");
   // Inactive, wounded and disabled stocks cannot be forced into combat;
   // separate custody is recorded by the roster surrender operation.
@@ -1619,10 +1626,10 @@ function applyOrder(s,ledger,refs,e){
   // Existing garrison/active reserves consume food too. Inactive population
   // is not a military ration charge. Site upkeep precedes automatic group draw.
   for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
-  for(let g of t.groups){let need=demand(t,g)*(t.rules.monthDays-g.marchDays),d=t.sites.find(d=>d.hex===g.hex&&friendly(t,g.owner,d.owner)&&(!besieged(t,d.id)||g.owner===d.owner)&&(!contacts(t).some(c=>c.hex===g.hex)||besieged(t,d.id)));
+  for(let g of t.groups){let need=demand(t,g)*(t.rules.monthDays-g.marchDays),d=t.sites.find(d=>d.hex===g.hex&&friendly(t,g.owner,d.owner)&&(!besieged(t,d.id)||g.owner===d.owner||siegeAt(t,d.hex).groups?.includes(g.id)&&hostile(t,g.owner,siegeAt(t,d.hex).attacker))&&(!contacts(t).some(c=>c.hex===g.hex)||besieged(t,d.id)));
    const start=g.stock;if(d){let n=Math.min(Math.max(0,need-g.stock),d.stock);d.stock-=n;g.stock+=n}
    // A train feeds the month's rations directly, so the army's carried food stays in reserve for later marches.
-   if(t.trains&&!contacts(t).some(c=>c.hex===g.hex)){let r=trainDraw(t,g,need-(g.stock-start),id=>D(t,id).stock,(id,n)=>{D(t,id).stock-=n});g.stock+=r.got;t.food.consumed+=r.lost;if(r.lost)t.trains.consumedByTrainsSP+=r.lost}
+   if(t.trains&&trainsReach(t,g)){let r=trainDraw(t,g,need-(g.stock-start),id=>D(t,id).stock,(id,n)=>{D(t,id).stock-=n});g.stock+=r.got;t.food.consumed+=r.lost;if(r.lost)t.trains.consumedByTrainsSP+=r.lost}
    let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
@@ -1686,7 +1693,7 @@ function journal(ledger,refs,genesis,events){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
