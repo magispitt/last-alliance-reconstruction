@@ -58,7 +58,7 @@ function create(canvas,onSelect,onViewport,onContext){
   for(const h of model.hexes.values()){
    const ds=model.sitesAt.get(h.id)??[],gs=model.groupsAt.get(h.id)??[];if(!ds.length&&!gs.length&&!model.contacts.has(h.id))continue;
    const p=M.screen(v,h);if(!visible(p,80))continue;let offset=ds.length&&gs.length?Math.max(5,Math.min(10,k*.42)):0;
-   if(ds.length){const d=ds[0],a=mode==="economic"?Math.min(13,3+Math.sqrt(d.production??0)/65):k<6?3:5.2;
+   if(ds.length){const d=ds[0],a=mode==="economic"||mode==="logistics"?Math.min(mode==="logistics"&&k<6?6:13,3+Math.sqrt(d.production??0)/65):k<6?3:5.2;
     const label=k>=13?(d.name??d.id):"";marker("site",ds.length===1?d.id:h.id,h.id,p.x-offset,p.y+offset,a,label,mode==="logistics"?M.supplyColor(d):mode==="economic"?"#e4bb6b":"#e7d6ad",ds.length)}
    if(gs.length){const g=gs[0],n=gs.reduce((a,x)=>a+model.tally("group:"+x.id).readyPersonnel,0),r=mode==="military"?Math.max(4,Math.min(17,3+Math.sqrt(n)/13)):k<6?3.5:6;
     const label=k>=17?(gs.length===1?g.owner+" · "+M.fmt(n):gs.length+" armies · "+M.fmt(n)):"";

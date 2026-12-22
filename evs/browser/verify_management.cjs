@@ -56,13 +56,12 @@ async function verify(files){
  await clickM("Export filtered physical lots");let filtered=JSON.parse(blob.text);ok("filtered export has only selected physical assets",filtered.length===1&&filtered[0].owner==="Eregion"&&filtered[0].quantity===1200);
  await clickM("Clear filters");await tab("Overview");
  // The local store uses serial asynchronous transactions. Preserve portable JSON.
- let auto=mf("Autosave committed changes to local recovery slot");auto.checked=true;await auto.event("change");ok("opt-in autosave commits exact workspace",memory.get("autosave").document===E.save(bw)&&transactions>=2);
- await clickM("Save named checkpoint");ok("named checkpoint independent of autosave",memory.get("named:checkpoint-1").document===E.save(bw));
- let checkpoint=memory.get("autosave").document;
- await ids.advance.click();ok("unresolved contact rejects month without overwriting autosave",ids.confirm.disabled&&memory.get("autosave").document===checkpoint);
+ await clickM("Save named checkpoint");ok("named checkpoint stores the exact workspace",memory.get("named:checkpoint-1").document===E.save(bw));
+ let checkpoint=memory.get("named:checkpoint-1").document;
+ await ids.advance.click();ok("unresolved contact rejects month without touching the checkpoint",ids.confirm.disabled&&memory.get("named:checkpoint-1").document===checkpoint);
  // Create a real reservation via existing browser UI, then use management battle navigation.
  await setB("System","SBG");await setB("Side 0 army","elves");await setB("Side 1 army","orcs");inputB("Battle ID").value="management-SBG";let ts=walkB().filter(x=>x.tagName==="TABLE").slice(0,2);for(let t of ts)walk(t).find(x=>x.tagName==="INPUT").value="8";
- await clickB("Preview reservation");await clickM("List local checkpoints");ok("uncommitted reservation never autosaved",memory.get("autosave").document===checkpoint);await commit();await clickM("List local checkpoints");let reserved=await exported();ok("committed reservation autosaves active draft",JSON.parse(memory.get("autosave").document).drafts.some(d=>d.id==="management-SBG")&&memory.get("autosave").document===E.save(reserved));
+ await clickB("Preview reservation");await clickM("List local checkpoints");ok("uncommitted reservation never saved",memory.get("named:checkpoint-1").document===checkpoint);await commit();let reserved=await exported();
  await tab("Battles");await clickM("Inspect record");ok("reserved battle history displays manifest scope",mg.textContent.includes("Manifest and scope status"));await clickM("Open reserved battle desk");ok("battle history opens exact reserved battle",inputB("Reserved battle").value==="management-SBG");
  await clickM("Save named checkpoint");let savedDraft=memory.get("named:checkpoint-1").document;ok("named checkpoint contains unfinished battle draft",JSON.parse(savedDraft).drafts.length===1);
  // Post explicit battle results through the canonical engine in a disposable fixture.
@@ -72,7 +71,7 @@ async function verify(files){
  finished=C.draft(finished,id,{kind:"reserves"},refs);finished=C.draft(finished,id,{kind:"finalize"},refs);
  let captured=m.components[0];finished=C.settle(finished,ledger,refs,id,{[captured.id]:"Mordor"},{[captured.id]:"group:orcs"});
  let wounded=finished.state.roster.lots.find(l=>l.battleId===id&&l.status==="wounded");finished=E.order(finished,{kind:"schedule",plans:[{id:"management-heal",lotId:wounded.id,quantity:1,to:"regrouping",due:30,evidence:"Synthetic test plan"}]});
- await loadB(finished);ok("import pauses autosave and retains prior recovery slot",memory.get("autosave").document===E.save(reserved)&&!mf("Autosave committed changes to local recovery slot").checked);
+ await loadB(finished);
  await tab("Battles");await clickM("Inspect record");ok("settled battle history uses original physical fates",mg.textContent.includes("Original settlement fates")&&mg.textContent.includes("Side 0 / personnel / captured"));await clickM("Export original settlement");ok("battle report exports exact settled record",JSON.parse(blob.text).battleId===id);
  await tab("Recovery & custody");ok("recovery plans and custody visible",mg.textContent.includes("management-heal")&&mg.textContent.includes("Eregion / Mordor"));await clickM("Schedule");ok("recovery quick action selects exact wounded lot",order("kind").value==="schedule"&&order("lotId").value===wounded.id);await clickM("Cancel plan");ok("recovery plan shortcut selects exact plan",order("kind").value==="cancel-plan"&&order("planId").value==="management-heal");
  await clickM("Custody");ok("custody shortcut selects captured asset",order("kind").value==="prisoner"&&finished.state.roster.lots.find(l=>l.id===order("lotId").value).status==="captured");
@@ -82,10 +81,8 @@ async function verify(files){
  await ids.advance.click();await commit();ok("last completed month shown after commit",mg.textContent.includes("Last completed month"));
  await clickM("Restore named checkpoint");ok("checkpoint restore validates and resumes unfinished battle draft",E.save(await exported())===savedDraft);
  // Corrupt and failed storage operations must not replace a valid workspace.
- let oldRecord=memory.get("autosave");memory.set("autosave",{...oldRecord,document:"{bad"});await clickM("Restore autosave");ok("invalid checkpoint rejected without replacing workspace",E.save(await exported())===savedDraft);memory.set("autosave",oldRecord);
- auto=mf("Autosave committed changes to local recovery slot");auto.checked=true;failWrite=true;await auto.event("change");ok("quota error stops autosave and retains old checkpoint",!mf("Autosave committed changes to local recovery slot").checked&&mg.textContent.includes("Autosave stopped")&&memory.get("autosave").document===oldRecord.document);
- await clickM("Delete named checkpoint");ok("delete removes only named checkpoint",!memory.has("named:checkpoint-1")&&memory.has("autosave"));
- await clickM("Delete autosave");ok("delete autosave is explicit and independent",!memory.has("autosave"));
+ let good=memory.get("named:checkpoint-1");memory.set("named:checkpoint-1",{...good,document:"{bad"});await clickM("Restore named checkpoint");ok("invalid checkpoint rejected without replacing workspace",E.save(await exported())===savedDraft);memory.set("named:checkpoint-1",good);
+ memory.set("autosave",{...good,key:"autosave"});await clickM("Delete named checkpoint");ok("delete removes only named checkpoint",!memory.has("named:checkpoint-1")&&memory.has("autosave"));
  let unavailable=false;try{await MM.storage(null).get("autosave")}catch(e){unavailable=e.message.includes("export a JSON save")}ok("missing IndexedDB gives portable fallback",unavailable);
  return {checks,transactions,paintCalls:painted}
 }

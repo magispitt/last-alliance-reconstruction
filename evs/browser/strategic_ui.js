@@ -2,7 +2,7 @@
 (function(root){
 "use strict";
 const E=root.EVS,M=root.EVSMapModel,el=id=>document.getElementById(id),status=el("status");
-let w=null,trial=null,model=null,selection=null,mode="terrain",reference="Lindon",busy=false,marchAccess=null,history=[],pendingEngage=null,pendingContact=null,report=null,negotiating=false;
+let w=null,trial=null,model=null,selection=null,mode="military",reference="Lindon",busy=false,marchAccess=null,history=[],pendingEngage=null,pendingContact=null,report=null,negotiating=false;
 // Undo: committed workspaces are immutable snapshots, so undo restores the previous one (keeping the current control selection).
 const UNDO_LIMIT=30,confirmKey="evs-confirm-orders";
 function remember(label){if(w){history.push({w,label});if(history.length>UNDO_LIMIT)history.shift()}}
@@ -115,8 +115,16 @@ function issueOrder(e){
 const orders=root.EVSOrders.create(el("order-editor"),{location:()=>location(selection),route:(p,a)=>map.setRoute(p,a),access:actor=>{marchAccess=actor;map.setAccess(actor);el("access-legend").hidden=!actor;el("access-legend").textContent=actor?"Rose overlay: land denying "+actor+" military passage. Not a movement-range overlay.":""},pending:()=>!!trial,preview:issueOrder,grantPassage});
 const diplomacy=root.EVSDiplomacy.create(el("diplomacy-editor"),{pending:()=>!!trial,preview:previewOrder,speaker:f=>{reference=f;el("reference").value=f;map.setMode(mode,reference);legends()},commit:()=>el("confirm").click(),cancel:()=>el("cancel").click(),faction:sel=>{const x=M.selected(model,sel);return sel?.type==="faction"?x?.name:x?.owner}});
 const battles=root.EVSBattles.create(el("battle-editor"),{location:()=>location(selection),message:msg,preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");trial=candidate;tray(summary);msg("Battle preview — review the consequences, then commit or cancel.");refresh()},names:()=>model,commit:(candidate,message,note)=>{if(!w||trial||busy||w.actor!==null)throw Error("Finish active preview and switch to referee");remember("Battle record");w=candidate;map.setRoute([],[]);refresh();report=note?{changed:true,...note}:null;controls();msg(message)}});
-function replaceWorkspace(candidate){history=[];pendingEngage=null;pendingContact=null;management.pause();commands.reset();logistics.reset();w=candidate;trial=null;report=null;negotiating=false;selection=null;model=null;el("order-summary").hidden=true;map.setRoute([],[]);marchAccess=null;map.setAccess(null);setWorkspace("command","command");selectMapMode("military");refresh(true)}
+function replaceWorkspace(candidate,same=false){autosave?.replaced(same);openingShown=false;history=[];pendingEngage=null;pendingContact=null;commands.reset();logistics.reset();w=candidate;trial=null;report=null;negotiating=false;selection=null;model=null;el("order-summary").hidden=true;map.setRoute([],[]);marchAccess=null;map.setAccess(null);setWorkspace("command","command");selectMapMode("military");refresh(true)}
 const management=root.EVSManagement.create(el("management-editor"),{message:msg,replace:candidate=>{if(trial||busy)throw Error("Finish the preview first");replaceWorkspace(candidate)},inspect:sel=>{choose(sel);openInspector()},order:(kind,values,target)=>{if(!w||trial||busy)throw Error("Finish the preview first");if(target)choose(target);activateOrder(kind,values)},battle:id=>{if(!w||trial||busy||w.actor!==null)throw Error("Switch to referee");setWorkspace("battles","battle");battles.open(id)}});
+// Autosave: every committed change goes to this browser's own storage, and the start screen offers it back.
+let openingShown=false,savedCampaign=null;
+const autosave=root.EVSAutosave&&management.store?root.EVSAutosave.create({store:management.store,record:management.checkpoint,onState:(state,why)=>{const x=el("saved-state");x.textContent=state==="failed"?"Not saved here: use Export save":state==="saved"?"Saved in this browser":"Saving…";x.title=state==="failed"?why:"The campaign is kept in this browser. Export save makes a backup file.";x.classList.toggle("error-status",state==="failed")}}):null;
+autosave?.latest().then(r=>{if(r&&!w){savedCampaign=r;controls()}},()=>{});
+root.document?.addEventListener?.("visibilitychange",()=>{if(root.document.hidden)autosave?.flush()});
+el("resume").addEventListener("click",()=>perform(()=>{const r=savedCampaign;if(!r||w)return;const candidate=E.resume(r.document);autosave.adopt();replaceWorkspace(candidate,true);msg("Welcome back. The campaign continues from "+r.date+".")},true));
+el("new-campaign").addEventListener("click",()=>{openingShown=!openingShown;controls()});
+function sessionControls(){const has=!!w;el("resume").hidden=has||!savedCampaign;el("resume").disabled=busy;if(savedCampaign)el("resume").textContent="Continue saved campaign ("+savedCampaign.date+")";el("new-campaign").hidden=!has&&!savedCampaign;el("new-campaign").disabled=busy||!!trial;el("new-campaign").setAttribute("aria-expanded",String(openingShown));el("opening-box").hidden=(has||!!savedCampaign)&&!openingShown;if(has&&!trial)autosave?.changed(w)}
 function openContact(contact){if(!contact)return;setWorkspace("battles","battle");choose({type:"hex",id:contact.hex});msg("Hostile contact at "+contact.hex+". Resolve the battle on the battle desk before continuing.")}
 const commands=root.EVSCommandUI.create(el("command-editor"),{message:msg,location:()=>location(selection),inspect:sel=>{choose(sel);openInspector()},diplomacy:()=>setWorkspace("diplomacy"),logistics:()=>setWorkspace("command","logistics"),advance:()=>el("advance").click(),intel:()=>setWorkspace("command","intel"),battles:()=>setWorkspace("battles","battle"),selectedArmy:()=>selection?.type==="army"?selection.id:null,contact:openContact,
  model:()=>model,select:sel=>{if(sel){choose(sel);openArmy();return}selection=null;map.setSelection(null);map.setRoute([],[]);details();renderContext();controls()},route:p=>map.setRoute(p,[]),pickMode:on=>el("map").classList?.toggle("picking",!!on),busy:calculating,prepare:prepareMarch,marchNow,
@@ -133,16 +141,20 @@ const workspaces={
  map:{title:"Map",default:"inspect",panes:["inspect","orders"],mode:"terrain"},
  military:{title:"Military",default:"records",panes:["records","intel","orders","inspect"],records:"Armies",mode:"military"},
  diplomacy:{title:"Diplomacy",default:"diplomacy",panes:["diplomacy","inspect","orders"],mode:"diplomatic"},
- economy:{title:"Economy & logistics",default:"records",panes:["logistics","records","orders","inspect"],records:"Settlements",mode:"economic"},
+ economy:{title:"Economy & logistics",default:"records",panes:["logistics","records","orders","inspect"],records:"Settlements",mode:"logistics"},
  battles:{title:"Battles",default:"battle",panes:["battle","records","intel","orders","inspect"],records:"Battles",mode:"military"},
  management:{title:"Management",default:"records",panes:["records","orders","inspect"],records:"Overview"}
 };
 const panes={logistics:"logistics-panel",command:"command-panel",inspect:"inspector-panel",orders:"orders-panel",diplomacy:"diplomacy-panel",battle:"battle-panel",records:"management-panel",intel:"intel-panel",alerts:"alerts-panel"};
 function active(){return trial||w}
+// Three map views: armies, realms and supply. Relations comes up with the Diplomacy tab; the plain terrain and
+// production maps are there while Advanced is on.
+const VIEWS=[["military","Armies"],["political","Realms"],["logistics","Supply"],["diplomatic","Relations"],["terrain","Terrain"],["economic","Production"]];
+function mapViews(){for(const [i,b] of Array.from(el("modes").children).entries()){const m=VIEWS[i][0];b.hidden=m!==mode&&(m==="diplomatic"?workspace!=="diplomacy":["terrain","economic"].includes(m)&&!advanced)}}
 function selectMapMode(next){
  if(!M.modes.includes(next))return;mode=next;
- for(const [i,x] of Array.from(el("modes").children).entries())x.setAttribute("aria-pressed",String(M.modes[i]===mode));
- map.setMode(mode,reference);el("mode-title").textContent=M.labels[mode];legends()
+ for(const [i,x] of Array.from(el("modes").children).entries())x.setAttribute("aria-pressed",String(VIEWS[i][0]===mode));
+ mapViews();map.setMode(mode,reference);el("mode-title").textContent=M.labels[mode];legends()
 }
 function shell(){
  const ws=workspaces[workspace];for(const key of Object.keys(workspaces))el("ws-"+key).setAttribute("aria-pressed",String(workspace===key));
@@ -165,11 +177,11 @@ function setPane(next){
 // The core loop (Campaign, Diplomacy, Battles) is the default; the other workspaces stay one click away.
 const ADVANCED=["map","military","economy","management"],FINE=["reference-field","preview-field","turns-field","span-field","orders-field"];let advanced=false;
 try{advanced=globalThis.localStorage?.getItem("evs-advanced")==="1"}catch{}
-function showAdvanced(on){advanced=!!on;try{globalThis.localStorage?.setItem("evs-advanced",advanced?"1":"0")}catch{}for(const k of ADVANCED)el("ws-"+k).hidden=!advanced&&workspace!==k;for(const id of FINE)el(id).hidden=!advanced;el("ws-advanced").setAttribute("aria-pressed",String(advanced));el("ws-advanced").textContent=advanced?"Hide advanced":"Advanced"}
+function showAdvanced(on){advanced=!!on;try{globalThis.localStorage?.setItem("evs-advanced",advanced?"1":"0")}catch{}for(const k of ADVANCED)el("ws-"+k).hidden=!advanced&&workspace!==k;for(const id of FINE)el(id).hidden=!advanced;el("ws-advanced").setAttribute("aria-pressed",String(advanced));el("ws-advanced").textContent=advanced?"Hide advanced":"Advanced";mapViews()}
 function setWorkspace(key,next=workspaces[key]?.default){
  if(!workspaces[key])return;if(ADVANCED.includes(key)&&key!=="map"&&!advanced)showAdvanced(true);
  const changed=workspace!==key;workspace=key;mapHidden=false;dockHidden=false;
- if(changed&&workspaces[key].mode)selectMapMode(workspaces[key].mode);
+ if(changed&&workspaces[key].mode)selectMapMode(workspaces[key].mode);else if(changed&&mode==="diplomatic")selectMapMode("military");
  setPane(next);if(changed)el("dock-content").scrollTop=0
 }
 function openInspector(){mapHidden=false;setPane("inspect")}
@@ -279,7 +291,7 @@ function legends(){
  const p=clear(el("legend")),key=(name,color)=>{let a=node("span",undefined,"key"),s=node("span",undefined,"swatch");s.style.background=color;append(a,s,node("span",name));p.append(a)};
  if(mode==="political"){key("Water",M.terrain.water);key("Unassigned",M.factionColor(null));key("Unresolved terrain",M.terrain.review);key("Changed control outline","#fff1a4");if(model){const names=model.restored?new Set([...model.hexes.values()].map(h=>model.changed.has(h.id)?h.owner:h.claim??h.archiveOwner??h.owner).filter(Boolean)):new Set(model.owners.keys());for(const name of [...names].sort())key(name,M.factionColor(name));if(model.restored)p.append(node("span","Hatching: disputed affiliation · opening map shows archived claims; changed control outlined; inspect hex for controller."))}}
  else if(mode==="diplomatic"){key("Water",M.terrain.water);key("Unresolved terrain",M.terrain.review);for(const [name,color] of Object.entries(M.dip))key(name,color);p.append(node("span","Reference: "+reference+" · actual war/alliance takes precedence; friendly/unfriendly indicate goodwill while politically neutral."))}
- else if(mode==="logistics"){key("Stock ≥55% capacity","#78bf98");key("20–55%","#e8ba63");key("Low stock / actual deficit","#e17460");key("No capacity","#b4b6b3");key("Recorded freight flow","#80d3ed");key("Freight edge at capacity","#ff8f79");key("Road","#d4bf93");key("Blocked edge","#e4877a")}
+ else if(mode==="logistics"){p.append(node("span","Zoomed in, larger squares are depots with more monthly production."));key("Stock ≥55% capacity","#78bf98");key("20–55%","#e8ba63");key("Low stock / actual deficit","#e17460");key("No capacity","#b4b6b3");key("Recorded freight flow","#80d3ed");key("Freight edge at capacity","#ff8f79");key("Road","#d4bf93");key("Blocked edge","#e4877a")}
  else if(mode==="military"){p.append(node("span","Circle size represents ready personnel; colour identifies first army’s faction. Stack count is shown."));key("Settlement","#e7d6ad");key("Contact","#ff8f79")}
  else if(mode==="economic"){key("Production marker","#e4bb6b");p.append(node("span","Larger squares indicate higher recorded monthly production. Values are abstract food units."))}
  key("Army ring: fed",M.SUPPLY_COLORS.ok);key("Running low",M.SUPPLY_COLORS.low);key("Short at month end",M.SUPPLY_COLORS.out);key("Forecast unavailable",M.SUPPLY_COLORS.unknown);key("! hostile contact",'#e0453a');key("! battle reserved",'#ffc95e');
@@ -339,7 +351,7 @@ function controls(){
  el("advance").title=has&&w.actor!==null?"Switch to Referee to continue the campaign":"Carry out the orders, month by month, until something needs you";
  {const b=el("order-preview");if(b)b.textContent=confirmOrders()?"Preview order":"Issue order"}el("undo").disabled=!has||!history.length||!!trial||busy||(w.actor!==null&&history.at(-1).w.actor!==w.actor);el("undo").title=history.length?"Undo: "+history.at(-1).label:"Nothing to undo";el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;const k=trial?.state.events.at(-1)?.kind;if(trial)report=null;el("preview-tray").hidden=!trial&&!report;el("order-summary").hidden=!trial&&!report;el("confirm").hidden=el("cancel").hidden=!trial;el("report-close").hidden=!!trial||!report;el("preview-note").textContent=trial?"Not yet committed":report?.changed===false?"Nothing has changed yet":"Undo takes it back";if(report)el("order-summary").textContent=report.text;showLog();el("preview-title").textContent=!trial&&report?report.title:k==="end-month"?"Month advancement preview":k==="diplomacy"?"Diplomatic decision preview":k==="battle"||k==="settle"||k==="cancel-battle"?"Battle preview":"Strategic order preview";
  el("locate").disabled=!has||!selection||!location(selection)||busy;
- el("start").disabled=busy;el("load").disabled=busy;el("use-selection").disabled=!has||!selection||!!trial||busy;orders.update(w,selection,!!trial||busy);diplomacy.update(w,active(),selection,!!trial||busy);battles.update(w,!!trial||busy);management.update(w,trial,!!trial||busy);if(pane==="command"){commands.update(w,!!trial||busy);suggest?.update(w,!!trial||busy)}if(pane==="intel"&&intel)intel.update(active(),!!trial||busy,!!trial);if(pane==="logistics")logistics.update(w,!!trial||busy);for(const b of el("modes").children)b.disabled=!has||busy
+ sessionControls();el("start").disabled=busy;el("load").disabled=busy;el("use-selection").disabled=!has||!selection||!!trial||busy;orders.update(w,selection,!!trial||busy);diplomacy.update(w,active(),selection,!!trial||busy);battles.update(w,!!trial||busy);management.update(w,trial,!!trial||busy);if(pane==="command"){commands.update(w,!!trial||busy);suggest?.update(w,!!trial||busy)}if(pane==="intel"&&intel)intel.update(active(),!!trial||busy,!!trial);if(pane==="logistics")logistics.update(w,!!trial||busy);for(const b of el("modes").children)b.disabled=!has||busy
 }
 function refresh(reset=false){
  const a=active();if(!a){controls();return}
@@ -352,7 +364,7 @@ function refresh(reset=false){
  details();legends();alerts();search();renderContext();controls()
 }
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
-for(const m of M.modes){let b=button(M.labels[m].replace("Territorial control","Political").replace("Diplomatic relations","Diplomatic").replace("Military forces","Military").replace("Settlement production","Economic").replace("Supply and freight","Logistics"),()=>selectMapMode(m));b.setAttribute("aria-pressed",String(m===mode));el("modes").append(b)}
+for(const [m,label] of VIEWS){let b=button(label,()=>selectMapMode(m));b.setAttribute("aria-pressed",String(m===mode));el("modes").append(b)}mapViews();
 for(const key of Object.keys(workspaces))el("ws-"+key).addEventListener("click",()=>setWorkspace(key));
 el("ws-advanced").addEventListener("click",()=>{const on=!advanced;if(!on&&ADVANCED.includes(workspace))setWorkspace("command","command");showAdvanced(on);controls()});showAdvanced(advanced);
 for(const key of Object.keys(panes))el("pane-"+key).addEventListener("click",()=>setPane(key));
@@ -368,7 +380,7 @@ el("search").addEventListener("input",search);el("search").addEventListener("key
 el("use-selection").addEventListener("click",()=>orders.use(selection));
 el("overview").addEventListener("click",()=>{selection=null;map.setSelection(null);details();renderContext();controls()});
 el("zoom-in").addEventListener("click",()=>map.zoom(1.4));el("zoom-out").addEventListener("click",()=>map.zoom(1/1.4));el("fit").addEventListener("click",()=>map.reset());el("locate").addEventListener("click",()=>map.jump(location(selection)));
-el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm("Replace this campaign? Export your save first if needed."))return;let candidate=E.open();const trains=el("trains-choice")?.checked&&candidate.state.phase==="orders";if(trains&&root.EVSLogistics)candidate=root.EVSLogistics.configure(candidate,{enabled:true,build:true});if(trains)candidate=E.order(candidate,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"Owner baseline 2026-12-20: 100 km direct overland supply, 10% of cargo eaten per 100 km (Erdkamp 1998; Roth 1999); 2026-12-21: depot freight uses the same train haulage, no flat edge cap",reason:"New campaign: supply trains on"});replaceWorkspace(candidate);msg("March S.A. 1693 campaign created"+(trains?" with supply trains (100 km, 10% per 100 km; depot freight hauled the same way).":"."))},true));
+el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm(root.EVSAutosave?"Start a new campaign? The one you are playing is kept: Advanced, Management, Restore previous campaign.":"Replace this campaign? Export your save first if needed."))return;let candidate=E.open();const trains=el("trains-choice")?.checked&&candidate.state.phase==="orders";if(trains&&root.EVSLogistics)candidate=root.EVSLogistics.configure(candidate,{enabled:true,build:true});if(trains)candidate=E.order(candidate,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"Owner baseline 2026-12-20: 100 km direct overland supply, 10% of cargo eaten per 100 km (Erdkamp 1998; Roth 1999); 2026-12-21: depot freight uses the same train haulage, no flat edge cap",reason:"New campaign: supply trains on"});replaceWorkspace(candidate);msg("March S.A. 1693 campaign created"+(trains?" with supply trains (100 km, 10% per 100 km; depot freight hauled the same way).":"."))},true));
 // Continue: carry out the orders under way, month after month, until something needs the referee. With no orders under
 // way, one month passes. It takes effect at once and Undo takes the whole run back; "Preview Continue first" (Advanced)
 // asks for a commit instead. It only ever carries out orders already approved, so it never declares war or grants passage.

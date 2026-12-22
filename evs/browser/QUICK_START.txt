@@ -3,14 +3,14 @@ WAR OF THE ELVES AND SAURON - QUICK START (P17, December 2026)
 Extract the whole ZIP and open index.html in a modern browser. Nothing is
 installed and nothing is sent over the network.
 
-START
+START ("New campaign" shows these choices)
 - Opening: keep "P02F v4" (recommended): every faction fully mobilised, one
   supply hub per region of its land, and border disputes settled at the
   midline, so there is no unowned land. Older openings are listed below it.
 - Supply trains: keep ticked. Armies draw food from depots within 100 km
   (10% of the cargo eaten per 100 km hauled) and trains refill the food they
   carry.
-- Click New campaign (or Import save). Keep Control on Referee to run every
+- Click Start new campaign (or Import save). Keep Control on Referee to run every
   side; pick a faction to play only its orders.
 
 LET MORDOR SUGGEST ITS OWN ORDERS (optional)
@@ -79,9 +79,15 @@ SUPPLY (Campaign > Supply) runs itself. The panel lists only the forces that
 will run short, why, and a suggested fix. "Continue one month anyway" lets
 them go hungry.
 
-SAVE: "Export save" downloads a small file that names the opening and lists
-every order; "Import save" rebuilds the opening and replays it exactly.
-Undo takes back recent steps.
+MAP: "Armies" shows who is where, "Realms" who owns what, "Supply" how full
+the depots are. The Diplomacy tab colours the map by relations.
+
+SAVE: the campaign saves itself in this browser after every step. Next time,
+click "Continue saved campaign". Starting or importing another campaign keeps
+the one before it (Advanced > Management > Local checkpoints > Restore
+previous campaign). Clearing the browser's data deletes these, so "Export
+save" now and then: it downloads a small file, and "Import save" replays it
+exactly. Undo takes back recent steps.
 
 ADVANCED: the "Advanced" button shows the Military, Economy & logistics, Map
 and Management workspaces (manual orders, supply settings, freight, registers
