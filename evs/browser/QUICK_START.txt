@@ -30,6 +30,9 @@ LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
   avoiding a reported enemy, defending a threatened settlement, taking an
   undefended one, falling back to food, sending help to an ally closer to the
   enemy, and one offensive at a time.
+- It judges an enemy by strength, not only by numbers: a veteran counts for
+  about two and a half ordinary soldiers, a levy for a third, and a rider for
+  two on foot. Every attack it suggests says how good the odds are.
 - A big attack that couldn't be fed at its target leaves one army a few hexes
   short of it to build a supply depot. The Move army form offers the same.
 
