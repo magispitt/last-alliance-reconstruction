@@ -161,7 +161,10 @@ function report(w,id=null){
 const firstId=o=>o.members.map(m=>m.id).sort()[0]??o.id;
 function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,since=0}={}){
  assert(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let current=w,results=[],issues=[],commands=0,contact=stopOnContact?S().contacts(w.state)[0]:null;
- const halt=()=>!!contact||!!hooks?.stop();
+ // A force under one attack order arrives together: when its first army meets the enemy at the objective, the others
+ // that can reach the same hex by the same march day still do. Nobody else moves, and no later day is used.
+ let joining=null;
+ const halt=o=>!!contact&&(!joining||joining.op!==o?.id)||!!hooks?.stop();
  const checkContact=()=>{if(stopOnContact)contact=S().contacts(current.state)[0]??null;return !!contact};
  const push=(o,id,action)=>{results.push(o.name+" · "+id+" — "+action)};
  // Every present formation first claims the train food it would draw where it stands now.
@@ -170,7 +173,7 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
  function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(d.stock,g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
  operations: for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0)||(capOf?firstId(a).localeCompare(firstId(b)):0))){
   for(let m of (hooks?.members?hooks.members(current,o):o.members)){
-   if(halt())break operations;
+   if(halt(o))break operations;
    let s=current.state,a=by(o.kind==="mobilize"?s.sites:s.groups,m.id);if(!a||a.owner!==m.owner){issues.push(o.name+" · "+m.id+": participant missing or changed ownership");continue}
    if(o.kind==="mobilize"){
     if(by(o.completed,m.id))continue;
@@ -189,19 +192,22 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
    }
    try{
     // Local refills only; no automatic freighting, treaties or fictional stocks.
-    if(!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
-    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt())break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);if(!landsThisMonth(s,a,planned,p))p=trainTrim(s,a,p,(x,y)=>S().edge(s,x,y));claimTrains(s,a,p.segment?.length&&!p.problem?p.segment.at(-1):a.hex);
+    if(!joining&&!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
+    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt(o))break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);if(!landsThisMonth(s,a,planned,p))p=trainTrim(s,a,p,(x,y)=>S().edge(s,x,y));claimTrains(s,a,p.segment?.length&&!p.problem?p.segment.at(-1):a.hex);
      // Shared calendar (P06): march only up to today's march day; the rest waits for later days.
      // A formation's calendar clock: it cannot start before the shared elapsed day (time it sat idle is gone).
      const t0=Math.max(a.clock??a.marchDays,since),timed=a.clock!==undefined||t0!==a.marchDays;
      if((capOf||timed)&&!p.arrived&&!p.retreat&&!p.problem&&p.segment?.length){const lim=capOf?capOf(m.id):s.rules.monthDays;let t=t0,at=a.hex,k=0;for(const h of p.segment){const c=S().edge(s,at,h);if(t+c>lim)break;t+=c;at=h;k++}
       if(k<p.segment.length){if(!k)break;p={...p,segment:p.segment.slice(0,k),spent:t-t0,waypoint:null}}}
+     if(joining&&(p.arrived||p.retreat||p.problem||p.segment?.at(-1)!==joining.hex))break;
      if(p.arrived){push(o,m.id,"At objective "+a.hex);break}
      if(p.retreat){apply(o,{kind:"retreat",group:m.id,to:p.retreat});push(o,m.id,"Retreated to "+p.retreat);if(checkContact())break operations;continue}
      if(p.problem){issues.push(o.name+" · "+m.id+": "+p.problem);break}
      apply(o,{kind:"march",group:m.id,path:p.segment,...(timed?{depart:t0}:{}),...(o.transportEvidence?{transportEvidence:o.transportEvidence}:{})});if(hooks?.onMarch)current=hooks.onMarch(current,planned,m.id,p);
      let next=by(current.state.groups,m.id);push(o,m.id,"Marched "+p.spent+" MP to "+next.hex+" ("+Math.floor(next.stock/S().demand(current.state,next))+" ration-days remain)");
-     if(checkContact()){issues.push("Hostile contact at "+contact.hex+" - resolve battle before continuing");break operations}
+     if(joining)break;
+     if(checkContact()&&capOf&&o.kind==="attack"&&next.hex===targetHex(current.state,o)&&contact.hex===next.hex){joining={op:o.id,hex:next.hex};issues.push("Hostile contact at "+contact.hex+" - resolve battle before continuing");break}
+     if(contact){issues.push("Hostile contact at "+contact.hex+" - resolve battle before continuing");break operations}
      let z=O.accessDiagnostic(current.state,next.owner);if(blockedGroup(current.state,next,z)){issues.push(o.name+" · "+m.id+": hostile contact at "+next.hex+" — resolve battle/siege before continuing");break}
      if(hooks?.managed(o))current=hooks.after(current,o,m.id);else local(o,m.id);
      if(next.hex===p.stage){push(o,m.id,"Reached staging hex "+next.hex);break}
@@ -209,7 +215,9 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
     }
    }catch(e){issues.push(o.name+" · "+m.id+": "+e.message)}
   }
+  if(joining)break;
  }
+ if(joining)contact=S().contacts(current.state).find(c=>c.hex===joining.hex)??contact;
  return {next:current,commands,results,issues,...(contact?{contact}:{})}
 }
 // One deterministic month for all ordered formations (P06 shared calendar). Operations are
