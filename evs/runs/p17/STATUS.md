@@ -1,6 +1,11 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82h** — `evs/releases/EVS-v82h-offline.zip`
+**Current release: v82i** — `evs/releases/EVS-v82i-offline.zip`
+- sha256 `0668229b841d5b099e95df47b47fa1281ab811da0b96106600610ecb5191e075`
+- built from 938dea8
+- PR 75: the campaign overview shows how each war is going. PR 74: factions that suggest their own orders also suggest peace, alliances and joining a war.
+
+**Previous release: v82h** — `evs/releases/EVS-v82h-offline.zip`
 - sha256 `9feed949e4989c9bd97273bf6eea13d15994915c4eac933eed14fc1d0d61eae5`
 - built from 45fed59
 - PRs 67 and 70: fixes from a full test war; heroes, trolls, beasts, chariots and engines join the guided battle setup.
