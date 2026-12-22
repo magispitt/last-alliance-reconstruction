@@ -248,15 +248,29 @@ function groupSupply(p,g,a){
  const st=model.armySupply?.(g.id);if(st){const b=node("p",st.label,"supply-status supply-"+st.level);b.style.borderLeftColor=st.color;p.append(b)}
  meter(p,"Food stock",g.stock,g.capacity,M.fmt(g.stock)+" / "+M.fmt(g.capacity));kv(p,[["Stock at current demand",days===null?"No demand":days+" days"],["Daily demand",M.fmt(a.dailyDemand)],["Last month deficit",g.lastSupply?M.fmt(g.lastSupply.deficit):"Not assessed"],["Current shortage",M.fmt(g.shortage??0)]])
 }
+// How each war stands: who is on each side, what they have lost, and the main events.
+function warOverview(p,s){
+ const W=root.EVSWars;if(!W)return;const all=W.wars(s),realm=f=>M.shortName[f]??f,names={realm,place:model.placeName,date:t=>root.EVSPlay.date(s,t)},quiet=[],box=section(p,"Wars");
+ for(const x of all){
+  const title=x.sides.map(d=>realm(d.realms[0])+(d.realms.length>1?" and "+W.plural(d.realms.length-1,"other"):"")).join(" against ");
+  if(!x.events.length&&!x.sides.some(d=>d.lost)){quiet.push(title);continue}
+  const card=node("section",undefined,"command-card war-card"),table=node("table",undefined,"war-table"),head=node("tr");card.append(node("strong",title),node("p",(x.since?"Since "+names.date(x.since):"Since the campaign began")+" · "+W.plural(x.battles,"battle")+" · "+W.plural(x.captures,"settlement")+" taken","subtle"));
+  for(const h of ["Side","Soldiers lost","Under arms","Land"])head.append(node("th",h));table.append(head);
+  for(const d of x.sides){const tr=node("tr"),who=node("td");for(const f of d.realms)who.append(button(realm(f),()=>{choose({type:"faction",id:f});openInspector()},"chip"));append(tr,who,node("td",M.fmt(d.lost)),node("td",M.fmt(d.arms)),node("td",W.landText(d)));table.append(tr)}
+  card.append(table);for(const e of x.events)card.append(button(W.eventText(e,names),()=>{choose({type:"hex",id:e.hex});map.jump(e.hex)},"war-event"));box.append(card);
+ }
+ if(!all.length)box.append(node("p","Nobody is at war.","empty"));
+ if(quiet.length)box.append(node("p",(quiet.length===all.length?"At war, no fighting yet: ":"Also at war, no fighting yet: ")+quiet.join("; ")+".","subtle"));
+}
 function details(){
  const p=clear(el("details")),title=el("detail-title");
  if(!model){title.textContent="Campaign overview";desc(p,"Start a new S.A. 1693 campaign or import an existing save.");return}
  const s=model.s,x=M.selected(model,selection);
  if(!x){title.textContent="Campaign overview";
   const ready=[...model.factionIndex.values()].reduce((n,f)=>n+f.ready,0),reserve=[...model.factionIndex.values()].reduce((n,f)=>n+f.inactive,0);
-  metrics(p,[["Ready personnel",M.fmt(ready)],["Army groups",M.fmt(s.groups.length)],["Settlements",M.fmt(s.sites.length)],["Inactive personnel",M.fmt(reserve)]]);const links=node("div",undefined,"quick-orders");for(const [label,key] of [["Campaign","command"],["Armies","military"],["Settlements","economy"],["Campaign records","management"]])links.append(button(label,()=>setWorkspace(key),"quick-action"));p.append(links);kv(disclosure(p,"Campaign statistics"),[["Map hexes",M.fmt(s.hexes.length)],["Factions / independent regions",M.fmt(s.factions.length)]]);
-  kv(p,[["Campaign day",M.fmt(s.day)],["Turn",s.turn],["Phase",s.phase],["Food produced",M.fmt(s.food.produced)],["Food consumed",M.fmt(s.food.consumed)],["Order journal",M.fmt(s.events.length)]]);
-  const a=section(p,"Principal military factions");a.className="section-list";for(const f of [...model.factionIndex.values()].filter(f=>f.ready||f.inactive).sort((a,b)=>b.ready-a.ready))row(a,f.name,M.fmt(f.ready)+" ready",{type:"faction",id:f.name});return
+  warOverview(p,s);
+  const more=disclosure(p,"Campaign totals");kv(more,[["Soldiers ready",M.fmt(ready)],["Soldiers not called up",M.fmt(reserve)],["Armies",M.fmt(s.groups.length)],["Settlements",M.fmt(s.sites.length)],["Food produced",M.fmt(s.food.produced)],["Food consumed",M.fmt(s.food.consumed)],["Campaign day",M.fmt(s.day)],["Orders given",M.fmt(s.events.length)],["Map hexes",M.fmt(s.hexes.length)]]);
+  const a=section(p,"Strongest realms");a.className="section-list";for(const f of [...model.factionIndex.values()].filter(f=>f.ready||f.inactive).sort((a,b)=>b.ready-a.ready))row(a,f.name,M.fmt(f.ready)+" ready",{type:"faction",id:f.name});return
  }
  if(selection.type==="hex"){
   title.textContent="Hex "+x.id;owner(p,x.owner);metrics(p,[["Terrain",x.terrain],["Movement cost",s.rules.terrainCost[x.terrain]??"Blocked"]]);

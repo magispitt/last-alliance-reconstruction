@@ -298,3 +298,8 @@
 /* Suggested orders */
 .suggest-offer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}.suggest-offer p{margin:0}.suggest-sides{flex-basis:100%;margin-top:8px}.suggest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px;margin-top:8px}
 .suggestion{border-top:1px solid var(--line,#5553);padding:10px 0}.suggestion p{margin:4px 0}
+.war-card{margin-bottom:10px}.war-table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12px}
+.war-table th{color:var(--muted);font-weight:500;text-align:right;padding:3px 5px}.war-table td{border-top:1px solid #3b4d51;padding:5px;text-align:right;vertical-align:top}
+.war-table th:first-child,.war-table td:first-child{text-align:left}.war-table .chip{margin:0 4px 4px 0;padding:3px 8px}
+.war-table td:not(:first-child){white-space:nowrap}
+.war-event{display:block;width:100%;text-align:left;margin:4px 0;font-size:12px;padding:6px 8px}
