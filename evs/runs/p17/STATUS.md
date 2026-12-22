@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82g** — `evs/releases/EVS-v82g-offline.zip`
+**Current release: v82h** — `evs/releases/EVS-v82h-offline.zip`
+- sha256 `9feed949e4989c9bd97273bf6eea13d15994915c4eac933eed14fc1d0d61eae5`
+- built from 45fed59
+- PRs 67 and 70: fixes from a full test war; heroes, trolls, beasts, chariots and engines join the guided battle setup.
+- PR 68: attacks stay fed after they arrive (a gameplay parameter lets supply trains cross undefended enemy land; on for new campaigns, a setting for older ones); long marches plan much faster.
+- PR 69: every faction can suggest its own orders. PR 71: Continue stops once per sighted enemy force.
+
+**Previous release: v82g** — `evs/releases/EVS-v82g-offline.zip`
 - sha256 `618ce30e407075596fa125bfae9fdf546d78e19cc5283177381c0dce57693f83`
 - built from d3817ad
 - PR 63: the campaign saves itself in the browser; three map views (Armies, Realms, Supply).
