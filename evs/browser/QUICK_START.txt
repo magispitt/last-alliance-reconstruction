@@ -81,7 +81,8 @@ THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
 8. Recovery: scattered troops are ready again after one full month and wounded
    troops after two, counting only months in which their army was fed. This is
    a gameplay choice. Change the times, or keep recovery to your own orders,
-   under Advanced, Management, Recovery & custody. Captives never return this way.
+   under Advanced, Management, Recovery & custody. Prisoners come
+   home at the end of the month once the two sides are at peace.
 
 HOW THE WARS ARE GOING: with nothing selected, Details on the Campaign tab lists
 each war: who is on each side, soldiers lost, soldiers under arms, land won or
