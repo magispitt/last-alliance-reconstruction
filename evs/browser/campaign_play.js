@@ -131,7 +131,7 @@ function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
  const initial=contacts(w)[0];const done=initial&&settledAt(w,initial);
  if(done)return {next:w,contact:null,settled:{hex:initial.hex,battleId:done.id},stop:true,stopReason:`A strategic decision is required: the battle at ${initial.hex} (${done.id}) is settled but both sides are still in the hex. Choose what happens after the battle (step the side that lost the field back with After the battle), or reserve a new battle.`,advanced:false,commands:0,results:[],issues:[],risk:[]};
  if(initial)return {next:w,contact:initial,stop:true,stopReason:`Hostile contact at ${initial.hex}; resolve the battle before advancing`,advanced:false,commands:0,results:[],issues:[],risk:[]};
- let next=w,results=[],issues=[],risk=[],stopReason=null,contact=null,attempts=0;
+ const apart=regroup(w);let next=apart.next,results=apart.parted.map(x=>x.id+" and "+x.from+" fought as one army and are separate again."),issues=[],risk=[],stopReason=null,contact=null,attempts=0;
  // Quick plans explicitly authorize lawful automated surveys. Never expand
  // an incomplete survey or automatically change diplomatic permissions.
  for(const o of C.data(next).operations.filter(o=>!o.paused&&o.autoNetwork)){
@@ -195,6 +195,36 @@ function homecoming(w){
  return moves;
 }
 function releasePrisoners(w){const moves=homecoming(w);return moves.length?E.order(w,{kind:"repatriate",moves,evidence:"Their peoples are no longer at war",reason:"Prisoners return at peace"}):w}
+// Armies of one people that joined for a battle (battle_guide.js) part again as soon as nothing holds them there. The
+// merge order says who brought what. Each troop type's survivors, wounded and scattered alike, are shared in the
+// proportion the armies brought it, so losses fall on both alike; food goes by who has to eat it. Nothing is made or
+// lost, and an army with no survivors is not brought back.
+const APART=["ready","regrouping","wounded","damaged","disabled"];
+function muster(s,id){const g=by(s.groups,id),troops={};for(const l of s.roster.lots)if(l.place==="group:"+id&&l.owner===g.owner&&!l.package&&APART.includes(l.status))troops[l.cohortId]=(troops[l.cohortId]??0)+l.quantity;return {capacity:g.capacity,troops}}
+// Merge one army into another for a battle, keeping a record of both and of the order the first was carrying out.
+function joinFor(w,id,into,hex,operation=null){return E.order(w,{kind:"merge",group:id,into,reason:"Fight as one army at "+hex,joined:{group:muster(w.state,id),into:muster(w.state,into),operation}})}
+function regroup(w){
+ let next=w;const parted=[],skip=new Set();
+ for(;;){
+  const s=next.state,es=s.events,back=new Map();let e=null;
+  for(let i=es.length-1;i>=0&&!e;i--){const x=es[i];
+   if(x.kind==="split")back.set(x.newGroup,(back.get(x.newGroup)??0)+1);
+   else if(x.kind==="merge"&&back.get(x.group))back.set(x.group,back.get(x.group)-1);
+   else if(x.kind==="merge"&&x.joined&&!skip.has(x.id)&&by(s.groups,x.into)&&!by(s.groups,x.group))e=x}
+  if(!e)return {next,parted};
+  skip.add(e.id);const g=by(s.groups,e.into),{group:a,into:b}=e.joined;
+  if(contacts(next).some(c=>c.hex===g.hex)||s.engagements.some(x=>x.status==="reserved"&&x.groups.includes(g.id))||s.sieges.some(z=>z.status==="active"&&by(s.sites,z.site).hex===g.hex))continue;
+  const cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),run=new Map(),moves=[];let eats=0,all=0;
+  for(const l of s.roster.lots.filter(l=>l.place==="group:"+g.id&&l.owner===g.owner&&!l.package&&APART.includes(l.status)).sort((x,y)=>x.cohortId.localeCompare(y.cohortId)||APART.indexOf(x.status)-APART.indexOf(y.status)||x.id.localeCompare(y.id))){
+   const mine=a.troops[l.cohortId]??0,rest=b.troops[l.cohortId]??0,f=mine?mine/(mine+rest):0,was=run.get(l.cohortId)??0,quantity=Math.round((was+l.quantity)*f)-Math.round(was*f),ration=food(s,cohorts.get(l.cohortId));
+   run.set(l.cohortId,was+l.quantity);all+=l.quantity*ration;eats+=quantity*ration;if(quantity)moves.push({lotId:l.id,quantity})}
+  if(!moves.length||!eats||eats===all)continue;
+  const capacity=Math.min(g.capacity,Math.max(1,Math.round(g.capacity*a.capacity/Math.max(1,a.capacity+b.capacity)))),stock=Math.max(g.stock-(g.capacity-capacity),Math.min(capacity,Math.floor(g.stock*eats/all)));
+  try{next=E.order(next,{kind:"split",group:g.id,newGroup:e.group,capacity,stock,moves,reason:"Separate again after fighting as one army"})}catch{continue}
+  const o=e.joined.operation&&by(C.data(next).operations,e.joined.operation);if(o&&o.members.some(m=>m.id===g.id))next=C.rejoin(next,o.id,e.group);
+  parted.push({id:e.group,from:g.id});
+ }
+}
 function endMonth(w){
  w=releasePrisoners(w);
  const close=x=>E.order(x,{kind:"end-month",reason:"Browser month preview after standing operations"}),plans=recoveryPlans(w),plain=close(w);if(!plans.length)return plain;
@@ -585,5 +615,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

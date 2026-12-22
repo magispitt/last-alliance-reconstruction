@@ -67,7 +67,8 @@ THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
    side back off). Second, which game: Lost Battles, War of the Ring (1st
    edition) or Strategy Battle Game, with one suggested. "Set up the battle"
    does the rest, including the table roster. Armies of one people in the
-   same hex may be joined into one army, and the report says so.
+   same hex may be joined into one army, and the report says so. They part
+   again afterwards, sharing losses and food fairly.
 7. Result: print the setup sheet if you want one, play, then enter who held
    the field and each side's losses, as percentages or numbers. "Record the
    result" returns the survivors to the campaign and the losing side falls
