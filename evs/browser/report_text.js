@@ -12,9 +12,10 @@ function names(b,model){const M=root.EVSMapModel.make(b,E.context().S);return {a
 function days(s,g){const d=E.context().S.demand(s,g);return d>0?Math.floor(g.stock/d):null}
 // The orders and movements between two states of the same campaign.
 function changes(a,b,model,{food=true}={}){
- const s=b.state,n=names(b,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set();
+ const s=b.state,n=names(b,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
  for(const e of s.events.slice(a.state.events.length)){
   if(e.kind==="march")marched.set(e.group,e);
+  else if(e.kind==="schedule"){if(!e.plans.every(p=>p.id.startsWith(root.EVSPlay?.AUTO)))other.push("Recovery planned for "+plural(e.plans.length,"group")+" of troops.");for(const p of e.plans)if(p.to==="ready"&&p.place&&domains.get(p.cohortId)==="personnel")fit.set(p.place,(fit.get(p.place)??0)+p.quantity)}
   else if(e.kind==="freight")freight+=e.quantity??0;
   else if(["load","train-load"].includes(e.kind))loaded.add(e.group);
   else if(e.kind==="relation")other.push({hostile:short(e.a)+" and "+short(e.b)+" are at war.",allied:short(e.a)+" and "+short(e.b)+" are allied.",neutral:short(e.a)+" and "+short(e.b)+" are neutral."}[e.relation]);
@@ -26,10 +27,11 @@ function changes(a,b,model,{food=true}={}){
   else if(e.kind==="aid")other.push("Allied food is on its way.");
   else if(e.kind==="retreat")other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".");
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+".");
-  else if(!["end-month","supply-trains","battle","settle"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
+  else if(!["end-month","supply-trains","battle","settle","schedule"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
  out.push(...cap([...new Set(other.filter(Boolean))],"change"));
  out.push(...cap([...marched].map(([id,e])=>{const g=s.groups.find(g=>g.id===id),d=g&&food?days(s,g):null;return g?n.army(id)+" marched to "+n.place(g.hex)+(e.halted?" and met the enemy there":"")+(d===null?"":", with "+plural(d,"day")+" of food")+".":null}).filter(Boolean),"march"));
+ out.push(...cap([...fit].map(([place,q])=>{const id=place.slice(place.indexOf(":")+1);return plural(q,"scattered or wounded soldier")+(q===1?" is":" are")+" fit to fight again in "+(place.startsWith("group:")?n.army(id):n.place(sites.get(id)?.hex))+"."}),"recovery"));
  if(freight)out.push(count(freight)+" food moved between depots.");
  const only=[...loaded].filter(id=>!marched.has(id));if(only.length)out.push(only.length>2?only.length+" armies took on food.":group(only.map(n.army))+" took on food.");
  return out;
