@@ -84,15 +84,18 @@ function create(canvas,onSelect,onViewport,onContext){
    const anchors=[["home-20","Lindon"],["home-06","Eregion"],["home-18","Khazad-dûm"],["home-27","Mordor"],["home-09","Greenwood"],["home-15","Iron Hills"],["home-37","Rhûn"],["home-17","Khand"],["home-11","Near Harad"],["home-13","Far Harad"],["home-04","Dorwinion"],["home-00","Blue Mountains"]];
    for(const [id,label] of anchors){let d=model.sites.get(id),h=d&&model.hexes.get(d.hex);if(h){let p=M.screen(v,h);if(visible(p))text(label,p.x+8,p.y-11)}}
   }
-  for(let i=1;i<planned.length;i++)line(planned[i-1],planned[i],"#f5e4b0",2,[4,4]);
+  for(let i=1;i<planned.length;i++)line(planned[i-1],planned[i],"#192426",5.5);
+  for(let i=1;i<planned.length;i++)line(planned[i-1],planned[i],"#fff0b8",3,[7,4]);
+  const goal=model.hexes.get(planned.at(-1));if(goal){const p=M.screen(v,goal);ctx.beginPath();ctx.arc(p.x,p.y,Math.max(7,k*.55),0,Math.PI*2);ctx.strokeStyle="#192426";ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle="#fff0b8";ctx.lineWidth=2.5;ctx.stroke()}
   for(let i=0;i<affordable.length;i++){let j=planned.indexOf(affordable[i]);if(j>0)line(planned[j-1],planned[j],"#ffc95e",3)}
   let sel=M.selected(model,selection),id=selection?.type==="hex"?sel?.id:sel?.hex;if(selection?.type==="faction"&&sel){ctx.beginPath();for(const h of model.hexes.values())if(h.owner===sel.name){let p=M.screen(v,h);if(visible(p,k))poly(p.x,p.y,k)}ctx.strokeStyle="#fff4ce";ctx.lineWidth=k<6?.6:1.2;ctx.stroke()}
   if(id&&model.hexes.has(id)){let p=M.screen(v,model.hexes.get(id));ctx.beginPath();poly(p.x,p.y,Math.max(k,5));ctx.strokeStyle="#fff4ce";ctx.lineWidth=2.3;ctx.stroke();ctx.strokeStyle="#1a2323";ctx.lineWidth=.7;ctx.stroke()}
   onViewport?.({zoom:k,scaleMiles:12*100/(k*M.SQ)});
  }
  function pos(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
- function pick(p){let a=markers.filter(m=>Math.hypot(m.x-p.x,m.y-p.y)<=m.r).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
-  if(a){onSelect({type:a.id===a.hex?"hex":a.type,id:a.id});return}
+ function pick(p){const a=markers.filter(m=>Math.hypot(m.x-p.x,m.y-p.y)<=m.r).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
+  // Zoomed out, a settlement and the army on it are a few pixels apart: the army wins.
+  const m=(v.k<9?a.find(x=>x.type==="army"):null)??a[0];if(m){onSelect({type:m.id===m.hex?"hex":m.type,id:m.id},m.type,M.hit(model,v,p.x,p.y)?.id);return}
   let h=model&&M.hit(model,v,p.x,p.y);if(h)onSelect({type:"hex",id:h.id})
  }
  function pan(dx,dy){if(v){v={...v,x:v.x+dx,y:v.y+dy};draw()}}

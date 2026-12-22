@@ -115,7 +115,9 @@ function create(panel,hooks){
   const locked=!w||w.actor!==null||pending;actions.disabled=locked;use.disabled=locked||!sel;submitButton.disabled=locked;for(const n of body.querySelectorAll("input,select,button,textarea"))n.disabled=locked;
   if(w?.actor!==null&&w)notice.textContent="Switch to Referee to adjudicate both parties.";
  }
- return {update,build,submit};
+ // Open the form already filled in, e.g. passage for a march planned on the campaign panel.
+ function preset(a,b,request){action="negotiate";actions.value=action;render({a,b,request})}
+ return {update,build,submit,preset};
 }
 root.EVSDiplomacy=Object.freeze({create,calculate});
 })(globalThis);

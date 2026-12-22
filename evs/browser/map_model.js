@@ -111,7 +111,24 @@ function make(w,S){
  const contacts=new Set(S.contacts(s).map(c=>c.hex));
  let supplyMemo=null;const supply=()=>supplyMemo??=armySupply(w,S,relation);
  const battles=new Set((s.engagements??[]).filter(b=>b.status==="reserved").map(b=>b.hex));
- return {s,restored,mapData:restored?recovered:null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,battles,armySupply:id=>supply().get(id),calendar:S.calendar(s)}
+ let nameMemo=null,placeMemo=null;
+ const armyName=id=>(nameMemo??=armyNames(s)).get(id)??id,placeName=hex=>(placeMemo??=hexNames(s,restored?hydro.points:[])).get(hex)??((h=>h?.owner?shortName[h.owner]??h.owner:"unowned land")(hexes.get(hex))+" "+hex);
+ return {armyName,placeName,s,restored,mapData:restored?recovered:null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,battles,armySupply:id=>supply().get(id),calendar:S.calendar(s)}
+}
+// Display names only; orders, saves and records keep the engine IDs. Numbers follow the opening order of a
+// faction's formations, then creation order, and count merged or disbanded ones, so a name never shifts.
+function armyNames(s){
+ const made=[],gone=new Map(),natural=(a,b)=>a.localeCompare(b,"en",{numeric:true}),owner=new Map(s.groups.map(g=>[g.id,g.owner])),site=new Map(s.sites.map(d=>[d.id,d.owner]));
+ for(const e of s.events){if(e.kind==="split")made.push(e.newGroup);else if(["form","garrison","remobilize-package"].includes(e.kind)&&e.group)made.push(e.group);else if(["merge","disband","demobilize"].includes(e.kind)&&e.group&&!owner.has(e.group))gone.set(e.group,e)}
+ const ownerOf=(id,depth=0)=>{if(owner.has(id))return owner.get(id);const e=gone.get(id);return !e||depth>50?null:e.into?ownerOf(e.into,depth+1):site.get(e.site)??null};
+ const born=new Set(made),all=[...[...new Set([...owner.keys(),...gone.keys()])].filter(id=>!born.has(id)).sort(natural),...[...born].filter(id=>owner.has(id)||gone.has(id))],lists=new Map();
+ for(const id of all){const f=ownerOf(id);if(f)lists.set(f,[...(lists.get(f)??[]),id])}
+ const names=new Map();for(const [f,ids] of lists)ids.forEach((id,i)=>names.set(id,(shortName[f]??f)+" army"+(ids.length>1?" "+(i+1):"")));return names
+}
+function hexNames(s,points=[]){
+ const names=new Map();for(const [name,q,r,status] of points)if(!names.has(q+","+r)||status==="campaign_objective")names.set(q+","+r,name);
+ for(const d of s.sites)if(d.name&&!names.has(d.hex))names.set(d.hex,d.name.replace(/ home-\d+$/," home depot").replace(/ \(regional anchor\)$/,""));
+ return names
 }
 function fit(bounds,w,h,pad=24){
  const k=Math.min(Math.max(1,w-2*pad)/(bounds.maxX-bounds.minX),Math.max(1,h-2*pad)/(bounds.maxY-bounds.minY));
@@ -134,7 +151,7 @@ function search(m,query,limit=80){
  let q=query.trim().toLowerCase();if(!q)return [];
  let out=[],add=(type,id,name,detail,hex)=>{if([id,name,detail].join(" ").toLowerCase().includes(q))out.push({type,id,name,detail,hex})};
  for(const d of m.s.sites)add("site",d.id,d.name??d.id,d.owner,d.hex);
- for(const g of m.s.groups)add("army",g.id,g.id,g.owner,g.hex);
+ for(const g of m.s.groups)add("army",g.id,m.armyName?m.armyName(g.id):g.id,g.id+" · "+g.owner,g.hex);
  if(m.hydro)for(const [name,q,r,status] of m.hydro.points){let id=q+","+r;add("hex",id,name,status,id)}
  for(const f of m.factionIndex.values())add("faction",f.name,f.name,"Faction",f.sites[0]?.hex??f.groups[0]?.hex??[...m.hexes.values()].find(h=>h.owner===f.name)?.id);
  const h=m.hexes.get(q.replace(/\s/g,""));if(h)out.unshift({type:"hex",id:h.id,name:"Hex "+h.id,detail:h.terrain,hex:h.id});
