@@ -1,6 +1,11 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82b** — `evs/releases/EVS-v82b-offline.zip`
+**Current release: v82d** — `evs/releases/EVS-v82d-offline.zip`
+- sha256 `86c4771d6d28ac716bdf3ca89ba452a385fb62f8e4c60eab45b94f449944e40c`
+- built from 6e39e45 (same tree as 1ae565b)
+- PR 56: P02F v4 opening. PR 57: click an army, choose its destination, approve march and passage together.
+
+**Previous release: v82b** — `evs/releases/EVS-v82b-offline.zip`
 - sha256 `32c4492ad93ee188396924f792dc2c1fa060d1463a5be9645ffe513a80e212e3`
 - built from e2f207f
 - PR 54 fixed the four M5 gate items (a8db059): a strict compact journal, Month advance keeping Advanced off, the Quick Start battle steps, and a raw compact-save reimport in Chromium (8/8).
