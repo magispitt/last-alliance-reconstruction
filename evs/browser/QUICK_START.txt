@@ -61,6 +61,9 @@ map). There are five proposals: passage, supplies, peace, alliance and join a
 war. Only those that would change something are offered. The odds are shown
 before you roll, and nothing takes effect until you commit. "Declare war" is
 at the bottom of the form, and always asks first.
+When a war starts, however you start it, the preview asks which allies of the
+faction attacked join in. Tick them, or press "All of them join", then commit.
+Allies you leave unticked stay out; their alliance stands.
 
 SUPPLY (Campaign > Supply) runs itself. The panel lists only the forces that
 will run short, why, and a suggested fix. "Continue one month anyway" lets

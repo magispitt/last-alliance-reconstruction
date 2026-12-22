@@ -304,7 +304,31 @@ function options(){
  if(s&&!s.factions.includes(reference))reference=s.factions[0]??"";
  a.value=active()?.actor??"";r.value=reference
 }
+// When the preview starts a war, the tray asks which allies of the faction attacked join it. Each one ticked adds an
+// ordinary relation order to the same preview, so one commit approves it all and one Undo takes it all back.
+let calls=null;
+function askAllies(){
+ const box=el("ally-calls");if(calls&&calls.trial!==trial){calls=null;clear(box)}
+ if(!calls&&trial&&w.actor===null){const rows=root.EVSDiplomacy.allyCalls(w.state,trial.state);if(rows.length){calls={base:trial,trial,text:el("order-summary").textContent,rows,joined:new Set(),boxes:[]};drawAllies(box)}}
+ box.hidden=!calls;if(calls)calls.boxes.forEach((c,i)=>{c.checked=calls.joined.has(calls.rows[i]);c.disabled=busy})
+}
+function drawAllies(box){
+ clear(box);const {rows}=calls,s=trial.state,join=(list,on)=>{const now=calls,before=new Set(now.joined);for(const r of list)now.joined[on?"add":"delete"](r);
+  perform(()=>{try{const picked=now.rows.filter(r=>now.joined.has(r));trial=picked.reduce((cur,r)=>E.order(cur,root.EVSDiplomacy.allyJoins(r)),now.base);now.trial=trial;el("order-summary").textContent=now.text+(picked.length?"\n\n"+picked.map(r=>r.ally+" joins the war against "+r.attacker+".").join("\n"):"")}catch(e){now.joined=before;throw e}})};
+ for(const attacker of new Set(rows.map(r=>r.attacker))){
+  const mine=rows.filter(r=>r.attacker===attacker),targets=[...new Set(mine.flatMap(r=>r.targets))],group=node("fieldset"),list=node("div");
+  group.append(node("legend",(mine.length===1?"Does "+targets.join(" and ")+"'s ally join":"Which allies of "+targets.join(" and ")+" join")+" the war against "+attacker+"?"));
+  for(const r of mine){
+   const c=node("input"),l=node("label",undefined,"command-check"),notes=[r.alsoAllied?"also allied with "+attacker+", which would end":r.goodwill?"goodwill to "+attacker+" "+(r.goodwill>0?"+":"")+r.goodwill:"",r.releaseTurn?"arrives "+date(E.context().S.calendar({...s,turn:r.releaseTurn})):""].filter(Boolean);
+   c.type="checkbox";c.addEventListener("change",()=>join([r],c.checked));calls.boxes[rows.indexOf(r)]=c;l.append(c,node("span",r.ally+(notes.length?" ("+notes.join("; ")+")":"")));list.append(l)
+  }
+  if(mine.length>1)list.append(button("All of them join",()=>join(mine,true)));
+  group.append(list);box.append(group)
+ }
+ box.append(node("p","Allies you leave unticked stay out."+(trial.command!==w.command?" The arrival forecast below doesn't count allies who join.":""),"subtle"))
+}
 function controls(){
+ askAllies();
  const has=!!w;for(const id of ["save","actor","reference","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;
  if(el("preview-budget"))el("preview-budget").disabled=!has||!!trial||busy||w.actor!==null;el("actor").disabled=!has||!!trial||busy;el("reference").disabled=!has||busy||!!w?.actor;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Switch to Referee to continue the campaign":"Carry out the orders, month by month, until something needs you";
@@ -358,7 +382,7 @@ function continueCampaign(allowShort=false){perform(()=>{
 function advancePreview(){perform(()=>{
  if(root.EVSPlay){const budget=Number(el("preview-budget")?.value)===1000?1000:120,r=root.EVSPlay.advance(w,{budget});if(r.next===w){if(r.contact)openContact(r.contact);else {setWorkspace("command","command");commands.report(r);msg(r.stopReason??"Campaign unchanged; review blockers.")}return}trial=r.next;pendingContact=r.contact??null;{const log=root.EVSPlay.summary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,{...r,months:r.advanced?1:0,monthly:[{issues:r.issues??[]}],event:{kind:r.contact?"contact":r.advanced?"limit":r.spotted?.length?"spotted":"decision",text:r.stopReason??""},to:root.EVSPlay.date(r.next.state,r.next.state.turn)},model),named(log));else tray(log)}if(r.advanced&&advanced)setWorkspace("management","records");else setWorkspace("command","command");msg(r.stop?"Campaign interrupted — review the proposed orders and blockers.":"Review and commit the next campaign month.");return}
  const r=root.EVSLogistics.run(w);
- let month,stop=null;const named=r.risk?.length?" Short of food: "+r.risk.slice(0,8).map(x=>x.id+" ("+M.fmt(x.gap)+" missing)").join(", ")+(r.risk.length>8?" and "+(r.risk.length-8)+" more":"")+". Open Alerts to jump to each.":"";if(r.stop){if(!r.commands)throw Error((r.stopReason??"Supply preview stopped without progress")+named);month=r.next;stop=(r.stopReason??"Logistics preview stopped")+named;}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
+ let month,stop=null;const gaps=r.risk?.length?" Short of food: "+r.risk.slice(0,8).map(x=>x.id+" ("+M.fmt(x.gap)+" missing)").join(", ")+(r.risk.length>8?" and "+(r.risk.length-8)+" more":"")+". Open Alerts to jump to each.":"";if(r.stop){if(!r.commands)throw Error((r.stopReason??"Supply preview stopped without progress")+gaps);month=r.next;stop=(r.stopReason??"Logistics preview stopped")+gaps;}else try{month=E.order(r.next,{kind:"end-month",reason:"Browser month preview after standing operations"})}catch(e){if(!r.commands)throw e;month=r.next;stop=e.message}
  trial=month;const commandText=r.commands||r.issues.length?root.EVSCommand.summary(r)+"\n\n":"";
  tray(commandText+(stop?"Month not advanced: "+stop+"\nCommit the proposed orders to resolve the interruption.":root.EVSOrders.summarize(r.next,trial)));
  if(stop||!advanced)setWorkspace("command","command");else setWorkspace("management","records");
