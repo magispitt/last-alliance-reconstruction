@@ -27,7 +27,7 @@ function create(host,ctx){
  const readyOf=id=>mdl()?.tally("group:"+id).readyPersonnel??0;
  const goalOf=o=>o.target.type==="group"?nameOf(o.target.id):placeOf(o.target.id);
  function hardware(ids){const cs=new Map(w.state.roster.cohorts.map(c=>[c.id,c])),places=new Set(ids.map(id=>"group:"+id));return w.state.roster.lots.some(l=>places.has(l.place)&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&cs.get(l.cohortId)?.domain==="hardware")}
- const freshMove=()=>({lead:null,with:new Set(),pick:false,to:"",way:null,supply:false,attack:false,teams:false,plan:null,fail:null});
+ const freshMove=()=>({lead:null,with:new Set(),pick:false,to:"",way:null,supply:false,attack:false,plan:null,fail:null});
  let mv=freshMove(),listFaction="",moreOpen=false;
  const members=()=>[mv.lead,...mv.with].filter(id=>w.state.groups.some(g=>g.id===id));
  function follow(id){if(mv.lead===id)return;mv=freshMove();mv.lead=id;ctx.pickMode?.(false);ctx.route?.([])}
@@ -53,7 +53,6 @@ function create(host,ctx){
  function march(kind){
   const p=mv.plan,ids=members(),g=w.state.groups.find(x=>x.id===mv.lead),passage=chosenWay(p)==="direct"?p.direct.owners:[],supply=mv.supply&&passage.length>0,to=mv.to;
   const evidence=hardware(ids)?"Referee: engines and other hardware move broken down with the army's own draught teams and crews":undefined;
-  if(evidence&&!mv.teams)throw Error("Confirm how the army's engines are moved first");
   if(kind==="now"){ctx.marchNow({ids,to,war:p.war,passage,supply,evidence});return}
   const names=ids.map(nameOf).join(", "),steps=[(p.attack?"Attack at ":"March to ")+placeOf(to)+": "+names,...p.war.map(o=>"Declares war: "+g.owner+" on "+o),...(passage.length?["Grants "+g.owner+" military passage"+(supply?" and supplies":"")+" through "+passage.join(", ")+" (referee ruling, not a negotiated agreement)"]:[])];
   ctx.busy("Working out the march and its food…",()=>{
@@ -61,7 +60,7 @@ function create(host,ctx){
    for(const n of root.EVSLogistics.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);
    const r=root.EVSPlay.previewObjective(cur,{scope:"faction:"+g.owner,ids,sites:[],target:to,radius:0,kind:p.attack?"attack":"march",transportEvidence:evidence}),f=r.forecast;
    if(!r.canCommit){mv.fail={reason:plainReason(f?.reason??r.issue,f),detail:r.summary,show:true};ctx.message("That march can't be confirmed. The reason is in the panel; nothing was ordered.");return}
-   const rows=f.rows.map(x=>nameOf(x.id)+": "+(x.arrivalDate?"arrives "+x.arrivalDate+", day "+x.arrivalDay+" ("+days(x.elapsedDays)+" after today)":x.detail)+(x.rationDays===null?"":", "+days(x.rationDays)+" of food left"));
+   const rows=f.rows.map(x=>nameOf(x.id)+": "+(x.arrivalDate?"arrives "+x.arrivalDate+", day "+x.arrivalDay+" ("+days(x.elapsedDays)+" after today)":f.outcome==="contact"&&/Hostile contact/.test(x.detail)?"meets the enemy":x.detail)+(x.rationDays===null?"":", "+days(x.rationDays)+" of food left"));
    mv.fail=null;ctx.preview(r.next,[...steps,...(f.outcome==="contact"?["Expected to meet the enemy in "+f.date+"."]:[]),...rows,"","Full forecast",r.summary].join("\n"))
   })
  }
@@ -106,8 +105,8 @@ function create(host,ctx){
     if(referee){const c=check("Also let the army draw supplies there",mv.supply,v=>{mv.supply=v;mv.fail=null;render()});card.append(node("p","Marching grants it as your ruling. To play it out instead, negotiate first; the destination is kept.","subtle"),c);
      for(const o of p.direct.owners.slice(0,4)){const b=btn("Negotiate with "+o,()=>ctx.negotiate(g.owner,o));b.disabled=pending;card.append(b)}}
     else card.append(node("p","Switch Control to Referee to grant or negotiate it.","subtle"));box.append(card)}
-   if(hardware(members())){const c=check("Engines and other hardware travel broken down with the army's own draught teams",mv.teams,v=>{mv.teams=v;render()});c.children[0].id="move-teams";c.children[0].disabled=pending;box.append(c)}
-   const blocked=pending||hardware(members())&&!mv.teams||way==="direct"&&!referee||p.war.length>0&&!referee,row=node("div",undefined,"command-actions-row");
+   if(hardware(members()))box.append(node("p","The army's engines travel broken down, pulled by its own draught teams.","subtle"));
+   const blocked=pending||way==="direct"&&!referee||p.war.length>0&&!referee,row=node("div",undefined,"command-actions-row");
    const verb=p.attack?(p.war.length?"Declare war and attack":"Attack"):way==="direct"?"Allow passage and march":"March";
    const go=btn(verb,()=>march(referee?"plan":"now"),"primary big");go.id="move-go";go.disabled=blocked;row.append(go);
    const other=btn("Pick another destination",()=>{mv.to="";mv.plan=null;mv.fail=null;ctx.route?.([]);picking(true);render()});other.disabled=pending;row.append(other,clearButton());box.append(row);
@@ -137,8 +136,8 @@ function create(host,ctx){
   const m=node("div",undefined,"metrics");for(const [k,v] of [["Ready troops",fmt(readyOf(g.id))],["Food",({ok:"Fed",low:"Running low",out:"Short",none:"Not needed",unknown:"Unknown"})[st?.level]??"Unknown"],["Marching days left this month",left]])m.append(append(node("div",undefined,"metric"),node("strong",v),node("span",k)));box.append(m);
   if(st&&["low","out"].includes(st.level))box.append(node("p",st.label,"notice"));
   if(o){const p=append(node("p",undefined,"army-order"),node("strong",(o.kind==="attack"?"Attacking ":o.kind==="defend"?"Defending ":"Marching to ")+goalOf(o)),node("span"," Continue to carry it out. "));if(w.actor===null)p.append(btn("Stop",()=>{const freed=C.release(w,[g.id]);let cur=freed.next;for(const n of root.EVSLogistics?.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);refreshPlan(cur,nameOf(g.id)+" stops and awaits orders.")}));box.append(p)}
-  if(mine&&w.actor===null&&!o){const z=seizure(g);if(z){const p=node("div",undefined,"passage");p.append(node("strong",z.next?(z.siege?z.name+" is fortified":"Nobody defends "+z.name):z.name+" belongs to "+z.owner));
-   if(z.next){const b=btn((z.siege?"Besiege ":"Take ")+z.name,()=>refreshPlan(z.next,z.siege?nameOf(g.id)+" besieges "+z.name+".":z.name+" now belongs to "+g.owner+"."),"primary");b.id="army-seize";p.append(b)}else p.append(node("p",z.problem,"subtle"));box.append(p)}}
+  if(mine&&w.actor===null&&(!o||o.target.type==="hex"&&o.target.id===g.hex)){const z=seizure(g);if(z){const p=node("div",undefined,"passage");p.append(node("strong",z.next?(z.siege?z.name+" is fortified":"Nobody defends "+z.name):z.name+" belongs to "+z.owner));
+   if(z.next){const b=btn((z.siege?"Besiege ":"Take ")+z.name,()=>refreshPlan(o?C.release(z.next,[g.id]).next:z.next,z.siege?nameOf(g.id)+" besieges "+z.name+".":z.name+" now belongs to "+g.owner+"."),"primary");b.id="army-seize";p.append(b)}else p.append(node("p",z.problem,"subtle"));box.append(p)}}
   const own=here.filter(x=>x.owner===g.owner),rest=here.filter(x=>x.owner!==g.owner);
   if(own.length&&mine){const d=node("details",undefined,"army-stack"),n=node("summary",mv.with.size?members().length+" armies move together":own.length+" more "+g.owner+(own.length>1?" armies":" army")+" here");d.open=mv.withOpen===true;d.addEventListener("toggle",()=>{mv.withOpen=d.open});d.append(n);
    const changed=()=>{mv.withOpen=true;mv.fail=null;render()};if(own.length>1){const all=check("Move all of them together",own.every(x=>mv.with.has(x.id)),v=>{mv.with=new Set(v?own.map(x=>x.id):[]);changed()});all.children[0].disabled=pending;d.append(all)}
@@ -190,11 +189,14 @@ function create(host,ctx){
   const now=s.turn*s.rules.monthDays+(w.recon?.cursor??0),hostile=(a,b)=>s.relations.some(r=>(r.a===a&&r.b===b||r.a===b&&r.b===a)&&r.kind==="hostile");
   const sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?nameOf(id):"a force of "+x.owner));
   const hungry=mdl()?.armySupply?s.groups.filter(g=>mdl().armySupply(g.id)?.level==="out"):[];
+  // An army standing in an enemy settlement it can take or besiege, unless it is only passing through.
+  let claim=null;const hexes=new Set(s.sites.map(d=>d.hex));for(const g of s.groups)if(!claim&&hexes.has(g.hex)&&S.present(s,g)){const o=opOf(g.id);if(o&&!(o.target.type==="hex"&&o.target.id===g.hex))continue;const z=seizure(g);if(z?.next)claim={g,z}}
   let stage,text,action=null;
   if(reserved.length){stage="Result";text="A battle is set up at "+reserved.map(e=>placeOf(e.hex)).join(", ")+". Play it, then enter the result on the battle desk.";if(ctx.battles)action=["Open battle desk",ctx.battles]}
   else if(contacts.length){stage="Battle";text="Armies are facing each other at "+[...new Set(contacts.map(c=>placeOf(c.hex)))].join(", ")+". The battle desk takes you through it in three steps.";action=["Open battle desk",()=>ctx.contact(contacts[0])]}
   else if(sighted.length){stage="Spotted";text="Enemy spotted: "+sighted.slice(0,3).join("; ")+(sighted.length>3?"; and "+(sighted.length-3)+" more":"")+". Intercept, evade or hold in Intelligence, or continue.";if(ctx.intel)action=["Respond in Intelligence",ctx.intel]}
   else if(hungry.length){stage="Run";text=(hungry.length===1?nameOf(hungry[0].id)+" will":hungry.length+" armies will")+" run out of food this month. See why, and what to do about it.";action=["Open Supply",ctx.logistics]}
+  else if(claim){stage="Result";text=nameOf(claim.g.id)+(claim.z.siege?" stands before the walls of ":" holds undefended ")+claim.z.name+". "+(claim.z.siege?"Besiege it?":"Take it for "+claim.g.owner+"?");action=["Show the army",()=>ctx.select({type:"army",id:claim.g.id})];if(ctx.selectedArmy?.()===claim.g.id)action=null}
   else if(active.length){stage="Run";text=(active.length===1?"1 order is":active.length+" orders are")+" under way. Continue until something happens (an arrival, a sighting, contact with the enemy or a food shortage), or give more orders first.";if(ctx.advance)action=["Continue",ctx.advance]}
   else{if(ctx.selectedArmy?.())return null;stage="Order";text="Give an order: click an army on the map, then Move army, then its destination."}
   const box=node("section",undefined,"next-step"),crumbs=node("p",undefined,"loop-steps");box.id="next-step";

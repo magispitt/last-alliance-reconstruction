@@ -11,7 +11,7 @@ function referenceData(){
  return {recovered,hydro}
 }
 const aliases={"Lórinand":"Lorinand","Rhûn":"Rhun","Mainland Númenóreans":"Mainland Numenoreans","Native peoples of future Umbar":"Native coastal Men of future Umbar","Hostile Mountain Men":"White Mountains and Calenardhon","Khazad-dûm":"Longbeard Dwarves","Northern Longbeards":"Longbeard Dwarves","Iron Hills":"Longbeard Dwarves","Northern mountain Orcs":"Northern Orcs","Iron Hills Orcs":"Northern Orcs","Bruinen valley local inhabitants":"Native Eriador Men","Dunlending ancestors":"Men of Minhiriath and Enedwaith","Men of Eryn Vorn":"Men of Minhiriath and Enedwaith","Central Anduin frontier Men":"Native Men of the Southern Westlands","Harondor Men":"Native Men of the Southern Westlands","Lower Anduin Men":"Native Men of the Southern Westlands","Men of Anórien and Ithilien":"Native Men of the Southern Westlands","Western coastal Men":"Native Men of the Southern Westlands"};
-const shortName={"Forodwaith":"Forodwaith","Native Eriador Men":"Eriador peoples","Men of Minhiriath and Enedwaith":"Minhiriath / Enedwaith","Native Men of the Southern Westlands":"Southern Westlands","Druedain":"Drúedain","Entwives of the gardens and Dagorlad":"Entwives’ gardens","Native coastal Men of future Umbar":"Umbar peoples","Mainland Numenoreans":"Númenórean colony","White Mountains and Calenardhon":"Hostile Mountain Men","Fangorn Ents":"Fangorn","Rhun":"Rhûn","Lorinand":"Lórinand"};
+const shortName={"Forodwaith":"Forodwaith","Native Eriador Men":"Eriador peoples","Men of Minhiriath and Enedwaith":"Minhiriath / Enedwaith","Native Men of the Southern Westlands":"Southern Westlands","Druedain":"Drúedain","Entwives of the gardens and Dagorlad":"Entwives’ gardens","Native coastal Men of future Umbar":"Umbar peoples","Mainland Numenoreans":"Númenórean colony","White Mountains and Calenardhon":"Hostile Mountain Men","Fangorn Ents":"Fangorn","Rhun":"Rhûn","Lorinand":"Lórinand","Men of Anórien and Ithilien":"Anórien","Native peoples of future Umbar":"Umbar peoples","Bruinen valley local inhabitants":"Bruinen valley","Central Anduin frontier Men":"Central Anduin","Dunlending ancestors":"Dunlendings","Blue Mountains Dwarves":"Blue Mountains","Lower Anduin Men":"Lower Anduin","Western coastal Men":"Western coast","Mainland Númenóreans":"Númenórean colony","Hostile Mountain Men":"Mountain Men","Men of Eryn Vorn":"Eryn Vorn","Harondor Men":"Harondor","Calenardhon allies":"Calenardhon"};
 const dip={own:"#3c8c90",allied:"#6b9a77",hostile:"#b76055",neutral:"#b9b4a5",friendly:"#8daa91",unfriendly:"#bf9474",unassigned:"#777b78"};
 const labels={terrain:"Terrain",political:"Realms",diplomatic:"Relations",military:"Armies",economic:"Production",logistics:"Supply"};
 const fmt=n=>Number(n??0).toLocaleString("en-US"), bound=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -140,6 +140,8 @@ function siteName(s,d){
  if(!d.name||/^p\d+[a-z]+-/.test(raw)||raw===d.id)return who+" depot "+d.hex;
  return raw.replace(/ \(regional anchor\)$/,"")
 }
+// Troops to show on the map: those reserved for a battle being played are still standing there.
+const fielded=t=>t.readyPersonnel+t.lots.reduce((n,l)=>n+(l.status==="committed"&&l.domain==="personnel"?l.quantity:0),0);
 function hexNames(s,points=[]){
  const names=new Map();for(const [name,q,r,status] of points)if(!names.has(q+","+r)||status==="campaign_objective")names.set(q+","+r,name);
  for(const d of s.sites)if(!names.has(d.hex))names.set(d.hex,siteName(s,d));
@@ -180,5 +182,5 @@ function selected(m,sel){
  if(sel.type==="faction")return m.factionIndex.get(sel.id);
  return null
 }
-root.EVSMapModel=Object.freeze({SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected});
+root.EVSMapModel=Object.freeze({fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected});
 })(globalThis);

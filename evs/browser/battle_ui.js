@@ -96,8 +96,8 @@ function create(host,hooks){
  // packer accepts it. Remainders stay as explicit residuals. Edit or extend lines afterwards.
  function autoPlan(m,scopeId,stock=w.state.roster){
   const P=ctx().P,refs=ctx().refs,system=m.scopes.find(x=>x.id===scopeId).system,cs=m.components.filter(c=>c.scope===scopeId),opts=P.options(m,scopeId,refs);
-  const left=new Map(cs.map(c=>[c.id,c.quantity])),used=new Map(),plan=[],skipped=[],companion=new Set(["pairedMount","draft","crew","mount","giant","marauderCrew"]);
-  for(const c of [...cs].filter(c=>!companion.has(c.kind)).sort((a,b)=>b.quantity-a.quantity)){
+  const left=new Map(cs.map(c=>[c.id,c.quantity])),used=new Map(),plan=[],skipped=[],companion=new Set(["pairedMount","draft","crew","mount","marauderCrew"]);
+  for(const c of [...cs].filter(c=>!companion.has(c.kind)&&c.part!=="companion").sort((a,b)=>b.quantity-a.quantity)){
    const choices=(opts.find(o=>o.componentId===c.id)?.choices??[]).filter(x=>x.points!==null).map(x=>({...x,ref:refs.find(r=>r.table===x.table&&r.line===x.line)})).filter(x=>x.ref)
     .sort((a,b)=>(c.role?(P.roleMatch(c.role,b.role)?1:0)-(P.roleMatch(c.role,a.role)?1:0):0)||b.itemsAvailable-a.itemsAvailable);
    const mounts=cs.filter(x=>x.kind==="pairedMount"&&x.riderComponent===c.id);let done=false,why="no priced "+system+" source row for "+c.profile;
@@ -117,7 +117,7 @@ function create(host,hooks){
     }
     if(done)break;
    }
-   if(!done)skipped.push({component:c.profile+" (side "+c.side+", "+c.quantity+")",reason:why});
+   if(!done)skipped.push({quantity:c.quantity,component:c.profile+" (side "+c.side+", "+c.quantity+")",reason:why});
   }
   return {plan,skipped,residual:[...left].filter(([,n])=>n>0).map(([id,n])=>{const c=cs.find(x=>x.id===id);return {component:(c?.profile??id)+" (side "+c?.side+")",quantity:n}})};
  }

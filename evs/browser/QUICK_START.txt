@@ -35,7 +35,6 @@ THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
    - Neutral land: "Allow passage and march" grants passage as your ruling.
      "Negotiate with ..." opens the Diplomacy tab instead.
    - An army already there: march peacefully, or attack and declare war.
-   - Engines and other hardware: tick how they are moved.
 2. Forecast: "March" works out the arrival date and food. If the march can't
    be confirmed the panel says why, and nothing is ordered.
 3. Confirm: "Commit preview" gives the order, with any passage or war listed
