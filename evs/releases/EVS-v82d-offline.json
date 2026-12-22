@@ -1,0 +1,16 @@
+{
+  "version": "v82d",
+  "entries": 30,
+  "bytes": 3591501,
+  "crc32": "10cc7f46",
+  "sha256": "86c4771d6d28ac716bdf3ca89ba452a385fb62f8e4c60eab45b94f449944e40c",
+  "sourceCommit": "6e39e456fc2b5e0a883419e9134f5958a3cfdf74",
+  "mergeCommit": "1ae565b9d6bbe10e2e9c206afdf839f7674afad5",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82d-offline.zip 6e39e456fc2b5e0a883419e9134f5958a3cfdf74",
+  "changes": "P02F v4 opening (PR 56) and the campaign panel for moving armies (PR 57)",
+  "acceptance": {
+    "fullSuite": "74/74 locally on the same tree",
+    "ci": "14/14 PR checks on 6e39e45; browser smoke and budget passed on d279b45 (identical tree)",
+    "offlineChromium": "8/8 on d279b45 (identical tree)"
+  }
+}
