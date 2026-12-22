@@ -1,6 +1,12 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82l** — `evs/releases/EVS-v82l-offline.zip`
+**Current release: v82m** — `evs/releases/EVS-v82m-offline.zip`
+- sha256 `80efd0c45fb7a92477b8e55219267212d05842b8394371e47a011eb1c4193dae`
+- built from 5e31a3c
+- PR 86: one plain name for each thing across the interface.
+- PR 87: a chronicle tells the campaign month by month from the save, with print and save, opened from the war overview.
+
+**Previous release: v82l** — `evs/releases/EVS-v82l-offline.zip`
 - sha256 `1264665f816af6b2e35862ab03e493186a9452148cc915c0e9c194602a792339`
 - built from 9f292fa
 - PR 83: one short hint at a time during a first campaign, with one click to turn them off.
