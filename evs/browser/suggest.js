@@ -17,7 +17,7 @@ const POLICY=Object.freeze({
  foodDays:15,         // an army with less food than this and no depot falls back
  supportHexes:20,     // an ally this much closer to the enemy gets help sent
  supportMonths:6,     // ... if the help can be fed there for this long
- defendDays:60,       // troops further away than this are not sent to a threatened settlement
+ defendDays:120,      // troops further away than this are not sent to a threatened settlement
  stallMonths:2,       // an offensive that has not moved for this long is stuck
  probeMonths:12,      // an offensive is tried out for up to this long before it is suggested
  retryMonths:3,       // a goal that could not be reached is tried again after this long
@@ -72,7 +72,7 @@ function draft(w,x){
  const freed=C.release(cur,x.ids);cur=freed.next;for(const n of L.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=L.cancelNetwork(cur,n.id);
  if(x.kind==="halt")return cur;
  const attack=["attack","offensive"].includes(x.kind),rest=x.ids.filter(id=>!x.base?.ids.includes(id));
- if(rest.length)cur=C.add(cur,{name:x.name,kind:attack?"attack":x.kind==="withdraw"?"withdraw":"reinforce",ids:rest,target:x.target?{type:"group",id:x.target}:{type:"hex",id:x.to},radius:0,autoLoad:true,finiteMarch:!attack&&x.kind!=="withdraw",transportEvidence:x.hard?TEAMS:undefined});
+ if(rest.length)cur=C.add(cur,{name:x.name,kind:attack?"attack":x.kind==="withdraw"?"withdraw":"reinforce",ids:rest,target:x.target?{type:"group",id:x.target}:{type:"hex",id:x.to},radius:0,autoLoad:true,anywhere:!!x.target,finiteMarch:!attack&&x.kind!=="withdraw",transportEvidence:x.hard?TEAMS:undefined});
  // One army builds the depot that keeps the others fed. The logistics planner starts the work when it gets there.
  if(x.base)cur=L.sendBuilder(cur,{id:x.base.ids[0],hex:x.base.hex,name:"Supply depot for "+x.name.replace(/^March on /,""),transportEvidence:x.hard?TEAMS:undefined,evidence:"Referee approved "+x.faction+"'s suggested supply depot (ruling, not a negotiated agreement)"});
  return L.configure(cur,{enabled:true,build:true,infrastructureFirst:true,holdDeficit:true,fairRations:true,stagger:true});

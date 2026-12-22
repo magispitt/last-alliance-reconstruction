@@ -24,7 +24,7 @@ t("armies that march back to an old battlefield fight again",()=>{
  assert.equal(P.settledAt(w([done,{kind:"retreat",group:a},{kind:"march",group:a}]),c),null)});
 t("an enemy army can be hunted on a third people's land, with passage",()=>{
  const spot="74,24",w=at(base,{[a]:spot,[foe]:"74,23"}),owner=w.state.hexes.find(h=>h.id===spot).owner;assert.notEqual(owner,M);
- const op={kind:"attack",target:{type:"group",id:a},radius:0,autoLoad:true},go=s=>C.plan(s,s.groups.find(g=>g.id===foe),op);
+ const op={kind:"attack",target:{type:"group",id:a},radius:0,autoLoad:true,anywhere:true},go=s=>C.plan(s,s.groups.find(g=>g.id===foe),op);
  const s={...w.state,permissions:[...w.state.permissions,{actor:A,owner,transit:true,supply:true}]};assert.ok(!/hostile relationship/.test(go(s).problem??""),go(s).problem)});
 const on=G.hand(base,M,true),list=w=>G.list(w,names),order=(w,x)=>C.add(w,{name:x.name,kind:x.kind,ids:x.ids,target:x.target??{type:"hex",id:x.to},radius:0,autoLoad:true,finiteMarch:false});
 t("a report is dropped once friendly troops stand on the spot",()=>{
