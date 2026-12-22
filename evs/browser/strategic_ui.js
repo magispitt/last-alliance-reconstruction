@@ -300,7 +300,31 @@ function options(){
  if(s&&!s.factions.includes(reference))reference=s.factions[0]??"";
  a.value=active()?.actor??"";r.value=reference
 }
+// When the preview starts a war, the tray asks which allies of the faction attacked join it. Each one ticked adds an
+// ordinary relation order to the same preview, so one commit approves it all and one Undo takes it all back.
+let calls=null;
+function askAllies(){
+ const box=el("ally-calls");if(calls&&calls.trial!==trial){calls=null;clear(box)}
+ if(!calls&&trial&&w.actor===null){const rows=root.EVSDiplomacy.allyCalls(w.state,trial.state);if(rows.length){calls={base:trial,trial,text:el("order-summary").textContent,rows,joined:new Set(),boxes:[]};drawAllies(box)}}
+ box.hidden=!calls;if(calls)calls.boxes.forEach((c,i)=>{c.checked=calls.joined.has(calls.rows[i]);c.disabled=busy})
+}
+function drawAllies(box){
+ clear(box);const {rows}=calls,s=trial.state,join=(list,on)=>{const now=calls,before=new Set(now.joined);for(const r of list)now.joined[on?"add":"delete"](r);
+  perform(()=>{try{const picked=now.rows.filter(r=>now.joined.has(r));trial=picked.reduce((cur,r)=>E.order(cur,root.EVSDiplomacy.allyJoins(r)),now.base);now.trial=trial;el("order-summary").textContent=now.text+(picked.length?"\n\n"+picked.map(r=>r.ally+" joins the war against "+r.attacker+".").join("\n"):"")}catch(e){now.joined=before;throw e}})};
+ for(const attacker of new Set(rows.map(r=>r.attacker))){
+  const mine=rows.filter(r=>r.attacker===attacker),targets=[...new Set(mine.flatMap(r=>r.targets))],group=node("fieldset"),list=node("div");
+  group.append(node("legend",(mine.length===1?"Does "+targets.join(" and ")+"'s ally join":"Which allies of "+targets.join(" and ")+" join")+" the war against "+attacker+"?"));
+  for(const r of mine){
+   const c=node("input"),l=node("label",undefined,"command-check"),notes=[r.alsoAllied?"also allied with "+attacker+", which would end":r.goodwill?"goodwill to "+attacker+" "+(r.goodwill>0?"+":"")+r.goodwill:"",r.releaseTurn?"arrives "+date(E.context().S.calendar({...s,turn:r.releaseTurn})):""].filter(Boolean);
+   c.type="checkbox";c.addEventListener("change",()=>join([r],c.checked));calls.boxes[rows.indexOf(r)]=c;l.append(c,node("span",r.ally+(notes.length?" ("+notes.join("; ")+")":"")));list.append(l)
+  }
+  if(mine.length>1)list.append(button("All of them join",()=>join(mine,true)));
+  group.append(list);box.append(group)
+ }
+ box.append(node("p","Allies you leave unticked stay out."+(trial.command!==w.command?" The arrival forecast below doesn't count allies who join.":""),"subtle"))
+}
 function controls(){
+ askAllies();
  const has=!!w;for(const id of ["save","actor","reference","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;
  if(el("preview-budget"))el("preview-budget").disabled=!has||!!trial||busy||w.actor!==null;el("actor").disabled=!has||!!trial||busy;el("reference").disabled=!has||busy||!!w?.actor;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Switch to Referee to continue the campaign":"Carry out the orders, month by month, until something needs you";

@@ -156,5 +156,22 @@ function describe(e){
  if(e.action==="end")return (e.breach?"The agreement is broken.":"The agreement ends.")+mood;
  const yes=e.result.agreement;return e.b+(yes?" agrees to ":" turns down ")+e.a+"'s proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,e.a,e.b,e.opponent):" Nothing changes between them.")+mood
 }
-root.EVSDiplomacy=Object.freeze({create,describe,calculate,PROPOSALS});
+// Allies are never drawn into a war automatically. For each war that begins between two states, these are the allies
+// of the faction attacked who are not yet fighting the attacker, one row per ally and attacker, for the referee to decide.
+function allyCalls(before,after){
+ const rows=new Map(),v=D.view(after);
+ for(const e of after.events.slice(before.events.length)){
+  const [attacker,target]=e.kind==="relation"&&e.relation==="hostile"?[e.a,e.b]:e.kind==="diplomacy"&&e.request==="join-war"&&e.result.agreement?[e.b,e.opponent]:[];
+  if(!attacker||D.political(before,attacker,target)==="hostile"||D.political(after,attacker,target)!=="hostile")continue;
+  for(const ally of after.factions){
+   if(ally===attacker||D.political(after,ally,target)!=="allied"||D.political(after,ally,attacker)==="hostile")continue;
+   const key=JSON.stringify([ally,attacker]),row=rows.get(key);if(row){if(!row.targets.includes(target))row.targets.push(target);continue}
+   const release=after.genesis.releaseTurn?.[ally]??0;
+   rows.set(key,{ally,attacker,targets:[target],alsoAllied:D.political(after,ally,attacker)==="allied",goodwill:v.attitude(ally,attacker),releaseTurn:release>after.turn?release:null})
+  }
+ }
+ return [...rows.values()]
+}
+function allyJoins(row){return {kind:"relation",reason:"Browser ally joins war",a:row.ally,b:row.attacker,relation:"hostile",evidence:"Referee: "+row.ally+" joins the war beside its ally "+row.targets.join(" and ")}}
+root.EVSDiplomacy=Object.freeze({create,describe,calculate,PROPOSALS,allyCalls,allyJoins});
 })(globalThis);
