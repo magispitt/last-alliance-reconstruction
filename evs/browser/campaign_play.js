@@ -133,9 +133,32 @@ function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
   return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:true,stopReason:stopReason??(seen.length?`Enemy spotted on march day ${untilDay}: `+seen.map(x=>`${x.observer} (${x.by}) saw ${x.target} of ${x.owner}`).join("; ")+". Choose to intercept, evade, hold or carry on.":null),spotted:seen,spottedDay:untilDay,advanced:false,attempts};}
  if(!stopReason&&!contact){const probe=R.month(next,S()),hit=probe.fresh.filter(x=>x.first&&x.hostile).sort((a,b)=>a.day-b.day)[0];
   if(hit&&hit.day<w.state.rules.monthDays){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort});if(cut.spotted?.length&&!cut.contact)return cut;}}
- if(!stopReason){try{next=E.order(next,{kind:"end-month",reason:"Browser month preview after standing operations"});for(const o of C.data(next).operations.filter(o=>(o.finiteMarch||o.deployment)&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": expedition completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
+ if(!stopReason){try{next=endMonth(next);for(const o of C.data(next).operations.filter(o=>(o.finiteMarch||o.deployment)&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": expedition completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
  return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:!!stopReason,stopReason,advanced:next.state.turn>w.state.turn,attempts};
 }
+// Scattered and wounded troops return by themselves at a month's end, through the same journalled recovery orders the
+// referee can still give by hand. The plans are made and applied within the month's end, so none is left pending to
+// block a march or a merge. Wounded troops are first scattered (regrouping), then ready, as the roster requires.
+const AUTO="auto-recovery-";
+function recoveryPlans(w){
+ const s=w.state,rule=L.recovery(w);if(!rule.auto)return [];
+ const month=s.rules.monthDays,close=s.day+month,events=new Map(s.roster.events.map(e=>[e.id,e])),planned=new Map(),out=[];
+ for(const p of s.roster.plans)if(p.status==="pending")planned.set(p.lotId,(planned.get(p.lotId)??0)+p.quantity);
+ for(const l of s.roster.lots){
+  if(!["wounded","regrouping"].includes(l.status)||!l.place)continue;
+  // The journal only knows the month a battle was fought in, so that month does not count towards recovery.
+  const e=events.get(l.origin),since=e?e.day+(e.kind==="advance"?0:month):0,need=l.status==="wounded"?rule.wounded-rule.scattered:rule.scattered,quantity=l.quantity-(planned.get(l.id)??0);
+  if(quantity>0&&close-since>=need*month)out.push({id:AUTO+close+"-"+(out.length+1),lotId:l.id,cohortId:l.cohortId,place:l.place,quantity,to:l.status==="wounded"?"regrouping":"ready",due:close,evidence:"Gameplay recovery time: scattered "+rule.scattered+", wounded "+rule.wounded+" fed months"});
+ }
+ return out;
+}
+function endMonth(w){
+ const close=x=>E.order(x,{kind:"end-month",reason:"Browser month preview after standing operations"}),plans=recoveryPlans(w),plain=close(w);if(!plans.length)return plain;
+ // Only troops who ate this month recover, which is known once the month has been worked out.
+ const fed=new Set([...plain.state.groups.map(g=>["group:"+g.id,g]),...plain.state.sites.map(d=>["site:"+d.id,d])].filter(([,x])=>x.lastSupply?.deficit===0).map(([k])=>k)),due=plans.filter(p=>fed.has(p.place));
+ return due.length?close(E.order(w,{kind:"schedule",plans:due,reason:"Troops recovering by themselves"})):plain;
+}
+function recovering(w,place){const n={wounded:0,regrouping:0},domain=new Map(w.state.roster.cohorts.map(c=>[c.id,c.domain]));for(const l of w.state.roster.lots)if(l.place===place&&l.status in n&&domain.get(l.cohortId)==="personnel")n[l.status]+=l.quantity;return n}
 // P08: one approval runs the shared calendar month after month until something needs the
 // referee: an arrival, actual hostile contact, a strategic decision, a genuine blocker, no active
 // orders left, or the month limit. Each month is the same audited advance a single click makes;
@@ -480,5 +503,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({AUTO,recovering,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
