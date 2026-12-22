@@ -47,6 +47,8 @@ function release(w,ids){
  const gone=new Set(ids),changed=data(w).operations.filter(o=>!o.paused&&o.kind!=="mobilize"&&o.members.some(m=>gone.has(m.id))).map(o=>o.id);if(!changed.length)return {next:w,changed};
  return {changed,next:edit(w,p=>{for(const o of p.operations)if(changed.includes(o.id))o.members=o.members.filter(m=>!gone.has(m.id));p.operations=p.operations.filter(o=>o.members.length)})}
 }
+// An army that comes back from a merge takes up its place in the order it had been carrying out.
+function rejoin(w,operation,id){return edit(w,p=>{const o=by(p.operations,operation);if(o&&!o.members.some(m=>m.id===id)&&!p.operations.some(x=>!x.paused&&!o.paused&&x.members.some(m=>m.id===id)))o.members.push({id,owner:by(w.state.groups,id).owner})})}
 function objectives(s){
  const points=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points,hex=new Map(s.hexes.map(h=>[h.id,h]));
  return points.filter(p=>p[3]==="campaign_objective").map(([name,q,r])=>({name,id:q+","+r})).filter(p=>hex.has(p.id)&&s.rules.terrainCost[hex.get(p.id).terrain]!=null)
@@ -276,5 +278,5 @@ function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,unt
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
 // Suggested orders (suggest.js): which factions are handed over, and what was skipped this month.
 function setAdvice(w,fn){return edit(w,p=>{const a=p.advice??{factions:[],skipped:[]};a.skipped=a.skipped.filter(x=>x.turn===w.state.turn||x.until>w.state.turn);fn(a);if(a.factions.length)p.advice=a;else delete p.advice})}
-root.EVSCommand=Object.freeze({setAdvice,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
+root.EVSCommand=Object.freeze({rejoin,setAdvice,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
 })(globalThis);

@@ -101,7 +101,7 @@ function timeline(s,S,start){
  for(const e of events){
   if(e.kind==="march"){if(!at.has(e.group))continue;let t=Math.max(clock.get(e.group),Number.isSafeInteger(e.depart)?e.depart:0),h=at.get(e.group);for(const x of e.traversed??[]){let c;try{c=S.edge(s,h,x)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);h=x;steps.get(e.group).push([t,x])}clock.set(e.group,t);at.set(e.group,h)}
   else if(e.kind==="retreat"){if(!at.has(e.group))continue;let t=clock.get(e.group),c;try{c=S.edge(s,at.get(e.group),e.to)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);steps.get(e.group).push([t,e.to]);clock.set(e.group,t);at.set(e.group,e.to)}
-  else if(e.kind==="split"&&at.has(e.group)){const t=clock.get(e.group);steps.set(e.newGroup,[[t,at.get(e.group)]]);clock.set(e.newGroup,t);at.set(e.newGroup,at.get(e.group))}
+  else if(e.kind==="split"&&at.has(e.group)){const t=clock.get(e.group);const now=[t,at.get(e.group)];if(steps.has(e.newGroup))steps.get(e.newGroup).push(now);else steps.set(e.newGroup,[now]);clock.set(e.newGroup,t);at.set(e.newGroup,at.get(e.group))}
   else if(e.kind==="form"||e.kind==="garrison"){const d=s.sites.find(d=>d.id===e.site);if(d){steps.set(e.group,[[0,d.hex]]);clock.set(e.group,0);at.set(e.group,d.hex)}}
   else if(e.kind==="merge"||e.kind==="disband"){const g=e.group;if(steps.has(g))steps.get(g).push([clock.get(g),null])}
  }

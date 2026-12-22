@@ -90,12 +90,15 @@ function create(ui,hooks){
   hooks.open(id);const lb=system==="LB";system=null;
   commit(next,GAMES[b.system]+" battle set up at "+place(hex)+". Play it, then enter the result.",{title:"Battle set up",text:label.join(" against ")+" at "+place(hex)+", played with "+GAMES[b.system]+"."+joined+(lb&&stay>0?" "+people(stay)+" stay out, because the board takes whole units.":"")+(b.assets?.skipped.length?" "+list(b.assets.skipped.map(x=>bare(x.name)))+(b.assets.skipped.length===1&&b.assets.skipped[0].quantity===1?" stays":" stay")+" out, because this setup cannot field them.":"")+(skipped.length?" "+count(skipped.reduce((n,x)=>n+x.quantity,0))+" fighters or creatures of "+(skipped.length===1?"one troop type":skipped.length+" troop types")+" have no entry in that game, so your campaign counts them but the table does not.":"")+"\nPlay the game, then enter the result in step 3.",log:root.EVSPlay.briefText(b)+(b.assets?.skipped.length?"\n\nSpecial troops left out:\n"+b.assets.skipped.map(x=>x.name+": "+x.reason).join("\n"):"")+(skipped.length?"\n\nNo table entry:\n"+skipped.map(x=>x.component+": "+x.reason).join("\n"):"")});
  }
+ // Armies that joined for the battle part again once the two sides no longer face each other.
+ function separateAgain(from){const r=root.EVSPlay.regroup(from),n=new Map();for(const x of r.parted)n.set(x.from,[x.id,...(n.get(x.from)??[])]);
+  return {next:r.next,text:r.parted.length?"The armies that fought together are separate again: "+[...n].map(([into,ids])=>armies([into,...ids])).join("; ")+".":""}}
  // Armies of one people drawn from the same muster cannot be told apart in a roster, so they fight as one army.
  function join(hex,b,picks,limited){
   const C=root.EVSCommand;let next=w;const text=[],moved=new Map();
   for(const x of b.sides)for(const owner of x.owners){const [into,...rest]=x.groups.filter(g=>g.owner===owner&&g.troops.length).map(g=>g.id);if(!rest.length)continue;
-   const freed=C.release(next,rest);next=freed.next;for(const n of root.EVSLogistics?.data(next).networks??[])if(freed.changed.includes(n.operation))next=root.EVSLogistics.cancelNetwork(next,n.id);
-   for(const id of rest){next=E.order(next,{kind:"merge",group:id,into,reason:"Fight as one army at "+hex});moved.set(id,into)}
+   const task=new Map(rest.map(id=>[id,C.data(next).operations.find(o=>!o.paused&&o.members.some(m=>m.id===id))?.id??null])),freed=C.release(next,rest);next=freed.next;for(const n of root.EVSLogistics?.data(next).networks??[])if(freed.changed.includes(n.operation))next=root.EVSLogistics.cancelNetwork(next,n.id);
+   for(const id of rest){next=root.EVSPlay.joinFor(next,id,into,hex,task.get(id));moved.set(id,into)}
    text.push(" "+armies([into,...rest])+" join and fight as "+army(into)+".")}
   // A ruling already made for these armies still stands for them once joined.
   const ruling=b.encounter?.recorded?[...w.recon.encounters].reverse().find(r=>r.hex===hex&&r.turn===w.state.turn):null;if(ruling)next=root.EVSPlay.settleEncounter(next,hex,{override:ruling.override??{id:ruling.class,system:ruling.system??undefined},reason:ruling.reason??"Ruling carried over to the joined army"}).next;
@@ -107,7 +110,7 @@ function create(ui,hooks){
  function settled(host,hex,battle){
   const s=step(host,3,"After the battle at "+place(hex)),rb=w.state.roster.battles.find(x=>x.id===battle.id);put(s,"p","The battle is over but both sides are still here. Who falls back?");
   for(const side of [0,1]){const ids=battle.groups.filter(id=>{const g=w.state.groups.find(g=>g.id===id);return g&&g.hex===hex&&ctx().S.present(w.state,g)&&rb.sides[side].includes(g.owner)});
-   if(ids.length)btn(s,"Send "+sideName(rb.sides[side])+" back",()=>{const r=root.EVSPlay.afterBattle(w,hex,{groups:ids});commit(r.next,"The campaign can continue.",{title:"After the battle",text:moved(w,r.next)+" The campaign can continue.",log:r.summary})})}
+   if(ids.length)btn(s,"Send "+sideName(rb.sides[side])+" back",()=>{const r=root.EVSPlay.afterBattle(w,hex,{groups:ids}),apart=separateAgain(r.next);commit(apart.next,"The campaign can continue.",{title:"After the battle",text:moved(w,r.next)+" "+(apart.text&&apart.text+" ")+"The campaign can continue.",log:r.summary})})}
   btn(s,"Fight again",()=>{again=battle.id;hooks.rerender()});
  }
 
@@ -151,8 +154,9 @@ function create(ui,hooks){
    const custody={},places={};for(const r of rows.filter(r=>r.counts.captured)){const c=side.get(r.componentId),captor=field===1-c.side?w.state.groups.find(g=>g.hex===battle.hex&&battle.groups.includes(g.id)&&rb.sides[field].includes(g.owner)):null;custody[c.id]=captor?.owner??"unknown";if(captor)places[c.id]="group:"+captor.id}
    next=C.settle(next,ledger,refs,battle.id,custody,places);
    let back="";if(field!==null&&after.checked)try{const ids=battle.groups.filter(id=>{const g=next.state.groups.find(g=>g.id===id);return g&&g.hex===battle.hex&&ctx().S.present(next.state,g)&&rb.sides[1-field].includes(g.owner)});if(ids.length){const r=root.EVSPlay.afterBattle(next,battle.hex,{groups:ids});back=moved(next,r.next);next=r.next}else back=label[1-field]+" has no army left here."}catch(x){back=label[1-field]+" could not fall back: "+plain(x.message)+"."}
+   const apart=separateAgain(next);next=apart.next;
    const rule=root.EVSLogistics?.recovery?.(next),loss=i=>{const t=[["dead","killed"],["wounded","wounded"],["captured","captured"],["missing","missing"]].map(([k,n])=>[sum(i,k,"personnel"),n]).filter(x=>x[0]).map(([n,k])=>count(n)+" "+k),away=sum(i,"regrouping","personnel");return label[i]+(t.length?" lost "+list(t)+" of ":" lost nobody of ")+people(tot[i].personnel??0)+"."+(away?" Another "+count(away)+" are scattered"+(rule?.auto?" and rejoin after "+people(rule.scattered,"full month","full months")+" with food.":"."):"")};
-   again=null;commit(next,"Battle recorded. "+(back||"Both sides are still there."),{title:field===null?"A battle without a winner":"Victory for "+label[field],text:[field===null?"Nobody left the field at "+place(battle.hex)+".":label[field]+" held the field at "+place(battle.hex)+".",loss(0),loss(1),back].filter(Boolean).join("\n"),log:"Battle "+battle.id+" recorded and settled once.\n"+log});
+   again=null;commit(next,"Battle recorded. "+(back||"Both sides are still there."),{title:field===null?"A battle without a winner":"Victory for "+label[field],text:[field===null?"Nobody left the field at "+place(battle.hex)+".":label[field]+" held the field at "+place(battle.hex)+".",loss(0),loss(1),back,apart.text].filter(Boolean).join("\n"),log:"Battle "+battle.id+" recorded and settled once.\n"+log});
   });go.className="primary";go.id="battle-record";
   btn(s,"Cancel this battle",()=>commit(E.order(w,{kind:"cancel-battle",battleId:battle.id}),"The battle setup is cancelled. The armies are still facing each other."));
  }
