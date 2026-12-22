@@ -86,7 +86,7 @@ function fullPath(s,g,o){
  let target=targetHex(s,o),z=O.accessDiagnostic(s,g.owner);if(!target||!z.ix.has(target))return {problem:"Objective or reinforcement army no longer exists"};
  const block=blockedGroup(s,g,z);if(block&&o.kind!=="withdraw")return {problem:block,contact:true,target};
  // A hostile army may be attacked wherever it stands; entering a third country still needs passage (z.denied).
- if(o.kind==="attack"&&o.radius===0&&!z.contacts.has(target)){const owner=z.ix.get(target).owner;if(owner&&rel(s,g.owner,owner)!=="hostile")return {problem:"Attack requires an explicit hostile relationship with "+owner+". Review diplomacy.",target}}
+ if(o.kind==="attack"&&o.radius===0&&g.hex!==target&&(o.target.type!=="hex"||!z.contacts.has(target))){const owner=z.ix.get(target).owner;if(owner&&rel(s,g.owner,owner)!=="hostile")return {problem:"Attack requires an explicit hostile relationship with "+owner+", or an enemy army there. Review diplomacy.",target}}
  if(o.kind!=="attack"&&o.kind!=="withdraw"&&z.contacts.has(target)&&o.radius===0)return {problem:"Objective is a hostile contact. Choose Attack or another staging hex.",target};
  const eligible=h=>!z.imp(h)&&!z.denied(h)&&(o.kind==="attack"&&o.radius===0||!z.contacts.has(h.id)&&!z.sieges.has(h.id)&&rel(s,g.owner,h.owner)!=="hostile");
  if(!block&&distance(g.hex,target)<=o.radius&&eligible(z.ix.get(g.hex)))return {target,stage:g.hex,arrived:true,cost:0,months:0};

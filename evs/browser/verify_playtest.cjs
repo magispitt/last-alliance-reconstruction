@@ -51,5 +51,8 @@ t("heroes, trolls, m\u00fbmakil and engines are fielded with their crews in both
 t("an enemy army may be attacked on a third people's land, with passage",()=>{
  const spot="117,18",foe="p02b-home-25-001",near={...w,state:{...w.state,groups:w.state.groups.map(g=>g.id===foe?{...g,hex:spot}:g.id===A?{...g,hex:"118,17"}:g)}};
  assert.equal(near.state.hexes.find(h=>h.id===spot).owner,"Native Men of the Southern Westlands");
- const p=P.previewObjective(near,{scope:"faction:Mordor",ids:[A],sites:[],target:spot,radius:0,kind:"attack",transportEvidence:"regression"});assert.ok(p.canCommit,p.summary)});
+ const p=P.previewObjective(near,{scope:"faction:Mordor",ids:[A],sites:[],target:spot,radius:0,kind:"attack",transportEvidence:"regression"});assert.ok(p.canCommit,p.summary);
+ // Once the enemy has gone, an attacker standing on that ground has arrived and no longer holds up the campaign.
+ const won={...p.next,state:{...p.next.state,groups:p.next.state.groups.map(g=>g.id===A?{...g,hex:spot}:g.id===foe?{...g,hex:"116,18"}:g)}};
+ assert.ok(!P.run(won,{watchFood:true,idleMonth:true}).monthly.some(m=>(m.issues??[]).some(i=>/hostile relationship/.test(i))))});
 console.log(n+" playtest checks passed");

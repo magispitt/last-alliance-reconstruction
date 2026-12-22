@@ -25,7 +25,7 @@ function create(host,ctx){
   const host=byDistance(s.sites.filter(d=>!friendly(d)&&m.relation(g.owner,d.owner)==="neutral"&&spare(d)&&!s.permissions.some(p=>p.actor===g.owner&&p.owner===d.owner&&p.supply)))[0];
   const range=s.trains?.rangeKm?Math.floor(s.trains.rangeKm*1000/s.trains.metresPerHex):s.rules.freightRange;
   if(host&&host.n<=range&&(!best||stuck||best.cost>left))return {why,text:"Ask "+host.d.owner+" for supplies; "+name(host.d)+" is close by",fix:["Ask "+host.d.owner,()=>ctx.askSupplies(g.owner,host.d.owner)]};
-  return {why,...(march||{text:"No friendly depot with enough food can be reached. Split the army, or make peace or an ally on the way."})}
+  return {why,...(march||{text:"No friendly depot with enough food can be reached. Split the army, or make peace or an ally on the way"})}
  }
  function needs(){
   const s=w.state,m=ctx.model();if(!m||m.s!==s){host.append(node("p","Finish or cancel the preview to see supply.","subtle"));return}
