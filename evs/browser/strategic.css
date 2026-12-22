@@ -296,5 +296,5 @@
 .preview-tray #order-log-box{margin-top:6px}.preview-tray #order-log-box[hidden]{display:none}.preview-tray #order-log-box summary{cursor:pointer;color:var(--muted);font-size:12px}#order-log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(260px,30vh);overflow:auto;font:12px/1.35 system-ui;margin:6px 0 0;padding:8px 10px;background:#25251f}
 .ally-calls{margin:6px 0 0;max-height:30vh;overflow:auto}.ally-calls fieldset{border:1px solid #aa9563;border-radius:5px;margin:0 0 4px;padding:4px 10px 6px}.ally-calls legend{color:#f4d9a2;font-weight:600;padding:0 4px}.ally-calls fieldset>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.ally-calls .command-check{padding:4px 0;font-size:13px}.ally-calls p{margin:0;font-size:12px}
 /* Suggested orders */
-.suggest-offer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}.suggest-offer p{margin:0}
+.suggest-offer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}.suggest-offer p{margin:0}.suggest-sides{flex-basis:100%;margin-top:8px}.suggest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px;margin-top:8px}
 .suggestion{border-top:1px solid var(--line,#5553);padding:10px 0}.suggestion p{margin:4px 0}

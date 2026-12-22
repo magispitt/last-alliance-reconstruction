@@ -1,5 +1,5 @@
 "use strict";
-// Suggested orders for a faction the referee hands over (Mordor first): what it may know, what it proposes,
+// Suggested orders for any faction the referee hands over: what it may know, what it proposes,
 // and that nothing is ordered without approval.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
 for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","suggest.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
@@ -14,8 +14,8 @@ const report=(w,id,x)=>{const g=army(w,id),recon=cp(w.recon??R.blank(w.state));r
 // Same engine state with one formation standing elsewhere (test fixture, never saved).
 const at=(w,id,hex)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>g.id===id?{...g,hex}:g)}});
 
-t("nothing is suggested until the referee hands the faction over, and only Mordor is offered",()=>{
- assert.deepEqual(G.list(base,names),[]);assert.throws(()=>G.hand(base,"Rhûn",true),/only available for Mordor/);assert.deepEqual(G.handed(on),[F]);
+t("nothing is suggested until the referee hands the faction over, and every faction with an army can be",()=>{
+ assert.deepEqual(G.list(base,names),[]);assert.throws(()=>G.hand(base,"Barad-dûr",true),/no armies/);assert.equal(G.offered(base).length,new Set(base.state.groups.map(g=>g.owner)).size);assert.deepEqual(G.handed(G.hand(base,["Rhûn","Lindon"],true)),["Rhûn","Lindon"]);assert.deepEqual(G.handed(on),[F]);
  assert.equal(on.state,base.state);assert.deepEqual(C.data(on).operations,[]);assert.deepEqual(G.handed(G.hand(on,F,false)),[])});
 const first=G.list(on,names);
 t("with no enemy in sight Mordor proposes one offensive, leaves a home guard, and nothing is ordered",()=>{
@@ -31,7 +31,7 @@ t("approving grants the passage for confirmation and gives one ordinary attack o
  for(const o of first[0].passage)assert.ok(a.next.state.permissions.some(p=>p.actor===F&&p.owner===o&&p.transit&&p.supply));
  assert.equal(G.list(a.next,names).length,0);assert.throws(()=>G.approve(E.context().C.select(on,F),first[0],names),/Referee/)});
 t("skipping hides a suggestion for this month only, and saves keep the hand-over",()=>{
- const w=G.skip(on,first[0].key);assert.deepEqual(G.list(w,names),[]);assert.equal(G.list(w,names,{all:true}).length,1);
+ const w=G.skip(on,first[0]);assert.deepEqual(G.list(w,names),[]);assert.equal(G.list(w,names,{all:true}).length,1);
  const back=E.resume(E.save(w));assert.deepEqual(G.handed(back),[F]);assert.deepEqual(G.list(back,names),[]);
  const later=E.order(w,{kind:"end-month",reason:"suggested orders regression"});assert.equal(G.list(later,names).length,1)});
 const foe="p02b-home-24-001",west="p02b-home-27-006";
@@ -52,6 +52,19 @@ t("a hungry army is sent back to a depot that can feed it",()=>{
  const w={...go,state:{...go.state,food:{...go.state.food,consumed:go.state.food.consumed+eaten},groups:go.state.groups.map(g=>g.id===id?{...g,hex:"95,27",stock:0}:g)}},x=G.list(w,names).find(x=>x.kind==="food");
  assert.ok(x);assert.deepEqual(x.ids,[id]);assert.ok(w.state.sites.some(d=>d.hex===x.to&&d.owner===F))});
 t("Continue stops when a new suggestion appears, not for one already on the list",()=>{
- const w=G.skip(on,first[0].key),r=P.run(w,{maxMonths:1,idleMonth:true,pause:G.watcher(w,names)});assert.notEqual(r.event.kind,"suggestion");
+ const w=G.skip(on,first[0]),r=P.run(w,{maxMonths:1,idleMonth:true,pause:G.watcher(w,names)});assert.notEqual(r.event.kind,"suggestion");
  const s=P.run(w,{maxMonths:3,idleMonth:true,pause:()=>({kind:"suggestion",text:"x"})});assert.equal(s.event.kind,"suggestion");assert.equal(s.months,1);assert.match(P.runSummary(w,s),/Suggested orders/)});
+// Every faction at once: each sees only its own reports.
+const every=G.hand(base,G.offered(base),true),all=G.list(every,names);
+t("with every faction handed over, each side at war proposes its own orders and nobody else marches",()=>{
+ assert.deepEqual(all.filter(x=>x.faction===F),first);const help=all.find(x=>x.faction==="Lindon");assert.equal(help.kind,"support");assert.match(help.title,/Eregion/);
+ assert.ok(all.every(x=>every.state.relations.some(r=>r.kind==="hostile"&&[r.a,r.b].includes(x.faction))));
+ assert.ok(!all.some(x=>x.faction==="Eregion"&&x.kind==="offensive"),"Eregion alone does not march on Mordor");assert.deepEqual(C.data(every).operations,[])});
+t("what one faction has seen does not reach another",()=>{
+ const hex="126,22",w=report(at(every,foe,hex),foe,{hex,size:"3,001-12,000"});assert.ok(G.list(w,names).some(x=>x.faction===F&&x.kind==="defend"));
+ assert.deepEqual(G.list(w,names).filter(x=>x.faction!==F),all.filter(x=>x.faction!==F))});
+t("approve all gives every shown order in one preview; the work can be done in parts; skipping is per faction",()=>{
+ const a=G.approveAll(every,names);assert.equal(a.approved,all.length);assert.match(a.summary,/Grants Mordor/);assert.ok(C.data(a.next).operations.length>=all.length);assert.equal(every.state.events.length,base.state.events.length);
+ const fresh=E.resume(E.save(every));assert.equal(G.ready(fresh),false);let k=0;while(!G.ready(fresh)&&k++<60)G.work(fresh,names,0);assert.equal(k,G.offered(base).length);assert.deepEqual(G.list(fresh,names),all);
+ assert.deepEqual(G.list(G.skip(every,all[0]),names),all.slice(1))});
 console.log(n+" suggested-order checks passed");

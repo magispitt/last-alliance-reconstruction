@@ -13,15 +13,20 @@ START ("New campaign" shows these choices)
 - Click Start new campaign (or Import save). Keep Control on Referee to run every
   side; pick a faction to play only its orders.
 
-LET MORDOR SUGGEST ITS OWN ORDERS (optional)
-- On the Campaign tab, click "Let Mordor suggest its orders". Working out an
-  offensive can take up to half a minute.
-- Each suggestion has Approve, Change and Skip. Nothing is ordered until you
-  approve it. Change opens it in the ordinary move form; Skip hides it for the
-  month. Continue stops when Mordor has something new to suggest.
-- Mordor only uses what it has scouted itself. It suggests attacking or
+LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
+- On the Campaign tab, click "Let every faction suggest its orders", or open
+  "Choose factions" and tick the ones you don't want to run. Working them all
+  out can take up to half a minute.
+- Each suggestion has Approve, Change and Skip, and "Approve all" takes the
+  whole list. Nothing is ordered until you approve it. Change opens it in the
+  ordinary move form; Skip hides it for the month. Continue stops when there
+  is something new to suggest.
+- A faction only uses what it has scouted itself. It suggests attacking or
   avoiding a reported enemy, defending a threatened settlement, taking an
-  undefended one, falling back to food, and one offensive at a time.
+  undefended one, falling back to food, sending help to an ally closer to the
+  enemy, and one offensive at a time.
+- A big attack that couldn't be fed at its target leaves one army a few hexes
+  short of it to build a supply depot. The Move army form offers the same.
 
 THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
 
