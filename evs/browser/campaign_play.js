@@ -110,6 +110,17 @@ const NEEDS_RULING=/Attack requires an explicit hostile relationship|Objective o
 // allowShort: the referee accepts this month's hunger, so the ration hold does not stop the month.
 // Seeing the enemy one is already marching to attack, where it was attacked, is not news worth stopping for.
 function expected(w,x){const at=by(w.state.groups,x.target)?.hex;return !!at&&C.data(w).operations.some(o=>!o.paused&&o.kind==="attack"&&o.target.type==="hex"&&o.target.id===at&&o.members.some(m=>by(w.state.groups,m.id)?.owner===x.observer))}
+// One enemy force is one piece of news: once a side (the observer or its allies) has a report of hostile troops near
+// there from the last month, seeing more of them goes into the report and does not stop the campaign again,
+// unless they turn out to be far more than was known.
+// before: the position in which the stop would have to be decided, without the new sightings.
+const SAME_FORCE=Object.freeze({hexes:8,days:30,growth:1.5}); // gameplay parameters
+function alreadySeen(before,x){
+ const s=before.state,kind=(a,b)=>s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind,at=by(s.groups,x.target)?.hex;if(!at)return false;
+ const R=E.module("./reconnaissance.cjs"),known=Object.keys(before.recon?.intel??{}).filter(f=>f===x.observer||kind(f,x.observer)==="allied").flatMap(f=>R.reports(before,f).filter(q=>q.ageDays<=SAME_FORCE.days&&kind(x.observer,q.owner)==="hostile"&&C.distance(q.where.hex??q.where.estimate??q.where.near,at)<=SAME_FORCE.hexes)).map(R.sizeOf);
+ return known.length>0&&R.sizeOf(x)<=Math.max(...known)*SAME_FORCE.growth;
+}
+const news=(w,before,x)=>x.first&&x.hostile&&!expected(w,x)&&!alreadySeen(before,x);
 function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
  editable(w);assert(Number.isSafeInteger(passes)&&passes>=1&&passes<=5,"Invalid preview pass limit");
  const initial=contacts(w)[0];const done=initial&&settledAt(w,initial);
@@ -136,13 +147,13 @@ function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
  // can choose to intercept, evade, hold or carry on before anyone moves further.
  const R=E.module("./reconnaissance.cjs");
  // A contact later in the month must not hide an earlier first sighting: cut the month at the sighting.
- if(contact&&untilDay===null){const cday=Math.max(0,...next.state.groups.filter(g=>g.hex===contact.hex).map(g=>g.clock??g.marchDays)),probe=R.month(next,S(),{untilDay:cday}),hit=probe.fresh.filter(x=>x.first&&x.hostile&&x.day<cday&&!expected(w,x)).sort((a,b)=>a.day-b.day)[0];
+ if(contact&&untilDay===null){const cday=Math.max(0,...next.state.groups.filter(g=>g.hex===contact.hex).map(g=>g.clock??g.marchDays)),probe=R.month(next,S(),{untilDay:cday}),hit=probe.fresh.filter(x=>x.day<cday&&news(w,w,x)).sort((a,b)=>a.day-b.day)[0];
   if(hit){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort});if(cut.spotted?.length&&!cut.contact)return cut}
   // No earlier sighting: commit the reconnaissance through the contact day (same-day sightings included).
   next={...next,recon:probe.recon}}
  if(untilDay!==null){const stopDay=contact?Math.min(untilDay,Math.max(0,...next.state.groups.filter(g=>g.hex===contact.hex).map(g=>g.clock??g.marchDays))):untilDay,m=R.month(next,S(),{untilDay:stopDay});next={...next,recon:m.recon};const seen=m.fresh.filter(x=>x.first&&x.hostile);
   return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:true,stopReason:stopReason??(seen.length?`Enemy spotted on march day ${untilDay}: `+seen.map(x=>`${x.observer} (${x.by}) saw ${x.target} of ${x.owner}`).join("; ")+". Choose to intercept, evade, hold or carry on.":null),spotted:seen,spottedDay:untilDay,advanced:false,attempts};}
- if(!stopReason&&!contact){const probe=R.month(next,S()),hit=probe.fresh.filter(x=>x.first&&x.hostile&&!expected(w,x)).sort((a,b)=>a.day-b.day)[0];
+ if(!stopReason&&!contact){const probe=R.month(next,S()),hit=probe.fresh.filter(x=>news(w,w,x)).sort((a,b)=>a.day-b.day)[0];
   if(hit&&hit.day<w.state.rules.monthDays){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort});if(cut.spotted?.length&&!cut.contact)return cut;}}
  if(!stopReason){try{next=endMonth(next);for(const o of C.data(next).operations.filter(o=>(o.finiteMarch||o.deployment)&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": expedition completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
  return {next,commands:next.state.events.length-w.state.events.length,results,issues:[...new Set(issues)],risk,contact,stop:!!stopReason,stopReason,advanced:next.state.turn>w.state.turn,attempts};
@@ -194,8 +205,8 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
   months++;
   // P10: a side first spotting a hostile formation may want to change orders or stance.
-  const seen=spotted(prevMonth,cur);monthly.at(-1).intel=seen;prevMonth=cur;
-  const f=seen.filter(x=>x.first&&x.hostile&&!expected(cur,x));if(f.length){event={kind:"spotted",text:f.slice(0,6).map(x=>x.text).join(" ")+(f.length>6?` And ${f.length-6} more.`:"")+" Review orders and stance before continuing."};break}
+  const seen=spotted(prevMonth,cur),before=prevMonth;monthly.at(-1).intel=seen;prevMonth=cur;
+  const f=seen.filter(x=>news(cur,before,x));if(f.length){event={kind:"spotted",text:f.slice(0,6).map(x=>x.text).join(" ")+(f.length>6?` And ${f.length-6} more.`:"")+" Review orders and stance before continuing."};break}
   const done=r.results.filter(x=>/expedition completed/.test(x));
   const arrived=C.data(cur).operations.filter(o=>!o.paused).map(o=>({o,p:status(cur,o)})).filter(({o,p})=>p&&p.arrived===p.total&&p.total>0&&(arrivedBefore.get(o.id)??0)<p.total);
   if(done.length||arrived.length){event={kind:"arrival",text:[...done,...arrived.map(({o})=>o.name+": all formations at objective.")].join(" ")};break}
@@ -406,7 +417,7 @@ function spotted(a,b){
  const R=E.module("./reconnaissance.cjs"),out=[],s=b.state;if(!b.recon)return out;
  for(const [f,known] of Object.entries(b.recon.intel)){for(const [id,x] of Object.entries(known)){const old=a.recon?.intel?.[f]?.[id];if(old&&old.abs===x.abs)continue;
   const kind=s.relations.find(r=>r.a===f&&r.b===x.owner||r.a===x.owner&&r.b===f)?.kind??"neutral",where=x.where.hex?"at "+x.where.hex:"within "+x.where.within+" hexes of "+x.where.near;
-  out.push({observer:f,target:id,owner:x.owner,level:x.level,first:!old,hostile:kind==="hostile",text:`${f} spotted ${x.level>=2?x.name:"a formation"} of ${x.owner} (${R.LEVELS[x.level]}, ${x.size} people) ${where}.`})}}
+  out.push({observer:f,target:id,owner:x.owner,level:x.level,size:x.size,first:!old,hostile:kind==="hostile",text:`${f} spotted ${x.level>=2?x.name:"a formation"} of ${x.owner} (${R.LEVELS[x.level]}, ${x.size} people) ${where}.`})}}
  return out.sort((p,q)=>Number(q.hostile)-Number(p.hostile)||p.observer.localeCompare(q.observer)||p.target.localeCompare(q.target));
 }
 function runSummary(w,r,{done=false}={}){
@@ -431,7 +442,7 @@ function date(s,turn){const a=s.genesis.calendarStart;if(!a)return `turn ${turn}
 // Forecast with exactly the same physical orders as a real campaign advance.
 // Never return the simulated workspace as the proposed commit. Time/batch
 // bounds are uncertainty, not evidence that an objective is impossible.
-function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=10000}={}){
+function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=30000}={}){
  editable(w);const initial=w.state,o=by(C.data(w).operations,id);assert(o&&!o.paused&&(o.kind!=="mobilize"||o.deployment),"Choose an active movement or reserve expedition operation");
  let cur=w,previews=0,reason=null,outcome="limit",last=null,construction=[],freight=0,marches=0;const arrival=new Map(),start=Date.now(),initialSites=new Set(initial.sites.map(d=>d.id));
  // Armies that would go hungry with or without this order do not count against it; the order must feed its own
