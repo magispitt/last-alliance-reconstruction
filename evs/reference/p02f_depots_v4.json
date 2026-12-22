@@ -1,0 +1,390 @@
+{
+ "schema": "EVS-P02F-depots-v4",
+ "openingVersion": "p02f-v4",
+ "base": "p02f-v2",
+ "decision": "Angus 2026-12-22: each faction should traverse its territory with as few supply hubs as necessary. v3 placed a free depot at every hex where a controlled-POI screen built one, so nearby screens left clusters (Eriador 52). v4 keeps one depot per cluster: v3 depots within 5 hexes (the 100 km supply-train range) of a kept depot are merged into it.",
+ "source": "reference/p02f_depots_v3.json (EVS-P02F-depots-v3); merge rule above, keeping the depot that served the most screens",
+ "gameplayParameters": "Pre-existing at the opening: no build cost, no stock, no production. Capacity = the largest capacity among the merged v3 depots. Not a historical source. Home and P02C depots (stock, production and economy) are unchanged.",
+ "depots": [
+  {
+   "id": "p02f4-121,-29",
+   "owner": "Greenwood",
+   "hex": "121,-29",
+   "capacitySP": 900000,
+   "merges": [],
+   "screens": [
+    "Greenwood/110,-29/concentrate/121,-29"
+   ]
+  },
+  {
+   "id": "p02f4-135,-40",
+   "owner": "Greenwood",
+   "hex": "135,-40",
+   "capacitySP": 700000,
+   "merges": [],
+   "screens": [
+    "Greenwood/110,-29/concentrate/135,-40"
+   ]
+  },
+  {
+   "id": "p02f4-137,-36",
+   "owner": "Greenwood",
+   "hex": "137,-36",
+   "capacitySP": 700000,
+   "merges": [],
+   "screens": [
+    "Greenwood/110,-29/concentrate/137,-36"
+   ]
+  },
+  {
+   "id": "p02f4-29,28",
+   "owner": "Lindon",
+   "hex": "29,28",
+   "capacitySP": 2900000,
+   "merges": [],
+   "screens": [
+    "Lindon/10,17/concentrate/29,28"
+   ]
+  },
+  {
+   "id": "p02f4-12,23",
+   "owner": "Lindon",
+   "hex": "12,23",
+   "capacitySP": 800000,
+   "merges": [],
+   "screens": [
+    "Lindon/10,17/concentrate/12,23"
+   ]
+  },
+  {
+   "id": "p02f4-36,23",
+   "owner": "Lindon",
+   "hex": "36,23",
+   "capacitySP": 700000,
+   "merges": [],
+   "screens": [
+    "Lindon/10,17/concentrate/36,23"
+   ]
+  },
+  {
+   "id": "p02f4-15,31",
+   "owner": "Lindon",
+   "hex": "15,31",
+   "capacitySP": 400000,
+   "merges": [],
+   "screens": [
+    "Lindon/10,17/concentrate/15,31"
+   ]
+  },
+  {
+   "id": "p02f4-17,41",
+   "owner": "Lindon",
+   "hex": "17,41",
+   "capacitySP": 300000,
+   "merges": [],
+   "screens": [
+    "Lindon/10,17/concentrate/17,41"
+   ]
+  },
+  {
+   "id": "p02f4-22,35",
+   "owner": "Lindon",
+   "hex": "22,35",
+   "capacitySP": 300000,
+   "merges": [],
+   "screens": [
+    "Lindon/10,17/concentrate/22,35"
+   ]
+  },
+  {
+   "id": "p02f4-126,21",
+   "owner": "Mordor",
+   "hex": "126,21",
+   "capacitySP": 1900000,
+   "merges": [],
+   "screens": [
+    "Mordor/124,13/concentrate/126,21"
+   ]
+  },
+  {
+   "id": "p02f4-133,14",
+   "owner": "Mordor",
+   "hex": "133,14",
+   "capacitySP": 1900000,
+   "merges": [
+    "p02f3-135,13",
+    "p02f3-136,12"
+   ],
+   "screens": [
+    "Mordor/124,13/concentrate/133,14",
+    "Mordor/124,13/concentrate/135,13",
+    "Mordor/124,13/concentrate/136,12"
+   ]
+  },
+  {
+   "id": "p02f4-124,15",
+   "owner": "Mordor",
+   "hex": "124,15",
+   "capacitySP": 300000,
+   "merges": [
+    "p02f3-126,12",
+    "p02f3-127,13"
+   ],
+   "screens": [
+    "Mordor/124,13/concentrate/124,15",
+    "Mordor/124,13/concentrate/126,12",
+    "Mordor/124,13/concentrate/127,13"
+   ]
+  },
+  {
+   "id": "p02f4-66,0",
+   "owner": "Native Eriador Men",
+   "hex": "66,0",
+   "capacitySP": 1700000,
+   "merges": [],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/85,-24"
+   ]
+  },
+  {
+   "id": "p02f4-84,-2",
+   "owner": "Native Eriador Men",
+   "hex": "84,-2",
+   "capacitySP": 1400000,
+   "merges": [],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/84,-2"
+   ]
+  },
+  {
+   "id": "p02f4-85,-13",
+   "owner": "Native Eriador Men",
+   "hex": "85,-13",
+   "capacitySP": 1400000,
+   "merges": [],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/85,-13"
+   ]
+  },
+  {
+   "id": "p02f4-60,-1",
+   "owner": "Native Eriador Men",
+   "hex": "60,-1",
+   "capacitySP": 800000,
+   "merges": [],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/60,-1"
+   ]
+  },
+  {
+   "id": "p02f4-72,1",
+   "owner": "Native Eriador Men",
+   "hex": "72,1",
+   "capacitySP": 600000,
+   "merges": [
+    "p02f3-71,1"
+   ],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/85,-13",
+    "Native Eriador Men/31,35/concentrate/85,-13"
+   ]
+  },
+  {
+   "id": "p02f4-73,-23",
+   "owner": "Native Eriador Men",
+   "hex": "73,-23",
+   "capacitySP": 300000,
+   "merges": [],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/73,-23"
+   ]
+  },
+  {
+   "id": "p02f4-85,-24",
+   "owner": "Native Eriador Men",
+   "hex": "85,-24",
+   "capacitySP": 300000,
+   "merges": [],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/85,-24"
+   ]
+  },
+  {
+   "id": "p02f4-41,19",
+   "owner": "Native Eriador Men",
+   "hex": "41,19",
+   "capacitySP": 100000,
+   "merges": [
+    "p02f3-42,19",
+    "p02f3-43,20",
+    "p02f3-44,19",
+    "p02f3-44,21",
+    "p02f3-45,19",
+    "p02f3-46,18",
+    "p02f3-46,19"
+   ],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/41,19",
+    "Native Eriador Men/31,35/concentrate/42,19",
+    "Native Eriador Men/31,35/concentrate/43,20",
+    "Native Eriador Men/31,35/concentrate/44,19",
+    "Native Eriador Men/31,35/concentrate/44,21",
+    "Native Eriador Men/31,35/concentrate/45,19",
+    "Native Eriador Men/31,35/concentrate/46,18",
+    "Native Eriador Men/31,35/concentrate/46,19"
+   ]
+  },
+  {
+   "id": "p02f4-43,23",
+   "owner": "Native Eriador Men",
+   "hex": "43,23",
+   "capacitySP": 100000,
+   "merges": [
+    "p02f3-45,23",
+    "p02f3-46,20",
+    "p02f3-47,18",
+    "p02f3-47,19",
+    "p02f3-47,20",
+    "p02f3-47,22",
+    "p02f3-47,23",
+    "p02f3-48,18",
+    "p02f3-48,19",
+    "p02f3-48,20"
+   ],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/43,23",
+    "Native Eriador Men/31,35/concentrate/45,23",
+    "Native Eriador Men/31,35/concentrate/46,20",
+    "Native Eriador Men/31,35/concentrate/47,18",
+    "Native Eriador Men/31,35/concentrate/47,19",
+    "Native Eriador Men/31,35/concentrate/47,20",
+    "Native Eriador Men/31,35/concentrate/47,22",
+    "Native Eriador Men/31,35/concentrate/47,23",
+    "Native Eriador Men/31,35/concentrate/48,18",
+    "Native Eriador Men/31,35/concentrate/48,19",
+    "Native Eriador Men/31,35/concentrate/48,20"
+   ]
+  },
+  {
+   "id": "p02f4-48,13",
+   "owner": "Native Eriador Men",
+   "hex": "48,13",
+   "capacitySP": 100000,
+   "merges": [
+    "p02f3-49,15",
+    "p02f3-50,15",
+    "p02f3-51,15"
+   ],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/48,13",
+    "Native Eriador Men/31,35/concentrate/49,15",
+    "Native Eriador Men/31,35/concentrate/50,15",
+    "Native Eriador Men/31,35/concentrate/51,15"
+   ]
+  },
+  {
+   "id": "p02f4-50,17",
+   "owner": "Native Eriador Men",
+   "hex": "50,17",
+   "capacitySP": 100000,
+   "merges": [
+    "p02f3-51,17",
+    "p02f3-51,18",
+    "p02f3-51,20",
+    "p02f3-52,15",
+    "p02f3-52,16",
+    "p02f3-52,17",
+    "p02f3-52,18",
+    "p02f3-53,15",
+    "p02f3-53,16",
+    "p02f3-53,18"
+   ],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/50,17",
+    "Native Eriador Men/31,35/concentrate/51,17",
+    "Native Eriador Men/31,35/concentrate/51,18",
+    "Native Eriador Men/31,35/concentrate/51,20",
+    "Native Eriador Men/31,35/concentrate/52,15",
+    "Native Eriador Men/31,35/concentrate/52,16",
+    "Native Eriador Men/31,35/concentrate/52,17",
+    "Native Eriador Men/31,35/concentrate/52,18",
+    "Native Eriador Men/31,35/concentrate/53,15",
+    "Native Eriador Men/31,35/concentrate/53,16",
+    "Native Eriador Men/31,35/concentrate/53,18"
+   ]
+  },
+  {
+   "id": "p02f4-53,5",
+   "owner": "Native Eriador Men",
+   "hex": "53,5",
+   "capacitySP": 100000,
+   "merges": [],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/53,5"
+   ]
+  },
+  {
+   "id": "p02f4-56,16",
+   "owner": "Native Eriador Men",
+   "hex": "56,16",
+   "capacitySP": 100000,
+   "merges": [
+    "p02f3-57,13",
+    "p02f3-58,12",
+    "p02f3-60,11"
+   ],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/56,16",
+    "Native Eriador Men/31,35/concentrate/57,13",
+    "Native Eriador Men/31,35/concentrate/58,12",
+    "Native Eriador Men/31,35/concentrate/60,11"
+   ]
+  },
+  {
+   "id": "p02f4-58,7",
+   "owner": "Native Eriador Men",
+   "hex": "58,7",
+   "capacitySP": 100000,
+   "merges": [
+    "p02f3-62,7"
+   ],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/58,7",
+    "Native Eriador Men/31,35/concentrate/62,7"
+   ]
+  },
+  {
+   "id": "p02f4-63,10",
+   "owner": "Native Eriador Men",
+   "hex": "63,10",
+   "capacitySP": 100000,
+   "merges": [],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/63,10"
+   ]
+  },
+  {
+   "id": "p02f4-63,25",
+   "owner": "Native Eriador Men",
+   "hex": "63,25",
+   "capacitySP": 100000,
+   "merges": [
+    "p02f3-66,24"
+   ],
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/63,25",
+    "Native Eriador Men/31,35/concentrate/66,24"
+   ]
+  },
+  {
+   "id": "p02f4-199,-46",
+   "owner": "Rhûn",
+   "hex": "199,-46",
+   "capacitySP": 7500000,
+   "merges": [],
+   "screens": [
+    "Rhûn/158,-60/concentrate/199,-46"
+   ]
+  }
+ ]
+}

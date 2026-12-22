@@ -1,7 +1,7 @@
 "use strict";
 // P16 §4 "Performance and offline user test": the packaged offline release, extracted and opened from disk
 // (file://) in real Chromium with every non-file request aborted, played through its own controls on the
-// P02F v3 opening with supply trains: start, forecast a Mordor march to Mount Doom, commit, run months to
+// P02F v4 opening with supply trains: start, forecast a Mordor march to Mount Doom, commit, run months to
 // arrival, export the save, reopen the page, import it and check it replays byte for byte.
 // Usage: node evs/runs/p16/offline_browser.cjs [outDir]   (needs Playwright; PLAYWRIGHT_MODULE / CHROME_BIN optional)
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),assert=require("node:assert/strict"),cp=require("node:child_process");
@@ -27,9 +27,9 @@ async function main(){
   const exportSave=async n=>{const dp=page.waitForEvent("download");await $("#save").click();const d=await dp;const p=path.join(tmp,n+".json");await d.saveAs(p);return fs.readFileSync(p,"utf8")},expand=t=>page.evaluate(x=>EVS.serialize(EVS.resume(x)),t);
   const advance=async()=>{const t=performance.now();await click("#advance");await page.waitForFunction(()=>document.getElementById("advance").getAttribute("aria-busy")!=="true",{},{timeout:180000});await clean();const text=await $("#order-summary").innerText();return {seconds:(performance.now()-t)/1000,text}};
   times.bootSeconds=await open();check("Extracted offline release boots from disk in real Chromium",await $("#start").isEnabled());
-  await $("#opening-choice").selectOption("p02f-v3");if(!await $("#trains-choice").isChecked())await $("#trains-choice").check();
+  await $("#opening-choice").selectOption("p02f-v4");if(!await $("#trains-choice").isChecked())await $("#trains-choice").check();
   let t=performance.now();await click("#start");await waitStatus("campaign created");times.startSeconds=(performance.now()-t)/1000;
-  check("P02F v3 opening with supply trains starts",(await $("#date").innerText()).length>0&&await $("#map").isVisible());await shot("01-opening");
+  check("P02F v4 opening with supply trains starts",(await $("#date").innerText()).length>0&&await $("#map").isVisible());await shot("01-opening");
   await click("#ws-command");await $("#quick-scope").selectOption("army:"+ARMY);await $("#quick-kind").selectOption("march");await $("#quick-hex").fill(DOOM);
   if(await $("#quick-transport").count())await $("#quick-transport").fill("Hardware moved by the formation's own crews and draught teams (P16 offline test)");
   t=performance.now();await page.getByRole("button",{name:"Forecast arrival & supply construction",exact:true}).click();await clean();
@@ -40,7 +40,7 @@ async function main(){
   times.monthSeconds=months;check("Army reaches Mount Doom through the page's own controls",arrived);await shot("03-arrived");
   const saved=await exportSave("final");await page.close();times.reopenSeconds=await open();
   t=performance.now();const p=path.join(tmp,"reimport.json");fs.writeFileSync(p,saved);await $("#load").setInputFiles(p);await waitStatus("Save replayed and loaded|Import failed");await clean();times.importSeconds=(performance.now()-t)/1000;
-  const head=JSON.parse(saved);check("Export is a compact save that names its opening and omits the map",head.schema==="EVS-save-v2"&&head.opening==="p02f-v3"&&!("genesis" in head)&&!("state" in head)&&saved.length<500000);
+  const head=JSON.parse(saved);check("Export is a compact save that names its opening and omits the map",head.schema==="EVS-save-v2"&&head.opening==="p02f-v4"&&!("genesis" in head)&&!("state" in head)&&saved.length<500000);
   check("Compact save file reopens in a fresh page and re-exports byte for byte",await exportSave("reexported")===saved);
   check("No network request left the machine",blocked.length===0);check("No uncaught page errors",errors.length===0);
  }finally{fs.writeFileSync(path.join(out,"result.json"),JSON.stringify({sourceCommit:sha,browser:browser.version(),checks,times,blocked,errors},null,1)+"\n");await browser.close();fs.rmSync(tmp,{recursive:true,force:true})}

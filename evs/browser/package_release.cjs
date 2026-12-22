@@ -11,7 +11,7 @@ function header(n,fields){let a=new Uint8Array(n),v=new DataView(a.buffer);for(l
 function packageFiles(files,sourceCommit){
  if(!/^[0-9a-f]{40}$/.test(sourceCommit))throw Error("A full source commit SHA is required");
  for(let n of names)if(typeof files[n]!=="string")throw Error("Missing text resource: "+n);
- let manifest={version:"v82b",sourceCommit,entry:"index.html",diagnostics:"verify.html",format:"ZIP32 stored, UTF-8",files:names.map(n=>{let b=utf8(files[n]);return {name:n,bytes:b.length,crc32:hex(crc32(b))}})};
+ let manifest={version:"v82c",sourceCommit,entry:"index.html",diagnostics:"verify.html",format:"ZIP32 stored, UTF-8",files:names.map(n=>{let b=utf8(files[n]);return {name:n,bytes:b.length,crc32:hex(crc32(b))}})};
  let entries=[...names.map(n=>[n,utf8(files[n])]),["MANIFEST.json",utf8(JSON.stringify(manifest,null,2)+"\n")]],parts=[],central=[],offset=0;
  for(let [name,bytes] of entries){let fn=utf8(name),crc=crc32(bytes),size=bytes.length;
   let local=header(30,[[0,4,0x04034b50],[4,2,20],[6,2,0x800],[8,2,0],[10,2,0],[12,2,0x5d8f],[14,4,crc],[18,4,size],[22,4,size],[26,2,fn.length],[28,2,0]]);
@@ -34,5 +34,5 @@ function verifyZip(bytes,files,sourceCommit){
 }
 function base64(bytes){let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",chunks=[],s="";for(let i=0;i<bytes.length;i+=3){let a=bytes[i],b=bytes[i+1]??0,c=bytes[i+2]??0,n=a<<16|b<<8|c;s+=chars[n>>>18]+chars[n>>>12&63]+(i+1<bytes.length?chars[n>>>6&63]:"=")+(i+2<bytes.length?chars[n&63]:"=");if(s.length>=32768){chunks.push(s);s=""}}return chunks.join("")+s}
 module.exports={names,packageFiles,verifyZip,base64,crc32,utf8};
-if(require.main===module){let fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),source=process.argv[3]??cp.execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")])),out=process.argv[2]??"EVS-v82b-offline.zip";let {bytes}=packageFiles(files,source);console.log(verifyZip(bytes,files,source));fs.writeFileSync(out,bytes,{flag:"wx"});console.log("Wrote "+out)}
+if(require.main===module){let fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),source=process.argv[3]??cp.execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),files=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,n),"utf8")])),out=process.argv[2]??"EVS-v82c-offline.zip";let {bytes}=packageFiles(files,source);console.log(verifyZip(bytes,files,source));fs.writeFileSync(out,bytes,{flag:"wx"});console.log("Wrote "+out)}
 
