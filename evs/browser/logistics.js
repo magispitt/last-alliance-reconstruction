@@ -8,9 +8,14 @@ function rel(s,a,b){return a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||
 function buildRight(s,a,b){return S().constructionFriend(s,a,b)}
 function supply(s,a,b){return rel(s,a,b)==="allied"||rel(s,a,b)!=="hostile"&&s.permissions.some(p=>p.actor===a&&p.owner===b&&p.supply)}
 function defaults(s){return {schema:"EVS-logistics-plan-v1",enabled:false,build:false,split:false,infrastructureFirst:true,repairBuilders:true,stagger:true,fairRations:true,autoReplan:true,holdDeficit:true,targetDays:60,reserveDays:30,relayCapacity:Math.min(s.rules.edgeFreight,100000),stageEdges:3,contributors:[],priorities:[],policies:[],nextPolicy:1,projects:[],nextProject:1}}
+// Gameplay parameters, not sourced history: full months a scattered or wounded soldier needs, counting only months in
+// which their army or garrison was fed. A campaign without its own setting uses these.
+const RECOVERY=Object.freeze({auto:true,scattered:1,wounded:2});
+function recovery(w){return {...RECOVERY,...data(w).recovery}}
 function data(w){return w.logistics??defaults(w.state)}
 function validate(s,p){
  ok(p?.schema==="EVS-logistics-plan-v1"&&typeof p.enabled==="boolean"&&typeof p.build==="boolean"&&(p.split===undefined||typeof p.split==="boolean")&&(p.infrastructureFirst===undefined||typeof p.infrastructureFirst==="boolean")&&["repairBuilders","stagger","fairRations","autoReplan","instantRelays"].every(k=>p[k]===undefined||typeof p[k]==="boolean")&&(p.holdDeficit===undefined||typeof p.holdDeficit==="boolean")&&nat(p.targetDays)&&p.targetDays>=s.rules.monthDays&&p.targetDays<=360&&nat(p.reserveDays)&&p.reserveDays<=360&&(p.stageEdges===undefined||nat(p.stageEdges)&&p.stageEdges>=1&&p.stageEdges<=6)&&nat(p.relayCapacity)&&p.relayCapacity>0&&p.relayCapacity<=100000000,"Invalid logistics settings");
+ ok(p.recovery===undefined||typeof p.recovery?.auto==="boolean"&&[p.recovery.scattered,p.recovery.wounded].every(n=>nat(n)&&n>=1&&n<=24)&&p.recovery.wounded>p.recovery.scattered,"Recovery takes 1 to 24 months, and longer for the wounded than for the scattered");
  ok(Array.isArray(p.contributors)&&uniq(p.contributors)&&p.contributors.every(f=>s.factions.includes(f)),"Invalid contributor factions");
  ok(Array.isArray(p.priorities)&&uniq(p.priorities.map(x=>x.id))&&p.priorities.every(x=>txt(x.id)&&nat(x.priority)&&x.priority<=9),"Invalid operation priorities");
  ok(nat(p.nextPolicy)&&p.nextPolicy>0&&Array.isArray(p.policies)&&p.policies.length<=500&&uniq(p.policies.map(x=>x.id)),"Invalid recurring freight policies");
@@ -23,7 +28,7 @@ function validate(s,p){
  return p
 }
 function edit(w,fn){ok(w.actor===null,"Switch to referee for logistics planning");let p=cp(data(w));fn(p);validate(w.state,p);return {...w,logistics:p}}
-function configure(w,x){return edit(w,p=>{for(let k of ["instantRelays","enabled","build","split","infrastructureFirst","repairBuilders","stagger","fairRations","autoReplan","holdDeficit","targetDays","reserveDays","relayCapacity","stageEdges","contributors"])if(Object.hasOwn(x,k))p[k]=cp(x[k])})}
+function configure(w,x){return edit(w,p=>{for(let k of ["instantRelays","enabled","build","split","infrastructureFirst","repairBuilders","stagger","fairRations","autoReplan","holdDeficit","targetDays","reserveDays","relayCapacity","stageEdges","contributors","recovery"])if(Object.hasOwn(x,k))p[k]=cp(x[k])})}
 function setPriority(w,id,priority){ok(C.data(w).operations.some(x=>x.id===id),"Unknown operation");return edit(w,p=>{p.priorities=p.priorities.filter(x=>x.id!==id);p.priorities.push({id,priority})})}
 function addPolicy(w,x){ok(by(w.state.sites,x.from)&&by(w.state.sites,x.to),"Select existing depots");return edit(w,p=>{let id="freight-"+p.nextPolicy++;p.policies.push({id,from:x.from,to:x.to,quantity:x.quantity,priority:x.priority??5,paused:false,...(x.paths?{paths:cp(x.paths)}:{})})})}
 function pausePolicy(w,id,paused){return edit(w,p=>{let a=by(p.policies,id);ok(a,"Unknown freight policy");a.paused=!!paused})}
@@ -899,5 +904,5 @@ function orderConflicts(w,e){
  if(e?.kind==="aid"){const owed=obligations(w,e.from);if((e.committedSP??0)<owed)return "Aid must protect "+owed+" SP the donor depot already owes (active freight and relay berths); pause or reduce those first"}
  return null
 }
-root.EVSLogistics=Object.freeze({outlook,supplyBase,sendBuilder,OUTLOOK_MONTHS,obligations,orderConflicts,BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
+root.EVSLogistics=Object.freeze({recovery,outlook,supplyBase,sendBuilder,OUTLOOK_MONTHS,obligations,orderConflicts,BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
 })(globalThis);
