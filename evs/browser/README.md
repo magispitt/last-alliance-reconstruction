@@ -55,20 +55,20 @@ Steps 9–14 functional alpha implemented. v64a makes all 659 formerly unresolve
 
 v66a changes presentation and navigation only. The engine modules, data, opening roster, movement and diplomatic rules, 41 blocked edges, and v64a genesis revision are unchanged. Import an exported v64a or v65a campaign JSON; there is no need to restart because of this release.
 
+Each panel now has one home (the separate Map, Military and Economy & logistics workspaces were folded in; see [WHERE_THINGS_MOVED.md](WHERE_THINGS_MOVED.md)):
+
 | Workspace | Default view | Other views |
 |---|---|---|
-| Map | Inspector and terrain | Strategic orders; all six map modes |
-| Military | Army register cards | Orders and inspector |
-| Diplomacy | Negotiation and agreement register | Orders and inspector |
-| Economy & logistics | Settlement register cards, including production and recruitment | Orders and inspector; switch map mode to Logistics for supply |
-| Battles | Battle desk | Battle records, orders, inspector |
-| Management | Full campaign records, including journal and checkpoints | Orders and inspector |
+| Campaign | Armies | Details, Supply, Intelligence; manual Orders with Advanced on |
+| Diplomacy | Negotiation and agreement register | None |
+| Battles | Battle desk | Battle records |
+| Management (Advanced) | Full campaign records: armies, settlements, roster, recovery, journal and checkpoints | None |
 
-The same strategic map stays in place when switching desktop workspaces. Search above the map, inspect a location, or use a register card's contextual March, Recruit, Form army or supply actions. The panel-width slider changes the map/panel split; **Expand panel** temporarily hides the map for large records or battle grids, and **Hide panel** gives the map full width. Selecting a workspace restores the two-pane layout. Smaller displays stack the map and panel.
+The same strategic map stays in place when switching desktop workspaces. Search above the map, inspect a location, and use its March, Recruit, Form army or supply actions. The panel-width slider changes the map/panel split; **Expand panel** temporarily hides the map for large records or battle grids, and **Hide panel** gives the map full width. Selecting a workspace restores the two-pane layout. Smaller displays stack the map and panel.
 
 A **single shared preview tray** appears underneath the workspaces for strategic orders, diplomacy, battles, and month advancement. Switching workspaces does not commit, cancel, or change a pending preview. Review its consequences, then commit or cancel in the tray; other editors remain locked while a preview is pending. Month advancement opens Management's projected month review. Export still exports the currently committed campaign, even while a preview is visible.
 
-Movement, recruitment and food indicators in the inspector and compact registers are display-only summaries of existing values. Expand the roster or source-evidence disclosures for the detailed technical records. Full Management tables remain available. The Alerts button opens the existing current-condition alerts and links to the advisory diplomatic reviews.
+Movement, recruitment and food indicators in the inspector are display-only summaries of existing values. Expand the roster or source-evidence disclosures for the detailed technical records. Full Management tables remain available. The Alerts button opens the existing current-condition alerts and links to the advisory diplomatic reviews.
 
 ## v65a improvements retained
 
@@ -96,7 +96,7 @@ Download `evs/releases/EVS-v66a-offline.zip` from the research branch, extract i
 
 Drag/pan and scroll/zoom; use plus/minus, Fit and Focus buttons or keyboard arrows and +/-/Home with canvas focused. Search by site name, army ID, faction or axial coordinates (e.g. Ost-in-Edhil, army-home-06, Mordor or 76,19). Clicking a marker or hex shows underlying campaign details; linked locations in the inspector can also be selected. Overview returns to world totals and faction list. Major territorial regions and geographic anchors are labelled at broad zoom; minor features appear as you zoom in.
 
-Select a controlled faction, or Referee for all factions. While controlling a faction the diplomatic reference follows that faction; in Referee choose any reference independently. Continue (Referee) carries out the orders under way until something needs a decision; Undo takes the whole run back. Under Advanced it can be limited to one month or previewed first. Export always saves the committed workspace, not a preview. File import replays/validates before replacing the current workspace. The **Orders** view in each workspace exposes the existing strategic engine's order types. Select an army or site and click Use inspected location / army, then choose an order. For marching, select a destination hex on the map or enter its axial coordinates, calculate the route, choose affordable steps and preview. Gold highlights selected steps; dashed lines show the rest of the route. For recruitment and transfers choose explicit quantities of actual physical lots; for sensitive adjudications provide evidence. Inspect the preview summary and map before Commit preview or Cancel. Switch to Referee for joint orders. Battle creation and settlement are available in the **Battles** workspace. The existing basic relation and permission actions remain available for explicit referee adjudication, including a declaration of war after refused access. Native terminal player remains available separately.
+Select a controlled faction, or Referee for all factions. While controlling a faction relations are shown from that faction's side; in Referee they follow **Speaking for** on the Diplomacy tab. Continue (Referee) carries out the orders under way until something needs a decision; Undo takes the whole run back. Under Advanced it can be limited to one month or previewed first. Export always saves the committed workspace, not a preview. File import replays/validates before replacing the current workspace. The **Orders** view in each workspace exposes the existing strategic engine's order types. Select an army or site and click Use inspected location / army, then choose an order. For marching, select a destination hex on the map or enter its axial coordinates, calculate the route, choose affordable steps and preview. Gold highlights selected steps; dashed lines show the rest of the route. For recruitment and transfers choose explicit quantities of actual physical lots; for sensitive adjudications provide evidence. Inspect the preview summary and map before Commit preview or Cancel. Switch to Referee for joint orders. Battle creation and settlement are available in the **Battles** workspace. The existing basic relation and permission actions remain available for explicit referee adjudication, including a declaration of war after refused access. Native terminal player remains available separately.
 
 ## Diplomacy and neutral nations
 

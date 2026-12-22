@@ -235,7 +235,7 @@ function create(host,ctx){
   const qp=quickPanel(s);if(qp)host.append(qp);
   const ready=node("div",undefined,"command-overview");append(ready,node("div",active.length+" active operation(s)","command-stat"),node("div",p.operations.reduce((n,o)=>n+o.members.length,0)+" assignments","command-stat"),node("div","Turn "+s.turn,"command-stat"));host.append(ready);
   const actions=node("div",undefined,"command-actions-row"),runAll=btn("Preview active operations",()=>run(),"primary");runAll.id="cc-preview";runAll.disabled=locked||!active.length;
-  append(actions,runAll,btn("Review routes & blockers",()=>{cache={state:s,command:w.command,rows:C.report(w)};quickAnalysis=root.EVSPlay?new Map(p.operations.filter(o=>o.kind!=="mobilize"||o.deployment).map(o=>[o.id,root.EVSPlay.status(w,o,{routes:true})])):null;render()}),btn("Diplomacy",ctx.diplomacy),btn("Supply network",ctx.logistics));host.append(actions);
+  append(actions,runAll,btn("Review routes & blockers",()=>{cache={state:s,command:w.command,rows:C.report(w)};quickAnalysis=root.EVSPlay?new Map(p.operations.filter(o=>o.kind!=="mobilize"||o.deployment).map(o=>[o.id,root.EVSPlay.status(w,o,{routes:true})])):null;render()}));host.append(actions);
   host.append(node("p","Operations persist across turns. Continue carries out active operations. Actual rights, stocks and capacity remain authoritative.","subtle"));
   if(analysis&&!locked){let a=node("details",undefined,"command-result");a.open=true;a.append(node("summary","Latest operation preview / holds"),node("pre",C.summary(analysis)));host.append(a)}
   if(p.operations.length){let list=node("div",undefined,"command-operations"),old=node("details",undefined,"finished-orders");for(let o of p.operations){
@@ -251,7 +251,7 @@ function create(host,ctx){
   let editor=node(root.EVSPlay?"details":"section",undefined,"command-editor"),heading=node(root.EVSPlay?"summary":"h3","New operation — advanced controls");editor.append(heading);
   let grid=node("div",undefined,"command-form-grid"),kind=select("cc-kind",Object.entries(C.labels),form.kind,v=>{form.kind=v;form.ids.clear();form.name="";if(v!=="reinforce"&&form.target.startsWith("group:"))form.target="hex:76,19"}),name=input("cc-name",form.name,v=>form.name=v);append(grid,label("Order",kind),label("Operation name",name));
   if(form.kind!=="mobilize"){
-   const opts=C.objectives(s).map(p=>["hex:"+p.id,p.name+" ("+p.id+")"]);if(form.kind==="reinforce")opts.push(...s.groups.map(g=>["group:"+g.id,"Army: "+g.owner+" · "+g.id]));opts.push(["custom","Custom hex"]);
+   const opts=C.objectives(s).map(p=>["hex:"+p.id,p.name+" ("+p.id+")"]);if(form.kind==="reinforce")opts.push(...s.groups.map(g=>["group:"+g.id,"Army: "+nameOf(g.id)+" · "+g.id]));opts.push(["custom","Custom hex"]);
    if(!opts.some(x=>x[0]===form.target))form.target=opts[0]?.[0]??"custom";
    const objective=select("cc-target",opts,form.target,v=>form.target=v);
    const radius=input("cc-radius",form.radius,v=>form.radius=Number(v),"number");radius.min=0;radius.max=12;

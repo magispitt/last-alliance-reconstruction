@@ -3,18 +3,17 @@
 <title>EVS — War of the Elves and Sauron</title><link rel="stylesheet" href="strategic.css">
 </head><body class="campaign-shell">
 <header class="mast">
- <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v82j (P17)</div></div>
+ <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v82k (P17)</div></div>
  <div class="session"><div class="toolbar"><span id="saved-state" class="subtle" role="status"></span><button id="resume" class="primary" hidden>Continue saved campaign</button><button id="new-campaign" hidden aria-expanded="false" aria-controls="opening-box">New campaign</button><span id="opening-box"><label for="opening-choice">Opening</label><select id="opening-choice"><option value="p02f-v4" selected>P02F v4 (recommended: full mobilisation, one supply hub per region)</option><optgroup label="Older openings"><option value="p02f-v3">P02F v3 (clustered free depots)</option><option value="p02f-v2">P02F v2 (self-sufficient home depots)</option><option value="p02f-v1">P02F v1 (restationed)</option><option value="p02e-v1">P02E (full mobilisation)</option><option value="v81a">v81a (legacy)</option></optgroup></select><label for="trains-choice" title="Approved baseline: 100 km direct supply range along the route, 10% of the cargo eaten by the train per 100 km"><input id="trains-choice" type="checkbox" checked> Supply trains</label><button id="start" disabled>Start new campaign</button></span><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label><button id="save" disabled>Export save</button></div></div>
 </header>
 <section class="command" aria-label="Campaign controls">
  <div class="date-block"><span class="subtle">Campaign date</span><div class="date" id="date">No campaign loaded</div></div>
  <label>Control <select id="actor" disabled><option value="">Referee (all factions)</option></select></label>
- <label id="reference-field" hidden>Diplomatic reference <select id="reference" disabled><option>Lindon</option></select></label>
  <div class="command-actions"><label id="preview-field" hidden title="Limits physical orders per planner pass; larger batches reduce approvals but may take longer to calculate.">Preview size <select id="preview-budget" aria-label="Advance preview size"><option value="120">Standard (120)</option><option value="1000">Large (1,000)</option></select></label><label id="turns-field" class="quick-toggle" hidden title="When ticked, Continue shows what would happen and waits for Commit. When clear, it happens at once and Undo takes it back."><input type="checkbox" id="preview-turns"> Preview Continue first</label><label id="span-field" hidden>Continue for <select id="advance-span" aria-label="How far Continue runs"><option value="event">Until something happens</option><option value="1">One month at most</option></select></label><label id="orders-field" hidden class="quick-toggle" title="When ticked, strategic orders open a preview that must be committed. When clear, orders take effect at once and can be undone."><input type="checkbox" id="confirm-orders" checked> Preview orders first</label><button id="undo" disabled title="Nothing to undo">Undo</button><button id="alerts-toggle" aria-controls="alerts-panel">Alerts <span id="alert-count" class="badge">0</span></button><button id="advance" class="primary" disabled>Continue</button></div>
 </section>
 <nav class="workspace-nav" id="workspace-nav" aria-label="Campaign workspaces">
  <div class="workspace-tabs">
-  <button id="ws-command" aria-pressed="true">Campaign</button><button id="ws-diplomacy" aria-pressed="false">Diplomacy</button><button id="ws-map" aria-pressed="false">Map</button><button id="ws-military" aria-pressed="false">Military</button><button id="ws-economy" aria-pressed="false">Economy &amp; logistics</button><button id="ws-battles" aria-pressed="false">Battles</button><button id="ws-management" aria-pressed="false">Management</button><button id="ws-advanced" aria-pressed="false" title="Show or hide the Map, Military, Economy and Management workspaces, and the fine controls">Advanced</button>
+  <button id="ws-command" aria-pressed="true">Campaign</button><button id="ws-diplomacy" aria-pressed="false">Diplomacy</button><button id="ws-battles" aria-pressed="false">Battles</button><button id="ws-management" aria-pressed="false">Management</button><button id="ws-advanced" aria-pressed="false" title="Show or hide Management, manual orders and the fine controls">Advanced</button>
  </div>
  <div class="view-tools"><button id="map-toggle" aria-controls="map-panel" aria-expanded="true">Expand panel</button><button id="dock-toggle" aria-controls="dock" aria-expanded="true">Hide panel</button></div>
 </nav>
@@ -35,7 +34,7 @@
  <aside class="dock" id="dock" aria-label="Campaign workspace panel">
   <header class="dock-head">
    <div class="dock-title-row"><h2 id="dock-title">Campaign</h2><label class="width-control" title="Adjust workspace panel width">Panel width <input id="dock-width" type="range" min="32" max="62" value="41" aria-label="Workspace panel width"></label></div>
-   <nav class="dock-tabs" aria-label="Workspace views">
+   <nav id="dock-tabs" class="dock-tabs" aria-label="Workspace views">
     <button id="pane-command" aria-pressed="false" hidden>Armies</button><button id="pane-inspect" aria-pressed="true">Details</button><button id="pane-logistics" aria-pressed="false" hidden>Supply</button>
     <button id="pane-orders" aria-pressed="false">Orders</button>
     <button id="pane-diplomacy" aria-pressed="false" hidden>Negotiation</button>

@@ -53,8 +53,8 @@ function create(host,hooks){
    }
    btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;touched=false;assess();groups()});
    function groups(){
-    body.replaceChildren();let gs=s.groups.filter(g=>g.hex===h.value),a=select(body,"Side 0 army",gs.map(g=>[g.id,g.id+" · "+g.owner])),b=select(body,"Side 1 army",[]),lots=put(body,"div");
-    function sides(){b.replaceChildren();for(let g of gs.filter(g=>g.owner!==gs.find(x=>x.id===a.value)?.owner)){let o=put(b,"option",g.id+" · "+g.owner);o.value=g.id}b.value=b.children[0]?.value??"";renderLots()}
+    body.replaceChildren();let names=root.EVSMapModel?.armyNames(s),nameOf=id=>names?.get(id)??id,gs=s.groups.filter(g=>g.hex===h.value),a=select(body,"Side 0 army",gs.map(g=>[g.id,nameOf(g.id)+" · "+g.id])),b=select(body,"Side 1 army",[]),lots=put(body,"div");
+    function sides(){b.replaceChildren();for(let g of gs.filter(g=>g.owner!==gs.find(x=>x.id===a.value)?.owner)){let o=put(b,"option",nameOf(g.id)+" · "+g.id);o.value=g.id}b.value=b.children[0]?.value??"";renderLots()}
     function renderLots(){
      lots.replaceChildren();let selected=[],all=[];
      for(let [side,g] of [[0,a.value],[1,b.value]]){

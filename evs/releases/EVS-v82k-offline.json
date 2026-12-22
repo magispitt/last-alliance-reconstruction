@@ -1,0 +1,15 @@
+{
+  "version": "v82k",
+  "entries": 38,
+  "bytes": 3759928,
+  "crc32": "2fac1f67",
+  "sha256": "0abc5cd0031af6ebf1019895baea217164046f444e09f913447563c37d0c33d0",
+  "sourceCommit": "745b2d99242079c5b2c0c02d306095a8f721e016",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82k-offline.zip 745b2d99242079c5b2c0c02d306095a8f721e016",
+  "changes": "Advanced area tidied, one home for each panel (PR 81); armies that joined for a battle separate again afterwards (PR 80)",
+  "acceptance": {
+    "fullSuite": "passed in CI on PR 81 with PR 80 merged in, whose tree is packaged here with only the version changed",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82j save opens and plays on"
+  }
+}
