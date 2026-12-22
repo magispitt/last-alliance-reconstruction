@@ -27,6 +27,9 @@ LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
   whole list. Nothing is ordered until you approve it. Change opens it in the
   ordinary move form; Skip hides it for the month. Continue stops when there
   is something new to suggest.
+- An approved suggestion that can no longer be carried out, for example because
+  the enemy has gone where the army may not follow, is dropped by itself, and
+  the report says so. An order you gave yourself waits for you to decide.
 - They suggest diplomacy too, a few proposals at a time. A faction facing more
   troops than it can hold off asks an ally to join the war or a neighbour for
   an alliance; one that has lost a third of its land or troops asks for peace.

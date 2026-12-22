@@ -60,6 +60,13 @@ function order(a,b,model,e){
  for(const h of new Set(E.context().S.contacts(b.state).map(c=>c.hex)))if(!old.has(h))lines.push(...meetings(b,model,h));
  return lines.length?lines.join("\n"):"Nothing visible changes.";
 }
+// Approved suggestions given up because they could no longer be carried out. Each order gets one sentence.
+const REASONS=[[/Military passage (?:denied by (.*?) at |needed from (.*?)\. )/,m=>{const all=(m[1]??m[2]).split(", ").map(short);return "the way there crosses the land of "+list(all.length>3?[...all.slice(0,2),all.length-2+" other peoples"]:all)+", and passage has not been allowed"}],[/explicit hostile relationship with (.*?)[,.]/,m=>"it now lies in the land of "+short(m[1])+", which is not an enemy"],[/no longer exists/,()=>"the target is gone"],[/No permitted route/,()=>"there is no way there"],[/No safe retreat hex/,()=>"there is nowhere safe to fall back to"],[/missing or changed ownership/,()=>"the army is gone"]];
+function dropped(r,n){
+ const by=new Map();for(const d of r.monthly.flatMap(m=>m.dropped??[])){let why="it can no longer be carried out";for(const [re,say] of REASONS){const m=re.exec(d.reason);if(m){why=say(m);break}}
+  const k=d.name+"|"+d.owner+"|"+why,x=by.get(k)??{name:d.name,why,ids:new Set()};d.ids.forEach(id=>x.ids.add(id));by.set(k,x)}
+ return cap([...by.values()].map(x=>"Suggested order dropped: "+x.name+" ("+group([...x.ids].map(n.army))+"), because "+x.why+"."),"dropped order");
+}
 // What Continue did, or why it stopped.
 function run(a,r,model){
  const b=r.next,k=r.event.kind,n=names(b,model),lines=[],arrived=[];
@@ -68,10 +75,11 @@ function run(a,r,model){
   if(p.total&&p.arrived===p.total&&(!was||was.arrived<was.total||old&&!old.paused&&(o.paused||!now.has(o.id)))){arrived.push(...o.members.map(m=>m.id));lines.push(group(o.members.map(m=>n.army(m.id)))+(o.members.length>1?" have":" has")+" reached "+n.place(o.target.id)+".")}}if(!lines.length)lines.push("The new army has arrived.")}
  if(k==="shortage"&&/would run out/.test(r.event.text)){let ids=[];try{ids=root.EVSLogistics.projectedRisk(b).filter(x=>!x.site).map(x=>x.id)}catch{}
   lines.push((ids.length?group(ids.length>4?[...ids.slice(0,4).map(n.army),ids.length-4+" more"]:ids.map(n.army)):"Some forces")+" would run out of food before the next month ends.")}
- if(k==="decision"||k==="blocker"){const why=(r.monthly.at(-1)?.issues??[]).at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"").replace(/^\w+ - [^·]*· /,"").replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>b.state.groups.some(g=>g.id===id)?n.army(id):id)+".")}
+ if(k==="decision"||k==="blocker"){const all=r.monthly.at(-1)?.issues??[],why=(k==="decision"?all.filter(root.EVSPlay.needsRuling).at(-1):null)??all.at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"").replace(/^\w+ - [^·]*· /,"").replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>b.state.groups.some(g=>g.id===id)?n.army(id):id)+".")}
  if(k==="suggestion")lines.push(r.event.text);
  if(k==="idle")lines.push(b.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A quiet month. No orders are under way.");
  if(k==="limit")lines.push(r.months===1?"A month passed.":r.months+" months passed and nothing needs you yet.");
+ lines.push(...dropped(r,n));
  lines.push(...sightings(a,b,model),...hungry(b,model,a),...changes(a,b,model,{food:false,arrived}),...(k==="arrival"||k==="contact"?[]:underWay(b,model)));
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
 }
