@@ -269,7 +269,7 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
  if(g.stock>=goal)return cur;
  if((!depot||!z.friendly(g.owner,depot.owner))&&s.trains?.rangeKm)return trainRefill(cur,g,Math.max(goal,demand*p.targetDays)-g.stock,x,results,issues);
  if(!depot||!z.friendly(g.owner,depot.owner)){if(g.stock<demand*Math.max(0,s.rules.monthDays-g.marchDays))issues.push(id+": no eligible co-located supply depot");return cur}
- let rounds=0;while(rounds++<24){
+ let rounds=0,trickled=false;while(rounds++<24){
   s=cur.state;z=index(s);g=by(s.groups,id);depot=z.byId.get(depot.id);let need=goal-g.stock;if(need<=0)break;if(x.remaining<=0){x.stopped=true;break}
   // Garrison and other groups keep the configured reserve; requesting unit can
   // draw remaining stock from an actual permitted site.
@@ -277,6 +277,9 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
   if(load>0){try{cur=E.order(cur,{kind:"load",group:id,site:depot.id,quantity:load,reason:"Automated logistics: provision army"});x.remaining--;results.push("Loaded "+load+" · "+id+" @ "+depot.id);continue}catch(e){issues.push(id+": "+e.message);break}}
   let room=depot.capacity-depot.stock,q=Math.min(need+Math.max(0,localReserve(cur,z,depot,id,minimum,urgent)-depot.stock),room),plan=findChain(cur,depot.id,allowed,q,id);if(!plan&&urgent)plan=findChain(cur,depot.id,allowed,q,id,null,true);
   if(!plan){issues.push(id+": cannot "+(minimum?"cover remaining monthly rations":"fill reserve")+"; no stocked permitted relay chain / free storage / edge capacity to "+depot.id+" (needs "+need+")");break}
+  // A nearly full depot on the way lets only its last free space through each time. One shipment of less than a day's
+  // food is sent; repeating it hundreds of times would only use up the month's orders and stop the campaign.
+  if(plan.quantity<Math.min(need,demand)){if(trickled){issues.push(id+": only small shipments get through to "+depot.id+" this month (needs "+need+")");break}trickled=true}
   try{let next=ship(cur,plan.chain,plan.quantity,x,results);if(next===cur)break;cur=next}catch(e){issues.push(id+": freight chain held: "+e.message);break}
  }
  if(rounds>24){issues.push(id+": shipment pass limit reached; preview again this month");x.stopped=true}
@@ -888,11 +891,11 @@ function supplyBase(w,ids,to,{path=[],rights=[],from=null,minMonths=3}={}){
 }
 // Send one army to build that depot: the rights it needs (a referee ruling the caller has shown) and its order.
 // The planner starts the work when the army gets there; the army then stays and is fed from it.
-function sendBuilder(w,{id,hex,rights=[],name,transportEvidence,evidence}){
+function sendBuilder(w,{id,hex,rights=[],name,transportEvidence,evidence,suggested}){
  let cur=w;const faction=by(w.state.groups,id).owner,owner=by(w.state.hexes,hex).owner;
  for(const o of new Set([...rights,owner])){if(o===faction)continue;const p=cur.state.permissions.find(p=>p.actor===faction&&p.owner===o),construction=o===owner||!!p?.construction;if(p?.transit&&p.supply&&!!p.construction===construction)continue;
   cur=E.order(cur,{kind:"permission",reason:"Supply depot at "+hex,actor:faction,owner:o,transit:true,supply:true,...(construction?{construction:true}:{}),evidence})}
- return C.add(cur,{name,kind:"reinforce",ids:[id],target:{type:"hex",id:hex},radius:0,autoLoad:true,base:true,transportEvidence})
+ return C.add(cur,{name,kind:"reinforce",ids:[id],target:{type:"hex",id:hex},radius:0,autoLoad:true,base:true,suggested,transportEvidence})
 }
 // P03 M1 gate fixes. Live obligations a donor depot already owes: active recurring freight policies sent
 // from it (when logistics runs) plus pending relay-berth reserves there. Used to protect aid.

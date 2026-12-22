@@ -1,6 +1,47 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82g** — `evs/releases/EVS-v82g-offline.zip`
+**Current release: v82n** — `evs/releases/EVS-v82n-offline.zip`
+- sha256 `0cdde364598c945d146ae8d63157da1594acfe3c816d1d04e4d1586ed698d45f`
+- built from 38a65df
+- PR 89: an approved suggestion that can no longer be carried out is dropped with a line in the report, so Continue goes on; orders given by hand still stop and ask.
+
+**Previous release: v82m** — `evs/releases/EVS-v82m-offline.zip`
+- sha256 `80efd0c45fb7a92477b8e55219267212d05842b8394371e47a011eb1c4193dae`
+- built from 5e31a3c
+- PR 86: one plain name for each thing across the interface.
+- PR 87: a chronicle tells the campaign month by month from the save, with print and save, opened from the war overview.
+
+**Previous release: v82l** — `evs/releases/EVS-v82l-offline.zip`
+- sha256 `1264665f816af6b2e35862ab03e493186a9452148cc915c0e9c194602a792339`
+- built from 9f292fa
+- PR 83: one short hint at a time during a first campaign, with one click to turn them off.
+- PR 84: suggested orders judge an enemy by the strength of its troops, not only by numbers, and every suggested attack says how good the odds are.
+
+**Previous release: v82k** — `evs/releases/EVS-v82k-offline.zip`
+- sha256 `0abc5cd0031af6ebf1019895baea217164046f444e09f913447563c37d0c33d0`
+- built from 745b2d9
+- PR 81: the Advanced area is tidied so each panel has one home; `WHERE_THINGS_MOVED.md` lists what moved. No rule changes.
+- PR 80: armies that joined for a battle separate again afterwards, sharing losses in proportion.
+
+**Previous release: v82j** — `evs/releases/EVS-v82j-offline.zip`
+- sha256 `0e031f2f879c2338ff521a10b41a5885eba09de30b51d031f65f4341608b01f5`
+- built from ff90430
+- PR 77: prisoners come home at the first month end after a peace (a gameplay parameter, not yet confirmed by the owner).
+- PR 78: fixes from a 34-month war run on suggested orders. A beaten army may now fall back over open enemy land (a rule change), a second battle in the same place is no longer skipped, and suggestions no longer loop.
+
+**Previous release: v82i** — `evs/releases/EVS-v82i-offline.zip`
+- sha256 `0668229b841d5b099e95df47b47fa1281ab811da0b96106600610ecb5191e075`
+- built from 938dea8
+- PR 75: the campaign overview shows how each war is going. PR 74: factions that suggest their own orders also suggest peace, alliances and joining a war.
+
+**Previous release: v82h** — `evs/releases/EVS-v82h-offline.zip`
+- sha256 `9feed949e4989c9bd97273bf6eea13d15994915c4eac933eed14fc1d0d61eae5`
+- built from 45fed59
+- PRs 67 and 70: fixes from a full test war; heroes, trolls, beasts, chariots and engines join the guided battle setup.
+- PR 68: attacks stay fed after they arrive (a gameplay parameter lets supply trains cross undefended enemy land; on for new campaigns, a setting for older ones); long marches plan much faster.
+- PR 69: every faction can suggest its own orders. PR 71: Continue stops once per sighted enemy force.
+
+**Previous release: v82g** — `evs/releases/EVS-v82g-offline.zip`
 - sha256 `618ce30e407075596fa125bfae9fdf546d78e19cc5283177381c0dce57693f83`
 - built from d3817ad
 - PR 63: the campaign saves itself in the browser; three map views (Armies, Realms, Supply).

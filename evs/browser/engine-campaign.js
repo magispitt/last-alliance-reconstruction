@@ -1183,6 +1183,8 @@ function present(s,g){return groupLots(s,g.id).some(l=>aboard(l)&&l.status!=="ca
 function combatReady(s,g){return groupLots(s,g.id).some(l=>{let c=C(s,l.cohortId);return l.status==="ready"&&(c.domain==="personnel"&&!["crew","administrative","marauderCrew"].includes(c.kind)||c.domain==="creature"&&!["pairedMount","draft","mount"].includes(c.kind))})}
 function calendar(s){let x=s.genesis.calendarStart;if(!x)return null;let n=x.month-1+s.turn;return {year:x.year+Math.floor(n/12),month:n%12+1,era:x.era??"S.A."}}
 function contacts(s){let by=new Map();for(let g of s.groups.filter(g=>present(s,g))){let a=by.get(g.hex)??[];a.push(g);by.set(g.hex,a)}return [...by].flatMap(([hex,gs])=>gs.some(g=>gs.some(h=>hostile(s,g.owner,h.owner)))?[{hex,groups:gs.map(g=>g.id)}]:[])}
+// Who holds a prisoner: the recorded custodian, or the other side of the battle when custody was left open.
+function captors(s,l){return l.custodian!=="unknown"?[l.custodian]:(s.roster.battles.find(b=>b.id===l.battleId)?.sides??[]).filter(x=>!x.includes(l.owner)).flat()}
 function besieged(s,id){return s.sieges.some(z=>z.site===id&&z.status==="active")}
 function location(s,p){if(!p)return null;if(p.startsWith("group:"))return G(s,p.slice(6));if(p.startsWith("site:"))return D(s,p.slice(5));if(p.startsWith("field:")){let h=H(s,p.slice(6));return h?{hex:h.id,owner:null}:null}return null}
 function validRelation(s,x){return txt(x.a)&&txt(x.b)&&x.a!==x.b&&s.factions.includes(x.a)&&s.factions.includes(x.b)&&["hostile","allied","neutral"].includes(x.kind)}
@@ -1525,7 +1527,8 @@ function applyOrder(s,ledger,refs,e){
  }
  case "retreat":{
   live();let g=getG(e.group),h=H(t,e.to),cost=edge(t,g.hex,e.to);
-  ok(localControl(t,g)&&h&&!hostile(t,g.owner,h.owner)&&access(t,g.owner,h)&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner)),"retreat needs adjacent safe controlled/permitted hex");
+  // A beaten army may fall back over open enemy country, the way it came, but not into an enemy settlement.
+  ok(localControl(t,g)&&h&&(!hostile(t,g.owner,h.owner)||!t.sites.some(d=>d.hex===h.id))&&access(t,g.owner,h)&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner)),"retreat needs an adjacent safe hex: no enemy army or settlement, and passage where it is due");
   let n=demand(t,g)*cost;g.shortage+=consume(g,n);g.spent=Math.min(t.rules.movement,g.spent+cost);g.marchDays=Math.min(t.rules.monthDays,g.marchDays+cost);if(g.clock!==undefined)g.clock=Math.min(t.rules.monthDays,g.clock+cost);g.hex=h.id;siegeCleanup();break
  }
  case "occupy":{
@@ -1588,6 +1591,17 @@ function applyOrder(s,ledger,refs,e){
   let owner=e.newOwner??l.owner;ok(dest.owner===owner&&(!e.toPlace.startsWith("group:")||!locked(t,G(t,e.toPlace.slice(6)))),"release/appropriation destination owner mismatch");
   let rid=key("strategy",e.id,seq);event("move",{evidence:e.evidence,moves:[{lotId:l.id,quantity:e.quantity,to:e.status,...(e.newOwner?{newOwner:e.newOwner}:{})}]});
   let n=L(t,key(rid,0));ok(n,"missing resulting prisoner lot");if(n.place!==e.toPlace)place([{lotId:n.id,quantity:n.quantity,place:e.toPlace}]);break
+ }
+ // Prisoners go home once their people and those who hold them are no longer at war. They come back scattered, to a
+ // place of their own; who goes where is the caller's choice. Prisoners in nobody's custody wait for peace with every
+ // realm on the other side of the battle they were lost in.
+ case "repatriate":{
+  live();ok(Array.isArray(e.moves)&&e.moves.length&&new Set(e.moves.map(m=>m.lotId)).size===e.moves.length&&txt(e.evidence),"explicit prisoners required");
+  for(const m of e.moves){const l=L(t,m.lotId),from=l&&location(t,l.place),dest=location(t,m.place),keepers=l&&captors(t,l);
+   ok(l?.status==="captured"&&C(t,l.cohortId).domain==="personnel"&&m.quantity===l.quantity&&from&&keepers.length&&keepers.every(k=>!hostile(t,l.owner,k)),"only prisoners held by a realm at peace with theirs go home");
+   ok([l.place,m.place].every(p=>!p.startsWith("group:")||!locked(t,G(t,p.slice(6))))&&dest?.owner===l.owner&&!contacts(t).some(c=>c.hex===dest.hex)&&!t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===dest.hex),"prisoners return to a secure place of their own")}
+  const rid=key("strategy",e.id,seq);event("move",{evidence:e.evidence,moves:e.moves.map(m=>({lotId:m.lotId,quantity:m.quantity,to:"regrouping"}))});
+  place(e.moves.map((m,i)=>({lotId:key(rid,i),quantity:m.quantity,place:m.place})).filter(m=>L(t,m.lotId).place!==m.place));siegeCleanup();break
  }
  case "schedule":{
   live();ok(Array.isArray(e.plans)&&e.plans.every(p=>L(t,p.lotId)?.place),"recovery requires located lot");event("schedule",{plans:e.plans});break
@@ -1672,7 +1686,7 @@ function journal(ledger,refs,genesis,events){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
@@ -1782,7 +1796,7 @@ function timeline(s,S,start){
  for(const e of events){
   if(e.kind==="march"){if(!at.has(e.group))continue;let t=Math.max(clock.get(e.group),Number.isSafeInteger(e.depart)?e.depart:0),h=at.get(e.group);for(const x of e.traversed??[]){let c;try{c=S.edge(s,h,x)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);h=x;steps.get(e.group).push([t,x])}clock.set(e.group,t);at.set(e.group,h)}
   else if(e.kind==="retreat"){if(!at.has(e.group))continue;let t=clock.get(e.group),c;try{c=S.edge(s,at.get(e.group),e.to)}catch{c=0}t=Math.min(s.rules.monthDays,t+c);steps.get(e.group).push([t,e.to]);clock.set(e.group,t);at.set(e.group,e.to)}
-  else if(e.kind==="split"&&at.has(e.group)){const t=clock.get(e.group);steps.set(e.newGroup,[[t,at.get(e.group)]]);clock.set(e.newGroup,t);at.set(e.newGroup,at.get(e.group))}
+  else if(e.kind==="split"&&at.has(e.group)){const t=clock.get(e.group);const now=[t,at.get(e.group)];if(steps.has(e.newGroup))steps.get(e.newGroup).push(now);else steps.set(e.newGroup,[now]);clock.set(e.newGroup,t);at.set(e.newGroup,at.get(e.group))}
   else if(e.kind==="form"||e.kind==="garrison"){const d=s.sites.find(d=>d.id===e.site);if(d){steps.set(e.group,[[0,d.hex]]);clock.set(e.group,0);at.set(e.group,d.hex)}}
   else if(e.kind==="merge"||e.kind==="disband"){const g=e.group;if(steps.has(g))steps.get(g).push([clock.get(g),null])}
  }

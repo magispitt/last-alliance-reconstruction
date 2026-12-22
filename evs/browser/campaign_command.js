@@ -16,7 +16,7 @@ function validate(s,p){
  for(let c of p.coalitions)assert(txt(c.id)&&txt(c.name)&&Array.isArray(c.factions)&&c.factions.length&&uniq(c.factions)&&c.factions.every(f=>s.factions.includes(f)),"Invalid coalition");
  const active=new Set();
  for(let o of p.operations){
-  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&(o.autoNetwork===undefined||typeof o.autoNetwork==="boolean")&&(o.deployment===undefined||o.kind==="mobilize"&&o.deployment&&typeof o.deployment==="object")&&(o.finiteMarch===undefined||o.finiteMarch===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex"&&!o.autoNetwork)&&(o.base===undefined||o.base===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex")&&nat(o.createdTurn)&&o.createdTurn<=s.turn&&(o.transportEvidence===undefined||txt(o.transportEvidence)),"Invalid operation");
+  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&(o.autoNetwork===undefined||typeof o.autoNetwork==="boolean")&&(o.deployment===undefined||o.kind==="mobilize"&&o.deployment&&typeof o.deployment==="object")&&(o.finiteMarch===undefined||o.finiteMarch===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex"&&!o.autoNetwork)&&(o.base===undefined||o.base===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex")&&(o.anywhere===undefined||o.anywhere===true&&o.kind==="attack")&&(o.suggested===undefined||o.suggested===true)&&nat(o.createdTurn)&&o.createdTurn<=s.turn&&(o.transportEvidence===undefined||txt(o.transportEvidence)),"Invalid operation");
   assert(Array.isArray(o.members)&&o.members.length&&uniq(o.members.map(x=>x.id))&&o.members.every(x=>txt(x.id)&&s.factions.includes(x.owner)),"Invalid operation participants");
   if(!o.paused)for(let x of o.members){const k=(o.kind==="mobilize"?"site:":"army:")+x.id;assert(!active.has(k),"Participant already assigned to an active operation: "+x.id);active.add(k)}
   if(o.kind==="mobilize"){assert(nat(o.recruits)&&o.recruits>0&&Array.isArray(o.completed)&&uniq(o.completed.map(x=>x.id))&&o.completed.every(x=>o.members.some(m=>m.id===x.id)&&nat(x.quantity)&&x.quantity>0&&x.quantity<=o.recruits&&txt(x.group)&&(x.operation===undefined||txt(x.operation))),"Invalid mobilization");if(o.deployment){const d=o.deployment;assert(d.target&&s.hexes.some(h=>h.id===d.target&&s.rules.terrainCost[h.terrain]!=null)&&Array.isArray(d.requests)&&d.requests.length===o.members.length&&uniq(d.requests.map(q=>q.id))&&d.requests.every(q=>o.members.some(m=>m.id===q.id)&&nat(q.quantity)&&q.quantity>0&&q.quantity<=o.recruits)&&(d.existing===undefined||txt(d.existing))&&o.completed.every(c=>c.quantity===d.requests.find(q=>q.id===c.id)?.quantity&&txt(c.operation)),"Invalid reserve expedition");}}
@@ -37,7 +37,7 @@ function add(w,input){
  assert(uniq(input.ids)&&input.ids.every(id=>by(arr,id)),"Invalid or duplicate selected participant");
  let target=kind==="mobilize"?null:input.target,radius=kind==="mobilize"?0:input.radius;
  if(kind!=="mobilize"){assert(target?.type==="hex"?s.hexes.some(h=>h.id===target.id):target?.type==="group"&&!!by(s.groups,target.id),"Choose a valid objective");assert(!input.ids.includes(target.id)||target.type!=="group","An army cannot reinforce itself");}
- return edit(w,p=>{const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1;while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(input.base===true?{base:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
+ return edit(w,p=>{const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1;while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(input.base===true?{base:true}:{}),...(input.anywhere===true?{anywhere:true}:{}),...(input.suggested===true?{suggested:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
 }
 function pause(w,id,value){return edit(w,p=>{let o=by(p.operations,id);assert(o,"Unknown operation");o.paused=!!value;if(o.deployment)for(const child of [o.deployment.existing,...o.completed.map(c=>c.operation)]){const a=by(p.operations,child);if(a&&a.finiteMarch&&(value||a.members.some(m=>by(w.state.groups,m.id)?.hex!==a.target.id)))a.paused=!!value}})}
 function remove(w,id){return edit(w,p=>{const o=by(p.operations,id);assert(o,"Unknown operation");const linked=o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[];p.operations=p.operations.filter(o=>o.id!==id&&!linked.includes(o.id))})}
@@ -47,6 +47,8 @@ function release(w,ids){
  const gone=new Set(ids),changed=data(w).operations.filter(o=>!o.paused&&o.kind!=="mobilize"&&o.members.some(m=>gone.has(m.id))).map(o=>o.id);if(!changed.length)return {next:w,changed};
  return {changed,next:edit(w,p=>{for(const o of p.operations)if(changed.includes(o.id))o.members=o.members.filter(m=>!gone.has(m.id));p.operations=p.operations.filter(o=>o.members.length)})}
 }
+// An army that comes back from a merge takes up its place in the order it had been carrying out.
+function rejoin(w,operation,id){return edit(w,p=>{const o=by(p.operations,operation);if(o&&!o.members.some(m=>m.id===id)&&!p.operations.some(x=>!x.paused&&!o.paused&&x.members.some(m=>m.id===id)))o.members.push({id,owner:by(w.state.groups,id).owner})})}
 function objectives(s){
  const points=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points,hex=new Map(s.hexes.map(h=>[h.id,h]));
  return points.filter(p=>p[3]==="campaign_objective").map(([name,q,r])=>({name,id:q+","+r})).filter(p=>hex.has(p.id)&&s.rules.terrainCost[hex.get(p.id).terrain]!=null)
@@ -85,14 +87,15 @@ function localDepot(s,g){let d=s.sites.find(d=>d.hex===g.hex&&d.stock>0&&supply(
 function fullPath(s,g,o){
  let target=targetHex(s,o),z=O.accessDiagnostic(s,g.owner);if(!target||!z.ix.has(target))return {problem:"Objective or reinforcement army no longer exists"};
  const block=blockedGroup(s,g,z);if(block&&o.kind!=="withdraw")return {problem:block,contact:true,target};
+ // anywhere: a pursuit that goes on when the enemy crosses a third people's land (set by suggested orders).
  // A hostile army may be attacked wherever it stands; entering a third country still needs passage (z.denied).
- if(o.kind==="attack"&&o.radius===0&&g.hex!==target&&(o.target.type!=="hex"||!z.contacts.has(target))){const owner=z.ix.get(target).owner;if(owner&&rel(s,g.owner,owner)!=="hostile")return {problem:"Attack requires an explicit hostile relationship with "+owner+", or an enemy army there. Review diplomacy.",target}}
+ if(o.kind==="attack"&&o.radius===0&&g.hex!==target&&(o.target.type!=="hex"&&!o.anywhere||!z.contacts.has(target))){const owner=z.ix.get(target).owner;if(owner&&rel(s,g.owner,owner)!=="hostile")return {problem:"Attack requires an explicit hostile relationship with "+owner+", or an enemy army there. Review diplomacy.",target}}
  if(o.kind!=="attack"&&o.kind!=="withdraw"&&z.contacts.has(target)&&o.radius===0)return {problem:"Objective is a hostile contact. Choose Attack or another staging hex.",target};
  const eligible=h=>!z.imp(h)&&!z.denied(h)&&(o.kind==="attack"&&o.radius===0||!z.contacts.has(h.id)&&!z.sieges.has(h.id)&&rel(s,g.owner,h.owner)!=="hostile");
  if(!block&&distance(g.hex,target)<=o.radius&&eligible(z.ix.get(g.hex)))return {target,stage:g.hex,arrived:true,cost:0,months:0};
  if(block&&o.kind==="withdraw"){
   if(block==="Reserved battle")return {problem:block,contact:true,target};
-  const h=z.ix.get(g.hex),safe=dir.map(([q,r])=>z.ix.get((h.q+q)+","+(h.r+r))).filter(x=>x&&eligible(x)&&!z.blocked.has(key(g.hex,x.id))).sort((a,b)=>distance(a.id,target)-distance(b.id,target)||a.id.localeCompare(b.id));
+  const h=z.ix.get(g.hex),open=x=>!z.imp(x)&&!z.denied(x)&&!z.contacts.has(x.id)&&!z.sieges.has(x.id)&&!s.sites.some(d=>d.hex===x.id),safe=dir.map(([q,r])=>z.ix.get((h.q+q)+","+(h.r+r))).filter(x=>x&&(eligible(x)||open(x))&&!z.blocked.has(key(g.hex,x.id))).sort((a,b)=>(b.id===target)-(a.id===target)||eligible(b)-eligible(a)||distance(a.id,target)-distance(b.id,target)||a.id.localeCompare(b.id));
   return safe.length?{target,retreat:safe[0].id,problem:null}:{target,problem:"No safe retreat hex",contact:true}
  }
  const t=tree(s,g,z),cells=(o.radius?[...z.ix.values()].filter(h=>distance(h.id,target)<=o.radius):[z.ix.get(target)]).filter(eligible);
@@ -274,6 +277,6 @@ function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,unt
 }
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
 // Suggested orders (suggest.js): which factions are handed over, and what was skipped this month.
-function setAdvice(w,fn){return edit(w,p=>{const a=p.advice??{factions:[],skipped:[]};a.skipped=a.skipped.filter(x=>x.turn===w.state.turn);fn(a);if(a.factions.length)p.advice=a;else delete p.advice})}
-root.EVSCommand=Object.freeze({setAdvice,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
+function setAdvice(w,fn){return edit(w,p=>{const a=p.advice??{factions:[],skipped:[]};a.skipped=a.skipped.filter(x=>x.turn===w.state.turn||x.until>w.state.turn);fn(a);if(a.factions.length)p.advice=a;else delete p.advice})}
+root.EVSCommand=Object.freeze({rejoin,setAdvice,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
 })(globalThis);

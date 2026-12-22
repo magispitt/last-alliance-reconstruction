@@ -1,10 +1,16 @@
-WAR OF THE ELVES AND SAURON - QUICK START (P17, December 2026)
+WAR OF THE ELVES AND SAURON - QUICK START (December 2026)
 
 Extract the whole ZIP and open index.html in a modern browser. Nothing is
 installed and nothing is sent over the network.
 
+IN SHORT: press Start new campaign, click an army, press Move army, click
+where it should go, press March, then Confirm, then Continue. The
+page itself shows one short hint at a time until you have done each step
+once. "Turn off hints" hides them; Campaign information, at the bottom
+right, brings them back. The rest of this page is for looking things up.
+
 START ("New campaign" shows these choices)
-- Opening: keep "P02F v4" (recommended): every faction fully mobilised, one
+- Opening: keep the recommended one: every faction fully mobilised, one
   supply hub per region of its land, and border disputes settled at the
   midline, so there is no unowned land. Older openings are listed below it.
 - Supply trains: keep ticked. Armies draw food from depots within 100 km
@@ -21,16 +27,26 @@ LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
   whole list. Nothing is ordered until you approve it. Change opens it in the
   ordinary move form; Skip hides it for the month. Continue stops when there
   is something new to suggest.
+- An approved suggestion that can no longer be carried out, for example because
+  the enemy has gone where the army may not follow, is dropped by itself, and
+  the report says so. An order you gave yourself waits for you to decide.
+- They suggest diplomacy too, a few proposals at a time. A faction facing more
+  troops than it can hold off asks an ally to join the war or a neighbour for
+  an alliance; one that has lost a third of its land or troops asks for peace.
+  Approve rolls the dice and shows the answer first. Change opens it on the
+  Diplomacy tab; Skip puts it away for six months.
 - A faction only uses what it has scouted itself. It suggests attacking or
   avoiding a reported enemy, defending a threatened settlement, taking an
   undefended one, falling back to food, sending help to an ally closer to the
   enemy, and one offensive at a time.
+- It judges an enemy by strength, not only by numbers: a veteran counts for
+  about two and a half ordinary soldiers, a levy for a third, and a rider for
+  two on foot. Every attack it suggests says how good the odds are.
 - A big attack that couldn't be fed at its target leaves one army a few hexes
   short of it to build a supply depot. The Move army form offers the same.
 
-THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
-
-  Order > Forecast > Confirm > Run > Spotted > Battle > Result
+THE CORE LOOP (the Campaign tab; when something needs you, a box at the top
+says what, with a button that goes there)
 
 1. Order: click an army on the map (or pick it from the list), click "Move
    army", then click its destination. Click a stack again for its next army,
@@ -42,8 +58,8 @@ THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
    - An army already there: march peacefully, or attack and declare war.
 2. Forecast: "March" works out the arrival date and food. If the march can't
    be confirmed the panel says why, and nothing is ordered.
-3. Confirm: "Commit preview" gives the order, with any passage or war listed
-   in it ("Cancel preview" drops it all).
+3. Confirm: "Confirm" gives the order, with any passage or war listed
+   in it ("Cancel" drops it all).
    Factions, coalitions, reserves, supply lines and route comparison are
    under "More orders" at the bottom of the panel.
 4. Run: "Continue" carries out every order, day by day and month by month,
@@ -62,7 +78,8 @@ THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
    side back off). Second, which game: Lost Battles, War of the Ring (1st
    edition) or Strategy Battle Game, with one suggested. "Set up the battle"
    does the rest, including the table roster. Armies of one people in the
-   same hex may be joined into one army, and the report says so.
+   same hex may be joined into one army, and the report says so. They part
+   again afterwards, sharing losses and food fairly.
 7. Result: print the setup sheet if you want one, play, then enter who held
    the field and each side's losses, as percentages or numbers. "Record the
    result" returns the survivors to the campaign and the losing side falls
@@ -76,7 +93,13 @@ THE CORE LOOP (the Campaign tab; the box at the top shows the next step)
 8. Recovery: scattered troops are ready again after one full month and wounded
    troops after two, counting only months in which their army was fed. This is
    a gameplay choice. Change the times, or keep recovery to your own orders,
-   under Advanced, Management, Recovery & custody. Captives never return this way.
+   under Advanced, Management, Recovery & custody. Prisoners come
+   home at the end of the month once the two sides are at peace.
+
+HOW THE WARS ARE GOING: with nothing selected, Details on the Campaign tab lists
+each war: who is on each side, soldiers lost, soldiers under arms, land won or
+lost, and the main battles and captures. If something is selected, press
+Overview there. Click a realm or an event to see it on the map.
 
 DIPLOMACY: choose who you speak for and who you talk to (or click them on the
 map). There are five proposals: passage, supplies, peace, alliance and join a
@@ -101,9 +124,10 @@ previous campaign). Clearing the browser's data deletes these, so "Export
 save" now and then: it downloads a small file, and "Import save" replays it
 exactly. Undo takes back recent steps.
 
-ADVANCED: the "Advanced" button shows the Military, Economy & logistics, Map
-and Management workspaces (manual orders, supply settings, freight, registers
-and the journal), and lets Continue run one month at a time or show a preview
-first. The core loop never needs them.
+ADVANCED: the "Advanced" button adds Management (registers of every army and
+settlement, recovery, the journal, checkpoints), manual orders (Campaign >
+Orders), supply settings and freight (Campaign > Supply), and lets Continue
+run one month at a time or show a preview first. The core loop never needs
+them. WHERE_THINGS_MOVED.md lists what older releases kept elsewhere.
 
 Earlier release notes: RELEASE_NOTES.txt. Diagnostics: verify.html.

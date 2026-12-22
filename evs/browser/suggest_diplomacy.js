@@ -1,0 +1,94 @@
+/* EVS suggested diplomacy: at most one proposal at a time for a faction the referee has handed over. A losing one asks
+   for peace; a threatened one asks an ally to join the war, or a neighbour for an alliance. These are the ordinary
+   proposals with their ordinary odds, and nothing is asked until the referee approves. What a faction may use: its own
+   and its allies' forces, its own reports, and what everyone knows (places, wars, alliances, past proposals). */
+(function(root){
+"use strict";
+const E=root.EVS,C=root.EVSCommand,T=root.EVSDiplomacy,D=E.module("./diplomacy.cjs"),R=()=>E.module("./reconnaissance.cjs");
+// Gameplay parameters of the adviser (not historical claims).
+const POLICY=Object.freeze({
+ monthLimit:3,        // proposals a month from all factions together
+ restMonths:3,        // a faction waits this long after a proposal before the next
+ againMonths:12,      // the same proposal is repeated after this long, or once more land is lost
+ skipMonths:6,        // a skipped proposal stays away for this long
+ losing:1/3,          // share of its opening land or troops lost before a faction asks for peace
+ threatHexes:8,       // a reported enemy this close to a settlement threatens it
+ neighbourHexes:50,   // lands this close count as neighbours who may be asked
+ sharedHexes:15,      // an enemy this close to the neighbour's lands threatens it too
+ minChance:1/3        // no proposal with a smaller chance of a yes, limited terms included
+});
+const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),pct=x=>Math.round(x*100)+"%";
+const camp=f=>{const a=D.profile(f).alignment;return a.startsWith("Good")?"good":a.startsWith("Evil")?"evil":"free"};
+const released=(s,f)=>(s.genesis.releaseTurn?.[f]??0)<=s.turn;
+const asked=(s,a)=>s.events.filter(e=>e.kind==="diplomacy"&&e.action==="negotiate"&&e.a===a);
+function chance(s,a,b,request,circumstances){
+ const m=T.calculate(s,a,b,request,circumstances,false,"dice",[],null).modifier;let yes=0,limited=0;
+ for(let x=1;x<=6;x++)for(let y=1;y<=6;y++){const o=D.diceOutcome(x+y+m);if(o==="counteroffer")limited++;else if(!o.endsWith("refusal"))yes++}
+ return {yes:yes/36,limited:limited/36};
+}
+// What the faction has lost since the opening: the share of its land's yield, and of its troops.
+function losses(s,f){
+ const home=s.genesis.sites.filter(d=>d.owner===f&&(d.production??0)>0),now=new Map(s.sites.map(d=>[d.id,d.owner])),gone=home.filter(d=>now.get(d.id)!==f),total=sum(home,d=>d.production);
+ const people=new Set(s.roster.cohorts.filter(c=>c.faction===f&&c.domain==="personnel").map(c=>c.id)),lots=s.roster.lots.filter(l=>people.has(l.cohortId)),all=sum(lots,l=>l.quantity);
+ return {gone,takers:gone.map(d=>({owner:now.get(d.id),yield:d.production})),land:total?sum(gone,d=>d.production)/total:0,troops:all?sum(lots.filter(l=>["dead","captured","missing","disabled"].includes(l.status)),l=>l.quantity)/all:0};
+}
+// foes: the faction's reports, one entry per enemy and place. guard(hex): own and allied ready troops beside it.
+function build(w,faction,{foes,guard,names,rough=Math.round}){
+ const s=w.state,near=C.distance,rel=(a,b)=>D.political(s,a,b),mine=asked(s,faction);
+ if(!released(s,faction)||mine.some(e=>s.turn-e.turn<POLICY.restMonths))return [];
+ const lands=f=>s.sites.filter(d=>d.owner===f&&(d.production??0)>0),own=lands(faction),lost=losses(s,faction),list=a=>a.length>3?a.slice(0,3).join(", ")+" and "+(a.length-3)+" more":a.join(", ").replace(/, ([^,]*)$/," and $1");
+ // Who presses it: enemies holding its land, then reported enemies too strong for the troops beside a settlement.
+ const press=new Map(),add=(owner,weight,text)=>{const p=press.get(owner)??{owner,weight:0,text:[]};p.weight+=weight;p.text.push(text);press.set(owner,p)};
+ for(const owner of new Set(lost.takers.map(x=>x.owner)))if(rel(faction,owner)==="hostile"){const at=s.sites,held=lost.gone.filter(d=>at.find(x=>x.id===d.id).owner===owner);add(owner,1e9+sum(held,d=>d.production),owner+" holds "+list(held.map(d=>names.place(d.hex)))+".")}
+ for(const f of foes){const d=own.filter(d=>near(d.hex,f.hex)<=POLICY.threatHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex))[0];if(d&&f.might>guard(d.hex))add(f.owner,f.might,"About "+rough(f.people).toLocaleString("en-US")+" "+f.owner+" troops are reported near "+names.place(d.hex)+", stronger than the troops there to defend it.")}
+ const foe=[...press.values()].sort((a,b)=>b.weight-a.weight||a.owner.localeCompare(b.owner))[0];if(!foe)return [];
+ const betrayed=b=>D.view(s).agreements.some(a=>a.status==="breached"&&[a.a,a.b].includes(faction)&&[a.a,a.b].includes(b))?["prior-betrayal"]:[];
+ const offer=(request,b,opponent,circumstances)=>{
+  const last=mine.filter(e=>e.b===b&&e.request===request&&(e.opponent??null)===opponent).at(-1),more=last&&s.events.some(e=>e.kind==="capture-site"&&e.turn>=last.turn&&lost.gone.some(d=>d.id===e.site));
+  if(last&&!more&&s.turn-last.turn<POLICY.againMonths)return null;
+  const c=chance(s,faction,b,request,circumstances);if(c.yes+c.limited<POLICY.minChance)return null;
+  return {kind:"talk",faction,request,b,opponent,circumstances,chance:c,changed:last?(more?faction+" has lost more land since.":s.turn-last.turn+" months have passed since."):"",key:"talk:"+request+":"+foe.owner,foe:foe.owner,ids:[],passage:[]};
+ };
+ const finish=x=>{const to=lands(x.b)[0]??s.sites.find(d=>d.owner===x.b);x.to=to?.hex;
+  x.title={truce:"Ask "+x.b+" for peace",alliance:"Ask "+x.b+" for an alliance","join-war":"Ask "+x.b+" to join the war against "+x.opponent}[x.request];
+  x.why+=" Odds: "+pct(x.chance.yes)+" yes, "+pct(x.chance.limited)+" yes on limited terms.";
+  try{order(s,x,[1,1])}catch{return []}return [x]};
+ // 1. Losing: peace, leaving the enemy what it has taken.
+ if(Math.max(lost.land,lost.troops)>=POLICY.losing){
+  const x=offer("truce",foe.owner,null,[...(lost.takers.some(t=>t.owner===foe.owner)?["fair-offer"]:[]),...betrayed(foe.owner)]);
+  if(x){x.why=faction+" has lost "+(lost.land>=lost.troops?pct(lost.land)+" of its land":pct(lost.troops)+" of its troops")+". "+foe.text[0]+(x.circumstances.includes("fair-offer")?" Peace would leave "+foe.owner+" what it has taken.":"");return finish(x)}
+ }
+ // 2. Threatened: an ally not yet in this war, or else a neighbour on neither side.
+ const spots=[...lands(foe.owner).map(d=>d.hex),...foes.filter(f=>f.owner===foe.owner).map(f=>f.hex)],gap=(a,b)=>{let m=Infinity;for(const x of a)for(const y of b)m=Math.min(m,near(x,y));return m};
+ const rows=[];
+ for(const b of s.factions){
+  if(b===faction||b===foe.owner||!released(s,b)||rel(faction,b)==="hostile"||rel(b,foe.owner)==="allied")continue;
+  const at=lands(b).map(d=>d.hex);if(!at.length||[camp(faction),camp(b)].sort().join()==="evil,good")continue;
+  const far=gap(own.length?own.map(d=>d.hex):lost.gone.map(d=>d.hex),at),ally=rel(faction,b)==="allied",fighting=rel(b,foe.owner)==="hostile";if(ally&&fighting||!ally&&far>POLICY.neighbourHexes)continue;
+  const close=gap(at,spots)<=POLICY.sharedHexes,why=[...(fighting?["shared-interest"]:[]),...(close||fighting?["shared-threat"]:["distant-war"]),...(ally&&close?["local-risk"]:[]),...betrayed(b)].slice(0,3);
+  const x=offer(ally?"join-war":"alliance",b,ally?foe.owner:null,why);if(!x)continue;
+  x.why=foe.text[0]+" "+b+(ally?" is an ally not yet in this war":fighting?" is also at war with "+foe.owner:" takes neither side")+(close&&!fighting?", and "+foe.owner+" is close to its lands too":!fighting&&!close?", but the war is far from its lands":"")+".";rows.push({x,far,ally});
+ }
+ const score=c=>c.yes*2+c.limited;rows.sort((a,b)=>b.ally-a.ally||score(b.x.chance)-score(a.x.chance)||a.far-b.far||a.x.b.localeCompare(b.x.b));
+ return rows.length?finish(rows[0].x):[];
+}
+function order(s,x,dice){
+ const e={kind:"diplomacy",action:"negotiate",reason:"Suggested diplomacy",evidence:"Referee approved "+x.faction+"'s suggested proposal to "+x.b+" (2D6)",a:x.faction,b:x.b,request:x.request,opponent:x.opponent,coercion:false,circumstances:x.circumstances,method:"dice",dice,direct:null,acceptCounteroffer:true,terms:T.label(x.request)+(x.opponent?" against "+x.opponent:""),level:0,expires:null,changedCircumstance:x.changed};
+ if(D.diceOutcome(dice[0]+dice[1]+T.calculate(s,x.faction,x.b,x.request,x.circumstances,false,"dice",dice,null).modifier)==="counteroffer")e.terms+=", on limited terms";
+ return {...e,result:D.preview(s,e)};
+}
+// The dice belong to the position: cancelling the preview and approving again gives the same answer.
+const rolls=new WeakMap(),die=()=>1+Math.floor(Math.random()*6);
+function ask(w,x){
+ const m=rolls.get(w.state)??new Map(),k=JSON.stringify([x.faction,x.b,x.request,x.opponent]);rolls.set(w.state,m);if(!m.has(k))m.set(k,[die(),die()]);
+ let cur=w;for(const a of T.leftovers(w.state,x.faction,x.b,x.request)){const e={kind:"diplomacy",action:"end",agreement:a.id,breach:false,reason:"Suggested diplomacy: end",evidence:"Referee: superseded by a new proposal"};e.result=D.preview(cur.state,e);cur=E.order(cur,e)}
+ const e=order(cur.state,x,m.get(k)),sign=e.result.modifier;cur=E.order(cur,e);
+ // Peace leaves armies where they stand, and they need leave to cross what is no longer enemy land.
+ let stay="";if(x.request==="truce"&&e.result.agreement){const land=new Map(w.state.hexes.map(h=>[h.id,h.owner])),left=[[x.faction,x.b],[x.b,x.faction]].map(([a,b])=>[a,b,w.state.groups.filter(g=>g.owner===a&&land.get(g.hex)===b).length]).filter(r=>r[2]);
+  stay=left.map(([a,b,n])=>" "+n+" of "+a+"'s armies "+(n===1?"stands":"stand")+" on "+b+"'s land and "+(n===1?"needs":"need")+" passage to leave.").join("")}
+ return {next:cur,event:e,text:x.title+": rolled "+e.dice.join(" + ")+(sign?(sign>0?" + ":" − ")+Math.abs(sign):"")+" = "+e.result.total+(e.result.outcome==="counteroffer"?", a yes on limited terms":"")+". "+T.describe(e)+stay};
+}
+// Few at a time: what is left of the month's allowance for all factions together.
+const room=w=>Math.max(0,POLICY.monthLimit-w.state.events.filter(e=>e.kind==="diplomacy"&&e.action==="negotiate"&&e.turn===w.state.turn&&e.reason==="Suggested diplomacy").length);
+root.EVSEnvoys=Object.freeze({POLICY,build,ask,room,losses,chance});
+})(globalThis);

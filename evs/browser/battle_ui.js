@@ -18,7 +18,7 @@ function create(host,hooks){
  function details(p,label){let x=put(p,"details");put(x,"summary",label);return x}
  function check(p,label){let l=put(p,"label"),x=put(l,"input");x.type="checkbox";x.setAttribute("aria-label",label);l.append(node("span",label));return x}
  function integer(x,min=0){let n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<min)throw Error("Invalid whole number");return n}
- function requireRef(){if(!w||locked||w.actor!==null)throw Error("Switch to referee and finish any preview first")}
+ function requireRef(){if(!w||locked||w.actor!==null)throw Error("Set Control to Referee, and confirm or cancel the plan below the map first")}
  function commit(candidate,label){requireRef();if(root.confirm(label)){hooks.commit(candidate,label)}}
  function draft(action,label){requireRef();let next=C().draft(w,activeId,action,ctx().refs);commit(next,label)}
  function download(name,obj){let url=URL.createObjectURL(new Blob([typeof obj==="string"?obj:J(obj)],{type:typeof obj!=="string"?"application/json":/\.csv$/.test(name)?"text/csv":"text/html"})),a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -36,13 +36,13 @@ function create(host,hooks){
     put(enc,"h4","Encounter assessment");put(enc,"pre",P.encounterSummary(e));
     if(e.recommended&&["LB","SBG","WotR"].includes(e.recommended)&&!touched&&sys.value!==e.recommended){sys.value=e.recommended;groups()}
     const done=(w.recon?.encounters??[]).filter(x=>x.hex===h.value&&x.turn===e.turn);if(done.length)put(enc,"p","Already recorded this month: "+done.map(x=>x.class+(x.system?" ("+x.system+")":"")).join(", ")+".");
-    const X=E.module("./encounter_matrix.cjs"),ov=details(enc,"Referee override"),cls=select(ov,"Encounter class",[["","Use the matrix result"],...Object.entries(X.CLASSES).map(([k,v])=>[k,v.label])],""),osys=select(ov,"Ruleset",[["","Class default"],...Object.keys(X.SYSTEMS).map(k=>[k,X.SYSTEMS[k]])],""),why=field(ov,"Reason for override"),rg=select(ov,"Rearguard side (rearguard classes only)",[["","From stances / awareness"],["0","Side 0"],["1","Side 1"]],"");
+    const X=E.module("./encounter_matrix.cjs"),ov=details(enc,"Your ruling"),cls=select(ov,"Encounter class",[["","Use the matrix result"],...Object.entries(X.CLASSES).map(([k,v])=>[k,v.label])],""),osys=select(ov,"Ruleset",[["","Class default"],...Object.keys(X.SYSTEMS).map(k=>[k,X.SYSTEMS[k]])],""),why=field(ov,"Reason for override"),rg=select(ov,"Rearguard side (rearguard classes only)",[["","From stances / awareness"],["0","Side 0"],["1","Side 1"]],"");
     function settle(label){requireRef();const o=cls.value||osys.value||rg.value?{id:cls.value||undefined,system:osys.value||undefined,...(rg.value?{rearguardSide:Number(rg.value)}:{})}:null,r=P.settleEncounter(w,h.value,{override:o,reason:why.value});commit(r.next,r.summary+"\n\n"+label)}
     btn(enc,"Record classification",()=>settle("Record this encounter?"));
     // After a settled battle both sides are still in the hex: the referee decides who steps back.
     {const c=root.EVSPlay.contacts(w).find(c=>c.hex===h.value),x=c&&P.settledAt?.(w,c);if(x){put(enc,"p","Battle "+x.id+" here is settled. Decide what happens next before the campaign continues.");btn(enc,"After the battle: step the side that lost the field back",()=>{requireRef();const r=P.afterBattle(w,h.value);commit(r.next,r.summary+"\n\nApply these retreats?")})}}
     // P13: participants, reinforcements, objectives and exceptions without hand-picking lots.
-    if(P.brief&&e.classification?.id!=="no-battle"){const bx=details(enc,"Battle brief and automatic participants"),muster=check(bx,"Confirm actual paired mounts for cavalry"),det=field(bx,"Vanguard / rearguard formations, if the class limits who fights (ids, comma separated)"),out=put(bx,"pre","");out.style.maxHeight="24rem";out.style.overflow="auto";
+    if(P.brief&&e.classification?.id!=="no-battle"){const bx=details(enc,"Battle brief and automatic participants"),muster=check(bx,"Confirm actual paired mounts for cavalry"),det=field(bx,"Armies in the vanguard or rearguard, if the class limits who fights (ids, comma separated)"),out=put(bx,"pre","");out.style.maxHeight="24rem";out.style.overflow="auto";
      const make=()=>P.brief(w,h.value,{system:sys.value,id:id.value,muster:muster.checked,detachments:det.value.trim()?det.value.split(",").map(x=>x.trim()).filter(Boolean):null}),show=()=>{try{out.textContent=P.briefText(make())}catch(x){out.textContent="Brief unavailable: "+x.message}};
      bx.addEventListener("toggle",()=>{if(bx.open)show()});muster.addEventListener("change",show);det.addEventListener("change",show);sys.addEventListener("change",()=>{if(bx.open)show()});
      btn(bx,"Reserve all participants",()=>{requireRef();const b=make();if(!b.request)throw Error("No automatic reservation: "+(b.exceptions.slice(-1)[0]??"see the brief"));if(b.exceptions.length&&!root.confirm("Reserve despite these points?\n- "+b.exceptions.join("\n- ")))return;reserve(b.request,b.request.musterEvidence??"")});
@@ -53,15 +53,15 @@ function create(host,hooks){
    }
    btn(box,"Use inspected hex",()=>{let x=hooks.location();if(!hexes.includes(x))throw Error("Select a hostile contact on the map");h.value=x;touched=false;assess();groups()});
    function groups(){
-    body.replaceChildren();let gs=s.groups.filter(g=>g.hex===h.value),a=select(body,"Side 0 army",gs.map(g=>[g.id,g.id+" · "+g.owner])),b=select(body,"Side 1 army",[]),lots=put(body,"div");
-    function sides(){b.replaceChildren();for(let g of gs.filter(g=>g.owner!==gs.find(x=>x.id===a.value)?.owner)){let o=put(b,"option",g.id+" · "+g.owner);o.value=g.id}b.value=b.children[0]?.value??"";renderLots()}
+    body.replaceChildren();let names=root.EVSMapModel?.armyNames(s),nameOf=id=>names?.get(id)??id,gs=s.groups.filter(g=>g.hex===h.value),a=select(body,"Side 0 army",gs.map(g=>[g.id,nameOf(g.id)+" · "+g.id])),b=select(body,"Side 1 army",[]),lots=put(body,"div");
+    function sides(){b.replaceChildren();for(let g of gs.filter(g=>g.owner!==gs.find(x=>x.id===a.value)?.owner)){let o=put(b,"option",nameOf(g.id)+" · "+g.id);o.value=g.id}b.value=b.children[0]?.value??"";renderLots()}
     function renderLots(){
      lots.replaceChildren();let selected=[],all=[];
      for(let [side,g] of [[0,a.value],[1,b.value]]){
       let ls=C().lots(w,{place:"group:"+g,status:"ready"});all.push(...ls.map(l=>({side,lotId:l.id,quantity:l.quantity,cohort:l.cohort})));
       put(lots,"h4","Side "+side+" — "+g);
       let rows=ls.filter(l=>l.cohort.kind==="ordinary"&&!l.cohort.roleStockId||sys.value!=="LB"&&l.cohort.roleStockId).map(l=>{let x=node("input");x.type="number";x.min=0;x.max=l.quantity;x.step=1;x.value=l.quantity;selected.push({side,lotId:l.id,x,max:l.quantity});return [root.EVSMapModel.troopName(l.cohort),l.cohort.role||l.cohort.code,l.quantity,x]});
-      table(lots,["Profile","Role / class","Available","Commit"],rows);if(rows.length)put(lots,"p","Commit defaults to every available troop; lower any line to hold troops back.");
+      table(lots,["Profile","Role / class","Available","Send in"],rows);if(rows.length)put(lots,"p","Every available soldier fights unless you lower a number here.");
      }
      let scale=number(lots,"LB scale M",1,100000,1),rounding=select(lots,"LB rounding",[["strict","Strict"],["nearest","Nearest"]]),muster=check(lots,"Confirm actual paired mounts / packages"),evidence=field(lots,"Current muster evidence");
      let extra=details(lots,"Special assets / advanced configuration"),pk=area(extra,"Tabletop packages (explicit JSON array)",[]),cfg=area(extra,"Optional LB config (null = undeployed native counters)",null);
@@ -72,10 +72,10 @@ function create(host,hooks){
       let deploy=details(lots,"Optional native pre-deployment");
       btn(deploy,"Generate native counter placement form",()=>{requireRef();let {C,ledger}=ctx(),plan=C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks(),nativeOpts()),form=put(deploy,"div"),AL=number(form,"Attack limit",4,5,3),startTurn=number(form,"Start turn",1,10,1),rows=[];
        for(let u of plan.allocation.units){let z=number(form,u.id+" · "+u.code+" · side "+u.side+" · zone (-1 = reserve)",-1,19,-1),f=select(form,"Facing",[[0,"North"],[1,"East"],[2,"South"],[3,"West"]],u.side?"0":"2");rows.push([u,z,f])}
-       btn(form,"Use these placements",()=>{let config={startTurn:integer(startTurn,1),AL:integer(AL,3),units:rows.map(([u,z,f])=>{let n=integer(z,-1);return {...u,zone:n<0?null:n,facing:n<0?null:Number(f.value)}})};C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks(),{...nativeOpts(),config});cfg.value=J(config);form.remove();hooks.message("Native placement validated. Preview reservation to commit.")});
+       btn(form,"Use these placements",()=>{let config={startTurn:integer(startTurn,1),AL:integer(AL,3),units:rows.map(([u,z,f])=>{let n=integer(z,-1);return {...u,zone:n<0?null:n,facing:n<0?null:Number(f.value)}})};C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks(),{...nativeOpts(),config});cfg.value=J(config);form.remove();hooks.message("Native placement validated. Check the battle, then confirm it.")});
       });
      }
-     btn(lots,"Preview reservation",()=>{requireRef();let opts={...nativeOpts(),config:JSON.parse(cfg.value)||undefined};let {ledger,C}=ctx(),plan=sys.value==="LB"?C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks(),opts):C.tabletopRequest(w,ledger,sys.value,id.value,h.value,picks(),JSON.parse(pk.value),muster.checked);reserve(plan,evidence.value)});
+     btn(lots,"Check the battle",()=>{requireRef();let opts={...nativeOpts(),config:JSON.parse(cfg.value)||undefined};let {ledger,C}=ctx(),plan=sys.value==="LB"?C.ordinaryRequest(w,ledger,"LB",id.value,h.value,picks(),opts):C.tabletopRequest(w,ledger,sys.value,id.value,h.value,picks(),JSON.parse(pk.value),muster.checked);reserve(plan,evidence.value)});
     }
     a.addEventListener("change",sides);b.addEventListener("change",renderLots);sides()
    }
@@ -83,7 +83,7 @@ function create(host,hooks){
   }
   let adv=details(box,"Advanced source request / multi-army / adapted LB"),req=area(adv,"Canonical request, groups and componentGroups",{request:{system:"SBG",id:"battle-"+(s.engagements.length+1),day:s.day,location:hexes[0]??"",ordinary:[]},groups:[],componentGroups:{}}),ev=field(adv,"Current package muster evidence");
   btn(adv,"Inspect manifest and assign local groups",()=>{let q=JSON.parse(req.value),m=E.module("./unified_roster.cjs").buildManifest(ctx().ledger,q.request);let gs=s.groups.filter(g=>g.hex===m.location);let d=put(adv,"div"),pairs=m.components.map(c=>[c,select(d,c.id+" · side "+c.side+" · "+c.profile+" × "+c.quantity,gs.map(g=>[g.id,g.id+" · "+g.owner]),q.componentGroups?.[c.id])]);btn(d,"Copy assignments into request",()=>{q.componentGroups=Object.fromEntries(pairs.map(([c,x])=>[c.id,x.value]));q.groups=[...new Set(Object.values(q.componentGroups))];req.value=J(q);d.remove()})});
-  btn(adv,"Preview advanced reservation",()=>reserve(JSON.parse(req.value),ev.value));
+  btn(adv,"Check this battle",()=>reserve(JSON.parse(req.value),ev.value));
  }
  function assessment(p,m,parts){
   let entries=[];
@@ -177,8 +177,8 @@ function create(host,hooks){
    const x={};for(const [k,label] of [["dead","Personnel killed"],["wounded","Personnel wounded"],["captured","Personnel captured"],["missing","Personnel missing"]])if(t.personnel)x[k]=number(box,label+" (side "+side+")",0,t.personnel);
    if(t.creature)x.creaturesDead=number(box,"Mounts/creatures killed (side "+side+")",0,t.creature);if(t.hardware)x.hardwareDestroyed=number(box,"Hardware destroyed (side "+side+")",0,t.hardware);
    x.survivors=select(box,"Other engaged troops (side "+side+")",[["ready","Ready"],["regrouping","Regrouping"],["unassessed","Leave unassessed"]]);return x});
-  const reserves=check(box,"Uncommitted reserves return ready");reserves.checked=true;
-  btn(box,"Record result and preview settlement",()=>{requireRef();const {C:Cx,ledger,refs}=ctx();
+  const reserves=check(box,"Troops held back return ready");reserves.checked=true;
+  btn(box,"Record the result and check it",()=>{requireRef();const {C:Cx,ledger,refs}=ctx();
    const sides=inputs.map(x=>Object.fromEntries(Object.entries(x).filter(([k])=>k!=="survivors").map(([k,v])=>[k,integer(v)]))),q=R.quick(d.fates.manifest,r,{sides,survivors:inputs.map(x=>x.survivors.value)});
    let next=C().draft(w,activeId,{kind:"tabletop",scope:scope.id,event:{fieldPossession:pos.value===""?null:Number(pos.value),fieldStatus:ev.value,removals:[],reports:q.reports,residualReports:q.residualReports,withdrawals:[]}},refs),f=()=>next.drafts.find(x=>x.id===activeId).fates;
    if(f().scopes.some(x=>x.status==="open"))return hooks.commit(next,"Result recorded for "+scope.id+"; record the other open scopes, then settle.");
@@ -207,7 +207,7 @@ function create(host,hooks){
   btn(p,"Toggle selected unit",()=>act(q=>{if(!unit.value)throw Error("Choose unit");q.ids=q.ids.includes(unit.value)?q.ids.filter(x=>x!==unit.value):[...q.ids,unit.value]}));
   for(let kind of ["deploy","turn","move","attack","exit"])btn(p,"Add "+kind,()=>act(q=>q.actions.push({kind,...(kind==="deploy"?{zone:integer(zone),facing:Number(face.value)}:kind==="turn"?{facing:Number(face.value)}:{})})));
   btn(p,"Clear activation",()=>{command.value=J({kind:"activate",ids:[],actions:[],options:{mode:mode.value}})});
-  function ask(label,defaultValue){let x=root.prompt(label,defaultValue);if(x===null)throw Error("Decision cancelled; no command committed");return x}
+  function ask(label,defaultValue){let x=root.prompt(label,defaultValue);if(x===null)throw Error("Cancelled. Nothing changed");return x}
   function settings(){aiChoice=ai.value;diceSeed=integer(seed);usePhysicalDice=physical.checked;let aiSides=ai.value?ai.value.split(",").map(Number):[],rng=A.dice((diceSeed+session.journal.length)>>>0),die=()=>{if(!physical.checked)return rng();let n=Number(ask("Physical D6 roll",""));if(!Number.isInteger(n)||n<1||n>6)throw Error("Expected D6 roll");return n};
    let human=(p,s,side)=>{let c=p.context,label="Side "+side+" · "+p.kind+"\n"+J(c);
     if(p.kind==="allOut"||p.kind==="rally")return root.confirm(label+"\nOK = yes, Cancel = no");
@@ -221,14 +221,14 @@ function create(host,hooks){
   btn(p,"Prepare commander move",()=>{if(!gen.value)throw Error("Choose commander");command.value=J({kind:"commander",id:gen.value,zone:integer(zone)})});
   btn(p,"Preview activation",()=>pre(p,M.preview(session,JSON.parse(command.value))));
   btn(p,"Hint (not executed)",()=>{if(session.state.phase!=="acting"||session.state.pending)throw Error("Hint requires active turn without pending attack");command.value=J(A.select(session.state,{}).command)});
-  function play(auto){requireRef();let o=settings(),copy=M.replay(M.exportSession(session));if(auto){if(!root.confirm("Execute AI actions until a human turn or battle end? Human defense prompts may still occur."))return;let n=Q.auto(copy,o);if(!n)throw Error("No AI action available")}else Q.apply(copy,JSON.parse(command.value),o);let next=C().draft(w,activeId,{kind:"transcript",document:M.exportSession(copy)},ctx().refs);hooks.commit(next,"Tactical transcript committed to workspace.");}
+  function play(auto){requireRef();let o=settings(),copy=M.replay(M.exportSession(session));if(auto){if(!root.confirm("Execute AI actions until a human turn or battle end? Human defense prompts may still occur."))return;let n=Q.auto(copy,o);if(!n)throw Error("No AI action available")}else Q.apply(copy,JSON.parse(command.value),o);let next=C().draft(w,activeId,{kind:"transcript",document:M.exportSession(copy)},ctx().refs);hooks.commit(next,"The battle record is saved in the campaign.");}
   btn(p,"Execute command",()=>play(false));btn(p,"Run AI until human turn / battle end",()=>play(true));
  }
  function desk(p,d,b){
   let f=d.fates,m=f.manifest;
   put(p,"p","Reserved at "+b.hex+" · "+b.groups.join(", ")+" · "+(f.finalized?"Finalized":"In progress"));
   btn(p,"Export manifest",()=>download(activeId+"-manifest.json",m));
-  pre(details(p,"Physical components and current fates"),{components:m.components,rows:f.rows});
+  pre(details(p,"Troops and what became of them"),{components:m.components,rows:f.rows});
   let sc=select(p,"Battle scope",f.scopes.map(x=>[x.id,x.id+" · "+x.system+" · "+x.status]),scopeId);if(!sc.value)sc.value=f.scopes[0].id;scopeId=sc.value;sc.addEventListener("change",()=>{scopeId=sc.value;render()});
   let scope=f.scopes.find(x=>x.id===scopeId);
   if(scope.status==="open"){
@@ -236,20 +236,20 @@ function create(host,hooks){
    else tabletop(p,d,scope);
    let cancel=details(p,"Cancel this unplayed scope"),reports=assessment(cancel,m,m.components.filter(c=>c.scope===scope.id).map(c=>({componentId:c.id,quantity:c.quantity})));btn(cancel,"Cancel scope with explicit fates",()=>draft({kind:"cancel-scope",scope:scope.id,event:{reports:reports()}},"Cancel this scope? Unreported assets remain unassessed."));
   }
-  if(!f.reserveAssessed&&!f.finalized){let box=details(p,"Assess uncommitted/reserve components"),reports=assessment(box,m,m.components.filter(c=>c.scope==="reserve").map(c=>({componentId:c.id,quantity:c.quantity})));btn(box,"Record reserve assessment",()=>draft({kind:"reserves",event:{reports:reports()}},"Record reserves? Unreported assets remain unavailable."))}
+  if(!f.reserveAssessed&&!f.finalized){let box=details(p,"Troops held back"),reports=assessment(box,m,m.components.filter(c=>c.scope==="reserve").map(c=>({componentId:c.id,quantity:c.quantity})));btn(box,"Record reserve assessment",()=>draft({kind:"reserves",event:{reports:reports()}},"Record reserves? Unreported assets remain unavailable."))}
   if(!f.finalized)btn(p,"Finalize battle fates",()=>draft({kind:"finalize"},"Finalize all scopes and reserves? Unassessed assets stay unavailable."),!f.reserveAssessed||f.scopes.some(x=>x.status==="open"));
   if(f.finalized){let box=details(p,"Post finalized settlement to strategic campaign"),custody={},places={},rb=w.state.roster.battles.find(x=>x.id===activeId);
    for(let row of f.rows.filter(x=>x.counts.captured)){let c=m.components.find(x=>x.id===row.componentId),v=select(box,"Custodian · "+c.profile+" × "+row.counts.captured,[["unknown","Unknown"],...rb.sides[1-c.side].map(x=>[x,x])]),p2=select(box,"Local custody place",[["","None"]]);function options(){p2.replaceChildren();let list=[["","None"],...w.state.groups.filter(g=>g.hex===b.hex&&g.owner===v.value).map(g=>["group:"+g.id,g.id]),...w.state.sites.filter(s=>s.hex===b.hex&&s.owner===v.value).map(s=>["site:"+s.id,s.id])];for(let [id,label] of list){let o=put(p2,"option",label);o.value=id}p2.value=""}v.addEventListener("change",options);options();custody[c.id]=v;places[c.id]=p2}
    btn(box,"Export settlement",()=>download(activeId+"-settlement.json",F().exportSettlement(f)));
-   btn(box,"Preview one-time settlement",()=>{requireRef();let cs=Object.fromEntries(Object.entries(custody).map(([k,v])=>[k,v.value])),ps=Object.fromEntries(Object.entries(places).filter(([k,v])=>cs[k]!=="unknown"&&v.value).map(([k,v])=>[k,v.value]));let {C,ledger,refs}=ctx();hooks.preview(C.settle(w,ledger,refs,activeId,cs,ps),"Post finalized settlement "+activeId+" exactly once. Retreat, occupation and capture-site are separate strategic orders.\n"+J(f.rows))})
+   btn(box,"Check the final result",()=>{requireRef();let cs=Object.fromEntries(Object.entries(custody).map(([k,v])=>[k,v.value])),ps=Object.fromEntries(Object.entries(places).filter(([k,v])=>cs[k]!=="unknown"&&v.value).map(([k,v])=>[k,v.value]));let {C,ledger,refs}=ctx();hooks.preview(C.settle(w,ledger,refs,activeId,cs,ps),"Post finalized settlement "+activeId+" exactly once. Retreat, occupation and capture-site are separate strategic orders.\n"+J(f.rows))})
   }
-  btn(p,"Preview cancellation of whole battle",()=>{requireRef();hooks.preview(E.order(w,{kind:"cancel-battle",battleId:activeId}),"Cancel whole battle reservation and discard draft?")})
+  btn(p,"Cancel the whole battle",()=>{requireRef();hooks.preview(E.order(w,{kind:"cancel-battle",battleId:activeId}),"Cancel the whole battle and drop what was entered?")})
  }
  // The three-step guide sits on top; the full desk stays below it, folded, for special cases.
  const guide=root.EVSBattleGuide&&root.EVSPlay?root.EVSBattleGuide.create({put,btn,field,number,select,details,check,autoPlan,setupPacket},{names:hooks.names,commit:(candidate,message,report)=>{requireRef();hooks.commit(candidate,message,report)},open:id=>{activeId=id;scopeId="main"},rerender:()=>render()}):null;
  let moreOpen=false;
  function render(){
-  host.replaceChildren();if(!w){put(host,"p","Load a campaign to prepare battles.");return}if(locked||w.actor!==null){put(host,"p","Battle desk is available in Referee mode after the active preview is finished.");return}
+  host.replaceChildren();if(!w){put(host,"p","Load a campaign to prepare battles.");return}if(locked||w.actor!==null){put(host,"p","To use the battle desk, set Control to Referee, and confirm or cancel the plan below the map.");return}
   let battles=w.state.engagements.filter(b=>b.status==="reserved");if(battles.length&&!battles.some(b=>b.id===activeId))activeId=battles[0].id;
   if(guide){run(()=>guide.render(host,w,{battles,activeId,contacts:root.EVSPlay.contacts(w),location:hooks.location()}));const more=details(host,"More options");more.id="battle-more";more.open=moreOpen;more.addEventListener("toggle",()=>{moreOpen=more.open});full(more,battles)}else full(host,battles)
  }
