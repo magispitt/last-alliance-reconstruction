@@ -239,7 +239,9 @@ function create(host,ctx){
   co.append(btn("Save planning coalition",()=>{let next=C.createCoalition(w,coalitionName,[...coalitionFactions],coalitionId||undefined);coalitionId="";coalitionName="";coalitionFactions.clear();refreshPlan(next,"Coalition saved; no diplomatic relationship changed.")}));host.append(co)
  }
  function update(next,disabled){if(next&&w&&next.state.genesis!==w.state.genesis&&next.state.turn===0&&next.state.events.length< w.state.events.length){form.ids.clear();analysis=null;cache=null}if(w!==next){analysis=null;cache=null;quickAnalysis=null;quickReport=null;mv.plan=null;mv.fail=null;if(next&&w&&mv.lead){const was=opOf(mv.lead)?.id;w=next;const now=opOf(mv.lead);if(now&&now.id!==was||!next.state.groups.some(g=>g.id===mv.lead)){const id=mv.lead;mv=freshMove();mv.lead=id}}}w=next;pending=!!disabled;locked=disabled||!w||w.actor!==null;render()}
- return {update,setDestination,picking:()=>mv.pick,startMove:id=>{follow(id);mv.to="";mv.plan=null;mv.fail=null;picking(true);render()},cancelPick:()=>{if(mv.pick){picking(false);render()}},report:r=>{analysis=r;render()},reset:()=>{mv=freshMove();ctx.pickMode?.(false);form.ids.clear();analysis=null;cache=null;quickAnalysis=null;quickReport=null;quick={scope:"",kind:"march",target:"",radius:0,recruits:1000,excluded:new Set()}}}
+ // A suggested order opened for changes: the same armies and destination in the ordinary move form.
+ function planFor(ids,hex){follow(ids[0]);mv.with=new Set(ids.slice(1));mv.withOpen=ids.length>1;setDestination(hex);mv.supply=true;render()}
+ return {update,setDestination,planFor,picking:()=>mv.pick,startMove:id=>{follow(id);mv.to="";mv.plan=null;mv.fail=null;picking(true);render()},cancelPick:()=>{if(mv.pick){picking(false);render()}},report:r=>{analysis=r;render()},reset:()=>{mv=freshMove();ctx.pickMode?.(false);form.ids.clear();analysis=null;cache=null;quickAnalysis=null;quickReport=null;quick={scope:"",kind:"march",target:"",radius:0,recruits:1000,excluded:new Set()}}}
 }
 root.EVSCommandUI=Object.freeze({create});
 })(globalThis);
