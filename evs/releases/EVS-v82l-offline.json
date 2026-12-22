@@ -1,0 +1,15 @@
+{
+  "version": "v82l",
+  "entries": 39,
+  "bytes": 3767557,
+  "crc32": "2751c001",
+  "sha256": "1264665f816af6b2e35862ab03e493186a9452148cc915c0e9c194602a792339",
+  "sourceCommit": "9f292fac3945bbc58db60eb74d231599f5f2b3a9",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82l-offline.zip 9f292fac3945bbc58db60eb74d231599f5f2b3a9",
+  "changes": "First-campaign hints (PR 83); suggested orders judge an enemy by strength and state the odds (PR 84)",
+  "acceptance": {
+    "fullSuite": "passed in CI on PRs 83 and 84 separately; the combined tree is run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82k save opens and plays on"
+  }
+}

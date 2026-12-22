@@ -1,6 +1,12 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82k** — `evs/releases/EVS-v82k-offline.zip`
+**Current release: v82l** — `evs/releases/EVS-v82l-offline.zip`
+- sha256 `1264665f816af6b2e35862ab03e493186a9452148cc915c0e9c194602a792339`
+- built from 9f292fa
+- PR 83: one short hint at a time during a first campaign, with one click to turn them off.
+- PR 84: suggested orders judge an enemy by the strength of its troops, not only by numbers, and every suggested attack says how good the odds are.
+
+**Previous release: v82k** — `evs/releases/EVS-v82k-offline.zip`
 - sha256 `0abc5cd0031af6ebf1019895baea217164046f444e09f913447563c37d0c33d0`
 - built from 745b2d9
 - PR 81: the Advanced area is tidied so each panel has one home; `WHERE_THINGS_MOVED.md` lists what moved. No rule changes.
