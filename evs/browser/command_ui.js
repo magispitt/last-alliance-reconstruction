@@ -48,13 +48,14 @@ function create(host,ctx){
   if(!h)return {error:"There is no hex "+to+" on this map."};
   if(to===g.hex)return {error:"The army is already there."};
   if(s.rules.terrainCost[h.terrain]==null)return {error:placeOf(to)+" is impassable ("+h.terrain+"). Choose a land hex."};
-  const rel=(a,b)=>mdl().relation(a,b),others=s.groups.filter(x=>x.hex===to&&x.owner!==g.owner&&rel(g.owner,x.owner)!=="allied"),hostile=others.some(x=>rel(g.owner,x.owner)==="hostile");
-  const attack=hostile||mv.attack&&others.length>0,war=attack?[...new Set(others.map(x=>x.owner))].filter(o=>rel(g.owner,o)!=="hostile"):[];
+  const rel=(a,b)=>mdl().relation(a,b),others=s.groups.filter(x=>x.hex===to&&x.owner!==g.owner&&rel(g.owner,x.owner)!=="allied"),towns=[...new Set(s.sites.filter(d=>d.hex===to&&d.owner!==g.owner&&rel(g.owner,d.owner)!=="allied").map(d=>d.owner))],hostile=[...others.map(x=>x.owner),...towns].some(o=>rel(g.owner,o)==="hostile");
+  // Marching on an enemy town is an attack even when no army is seen there: it is taken on arrival.
+  const attack=hostile||mv.attack&&others.length+towns.length>0,war=attack?[...new Set([...others.map(x=>x.owner),...towns])].filter(o=>rel(g.owner,o)!=="hostile"):[];
   let view=s;if(war.length)view={...s,relations:[...s.relations.filter(r=>!(war.includes(r.a)&&r.b===g.owner||war.includes(r.b)&&r.a===g.owner)),...war.map(o=>({a:g.owner,b:o,kind:"hostile"}))]};
   const open=S.route(view,g.owner,g.hex,to),owners=O.passageOwners(view,g.owner,g.hex,to);let direct=null;
   if(owners.length){const granted={...view,permissions:[...view.permissions.filter(p=>!(p.actor===g.owner&&owners.includes(p.owner))),...owners.map(o=>({...view.permissions.find(p=>p.actor===g.owner&&p.owner===o),actor:g.owner,owner:o,transit:true,supply:false}))]},r=S.route(granted,g.owner,g.hex,to);if(r?.edges&&(!open?.edges||r.cost<open.cost))direct={...r,owners}}
-  if(!open?.edges&&!direct)return {error:O.routeDiagnosis(view,g.owner,g.hex,to),others,hostile};
-  return {open:open?.edges?open:null,direct,others,hostile,attack,war,view}
+  if(!open?.edges&&!direct)return {error:O.routeDiagnosis(view,g.owner,g.hex,to),others,towns,hostile};
+  return {open:open?.edges?open:null,direct,others,towns,hostile,attack,war,view}
  }
  // Can the force be fed once it is there? If not, one army of several can stop short of it and build a depot.
  function staying(p){
@@ -77,13 +78,15 @@ function create(host,ctx){
   ctx.busy("Working out the march and its food…",()=>{
    const freed=C.release(ctx.prepare({owner:g.owner,war:p.war,passage,supply,why:"Campaign panel: "+names+" to "+to}),all);let cur=freed.next;
    for(const n of root.EVSLogistics.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);
+   // The builder sets out first, so that the forecast counts on the depot it makes.
+   if(depot)cur=root.EVSLogistics.sendBuilder(cur,{id:depot.builder,hex:depot.plan.hex,rights:depot.plan.rights,name:"Supply depot for "+placeOf(to),transportEvidence:hardware([depot.builder])?"Referee: engines and other hardware move broken down with the army's own draught teams and crews":undefined,evidence:"Referee ruling with the march order (not a negotiated agreement)"});
    const r=root.EVSPlay.previewObjective(cur,{scope:"faction:"+g.owner,ids,sites:[],target:to,radius:0,kind:p.attack?"attack":"march",together:friends.length>0,transportEvidence:evidence}),f=r.forecast;
    if(!r.canCommit){mv.fail={reason:plainReason(f?.reason??r.issue,f),detail:r.summary,show:true};ctx.message("That march can't be confirmed. The reason is in the panel; nothing was ordered.");return}
    const same=new Map();for(const x of f.rows){const met=f.outcome==="contact"&&/Hostile contact/.test(x.detail),k=x.arrivalDate?"arrive|"+x.arrivalDate+"|"+x.arrivalDay+"|"+x.elapsedDays:met?"meet":x.detail;same.set(k,[...(same.get(k)??[]),x])}
    const rows=[...same].map(([k,xs])=>{const x=xs[0],one=xs.length===1,food=xs.map(x=>x.rationDays).filter(n=>n!==null),least=Math.min(...food);
     return root.EVSReport.group(xs.map(x=>nameOf(x.id)))+": "+(k.startsWith("arrive|")?(one?"arrives ":"arrive ")+x.arrivalDate+", day "+x.arrivalDay+" ("+days(x.elapsedDays)+" after today)":k==="meet"?(one?"meets":"meet")+" the enemy":x.detail)+(food.length?", "+(food.some(n=>n!==least)?"at least ":"")+days(least)+" of food left":"")});
    if(stay.short&&!depot)rows.push(stay.out.months?"After that they can be fed there "+monthsText(stay.out.months)+".":"Nothing can feed them there after that: no friendly depot is within supply train range.");
-   const next=depot?root.EVSLogistics.sendBuilder(r.next,{id:depot.builder,hex:depot.plan.hex,rights:depot.plan.rights,name:"Supply depot for "+placeOf(to),transportEvidence:hardware([depot.builder])?"Referee: engines and other hardware move broken down with the army's own draught teams and crews":undefined,evidence:"Referee ruling with the march order (not a negotiated agreement)"}):r.next;
+   const next=r.next;
    mv.fail=null;ctx.preview(next,[...steps,...(f.outcome==="contact"?["Expected to meet the enemy in "+f.date+"."]:[]),...rows,"","Full forecast",r.summary].join("\n"))
   })
  }
@@ -131,9 +134,9 @@ function create(host,ctx){
    const way=chosenWay(p),r=way==="direct"?p.direct:p.open;ctx.route?.(r.path);
    box.append(node("p",fmt(r.nominalMiles)+" miles, about "+days(r.cost)+" of marching.","move-summary"));
    const pickOne=(name,value,text,on,change)=>{const i=node("input");i.type="radio";i.name=name;i.checked=on;i.disabled=pending;i.addEventListener("change",()=>{change(value);mv.plan=null;mv.fail=null;render()});return append(node("label",undefined,"command-check"),i,node("span",text))};
-   if(p.others.length){const who=[...new Set(p.others.map(x=>x.owner))].map(f=>{const n=p.others.filter(x=>x.owner===f);return n.length===1?nameOf(n[0].id):f+" ("+n.length+" armies)"}).join(", ");
-    if(p.hostile)box.append(node("p","Enemy there: "+who+". This is an attack.","notice"));
-    else box.append(pickOne("move-intent",false,"March there peacefully. Neutral army there: "+who,!mv.attack,v=>mv.attack=v),pickOne("move-intent",true,"Attack and declare war on "+[...new Set(p.others.map(x=>x.owner))].join(", "),mv.attack,v=>mv.attack=v))}
+   if(p.others.length||p.towns.length){const foes=[...new Set([...p.others.map(x=>x.owner),...p.towns])],who=[...new Set(p.others.map(x=>x.owner))].map(f=>{const n=p.others.filter(x=>x.owner===f);return n.length===1?nameOf(n[0].id):f+" ("+n.length+" armies)"}).join(", "),town=p.others.length?"":"town of "+p.towns.join(", ")+", no army seen there";
+    if(p.hostile)box.append(node("p",(p.others.length?"Enemy there: "+who:"An enemy "+town)+". This is an attack.","notice"));
+    else box.append(pickOne("move-intent",false,"March there peacefully. "+(p.others.length?"Neutral army there: "+who:"It is a "+town),!mv.attack,v=>mv.attack=v),pickOne("move-intent",true,"Attack and declare war on "+foes.join(", "),mv.attack,v=>mv.attack=v))}
    const more=p.attack?allies():[];if(more.length){const c=check("Go in together with "+root.EVSReport.group(more.map(nameOf))+", already on the way",mv.join!==false,v=>{mv.join=v;mv.fail=null;render()});c.id="move-join";c.children[0].disabled=pending;box.append(c)}
    if(p.direct&&p.open)box.append(pickOne("move-way","open","Stay on land already open to "+g.owner+": "+days(p.open.cost),way==="open",v=>mv.way=v),pickOne("move-way","direct","Shorter way through "+p.direct.owners.join(", ")+": "+days(p.direct.cost)+", needs passage",way==="direct",v=>mv.way=v));
    if(way==="direct"){
@@ -147,7 +150,7 @@ function create(host,ctx){
    const blocked=pending||way==="direct"&&!referee||p.war.length>0&&!referee,row=node("div",undefined,"command-actions-row");
    const verb=p.attack?(p.war.length?"Declare war and attack":"Attack"):way==="direct"?"Allow passage and march":"March";
    // Head counts only: how the troops compare is worked out when the armies meet.
-   if(p.attack&&referee){const sum=ids=>ids.reduce((n,id)=>n+readyOf(id),0),ours=[...members(),...joined(p)].filter(id=>!(stay.plan&&wantsDepot(p)&&id===stay.builder)),n=node("p",fmt(sum(ours))+" of yours against "+fmt(sum(p.others.map(x=>x.id)))+" there now.");n.id="move-odds";box.append(n)}
+   if(p.attack&&referee){const sum=ids=>ids.reduce((n,id)=>n+readyOf(id),0),ours=[...members(),...joined(p)].filter(id=>!(stay.plan&&wantsDepot(p)&&id===stay.builder)),n=node("p",fmt(sum(ours))+" of yours against "+(p.others.length?fmt(sum(p.others.map(x=>x.id)))+" there now.":"no army seen there."));n.id="move-odds";box.append(n)}
    const go=btn(verb,()=>march(referee?"plan":"now"),"primary big");go.id="move-go";go.disabled=blocked;row.append(go);
    const other=btn("Pick another destination",()=>{mv.to="";mv.plan=null;mv.fail=null;ctx.route?.([]);picking(true);render()});other.disabled=pending;row.append(other,clearButton());box.append(row);
    if(mv.fail){const f=node("div",undefined,"move-fail");f.id="move-fail";f.append(node("strong","This march can't be confirmed"),node("p",mv.fail.reason));

@@ -1,6 +1,18 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82v** — `evs/releases/EVS-v82v-offline.zip`
+**Current release: v82w** — `evs/releases/EVS-v82w-offline.zip`
+- sha256 `091570c763ed48b438387ae5523707e06af1b2c9a848b24fb20d5588c6cf2206`
+- built from 4e98c47
+- Each new campaign has its own dice (scouting and computer-played battles), for every faction; undoing and repeating a step gives the same result, and older saves go on as before.
+- An attack takes an undefended enemy town on arrival, also when no army was seen there.
+- A beaten side falls back together, away from the enemy, also with a neutral or a scattered army beside it.
+- Long marches are no longer refused because of battles or hunger among other peoples, and are worked out with the depot an army builds on the way.
+- Continue stops at once when you lose a settlement, and no longer stops as held up because of other sides.
+- The battle desk starts each battle on its suggested game, and Diplomacy opens on the side you play.
+- Fixed: a long campaign with more than 500 unfinished depots was saved but would not load. Such saves load now.
+- Known limit: an army with no safe place to fall back to cannot be sent back; send the other side back or play the battle.
+
+**Previous release: v82v** — `evs/releases/EVS-v82v-offline.zip`
 - sha256 `eaad0f3b797adbbb7f84c612c8ede87de849eee3100f965cfebe17e8569009da`
 - built from f3eb54e
 - Fixed: Continue refused to go on after a War of the Ring or Strategy Battle Game battle in which crewed engines, beasts or heroes took part.

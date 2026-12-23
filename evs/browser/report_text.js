@@ -74,7 +74,7 @@ function sightings(a,b,model,quiet,told){
   return "Spotted by "+short(x.observer)+": "+(xs.length>1?xs.length+" "+short(x.owner)+" forces, the first ":x.level>=2?n.army(x.target)+" ":"one "+short(x.owner)+" force of "+r.size.replace("-"," to ")+" people ")+at+"."}),"sighting");
 }
 function meetings(b,model,only=null){
- const n=names(b,model),s=b.state,out=[];for(const c of root.EVSPlay?.contacts?.(b)??E.context().S.contacts(s)){if(only&&c.hex!==only)continue;const gs=s.groups.filter(g=>g.hex===c.hex&&c.groups.includes(g.id)&&present(s,g));out.push([c.hex,gs.map(g=>g.id)])}
+ const n=names(b,model),s=b.state,out=[];for(const c of root.EVSPlay?.contacts?.(b)??E.context().S.contacts(s)){if(only&&c.hex!==only)continue;const at=root.EVSPlay?.involved?.(s,c)??c.groups,gs=s.groups.filter(g=>g.hex===c.hex&&at.includes(g.id)&&present(s,g));out.push([c.hex,gs.map(g=>g.id)])}
  const by=new Map();for(const [h,ids] of out)by.set(h,new Set([...(by.get(h)??[]),...ids]));return [...by].map(([h,ids])=>group([...ids].map(n.army))+" have met at "+n.place(h)+".");
 }
 function hungry(b,model,was,quiet){const n=names(b,model),old=new Set(was.state.groups.filter(g=>g.lastSupply?.deficit>0).map(g=>g.id)),ids=b.state.groups.filter(g=>g.lastSupply?.deficit>0&&!old.has(g.id)&&!quiet.has(g.owner)).map(g=>g.id);return ids.length?[some(ids,n.army)+" went short of food."]:[]}
@@ -105,12 +105,14 @@ function run(a,r,model){
   if(p.total&&p.arrived===p.total&&(!was||was.arrived<was.total||old&&!old.paused&&(o.paused||!now.has(o.id)))){arrived.push(...o.members.map(m=>m.id));lines.push(group(o.members.map(m=>n.army(m.id)))+(o.members.length>1?" have":" has")+" reached "+n.place(o.target.id)+".")}}if(!lines.length)lines.push("The new army has arrived.")}
  if(k==="shortage"&&/would run out/.test(r.event.text)){let ids=[];try{ids=root.EVSLogistics.projectedRisk(b).filter(x=>!x.site).map(x=>x.id)}catch{}
   lines.push((ids.length?some(ids,n.army):"Some forces")+" would run out of food before the next month ends.")}
- if(k==="decision"||k==="blocker"){const all=r.monthly.at(-1)?.issues??[],why=(k==="decision"?all.filter(root.EVSPlay.needsRuling).at(-1):null)??all.at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"").replace(/^\w+ - [^·]*· /,"").replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>b.state.groups.some(g=>g.id===id)?n.army(id):id)+".")}
+ if(r.event.walls)lines.push(r.event.text);
+ else if(k==="decision"||k==="blocker"){const all=r.monthly.at(-1)?.issues??[],why=(k==="decision"?all.filter(root.EVSPlay.needsRuling).at(-1):null)??all.at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"").replace(/^\w+ - [^·]*· /,"").replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>b.state.groups.some(g=>g.id===id)?n.army(id):id)+".")}
  if(k==="suggestion"&&quiet.size){const mail=root.EVSSuggest.list(b,n).filter(x=>x.kind==="talk"&&!quiet.has(x.b)&&!on.includes(x.b));
   if(mail.length)lines.push(...mail.map(x=>short(x.faction)+" "+(x.request==="truce"?"asks "+short(x.b)+" for peace":x.request==="alliance"?"offers "+short(x.b)+" an alliance":x.request==="join-war"?"asks "+short(x.b)+" to join the war against "+short(x.opponent):"has a proposal for "+short(x.b))+". Your answer is on the Campaign tab."));if(!mail.length||!root.EVSSuggestUI?.unasked?.())lines.push("The other sides have new orders for you to approve.")}
  else if(k==="suggestion"||k==="landing"&&(r.event.assault||/cannot land/.test(r.event.text)))lines.push(r.event.text);
  if(k==="siege"){const x=root.EVSPlay.siegeStatus(b,r.event.hex);lines.push(group(x.inside.map(g=>n.army(g.id)))+(x.inside.length>1?" have":" has")+" starved for a whole month in "+n.place(r.event.hex)+" and"+(x.inside.length>1?" are":" is")+" ready to surrender. Decide on the battle desk.")}
  else if(r.months)for(const x of root.EVSPlay.sieges?.(b)??[])if(x.quiet)lines.push("The siege of "+n.place(x.site.hex)+" goes on. "+(x.days?"There is food inside for about "+x.days+(x.days===1?" day":" days")+".":"The food inside has run out."));
+ if(k==="loss")for(const id of r.event.sites){const d=b.state.sites.find(d=>d.id===id),was=a.state.sites.find(d=>d.id===id);if(was)lines.push(short(was.owner)+(/s$/.test(short(was.owner))?" have":" has")+" lost "+names(a,model).place(was.hex)+(d?" to "+short(d.owner):"")+".")}
  if(k==="idle")lines.push(b.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A quiet month. No orders are under way.");
  if(k==="limit")lines.push(r.months===1?"A month passed.":r.months+" months passed and nothing needs you yet.");
  // An order the player approved for them is accounted for; one they gave without asking is not.
