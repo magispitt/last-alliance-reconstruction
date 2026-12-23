@@ -350,8 +350,9 @@ function build(w,faction,names){
  // Outmatched even with everyone near: the road is cut rather than a stand made that will probably be lost.
  cutRoad(1,false);
  // 2. Settlements a reported enemy threatens and nobody near is strong enough to hold.
+ const menaced=f=>homes.filter(d=>d.owner===faction&&near(d.hex,f.hex)<=POLICY.threatHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex)||(b.production??0)-(a.production??0))[0];
  const sent=new Set();for(const f of [...foes].sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))){
-  const d=homes.filter(d=>d.owner===faction&&near(d.hex,f.hex)<=POLICY.threatHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex)||(b.production??0)-(a.production??0))[0];if(!d)continue;
+  const d=menaced(f);if(!d)continue;
   const near2=[...all,...friends].filter(a=>near(a.hex,d.hex)<=2||a.op?.target?.id===d.hex),up=ground(w,d.hex).k,guard=power(near2)*up;if(sent.has(d.hex)||guard>=f.might)continue;
   let gap=f.might-guard;const pick=[];for(const st of stacks(idle().filter(a=>near(a.hex,d.hex)>2)).sort((a,b)=>near(a.hex,d.hex)-near(b.hex,d.hex))){const r=S().route(s,faction,st.hex,d.hex);if(!r?.edges||r.cost>POLICY.defendDays)continue;for(const a of st.armies)if(gap>0){pick.push(a);gap-=a.might*up}if(gap<=0)break}
   const stand=power([...near2,...pick])*up;
@@ -394,6 +395,11 @@ function build(w,faction,names){
   for(const f of [...known].sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))){if(near(f.hex,goal)<=POLICY.reliefHexes)continue;const d=towns.filter(d=>near(d.hex,f.hex)<=POLICY.raidHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex)||a.id.localeCompare(b.id))[0];if(!d)continue;
    let gap=f.might/POLICY.odds-power(friends.filter(a=>near(a.hex,d.hex)<=2))-power(all.filter(a=>keep.has(a.id)&&near(a.hex,d.hex)<=POLICY.raidHexes));
    for(const a of all.filter(a=>!a.op&&!keep.has(a.id)).sort((a,b)=>near(a.hex,d.hex)-near(b.hex,d.hex)||a.ready-b.ready||a.id.localeCompare(b.id))){if(gap<=0)break;keep.add(a.id);gap-=a.might}}
+  // A place of its own that is held against an enemy close by stays held, or the same troops would be called back to
+  // defend it next month and never get anywhere. What nobody could hold anyway keeps no one.
+  for(const f of [...foes].sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))){const d=menaced(f);if(!d)continue;
+   const up=ground(w,d.hex).k,by2=all.filter(a=>near(a.hex,d.hex)<=2&&(!a.op||a.op.target?.id===d.hex)),fixed=[...friends.filter(a=>near(a.hex,d.hex)<=2),...by2.filter(a=>a.op||keep.has(a.id))];if(power([...fixed,...by2.filter(a=>!fixed.includes(a))])*up<f.might)continue;
+   for(const a of by2.filter(a=>!fixed.includes(a)).sort((a,b)=>b.might-a.might||a.id.localeCompare(b.id))){if(power(fixed)*up>=f.might)break;keep.add(a.id);spare.delete(a.id);fixed.push(a)}}
   let held=sum(all.filter(a=>keep.has(a.id)||a.op&&a.op.kind!=="attack"&&!a.op.name.startsWith(GATHER)),a=>a.ready);
   for(const a of all.filter(a=>!a.op&&!keep.has(a.id)).sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))){if(held>=everyone*POLICY.guardShare)break;keep.add(a.id);spare.add(a.id);held+=a.ready}
   return {keep,spare}};
@@ -443,6 +449,7 @@ function build(w,faction,names){
    // Once its first army is near the goal, a force that is clearly stronger does not wait half a year for one more.
    const enough=raise*(sent.some(close)?POLICY.jointLate:POLICY.jointOdds);
    for(const a of force.filter(a=>!a.hard&&a.might>0&&!sent.includes(a)).sort((a,b)=>eats(a)/a.might-eats(b)/b.might||b.might-a.might||a.id.localeCompare(b.id))){if(might(pick)>=enough&&pick.length>1)break;pick.push(a)}
+   if(!pick.length)return false; // nobody is fit to go
    let road=lay();while(pick.length>sent.length&&!fed(road)&&might(pick)-pick.at(-1).might>=raise*POLICY.odds){pick.pop();road=lay()}
    if(might(pick)<raise*POLICY.odds||!sent.length&&!fed(road))return false;
    const strength=()=>"To help "+partner+" against "+s.sites.find(d=>d.hex===goal.hex&&rel(s,faction,d.owner)==="hostile").owner+": "+troops(pick)+", "+(foe?people(foe.people)+(foe.age>POLICY.reportDays?" last seen about there. ":" reported about there. ")+odds(might(pick)/foe.might)+".":"enough for the troops its lands can raise. Nothing is known of its garrison.");

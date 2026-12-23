@@ -32,4 +32,9 @@ t("they meet at the end of the road, the ally joins them there, and they strike 
  const far=seen.find(x=>x.faction===FAR&&x.kind==="gather"),near=seen.find(x=>x.faction===ORCS&&x.kind==="gather");assert.ok(far&&near);assert.equal(near.to,far.to);assert.match(near.why,/joins Rhûn's force there/);
  assert.ok(end,"no battle");const here=w.state.groups.filter(g=>end.groups.includes(g.id)),hex=here[0].hex,mine=w.state.groups.filter(g=>g.owner===FAR&&g.hex===hex);assert.ok(C.distance(hex,goal)<=6,hex);
  assert.ok(mine.length>=3,mine.length+" armies");assert.ok(ready(w,mine.map(g=>g.id))>=25000);for(const g of mine)assert.ok(g.stock>0)});
+t("a people with nobody fit to go to an ally's distant war still gets its other suggestions",()=>{
+ const f="Mordor",lots=new Map(base.state.roster.cohorts.filter(c=>c.domain==="hardware").map(c=>[c.id,c])),slow=new Set(base.state.roster.lots.filter(l=>lots.has(l.cohortId)&&l.place?.startsWith("group:")).map(l=>l.place.slice(6)));
+ let x=war(f,ORCS,DWARVES);for(const r of base.state.relations.filter(r=>r.kind==="hostile"&&[r.a,r.b].includes(f)))x=relate(x,r.a,r.b,"neutral");x=G.hand(x,f,true);
+ const others=x.state.groups.filter(g=>g.owner===f&&!slow.has(g.id)).map(g=>g.id),busy=C.add(x,{name:"Elsewhere",kind:"reinforce",ids:others,target:{type:"hex",id:"128,24"},radius:0,autoLoad:true,transportEvidence:"fixture"});
+ assert.ok(x.state.groups.some(g=>g.owner===f&&slow.has(g.id)));assert.doesNotThrow(()=>G.list(busy,names))});
 console.log(n+" joint-offensive checks passed");
