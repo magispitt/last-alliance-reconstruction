@@ -23,6 +23,8 @@ PICK A SIDE (optional)
   whole list. Nothing is ordered until you approve it. Change opens it in the
   ordinary move form; Skip hides it for the month. Continue stops when there
   is something new to suggest.
+- When another side asks yours for peace, an alliance or help in a war, the
+  answer is yours: "Say yes", "Say no" or "Answer later". No dice are rolled.
 - An approved suggestion that can no longer be carried out, for example because
   the enemy has gone where the army may not follow, is dropped by itself, and
   the report says so. An order you gave yourself waits for you to decide.

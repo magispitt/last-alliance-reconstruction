@@ -27,8 +27,6 @@ t("approving rolls once for the position and shows the answer for confirmation",
  assert.equal(D.political(a.next.state,A,ask.b),"allied");assert.equal(D.political(pressed.state,A,ask.b),"neutral");assert.deepEqual(talk(quiet(a.next,A)),[],"rests after a proposal")});
 // What the faction would propose had its earlier proposals been made some months ago (test fixture, never saved).
 const later=(w,months)=>{const s={...w.state,events:w.state.events.map(e=>e.kind==="diplomacy"?{...e,turn:e.turn-months}:e)};return V.build({...w,state:s},A,{foes:G.enemies(w,A),names,guard:()=>0})[0]};
-t("a side played by hand gives its own answer, without dice",()=>{
- const a=G.approve(pressed,ask,names,"agreement");assert.equal(a.confirm,false);assert.match(a.summary,/agrees to/);assert.equal(D.political(a.next.state,A,ask.b),"allied");const e=a.next.state.events.at(-1);assert.deepEqual([e.method,e.dice],["direct",null]);assert.equal(D.political(E.resume(E.save(G.approve(on,ask,names,"agreement").next)).state,A,ask.b),"allied")});
 t("a refused proposal is not repeated for a year, and then says what changed",()=>{
  const no=dice(1,1,()=>G.approve(state(pressed,{}),ask,names));assert.match(no.summary,/turns down/);assert.equal(D.political(no.next.state,A,ask.b),"neutral");assert.deepEqual(talk(no.next),[]);
  assert.equal(later(no.next,V.POLICY.restMonths-1),undefined);const x=later(no.next,V.POLICY.restMonths);assert.ok(!x||x.b!==ask.b);
@@ -52,7 +50,12 @@ t("the same rules work for every faction, at most three proposals a month, and e
  const many=["Lindon",A,"Khazad-dûm","Mainland Númenóreans"],lost=take(G.hand(base,many,true),d=>many.includes(d.owner),M);
  assert.equal(talk(lost,true).length,4);const shown=talk(lost);assert.equal(shown.length,V.POLICY.monthLimit);
  const a=dice(6,6,()=>G.approve(lost,shown[0],names));assert.equal(V.room(a.next),2);
- const row={...G.list(on,names)[0],kind:"attack",faction:shown[0].faction,against:M,title:"Attack",ids:[],to:near,passage:[],why:""},both=G.approveAll(lost,names,[row,shown[0]]);assert.equal(both.approved,1);assert.match(both.summary,/Left out: .*now at peace with Mordor/)});
+ const row={...G.list(on,names)[0],kind:"attack",faction:shown[0].faction,against:M,title:"Attack",ids:[],to:near,passage:[],why:""},both=G.approveAll(G.hand(lost,M,true),names,[row,shown[0]]);assert.equal(both.approved,1);assert.match(both.summary,/Left out: .*now at peace with Mordor/)});
+t("a proposal to a side the player has kept waits for the player's own yes or no",()=>{
+ const x=talk(taken)[0];assert.ok(G.answers(taken,M));assert.ok(!G.answers(G.hand(taken,M,true),M));assert.ok(!G.answers(G.hand(taken,A,false),M));
+ const all=G.approveAll(taken,names,[x]);assert.equal(all.approved,0);assert.equal(all.next,taken);assert.match(all.summary,/Waiting for your answer: Eregion: Ask Mordor for peace/);
+ const yes=G.approve(taken,x,names,"agreement"),no=G.approve(taken,x,names,"refusal");assert.match(yes.summary,/Mordor says yes/);assert.equal(D.political(yes.next.state,A,M),"neutral");assert.match(no.summary,/Mordor says no/);assert.equal(D.political(no.next.state,A,M),"hostile");
+ assert.equal(yes.next.state.events.at(-1).method,"direct");assert.deepEqual(talk(no.next),[],"rests after a refusal");E.resume(E.save(G.approve(on,ask,names,"agreement").next))});
 t("after peace an army left on the other side's land is offered the way home, and the campaign goes on",()=>{
  const hex=on.state.hexes.find(h=>h.owner===A).id,w=state(taken,{groups:taken.state.groups.map(g=>g.id===foe?{...g,hex}:g)}),a=dice(6,6,()=>G.approve(w,talk(w)[0],names));assert.match(a.summary,/1 of Mordor's armies stands on Eregion's land/);
  const m=G.hand(a.next,M,true),home=G.list(m,names).find(x=>x.key==="leave:"+hex);assert.deepEqual(home.ids,[foe]);assert.ok(home.passage.includes(A));assert.equal(G.approve(m,home,names).confirm,true);
