@@ -81,6 +81,10 @@ t("where nothing can feed the whole force, as many armies march as can be fed",(
  const one=ids(F)[2];for(const hex of towns){w=place(w,{[one]:hex});w=E.order(w,{kind:"capture-site",group:one,site:w.state.sites.find(d=>d.hex===hex).id,evidence:rule,reason:rule})}
  w=place(w,Object.fromEntries(ids(F).filter(id=>!/27-00[126]$/.test(id)).map(id=>[id,"141,-10"])));w=depots(w,F,["140,4","134,4"]);
  const x=list(w,F).find(x=>["offensive","road"].includes(x.kind));assert.ok(x,"everyone stands still");assert.match(x.why,/can be fed there/);assert.ok(x.ids.length<total/2,x.ids.length+" of "+total)});
+t("a relief army whose town the enemy has reached first gets new orders instead of standing still",()=>{
+ const relief=ids("Lindon").slice(0,5),foe=ids(F)[0],w=C.add(open(place(opening,Object.fromEntries(relief.map(id=>[id,"34,26"]))),"Lindon"),{name:"Send help to "+town,kind:"reinforce",ids:relief,target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"});
+ assert.ok(!list(w,"Lindon").some(x=>x.ids.some(id=>relief.includes(id))));
+ const lost=place(w,{[foe]:town,...Object.fromEntries(ids("Eregion").map(id=>[id,"81,11"]))});assert.ok(list(lost,"Lindon").some(x=>x.ids.some(id=>relief.includes(id))),JSON.stringify(list(lost,"Lindon").map(x=>x.title)))});
 t("a request for peace comes before new attacks, but once skipped it no longer holds them back",()=>{
  root.EVSEnvoys={POLICY:{skipMonths:6},room:()=>3,build:(w,f)=>f===F?[{kind:"talk",request:"truce",b:"Eregion",foe:"Eregion",key:"talk:truce:Eregion",title:"Ask Eregion for peace",why:"fixture",ids:[],passage:[]}]:[]};
  try{const now=G.hand(place(opening,{}),F,true),go=w=>list(w,F).filter(x=>["offensive","road","gather"].includes(x.kind)).length,x=list(now,F).find(x=>x.kind==="talk");assert.ok(x);assert.equal(go(now),0);assert.ok(go(G.skip(now,x))>0)}finally{delete root.EVSEnvoys}});

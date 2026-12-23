@@ -181,7 +181,7 @@ function arrivesTogether(w,x,force,budget){
  memo.set(k,{ids,turn:w.state.turn});return ids;
 }
 const lasts=o=>o.months>=L.OUTLOOK_MONTHS?"for as long as it stays":"for about "+o.months+(o.months===1?" month":" months");
-const IMPOSSIBLE=/No permitted route|Military passage|explicit hostile relationship|no longer exists/i;
+const IMPOSSIBLE=/No permitted route|Military passage|explicit hostile relationship|no longer exists|Objective is a hostile contact/i;
 const cache=new WeakMap();
 // All suggestions for one faction, most pressing first. names: {army(id), place(hex)} for the wording.
 function build(w,faction,names){
@@ -365,7 +365,7 @@ function build(w,faction,names){
    if(stay&&stay.months>=POLICY.gatherMonths&&arrivesTogether(w,x,st.armies,{left:1}).length===ids.length){x.title=x.name;x.why=who(st.armies)+" ("+troops(st.armies)+") from "+names.place(st.hex)+". The road can now feed them as well as the "+fmt(sum(lead,a=>a.ready))+" already on the way. About "+fmt(x.days)+" days' march. All of them together can be fed there "+lasts(stay)+".";push(x)}}}
  // 5c. An enemy force too strong to meet head on is beaten through its food: take a depot or town its supplies pass through.
  if(!lead.length&&!out.some(x=>["attack","offensive","road","gather"].includes(x.kind)&&!small(x))){
-  const meets=f=>sum([...all,...friends].filter(a=>near(a.hex,f.hex)<=POLICY.supportHexes),a=>a.might),threat=hosts(known.filter(f=>f.age<=POLICY.fledDays)).filter(f=>f.might>0&&f.might*POLICY.odds>meets(f)&&homes.some(d=>ancestral.has(d.id)&&near(d.hex,f.hex)<=POLICY.raidHexes)).sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))[0];
+  const meets=f=>sum([...all,...friends].filter(a=>near(a.hex,f.hex)<=POLICY.supportHexes),a=>a.might),threat=hosts(known.filter(f=>f.age<=POLICY.fledDays)).filter(f=>f.might>0&&f.might*POLICY.odds>meets(f)&&(homes.some(d=>ancestral.has(d.id)&&near(d.hex,f.hex)<=POLICY.raidHexes)||s.sites.some(d=>rel(s,faction,d.owner)==="allied"&&near(d.hex,f.hex)<=POLICY.raidHexes))).sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))[0];
   if(threat){const leg=s.rules.freightRange,theirs=s.sites.filter(d=>rel(s,threat.owner,d.owner)==="allied"||rel(s,threat.owner,d.owner)!=="hostile"&&s.permissions.some(p=>p.actor===threat.owner&&p.owner===d.owner&&p.supply));
    // Food that can reach it from depot to depot, with and without one of them.
    const flow=skip=>{const seen=new Set(),q=theirs.filter(d=>d.id!==skip&&near(d.hex,threat.hex)<=Math.max(1,reach));let n=0;for(const d of q)seen.add(d.id);while(q.length){const d=q.pop();n+=d.production??0;for(const e of theirs)if(e.id!==skip&&!seen.has(e.id)&&near(e.hex,d.hex)<=leg){seen.add(e.id);q.push(e)}}return n},full=flow(null);
@@ -396,7 +396,7 @@ function build(w,faction,names){
  for(const o of new Set(free().map(a=>alone.get(a.id)).filter(Boolean))){const armies=free().filter(a=>alone.get(a.id)===o);push({kind:"halt",key:"halt:"+o.id,ids:armies.map(a=>a.id),to:armies[0].hex,title:"Halt: "+o.name,why:who(armies)+" would arrive alone, because the main force no longer attacks there. Approving stands "+(armies.length>1?"them":"it")+" down."})}
  // Whoever got no better order gives up the impossible one, so that it no longer holds up the campaign.
  for(const o of new Set(free().map(a=>dead.get(a.id)).filter(Boolean))){const armies=free().filter(a=>dead.get(a.id)===o);
-  push({kind:"halt",key:"halt:"+o.id,ids:armies.map(a=>a.id),to:armies[0].hex,title:"Give up: "+o.name,why:who(armies)+" can't carry out this order any more: "+(rel(s,faction,landOf.get(o.target.id)??faction)==="hostile"?"there is no way there":"there is no way there without passage, or the target is gone")+". Approving stands "+(armies.length>1?"them":"it")+" down."})}
+  push({kind:"halt",key:"halt:"+o.id,ids:armies.map(a=>a.id),to:armies[0].hex,title:"Give up: "+o.name,why:who(armies)+" can't carry out this order any more: "+(rel(s,faction,landOf.get(o.target.id)??faction)==="hostile"?(o.kind==="attack"?"there is no way there":"the enemy holds the place now"):"there is no way there without passage, or the target is gone")+". Approving stands "+(armies.length>1?"them":"it")+" down."})}
  return out;
 }
 // What is already worked out for this position, per faction.
