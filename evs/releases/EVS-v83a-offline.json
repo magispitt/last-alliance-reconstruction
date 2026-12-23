@@ -1,0 +1,15 @@
+{
+  "version": "v83a",
+  "entries": 41,
+  "bytes": 4025579,
+  "crc32": "126c0b8a",
+  "sha256": "003506c2cbd615c190ce6df6fb2c32cfe989ae7d41e32e9d63d7ecc20716fd9d",
+  "sourceCommit": "12a2ea115e4b5822acd3baed3a446385aa9a356d",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83a-offline.zip 12a2ea115e4b5822acd3baed3a446385aa9a356d",
+  "changes": "One grade for each troop type in new campaigns (PR 133); suggested orders join an ally's distant war with a force sized to win (PR 135)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v82z save opens and plays on"
+  }
+}

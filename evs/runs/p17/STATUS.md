@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82z** — `evs/releases/EVS-v82z-offline.zip`
+**Current release: v83a** — `evs/releases/EVS-v83a-offline.zip`
+- sha256 `003506c2cbd615c190ce6df6fb2c32cfe989ae7d41e32e9d63d7ecc20716fd9d`
+- built from 12a2ea1
+- New campaigns give every troop type one grade, for every faction, with every Orc ordinary. Saved campaigns keep the grades they started with.
+- Suggested orders can join an ally's distant war with a force sized to win. It builds its own depots, gathers near the goal and attacks as one.
+- A people too weak to attack and a larger one of its own side now find each other through ordinary alliance offers.
+
+**Previous release: v82z** — `evs/releases/EVS-v82z-offline.zip`
 - sha256 `8b8cdeb8f2d9343bd79f97f0d1e086fd082184e1751712152a308d0c227379d5`
 - built from afce677
 - "Play it on the board" plays a whole Lost Battles game in the campaign, against the computer or with both sides by hand. It can be left and taken up again.
