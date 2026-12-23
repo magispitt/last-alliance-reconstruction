@@ -1,6 +1,22 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82w** — `evs/releases/EVS-v82w-offline.zip`
+**Current release: v82y** — `evs/releases/EVS-v82y-offline.zip`
+- sha256 `742ab52b8d148e96231631a7ece87b83d9c37e711fe5e3ee6fb9ba672dc49ad1`
+- built from 1194bd3
+- A beaten army with nowhere to fall back slips away to the nearest place its side or an ally holds, within a month's march. It loses 10% per 100 km on the way and arrives scattered. If no such place is in reach, it is taken prisoner. The report says so.
+- A people with no town left can join an ally, which then feeds and commands its armies until one of its towns is freed. With no ally it can try to retake a town, or surrender (army panel). Peoples on suggested orders do this by themselves.
+
+**Previous release: v82x** — `evs/releases/EVS-v82x-offline.zip`
+- sha256 `3ed1eae9510baa2ba96858d879c7e801ee3f67976cd4b2797dd975e98985b908`
+- built from c09a060
+- A fleeing army fights at most one pursuit battle a month. Only a faster army, one mostly of riders or chariots, can catch it again in the month it fell back, and everyone who can catch it that month fights in the same battle.
+- A fight too small for Lost Battles is marked as a Warhammer fight, with the models and points on each side. Play it, or press "Estimate the result".
+- A new tick, off at first, estimates such fights between sides nobody plays without stopping. The report lists them, and Undo goes back to the last one so that it can be played.
+- Strategy Battle Game is suggested when either side has 200 models or fewer. If both are that small, everyone fights; otherwise each side fields up to 1,500 points and only that skirmish is settled.
+- An attack more than a month away from an ally's land sets out when the army carries food for the whole way.
+- Known limit: an army with no safe place to fall back to cannot be sent back; send the other side back or play the battle.
+
+**Previous release: v82w** — `evs/releases/EVS-v82w-offline.zip`
 - sha256 `091570c763ed48b438387ae5523707e06af1b2c9a848b24fb20d5588c6cf2206`
 - built from 4e98c47
 - Each new campaign has its own dice (scouting and computer-played battles), for every faction; undoing and repeating a step gives the same result, and older saves go on as before.

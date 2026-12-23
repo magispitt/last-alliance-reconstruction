@@ -126,7 +126,7 @@ function forces(w,faction){
  const ops=new Map();for(const o of C.data(w).operations)if(!o.paused&&o.kind!=="mobilize")for(const m of o.members)ops.set(m.id,o);
  // A contact or a reserved battle is the battle desk's business.
  const held=new Set([...S().contacts(s).flatMap(c=>c.groups),...s.engagements.filter(e=>e.status==="reserved").flatMap(e=>e.groups)]);
- return s.groups.filter(g=>g.owner===faction&&!held.has(g.id)&&S().demand(s,g)>0&&(ready.get(g.id)??0)>0).map(g=>({id:g.id,hex:g.hex,g,ready:ready.get(g.id),might:might.get(g.id),hard:hard.has(g.id),op:ops.get(g.id)??null}));
+ return s.groups.filter(g=>(g.command??g.owner)===faction&&!held.has(g.id)&&S().demand(s,g)>0&&(ready.get(g.id)??0)>0).map(g=>({id:g.id,hex:g.hex,g,ready:ready.get(g.id),might:might.get(g.id),hard:hard.has(g.id),op:ops.get(g.id)??null}));
 }
 // An attack that has stopped moving, for lack of food on the way or because the enemy can't be caught: its armies may
 // be given another goal.

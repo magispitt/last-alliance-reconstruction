@@ -32,6 +32,10 @@ PICK A SIDE (optional)
   Continue then runs month after month until something needs you: a battle
   anywhere, your own arrivals, sightings and hunger, or an offer made to your
   side. One Undo takes the whole run back.
+- "Estimate their small Warhammer fights without stopping" (off at first) settles
+  fights too small for Lost Battles between sides nobody plays. The report lists
+  each one as estimated, not played, and Undo goes back to the last one so that
+  you can play it. A fight of your own side always stops and waits for you.
 - They look after themselves: Continue does not stop for their arrivals, sightings
   or hunger, only when they have new orders to approve. While you play one side the
   report tells what you did, and from the others only battles, wars, agreements and
@@ -126,6 +130,10 @@ says what, with a button that goes there)
    keeps at least one hero; heroes and beasts you change under "Change who
    fights" come exactly as entered, and the setup says if they take a side
    over the limit.
+   A fight too small for Lost Battles is marked as a Warhammer fight, with the
+   models and points on each side. Play it, or press "Estimate the result": the
+   side with more points is likelier to win, the campaign's dice decide, and Undo
+   takes it back.
    Armies of one people in the
    same hex may be joined into one army, and the report says so. They part
    again afterwards, sharing losses and food fairly.
@@ -157,6 +165,13 @@ says what, with a button that goes there)
    needs that people's leave (Diplomacy). An enemy army that reaches a depot
    nobody guards can take it with its food, or "Burn the stores". In an older
    campaign switch it on with Advanced, Campaign > Orders, "Depots on enemy land".
+   A beaten army with nowhere to fall back slips away to the nearest place its
+   side or an ally holds within a month's march, losing 10% per 100 km on the
+   way, and arrives scattered; with no such place in reach it is taken
+   prisoner. A people with no town left can join an ally, who then feeds and
+   commands its armies until one of its towns is freed; with no ally it can
+   try to retake a town or surrender (army panel). Peoples on suggested
+   orders do this by themselves.
    An army in its own fortress may refuse battle: "Shut the gates". Both sides
    then eat what they have, and Continue goes on around the siege. Storm the
    walls, lift the siege, or wait: after a month without food the defenders

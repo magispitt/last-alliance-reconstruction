@@ -413,6 +413,11 @@ function suggesting(){const on=new Set(root.EVSSuggest?.handed(w)??[]);return f=
 // Playing some sides with "Carry out their orders without asking": the other sides' new orders are approved as they
 // come, month after month, until something needs the player. chain is the run so far; one Undo takes all of it back.
 const askless=()=>{const G=root.EVSSuggest,on=new Set(G?.handed(w)??[]);return on.size>0&&w.state.groups.some(g=>!on.has(g.owner))&&root.EVSSuggestUI?.unasked?.()===true&&!el("preview-turns")?.checked};
+// Fights too small for Lost Battles between sides nobody plays can be estimated on the way, when the player ticks it.
+function smallFight(r){
+ if(!r.contact||!root.EVSSuggestUI?.estimates?.()||el("preview-turns")?.checked)return null;const theirs=suggesting(),c=root.EVSPlay.contacts(r.next).find(c=>c.hex===r.contact.hex);
+ if(!c||!r.next.state.groups.filter(g=>c.groups.includes(g.id)).every(g=>theirs(g.owner)))return null;return battles.unattended(r.next,c.hex);
+}
 const CHAIN_MONTHS=12,CHAIN_STEPS=40,IDLE_MONTHS=3;
 // With nothing of the player's own under way the war still goes on, so the pause comes after a season, not a year.
 const span=()=>{if(!askless())return CHAIN_MONTHS;const theirs=suggesting(),ops=root.EVSCommand.data(w).operations;return ops.some(o=>!o.paused&&o.members.some(m=>!theirs(m.owner))&&root.EVSPlay.status(w,o)?.rows.some(x=>!x.arrived))?CHAIN_MONTHS:IDLE_MONTHS};
@@ -426,20 +431,24 @@ function continueCampaign(allowShort=false,chain=null){perform(()=>{
  const at=w;w=began;const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120;const gone=lostTowns(began.state,at.state,suggesting());
  let r=gone.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:{kind:"loss",sites:gone,text:"A settlement was lost."}}:P.run(at,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:longest-(chain?.months??0),allowShort,idleMonth:true,watchFood:true,others:suggesting(),pause:root.EVSSuggest?.watcher(at,{army:model.armyName,place:model.placeName})??null});
  if(chain)r={...r,from:chain.start,months:chain.months+r.months,monthly:[...chain.monthly,...r.monthly]};
- let kind=r.event.kind;const changed=r.next!==first,steps=(chain?.steps??0)+1;
+ // Each estimated fight has its own step back: Undo returns to the two armies facing each other.
+ const settled=smallFight(r),steps=(chain?.steps??0)+1;let begun=!!chain;
+ if(settled){if(!begun)remember("Continue");begun=true;const back=r.next;w=back;remember("the last small fight at "+(model.placeName(r.contact.hex)??r.contact.hex));history.at(-1).meets=r.contact.hex;w=began;r={...r,next:settled.next,contact:null,event:{kind:"limit",text:"A small fight was estimated."}}}
+ const fights=[...(chain?.fights??[]),...(settled?[settled.text]:[])];if(fights.length)r={...r,fights};
+ let kind=r.event.kind;const changed=r.next!==first,going=text=>{if(!begun)remember("Continue");w=r.next;map.setRoute([],[]);refresh();const next={from:first,start:r.from,months:r.months,monthly:r.monthly,steps,longest,fights};working(text,()=>continueCampaign(false,next))};
+ if(settled&&r.months<longest&&steps<CHAIN_STEPS&&!allowShort&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){going("A small fight was estimated. The campaign goes on.");return}
  if(auto&&kind==="suggestion"){const t=theirOrders(r.next);if(!t.forYou.some(k=>!asked.includes(k))){
   if((t.rows.length||r.months>(chain?.months??0))&&r.months<longest&&steps<CHAIN_STEPS&&!allowShort&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){
-   if(!chain)remember("Continue");w=r.next;map.setRoute([],[]);refresh();const next={from:first,start:r.from,months:r.months,monthly:r.monthly,steps,longest};
-   working("It is "+r.to+". Nothing needs you yet, so the campaign goes on.",()=>continueCampaign(false,next));return}
+   going("It is "+r.to+". Nothing needs you yet, so the campaign goes on.");return}
   // Their new orders go out by themselves with the next Continue.
   kind="limit";r={...r,event:{...r.event,kind}}}}
  report=null;const show=()=>{if(kind==="suggestion"){selection=null;map.setSelection(null)}if(kind==="shortage")setWorkspace("command","logistics");else if(kind==="siege")setWorkspace("battles","battle");else if(["spotted","decision","blocker","suggestion"].includes(kind))setWorkspace("command","command")};
  if(changed&&el("preview-turns")?.checked){trial=r.next;pendingContact=r.contact??null;{const log=P.runSummary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,r,model),named(log));else tray(log)}show();msg("Check what happens, then confirm or cancel.");return}
  const log=named(P.runSummary(first,r,{done:true})),text=root.EVSReport?root.EVSReport.run(first,r,model):log;
- if(changed){el("dock-content").scrollTop=0;if(!chain)remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
+ if(changed){el("dock-content").scrollTop=0;if(!begun)remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
  if(r.contact){openContact(r.contact);if(!changed)return}else show();
  if(changed&&kind==="arrival"&&selection?.type==="army")map.jump(location(selection)); // follow the army that was being ordered
- if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:/Your answer is/.test(text)?"A proposal for you":"New suggested orders",siege:"A garrison gives in",landing:"Help from overseas",loss:"A settlement is lost"})[kind]??"What happened",text,log:root.EVSReport?log:""};
+ if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:/Your answer is/.test(text)?"A proposal for you":"New suggested orders",siege:"A garrison gives in",landing:"Help from overseas",loss:"A settlement is lost",townless:"A people without towns"})[kind]??"What happened",text,log:root.EVSReport?log:""};
  if(!r.contact)msg(kind==="shortage"?"Stopped: some forces will run out of food. The Supply panel shows which, and what to do.":kind==="spotted"?"An enemy has been spotted. Intercept, evade or hold in Intelligence, or continue.":(r.months?"Now "+r.to+". ":"")+text.split("\n")[0])
 })}
 function advancePreview(){perform(()=>{
@@ -469,7 +478,7 @@ function working(text,go){
 }
 el("report-close").addEventListener("click",()=>{report=null;controls()});
 el("confirm").addEventListener("click",()=>perform(()=>{if(!trial)return;const k=trial.state.events.length>w.state.events.length?trial.state.events.at(-1)?.kind:null;remember(k==="end-month"?"Month advance":(el("order-summary").textContent.split("\n")[0]||el("preview-title").textContent.replace("Check the ","")));w=trial;trial=null;el("order-summary").hidden=true;map.setRoute([],[]);const engage=pendingEngage,contact=pendingContact;pendingEngage=null;pendingContact=null;if(contact)openContact(contact);else if(engage)finishEngage(engage);else if(negotiating&&k==="diplomacy"){negotiating=false;setWorkspace("command","command");msg("Negotiation recorded. Back to the march you were planning.")}else msg(k==="end-month"?"The month is over.":"Order confirmed.")}));
-el("undo").addEventListener("click",()=>perform(()=>{if(!history.length||trial||w.actor!==null&&history.at(-1).w.actor!==w.actor)return;const h=history.pop(),actor=w.actor;report=null;w=actor===h.w.actor?h.w:E.context().C.select(h.w,actor);map.setRoute([],[]);msg("Undone: "+h.label+".")}));
+el("undo").addEventListener("click",()=>perform(()=>{if(!history.length||trial||w.actor!==null&&history.at(-1).w.actor!==w.actor)return;const h=history.pop(),actor=w.actor;report=null;w=actor===h.w.actor?h.w:E.context().C.select(h.w,actor);map.setRoute([],[]);msg("Undone: "+h.label+".");if(h.meets){refresh();openContact({hex:h.meets})}}));
 {const box=el("confirm-orders");try{box.checked=root.localStorage?.getItem(confirmKey)!=="0"}catch{}box.addEventListener("change",()=>{try{root.localStorage?.setItem(confirmKey,box.checked?"1":"0")}catch{}controls()})}
 el("cancel").addEventListener("click",()=>perform(()=>{trial=null;pendingEngage=null;pendingContact=null;el("order-summary").hidden=true;map.setRoute([],[]);msg("Cancelled. Nothing changed.")}));
 el("save").addEventListener("click",()=>perform(()=>{let url=URL.createObjectURL(new Blob([E.save(w)],{type:"application/json"})),a=node("a");a.href=url;a.download="EVS-turn-"+w.state.turn+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg("Current campaign exported.")}));
