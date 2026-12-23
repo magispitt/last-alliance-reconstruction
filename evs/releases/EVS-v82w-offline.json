@@ -1,0 +1,15 @@
+{
+  "version": "v82w",
+  "entries": 40,
+  "bytes": 3919469,
+  "crc32": "4f304e4f",
+  "sha256": "091570c763ed48b438387ae5523707e06af1b2c9a848b24fb20d5588c6cf2206",
+  "sourceCommit": "4e98c479437131c6e3e635779ce7a3f314cb2456",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82w-offline.zip 4e98c479437131c6e3e635779ce7a3f314cb2456",
+  "changes": "Each new campaign has its own dice (PR 121); fixes from playing the Dunlendings to October 1696 (PRs 123 and 125); long campaigns with many unfinished depots load again (PR 124)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82v save opens and plays on; the Dunlendings played from September 1693 to October 1696 shortly before packaging"
+  }
+}
