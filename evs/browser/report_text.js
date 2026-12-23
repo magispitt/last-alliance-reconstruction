@@ -97,7 +97,8 @@ function run(a,r,model){
  else if(r.months)for(const x of root.EVSPlay.sieges?.(b)??[])if(x.quiet)lines.push("The siege of "+n.place(x.site.hex)+" goes on. "+(x.days?"There is food inside for about "+x.days+(x.days===1?" day":" days")+".":"The food inside has run out."));
  if(k==="idle")lines.push(b.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A quiet month. No orders are under way.");
  if(k==="limit")lines.push(r.months===1?"A month passed.":r.months+" months passed and nothing needs you yet.");
- lines.push(...dropped(r,n,id=>quiet.has(b.state.groups.find(g=>g.id===id)?.owner)));
+ // An order the player approved for them is accounted for; one they gave without asking is not.
+ lines.push(...dropped(r,n,id=>!!root.EVSSuggestUI?.unasked?.()&&quiet.has(b.state.groups.find(g=>g.id===id)?.owner)));
  const going=k==="arrival"||k==="contact"?[]:underWay(b,model,quiet,busy);
  lines.push(...sightings(a,b,model,quiet),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy}));
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
