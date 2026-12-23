@@ -325,6 +325,12 @@ function build(w,faction,names){
     // Can the force be fed on the way and once it is there? If it takes one depot, the smallest army stops a few hexes
     // short and builds it, with a few others to guard it. If it takes more, the first armies build a supply road and the others follow.
     let stay=L.outlook(w,x.ids,goal.hex,{rights:x.passage}),plan=null;
+    // Where nothing could feed them all, as many go as can be fed, if they are enough by themselves.
+    if(force.length>1&&stay&&!stay.months&&!planned.length&&!lay(x.ids,st.hex,goal.way)){
+     const base=ids=>L.supplyBase(w,ids,goal.hex,{avoid:shun,path:goal.way.route.path,rights:x.passage,from:st.hex,minMonths:POLICY.gatherMonths});
+     if(!base(x.ids))for(let k=force.length-1,step=Math.ceil(force.length/8);k>0;k-=step){
+      const part=force.slice(0,k),ids=part.map(a=>a.id);if(foe?foe.might*POLICY.odds>sum(part,a=>a.might):sum(part,a=>a.ready)<total*POLICY.scoutShare)break;
+      if(!base(ids))continue;force.splice(0,force.length,...part);n=sum(force,a=>a.ready);x.ids=ids;x.hard=force.some(a=>a.hard);stay=L.outlook(w,ids,goal.hex,{rights:x.passage});break}}
     if(force.length>1){road=lay(x.ids,st.hex,goal.way);
      if(road?.depots.length>1){const crew=[...all.filter(a=>spare.has(a.id)&&!used.has(a.id)),...force.slice().reverse()];if(planned.length||crew.length>road.depots.length+1&&build(road,crew))break search}
      if(stay&&stay.months<L.OUTLOOK_MONTHS){if(planned.length)stay=L.outlook(w,x.ids,goal.hex,{rights:x.passage,sites:planned});
