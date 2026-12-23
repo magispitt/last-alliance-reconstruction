@@ -92,6 +92,10 @@ says what, with a button that goes there)
    With the field cleared, select the army: "Take ..." claims an enemy
    settlement nobody defends, and "Besiege ..." surrounds a fortress that
    soldiers still hold from inside.
+   A settlement you take gives you the food stored there, and from the next
+   month half of what it normally produces. In a campaign started before this
+   rule it gives nothing more: switch it on with Advanced, Campaign > Orders,
+   "Captured settlement output".
    An army in its own fortress may refuse battle: "Shut the gates". Both sides
    then eat what they have, and Continue goes on around the siege. Storm the
    walls, lift the siege, or wait: after a month without food the defenders
