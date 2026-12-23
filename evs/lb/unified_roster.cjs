@@ -1,12 +1,13 @@
 "use strict";
 // Persistent physical roster. Source faction/profile is immutable; owner and custody
 // are campaign state. Role cohorts partition ordinary people, not extra people.
-const K=require("./campaign_commitment.cjs"),T=require("./evs_tactical_manifest.cjs"),B=require("./battle_components.cjs"),F=require("./battle_fates.cjs"),P=require("./tabletop_roster.cjs");
+const K=require("./campaign_commitment.cjs"),T=require("./evs_tactical_manifest.cjs"),B=require("./battle_components.cjs"),F=require("./battle_fates.cjs"),P=require("./tabletop_roster.cjs"),G=require("./troop_grades.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const person=["hero","crew","administrative","marauderCrew"],hardware=["artillery","ram","chariot"],domain=p=>person.includes(p.kind)?"personnel":hardware.includes(p.kind)?"hardware":p.kind==="nonfield"?"nonfield":"creature";
 const cid=(stockId,roleStockId=null)=>key(stockId,roleStockId);
 const componentCohort=c=>cid(c.stockId,c.kind==="pairedMount"?"mount-profile:"+c.profile:c.roleStockId??null);
 function partition(ledger,options){
+ ledger=G.graded(ledger,options.grades);
  let s=K.create(ledger,{assumption:options.assumption}),cat=T.catalog(ledger),ordinary=s.stocks,roles=cat.filter(x=>x.includedInOrdinary),left=new Map(ordinary.map(x=>[x.id,x.input])),out=[],overrides=options.roleQuality??{},seen=new Set();
  // Reserve explicitly specified partitions before assigning unspecified roles.
  for(let role of [...roles.filter(x=>Object.hasOwn(overrides,x.id)),...roles.filter(x=>!Object.hasOwn(overrides,x.id))]){
@@ -132,7 +133,7 @@ function buildManifest(ledger,request){
  return B.build(ledger,s,request.reservation.id,request.scale,cfg,request.options??{})
 }
 function reserve(s,ledger,e){
- let t=begin(s,e,"reserve"),m=buildManifest(ledger,e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
+ let t=begin(s,e,"reserve"),m=buildManifest(G.graded(ledger,s.genesis.grades),e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
  ok(Array.isArray(e.sides)&&e.sides.length===2&&e.sides.every(a=>Array.isArray(a)&&a.length&&a.every(txt))&&new Set(e.sides.flat()).size===e.sides.flat().length,"explicit disjoint side owners required");
  ok(e.lotPicks==null||Array.isArray(e.lotPicks)&&e.lotPicks.every(p=>txt(p?.lotId)&&pos(p.quantity)),"invalid designated lots");
  let picks=e.lotPicks?new Map():null;if(picks)e.lotPicks.forEach((p,i)=>{const x=picks.get(p.lotId);if(x){x.left+=p.quantity}else picks.set(p.lotId,{left:p.quantity,order:i})});
