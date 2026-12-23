@@ -1,7 +1,7 @@
 "use strict";
 // A people with no town left, and a beaten army with nowhere to fall back (owner 2026-12-23, every faction).
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
-for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","report_text.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
 const E=root.EVS,P=root.EVSPlay,S=E.context().S,C=root.EVSCommand;let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const o=(w,e)=>E.order(w,{evidence:"regression",reason:"regression",...e});
 let base=E.open("p02f-v5");const F="Iron Hills",FOE="Iron Hills Orcs",ALLY="Northern Longbeards";
@@ -37,4 +37,6 @@ t("on suggested orders it joins its ally",()=>{const w=o(gone,{kind:"relation",a
  const told=P.homeless(w,base,()=>false);assert.match(told.text.join(" "),/can join Northern Longbeards/);assert.equal(told.next,w)});
 t("with no ally it tries to retake its town, then surrenders when food runs low",()=>{const w=alone(gone);let h=P.homeless(w,base,f=>f===F);assert.match(h.text.join(" "),/try to retake home-15/);assert.ok(C.data(h.next).operations.some(x=>x.name==="Last stand: home-15"));
  const had=h.next.state.groups.find(g=>g.id===army.id).stock,hungry={...h.next,state:{...h.next.state,food:{...h.next.state.food,discarded:h.next.state.food.discarded+had},groups:h.next.state.groups.map(g=>g.id===army.id?{...g,stock:0}:g)}};const r=P.homeless(hungry,base,f=>f===F);assert.match(r.text.join(" "),/surrenders to Iron Hills Orcs before it starves/);assert.equal(r.next.state.groups.some(g=>g.id===army.id),false)});
+t("the report names the people, the army and the town in plain words",()=>{const M=root.EVSMapModel.make(gone.state?gone:base,S);
+ for(const w of [o(gone,{kind:"relation",a:F,b:ALLY,relation:"allied"}),alone(gone)]){const h=P.homeless(w,base,f=>f===F),text=root.EVSReport.run(w,{next:h.next,months:0,monthly:[],event:{kind:"townless",text:h.text.join(" ")},to:"January"},M);assert.match(text,/^Iron Hills holds no town/);assert.doesNotMatch(text,/home-15|p02b|Order carried out/)}});
 console.log(n+" townless and cornered checks passed");
