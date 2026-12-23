@@ -37,8 +37,9 @@ function create(ui,hooks){
  const commit=(...a)=>{hooks.commit(...a);top?.scrollIntoView?.({block:"start"})};
  const plain=text=>String(text).replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>names()?.groups.has(id)?army(id):id);
  let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice={SBG:1500,WotR:10000},byHand=false,chosenFor="",fight=null,record=null,settledField=false;
-// Owner 2026-12-23: the game is picked by size. Strategy Battle Game when neither side has more than this many models
-// (1:1, everyone fights), Lost Battles when both sides have enough for 3 counters, War of the Ring between. A War of the
+// Owner 2026-12-23: the game is picked by size. Strategy Battle Game when either side has no more than this many models
+// (1:1; everyone fights when both are that small, otherwise each side fields up to the SBG points limit), Lost Battles
+// when both sides have enough for 3 counters, War of the Ring between. A War of the
 // Ring side that cannot form one company drops to a Strategy Battle Game skirmish. A game the player picks by hand is kept.
 const SBG_MOST=200;
  const armies=ids=>root.EVSReport.group(ids.map(army)),bare=t=>t.replace(/\s*\((equipment )?unsplit\)/g,"").replace(/\s*\[[^\]]*\]\s*(·.*)?$/,"");
@@ -94,8 +95,9 @@ const SBG_MOST=200;
   // Lost Battles needs at least 3 counters' worth of ready soldiers a side; when a side has fewer, suggest a 1:1 game instead.
   // Models a side: soldiers, heroes and beasts (a rider and his horse are one model).
   const models=[0,1].map(i=>troops.filter(([s])=>s===i).reduce((n,[,t])=>n+t.quantity,0)+specials.filter(([s,t])=>s===i&&t.kind!=="pairedMount").reduce((n,[,t])=>n+t.quantity,0));
-  const small=models.every(n=>n<=SBG_MOST);let thin=false,why="";
+  const small=models.every(n=>n<=SBG_MOST),either=models.some(n=>n<=SBG_MOST);let thin=false,why="";
   if(small){rec="SBG";why="Strategy Battle Game: neither side has more than "+SBG_MOST+" models, so everyone fights."}
+  else if(either){rec="SBG";why="Strategy Battle Game: one side has no more than "+SBG_MOST+" models."}
   else{try{thin=lbThin(hex,troops.map(([side,t])=>({side,lotId:t.lot,quantity:t.quantity})),muster?.checked??false)}catch{thin=true}
    rec=thin?"WotR":"LB";if(thin)why="War of the Ring: a side has more than "+SBG_MOST+" models, but one side has too few soldiers for 3 Lost Battles counters."}
   if(why)note(two,why+" (suggested)");
