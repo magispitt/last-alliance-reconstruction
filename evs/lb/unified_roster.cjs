@@ -78,15 +78,21 @@ const trustedJournalEntries=new WeakSet();
 function freezeJournalEntry(x){function freeze(v){if(v&&typeof v==="object"){for(const child of Object.values(v))freeze(child);Object.freeze(v)}}freeze(x);trustedJournalEntries.add(x);return x}
 function safeJournalEntry(x){return trustedJournalEntries.has(x)?x:freezeJournalEntry(cp(x))}
 function deepFrozen(o){if(!o||typeof o!=="object")return true;if(!Object.isFrozen(o))return false;for(const k in o)if(!deepFrozen(o[k]))return false;return true}
+// Replaying a saved journal, or trying a march out, goes through thousands of steps whose results nobody keeps. Within
+// lightly(f) the whole-roster checks and copies around each step are left out; every step's own checks stay, the input is
+// still never changed, and the caller validates what it keeps.
+let light=false;function lightly(f){const was=light;light=true;try{return f()}finally{light=was}}
+const FIGHTS=new Set(["reserve","settle","cancel"]);
 function begin(s,e,kind){
- validate(s);ok(txt(e.id)&&!s.events.some(x=>x.id===e.id)&&nat(e.day)&&e.day>=s.day&&txt(e.reason),"invalid event identity/date/reason");
+ if(!light)validate(s);ok(txt(e.id)&&!s.events.some(x=>x.id===e.id)&&nat(e.day)&&e.day>=s.day&&txt(e.reason),"invalid event identity/date/reason");
  ok(kind==="advance"||!s.plans.some(p=>p.status==="pending"&&p.due<e.day),"advance due recoveries first");
  // Keep fresh arrays and privately trusted, recursively frozen entries. Copy external
  // entries before freezing, so an input snapshot is never mutated or aliased.
  // P17: cohorts are never mutated here; a recursively frozen cohort (strategic snapshots) is shared, any other is copied.
+ if(light){const t={...s,cohorts:s.cohorts.slice(),lots:s.lots.map(l=>({...l})),plans:s.plans.map(p=>({...p})),battles:FIGHTS.has(kind)?cp(s.battles):s.battles.slice(),events:s.events.slice(),day:e.day};t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t}
  let t=cp({...s,events:[],cohorts:[]});t.cohorts=s.cohorts.map(c=>deepFrozen(c)?c:cp(c));t.events=s.events.map(safeJournalEntry);t.day=e.day;t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t
 }
-function finish(t){t.lots=t.lots.filter(l=>l.quantity);validate(t);return t}
+function finish(t){t.lots=t.lots.filter(l=>l.quantity);if(!light)validate(t);return t}
 function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}
 function held(s,id){return sum(s.plans.filter(p=>p.status==="pending"&&p.lotId===id),p=>p.quantity)}
 function debit(t,l,n){ok(pos(n)&&n<=l.quantity-held(t,l.id),"lot unavailable or scheduled");l.quantity-=n}
@@ -255,4 +261,4 @@ function packageLots(s,e){
 }
 function apply(s,ledger,refs,kind,e){switch(kind){case "package":return packageLots(s,e);case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
 function replay(ledger,refs,document){let s=create(ledger,document.genesis);for(let event of document.events)s=apply(s,ledger,refs,event.kind,event.input);ok(same(s,document),"campaign snapshot/journal mismatch");return s}
-module.exports={create,validate,partition,place,surrender,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort,validateRosterRoles};
+module.exports={lightly,create,validate,partition,place,surrender,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort,validateRosterRoles};
