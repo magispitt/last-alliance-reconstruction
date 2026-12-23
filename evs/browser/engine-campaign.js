@@ -874,6 +874,9 @@ const trustedJournalEntries=new WeakSet();
 function freezeJournalEntry(x){function freeze(v){if(v&&typeof v==="object"){for(const child of Object.values(v))freeze(child);Object.freeze(v)}}freeze(x);trustedJournalEntries.add(x);return x}
 function safeJournalEntry(x){return trustedJournalEntries.has(x)?x:freezeJournalEntry(cp(x))}
 function deepFrozen(o){if(!o||typeof o!=="object")return true;if(!Object.isFrozen(o))return false;for(const k in o)if(!deepFrozen(o[k]))return false;return true}
+// A battle that is over never changes again: it is copied and frozen once, then shared. An open one is always copied.
+const closedBattles=new WeakSet();
+function ownBattle(b){if(closedBattles.has(b))return b;const y=cp(b);if(y.status==="reserved")return y;freezeJournalEntry(y);closedBattles.add(y);return y}
 // Replaying a saved journal, or trying a march out, goes through thousands of steps whose results nobody keeps. Within
 // lightly(f) the whole-roster checks and copies around each step are left out; every step's own checks stay, the input is
 // still never changed, and the caller validates what it keeps.
@@ -886,7 +889,7 @@ function begin(s,e,kind){
  // entries before freezing, so an input snapshot is never mutated or aliased.
  // P17: cohorts are never mutated here; a recursively frozen cohort (strategic snapshots) is shared, any other is copied.
  if(light){const t={...s,cohorts:s.cohorts.slice(),lots:s.lots.map(l=>({...l})),plans:s.plans.map(p=>({...p})),battles:FIGHTS.has(kind)?cp(s.battles):s.battles.slice(),events:s.events.slice(),day:e.day};t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t}
- let t=cp({...s,events:[],cohorts:[]});t.cohorts=s.cohorts.map(c=>deepFrozen(c)?c:cp(c));t.events=s.events.map(safeJournalEntry);t.day=e.day;t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t
+ let t=cp({...s,events:[],cohorts:[],battles:[]});t.battles=s.battles.map(ownBattle);t.cohorts=s.cohorts.map(c=>deepFrozen(c)?c:cp(c));t.events=s.events.map(safeJournalEntry);t.day=e.day;t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t
 }
 function finish(t){t.lots=t.lots.filter(l=>l.quantity);if(!light)validate(t);return t}
 function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}
