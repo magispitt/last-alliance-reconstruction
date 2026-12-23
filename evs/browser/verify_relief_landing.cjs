@@ -40,4 +40,9 @@ t("with the enemy at both landing places, both fleets attack the more weakly hel
 t("it cannot land early, and a campaign saved after the date lands on the next Continue",()=>{
  assert.equal(clear(eve).ready.length,0);assert.throws(()=>E.order(eve,{kind:"landing",owner:RELIEF,landings:[{from:"relief-north",at:"relief-north",group:"early"}],evidence:"x",reason:"x"}),/released/);
  const r=next(late);assert.equal(r.event.kind,"landing");assert.equal(r.months,0);assert.equal(armies(r.next).length,2)});
+t("landing beside a friendly town is no help yet: both armies march on to an ally closer to the enemy",()=>{
+ const allies=["Eregion","Mainland Númenóreans","Native Eriador Men","Men of Minhiriath and Enedwaith"],near=[...allies,RELIEF];
+ let w=landed.next;w={...w,state:{...w.state,relations:[...w.state.relations.filter(r=>!(near.includes(r.a)&&[...near,"Mordor"].includes(r.b)||near.includes(r.b)&&r.a==="Mordor")),...allies.map(a=>({a,b:RELIEF,kind:"allied"})),...near.map(a=>({a,b:"Mordor",kind:"hostile"}))]}};
+ w=G.hand(w,[RELIEF],true);const m=root.EVSMapModel.make(w,S),rows=G.list(w,{army:m.armyName,place:m.placeName}),towns=w.state.sites.filter(d=>allies.includes(d.owner)).map(d=>d.hex),at=id=>armies(w).find(g=>g.id===id).hex;
+ assert.deepEqual(rows.flatMap(x=>x.ids).sort(),armies(w).map(g=>g.id).sort());for(const x of rows){assert.equal(x.kind,"support");assert.ok(towns.includes(x.to));assert.ok(root.EVSCommand.distance(at(x.ids[0]),x.to)>2);assert.doesNotMatch(x.why,/stay behind/)}});
 console.log(n+" relief checks passed");

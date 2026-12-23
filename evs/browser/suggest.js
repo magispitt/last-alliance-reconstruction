@@ -546,15 +546,20 @@ function build(w,faction,names){
  joining||=out.some(x=>x.kind==="take"&&jointFor(faction,x.to));
  if(mineAtWar.length&&!joining&&!out.some(x=>["attack","withdraw","defend","offensive"].includes(x.kind))){
   const lands=f=>s.sites.filter(d=>d.owner===f&&((d.production??0)>0||d.fort>0)),gap=(f,es)=>{const a=lands(f),b=es.flatMap(lands);let m=Infinity;for(const x of a)for(const y of b)m=Math.min(m,near(x.hex,y.hex));return m},own=gap(faction,mineAtWar);
-  const total=sum(all,a=>a.ready),there=hex=>all.some(a=>near(a.hex,hex)<=2||a.op&&near(a.op.target?.type==="hex"?a.op.target.id:a.hex,hex)<=2);
+  const total=sum(all,a=>a.ready),at=(a,hex)=>near(a.hex,hex)<=2||a.op&&near(a.op.target?.type==="hex"?a.op.target.id:a.hex,hex)<=2;
+  // How far a place is from the enemy: from armies it knows of and from towns. Troops at an ally's town far behind the
+  // front (where they landed, say) are no help there. Whoever has no land of its own has nothing to guard and goes whole.
+  const off=(hex,es)=>Math.min(Infinity,...known.filter(k=>es.includes(k.owner)).map(k=>near(k.hex,hex)),...es.flatMap(lands).map(d=>near(d.hex,hex))),landless=!lands(faction).length;
   const help=[...new Set(friends.map(a=>a.g.owner))].map(f=>({f,es:enemiesOf(f).filter(e=>mineAtWar.includes(e))})).filter(x=>x.es.length&&Number.isFinite(gap(x.f,x.es))&&gap(x.f,x.es)+POLICY.supportHexes<=own);
-  if(help.length&&!help.some(x=>lands(x.f).some(d=>there(d.hex))))for(const st of stacks(idle())){
-   const force=[];let n=0;for(const a of st.armies)if(n+a.ready<=total*(1-POLICY.guardShare)){force.push(a);n+=a.ready}if(!force.length)continue;
-   const goal=help.flatMap(x=>lands(x.f).filter(d=>safe(d.hex)).map(d=>({...x,d}))).sort((a,b)=>near(a.d.hex,st.hex)-near(b.d.hex,st.hex)||a.d.id.localeCompare(b.d.id))[0],to=goal?.d.hex,r=goal&&way(s,faction,st.hex,to);if(!r)break;
+  const helping=a=>help.some(x=>lands(x.f).some(d=>at(a,d.hex)&&off(d.hex,x.es)<=POLICY.raidHexes));
+  if(help.length&&(landless||!all.some(helping)))for(const st of stacks(idle().filter(a=>!landless||!helping(a)))){
+   const force=[];let n=0;for(const a of st.armies)if(landless||n+a.ready<=total*(1-POLICY.guardShare)){force.push(a);n+=a.ready}if(!force.length)continue;
+   const goal=help.flatMap(x=>lands(x.f).filter(d=>safe(d.hex)&&near(d.hex,st.hex)>2).map(d=>({...x,d,off:off(d.hex,x.es)}))).filter(x=>x.off<=POLICY.raidHexes||x.off+POLICY.supportHexes<=off(st.hex,x.es))
+    .sort((a,b)=>(b.off<=POLICY.raidHexes)-(a.off<=POLICY.raidHexes)||near(a.d.hex,st.hex)-near(b.d.hex,st.hex)||a.d.id.localeCompare(b.d.id))[0],to=goal?.d.hex,r=goal&&way(s,faction,st.hex,to);if(!r){if(landless)continue;break}
    let stay=L.outlook(w,force.map(a=>a.id),to,{rights:r.passage});while(force.length>1&&stay&&stay.months<POLICY.supportMonths){n-=force.pop().ready;stay=L.outlook(w,force.map(a=>a.id),to,{rights:r.passage})}
-   const x={kind:"support",key:"support:"+to,faction,ids:force.map(a=>a.id),to,passage:r.passage,hard:force.some(a=>a.hard),title:"Send help to "+goal.f+" at "+names.place(to)};x.name=x.title;
-   if(!stay||stay.months<POLICY.supportMonths||!keepsMoving(w,x,force[0]))break;
-   x.why=who(force)+" ("+troops(force)+") from "+names.place(st.hex)+". "+goal.f+" stands closer to "+goal.es.join(" and ")+". "+r.route.cost+" days' march; "+fmt(total-n)+" troops stay behind. The force can be fed there "+lasts(stay)+".";push(x);break}}
+   const x={kind:"support",key:"support:"+to+(landless?":"+st.hex:""),faction,ids:force.map(a=>a.id),to,passage:r.passage,hard:force.some(a=>a.hard),title:"Send help to "+goal.f+" at "+names.place(to)};x.name=x.title;
+   if(!stay||stay.months<POLICY.supportMonths||!keepsMoving(w,x,force[0])){if(landless)continue;break}
+   x.why=who(force)+" ("+troops(force)+") from "+names.place(st.hex)+". "+goal.f+" stands closer to "+goal.es.join(" and ")+". "+r.route.cost+" days' march"+(landless?"":"; "+fmt(total-n)+" troops stay behind")+". The force can be fed there "+lasts(stay)+".";push(x);if(!landless)break}}
  for(const o of new Set(free().map(a=>alone.get(a.id)).filter(Boolean))){const armies=free().filter(a=>alone.get(a.id)===o);push({kind:"halt",key:"halt:"+o.id,ids:armies.map(a=>a.id),to:armies[0].hex,title:"Halt: "+o.name,why:who(armies)+" would arrive alone, because the main force no longer attacks there. Approving stands "+(armies.length>1?"them":"it")+" down."})}
  // Whoever got no better order gives up the impossible one, so that it no longer holds up the campaign.
  for(const o of new Set(free().map(a=>dead.get(a.id)).filter(Boolean))){const armies=free().filter(a=>dead.get(a.id)===o);
