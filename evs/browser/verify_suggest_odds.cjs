@@ -5,6 +5,8 @@ for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-led
 const E=root.EVS,L=root.EVSLogistics,G=root.EVSSuggest,R=E.module("./reconnaissance.cjs"),K=E.module("./campaign_commitment.cjs");
 let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const names={army:id=>id,place:h=>h},cp=x=>JSON.parse(JSON.stringify(x));
+// Play on with every suggestion approved until the main force is asked to march.
+const toMarch=w=>{for(let i=0;i<8;i++){const l=G.list(w,names),x=l.find(x=>x.kind==="offensive");if(x)return [w,x];if(l.length)w=G.approveAll(w,names,l).next;w=root.EVSPlay.run(w,{maxMonths:1,allowShort:true}).next}throw Error("no offensive within eight months")};
 const base=E.order(L.configure(E.open("p02f-v4"),{enabled:true,build:true}),{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"suggested odds regression"}),army=(w,id)=>w.state.groups.find(g=>g.id===id);
 const at=(w,id,hex)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>g.id===id?{...g,hex}:g)}});
 const report=(w,f,id,x)=>{const g=army(w,id),recon=cp(w.recon??R.blank(w.state));recon.cursor=w.state.turn*30+(x.later??0);(recon.intel[f]??={})[id]={level:1,label:"Contact",abs:w.state.turn*30,turn:w.state.turn,day:0,owner:g.owner,by:"x",distance:1,where:{hex:x.hex},size:x.size};return {...w,recon}};
@@ -23,8 +25,8 @@ t("the same number of enemies is attacked or avoided by what they are worth",()=
  assert.equal(!!easy,true);assert.match(easy.why,/The odds are (strongly )?in its favour/);
  assert.ok(!hard.some(x=>x.kind==="attack"));assert.match(hard.find(x=>["withdraw","defend"].includes(x.kind)).why,/one of the enemy's soldiers is worth about/)});
 t("a garrison seen months ago still counts when choosing where to march, for a year",()=>{
- const on=G.hand(base,"Mordor",true),goal=G.list(on,names)[0];assert.equal(goal.kind,"offensive");assert.match(goal.why,/Nothing is known of its garrison, but one of the enemy's soldiers/);
- const id=base.state.groups.find(g=>g.hex===goal.to&&g.owner==="Eregion")?.id??base.state.groups.find(g=>g.owner==="Eregion").id,w=late=>report(at(on,id,goal.to),"Mordor",id,{hex:goal.to,size:"more than 36,000",later:late});
+ const [on,goal]=toMarch(G.hand(base,"Mordor",true));assert.match(goal.why,/Nothing is known of its garrison, but one of the enemy's soldiers/);
+ const id=base.state.groups.find(g=>g.owner==="Lindon").id,w=late=>report(at(on,id,goal.to),"Mordor",id,{hex:goal.to,size:"more than 36,000",later:late});
  assert.ok(!G.list(w(200),names).some(x=>x.kind==="offensive"&&x.to===goal.to));assert.ok(G.list(w(G.POLICY.memoryDays+1),names).some(x=>x.kind==="offensive"&&x.to===goal.to));
  const few=report(at(on,id,goal.to),"Mordor",id,{hex:goal.to,size:"601-3,000",later:90});assert.match(G.list(few,names).find(x=>x.to===goal.to).why,/Last seen about there, 3 months ago: about .* The odds are strongly in its favour/)});
 // The measure has to agree with the battles the computer plays: a sample of small ones, both sides moving first in turn.

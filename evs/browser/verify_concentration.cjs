@@ -1,0 +1,67 @@
+"use strict";
+// Suggested orders concentrate a faction's armies: a supply road first, as few as possible left behind, everyone
+// else together or in waves, and a side that faces a stronger army cuts its supply road.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","suggest.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,C=root.EVSCommand,L=root.EVSLogistics,P=root.EVSPlay,O=root.EVSOrders,G=root.EVSSuggest,S=E.context().S,R=E.module("./reconnaissance.cjs");
+let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const names={army:id=>id,place:h=>h},F="Mordor",town="76,19",rule="concentration regression";
+let opening=E.order(L.configure(E.open("p02f-v5"),{enabled:true,build:true}),{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,enemyLand:true,evidence:rule});
+opening=E.order(opening,{kind:"captured-output",policy:"captured-output-2026-12-22",permille:500,evidence:rule});
+const s=opening.state,armies=(f,w=opening)=>w.state.groups.filter(g=>g.owner===f),ids=f=>armies(f).map(g=>g.id),landOf=new Map(s.hexes.map(h=>[h.id,h.owner]));
+// Test fixtures, never saved: armies standing elsewhere, passage everywhere, depots already built, and reports.
+const place=(w,at)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>at[g.id]?{...g,hex:at[g.id]}:g)}});
+const open=(w,...who)=>({...w,state:{...w.state,permissions:[...w.state.permissions.filter(p=>!who.includes(p.actor)),...who.flatMap(actor=>[...new Set(w.state.hexes.map(h=>h.owner).filter(o=>o&&(w.state.relations.find(r=>[r.a,r.b].includes(actor)&&[r.a,r.b].includes(o))?.kind??"neutral")==="neutral"&&o!==actor))].map(owner=>({...w.state.permissions[0],actor,owner,transit:true,supply:true})))]}});
+const depots=(w,owner,hexes)=>({...w,state:{...w.state,hexes:w.state.hexes.map(h=>hexes.includes(h.id)?{...h,owner}:h),sites:[...w.state.sites,...hexes.map((hex,i)=>({id:"road-"+i,hex,owner,stock:0,capacity:1e7,production:0,fort:0,recruitCap:0,recruited:0}))]}});
+const seen=(w,f,at,size)=>{const recon=JSON.parse(JSON.stringify(w.recon??R.blank(w.state))),now=w.state.turn*30;recon.cursor=now;for(const [id,hex] of Object.entries(at))(recon.intel[f]??={})[id]={level:1,label:"Contact",abs:now,turn:w.state.turn,day:0,owner:w.state.groups.find(g=>g.id===id).owner,by:"x",distance:1,where:{hex},size};return {...w,recon}};
+const list=(w,f)=>G.list(G.hand(w,f,true),names,{all:true}).filter(x=>x.faction===f);
+
+t("a supply road for all of Mordor's armies is worked out from the map and the food, through the Gap of Rohan",()=>{
+ const all=ids(F),from="140,23",passage=O.passageOwners(s,F,from,town),granted={...s,permissions:[...s.permissions,...passage.map(owner=>({actor:F,owner,transit:true,supply:true}))]},way=S.route(granted,F,from,town),road=L.supplyRoad(opening,all,town,{way,rights:passage,from});
+ assert.equal(road.short,0);assert.ok(road.depots.length>=2&&road.depots.length<=5);assert.equal(road.outlook.months,L.OUTLOOK_MONTHS);
+ // One feeds them at the goal, the rest lie on the way, each within a freight leg of the next or of a store.
+ assert.ok(C.distance(road.depots[0].hex,town)<=5);for(const d of road.depots)assert.equal(landOf.get(d.hex),d.owner);
+ const line=new Set(way.path);for(const d of road.depots)assert.ok([...line].some(h=>C.distance(h,d.hex)<=5),d.hex);
+ // The depots a full-strength march was worked out with by hand (notes/evil-full-strength.md) lie close to some of these.
+ assert.ok(road.depots.filter(d=>["108,22","98,22","88,24","73,24"].some(h=>C.distance(h,d.hex)<=4)).length>=2,JSON.stringify(road.depots));
+ // Two armies, the way the old offensives went, need less.
+ assert.ok((L.supplyRoad(opening,all.slice(0,2),town,{way,rights:passage,from})?.depots.length??0)<road.depots.length)});
+
+t("the road goes up step by step: nobody is sent further than the food carried",()=>{
+ const x=list(opening,F).find(x=>x.kind==="road");assert.ok(x);const homes=s.sites.filter(d=>d.owner===F);
+ for(const b of x.bases)assert.ok(homes.some(d=>C.distance(d.hex,b.hex)<=12+13),b.hex);assert.match(x.why,/build and guard/);
+ const w=G.approve(opening,{...x},names).next,ops=C.data(w).operations;assert.equal(ops.length,x.bases.length);assert.ok(ops.every(o=>o.base&&o.members.length===1))});
+
+const hub=place(opening,Object.fromEntries(ids(F).map(id=>[id,"140,23"]))),total=armies(F).length;
+t("with no known enemy near its towns only about a tenth stays; a known one near a town keeps more there",()=>{
+ // Khazad-dûm is within reach of the armies at the western muster, with the road there built.
+ const go=open(depots(place(opening,Object.fromEntries(ids(F).map(id=>[id,"126,13"]))),F,["116,13","105,12","95,12"]),F),free=list(go,F).find(x=>x.kind==="offensive");
+ assert.ok(free,JSON.stringify(list(go,F).map(x=>x.title)));assert.ok(free.ids.length>=total*.75,free.ids.length+" of "+total);assert.match(free.why,/troops stay behind/);
+ const lindon=ids("Lindon").slice(0,2),spot="140,14",threatened=seen(place(go,Object.fromEntries(lindon.map(id=>[id,spot]))),F,Object.fromEntries(lindon.map(id=>[id,spot])),"3,001-12,000"),x=list(threatened,F);
+ assert.ok(!x.some(x=>x.kind==="offensive"&&x.ids.length>=free.ids.length),JSON.stringify(x.map(x=>[x.title,x.ids.length])))});
+
+t("enemy armies camped side by side are weighed as one",()=>{
+ const host=ids(F).slice(0,6),at=Object.fromEntries(host.map((id,i)=>[id,["80,18","80,17","81,17"][i%3]])),one=Object.fromEntries(host.slice(0,1).map(id=>[id,"80,18"]));
+ const why=(at,size)=>list(seen(place(opening,at),"Eregion",at,size),"Eregion").find(x=>["defend","attack"].includes(x.kind))?.why??"";
+ assert.match(why(one,"more than 36,000"),/about 54,000 men/);assert.match(why(at,"more than 36,000"),/about 162,000 men/)});
+
+const chain=["116,17","106,17","96,17","84,18"],cells=["79,18","80,18","80,17","81,17","79,19"],host=ids(F).slice(2),there=Object.fromEntries(host.map((id,i)=>[id,cells[i%5]])),beside=Object.fromEntries(ids("Eregion").map(id=>[id,"92,22"]));
+const front=seen(open(place(depots(opening,F,chain),{...there,...beside}),"Eregion"),"Eregion",there,"more than 36,000");
+t("a side facing an army too strong for it goes for a depot that army's food passes through",()=>{
+ const x=list(front,"Eregion").find(x=>x.kind==="cut");assert.ok(x,JSON.stringify(list(front,"Eregion").map(x=>x.title)));assert.ok(chain.includes(x.to));assert.match(x.why,/too strong to meet head on/);
+ const o=C.data(G.approve(front,x,names).next).operations[0];assert.deepEqual([o.kind,o.target.id],["attack",x.to]);
+ // Not where a second road brings the food as well, nor where the depot is known to be well guarded.
+ const guard=ids(F)[0],held=seen({...front,state:place(front,{[guard]:"96,17",[ids(F)[1]]:"84,18"}).state},"Eregion",{[guard]:"96,17",[ids(F)[1]]:"84,18"},"more than 36,000");assert.ok(!list(held,"Eregion").some(x=>x.kind==="cut"));
+ // Eregion has no report of the host: nothing to cut.
+ assert.ok(!list({...front,recon:undefined},"Eregion").some(x=>x.kind==="cut"))});
+
+t("an offensive waits a few days' march from its goal until most of it is up, then goes in",()=>{
+ const three=ids(F).slice(0,3),near="84,18",w=open(place(depots(opening,F,chain),{[three[0]]:near,[three[1]]:"96,17",[three[2]]:"96,17",...Object.fromEntries(ids("Eregion").map(id=>[id,"30,26"]))}),F);
+ const go=(at,suggested)=>{let v=C.add(place(w,at),{name:"March",kind:"attack",ids:three,target:{type:"hex",id:town},radius:0,autoLoad:true,suggested,transportEvidence:"fixture"});const far=()=>three.map(id=>C.distance(v.state.groups.find(g=>g.id===id).hex,town));v=P.run(v,{maxMonths:1,allowShort:true}).next;return far()};
+ const alone=go({},true);assert.ok(alone[0]>=6,alone.join());assert.ok(go({},false)[0]<6);
+ const all=go({[three[1]]:near,[three[2]]:near},true);assert.ok(Math.min(...all)<6,all.join())});
+
+t("a second wave does not go on alone",()=>{
+ const wave=ids(F).slice(0,2),v=C.add(open(opening,F),{name:"Follow the offensive to "+town,kind:"attack",ids:wave,target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"}),both=C.add(v,{name:"March on "+town,kind:"attack",ids:ids(F).slice(2,6),target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"});
+ const busy=w=>{const x=list(w,F);return x.some(x=>x.ids.some(id=>wave.includes(id)))};assert.ok(busy(v));assert.ok(!busy(both))});
+console.log(n+" concentration checks passed");
