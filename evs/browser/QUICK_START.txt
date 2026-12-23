@@ -112,7 +112,8 @@ says what, with a button that goes there)
    each side field everything it has up to that many points, and the rest
    wait with their armies. The setup gives the table odds next to the
    campaign's when they differ. The game is suggested by size: Strategy
-   Battle Game when neither side has more than 200 models (everyone fights),
+   Battle Game when either side has no more than 200 models (everyone fights
+   if both do),
    Lost Battles when both sides have enough soldiers for 3 counters, and War
    of the Ring in between. A War of the Ring side too small for one company
    becomes a Strategy Battle Game skirmish. The setup says why; a game you
