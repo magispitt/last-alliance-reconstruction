@@ -1,0 +1,15 @@
+{
+  "version": "v82q",
+  "entries": 40,
+  "bytes": 3826420,
+  "crc32": "bb97d9f8",
+  "sha256": "24b3b619da29d138a11ed3e8b28d4f25ef4446bb53deb7b2fa1aab57b5ec7298",
+  "sourceCommit": "575cf6c092fb93b1f3ce25f8601da46c540ae662",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82q-offline.zip 575cf6c092fb93b1f3ce25f8601da46c540ae662",
+  "changes": "Suggested orders press on after a victory (PR 97, already in v82p); full depots no longer freeze a war, stalled armies move, and the Numenorean relief lands by itself (PR 99); detachments keep their heroes (PR 100)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82p save opens and plays on; the war frozen in March 1696 on v82o goes on to a battle"
+  }
+}
