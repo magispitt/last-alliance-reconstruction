@@ -28,10 +28,14 @@ PICK A SIDE (optional)
 - An approved suggestion that can no longer be carried out, for example because
   the enemy has gone where the army may not follow, is dropped by itself, and
   the report says so. An order you gave yourself waits for you to decide.
+- "Carry out their orders without asking" lets the other sides act by themselves.
+  Continue then runs month after month until something needs you: a battle
+  anywhere, your own arrivals, sightings and hunger, or an offer made to your
+  side. One Undo takes the whole run back.
 - They look after themselves: Continue does not stop for their arrivals, sightings
   or hunger, only when they have new orders to approve. While you play one side the
-  report counts their marches; the full log and "Orders of the other sides" have
-  the details.
+  report tells what you did, and from the others only battles, wars, agreements and
+  towns taken; the full log and "Orders of the other sides" have the rest.
 - They suggest diplomacy too, a few proposals at a time. A faction facing more
   troops than it can hold off asks an ally to join the war or a neighbour for
   an alliance; one that has lost a third of its land or troops asks for peace.
@@ -127,6 +131,7 @@ says what, with a button that goes there)
    next: another skirmish, the main battle in Lost Battles (when both sides
    have enough soldiers for it), or sending one side back. For Lost Battles the computer can also play the
    battle for you.
+   "Let the computer fight it" does all three steps at once, with medium losses.
    A Lost Battles counter stands for more men the bigger the battle is, so
    that both armies fit on the board. The setup says how many it is this time.
    Each step is one Undo. "More options" holds every detailed control: exact

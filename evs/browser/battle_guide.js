@@ -32,7 +32,7 @@ function create(ui,hooks){
  const short=o=>root.EVSMapModel?.shortName?.[o]??o,sideName=owners=>list(owners.map(short));
  const commit=(...a)=>{hooks.commit(...a);top?.scrollIntoView?.({block:"start"})};
  const plain=text=>String(text).replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>names()?.groups.has(id)?army(id):id);
- let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice={SBG:1500,WotR:10000},byHand=false;
+ let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice={SBG:1500,WotR:10000},byHand=false,fight=null,record=null,settledField=false;
 // Owner 2026-12-23: the game is picked by size. Strategy Battle Game when neither side has more than this many models
 // (1:1, everyone fights), Lost Battles when both sides have enough for 3 counters, War of the Ring between. A War of the
 // Ring side that cannot form one company drops to a Strategy Battle Game skirmish. A game the player picks by hand is kept.
@@ -82,7 +82,7 @@ const SBG_MOST=200;
    // Heroes, trolls, beasts and engines. Rams have no gate to break in an open battle, so they start at 0.
    for(const t of [...g.heroes,...g.special]){const r=can.get(t.cohort),start=r?.kind==="ram"&&!walls?0:t.quantity;if(r)specials.push([x.side,t,number(fighters,bare(t.name),start,t.quantity),g.heroes.includes(t),start])}}
   if(specials.length)note(fighters,"With a points limit, heroes and beasts you change here fight exactly as entered. Those left as they are are cut to the same share as the troops, but each side keeps at least one hero.");
-  if(specials.length)note(one,"Fighting alongside the troops: "+sides.map(x=>{const mine=specials.filter(([s,,q])=>s===x.side&&Number(q.value)>0);return mine.length?label[x.side]+" with "+list(mine.slice(0,4).map(([,t,q])=>bare(t.name)+(Number(q.value)>1?" ("+count(Number(q.value))+")":"")))+(mine.length>4?" and "+(mine.length-4)+" more":""):""}).filter(Boolean).join("; ")+". Lost Battles leaves them out.");
+  if(specials.length)note(one,"Fighting alongside the troops: "+sides.map(x=>{const by=new Map();for(const [s,t,q] of specials)if(s===x.side&&Number(q.value)>0)by.set(bare(t.name),(by.get(bare(t.name))??0)+Number(q.value));const mine=[...by];return mine.length?label[x.side]+" with "+list(mine.slice(0,4).map(([t,q])=>t+(q>1?" ("+count(q)+")":"")))+(mine.length>4?" and "+(mine.length-4)+" more":""):""}).filter(Boolean).join("; ")+". Lost Battles leaves them out.");
   const mounts=sides.some(x=>x.groups.some(g=>g.special.some(y=>y.kind==="pairedMount")));let muster=null;if(mounts){muster=check(one,"Cavalry fight mounted");muster.checked=true}
   const none=details(one,"No battle: one side backs off");for(const x of sides)btn(none,"Send "+label[x.side]+" back",()=>separate(hex,"no-battle",x.side));
 
@@ -105,12 +105,15 @@ const SBG_MOST=200;
    try{const picks=lbPicks(troops.map(([side,t,x])=>({side,lotId:t.lot,quantity:Number(x.value)})).filter(p=>p.quantity>0)),m=P.brief(w,hex,{system:"LB",muster:muster?.checked??false,picks}).request?.manifest;scale.textContent=counterScale(m,label)}catch{}
    scale.hidden=!scale.textContent};
   pick.addEventListener("change",()=>{system=pick.value;byHand=true;about.textContent=GAME_NOTES[system];sizeBox.hidden=system==="LB";limit.value=String(limitFor(system));sized()});for(const [,,x] of troops)x.addEventListener("change",sized);sized();
-  const go=btn(two,"Set up the battle",()=>{
+  const start=()=>{
    const picks=troops.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return {side,lotId:t.lot,quantity:n}}).filter(p=>p.quantity);
    if(rear&&!rear.value)throw Error("Choose who is withdrawing");for(const x of sides)if(!picks.some(p=>p.side===x.side))throw Error("Nobody from "+label[x.side]+" is fighting");
    const cap=Number(limit.value);if(system!=="LB"&&(limit.value===""||!Number.isSafeInteger(cap)||cap<0))throw Error("Enter the points for each side, or 0 for the whole armies");
-   setup(hex,picks,b.restricted.length>0||!!rear||troops.some(([,t,x])=>Number(x.value)!==t.quantity),muster?.checked??false,rear?Number(rear.value):null,label,specials.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return [side+"|"+t.cohort,n]}),system==="LB"?0:cap,null,new Map(specials.map(([side,t,x,hero,start])=>[side+"|"+t.cohort,{hero,chosen:Number(x.value)!==start}])),byHand||system!==rec?"":why)});
-  go.className="primary";go.id="battle-setup";step(host,3,"What happened?","waiting");
+   setup(hex,picks,b.restricted.length>0||!!rear||troops.some(([,t,x])=>Number(x.value)!==t.quantity),muster?.checked??false,rear?Number(rear.value):null,label,specials.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return [side+"|"+t.cohort,n]}),system==="LB"?0:cap,null,new Map(specials.map(([side,t,x,hero,start])=>[side+"|"+t.cohort,{hero,chosen:Number(x.value)!==start}])),byHand||system!==rec?"":why)};
+  const go=btn(two,"Set up the battle",start);go.className="primary";go.id="battle-setup";
+  // A battle nobody wants to play: set up, fought and recorded in one go, with middling losses. Undo steps back through it.
+  const quick=btn(two,"Let the computer fight it",()=>{start();fight?.();if(settledField)record?.()});quick.id="battle-quick";quick.title="Lost Battles, played by the computer, with medium losses";const offer=()=>{quick.hidden=system!=="LB"};offer();pick.addEventListener("change",offer);
+  step(host,3,"What happened?","waiting");
  }
  // A fortress lets its defenders refuse battle.
  function shutter(host,hex){
@@ -246,11 +249,11 @@ const SBG_MOST=200;
   const s=step(host,3,"What happened?");
   if(f.scopes.length>1||f.finalized||scope.status!=="open"){note(s,"This battle has been worked on in the full desk. Finish it under More options.");return}
   const lb=scope.system==="LB",roster=lb?null:d.rosters.main;if(!lb&&!roster){note(s,"This battle still needs a roster. Build it under More options.");return}
-  let played=null;if(lb&&m.config){const {M,A,Q}=ctx().C.tactical(m.config),session=d.transcript?M.replay(d.transcript):null;
+  fight=record=null;let played=null;if(lb&&m.config){const {M,A,Q}=ctx().C.tactical(m.config),session=d.transcript?M.replay(d.transcript):null;
    if(session?.state.ended)played=M.view(session);
    else{if(counterScale(m,label))put(s,"p",counterScale(m,label));put(s,"p",session?.journal?.length?"The game on the built-in board is under way. Carry on under More options, or let the computer finish it.":"Play it on your own table and enter the result here, let the computer play both sides, or use the built-in board under More options.");
-    btn(s,session?.journal?.length?"Let the computer finish it":"Let the computer play it",()=>{const copy=M.replay(M.exportSession(session??M.create(m.config))),seed=(w.state.turn*7919+w.state.events.length*104729+copy.journal.length)>>>0;Q.auto(copy,{aiSides:[0,1],die:A.dice(seed),human:()=>null});
-     const next=ctx().C.draft(w,battle.id,{kind:"transcript",document:M.exportSession(copy)},ctx().refs),v=M.view(copy),win=v.fieldLoser===0?1:v.fieldLoser===1?0:null;commit(next,"The computer has played the battle. Check the losses, then record the result.",{title:"The battle is fought",text:(win===null?"Neither army broke. Decide who holds the field.":"Victory for "+label[win]+": "+label[1-win]+" broke and left the field.")+"\nCheck the losses in step 3, then record the result."})})}}
+    fight=()=>{const copy=M.replay(M.exportSession(session??M.create(m.config))),seed=(w.state.turn*7919+w.state.events.length*104729+copy.journal.length)>>>0;Q.auto(copy,{aiSides:[0,1],die:A.dice(seed),human:()=>null});
+     const next=ctx().C.draft(w,battle.id,{kind:"transcript",document:M.exportSession(copy)},ctx().refs),v=M.view(copy),win=v.fieldLoser===0?1:v.fieldLoser===1?0:null;commit(next,"The computer has played the battle. Check the losses, then record the result.",{title:"The battle is fought",text:(win===null?"Neither army broke. Decide who holds the field.":"Victory for "+label[win]+": "+label[1-win]+" broke and left the field.")+"\nCheck the losses in step 3, then record the result."})};btn(s,session?.journal?.length?"Let the computer finish it":"Let the computer play it",()=>fight())}}
   else if(!lb){const sheet=details(s,"Setup sheet to print");setupPacket(sheet,d,roster)}
   const source=roster??{lines:[],residuals:m.components.filter(c=>c.scope==="main").map(c=>({componentId:c.id,quantity:c.quantity}))},tot=R().totals(m,source),won=played?(played.fieldLoser===0?1:played.fieldLoser===1?0:null):null;
   let held=null;if(won===null)held=select(s,"Who held the field?",[["","Choose"],...label.map((x,i)=>[String(i),x]),["none","Nobody: both sides stay"]]);else put(s,"p","Victory for "+label[won]+": "+label[1-won]+" broke and left the field.");
@@ -273,7 +276,7 @@ const SBG_MOST=200;
   const waiting=lb?0:ready(battle.groups),skirmish=waiting*20>tot[0].personnel+tot[1].personnel;
   if(skirmish)note(s,"Only detachments fought ("+people(tot[0].personnel+tot[1].personnel)+"; "+people(waiting)+" wait with their armies). The result settles this skirmish only: the losses count, the armies still face each other, and you then choose what happens next.");
   const after=check(s,"The losing side falls back afterwards");after.checked=!skirmish;if(skirmish)after.parentElement&&(after.parentElement.hidden=true);
-  const go=btn(s,"Record the result",()=>{
+  settledField=won!==null;record=()=>{
    if(held&&held.value==="")throw Error("Choose who held the field");const field=won!==null?won:held.value==="none"?null:Number(held.value),{C,ledger,refs}=ctx(),estimate=policy&&policy.value!=="own"?policy.value:null;
    const totals=inputs.map((x,i)=>{const left={...tot[i]};return Object.fromEntries(Object.entries(x).map(([k,[input,domain,text]])=>{const v=Number(input.value);if(input.value===""||!Number.isFinite(v)||v<0||rates.value==="percent"&&v>100||rates.value==="number"&&!Number.isInteger(v))throw Error("Check the number for "+label[i]+" "+text);
     let n=amount(i,domain,v);if(n===left[domain]+1&&rates.value==="percent")n--;if(n>left[domain])throw Error(label[i]+" cannot lose more than it had");left[domain]-=n;return [k,n]}))});
@@ -293,7 +296,7 @@ const SBG_MOST=200;
    const apart=separateAgain(next);next=apart.next;
    const rule=root.EVSLogistics?.recovery?.(next),loss=i=>{const t=[["dead","killed"],["wounded","wounded"],["captured","captured"],["missing","missing"]].map(([k,n])=>[sum(i,k,"personnel"),n]).filter(x=>x[0]).map(([n,k])=>count(n)+" "+k),away=sum(i,"regrouping","personnel");return label[i]+(t.length?" lost "+list(t)+" of ":" lost nobody of ")+people(tot[i].personnel??0)+"."+(away?" Another "+count(away)+" are scattered"+(rule?.auto?" and rejoin after "+people(rule.scattered,"full month","full months")+" with food.":"."):"")};
    again=null;commit(next,skirmish?"Skirmish recorded. Now choose what happens next.":"Battle recorded. "+(back||"Both sides are still there."),{title:skirmish?field===null?"A skirmish without a winner":label[field]+" won the skirmish":field===null?"A battle without a winner":"Victory for "+label[field],text:[field===null?"Nobody left the field at "+place(battle.hex)+".":label[field]+" held the field at "+place(battle.hex)+".",loss(0),loss(1),back,apart.text].filter(Boolean).join("\n"),log:"Battle "+battle.id+" recorded and settled once.\n"+log});
-  });go.className="primary";go.id="battle-record";
+  };const go=btn(s,"Record the result",()=>record());go.className="primary";go.id="battle-record";
   btn(s,"Cancel this battle",()=>commit(E.order(w,{kind:"cancel-battle",battleId:battle.id}),"The battle setup is cancelled. The armies are still facing each other."));
  }
  function render(host,workspace,{battles,activeId,contacts,location}){
