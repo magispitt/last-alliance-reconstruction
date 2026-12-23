@@ -24,6 +24,7 @@ function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[]}={}){
   else if(e.kind==="freight")freight+=e.quantity??0;
   else if(["load","train-load"].includes(e.kind))loaded.add(e.group);
   else if(e.kind==="relation")other.push({hostile:short(e.a)+" and "+short(e.b)+" are at war.",allied:short(e.a)+" and "+short(e.b)+" are allied.",neutral:short(e.a)+" and "+short(e.b)+" are neutral."}[e.relation]);
+  else if(e.kind==="permission"&&quiet.has(e.actor))continue;
   else if(e.kind==="permission")other.push(e.transit?short(e.actor)+" may cross the land of "+short(e.owner)+(e.supply?" and use the supplies there":"")+".":short(e.actor)+" may no longer cross the land of "+short(e.owner)+".");
   else if(e.kind==="diplomacy")other.push(root.EVSDiplomacy?.describe?.(e)??"A diplomatic decision was recorded.");
   else if(e.kind==="depot")other.push("A new depot stands at "+n.place(sites.get(e.site??e.id)?.hex??e.hex??before.get(e.group)?.hex)+".");

@@ -28,6 +28,10 @@ PICK A SIDE (optional)
 - An approved suggestion that can no longer be carried out, for example because
   the enemy has gone where the army may not follow, is dropped by itself, and
   the report says so. An order you gave yourself waits for you to decide.
+- "Carry out their orders without asking" lets the other sides act by themselves.
+  Continue then runs month after month until something needs you: a battle
+  anywhere, your own arrivals, sightings and hunger, or an offer made to your
+  side. One Undo takes the whole run back.
 - They look after themselves: Continue does not stop for their arrivals, sightings
   or hunger, only when they have new orders to approve. While you play one side the
   report counts their marches; the full log and "Orders of the other sides" have
