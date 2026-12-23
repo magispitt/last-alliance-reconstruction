@@ -132,6 +132,8 @@ says what, with a button that goes there)
    have enough soldiers for it), or sending one side back. For Lost Battles the computer can also play the
    battle for you.
    "Let the computer fight it" does all three steps at once, with medium losses.
+   Each new campaign has its own dice, so two campaigns can turn out differently. Undoing a battle and letting the
+   computer fight it again in the same position gives the same result.
    A Lost Battles counter stands for more men the bigger the battle is, so
    that both armies fit on the board. The setup says how many it is this time.
    Each step is one Undo. "More options" holds every detailed control: exact

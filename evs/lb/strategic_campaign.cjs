@@ -416,6 +416,11 @@ function applyOrder(s,ledger,refs,e){
  }
  // The share of its output a captured settlement gives its new owner (economic_allocation_p02e.cjs).
  // Forward depots setting: on for new campaigns, off (absent) in older ones until the referee turns it on.
+ // The dice of this campaign: scouting and battles played by the computer follow from this number and the position, so
+ // two campaigns differ, while undoing and repeating a step gives the same answer. Older campaigns have none.
+ case "campaign-dice":{
+  live();ok(t.turn===0&&t.dice===undefined&&pos(e.seed)&&e.seed<=4294967295&&txt(e.evidence),"the campaign's dice are set once, at the start, with a whole number");t.dice=e.seed;break
+ }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break
