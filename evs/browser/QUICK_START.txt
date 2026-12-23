@@ -93,7 +93,9 @@ says what, with a button that goes there)
    does the rest, including the table roster. War of the Ring and Strategy
    Battle Game are played 1:1 (one model is one soldier): "Points for the
    larger side" (700 to start, 0 for whole armies) sends the same share of
-   each side as a detachment, and the rest wait with their armies. Each side
+   each side as a detachment, and the rest wait with their armies. No side
+   fields less than a quarter of the limit, so a very uneven battle is still
+   a game (at most 4 to 1 by points on the table). Each side
    keeps at least one hero; heroes and beasts you change under "Change who
    fights" come exactly as entered, and the setup says if they take a side
    over the limit.
