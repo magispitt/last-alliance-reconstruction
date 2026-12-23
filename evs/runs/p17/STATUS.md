@@ -1,6 +1,14 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82y** — `evs/releases/EVS-v82y-offline.zip`
+**Current release: v82z** — `evs/releases/EVS-v82z-offline.zip`
+- sha256 `8b8cdeb8f2d9343bd79f97f0d1e086fd082184e1751712152a308d0c227379d5`
+- built from afce677
+- "Play it on the board" plays a whole Lost Battles game in the campaign, against the computer or with both sides by hand. It can be left and taken up again.
+- The ground, camps, surprise, hunger, generals, heroes, creatures and engines come from the campaign, for every faction, also when the computer plays the battle. "Change the battlefield" alters the weather, first move and ground.
+- Very uneven battles use a scale both sides can play.
+- Orc and Easterling troops are named for the soldiers instead of "Taskmaster" and "Dragon Knight".
+
+**Previous release: v82y** — `evs/releases/EVS-v82y-offline.zip`
 - sha256 `742ab52b8d148e96231631a7ece87b83d9c37e711fe5e3ee6fb9ba672dc49ad1`
 - built from 1194bd3
 - A beaten army with nowhere to fall back slips away to the nearest place its side or an ally holds, within a month's march. It loses 10% per 100 km on the way and arrives scattered. If no such place is in reach, it is taken prisoner. The report says so.

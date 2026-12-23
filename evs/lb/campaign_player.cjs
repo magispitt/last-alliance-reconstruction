@@ -70,7 +70,7 @@ function battleOrder(w,ledger,refs,request,groups,componentGroups,musterEvidence
  // Full engine dry run, not a second independent availability rule.
  let trial=order(w,ledger,refs,input);return {input,manifest:m,trial}
 }
-function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",maxDistortion=.2,muster=false,config}={}){
+function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",maxDistortion=.2,muster=false,config,scenario=null}={}){
  ledger=Grades.forCampaign(ledger,w.state);
  let ordinary=[],mapping=new Map(),s=w.state;ok(["LB","SBG","WotR"].includes(system),"unknown battle system");
  for(let x of selected){let l=lot(s,x.lotId),c=l&&find(s.roster.cohorts,l.cohortId);ok(l&&l.status==="ready"&&l.place?.startsWith("group:")&&c.kind==="ordinary"&&!c.roleStockId&&nat(x.quantity)&&x.quantity>0&&x.quantity<=l.quantity&&[0,1].includes(x.side),"ordinary guided selection requires ready ordinary lot");
@@ -82,12 +82,25 @@ function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",
  if(system==="LB"){
   let reservation={id,day:s.day,location:hex,reason:"Manual ordinary battle",commitments:ordinary},scale={M,rounding,maxDistortion},base=K.reserve(K.create(ledger,{assumption:"Preview only",day:s.day}),reservation);
   allocation=K.allocate(base,id,scale);ok(allocation.eligible,"LB minimum not met; change scale or use tabletop");
-  request={system,reservation,scale,config:config??{startTurn:1,AL:4,units:allocation.units}}
+  request={system,reservation,scale,config:config??{startTurn:1,AL:4,units:allocation.units}};
  }
  request.lotPicks=selected.map(x=>({lotId:x.lotId,quantity:x.quantity}));
+ // A full scenario: the campaign's ground, conditions, generals, heroes, creatures and engines (battle_scenario.cjs).
+ let scene=null;
+ if(scenario){ok(system==="LB"&&!config,"a scenario belongs to a Lost Battles request without its own configuration");
+  let V=require("./battle_scenario.cjs"),lots=[],assets=new Map(),names=scenario.names??{};
+  for(let x of scenario.lots??[]){let l=lot(s,x.lotId),c=l&&find(s.roster.cohorts,l.cohortId);ok(l?.status==="ready"&&l.place?.startsWith("group:")&&group(s,l.place.slice(6))?.hex===hex&&nat(x.quantity)&&x.quantity>0&&x.quantity<=l.quantity&&[0,1].includes(x.side)&&!c.roleStockId&&c.kind!=="ordinary","scenario assets must be ready beside the armies");
+   let g=l.place.slice(6),a=assets.get(c.stockId);if(!a)assets.set(c.stockId,a={side:x.side,stockId:c.stockId,quantity:0,group:g,name:names[c.id],...(c.kind==="draft"?{draft:c.faction}:{})});
+   ok(a.side===x.side&&a.group===g,"one source stock per group in guided request; merge groups first");a.quantity+=x.quantity;lots.push({...x,stockId:c.stockId})}
+  scene=V.plan({...scenario,ledger,M,units:allocation.units,membership:allocation.membership,assets:[...assets.values()]});
+  let used=new Map((scene.specialRequest?.commitments??[]).map(c=>[c.stockId,c.quantity]));for(let d of Object.values(scene.options.draftTeams??{}))used.set(d.stockId,(used.get(d.stockId)??0)+d.quantity);
+  for(let x of lots){let n=Math.min(used.get(x.stockId)??0,x.quantity);if(n){used.set(x.stockId,used.get(x.stockId)-n);request.lotPicks.push({lotId:x.lotId,quantity:n})}}
+  for(let [id,a] of assets)if(!mapping.has(id))mapping.set(id,a.group);
+  request={...request,config:scene.config,...(scene.specialRequest?{specialRequest:scene.specialRequest,options:scene.options}:{})}
+ }
  let m=U.buildManifest(ledger,request),componentGroups={};
  for(let c of m.components){let g=mapping.get(c.stockId);if(c.riderComponent)g=componentGroups[c.riderComponent];ok(g,"guided component mapping failed");componentGroups[c.id]=g}
- return {request,allocation,manifest:m,componentGroups,groups:[...new Set(mapping.values())]}
+ return {request,allocation,manifest:m,componentGroups,groups:[...new Set(mapping.values())],...(scene?{scene}:{})}
 }
 // Guided local tabletop selection, including embedded roles, named heroes
 // and standalone creatures. Multipart companion membership is explicit.

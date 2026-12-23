@@ -1,0 +1,14 @@
+{
+  "version": "v82z",
+  "entries": 41,
+  "bytes": 4008112,
+  "crc32": "a085eb45",
+  "sha256": "8b8cdeb8f2d9343bd79f97f0d1e086fd082184e1751712152a308d0c227379d5",
+  "sourceCommit": "afce6775bb8e410cfce229e41f7a4eedc7fdd82f",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82z-offline.zip afce6775bb8e410cfce229e41f7a4eedc7fdd82f",
+  "changes": "Whole Lost Battles games on a click-to-play board, with ground, generals, heroes, creatures and engines from the campaign (PR 134)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "otherBrowserPlaytests": "a campaign battle set up, played on the board, left, resumed and recorded from the unpacked release"
+  }
+}
