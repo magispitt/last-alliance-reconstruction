@@ -92,12 +92,45 @@ function homeward(w,g){
 const stepBack=(w,g)=>{const p=C.plan(w.state,g,{kind:"withdraw",target:{type:"hex",id:homeward(w,g)},radius:0,autoLoad:true});assert(p.retreat,g.id+": "+(p.problem??"no safe hex to step back to")+"; the referee must rule");return p};
 // Each army falls back and its orders are paused. The armies of one people keep together: the others follow the first
 // where they can.
+// A beaten army with no hex to fall back to (owner 2026-12-23): its survivors slip away to the nearest place its side or
+// an ally holds within a month's march, or, with none in reach, surrender to the enemy army on the field.
+function refuge(w,g){const s=w.state,SS=S(),rel=(a,b)=>SS.relation(s,a,b),foe=x=>SS.present(s,x)&&rel(g.owner,x.owner)==="hostile";
+ return s.sites.filter(d=>(d.owner===g.owner||d.owner===g.command||rel(g.owner,d.owner)==="allied")&&d.hex!==g.hex&&C.distance(g.hex,d.hex)<=s.rules.movement&&!s.sieges.some(z=>z.status==="active"&&z.site===d.id)&&!s.groups.some(x=>x.hex===d.hex&&foe(x)))
+  .sort((a,b)=>C.distance(g.hex,a.hex)-C.distance(g.hex,b.hex)||a.id.localeCompare(b.id))[0]??null}
+function strongest(w,list){const SS=S();return list.slice().sort((a,b)=>SS.demand(w.state,b)-SS.demand(w.state,a)||a.id.localeCompare(b.id))[0]??null}
+function flee(w,g,why){const s=w.state,SS=S(),d=refuge(w,g);
+ if(d)return {next:E.order(w,{kind:"scatter",group:g.id,to:d.hex,evidence:why,reason:why}),text:g.id+" has nowhere to fall back; its survivors slip away to "+d.hex+", some lost on the way"};
+ const to=strongest(w,s.groups.filter(x=>x.hex===g.hex&&SS.present(s,x)&&SS.relation(s,g.owner,x.owner)==="hostile"));assert(to,g.id+": no safe hex to step back to");
+ return {next:E.order(w,{kind:"capitulate",group:g.id,to:to.id,evidence:why,reason:why}),text:g.id+" has nowhere to fall back and no place of its own in reach; it surrenders to "+to.owner}}
+// A people with no town left (owner 2026-12-23). Its armies join an ally that still holds one, which then feeds and
+// commands them until one of its towns is freed. With no ally it makes one last attempt on its nearest lost town,
+// whatever the odds; if that fails or none can be reached, each army surrenders to the nearest enemy before it starves.
+const LAST_DAYS=15; // gameplay parameter: an army with less carried food than this and no attack under way gives in
+function townless(w,f){const s=w.state,SS=S();if(!SS.townless(s,f))return null;const gs=s.groups.filter(g=>g.owner===f&&!g.command&&SS.present(s,g));if(!gs.length)return null;
+ const rel=b=>SS.relation(s,f,b),near=hex=>Math.min(...gs.map(g=>C.distance(g.hex,hex)));
+ const ally=s.factions.filter(a=>a!==f&&rel(a)==="allied"&&!SS.townless(s,a)).map(a=>({a,d:Math.min(...s.sites.filter(d=>d.owner===a).map(d=>near(d.hex)))})).sort((x,y)=>x.d-y.d||x.a.localeCompare(y.a))[0]?.a??null;
+ const town=(s.genesis.sites??[]).filter(d=>d.owner===f&&d.production>0).map(d=>by(s.sites,d.id)).filter(d=>d&&rel(d.owner)==="hostile").sort((a,b)=>near(a.hex)-near(b.hex)||a.id.localeCompare(b.id))[0]??null;
+ const tried=town&&C.data(w).operations.find(o=>o.name==="Last stand: "+town.id);return {faction:f,groups:gs,ally,town,tried}}
+function joinAlly(w,f,ally){let next=w;for(const g of w.state.groups.filter(g=>g.owner===f&&!g.command&&S().present(w.state,g)))next=E.order(next,{kind:"join-ally",group:g.id,ally,evidence:f+" holds no town; its armies join "+ally,reason:"No town left"});return next}
+function giveIn(w,g){const s=w.state,SS=S(),to=s.groups.filter(x=>SS.present(s,x)&&SS.relation(s,g.owner,x.owner)==="hostile").sort((a,b)=>C.distance(g.hex,a.hex)-C.distance(g.hex,b.hex)||a.id.localeCompare(b.id))[0];
+ return to?{next:E.order(w,{kind:"capitulate",group:g.id,to:to.id,evidence:g.owner+" holds no town and its army is running out of food",reason:"Surrender before starving"}),to}:null}
+// Each month: factions on suggested orders act by themselves; a people the player runs is told once, when it loses its last town.
+function homeless(w,before,others){let next=w;const text=[];
+ for(const f of w.state.factions){const x=townless(next,f);if(!x)continue;const auto=!!others?.(f),fresh=!S().townless(before.state,f);
+  if(!auto){if(fresh)text.push(f+" holds no town now. "+(x.ally?"Its armies can join "+x.ally+" (army panel).":x.town?"It has no ally: it can try to retake "+x.town.id+", or surrender (army panel).":"It has no ally and no town to retake: its armies can surrender (army panel)."));continue}
+  if(x.ally){next=joinAlly(next,f,x.ally);text.push(f+" holds no town now; its armies join "+x.ally+", which feeds and commands them.");continue}
+  if(x.town&&!x.tried){next=C.add(next,{name:"Last stand: "+x.town.id,kind:"attack",ids:x.groups.map(g=>g.id),target:{type:"hex",id:x.town.hex},radius:0,autoLoad:true,suggested:true,anywhere:true});text.push(f+" holds no town and has no ally; its armies try to retake "+x.town.id+", whatever the odds.");continue}
+  // Once the attempt has failed or no town can be reached, each army gives in when its food runs low.
+  for(const g of x.groups){const n=by(next.state.groups,g.id);if(!n||n.stock>=S().demand(next.state,n)*LAST_DAYS)continue;const r=giveIn(next,n);if(r){next=r.next;text.push(g.id+" of "+f+" surrenders to "+r.to.owner+" before it starves.")}}}
+ return {next,text}}
 function fallBack(w,ids,why,moved=[]){
  let next=w;const led=new Map();
  for(const gid of ids){
   const g=by(next.state.groups,gid),go=to=>E.order(next,{kind:"retreat",group:gid,to,reason:why(gid)});let to=led.get(g.owner),then=null;
   if(to)try{then=go(to)}catch{}
-  if(!then){to=stepBack(next,g).retreat;then=go(to)}
+  if(!then){let p=null;try{p=stepBack(next,g)}catch{}
+   if(!p?.retreat){const f=flee(next,g,why(gid));next=f.next;moved.push(f.text);for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true);continue}
+   to=p.retreat;then=go(to)}
   next=then;led.set(g.owner,to);moved.push(gid+" to "+to);
   for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true)}
  return next;
@@ -384,6 +417,7 @@ const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused)
   for(const o of C.data(cur).operations.filter(o=>!o.paused))arrivedBefore.set(o.id,status(cur,o)?.arrived??0);
   const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!hungry.has(g.id)&&!quiet(g.id)):[];if(starved.length){event={kind:"shortage",text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
   event=landed(cur,before.state.events.length);if(event)break;
+  {const h=homeless(cur,before,others);cur=h.next;if(h.text.length){event={kind:"townless",text:h.text.join(" ")};break}}
   if(waitsOffshore(cur).length){event={kind:"landing",text:"The relief from overseas cannot land: the enemy holds every landing place. It waits offshore and lands as soon as one is free."};break}
   // A faction handed over to suggested orders has something new to propose.
   if(pause){event=pause(cur);if(event)break}
@@ -809,5 +843,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

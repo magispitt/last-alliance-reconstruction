@@ -1318,6 +1318,9 @@ function constructionFriend(s,actor,owner){return actor===owner||forwardOnEnemy(
 const hostile=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="hostile";
 const friendly=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="allied";
 // Explicit neutral supply access permits manual transfers; automatic monthly draws remain allied-only.
+// A faction with no settlement that produces food left (owner 2026-12-23). Its armies may join an ally, which then commands
+// them (g.command), until one of its towns is freed; or, with no ally, surrender to an enemy rather than starve.
+const townless=(s,f)=>!s.sites.some(d=>d.owner===f&&d.production>0);
 const supplyFriend=(s,a,b)=>friendly(s,a,b)||a!==null&&b!==null&&!hostile(s,a,b)&&s.permissions.some(p=>p.actor===a&&p.owner===b&&p.supply);
 function access(s,a,h,freight=false){return h.owner===a||friendly(s,a,h.owner)||h.owner===null&&!freight||!freight&&hostile(s,a,h.owner)||s.permissions.some(p=>p.actor===a&&p.owner===h.owner&&(freight?p.supply:p.transit))}
 function lotsAt(s,p){let a=s.roster.lots;if(!trustedFrozen.has(a))return a.filter(l=>l.place===p);let m=places.get(a);if(!m){m=new Map();for(let l of a){let v=m.get(l.place)??[];v.push(l);m.set(l.place,v)}places.set(a,m)}return m.get(p)??[]}
@@ -1392,7 +1395,7 @@ function validate(s){
  let hexSignature=JSON.stringify([s.factions,Object.keys(s.rules.terrainCost).sort()]);if(verifiedHexes.get(s.hexes)!==hexSignature){ok(Array.isArray(s.hexes)&&new Set(s.hexes.map(h=>h.id)).size===s.hexes.length&&s.hexes.every(h=>txt(h.id)),"duplicate strategic identity");ok(s.hexes.every(h=>Number.isSafeInteger(h.q)&&Number.isSafeInteger(h.r)&&h.id===hexId(h.q,h.r)&&Object.hasOwn(s.rules.terrainCost,h.terrain)&&(h.owner===null||s.factions.includes(h.owner))),"invalid hex");if(trustedFrozen.has(s.hexes))verifiedHexes.set(s.hexes,hexSignature)}
  const hexBy=ix(s.hexes),groupBy=new Map(s.groups.map(g=>[g.id,g])),siteBy=new Map(s.sites.map(d=>[d.id,d]));
  ok(s.sites.every(d=>hexBy.has(d.hex)&&nat(d.stock)&&nat(d.capacity)&&d.stock<=d.capacity&&nat(d.production)&&nat(d.recruitCap)&&nat(d.recruited)&&d.recruited<=d.recruitCap&&nat(d.fort)&&d.owner===hexBy.get(d.hex).owner&&txt(d.owner))&&new Set(s.sites.map(d=>d.hex)).size===s.sites.length,"invalid site");
- ok(s.groups.every(g=>hexBy.has(g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays&&(g.clock===undefined||nat(g.clock)&&g.clock>=g.marchDays&&g.clock<=s.rules.monthDays)&&(g.hungry===undefined||nat(g.hungry)&&g.hungry<=s.rules.monthDays)),"invalid group");
+ ok(s.groups.every(g=>hexBy.has(g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays&&(g.clock===undefined||nat(g.clock)&&g.clock>=g.marchDays&&g.clock<=s.rules.monthDays)&&(g.hungry===undefined||nat(g.hungry)&&g.hungry<=s.rules.monthDays)&&(g.command===undefined||g.command!==g.owner&&s.factions.includes(g.command))),"invalid group");
  ok(s.relations.every(x=>validRelation(s,x))&&new Set(s.relations.map(x=>[x.a,x.b].sort().join("|"))).size===s.relations.length,"invalid relations");
  let permissionSignature=JSON.stringify(s.factions);if(verifiedPermissions.get(s.permissions)!==permissionSignature){ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"&&(p.construction===undefined||typeof p.construction==="boolean"&&(!p.construction||p.transit&&p.supply))),"invalid permissions");if(trustedFrozen.has(s.permissions))verifiedPermissions.set(s.permissions,permissionSignature)}
  for(let l of s.roster.lots.filter(l=>l.place)){let p=l.place.startsWith("group:")?groupBy.get(l.place.slice(6)):l.place.startsWith("site:")?siteBy.get(l.place.slice(5)):l.place.startsWith("field:")?hexBy.get(l.place.slice(6)):null;ok(p,"orphan physical location");if(l.place.startsWith("group:"))ok(p.owner===(l.status==="captured"?l.custodian:l.owner),"group custody/owner mismatch");if(l.status==="committed")ok(l.place.startsWith("group:")||l.place.startsWith("site:"),"committed outside physical formation")}
@@ -1719,6 +1722,35 @@ function applyOrder(s,ledger,refs,e){
   live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&combatReady(t,g)&&hostile(t,g.owner,d.owner)&&!d.fort&&!d.production&&!d.recruitCap&&txt(e.evidence)&&!t.groups.some(x=>x.hex===d.hex&&present(t,x)&&hostile(t,g.owner,x.owner)),"only an undefended supply depot can be burnt");
   t.food.discarded+=d.stock;d.stock=0;break
  }
+ case "join-ally":{
+  live();let g=getG(e.group);ok(txt(e.evidence),"joining an ally needs a reason");
+  if(e.ally===null){delete g.command;break}
+  ok(townless(t,g.owner)&&e.ally!==g.owner&&friendly(t,g.owner,e.ally)&&!townless(t,e.ally)&&present(t,g),"only an army whose people hold no town can join an ally that still holds one");g.command=e.ally;break
+ }
+ // A beaten army with no hex to fall back to slips away in small groups to the nearest place its own side or an ally
+ // holds, within a month's march (owner 2026-12-23). Some are lost on the way, at the supply trains' rate per 100 km
+ // (10% where trains are off); the rest arrive scattered and recover as scattered troops do. Engines are left behind.
+ case "scatter":{
+  live();let g=getG(e.group),to=t.sites.find(d=>d.hex===e.to),from=H(t,g.hex),at=H(t,e.to);
+  ok(txt(e.evidence)&&to&&at&&(to.owner===g.owner||to.owner===g.command||friendly(t,g.owner,to.owner))&&t.groups.some(x=>x.hex===g.hex&&present(t,x)&&hostile(t,g.owner,x.owner))&&!t.groups.some(x=>x.hex===at.id&&present(t,x)&&hostile(t,g.owner,x.owner))&&!t.sieges.some(z=>z.status==="active"&&z.site===to.id)&&dist(from,at)<=t.rules.movement&&!t.engagements.some(x=>x.status==="reserved"&&x.groups.includes(g.id)),"a beaten army can only scatter to a place its side or an ally holds, within a month's march");
+  const rate=t.trains?.lossPermillePer100km??100,lost=Math.min(1000,Math.round(rate*dist(from,at)*METRES_PER_HEX/100000)),moves=[];
+  for(const l of groupLots(t,g.id)){const c=C(t,l.cohortId);if(c.kind==="administrative"||c.domain==="nonfield")continue;
+   if(c.domain==="hardware"){if(["ready","damaged"].includes(l.status))moves.push({lotId:l.id,quantity:l.quantity,to:"destroyed"});continue}
+   if(!["ready","regrouping","wounded"].includes(l.status))continue;const n=Math.floor(l.quantity*lost/1000);if(n)moves.push({lotId:l.id,quantity:n,to:"missing"});
+   if(l.status==="ready"&&l.quantity>n)moves.push({lotId:l.id,quantity:l.quantity-n,to:"regrouping"})}
+  if(moves.length)event("move",{moves,evidence:e.evidence});
+  // Small groups carry only what they can: the food goes with them, as far as it lasts.
+  g.hex=at.id;g.spent=t.rules.movement;g.marchDays=t.rules.monthDays;if(g.clock!==undefined)g.clock=t.rules.monthDays;siegeCleanup();break
+ }
+ case "capitulate":{
+  live();let g=getG(e.group),to=getG(e.to);ok((townless(t,g.owner)||to.hex===g.hex)&&hostile(t,g.owner,to.owner)&&present(t,to)&&txt(e.evidence)&&!t.engagements.some(x=>x.status==="reserved"&&x.groups.includes(g.id)),"an army surrenders to an enemy army on its own hex, or to any enemy army once its people hold no town");
+  const lots=groupLots(t,g.id).filter(l=>["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative");ok(lots.length,"nobody left to surrender");
+  let rid=key("strategy",e.id,seq);event("surrender",{moves:lots.map(l=>({lotId:l.id,quantity:l.quantity,custodian:to.owner})),evidence:e.evidence});
+  place(lots.map((l,i)=>({lotId:L(t,key(rid,i)).id,quantity:l.quantity,place:groupPlace(to.id)})));
+  // The food they carried goes to the captors as far as they can carry it; the rest is left behind and lost.
+  const keep=Math.min(g.stock,to.capacity-to.stock);to.stock+=keep;t.food.discarded+=g.stock-keep;g.stock=0;
+  if(!groupLots(t,g.id).length)t.groups=t.groups.filter(x=>x.id!==g.id);else delete g.command;break
+ }
  case "captured-output":{
   live();ok(t.military&&e.policy===Military.CAPTURED_POLICY&&nat(e.permille)&&e.permille<=1000&&txt(e.evidence),"captured settlement output needs an opening with settlement accounts, a share of 0-1000 per thousand and the owner's decision");
   Military.setCaptured(t,e.permille);break
@@ -1794,7 +1826,7 @@ function applyOrder(s,ledger,refs,e){
   // A freed settlement goes straight back to the ally who held it at the start. Written in the order, so that campaigns
   // from before this rule replay as they were.
   ok(e.returnTo===undefined||e.returnTo!==null&&e.returnTo===freedFor(t,g.owner,d),"a settlement goes back only to the captor's ally who held it when the war began");
-  const holder=e.returnTo??g.owner;changeHands(t,d.hex,holder);d.owner=holder;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
+  const holder=e.returnTo??g.owner;changeHands(t,d.hex,holder);d.owner=holder;for(const x of t.groups)if(x.owner===holder&&x.command)delete x.command;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
  }
  case "battle":{
   live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
@@ -1920,7 +1952,7 @@ function journal(ledger,refs,genesis,events){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={lightly,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();

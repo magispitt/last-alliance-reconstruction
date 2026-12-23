@@ -1,0 +1,39 @@
+"use strict";
+// Fights too small for Lost Battles are Warhammer fights: the desk says so and can estimate them, and fights between
+// sides nobody plays can be estimated while the campaign runs on. An estimate is recorded like any other battle.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","report_text.js","battle_guide.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,P=root.EVSPlay,S=E.context().S,ui_src=fs.readFileSync(path.join(__dirname,"battle_ui.js"),"utf8");
+const autoPlan=new Function("E","ctx",ui_src.slice(ui_src.indexOf(" function autoPlan("),ui_src.indexOf(" function packing("))+"return autoPlan")(E,()=>E.context());
+let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const opening=E.open("p02f-v5"),hex="90,20",mordor="p02b-home-27-001",lindon="p02b-home-20-001",spare={Mordor:"p02b-home-27-006",Lindon:"p02b-home-20-002"},co=new Map(opening.state.roster.cohorts.map(c=>[c.id,c]));
+// Both may cross the land around, so that the loser has a way back.
+const start=[...new Set(opening.state.hexes.filter(h=>root.EVSCommand.distance(h.id,hex)<=1&&h.owner).map(h=>h.owner))].filter(o=>!["Mordor","Lindon"].includes(o)).flatMap(owner=>["Mordor","Lindon"].map(actor=>({kind:"permission",actor,owner,transit:true,supply:false,evidence:"estimate regression",reason:"estimate regression"}))).reduce((w,e)=>E.order(w,e),opening);
+// Two armies face each other with only so many of each ordinary troop type; everyone else is moved to another army of theirs.
+const met=(m,l)=>{const s=JSON.parse(JSON.stringify(start.state)),extra=[];s.groups=s.groups.map(g=>[mordor,lindon].includes(g.id)?{...g,hex}:g);
+ for(const x of s.roster.lots)for(const [id,most,to] of [[mordor,m,spare.Mordor],[lindon,l,spare.Lindon]])if(x.place==="group:"+id){const keep=Math.min(x.quantity,co.get(x.cohortId).kind==="ordinary"?most:1);if(x.quantity>keep)extra.push({...x,id:x.id+"#elsewhere",quantity:x.quantity-keep,place:"group:"+to});x.quantity=keep}
+ s.roster.lots.push(...extra);return {...start,state:s}};
+const facing=(m,l)=>P.settleEncounter(met(m,l),hex,{override:{id:"pitched-battle"},reason:"Both sides fight"}).next;
+const node=(tag,text)=>({tag,textContent:text??"",children:[],on:{},value:"",checked:false,hidden:false,append(...x){this.children.push(...x)},addEventListener(k,f){(this.on[k]??=[]).push(f)}});
+const put=(h,tag,text)=>{const x=node(tag,text);h.children.push(x);return x},all=h=>h.children.flatMap(c=>[c,...all(c)]);
+const ui={put,btn:(h,s,f)=>Object.assign(put(h,"button",s),{click:f}),number:(h,l,v)=>Object.assign(put(h,"input",l),{value:String(v)}),select:(h,l,o,v)=>Object.assign(put(h,"select",l),{value:String(v??o[0]?.[0]??"")}),check:(h,l)=>put(h,"input",l),details:(h,l)=>put(h,"details",l),autoPlan,setupPacket(){}};
+let w=null,said=null,opened=0;const guide=root.EVSBattleGuide.create(ui,{commit:(next,m,r)=>{w=next;said=r},open(){opened++},names:()=>root.EVSMapModel.make(w??start,S),rerender(){}});
+const show=()=>{const h=node("div");guide.render(h,w,{battles:w.state.engagements.filter(e=>e.status==="reserved"),activeId:null,contacts:P.contacts(w),location:null});return all(h)};
+const people=(w,f)=>w.state.roster.lots.reduce((n,l)=>n+(l.owner===f&&co.get(l.cohortId)?.domain==="personnel"?l.quantity:0),0);
+t("a small fight is shown as a Warhammer fight with models and points, and can be estimated",()=>{
+ w=facing(60,60);const before=w,x=show(),text=x.map(y=>y.textContent).join("\n");assert.match(text,/This is a Warhammer fight: (War of the Ring|Strategy Battle Game)/);assert.match(text,/Lindon: [\d,]+ models, [\d,]+ points/);assert.equal(w,before,"looking changes nothing");
+ x.find(y=>y.id==="battle-estimate").click();assert.match(said.title,/^Estimated: victory for/);assert.match(said.text,/estimated, not played/);assert.match(said.text,/Undo takes it back/);
+ assert.equal(P.contacts(w).length,0,"the loser falls back");assert.equal(w.state.engagements.at(-1).status,"settled");assert.equal(opened,0);
+ for(const f of ["Mordor","Lindon"])assert.equal(people(w,f),people(before,f),"every soldier is accounted for");
+ const lost=w.state.roster.battles.at(-1).settlement.components.reduce((n,c)=>n+(c.domain==="personnel"?c.counts.dead:0),0);assert.ok(lost>0)});
+t("the same fight always gets the same estimate, and the stronger side wins more often",()=>{
+ const x=facing(60,60);assert.equal(JSON.stringify(guide.estimate(x,hex).next.state),JSON.stringify(guide.estimate(x,hex).next.state));
+ const wins=[0,0];for(let dice=1;dice<=12;dice++){const r=guide.estimate({...x,state:{...x.state,dice:dice*99991}},hex),b=r.next.state.roster.battles.at(-1);wins[b.sides[r.field].includes("Mordor")?0:1]++}
+ assert.ok(wins[0]+wins[1]===12);const strong=facing(200,1);let m=0;for(let dice=1;dice<=12;dice++){const r=guide.estimate({...strong,state:{...strong.state,dice:dice*99991}},hex);if(r.next.state.roster.battles.at(-1).sides[r.field].includes("Mordor"))m++}assert.ok(m>=10,"the far stronger side won "+m+" of 12")});
+t("fights big enough for Lost Battles are not Warhammer fights and are never estimated",()=>{
+ w=facing(1e9,1e9);const x=show();assert.ok(!x.some(y=>y.id==="battle-estimate"));assert.ok(!x.some(y=>y.id==="warhammer-fight"));assert.equal(guide.unattended(w,hex),null);assert.equal(guide.unattended(met(1e9,1e9),hex),null)});
+t("on the way, a small fight is settled and told as an estimate",()=>{
+ const x=facing(60,60),r=guide.unattended(x,hex);assert.ok(r);assert.match(r.text,/estimated, not played|did not fight/);assert.equal(P.contacts(r.next).length,0);
+ const away=guide.unattended(met(60,60),hex);assert.match(away.text,/met but did not fight/);assert.equal(P.contacts(away.next).length,0);
+ const run={next:r.next,months:0,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[r.text]};const text=root.EVSReport.run(x,run,root.EVSMapModel.make(x,S));assert.match(text.split("\n")[0],/estimated, not played|did not fight/)});
+console.log(n+" estimate checks passed");

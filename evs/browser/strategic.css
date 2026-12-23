@@ -265,6 +265,7 @@
 .army-stack{margin:10px 0;border-top:1px solid var(--edge);padding-top:8px}.stack-list{max-height:190px;overflow:auto}.stack-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
 .move-box{border-top:1px solid var(--edge);margin:12px 0 8px;padding-top:12px;display:grid;gap:8px;justify-items:start}.move-box>.command-field,.move-box>.passage,.move-box>.move-fail,.move-box>.notice{justify-self:stretch}.move-box p{margin:0}
 .campaign-shell button.big{font-size:15px;padding:9px 18px}
+.warhammer{background:#2b2618;border:1px solid var(--gold);border-radius:6px;padding:8px 10px;margin:6px 0}.warhammer p{margin:4px 0 0}
 .passage button{padding:5px 10px;font-size:13px}.pick-hint{color:var(--gold)}.move-summary{font-size:14px}
 .passage,.move-fail{display:grid;gap:7px;justify-items:start;background:#1d292e;border:1px solid var(--edge);border-radius:6px;padding:10px}.move-fail{border-color:#a4674f}.move-fail details{justify-self:stretch}
 .more-orders{margin:14px 0}.more-orders>summary,.finished-orders>summary,.army-stack>summary{cursor:pointer;color:var(--gold);font-weight:600}
