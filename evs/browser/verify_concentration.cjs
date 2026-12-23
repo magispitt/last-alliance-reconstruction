@@ -114,4 +114,10 @@ t("a relief army whose town the enemy has reached first gets new orders instead 
 t("a request for peace comes before new attacks, but once skipped it no longer holds them back",()=>{
  root.EVSEnvoys={POLICY:{skipMonths:6},room:()=>3,build:(w,f)=>f===F?[{kind:"talk",request:"truce",b:"Eregion",foe:"Eregion",key:"talk:truce:Eregion",title:"Ask Eregion for peace",why:"fixture",ids:[],passage:[]}]:[]};
  try{const now=G.hand(place(opening,{}),F,true),go=w=>list(w,F).filter(x=>["offensive","road","gather"].includes(x.kind)).length,x=list(now,F).find(x=>x.kind==="talk");assert.ok(x);assert.equal(go(now),0);assert.ok(go(G.skip(now,x))>0)}finally{delete root.EVSEnvoys}});
+t("troops that hold a place against an enemy close by are not called away to a gathering, to be sent back a month later",()=>{
+ // Three armies hold a depot in the west against a Lindon force beside it; everyone else stands ready at another one further on.
+ const hold=["007","008","010"].map(k=>"p02b-home-28-"+k),rest=ids(F).filter(id=>!hold.includes(id)),foe=ids("Lindon")[0],away=[...ids("Lindon").slice(1),...ids("Eregion")];
+ const w=seen(open(place(depots(opening,F,["95,20","88,24"]),{...Object.fromEntries(hold.map(id=>[id,"95,20"])),...Object.fromEntries(rest.map(id=>[id,"88,24"])),...Object.fromEntries(away.map(id=>[id,"13,27"])),[foe]:"99,20"}),F),F,{[foe]:"99,20"},"3,001-12,000");
+ const rows=list(w,F),taken=rows.filter(x=>["gather","offensive","road","wave"].includes(x.kind)).flatMap(x=>x.ids);
+ assert.ok(hold.some(id=>!taken.includes(id)),rows.map(x=>x.title).join())});
 console.log(n+" concentration checks passed");

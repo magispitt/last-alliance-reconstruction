@@ -395,6 +395,11 @@ function build(w,faction,names){
   for(const f of [...known].sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))){if(near(f.hex,goal)<=POLICY.reliefHexes)continue;const d=towns.filter(d=>near(d.hex,f.hex)<=POLICY.raidHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex)||a.id.localeCompare(b.id))[0];if(!d)continue;
    let gap=f.might/POLICY.odds-power(friends.filter(a=>near(a.hex,d.hex)<=2))-power(all.filter(a=>keep.has(a.id)&&near(a.hex,d.hex)<=POLICY.raidHexes));
    for(const a of all.filter(a=>!a.op&&!keep.has(a.id)).sort((a,b)=>near(a.hex,d.hex)-near(b.hex,d.hex)||a.ready-b.ready||a.id.localeCompare(b.id))){if(gap<=0)break;keep.add(a.id);gap-=a.might}}
+  // A place of its own that is held against an enemy close by stays held, or the same troops would be called back to
+  // defend it next month and never get anywhere. What nobody could hold anyway keeps no one.
+  for(const f of [...foes].sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))){const d=menaced(f);if(!d)continue;
+   const up=ground(w,d.hex).k,by2=all.filter(a=>near(a.hex,d.hex)<=2&&(!a.op||a.op.target?.id===d.hex)),fixed=[...friends.filter(a=>near(a.hex,d.hex)<=2),...by2.filter(a=>a.op||keep.has(a.id))];if(power([...fixed,...by2.filter(a=>!fixed.includes(a))])*up<f.might)continue;
+   for(const a of by2.filter(a=>!fixed.includes(a)).sort((a,b)=>b.might-a.might||a.id.localeCompare(b.id))){if(power(fixed)*up>=f.might)break;keep.add(a.id);spare.delete(a.id);fixed.push(a)}}
   let held=sum(all.filter(a=>keep.has(a.id)||a.op&&a.op.kind!=="attack"&&!a.op.name.startsWith(GATHER)),a=>a.ready);
   for(const a of all.filter(a=>!a.op&&!keep.has(a.id)).sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))){if(held>=everyone*POLICY.guardShare)break;keep.add(a.id);spare.add(a.id);held+=a.ready}
   return {keep,spare}};
