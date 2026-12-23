@@ -34,9 +34,9 @@ const POLICY=Object.freeze({
  supportMonths:6,     // ... if the help can be fed there for this long
  garrisonLeast:300,   // no garrison smaller than this is left in a captured town
  garrisonMost:1/2,    // an army that leaves one gives up at most this share of its soldiers
- // Measured in 6,876 random Lost Battles games the computer played against itself, not historical claims:
- lead:Object.freeze({U:.04,T:.05,A:.05,I:.15,B:.18}), // what the best general adds to the strength of the whole force
- hills:1.05,river:1.05, // what holding hills, or standing behind a river, is worth to the defender
+ // Measured in 8,587 random Lost Battles games the computer played against itself, not historical claims:
+ lead:Object.freeze({U:.04,T:.05,A:.05,I:.11,B:.21}), // what the best general adds to the strength of the whole force
+ hills:1.08,river:1.12,pass:1.07, // what holding hills, a river bank or a mountain pass is worth to the defender
  ledMen:10000,        // about as many soldiers as one general goes with
  jointDays:120,       // an ally's war further off than this is joined with a force of the size needed, not the main army
  jointOdds:3,         // ... which is this much stronger than the defenders the land can raise, where that can be fed
@@ -73,9 +73,9 @@ const sizeOf=x=>R().sizeOf(x);
 // Strength, not head count, decides battles: what one soldier adds in Lost Battles when the computer plays both sides,
 // with an ordinary foot soldier as 1. WEIGHT is the measured worth of a counter of each kind next to a counter of
 // ordinary heavy foot (POLICY says how); a counter stands for fewer men the better they are, and for half as many riders.
-const WEIGHT=Object.freeze({VHI:1.33,VPH:1.33,VAR:1.4,VLI:.96,VHC:1.02,VCA:1.1,VLC:.75,AHI:1,APH:1,AAR:1.06,ALI:.71,AHC:.71,ACA:1.02,ALC:.56,LHI:.6,LPH:.6,LAR:.6,LLI:.42,LHC:.45,LCA:.6,LLC:.35});
+const WEIGHT=Object.freeze({VHI:1.2,VPH:1.2,VAR:1.3,VLI:1,VHC:.85,VCA:1.2,VLC:.6,AHI:1,APH:1,AAR:1.1,ALI:.72,AHC:.52,ACA:1.07,ALC:.41,LHI:.55,LPH:.55,LAR:.55,LLI:.34,LHC:.3,LCA:.55,LLC:.25});
 // A troll fights as a fiftieth of a counter of foot; wolves, mûmakil and chariots likewise by the size of their counters.
-const CREATURE=Object.freeze({giant:{worth:10,one:"troll",many:"trolls"},beast:{worth:1.1,one:"wolf",many:"wolves"},mumak:{worth:47,one:"mûmak",many:"mûmakil"},chariot:{worth:3.1,one:"chariot",many:"chariots"}});
+const CREATURE=Object.freeze({giant:{worth:10,one:"troll",many:"trolls"},beast:{worth:.8,one:"wolf",many:"wolves"},mumak:{worth:47,one:"mûmak",many:"mûmakil"},chariot:{worth:2,one:"chariot",many:"chariots"}});
 // Said only where quality makes a real difference.
 function manForMan(st,f,start=", because "){const k=(f.men/f.people)/(st.men/st.ready);if(!(k>0)||!Number.isFinite(k)||k<1.5&&k>2/3)return "";
  const more=k>1?k:1/k,times=more>=9.5?"ten or more":more>=5.25?String(Math.round(more)):["one and a half","two","two and a half","three","three and a half","four","four and a half","five"][Math.max(0,Math.round(more*2)-3)];
@@ -93,7 +93,7 @@ function besides(xs,up=null){
  const own=[...(best?[best.name+" in command"]:[]),...Object.entries(n).map(([k,q])=>q.toLocaleString("en-US")+" "+(q===1?CREATURE[k].one:CREATURE[k].many))];
  return (own.length?" That counts "+(own.length>1?own.slice(0,-1).join(", ")+" and ":"")+own.at(-1)+".":"")+(up?.text?" The enemy can wait for them "+up.text+", and that is counted too.":"")}
 // The ground helps whoever stands and waits there.
-function ground(w,hex){const g=root.EVSPlay?.ground?.(w,hex);if(!g||g.terrain==="mountain")return {k:1,text:""};const hills=g.terrain==="hills",river=g.water==="river";
+function ground(w,hex){const g=root.EVSPlay?.ground?.(w,hex);if(!g)return {k:1,text:""};if(g.terrain==="mountain")return {k:POLICY.pass,text:"in a mountain pass"};const hills=g.terrain==="hills",river=g.water==="river";
  return {k:(hills?POLICY.hills:1)*(river?POLICY.river:1),text:hills&&river?"on hills behind a river":hills?"on hills":river?"behind a river":""}}
 // What everyone knows of a people: how much its soldiers are worth, man for man, over its whole establishment.
 const repute=new WeakMap();
