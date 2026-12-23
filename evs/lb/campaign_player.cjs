@@ -1,6 +1,6 @@
 "use strict";
 // Player workspace. Engine remains authoritative; drafts are not campaign changes.
-const S=require("./strategic_campaign.cjs"),U=require("./unified_roster.cjs"),K=require("./campaign_commitment.cjs"),P=require("./tabletop_roster.cjs"),F=require("./battle_fates.cjs"),B=require("./battle_components.cjs");
+const S=require("./strategic_campaign.cjs"),U=require("./unified_roster.cjs"),K=require("./campaign_commitment.cjs"),P=require("./tabletop_roster.cjs"),F=require("./battle_fates.cjs"),B=require("./battle_components.cjs"),Grades=require("./troop_grades.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ok=(v,m)=>{if(!v)throw Error(m)},find=(a,id)=>a.find(x=>x.id===id),nat=n=>Number.isSafeInteger(n)&&n>=0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 function create(state){S.validate(state);return {schema:"EVS-player-workspace-v1",state:cp(state),actor:null,drafts:[]}}
 function select(w,actor){ok(actor===null||w.state.factions.includes(actor),"unknown faction");return {...w,actor}}
@@ -58,6 +58,7 @@ function map(w,center,radius=3){
 }
 function manifest(w,id){let b=find(w.state.roster.battles,id);ok(b?.status==="reserved","active battle required");return b.manifest}
 function battleOrder(w,ledger,refs,request,groups,componentGroups,musterEvidence){
+ ledger=Grades.forCampaign(ledger,w.state);
  let m=U.buildManifest(ledger,request),s=w.state,owners={},sides=[[],[]];
  for(let c of m.components){let g=group(s,componentGroups[c.id]);ok(g&&groups.includes(g.id),"assign each component to actual group");if(!sides[c.side].includes(g.owner))sides[c.side].push(g.owner);if(g.owner!==c.faction)owners[c.id]=g.owner}
  // The guided brief records the referee's cavalry confirmation on every mounted line (mountReadinessConfirmed).
@@ -70,6 +71,7 @@ function battleOrder(w,ledger,refs,request,groups,componentGroups,musterEvidence
  let trial=order(w,ledger,refs,input);return {input,manifest:m,trial}
 }
 function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",maxDistortion=.2,muster=false,config,scenario=null}={}){
+ ledger=Grades.forCampaign(ledger,w.state);
  let ordinary=[],mapping=new Map(),s=w.state;ok(["LB","SBG","WotR"].includes(system),"unknown battle system");
  for(let x of selected){let l=lot(s,x.lotId),c=l&&find(s.roster.cohorts,l.cohortId);ok(l&&l.status==="ready"&&l.place?.startsWith("group:")&&c.kind==="ordinary"&&!c.roleStockId&&nat(x.quantity)&&x.quantity>0&&x.quantity<=l.quantity&&[0,1].includes(x.side),"ordinary guided selection requires ready ordinary lot");
  let g=l.place.slice(6),prior=ordinary.find(p=>p.stockId===c.stockId);ok(!prior||prior.side===x.side&&mapping.get(c.stockId)===g,"one source stock per group in guided request; merge groups first");
@@ -103,6 +105,7 @@ function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",
 // Guided local tabletop selection, including embedded roles, named heroes
 // and standalone creatures. Multipart companion membership is explicit.
 function tabletopRequest(w,ledger,system,id,hex,selected,packages=[],muster=false){
+ ledger=Grades.forCampaign(ledger,w.state);
  ok(["SBG","WotR"].includes(system),"tabletop system required");
  let s=w.state,T=require("./evs_tactical_manifest.cjs"),cat=T.catalog(ledger),ordinary=[],allocations=[],commitments=[],links={},draftTeams={},mapping=new Map(),used=new Map(),groupMap=new Map();
  function get(x){let l=lot(s,x.lotId),c=l&&find(s.roster.cohorts,l.cohortId);ok(l?.status==="ready"&&l.place?.startsWith("group:")&&group(s,l.place.slice(6))?.hex===hex&&nat(x.quantity)&&x.quantity>0&&[0,1].includes(x.side),"local ready selection required");

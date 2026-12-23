@@ -1,8 +1,37 @@
 // Statically linked from evs/lb; do not edit. See build_browser.cjs.
+globalThis.EVSModules["troop_grades.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// One grade for each troop type (owner 2026-12-23), the same rule for every faction: guards, household retainers and
+// knights are veteran; militia and Wild Men are levy; everyone else is ordinary, Orcs included. A gameplay rating of
+// who the soldiers are, not a historical finding. The source ledger splits some types between two grades; its stocks
+// keep their names (they are identities), and only the grade the game plays them at changes.
+// A campaign names its rule in genesis.roster.grades; without one the ledger's own grades stand, so older openings and
+// saves are untouched. A published rule must never change: add a new one instead.
+const VETERAN=["hc","westknight","sent","galguard","galk","galkbow","khaz","iron","anc","vault","fountain","husc","huscshield","huscbow","serp","serpc","serpcbow","watch","watchbow","half"];
+const LEVY=["mil","milbow","wild"];
+const RULES={"one-grade-2026-12-23":profile=>VETERAN.includes(profile)?"V":LEVY.includes(profile)?"L":"A"};
+const cache=new WeakMap();
+// The ledger as a campaign with this rule reads it.
+function graded(ledger,rule){
+ if(rule===undefined||ledger.grades===rule)return ledger;
+ if(ledger.grades!==undefined||!Object.hasOwn(RULES,rule))throw Error("Unknown troop grade rule: "+rule);
+ let known=cache.get(ledger);if(!known)cache.set(ledger,known={});
+ return known[rule]??=Object.freeze({...ledger,grades:rule});
+}
+// The ledger as this campaign reads it.
+const forCampaign=(ledger,state)=>graded(ledger,state.genesis.roster.grades);
+const code=(ledger,profile,quality,role)=>(ledger.grades===undefined?quality:RULES[ledger.grades](profile))+role;
+api={graded,forCampaign,code,VETERAN,LEVY,ONE_GRADE:"one-grade-2026-12-23"};
+
+return api;
+})();
 globalThis.EVSModules["campaign_commitment.cjs"] = (function(){
 "use strict";
 let api;
 "use strict";
+const G=globalThis.EVSModules["troop_grades.cjs"];
 function buildCampaign(){
  const ok=(v,m)=>{if(!v)throw Error(m)},int=n=>Number.isSafeInteger(n)&&n>=0,clone=x=>JSON.parse(JSON.stringify(x));
  const statuses=["ready","committed","regrouping","wounded","captured","missing","unassessed","disabled","dead"];
@@ -13,7 +42,7 @@ function buildCampaign(){
   ok(int(day)&&typeof assumption==="string"&&assumption.trim(),"explicit baseline readiness assumption required");
   let stocks=[];for(let f of source.factions)for(let g of Object.values(f.sourceGroups)){
    ok(Object.values(g.quality).reduce((n,x)=>n+x,0)===g.quantity,"quality partition mismatch");
-   for(let [q,n] of Object.entries(g.quality)){ok(int(n)&&["V","A","L"].includes(q)&&["HI","LI","AR","HO","PH","LE","HC","LC","CA"].includes(g.role),"unsupported ordinary profile");if(n)stocks.push({id:JSON.stringify([f.faction,g.id,q+g.role]),faction:f.faction,profile:g.id,code:q+g.role,input:n,counts:{...empty(),ready:n},sourceRows:g.sourceRows,sourceScope:"source rows pooled before quality partition; no row-level quality inference"})}
+   for(let [q,n] of Object.entries(g.quality)){ok(int(n)&&["V","A","L"].includes(q)&&["HI","LI","AR","HO","PH","LE","HC","LC","CA"].includes(g.role),"unsupported ordinary profile");if(n)stocks.push({id:JSON.stringify([f.faction,g.id,q+g.role]),faction:f.faction,profile:g.id,code:G.code(source,g.id,q,g.role),input:n,counts:{...empty(),ready:n},sourceRows:g.sourceRows,sourceScope:"source rows pooled before quality partition; no row-level quality inference"})}
   }
   ok(stocks.reduce((n,r)=>n+r.input,0)===source.auditSum.ordinaryPeople,"ordinary establishment mismatch");
   let s={schema:"EVS campaign commitment research v1",day,assumption,stocks,battles:[],events:[],excluded:{...source.auditSum,ordinaryPeople:0},notes:["Ready is an explicit scenario baseline, not proof of historical mobilisation or fit mounts.","Only conventional personnel tracked; native special packages, named heroes, mounts, engines and independent creatures remain outside this ledger.","No location or allegiance inferred from faction name."]};validate(s);return s
@@ -767,12 +796,13 @@ let api;
 "use strict";
 // Persistent physical roster. Source faction/profile is immutable; owner and custody
 // are campaign state. Role cohorts partition ordinary people, not extra people.
-const K=globalThis.EVSModules["campaign_commitment.cjs"],T=globalThis.EVSModules["evs_tactical_manifest.cjs"],B=globalThis.EVSModules["battle_components.cjs"],F=globalThis.EVSModules["battle_fates.cjs"],P=globalThis.EVSModules["tabletop_roster.cjs"];
+const K=globalThis.EVSModules["campaign_commitment.cjs"],T=globalThis.EVSModules["evs_tactical_manifest.cjs"],B=globalThis.EVSModules["battle_components.cjs"],F=globalThis.EVSModules["battle_fates.cjs"],P=globalThis.EVSModules["tabletop_roster.cjs"],G=globalThis.EVSModules["troop_grades.cjs"];
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const person=["hero","crew","administrative","marauderCrew"],hardware=["artillery","ram","chariot"],domain=p=>person.includes(p.kind)?"personnel":hardware.includes(p.kind)?"hardware":p.kind==="nonfield"?"nonfield":"creature";
 const cid=(stockId,roleStockId=null)=>key(stockId,roleStockId);
 const componentCohort=c=>cid(c.stockId,c.kind==="pairedMount"?"mount-profile:"+c.profile:c.roleStockId??null);
 function partition(ledger,options){
+ ledger=G.graded(ledger,options.grades);
  let s=K.create(ledger,{assumption:options.assumption}),cat=T.catalog(ledger),ordinary=s.stocks,roles=cat.filter(x=>x.includedInOrdinary),left=new Map(ordinary.map(x=>[x.id,x.input])),out=[],overrides=options.roleQuality??{},seen=new Set();
  // Reserve explicitly specified partitions before assigning unspecified roles.
  for(let role of [...roles.filter(x=>Object.hasOwn(overrides,x.id)),...roles.filter(x=>!Object.hasOwn(overrides,x.id))]){
@@ -898,7 +928,7 @@ function buildManifest(ledger,request){
  return B.build(ledger,s,request.reservation.id,request.scale,cfg,request.options??{})
 }
 function reserve(s,ledger,e){
- let t=begin(s,e,"reserve"),m=buildManifest(ledger,e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
+ let t=begin(s,e,"reserve"),m=buildManifest(G.graded(ledger,s.genesis.grades),e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
  ok(Array.isArray(e.sides)&&e.sides.length===2&&e.sides.every(a=>Array.isArray(a)&&a.length&&a.every(txt))&&new Set(e.sides.flat()).size===e.sides.flat().length,"explicit disjoint side owners required");
  ok(e.lotPicks==null||Array.isArray(e.lotPicks)&&e.lotPicks.every(p=>txt(p?.lotId)&&pos(p.quantity)),"invalid designated lots");
  let picks=e.lotPicks?new Map():null;if(picks)e.lotPicks.forEach((p,i)=>{const x=picks.get(p.lotId);if(x){x.left+=p.quantity}else picks.set(p.lotId,{left:p.quantity,order:i})});
@@ -1289,7 +1319,7 @@ globalThis.EVSModules["strategic_campaign.cjs"] = (function(){
 let api;
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"];
+const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"];
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 // Gameplay parameter (owner choice, 2026-12): each day marched without food costs this many times the readiness an
@@ -1829,7 +1859,7 @@ function applyOrder(s,ledger,refs,e){
   const holder=e.returnTo??g.owner;changeHands(t,d.hex,holder);d.owner=holder;for(const x of t.groups)if(x.owner===holder&&x.command)delete x.command;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
  }
  case "battle":{
-  live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
+  live();let m=U.buildManifest(Grades.forCampaign(ledger,t),e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
   let gs=e.groups.map(getG);ok(gs.every(g=>released(t,g.owner)&&g.hex===m.location&&present(t,g)&&e.sides.flat().includes(g.owner))&&e.sides.every(a=>gs.some(g=>a.includes(g.owner)))&&e.sides[0].every(a=>e.sides[1].every(b=>hostile(t,a,b))),"battle groups must be co-located and opposing");
   let locations={},owners=e.owners??{};for(let c of m.components){let g=G(t,e.componentGroups?.[c.id]);ok(g&&gs.includes(g)&&g.owner===(owners[c.id]??c.faction)&&e.sides[c.side].includes(g.owner),"explicit component-to-local-group assignment required");locations[c.id]=groupPlace(g.id)}
   ok(Object.keys(e.componentGroups??{}).length===m.components.length&&gs.every(g=>Object.values(locations).includes(groupPlace(g.id))),"unused group or component assignment");
@@ -2841,7 +2871,7 @@ globalThis.EVSModules["campaign_player.cjs"] = (function(){
 let api;
 "use strict";
 // Player workspace. Engine remains authoritative; drafts are not campaign changes.
-const S=globalThis.EVSModules["strategic_campaign.cjs"],U=globalThis.EVSModules["unified_roster.cjs"],K=globalThis.EVSModules["campaign_commitment.cjs"],P=globalThis.EVSModules["tabletop_roster.cjs"],F=globalThis.EVSModules["battle_fates.cjs"],B=globalThis.EVSModules["battle_components.cjs"];
+const S=globalThis.EVSModules["strategic_campaign.cjs"],U=globalThis.EVSModules["unified_roster.cjs"],K=globalThis.EVSModules["campaign_commitment.cjs"],P=globalThis.EVSModules["tabletop_roster.cjs"],F=globalThis.EVSModules["battle_fates.cjs"],B=globalThis.EVSModules["battle_components.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"];
 const cp=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ok=(v,m)=>{if(!v)throw Error(m)},find=(a,id)=>a.find(x=>x.id===id),nat=n=>Number.isSafeInteger(n)&&n>=0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 function create(state){S.validate(state);return {schema:"EVS-player-workspace-v1",state:cp(state),actor:null,drafts:[]}}
 function select(w,actor){ok(actor===null||w.state.factions.includes(actor),"unknown faction");return {...w,actor}}
@@ -2899,6 +2929,7 @@ function map(w,center,radius=3){
 }
 function manifest(w,id){let b=find(w.state.roster.battles,id);ok(b?.status==="reserved","active battle required");return b.manifest}
 function battleOrder(w,ledger,refs,request,groups,componentGroups,musterEvidence){
+ ledger=Grades.forCampaign(ledger,w.state);
  let m=U.buildManifest(ledger,request),s=w.state,owners={},sides=[[],[]];
  for(let c of m.components){let g=group(s,componentGroups[c.id]);ok(g&&groups.includes(g.id),"assign each component to actual group");if(!sides[c.side].includes(g.owner))sides[c.side].push(g.owner);if(g.owner!==c.faction)owners[c.id]=g.owner}
  // The guided brief records the referee's cavalry confirmation on every mounted line (mountReadinessConfirmed).
@@ -2911,6 +2942,7 @@ function battleOrder(w,ledger,refs,request,groups,componentGroups,musterEvidence
  let trial=order(w,ledger,refs,input);return {input,manifest:m,trial}
 }
 function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",maxDistortion=.2,muster=false,config,scenario=null}={}){
+ ledger=Grades.forCampaign(ledger,w.state);
  let ordinary=[],mapping=new Map(),s=w.state;ok(["LB","SBG","WotR"].includes(system),"unknown battle system");
  for(let x of selected){let l=lot(s,x.lotId),c=l&&find(s.roster.cohorts,l.cohortId);ok(l&&l.status==="ready"&&l.place?.startsWith("group:")&&c.kind==="ordinary"&&!c.roleStockId&&nat(x.quantity)&&x.quantity>0&&x.quantity<=l.quantity&&[0,1].includes(x.side),"ordinary guided selection requires ready ordinary lot");
  let g=l.place.slice(6),prior=ordinary.find(p=>p.stockId===c.stockId);ok(!prior||prior.side===x.side&&mapping.get(c.stockId)===g,"one source stock per group in guided request; merge groups first");
@@ -2944,6 +2976,7 @@ function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",
 // Guided local tabletop selection, including embedded roles, named heroes
 // and standalone creatures. Multipart companion membership is explicit.
 function tabletopRequest(w,ledger,system,id,hex,selected,packages=[],muster=false){
+ ledger=Grades.forCampaign(ledger,w.state);
  ok(["SBG","WotR"].includes(system),"tabletop system required");
  let s=w.state,T=globalThis.EVSModules["evs_tactical_manifest.cjs"],cat=T.catalog(ledger),ordinary=[],allocations=[],commitments=[],links={},draftTeams={},mapping=new Map(),used=new Map(),groupMap=new Map();
  function get(x){let l=lot(s,x.lotId),c=l&&find(s.roster.cohorts,l.cohortId);ok(l?.status==="ready"&&l.place?.startsWith("group:")&&group(s,l.place.slice(6))?.hex===hex&&nat(x.quantity)&&x.quantity>0&&[0,1].includes(x.side),"local ready selection required");
@@ -3528,6 +3561,24 @@ function make(ledger,source){
 }
 function opening(ledger,refs,source){return S.create(ledger,make(ledger,source))}
 api={make,opening,regroup};
+
+return api;
+})();
+globalThis.EVSModules["evs_opening_p02f_v6.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// P02F-v6 (2026-12-23, owner decision): the P02F-v5 opening with one grade for each troop type (troop_grades.cjs).
+// Soldiers, places, depots, borders, food and military accounts are unchanged; only the grades differ.
+const V5=globalThis.EVSModules["evs_opening_p02f_v5.cjs"],G=globalThis.EVSModules["troop_grades.cjs"],S=globalThis.EVSModules["strategic_campaign.cjs"];
+function make(ledger,source){
+ const options=V5.make(ledger,source);
+ options.roster.grades=G.ONE_GRADE;options.openingVersion="p02f-v6";
+ options.assumption+=" P02F-v6: one grade for each troop type, every faction (owner decision): guards, household retainers and knights veteran, militia and Wild Men levy, everyone else ordinary; a gameplay rating, no counts changed.";
+ return options;
+}
+function opening(ledger,refs,source){return S.create(ledger,make(ledger,source))}
+api={make,opening};
 
 return api;
 })();

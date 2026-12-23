@@ -14,6 +14,10 @@ START
   armies draw food from depots within 100 km (10% of the cargo eaten per 100 km
   hauled). Older openings, and playing without supply trains, are under Campaign
   information at the bottom right: choose there before pressing New campaign.
+- Every troop type has one grade, the same for every faction: guards, household
+  retainers and knights are veteran, militia and Wild Men are levy, and everyone
+  else is ordinary, Orcs included. Campaigns you have already saved keep the
+  grades they started with.
 
 PICK A SIDE (optional)
 - On the Campaign tab, choose the side "You play". The others then suggest their
