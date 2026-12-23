@@ -452,7 +452,7 @@ function build(w,faction,names){
    const enough=raise*(sent.some(close)?POLICY.jointLate:POLICY.jointOdds);
    for(const a of force.filter(a=>!a.hard&&a.might>0&&!sent.includes(a)).sort((a,b)=>eats(a)/a.might-eats(b)/b.might||b.might-a.might||a.id.localeCompare(b.id))){if(might(pick)>=enough&&pick.length>1)break;pick.push(a)}
    if(!pick.length)return false; // nobody is fit to go
-   let road=lay();while(pick.length>sent.length&&!fed(road)&&might(pick)-pick.at(-1).might>=raise*POLICY.odds){pick.pop();road=lay()}
+   let road=lay();while(pick.length>Math.max(1,sent.length)&&!fed(road)&&might(pick)-pick.at(-1).might>=raise*POLICY.odds){pick.pop();road=lay()}
    if(might(pick)<raise*POLICY.odds||!sent.length&&!fed(road))return false;
    const strength=()=>"To help "+partner+" against "+s.sites.find(d=>d.hex===goal.hex&&rel(s,faction,d.owner)==="hostile").owner+": "+troops(pick)+", "+(foe?people(foe.people)+(foe.age>POLICY.reportDays?" last seen about there. ":" reported about there. ")+odds(might(pick)/foe.might)+".":"enough for the troops its lands can raise. Nothing is known of its garrison.");
    const idleOnes=pick.filter(a=>!a.op);

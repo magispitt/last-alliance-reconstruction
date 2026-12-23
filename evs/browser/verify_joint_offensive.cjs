@@ -37,4 +37,10 @@ t("a people with nobody fit to go to an ally's distant war still gets its other 
  let x=war(f,ORCS,DWARVES);for(const r of base.state.relations.filter(r=>r.kind==="hostile"&&[r.a,r.b].includes(f)))x=relate(x,r.a,r.b,"neutral");x=G.hand(x,f,true);
  const others=x.state.groups.filter(g=>g.owner===f&&!slow.has(g.id)).map(g=>g.id),busy=C.add(x,{name:"Elsewhere",kind:"reinforce",ids:others,target:{type:"hex",id:"128,24"},radius:0,autoLoad:true,transportEvidence:"fixture"});
  assert.ok(x.state.groups.some(g=>g.owner===f&&slow.has(g.id)));assert.doesNotThrow(()=>G.list(busy,names))});
+t("an undefended goal that nobody can be fed at does not stop the suggestions",()=>{
+ // Here no supply road can ever feed anyone.
+ const x=war(FAR,ORCS,DWARVES),empty={...x,state:{...x.state,sites:x.state.sites.map(d=>d.owner===DWARVES?{...d,recruitCap:0}:d)}};
+ const hungry={...root,EVSLogistics:{...L,supplyRoad:(w,ids,...rest)=>{assert.ok(ids.length,"a road for nobody");const r=L.supplyRoad(w,ids,...rest);return r&&{...r,short:1}}}};
+ new Function("globalThis",fs.readFileSync(path.join(__dirname,"suggest.js"),"utf8"))(hungry);
+ assert.doesNotThrow(()=>hungry.EVSSuggest.list(hungry.EVSSuggest.hand(empty,FAR,true),names))});
 console.log(n+" joint-offensive checks passed");
