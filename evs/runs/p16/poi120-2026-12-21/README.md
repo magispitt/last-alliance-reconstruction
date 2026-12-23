@@ -38,3 +38,11 @@ The owner asked for fewer supply hubs ("as few as necessary") and for border dis
 - `poi120-v4-no-construction.jsonl`: run with `EVS_OPENING=p02f-v4` through `gate/opening-network-only.cjs` (construction off): **120 / 120**.
 - Depots: v3's 69 free depots cut to 1 (Native Eriador Men at 85,-13). With no free depots, 119/120 pass; only the Eriador march 31,35 → 85,-13 runs short of rations.
 - Borders: all 478 unowned disputed hexes now belong to one of their two claimants.
+
+## P02F v5 (2026-12-23)
+P02B packed whole role lots (captains, banner bearers, musicians) round-robin across each faction's armies, so 23,336 officers
+opened in an army holding none of their own troops (for example 114 Dunlending horse captains and their horses in an army
+with no Dunlending riders). P02F v5 = v4 with those officers re-apportioned to the armies holding their troops, paired mounts
+following riders, and full armies passing the same number of their own soldiers to an army with room (slot cap 10,000).
+17 officers remain whose kind has no troops in any army. Totals, garrisons, depots, borders and accounts are unchanged.
+- `poi120-v5-no-construction.jsonl` (`EVS_OPENING=p02f-v5`, construction off): **120 / 120**.

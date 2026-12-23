@@ -1,0 +1,34 @@
+"use strict";
+// SBG and WotR are played 1:1. A points limit fields the same share of both sides, but heroes give a skirmish its
+// stakes: every side that brings a hero keeps at least one, and a side pushed over the limit by its heroes is named.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","report_text.js","battle_guide.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,P=root.EVSPlay,S=E.context().S,ui_src=fs.readFileSync(path.join(__dirname,"battle_ui.js"),"utf8");
+const autoPlan=new Function("E","ctx",ui_src.slice(ui_src.indexOf(" function autoPlan("),ui_src.indexOf(" function packing("))+"return autoPlan")(E,()=>E.context());
+let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const start=E.open("p02f-v5"),hex="90,20",mordor="p02b-home-27-001",lindon="p02b-home-20-001";
+const facing={...start,state:{...start.state,groups:start.state.groups.map(g=>[mordor,lindon].includes(g.id)?{...g,hex}:g)}};
+const met=P.settleEncounter(facing,hex,{override:{id:"pitched-battle"},reason:"Both sides fight"}).next;
+const node=(tag,text)=>({tag,textContent:text??"",children:[],on:{},value:"",checked:false,hidden:false,append(...x){this.children.push(...x)},addEventListener(k,f){(this.on[k]??=[]).push(f)}});
+const put=(h,tag,text)=>{const x=node(tag,text);h.children.push(x);return x},all=h=>h.children.flatMap(c=>[c,...all(c)]);
+const ui={put,btn:(h,s,f)=>Object.assign(put(h,"button",s),{click:f}),number:(h,l,v)=>Object.assign(put(h,"input",l),{value:String(v)}),select:(h,l,o,v)=>Object.assign(put(h,"select",l),{value:String(v??o[0]?.[0]??"")}),check:(h,l)=>put(h,"input",l),details:(h,l)=>put(h,"details",l),autoPlan,setupPacket(){}};
+function run(game,points,edit){
+ let w=met,said=null;const guide=root.EVSBattleGuide.create(ui,{commit:(next,msg,rep)=>{w=next;said=rep},open(){},names:()=>root.EVSMapModel.make(w,S),rerender(){}});
+ const h=node("div");guide.render(h,w,{battles:[],activeId:null,contacts:P.contacts(w),location:null});const ns=all(h);
+ const g=ns.find(x=>x.tag==="select"&&x.textContent==="Game");g.value=game;g.on.change.forEach(f=>f());
+ ns.find(x=>x.tag==="input"&&x.textContent==="Points for the larger side (0 = whole armies)").value=String(points);edit?.(ns);
+ ns.find(x=>x.textContent==="Set up the battle").click();const m=w.state.roster.battles.at(-1),man=w.drafts.find(d=>d.id===m.id).fates.manifest;
+ return {said,heroes:k=>man.components.filter(c=>c.scope==="main"&&c.side===k&&c.kind==="hero").reduce((a,c)=>a+c.quantity,0),lines:w.drafts.find(d=>d.id===m.id).rosters.main.lines};
+}
+const brief=P.brief(met,hex,{system:"SBG",muster:true,request:false}),had=k=>brief.sides[k].groups.some(g=>g.heroes.some(x=>x.quantity>0));
+assert.ok(had(0)||had(1),"fixture armies need a hero");
+for(const game of ["SBG","WotR"])t(game+": a 300-point detachment keeps at least one hero on each side that has one, and names a side the heroes push over",()=>{
+ const r=run(game,300);assert.match(r.said.text,/Detachments fight/);
+ for(const k of [0,1])if(had(k))assert.ok(r.heroes(k)>=1,"side "+k+" lost its heroes");
+ const pts=k=>r.lines.filter(l=>l.side===k).reduce((a,l)=>a+(l.points??0),0);
+ for(const k of [0,1])if(pts(k)>300)assert.match(r.said.text,/points over the limit/)});
+t("a hero the referee sets to 0 stays out, so the choice is the referee's",()=>{
+ const k=had(0)?0:1,hero=brief.sides[k].groups.flatMap(g=>g.heroes)[0];
+ const r=run("SBG",300,ns=>{const x=ns.find(b=>b.tag==="input"&&b.textContent&&hero.name.startsWith(b.textContent));assert.ok(x,"no input for "+hero.name);x.value="0"});
+ assert.equal(r.heroes(k),0)});
+console.log(n+" detachment hero checks passed");

@@ -12,7 +12,9 @@ right, brings them back. The rest of this page is for looking things up.
 START ("New campaign" shows these choices)
 - Opening: keep the recommended one: every faction fully mobilised, one
   supply hub per region of its land, and border disputes settled at the
-  midline, so there is no unowned land. Older openings are listed below it.
+  midline, so there is no unowned land. Each army's captains, banner
+  bearers and musicians serve beside their own troops. Older openings are
+  listed below it.
 - Supply trains: keep ticked. Armies draw food from depots within 100 km
   (10% of the cargo eaten per 100 km hauled) and trains refill the food they
   carry.
@@ -83,13 +85,23 @@ says what, with a button that goes there)
    is surprised ("Change who fights" lowers the numbers; "No battle" lets one
    side back off). Second, which game: Lost Battles, War of the Ring (1st
    edition) or Strategy Battle Game, with one suggested. "Set up the battle"
-   does the rest, including the table roster. Armies of one people in the
+   does the rest, including the table roster. War of the Ring and Strategy
+   Battle Game are played 1:1 (one model is one soldier): "Points for the
+   larger side" (700 to start, 0 for whole armies) sends the same share of
+   each side as a detachment, and the rest wait with their armies. Each side
+   keeps at least one hero; heroes and beasts you change under "Change who
+   fights" come exactly as entered, and the setup says if they take a side
+   over the limit.
+   Armies of one people in the
    same hex may be joined into one army, and the report says so. They part
    again afterwards, sharing losses and food fairly.
 7. Result: print the setup sheet if you want one, play, then enter who held
    the field and each side's losses, as percentages or numbers. "Record the
    result" returns the survivors to the campaign and the losing side falls
-   back. For Lost Battles the computer can also play the battle for you.
+   back. A detachment game settles only that skirmish: its losses count,
+   nobody is sent back, and the armies still face each other (fight again
+   or send one side back). For Lost Battles the computer can also play the
+   battle for you.
    A Lost Battles counter stands for more men the bigger the battle is, so
    that both armies fit on the board. The setup says how many it is this time.
    Each step is one Undo. "More options" holds every detailed control: exact
