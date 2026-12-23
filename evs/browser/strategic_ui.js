@@ -433,7 +433,7 @@ const lostTowns=(a,b,theirs)=>{const now=new Map(b.sites.map(d=>[d.id,d.owner]))
 // Wars the others' new orders have just brought to a side played by hand: that too is told at once, before anyone marches.
 const newWars=(a,b,theirs)=>{const at=(s,x,y)=>s.relations.some(r=>r.kind==="hostile"&&(r.a===x&&r.b===y||r.a===y&&r.b===x));return b.relations.filter(r=>r.kind==="hostile"&&!at(a,r.a,r.b)&&(!theirs(r.a)||!theirs(r.b))).map(r=>theirs(r.a)?[r.a,r.b]:[r.b,r.a])};
 // What stops the campaign at a month's end: an ending of the war, or something new the other sides want to do.
-function watching(at){const all=[root.EVSEnding?.watcher(at),root.EVSSuggest?.watcher(at,{army:model.armyName,place:model.placeName})].filter(Boolean);return all.length?cur=>{for(const f of all){const e=f(cur);if(e)return e}return null}:null}
+function watching(at){const all=[root.EVSEnding?.watcher(at),root.EVSSuggest?.watcher(at,{army:model.armyName,place:model.placeName})].filter(Boolean);return all.length?(cur,met)=>{for(const f of all){const e=f(cur,met);if(e)return e}return null}:null}
 function continueCampaign(allowShort=false,chain=null){perform(()=>{
  if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
  const auto=askless(),began=w,first=chain?.from??w,longest=chain?.longest??span();let asked=[];

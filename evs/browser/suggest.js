@@ -1,7 +1,8 @@
 /* EVS suggested orders: any faction the referee hands over proposes a few moves each month. Nothing here orders
    anything by itself: every suggestion is applied only when approved, through the same orders a player gives.
    What a faction may use: its own and its allies' forces, the map, places, wars and rights everyone knows, and its
-   own reconnaissance reports. It never reads the position or strength of a formation it has no report on. */
+   own reconnaissance reports. It never reads the position or strength of a formation it has no report on, unless that
+   formation stands before the walls of its fortress. */
 (function(root){
 "use strict";
 const E=root.EVS,C=root.EVSCommand,L=root.EVSLogistics,P=root.EVSPlay,O=root.EVSOrders,S=()=>E.context().S,R=()=>E.module("./reconnaissance.cjs");
@@ -146,7 +147,8 @@ function afterBattle(s,faction,foes){
 const lands=new WeakMap();
 function firstOwner(s,hex){let m=lands.get(s.genesis);if(!m)lands.set(s.genesis,m=new Map(s.genesis.hexes.map(h=>[h.id,h.owner])));return m.get(hex)??null}
 const WAVE="Follow the offensive to ",GATHER="Gather for ",ROAD="Supply road ";
-function forces(w,faction){
+// besieged: also the armies in a contact, for those who have to decide at the walls of a fortress.
+function forces(w,faction,besieged=false){
  const s=w.state,cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),ready=new Map(),men=new Map(),beasts=new Map(),lead=new Map(),hard=new Set();
  for(const l of s.roster.lots){if(!l.place?.startsWith("group:"))continue;const id=l.place.slice(6),c=cohorts.get(l.cohortId);
   if(c?.domain==="personnel"&&l.status==="ready"){ready.set(id,(ready.get(id)??0)+l.quantity);men.set(id,(men.get(id)??0)+l.quantity*fights(c));const g=c.kind==="hero"&&leads(c.stockId);if(g&&g.bonus>(lead.get(id)?.bonus??0))lead.set(id,g)}
@@ -154,7 +156,7 @@ function forces(w,faction){
   if(c?.domain==="hardware"&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status))hard.add(id)}
  const ops=new Map();for(const o of C.data(w).operations)if(!o.paused&&o.kind!=="mobilize")for(const m of o.members)ops.set(m.id,o);
  // A contact or a reserved battle is the battle desk's business.
- const held=new Set([...S().contacts(s).flatMap(c=>c.groups),...s.engagements.filter(e=>e.status==="reserved").flatMap(e=>e.groups)]);
+ const held=new Set(besieged?[]:[...S().contacts(s).flatMap(c=>c.groups),...s.engagements.filter(e=>e.status==="reserved").flatMap(e=>e.groups)]);
  return s.groups.filter(g=>(g.command??g.owner)===faction&&!held.has(g.id)&&S().demand(s,g)>0&&(ready.get(g.id)??0)>0).map(g=>({id:g.id,hex:g.hex,g,ready:ready.get(g.id),men:men.get(g.id),beasts:beasts.get(g.id)??null,lead:lead.get(g.id)??null,might:men.get(g.id)+sum(Object.entries(beasts.get(g.id)??{}),([k,n])=>n*CREATURE[k].worth),hard:hard.has(g.id),op:ops.get(g.id)??null}));
 }
 // An attack that has stopped moving, for lack of food on the way or because the enemy can't be caught: its armies may
@@ -179,6 +181,7 @@ function way(s,faction,from,to){
  const r=S().route(granted,faction,from,to);return r?.edges?{passage,route:r}:null;
 }
 function draft(w,x){
+ if(x.kind==="walls")return root.EVSPlay[x.act](w,x.to).next;
  let cur=w;for(const owner of x.passage??[]){const prior=cur.state.permissions.find(p=>p.actor===x.faction&&p.owner===owner);
   cur=E.order(cur,{kind:"permission",reason:"Suggested orders: passage",actor:x.faction,owner,transit:true,supply:true,...(prior?.construction?{construction:true}:{}),evidence:"Referee approved "+x.faction+"'s suggested march to "+x.to+" (ruling, not a negotiated agreement)"})}
  if(x.kind==="take"){cur=E.order(cur,x.order);return x.order.kind==="capture-site"?man(cur,x.faction,x.order.site)?.next??cur:cur}
@@ -248,6 +251,22 @@ function man(w,faction,site){
 const lasts=o=>o.months>=L.OUTLOOK_MONTHS?"for as long as it stays":"for about "+o.months+(o.months===1?" month":" months");
 const IMPOSSIBLE=/No permitted route|Military passage|explicit hostile relationship|no longer exists|Objective is a hostile contact/i;
 const cache=new WeakMap();
+// At the walls of a fortress. Defenders who would be outmatched outside shut the gates, by the test that makes an army in
+// the field fall back. Besiegers take the surrender of a starved garrison, and give up a siege they go hungry at.
+function shutter(w,hex){
+ const x=root.EVSPlay.gates(w,hex);if(!x)return null;const s=w.state,here=(gs,f)=>[...new Set(gs.map(g=>g.owner))].flatMap(o=>forces(w,o,true)).filter(f),ids=new Set([...x.attackers,...x.inside].map(g=>g.id)),faction=x.inside.some(g=>g.owner===x.site.owner)?x.site.owner:x.inside[0].owner,
+  foe=here(x.attackers,a=>a.hex===hex&&ids.has(a.id)),inside=here(x.inside,a=>a.hex===hex&&ids.has(a.id)),near=s.factions.filter(f=>rel(s,faction,f)==="allied").flatMap(f=>forces(w,f)).filter(a=>a.hex!==hex&&C.distance(a.hex,hex)<=2),
+  daily=sum(x.inside,g=>S().demand(s,g)),days=Math.floor((x.site.stock+sum(x.inside,g=>g.stock))/Math.max(1,daily));
+ return foe.length&&days>=POLICY.foodDays&&power(foe)>=(power(inside)+power(near))*ground(w,hex).k*POLICY.odds?{...x,faction,foe,ready:inside,days}:null}
+function atWalls(w,faction,names){
+ const s=w.state,out=[],add=(act,hex,gs,against,title,why)=>out.push({kind:"walls",act,key:act+":"+hex,ids:gs.map(g=>g.id),to:hex,against,title,why}),P=root.EVSPlay;
+ for(const c of S().contacts(s)){
+  const x=shutter(w,c.hex),z=P.siegeStatus(w,c.hex);
+  if(x?.faction===faction)add("shutGates",c.hex,x.inside,x.attackers[0].owner,"Shut the gates of "+names.place(c.hex),fmt(sum(x.ready,a=>a.ready))+" ready would be outmatched by "+x.attackers[0].owner+", "+"about "+fmt(rough(sum(x.foe,a=>a.ready)))+" men, outside the walls. There is food inside for about "+x.days+" days.");
+  if(z?.siege.attacker!==faction||!z.quiet)continue;
+  if(z.starving)add("acceptSurrender",c.hex,z.attackers,z.site.owner,"Accept the surrender of "+names.place(c.hex),"The defenders have gone a whole month without food.");
+  else if(z.siege.months>0&&z.attackers.every(g=>g.lastSupply?.deficit>0&&g.stock<S().demand(s,g)*POLICY.foodDays))add("liftSiege",c.hex,z.attackers,z.site.owner,"Lift the siege of "+names.place(c.hex),"The besiegers are out of food, and the defenders have enough for about "+z.days+" days.")}
+ return out}
 // All suggestions for one faction, most pressing first. names: {army(id), place(hex)} for the wording.
 function build(w,faction,names){
  const s=w.state,all=forces(w,faction),each=afterBattle(s,faction,enemies(w,faction)),foes=hosts(each),out=[],used=new Set(),md=s.rules.monthDays;
@@ -275,6 +294,7 @@ function build(w,faction,names){
  const refuge=(st,ok)=>{let best=null;const need=sum(st.armies,a=>S().demand(s,a.g))*md;
   for(const d of homes.filter(d=>d.hex!==st.hex&&safe(d.hex)&&d.stock+(d.production??0)>=need&&ok(d)).sort((a,b)=>near(a.hex,st.hex)-near(b.hex,st.hex)).slice(0,4)){const r=S().route(s,faction,st.hex,d.hex);if(r?.edges&&(!best||r.cost<best.cost))best={d,cost:r.cost}}return best};
  const raise=ds=>sum(ds,d=>(d.recruitCap??0)*reputation(s,d.owner)); // the strength some lands can raise
+ for(const x of atWalls(w,faction,names))push(x);
  // Diplomacy first: at most one proposal, and no new offensive while the faction asks for peace.
  const talk=root.EVSEnvoys?.build(w,faction,{foes:each,names,rough,guard:hex=>power([...all,...friends].filter(a=>near(a.hex,hex)<=2)),
   // The nearest enemy place of a people at war that it is too weak to take with the troops its lands, and those of its
@@ -428,7 +448,9 @@ function build(w,faction,names){
    else push({kind:"offensive",key:"offensive:"+h,ids:mine.map(a=>a.id),to:h,against:s.sites.find(d=>d.hex===h&&rel(s,faction,d.owner)==="hostile").owner,passage,days:Math.max(...mine.map(a=>a.r.route.cost)),title:"March on "+names.place(h),why:who(mine)+" ("+troops(mine)+") join"+(mine.length>1?"":"s")+" "+partner+"'s attack on "+names.place(h)+"."});
    break}}
  if(!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&!chasing.has(a.id))&&!out.some(x=>["attack","withdraw","defend","take"].includes(x.kind)&&!small(x)||x.request==="truce"&&!putOff(x))&&!foes.some(f=>homes.some(d=>d.owner===faction&&ancestral.has(d.id)&&near(d.hex,f.hex)<=POLICY.threatHexes&&power([...all,...friends].filter(a=>near(a.hex,d.hex)<=2))<f.might))){
-  const total=sum(all,a=>a.ready),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),mine=yields(faction),places=[...new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="hostile"&&(mine>=yields(d.owner)*POLICY.realmShare||ancestral.has(d.id))&&((d.production??0)>0||d.fort>0||d.name)).map(d=>d.hex))];let tried=0;
+  // A fortress its own side besieges already needs no second army.
+  const invested=new Set(s.sieges.filter(z=>z.status==="active"&&rel(s,faction,z.attacker)==="allied"&&S().contacts(s).some(c=>c.hex===by(s.sites,z.site).hex)).map(z=>z.site));
+  const total=sum(all,a=>a.ready),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),mine=yields(faction),places=[...new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="hostile"&&!invested.has(d.id)&&(mine>=yields(d.owner)*POLICY.realmShare||ancestral.has(d.id))&&((d.production??0)>0||d.fort>0||d.name)).map(d=>d.hex))];let tried=0;
   // Each stack gets its own few tries, so a large force far away does not use them all up.
   const sets=campsOf(free().filter(a=>halted.size?halted.has(a.id):!a.op)),largest=sets[0],budget={left:POLICY.trials,lone:POLICY.loneTrials};
   // A supply road goes up step by step: each depot is built by an army that can get there on the food it carries,
@@ -604,10 +626,13 @@ function approveAll(w,names,rows=list(w,names)){
  if(mine.length)lines.push("Waiting for your answer: "+mine.map(x=>x.faction+": "+x.title).join("; ")+".");
  if(left.length)lines.push("Left out: "+left.join("; ")+".");return {next,summary:lines.join("\n"),approved:rows.length-left.length};
 }
-// For Continue: stop at the end of a month in which a suggestion appears that was not there before.
+// For Continue: stop at the end of a month in which a suggestion appears that was not there before. met: the place where
+// armies have just met; there only the defenders' wish to shut their gates comes before the battle.
 function watcher(w,names){
  if(!handed(w).length)return null;const seen=new Set(list(w,names,{all:true}).map(x=>x.faction+"|"+x.key));
- return cur=>{const fresh=list(cur,names).filter(x=>!seen.has(x.faction+"|"+x.key));for(const x of list(cur,names,{all:true}))seen.add(x.faction+"|"+x.key);return fresh.length?{kind:"suggestion",text:fresh.map(x=>x.faction+" suggests: "+x.title+".").join(" ")}:null};
+ return (cur,met=null)=>{
+  if(met){const x=shutter(cur,met);if(!x||!handed(cur).includes(x.faction))return null;const row=atWalls(cur,x.faction,names).find(y=>y.act==="shutGates"&&y.to===met),key=x.faction+"|"+row.key;if(seen.has(key))return null;seen.add(key);return {kind:"suggestion",text:x.faction+" suggests: "+row.title+"."}}
+  const fresh=list(cur,names).filter(x=>!seen.has(x.faction+"|"+x.key));for(const x of list(cur,names,{all:true}))seen.add(x.faction+"|"+x.key);return fresh.length?{kind:"suggestion",text:fresh.map(x=>x.faction+" suggests: "+x.title+".").join(" ")}:null};
 }
-root.EVSSuggest=Object.freeze({POLICY,offered,answers,handed,hand,work,waitingFor,approveAll,skip,enemies,odds,worth,ground,reputation,ready,list,approve,watcher});
+root.EVSSuggest=Object.freeze({POLICY,offered,answers,handed,hand,work,waitingFor,approveAll,skip,enemies,odds,worth,ground,reputation,ready,list,approve,watcher,shutter});
 })(globalThis);
