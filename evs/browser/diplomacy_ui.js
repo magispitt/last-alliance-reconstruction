@@ -94,7 +94,7 @@ function create(panel,hooks){
   const state=()=>{let a={};for(const [k,n] of Object.entries(fields))a[k]=n.type==="checkbox"?n.checked:n.value;for(const c of checks)a["circ:"+c.key]=c.input.checked;return a},rerender=()=>render(state());
   select("a","Speaking for",factions,retained("a")??base.actor??"Lindon",()=>{chosen=true;hooks.speaker?.(val("a"));rerender()});const a=val("a");
   body.append(relationsList(s,a));
-  select("b","Talking to (or click them on the map)",factions.filter(x=>x[0]!==a),retained("b")??hooks.faction(context)??"Dorwinion",()=>render({a,b:val("b")}));const b=val("b"),status=D.political(s,a,b);
+  select("b","Talking to (or click them on the map)",factions.filter(x=>x[0]!==a),retained("b")??hooks.faction(context)??s.factions.find(f=>f!==a&&D.political(s,a,f)==="hostile")??"Dorwinion",()=>render({a,b:val("b")}));const b=val("b"),status=D.political(s,a,b);
   const line=el("p",({hostile:"At war",allied:"Allied",neutral:"Neutral"})[status]+" · goodwill "+signed(v.attitude(a,b))+" ("+D.attitudes[v.attitude(a,b)+2].toLowerCase()+")","dip-status");body.append(line);
   const options=offers(s,a,b);select("request","Proposal",options.map(k=>[k,label(k)+" ("+signed(D.requests[k].mod)+")"]),retained("request"),rerender);const request=val("request");
   if(request==="join-war"){const foes=s.factions.filter(f=>f!==a&&f!==b),mine=foes.filter(f=>D.political(s,a,f)==="hostile"&&D.political(s,b,f)!=="hostile");select("opponent","Against",(mine.length?mine:foes).map(f=>[f,f]),retained("opponent")??"Mordor",rerender)}
@@ -134,10 +134,13 @@ function create(panel,hooks){
   if(!events.length)log.append(el("p","Nothing yet."));lock()
  }
  function lock(){const all=[...body.querySelectorAll("input,select,button,textarea"),...record.querySelectorAll("input,select,button")];for(const n of all)n.disabled=wasLocked}
- let chosen=false;
+ let chosen=false,side=null;
  function update(w,active,sel,pending){
   const changed=w!==base,refresh=active!==shown,moved=JSON.stringify(sel??null)!==JSON.stringify(context??null);wasLocked=!w||w.actor!==null||pending;base=w;shown=active;context=sel;
-  if(changed)render(w?{a:val("a")||undefined,b:val("b")||undefined}:{});
+  // The form speaks for the side being played, first to whoever it is at war with, until another speaker is picked.
+  const played=changed&&w?hooks.playing?.(w)??null:side,taken=changed&&played&&played!==side;side=played;
+  if(taken){chosen=false;render({a:played});hooks.speaker?.(played)}
+  else if(changed)render(w?{a:val("a")||undefined,b:val("b")||undefined}:{});
   else if(refresh)renderProfiles();
   if(changed||refresh)renderRecord();
   // Inspecting a faction, army, settlement or hex on the map makes its owner the other party.
@@ -156,7 +159,7 @@ function describe(e){
  const g=e.result?.attitudeAfter,mood=g===undefined?"":" Goodwill between them: "+(g>0?"+":"")+g+".";
  if(e.action==="incident")return "Goodwill between "+e.a+" and "+e.b+" changes."+mood;
  if(e.action==="end")return (e.breach?"The agreement is broken.":"The agreement ends.")+mood;
- const yes=e.result.agreement;return e.b+(yes?" agrees to ":" turns down ")+e.a+"'s proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,e.a,e.b,e.opponent):" Nothing changes between them.")+mood
+ const yes=e.result.agreement;return e.b+(yes?" agrees to ":" turns down ")+e.a+(e.a.endsWith("s")?"'":"'s")+" proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,e.a,e.b,e.opponent):" Nothing changes between them.")+mood
 }
 // Allies are never drawn into a war automatically. For each war that begins between two states, these are the allies
 // of the faction attacked who are not yet fighting the attacker, one row per ally and attacker, for the referee to decide.

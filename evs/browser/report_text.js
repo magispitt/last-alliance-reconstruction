@@ -16,7 +16,7 @@ const soldiers=(s,g)=>{const c=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]))
 // The orders and movements between two states of the same campaign.
 // quiet: factions not played by hand; their marches are counted, not told. busy: armies the report already places.
 function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[]}={}){
- const s=b.state,n=names(b,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),freed=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
+ const s=b.state,n=names(b,model),had=names(a,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),freed=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
  for(const e of s.events.slice(a.state.events.length)){
   if(e.kind==="march")marched.set(e.group,e);
   else if(e.kind==="repatriate"){for(const m of e.moves){const id=m.place.slice(m.place.indexOf(":")+1),home=m.place.startsWith("group:")?before.get(id)??s.groups.find(g=>g.id===id):sites.get(id);if(home)freed.set(home.owner,(freed.get(home.owner)??0)+m.quantity)}}
@@ -38,9 +38,12 @@ function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[]}={}){
   else if(e.kind==="retreat")other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".");
   else if(e.kind==="capture-site"&&e.returnTo)other.push(n.army(e.group)+" freed "+n.place(sites.get(e.site)?.hex)+". It goes back to "+short(e.returnTo)+", who held it when the war began.");
   else if(DONE[e.kind]&&!["capture-site","surrender-site"].includes(e.kind)&&quiet.has(before.get(e.group??e.newGroup)?.owner??s.groups.find(g=>g.id===(e.newGroup??e.group))?.owner))continue;
-  else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+(["capture-site","surrender-site"].includes(e.kind)?" "+n.place(sites.get(e.site)?.hex):"")+".");
+  // Places are named after their holder: a town just taken is told by the name it had.
+  else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+(["capture-site","surrender-site"].includes(e.kind)?" "+had.place(sites.get(e.site)?.hex):"")+".");
   else if(!["end-month","supply-trains","captured-output","campaign-dice","battle","settle","schedule","repatriate"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
+ // A people driven from its last settlement has nowhere left to draw food or recruits: that comes first.
+ const holders=x=>new Set(x.state.sites.map(d=>d.owner)),still=holders(b);for(const f of holders(a))if(f&&!still.has(f))out.push(short(f)+(/s$/.test(short(f))?" have":" has")+" lost the last of "+(/s$/.test(short(f))?"their":"its")+" settlements.");
  out.push(...cap([...new Set(other.filter(Boolean))],"change"));
  // Armies that ended in the same place share a sentence.
  const ended=new Map();let elsewhere=0;for(const [id,e] of marched){const g=s.groups.find(g=>g.id===id);if(!g||busy.includes(id))continue;if(quiet.has(g.owner)){if(!arrived.includes(id))elsewhere++;continue}const d=food?days(s,g):null,k=g.hex+"|"+!!e.halted+"|"+d;ended.set(k,[...(ended.get(k)??[]),{id,hex:g.hex,halted:e.halted,d}])}
