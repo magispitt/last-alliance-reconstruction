@@ -1,6 +1,17 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83b** — `evs/releases/EVS-v83b-offline.zip`
+**Current release: v83c** — `evs/releases/EVS-v83c-offline.zip`
+- sha256 `66547a1e5c92d7e3a087bd788040434eadb6df08b8845a46548fb02cf22a6820`
+- built from a95f90d
+- Suggested orders no longer stop for everybody when an ally's distant war cannot be supplied.
+- Troops that land far behind the front, such as the Numenorean relief, march on to help.
+- One army guards a finished supply depot and the others join the main force, so big attacks arrive together more often.
+- Supply roads go on from depots built on a neighbour's land. Before, armies could stand still for years.
+- Suggestions no longer send armies down roads that cannot feed them.
+- Big Lost Battles that were refused because of an idle army can be set up, and no attack is suggested without troops.
+- Big battles late in a long war are set up faster.
+
+**Previous release: v83b** — `evs/releases/EVS-v83b-offline.zip`
 - sha256 `4a54a3d82e464271aed3f28107d32fd6c48e8721705dcb8f9305d6890a593322`
 - built from 029f174
 - Continue is more than twice as fast in a busy war, and several times faster in a very long one, whose saves also grow far more slowly. Older saves open as before.

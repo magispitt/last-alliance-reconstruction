@@ -1,0 +1,15 @@
+{
+  "version": "v83c",
+  "entries": 42,
+  "bytes": 4066739,
+  "crc32": "fd13d6c3",
+  "sha256": "66547a1e5c92d7e3a087bd788040434eadb6df08b8845a46548fb02cf22a6820",
+  "sourceCommit": "a95f90d291e2b6be70f72ad85119794ca51fd874",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83c-offline.zip a95f90d291e2b6be70f72ad85119794ca51fd874",
+  "changes": "Suggested orders, supply roads, battle set-up and a crash fix (PRs 143 to 149)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83b save opens and plays on"
+  }
+}
