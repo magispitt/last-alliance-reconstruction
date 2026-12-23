@@ -3,28 +3,24 @@ WAR OF THE ELVES AND SAURON - QUICK START (December 2026)
 Extract the whole ZIP and open index.html in a modern browser. Nothing is
 installed and nothing is sent over the network.
 
-IN SHORT: press Start new campaign, click an army, press Move army, click
+IN SHORT: press New campaign, click an army, press Move army, click
 where it should go, press March, then Confirm, then Continue. The
 page itself shows one short hint at a time until you have done each step
 once. "Turn off hints" hides them; Campaign information, at the bottom
 right, brings them back. The rest of this page is for looking things up.
 
-START ("New campaign" shows these choices)
-- Opening: keep the recommended one: every faction fully mobilised, one
-  supply hub per region of its land, and border disputes settled at the
-  midline, so there is no unowned land. Each army's captains, banner
-  bearers and musicians serve beside their own troops. Older openings are
-  listed below it.
-- Supply trains: keep ticked. Armies draw food from depots within 100 km
-  (10% of the cargo eaten per 100 km hauled) and trains refill the food they
-  carry.
-- Click Start new campaign (or Import save). Keep Control on Referee to run every
-  side; pick a faction to play only its orders.
+START
+- Press New campaign (or Import save). Every faction starts fully mobilised, and
+  armies draw food from depots within 100 km (10% of the cargo eaten per 100 km
+  hauled). Older openings, and playing without supply trains, are under Campaign
+  information at the bottom right: choose there before pressing New campaign.
+- Keep Control on Referee to run every side; pick a faction to play only its
+  orders.
 
-LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
-- On the Campaign tab, click "Let every faction suggest its orders", or open
-  "Choose factions" and tick the ones you don't want to run. Working them all
-  out can take up to half a minute.
+PICK A SIDE (optional)
+- On the Campaign tab, choose the side "You play". The others then suggest their
+  own orders. "Play several sides" lets you keep more than one. Working the
+  suggestions out can take up to half a minute.
 - Each suggestion has Approve, Change and Skip, and "Approve all" takes the
   whole list. Nothing is ordered until you approve it. Change opens it in the
   ordinary move form; Skip hides it for the month. Continue stops when there

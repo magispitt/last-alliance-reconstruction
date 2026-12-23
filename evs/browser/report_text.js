@@ -3,8 +3,8 @@
 (function(root){
 "use strict";
 const E=root.EVS,LIMIT=5,DONE={retreat:"fell back",occupy:"occupied its hex",merge:"merged",split:"was divided",disband:"was disbanded",demobilize:"stood down",form:"was formed",garrison:"was formed as a garrison",siege:"began a siege","lift-siege":"lifted its siege","capture-site":"captured the settlement","surrender-site":"took the settlement's surrender","remobilize-package":"was recalled from reserve"};
-const count=n=>Number(n).toLocaleString("en-CA"),list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1),short=o=>root.EVSMapModel?.shortName?.[o]??o,plural=(n,one,many=/y$/.test(one)?one.slice(0,-1)+"ies":one+"s")=>count(n)+" "+(n===1?one:many);
-const cap=(lines,what)=>lines.length>LIMIT?[...lines.slice(0,LIMIT-1),plural(lines.length-LIMIT+1,"more "+what)+" in the full log."]:lines;
+const count=n=>Number(n).toLocaleString("en-CA"),list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1),short=o=>root.EVSMapModel?.shortName?.[o]??o,plural=(n,one,many=/y$/.test(one)?one.slice(0,-1)+"ies":/ch$/.test(one)?one+"es":one+"s")=>count(n)+" "+(n===1?one:many);
+const cap=(lines,what,many)=>lines.length>LIMIT?[...lines.slice(0,LIMIT-1),plural(lines.length-LIMIT+1,"more "+what,many&&"more "+many)+" in the full log."]:lines;
 // "Lindon armies 1, 2 and 3" rather than the faction's name three times over.
 function group(names){const by=new Map(),out=[];for(const n of names){const m=/^(.*) army (\d+)$/.exec(n);if(!m){out.push([n]);continue}if(!by.has(m[1])){const x=[m[1]];by.set(m[1],x);out.push(x)}by.get(m[1]).push(m[2])}return list(out.map(([n,...k])=>k.length?n+(k.length>1?" armies ":" army ")+list(k.sort((a,b)=>a-b)):n))}
 // Every name when they fit on a line, else the first ten and how many more.
@@ -14,7 +14,8 @@ function names(b,model){const M=root.EVSMapModel.make(b,E.context().S);return {a
 function days(s,g){const d=E.context().S.demand(s,g);return d>0?Math.floor(g.stock/d):null}
 const soldiers=(s,g)=>{const c=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));return s.roster.lots.reduce((n,l)=>n+(l.place==="group:"+g.id&&l.status==="ready"&&c.get(l.cohortId)==="personnel"?l.quantity:0),0)};
 // The orders and movements between two states of the same campaign.
-function changes(a,b,model,{food=true,arrived=[]}={}){
+// quiet: factions not played by hand; their marches are counted, not told. busy: armies the report already places.
+function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[]}={}){
  const s=b.state,n=names(b,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),freed=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
  for(const e of s.events.slice(a.state.events.length)){
   if(e.kind==="march")marched.set(e.group,e);
@@ -32,22 +33,24 @@ function changes(a,b,model,{food=true,arrived=[]}={}){
   else if(e.kind==="aid")other.push("Allied food is on its way.");
   else if(e.kind==="retreat")other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".");
   else if(e.kind==="capture-site"&&e.returnTo)other.push(n.army(e.group)+" freed "+n.place(sites.get(e.site)?.hex)+". It goes back to "+short(e.returnTo)+", who held it when the war began.");
+  else if(DONE[e.kind]&&!["capture-site","surrender-site","siege","lift-siege"].includes(e.kind)&&quiet.has(before.get(e.group??e.newGroup)?.owner??s.groups.find(g=>g.id===(e.newGroup??e.group))?.owner))continue;
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+".");
   else if(!["end-month","supply-trains","captured-output","battle","settle","schedule","repatriate"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
  out.push(...cap([...new Set(other.filter(Boolean))],"change"));
  // Armies that ended in the same place share a sentence.
- const ended=new Map();for(const [id,e] of marched){const g=s.groups.find(g=>g.id===id);if(!g)continue;const d=food?days(s,g):null,k=g.hex+"|"+!!e.halted+"|"+d;ended.set(k,[...(ended.get(k)??[]),{id,hex:g.hex,halted:e.halted,d}])}
+ const ended=new Map();let elsewhere=0;for(const [id,e] of marched){const g=s.groups.find(g=>g.id===id);if(!g||busy.includes(id))continue;if(quiet.has(g.owner)){if(!arrived.includes(id))elsewhere++;continue}const d=food?days(s,g):null,k=g.hex+"|"+!!e.halted+"|"+d;ended.set(k,[...(ended.get(k)??[]),{id,hex:g.hex,halted:e.halted,d}])}
  out.push(...cap([...ended.values()].map(xs=>({text:group(xs.map(x=>n.army(x.id)))+" marched to "+n.place(xs[0].hex)+(xs[0].halted?" and met the enemy there":"")+(xs[0].d===null?"":", with "+plural(xs[0].d,"day")+" of food")+".",ids:xs.map(x=>x.id)})).filter(x=>!x.ids.every(id=>arrived.includes(id))).map(x=>x.text),"march"));
+ if(elsewhere)out.push((elsewhere===1?"1 army":elsewhere+" armies")+" of the other sides marched.");
  out.push(...cap([...freed].map(([f,q])=>plural(q,"prisoner")+(q===1?" has":" have")+" come home to "+short(f)+" after the peace."),"homecoming"));
- const back=new Map();for(const [place,q] of fit){const id=place.slice(place.indexOf(":")+1),owner=(place.startsWith("group:")?s.groups.find(g=>g.id===id)??before.get(id):sites.get(id))?.owner;if(owner)back.set(owner,[...(back.get(owner)??[]),{place,id,q}])}
+ const back=new Map();for(const [place,q] of fit){const id=place.slice(place.indexOf(":")+1),owner=(place.startsWith("group:")?s.groups.find(g=>g.id===id)??before.get(id):sites.get(id))?.owner;if(owner&&!quiet.has(owner))back.set(owner,[...(back.get(owner)??[]),{place,id,q}])}
  out.push(...cap([...back].map(([f,xs])=>{const q=xs.reduce((n,x)=>n+x.q,0);return plural(q,"scattered or wounded soldier")+(q===1?" is":" are")+" fit to fight again in "+(xs.length>1?xs.length+" "+(xs.every(x=>x.place.startsWith("group:"))?short(f)+" armies":"places of "+short(f)):xs[0].place.startsWith("group:")?n.army(xs[0].id):n.place(sites.get(xs[0].id)?.hex))+"."}),"recovery"));
- if(freight)out.push(count(freight)+" food moved between depots.");
- const only=[...loaded].filter(id=>!marched.has(id));if(only.length)out.push(only.length>2?only.length+" armies took on food.":group(only.map(n.army))+" took on food.");
+ if(freight&&!quiet.size)out.push(count(freight)+" food moved between depots.");
+ const only=[...loaded].filter(id=>!marched.has(id)&&!quiet.has(s.groups.find(g=>g.id===id)?.owner));if(only.length)out.push(only.length>2?only.length+" armies took on food.":group(only.map(n.army))+" took on food.");
  return out;
 }
-function sightings(a,b,model){
- const seen=(root.EVSPlay?.spotted?.(a,b)??[]).filter(x=>x.hostile&&x.first),by=new Map(),n=names(b,model);for(const x of seen){const k=x.observer+"|"+x.owner;by.set(k,[...(by.get(k)??[]),x])}
+function sightings(a,b,model,quiet){
+ const seen=(root.EVSPlay?.spotted?.(a,b)??[]).filter(x=>x.hostile&&x.first&&!quiet.has(x.observer)),by=new Map(),n=names(b,model);for(const x of seen){const k=x.observer+"|"+x.owner;by.set(k,[...(by.get(k)??[]),x])}
  return cap([...by.values()].map(xs=>{const x=xs[0],r=b.recon.intel[x.observer][x.target],at=r.where.hex?"at "+n.place(r.where.hex):"near "+n.place(r.where.estimate??r.where.near);
   return "Spotted by "+short(x.observer)+": "+(xs.length>1?xs.length+" "+short(x.owner)+" forces, the first ":x.level>=2?n.army(x.target)+" ":"one "+short(x.owner)+" force of "+r.size.replace("-"," to ")+" people ")+at+"."}),"sighting");
 }
@@ -56,9 +59,9 @@ function meetings(b,model,only=null){
  const by=new Map();for(const [h,ids] of out)by.set(h,new Set([...(by.get(h)??[]),...ids]));return [...by].map(([h,ids])=>group([...ids].map(n.army))+" have met at "+n.place(h)+".");
 }
 function hungry(b,model,was){const n=names(b,model),old=new Set(was.state.groups.filter(g=>g.lastSupply?.deficit>0).map(g=>g.id)),ids=b.state.groups.filter(g=>g.lastSupply?.deficit>0&&!old.has(g.id)).map(g=>g.id);return ids.length?[some(ids,n.army)+" went short of food."]:[]}
-function underWay(b,model){
- const n=names(b,model),out=[];for(const o of b.command?.operations??[]){if(o.paused||o.kind==="mobilize"||o.target?.type!=="hex")continue;const p=root.EVSPlay.status(b,o);if(!p||p.arrived===p.total)continue;const ids=p.rows.filter(r=>!r.arrived).map(r=>r.id);out.push(some(ids,n.army)+(ids.length>1?" are":" is")+" still on the way to "+n.place(o.target.id)+".")}
- return cap(out,"march under way");
+function underWay(b,model,quiet,busy){
+ const n=names(b,model),out=[];for(const o of b.command?.operations??[]){if(o.paused||o.kind==="mobilize"||o.target?.type!=="hex")continue;const p=root.EVSPlay.status(b,o);if(!p||p.arrived===p.total)continue;const ids=p.rows.filter(r=>!r.arrived).map(r=>r.id);if(o.members.every(m=>quiet.has(m.owner)))continue;busy.push(...ids);const at=new Set(ids.map(id=>b.state.groups.find(g=>g.id===id)?.hex));out.push(some(ids,n.army)+(ids.length>1?" are":" is")+" on the way to "+n.place(o.target.id)+(at.size===1?", now at "+n.place([...at][0]):"")+".")}
+ return cap(out,"march under way","marches under way");
 }
 // An order waiting for approval.
 function order(a,b,model,e){
@@ -75,20 +78,24 @@ function dropped(r,n){
 }
 // What Continue did, or why it stopped.
 function run(a,r,model){
- const b=r.next,k=r.event.kind,n=names(b,model),lines=[],arrived=[];
+ const b=r.next,k=r.event.kind,n=names(b,model),lines=[],arrived=[],busy=[];
+ // Playing a side: what the others did is in the full log. With every side suggesting, or none, all of it is told.
+ const on=root.EVSSuggest?.handed(b)??[],quiet=new Set(on.length&&b.state.groups.some(g=>!on.includes(g.owner))?on:[]);
  if(k==="contact"){arrived.push(...b.state.groups.filter(g=>g.hex===r.contact.hex).map(g=>g.id));lines.push(...meetings(b,model,r.contact.hex),"Decide how the battle is fought on the battle desk.")}
- if(k==="arrival"){const now=new Map((b.command?.operations??[]).map(o=>[o.id,o]));for(const o of [...now.values(),...(a.command?.operations??[]).filter(o=>!now.has(o.id))]){const old=a.command?.operations?.find(x=>x.id===o.id);if(o.paused&&(!old||old.paused)||o.kind==="mobilize"||o.target?.type!=="hex")continue;const was=old?root.EVSPlay.status(a,old):null,p=now.has(o.id)?root.EVSPlay.status(b,o):{total:o.members.length,arrived:o.members.filter(m=>b.state.groups.find(g=>g.id===m.id)?.hex===o.target.id).length};
+ if(k==="arrival"){const now=new Map((b.command?.operations??[]).map(o=>[o.id,o]));for(const o of [...now.values(),...(a.command?.operations??[]).filter(o=>!now.has(o.id))]){const old=a.command?.operations?.find(x=>x.id===o.id);if(o.paused&&(!old||old.paused)||o.kind==="mobilize"||o.target?.type!=="hex"||o.members.every(m=>quiet.has(m.owner)))continue;const was=old?root.EVSPlay.status(a,old):null,p=now.has(o.id)?root.EVSPlay.status(b,o):{total:o.members.length,arrived:o.members.filter(m=>b.state.groups.find(g=>g.id===m.id)?.hex===o.target.id).length};
   if(p.total&&p.arrived===p.total&&(!was||was.arrived<was.total||old&&!old.paused&&(o.paused||!now.has(o.id)))){arrived.push(...o.members.map(m=>m.id));lines.push(group(o.members.map(m=>n.army(m.id)))+(o.members.length>1?" have":" has")+" reached "+n.place(o.target.id)+".")}}if(!lines.length)lines.push("The new army has arrived.")}
  if(k==="shortage"&&/would run out/.test(r.event.text)){let ids=[];try{ids=root.EVSLogistics.projectedRisk(b).filter(x=>!x.site).map(x=>x.id)}catch{}
   lines.push((ids.length?some(ids,n.army):"Some forces")+" would run out of food before the next month ends.")}
  if(k==="decision"||k==="blocker"){const all=r.monthly.at(-1)?.issues??[],why=(k==="decision"?all.filter(root.EVSPlay.needsRuling).at(-1):null)??all.at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"").replace(/^\w+ - [^·]*· /,"").replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>b.state.groups.some(g=>g.id===id)?n.army(id):id)+".")}
- if(k==="suggestion"||k==="landing"&&(r.event.assault||/cannot land/.test(r.event.text)))lines.push(r.event.text);
+ if(k==="suggestion"&&quiet.size)lines.push("The other sides have new orders for you to approve.");
+ else if(k==="suggestion"||k==="landing"&&(r.event.assault||/cannot land/.test(r.event.text)))lines.push(r.event.text);
  if(k==="siege"){const x=root.EVSPlay.siegeStatus(b,r.event.hex);lines.push(group(x.inside.map(g=>n.army(g.id)))+(x.inside.length>1?" have":" has")+" starved for a whole month in "+n.place(r.event.hex)+" and"+(x.inside.length>1?" are":" is")+" ready to surrender. Decide on the battle desk.")}
  else if(r.months)for(const x of root.EVSPlay.sieges?.(b)??[])if(x.quiet)lines.push("The siege of "+n.place(x.site.hex)+" goes on. "+(x.days?"There is food inside for about "+x.days+(x.days===1?" day":" days")+".":"The food inside has run out."));
  if(k==="idle")lines.push(b.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A quiet month. No orders are under way.");
  if(k==="limit")lines.push(r.months===1?"A month passed.":r.months+" months passed and nothing needs you yet.");
  lines.push(...dropped(r,n));
- lines.push(...sightings(a,b,model),...hungry(b,model,a),...changes(a,b,model,{food:false,arrived}),...(k==="arrival"||k==="contact"?[]:underWay(b,model)));
+ const going=k==="arrival"||k==="contact"?[]:underWay(b,model,quiet,busy);
+ lines.push(...sightings(a,b,model,quiet),...hungry(b,model,a),...going,...changes(a,b,model,{food:false,arrived,quiet,busy}));
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
 }
 root.EVSReport=Object.freeze({order,run,changes,group});

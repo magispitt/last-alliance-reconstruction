@@ -4,7 +4,7 @@
 "use strict";
 const G=root.EVSSuggest;
 function create(host,ctx){
- let w=null,locked=true,waiting=false,choosing=false,settled="";
+ let w=null,locked=true,waiting=false,choosing=false,reading=false,settled="";
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
  const btn=(text,fn,cls)=>{const b=node("button",text,cls);b.type="button";b.disabled=locked;b.addEventListener("click",()=>{try{fn()}catch(e){ctx.message("Error: "+e.message)}});return b};
  const names=()=>{const m=ctx.model();return {army:m.armyName,place:m.placeName}};
@@ -14,12 +14,19 @@ function create(host,ctx){
    if(!/weighing/.test(was))settled=was};
   if(typeof root.setTimeout==="function")root.setTimeout(go,0);else go();
  }
- // Who suggests orders: every faction at once, or any choice of them.
+ // Who suggests orders: every faction but the one played, or any choice of them.
  const changeTo=fs=>{const was=G.handed(w),off=was.filter(f=>!fs.includes(f)),on=fs.filter(f=>!was.includes(f));let next=w;if(off.length)next=G.hand(next,off,false);if(on.length)next=G.hand(next,on,true);
-  const text=on.length?big(title(on))+" will suggest orders each month. You approve, change or skip each one.":"You give "+title(off)+"'s orders again. Orders already approved stay in force.";ctx.replace(next,on.length?"Hand over "+title(on):"Take back "+title(off),text)};
+  const own=G.offered(w).filter(f=>!fs.includes(f)),text=!fs.length?"You play every side again. Orders already approved stay in force.":(own.length?"You play "+title(own)+". The other sides suggest":"Every side suggests")+" orders each month, for you to approve, change or skip.";ctx.replace(next,on.length?"Hand over "+title(on):"Take back "+title(off),text)};
  const title=fs=>fs.length===G.offered(w).length?"every faction":fs.length>3?fs.length+" factions":fs.join(", "),big=s=>s[0].toUpperCase()+s.slice(1);
+ // The common choice in one step: the side you play, with every other side suggesting its own orders.
+ function side(){
+  const all=G.offered(w),on=G.handed(w),own=all.filter(f=>!on.includes(f)),now=!on.length?"every":!own.length?"none":own.length===1?own[0]:"some";
+  const l=node("label","You play "),s=node("select");s.id="suggest-side";s.disabled=locked;
+  for(const [v,t] of [["every","every side"],...(now==="some"?[["some",own.length+" sides"]]:[]),...all.map(f=>[f,f]),["none","no side: all of them suggest"]]){const o=node("option",t);o.value=v;s.append(o)}
+  s.value=now;s.addEventListener("change",()=>{const v=s.value;if(v==="some")return;try{changeTo(v==="every"?[]:all.filter(f=>f!==v))}catch(e){ctx.message("Error: "+e.message)}});l.append(s);return l
+ }
  function chooser(){
-  const d=node("details",undefined,"suggest-sides"),on=new Set(G.handed(w)),grid=node("div",undefined,"suggest-grid");d.id="suggest-sides";d.open=choosing;d.addEventListener("toggle",()=>{choosing=d.open});d.append(node("summary","Choose factions"));
+  const d=node("details",undefined,"suggest-sides"),on=new Set(G.handed(w)),grid=node("div",undefined,"suggest-grid");d.id="suggest-sides";d.open=choosing;d.addEventListener("toggle",()=>{choosing=d.open});d.append(node("summary","Play several sides"));
   for(const f of G.offered(w)){const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.checked=on.has(f);i.disabled=locked;i.addEventListener("change",()=>{try{changeTo(i.checked?[...on,f]:[...on].filter(x=>x!==f))}catch(e){ctx.message("Error: "+e.message)}});l.append(i,node("span",f));grid.append(l)}
   d.append(grid);return d
  }
@@ -35,14 +42,16 @@ function create(host,ctx){
  function render(){
   host.replaceChildren();if(!w||w.actor!==null||w.state.phase!=="orders")return;const on=G.handed(w);
   if(!on.length){if(ctx.selectedArmy())return;const all=G.offered(w);if(!all.length)return;
-   const b=node("section",undefined,"suggest-offer"),go=btn("Let every faction suggest its orders",()=>changeTo(all));go.id="suggest-on";b.append(node("p","Don't want to run every side yourself?"),go,chooser());host.append(b);return}
+   const b=node("section",undefined,"suggest-offer"),play=side();b.append(play,node("p","Pick one side and the others suggest their own orders.","subtle"),chooser());host.append(b);return}
   const box=node("section",undefined,"command-editor suggestions"),head=node("div",undefined,"army-head"),name=big(title(on)),verb=on.length===1||name==="Every faction"?" suggests":" suggest";box.id="suggestions";
   if(!G.ready(w)){box.append(node("h3",name+verb),node("p","Working out this month's suggestions…","subtle"));host.append(box);if(!locked&&!waiting&&ctx.model()?.s===w.state)work();return}
   const rows=G.list(w,names());
   if(ctx.selectedArmy()){if(!rows.length)return;box.append(btn(rows.length+(rows.length===1?" suggested order":" suggested orders")+". See "+(rows.length===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
-  const stop=btn("Stop suggestions",()=>changeTo([]));stop.id="suggest-off";head.append(node("h3",name+verb),stop);box.append(head);
-  if(rows.length>1){const go=btn("Approve all "+rows.length,()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
-  for(const x of rows)box.append(card(x));
+  head.append(node("h3",name+verb),side());box.append(head);
+  if(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
+  // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.
+  let into=box;if(rows.length&&on.length>1&&on.length<G.offered(w).length){into=node("details",undefined,"suggest-others");into.open=reading;into.addEventListener("toggle",()=>{reading=into.open});into.append(node("summary",rows.length===1?"Read the order":"Read the "+rows.length+" orders"));box.append(into)}
+  for(const x of rows)into.append(card(x));
   if(!rows.length)box.append(node("p","Nothing more to suggest this month."+(on.length>1?" Factions at peace, or with nothing in reach, keep their armies at home.":""),"subtle"));
   box.append(chooser());host.append(box)
  }
