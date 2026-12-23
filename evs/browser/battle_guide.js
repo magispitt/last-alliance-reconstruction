@@ -128,7 +128,10 @@ const SBG_MOST=200;
   note(s,"The campaign goes on around a siege. It stops again if a relief army arrives or the defenders are ready to give in.")}
  function separate(hex,override,back=null){const r=root.EVSPlay.settleEncounter(w,hex,{override:override?{id:override}:null,reason:override?"Referee: no battle":"",back});
   commit(r.next,"No battle at "+place(hex)+".",{title:"No battle",text:"The armies at "+place(hex)+" do not fight. "+moved(w,r.next),log:r.summary})}
- function moved(a,b){return b.state.events.slice(a.state.events.length).filter(e=>e.kind==="retreat").map(e=>army(e.group)+" falls back to "+place(e.to)+" and its orders are paused.").join(" ")}
+ // Armies that joined for the battle are named one by one, since they part again as soon as they have fallen back.
+ function moved(a,b){
+  const joined=new Map();for(const x of root.EVSPlay.regroup(b).parted)joined.set(x.from,[...(joined.get(x.from)??[]),x.id]);
+  return b.state.events.slice(a.state.events.length).filter(e=>e.kind==="retreat").map(e=>{const ids=[e.group,...(joined.get(e.group)??[])];return armies(ids)+(ids.length>1?" fall back to ":" falls back to ")+place(e.to)+" and "+(ids.length>1?"their":"its")+" orders are paused."}).join(" ")}
  // Specialists within the ranks have no counters of their own.
  // The points limit applies to each side by itself (owner 2026-12-23), so a small side is never cut for its enemy's size;
  // the table odds are then kinder to it than the campaign's, and the setup says so.
