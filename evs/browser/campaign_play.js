@@ -73,9 +73,11 @@ function rulingUnbroken(s,r){
 // Armies there with no enemy among the others are bystanders: they take no part in the meeting.
 function involved(s,c){const gs=c.groups.map(id=>by(s.groups,id)).filter(Boolean);return gs.filter(g=>gs.some(x=>S().relation(s,g.owner,x.owner)==="hostile")).map(g=>g.id)}
 function settledAt(w,c){
- const gs=new Set(involved(w.state,c)),x=[...(w.state.engagements??[])].reverse().find(x=>x.hex===c.hex&&x.status==="settled"&&[...gs].every(id=>x.groups.includes(id)));if(!x)return null;
- const es=w.state.events;for(let i=es.length-1;i>=0;i--){if(es[i].kind==="settle"&&es[i].battleId===x.id)return x;if(["march","retreat"].includes(es[i].kind)&&gs.has(es[i].group))return null}
- return x;
+ // An army that stood by with nobody fit to fight was there too; one that has marched or fallen back since was not.
+ const gs=new Set(involved(w.state,c)),es=w.state.events,at=c.hex,x=[...(w.state.engagements??[])].reverse().find(x=>x.hex===at&&x.status==="settled"&&[...gs].some(id=>x.groups.includes(id)));if(!x)return null;
+ const owner=id=>by(w.state.groups,id)?.owner,sides=new Set(x.groups.map(owner));if(![...gs].every(id=>sides.has(owner(id))))return null;
+ for(let i=es.length-1;i>=0;i--){if(es[i].kind==="settle"&&es[i].battleId===x.id)return x;if(["march","retreat","split","form","garrison"].includes(es[i].kind)&&(gs.has(es[i].group)||gs.has(es[i].newGroup)))return null}
+ return [...gs].every(id=>x.groups.includes(id))?x:null;
 }
 // After the battle: the referee steps formations back to the nearest safe adjacent hex (real retreat
 // orders: real time and rations) and pauses their orders. Default: the side that did not hold the field.
@@ -88,13 +90,24 @@ function homeward(w,g){
  const home=s.sites.filter(d=>d.owner===g.owner&&d.hex!==g.hex).sort((a,b)=>C.distance(g.hex,a.hex)-C.distance(g.hex,b.hex)||a.id.localeCompare(b.id))[0];return home?.hex??g.hex;
 }
 const stepBack=(w,g)=>{const p=C.plan(w.state,g,{kind:"withdraw",target:{type:"hex",id:homeward(w,g)},radius:0,autoLoad:true});assert(p.retreat,g.id+": "+(p.problem??"no safe hex to step back to")+"; the referee must rule");return p};
+// Each army falls back and its orders are paused. The armies of one people keep together: the others follow the first
+// where they can.
+function fallBack(w,ids,why,moved=[]){
+ let next=w;const led=new Map();
+ for(const gid of ids){
+  const g=by(next.state.groups,gid),go=to=>E.order(next,{kind:"retreat",group:gid,to,reason:why(gid)});let to=led.get(g.owner),then=null;
+  if(to)try{then=go(to)}catch{}
+  if(!then){to=stepBack(next,g).retreat;then=go(to)}
+  next=then;led.set(g.owner,to);moved.push(gid+" to "+to);
+  for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true)}
+ return next;
+}
 function afterBattle(w,hex,{groups=null,reason=""}={}){
  editable(w);const c=contacts(w).find(c=>c.hex===hex);assert(c,"No hostile contact at "+hex);const x=settledAt(w,c);assert(x,"No settled battle at "+hex+" for these formations");
  let ids=groups;if(!ids){const b=(w.state.roster.battles??[]).find(b=>b.id===x.id);assert(Number.isSafeInteger(x.field)&&b?.sides,"No side holds the field; name the formations that step back");const keep=b.sides[x.field];ids=x.groups.filter(id=>{const g=by(w.state.groups,id);return g&&g.hex===hex&&S().present(w.state,g)&&!keep.includes(g.owner)})}
  assert(Array.isArray(ids)&&ids.length,"Name the formations that step back");let next=w;const moved=[];
- for(const gid of ids){const g=by(next.state.groups,gid);assert(g&&g.hex===hex,gid+" is not in "+hex);const p=stepBack(next,g);
-  next=E.order(next,{kind:"retreat",group:gid,to:p.retreat,reason:"After battle "+x.id+" at "+hex+": "+gid+" steps back"+(reason?" ("+reason+")":"")});moved.push(gid+" to "+p.retreat);
-  for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true)}
+ for(const gid of ids)assert(by(w.state.groups,gid)?.hex===hex,gid+" is not in "+hex);
+ next=fallBack(next,ids,gid=>"After battle "+x.id+" at "+hex+": "+gid+" steps back"+(reason?" ("+reason+")":""),moved);
  return {next,moved,summary:"After battle "+x.id+" at "+hex+": "+moved.join("; ")+" (their orders paused)."};
 }
 function prepareNetwork(w,id){
@@ -438,11 +451,7 @@ function settleEncounter(w,hex,{override=null,reason="",back:chosen=null}={}){
  let next={...w,recon:{...e.recon,encounters:[...(e.recon.encounters??[]),record]}},moved=[];
  if(id==="no-battle"){
   const back=e.sides[chosen]??e.sides.find(x=>x.stance==="evasive")??e.sides[1];
-  // The armies of one people keep together: the others follow the first where they can.
-  const led=new Map();
-  for(const gid of back.groups){const g=by(next.state.groups,gid),go=to=>E.order(next,{kind:"retreat",group:gid,to,reason:"No battle at "+hex+" (P12): "+gid+" steps back"});let to=led.get(g.owner),then=null;
-   if(to)try{then=go(to)}catch{}if(!then){to=stepBack(next,g).retreat;then=go(to)}next=then;led.set(g.owner,to);moved.push(gid+" to "+to);
-   for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true)}
+  next=fallBack(next,back.groups,gid=>"No battle at "+hex+" (P12): "+gid+" steps back",moved);
  }
  return {next,record,summary:encounterSummary(e)+"\n"+(override?`Referee override: ${X.CLASSES[id].label}${system?" with "+system:""}. Reason: ${reason.trim()}`:`Recorded: ${X.CLASSES[id].label}${system?", "+system:""}.`)+(moved.length?"\nNo battle: "+moved.join("; ")+" (orders paused).":"")};
 }
