@@ -32,13 +32,17 @@ function create(host,ctx){
   for(const f of G.offered(w)){const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.checked=on.has(f);i.disabled=locked;i.addEventListener("change",()=>{try{changeTo(i.checked?[...on,f]:[...on].filter(x=>x!==f))}catch(e){ctx.message("Error: "+e.message)}});l.append(i,node("span",f));grid.append(l)}
   d.append(grid);return d
  }
+ // A proposal to a side that is played by hand is that player's to answer.
+ const forYou=x=>x.kind==="talk"&&!G.handed(w).includes(x.b);
  function card(x){
   const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row");c.append(node("strong",(G.handed(w).length>1?x.faction+": ":"")+x.title),node("p",x.why));
   if(x.passage.length)c.append(node("p","Needs passage and supplies through "+x.passage.join(", ")+". Approving allows them as your ruling, after you confirm.","subtle"));
-  if(x.kind==="talk")c.append(node("p","Approving rolls the dice and shows the answer before anything changes.","subtle"));
-  row.append(btn("Approve",()=>{const a=G.approve(w,x,names());if(a.confirm)ctx.preview(a.next,a.summary);else ctx.replace(a.next,x.faction+": "+x.title,"Approved: "+x.title+". Continue carries it out.")},"primary"));
-  if(x.kind!=="take")row.append(btn("Change",()=>x.kind==="talk"?ctx.talk(x):ctx.change(x.ids,x.to)));
-  row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,(x.kind==="talk"?"Skipped for some months: ":"Skipped for this month: ")+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));
+  const yours=forYou(x);if(yours)c.append(node("p",x.b+" is yours, so the answer is too.","subtle"));
+  else if(x.kind==="talk")c.append(node("p","Approving rolls the dice and shows the answer before anything changes.","subtle"));
+  if(yours)row.append(btn("Agree",()=>{const a=G.approve(w,x,names(),"agreement");ctx.replace(a.next,x.title,a.summary.split("\n")[0])},"primary"),btn("Refuse",()=>ctx.replace(G.skip(w,x),"Refuse "+x.title,x.b+" refuses. "+x.faction+" may ask again in some months.")));
+  row.append(btn(yours?"Let the dice decide":"Approve",()=>{const a=G.approve(w,x,names());if(a.confirm)ctx.preview(a.next,a.summary);else ctx.replace(a.next,x.faction+": "+x.title,"Approved: "+x.title+". Continue carries it out.")},yours?"":"primary"));
+  if(x.kind!=="take"&&!yours)row.append(btn("Change",()=>x.kind==="talk"?ctx.talk(x):ctx.change(x.ids,x.to)));
+  if(!yours)row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,(x.kind==="talk"?"Skipped for some months: ":"Skipped for this month: ")+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));
   c.append(row);return c
  }
  function render(){
@@ -47,8 +51,9 @@ function create(host,ctx){
    const b=node("section",undefined,"suggest-offer"),play=side();b.append(play,node("p","Pick one side and the others suggest their own orders.","subtle"),chooser());host.append(b);return}
   const box=node("section",undefined,"command-editor suggestions"),head=node("div",undefined,"army-head"),name=big(title(on)),one=on.length===1||name==="Every faction",alone=unasked()&&on.length<G.offered(w).length,verb=alone?(one?" acts alone":" act alone"):one?" suggests":" suggest";box.id="suggestions";
   if(!G.ready(w)){box.append(node("h3",name+verb),node("p","Working out this month's suggestions…","subtle"));host.append(box);if(!locked&&!waiting&&ctx.model()?.s===w.state)work();return}
-  const rows=G.list(w,names());
+  const all=G.list(w,names()),mail=on.length<G.offered(w).length?all.filter(forYou):[],rows=all.filter(x=>!mail.includes(x));
   if(ctx.selectedArmy()){if(!rows.length||alone)return;box.append(btn(rows.length+(rows.length===1?" suggested order":" suggested orders")+". See "+(rows.length===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
+  if(mail.length){const post=node("section",undefined,"command-editor suggestions");post.id="suggest-mail";post.append(node("h3",mail.length===1?"A proposal for you":"Proposals for you"));for(const x of mail)post.append(card(x));host.append(post)}
   head.append(node("h3",name+verb),side());box.append(head);
   if(!alone&&(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
   // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.

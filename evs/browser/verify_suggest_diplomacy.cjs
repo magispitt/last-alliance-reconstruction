@@ -27,6 +27,8 @@ t("approving rolls once for the position and shows the answer for confirmation",
  assert.equal(D.political(a.next.state,A,ask.b),"allied");assert.equal(D.political(pressed.state,A,ask.b),"neutral");assert.deepEqual(talk(quiet(a.next,A)),[],"rests after a proposal")});
 // What the faction would propose had its earlier proposals been made some months ago (test fixture, never saved).
 const later=(w,months)=>{const s={...w.state,events:w.state.events.map(e=>e.kind==="diplomacy"?{...e,turn:e.turn-months}:e)};return V.build({...w,state:s},A,{foes:G.enemies(w,A),names,guard:()=>0})[0]};
+t("a side played by hand gives its own answer, without dice",()=>{
+ const a=G.approve(pressed,ask,names,"agreement");assert.equal(a.confirm,false);assert.match(a.summary,/agrees to/);assert.equal(D.political(a.next.state,A,ask.b),"allied");const e=a.next.state.events.at(-1);assert.deepEqual([e.method,e.dice],["direct",null]);assert.equal(D.political(E.resume(E.save(G.approve(on,ask,names,"agreement").next)).state,A,ask.b),"allied")});
 t("a refused proposal is not repeated for a year, and then says what changed",()=>{
  const no=dice(1,1,()=>G.approve(state(pressed,{}),ask,names));assert.match(no.summary,/turns down/);assert.equal(D.political(no.next.state,A,ask.b),"neutral");assert.deepEqual(talk(no.next),[]);
  assert.equal(later(no.next,V.POLICY.restMonths-1),undefined);const x=later(no.next,V.POLICY.restMonths);assert.ok(!x||x.b!==ask.b);
