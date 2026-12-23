@@ -32,7 +32,7 @@ function create(ui,hooks){
  const short=o=>root.EVSMapModel?.shortName?.[o]??o,sideName=owners=>list(owners.map(short));
  const commit=(...a)=>{hooks.commit(...a);top?.scrollIntoView?.({block:"start"})};
  const plain=text=>String(text).replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>names()?.groups.has(id)?army(id):id);
- let w=null,again=null,hexChoice=null,system=null,top=null;
+ let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice=700;
  const armies=ids=>root.EVSReport.group(ids.map(army)),bare=t=>t.replace(/\s*\((equipment )?unsplit\)/g,"").replace(/\s*\[[^\]]*\]\s*(·.*)?$/,"");
  const step=(host,n,title,state)=>{const s=put(host,"section");s.className="battle-step"+(state?" "+state:"");put(s,"h3",n+". "+title);return s};
  const note=(host,text)=>{const p=put(host,"p",text);p.className="subtle";return p};
@@ -80,15 +80,19 @@ function create(ui,hooks){
 
   const two=step(host,2,"Which game will you play?");if(!GAMES[rec])rec="SBG";if(!GAMES[system])system=rec;
   const pick=select(two,"Game",Object.entries(GAMES).map(([k,v])=>[k,v+(k===rec?" (suggested)":"")]),system),about=note(two,GAME_NOTES[system]);
+  // SBG and WotR are played 1:1 (owner, 2026-12-23). A points limit fields a detachment of each side, in the same proportions, instead of the whole armies.
+  const sizeBox=put(two,"div"),limit=number(sizeBox,"Points for the larger side (0 = whole armies)",pointsChoice,1000000,0);note(sizeBox,"One model is one soldier. Both sides send the same share of their troops, so the odds stay as they are; the rest wait with their armies.");sizeBox.hidden=system==="LB";
+  limit.addEventListener("input",()=>{pointsChoice=Number(limit.value)||0});
   // The scale before setting up, for the troops as they are chosen now.
   const scale=note(two,""),sized=()=>{scale.textContent="";scale.hidden=true;if(system!=="LB")return;
    try{const picks=lbPicks(troops.map(([side,t,x])=>({side,lotId:t.lot,quantity:Number(x.value)})).filter(p=>p.quantity>0)),m=P.brief(w,hex,{system:"LB",muster:muster?.checked??false,picks}).request?.manifest;scale.textContent=counterScale(m,label)}catch{}
    scale.hidden=!scale.textContent};
-  pick.addEventListener("change",()=>{system=pick.value;about.textContent=GAME_NOTES[system];sized()});for(const [,,x] of troops)x.addEventListener("change",sized);sized();
+  pick.addEventListener("change",()=>{system=pick.value;about.textContent=GAME_NOTES[system];sizeBox.hidden=system==="LB";sized()});for(const [,,x] of troops)x.addEventListener("change",sized);sized();
   const go=btn(two,"Set up the battle",()=>{
    const picks=troops.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return {side,lotId:t.lot,quantity:n}}).filter(p=>p.quantity);
    if(rear&&!rear.value)throw Error("Choose who is withdrawing");for(const x of sides)if(!picks.some(p=>p.side===x.side))throw Error("Nobody from "+label[x.side]+" is fighting");
-   setup(hex,picks,b.restricted.length>0||!!rear||troops.some(([,t,x])=>Number(x.value)!==t.quantity),muster?.checked??false,rear?Number(rear.value):null,label,specials.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return [side+"|"+t.cohort,n]}))});
+   const cap=Number(limit.value);if(system!=="LB"&&(limit.value===""||!Number.isSafeInteger(cap)||cap<0))throw Error("Enter the points for the larger side, or 0 for the whole armies");
+   setup(hex,picks,b.restricted.length>0||!!rear||troops.some(([,t,x])=>Number(x.value)!==t.quantity),muster?.checked??false,rear?Number(rear.value):null,label,specials.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return [side+"|"+t.cohort,n]}),system==="LB"?0:cap)});
   go.className="primary";go.id="battle-setup";step(host,3,"What happened?","waiting");
  }
  // A fortress lets its defenders refuse battle.
@@ -107,18 +111,23 @@ function create(ui,hooks){
  function moved(a,b){return b.state.events.slice(a.state.events.length).filter(e=>e.kind==="retreat").map(e=>army(e.group)+" falls back to "+place(e.to)+" and its orders are paused.").join(" ")}
  // Specialists within the ranks have no counters of their own.
  function lbPicks(picks){const lots=new Map(w.state.roster.lots.map(l=>[l.id,l])),ranks=new Set(w.state.roster.cohorts.filter(c=>c.roleStockId).map(c=>c.id));return picks.filter(p=>!ranks.has(lots.get(p.lotId).cohortId))}
- function setup(hex,picks,limited,muster,rearguardSide,label,specials=[]){
+ function setup(hex,picks,limited,muster,rearguardSide,label,specials=[],points=0,share=null){
   if(system==="LB")picks=lbPicks(picks);
   const {C,ledger,refs}=ctx();let from=w,joined="",b=root.EVSPlay.brief(w,hex,{system,muster,picks:limited?picks:null,rearguardSide,specials});
   if(!b.request&&b.exceptions.some(x=>/same source|one source/.test(x))||b.assets?.skipped.some(x=>/same source/.test(x.reason))){const j=join(hex,b,picks,limited);from=j.next;joined=j.text;b=root.EVSPlay.brief(from,hex,{system,muster,picks:j.picks,rearguardSide,specials})}
   if(!b.request)throw Error(plain(b.exceptions.at(-1)??"these armies cannot be set up automatically")+" Use More options.");
   const q=C.battleOrder(from,ledger,refs,b.request.request,b.request.groups,b.request.componentGroups,b.request.musterEvidence),id=q.manifest.battleId;let next=C.startDraft(q.trial,id),skipped=[];
   if(system!=="LB"){const plan=autoPlan(q.manifest,"main",next.state.roster);if(![0,1].every(s=>plan.plan.some(l=>q.manifest.components.find(c=>c.id===l.members[0].componentId)?.side===s)))throw Error("There is no "+GAMES[system]+" entry for the troops on one side. Pick another game, or build the roster under More options.");
-   next=C.draft(next,id,{kind:"pack",scope:"main",plan:plan.plan},refs);skipped=plan.skipped}
+   next=C.draft(next,id,{kind:"pack",scope:"main",plan:plan.plan},refs);skipped=plan.skipped;
+   // Over the points limit: set up again with the same share of every troop type on both sides.
+   const lines=next.drafts.find(x=>x.id===id).rosters.main.lines,big=Math.max(...[0,1].map(i=>lines.filter(l=>l.side===i).reduce((n,l)=>n+(l.points??0),0)));
+   if(points>0&&big>points){const f=points/big,cut=n=>Math.floor(n*f),small=picks.map(p=>({...p,quantity:cut(p.quantity)})).filter(p=>p.quantity>0);
+    for(const i of [0,1])if(!small.some(p=>p.side===i)){const top=picks.filter(p=>p.side===i).sort((a,b)=>b.quantity-a.quantity)[0];if(top)small.push({...top,quantity:1})}
+    return setup(hex,small,true,muster,rearguardSide,label,specials.map(([k,n])=>[k,cut(n)]),0,{points,f,before:picks.reduce((n,p)=>n+p.quantity,0)})}}
   const walkers=b.unhorsed.reduce((n,x)=>n+x.quantity,0);
   const used=q.manifest.components.reduce((n,c)=>n+(c.scope==="main"&&c.domain==="personnel"?c.quantity:0),0),stay=(limited?picks.reduce((n,p)=>n+p.quantity,0):b.sides.reduce((n,x)=>n+x.groups.reduce((k,g)=>k+g.troops.reduce((j,t)=>j+t.quantity,0),0),0))-used-walkers;
   hooks.open(id);const lb=system==="LB";system=null;
-  commit(next,GAMES[b.system]+" battle set up at "+place(hex)+". Play it, then enter the result.",{title:"Battle set up",text:label.join(" against ")+" at "+place(hex)+", played with "+GAMES[b.system]+"."+joined+(lb?" "+counterScale(q.manifest,label):"")+(lb&&stay>0?" "+people(stay)+" stay out, because the board takes whole units.":"")+(walkers?" "+people(walkers,"rider","riders")+(walkers===1?" has no horse left and stays out.":" have no horse left and stay out."):"")+(b.assets?.skipped.length?" "+list(b.assets.skipped.map(x=>bare(x.name)))+(b.assets.skipped.length===1&&b.assets.skipped[0].quantity===1?" stays":" stay")+" out, because this setup cannot field them.":"")+(skipped.length?" "+count(skipped.reduce((n,x)=>n+x.quantity,0))+" fighters or creatures of "+(skipped.length===1?"one troop type":skipped.length+" troop types")+" have no entry in that game, so your campaign counts them but the table does not.":"")+"\nPlay the game, then enter the result in step 3.",log:root.EVSPlay.briefText(b)+(b.assets?.skipped.length?"\n\nSpecial troops left out:\n"+b.assets.skipped.map(x=>x.name+": "+x.reason).join("\n"):"")+(skipped.length?"\n\nNo table entry:\n"+skipped.map(x=>x.component+": "+x.reason).join("\n"):"")});
+  commit(next,GAMES[b.system]+" battle set up at "+place(hex)+". Play it, then enter the result.",{title:"Battle set up",text:label.join(" against ")+" at "+place(hex)+", played with "+GAMES[b.system]+"."+joined+(share?" Detachments fight, about "+Math.max(1,Math.round(share.f*100))+"% of each side, so the larger side is within "+count(share.points)+" points. The rest wait with their armies.":"")+(lb?" "+counterScale(q.manifest,label):"")+(lb&&stay>0?" "+people(stay)+" stay out, because the board takes whole units.":"")+(walkers?" "+people(walkers,"rider","riders")+(walkers===1?" has no horse left and stays out.":" have no horse left and stay out."):"")+(b.assets?.skipped.length?" "+list(b.assets.skipped.map(x=>bare(x.name)))+(b.assets.skipped.length===1&&b.assets.skipped[0].quantity===1?" stays":" stay")+" out, because this setup cannot field them.":"")+(skipped.length?" "+count(skipped.reduce((n,x)=>n+x.quantity,0))+" fighters or creatures of "+(skipped.length===1?"one troop type":skipped.length+" troop types")+" have no entry in that game, so your campaign counts them but the table does not.":"")+"\nPlay the game, then enter the result in step 3.",log:root.EVSPlay.briefText(b)+(b.assets?.skipped.length?"\n\nSpecial troops left out:\n"+b.assets.skipped.map(x=>x.name+": "+x.reason).join("\n"):"")+(skipped.length?"\n\nNo table entry:\n"+skipped.map(x=>x.component+": "+x.reason).join("\n"):"")});
  }
  // Armies that joined for the battle part again once the two sides no longer face each other.
  function separateAgain(from){const r=root.EVSPlay.regroup(from),n=new Map();for(const x of r.parted)n.set(x.from,[x.id,...(n.get(x.from)??[])]);
@@ -165,14 +174,24 @@ function create(ui,hooks){
   if(played){policy=select(form,"Losses",[["low","Light"],["medium","Medium"],["high","Heavy"],["own","Enter my own"]],"medium");const about=note(form,""),show=()=>{const F=E.module("./battle_fates.cjs"),{M}=ctx().C.tactical(m.config);let text="";if(policy.value!=="own"){const rows=F.forecast(m,M.replay(d.transcript).state,F.policy(policy.value)).rows,sideOf=new Map(m.components.map(c=>[c.id,c.side]));
     text=[0,1].map(i=>{const n=k=>rows.reduce((a,r)=>a+(sideOf.get(r.componentId)===i?r.counts[k]??0:0),0);return label[i]+": "+["dead","wounded","missing","regrouping"].map(k=>[n(k),({dead:"killed",wounded:"wounded",missing:"missing",regrouping:"scattered"})[k]]).filter(x=>x[0]).map(([q,k])=>count(q)+" "+k).join(", ").replace(/^$/,"no losses")+"."}).join(" ")+" "}about.textContent=text+"Light, medium and heavy are game estimates from how each unit ended, not historical figures."};show();policy.addEventListener("change",show)}
   const own=put(s,"div");own.className="battle-losses";own.hidden=!!played;policy?.addEventListener("change",()=>{own.hidden=policy.value!=="own"});
-  rates=select(own,"Enter losses as",[["percent","Percent of each side"],["number","Number of soldiers"]],"percent");
+  // SBG and WotR are played 1:1 (owner, 2026-12-23): one model is one soldier, so models lost are soldiers lost.
+  const unit=lb?null:roster.system==="SBG"?"one per model":"8 per foot company, 2 per mounted company";
+  rates=select(own,"Enter losses as",[["percent","Percent of each side"],["number","Number of soldiers"+(unit?" ("+unit+")":"")]],"percent");
   const inputs=[0,1].map(i=>{const t=tot[i],x={},box=put(own,"div");box.className="battle-side";put(box,"strong",label[i]+" ("+people(t.personnel??0)+")");
    for(const [k,text,domain] of [["dead","killed","personnel"],["wounded","wounded","personnel"],["captured","captured","personnel"],["creaturesDead","horses and beasts killed","creature"],["hardwareDestroyed","equipment destroyed","hardware"]])if(t[domain])x[k]=[number(box,text[0].toUpperCase()+text.slice(1),0,Math.max(100,t[domain])),domain,text];return x});
-  const after=check(s,"The losing side falls back afterwards");after.checked=true;
+  // What each entry means in campaign numbers; shown before the result is recorded.
+  const amount=(i,domain,v)=>rates.value==="percent"?Math.round(tot[i][domain]*v/100):v;
+  const preview=note(own,""),show=()=>{preview.textContent=rates.value!=="percent"?"":"This records: "+[0,1].map(i=>label[i]+" "+(Object.values(inputs[i]).map(([input,domain,text])=>{const v=Number(input.value);return v>0&&v<=100?count(amount(i,domain,v))+" "+text:""}).filter(Boolean).join(", ")||"no losses")).join("; ")+"."};
+  rates.addEventListener("change",show);own.addEventListener("input",show);show();
+  // A 1:1 skirmish between detachments of far larger armies settles only the skirmish (owner, 2026-12-23): its real
+  // losses count, but nobody is sent back; the armies still face each other and fight again or withdraw.
+  const waiting=lb?0:w.state.roster.lots.filter(l=>l.status==="ready"&&battle.groups.some(id=>l.place==="group:"+id)&&w.state.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="personnel").reduce((n,l)=>n+l.quantity,0),skirmish=waiting>=tot[0].personnel+tot[1].personnel;
+  if(skirmish)note(s,"Only detachments fought ("+people(tot[0].personnel+tot[1].personnel)+"; "+people(waiting)+" wait with their armies). The result settles this skirmish only: the losses count, and the armies still face each other afterwards.");
+  const after=check(s,"The losing side falls back afterwards");after.checked=!skirmish;if(skirmish)after.parentElement&&(after.parentElement.hidden=true);
   const go=btn(s,"Record the result",()=>{
    if(held&&held.value==="")throw Error("Choose who held the field");const field=won!==null?won:held.value==="none"?null:Number(held.value),{C,ledger,refs}=ctx(),estimate=policy&&policy.value!=="own"?policy.value:null;
    const totals=inputs.map((x,i)=>{const left={...tot[i]};return Object.fromEntries(Object.entries(x).map(([k,[input,domain,text]])=>{const v=Number(input.value);if(input.value===""||!Number.isFinite(v)||v<0||rates.value==="percent"&&v>100||rates.value==="number"&&!Number.isInteger(v))throw Error("Check the number for "+label[i]+" "+text);
-    let n=rates.value==="percent"?Math.round(tot[i][domain]*v/100):v;if(n===left[domain]+1&&rates.value==="percent")n--;if(n>left[domain])throw Error(label[i]+" cannot lose more than it had");left[domain]-=n;return [k,n]}))});
+    let n=amount(i,domain,v);if(n===left[domain]+1&&rates.value==="percent")n--;if(n>left[domain])throw Error(label[i]+" cannot lose more than it had");left[domain]-=n;return [k,n]}))});
    const how=game+(played?" game on the built-in board":" game on the table"),story=how+": "+(field===null?"nobody left the field":label[field]+" held the field"),q=estimate?null:R().quick(m,source,{sides:totals,survivors:["ready","ready"],evidence:how+", totals entered by the referee"});
    let next;if(roster)next=C.draft(w,battle.id,{kind:"tabletop",scope:"main",event:{fieldPossession:field,fieldStatus:story,removals:[],reports:q.reports,residualReports:q.residualReports,withdrawals:[]}},refs);
    else if(played){const F=E.module("./battle_fates.cjs"),p=estimate?F.policy(estimate):null,session=C.tactical(m.config).M.replay(d.transcript),rest=p?new Set(F.forecast(m,session.state,p).excluded):null;
