@@ -33,10 +33,10 @@ function create(ui,hooks){
  const commit=(...a)=>{hooks.commit(...a);top?.scrollIntoView?.({block:"start"})};
  const plain=text=>String(text).replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>names()?.groups.has(id)?army(id):id);
  let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice={SBG:1500,WotR:10000},byHand=false;
-// Owner 2026-12-23: a battle drops a game when a side cannot field enough: Lost Battles needs 3 counters a side, War of
-// the Ring this many points a side in the detachment it would field (owner's figure; no written minimum found). Strategy
-// Battle Game fields whatever there is. A game the player picks by hand is kept.
-const WOTR_MINIMUM=1000;// owner defaults 2026-12-23; the player can change them
+// Owner 2026-12-23: the game is picked by size. Strategy Battle Game when neither side has more than this many models
+// (1:1, everyone fights), Lost Battles when both sides have enough for 3 counters, War of the Ring between. A War of the
+// Ring side that cannot form one company drops to a Strategy Battle Game skirmish. A game the player picks by hand is kept.
+const SBG_MOST=200;
  const armies=ids=>root.EVSReport.group(ids.map(army)),bare=t=>t.replace(/\s*\((equipment )?unsplit\)/g,"").replace(/\s*\[[^\]]*\]\s*(·.*)?$/,"");
  const step=(host,n,title,state)=>{const s=put(host,"section");s.className="battle-step"+(state?" "+state:"");put(s,"h3",(n?n+". ":"")+title);return s};
  const note=(host,text)=>{const p=put(host,"p",text);p.className="subtle";return p};
@@ -88,22 +88,28 @@ const WOTR_MINIMUM=1000;// owner defaults 2026-12-23; the player can change them
 
   const two=step(host,2,"Which game will you play?");if(!GAMES[rec])rec="SBG";
   // Lost Battles needs at least 3 counters' worth of ready soldiers a side; when a side has fewer, suggest a 1:1 game instead.
-  let thin=false;if(rec==="LB")try{thin=lbThin(hex,troops.map(([side,t])=>({side,lotId:t.lot,quantity:t.quantity})),muster?.checked??false)}catch{}
-  if(thin){rec="WotR";note(two,"Lost Battles needs enough ready soldiers on each side for 3 counters, and one side has too few here, so War of the Ring is suggested.")}if(!GAMES[system]){system=rec;byHand=false}
+  // Models a side: soldiers, heroes and beasts (a rider and his horse are one model).
+  const models=[0,1].map(i=>troops.filter(([s])=>s===i).reduce((n,[,t])=>n+t.quantity,0)+specials.filter(([s,t])=>s===i&&t.kind!=="pairedMount").reduce((n,[,t])=>n+t.quantity,0));
+  const small=models.every(n=>n<=SBG_MOST);let thin=false,why="";
+  if(small){rec="SBG";why="Strategy Battle Game: neither side has more than "+SBG_MOST+" models, so everyone fights."}
+  else{try{thin=lbThin(hex,troops.map(([side,t])=>({side,lotId:t.lot,quantity:t.quantity})),muster?.checked??false)}catch{thin=true}
+   rec=thin?"WotR":"LB";if(thin)why="War of the Ring: a side has more than "+SBG_MOST+" models, but one side has too few soldiers for 3 Lost Battles counters."}
+  if(why)note(two,why+" (suggested)");if(!GAMES[system]){system=rec;byHand=false}
+  const limitFor=k=>k==="SBG"&&small?0:pointsChoice[k]??0;
   const pick=select(two,"Game",Object.entries(GAMES).map(([k,v])=>[k,v+(k===rec?" (suggested)":"")]),system),about=note(two,GAME_NOTES[system]);
   // SBG and WotR are played 1:1 (owner, 2026-12-23). A points limit fields a detachment of each side, in the same proportions, instead of the whole armies.
-  const sizeBox=put(two,"div"),limit=number(sizeBox,"Points for the larger side (0 = whole armies)",pointsChoice[system]??0,1000000,0);note(sizeBox,"One model is one soldier. Both sides send the same share of their troops, so the odds stay as they are; the rest wait with their armies.");sizeBox.hidden=system==="LB";
-  limit.addEventListener("input",()=>{if(pointsChoice[system]!=null)pointsChoice[system]=Number(limit.value)||0});
+  const sizeBox=put(two,"div"),limit=number(sizeBox,"Points for the larger side (0 = whole armies)",limitFor(system),1000000,0);note(sizeBox,"One model is one soldier. Both sides send the same share of their troops, so the odds stay as they are; the rest wait with their armies.");sizeBox.hidden=system==="LB";
+  limit.addEventListener("input",()=>{if(pointsChoice[system]!=null&&!(system==="SBG"&&small))pointsChoice[system]=Number(limit.value)||0});
   // The scale before setting up, for the troops as they are chosen now.
   const scale=note(two,""),sized=()=>{scale.textContent="";scale.hidden=true;if(system!=="LB")return;
    try{const picks=lbPicks(troops.map(([side,t,x])=>({side,lotId:t.lot,quantity:Number(x.value)})).filter(p=>p.quantity>0)),m=P.brief(w,hex,{system:"LB",muster:muster?.checked??false,picks}).request?.manifest;scale.textContent=counterScale(m,label)}catch{}
    scale.hidden=!scale.textContent};
-  pick.addEventListener("change",()=>{system=pick.value;byHand=true;about.textContent=GAME_NOTES[system];sizeBox.hidden=system==="LB";if(pointsChoice[system]!=null)limit.value=String(pointsChoice[system]);sized()});for(const [,,x] of troops)x.addEventListener("change",sized);sized();
+  pick.addEventListener("change",()=>{system=pick.value;byHand=true;about.textContent=GAME_NOTES[system];sizeBox.hidden=system==="LB";limit.value=String(limitFor(system));sized()});for(const [,,x] of troops)x.addEventListener("change",sized);sized();
   const go=btn(two,"Set up the battle",()=>{
    const picks=troops.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return {side,lotId:t.lot,quantity:n}}).filter(p=>p.quantity);
    if(rear&&!rear.value)throw Error("Choose who is withdrawing");for(const x of sides)if(!picks.some(p=>p.side===x.side))throw Error("Nobody from "+label[x.side]+" is fighting");
    const cap=Number(limit.value);if(system!=="LB"&&(limit.value===""||!Number.isSafeInteger(cap)||cap<0))throw Error("Enter the points for the larger side, or 0 for the whole armies");
-   setup(hex,picks,b.restricted.length>0||!!rear||troops.some(([,t,x])=>Number(x.value)!==t.quantity),muster?.checked??false,rear?Number(rear.value):null,label,specials.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return [side+"|"+t.cohort,n]}),system==="LB"?0:cap,null,new Map(specials.map(([side,t,x,hero,start])=>[side+"|"+t.cohort,{hero,chosen:Number(x.value)!==start}])))});
+   setup(hex,picks,b.restricted.length>0||!!rear||troops.some(([,t,x])=>Number(x.value)!==t.quantity),muster?.checked??false,rear?Number(rear.value):null,label,specials.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return [side+"|"+t.cohort,n]}),system==="LB"?0:cap,null,new Map(specials.map(([side,t,x,hero,start])=>[side+"|"+t.cohort,{hero,chosen:Number(x.value)!==start}])),byHand||system!==rec?"":why)});
   go.className="primary";go.id="battle-setup";step(host,3,"What happened?","waiting");
  }
  // A fortress lets its defenders refuse battle.
@@ -139,10 +145,7 @@ const WOTR_MINIMUM=1000;// owner defaults 2026-12-23; the player can change them
    // so the odds on the table match the campaign. Troops come in whole table units (an SBG model, a WotR company of 8 foot
    // or 2 riders), shared out by largest remainder so that small sides keep their main troop types.
    const lines=next.drafts.find(x=>x.id===id).rosters.main.lines,pts=[0,1].map(i=>lines.filter(l=>l.side===i).reduce((n,l)=>n+(l.points??0),0)),big=Math.max(...pts);
-   // War of the Ring drops to Strategy Battle Game when a side's detachment would be under its minimum.
-   const kept=points>0&&big>points?points/big:1,least=Math.min(...pts.map(x=>x*kept));
-   if(system==="WotR"&&!byHand&&least<WOTR_MINIMUM){system="SBG";if(pointsChoice.SBG!=null&&points)points=pointsChoice.SBG;
-    return setup(hex,picks,limited,muster,rearguardSide,label,specials,points,null,keep,"Strategy Battle Game instead of War of the Ring: with the odds kept, "+label[pts.indexOf(Math.min(...pts))]+" could field only about "+count(Math.round(least))+" War of the Ring points, under the "+count(WOTR_MINIMUM)+" minimum.")}
+   const kept=points>0&&big>points?points/big:1;
    if(points>0&&big>points){
     const comp=new Map(q.manifest.components.map(c=>[c.id,c])),unit=new Map(),each=new Map();
     for(const l of plan.plan){const c=comp.get(l.members[0].componentId),r=lines.find(x=>x.id===l.id);if(c&&!unit.has(c.id)){unit.set(c.id,Math.max(1,Math.round(l.members[0].quantity/l.items)));if(r?.points!=null)each.set(c.id,r.points/r.items)}}

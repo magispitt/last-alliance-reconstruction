@@ -105,10 +105,12 @@ says what, with a button that goes there)
    larger side" (to start: 1,500 for SBG, 10,000 for WotR; 0 for whole
    armies) sends the same share of
    each side as a detachment, and the rest wait with their armies; the odds
-   on the table match the campaign. A battle drops a game when a side is too
-   small: Lost Battles needs 3 counters a side, War of the Ring 1,000 points
-   a side, and Strategy Battle Game fields whatever there is. The setup says
-   why; a game you pick by hand is kept. Each side
+   on the table match the campaign. The game is suggested by size: Strategy
+   Battle Game when neither side has more than 200 models (everyone fights),
+   Lost Battles when both sides have enough soldiers for 3 counters, and War
+   of the Ring in between. A War of the Ring side too small for one company
+   becomes a Strategy Battle Game skirmish. The setup says why; a game you
+   pick by hand is kept. Each side
    keeps at least one hero; heroes and beasts you change under "Change who
    fights" come exactly as entered, and the setup says if they take a side
    over the limit.
