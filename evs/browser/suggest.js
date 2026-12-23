@@ -55,6 +55,8 @@ const rel=(s,a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&
 const TEAMS="Referee: engines and other hardware move broken down with the army's own draught teams and crews";
 const handed=w=>w?.command?.advice?.factions??[];
 // Any faction with an army can be handed over, one or several at a time.
+// A side with armies that the player has kept: nobody answers a proposal for it.
+const answers=(w,f)=>handed(w).length>0&&!handed(w).includes(f)&&offered(w).includes(f);
 const offered=w=>w.state.factions.filter(f=>w.state.groups.some(g=>g.owner===f));
 function hand(w,faction,on){const fs=[faction].flat(),can=offered(w);if(on)for(const f of fs)if(!can.includes(f))throw Error(f+" has no armies to give orders to");return C.setAdvice(w,a=>{a.factions=a.factions.filter(f=>!fs.includes(f));if(on)a.factions.push(...fs)})}
 function skip(w,x){const key=x.faction+"|"+x.key;return C.setAdvice(w,a=>{if(!a.skipped.some(x=>x.key===key))a.skipped.push({key,turn:w.state.turn,...(x.kind==="talk"?{until:w.state.turn+root.EVSEnvoys.POLICY.skipMonths}:{})})})}
@@ -228,8 +230,11 @@ function build(w,faction,names){
   const road=way(s,faction,st.hex,f.hex),fed=!!road&&!st.armies.some(a=>dead.get(a.id)?.target.id===f.lead)&&st.armies.every(a=>a.g.stock>=S().demand(s,a.g)*road.route.cost);
   if(fed&&st.might>=f.might*POLICY.odds&&f.age<=R().POLICY.refreshDays){if(engaged)continue;
    // As many as it takes to win clearly; the others stay with the main force.
-   const go=[];for(const a of st.armies.slice().sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))){if(sum(go,a=>a.might)>=f.might*POLICY.chaseOdds)break;go.push(a)}
-   push({kind:"attack",key:"attack:"+f.lead+":"+st.hex,ids:go.map(a=>a.id),to:f.hex,target:f.lead,against:f.owner,passage:road.passage,title:"Attack the enemy "+(f.exact?"at ":"near ")+names.place(f.hex),why:who(go)+" ("+troops(go)+") against "+seen+". "+odds(sum(go,a=>a.might)/f.might)+manForMan({might:sum(go,a=>a.might),ready:sum(go,a=>a.ready)},f)+"."});continue}
+   // Armies from several places go against one enemy as one order; once those chosen are enough, no more are sent.
+   const same=out.find(x=>x.kind==="attack"&&x.target===f.lead),before=same?all.filter(a=>same.ids.includes(a.id)):[];
+   const go=before.slice();for(const a of st.armies.slice().sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))){if(sum(go,a=>a.might)>=f.might*POLICY.chaseOdds)break;go.push(a)}
+   if(same&&go.length===before.length)continue;if(same){out.splice(out.indexOf(same),1);road.passage=[...new Set([...same.passage,...road.passage])]}
+   push({kind:"attack",key:same?.key??"attack:"+f.lead+":"+st.hex,ids:go.map(a=>a.id),to:f.hex,target:f.lead,against:f.owner,passage:road.passage,title:"Attack the enemy "+(f.exact?"at ":"near ")+names.place(f.hex),why:who(go)+" ("+troops(go)+") against "+seen+". "+odds(sum(go,a=>a.might)/f.might)+manForMan({might:sum(go,a=>a.might),ready:sum(go,a=>a.ready)},f)+"."});continue}
   if(f.might>=(st.might+beside(st.hex))*POLICY.odds&&near(f.hex,st.hex)<=4&&!st.armies.every(a=>a.op?.kind==="withdraw")&&!homes.some(d=>d.hex===st.hex&&d.fort>0)){
    const back=refuge(st,d=>near(d.hex,f.hex)>near(st.hex,f.hex));const d=s.forwardDepots&&s.sites.find(d=>d.hex===st.hex&&rel(s,faction,d.owner)==="hostile"),order=d&&{kind:"burn-depot",group:st.armies[0].id,site:d.id,evidence:"Referee approved "+faction+"'s suggestion to burn the stores",reason:"Suggested orders: burn the stores"};let burn=null;if(order&&d.stock>0)try{E.order(w,order);burn=order}catch{}
    if(back)push({kind:"withdraw",...(burn?{order:burn}:{}),key:"withdraw:"+f.lead+":"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Fall back to "+names.place(back.d.hex),why:who(st.armies)+" ("+troops(st.armies)+") would be outmatched by "+seen+manForMan(st,f)+(burn?". It burns the enemy's stores here first":"")+". "+back.cost+" days' march."+HUNGRY})}
@@ -282,7 +287,8 @@ function build(w,faction,names){
  const gaps=new Map(L.projectedRisk(w,all.map(a=>a.id)).map(r=>[r.id,r.gap]));
  for(const st of stacks(free().filter(a=>gaps.get(a.id)>0||!a.op&&a.g.stock<S().demand(s,a.g)*POLICY.foodDays&&!homes.some(d=>d.hex===a.hex)&&!S().trainSources(s,a.g).length))){
   // A depot already being built close by will feed them; otherwise one army of several can step back and build it.
-  if(reach&&all.some(a=>a.op?.base&&near(a.op.target.id,st.hex)<=reach&&!s.sites.some(d=>d.hex===a.op.target.id)))continue;
+  // Its builder has to be getting there: one that has not marched for some time is hungry itself and builds nothing.
+  if(reach&&all.some(a=>a.op?.base&&(s.turn-a.op.createdTurn<POLICY.stallMonths||lately(s,a))&&near(a.op.target.id,st.hex)<=reach&&!s.sites.some(d=>d.hex===a.op.target.id)))continue;
   const spare=st.armies.length>1&&st.armies.every(a=>!a.op||a.op.target?.id===st.hex)?st.armies.slice().sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))[0]:null,plan=spare?L.supplyBase(w,st.armies.map(a=>a.id),st.hex,{avoid:foes.map(f=>f.hex)}):null;
   if(plan){push({kind:"base",key:"base:"+st.hex,ids:[spare.id],to:plan.hex,passage:plan.rights.filter(o=>!granted(o)),base:{hex:plan.hex,owner:plan.owner,ids:[spare.id]},title:"Build a supply depot at "+names.place(plan.hex),name:names.place(st.hex),why:who([spare])+" steps back to build it. Supply trains can then feed the force at "+names.place(st.hex)+" "+lasts(plan.outlook)+". It goes hungry until the depot is ready, about a month."});for(const a of st.armies)used.add(a.id);continue}
   const back=refuge(st,()=>true);if(!back||st.armies.every(a=>a.op?.target?.id===back.d.hex&&a.op.hungry))continue;
@@ -435,20 +441,21 @@ function ready(w){return w.state.phase!=="orders"||!waitingFor(w).length}
 // Work out the factions still missing, for about this long; the caller comes back for the rest.
 function work(w,names,ms=1500){const end=Date.now()+ms;for(const f of waitingFor(w)){known(w).set(f,build(w,f,names));if(Date.now()>=end)break}}
 // Approve: the same orders a player would give. Granting passage is a ruling, so the caller shows it for confirmation.
-function approve(w,x,names){
+function approve(w,x,names,answer=null){
  if(w.actor!==null)throw Error("Switch control to Referee to approve suggested orders");
- if(x.kind==="talk"){const a=root.EVSEnvoys.ask(w,x);return {next:a.next,confirm:true,summary:a.text+"\n"+x.why}}
+ if(x.kind==="talk"){const a=root.EVSEnvoys.ask(w,x,answer);return {next:a.next,confirm:true,summary:a.text+"\n"+(answer?x.why.replace(/ Odds: .*$/,""):x.why)}}
  const next=draft(w,x),lines=[x.title+": "+(x.ids.map(names.army).join(", ")),x.why,...(x.passage.length?["Grants "+x.faction+" military passage and supplies through "+x.passage.join(", ")+" (referee ruling, not a negotiated agreement)."]:[])];
  if(x.kind==="offensive")lines.push("The march is fed month by month. It stops and waits if food runs short, and Continue stops when an enemy is seen.");
  return {next,confirm:x.passage.length>0,summary:lines.join("\n")};
 }
 // Approve everything shown, in order. One that no longer fits after the others is left out and named.
 function approveAll(w,names,rows=list(w,names)){
- let next=w;const lines=[],left=[],passage=new Map();
+ const mine=rows.filter(x=>x.kind==="talk"&&answers(w,x.b));rows=rows.filter(x=>!mine.includes(x));let next=w;const lines=[],left=[],passage=new Map();
  // Answers to proposals come first: an order against a side that has just made peace is left out.
  for(const x of [...rows.filter(x=>x.kind==="talk"),...rows.filter(x=>x.kind!=="talk")]){try{if(x.against&&rel(next.state,x.faction,x.against)!=="hostile")throw Error("now at peace with "+x.against);
   const a=approve(next,x,names);next=a.next;lines.push(x.faction+": "+(x.kind==="talk"?a.summary.split("\n")[0]:x.title+". "+x.why));if(x.passage.length)passage.set(x.faction,new Set([...(passage.get(x.faction)??[]),...x.passage]))}catch(e){left.push(x.faction+": "+x.title+" ("+e.message+")")}}
  for(const [f,os] of passage)lines.push("Grants "+f+" military passage and supplies through "+[...os].join(", ")+" (referee ruling, not a negotiated agreement).");
+ if(mine.length)lines.push("Waiting for your answer: "+mine.map(x=>x.faction+": "+x.title).join("; ")+".");
  if(left.length)lines.push("Left out: "+left.join("; ")+".");return {next,summary:lines.join("\n"),approved:rows.length-left.length};
 }
 // For Continue: stop at the end of a month in which a suggestion appears that was not there before.
@@ -456,5 +463,5 @@ function watcher(w,names){
  if(!handed(w).length)return null;const seen=new Set(list(w,names,{all:true}).map(x=>x.faction+"|"+x.key));
  return cur=>{const fresh=list(cur,names).filter(x=>!seen.has(x.faction+"|"+x.key));for(const x of list(cur,names,{all:true}))seen.add(x.faction+"|"+x.key);return fresh.length?{kind:"suggestion",text:fresh.map(x=>x.faction+" suggests: "+x.title+".").join(" ")}:null};
 }
-root.EVSSuggest=Object.freeze({POLICY,offered,handed,hand,work,waitingFor,approveAll,skip,enemies,odds,worth,reputation,ready,list,approve,watcher});
+root.EVSSuggest=Object.freeze({POLICY,offered,answers,handed,hand,work,waitingFor,approveAll,skip,enemies,odds,worth,reputation,ready,list,approve,watcher});
 })(globalThis);

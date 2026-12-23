@@ -44,6 +44,10 @@ t("an outnumbered enemy reported close by is attacked; a much stronger one is av
  assert.ok(x,JSON.stringify(l));assert.equal(x.target,foe);assert.deepEqual(x.ids,[west]);assert.ok(!l.some(x=>x.kind==="offensive"));
  const o=C.data(G.approve(w,x,names).next).operations[0];assert.deepEqual([o.kind,o.target.type,o.target.id],["attack","group",foe]);
  w=report(at(on,foe,near),foe,{hex:near,size:"12,001-36,000"});l=G.list(w,names);assert.ok(!l.some(x=>x.kind==="attack"));assert.ok(l.some(x=>x.kind==="withdraw"&&x.ids.includes(west)||x.kind==="defend"),JSON.stringify(l))});
+t("armies from two places attack one enemy as one order, and no more go than are needed",()=>{
+ const near="124,14",mates=on.state.groups.filter(g=>g.owner===F&&g.id!==west).slice(0,2).map(g=>g.id),two=mates.reduce((w,id)=>at(w,id,"127,14"),report(at(on,foe,near),foe,{hex:near,size:"601-3,000"})),l=G.list(two,names,{all:true}).filter(x=>x.kind==="attack"&&x.target===foe);
+ assert.equal(l.length,1,JSON.stringify(G.list(two,names,{all:true}).map(x=>[x.kind,x.title,x.ids])));assert.ok(l[0].ids.length>1,JSON.stringify([l,two.state.groups.filter(g=>g.owner===F).map(g=>[g.id,g.hex])]));assert.equal(new Set(l[0].ids).size,l[0].ids.length);assert.match(l[0].why,/armies/);
+ const o=C.data(G.approve(two,l[0],names).next).operations.filter(o=>!o.paused&&o.target.id===foe);assert.equal(o.length,1)});
 t("a threatened settlement is reinforced from the nearest idle armies",()=>{
  const hex="126,22";const w=report(at(on,foe,hex),foe,{hex,size:"3,001-12,000"}),x=G.list(w,names).find(x=>x.kind==="defend");
  assert.ok(x);assert.ok(w.state.sites.some(d=>d.hex===x.to&&d.owner===F));assert.match(x.why,/Mainland Númenóreans reported/);

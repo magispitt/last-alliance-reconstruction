@@ -93,6 +93,12 @@ t("a town that yields much of the force's food is taken first where the food at 
  // Where captured towns yield nothing, the nearer goal comes first.
  const none={...busy,state:{...busy.state,military:{...busy.state.military,captured:{...busy.state.military.captured,permille:0}}}};assert.equal(list(none,F).find(x=>["offensive","road"].includes(x.kind))?.title,"March on "+town)});
 
+t("a hungry army that gets no closer to the depot it was sent to build goes back to food instead of waiting for it",()=>{
+ // Some months have gone by with everyone at home; the army then stands empty beside the place it was sent to.
+ let now=opening;for(let i=0;i<G.POLICY.stallMonths;i++)now=E.order(now,{kind:"end-month",reason:rule});
+ const id=ids(F)[0],spot="112,18",at=place(now,{[id]:"113,18"}),had=at.state.groups.find(g=>g.id===id).stock,store=at.state.sites.find(d=>d.owner===F&&d.capacity-d.stock>=had).id;
+ const poor={...at,state:{...at.state,groups:at.state.groups.map(g=>g.id===id?{...g,stock:0}:g),sites:at.state.sites.map(d=>d.id===store?{...d,stock:d.stock+had}:d)}},sent=L.sendBuilder(poor,{id,hex:spot,name:"Supply road",transportEvidence:"fixture",evidence:rule,suggested:true});
+ const back=createdTurn=>list({...sent,command:{...sent.command,operations:sent.command.operations.map(o=>({...o,createdTurn}))}},F).some(x=>x.kind==="food"&&x.ids.includes(id));assert.ok(!back(now.state.turn),"just sent");assert.ok(back(0),"waited for its own depot")});
 t("a second wave does not go on alone",()=>{
  const wave=ids(F).slice(0,2),v=C.add(open(opening,F),{name:"Follow the offensive to "+town,kind:"attack",ids:wave,target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"}),both=C.add(v,{name:"March on "+town,kind:"attack",ids:ids(F).slice(2,6),target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"});
  const busy=w=>{const x=list(w,F);return x.some(x=>x.ids.some(id=>wave.includes(id)))};assert.ok(busy(v));assert.ok(!busy(both))});

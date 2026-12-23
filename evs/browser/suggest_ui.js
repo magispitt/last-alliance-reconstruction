@@ -30,6 +30,11 @@ function create(host,ctx){
   for(const f of G.offered(w)){const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.checked=on.has(f);i.disabled=locked;i.addEventListener("change",()=>{try{changeTo(i.checked?[...on,f]:[...on].filter(x=>x!==f))}catch(e){ctx.message("Error: "+e.message)}});l.append(i,node("span",f));grid.append(l)}
   d.append(grid);return d
  }
+ // A proposal to a side you play waits for your own answer.
+ function proposal(x){
+  const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row"),text={truce:" asks "+x.b+" for peace",alliance:" asks "+x.b+" for an alliance","join-war":" asks "+x.b+" to join the war against "+x.opponent}[x.request];c.append(node("strong",x.faction+text),node("p",x.why.replace(/ Odds: .*$/,"")),node("p","You play "+x.b+", so the answer is yours.","subtle"));
+  const say=(t,answer,cls)=>btn(t,()=>{const a=G.approve(w,x,names(),answer);ctx.preview(a.next,a.summary)},cls);row.append(say("Say yes","agreement","primary"),say("Say no","refusal"),btn("Answer later",()=>ctx.replace(G.skip(w,x),"Put off "+x.title,x.faction+" may ask again in some months.")),btn("Show on map",()=>ctx.inspect(x.to)));c.append(row);return c
+ }
  function card(x){
   const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row");c.append(node("strong",(G.handed(w).length>1?x.faction+": ":"")+x.title),node("p",x.why));
   if(x.passage.length)c.append(node("p","Needs passage and supplies through "+x.passage.join(", ")+". Approving allows them as your ruling, after you confirm.","subtle"));
@@ -45,14 +50,14 @@ function create(host,ctx){
    const b=node("section",undefined,"suggest-offer"),play=side();b.append(play,node("p","Pick one side and the others suggest their own orders.","subtle"),chooser());host.append(b);return}
   const box=node("section",undefined,"command-editor suggestions"),head=node("div",undefined,"army-head"),name=big(title(on)),verb=on.length===1||name==="Every faction"?" suggests":" suggest";box.id="suggestions";
   if(!G.ready(w)){box.append(node("h3",name+verb),node("p","Working out this month's suggestions…","subtle"));host.append(box);if(!locked&&!waiting&&ctx.model()?.s===w.state)work();return}
-  const rows=G.list(w,names());
-  if(ctx.selectedArmy()){if(!rows.length)return;box.append(btn(rows.length+(rows.length===1?" suggested order":" suggested orders")+". See "+(rows.length===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
-  head.append(node("h3",name+verb),side());box.append(head);
+  const every=G.list(w,names()),toYou=every.filter(x=>x.kind==="talk"&&G.answers(w,x.b)),rows=every.filter(x=>!toYou.includes(x));
+  if(ctx.selectedArmy()){if(!every.length)return;box.append(btn(every.length+(every.length===1?" suggested order":" suggested orders")+". See "+(every.length===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
+  head.append(node("h3",name+verb),side());box.append(head);for(const x of toYou)box.append(proposal(x));
   if(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
   // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.
   let into=box;if(rows.length&&on.length>1&&on.length<G.offered(w).length){into=node("details",undefined,"suggest-others");into.open=reading;into.addEventListener("toggle",()=>{reading=into.open});into.append(node("summary",rows.length===1?"Read the order":"Read the "+rows.length+" orders"));box.append(into)}
   for(const x of rows)into.append(card(x));
-  if(!rows.length)box.append(node("p","Nothing more to suggest this month."+(on.length>1?" Factions at peace, or with nothing in reach, keep their armies at home.":""),"subtle"));
+  if(!every.length)box.append(node("p","Nothing more to suggest this month."+(on.length>1?" Factions at peace, or with nothing in reach, keep their armies at home.":""),"subtle"));
   box.append(chooser());host.append(box)
  }
  return {update:(next,disabled)=>{w=next;locked=!!disabled;render()}}

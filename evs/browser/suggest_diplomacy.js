@@ -72,21 +72,22 @@ function build(w,faction,{foes,guard,names,rough=Math.round}){
  const score=c=>c.yes*2+c.limited;rows.sort((a,b)=>b.ally-a.ally||score(b.x.chance)-score(a.x.chance)||a.far-b.far||a.x.b.localeCompare(b.x.b));
  return rows.length?finish(rows[0].x):[];
 }
-function order(s,x,dice){
- const e={kind:"diplomacy",action:"negotiate",reason:"Suggested diplomacy",evidence:"Referee approved "+x.faction+"'s suggested proposal to "+x.b+" (2D6)",a:x.faction,b:x.b,request:x.request,opponent:x.opponent,coercion:false,circumstances:x.circumstances,method:"dice",dice,direct:null,acceptCounteroffer:true,terms:T.label(x.request)+(x.opponent?" against "+x.opponent:""),level:0,expires:null,changedCircumstance:x.changed};
- if(D.diceOutcome(dice[0]+dice[1]+T.calculate(s,x.faction,x.b,x.request,x.circumstances,false,"dice",dice,null).modifier)==="counteroffer")e.terms+=", on limited terms";
+// answer: what the player decides for the side asked, instead of the dice.
+function order(s,x,dice,answer=null){
+ const e={kind:"diplomacy",action:"negotiate",reason:"Suggested diplomacy",evidence:"Referee approved "+x.faction+"'s suggested proposal to "+x.b+(answer?" (its player answered)":" (2D6)"),a:x.faction,b:x.b,request:x.request,opponent:x.opponent,coercion:false,circumstances:x.circumstances,method:answer?"direct":"dice",dice:answer?null:dice,direct:answer,acceptCounteroffer:true,terms:T.label(x.request)+(x.opponent?" against "+x.opponent:""),level:0,expires:null,changedCircumstance:x.changed};
+ if(!answer&&D.diceOutcome(dice[0]+dice[1]+T.calculate(s,x.faction,x.b,x.request,x.circumstances,false,"dice",dice,null).modifier)==="counteroffer")e.terms+=", on limited terms";
  return {...e,result:D.preview(s,e)};
 }
 // The dice belong to the position: cancelling the preview and approving again gives the same answer.
 const rolls=new WeakMap(),die=()=>1+Math.floor(Math.random()*6);
-function ask(w,x){
+function ask(w,x,answer=null){
  const m=rolls.get(w.state)??new Map(),k=JSON.stringify([x.faction,x.b,x.request,x.opponent]);rolls.set(w.state,m);if(!m.has(k))m.set(k,[die(),die()]);
  let cur=w;for(const a of T.leftovers(w.state,x.faction,x.b,x.request)){const e={kind:"diplomacy",action:"end",agreement:a.id,breach:false,reason:"Suggested diplomacy: end",evidence:"Referee: superseded by a new proposal"};e.result=D.preview(cur.state,e);cur=E.order(cur,e)}
- const e=order(cur.state,x,m.get(k)),sign=e.result.modifier;cur=E.order(cur,e);
+ const e=order(cur.state,x,m.get(k),answer),sign=e.result.modifier;cur=E.order(cur,e);
  // Peace leaves armies where they stand, and they need leave to cross what is no longer enemy land.
  let stay="";if(x.request==="truce"&&e.result.agreement){const land=new Map(w.state.hexes.map(h=>[h.id,h.owner])),left=[[x.faction,x.b],[x.b,x.faction]].map(([a,b])=>[a,b,w.state.groups.filter(g=>g.owner===a&&land.get(g.hex)===b).length]).filter(r=>r[2]);
   stay=left.map(([a,b,n])=>" "+n+" of "+a+"'s armies "+(n===1?"stands":"stand")+" on "+b+"'s land and "+(n===1?"needs":"need")+" passage to leave.").join("")}
- return {next:cur,event:e,text:x.title+": rolled "+e.dice.join(" + ")+(sign?(sign>0?" + ":" − ")+Math.abs(sign):"")+" = "+e.result.total+(e.result.outcome==="counteroffer"?", a yes on limited terms":"")+". "+T.describe(e)+stay};
+ return {next:cur,event:e,text:answer?x.title+": "+x.b+(answer==="agreement"?" says yes. ":" says no. ")+T.describe(e)+stay:x.title+": rolled "+e.dice.join(" + ")+(sign?(sign>0?" + ":" − ")+Math.abs(sign):"")+" = "+e.result.total+(e.result.outcome==="counteroffer"?", a yes on limited terms":"")+". "+T.describe(e)+stay};
 }
 // Few at a time: what is left of the month's allowance for all factions together.
 const room=w=>Math.max(0,POLICY.monthLimit-w.state.events.filter(e=>e.kind==="diplomacy"&&e.action==="negotiate"&&e.turn===w.state.turn&&e.reason==="Suggested diplomacy").length);
