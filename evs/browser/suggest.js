@@ -256,6 +256,8 @@ function build(w,faction,names){
  // built a depot guards it while an offensive is under way or the force it feeds is still abroad.
  const ours=new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.hex)),pressing=all.some(a=>a.op?.kind==="attack"&&!(a.op.target.id===a.hex&&ours.has(a.hex))),held=new Set((s.genesis.sites??[]).filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.hex)),afield=all.some(a=>!a.op?.base&&!held.has(a.hex)),newest=lastStep(s,all.filter(a=>a.op?.base)),waits=a=>a.op.base&&(pressing||afield||s.turn-newest<POLICY.roadMonths);
  for(const a of all)if(a.op?.target.type==="hex"&&a.op.target.id===a.hex&&(a.op.base?!waits(a):a.op.kind!=="attack"||ours.has(a.hex)))a.op=null;
+ // Once a depot stands, the smallest of the armies that built it is guard enough. The others are free to go with the rest.
+ for(const a of all)if(a.op?.base&&a.op.target.id===a.hex&&s.sites.some(d=>d.hex===a.hex)&&all.some(b=>b!==a&&b.hex===a.hex&&b.op?.base&&b.op.target.id===a.hex&&(b.ready-a.ready||b.id.localeCompare(a.id))<0))a.op=null;
  // A second wave does not go on alone once the main force has been beaten or called back.
  const alone=new Map();if(!all.some(a=>a.op?.kind==="attack"&&!a.op.name.startsWith(WAVE)))for(const a of all)if(a.op?.name.startsWith(WAVE)){alone.set(a.id,a.op);a.op=null}
  const near=(a,b)=>C.distance(a,b),free=()=>all.filter(a=>!used.has(a.id)),halted=new Set(all.filter(a=>stuck(s,a)).map(a=>a.id)),idle=()=>free().filter(a=>!a.op||halted.has(a.id));

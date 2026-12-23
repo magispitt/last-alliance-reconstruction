@@ -120,4 +120,12 @@ t("troops that hold a place against an enemy close by are not called away to a g
  const w=seen(open(place(depots(opening,F,["95,20","88,24"]),{...Object.fromEntries(hold.map(id=>[id,"95,20"])),...Object.fromEntries(rest.map(id=>[id,"88,24"])),...Object.fromEntries(away.map(id=>[id,"13,27"])),[foe]:"99,20"}),F),F,{[foe]:"99,20"},"3,001-12,000");
  const rows=list(w,F),taken=rows.filter(x=>["gather","offensive","road","wave"].includes(x.kind)).flatMap(x=>x.ids);
  assert.ok(hold.some(id=>!taken.includes(id)),rows.map(x=>x.title).join())});
+t("once a depot stands, one of the armies that built it is guard enough and the others join the main force",()=>{
+ // Four armies have built a depot on the way; everyone else has just taken the town beyond it.
+ const crew=["004","007","009","008"].map(k=>"p02b-home-28-"+k),rest=ids(F).filter(id=>!crew.includes(id)),spot="95,20";
+ let w=open(place(opening,{...Object.fromEntries(crew.map(id=>[id,spot])),...Object.fromEntries(rest.map(id=>[id,"88,24"]))}),F);
+ w=C.add(w,{name:"Supply depot for "+town,kind:"reinforce",ids:crew,target:{type:"hex",id:spot},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"});const data=C.data(w);
+ w=depots({...w,command:{...data,operations:data.operations.map(o=>({...o,base:true}))}},F,[spot,"88,24"]);
+ const used=list(w,F).filter(x=>["gather","offensive","road","wave"].includes(x.kind)).flatMap(x=>x.ids).filter(id=>crew.includes(id));
+ assert.equal(used.length,crew.length-1,list(w,F).map(x=>x.title+": "+x.ids).join("\n"))});
 console.log(n+" concentration checks passed");
