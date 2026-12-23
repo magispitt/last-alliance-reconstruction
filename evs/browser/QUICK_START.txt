@@ -84,6 +84,8 @@ says what, with a button that goes there)
    the field and each side's losses, as percentages or numbers. "Record the
    result" returns the survivors to the campaign and the losing side falls
    back. For Lost Battles the computer can also play the battle for you.
+   A Lost Battles counter stands for more men the bigger the battle is, so
+   that both armies fit on the board. The setup says how many it is this time.
    Each step is one Undo. "More options" holds every detailed control: exact
    troops, rosters, special assets, the Lost Battles board, and rulings.
    A beaten army goes back the way it came.
