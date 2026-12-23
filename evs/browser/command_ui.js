@@ -29,13 +29,19 @@ function create(host,ctx){
  const goalOf=o=>o.target.type==="group"?nameOf(o.target.id):placeOf(o.target.id);
  function hardware(ids){const cs=new Map(w.state.roster.cohorts.map(c=>[c.id,c])),places=new Set(ids.map(id=>"group:"+id));return w.state.roster.lots.some(l=>places.has(l.place)&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&cs.get(l.cohortId)?.domain==="hardware")}
  const freshMove=()=>({lead:null,with:new Set(),pick:false,to:"",way:null,supply:false,attack:false,depot:null,plan:null,fail:null});
- let mv=freshMove(),listFaction="",moreOpen=false;
+ let mv=freshMove(),listFaction="",listedFor="",moreOpen=false;
  const members=()=>[mv.lead,...mv.with].filter(id=>w.state.groups.some(g=>g.id===id));
  function follow(id){if(mv.lead===id)return;mv=freshMove();mv.lead=id;ctx.pickMode?.(false);ctx.route?.([])}
  function picking(on){mv.pick=on;ctx.pickMode?.(on)}
  function setDestination(hex){
-  mv.to=hex;mv.withOpen=false;mv.way=null;mv.attack=false;mv.supply=false;mv.plan=null;mv.fail=null;picking(false);render()
+  mv.to=hex;mv.withOpen=false;mv.join=true;mv.way=null;mv.attack=false;mv.supply=false;mv.plan=null;mv.fail=null;picking(false);render()
  }
+ // Armies of the same people already on their way to attack the same place: by default the new ones join them, so that
+ // the whole force goes in together instead of piecemeal.
+ const allies=()=>{const g=w.state.groups.find(x=>x.id===mv.lead),mine=new Set(members());return w.actor!==null?[]:C.data(w).operations.filter(o=>!o.paused&&o.kind==="attack"&&o.radius===0&&o.target.type==="hex"&&o.target.id===mv.to).flatMap(o=>o.members).filter(m=>m.owner===g.owner&&!mine.has(m.id)&&w.state.groups.some(x=>x.id===m.id)).map(m=>m.id)};
+ const joined=p=>p.attack&&mv.join!==false?allies():[];
+ // Places where a depot is already about to be built.
+ const planned=()=>{const g=w.state.groups.find(x=>x.id===mv.lead),built=new Set(w.state.sites.map(d=>d.hex));return [...new Set(C.data(w).operations.filter(o=>!o.paused&&o.base&&o.members.some(m=>m.owner===g.owner)).map(o=>o.target.id))].filter(h=>!built.has(h))};
  // What the chosen destination needs. "open" uses rights the army already has; "direct" is the shorter way that needs passage.
  function planMove(){
   const s=w.state,S=E.context().S,g=s.groups.find(x=>x.id===mv.lead),to=mv.to,h=s.hexes.find(x=>x.id===to);
@@ -52,10 +58,10 @@ function create(host,ctx){
  }
  // Can the force be fed once it is there? If not, one army of several can stop short of it and build a depot.
  function staying(p){
-  const L=root.EVSLogistics,ids=members(),way=chosenWay(p),rights=way==="direct"&&mv.supply?p.direct.owners:[],k=JSON.stringify([ids,way,rights]);if(p.stay?.k===k)return p.stay;
+  const L=root.EVSLogistics,ids=[...members(),...joined(p)],way=chosenWay(p),rights=way==="direct"&&mv.supply?p.direct.owners:[],k=JSON.stringify([ids,way,rights]);if(p.stay?.k===k)return p.stay;
   const at=p.view===w.state?w:{...w,state:p.view}; // a war this order declares already counts
-  const out=L.outlook(at,ids,mv.to,{rights}),short=!!out&&out.months<3,plan=short&&ids.length>1&&w.actor===null?L.supplyBase(at,ids,mv.to,{path:(way==="direct"?p.direct:p.open).path,rights}):null;
-  const men=id=>readyOf(id),builder=plan?ids.slice().sort((a,b)=>men(a)-men(b)||a.localeCompare(b))[0]:null;const extra=plan?plan.rights.filter(o=>!(way==="direct"&&p.direct.owners.includes(o)&&mv.supply)):[];return p.stay={k,out,short,plan,builder,extra}
+  const out=L.outlook(at,ids,mv.to,{rights,sites:planned()}),short=!!out&&out.months<3,plan=short&&ids.length>1&&w.actor===null?L.supplyBase(at,ids,mv.to,{path:(way==="direct"?p.direct:p.open).path,rights}):null;
+  const men=id=>readyOf(id),builder=plan?(members().length>1?members():ids).slice().sort((a,b)=>men(a)-men(b)||a.localeCompare(b))[0]:null;const extra=plan?plan.rights.filter(o=>!(way==="direct"&&p.direct.owners.includes(o)&&mv.supply)):[];return p.stay={k,out,short,plan,builder,extra}
  }
  const monthsText=n=>n>=root.EVSLogistics.OUTLOOK_MONTHS?"for as long as they stay":"for about "+n+(n===1?" month":" months");
  // Offered ticked for a march on the enemy, unticked elsewhere.
@@ -64,14 +70,14 @@ function create(host,ctx){
  function farther(g){const s=w.state,left=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays),cost=(chosenWay(mv.plan)==="direct"?mv.plan.direct:mv.plan.open).cost;return g.stock<E.context().S.demand(s,g)*Math.min(left,cost)}
  const chosenWay=p=>p.direct&&(!p.open||mv.way==="direct")?"direct":"open";
  function march(kind){
-  const p=mv.plan,all=members(),stay=staying(p),depot=kind!=="now"&&stay.plan&&wantsDepot(p)?stay:null,ids=depot?all.filter(id=>id!==depot.builder):all,g=w.state.groups.find(x=>x.id===mv.lead),passage=chosenWay(p)==="direct"?p.direct.owners:[],supply=mv.supply&&passage.length>0,to=mv.to;
+  const p=mv.plan,friends=joined(p),all=[...members(),...friends],stay=staying(p),depot=kind!=="now"&&stay.plan&&wantsDepot(p)?stay:null,ids=depot?all.filter(id=>id!==depot.builder):all,g=w.state.groups.find(x=>x.id===mv.lead),passage=chosenWay(p)==="direct"?p.direct.owners:[],supply=mv.supply&&passage.length>0,to=mv.to;
   const evidence=hardware(ids)?"Referee: engines and other hardware move broken down with the army's own draught teams and crews":undefined;
-  if(kind==="now"||kind==="hungry"){ctx.marchNow({ids,to,war:p.war,passage,supply,evidence,hungry:kind==="hungry"});return}
+  if(kind==="now"||kind==="hungry"){ctx.marchNow({ids:members(),to,war:p.war,passage,supply,evidence,hungry:kind==="hungry"});return}
   const names=root.EVSReport.group(ids.map(nameOf)),steps=[(p.attack?"Attack at ":"March to ")+placeOf(to)+": "+names,...p.war.map(o=>"Declares war: "+g.owner+" on "+o),...(passage.length?["Grants "+g.owner+" military passage"+(supply?" and supplies":"")+" through "+passage.join(", ")+" (your ruling, not a negotiated agreement)"]:[]),...(depot?[nameOf(depot.builder)+" stops at "+placeOf(depot.plan.hex)+" to build a supply depot."+(depot.extra.length?" This grants "+g.owner+" passage and supplies through "+depot.extra.join(", ")+" (your ruling).":"")+" Once it is ready, about a month later, the others can be fed "+monthsText(depot.plan.outlook.months)+"."]:[])];
   ctx.busy("Working out the march and its food…",()=>{
    const freed=C.release(ctx.prepare({owner:g.owner,war:p.war,passage,supply,why:"Campaign panel: "+names+" to "+to}),all);let cur=freed.next;
    for(const n of root.EVSLogistics.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);
-   const r=root.EVSPlay.previewObjective(cur,{scope:"faction:"+g.owner,ids,sites:[],target:to,radius:0,kind:p.attack?"attack":"march",transportEvidence:evidence}),f=r.forecast;
+   const r=root.EVSPlay.previewObjective(cur,{scope:"faction:"+g.owner,ids,sites:[],target:to,radius:0,kind:p.attack?"attack":"march",together:friends.length>0,transportEvidence:evidence}),f=r.forecast;
    if(!r.canCommit){mv.fail={reason:plainReason(f?.reason??r.issue,f),detail:r.summary,show:true};ctx.message("That march can't be confirmed. The reason is in the panel; nothing was ordered.");return}
    const same=new Map();for(const x of f.rows){const met=f.outcome==="contact"&&/Hostile contact/.test(x.detail),k=x.arrivalDate?"arrive|"+x.arrivalDate+"|"+x.arrivalDay+"|"+x.elapsedDays:met?"meet":x.detail;same.set(k,[...(same.get(k)??[]),x])}
    const rows=[...same].map(([k,xs])=>{const x=xs[0],one=xs.length===1,food=xs.map(x=>x.rationDays).filter(n=>n!==null),least=Math.min(...food);
@@ -122,6 +128,7 @@ function create(host,ctx){
    if(p.others.length){const who=[...new Set(p.others.map(x=>x.owner))].map(f=>{const n=p.others.filter(x=>x.owner===f);return n.length===1?nameOf(n[0].id):f+" ("+n.length+" armies)"}).join(", ");
     if(p.hostile)box.append(node("p","Enemy there: "+who+". This is an attack.","notice"));
     else box.append(pickOne("move-intent",false,"March there peacefully. Neutral army there: "+who,!mv.attack,v=>mv.attack=v),pickOne("move-intent",true,"Attack and declare war on "+[...new Set(p.others.map(x=>x.owner))].join(", "),mv.attack,v=>mv.attack=v))}
+   const more=p.attack?allies():[];if(more.length){const c=check("Go in together with "+root.EVSReport.group(more.map(nameOf))+", already on the way",mv.join!==false,v=>{mv.join=v;mv.fail=null;render()});c.id="move-join";c.children[0].disabled=pending;box.append(c)}
    if(p.direct&&p.open)box.append(pickOne("move-way","open","Stay on land already open to "+g.owner+": "+days(p.open.cost),way==="open",v=>mv.way=v),pickOne("move-way","direct","Shorter way through "+p.direct.owners.join(", ")+": "+days(p.direct.cost)+", needs passage",way==="direct",v=>mv.way=v));
    if(way==="direct"){
     const card=node("div",undefined,"passage");card.append(node("strong","Needs passage through "+p.direct.owners.join(", ")));
@@ -133,6 +140,8 @@ function create(host,ctx){
    if(hardware(members()))box.append(node("p","The army's engines travel broken down, pulled by its own draught teams.","subtle"));
    const blocked=pending||way==="direct"&&!referee||p.war.length>0&&!referee,row=node("div",undefined,"command-actions-row");
    const verb=p.attack?(p.war.length?"Declare war and attack":"Attack"):way==="direct"?"Allow passage and march":"March";
+   // Head counts only: how the troops compare is worked out when the armies meet.
+   if(p.attack&&referee){const sum=ids=>ids.reduce((n,id)=>n+readyOf(id),0),ours=[...members(),...joined(p)].filter(id=>!(stay.plan&&wantsDepot(p)&&id===stay.builder)),n=node("p",fmt(sum(ours))+" of yours against "+fmt(sum(p.others.map(x=>x.id)))+" there now.");n.id="move-odds";box.append(n)}
    const go=btn(verb,()=>march(referee?"plan":"now"),"primary big");go.id="move-go";go.disabled=blocked;row.append(go);
    const other=btn("Pick another destination",()=>{mv.to="";mv.plan=null;mv.fail=null;ctx.route?.([]);picking(true);render()});other.disabled=pending;row.append(other,clearButton());box.append(row);
    if(mv.fail){const f=node("div",undefined,"move-fail");f.id="move-fail";f.append(node("strong","This march can't be confirmed"),node("p",mv.fail.reason));
@@ -151,7 +160,10 @@ function create(host,ctx){
  function armyCard(s){
   const id=ctx.selectedArmy?.(),g=s.groups.find(x=>x.id===id),box=node("section",undefined,"command-editor army-card");box.id="army-card";
   if(!g){if(mv.lead){mv=freshMove();ctx.pickMode?.(false)}
-   const owners=s.factions.filter(f=>s.groups.some(x=>x.owner===f)&&(!w.actor||f===w.actor));if(!owners.includes(listFaction))listFaction=owners[0]??"";
+   const owners=s.factions.filter(f=>s.groups.some(x=>x.owner===f)&&(!w.actor||f===w.actor));const run=root.EVSSuggest?.handed(w)??[];
+   // Show the side being played, when the others suggest their own orders.
+   if(run.join()!==listedFor){listedFor=run.join();if(run.length)listFaction=owners.find(f=>!run.includes(f))??listFaction}
+   if(!owners.includes(listFaction))listFaction=owners[0]??"";
    box.append(node("h3","Armies"));
    const f=select("army-faction",owners.map(o=>[o,o+" ("+s.groups.filter(x=>x.owner===o).length+")"]),listFaction,v=>listFaction=v);f.disabled=false;box.append(label("Faction",f));
    const list=node("div",undefined,"army-list");for(const x of inOrder(s.groups.filter(x=>x.owner===listFaction)))list.append(armyRow(x));if(!list.children.length)list.append(node("p","No armies.","empty"));box.append(list);return box}
@@ -159,12 +171,13 @@ function create(host,ctx){
   const mine=!w.actor||w.actor===g.owner,o=opOf(g.id),st=mdl()?.armySupply?.(g.id),here=s.groups.filter(x=>x.hex===g.hex&&x.id!==g.id),left=Math.max(0,s.rules.movement-(g.spent??0));
   const back=btn("All armies",()=>ctx.select(null));back.disabled=false;back.id="army-back";
   box.append(append(node("div",undefined,"army-head"),append(node("div"),node("h3",nameOf(g.id)),node("p",g.owner+" · at "+placeOf(g.hex),"subtle")),back));
-  const m=node("div",undefined,"metrics");for(const [k,v] of [["Ready troops",fmt(readyOf(g.id))],["Food",({ok:"Fed",low:"Running low",out:"Short",none:"Not needed",unknown:"Unknown"})[st?.level]??"Unknown"],["Marching days left this month",left]])if(!mv.to)m.append(append(node("div",undefined,"metric"),node("strong",v),node("span",k)));if(!mv.to)box.append(m);
-  if(!mv.to&&st&&["low","out"].includes(st.level))box.append(node("p",st.label,"notice"));
   const there=o?.target.type==="hex"&&o.target.id===g.hex&&!E.context().S.contacts(w.state).some(c=>c.hex===g.hex);
-  if(o){const p=append(node("p",undefined,"army-order"),node("strong",(there?"Holding ":o.kind==="attack"?"Attacking ":o.kind==="defend"?"Defending ":"Marching to ")+goalOf(o)),node("span",there?" The order is carried out. ":" Continue to carry it out. "));if(w.actor===null)p.append(btn("Stop",()=>{const freed=C.release(w,[g.id]);let cur=freed.next;for(const n of root.EVSLogistics?.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);refreshPlan(cur,nameOf(g.id)+" stops and awaits orders.")}));box.append(p)}
+  // A town or depot to take comes before the army's own figures.
   if(mine&&w.actor===null&&(!o||o.target.type==="hex"&&o.target.id===g.hex)){const z=seizure(g);if(z){const p=node("div",undefined,"passage");p.append(node("strong",z.next?(z.siege?z.name+" is fortified":"Nobody defends "+z.name):z.name+" belongs to "+z.owner));
    if(z.next){const b=btn((z.siege?"Besiege ":"Take ")+z.name,()=>seize(g,z),"primary");b.id="army-seize";p.append(b);if(z.burn){const f=btn("Burn the stores",()=>refreshPlan(o?C.release(z.burn,[g.id]).next:z.burn,nameOf(g.id)+" burns the "+fmt(z.stock)+" rations stored at "+z.name+"."));f.id="army-burn";p.append(f)}}else p.append(node("p",z.problem,"subtle"));box.append(p)}}
+  const m=node("div",undefined,"metrics");for(const [k,v] of [["Ready troops",fmt(readyOf(g.id))],["Food",({ok:"Fed",low:"Running low",out:"Short",none:"Not needed",unknown:"Unknown"})[st?.level]??"Unknown"],["Marching days left this month",left]])if(!mv.to)m.append(append(node("div",undefined,"metric"),node("strong",v),node("span",k)));if(!mv.to)box.append(m);
+  if(!mv.to&&st&&["low","out"].includes(st.level))box.append(node("p",st.label,"notice"));
+  if(o){const p=append(node("p",undefined,"army-order"),node("strong",(there?"Holding ":o.kind==="attack"?"Attacking ":o.kind==="defend"?"Defending ":"Marching to ")+goalOf(o)),node("span",there?" The order is carried out. ":" Continue to carry it out. "));if(w.actor===null)p.append(btn("Stop",()=>{const freed=C.release(w,[g.id]);let cur=freed.next;for(const n of root.EVSLogistics?.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);refreshPlan(cur,nameOf(g.id)+" stops and awaits orders.")}));box.append(p)}
   const own=here.filter(x=>x.owner===g.owner),rest=here.filter(x=>x.owner!==g.owner);
   if(own.length&&mine){const d=node("details",undefined,"army-stack"),n=node("summary",mv.with.size?members().length+" armies move together":own.length+" more "+g.owner+(own.length>1?" armies":" army")+" here");d.open=mv.withOpen===true;d.addEventListener("toggle",()=>{mv.withOpen=d.open});d.append(n);
    const changed=()=>{mv.withOpen=true;mv.fail=null;render()};if(own.length>1){const all=check("Move all of them together",own.every(x=>mv.with.has(x.id)),v=>{mv.with=new Set(v?own.map(x=>x.id):[]);changed()});all.children[0].disabled=pending;d.append(all)}
@@ -216,16 +229,19 @@ function create(host,ctx){
   const E=root.EVS,S=E?.context?.().S;if(!S)return null;
   const reserved=s.engagements.filter(e=>e.status==="reserved"),contacts=S.waiting(s),active=p.operations.filter(o=>!o.paused);
   const now=s.turn*s.rules.monthDays+(w.recon?.cursor??0),hostile=(a,b)=>s.relations.some(r=>(r.a===a&&r.b===b||r.a===b&&r.b===a)&&r.kind==="hostile");
-  const sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?nameOf(id):"a force of "+x.owner));
-  const hungry=mdl()?.armySupply?s.groups.filter(g=>mdl().armySupply(g.id)?.level==="out"):[];
+  // Factions that suggest their own orders look after their own armies.
+  const theirs=new Set(root.EVSSuggest?.handed(w)??[]),sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))if(!theirs.has(f))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?nameOf(id):"a force of "+x.owner));
+  const hungry=mdl()?.armySupply?s.groups.filter(g=>!theirs.has(g.owner)&&mdl().armySupply(g.id)?.level==="out"):[];
   // An army standing in an enemy settlement it can take or besiege, unless it is only passing through.
-  let claim=null;const hexes=new Set(s.sites.map(d=>d.hex));for(const g of s.groups)if(!claim&&hexes.has(g.hex)&&S.present(s,g)){const o=opOf(g.id);if(o&&!(o.target.type==="hex"&&o.target.id===g.hex))continue;const z=seizure(g);if(z?.next)claim={g,z}}
+  let claim=null;const hexes=new Set(s.sites.map(d=>d.hex));for(const g of s.groups)if(!claim&&!theirs.has(g.owner)&&hexes.has(g.hex)&&S.present(s,g)){const o=opOf(g.id);if(o&&!(o.target.type==="hex"&&o.target.id===g.hex))continue;const z=seizure(g);if(z?.next)claim={g,z}}
   let stage,text,action=null,second=null;
   if(reserved.length){stage="Result";text="A battle is set up at "+reserved.map(e=>placeOf(e.hex)).join(", ")+". Play it, then enter the result on the battle desk.";if(ctx.battles)action=["Open battle desk",ctx.battles]}
   else if(contacts.length){stage="Battle";text="Armies are facing each other at "+[...new Set(contacts.map(c=>placeOf(c.hex)))].join(", ")+". The battle desk takes you through it in three steps.";action=["Open battle desk",()=>ctx.contact(contacts[0])]}
   else if(sighted.length){stage="Spotted";text="Enemy spotted: "+sighted.slice(0,3).join("; ")+(sighted.length>3?"; and "+(sighted.length-3)+" more":"")+". Intercept, evade or hold in Intelligence, or continue.";if(ctx.intel)action=["Respond in Intelligence",ctx.intel]}
   else if(hungry.length){stage="Run";text=(hungry.length===1?nameOf(hungry[0].id)+" will":hungry.length+" armies will")+" run out of food this month. See why, and what to do about it.";action=["Open Supply",ctx.logistics]}
   else if(claim){stage="Result";text=nameOf(claim.g.id)+(claim.z.siege?" stands before the walls of ":" holds undefended ")+claim.z.name+". "+(claim.z.siege?"Besiege it?":"Take it for "+claim.g.owner+"?");if(ctx.selectedArmy?.()===claim.g.id)return null;action=[(claim.z.siege?"Besiege ":"Take ")+claim.z.name,()=>seize(claim.g,claim.z)];second=["Show the army",()=>ctx.select({type:"army",id:claim.g.id})]}
+  // Only a reminder for the first month, and Continue is always at the top: an army being given its orders matters more.
+  else if(active.length&&(s.turn>0||ctx.selectedArmy?.()))return null;
   else if(active.length){stage="Run";text=(active.length===1?"1 order is":active.length+" orders are")+" under way. Continue until something happens (an arrival, a sighting, contact with the enemy or a food shortage), or give more orders first.";if(ctx.advance)action=["Continue",ctx.advance]}
   else return null;
   deciding=stage!=="Run"||hungry.length>0;
@@ -249,16 +265,16 @@ function create(host,ctx){
   append(actions,runAll,btn("See routes and what is in the way",()=>{cache={state:s,command:w.command,rows:C.report(w)};quickAnalysis=root.EVSPlay?new Map(p.operations.filter(o=>o.kind!=="mobilize"||o.deployment).map(o=>[o.id,root.EVSPlay.status(w,o,{routes:true})])):null;render()}));host.append(actions);
   host.append(node("p","Orders stay in force month after month, and Continue carries them out.","subtle"));
   if(analysis&&!locked){let a=node("details",undefined,"command-result");a.open=true;a.append(node("summary","What happened last, and what is waiting"),node("pre",C.summary(analysis)));host.append(a)}
-  if(p.operations.length){let list=node("div",undefined,"command-operations"),old=node("details",undefined,"finished-orders");for(let o of p.operations){
+  if(p.operations.length){let list=node("div",undefined,"command-operations"),old=node("details",undefined,"finished-orders"),far=node("details",undefined,"finished-orders"),given=new Set(root.EVSSuggest?.handed(w)??[]),byOthers=o=>given.size>0&&s.groups.some(g=>!given.has(g.owner))&&o.members.every(m=>given.has(m.owner)),shelf=o=>byOthers(o)?far:o.paused?old:list;for(let o of p.operations){
     let card=node("article",undefined,"command-card"),head=node("div",undefined,"command-card-head"),title=node("div"),plainOrder=!!root.EVSPlay&&o.kind!=="mobilize"&&!o.autoNetwork&&!root.EVSLogistics?.requiresInfrastructure(w,o);append(title,node("strong",plainOrder?(o.kind==="attack"?"Attack ":o.kind==="defend"?"Defend ":"March to ")+goalOf(o):o.name),node("span",plainOrder?(o.paused?"Paused":root.EVSPlay.status(w,o).rows.every(x=>x.arrived)?"Arrived":"Under way"):(o.deployment?"Mobilise & march":o.finiteMarch?"March":C.labels[o.kind])+(o.paused?" · Paused":" · Active"),"subtle"));append(head,title,btn(o.paused?"Resume":"Pause",()=>refreshPlan(C.pause(w,o.id,!o.paused),o.paused?"Order resumed":"Order paused")),btn("Remove",()=>{if(root.confirm("Remove this order? The armies stay where they are.")){let next=w;for(let n of root.EVSLogistics?.data(w).networks??[])if(n.operation===o.id)next=root.EVSLogistics.cancelNetwork(next,n.id);refreshPlan(C.remove(next,o.id),"Order removed, with its supply line") }}));card.append(head);
     let t=o.deployment?"Mobilise up to "+fmt(o.recruits)+" foot/site and march to "+o.deployment.target:o.kind==="mobilize"?"Up to "+fmt(o.recruits)+" ordinary foot per selected site; once only":o.target.type==="group"?"Reinforce "+o.target.id:(C.objectives(s).find(x=>x.id===o.target.id)?.name??o.target.id)+" · "+(o.radius?o.radius+"-hex staging radius":"Exact hex");if(plainOrder){const q=root.EVSPlay.status(w,o);let into=card;if(o.members.length>2){into=node("details");into.append(node("summary",root.EVSReport.group(o.members.map(m=>nameOf(m.id)))));card.append(into)}
-     for(const m of inOrder(o.members)){const a=s.groups.find(x=>x.id===m.id),b=btn(nameOf(m.id)+" · "+(a?q.rows.find(x=>x.id===m.id)?.arrived?"arrived":"at "+placeOf(a.hex):"gone"),()=>{if(a)ctx.select({type:"army",id:m.id})},"row-link");b.disabled=!a;into.append(b)}(o.paused?old:list).append(card);continue}
+     for(const m of inOrder(o.members)){const a=s.groups.find(x=>x.id===m.id),b=btn(nameOf(m.id)+" · "+(a?q.rows.find(x=>x.id===m.id)?.arrived?"arrived":"at "+placeOf(a.hex):"gone"),()=>{if(a)ctx.select({type:"army",id:m.id})},"row-link");b.disabled=!a;into.append(b)}shelf(o).append(card);continue}
     card.append(node("p",t,"command-target"));if(root.EVSPlay&&(o.kind!=="mobilize"||o.deployment)){const q=quickAnalysis?.get(o.id)??root.EVSPlay.status(w,o);card.append(node("p",q.arrived+" / "+q.total+" armies there — "+q.network,"command-target"));if(!quickAnalysis?.has(o.id)&&q.arrived<q.total)card.append(node("p","ETA: select See routes and what is in the way for a route-only estimate.","subtle"));if(quickAnalysis?.has(o.id))card.append(node("p",q.eta===null?(q.arrived===q.total?"All armies have arrived":"Arrival unknown: the route or the food is not settled"):"Earliest route-only ETA: "+q.etaDate+" ("+q.eta+" campaign month(s)); construction, food and traffic may delay arrival.","subtle"));if(q.pendingNetwork){const retry=btn("Retry automatic supply survey",()=>{const r=root.EVSPlay.prepareNetwork(w,o.id);if(r.next!==w)ctx.preview(r.next,r.summary);else {analysis={commands:0,results:[],issues:[r.issue??r.summary]};ctx.message(r.issue??r.summary);render()}});card.append(retry)}}const log=root.EVSLogistics;if(log?.requiresInfrastructure(w,o)){let d=log.deploymentStatus(w,o);card.append(node("p",(d.ready?(d.fullyReady===false?"Partial departure clearance: ":d.commissioning?.length?"Food stores ready: ":"Infrastructure cleared: "):"Waiting for a depot: ")+d.reason,d.ready?"subtle":"notice"),btn("Review deployment supply",ctx.logistics))}
     const details=node("div",undefined,"command-members");for(let m of o.members){let a=(o.kind==="mobilize"?s.sites:s.groups).find(x=>x.id===m.id),r=cache?.state===s&&cache?.command===w.command?cache.rows.find(x=>x.op===o.id&&x.id===m.id):null,c=o.kind==="mobilize"?o.completed.find(x=>x.id===m.id):null,goal=o.kind!=="mobilize"?(o.target.type==="group"?s.groups.find(g=>g.id===o.target.id)?.hex:o.target.id):null,arr=a&&goal&&C.distance(a.hex,goal)<=o.radius;
       let row=node("div",undefined,"command-member"),link=btn((o.kind==="mobilize"?a?.name??m.id:nameOf(m.id))+" · "+m.owner,()=>{if(a)ctx.inspect({type:o.kind==="mobilize"?"site":"army",id:m.id})},"row-link");link.disabled=!a;
       let status=r?.status??(c?"Complete":!a?"Missing":arr?"Arrived":o.paused?"Paused":"Assigned");let sub=quickAnalysis?.get(o.id)?.rows.find(x=>x.id===m.id)?.detail??r?.detail??(c?fmt(c.quantity)+" formed into "+c.group:a?("Hex "+a.hex+(o.kind==="mobilize"?" · "+fmt(a.stock)+" food":" · "+Math.max(0,s.rules.movement-a.spent)+" MP · "+Math.floor(a.stock/Math.max(1,root.EVS.context().S.demand(s,a)))+" days of food")):"Not present");append(row,link,node("span",status,"command-state"),node("p",sub,"subtle"));details.append(row)}
-    card.append(details);let b=btn("Check this order",()=>run(o.id));b.disabled=locked||o.paused;card.append(b);(o.paused?old:list).append(card)
-   }if(active.length)orders.append(node("h3","Current orders ("+active.length+")"),list);if(old.children.length){old.append(node("summary","Finished or paused orders ("+old.children.length+")"));orders.append(old)}
+    card.append(details);let b=btn("Check this order",()=>run(o.id));b.disabled=locked||o.paused;card.append(b);shelf(o).append(card)
+   }if(list.children.length)orders.append(node("h3","Current orders ("+list.children.length+")"),list);if(old.children.length){old.append(node("summary","Finished or paused orders ("+old.children.length+")"));orders.append(old)}if(far.children.length){far.append(node("summary","Orders of the other sides ("+far.children.length+")"));orders.append(far)}
   }
   let editor=node(root.EVSPlay?"details":"section",undefined,"command-editor"),heading=node(root.EVSPlay?"summary":"h3","New order with every setting");editor.append(heading);
   let grid=node("div",undefined,"command-form-grid"),kind=select("cc-kind",Object.entries(C.labels),form.kind,v=>{form.kind=v;form.ids.clear();form.name="";if(v!=="reinforce"&&form.target.startsWith("group:"))form.target="hex:76,19"}),name=input("cc-name",form.name,v=>form.name=v);append(grid,label("Order",kind),label("Order name",name));

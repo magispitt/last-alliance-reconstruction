@@ -298,3 +298,7 @@
 .chronicle-bar{position:sticky;top:0;display:flex;gap:8px;justify-content:flex-end;padding:12px 0;background:inherit}
 @media print{body:has(#chronicle)>:not(#chronicle){display:none!important}body:has(#chronicle){display:block;height:auto;overflow:visible;background:#fff}html:has(#chronicle){height:auto;overflow:visible;background:#fff}
  #chronicle{position:static;display:block;width:auto;max-width:none;max-height:none;height:auto;overflow:visible;border:0;padding:0;margin:0;background:#fff;color:#111}#chronicle h2,#chronicle h3{color:#111;break-after:avoid}.chronicle-bar{display:none}}
+.campaign-info select{width:100%;margin:4px 0}
+.suggest-offer label select,.army-head label select{margin-left:4px}
+.suggest-others{margin-top:10px}.suggest-others>summary{cursor:pointer;color:var(--gold)}
+.next-step button+button{margin-left:8px}

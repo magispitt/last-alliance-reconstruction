@@ -1,0 +1,15 @@
+{
+  "version": "v82u",
+  "entries": 40,
+  "bytes": 3897449,
+  "crc32": "2967c414",
+  "sha256": "1360cbabf69e5982f4774a093e9ca4188a94862291443af3a52bca8770ed8081",
+  "sourceCommit": "fca99af27808a303565da22fd12660be107fb537",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82u-offline.zip fca99af27808a303565da22fd12660be107fb537",
+  "changes": "Armies can build depots on enemy land without being turned back, and suggested orders cut supply roads (PR 117); one choice of side to play, joint attacks from two places, shorter reports and fewer stops (PRs 116, 118)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82t save opens and plays on; a skirmish, a second skirmish and a Lost Battles main battle played in sequence on the packaged source"
+  }
+}
