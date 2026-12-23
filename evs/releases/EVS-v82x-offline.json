@@ -1,0 +1,15 @@
+{
+  "version": "v82x",
+  "entries": 40,
+  "bytes": 3932153,
+  "crc32": "2b5935d6",
+  "sha256": "3ed1eae9510baa2ba96858d879c7e801ee3f67976cd4b2797dd975e98985b908",
+  "sourceCommit": "c09a0601ae688c5c673d69960e8f621e989f03a2",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82x-offline.zip c09a0601ae688c5c673d69960e8f621e989f03a2",
+  "changes": "Pursuits by speed, one battle a month (PR 129); small Warhammer fights marked and estimated on request (PR 130); Strategy Battle Game when either side is small (PR 128); long attacks from an ally's land set out (PR 127)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave; a v82w save opens and plays on; a Dunlending war played from April 1695 to February 1696 with small fights estimated"
+  }
+}

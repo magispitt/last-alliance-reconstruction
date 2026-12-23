@@ -98,6 +98,8 @@ function dropped(r,n,skip=()=>false){
 // What Continue did, or why it stopped.
 function run(a,r,model){
  const b=r.next,k=r.event.kind,n=names(b,model),lines=[],arrived=[],busy=[];
+ // Small fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
+ if(r.fights?.length){lines.push(...cap(r.fights.map(x=>x.replace(/\n/g," ")),"small fight"));if(r.fights.some(x=>/estimated, not played/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
  // Playing a side: what the others did is in the full log. With every side suggesting, or none, all of it is told.
  const on=root.EVSSuggest?.handed(b)??[],quiet=new Set(on.length&&b.state.groups.some(g=>!on.includes(g.owner))?on:[]);
  if(k==="contact"){arrived.push(...b.state.groups.filter(g=>g.hex===r.contact.hex).map(g=>g.id));lines.push(...meetings(b,model,r.contact.hex),"Decide how the battle is fought on the battle desk.")}
