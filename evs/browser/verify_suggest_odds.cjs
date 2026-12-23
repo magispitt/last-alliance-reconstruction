@@ -11,9 +11,9 @@ const base=E.order(L.configure(E.open("p02f-v4"),{enabled:true,build:true}),{kin
 const at=(w,id,hex)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>g.id===id?{...g,hex}:g)}});
 const report=(w,f,id,x)=>{const g=army(w,id),recon=cp(w.recon??R.blank(w.state));recon.cursor=w.state.turn*30+(x.later??0);(recon.intel[f]??={})[id]={level:1,label:"Contact",abs:w.state.turn*30,turn:w.state.turn,day:0,owner:g.owner,by:"x",distance:1,where:{hex:x.hex},size:x.size};return {...w,recon}};
 t("an ordinary heavy foot soldier is worth 1, and others what the computer's own battles showed",()=>{
- for(const [code,v] of [["AHI",1],["VHI",2.66],["ALI",.71],["LLI",.21],["AHC",1.42],["VHC",4.08]])assert.ok(Math.abs(G.worth(code)-v)<1e-9,code);assert.equal(G.worth(undefined),0);assert.equal(G.worth("hero"),0)});
+ for(const [code,v] of [["AHI",1],["VHI",2.4],["ALI",.72],["LLI",.17],["AHC",1.04],["VHC",3.4]])assert.ok(Math.abs(G.worth(code)-v)<1e-9,code);assert.equal(G.worth(undefined),0);assert.equal(G.worth("hero"),0)});
 t("a people's reputation comes from its whole establishment, so moving or losing troops gives nothing away",()=>{
- const elf=G.reputation(base.state,"Lindon"),orc=G.reputation(base.state,"Mordor");assert.ok(elf>2.5&&orc<1);
+ const elf=G.reputation(base.state,"Lindon"),orc=G.reputation(base.state,"Mordor");assert.ok(elf>2&&orc<1);
  const w={...base,state:{...base.state,roster:{...base.state.roster,lots:base.state.roster.lots.filter(l=>l.place!=="group:p02b-home-20-001")}}};assert.equal(G.reputation(w.state,"Lindon"),elf)});
 // The same reported number of enemies beside the same army: Elves are too strong, hill tribes are not.
 const west="p02b-home-27-006",near="124,14",seen=(id,size,kind)=>{let w=at(G.hand(base,"Mordor",true),id,near);const o=army(w,id).owner,rs=w.state.relations;

@@ -5,8 +5,12 @@ function build(C,B,G,O){
  const clone=x=>JSON.parse(JSON.stringify(x)),alive=u=>u&&["fresh","spent"].includes(u.status),fresh=u=>u.status==="fresh",valid=z=>Number.isInteger(z)&&z>=0&&z<20,sub=u=>u.code.slice(1),type=u=>C.type(u),vet=u=>u.code[0]==="V",levy=u=>u.code[0]==="L",wt=u=>levy(u)?2:1;
  const at=(s,z,i)=>valid(z)?s.units.filter(u=>alive(u)&&u.zone===z&&(i===undefined||u.side===i)):[],by=(s,id)=>s.units.find(u=>u.id===id),gz=(s,g)=>g.code[1]==="L"?by(s,g.guardId)?.zone:g.zone,active=g=>g.status==="active",gs=(s,i)=>s.generals.filter(g=>g.side===i&&active(g)),tags=(s,z,...t)=>t.some(k=>(s.terrain[z]??[]).includes(k)),dist=(a,b)=>Math.abs(a%5-b%5)+Math.abs((a/5|0)-(b/5|0)),edge=z=>z%5===0||z%5===4||z<5||z>=15;
  const value=u=>C.value(u),sum=(xs,f)=>xs.reduce((n,x)=>n+f(x),0),forward=i=>i?0:2,back=i=>i?2:0,home=i=>i?3:0,front=(s,u)=>B.step(u.zone,u.facing),facing=(z,t)=>[0,1,2,3].find(f=>B.step(z,f)===t);
+ // How a side spreads out, found by playing the settings against each other: it forms up in three bodies, a centre and
+ // two wings, whatever its size. In one zone each counter more than such a body is worth `crowd`, and a single counter
+ // that goes up to the enemy alone costs `lone`. "massed" is the earlier player, which put everybody in the centre.
+ const spread={crowd:-.2,lone:3},massed={wing:Infinity,crowd:.9,lone:0};
  const profiles={balanced:{allOut:.75,bonus:.38,attack:1,retreat:false},aggressive:{allOut:.4,bonus:.22,attack:1.18,retreat:false},cautious:{allOut:1.25,bonus:.53,attack:.88,retreat:false},withdraw:{allOut:2,bonus:1,attack:0,retreat:true}};
- function options(opt={}){let style=opt.style??"balanced";if(!profiles[style])throw Error("unknown AI style");return {...profiles[style],...opt,style}}
+ function options(opt={}){let style=opt.style??"balanced";if(!profiles[style])throw Error("unknown AI style");return {...spread,...profiles[style],...(opt.massed?massed:{}),...opt,style}}
  function dice(seed){if(!Number.isInteger(seed))throw Error("integer seed required");let x=seed>>>0;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return 1+Math.floor(x/4294967296*6)}}
  const opposing=(s,z,i)=>[0,1,2,3].map(f=>at(s,B.step(z,f),1-i).length>0);
  function ctx(s,a,d,p,lead,half,bon,helper){
@@ -97,7 +101,7 @@ function build(C,B,G,O){
   return s.turn>=3&&(opportunities>=2||s.turn>=5);
  }
  function beginOptions(s,side,weatherRoll){if(s.dust&&s.orderIndex===0&&s.turn>1&&Number.isInteger(weatherRoll))side=(weatherRoll>=4?[...s.scenarioOrder].reverse():s.scenarioOrder)[0];let g=gs(s,side).filter(g=>!g.shavePending).sort((a,b)=>B.generalExemption(b)-B.generalExemption(a))[0];return {...(wantsReverse(s,side)?{reverse:true}:{}),...(g?{exemptionGeneral:g.id}:{})}}
- function groupCandidates(s,us){
+ function groupCandidates(s,us,wing=Infinity){
   let out=[],seen=new Set(),add=a=>{if(!a.length)return;let k=a.map(u=>u.id).sort().join("|");if(!seen.has(k)){seen.add(k);out.push(a)}};
   let guard=u=>gs(s,u.side).some(g=>g.guardId===u.id),key=u=>u.code+":"+u.status+":"+guard(u)+":"+(s.startLeads[u.zone]===u.id);
   add(us);let map=new Map();
@@ -105,6 +109,10 @@ function build(C,B,G,O){
   for(let a of map.values()){add(a.slice(0,1));add(a.slice(0,2));add(a.slice(0,4));add(a)}
   let fast=us.filter(u=>C.moveAllowance(u)===2);add(fast);add(us.filter(u=>!fast.includes(u)));
   if(us.length>2){add(us.filter(fresh));add(us.filter(u=>!fresh(u)));add(us.filter(u=>!guard(u)))}
+  // Before they deploy: also a mixed body no larger than one zone can use, with every kind in proportion.
+  if(us.length>wing){const kinds=[...map.values()].sort((a,b)=>b.length-a.length);
+   for(const size of new Set([wing,wing-1,Math.ceil(us.length/2),Math.ceil(us.length/3)])){if(size<2||size>=us.length)continue;const got=[],taken=kinds.map(()=>0);
+    while(got.length<size){let k=-1,most=-Infinity;kinds.forEach((a,i)=>{const lack=size*a.length/us.length-taken[i];if(taken[i]<a.length&&lack>most){most=lack;k=i}});got.push(kinds[k][taken[k]++])}add(got)}}
   return out;
  }
  function estimateAttack(s,p,us,ex,opt){
@@ -127,6 +135,7 @@ function build(C,B,G,O){
  function select(s,opt={}){
   opt=options(opt);if(s.phase!=="acting"||s.ended||s.pending)throw Error("AI select requires active, uncommitted turn");
   let side=s.side,enemy=1-side,own=s.units.filter(u=>alive(u)&&u.side===side),foes=s.units.filter(u=>alive(u)&&u.side===enemy&&valid(u.zone)),ready=own.filter(u=>!u.activated),generals=gs(s,side);
+  const wing=opt.wing??Math.max(2,Math.ceil(s.units.filter(u=>u.side===side).length/3));
   let retreat=opt.retreat||opt.allowRetreat&&C.breakWeight(own)<Math.max(3,C.breakWeight(s.units.filter(u=>u.side===enemy))*.35)&&s.turn>=4;
   let index=Array.from({length:20},(_,z)=>at(s,z)),targets=[...new Set(foes.map(u=>u.zone))],goal=s.keyZones[enemy],nearGoal=z=>targets.length?Math.min(...targets.map(t=>dist(z,t))):dist(z,goal),frontThreat=z=>sum(B.near(z),w=>index[w].filter(u=>u.side===enemy&&front(s,u)===z).length);
   let ranked=[],seen=new Set(),considered=0;
@@ -153,8 +162,9 @@ function build(C,B,G,O){
     }else{
      let enemyAhead=index[B.step(z,f)]?.some(u=>u.side===enemy),adj= B.near(z).filter(w=>index[w].some(u=>u.side===enemy)),oldAdj=valid(start)?B.near(start).filter(w=>index[w].some(u=>u.side===enemy)):[];
      let friendly=index[z].filter(u=>u.side===side&&!ids.includes(u.id));
-     if(start===null)score+=3.3+n*.9+(side===0?z/5|0:3-(z/5|0))*.5;
-     else {score+=Math.min(n,5)*.65*(nearGoal(start)-nearGoal(z))+.45*(dist(start,goal)-dist(z,goal));if(z===start&&f===us[0].facing)continue;}
+     const room=Math.max(0,Math.min(n,wing-friendly.length));
+     if(start===null)score+=3.3+room*.9+(n-room)*opt.crowd+(side===0?z/5|0:3-(z/5|0))*.5;
+     else {if(n+friendly.length<2&&own.length>=4&&nearGoal(z)<=1)score-=opt.lone;score+=Math.min(n,5)*.65*(nearGoal(start)-nearGoal(z))+.45*(dist(start,goal)-dist(z,goal));if(z===start&&f===us[0].facing)continue;}
      if(enemyAhead)score+=1.7+Math.min(3,n)*.35;if(valid(start)&&front(s,us[0])!==null&&index[front(s,us[0])].some(u=>u.side===enemy))score-=2.1;
      // Avoid needlessly leaving own key open; seek enemy rear/flank pressure and guard friendly rear.
      if(z===goal&&start!==z)score+=3;if(z===s.campZones[enemy]&&start!==z)score+=4;
@@ -193,7 +203,7 @@ function build(C,B,G,O){
     for(let mode of modes)paths(group,mode,z,group[0].facing);
    }
   }
-  if(!retreat){let off=ready.filter(u=>u.zone===null);for(let group of groupCandidates(s,off)){
+  if(!retreat){let off=ready.filter(u=>u.zone===null);for(let group of groupCandidates(s,off,wing)){
    let modes=group.length===1?["normal","double",...(group[0].code==="VLE"?["triple"]:[]),...(type(group[0])==="LI"||type(group[0])==="EL"?["fastDeployment"]:[])]:["normal"];
    for(let mode of modes)for(let col of [2,1,3]){let z=home(side)*5+col;for(let f of [forward(side),...(col===1?[3]:col===3?[1]:[])]){
     let a=[{kind:"deploy",zone:z,facing:f}];consider(group,a,mode);try{B.activationPlan(s,group.map(u=>u.id),a,{mode});paths(group,mode,z,f,a,0,new Set([z]))}catch{}
