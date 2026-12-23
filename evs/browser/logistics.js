@@ -54,11 +54,14 @@ function index(s){if(indexMemo?.has(s))return indexMemo.get(s);
  const rels=new Map();for(let r of s.relations){rels.set(r.a+"|"+r.b,r.kind);rels.set(r.b+"|"+r.a,r.kind)}
  const permits=new Set(s.permissions.filter(p=>p.supply).map(p=>p.actor+"|"+p.owner)),builders=new Set(s.permissions.filter(p=>p.construction&&p.transit&&p.supply).map(p=>p.actor+"|"+p.owner)),relation=(a,b)=>a===b?"allied":rels.get(a+"|"+b)??"neutral";
  const friendly=(a,b)=>b!==null&&b!==undefined&&(relation(a,b)==="allied"||relation(a,b)!=="hostile"&&permits.has(a+"|"+b));
- const canBuild=(a,b)=>a===b||b!=null&&relation(a,b)!=="hostile"&&builders.has(a+"|"+b);
+ const enemyLand=(a,b)=>!!s.forwardDepots&&(b==null||relation(a,b)==="hostile");
+ const canBuild=(a,b)=>a===b||enemyLand(a,b)||b!=null&&relation(a,b)!=="hostile"&&builders.has(a+"|"+b);
  const clear=(a,k)=>!sieges.has(k)&&!(occupied.get(k)??[]).some(b=>relation(a,b)==="hostile");
+ // The land owner's own armies must not stand there either, unless the builder is at war with them (forward depot).
+ const landClear=(a,k)=>{const o=hex.get(k)?.owner;return o==null||relation(a,o)==="hostile"||clear(o,k)};
  const pass=(a,h)=>h&&s.rules.terrainCost[h.terrain]!=null&&friendly(a,h.owner)&&clear(a,h.id);
  const gDem=g=>place.get("group:"+g.id)??0,dDem=d=>place.get("site:"+d.id)??0;
- let result={hex,sites,byId,blocked,sieges,occupied,groupsAt,groupById,siteOrder,near:new Map(),relation,friendly,canBuild,clear,pass,gDem,dDem};if(indexMemo)indexMemo.set(s,result);return result
+ let result={hex,sites,byId,blocked,sieges,occupied,groupsAt,groupById,siteOrder,near:new Map(),relation,friendly,canBuild,clear,landClear,pass,gDem,dDem};if(indexMemo)indexMemo.set(s,result);return result
 }
 // Trees are scoped to one synchronous calculation. Capacity-aware trees are
 // tied to a state snapshot; fresh nominal trees may be shared across stock-only
@@ -197,7 +200,7 @@ function monthEnd(w){
  return cur;
 }
 function ensureRelay(w,g,x,results,issues){
- let s=w.state,z=index(s),p=data(w);if(z.sites.has(g.hex)||!p.build||!z.canBuild(g.owner,z.hex.get(g.hex)?.owner)||!z.clear(g.owner,g.hex)||!z.clear(z.hex.get(g.hex)?.owner,g.hex)||s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id)))return w;
+ let s=w.state,z=index(s),p=data(w);if(z.sites.has(g.hex)||!p.build||!z.canBuild(g.owner,z.hex.get(g.hex)?.owner)||!z.clear(g.owner,g.hex)||!z.landClear(g.owner,g.hex)||s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id)))return w;
  if(x.remaining<=0){x.stopped=true;return w}
  const job=(p.building??[]).find(b=>b.hex===g.hex);
  if(!p.instantRelays&&(!job||job.days<job.need)){
@@ -353,7 +356,7 @@ function adjust(w,o,g,p,x){
  for(let dq=-max;dq<=max;dq++)for(let dr=Math.max(-max,-dq-max);dr<=Math.min(max,-dq+max);dr++){
   let h=z.hex.get((q0.q+dq)+","+(q0.r+dr));if(!h||h.id===g.hex)continue;
   let cost=p.tree.ds.get(h.id),remaining=C.distance(h.id,p.stage);if(!cost||cost>limit||remaining>=startDist||p.z.contacts.has(h.id)||p.z.sieges.has(h.id)||!z.clear(g.owner,h.id))continue;
-  let d=z.sites.get(h.id),eligible=d?z.friendly(g.owner,d.owner):z.canBuild(g.owner,h.owner)&&z.clear(h.owner,h.id);if(!eligible)continue;
+  let d=z.sites.get(h.id),eligible=d?z.friendly(g.owner,d.owner):z.canBuild(g.owner,h.owner)&&z.landClear(g.owner,h.id);if(!eligible)continue;
   const others=sum(s.groups.filter(a=>a.id!==g.id&&a.hex===h.id),a=>z.gDem(a)*s.rules.monthDays),berth=others?Math.ceil(others/s.rules.edgeFreight):0;
   let path=p.tree.path(h.id);if(!path||path.length<2)continue;
   // The network can use each edge only once up to its remaining shared capacity.
@@ -361,7 +364,9 @@ function adjust(w,o,g,p,x){
   let progress=startDist-remaining,score=(h.id===p.stage?10000:0)+progress*12+cost-berth*28+(d?3:0);
   options.push({h:h.id,path:path.slice(1),cost,score,remaining,local,production:d?.production??0});
  }
- options.sort((a,b)=>b.score-a.score||a.remaining-b.remaining||a.h.localeCompare(b.h));let monthly=demand*s.rules.monthDays,remainingStock=Math.max(0,g.stock-demand*(s.rules.monthDays-g.marchDays));let best=options.find(a=>{let inbound=connect(a.h)?.capacity??0;return a.local+a.production+inbound>=Math.min(monthly,Math.max(demand,monthly-remainingStock))});
+ options.sort((a,b)=>b.score-a.score||a.remaining-b.remaining||a.h.localeCompare(b.h));let monthly=demand*s.rules.monthDays,remainingStock=Math.max(0,g.stock-demand*(s.rules.monthDays-g.marchDays));// A berth on enemy land (forward depots) has no depot network yet: count what supply trains could bring there.
+ const T=s.trains,trainCover=h=>T?.rangeKm&&s.forwardDepots&&z.hex.get(h)?.owner!==g.owner&&z.canBuild(g.owner,z.hex.get(h)?.owner)?sum(S().trainSources(s,{...g,hex:h}),x=>(z.byId.get(x.site)?.stock??0)*Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8):0;
+ let best=options.find(a=>{let inbound=connect(a.h)?.capacity??trainCover(a.h);return a.local+a.production+inbound>=Math.min(monthly,Math.max(demand,monthly-remainingStock))});
  if(!best)return {...p,problem:"No forward relay berth with projected ration coverage; hold at current location and reinforce supply capacity."};return {...p,problem:null,segment:best.path,spent:best.cost,waypoint:best.h,relay:true}
 }
 function stageOperation(w,o,id,x,issues){
@@ -377,7 +382,7 @@ function stageOperation(w,o,id,x,issues){
  for(let h of local){
   if(C.distance(h.id,centre)>o.radius||access.imp(h)||access.denied(h)||access.contacts.has(h.id)||access.sieges.has(h.id)||z.relation(g.owner,h.owner)==="hostile")continue;
   if(opposite.has(h.owner)||s.groups.some(a=>a.id!==id&&opposite.has(a.owner)&&(x.claims.get(a.id)??a.hex)===h.id))continue;
-  let d=z.sites.get(h.id),existing=d&&z.friendly(g.owner,d.owner),build=!d&&cfg.build&&z.canBuild(g.owner,h.owner)&&z.clear(g.owner,h.id)&&z.clear(h.owner,h.id);if(!existing&&!build)continue;
+  let d=z.sites.get(h.id),existing=d&&z.friendly(g.owner,d.owner),build=!d&&cfg.build&&z.canBuild(g.owner,h.owner)&&z.clear(g.owner,h.id)&&z.landClear(g.owner,h.id);if(!existing&&!build)continue;
   let edges=0;for(let [dq,dr] of dirs){let n=z.hex.get((h.q+dq)+","+(h.r+dr));if(n&&n.owner!==null&&s.rules.terrainCost[n.terrain]!=null&&!z.blocked.has(edge(h.id,n.id))&&z.friendly(n.owner,h.owner)&&z.clear(n.owner,n.id)&&z.clear(n.owner,h.id))edges++}
   let max=(d?.production??0)+edges*s.rules.edgeFreight,room=max-(occupied.get(h.id)??0);if(room<demand)continue;
   let inbound=connect(h.id),stocked=existing&&d.stock>=Math.min(g.capacity,demand),local=existing&&d.production>=demand;
