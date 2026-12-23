@@ -400,7 +400,7 @@ function build(w,faction,names){
  return out;
 }
 // What is already worked out for this position, per faction.
-function known(w){const key=JSON.stringify(w.command?.operations??[]);let at=cache.get(w.state);if(!at||at.key!==key||at.recon!==w.recon)cache.set(w.state,at={key,recon:w.recon,rows:new Map()});return at.rows}
+function known(w){const key=JSON.stringify([w.command?.operations??[],(w.command?.advice?.skipped??[]).filter(x=>x.until).map(x=>x.key)]);let at=cache.get(w.state);if(!at||at.key!==key||at.recon!==w.recon)cache.set(w.state,at={key,recon:w.recon,rows:new Map()});return at.rows}
 function list(w,names,{all=false}={}){
  if(!w||w.state.phase!=="orders")return [];const m=known(w),rows=handed(w).flatMap(f=>{if(!m.has(f))m.set(f,build(w,f,names));return m.get(f)});
  const skipped=new Set((w.command?.advice?.skipped??[]).filter(x=>x.turn===w.state.turn||x.until>w.state.turn).map(x=>x.key));
