@@ -430,7 +430,9 @@ function build(w,faction,names){
   const sets=campsOf(free().filter(a=>halted.size?halted.has(a.id):!a.op)),largest=sets[0],budget={left:POLICY.trials,lone:POLICY.loneTrials};
   // A supply road goes up step by step: each depot is built by an army that can get there on the food it carries,
   // the next ones once there is a depot to set out from.
-  const build=(road,crew)=>{const from=[...homes.map(d=>d.hex)],steps=[];
+  const build=(road,crew)=>{
+   // Depots it has built on a neighbour's land count too, or the road would never get past the first of them.
+   const begun=new Set((s.genesis.sites??[]).map(d=>d.id)),from=[...homes,...s.sites.filter(d=>!begun.has(d.id)&&!homes.includes(d)&&granted(d.owner))].map(d=>d.hex),steps=[];
    for(const d of road.depots.slice().reverse()){const a=crew.filter(a=>!steps.some(x=>x.id===a.id)).map(a=>({a,r:from.some(h=>near(h,a.hex)<=2)&&way(s,faction,a.hex,d.hex)})).filter(x=>x.r).sort((x,y)=>x.r.route.cost-y.r.route.cost||x.a.ready-y.a.ready||x.a.id.localeCompare(y.a.id))[0];if(!a)continue;
     const last=Math.min(...from.map(h=>near(h,d.hex))),days=a.r.route.cost*last/Math.max(1,near(a.a.hex,d.hex));if(Math.min(days,a.r.route.cost)<=POLICY.roadDays)steps.push({...d,id:a.a.id,a:a.a,pass:a.r.passage})}
    // Too far for all of them: a depot on the way there comes first.

@@ -128,4 +128,8 @@ t("once a depot stands, one of the armies that built it is guard enough and the 
  w=depots({...w,command:{...data,operations:data.operations.map(o=>({...o,base:true}))}},F,[spot,"88,24"]);
  const used=list(w,F).filter(x=>["gather","offensive","road","wave"].includes(x.kind)).flatMap(x=>x.ids).filter(id=>crew.includes(id));
  assert.equal(used.length,crew.length-1,list(w,F).map(x=>x.title+": "+x.ids).join("\n"))});
+t("a road goes on from the depots built on a neighbour's land, not from the start again",()=>{
+ // The first depot toward Ost-in-Edhil stands in the Southern Westlands, whose people let Mordor through.
+ const keeper=landOf.get("105,22"),calm={...hub,state:{...hub.state,relations:hub.state.relations.map(r=>[r.a,r.b].includes("Khazad-dûm")&&[r.a,r.b].includes(F)?{...r,kind:"neutral"}:r)}},built=depots(calm,keeper,["105,22"]),w={...built,state:{...built.state,permissions:[...built.state.permissions,{...built.state.permissions[0],actor:F,owner:keeper,transit:true,supply:true}]}},x=list(w,F).find(x=>x.kind==="road");assert.ok(x,list(w,F).map(x=>x.title).join()); // With only the places of its own and its allies to set out from, every new depot would lie behind that one.
+ assert.ok(x.bases.some(b=>C.distance(b.hex,town)<C.distance("105,22",town)),x.bases.map(b=>b.hex).join())});
 console.log(n+" concentration checks passed");
