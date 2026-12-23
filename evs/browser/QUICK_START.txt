@@ -138,8 +138,13 @@ says what, with a button that goes there)
    back. A detachment game settles only that skirmish: its losses count,
    and the armies still face each other. The desk then offers what can come
    next: another skirmish, the main battle in Lost Battles (when both sides
-   have enough soldiers for it), or sending one side back. For Lost Battles the computer can also play the
-   battle for you.
+   have enough soldiers for it), or sending one side back.
+   Lost Battles can be played here, whole: "Play it on the board" opens it
+   full screen, against the computer or with both sides in your hands. The
+   ground, camps, surprise, hunger, generals, heroes, creatures and engines
+   come from the campaign; "Change the battlefield" in step 2 alters them.
+   "How to play" on the board has the rules in short. The board can be left
+   and taken up again. The computer can also play the battle for you.
    "Let the computer fight it" does all three steps at once, with medium losses.
    Each new campaign has its own dice, so two campaigns can turn out differently. Undoing a battle and letting the
    computer fight it again in the same position gives the same result.
