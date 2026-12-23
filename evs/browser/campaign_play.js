@@ -315,7 +315,8 @@ function recovering(w,place){const n={wounded:0,regrouping:0},domain=new Map(w.s
 // idleMonth: with no orders under way, let one month pass instead of stopping at once.
 // pause: asked after each month; an event it returns stops the run.
 // watchFood: stop when an army goes hungry, or would before the month is out.
-function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFood=false,pause=null}={}){
+// others: ids whose hunger does not stop the campaign, because their faction gives its own orders (see suggest.js).
+function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFood=false,pause=null,others=null}={}){
  editable(w);assert(Number.isSafeInteger(maxMonths)&&maxMonths>=1&&maxMonths<=60,"Run length must be 1-60 months");
  let cur=w,months=0,commands=0,event=null,prevMonth=w;
  // A campaign saved before the fleet could land by itself: it lands now.
@@ -325,7 +326,7 @@ const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused)
   const active=C.data(cur).operations.filter(o=>!o.paused);if(!active.length&&(!idleMonth||months)){event={kind:"idle",text:idleMonth?(w.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A month passed. No orders are under way."):"No active orders remain."};break}
   const hungry=new Set([...cur.state.groups,...cur.state.sites].filter(g=>g.lastSupply?.deficit>0).map(g=>g.id));let r=advance(cur,{budget,allowShort});
   // Those already going hungry were reported when it began; only a force newly running out stops the campaign.
-  if(watchFood&&!allowShort&&!r.advanced&&!r.contact&&!r.spotted?.length&&/^Ration deficit/.test(r.stopReason??"")&&r.risk.length&&r.risk.every(x=>hungry.has(x.id)))r=advance(cur,{budget,allowShort:true});
+  if(watchFood&&!allowShort&&!r.advanced&&!r.contact&&!r.spotted?.length&&/^Ration deficit/.test(r.stopReason??"")&&r.risk.length&&r.risk.every(x=>hungry.has(x.id)||others?.(x.id)))r=advance(cur,{budget,allowShort:true});
   commands+=r.commands;
   monthly.push({turn:cur.state.turn,date:date(cur.state,cur.state.turn),advanced:r.advanced,results:r.results,dropped:r.dropped??[],issues:r.issues,stopReason:r.stopReason});
   cur=r.next;
@@ -343,7 +344,7 @@ const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused)
   const arrived=C.data(cur).operations.filter(o=>!o.paused).map(o=>({o,p:status(cur,o)})).filter(({o,p})=>p&&p.arrived===p.total&&p.total>0&&(arrivedBefore.get(o.id)??0)<p.total);
   if(done.length||arrived.length){event={kind:"arrival",text:[...done,...arrived.map(({o})=>o.name+": all formations at objective.")].join(" ")};break}
   for(const o of C.data(cur).operations.filter(o=>!o.paused))arrivedBefore.set(o.id,status(cur,o)?.arrived??0);
-  const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!hungry.has(g.id)):[];if(starved.length){event={kind:"shortage",text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
+  const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!hungry.has(g.id)&&!others?.(g.id)):[];if(starved.length){event={kind:"shortage",text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
   event=landed(cur,before.state.events.length);if(event)break;
   if(waitsOffshore(cur).length){event={kind:"landing",text:"The relief from overseas cannot land: the enemy holds every landing place. It waits offshore and lands as soon as one is free."};break}
   // A faction handed over to suggested orders has something new to propose.

@@ -126,7 +126,7 @@ el("resume").addEventListener("click",()=>perform(()=>{const r=savedCampaign;if(
 el("new-campaign").addEventListener("click",()=>{openingShown=!openingShown;controls()});
 function sessionControls(){const has=!!w;el("resume").hidden=has||!savedCampaign;el("resume").disabled=busy;if(savedCampaign)el("resume").textContent="Continue saved campaign ("+savedCampaign.date+")";el("new-campaign").hidden=!has&&!savedCampaign;el("new-campaign").disabled=busy||!!trial;el("new-campaign").setAttribute("aria-expanded",String(openingShown));el("opening-box").hidden=(has||!!savedCampaign)&&!openingShown;if(has&&!trial)autosave?.changed(w)}
 function openContact(contact){if(!contact)return;setWorkspace("battles","battle");choose({type:"hex",id:contact.hex});msg("Armies are facing each other at "+(model?.placeName(contact.hex)??contact.hex)+". Decide what happens here before the campaign continues.")}
-const commands=root.EVSCommandUI.create(el("command-editor"),{message:msg,location:()=>location(selection),inspect:sel=>{choose(sel);openInspector()},logistics:()=>setWorkspace("command","logistics"),advance:()=>el("advance").click(),intel:()=>setWorkspace("command","intel"),battles:()=>setWorkspace("battles","battle"),selectedArmy:()=>selection?.type==="army"?selection.id:null,contact:openContact,
+const commands=root.EVSCommandUI.create(el("command-editor"),{needs:el("needs-you"),message:msg,location:()=>location(selection),inspect:sel=>{choose(sel);openInspector()},logistics:()=>setWorkspace("command","logistics"),advance:()=>el("advance").click(),intel:()=>setWorkspace("command","intel"),battles:()=>setWorkspace("battles","battle"),selectedArmy:()=>selection?.type==="army"?selection.id:null,contact:openContact,
  model:()=>model,select:sel=>{if(sel){choose(sel);openArmy();return}selection=null;map.setSelection(null);map.setRoute([],[]);details();renderContext();controls()},route:p=>map.setRoute(p,[]),pickMode:on=>{el("map").classList?.toggle("picking",!!on);hintNow()},busy:calculating,prepare:prepareMarch,marchNow,
  negotiate:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"passage");negotiating=true},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Campaign command change");w=candidate;msg(message);refresh()},preview:(candidate,summary,contact)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;pendingContact=contact??null;{const [text,log=""]=summary.split("\n\nFull forecast\n");tray(text,log)}msg("Check the plan, then confirm or cancel.");refresh()}});
 // One line of help while a first campaign is being learned; it reads the page and never changes the campaign.
@@ -205,6 +205,7 @@ function renderContext(){
 function date(c){return c?months[c.month-1]+" · "+c.era+" "+c.year:"Turn "+(active()?.state.turn??0)}
 function choose(sel,jump=true){
  if(!model||!M.selected(model,sel))return;
+ if(sel?.type==="army"&&sel.id!==selection?.id)el("dock-content").scrollTop=0; // the army's card is at the top
  selection=sel;map.setSelection(sel);const h=location(sel);if(jump&&h)map.jump(h);if(!trial)orders.selection(sel,pane==="orders"?h:null);details();renderContext();controls()
 }
 function location(sel){
@@ -405,15 +406,17 @@ el("start").addEventListener("click",()=>perform(()=>{if(w&&!root.confirm(root.E
 // way, one month passes. It takes effect at once and Undo takes the whole run back; "Preview Continue first" (Advanced)
 // asks for a commit instead. It only ever carries out orders already approved, so it never declares war or grants passage.
 function named(text){return text.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>model?.groups.has(id)?model.armyName(id):id)}
+// Factions that suggest their own orders look after their own food; the report still says who went short.
+function suggesting(){const G=root.EVSSuggest;if(!G)return null;const on=new Set(G.handed(w)),at=new Map([...w.state.groups,...w.state.sites].map(x=>[x.id,x.owner]));return id=>on.has(at.get(id))}
 function continueCampaign(allowShort=false){perform(()=>{
  if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
- const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120,r=P.run(w,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:12,allowShort,idleMonth:true,watchFood:true,pause:root.EVSSuggest?.watcher(w,{army:model.armyName,place:model.placeName})??null}),kind=r.event.kind,changed=r.next!==w;
+ const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120,r=P.run(w,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:12,allowShort,idleMonth:true,watchFood:true,others:suggesting(),pause:root.EVSSuggest?.watcher(w,{army:model.armyName,place:model.placeName})??null}),kind=r.event.kind,changed=r.next!==w;
  report=null;const show=()=>{if(kind==="suggestion"){selection=null;map.setSelection(null)}if(kind==="shortage")setWorkspace("command","logistics");else if(kind==="siege")setWorkspace("battles","battle");else if(["spotted","decision","blocker","suggestion"].includes(kind))setWorkspace("command","command")};
  if(changed&&el("preview-turns")?.checked){trial=r.next;pendingContact=r.contact??null;{const log=P.runSummary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,r,model),named(log));else tray(log)}show();msg("Check what happens, then confirm or cancel.");return}
  const log=named(P.runSummary(w,r,{done:true})),text=root.EVSReport?root.EVSReport.run(w,r,model):log;
- if(changed){remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
+ if(changed){el("dock-content").scrollTop=0;remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
  if(r.contact){openContact(r.contact);if(!changed)return}else show();
- if(changed&&kind==="arrival"&&selection?.type==="army"){map.jump(location(selection));el("dock-content").scrollTop=0} // follow the army that was being ordered
+ if(changed&&kind==="arrival"&&selection?.type==="army")map.jump(location(selection)); // follow the army that was being ordered
  if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:"New suggested orders",siege:"A garrison gives in",landing:"Help from overseas"})[kind]??"What happened",text,log:root.EVSReport?log:""};
  if(!r.contact)msg(kind==="shortage"?"Stopped: some forces will run out of food. The Supply panel shows which, and what to do.":kind==="spotted"?"An enemy has been spotted. Intercept, evade or hold in Intelligence, or continue.":(r.months?"Now "+r.to+". ":"")+text.split("\n")[0])
 })}
