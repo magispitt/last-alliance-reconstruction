@@ -1,0 +1,15 @@
+{
+  "version": "v82t",
+  "entries": 40,
+  "bytes": 3885964,
+  "crc32": "471498e0",
+  "sha256": "15870c4a434c0bb266f827709f41aa91de9aed1ba9a2d8d656ff4935860ec683",
+  "sourceCommit": "b88f5b48d42f057c11be5e2cc34d8d207caddf05",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82t-offline.zip b88f5b48d42f057c11be5e2cc34d8d207caddf05",
+  "changes": "Long wars load and think several times faster (PR 110), depots on enemy land with capture and burning (PR 111), the game is suggested by battle size (PR 112), suggested offensives concentrate behind a supply road and cut the enemy's (PR 114), each side fields all it has up to the points limit (PR 115)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82s save opens and plays on; a skirmish, a second skirmish and a Lost Battles main battle played in sequence on the packaged source"
+  }
+}
