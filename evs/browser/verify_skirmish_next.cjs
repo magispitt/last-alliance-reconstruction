@@ -17,7 +17,7 @@ function desk(world){
  let w=world,msg="",said=null,active=null;const make=()=>root.EVSBattleGuide.create(ui,{commit:(next,m,r)=>{w=next;msg=m;said=r},open(id){active=id},names:()=>root.EVSMapModel.make(w,S),rerender(){}});let guide=make();
  const show=()=>{const h=node("div");guide.render(h,w,{battles:w.state.engagements.filter(e=>e.status==="reserved"),activeId:active,contacts:P.contacts(w),location:null});return all(h)};
  const find=s=>show().find(x=>x.tag==="button"&&x.textContent===s),press=s=>{const b=find(s);assert.ok(b,"no button: "+s);b.click()};
- const setup=game=>{const ns=show(),g=ns.find(x=>x.textContent==="Game");if(game){g.value=game;g.on.change.forEach(f=>f())}ns.find(x=>x.textContent==="Set up the battle").click();return g.value};
+ const setup=game=>{const ns=show(),g=ns.find(x=>x.textContent==="Game");if(game){g.value=game;g.on.change.forEach(f=>f())}const points=ns.find(x=>/^Points for the larger side/.test(x.textContent));if(points)points.value="700";ns.find(x=>x.textContent==="Set up the battle").click();return g.value};
  const record=()=>{const ns=show();ns.find(x=>x.textContent==="Who held the field?").value="0";ns.filter(x=>x.tag==="input"&&/^(Killed|Wounded)$/.test(x.textContent)).forEach(x=>x.value="10");ns.find(x=>x.textContent==="Record the result").click()};
  return {show,find,press,setup,record,reload(){guide=make()},text:()=>show().map(x=>x.textContent).join("\n"),get w(){return w},get msg(){return msg},get said(){return said}};
 }
