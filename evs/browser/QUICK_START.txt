@@ -44,6 +44,10 @@ LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
   two on foot. Every attack it suggests says how good the odds are.
   After a victory it looks for the next goal, counting a beaten enemy who got
   away nearby, and stays put when the odds or the food are not there.
+- An army told to fall back where nothing can feed it marches on hungry and loses
+  more men. The suggestion says so before you approve it.
+- In March 1700 the Númenórean relief lands by itself, as two armies with food for
+  60 days. Continue stops and says so. After that they take orders like any other.
 - A big attack that couldn't be fed at its target leaves one army a few hexes
   short of it to build a supply depot. The Move army form offers the same.
 

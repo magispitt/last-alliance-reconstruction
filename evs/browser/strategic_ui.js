@@ -414,7 +414,7 @@ function continueCampaign(allowShort=false){perform(()=>{
  if(changed){remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
  if(r.contact){openContact(r.contact);if(!changed)return}else show();
  if(changed&&kind==="arrival"&&selection?.type==="army"){map.jump(location(selection));el("dock-content").scrollTop=0} // follow the army that was being ordered
- if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:"New suggested orders",siege:"A garrison gives in"})[kind]??"What happened",text,log:root.EVSReport?log:""};
+ if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:"New suggested orders",siege:"A garrison gives in",landing:"Help from overseas"})[kind]??"What happened",text,log:root.EVSReport?log:""};
  if(!r.contact)msg(kind==="shortage"?"Stopped: some forces will run out of food. The Supply panel shows which, and what to do.":kind==="spotted"?"An enemy has been spotted. Intercept, evade or hold in Intelligence, or continue.":(r.months?"Now "+r.to+". ":"")+text.split("\n")[0])
 })}
 function advancePreview(){perform(()=>{

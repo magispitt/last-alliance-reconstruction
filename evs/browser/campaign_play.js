@@ -218,7 +218,7 @@ function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
   return {next,commands:next.state.events.length-w.state.events.length,results,dropped,issues:[...new Set(issues)],risk,contact,stop:true,stopReason:stopReason??(seen.length?`Enemy spotted on march day ${untilDay}: `+seen.map(x=>`${x.observer} (${x.by}) saw ${x.target} of ${x.owner}`).join("; ")+". Choose to intercept, evade, hold or carry on.":null),spotted:seen,spottedDay:untilDay,advanced:false,attempts};}
  if(!stopReason&&!contact){const probe=R.month(next,S()),hit=probe.fresh.filter(x=>news(w,w,x)).sort((a,b)=>a.day-b.day)[0];
   if(hit&&hit.day<w.state.rules.monthDays){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort});if(cut.spotted?.length&&!cut.contact)return cut;}}
- if(!stopReason){try{next=endMonth(next);for(const o of C.data(next).operations.filter(o=>(o.finiteMarch||o.deployment)&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": expedition completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
+ if(!stopReason){try{next=endMonth(next);next=land(next)??next;for(const o of C.data(next).operations.filter(o=>(o.finiteMarch||o.deployment)&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": expedition completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
  return {next,commands:next.state.events.length-w.state.events.length,results,dropped,issues:[...new Set(issues)],risk,contact,stop:!!stopReason,stopReason,advanced:next.state.turn>w.state.turn,attempts};
 }
 // Scattered and wounded troops return by themselves at a month's end, through the same journalled recovery orders the
@@ -283,6 +283,17 @@ function regroup(w){
   parted.push({id:e.group,from:g.id});
  }
 }
+// The relief fleet from overseas lands by itself once its date has come (owner 2026-12-23): each waiting force comes
+// ashore as an army at its own landing place, or at the other one while the enemy holds the first. Null if nobody lands.
+function land(w){
+ const at=S().landings(w.state).ready;if(!at.length)return null;let next=w;
+ for(const owner of new Set(at.map(x=>x.owner))){const mine=at.filter(x=>x.owner===owner),A=root.EVSSuggest,armed=new Set(next.state.groups.map(g=>g.owner)),handed=next.command?.advice?.factions??[];
+  next=E.order(next,{kind:"landing",owner,landings:mine.map(x=>({from:x.from,at:x.at,group:x.from+"-army"})),evidence:"The fleet arrives on its opening date",reason:"Relief from overseas lands"});
+  // Where every faction gives its own orders, the newcomers do too.
+  if(!armed.has(owner)&&armed.size&&[...armed].every(f=>handed.includes(f)))next=A?A.hand(next,owner,true):C.setAdvice(next,a=>{a.factions.push(owner)})}
+ return next;
+}
+const waitsOffshore=w=>S().landings(w.state).held.filter(x=>w.state.genesis.releaseTurn[x.owner]===w.state.turn);
 function endMonth(w){
  w=releasePrisoners(w);
  const close=x=>E.order(x,{kind:"end-month",reason:"Browser month preview after standing operations"}),plans=recoveryPlans(w),plain=close(w);if(!plans.length)return plain;
@@ -300,7 +311,10 @@ function recovering(w,place){const n={wounded:0,regrouping:0},domain=new Map(w.s
 // watchFood: stop when an army goes hungry, or would before the month is out.
 function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFood=false,pause=null}={}){
  editable(w);assert(Number.isSafeInteger(maxMonths)&&maxMonths>=1&&maxMonths<=60,"Run length must be 1-60 months");
- let cur=w,months=0,commands=0,event=null,prevMonth=w;const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused).map(o=>[o.id,status(w,o)?.arrived??0]));
+ let cur=w,months=0,commands=0,event=null,prevMonth=w;
+ // A campaign saved before the fleet could land by itself: it lands now.
+ const late=land(w);if(late){cur=prevMonth=late;event={kind:"landing",text:"The relief from overseas has landed."}}
+const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused).map(o=>[o.id,status(w,o)?.arrived??0]));
  while(!event){
   const active=C.data(cur).operations.filter(o=>!o.paused);if(!active.length&&(!idleMonth||months)){event={kind:"idle",text:idleMonth?(w.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A month passed. No orders are under way."):"No active orders remain."};break}
   const hungry=new Set([...cur.state.groups,...cur.state.sites].filter(g=>g.lastSupply?.deficit>0).map(g=>g.id));let r=advance(cur,{budget,allowShort});
@@ -323,6 +337,8 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   if(done.length||arrived.length){event={kind:"arrival",text:[...done,...arrived.map(({o})=>o.name+": all formations at objective.")].join(" ")};break}
   for(const o of C.data(cur).operations.filter(o=>!o.paused))arrivedBefore.set(o.id,status(cur,o)?.arrived??0);
   const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!hungry.has(g.id)):[];if(starved.length){event={kind:"shortage",text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
+  if(cur.state.events.slice(before.state.events.length).some(e=>e.kind==="landing")){event={kind:"landing",text:"The relief from overseas has landed."};break}
+  if(waitsOffshore(cur).length){event={kind:"landing",text:"The relief from overseas cannot land: the enemy holds every landing place. It waits offshore and lands as soon as one is free."};break}
   // A faction handed over to suggested orders has something new to propose.
   if(pause){event=pause(cur);if(event)break}
   if(months>=maxMonths){event={kind:"limit",text:"Ran "+months+" month(s) without an arrival, contact or blocker."};break}

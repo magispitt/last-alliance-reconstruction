@@ -117,7 +117,10 @@ function graph(w,min=1){if(graphMemo&&min===1&&graphMemo.has(w.state))return gra
  }
  const r={z,links,trees};if(graphMemo&&min===1)graphMemo.set(w.state,r);return r
 }
-function chainCapacity(s,z,chain,available){let q=available,counts=new Map();for(let k=0;k<chain.length;k++){let l=chain[k],target=z.byId.get(l.to);q=Math.min(q,target.capacity-target.stock);for(let i=1;i<l.path.length;i++){let e=edge(l.path[i-1],l.path[i]);counts.set(e,(counts.get(e)??0)+1)}}
+// How much can pass through a depot on the way. A full one sends on food it holds before it takes the same quantity in
+// (see ship), so its free space is not the limit; at the last depot it is.
+const room=d=>d.capacity-d.stock,through=d=>Math.max(room(d),d.stock);
+function chainCapacity(s,z,chain,available){let q=available,counts=new Map();for(let k=0;k<chain.length;k++){let l=chain[k],target=z.byId.get(l.to);q=Math.min(q,k<chain.length-1?through(target):room(target));for(let i=1;i<l.path.length;i++){let e=edge(l.path[i-1],l.path[i]);counts.set(e,(counts.get(e)??0)+1)}}
  for(let [k,count] of counts)q=Math.min(q,Math.floor((s.rules.edgeFreight-(s.freight[k]??0))/count));return Math.max(0,q)
 }
 // Find a directed, stocked, legally connected chain. A relay has to exist and have
@@ -137,11 +140,11 @@ function findChain(w,target,allowed,quantity,except=null,sourceId=null,urgent=fa
   for(let qi=0;qi<queue.length;qi++){let d=z.byId.get(queue[qi]),depth=steps.get(d.id),trees=new Map();
    if(candidates.some(c=>c.quantity>=top)&&depth>=candidates[0].legs)break;
    for(let a of nearbySites(s,z,d)){if(steps.has(a.id)||!z.friendly(a.owner,d.owner)||!z.clear(a.owner,d.hex)||C.distance(a.hex,d.hex)>s.rules.freightRange||!z.clear(a.owner,a.hex))continue;
-    if((donors.get(a.id)??0)<min&&a.capacity-a.stock<min)continue;
+    if((donors.get(a.id)??0)<min&&through(a)<min)continue;
     let t=trees.get(a.owner);if(!t){t=bfs(s,z,a.owner,d.hex,min);trees.set(a.owner,t)}
     let path=t.path(a.hex);if(!path||path.length<2)continue;path.reverse();
     next.set(a.id,{from:a.id,to:d.id,path,cap:pathCapacity(s,path)});steps.set(a.id,depth+1);
-    if(a.capacity-a.stock>=min)queue.push(a.id);
+    if(through(a)>=min)queue.push(a.id);
     if((donors.get(a.id)??0)>=min){let chain=[],k=a.id;while(k!==target){let l=next.get(k);if(!l)break;chain.push(l);k=l.to}if(k===target){let q=chainCapacity(s,z,chain,Math.min(donors.get(a.id),quantity));if(q>=min)candidates.push({chain,quantity:q,donor:a.id,except,urgent,legs:chain.length,distance:sum(chain,l=>l.path.length-1)})}}
    }
   }
@@ -230,7 +233,7 @@ function legLoads(s,chain,quantity){const T=s.trains,loads=[];let q=quantity;for
 // and closing it takes dozens of ever smaller shipments. Limited by the donor, the storage on the way and the roads.
 function sendFor(w,plan,wanted){
  const s=w.state;if(!s.trains?.haulage)return plan.quantity;const z=index(s),stock=donorStock(w,z,z.byId.get(plan.donor),plan.except,plan.urgent);
- const fits=q=>{const {loads,arrives}=legLoads(s,plan.chain,q),used=new Map();return plan.chain.every((l,i)=>{const d=z.byId.get(l.to);if((loads[i+1]??arrives)>d.capacity-d.stock)return false;
+ const fits=q=>{const {loads,arrives}=legLoads(s,plan.chain,q),used=new Map();return plan.chain.every((l,i)=>{const d=z.byId.get(l.to);if(i<plan.chain.length-1?loads[i+1]>through(d):arrives>room(d))return false;
   for(let j=1;j<l.path.length;j++){const k=edge(l.path[j-1],l.path[j]),n=(used.get(k)??0)+loads[i];if(n>s.rules.edgeFreight-(s.freight[k]??0))return false;used.set(k,n)}return true})};
  let low=plan.quantity,high=Math.max(low,stock);
  while(low<high){const q=low+Math.ceil((high-low)/2);if(legLoads(s,plan.chain,q-1).arrives<wanted&&fits(q))low=q;else high=q-1}
@@ -240,7 +243,9 @@ function ship(w,chain,quantity,x,results,policy=null){
  if(chain.length>x.remaining){x.stopped=true;return w}
  const qs=legLoads(w.state,chain,quantity).loads;
  if(qs.some(n=>n<=0))return w;
- let next=E.resourceBatch(w,chain.map((l,i)=>({kind:"freight",from:l.from,to:l.to,path:l.path,quantity:qs[i],reason:policy?(i===chain.length-1?RECUR+policy:"Recurring relay "+policy):"Automated logistics: supply relay shipment"})));
+ // Orders run one after another. Where a depot on the way has no space for the cargo, its onward leg goes first.
+ const z=index(w.state),turn=[0];for(let i=1,at=0;i<chain.length;i++){at=room(z.byId.get(chain[i].from))<qs[i]?at:turn.length;turn.splice(at,0,i)}
+ let next=E.resourceBatch(w,turn.map(i=>({kind:"freight",from:chain[i].from,to:chain[i].to,path:chain[i].path,quantity:qs[i],reason:policy?(i===chain.length-1?RECUR+policy:"Recurring relay "+policy):"Automated logistics: supply relay shipment"})));
  x.remaining-=chain.length;chain.forEach((l,i)=>results.push("Freight "+qs[i]+" · "+l.from+" → "+l.to+" ("+(l.path.length-1)+" hexes)"));return next
 }
 // Mobilise only exact referee-approved batches, with the entire 60-day
@@ -271,6 +276,10 @@ function prepareRecruitment(w,only,x,results,issues){
  }
  return cur;
 }
+function smallShipment(s,to,day){
+ for(let i=s.events.length-1;i>=0;i--){const e=s.events[i];if(e.kind==="end-month")return false;if(e.kind==="freight"&&e.to===to&&e.quantity<day)return true}
+ return false
+}
 function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=false){
  const p=data(w);if(!p.enabled||o?.autoLoad===false)return w;let cur=w,g=by(cur.state.groups,id);if(!g)return cur;
  let s=cur.state,z=index(s);if(!z.clear(g.owner,g.hex)||S().contacts(s).some(c=>c.hex===g.hex)||s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(id)))return cur;
@@ -280,7 +289,7 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
  if(g.stock>=goal)return cur;
  if((!depot||!z.friendly(g.owner,depot.owner))&&s.trains?.rangeKm)return trainRefill(cur,g,Math.max(goal,demand*p.targetDays)-g.stock,x,results,issues);
  if(!depot||!z.friendly(g.owner,depot.owner)){if(g.stock<demand*Math.max(0,s.rules.monthDays-g.marchDays))issues.push(id+": no eligible co-located supply depot");return cur}
- let rounds=0,trickled=false;while(rounds++<24){
+ let rounds=0;while(rounds++<24){
   s=cur.state;z=index(s);g=by(s.groups,id);depot=z.byId.get(depot.id);let need=goal-g.stock;if(need<=0)break;if(x.remaining<=0){x.stopped=true;break}
   // Garrison and other groups keep the configured reserve; requesting unit can
   // draw remaining stock from an actual permitted site.
@@ -291,10 +300,10 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
   // that has no depot at all.
   if(!plan&&s.trains?.rangeKm){const v=trainRefill(cur,g,Math.max(goal,minimum?0:demand*p.targetDays)-g.stock,x,results,issues);if(v!==cur){cur=v;break}}
   if(!plan){issues.push(id+": cannot "+(minimum?"cover remaining monthly rations":"fill reserve")+"; no stocked permitted relay chain / free storage / edge capacity to "+depot.id+" (needs "+need+")");break}
-  // A nearly full depot on the way lets only its last free space through each time. One shipment of less than a day's
-  // food is sent; repeating it hundreds of times would only use up the month's orders and stop the campaign.
+  // Where only less than a day's food can get through, one shipment a month is sent. Repeating it hundreds of times
+  // would only use up the month's orders and stop the campaign. The journal says what was sent, whichever pass sent it.
   const send=sendFor(cur,plan,q);
-  if(legLoads(s,plan.chain,send).arrives<Math.min(need,demand)){if(trickled){issues.push(id+": only small shipments get through to "+depot.id+" this month (needs "+need+")");break}trickled=true}
+  if(legLoads(s,plan.chain,send).arrives<Math.min(need,demand)&&smallShipment(s,depot.id,demand)){issues.push(id+": only small shipments get through to "+depot.id+" this month (needs "+need+")");break}
   try{let next=ship(cur,plan.chain,send,x,results);if(next===cur)break;cur=next}catch(e){issues.push(id+": freight chain held: "+e.message);break}
  }
  // Another pass is worth stopping for only while the army lacks food for the rest of the month.
@@ -322,13 +331,13 @@ function adjust(w,o,g,p,x){
  if(o.infrastructureReady)return infrastructureLeg(w,o,g,p,x);if(o.constructionProject)return constructionLeg(w,o,g,p,x);
  const cfg=data(w);if(!cfg.enabled||!cfg.build||o.autoLoad===false||!p.path||!p.tree||p.arrived||p.retreat||p.contact||p.problem&&!p.problem.startsWith("Supply gap"))return p;
  // A supply-train hop already found a fed hex within carried food; relay berths are not needed.
- if(p.trainHop&&!p.problem)return p;
+ if((p.trainHop||p.hungry)&&!p.problem)return p;
  // A final, explicitly hostile attack is not a friendly freight berth.
  // Permit the already-validated march only when the whole remaining month's
  // ration is physically carried; never count enemy stock or build in contact.
  // Earlier legs still use the regular relay planner and every march still
  // goes through EVS.order. This also allows the automatic battle handoff.
- if(x.stopOnContact&&o.kind==="attack"&&o.radius===0&&!p.problem&&p.segment?.at(-1)===o.target.id&&g.stock>=S().demand(w.state,g)*Math.max(0,w.state.rules.monthDays-g.marchDays))return p;
+ if(x.stopOnContact&&o.kind==="attack"&&o.radius===0&&!p.problem&&p.segment?.at(-1)===p.target&&g.stock>=S().demand(w.state,g)*Math.max(0,w.state.rules.monthDays-g.marchDays))return p;
 
  // P08: a finite march (no promise of indefinite provisioning at the destination) may make its
  // final leg on carried rations when they cover the march and the rest of this month. Holding

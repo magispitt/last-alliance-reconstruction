@@ -52,6 +52,17 @@ function besieged(s,id){return s.sieges.some(z=>z.site===id&&z.status==="active"
 function location(s,p){if(!p)return null;if(p.startsWith("group:"))return G(s,p.slice(6));if(p.startsWith("site:"))return D(s,p.slice(5));if(p.startsWith("field:")){let h=H(s,p.slice(6));return h?{hex:h.id,owner:null}:null}return null}
 function validRelation(s,x){return txt(x.a)&&txt(x.b)&&x.a!==x.b&&s.factions.includes(x.a)&&s.factions.includes(x.b)&&["hostile","allied","neutral"].includes(x.kind)}
 const P03_POLICY="p03-owner-2026-12-20",p03Foot=c=>c.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1));
+const LANDING_DAYS=60;
+// The troops a delayed people still has waiting at one of its landing places.
+const landingLots=(s,owner,site)=>s.roster.lots.filter(l=>l.place==="site:"+site&&l.owner===owner&&l.status==="inactive"&&!l.package&&["personnel","hardware","creature"].includes(find(s.roster.cohorts,l.cohortId).domain)&&find(s.roster.cohorts,l.cohortId).kind!=="administrative"&&!find(s.roster.cohorts,l.cohortId).conditional);
+// Where each waiting force can land now: its own landing place, or another of that people's while the first is in
+// enemy hands or an enemy army stands there. held: forces that cannot land anywhere yet.
+function landings(s){
+ const out=[],held=[];for(const [owner,turn] of Object.entries(s.genesis.releaseTurn??{})){if(!turn||s.turn<turn)continue;
+  const places=s.sites.filter(d=>landingLots(s,owner,d.id).length),open=s.sites.filter(d=>d.owner===owner&&activeSite(s,d,owner));
+  for(const d of places){const at=open.find(o=>o.id===d.id)??open[0];if(at)out.push({owner,from:d.id,at:at.id});else held.push({owner,from:d.id})}}
+ return {ready:out,held};
+}
 const released=(s,owner)=>s.turn>=(s.genesis.releaseTurn?.[owner]??0);
 const foodTotal=s=>sum(s.sites,x=>x.stock)+sum(s.groups,x=>x.stock);
 const journalMeta=new WeakMap();
@@ -83,7 +94,7 @@ function validate(s){
  for(let l of s.roster.lots.filter(l=>l.place)){let p=l.place.startsWith("group:")?groupBy.get(l.place.slice(6)):l.place.startsWith("site:")?siteBy.get(l.place.slice(5)):l.place.startsWith("field:")?hexBy.get(l.place.slice(6)):null;ok(p,"orphan physical location");if(l.place.startsWith("group:"))ok(p.owner===(l.status==="captured"?l.custodian:l.owner),"group custody/owner mismatch");if(l.status==="committed")ok(l.place.startsWith("group:")||l.place.startsWith("site:"),"committed outside physical formation")}
  for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
  for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
- ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&foodTotal(s)===s.food.initial+s.food.produced-s.food.consumed-s.food.discarded,"supply not conserved");
+ ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&(s.food.landed===undefined||nat(s.food.landed))&&foodTotal(s)===s.food.initial+s.food.produced+(s.food.landed??0)-s.food.consumed-s.food.discarded,"supply not conserved");
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(s.roster.lots.every(l=>l.package===undefined||pk.get(l.package)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(s.roster.lots.every(l=>l.package===undefined),"package lot without package record");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
@@ -270,6 +281,17 @@ function applyOrder(s,ledger,refs,e){
   let n=sum(e.moves,m=>m.quantity);ok(pos(n)&&d.recruited+n<=d.recruitCap,"local recruitment capacity exceeded");
   for(let m of e.moves){let l=L(t,m.lotId);ok(l?.place===sitePlace(d.id)&&l.owner===d.owner&&l.status==="inactive"&&!l.package,"recruits must come from located inactive stock (reserve packages use recall)")}
   event("activate",{moves:e.moves,evidence:e.evidence});d.recruited+=n;break
+ }
+ // A fleet brings a delayed people's waiting troops ashore as armies, each with LANDING_DAYS of food from overseas
+ // (gameplay parameter, chosen by the owner 2026-12-23). Troops already mustered by hand are not waiting any more.
+ case "landing":{
+  live();ok(pos(t.genesis.releaseTurn?.[e.owner])&&released(t,e.owner)&&txt(e.evidence)&&Array.isArray(e.landings)&&e.landings.length&&new Set(e.landings.map(x=>x.from)).size===e.landings.length,"landing requires a released people from overseas");
+  for(const x of e.landings){const d=getD(x.at);getD(x.from);ok(d.owner===e.owner&&activeSite(t,d,e.owner),"a fleet lands only at a secure place of its own");
+   const moves=landingLots(t,e.owner,x.from).map(l=>({lotId:l.id,quantity:l.quantity}));ok(moves.length,"nobody is waiting to land");
+   const before=new Set(t.roster.lots.filter(l=>l.status==="ready").map(l=>l.id));event("activate",{moves,evidence:e.evidence});
+   const ashore=t.roster.lots.filter(l=>l.place===sitePlace(x.from)&&l.owner===e.owner&&l.status==="ready"&&!before.has(l.id)),food=lotDemand(t,ashore)*LANDING_DAYS;
+   const g=newGroup(x.group,e.owner,d.hex,food,food);place(ashore.map(l=>({lotId:l.id,quantity:l.quantity,place:groupPlace(g.id)})));t.food.landed=(t.food.landed??0)+food}
+  break
  }
  case "form":{
   let d=getD(e.site);ok(released(t,d.owner)&&activeSite(t,d,d.owner),"form at secure owned site after release");let g=newGroup(e.group,d.owner,d.hex,e.capacity);
@@ -554,4 +576,4 @@ function journal(ledger,refs,genesis,events){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
