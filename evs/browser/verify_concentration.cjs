@@ -74,4 +74,14 @@ t("a town that yields much of the force's food is taken first where the food at 
 t("a second wave does not go on alone",()=>{
  const wave=ids(F).slice(0,2),v=C.add(open(opening,F),{name:"Follow the offensive to "+town,kind:"attack",ids:wave,target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"}),both=C.add(v,{name:"March on "+town,kind:"attack",ids:ids(F).slice(2,6),target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"});
  const busy=w=>{const x=list(w,F);return x.some(x=>x.ids.some(id=>wave.includes(id)))};assert.ok(busy(v));assert.ok(!busy(both))});
+t("where nothing can feed the whole force, as many armies march as can be fed",()=>{
+ // Mordor's armies have come to the Northmen's southernmost towns; the next one yields little and the road is long.
+ const towns=["136,2","128,8","141,-10"];let w=opening;for(const r of s.relations.filter(r=>r.kind==="hostile"&&[r.a,r.b].includes(F)))w=E.order(w,{kind:"relation",a:r.a,b:r.b,relation:"neutral",evidence:rule,reason:rule});
+ w=E.order(w,{kind:"relation",a:F,b:"Northmen",relation:"hostile",evidence:rule,reason:rule});w=E.order(w,{kind:"forward-depots",policy:"forward-depots-2026-12-23",enabled:true,evidence:rule});
+ const one=ids(F)[2];for(const hex of towns){w=place(w,{[one]:hex});w=E.order(w,{kind:"capture-site",group:one,site:w.state.sites.find(d=>d.hex===hex).id,evidence:rule,reason:rule})}
+ w=place(w,Object.fromEntries(ids(F).filter(id=>!/27-00[126]$/.test(id)).map(id=>[id,"141,-10"])));w=depots(w,F,["140,4","134,4"]);
+ const x=list(w,F).find(x=>["offensive","road"].includes(x.kind));assert.ok(x,"everyone stands still");assert.match(x.why,/can be fed there/);assert.ok(x.ids.length<total/2,x.ids.length+" of "+total)});
+t("a request for peace comes before new attacks, but once skipped it no longer holds them back",()=>{
+ root.EVSEnvoys={POLICY:{skipMonths:6},room:()=>3,build:(w,f)=>f===F?[{kind:"talk",request:"truce",b:"Eregion",foe:"Eregion",key:"talk:truce:Eregion",title:"Ask Eregion for peace",why:"fixture",ids:[],passage:[]}]:[]};
+ try{const go=w=>list(w,F).filter(x=>["offensive","road","gather"].includes(x.kind)).length,x=list(opening,F).find(x=>x.kind==="talk");assert.ok(x);assert.equal(go(opening),0);assert.ok(go(G.skip(opening,x))>0)}finally{delete root.EVSEnvoys}});
 console.log(n+" concentration checks passed");

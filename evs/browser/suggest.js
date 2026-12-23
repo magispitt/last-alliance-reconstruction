@@ -37,6 +37,7 @@ const POLICY=Object.freeze({
  trials:1,            // whole-force trials worked out for a faction in one month
  trialMonths:6,       // ... and how long a goal that could not be reached is remembered
  scoutShare:1/4,      // against an enemy nobody has seen, an offensive takes at least this share of the ready troops
+ fedShare:1/8,        // ... or at least this share, where the food carries no more
  together:2/3,        // share of the force that has to arrive fed and together
  probeMonths:12,      // an offensive is tried out for up to this long before it is suggested
  aboutHexes:4,        // an enemy seen this close to a goal counts as defending it
@@ -264,6 +265,8 @@ function build(w,faction,names){
  const builders=all.filter(a=>a.op?.base),planned=[...new Set(builders.map(a=>a.op.target.id))].filter(h=>!s.sites.some(d=>d.hex===h));
  // Who stays: enough to face every enemy known to be able to reach a town of its own, except the one it marches
  // against, and at least a small share, which builds and guards the supply road where there is one.
+ // A request for peace comes before new attacks, unless it was skipped.
+ const putOff=x=>(w.command?.advice?.skipped??[]).some(k=>k.key===faction+"|"+x.key&&(k.turn===s.turn||k.until>s.turn));
  const towns=homes.filter(d=>d.owner===faction&&ancestral.has(d.id)&&((d.production??0)>0||d.fort>0));
  const staying=goal=>{const keep=new Set(),spare=new Set();
   for(const f of [...known].sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))){if(near(f.hex,goal)<=POLICY.reliefHexes)continue;const d=towns.filter(d=>near(d.hex,f.hex)<=POLICY.raidHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex)||a.id.localeCompare(b.id))[0];if(!d)continue;
@@ -272,7 +275,7 @@ function build(w,faction,names){
   let held=sum(all.filter(a=>keep.has(a.id)||a.op&&a.op.kind!=="attack"&&!a.op.name.startsWith(GATHER)),a=>a.ready);
   for(const a of all.filter(a=>!a.op&&!keep.has(a.id)).sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))){if(held>=everyone*POLICY.guardShare)break;keep.add(a.id);spare.add(a.id);held+=a.ready}
   return {keep,spare}};
- if(!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&!chasing.has(a.id))&&!out.some(x=>["attack","withdraw","defend","take"].includes(x.kind)&&!small(x)||x.request==="truce")&&!foes.some(f=>homes.some(d=>d.owner===faction&&ancestral.has(d.id)&&near(d.hex,f.hex)<=POLICY.threatHexes&&sum([...all,...friends].filter(a=>near(a.hex,d.hex)<=2),a=>a.might)<f.might))){
+ if(!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&!chasing.has(a.id))&&!out.some(x=>["attack","withdraw","defend","take"].includes(x.kind)&&!small(x)||x.request==="truce"&&!putOff(x))&&!foes.some(f=>homes.some(d=>d.owner===faction&&ancestral.has(d.id)&&near(d.hex,f.hex)<=POLICY.threatHexes&&sum([...all,...friends].filter(a=>near(a.hex,d.hex)<=2),a=>a.might)<f.might))){
   const total=sum(all,a=>a.ready),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),mine=yields(faction),places=[...new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="hostile"&&(mine>=yields(d.owner)*POLICY.realmShare||ancestral.has(d.id))&&((d.production??0)>0||d.fort>0||d.name)).map(d=>d.hex))];let tried=0;
   // Each stack gets its own few tries, so a large force far away does not use them all up.
   const sets=campsOf(free().filter(a=>halted.size?halted.has(a.id):!a.op)),largest=sets[0],budget={left:POLICY.trials,lone:POLICY.loneTrials};
@@ -302,7 +305,7 @@ function build(w,faction,names){
    for(const goal of goals){goalNow=goal.hex;
     // Everyone known to be about the place or close enough to come to its help counts, and so does a beaten enemy who has got away and may have gone there.
     const about=[...known.filter(f=>near(f.hex,goal.hex)<=(f.age<=POLICY.fledDays?POLICY.reliefHexes:POLICY.aboutHexes)),...fled.filter(f=>near(f.hex,goal.hex)<=POLICY.fledHexes)],seen=about.length?{people:sum(about,f=>f.people),might:sum(about,f=>f.might),age:Math.min(...about.map(f=>f.age))}:null,last=met(s,faction,goal.hex),battle=!!last&&last.might>(seen?.might??0),foe=battle?last:seen;
-    const {keep,spare}=staying(goal.hex),force=here.filter(a=>!keep.has(a.id)),short=()=>!!foe&&foe.might*POLICY.odds>sum(force,a=>a.might);if(!force.length)continue;let n=sum(force,a=>a.ready),road=null;
+    const {keep,spare}=staying(goal.hex),force=here.filter(a=>!keep.has(a.id)),short=()=>!!foe&&foe.might*POLICY.odds>sum(force,a=>a.might);if(!force.length)continue;let n=sum(force,a=>a.ready),road=null,few=false;
     const lay=(ids,from,route)=>{const r=L.supplyRoad(w,ids,goal.hex,{avoid:shun,way:route.route,rights:route.passage,from,planned});return r?.depots.length&&r.outlook.months>=POLICY.gatherMonths?r:null};
     // Bring everyone who can be spared together first, at the settlement nearest the goal that can feed them all.
     if(st===largest&&!halted.size){
@@ -327,10 +330,9 @@ function build(w,faction,names){
     let stay=L.outlook(w,x.ids,goal.hex,{rights:x.passage}),plan=null;
     // Where nothing could feed them all, as many go as can be fed, if they are enough by themselves.
     if(force.length>1&&stay&&!stay.months&&!planned.length&&!lay(x.ids,st.hex,goal.way)){
-     const base=ids=>L.supplyBase(w,ids,goal.hex,{avoid:shun,path:goal.way.route.path,rights:x.passage,from:st.hex,minMonths:POLICY.gatherMonths});
-     if(!base(x.ids))for(let k=force.length-1,step=Math.ceil(force.length/8);k>0;k-=step){
-      const part=force.slice(0,k),ids=part.map(a=>a.id);if(foe?foe.might*POLICY.odds>sum(part,a=>a.might):sum(part,a=>a.ready)<total*POLICY.scoutShare)break;
-      if(!base(ids))continue;force.splice(0,force.length,...part);n=sum(force,a=>a.ready);x.ids=ids;x.hard=force.some(a=>a.hard);stay=L.outlook(w,ids,goal.hex,{rights:x.passage});break}}
+     const base=k=>L.supplyBase(w,x.ids.slice(0,k),goal.hex,{avoid:shun,path:goal.way.route.path,rights:x.passage,from:st.hex,minMonths:POLICY.gatherMonths});
+     let k=force.length;if(!base(k)){let low=0;while(k-low>1){const mid=low+k>>1;if(base(mid))low=mid;else k=mid}
+      const part=force.slice(0,low);if(low&&(foe?foe.might*POLICY.odds<=sum(part,a=>a.might):sum(part,a=>a.ready)>=total*POLICY.fedShare)){force.splice(0,force.length,...part);n=sum(force,a=>a.ready);x.ids=part.map(a=>a.id);x.hard=force.some(a=>a.hard);stay=L.outlook(w,x.ids,goal.hex,{rights:x.passage});few=true}}}
     if(force.length>1){road=lay(x.ids,st.hex,goal.way);
      if(road?.depots.length>1){const crew=[...all.filter(a=>spare.has(a.id)&&!used.has(a.id)),...force.slice().reverse()];if(planned.length||crew.length>road.depots.length+1&&build(road,crew))break search}
      if(stay&&stay.months<L.OUTLOOK_MONTHS){if(planned.length)stay=L.outlook(w,x.ids,goal.hex,{rights:x.passage,sites:planned});
@@ -343,7 +345,7 @@ function build(w,faction,names){
     if(force.length>1){
      // If the food carries only some of them, only those go, provided they are enough by themselves.
      const fed=arrivesTogether(w,x,force,budget);if(!fed.length)continue;
-     if(fed.length<force.length){force.splice(0,force.length,...force.filter(a=>fed.includes(a.id)));n=sum(force,a=>a.ready);x.ids=fed;x.hard=force.some(a=>a.hard);if(short()||!foe&&n<total*POLICY.scoutShare)continue;
+     if(fed.length<force.length){force.splice(0,force.length,...force.filter(a=>fed.includes(a.id)));n=sum(force,a=>a.ready);x.ids=fed;x.hard=force.some(a=>a.hard);if(short()||!foe&&n<total*(few?POLICY.fedShare:POLICY.scoutShare))continue;
       if(x.base){plan=null;x.base=undefined;x.passage=goal.way.passage;stay=L.outlook(w,x.ids,goal.hex,{rights:x.passage});if(!stay?.months)continue}}}
     const owner=s.sites.find(d=>d.hex===goal.hex&&rel(s,faction,d.owner)==="hostile").owner;
     x.against=owner;x.title=x.name="March on "+names.place(goal.hex);x.why=who(force)+" ("+troops(force)+") from "+names.place(st.hex)+" against "+owner+". About "+fmt(x.days)+" days' march. "+fmt(total-n)+" troops stay behind. "+(foe?(battle?"In the last battle there, "+Math.round(foe.age/30)+(Math.round(foe.age/30)===1?" month ago: ":" months ago: "):foe.age>POLICY.reportDays?"Last seen about there, "+Math.round(foe.age/30)+(Math.round(foe.age/30)===1?" month ago: ":" months ago: "):"Reported about there: ")+people(foe.people)+". "+odds(sum(force,a=>a.might)/foe.might)+manForMan({might:sum(force,a=>a.might),ready:n},foe)+".":"Nothing is known of its garrison"+manForMan({might:sum(force,a=>a.might),ready:n},{might:reputation(s,owner),people:1},", but ")+".");
