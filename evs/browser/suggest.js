@@ -78,8 +78,10 @@ function forces(w,faction){
 }
 // An attack that has stopped moving, for lack of food on the way or because the enemy can't be caught: its armies may
 // be given another goal.
-function stuck(s,a){if(a.op?.kind!=="attack"||s.turn-a.op.createdTurn<POLICY.stallMonths)return false;
- for(let i=s.events.length-1;i>=0&&s.events[i].turn>=s.turn-POLICY.stallMonths;i--)if(s.events[i].kind==="march"&&s.events[i].group===a.id&&s.events[i].traversed?.length)return false;return true}
+function stuck(s,a){return a.op?.kind==="attack"&&s.turn-a.op.createdTurn>=POLICY.stallMonths&&!lately(s,a)}
+// Has this army marched in the last few months?
+function lately(s,a){
+ for(let i=s.events.length-1;i>=0&&s.events[i].turn>=s.turn-POLICY.stallMonths;i--)if(s.events[i].kind==="march"&&s.events[i].group===a.id&&s.events[i].traversed?.length)return true;return false}
 const stacks=list=>{const m=new Map();for(const a of list){const x=m.get(a.hex)??{hex:a.hex,armies:[],ready:0,might:0};x.armies.push(a);x.ready+=a.ready;x.might+=a.might;m.set(a.hex,x)}return [...m.values()].sort((a,b)=>b.ready-a.ready||a.hex.localeCompare(b.hex))};
 // Rights a march there would need, and the state with them granted (never committed).
 function way(s,faction,from,to){
@@ -125,7 +127,7 @@ function build(w,faction,names){
  // built a depot stays by it while an offensive is under way.
  const ours=new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.hex)),pressing=all.some(a=>a.op?.kind==="attack"&&!(a.op.target.id===a.hex&&ours.has(a.hex)));
  for(const a of all)if(a.op?.target.type==="hex"&&a.op.target.id===a.hex&&(a.op.base?!pressing:a.op.kind!=="attack"||ours.has(a.hex)))a.op=null;
- const near=(a,b)=>C.distance(a,b),free=()=>all.filter(a=>!used.has(a.id)),idle=()=>free().filter(a=>!a.op);
+ const near=(a,b)=>C.distance(a,b),free=()=>all.filter(a=>!used.has(a.id)),halted=new Set(all.filter(a=>stuck(s,a)).map(a=>a.id)),idle=()=>free().filter(a=>!a.op||halted.has(a.id));
  const push=x=>{x.faction=faction;x.passage??=[];x.ids??=[];x.hard=all.some(a=>a.hard&&x.ids.includes(a.id));x.name??=x.title;for(const id of x.ids)used.add(id);out.push(x)};
  // Other ready troops of its own and of allies close to a stack: an army is not outnumbered while they are beside it.
  const friends=s.factions.filter(f=>f!==faction&&rel(s,faction,f)==="allied").flatMap(f=>forces(w,f)),beside=hex=>sum([...all,...friends].filter(a=>a.hex!==hex&&near(a.hex,hex)<=2),a=>a.might)+sum(friends.filter(a=>a.hex===hex),a=>a.might);
@@ -178,17 +180,21 @@ function build(w,faction,names){
   const back=homes.filter(d=>d.owner===faction&&safe(d.hex)).sort((a,b)=>near(a.hex,st.hex)-near(b.hex,st.hex)||a.id.localeCompare(b.id)).slice(0,3).map(d=>({d,way:way(s,faction,st.hex,d.hex)})).find(x=>x.way);if(!back)continue;
   push({kind:"return",key:"leave:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,passage:back.way.passage,title:"Go home to "+names.place(back.d.hex),why:who(st.armies)+(st.armies.length>1?" stand":" stands")+" on "+owner+"'s land, and the two are not at war. "+back.way.route.cost+" days' march."})}
  // 5. One offensive at a time against the nearest enemy settlement, from the strongest idle stack, leaving a home guard.
- const known=enemies(w,faction,POLICY.memoryDays),fled=enemies(w,faction,POLICY.fledDays,true),halted=new Set(all.filter(a=>stuck(s,a)).map(a=>a.id));
- if(!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id))&&!out.some(x=>["attack","withdraw","defend","take"].includes(x.kind)||x.request==="truce")&&!foes.some(f=>homes.some(d=>d.owner===faction&&near(d.hex,f.hex)<=POLICY.threatHexes&&sum([...all,...friends].filter(a=>near(a.hex,d.hex)<=2),a=>a.might)<f.might))){
-  const total=sum(all,a=>a.ready),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),mine=yields(faction),places=[...new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="hostile"&&mine>=yields(d.owner)*POLICY.realmShare&&((d.production??0)>0||d.fort>0||d.name)).map(d=>d.hex))];let tried=0;
-  search:for(const st of stacks(free().filter(a=>halted.size?halted.has(a.id):!a.op))){
+ const known=enemies(w,faction,POLICY.memoryDays),fled=enemies(w,faction,POLICY.fledDays,true)
+ // Land that was theirs or an ally's when the war began: they defend it before anything else, and always want it back.
+ // An outpost taken since, too far gone to save, does not keep everyone else at home.
+ const ancestral=new Set((s.genesis.sites??[]).filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.id));
+ if(!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id))&&!out.some(x=>["attack","withdraw","defend","take"].includes(x.kind)||x.request==="truce")&&!foes.some(f=>homes.some(d=>d.owner===faction&&ancestral.has(d.id)&&near(d.hex,f.hex)<=POLICY.threatHexes&&sum([...all,...friends].filter(a=>near(a.hex,d.hex)<=2),a=>a.might)<f.might))){
+  const total=sum(all,a=>a.ready),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),mine=yields(faction),places=[...new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="hostile"&&(mine>=yields(d.owner)*POLICY.realmShare||ancestral.has(d.id))&&((d.production??0)>0||d.fort>0||d.name)).map(d=>d.hex))];let tried=0;
+  // Each stack gets its own few tries, so a large force far away does not use them all up.
+  search:for(const st of stacks(free().filter(a=>halted.size?halted.has(a.id):!a.op))){tried=0;
    const force=[];let n=0;for(const a of st.armies.slice().sort((a,b)=>b.ready-a.ready||a.id.localeCompare(b.id)))if(force.length<POLICY.maxArmies&&n+a.ready<=total*(1-POLICY.homeShare)){force.push(a);n+=a.ready}
    if(!force.length)continue;
    const goals=places.filter(h=>h!==st.hex).sort((a,b)=>near(a,st.hex)-near(b,st.hex)||a.localeCompare(b)).slice(0,3).map(hex=>({hex,way:way(s,faction,st.hex,hex)})).filter(x=>x.way).sort((a,b)=>a.way.route.cost-b.way.route.cost);
    for(const goal of goals){
     // Everyone known to be about the place counts, and so does a beaten enemy who has got away and may have gone there.
     const about=[...known.filter(f=>near(f.hex,goal.hex)<=POLICY.aboutHexes),...fled.filter(f=>near(f.hex,goal.hex)<=POLICY.fledHexes)],foe=about.length?{people:sum(about,f=>f.people),might:sum(about,f=>f.might),age:Math.min(...about.map(f=>f.age))}:null;if(foe&&foe.might*POLICY.odds>sum(force,a=>a.might))continue;
-    if(tried++>=3)break search;
+    if(tried++>=3)break;
     const x={kind:"offensive",key:"offensive:"+goal.hex,faction,ids:force.map(a=>a.id),to:goal.hex,passage:goal.way.passage,days:goal.way.route.cost,name:"Suggested offensive",hard:force.some(a=>a.hard)};
     // Can the force be fed once it is there? If not, its smallest army stops a few hexes short and builds a depot.
     let stay=L.outlook(w,x.ids,goal.hex,{rights:x.passage}),plan=null;
@@ -205,6 +211,9 @@ function build(w,faction,names){
   }
   // Nowhere to go forward: bring the stuck armies home rather than leave them standing there.
   if(halted.size&&!out.some(x=>x.kind!=="talk"))for(const st of stacks(free().filter(a=>halted.has(a.id)&&a.op.target.type==="hex"))){const back=refuge(st,()=>true);if(back)push({kind:"return",key:"return:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Bring the offensive home to "+names.place(back.d.hex),why:who(st.armies)+" can't be fed any further forward. "+back.cost+" days' march."})}}
+ // Armies left standing in open country with nothing to do go back to a settlement.
+ if(!out.some(x=>["attack","offensive","return"].includes(x.kind))&&!pressing)for(const st of stacks(idle().filter(a=>!a.op&&!homes.some(d=>d.hex===a.hex)&&landOf.get(a.hex)!==faction&&!lately(s,a)))){
+  const back=refuge(st,()=>true);if(back)push({kind:"return",key:"return:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Return to "+names.place(back.d.hex),why:who(st.armies)+(st.armies.length>1?" have":" has")+" nothing left to do there. "+back.cost+" days' march."})}
  // 6. Help for an ally who stands much closer to a common enemy, while the rest stay at home.
  const enemiesOf=f=>s.factions.filter(e=>rel(s,f,e)==="hostile"),mineAtWar=enemiesOf(faction);
  if(mineAtWar.length&&!out.some(x=>["attack","withdraw","defend","offensive"].includes(x.kind))){

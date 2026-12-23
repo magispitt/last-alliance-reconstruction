@@ -1,0 +1,32 @@
+"use strict";
+// Late in a long war a faction still finds something to do: these are the reasons a test war fell silent after ten months.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","suggest.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,C=root.EVSCommand,L=root.EVSLogistics,G=root.EVSSuggest,S=E.context().S,R=E.module("./reconnaissance.cjs");
+let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const names={army:id=>id,place:h=>h},cp=x=>JSON.parse(JSON.stringify(x));
+const opening=E.order(L.configure(G.hand(E.open("p02f-v4"),"Mordor",true),{enabled:true,build:true}),{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,enemyLand:true,evidence:"later-years regression"});
+let base=opening;const monthEnd=w=>E.order(w,{kind:"end-month",reason:"later-years regression"});for(let i=0;i<5;i++)base=monthEnd(base);
+const town="76,19",force=base.state.groups.filter(g=>g.owner==="Mordor").slice(2,9).map(g=>g.id),lindon="p02b-home-20-001",eregion=base.state.groups.filter(g=>g.owner==="Eregion").map(g=>g.id);
+// Ost-in-Edhil has fallen: Mordor's armies stand in it, and the garrison is gone.
+const won={...base,state:{...base.state,sites:base.state.sites.map(d=>d.hex===town?{...d,owner:"Mordor",production:0}:d),hexes:base.state.hexes.map(h=>h.id===town?{...h,owner:"Mordor"}:h),groups:base.state.groups.map(g=>force.includes(g.id)?{...g,hex:town}:eregion.includes(g.id)?{...g,hex:"30,26"}:g)}};
+const seen=(w,id,hex,size,days=3)=>{const recon=cp(w.recon??R.blank(w.state)),now=w.state.turn*30;recon.cursor=now;(recon.intel.Mordor??={})[id]={level:1,label:"Contact",abs:now-days,turn:w.state.turn,day:0,owner:w.state.groups.find(g=>g.id===id).owner,by:"x",distance:1,where:{hex},size};return {...w,recon}};
+const march=w=>G.list(w,names).find(x=>x.faction==="Mordor"&&x.kind==="offensive"),front=x=>!!x&&x.ids.every(id=>force.includes(id));
+const pick=(w,f,k)=>G.list(w.command?.advice?.factions.includes(f)?w:G.hand(w,f,true),names).filter(x=>x.faction===f&&(!k||x.kind===k)),people=(w,id,hex)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>[id].flat().includes(g.id)?{...g,hex}:g)}});
+t("an outpost taken in the war and past saving does not keep everyone else at home",()=>{
+ // Mordor holds the town with one weak army; a far stronger enemy stands beside it.
+ const few=people(won,force,"126,13"),w=seen(people(few,force[0],town),lindon,"75,20","more than 36,000");
+ assert.ok(!pick(w,"Mordor","defend").length);assert.ok(pick(w,"Mordor","offensive").length);
+ // The same threat to a town that was Mordor's from the start still holds the others back.
+ const home=base.state.sites.find(d=>d.id==="home-27").hex,all=base.state.groups.filter(g=>g.owner==="Mordor").map(g=>g.id),bare=seen(people(base,all,"151,4"),lindon,home,"more than 36,000");assert.ok(!pick(bare,"Mordor","offensive").length)});
+t("an attack that can go no further turns round to defend a town of its own",()=>{
+ const spot="80,17",away=people(won,force,spot),stand=C.add(away,{name:"March",kind:"attack",ids:force,target:{type:"hex",id:"81,11"},radius:0,autoLoad:true,suggested:true}),old={...stand,command:{...stand.command,operations:stand.command.operations.map(o=>({...o,createdTurn:1}))}},w=seen(old,lindon,"75,20","12,001-36,000");
+ const x=pick(w,"Mordor","defend")[0];assert.equal(x?.to,town);assert.ok(x.ids.some(id=>force.includes(id)));
+ const fresh={...old,command:{...old.command,operations:old.command.operations.map(o=>({...o,createdTurn:5}))}};assert.ok(!pick(seen(fresh,lindon,"75,20","12,001-36,000"),"Mordor","defend").some(x=>x.ids.some(id=>force.includes(id))))});
+t("a small realm goes for a town it lost, though not for the enemy's own land",()=>{
+ // Ost-in-Edhil is Mordor's and empty; Eregion's armies are at its other town.
+ const muster=base.state.sites.find(d=>d.owner==="Eregion"&&d.hex!==town&&d.production>0).hex,w=people(people(won,force,"151,4"),eregion,muster),x=pick(w,"Eregion","offensive")[0];assert.equal(x?.to,town);
+ assert.ok(pick(people(base,force,"151,4"),"Eregion","offensive").every(x=>base.state.sites.find(d=>d.hex===x.to).owner!=="Mordor"))});
+t("armies left in open country with nothing to do go back to a settlement",()=>{
+ const id=base.state.groups.find(g=>g.owner==="Lindon").id,spot="74,24",owner=base.state.hexes.find(h=>h.id===spot).owner,w=E.order(people(base,id,spot),{kind:"permission",actor:"Lindon",owner,transit:true,supply:true,evidence:"later-years regression",reason:"later-years regression"}),x=pick(w,"Lindon","return").find(x=>x.ids.includes(id));assert.ok(x,"no suggestion");assert.ok(base.state.sites.some(d=>d.hex===x.to&&["Lindon","Eregion"].includes(d.owner)));assert.match(x.why,/nothing left to do/)});
+console.log(n+" later-years checks passed");
