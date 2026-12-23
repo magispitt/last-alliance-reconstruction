@@ -147,7 +147,8 @@ const SBG_MOST=200;
  function moved(a,b){
   const joined=new Map();for(const x of root.EVSPlay.regroup(b).parted)joined.set(x.from,[...(joined.get(x.from)??[]),x.id]);
   const by=new Map();for(const e of b.state.events.slice(a.state.events.length))if(e.kind==="retreat")by.set(e.to,[...(by.get(e.to)??[]),e.group,...(joined.get(e.group)??[])]);
-  return [...by].map(([to,ids])=>armies(ids)+(ids.length>1?" fall back to ":" falls back to ")+place(to)+" and "+(ids.length>1?"their":"its")+" orders are paused.").join(" ")}
+  const gone=b.state.events.slice(a.state.events.length).flatMap(e=>e.kind==="scatter"?[army(e.group)+" has nowhere to fall back. Its survivors slip away to "+place(e.to)+", and some are lost on the way."]:e.kind==="capitulate"?[army(e.group)+" has nowhere to fall back and surrenders to "+army(e.to)+"."]:[]);
+  return [...[...by].map(([to,ids])=>armies(ids)+(ids.length>1?" fall back to ":" falls back to ")+place(to)+" and "+(ids.length>1?"their":"its")+" orders are paused."),...gone].join(" ")}
  // Specialists within the ranks have no counters of their own.
  // The points limit applies to each side by itself (owner 2026-12-23), so a small side is never cut for its enemy's size;
  // the table odds are then kinder to it than the campaign's, and the setup says so.
