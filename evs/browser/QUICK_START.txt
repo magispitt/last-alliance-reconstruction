@@ -93,12 +93,18 @@ says what, with a button that goes there)
    nobody is sent back, and the armies still face each other (fight again
    or send one side back). For Lost Battles the computer can also play the
    battle for you.
+   A Lost Battles counter stands for more men the bigger the battle is, so
+   that both armies fit on the board. The setup says how many it is this time.
    Each step is one Undo. "More options" holds every detailed control: exact
    troops, rosters, special assets, the Lost Battles board, and rulings.
    A beaten army goes back the way it came.
    With the field cleared, select the army: "Take ..." claims an enemy
    settlement nobody defends, and "Besiege ..." surrounds a fortress that
    soldiers still hold from inside.
+   A settlement you take gives you the food stored there, and from the next
+   month half of what it normally produces. In a campaign started before this
+   rule it gives nothing more: switch it on with Advanced, Campaign > Orders,
+   "Captured settlement output".
    An army in its own fortress may refuse battle: "Shut the gates". Both sides
    then eat what they have, and Continue goes on around the siege. Storm the
    walls, lift the siege, or wait: after a month without food the defenders

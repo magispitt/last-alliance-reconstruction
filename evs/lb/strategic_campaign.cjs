@@ -356,6 +356,11 @@ function applyOrder(s,ledger,refs,e){
   ok(pos(e.quantity)&&e.quantity<=a.stock-protect,"aid would breach the donor's protected stock ("+protect+" SP)");
   applyResource(t,{kind:"freight",from:a.id,to:b.id,quantity:e.quantity,path:e.path},resourceContext(t));break
  }
+ // The share of its output a captured settlement gives its new owner (economic_allocation_p02e.cjs).
+ case "captured-output":{
+  live();ok(t.military&&e.policy===Military.CAPTURED_POLICY&&nat(e.permille)&&e.permille<=1000&&txt(e.evidence),"captured settlement output needs an opening with settlement accounts, a share of 0-1000 per thousand and the owner's decision");
+  Military.setCaptured(t,e.permille);break
+ }
  case "supply-trains":{
   live();ok(e.policy===TRAIN_POLICY&&nat(e.rangeKm)&&e.rangeKm<=400&&nat(e.lossPermillePer100km)&&e.lossPermillePer100km<=1000&&txt(e.evidence),"supply train settings need policy, range 0-400 km, loss per 100 km in permille and the owner's decision");
   ok(e.haulage===undefined||typeof e.haulage==="boolean","haulage must be true or false");ok(e.enemyLand===undefined||typeof e.enemyLand==="boolean","enemyLand must be true or false");
@@ -424,7 +429,7 @@ function applyOrder(s,ledger,refs,e){
   // Garrison/reserve stocks do not become conqueror's troops. Explicitly
   // evacuate or assess them before control changes.
   ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&!l.package&&["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"active defender stocks need evacuation or disposition first");
-  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(t.military){const a=t.military.accounts.find(a=>a.site===d.id);d.production=a&&a.owner===d.owner?a.monthlySP:0}if(z)z.status="captured";break
+  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
  }
  case "battle":{
   live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
