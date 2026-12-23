@@ -83,5 +83,5 @@ t("where nothing can feed the whole force, as many armies march as can be fed",(
  const x=list(w,F).find(x=>["offensive","road"].includes(x.kind));assert.ok(x,"everyone stands still");assert.match(x.why,/can be fed there/);assert.ok(x.ids.length<total/2,x.ids.length+" of "+total)});
 t("a request for peace comes before new attacks, but once skipped it no longer holds them back",()=>{
  root.EVSEnvoys={POLICY:{skipMonths:6},room:()=>3,build:(w,f)=>f===F?[{kind:"talk",request:"truce",b:"Eregion",foe:"Eregion",key:"talk:truce:Eregion",title:"Ask Eregion for peace",why:"fixture",ids:[],passage:[]}]:[]};
- try{const now=place(opening,{}),go=w=>list(w,F).filter(x=>["offensive","road","gather"].includes(x.kind)).length,x=list(now,F).find(x=>x.kind==="talk");assert.ok(x);assert.equal(go(now),0);assert.ok(go(G.skip(now,x))>0)}finally{delete root.EVSEnvoys}});
+ try{const now=G.hand(place(opening,{}),F,true),go=w=>list(w,F).filter(x=>["offensive","road","gather"].includes(x.kind)).length,x=list(now,F).find(x=>x.kind==="talk");assert.ok(x);assert.equal(go(now),0);assert.ok(go(G.skip(now,x))>0)}finally{delete root.EVSEnvoys}});
 console.log(n+" concentration checks passed");
