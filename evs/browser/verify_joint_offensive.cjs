@@ -28,7 +28,7 @@ t("the distant ally sends a force of the size needed, not its whole army, and th
  assert.ok(!xs.some(x=>["gather","offensive","help"].includes(x.kind)))});
 t("they meet at the end of the road, the ally joins them there, and they strike as one force that has food",()=>{
  const seen=[];let end=null;
- for(let m=0;m<16&&!end;m++){const rows=G.list(w,names).filter(x=>x.kind!=="talk");seen.push(...rows);w=G.approveAll(w,names,rows).next;const q=P.run(w,{maxMonths:1,allowShort:true,idleMonth:true,watchFood:true});w=q.next;end=P.contacts(w)[0]??null}
+ for(let m=0;m<24&&!end;m++){const rows=G.list(w,names).filter(x=>x.kind!=="talk");seen.push(...rows);w=G.approveAll(w,names,rows).next;const q=P.run(w,{maxMonths:1,allowShort:true,idleMonth:true,watchFood:true});w=q.next;end=P.contacts(w)[0]??null}
  const far=seen.find(x=>x.faction===FAR&&x.kind==="gather"),near=seen.find(x=>x.faction===ORCS&&x.kind==="gather");assert.ok(far&&near);assert.equal(near.to,far.to);assert.match(near.why,/joins Rhûn's force there/);
  assert.ok(end,"no battle");const here=w.state.groups.filter(g=>end.groups.includes(g.id)),hex=here[0].hex,mine=w.state.groups.filter(g=>g.owner===FAR&&g.hex===hex);assert.ok(C.distance(hex,goal)<=6,hex);
  assert.ok(mine.length>=3,mine.length+" armies");assert.ok(ready(w,mine.map(g=>g.id))>=25000);for(const g of mine)assert.ok(g.stock>0)});

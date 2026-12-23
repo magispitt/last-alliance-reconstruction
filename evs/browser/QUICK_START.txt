@@ -59,12 +59,15 @@ PICK A SIDE (optional)
   can be fed. They build their own depots, gather at the last one, where the ally
   joins them, and then attack together.
 - It judges an enemy by strength, not only by numbers: a veteran counts for
-  about two and a half ordinary soldiers, a levy for a third, and a rider for
-  two on foot. Every attack it suggests says how good the odds are.
+  about two and a half ordinary heavy foot soldiers, a light one for two thirds,
+  a rider for one or one and a half, and a levy for a fifth. Generals, trolls, wolves,
+  mûmakil and chariots count too, and so do hills and rivers an enemy can wait
+  behind. Every attack it suggests says how good the odds are and what they count.
   After a victory it looks for the next goal, counting a beaten enemy who got
   away nearby, and stays put when the odds or the food are not there.
   It remembers for two years who defended a place, and gathers a larger force before it tries again.
-  An army that has won at an enemy town takes the town first, and leaves a garrison when it moves on.
+  An army that has won at an enemy town takes the town first. As many soldiers as the town
+  can feed stay there as its garrison, as an army of their own, and the rest move on.
   It also goes for towns it or an ally has lost, and armies with nothing left to
   do out in the country are sent back to a settlement.
 - An army told to fall back where nothing can feed it marches on hungry and loses
