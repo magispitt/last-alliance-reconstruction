@@ -39,4 +39,9 @@ t("an army with the month's food in hand attacks an enemy army next to it where 
  const leave=E.order(r.next,{kind:"permission",actor:"Lindon",owner:"Native Men of the Southern Westlands",transit:true,supply:false,evidence:"standstill regression",reason:"standstill regression"}),gone=E.order(leave,{kind:"retreat",group:foe,to:"126,32",reason:"standstill regression"}),held=L.run(gone,{budget:60,stopOnContact:true});
  assert.ok(!held.contact);assert.match(held.issues.join("; "),/got away this month/);
  const later=E.order(held.next,{kind:"end-month",reason:"standstill regression"});assert.ok(!/got away/.test(L.run(later,{budget:60,stopOnContact:true}).issues.join("; ")))});
+t("an attack over a month away from an ally's land, where the army may not build, goes on with the food it carries",()=>{
+ const id="p02b-home-20-001",foe="p02b-home-27-003",full=army(start,id).capacity,taken=full-army(start,id).stock,home=start.state.sites.find(d=>d.owner==="Lindon"&&d.stock>taken);
+ const go=stock=>{const w=change({[home.id]:{stock:home.stock+army(start,id).stock-stock}},{[id]:{hex:"84,11",stock},[foe]:{hex:"92,10"}}),open=["Longbeard Dwarves","Khazad-dûm depths"].reduce((v,owner)=>E.order(v,{kind:"permission",actor:"Lindon",owner,transit:true,supply:true,evidence:"standstill regression",reason:"standstill regression"}),w);return L.run(C.add(open,{name:"Attack",kind:"attack",ids:[id],target:{type:"group",id:foe},radius:0,autoLoad:true,anywhere:true}),{budget:60})};
+ const r=go(full),m=marches(r,id);assert.ok(m.length,r.issues.join("; "));assert.ok(C.distance(army(r.next,id).hex,"92,10")<=2,army(r.next,id).hex);
+ assert.equal(marches(go(Math.floor(full*2/3)),id).length,0)});
 console.log(n+" standstill checks passed");

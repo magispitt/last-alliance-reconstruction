@@ -368,6 +368,9 @@ function adjust(w,o,g,p,x){
  options.sort((a,b)=>b.score-a.score||a.remaining-b.remaining||a.h.localeCompare(b.h));let monthly=demand*s.rules.monthDays,remainingStock=Math.max(0,g.stock-demand*(s.rules.monthDays-g.marchDays));// A berth on enemy land (forward depots) has no depot network yet: count what supply trains could bring there.
  const T=s.trains,trainCover=h=>T?.rangeKm&&s.forwardDepots&&z.hex.get(h)?.owner!==g.owner&&z.canBuild(g.owner,z.hex.get(h)?.owner)?sum(S().trainSources(s,{...g,hex:h}),x=>(z.byId.get(x.site)?.stock??0)*Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8):0;
  let best=options.find(a=>{let inbound=connect(a.h)?.capacity??trainCover(a.h);return a.local+a.production+inbound>=Math.min(monthly,Math.max(demand,monthly-remainingStock))});
+ // An attack with nowhere to be fed on the way, as on an ally's land where it may not build, goes on when the army
+ // carries food for the whole march and the rest of the month it arrives in.
+ if(!best&&o.kind==="attack"&&!p.problem&&p.path?.length>1&&finiteCarry(s,g,p))return p;
  if(!best)return {...p,problem:"No forward relay berth with projected ration coverage; hold at current location and reinforce supply capacity."};return {...p,problem:null,segment:best.path,spent:best.cost,waypoint:best.h,relay:true}
 }
 function stageOperation(w,o,id,x,issues){
