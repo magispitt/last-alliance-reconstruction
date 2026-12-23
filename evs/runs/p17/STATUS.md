@@ -1,6 +1,17 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82u** — `evs/releases/EVS-v82u-offline.zip`
+**Current release: v82v** — `evs/releases/EVS-v82v-offline.zip`
+- sha256 `eaad0f3b797adbbb7f84c612c8ede87de849eee3100f965cfebe17e8569009da`
+- built from f3eb54e
+- Fixed: Continue refused to go on after a War of the Ring or Strategy Battle Game battle in which crewed engines, beasts or heroes took part.
+- Fixed: after a skirmish beside a besieged garrison, the relief army was treated as besieged with it. Joining the garrison now ends the siege.
+- PR 119: playing one side, the other sides can carry out their orders without asking (off by default), and Lost Battles has a one-click computer battle.
+- PR 120: proposals made to your own side are yours to answer. Armies going for the same enemy are one order, and a stranded depot builder goes back to food.
+- A whole stack moves in one press, the map shows the whole route, and a march refused for food offers to draw supplies on the way.
+- The report names enemies that come up close to your armies. Control moved under Advanced. With no orders of yours under way, Continue pauses every three months.
+- Known limit: an army with no safe place to fall back to cannot be sent back; send the other side back or play the battle.
+
+**Previous release: v82u** — `evs/releases/EVS-v82u-offline.zip`
 - sha256 `1360cbabf69e5982f4774a093e9ca4188a94862291443af3a52bca8770ed8081`
 - built from fca99af
 - PR 117: fixed armies sent to build a depot on enemy land being turned back every month. Suggested orders offer to cut an enemy's supply road before a hopeless stand, and a people marches to take back its fallen town.
