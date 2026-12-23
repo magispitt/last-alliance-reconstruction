@@ -226,7 +226,7 @@ function build(C,B,G,O){
   while(!s.ended){let side=s.order[s.orderIndex],rev=reversalSide(s);if(rev!==null&&wantsReverse(s,rev))side=rev;let roll=die(),weatherRoll=die();G.begin(s,roll,weatherRoll,beginOptions(s,side,weatherRoll));let x=takeTurn(s,die,opt.sides?.[s.side]??opt,opt.sides?.[1-s.side]??opt);actions+=x.actions;attacks+=x.attacks;trace.push(...x.trace);if(++turns>20)throw Error("AI battle turn bound exceeded")}
   G.validate(s);return {outcome:O.metrics(s),score:G.score(s),turns,actions,attacks,trace,initialFV:s.initial,state:s};
  }
- return {select,answer,beginOptions,reversalSide,wantsReverse,takeTurn,play,dice};
+ return {context:ctx,select,answer,beginOptions,reversalSide,wantsReverse,takeTurn,play,dice};
 }
 module.exports=build(require("./native_core.cjs"),require("./native_board.cjs"),require("./native_game.cjs"),require("./campaign_outcome.cjs"));
 module.exports.withGame=game=>build(require("./native_core.cjs"),require("./native_board.cjs"),game,require("./campaign_outcome.cjs"));

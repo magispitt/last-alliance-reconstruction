@@ -501,14 +501,45 @@ function specialPackages(w,sys,hex,sides,picks,wanted,muster){
 // Lost Battles is played on one small board: a counter stands for more men in a big battle, so that both armies fit.
 // Of the scales that give the larger side 16 to 24 counters (gameplay parameters), the one that leaves the fewest men
 // off the board is used, the smaller scale if equal. Steps of 0.4 keep the numbers round: 100 veteran, 200
-// ordinary or 400 levy foot at a time. A battle that fits at the game's own scale keeps it, and so does one with too few men on one side.
-const BOARD=Object.freeze({most:24,least:16,step:.4,largest:64});
-function boardRequest(w,ctx,id,hex,picks,muster){
+// ordinary or 400 levy foot at a time. A battle that fits at the game's own scale keeps it.
+const BOARD=Object.freeze({most:24,least:16,step:.4,largest:64,few:6});
+// Too uneven for one scale to suit both: the biggest scale that still leaves the smaller side enough counters to lose a few.
+function lopsided(make,best,top){
+ const few=r=>Math.min(...[0,1].map(k=>r.manifest.config.units.filter(u=>u.side===k).length)),need=Math.min(BOARD.few,few(best));
+ for(let k=top;k>=3;k--){let next;try{next=make(Math.round(k*BOARD.step*10)/10)}catch(x){if(/LB minimum/.test(x.message))continue;throw x}if(few(next)>=need)return next}return best;
+}
+// Running water through a hex, from the archived river lines, and open water beside it: what the board's ground is made of.
+let waterMemo=null;
+function water(hex){
+ if(!waterMemo){waterMemo=new Map();const near=Math.sqrt(3)/2,SQ=Math.sqrt(3);
+  for(const [,kind,pts] of JSON.parse(E.context().source("v63a_recovered_hydrography.json")).rivers){const what=/^River/.test(kind)?"river":kind==="Stream"?"stream":null;if(!what)continue;
+   for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by2]=pts[i],dx=bx-ax,dy=by2-ay,len=dx*dx+dy*dy||1;
+    for(let q=Math.floor(Math.min(ax,bx)/1.5-1);q<=Math.ceil(Math.max(ax,bx)/1.5+1);q++)for(let r=Math.floor(Math.min(ay,by2)/SQ-q/2-1);r<=Math.ceil(Math.max(ay,by2)/SQ-q/2+1);r++){
+     const x=1.5*q,y=SQ*(r+q/2),t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/len)),d=Math.hypot(ax+t*dx-x,ay+t*dy-y),key=q+","+r;if(d<near&&waterMemo.get(key)!=="river")waterMemo.set(key,what)}}}}
+ return waterMemo.get(hex)??null;
+}
+// The campaign facts a Lost Battles scenario is made from (battle_scenario.cjs turns them into the board).
+function battleScenario(w,hex,sides,specials,field){
+ const s=w.state,h=by(s.hexes,hex),site=s.sites.filter(d=>d.hex===hex).sort((a,b)=>(b.fort??0)-(a.fort??0)).find(d=>sides.some(x=>x.owners.includes(d.owner)))??null,holder=site?sides.find(x=>x.owners.includes(site.owner)).side:null,cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c]));
+ const lots=[],names={},left=specials&&new Map(specials),apart=[],can=fieldable(w);
+ for(const x of sides){const at=new Map(x.groups.map(g=>["group:"+g.id,g.id])),here=s.roster.lots.filter(l=>at.has(l.place)&&l.status==="ready"&&l.quantity>0&&!l.package).map(l=>({l,c:cohorts.get(l.cohortId)})).filter(({c})=>c.kind!=="ordinary"&&!c.roleStockId&&(can.has(c.id)||["crew","draft"].includes(c.kind)));
+  for(const id of new Set(here.map(y=>y.c.id))){const mine=here.filter(y=>y.c.id===id),n=new Map();for(const {l} of mine)n.set(l.place,(n.get(l.place)??0)+l.quantity);
+   // One source fights from one army, the one with the most of it.
+   const home=[...n].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0][0],key=x.side+"|"+id;let want=left&&can.has(id)?left.get(key)??0:Infinity;names[id]=root.EVSMapModel?.troopName?root.EVSMapModel.troopName(mine[0].c):id;
+   for(const {l} of mine){if(l.place!==home){if(can.has(id)&&want>0)apart.push({side:x.side,stockId:mine[0].c.stockId,name:names[id],quantity:l.quantity,reason:"same source as another army's"});continue}const q=Math.min(want,l.quantity);if(q>0){lots.push({lotId:l.id,quantity:q,side:x.side});want-=q}}}}
+ const beside=by2=>s.hexes.some(o=>o.terrain==="water"&&C.distance(o.id,hex)===by2),tired=x=>{const all=sum(x.groups,g=>sum(g.troops,t=>t.quantity)),hurt=sum(x.groups.filter(g=>g.shortage>0||by(s.groups,g.id).hungry>0),g=>sum(g.troops,t=>t.quantity));return hurt*2>all};
+ return {apart,scenario:{names,lots,ground:{terrain:h?.terrain??"open",water:water(hex),coast:beside(1)},holder,walls:!!site?.fort,seed:hex+"|"+s.turn,sides:sides.map(x=>({aware:x.aware,stance:x.stance,tired:tired(x),camp:holder===x.side?site.fort?"fortifiedCamp":"camp":null})),...field}};
+}
+function boardRequest(w,ctx,id,hex,picks,muster,scenario=null){
+ const best=boardScale(w,ctx,id,hex,picks,muster);if(!scenario)return best;const a=best.manifest.ordinaryAllocation;
+ return ctx.C.ordinaryRequest(w,ctx.ledger,"LB",id,hex,picks,{M:a.M,rounding:a.rounding,muster,scenario});
+}
+function boardScale(w,ctx,id,hex,picks,muster){
  const make=M=>ctx.C.ordinaryRequest(w,ctx.ledger,"LB",id,hex,picks,{M,rounding:M>1?"nearest":"strict",muster}),most=r=>Math.max(...[0,1].map(k=>r.manifest.config.units.filter(u=>u.side===k).length));
  const share=r=>{const a=r.manifest.ordinaryAllocation;return Math.min(...[0,1].map(k=>{const rows=a.audit.filter(x=>x.side===k),all=rows.reduce((n,x)=>n+x.committed,0);return 1-rows.reduce((n,x)=>n+x.unrepresented,0)/all}))};
  let best=make(1),n=most(best);if(n<=BOARD.most)return best;
  for(let k=Math.max(3,Math.floor(n/BOARD.most/BOARD.step*.8)),fits=false,top=0;k*BOARD.step<=BOARD.largest;k++){
-  const M=Math.round(k*BOARD.step*10)/10;let next;try{next=make(M)}catch(x){if(/LB minimum/.test(x.message))break;throw x}
+  const M=Math.round(k*BOARD.step*10)/10;let next;try{next=make(M)}catch(x){if(/LB minimum/.test(x.message)){if(!fits)best=lopsided(make,best,k);break}throw x}
   const m=most(next);if(m>BOARD.most){if(!fits)best=next;continue}if(m<BOARD.least&&fits)break;
   const s=share(next);if(!fits||s>top+1e-9){best=next;top=s;fits=true}if(m<BOARD.least)break}
  return best;
@@ -521,7 +552,7 @@ function seated(s,cohorts,picks){
   const k=key(l,c),n=Math.min(p.quantity,horses.get(k)??0);horses.set(k,(horses.get(k)??0)-n);if(n)out.push({...p,quantity:n});if(n<p.quantity)stay.push({group:l.place.slice(6),quantity:p.quantity-n})}
  return {picks:out,stay};
 }
-function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantRequest=true,detachments=null,picks:designated=null,rearguardSide=null,specials=null}={}){
+function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantRequest=true,detachments=null,picks:designated=null,rearguardSide=null,specials=null,field=null}={}){
  const e=encounter(w,hex),s=w.state,X=E.module("./encounter_matrix.cjs"),ctx=E.context(),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),M=root.EVSMapModel;
  // The referee's recorded ruling for this contact (with any override) is authoritative over the matrix.
  // A ruling only stands while the same formations are present under the same relations; any change needs a fresh one.
@@ -571,14 +602,14 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantReque
  const thirdHold=!rec&&e.mixed?.length>0;if(thirdHold)exceptions.push("A formation hostile to both sides is in the hex ("+e.mixed.join(", ")+"); record a referee ruling on the sides before reserving.");
  if(designated)assert(Array.isArray(designated)&&designated.length&&designated.every(p=>[0,1].includes(p?.side)&&sides[p.side].groups.some(g=>g.troops.some(t=>t.lot===p.lotId&&Number.isSafeInteger(p.quantity)&&p.quantity>0&&p.quantity<=t.quantity))),"Designated troops must be ready troops of that side in this battle");
  if(detachments)assert(Array.isArray(detachments)&&detachments.every(d=>sides.some(x=>x.groups.some(g=>g.id===d))),"Detachments must be formations in this battle");
- let request=null,assets=null;const unhorsed=[];
+ let request=null,assets=null,scene=null;const unhorsed=[];
  if(!wantRequest){}
  else{if(cls!=="no-battle"&&restricted.length&&!detachments&&!designated)exceptions.push(`${X.CLASSES[cls].label}: only ${X.CLASSES[cls].participants} fight. Designate the ${restricted.map(k=>"side "+k).join(" and ")} detachment(s): select their troops in the advanced request (formations cannot split while in contact), or name formations that arrived separately as detachments. Main bodies stay out of the battle.`);
  if(cls!=="no-battle"&&sides.every(x=>x.groups.some(g=>g.troops.length&&(!restricted.includes(x.side)||!detachments||detachments.includes(g.id))))){
   let picks=designated??sides.flatMap(x=>x.groups.filter(g=>!restricted.includes(x.side)||!detachments||detachments.includes(g.id)).flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))),bid=id??"battle-"+(s.engagements.length+1);
   if(muster){const fit=seated(s,cohorts,picks);picks=fit.picks;for(const x of fit.stay){const at=unhorsed.find(y=>y.group===x.group);if(at)at.quantity+=x.quantity;else unhorsed.push({...x})}}
   for(const x of unhorsed)exceptions.push(`${x.group}: ${x.quantity} riders have no ready mount and stay out`);
-  try{request=sys==="LB"?boardRequest(w,ctx,bid,hex,picks,muster):ctx.C.tabletopRequest(w,ctx.ledger,sys,bid,hex,picks,(assets=specials?specialPackages(w,sys,hex,sides,picks,specials,muster):null)?.packages??[],muster);if(muster||assets?.packages.length)request={...request,musterEvidence:`Referee confirmed actual paired mounts with their riders at ${hex} on campaign day ${s.day} (guided battle brief)`}}
+  try{if(sys==="LB"){const x=battleScenario(w,hex,sides,specials,field);request=boardRequest(w,ctx,bid,hex,picks,muster,x.scenario);scene={...request.scene.scene,roles:request.scene.roles};assets={packages:[],skipped:[...request.scene.skipped,...x.apart]}}else request=ctx.C.tabletopRequest(w,ctx.ledger,sys,bid,hex,picks,(assets=specials?specialPackages(w,sys,hex,sides,picks,specials,muster):null)?.packages??[],muster);if(muster||assets?.packages.length||scene?.roles.length)request={...request,musterEvidence:`Referee confirmed actual paired mounts with their riders at ${hex} on campaign day ${s.day} (guided battle brief)`}}
   catch(x){exceptions.push("Automatic roster request failed: "+x.message+(/one source|same source|merge/.test(x.message)?" (two armies on one side share a troop source; merge them first or use the advanced request)":""))}
  }else if(cls==="no-battle")exceptions.push("No battle: record the encounter and step back instead of reserving a battle");
  else exceptions.push(restricted.length&&detachments?"A designated detachment list leaves a side with no ready troops":"A side has no ready troops to commit");
@@ -586,7 +617,7 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantReque
  if(restricted.length&&!detachments&&!designated||rgAmbiguous||thirdHold)request=null}
  return {hex,turn:s.turn,day:e.day,date:date(s,s.turn),terrain:h?.terrain??null,hexOwner:h?.owner??null,encounter:cls?{id:cls,label:X.CLASSES[cls].label,table:rec?.matrix?.table??e.classification?.table??null,explanation:rec?.override?"Referee override: "+rec.reason:e.classification?.explanation??"",participants:X.CLASSES[cls].participants,surprised:e.classification?.surprised??null,...(rec?{recorded:true,override:!!rec.override}:{})}:null,
   system:sys,recommended:e.recommended,objectives:cls?OBJECTIVES[cls]??[]:[],objectivesNote:"Objectives are gameplay parameters for the tabletop game, not historical claims.",
-  sides,restricted,rearguardSide:rgSide,detachments,designated,reinforcements,nonparticipants,garrison:site,exceptions,assets,unhorsed,request};
+  sides,restricted,rearguardSide:rgSide,detachments,designated,reinforcements,nonparticipants,garrison:site,exceptions,assets,unhorsed,request,scene};
 }
 // Battle context for setup packets (P14 polish): encounter, objectives, side notes, reinforcements.
 function packetContext(b){
