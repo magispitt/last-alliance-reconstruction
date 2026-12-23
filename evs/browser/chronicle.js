@@ -39,6 +39,7 @@ function items(s,names){
   if(e.kind==="siege"&&!taken.has(e.turn+"|"+e.site))add(e.turn,{rank:4,step,text:names.realm(siege.get(e.siege).attacker)+" laid siege to "+at(e.site)+".",n:1,one:"siege begun",many:"sieges begun"});
   if(e.kind==="lift-siege")add(e.turn,{rank:4,step,text:names.realm(e.actor)+" gave up the siege of "+at(siege.get(e.siege).site)+".",n:1,one:"siege lifted",many:"sieges lifted"});
   if(e.kind==="surrender-site")add(e.turn,{rank:3,step,text:"Troops at "+at(e.site)+" surrendered to "+names.realm(army(e.group))+".",n:1,one:"surrender",many:"surrenders"});
+  if(e.kind==="landing")add(e.turn,{rank:1,step,text:names.realm(e.owner)+" landed at "+list([...new Set(e.landings.map(x=>at(x.at)))])+".",n:1,one:"landing",many:"landings"});
   if(e.kind==="repatriate"){const home=new Map();for(const m of e.moves){const id=m.place.slice(m.place.indexOf(":")+1),f=m.place.startsWith("group:")?army(id):site.get(id)?.owner;if(f)home.set(f,(home.get(f)??0)+m.quantity)}
    for(const [f,n] of home)add(e.turn,{rank:5,step,text:plural(n,"prisoner")+" came home to "+names.realm(f)+".",n:1,one:"return of prisoners",many:"returns of prisoners"})}
  });

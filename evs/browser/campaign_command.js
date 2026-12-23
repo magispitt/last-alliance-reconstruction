@@ -16,7 +16,7 @@ function validate(s,p){
  for(let c of p.coalitions)assert(txt(c.id)&&txt(c.name)&&Array.isArray(c.factions)&&c.factions.length&&uniq(c.factions)&&c.factions.every(f=>s.factions.includes(f)),"Invalid coalition");
  const active=new Set();
  for(let o of p.operations){
-  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&(o.autoNetwork===undefined||typeof o.autoNetwork==="boolean")&&(o.deployment===undefined||o.kind==="mobilize"&&o.deployment&&typeof o.deployment==="object")&&(o.finiteMarch===undefined||o.finiteMarch===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex"&&!o.autoNetwork)&&(o.base===undefined||o.base===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex")&&(o.anywhere===undefined||o.anywhere===true&&o.kind==="attack")&&(o.suggested===undefined||o.suggested===true)&&nat(o.createdTurn)&&o.createdTurn<=s.turn&&(o.transportEvidence===undefined||txt(o.transportEvidence)),"Invalid operation");
+  assert(txt(o.id)&&txt(o.name)&&kinds.includes(o.kind)&&typeof o.paused==="boolean"&&typeof o.autoLoad==="boolean"&&(o.autoNetwork===undefined||typeof o.autoNetwork==="boolean")&&(o.deployment===undefined||o.kind==="mobilize"&&o.deployment&&typeof o.deployment==="object")&&(o.finiteMarch===undefined||o.finiteMarch===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex"&&!o.autoNetwork)&&(o.base===undefined||o.base===true&&o.kind==="reinforce"&&o.radius===0&&o.target?.type==="hex")&&(o.anywhere===undefined||o.anywhere===true&&o.kind==="attack")&&(o.suggested===undefined||o.suggested===true)&&(o.hungry===undefined||o.hungry===true&&(o.kind==="withdraw"||o.kind==="reinforce"))&&nat(o.createdTurn)&&o.createdTurn<=s.turn&&(o.transportEvidence===undefined||txt(o.transportEvidence)),"Invalid operation");
   assert(Array.isArray(o.members)&&o.members.length&&uniq(o.members.map(x=>x.id))&&o.members.every(x=>txt(x.id)&&s.factions.includes(x.owner)),"Invalid operation participants");
   if(!o.paused)for(let x of o.members){const k=(o.kind==="mobilize"?"site:":"army:")+x.id;assert(!active.has(k),"Participant already assigned to an active operation: "+x.id);active.add(k)}
   if(o.kind==="mobilize"){assert(nat(o.recruits)&&o.recruits>0&&Array.isArray(o.completed)&&uniq(o.completed.map(x=>x.id))&&o.completed.every(x=>o.members.some(m=>m.id===x.id)&&nat(x.quantity)&&x.quantity>0&&x.quantity<=o.recruits&&txt(x.group)&&(x.operation===undefined||txt(x.operation))),"Invalid mobilization");if(o.deployment){const d=o.deployment;assert(d.target&&s.hexes.some(h=>h.id===d.target&&s.rules.terrainCost[h.terrain]!=null)&&Array.isArray(d.requests)&&d.requests.length===o.members.length&&uniq(d.requests.map(q=>q.id))&&d.requests.every(q=>o.members.some(m=>m.id===q.id)&&nat(q.quantity)&&q.quantity>0&&q.quantity<=o.recruits)&&(d.existing===undefined||txt(d.existing))&&o.completed.every(c=>c.quantity===d.requests.find(q=>q.id===c.id)?.quantity&&txt(c.operation)),"Invalid reserve expedition");}}
@@ -37,7 +37,7 @@ function add(w,input){
  assert(uniq(input.ids)&&input.ids.every(id=>by(arr,id)),"Invalid or duplicate selected participant");
  let target=kind==="mobilize"?null:input.target,radius=kind==="mobilize"?0:input.radius;
  if(kind!=="mobilize"){assert(target?.type==="hex"?s.hexes.some(h=>h.id===target.id):target?.type==="group"&&!!by(s.groups,target.id),"Choose a valid objective");assert(!input.ids.includes(target.id)||target.type!=="group","An army cannot reinforce itself");}
- return edit(w,p=>{const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1;while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(input.base===true?{base:true}:{}),...(input.anywhere===true?{anywhere:true}:{}),...(input.suggested===true?{suggested:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
+ return edit(w,p=>{const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1;while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(input.base===true?{base:true}:{}),...(input.anywhere===true?{anywhere:true}:{}),...(input.suggested===true?{suggested:true}:{}),...(input.hungry===true?{hungry:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
 }
 function pause(w,id,value){return edit(w,p=>{let o=by(p.operations,id);assert(o,"Unknown operation");o.paused=!!value;if(o.deployment)for(const child of [o.deployment.existing,...o.completed.map(c=>c.operation)]){const a=by(p.operations,child);if(a&&a.finiteMarch&&(value||a.members.some(m=>by(w.state.groups,m.id)?.hex!==a.target.id)))a.paused=!!value}})}
 function remove(w,id){return edit(w,p=>{const o=by(p.operations,id);assert(o,"Unknown operation");const linked=o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[];p.operations=p.operations.filter(o=>o.id!==id&&!linked.includes(o.id))})}
@@ -84,8 +84,11 @@ function tree(s,g,z){
 }
 function timing(s,g,path,cost){let mp=g.spent,md=g.marchDays,days=0,months=0;for(let i=1;i<path.length;i++){let n=cost(path[i-1],path[i]);if(mp+n>s.rules.movement||md+n>s.rules.monthDays){days+=s.rules.monthDays-md;mp=0;md=0;months++}days+=n;mp+=n;md+=n}return {days,months,rest:s.rules.monthDays-md}}
 function localDepot(s,g){let d=s.sites.find(d=>d.hex===g.hex&&d.stock>0&&supply(s,g.owner,d.owner)&&!S().contacts(s).some(c=>c.hex===g.hex)&&!s.sieges.some(z=>z.site===d.id&&z.status==="active"&&d.owner!==g.owner));return d}
+function gotAway(s,id){for(let i=s.events.length-1;i>=0;i--){const e=s.events[i];if(e.kind==="end-month")return false;if(e.kind==="retreat"&&e.group===id)return true}return false}
 function fullPath(s,g,o){
  let target=targetHex(s,o),z=O.accessDiagnostic(s,g.owner);if(!target||!z.ix.has(target))return {problem:"Objective or reinforcement army no longer exists"};
+ // An enemy army that got away after a meeting stays out of reach until next month: a chase catches it once a month.
+ if(o.kind==="attack"&&o.target.type==="group"&&g.hex!==target&&gotAway(s,o.target.id))return {problem:"The enemy army got away this month. The chase goes on next month.",target};
  const block=blockedGroup(s,g,z);if(block&&o.kind!=="withdraw")return {problem:block,contact:true,target};
  // anywhere: a pursuit that goes on when the enemy crosses a third people's land (set by suggested orders).
  // A hostile army may be attacked wherever it stands; entering a third country still needs passage (z.denied).
@@ -135,7 +138,15 @@ function trainTrim(s,g,p,cost){
 // So does the army sent to build a supply depot for it (base).
 const lands=o=>o.kind==="attack"&&o.radius===0||o.base===true;
 function landsThisMonth(s,g,o,p){return lands(o)&&!p.problem&&!!p.segment?.length&&p.segment.at(-1)===targetHex(s,o)&&g.stock>=S().demand(s,g)*Math.max(0,s.rules.monthDays-g.marchDays)}
+// hungry: an army falling back that nothing can feed where it stands marches on without food, at the engine's price in
+// soldiers, instead of starving on the spot.
 function plan(s,g,o){
+ const p=planFed(s,g,o);if(!o.hungry||!p.path||!/^(Supply gap|Carried food|Movement or carried food)/.test(p.problem??"")||localDepot(s,g)||trainFed(s,g,g.hex,p.foodDays))return p;
+ const segment=[],budget=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays);let spent=0;
+ for(let i=1;i<p.path.length;i++){const c=p.tree.cost(p.path[i-1],p.path[i]);if(c+spent>budget)break;spent+=c;segment.push(p.path[i])}
+ return segment.length?{...p,problem:null,segment,spent,waypoint:p.stage,hungry:true}:p;
+}
+function planFed(s,g,o){
  const f=fullPath(s,g,o),demand=S().demand(s,g),foodDays=demand?Math.floor(g.stock/demand):0;
  if(f.problem||f.arrived||f.retreat)return {...f,foodDays};
  if(!demand)return {...f,problem:"No physical ration-consuming group",foodDays};
@@ -223,7 +234,7 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
      if(p.arrived){push(o,m.id,"At objective "+a.hex);break}
      if(p.retreat){apply(o,{kind:"retreat",group:m.id,to:p.retreat});push(o,m.id,"Retreated to "+p.retreat);if(checkContact())break operations;continue}
      if(p.problem){issues.push(o.name+" · "+m.id+": "+p.problem);break}
-     apply(o,{kind:"march",group:m.id,path:p.segment,...(timed?{depart:t0}:{}),...(o.transportEvidence?{transportEvidence:o.transportEvidence}:{})});if(hooks?.onMarch)current=hooks.onMarch(current,planned,m.id,p);
+     apply(o,{kind:"march",group:m.id,path:p.segment,...(p.hungry?{hungry:true}:{}),...(timed?{depart:t0}:{}),...(o.transportEvidence?{transportEvidence:o.transportEvidence}:{})});if(hooks?.onMarch)current=hooks.onMarch(current,planned,m.id,p);
      let next=by(current.state.groups,m.id);push(o,m.id,"Marched "+p.spent+" MP to "+next.hex+" ("+Math.floor(next.stock/S().demand(current.state,next))+" ration-days remain)");
      if(joining)break;
      if(checkContact()&&capOf&&o.kind==="attack"&&next.hex===targetHex(current.state,o)&&contact.hex===next.hex){joining={op:o.id,hex:next.hex};issues.push("Hostile contact at "+contact.hex+" - resolve battle before continuing");break}
