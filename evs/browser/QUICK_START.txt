@@ -47,12 +47,17 @@ PICK A SIDE (optional)
 - They suggest diplomacy too, a few proposals at a time. A faction facing more
   troops than it can hold off asks an ally to join the war or a neighbour for
   an alliance; one that has lost a third of its land or troops asks for peace.
+  A small people at war that is too weak to attack, and a large one of the same
+  side with troops to spare, offer each other an alliance.
   Approve rolls the dice and shows the answer first. Change opens it on the
   Diplomacy tab; Skip puts it away for six months.
 - A faction only uses what it has scouted itself. It suggests attacking or
   avoiding a reported enemy, defending a threatened settlement, taking an
   undefended one, falling back to food, sending help to an ally closer to the
   enemy, and one offensive at a time.
+- In an ally's war far from its own lands it sends only as many as should win and
+  can be fed. They build their own depots, gather at the last one, where the ally
+  joins them, and then attack together.
 - It judges an enemy by strength, not only by numbers: a veteran counts for
   about two and a half ordinary soldiers, a levy for a third, and a rider for
   two on foot. Every attack it suggests says how good the odds are.
