@@ -152,6 +152,13 @@ says what, with a button that goes there)
    needs that people's leave (Diplomacy). An enemy army that reaches a depot
    nobody guards can take it with its food, or "Burn the stores". In an older
    campaign switch it on with Advanced, Campaign > Orders, "Depots on enemy land".
+   A beaten army with nowhere to fall back slips away to the nearest place its
+   side or an ally holds within a month's march, losing 10% per 100 km on the
+   way, and arrives scattered; with no such place in reach it is taken
+   prisoner. A people with no town left can join an ally, who then feeds and
+   commands its armies until one of its towns is freed; with no ally it can
+   try to retake a town or surrender (army panel). Peoples on suggested
+   orders do this by themselves.
    An army in its own fortress may refuse battle: "Shut the gates". Both sides
    then eat what they have, and Continue goes on around the siege. Storm the
    walls, lift the siege, or wait: after a month without food the defenders
