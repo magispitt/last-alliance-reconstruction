@@ -15,6 +15,10 @@ const STORY={
  "skirmish":"Only the outer troops of the two armies meet.",
  "no-battle":"One side slips away, so there is no battle unless you decide otherwise."
 };
+// Lost Battles refuses a side with under 3 counters, and one whose remnants make no counter at all.
+const THIN=/LB minimum|a side has no ready troops/i;
+// Who takes part in each kind of fight, in plain words.
+const PART={"offensive all vs evasive rearguard":"The pursuer fights with everyone, and the side slipping away only with its rearguard.","vanguard vs vanguard":"Only the leading troops of each side fight.","aware all vs unaware rearguard":"The side that saw the other coming fights with everyone, and the surprised side only with its rearguard.","offensive vanguard vs evasive rearguard":"The pursuer fights with its leading troops, and the side slipping away with its rearguard."};
 const STANCE={offensive:"looking for a fight",defensive:"standing their ground",evasive:"trying to avoid battle"};
 const count=n=>Number(n).toLocaleString("en-CA"),list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
 // How many men a Lost Battles counter stands for in this battle: the scale follows the size of the armies.
@@ -32,7 +36,7 @@ function create(ui,hooks){
  const short=o=>root.EVSMapModel?.shortName?.[o]??o,sideName=owners=>list(owners.map(short));
  const commit=(...a)=>{hooks.commit(...a);top?.scrollIntoView?.({block:"start"})};
  const plain=text=>String(text).replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>names()?.groups.has(id)?army(id):id);
- let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice={SBG:1500,WotR:10000},byHand=false,fight=null,record=null,settledField=false;
+ let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice={SBG:1500,WotR:10000},byHand=false,chosenFor="",fight=null,record=null,settledField=false;
 // Owner 2026-12-23: the game is picked by size. Strategy Battle Game when neither side has more than this many models
 // (1:1, everyone fights), Lost Battles when both sides have enough for 3 counters, War of the Ring between. A War of the
 // Ring side that cannot form one company drops to a Strategy Battle Game skirmish. A game the player picks by hand is kept.
@@ -77,7 +81,7 @@ const SBG_MOST=200;
   let rear=null;if(["rearguard-action","rearguard-envelopment"].includes(cls)&&!b.restricted.length)rear=select(one,"Who is withdrawing?",[["","Choose"],...sides.map(x=>[String(x.side),label[x.side]])]);
   const walls=w.state.sites.some(d=>d.hex===hex&&d.fort>0);
   const troops=[],specials=[],can=P.fieldable(w),fighters=details(one,b.restricted.length||rear?"How many of each troop type fight":"Change who fights");fighters.open=b.restricted.length>0||!!rear;
-  if(b.restricted.length||rear)note(fighters,"In this kind of fight only "+(b.encounter.participants||"part of the army")+" fight. Lower the numbers for the troops that stay behind.");
+  if(b.restricted.length||rear)note(fighters,(PART[b.encounter.participants]??"In this kind of fight only part of each army fights.")+" Lower the numbers for the troops that stay behind.");
   for(const x of sides)for(const g of x.groups){put(fighters,"h4",army(g.id));for(const t of g.troops)troops.push([x.side,t,number(fighters,bare(t.name),t.quantity,t.quantity)]);
    // Heroes, trolls, beasts and engines. Rams have no gate to break in an open battle, so they start at 0.
    for(const t of [...g.heroes,...g.special]){const r=can.get(t.cohort),start=r?.kind==="ram"&&!walls?0:t.quantity;if(r)specials.push([x.side,t,number(fighters,bare(t.name),start,t.quantity),g.heroes.includes(t),start])}}
@@ -94,7 +98,10 @@ const SBG_MOST=200;
   if(small){rec="SBG";why="Strategy Battle Game: neither side has more than "+SBG_MOST+" models, so everyone fights."}
   else{try{thin=lbThin(hex,troops.map(([side,t])=>({side,lotId:t.lot,quantity:t.quantity})),muster?.checked??false)}catch{thin=true}
    rec=thin?"WotR":"LB";if(thin)why="War of the Ring: a side has more than "+SBG_MOST+" models, but one side has too few soldiers for 3 Lost Battles counters."}
-  if(why)note(two,why+" (suggested)");if(!GAMES[system]){system=rec;byHand=false}
+  if(why)note(two,why+" (suggested)");
+  // A game chosen for one meeting says nothing about the next, which starts on its own suggestion.
+  const meeting=hex+"|"+w.state.turn+"|"+e.sides.flatMap(x=>x.groups).join();if(chosenFor!==meeting&&!again)system=null;chosenFor=meeting;
+  if(!GAMES[system]){system=rec;byHand=false}
   const limitFor=k=>k==="SBG"&&small?0:pointsChoice[k]??0;
   const pick=select(two,"Game",Object.entries(GAMES).map(([k,v])=>[k,v+(k===rec?" (suggested)":"")]),system),about=note(two,GAME_NOTES[system]);
   // SBG and WotR are played 1:1 (owner, 2026-12-23). A points limit fields a detachment of each side, in the same proportions, instead of the whole armies.
@@ -131,7 +138,8 @@ const SBG_MOST=200;
  // Armies that joined for the battle are named one by one, since they part again as soon as they have fallen back.
  function moved(a,b){
   const joined=new Map();for(const x of root.EVSPlay.regroup(b).parted)joined.set(x.from,[...(joined.get(x.from)??[]),x.id]);
-  return b.state.events.slice(a.state.events.length).filter(e=>e.kind==="retreat").map(e=>{const ids=[e.group,...(joined.get(e.group)??[])];return armies(ids)+(ids.length>1?" fall back to ":" falls back to ")+place(e.to)+" and "+(ids.length>1?"their":"its")+" orders are paused."}).join(" ")}
+  const by=new Map();for(const e of b.state.events.slice(a.state.events.length))if(e.kind==="retreat")by.set(e.to,[...(by.get(e.to)??[]),e.group,...(joined.get(e.group)??[])]);
+  return [...by].map(([to,ids])=>armies(ids)+(ids.length>1?" fall back to ":" falls back to ")+place(to)+" and "+(ids.length>1?"their":"its")+" orders are paused.").join(" ")}
  // Specialists within the ranks have no counters of their own.
  // The points limit applies to each side by itself (owner 2026-12-23), so a small side is never cut for its enemy's size;
  // the table odds are then kinder to it than the campaign's, and the setup says so.
@@ -142,12 +150,12 @@ const SBG_MOST=200;
  // Whether Lost Battles would refuse these troops for want of 3 counters a side, checked the way setup does it.
  function lbThin(hex,picks,muster){const P=root.EVSPlay,lp=lbPicks(picks),same=x=>!x.request&&x.exceptions.some(e=>/same source|one source/.test(e))||x.assets?.skipped.some(e=>/same source/.test(e.reason));
   let x=P.brief(w,hex,{system:"LB",muster,picks:null});if(same(x)){const j=join(hex,x,lp,false);x=P.brief(j.next,hex,{system:"LB",muster,picks:j.picks})}
-  return !x.request&&x.exceptions.some(e=>/LB minimum/.test(e))}
+  return !x.request&&x.exceptions.some(e=>THIN.test(e))}
  function setup(hex,picks,limited,muster,rearguardSide,label,specials=[],points=0,share=null,keep=new Map(),why=""){let over="",odds="";
   if(system==="LB")picks=lbPicks(picks);
   const {C,ledger,refs}=ctx();let from=w,joined="",b=root.EVSPlay.brief(w,hex,{system,muster,picks:limited?picks:null,rearguardSide,specials});
   if(!b.request&&b.exceptions.some(x=>/same source|one source/.test(x))||b.assets?.skipped.some(x=>/same source/.test(x.reason))){const j=join(hex,b,picks,limited);from=j.next;joined=j.text;b=root.EVSPlay.brief(from,hex,{system,muster,picks:j.picks,rearguardSide,specials})}
-  if(!b.request&&b.exceptions.some(x=>/LB minimum/.test(x)))throw Error("Lost Battles needs enough ready soldiers on each side for 3 counters, and one side has too few. Play War of the Ring or Strategy Battle Game instead.");
+  if(!b.request&&b.exceptions.some(x=>THIN.test(x)))throw Error("Lost Battles needs enough ready soldiers on each side for 3 counters, and one side has too few. Play War of the Ring or Strategy Battle Game instead.");
   if(!b.request)throw Error(plain(b.exceptions.at(-1)??"these armies cannot be set up automatically")+" Use More options.");
   const q=C.battleOrder(from,ledger,refs,b.request.request,b.request.groups,b.request.componentGroups,b.request.musterEvidence),id=q.manifest.battleId;let next=C.startDraft(q.trial,id),skipped=[];
   if(system!=="LB"){const plan=autoPlan(q.manifest,"main",next.state.roster);if(![0,1].every(s=>plan.plan.some(l=>q.manifest.components.find(c=>c.id===l.members[0].componentId)?.side===s))){if(system==="WotR"&&!byHand){system="SBG";return setup(hex,picks,limited,muster,rearguardSide,label,specials,points&&(pointsChoice.SBG??points),null,keep,"Strategy Battle Game instead of War of the Ring: one side has no troops War of the Ring can field.")}throw Error("There is no "+GAMES[system]+" entry for the troops on one side. Pick another game, or build the roster under More options.")}

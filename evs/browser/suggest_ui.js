@@ -11,8 +11,9 @@ function create(host,ctx){
  const btn=(text,fn,cls)=>{const b=node("button",text,cls);b.type="button";b.disabled=locked;b.addEventListener("click",()=>{try{fn()}catch(e){ctx.message("Error: "+e.message)}});return b};
  const names=()=>{const m=ctx.model();return {army:m.armyName,place:m.placeName}};
  // The list is worked out a couple of seconds at a time, so the page stays usable while many factions think.
+ // Each part puts the earlier message back, because the next one only follows while the Campaign tab is open.
  function work(){
-  waiting=true;const go=()=>{waiting=false;if(!w||locked||G.ready(w))return;const was=ctx.status(),left=G.waitingFor(w);try{ctx.busy((left.length===1?left[0]+" is weighing its options.":left.length+" factions are weighing their options, "+left[0]+" next.")+" This can take up to half a minute.",()=>{G.work(w,names());if(G.ready(w))ctx.message(settled)})}catch(e){ctx.message("Error: "+e.message)}
+  waiting=true;const go=()=>{waiting=false;if(!w||locked||ctx.hidden?.()||G.ready(w))return;const was=ctx.status(),left=G.waitingFor(w);try{ctx.busy((left.length===1?left[0]+" is weighing its options.":left.length+" factions are weighing their options, "+left[0]+" next.")+" This can take up to half a minute.",()=>{G.work(w,names());ctx.message(settled)})}catch(e){ctx.message("Error: "+e.message)}
    if(!/weighing/.test(was))settled=was};
   if(typeof root.setTimeout==="function")root.setTimeout(go,0);else go();
  }
