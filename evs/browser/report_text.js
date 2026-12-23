@@ -15,7 +15,7 @@ function days(s,g){const d=E.context().S.demand(s,g);return d>0?Math.floor(g.sto
 const soldiers=(s,g)=>{const c=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));return s.roster.lots.reduce((n,l)=>n+(l.place==="group:"+g.id&&l.status==="ready"&&c.get(l.cohortId)==="personnel"?l.quantity:0),0)};
 // The orders and movements between two states of the same campaign.
 // quiet: factions not played by hand; their marches are counted, not told. busy: armies the report already places.
-function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[],told=false}={}){
+function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[],told=false}={}){
  const s=b.state,n=names(b,model),had=names(a,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),freed=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
  for(const e of s.events.slice(a.state.events.length)){
   if(e.kind==="march")marched.set(e.group,e);
@@ -35,7 +35,7 @@ function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[],told=fa
   else if(e.kind==="landing")for(const x of e.landings){const g=s.groups.find(g=>g.id===x.group);if(g)other.push(n.army(g.id)+(x.assault?" attacks from the sea at ":" landed at ")+n.place(sites.get(x.at)?.hex)+" with "+plural(soldiers(s,g),"soldier")+" and food for "+days(s,g)+" days.")}
   else if(e.kind==="unload")other.push(n.army(e.group)+" stored "+count(e.quantity)+" food at the depot.");
   else if(e.kind==="aid")other.push("Allied food is on its way.");
-  else if(e.kind==="retreat")other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".");
+  else if(e.kind==="retreat"){if(!fell.includes(n.army(e.group)+" falls back to "))other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".")}
   else if(e.kind==="scatter")other.push(n.army(e.group)+" had nowhere to fall back. Its survivors slip away to "+n.place(e.to)+", and some are lost on the way.");
   else if(e.kind==="capitulate"){if(!told)other.push(had.army(e.group)+" surrenders to "+had.army(e.to)+". Its soldiers are prisoners until a peace.")}
   else if(e.kind==="join-ally"){const f=before.get(e.group)?.owner;if(!told&&f)other.push(e.ally?"The armies of "+short(f)+" join "+short(e.ally)+", which feeds and commands them.":"The armies of "+short(f)+" are their own again.")}
@@ -98,11 +98,16 @@ function dropped(r,n,skip=()=>false){
   const k=d.name+"|"+d.owner+"|"+why,x=by.get(k)??{name:d.name,why,ids:new Set()};d.ids.forEach(id=>x.ids.add(id));by.set(k,x)}
  return cap([...by.values()].map(x=>"Suggested order dropped: "+x.name+" ("+group([...x.ids].map(n.army))+"), because "+x.why+"."),"dropped order");
 }
+// An army nobody of which can fight may be caught and fall back several times in a season: that is one sentence.
+function condensed(fights){
+ const out=[],by=new Map();for(const x of fights){const m=/^The armies at .+? met, but .+? had nobody fit to fight\. (.+?) falls back to (.+?) and its orders are paused\.$/.exec(x);
+  if(!m){out.push(x);continue}const was=by.get(m[1]);if(was){was.n++;out[was.at]=m[1]+" was caught "+was.n+" times with nobody fit to fight, and fell back to "+m[2]+"."}else{by.set(m[1],{n:1,at:out.length});out.push(x)}}
+ return out}
 // What Continue did, or why it stopped.
 function run(a,r,model){
  const b=r.next,k=r.event.kind,n=names(b,model),lines=[],arrived=[],busy=[];
  // Small fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
- if(r.fights?.length){lines.push(...cap(r.fights.map(x=>x.replace(/\n/g," ")),"small fight"));if(r.fights.some(x=>/estimated, not played/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
+ if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," "))),"small fight"));if(r.fights.some(x=>/estimated, not played/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
  // Playing a side: what the others did is in the full log. With every side suggesting, or none, all of it is told.
  const on=root.EVSSuggest?.handed(b)??[],quiet=new Set(on.length&&b.state.groups.some(g=>!on.includes(g.owner))?on:[]);
  if(k==="contact"){arrived.push(...b.state.groups.filter(g=>g.hex===r.contact.hex).map(g=>g.id));lines.push(...meetings(b,model,r.contact.hex),"Decide how the battle is fought on the battle desk.")}
@@ -126,7 +131,7 @@ function run(a,r,model){
  // An order the player approved for them is accounted for; one they gave without asking is not.
  lines.push(...dropped(r,n,id=>!!root.EVSSuggestUI?.unasked?.()&&quiet.has(b.state.groups.find(g=>g.id===id)?.owner)));
  const going=k==="arrival"||k==="contact"?[]:underWay(b,model,quiet,busy);
- const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy,told:k==="townless"}));
+ const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy,fell:(r.fights??[]).join(" "),told:k==="townless"}));
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
 }
 root.EVSReport=Object.freeze({order,run,changes,group});

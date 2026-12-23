@@ -39,6 +39,8 @@ t("on the way, a small fight is settled and told as an estimate",()=>{
 t("an army with nobody fit to fight falls back without a battle",()=>{
  const x=met(60,60);w={...x,state:{...x.state,roster:{...x.state.roster,lots:x.state.roster.lots.map(l=>l.place==="group:"+lindon&&l.status==="ready"?{...l,status:"regrouping"}:l)}}};
  const go=show().find(y=>y.id==="battle-unfit");assert.equal(go.textContent,"Lindon falls back");const before=w,away=guide.unattended(w,hex);assert.match(away.text,/Lindon had nobody fit to fight/);assert.equal(P.contacts(away.next).length,0);
+ // Caught three times on the way, it is told in one sentence.
+ const run={next:away.next,months:1,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[away.text,away.text,away.text]},text=root.EVSReport.run(before,run,root.EVSMapModel.make(before,S));assert.match(text,/was caught 3 times with nobody fit to fight/);assert.equal(text.match(/Lindon army/g).length,1);
  go.click();assert.equal(P.contacts(w).length,0);assert.equal(people(w,"Lindon"),people(before,"Lindon"));assert.equal(w.state.roster.battles.length,0)});
 t("a loser with nowhere to fall back is told apart from one still on the field",()=>{
  const far={...opening,state:{...met(60,60).state,permissions:opening.state.permissions}},x=P.settleEncounter(far,hex,{override:{id:"pitched-battle"},reason:"Both sides fight"}).next;
