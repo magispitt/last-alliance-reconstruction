@@ -1,6 +1,15 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82r** — `evs/releases/EVS-v82r-offline.zip`
+**Current release: v82s** — `evs/releases/EVS-v82s-offline.zip`
+- sha256 `d9b297213bde8385a39c6c2cc06c62c6384fa2189c0121a0461a2ef00a880f1b`
+- built from 2f34657
+- PR 105: after a skirmish the battle desk shows its losses and offers another skirmish, the main battle in Lost Battles, or sending one side back.
+- PR 106: default points limits are 1,500 for SBG and 10,000 for WotR.
+- PR 108: both sides always send the same share of their troops. A side too small for Lost Battles or War of the Ring drops the battle to a smaller game, and the setup says why.
+- PRs 103 and 107: suggested offensives gather enough strength first and hold what they take; a town freed from the enemy goes back to the ally who held it when the war began; the Númenórean relief can fight its way ashore.
+- Known problem: a save from about seven years into the war takes about a minute to load.
+
+**Previous release: v82r** — `evs/releases/EVS-v82r-offline.zip`
 - sha256 `96f12471cc13feb7b2c781372cda7c4f3e4ae290b570837214c11b477e5fb19c`
 - built from b5ee243
 - PR 102: uneven battles set up properly. SBG and WotR detachments come in whole models and companies, no side fields less than a quarter of the points limit, and Lost Battles is suggested only when both sides can field 3 counters.
