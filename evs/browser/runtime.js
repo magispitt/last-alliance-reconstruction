@@ -28,8 +28,8 @@
    SBGIndependent:source("v46b_sbg_independent_points.csv"),WotRIndependent:source("v46a_wotr_independent_points.csv")});
   context={C,S,P,O,ledger,refs,source};return context;
  }
- const OPENINGS=["v81a","p02e-v1","p02f-v1","p02f-v2","p02f-v3","p02f-v4","p02f-v5"];
- function build(choice){const {C,O,ledger,refs}=init();if(!OPENINGS.includes(choice))throw Error("Unknown opening");const opening=choice==="p02e-v1"?modules["evs_opening_p02e.cjs"]:choice==="p02f-v1"?modules["evs_opening_p02f.cjs"]:choice==="p02f-v2"?modules["evs_opening_p02f_v2.cjs"]:choice==="p02f-v3"?modules["evs_opening_p02f_v3.cjs"]:choice==="p02f-v4"?modules["evs_opening_p02f_v4.cjs"]:choice==="p02f-v5"?modules["evs_opening_p02f_v5.cjs"]:O;return opening.opening(ledger,refs,source)}
+ const OPENINGS=["v81a","p02e-v1","p02f-v1","p02f-v2","p02f-v3","p02f-v4","p02f-v5","p02f-v6"];
+ function build(choice){const {C,O,ledger,refs}=init();if(!OPENINGS.includes(choice))throw Error("Unknown opening");const opening=choice==="p02e-v1"?modules["evs_opening_p02e.cjs"]:choice==="p02f-v1"?modules["evs_opening_p02f.cjs"]:choice==="p02f-v2"?modules["evs_opening_p02f_v2.cjs"]:choice==="p02f-v3"?modules["evs_opening_p02f_v3.cjs"]:choice==="p02f-v4"?modules["evs_opening_p02f_v4.cjs"]:choice==="p02f-v5"?modules["evs_opening_p02f_v5.cjs"]:choice==="p02f-v6"?modules["evs_opening_p02f_v6.cjs"]:O;return opening.opening(ledger,refs,source)}
  // P17 compact saves name their opening and carry signatures instead of copying the whole map.
  // Two independent 32-bit FNV-1a passes: tamper-evident fingerprints, not a secret key.
  function sig(text){let a=0x811c9dc5,b=0x9747b28c;for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c^(i&255),16777619)}return (a>>>0).toString(36)+"-"+(b>>>0).toString(36)+"-"+text.length.toString(36)}

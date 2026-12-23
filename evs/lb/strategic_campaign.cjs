@@ -1,6 +1,6 @@
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs"),Military=require("./economic_allocation_p02e.cjs");
+const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs"),Military=require("./economic_allocation_p02e.cjs"),Grades=require("./troop_grades.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 // Gameplay parameter (owner choice, 2026-12): each day marched without food costs this many times the readiness an
@@ -540,7 +540,7 @@ function applyOrder(s,ledger,refs,e){
   const holder=e.returnTo??g.owner;changeHands(t,d.hex,holder);d.owner=holder;for(const x of t.groups)if(x.owner===holder&&x.command)delete x.command;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
  }
  case "battle":{
-  live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
+  live();let m=U.buildManifest(Grades.forCampaign(ledger,t),e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
   let gs=e.groups.map(getG);ok(gs.every(g=>released(t,g.owner)&&g.hex===m.location&&present(t,g)&&e.sides.flat().includes(g.owner))&&e.sides.every(a=>gs.some(g=>a.includes(g.owner)))&&e.sides[0].every(a=>e.sides[1].every(b=>hostile(t,a,b))),"battle groups must be co-located and opposing");
   let locations={},owners=e.owners??{};for(let c of m.components){let g=G(t,e.componentGroups?.[c.id]);ok(g&&gs.includes(g)&&g.owner===(owners[c.id]??c.faction)&&e.sides[c.side].includes(g.owner),"explicit component-to-local-group assignment required");locations[c.id]=groupPlace(g.id)}
   ok(Object.keys(e.componentGroups??{}).length===m.components.length&&gs.every(g=>Object.values(locations).includes(groupPlace(g.id))),"unused group or component assignment");

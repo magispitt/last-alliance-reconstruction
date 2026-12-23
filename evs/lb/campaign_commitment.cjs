@@ -1,4 +1,5 @@
 "use strict";
+const G=require("./troop_grades.cjs");
 function buildCampaign(){
  const ok=(v,m)=>{if(!v)throw Error(m)},int=n=>Number.isSafeInteger(n)&&n>=0,clone=x=>JSON.parse(JSON.stringify(x));
  const statuses=["ready","committed","regrouping","wounded","captured","missing","unassessed","disabled","dead"];
@@ -9,7 +10,7 @@ function buildCampaign(){
   ok(int(day)&&typeof assumption==="string"&&assumption.trim(),"explicit baseline readiness assumption required");
   let stocks=[];for(let f of source.factions)for(let g of Object.values(f.sourceGroups)){
    ok(Object.values(g.quality).reduce((n,x)=>n+x,0)===g.quantity,"quality partition mismatch");
-   for(let [q,n] of Object.entries(g.quality)){ok(int(n)&&["V","A","L"].includes(q)&&["HI","LI","AR","HO","PH","LE","HC","LC","CA"].includes(g.role),"unsupported ordinary profile");if(n)stocks.push({id:JSON.stringify([f.faction,g.id,q+g.role]),faction:f.faction,profile:g.id,code:q+g.role,input:n,counts:{...empty(),ready:n},sourceRows:g.sourceRows,sourceScope:"source rows pooled before quality partition; no row-level quality inference"})}
+   for(let [q,n] of Object.entries(g.quality)){ok(int(n)&&["V","A","L"].includes(q)&&["HI","LI","AR","HO","PH","LE","HC","LC","CA"].includes(g.role),"unsupported ordinary profile");if(n)stocks.push({id:JSON.stringify([f.faction,g.id,q+g.role]),faction:f.faction,profile:g.id,code:G.code(source,g.id,q,g.role),input:n,counts:{...empty(),ready:n},sourceRows:g.sourceRows,sourceScope:"source rows pooled before quality partition; no row-level quality inference"})}
   }
   ok(stocks.reduce((n,r)=>n+r.input,0)===source.auditSum.ordinaryPeople,"ordinary establishment mismatch");
   let s={schema:"EVS campaign commitment research v1",day,assumption,stocks,battles:[],events:[],excluded:{...source.auditSum,ordinaryPeople:0},notes:["Ready is an explicit scenario baseline, not proof of historical mobilisation or fit mounts.","Only conventional personnel tracked; native special packages, named heroes, mounts, engines and independent creatures remain outside this ledger.","No location or allegiance inferred from faction name."]};validate(s);return s

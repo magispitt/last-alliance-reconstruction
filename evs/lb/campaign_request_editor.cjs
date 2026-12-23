@@ -1,7 +1,7 @@
 "use strict";
 // Structured advanced source request editor. All data is still checked by
 // the authoritative tactical manifest builder; no automatic asset creation.
-const K=require("./campaign_commitment.cjs"),U=require("./unified_roster.cjs"),C=require("./campaign_player.cjs");
+const K=require("./campaign_commitment.cjs"),U=require("./unified_roster.cjs"),C=require("./campaign_player.cjs"),Grades=require("./troop_grades.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},badKey=k=>["__proto__","prototype","constructor"].includes(k);
 function skeleton(system,id,day,hex){
  const base={system,id,day,location:hex,ordinary:[],specialCommitments:[],specialAllocations:[],options:{embeddedLinks:{},draftTeams:{},escortLinks:{},handoffGroups:{},handoffLinks:{}}};
@@ -23,6 +23,7 @@ function fillCounters(ledger,request){let x=cp(request),a=allocation(ledger,x),o
  if(x.specialRequest)x.specialRequest.M=x.scale.M;
  x.config.units=[...a.units.map(u=>{let prior=old.find(o=>o.id===u.id&&o.code===u.code&&o.side===u.side);return prior?{...u,zone:prior.zone??null,facing:prior.facing??null}:u}),...old.filter(u=>specialTargets.has(u.id)&&!a.units.some(a=>a.id===u.id))];return x}
 function edit(initial,w,ledger,io,ui){
+ ledger=Grades.forCampaign(ledger,w.state);
  let root=cp(initial);const {pick,text,ask,yes,say}=ui,opts=(p,a,label)=>pick(p,a,label),hex=root.system==="LB"?root.reservation.location:root.location,local=C.lots(w,{status:"ready"}).filter(l=>l.place?.startsWith("group:")&&w.state.groups.some(g=>g.id===l.place.slice(6)&&g.hex===hex));
  function catalogIds(){let a=[];for(let l of local){for(let [id,kind] of [[l.cohort.stockId,"source stock"],[l.cohort.roleStockId,"embedded role"]])if(id&&!a.some(x=>x.id===id))a.push({id,description:kind+" | "+l.cohort.profile+" "+l.cohort.label+" | "+l.owner+" | "+l.place})}return a}
  function stock(){return opts("Local source identity",catalogIds(),x=>x.description+" | "+x.id).id}
