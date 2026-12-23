@@ -61,6 +61,16 @@ t("an offensive waits a few days' march from its goal until most of it is up, th
  const alone=go({},true);assert.ok(alone[0]>=6,alone.join());assert.ok(go({},false)[0]<6);
  const all=go({[three[1]]:near,[three[2]]:near},true);assert.ok(Math.min(...all)<6,all.join())});
 
+t("a town that yields much of the force's food is taken first where the food at hand would not last at the goal",()=>{
+ // Three armies have come through on their own, near Ost-in-Edhil; the richer town lies eight hexes further on, and
+ // both garrisons are known to be small.
+ const three=ids(F).slice(-3),[one,two]=ids("Eregion"),away=[...ids("Eregion").slice(2),...ids("Lindon")],garrison={[one]:town,[two]:"81,11"};
+ const w=seen(open(place(opening,{...Object.fromEntries(three.map(id=>[id,"72,29"])),...garrison,...Object.fromEntries(away.map(id=>[id,"13,27"]))}),F),F,garrison,"601-3,000");
+ const busy=C.add(w,{name:"Elsewhere",kind:"reinforce",ids:ids(F).slice(0,-3),target:{type:"hex",id:"128,24"},radius:0,autoLoad:true,transportEvidence:"fixture"}),x=list(busy,F).find(x=>x.kind==="offensive"||x.kind==="road");
+ assert.equal(x?.to,"81,11");assert.match(x.why,/Its fields can feed much of the force for the attack on 76,19 afterwards/);
+ // Where captured towns yield nothing, the nearer goal comes first.
+ const none={...busy,state:{...busy.state,military:{...busy.state.military,captured:{...busy.state.military.captured,permille:0}}}};assert.equal(list(none,F).find(x=>["offensive","road"].includes(x.kind))?.title,"March on "+town)});
+
 t("a second wave does not go on alone",()=>{
  const wave=ids(F).slice(0,2),v=C.add(open(opening,F),{name:"Follow the offensive to "+town,kind:"attack",ids:wave,target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"}),both=C.add(v,{name:"March on "+town,kind:"attack",ids:ids(F).slice(2,6),target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"});
  const busy=w=>{const x=list(w,F);return x.some(x=>x.ids.some(id=>wave.includes(id)))};assert.ok(busy(v));assert.ok(!busy(both))});
