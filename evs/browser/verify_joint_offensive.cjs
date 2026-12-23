@@ -14,6 +14,8 @@ const talk=(w,f)=>G.list(G.hand(w,f,true),names,{all:true}).filter(x=>x.faction=
 t("a people too weak to attack alone and a larger one with troops to spare find each other, nobody else",()=>{
  const x=talk(base,ORCS)[0];assert.deepEqual([x.request,x.b],["alliance",FAR]);assert.match(x.why,/not strong enough to take .* by itself/);
  const y=talk(base,FAR)[0];assert.equal(y.request,"alliance");assert.match(y.why,/larger and has troops to spare/);
+ // When both follow their suggestions, only the larger one asks: its odds are better.
+ assert.deepEqual(G.list(G.hand(G.hand(base,FAR,true),ORCS,true),names,{all:true}).filter(x=>x.kind==="talk").map(x=>x.faction),[FAR]);
  for(const f of ["Mordor","Lindon","Dorwinion"])assert.deepEqual(talk(base,f),[],f)});
 t("once allied, the weaker one asks it into the war; after that nothing more is asked",()=>{
  const w=relate(base,FAR,ORCS,"allied"),x=talk(w,ORCS)[0];assert.deepEqual([x.request,x.b,x.opponent],["join-war",FAR,DWARVES]);

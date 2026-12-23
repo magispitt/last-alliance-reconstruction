@@ -75,6 +75,7 @@ function build(w,faction,{foes,guard,tooHard=()=>null,unhurried=()=>false,names,
    const x=offer(ally?"join-war":"alliance",b,ally?goal.owner:null,["shared-interest",...(give?["credible-protection"]:far<=POLICY.sharedHexes?["shared-threat"]:["distant-war"]),...betrayed(b)].slice(0,3),goal.owner,POLICY.callChance);if(!x)continue;
    x.why=give?b+" is on the same side, at war, and not strong enough to take "+names.place(goal.hex)+" from "+goal.owner+" by itself. "+faction+" is larger and has troops to spare. An ally can later join the war."
     :faction+" is not strong enough to take "+names.place(goal.hex)+" from "+goal.owner+" by itself. "+b+" is "+(ally?"an ally not yet in this war":"larger, on the same side, and has troops to spare")+"."+(ally?"":" An ally can later be asked to join the war.");
+   if(help&&!ally)x.unless=b; // where that one follows its suggestions too, it makes the offer, with better odds
    rows.push({x,ally,far})}
   const score=c=>c.yes*2+c.limited;rows.sort((a,b)=>b.ally-a.ally||score(b.x.chance)-score(a.x.chance)||a.far-b.far||a.x.b.localeCompare(b.x.b));return rows.length?finish(rows[0].x):[]}
  // 1. Losing: peace, leaving the enemy what it has taken.

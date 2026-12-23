@@ -241,12 +241,17 @@ function build(w,faction,names){
   try{E.order(w,order)}catch{continue}
   push({kind:"take",key:(siege?"siege:":"capture:")+d.id,ids:st.armies.map(a=>a.id),to:d.hex,order,against:d.owner,title:(siege?"Besiege ":"Take ")+names.place(d.hex),why:who(st.armies)+" ("+troops(st.armies)+") "+(siege?"stand before its walls.":"hold the ground and nobody defends it.")+(S().freedFor(s,faction,d)?" Once taken, it goes back to "+S().freedFor(s,faction,d)+", who held it when the war began.":"")});return true}
   return false};
+ // The enemy place an army's order leads toward: an attack, the road there, or the gathering before it.
+ const hostileTo=s.sites.filter(d=>rel(s,faction,d.owner)==="hostile").map(d=>d.hex),toward=a=>a.op?.target.type!=="hex"?null:a.op.kind==="attack"?a.op.target.id:hostileTo.find(h=>a.op.name===ROAD+"toward "+names.place(h)||a.op.name.startsWith(GATHER+names.place(h)+" at "))??null;
+ // An ally on its way to join this force before a common attack is waited for, a few months at most.
+ const awaited=(hex,goal=null)=>friends.some(b=>b.op?.name.startsWith(GATHER)&&b.op.target.id!==b.hex&&near(b.op.target.id,hex)<=2&&s.turn-b.op.createdTurn<=POLICY.stallMonths&&lately(s,b)&&(h=>h&&(!goal||h===goal))(toward(b)));
  // 1. Reported enemies close to an army: attack, or fall back. An undefended enemy settlement it stands in comes first.
  for(const st of stacks(free())){
   const f=foes.find(f=>near(f.hex,st.hex)<=POLICY.threatHexes&&f.people>0);if(!f)continue;
   const seen=f.owner+" "+(f.exact?"at ":"near ")+names.place(f.hex)+", "+people(f.people);
   const engaged=st.armies.some(a=>a.op?.kind==="attack"&&(!halted.has(a.id)||f.ids.includes(a.op.target.id))); // an offensive is not broken up to chase someone, nor a chase that got nowhere begun again
   if(f.might<(st.might+beside(st.hex))*POLICY.odds&&take(st))continue;
+  if(f.might<st.might*POLICY.odds&&awaited(st.hex))continue;
   const road=way(s,faction,st.hex,f.hex),fed=!!road&&!st.armies.some(a=>dead.get(a.id)?.target.id===f.lead)&&st.armies.every(a=>a.g.stock>=S().demand(s,a.g)*road.route.cost);
   if(fed&&st.might>=f.might*POLICY.odds&&f.age<=R().POLICY.refreshDays){if(engaged)continue;
    // As many as it takes to win clearly; the others stay with the main force.
@@ -323,7 +328,6 @@ function build(w,faction,names){
  // A distant goal in a war that an ally stands much closer to: this people only joins in.
  const gapTo=(f,hex)=>Math.min(Infinity,...s.sites.filter(d=>d.owner===f&&(d.production??0)>0).map(d=>near(d.hex,hex))),jointFor=(f,hex)=>{const owner=s.sites.find(d=>d.hex===hex&&rel(s,f,d.owner)==="hostile")?.owner;
   return owner?s.factions.filter(x=>x!==f&&rel(s,f,x)==="allied"&&rel(s,x,owner)==="hostile"&&gapTo(x,hex)+POLICY.supportHexes<=gapTo(f,hex)).sort((a,b)=>gapTo(a,hex)-gapTo(b,hex)||a.localeCompare(b))[0]??null:null},joint=(hex,days)=>days>POLICY.jointDays?jointFor(faction,hex):null;
- const hostileTo=s.sites.filter(d=>rel(s,faction,d.owner)==="hostile").map(d=>d.hex),toward=a=>a.op?.target.type!=="hex"?null:a.op.kind==="attack"?a.op.target.id:hostileTo.find(h=>a.op.name===ROAD+"toward "+names.place(h)||a.op.name.startsWith(GATHER+names.place(h)+" at "))??null;
  let joining=all.some(a=>{const h=toward(a);return h&&!!joint(h,Infinity)});
  // 5. One offensive at a time against the nearest enemy settlement, from the strongest idle stack, leaving a home guard.
  const builders=all.filter(a=>a.op?.base),planned=[...new Set(builders.map(a=>a.op.target.id))].filter(h=>!s.sites.some(d=>d.hex===h));
@@ -344,8 +348,8 @@ function build(w,faction,names){
  if(!out.some(x=>["attack","withdraw","defend","take"].includes(x.kind)&&!small(x))&&!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&!chasing.has(a.id))){
   const camp=friends.map(a=>({a,h:toward(a)})).filter(x=>x.h&&near(x.a.hex,x.h)<=POLICY.supportHexes*2),there=friends.filter(a=>!a.op);
   for(const h of hostileTo){
-   // The builders of its road count once all of them are in place.
-   const crews=camp.filter(x=>x.h===h&&x.a.op.base),going=camp.filter(x=>x.h===h&&(!x.a.op.base||crews.every(y=>y.a.hex===y.a.op.target.id))).sort((x,y)=>!!x.a.op.base-!!y.a.op.base||near(x.a.op.target.id,h)-near(y.a.op.target.id,h)||x.a.id.localeCompare(y.a.id)),gathering=going.some(x=>x.a.op.kind==="attack")?[]:going,partner=(going[0]?.a??null)?.g.owner??null;
+   // The builders of its road count once its last depot stands and none of them is further from its place than this people is from there.
+   const crews=camp.filter(x=>x.h===h&&x.a.op.base),last=crews.map(y=>y.a.op.target.id).sort((a,b)=>near(a,h)-near(b,h)||a.localeCompare(b))[0],mineTo=last?Math.min(...all.map(a=>near(a.hex,last))):0,going=camp.filter(x=>x.h===h&&(!x.a.op.base||s.sites.some(d=>d.hex===last)&&crews.every(y=>near(y.a.hex,y.a.op.target.id)<=mineTo))).sort((x,y)=>!!x.a.op.base-!!y.a.op.base||near(x.a.op.target.id,h)-near(y.a.op.target.id,h)||x.a.id.localeCompare(y.a.id)),gathering=going.some(x=>x.a.op.kind==="attack")?[]:going,partner=(going[0]?.a??null)?.g.owner??null;
    const beside=!partner&&all.filter(a=>!a.op&&!used.has(a.id)&&near(a.hex,h)<=POLICY.supportHexes&&!homes.some(d=>d.owner===faction&&d.hex===a.hex)&&there.some(b=>near(a.hex,b.hex)<=2&&jointFor(b.g.owner,h)));
    if(!partner&&!beside.length)continue;
    if(beside.length){push({kind:"offensive",key:"offensive:"+h,ids:beside.map(a=>a.id),to:h,against:s.sites.find(d=>d.hex===h&&rel(s,faction,d.owner)==="hostile").owner,passage:way(s,faction,beside[0].hex,h)?.passage??[],days:way(s,faction,beside[0].hex,h)?.route.cost??0,title:"March on "+names.place(h),why:who(beside)+" ("+troops(beside)+") go"+(beside.length>1?"":"es")+" with the allies gathered at "+names.place(beside[0].hex)+"."});break}
@@ -392,7 +396,7 @@ function build(w,faction,names){
    const posts=new Set(sent.filter(a=>a.op).map(a=>a.op.target.id)),rally=s.sites.filter(d=>(posts.has(d.hex)||homes.includes(d))&&d.hex!==goal.hex&&near(d.hex,goal.hex)<=POLICY.supportHexes&&safe(d.hex)).sort((a,b)=>near(a.hex,goal.hex)-near(b.hex,goal.hex)||a.hex.localeCompare(b.hex)).find(d=>(L.outlook(w,pick.map(a=>a.id),d.hex)?.months??0)>=1);
    const away=rally?pick.filter(a=>near(a.hex,rally.hex)>2):[];
    if(away.length){push({kind:"gather",key:"gather:"+goal.hex+":"+rally.hex,ids:away.map(a=>a.id),to:rally.hex,passage:goal.way.passage,title:GATHER+name+" at "+names.place(rally.hex),why:strength()+" "+who(away)+" come"+(away.length>1?"":"s")+" up to the last depot, so that the whole force marches as one."});return true}
-   if(!rally)return sent.length>0;
+   if(!rally)return sent.length>0;if(awaited(rally.hex,goal.hex))return true;
    push({kind:"offensive",key:"offensive:"+goal.hex,ids:pick.map(a=>a.id),to:goal.hex,passage:goal.way.passage,days:way(s,faction,rally.hex,goal.hex)?.route.cost??0,against:s.sites.find(d=>d.hex===goal.hex&&rel(s,faction,d.owner)==="hostile").owner,title:"March on "+name,why:strength()+" "+who(pick)+" march from "+names.place(rally.hex)+"."});return true};
   let goalNow=null;const shun=known.filter(f=>f.age<=POLICY.fledDays).map(f=>f.hex); // no depot beside a known enemy army
   // While forces are gathering, nobody sets out.
@@ -496,7 +500,7 @@ function build(w,faction,names){
 // What is already worked out for this position, per faction.
 function known(w){const key=JSON.stringify([w.command?.operations??[],(w.command?.advice?.skipped??[]).filter(x=>x.until).map(x=>x.key)]);let at=cache.get(w.state);if(!at||at.key!==key||at.recon!==w.recon)cache.set(w.state,at={key,recon:w.recon,rows:new Map()});return at.rows}
 function list(w,names,{all=false}={}){
- if(!w||w.state.phase!=="orders")return [];const m=known(w),rows=handed(w).flatMap(f=>{if(!m.has(f))m.set(f,build(w,f,names));return m.get(f)});
+ if(!w||w.state.phase!=="orders")return [];const m=known(w),rows=handed(w).flatMap(f=>{if(!m.has(f))m.set(f,build(w,f,names));return m.get(f)}).filter(x=>!x.unless||!handed(w).includes(x.unless));
  const skipped=new Set((w.command?.advice?.skipped??[]).filter(x=>x.turn===w.state.turn||x.until>w.state.turn).map(x=>x.key));
  const shown=new Map();let room=root.EVSEnvoys?.room(w)??0;
  return all?rows:rows.filter(x=>{if(skipped.has(x.faction+"|"+x.key)||skipped.has(P.droppedKey(x.faction,x.target??x.to)))return false;if(x.kind==="talk")return room-->0;const n=shown.get(x.faction)??0;shown.set(x.faction,n+1);return n<POLICY.limit});
