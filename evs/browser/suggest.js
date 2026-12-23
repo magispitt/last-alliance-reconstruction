@@ -184,7 +184,7 @@ function build(w,faction,names){
  const take=st=>{for(const d of s.sites.filter(d=>d.hex===st.hex&&rel(s,faction,d.owner)==="hostile")){
   const siege=d.fort>0&&!s.sieges.some(z=>z.site===d.id&&z.status==="active"),a=st.armies[0],order=siege?{kind:"siege",group:a.id,site:d.id,siege:"siege-"+(s.events.length+1)+"-"+d.id,reason:"Suggested orders: siege"}:{kind:"capture-site",group:a.id,site:d.id,evidence:"Referee approved "+faction+"'s suggestion: no enemy force holds "+(d.name??d.id),reason:"Suggested orders: capture"};
   try{E.order(w,order)}catch{continue}
-  push({kind:"take",key:(siege?"siege:":"capture:")+d.id,ids:st.armies.map(a=>a.id),to:d.hex,order,against:d.owner,title:(siege?"Besiege ":"Take ")+names.place(d.hex),why:who(st.armies)+" ("+troops(st.armies)+") "+(siege?"stand before its walls.":"hold the ground and nobody defends it.")});return true}
+  push({kind:"take",key:(siege?"siege:":"capture:")+d.id,ids:st.armies.map(a=>a.id),to:d.hex,order,against:d.owner,title:(siege?"Besiege ":"Take ")+names.place(d.hex),why:who(st.armies)+" ("+troops(st.armies)+") "+(siege?"stand before its walls.":"hold the ground and nobody defends it.")+(S().freedFor(s,faction,d)?" Once taken, it goes back to "+S().freedFor(s,faction,d)+", who held it when the war began.":"")});return true}
   return false};
  // 1. Reported enemies close to an army: attack, or fall back. An undefended enemy settlement it stands in comes first.
  for(const st of stacks(free())){

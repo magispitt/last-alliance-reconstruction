@@ -1224,6 +1224,8 @@ function location(s,p){if(!p)return null;if(p.startsWith("group:"))return G(s,p.
 function validRelation(s,x){return txt(x.a)&&txt(x.b)&&x.a!==x.b&&s.factions.includes(x.a)&&s.factions.includes(x.b)&&["hostile","allied","neutral"].includes(x.kind)}
 const P03_POLICY="p03-owner-2026-12-20",p03Foot=c=>c.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1));
 const LANDING_DAYS=60;
+// The ally for whom this army's people would free a settlement: whoever held it when the war began (owner 2026-12-23).
+function freedFor(s,captor,d){const first=s.genesis.sites?.find(x=>x.id===d.id)?.owner;return first&&first!==captor&&first!==d.owner&&friendly(s,captor,first)?first:null}
 // The troops a delayed people still has waiting at one of its landing places.
 const landingLots=(s,owner,site)=>s.roster.lots.filter(l=>l.place==="site:"+site&&l.owner===owner&&l.status==="inactive"&&!l.package&&["personnel","hardware","creature"].includes(find(s.roster.cohorts,l.cohortId).domain)&&find(s.roster.cohorts,l.cohortId).kind!=="administrative"&&!find(s.roster.cohorts,l.cohortId).conditional);
 // Where each waiting force can land now: its own landing place, or another of that people's while the first is in
@@ -1629,7 +1631,10 @@ function applyOrder(s,ledger,refs,e){
   // Garrison/reserve stocks do not become conqueror's troops. Explicitly
   // evacuate or assess them before control changes.
   ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&!l.package&&["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"active defender stocks need evacuation or disposition first");
-  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
+  // A freed settlement goes straight back to the ally who held it at the start. Written in the order, so that campaigns
+  // from before this rule replay as they were.
+  ok(e.returnTo===undefined||e.returnTo!==null&&e.returnTo===freedFor(t,g.owner,d),"a settlement goes back only to the captor's ally who held it when the war began");
+  const holder=e.returnTo??g.owner;H(t,d.hex).owner=holder;d.owner=holder;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
  }
  case "battle":{
   live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
@@ -1754,7 +1759,7 @@ function journal(ledger,refs,genesis,events){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
@@ -2666,7 +2671,9 @@ function authorize(w,e){
 }
 function order(w,ledger,refs,input){
  let e={...cp(input),id:input.id??(()=>{let n=w.state.events.length+1;while(S.hasEventId(w.state,"order-"+n))n++;return "order-"+n})(),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
- authorize(w,e);let state=S.apply(w.state,ledger,refs,e);
+ authorize(w,e);
+ if(e.kind==="capture-site"&&e.returnTo===undefined){const g=find(w.state.groups,e.group),d=find(w.state.sites,e.site),ally=g&&d&&S.freedFor(w.state,g.owner,d);if(ally)e.returnTo=ally}
+ let state=S.apply(w.state,ledger,refs,e);
  return {...w,state,drafts:w.drafts.filter(d=>find(state.engagements,d.id)?.status==="reserved")}
 }
 // Atomic sequential freight/load/unload only; authority checked for every input.

@@ -52,6 +52,8 @@ LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
   do out in the country are sent back to a settlement.
 - An army told to fall back where nothing can feed it marches on hungry and loses
   more men. The suggestion says so before you approve it.
+- A town freed from the enemy goes back by itself to the ally who held it when the
+  war began. The report says so.
 - In March 1700 the Númenórean relief lands by itself, as two armies with food for
   60 days. If the enemy holds both landing places, both fleets attack the more
   weakly held one together. Continue stops and says so. After that they take orders like any other.

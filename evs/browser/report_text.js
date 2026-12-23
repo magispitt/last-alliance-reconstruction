@@ -29,6 +29,7 @@ function changes(a,b,model,{food=true,arrived=[]}={}){
   else if(e.kind==="unload")other.push(n.army(e.group)+" stored "+count(e.quantity)+" food at the depot.");
   else if(e.kind==="aid")other.push("Allied food is on its way.");
   else if(e.kind==="retreat")other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".");
+  else if(e.kind==="capture-site"&&e.returnTo)other.push(n.army(e.group)+" freed "+n.place(sites.get(e.site)?.hex)+". It goes back to "+short(e.returnTo)+", who held it when the war began.");
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+".");
   else if(!["end-month","supply-trains","captured-output","battle","settle","schedule","repatriate"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }

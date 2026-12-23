@@ -25,7 +25,9 @@ function authorize(w,e){
 }
 function order(w,ledger,refs,input){
  let e={...cp(input),id:input.id??(()=>{let n=w.state.events.length+1;while(S.hasEventId(w.state,"order-"+n))n++;return "order-"+n})(),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
- authorize(w,e);let state=S.apply(w.state,ledger,refs,e);
+ authorize(w,e);
+ if(e.kind==="capture-site"&&e.returnTo===undefined){const g=find(w.state.groups,e.group),d=find(w.state.sites,e.site),ally=g&&d&&S.freedFor(w.state,g.owner,d);if(ally)e.returnTo=ally}
+ let state=S.apply(w.state,ledger,refs,e);
  return {...w,state,drafts:w.drafts.filter(d=>find(state.engagements,d.id)?.status==="reserved")}
 }
 // Atomic sequential freight/load/unload only; authority checked for every input.
