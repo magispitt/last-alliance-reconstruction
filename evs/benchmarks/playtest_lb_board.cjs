@@ -5,7 +5,7 @@ const {chromium}=require("playwright"),path=require("node:path"),assert=require(
 (async()=>{
  const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1440,height:900}}),errs=[];pg.on("pageerror",e=>errs.push(e.message));pg.on("dialog",d=>d.accept());pg.setDefaultTimeout(60000);
  const settled=()=>pg.waitForFunction(()=>document.getElementById("advance").getAttribute("aria-busy")!=="true"&&!/goes on|Working|weighing/.test(document.getElementById("status").textContent)),shot=async n=>{if(shots)await pg.screenshot({path:path.join(shots,n+".png")})};
- await pg.goto("file://"+path.join(__dirname,"../browser/index.html"));await pg.click("#start:not([disabled])");await pg.waitForSelector("#suggest-side");
+ await pg.goto("file://"+path.join(process.env.EVS_DIR??path.join(__dirname,"../browser"),"index.html"));await pg.click("#start:not([disabled])");await pg.waitForSelector("#suggest-side");
  await pg.selectOption("#suggest-side","Eregion");await pg.waitForSelector("#suggest-unasked");await settled();await pg.check("#suggest-unasked");
  let runs=0;do{await pg.click("#advance");await pg.waitForTimeout(500);await settled();runs++}while(runs<6&&/3 months passed/.test(await pg.textContent("#order-summary")));
  await pg.waitForSelector("#battle-setup");if(await pg.locator("select[aria-label=Game]").inputValue()!=="LB")await pg.selectOption("select[aria-label=Game]","LB");await shot("desk");
