@@ -1555,10 +1555,16 @@ function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,p
 function changeHands(t,id,owner){const i=t.hexes.findIndex(h=>h.id===id);if(t.hexes[i].owner!==owner)t.hexes[i]={...t.hexes[i],owner}}
 // The roster a completed order holds was deep-copied by the roster engine inside this call, so no caller owns it yet: freeze it in place once
 // rather than deep-copying it again at the start of every later order (that repeated copy made long journal replays quadratic).
+// The same change of hands on the same map gives the same map: forecasts found the same depots again and again, and every
+// new map would start the route and supply searches afresh.
+const handed=new WeakMap();
+function sameHands(from,to){
+ if(from.length!==to.length)return null;const moved=[];for(let i=0;i<to.length;i++)if(to[i]!==from[i]){const {owner:a,...x}=from[i],{owner:b,...y}=to[i];if(JSON.stringify(x)!==JSON.stringify(y))return null;moved.push([i,b])}
+ let m=handed.get(from);if(!m){m=new Map();handed.set(from,m)}const k=JSON.stringify(moved);return {map:m.get(k)??null,keep:v=>{if(m.size>200)m.clear();m.set(k,v)}}}
 function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);
  // A map the order copied is its own too: keep the one before if no hex changed hands, otherwise freeze the new one,
  // so that the route and supply searches can go on sharing their work.
- if(t.hexes!==s.hexes&&!trustedFrozen.has(t.hexes)){if(trustedFrozen.has(s.hexes)&&t.hexes.length===s.hexes.length&&t.hexes.every((h,i)=>h===s.hexes[i]))t.hexes=s.hexes;else{if(!light)deepFreeze(t.hexes);trustedFrozen.add(t.hexes)}}
+ if(t.hexes!==s.hexes&&!trustedFrozen.has(t.hexes)){if(trustedFrozen.has(s.hexes)&&t.hexes.length===s.hexes.length&&t.hexes.every((h,i)=>h===s.hexes[i]))t.hexes=s.hexes;else{const known=trustedFrozen.has(s.hexes)?sameHands(s.hexes,t.hexes):null;if(known?.map)t.hexes=known.map;else{if(!light)deepFreeze(t.hexes);trustedFrozen.add(t.hexes);if(!light)known?.keep(t.hexes)}}}
  if(t.roster!==s.roster&&light){for(const x of [t.roster,t.roster.lots,t.roster.cohorts])trustedFrozen.add(x);return t}if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
 // A resource-only transaction cannot change terrain, permissions, formations, calendar,
 // roster lots or engagements. Invariant checks on these fields are done at entry and exit;
