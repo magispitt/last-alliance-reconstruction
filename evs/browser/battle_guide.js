@@ -32,7 +32,7 @@ function create(ui,hooks){
  const short=o=>root.EVSMapModel?.shortName?.[o]??o,sideName=owners=>list(owners.map(short));
  const commit=(...a)=>{hooks.commit(...a);top?.scrollIntoView?.({block:"start"})};
  const plain=text=>String(text).replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>names()?.groups.has(id)?army(id):id);
- let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice=700;
+ let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice={SBG:1500,WotR:10000};// owner defaults 2026-12-23; the player can change them
  const armies=ids=>root.EVSReport.group(ids.map(army)),bare=t=>t.replace(/\s*\((equipment )?unsplit\)/g,"").replace(/\s*\[[^\]]*\]\s*(·.*)?$/,"");
  const step=(host,n,title,state)=>{const s=put(host,"section");s.className="battle-step"+(state?" "+state:"");put(s,"h3",n+". "+title);return s};
  const note=(host,text)=>{const p=put(host,"p",text);p.className="subtle";return p};
@@ -85,13 +85,13 @@ function create(ui,hooks){
   if(thin){rec="SBG";note(two,"Lost Battles needs enough ready soldiers on each side for 3 counters, and one side has too few here, so a 1:1 game is suggested.")}if(!GAMES[system])system=rec;
   const pick=select(two,"Game",Object.entries(GAMES).map(([k,v])=>[k,v+(k===rec?" (suggested)":"")]),system),about=note(two,GAME_NOTES[system]);
   // SBG and WotR are played 1:1 (owner, 2026-12-23). A points limit fields a detachment of each side, in the same proportions, instead of the whole armies.
-  const sizeBox=put(two,"div"),limit=number(sizeBox,"Points for the larger side (0 = whole armies)",pointsChoice,1000000,0);note(sizeBox,"One model is one soldier. Both sides send the same share of their troops, so the odds stay as they are; the rest wait with their armies.");sizeBox.hidden=system==="LB";
-  limit.addEventListener("input",()=>{pointsChoice=Number(limit.value)||0});
+  const sizeBox=put(two,"div"),limit=number(sizeBox,"Points for the larger side (0 = whole armies)",pointsChoice[system]??0,1000000,0);note(sizeBox,"One model is one soldier. Both sides send the same share of their troops, so the odds stay as they are; the rest wait with their armies.");sizeBox.hidden=system==="LB";
+  limit.addEventListener("input",()=>{if(pointsChoice[system]!=null)pointsChoice[system]=Number(limit.value)||0});
   // The scale before setting up, for the troops as they are chosen now.
   const scale=note(two,""),sized=()=>{scale.textContent="";scale.hidden=true;if(system!=="LB")return;
    try{const picks=lbPicks(troops.map(([side,t,x])=>({side,lotId:t.lot,quantity:Number(x.value)})).filter(p=>p.quantity>0)),m=P.brief(w,hex,{system:"LB",muster:muster?.checked??false,picks}).request?.manifest;scale.textContent=counterScale(m,label)}catch{}
    scale.hidden=!scale.textContent};
-  pick.addEventListener("change",()=>{system=pick.value;about.textContent=GAME_NOTES[system];sizeBox.hidden=system==="LB";sized()});for(const [,,x] of troops)x.addEventListener("change",sized);sized();
+  pick.addEventListener("change",()=>{system=pick.value;about.textContent=GAME_NOTES[system];sizeBox.hidden=system==="LB";if(pointsChoice[system]!=null)limit.value=String(pointsChoice[system]);sized()});for(const [,,x] of troops)x.addEventListener("change",sized);sized();
   const go=btn(two,"Set up the battle",()=>{
    const picks=troops.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return {side,lotId:t.lot,quantity:n}}).filter(p=>p.quantity);
    if(rear&&!rear.value)throw Error("Choose who is withdrawing");for(const x of sides)if(!picks.some(p=>p.side===x.side))throw Error("Nobody from "+label[x.side]+" is fighting");
