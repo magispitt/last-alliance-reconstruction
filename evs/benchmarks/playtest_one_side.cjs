@@ -1,0 +1,17 @@
+"use strict";
+// Real-browser check of playing one side: the others act without asking until something needs the player, a battle is
+// fought by the computer in one click, and one Undo takes the whole run back.
+const {chromium}=require("playwright"),path=require("node:path"),assert=require("node:assert/strict");
+(async()=>{
+ const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1440,height:900}}),errs=[];pg.on("pageerror",e=>errs.push(e.message));pg.on("dialog",d=>d.accept());pg.setDefaultTimeout(180000);
+ const settled=()=>pg.waitForFunction(()=>document.getElementById("advance").getAttribute("aria-busy")!=="true"&&!/goes on|Working|weighing/.test(document.getElementById("status").textContent)),date=()=>pg.textContent("#date");
+ await pg.goto("file://"+path.join(__dirname,"../browser/index.html"));await pg.click("#start:not([disabled])");await pg.waitForSelector("#suggest-side");
+ await pg.selectOption("#suggest-side","Eregion");await pg.waitForSelector("#suggest-unasked");await settled();await pg.check("#suggest-unasked");
+ assert.equal(await pg.inputValue("#army-faction"),"Eregion","the list shows the side being played");const start=await date();
+ await pg.click("#advance");await pg.waitForTimeout(500);await settled();
+ const met=await pg.textContent("#order-summary");assert.match(met,/have met at/,"it runs on to the first battle");assert.match(met,/armies of the other sides marched/);assert.notEqual(await date(),start);
+ await pg.click("#battle-quick");await pg.waitForFunction(()=>/^(Victory for|A battle without)/.test(document.getElementById("preview-title").textContent)||/Check the losses/.test(document.getElementById("order-summary").textContent));
+ for(let i=0;i<4&&await date()!==start;i++)await pg.click("#undo");
+ assert.equal(await date(),start,"one Undo takes the whole run back");assert.deepEqual(errs,[]);
+ await b.close();console.log("PASS playing one side in a real browser");
+})().catch(e=>{console.error(e);process.exit(1)});

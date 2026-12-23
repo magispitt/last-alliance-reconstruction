@@ -407,13 +407,26 @@ el("start").addEventListener("click",()=>perform(()=>{if((w||savedCampaign)&&!ro
 function named(text){return text.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>model?.groups.has(id)?model.armyName(id):id)}
 // Factions that suggest their own orders look after themselves: only what they want to do next stops the campaign.
 function suggesting(){const on=new Set(root.EVSSuggest?.handed(w)??[]);return f=>on.has(f)}
-function continueCampaign(allowShort=false){perform(()=>{
+// Playing some sides with "Carry out their orders without asking": the other sides' new orders are approved as they
+// come, month after month, until something needs the player. chain is the run so far; one Undo takes all of it back.
+const askless=()=>{const G=root.EVSSuggest,on=new Set(G?.handed(w)??[]);return on.size>0&&w.state.groups.some(g=>!on.has(g.owner))&&root.EVSSuggestUI?.unasked?.()===true&&!el("preview-turns")?.checked};
+const CHAIN_MONTHS=12,CHAIN_STEPS=40;
+function theirOrders(at){const G=root.EVSSuggest,on=new Set(G.handed(at)),names={army:model.armyName,place:model.placeName},all=G.list(at,names),forYou=all.filter(x=>x.kind==="talk"&&!on.has(x.b));return {names,rows:all.filter(x=>!forYou.includes(x)),forYou:forYou.map(x=>x.faction+"|"+x.key)}}
+function continueCampaign(allowShort=false,chain=null){perform(()=>{
  if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
- const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120,r=P.run(w,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:12,allowShort,idleMonth:true,watchFood:true,others:suggesting(),pause:root.EVSSuggest?.watcher(w,{army:model.armyName,place:model.placeName})??null}),kind=r.event.kind,changed=r.next!==w;
+ const auto=askless(),began=w,first=chain?.from??w;let asked=[];
+ if(auto){const t=theirOrders(w);asked=t.forYou;if(t.rows.length)w=root.EVSSuggest.approveAll(w,t.names,t.rows).next}
+ const at=w;w=began;const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120;let r=P.run(at,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:CHAIN_MONTHS-(chain?.months??0),allowShort,idleMonth:true,watchFood:true,others:suggesting(),pause:root.EVSSuggest?.watcher(at,{army:model.armyName,place:model.placeName})??null});
+ if(chain)r={...r,from:chain.start,months:chain.months+r.months,monthly:[...chain.monthly,...r.monthly]};
+ const kind=r.event.kind,changed=r.next!==first,steps=(chain?.steps??0)+1;
+ if(auto&&kind==="suggestion"&&r.months<CHAIN_MONTHS&&steps<CHAIN_STEPS&&!allowShort&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){
+  const t=theirOrders(r.next);if(t.rows.length&&!t.forYou.some(k=>!asked.includes(k))){
+   if(!chain)remember("Continue");w=r.next;map.setRoute([],[]);refresh();const next={from:first,start:r.from,months:r.months,monthly:r.monthly,steps};
+   working("It is "+r.to+". Nothing needs you yet, so the campaign goes on.",()=>continueCampaign(false,next));return}}
  report=null;const show=()=>{if(kind==="suggestion"){selection=null;map.setSelection(null)}if(kind==="shortage")setWorkspace("command","logistics");else if(kind==="siege")setWorkspace("battles","battle");else if(["spotted","decision","blocker","suggestion"].includes(kind))setWorkspace("command","command")};
  if(changed&&el("preview-turns")?.checked){trial=r.next;pendingContact=r.contact??null;{const log=P.runSummary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,r,model),named(log));else tray(log)}show();msg("Check what happens, then confirm or cancel.");return}
- const log=named(P.runSummary(w,r,{done:true})),text=root.EVSReport?root.EVSReport.run(w,r,model):log;
- if(changed){el("dock-content").scrollTop=0;remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
+ const log=named(P.runSummary(first,r,{done:true})),text=root.EVSReport?root.EVSReport.run(first,r,model):log;
+ if(changed){el("dock-content").scrollTop=0;if(!chain)remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
  if(r.contact){openContact(r.contact);if(!changed)return}else show();
  if(changed&&kind==="arrival"&&selection?.type==="army")map.jump(location(selection)); // follow the army that was being ordered
  if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:"New suggested orders",siege:"A garrison gives in",landing:"Help from overseas"})[kind]??"What happened",text,log:root.EVSReport?log:""};
@@ -435,12 +448,15 @@ el("advance").addEventListener("click",()=>{
  // Render the busy state before entering the bounded synchronous planner. In
  // environments without animation frames, retain the ordinary immediate path.
  if(typeof root.requestAnimationFrame!=="function"||typeof root.setTimeout!=="function")return go();
- const a=el("advance"),label=a.textContent;busy=true;controls();a.textContent="Marching…";a.setAttribute("aria-busy","true");msg("Working through the month. This can take a few seconds.");
+ working("Working through the month. This can take a few seconds.",go);
+});
+function working(text,go){
+ const a=el("advance");busy=true;controls();a.textContent="Marching…";a.setAttribute("aria-busy","true");msg(text);
  // A timer also ensures completion when a player backgrounds the tab and
  // animation frames pause. The single-run guard prevents duplicate execution.
- let started=false;const run=()=>{if(started)return;started=true;busy=false;a.textContent=label;a.setAttribute("aria-busy","false");go()};
- root.requestAnimationFrame(()=>root.requestAnimationFrame(run));root.setTimeout(run,250);
-});
+ let started=false;const run=()=>{if(started)return;started=true;busy=false;a.textContent="Continue";a.setAttribute("aria-busy","false");go()};
+ if(typeof root.requestAnimationFrame==="function")root.requestAnimationFrame(()=>root.requestAnimationFrame(run));root.setTimeout(run,250);
+}
 el("report-close").addEventListener("click",()=>{report=null;controls()});
 el("confirm").addEventListener("click",()=>perform(()=>{if(!trial)return;const k=trial.state.events.length>w.state.events.length?trial.state.events.at(-1)?.kind:null;remember(k==="end-month"?"Month advance":(el("order-summary").textContent.split("\n")[0]||el("preview-title").textContent.replace("Check the ","")));w=trial;trial=null;el("order-summary").hidden=true;map.setRoute([],[]);const engage=pendingEngage,contact=pendingContact;pendingEngage=null;pendingContact=null;if(contact)openContact(contact);else if(engage)finishEngage(engage);else if(negotiating&&k==="diplomacy"){negotiating=false;setWorkspace("command","command");msg("Negotiation recorded. Back to the march you were planning.")}else msg(k==="end-month"?"The month is over.":"Order confirmed.")}));
 el("undo").addEventListener("click",()=>perform(()=>{if(!history.length||trial||w.actor!==null&&history.at(-1).w.actor!==w.actor)return;const h=history.pop(),actor=w.actor;report=null;w=actor===h.w.actor?h.w:E.context().C.select(h.w,actor);map.setRoute([],[]);msg("Undone: "+h.label+".")}));

@@ -3,6 +3,8 @@
 (function(root){
 "use strict";
 const G=root.EVSSuggest;
+// Remembered in this browser, like the hints: whether the sides nobody plays act without asking.
+const KEY="evs-others-act",unasked=()=>{try{return root.localStorage?.getItem(KEY)==="1"}catch{return false}};
 function create(host,ctx){
  let w=null,locked=true,waiting=false,choosing=false,reading=false,settled="";
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
@@ -53,8 +55,9 @@ function create(host,ctx){
   const every=G.list(w,names()),toYou=every.filter(x=>x.kind==="talk"&&G.answers(w,x.b)),rows=every.filter(x=>!toYou.includes(x));
   if(ctx.selectedArmy()){if(!every.length)return;box.append(btn(every.length+(every.length===1?" suggested order":" suggested orders")+". See "+(every.length===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
   head.append(node("h3",name+verb),side());box.append(head);for(const x of toYou)box.append(proposal(x));
-  if(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
+  if(!(unasked()&&on.length<G.offered(w).length)&&(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
   // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.
+  if(on.length<G.offered(w).length){const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.id="suggest-unasked";i.checked=unasked();i.disabled=locked;i.addEventListener("change",()=>{try{root.localStorage.setItem(KEY,i.checked?"1":"0")}catch{}render()});l.append(i,node("span","Carry out their orders without asking"));box.append(l)}
   let into=box;if(rows.length&&on.length>1&&on.length<G.offered(w).length){into=node("details",undefined,"suggest-others");into.open=reading;into.addEventListener("toggle",()=>{reading=into.open});into.append(node("summary",rows.length===1?"Read the order":"Read the "+rows.length+" orders"));box.append(into)}
   for(const x of rows)into.append(card(x));
   if(!every.length)box.append(node("p","Nothing more to suggest this month."+(on.length>1?" Factions at peace, or with nothing in reach, keep their armies at home.":""),"subtle"));
@@ -62,5 +65,5 @@ function create(host,ctx){
  }
  return {update:(next,disabled)=>{w=next;locked=!!disabled;render()}}
 }
-root.EVSSuggestUI=Object.freeze({create});
+root.EVSSuggestUI=Object.freeze({create,unasked});
 })(globalThis);
