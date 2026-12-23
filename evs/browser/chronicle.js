@@ -17,17 +17,18 @@ const RELATION=[
  [r=>r.to==="allied",(a,bs)=>a+" became allied with "+bs+".","alliance made","alliances made"],
  [r=>r.from==="allied"&&r.to==="neutral",(a,bs)=>"The alliance between "+a+" and "+bs+" ended.","alliance ended","alliances ended"]];
 // What happened, by turn. Each item: rank (lower is chosen first when room is short), step (its place
-// in the journal, which is the order of telling), text, and what it counts as if left out.
+// in the journal, which is the order of telling), text, and what it counts as if left out. The closing chronicle
+// (ending.js) also reads what kind of event it was, who took part and how much it weighed.
 function items(s,names){
  const by=new Map(),add=(turn,x)=>by.set(turn,[...(by.get(turn)??[]),x]),site=new Map(s.sites.map(d=>[d.id,d])),siege=new Map(s.sieges.map(z=>[z.id,z])),army=W.armyRealm(s),who=fs=>list(fs.map(names.realm)),at=id=>names.place(site.get(id).hex);
  const worth=new Map(s.genesis.sites.map(d=>[d.id,d.production??0])),turns=a=>[...new Set(a.map(x=>x.turn))];
  const changes=W.relations(s);for(const t of turns(changes))for(const [is,say,one,many] of RELATION){
-  const rs=changes.filter(r=>r.turn===t&&is(r));for(const [a,bs] of gather(rs.map(r=>[r.a,r.b])))add(t,{rank:1,step:rs[0].step,text:say(names.realm(a),who(bs)),n:bs.length,one,many})}
+  const rs=changes.filter(r=>r.turn===t&&is(r));for(const [a,bs] of gather(rs.map(r=>[r.a,r.b])))add(t,{rank:1,step:rs[0].step,text:say(names.realm(a),who(bs)),kind:"relation",who:[a,...bs],n:bs.length,one,many})}
  const fights=W.battles(s);for(const t of turns(fights))fights.filter(x=>x.turn===t).sort((a,b)=>sum(b.lost,n=>n)-sum(a.lost,n=>n)).forEach((x,i)=>{
-  const [a,b]=x.won===1?[1,0]:[0,1];add(t,{rank:i?3:0,step:x.step,text:who(x.sides[a])+(x.won===null?" fought ":" beat ")+who(x.sides[b])+" at "+names.place(x.hex)+", losing "+(x.lost[a]?plural(x.lost[a],"soldier"):"nobody")+" and costing them "+(x.lost[b]?count(x.lost[b]):"none")+".",n:1,one:"battle",many:"battles"})});
+  const [a,b]=x.won===1?[1,0]:[0,1];add(t,{rank:i?3:0,step:x.step,text:who(x.sides[a])+(x.won===null?" fought ":" beat ")+who(x.sides[b])+" at "+names.place(x.hex)+", losing "+(x.lost[a]?plural(x.lost[a],"soldier"):"nobody")+" and costing them "+(x.lost[b]?count(x.lost[b]):"none")+".",kind:"battle",who:x.sides.flat(),weight:sum(x.lost,n=>n),n:1,one:"battle",many:"battles"})});
  const falls=W.captures(s);for(const t of turns(falls)){const hands=new Map();for(const c of falls.filter(c=>c.turn===t)){const k=JSON.stringify([c.by,c.from,c.holder]);hands.set(k,[...(hands.get(k)??[]),c])}
   for(const cs of hands.values()){cs.sort((a,b)=>(worth.get(b.site)??0)-(worth.get(a.site)??0));const more=cs.length>NAMED?cs.length-NAMED+1:0,said=cs.slice(0,cs.length-more).map(c=>names.place(c.hex));
-   add(t,{rank:2,step:Math.min(...cs.map(c=>c.step)),text:names.realm(cs[0].by)+(cs[0].holder!==cs[0].by?" freed ":" took ")+list(more?[...said,plural(more,"other settlement")]:said)+(cs[0].from?" from "+names.realm(cs[0].from):"")+(cs[0].holder!==cs[0].by?" and gave "+(cs.length>1?"them":"it")+" back to "+names.realm(cs[0].holder):"")+".",n:cs.length,one:"settlement taken",many:"settlements taken"})}}
+   add(t,{rank:2,step:Math.min(...cs.map(c=>c.step)),text:names.realm(cs[0].by)+(cs[0].holder!==cs[0].by?" freed ":" took ")+list(more?[...said,plural(more,"other settlement")]:said)+(cs[0].from?" from "+names.realm(cs[0].from):"")+(cs[0].holder!==cs[0].by?" and gave "+(cs.length>1?"them":"it")+" back to "+names.realm(cs[0].holder):"")+".",kind:"capture",who:[cs[0].by,cs[0].from,cs[0].holder],weight:sum(cs,c=>worth.get(c.site)??0),n:cs.length,one:"settlement taken",many:"settlements taken"})}}
  // The first time a realm's armies set foot in the land of an enemy or an ally. Whose land it is goes by the opening.
  const land=new Map((s.genesis.hexes??s.hexes).map(h=>[h.id,h.owner])),key=(a,b)=>JSON.stringify([a,b].sort()),stand=new Map(s.genesis.relations.map(r=>[key(r.a,r.b),r.kind])),been=new Set(),queue=changes.slice(),entered=new Map();
  s.events.forEach((e,step)=>{if(e.kind!=="march")return;while(queue.length&&queue[0].turn<=e.turn){const r=queue.shift();stand.set(key(r.a,r.b),r.to);if(r.to==="hostile"||r.from==="hostile")for(const k of [[r.a,r.b],[r.b,r.a]])been.delete(JSON.stringify(k))}
@@ -39,7 +40,7 @@ function items(s,names){
   if(e.kind==="siege"&&!taken.has(e.turn+"|"+e.site))add(e.turn,{rank:4,step,text:names.realm(siege.get(e.siege).attacker)+" laid siege to "+at(e.site)+".",n:1,one:"siege begun",many:"sieges begun"});
   if(e.kind==="lift-siege")add(e.turn,{rank:4,step,text:names.realm(e.actor)+" gave up the siege of "+at(siege.get(e.siege).site)+".",n:1,one:"siege lifted",many:"sieges lifted"});
   if(e.kind==="surrender-site")add(e.turn,{rank:3,step,text:"Troops at "+at(e.site)+" surrendered to "+names.realm(army(e.group))+".",n:1,one:"surrender",many:"surrenders"});
-  if(e.kind==="landing")add(e.turn,{rank:1,step,text:names.realm(e.owner)+(e.landings.some(x=>x.assault)?" attacked from the sea at ":" landed at ")+list([...new Set(e.landings.map(x=>at(x.at)))])+".",n:1,one:"landing",many:"landings"});
+  if(e.kind==="landing")add(e.turn,{rank:1,step,text:names.realm(e.owner)+(e.landings.some(x=>x.assault)?" attacked from the sea at ":" landed at ")+list([...new Set(e.landings.map(x=>at(x.at)))])+".",kind:"landing",who:[e.owner],n:1,one:"landing",many:"landings"});
   if(e.kind==="repatriate"){const home=new Map();for(const m of e.moves){const id=m.place.slice(m.place.indexOf(":")+1),f=m.place.startsWith("group:")?army(id):site.get(id)?.owner;if(f)home.set(f,(home.get(f)??0)+m.quantity)}
    for(const [f,n] of home)add(e.turn,{rank:5,step,text:plural(n,"prisoner")+" came home to "+names.realm(f)+".",n:1,one:"return of prisoners",many:"returns of prisoners"})}
  });
@@ -64,15 +65,17 @@ const NOTHING="Nothing has happened yet that a chronicle would tell. Wars, treat
 function page(c){
  return "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>"+esc(c.title)+"</title><style>body{font:16px/1.5 Georgia,serif;max-width:42em;margin:2em auto;padding:0 1em;color:#111}h1{font-size:1.5em}h2{font-size:1em;margin:1.1em 0 0;break-after:avoid}p{margin:.2em 0}</style><h1>"+esc(c.title)+"</h1><p>"+esc(c.opening)+"</p>"+c.months.map(m=>"<h2>"+esc(m.date)+"</h2><p>"+esc(m.text)+"</p>").join("")+(c.months.length?"":"<p>"+NOTHING+"</p>")+"</html>\n";
 }
-// The chronicle opens over the campaign, with print and save inside it.
-function open(c){
+// A sheet over the campaign, with print, save and close inside it. page() gives the web page to save; fill adds the text.
+function sheet({label,file,page,fill,buttons=[],close="Close"}){
  const box=document.createElement("dialog"),make=(tag,text,to=box)=>{const n=document.createElement(tag);if(text)n.textContent=text;to.append(n);return n},bar=make("div"),press=(label,f)=>{const b=make("button",label,bar);b.type="button";b.addEventListener("click",f)};
- box.id="chronicle";box.setAttribute("aria-label","Chronicle");bar.className="chronicle-bar";
+ box.id="chronicle";box.setAttribute("aria-label",label);bar.className="chronicle-bar";
+ for(const [name,f] of buttons)press(name,()=>{box.close();box.remove();f()});
  press("Print",()=>root.print());
- press("Save",()=>{const url=URL.createObjectURL(new Blob([page(c)],{type:"text/html"})),a=document.createElement("a");a.href=url;a.download="EVS-chronicle.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
- press("Close",()=>box.close());
- make("h2",c.title);make("p",c.opening);for(const m of c.months){make("h3",m.date);make("p",m.text)}if(!c.months.length)make("p",NOTHING);
+ press("Save",()=>{const url=URL.createObjectURL(new Blob([page()],{type:"text/html"})),a=document.createElement("a");a.href=url;a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+ press(close,()=>box.close());fill(make);
  box.addEventListener("close",()=>box.remove());document.body.append(box);box.showModal();box.scrollTop=0;
 }
-root.EVSChronicle=Object.freeze({tell,page,open});
+function open(c){sheet({label:"Chronicle",file:"EVS-chronicle.html",page:()=>page(c),fill:make=>{
+ make("h2",c.title);make("p",c.opening);for(const m of c.months){make("h3",m.date);make("p",m.text)}if(!c.months.length)make("p",NOTHING)}})}
+root.EVSChronicle=Object.freeze({tell,page,open,items,sheet,esc});
 })(globalThis);

@@ -24,6 +24,7 @@ function validate(s,p){
  }
  for(const o of p.operations.filter(o=>o.deployment)){const d=o.deployment,links=[...(d.existing?[d.existing]:[]),...o.completed.map(c=>c.operation)];assert(uniq(links)&&!links.includes(o.id),"Invalid expedition operation links");for(const id of links){const child=by(p.operations,id),c=o.completed.find(c=>c.operation===id);assert(!child||child.finiteMarch&&child.target.id===d.target&&(!c||child.members.length===1&&child.members[0].id===c.group),"Invalid linked expedition march")}}
  if(p.advice!==undefined)assert(p.advice&&Array.isArray(p.advice.factions)&&uniq(p.advice.factions)&&p.advice.factions.every(f=>s.factions.includes(f))&&Array.isArray(p.advice.skipped)&&p.advice.skipped.length<=200&&p.advice.skipped.every(x=>txt(x?.key)&&nat(x.turn)),"Invalid suggested-orders record");
+ if(p.endings!==undefined)assert(Array.isArray(p.endings)&&uniq(p.endings.map(x=>x?.kind))&&p.endings.every(x=>txt(x.kind)&&nat(x.turn)&&x.turn<=s.turn&&nat(x.since)&&x.since<=x.turn),"Invalid record of the war's endings");
  return p
 }
 function edit(w,fn){assert(w.actor===null,"Switch to referee for campaign command");let p=cp(data(w));fn(p);validate(w.state,p);return {...w,command:p}}
@@ -320,5 +321,7 @@ function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,unt
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
 // Suggested orders (suggest.js): which factions are handed over, and what was skipped this month.
 function setAdvice(w,fn){return edit(w,p=>{const a=p.advice??{factions:[],skipped:[]};a.skipped=a.skipped.filter(x=>x.turn===w.state.turn||x.until>w.state.turn);fn(a);if(a.factions.length)p.advice=a;else delete p.advice})}
-root.EVSCommand=Object.freeze({rejoin,setAdvice,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
+// The endings of the war already shown (ending.js): {kind, turn, since}.
+function addEnding(w,x){return edit(w,p=>{p.endings=[...(p.endings??[]),x]})}
+root.EVSCommand=Object.freeze({rejoin,setAdvice,addEnding,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
 })(globalThis);
