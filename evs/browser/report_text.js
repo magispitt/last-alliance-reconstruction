@@ -15,7 +15,7 @@ function days(s,g){const d=E.context().S.demand(s,g);return d>0?Math.floor(g.sto
 const soldiers=(s,g)=>{const c=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));return s.roster.lots.reduce((n,l)=>n+(l.place==="group:"+g.id&&l.status==="ready"&&c.get(l.cohortId)==="personnel"?l.quantity:0),0)};
 // The orders and movements between two states of the same campaign.
 // quiet: factions not played by hand; their marches are counted, not told. busy: armies the report already places.
-function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[],told=false}={}){
+function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[],told=false}={}){
  const s=b.state,n=names(b,model),had=names(a,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),freed=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
  for(const e of s.events.slice(a.state.events.length)){
   if(e.kind==="march")marched.set(e.group,e);
@@ -35,7 +35,7 @@ function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[],told=fa
   else if(e.kind==="landing")for(const x of e.landings){const g=s.groups.find(g=>g.id===x.group);if(g)other.push(n.army(g.id)+(x.assault?" attacks from the sea at ":" landed at ")+n.place(sites.get(x.at)?.hex)+" with "+plural(soldiers(s,g),"soldier")+" and food for "+days(s,g)+" days.")}
   else if(e.kind==="unload")other.push(n.army(e.group)+" stored "+count(e.quantity)+" food at the depot.");
   else if(e.kind==="aid")other.push("Allied food is on its way.");
-  else if(e.kind==="retreat")other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".");
+  else if(e.kind==="retreat"){if(!fell.includes(n.army(e.group)+" falls back to "))other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".")}
   else if(e.kind==="scatter")other.push(n.army(e.group)+" had nowhere to fall back. Its survivors slip away to "+n.place(e.to)+", and some are lost on the way.");
   else if(e.kind==="capitulate"){if(!told)other.push(had.army(e.group)+" surrenders to "+had.army(e.to)+". Its soldiers are prisoners until a peace.")}
   else if(e.kind==="join-ally"){const f=before.get(e.group)?.owner;if(!told&&f)other.push(e.ally?"The armies of "+short(f)+" join "+short(e.ally)+", which feeds and commands them.":"The armies of "+short(f)+" are their own again.")}
@@ -43,10 +43,10 @@ function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[],told=fa
   else if(DONE[e.kind]&&!["capture-site","surrender-site"].includes(e.kind)&&quiet.has(before.get(e.group??e.newGroup)?.owner??s.groups.find(g=>g.id===(e.newGroup??e.group))?.owner))continue;
   // Places are named after their holder: a town just taken is told by the name it had.
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+(["capture-site","surrender-site"].includes(e.kind)?" "+had.place(sites.get(e.site)?.hex):"")+".");
-  else if(!["end-month","supply-trains","captured-output","campaign-dice","battle","settle","schedule","repatriate"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
+  else if(!["end-month","supply-trains","captured-output","campaign-dice","tidy","battle","settle","schedule","repatriate"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
  // A people driven from its last settlement has nowhere left to draw food or recruits: that comes first.
- const holders=x=>new Set(x.state.sites.map(d=>d.owner)),still=holders(b);for(const f of holders(a))if(f&&!still.has(f))out.push(short(f)+(/s$/.test(short(f))?" have":" has")+" lost the last of "+(/s$/.test(short(f))?"their":"its")+" settlements.");
+ const holders=x=>new Set(x.state.sites.map(d=>d.owner)),still=holders(b);for(const f of holders(a))if(f&&!still.has(f))out.push(short(f)+root.EVSMapModel.verb(f," has"," have")+" lost the last of "+root.EVSMapModel.verb(f,"its","their")+" settlements.");
  out.push(...cap([...new Set(other.filter(Boolean))],"change"));
  // Armies that ended in the same place share a sentence.
  const ended=new Map();let elsewhere=0;for(const [id,e] of marched){const g=s.groups.find(g=>g.id===id);if(!g||busy.includes(id))continue;if(quiet.has(g.owner)){if(!arrived.includes(id))elsewhere++;continue}const d=food?days(s,g):null,k=g.hex+"|"+!!e.halted+"|"+d;ended.set(k,[...(ended.get(k)??[]),{id,hex:g.hex,halted:e.halted,d}])}
@@ -98,34 +98,40 @@ function dropped(r,n,skip=()=>false){
   const k=d.name+"|"+d.owner+"|"+why,x=by.get(k)??{name:d.name,why,ids:new Set()};d.ids.forEach(id=>x.ids.add(id));by.set(k,x)}
  return cap([...by.values()].map(x=>"Suggested order dropped: "+x.name+" ("+group([...x.ids].map(n.army))+"), because "+x.why+"."),"dropped order");
 }
+// An army nobody of which can fight may be caught and fall back several times in a season: that is one sentence.
+function condensed(fights){
+ const out=[],by=new Map();for(const x of fights){const m=/^The armies at .+? met, but .+? had nobody fit to fight\. (.+?) falls back to (.+?) and its orders are paused\.$/.exec(x);
+  if(!m){out.push(x);continue}const was=by.get(m[1]);if(was){was.n++;out[was.at]=m[1]+" was caught "+was.n+" times with nobody fit to fight, and fell back to "+m[2]+"."}else{by.set(m[1],{n:1,at:out.length});out.push(x)}}
+ return out}
 // What Continue did, or why it stopped.
 function run(a,r,model){
  const b=r.next,k=r.event.kind,n=names(b,model),lines=[],arrived=[],busy=[];
  // Small fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
- if(r.fights?.length){lines.push(...cap(r.fights.map(x=>x.replace(/\n/g," ")),"small fight"));if(r.fights.some(x=>/estimated, not played/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
+ if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," "))),"small fight"));if(r.fights.some(x=>/estimated, not played/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
  // Playing a side: what the others did is in the full log. With every side suggesting, or none, all of it is told.
  const on=root.EVSSuggest?.handed(b)??[],quiet=new Set(on.length&&b.state.groups.some(g=>!on.includes(g.owner))?on:[]);
  if(k==="contact"){arrived.push(...b.state.groups.filter(g=>g.hex===r.contact.hex).map(g=>g.id));lines.push(...meetings(b,model,r.contact.hex),"Decide how the battle is fought on the battle desk.")}
  if(k==="arrival"){const now=new Map((b.command?.operations??[]).map(o=>[o.id,o]));for(const o of [...now.values(),...(a.command?.operations??[]).filter(o=>!now.has(o.id))]){const old=a.command?.operations?.find(x=>x.id===o.id);if(o.paused&&(!old||old.paused)||o.kind==="mobilize"||o.target?.type!=="hex"||o.members.every(m=>quiet.has(m.owner)))continue;const was=old?root.EVSPlay.status(a,old):null,p=now.has(o.id)?root.EVSPlay.status(b,o):{total:o.members.length,arrived:o.members.filter(m=>b.state.groups.find(g=>g.id===m.id)?.hex===o.target.id).length};
   if(p.total&&p.arrived===p.total&&(!was||was.arrived<was.total||old&&!old.paused&&(o.paused||!now.has(o.id)))){arrived.push(...o.members.map(m=>m.id));lines.push(group(o.members.map(m=>n.army(m.id)))+(o.members.length>1?" have":" has")+" reached "+n.place(o.target.id)+".")}}if(!lines.length)lines.push("The new army has arrived.")}
- if(k==="shortage"&&/would run out/.test(r.event.text)){let ids=[];try{ids=root.EVSLogistics.projectedRisk(b).filter(x=>!x.site).map(x=>x.id)}catch{}
+ if(k==="shortage"&&/would run out/.test(r.event.text)){let ids=[];try{ids=root.EVSLogistics.projectedRisk(b).filter(x=>!x.site).map(x=>x.id);const own=new Set(b.state.groups.filter(g=>!quiet.has(g.owner)||g.command&&!quiet.has(g.command)).map(g=>g.id)),mine=ids.filter(id=>own.has(id));if(mine.length)ids=mine}catch{}
   lines.push((ids.length?some(ids,n.army):"Some forces")+" would run out of food before the next month ends.")}
  if(r.event.walls)lines.push(r.event.text);
  else if(k==="decision"||k==="blocker"){const all=r.monthly.at(-1)?.issues??[],why=(k==="decision"?all.filter(root.EVSPlay.needsRuling).at(-1):null)??all.at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"").replace(/^\w+ - [^·]*· /,"").replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>b.state.groups.some(g=>g.id===id)?n.army(id):id)+".")}
  if(k==="suggestion"&&quiet.size){const mail=root.EVSSuggest.list(b,n).filter(x=>x.kind==="talk"&&!quiet.has(x.b)&&!on.includes(x.b));
-  if(mail.length)lines.push(...mail.map(x=>short(x.faction)+" "+(x.request==="truce"?"asks "+short(x.b)+" for peace":x.request==="alliance"?"offers "+short(x.b)+" an alliance":x.request==="join-war"?"asks "+short(x.b)+" to join the war against "+short(x.opponent):"has a proposal for "+short(x.b))+". Your answer is on the Campaign tab."));if(!mail.length||!root.EVSSuggestUI?.unasked?.())lines.push("The other sides have new orders for you to approve.")}
+  if(mail.length)lines.push(...mail.map(x=>{const is=(one,many)=>root.EVSMapModel.verb(x.faction,one,many);return short(x.faction)+" "+(x.request==="truce"?is("asks","ask")+" "+short(x.b)+" for peace":x.request==="alliance"?is("offers","offer")+" "+short(x.b)+" an alliance":x.request==="join-war"?is("asks","ask")+" "+short(x.b)+" to join the war against "+short(x.opponent):is("has","have")+" a proposal for "+short(x.b))+". Your answer is on the Campaign tab."}));if(!mail.length||!root.EVSSuggestUI?.unasked?.())lines.push("The other sides have new orders for you to approve.")}
  else if(k==="suggestion"||k==="landing"&&(r.event.assault||/cannot land/.test(r.event.text)))lines.push(r.event.text);
  if(k==="ending")lines.push(r.event.text);
  if(k==="townless")lines.push(r.event.text.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>{const d=b.state.sites.find(d=>d.id===id);return d?n.place(d.hex):[...a.state.groups,...b.state.groups].some(g=>g.id===id)?names(a,model).army(id):id}));
  if(k==="siege"){const x=root.EVSPlay.siegeStatus(b,r.event.hex);lines.push(group(x.inside.map(g=>n.army(g.id)))+(x.inside.length>1?" have":" has")+" starved for a whole month in "+n.place(r.event.hex)+" and"+(x.inside.length>1?" are":" is")+" ready to surrender. Decide on the battle desk.")}
  else if(r.months)for(const x of root.EVSPlay.sieges?.(b)??[])if(x.quiet)lines.push("The siege of "+n.place(x.site.hex)+" goes on. "+(x.days?"There is food inside for about "+x.days+(x.days===1?" day":" days")+".":"The food inside has run out."));
- if(k==="loss")for(const id of r.event.sites){const d=b.state.sites.find(d=>d.id===id),was=a.state.sites.find(d=>d.id===id);if(was)lines.push(short(was.owner)+(/s$/.test(short(was.owner))?" have":" has")+" lost "+names(a,model).place(was.hex)+(d?" to "+short(d.owner):"")+".")}
+ if(k==="loss")for(const id of r.event.sites){const d=b.state.sites.find(d=>d.id===id),was=a.state.sites.find(d=>d.id===id);if(was)lines.push(short(was.owner)+root.EVSMapModel.verb(was.owner," has"," have")+" lost "+names(a,model).place(was.hex)+(d?" to "+short(d.owner):"")+".")}
+ for(const [foe,mine] of r.event.foes??[])lines.push(short(foe)+root.EVSMapModel.verb(foe," is"," are")+" now at war with "+short(mine)+". Look to the towns within their reach, then continue.");
  if(k==="idle")lines.push(b.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A quiet month. No orders are under way.");
  if(k==="limit")lines.push(r.months===1?"A month passed.":r.months+" months passed and nothing needs you yet.");
  // An order the player approved for them is accounted for; one they gave without asking is not.
  lines.push(...dropped(r,n,id=>!!root.EVSSuggestUI?.unasked?.()&&quiet.has(b.state.groups.find(g=>g.id===id)?.owner)));
  const going=k==="arrival"||k==="contact"?[]:underWay(b,model,quiet,busy);
- const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy,told:k==="townless"}));
+ const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy,fell:(r.fights??[]).join(" "),told:k==="townless"}));
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
 }
 root.EVSReport=Object.freeze({order,run,changes,group});

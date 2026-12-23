@@ -1,6 +1,18 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83a** — `evs/releases/EVS-v83a-offline.zip`
+**Current release: v83b** — `evs/releases/EVS-v83b-offline.zip`
+- sha256 `4a54a3d82e464271aed3f28107d32fd6c48e8721705dcb8f9305d6890a593322`
+- built from 029f174
+- Continue is more than twice as fast in a busy war, and several times faster in a very long one, whose saves also grow far more slowly. Older saves open as before.
+- An army whose people are all wounded or scattered falls back with one button. Before, its battle could not be set up and the campaign was stuck.
+- Continue stops when a people declares war on the side being played.
+- The whole Lost Battles board stays in view, its log is shorter, and the setup says which soldiers stay out and why. The computer player now fights with a centre and two wings.
+- Captured towns keep a garrison as large as they can feed, for every faction.
+- The odds in suggested orders count generals, trolls, wolves, mumakil, chariots, hills and rivers, and say so. Some attacks that used to look good no longer do.
+- Suggested orders no longer stop for everybody when a people has nobody fit to join an ally's war, and armies no longer walk back and forth between a gathering place and a threatened depot.
+- Reports use one name for each people, tell repeated retreats once, and list food warnings only for the side being played.
+
+**Previous release: v83a** — `evs/releases/EVS-v83a-offline.zip`
 - sha256 `2e67f2183b8fb09ce7b77dd48055555ceda06b4c0eba42c9f0738584149cb044`
 - built from 89f1d58
 - New campaigns give every troop type one grade, for every faction, with every Orc ordinary. Saved campaigns keep the grades they started with.

@@ -6,7 +6,9 @@ const kinds=["assemble","attack","defend","reinforce","withdraw","mobilize"], la
 const assert=(x,m)=>{if(!x)throw Error(m)},cp=x=>JSON.parse(JSON.stringify(x)),uniq=a=>new Set(a).size===a.length,txt=x=>typeof x==="string"&&x.trim().length>0&&x.length<=200,nat=x=>Number.isSafeInteger(x)&&x>=0,dir=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],key=(a,b)=>[a,b].sort().join("|");
 const by=(a,id)=>a.find(x=>x.id===id),rel=(s,a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral";
 const supply=(s,a,b)=>rel(s,a,b)==="allied"||rel(s,a,b)!=="hostile"&&s.permissions.some(p=>p.actor===a&&p.owner===b&&p.supply);
-const distance=(a,b)=>{let [q,r]=a.split(",").map(Number),[x,y]=b.split(",").map(Number);return (Math.abs(q-x)+Math.abs(r-y)+Math.abs(q+r-x-y))/2};
+// The coordinates in a hex id, read once: distances are asked for millions of times in a long war.
+const spots=new Map(),spot=id=>{let v=spots.get(id);if(!v){v=id.split(",").map(Number);if(spots.size>50000)spots.clear();spots.set(id,v)}return v};
+const distance=(a,b)=>{const [q,r]=spot(a),[x,y]=spot(b);return (Math.abs(q-x)+Math.abs(r-y)+Math.abs(q+r-x-y))/2};
 function defaults(s){const c=(id,name,prefix)=>({id,name,factions:s.factions.filter(f=>D().profile(f).alignment.startsWith(prefix))});return {schema:"EVS-command-plan-v1",coalitions:[c("good","Good (suggested)","Good"),c("evil","Evil (suggested)","Evil")].filter(x=>x.factions.length),operations:[]}}
 function data(w){return w.command??defaults(w.state)}
 function validate(s,p){
@@ -50,9 +52,13 @@ function release(w,ids){
 }
 // An army that comes back from a merge takes up its place in the order it had been carrying out.
 function rejoin(w,operation,id){return edit(w,p=>{const o=by(p.operations,operation);if(o&&!o.members.some(m=>m.id===id)&&!p.operations.some(x=>!x.paused&&!o.paused&&x.members.some(m=>m.id===id)))o.members.push({id,owner:by(w.state.groups,id).owner})})}
+let named=null;const namedOn=new WeakMap();
 function objectives(s){
- const points=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points,hex=new Map(s.hexes.map(h=>[h.id,h]));
- return points.filter(p=>p[3]==="campaign_objective").map(([name,q,r])=>({name,id:q+","+r})).filter(p=>hex.has(p.id)&&s.rules.terrainCost[hex.get(p.id).terrain]!=null)
+ const costs=JSON.stringify(s.rules.terrainCost),was=namedOn.get(s.hexes);if(was?.costs===costs)return was.list.map(p=>({...p}));
+ named??=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points.filter(p=>p[3]==="campaign_objective").map(([name,q,r])=>({name,id:q+","+r}));
+ const ids=new Set(named.map(p=>p.id)),hex=new Map(s.hexes.filter(h=>ids.has(h.id)).map(h=>[h.id,h]));
+ const list=named.filter(p=>hex.has(p.id)&&s.rules.terrainCost[hex.get(p.id).terrain]!=null);
+ if(S().trustedImmutable(s.hexes))namedOn.set(s.hexes,{costs,list});return list.map(p=>({...p}))
 }
 function targetHex(s,o){return o.target.type==="group"?by(s.groups,o.target.id)?.hex:o.target.id}
 function participants(w,{kind="assemble",factions=[],center=null,radius=null}={}){
@@ -168,7 +174,7 @@ function planFed(s,g,o){
  const f=fullPath(s,g,o),demand=S().demand(s,g),foodDays=demand?Math.floor(g.stock/demand):0;
  if(f.problem||f.arrived||f.retreat)return {...f,foodDays};
  if(!demand)return {...f,problem:"No physical ration-consuming group",foodDays};
- if(!txt(o.transportEvidence)&&s.roster.lots.some(l=>l.place==="group:"+g.id&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
+ if(!txt(o.transportEvidence)&&S().groupLots(s,g.id).some(l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&S().cohort(s,l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
  const trained=!!s.trains?.rangeKm,fedMemo=new Map(),fed=(h,left)=>{const k=h+"|"+left;if(!fedMemo.has(k))fedMemo.set(k,trainFed(s,g,h,left));return fedMemo.get(k)};
  const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:lands(o)&&f.months===0||o.base?f.rest:Math.max(f.rest,15)); // an attack that lands this month needs this month's food, no more; so does an army that builds its own depot there
  let p=f.path,waypoint=f.stage,legDays=f.days,trainHop=false;

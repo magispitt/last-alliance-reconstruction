@@ -30,7 +30,8 @@ function create(host,ctx){
  }
  function needs(){
   const s=w.state,m=ctx.model();if(!m||m.s!==s){host.append(node("p","Confirm or cancel the plan below the map to see supply.","subtle"));return}
-  const mine=o=>!w.actor||w.actor===o,rows=s.groups.filter(g=>mine(g.owner)).map(g=>({g,st:m.armySupply(g.id)})),out=rows.filter(x=>x.st?.level==="out").sort((a,b)=>b.st.gap-a.st.gap),low=rows.filter(x=>x.st?.level==="low").sort((a,b)=>a.st.carried-b.st.carried);
+  // Playing a side, the armies the other sides feed themselves are left out: the player can do nothing for them.
+  const on=new Set(root.EVSSuggest?.handed(w)??[]),playing=s.groups.some(g=>!on.has(g.owner)),mine=o=>w.actor?w.actor===o:!playing||!on.has(o),rows=s.groups.filter(g=>mine(g.owner)||!w.actor&&g.command&&mine(g.command)).map(g=>({g,st:m.armySupply(g.id)})),out=rows.filter(x=>x.st?.level==="out").sort((a,b)=>b.st.gap-a.st.gap),low=rows.filter(x=>x.st?.level==="low").sort((a,b)=>a.st.carried-b.st.carried);
   let sites=[];try{sites=L.projectedRisk(w).filter(x=>x.site).map(x=>({d:s.sites.find(d=>d.id===x.id),gap:x.gap})).filter(x=>x.d&&mine(x.d.owner))}catch{}
   const list=(title,items,urgent)=>{const box=node("section",undefined,"command-editor supply-needs"+(urgent?" urgent":""));box.append(node("h3",title));// Armies of one people in one place share their cause and their fix.
    const together=new Map();for(const x of items){const k=x.g.owner+"|"+x.g.hex;together.set(k,[...(together.get(k)??[]),x])}
@@ -40,7 +41,7 @@ function create(host,ctx){
   if(out.length)list(out.length===1?"1 army will run out of food this month":out.length+" armies will run out of food this month",out,true);
   if(sites.length){const box=node("section",undefined,"command-editor supply-needs urgent");box.append(node("h3",sites.length===1?"1 garrison will go hungry":sites.length+" garrisons will go hungry"));for(const {d,gap} of sites.slice(0,8)){const card=node("div",undefined,"supply-need"),b=btn("Send it food",()=>ctx.freight(d.id));card.append(node("p",m.siteName(d)+" ("+d.owner+") is short "+fmt(gap)+" food. It eats more than it grows and holds."),b);box.append(card)}host.append(box)}
   if(low.length)list(low.length===1?"1 army is running low":low.length+" armies are running low",low,false);
-  if(!out.length&&!low.length&&!sites.length)host.append(node("p",w.actor?"Every "+w.actor+" army is fed.":"Every army is fed.","supply-fine"));
+  if(!out.length&&!low.length&&!sites.length)host.append(node("p",w.actor?"Every "+w.actor+" army is fed.":on.size&&playing?"Every army of the side you play is fed.":"Every army is fed.","supply-fine"));
   if((out.length||sites.length)&&w.actor===null){const box=node("section",undefined,"command-editor"),b=btn("Continue one month anyway",ctx.continueShort);b.id="supply-anyway";box.append(node("p","The campaign stops here so you can act. You can also let them go hungry: part of each hungry force drops out to regroup."),b);host.append(box)}
   const p=L.data(w);if(!p.enabled||!p.build){const box=node("section",undefined,"command-editor"),b=btn("Let supply run itself",()=>save(L.configure(w,{enabled:true,build:true}),"Supply now runs itself."),"primary");b.id="supply-auto";box.append(node("p","Automatic supply is off in this campaign. When on, it stocks armies, moves food between depots and builds the depots your orders need."),b);host.append(box)}
   else host.append(node("p","Supply runs itself: armies draw from depots in reach, food moves between depots, and depots your orders need are built.","subtle"))

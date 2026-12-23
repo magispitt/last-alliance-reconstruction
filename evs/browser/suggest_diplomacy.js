@@ -41,6 +41,8 @@ function losses(s,f){
 function build(w,faction,{foes,guard,tooHard=()=>null,unhurried=()=>false,names,rough=Math.round}){
  const s=w.state,near=C.distance,rel=(a,b)=>D.political(s,a,b),mine=asked(s,faction);
  if(!released(s,faction)||mine.some(e=>s.turn-e.turn<POLICY.restMonths))return [];
+ // The state does not change here, so each people is judged once.
+ const kept=f=>{const m=new Map();return (...x)=>{const k=x.join("|");if(!m.has(k))m.set(k,f(...x));return m.get(k)}};tooHard=kept(tooHard);unhurried=kept(unhurried);
  const lands=f=>s.sites.filter(d=>d.owner===f&&(d.production??0)>0),own=lands(faction),lost=losses(s,faction),list=a=>a.length>3?a.slice(0,3).join(", ")+" and "+(a.length-3)+" more":a.join(", ").replace(/, ([^,]*)$/," and $1");
  // Who presses it: enemies holding its land, then reported enemies too strong for the troops beside a settlement.
  const press=new Map(),add=(owner,weight,text)=>{const p=press.get(owner)??{owner,weight:0,text:[]};p.weight+=weight;p.text.push(text);press.set(owner,p)};

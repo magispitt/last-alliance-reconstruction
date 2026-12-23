@@ -1038,6 +1038,21 @@ function advance(s,e){
  let t=begin(s,e,"advance");
  for(let p of t.plans.filter(p=>p.status==="pending"&&p.due<=t.day).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id))){let l=lot(t,p.lotId);ok(l&&l.status===p.from,"recovery cohort unavailable");p.status="applied";p.appliedDay=p.due;debit(t,l,p.quantity);add(t,{...l,id:key("recovery",p.id),status:p.to,quantity:p.quantity,origin:e.id})}return finish(t)
 }
+// Battles and recoveries leave people of one kind, in one place and in the same state, spread over many small lots. This
+// joins them into one lot, so that a long war does not grow slower and its save larger for nothing. Only people and things
+// ready to use are joined, and scattered or wounded ones that will recover at the same time; losses keep the battle they
+// belong to. Recoveries already carried out are dropped from the list.
+function alike(s){
+ const at=new Map(s.events.map(e=>[e.id,e.day+"|"+(e.kind==="advance")])),kept=new Set(s.plans.filter(p=>p.status==="pending").map(p=>p.lotId)),by=new Map();
+ for(const l of s.lots){if(!["ready","regrouping","wounded"].includes(l.status)||kept.has(l.id))continue;
+  const k=key(l.cohortId,l.owner,l.custodian,l.status,l.place??null,l.package??null,l.status==="ready"?null:at.get(l.origin)??null),a=by.get(k);if(a)a.push(l);else by.set(k,[l])}
+ return [...by.values()].filter(a=>a.length>1)
+}
+const spare=s=>sum(alike(s),a=>a.length-1);
+function tidy(s,e){
+ let t=begin(s,e,"tidy");for(const [first,...rest] of alike({...t,events:s.events}))for(const l of rest){first.quantity+=l.quantity;l.quantity=0}
+ t.plans=t.plans.filter(p=>p.status==="pending");return finish(t)
+}
 function availability(s){validate(s);return s.cohorts.map(c=>({...cp(c),owners:[...new Set(s.lots.filter(l=>l.cohortId===c.id).map(l=>l.owner))].map(owner=>({owner,counts:Object.fromEntries(["inactive","committed",...B.statuses].map(k=>[k,sum(s.lots.filter(l=>l.cohortId===c.id&&l.owner===owner&&l.status===k),l=>l.quantity)]))}))}))}
 function inspect(s){validate(s);let out=new Map();for(let l of s.lots){let c=cohort(s,l.cohortId),k=key(l.owner,c.domain,l.status),x=out.get(k)??{owner:l.owner,domain:c.domain,status:l.status,quantity:0};x.quantity+=l.quantity;out.set(k,x)}return [...out.values()]}
 // P03 (owner-approved 2026-12-20): stand a reserve package down or recall it. Whole lots keep their
@@ -1055,9 +1070,9 @@ function packageLots(s,e){
   debit(t,l,m.quantity);let n={...l,id:key(e.id,i),quantity:m.quantity,origin:e.id};apply(n);add(t,n);
  }return finish(t)
 }
-function apply(s,ledger,refs,kind,e){switch(kind){case "package":return packageLots(s,e);case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
+function apply(s,ledger,refs,kind,e){switch(kind){case "tidy":return tidy(s,e);case "package":return packageLots(s,e);case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
 function replay(ledger,refs,document){let s=create(ledger,document.genesis);for(let event of document.events)s=apply(s,ledger,refs,event.kind,event.input);ok(same(s,document),"campaign snapshot/journal mismatch");return s}
-api={lightly,create,validate,partition,place,surrender,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort,validateRosterRoles};
+api={spare,lightly,create,validate,partition,place,surrender,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort,validateRosterRoles};
 
 return api;
 })();
@@ -1133,7 +1148,7 @@ function profile(f){let p=profiles[f]??["Independent","Preserve local assets or 
 const requests={"trade":{label:"Trade / minor concession",mod:1},"passage":{label:"Military passage",mod:0},"supply":{label:"Supply access",mod:-1},"assistance":{label:"Limited assistance",mod:-1},"non-aggression":{label:"Non-aggression pact",mod:0},"defensive-pact":{label:"Defensive pact",mod:-2},"alliance":{label:"Military alliance",mod:-3},"join-war":{label:"Join war against named opponent",mod:-3},"tribute":{label:"Tribute",mod:-2},"vassalage":{label:"Vassalage / submission",mod:-4},"truce":{label:"Truce",mod:0}};
 const circumstances={"shared-interest":1,"shared-threat":2,"credible-protection":1,"fair-offer":1,"prior-betrayal":-2,"local-risk":-1,"distant-war":-1,"historic-grievance":-2,"overwhelming-force":2};
 const attitudes=["Hostile","Unfriendly","Neutral","Friendly","Allied disposition"],levels=["None","Trade / political support","Transit or supplies","Local defence / limited expedition","Major expedition","Full participation (subject to reserves)"];
-const samePair=(e,a,b)=>pair(e.a,e.b)===pair(a,b),attemptKey=e=>JSON.stringify([e.a,e.b,e.request,e.request==="join-war"?e.opponent??null:null]);
+const samePair=(e,a,b)=>e.a===a&&e.b===b||e.a===b&&e.b===a,attemptKey=e=>JSON.stringify([e.a,e.b,e.request,e.request==="join-war"?e.opponent??null:null]);
 function political(s,a,b){return a===b?"allied":s.relations.find(x=>samePair(x,a,b))?.kind??"neutral"}
 function view(s){
  const score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];
@@ -1417,6 +1432,14 @@ function trustedImmutable(x){return !!x&&typeof x==="object"&&trustedFrozen.has(
 // See lightly() in unified_roster.cjs. What comes out of it is not frozen or checked as a whole until keep() has done so.
 let light=false;function lightly(f){const was=light;light=true;try{return U.lightly(f)}finally{light=was}}
 function keep(s){for(const x of [s.roster,s.roster.lots,s.roster.cohorts])trustedFrozen.delete(x);deepFreeze(s.roster);trustedFrozen.add(s.roster);validate(s);return s}
+// Where the lots of a roster stand and who holds them there, each combination once; and the packages they belong to.
+// Kept for a frozen roster, because every order checks the state twice and a long war has thousands of lots.
+const lotFacts=new WeakMap();
+function factsOf(lots){
+ let m=lotFacts.get(lots);if(m)return m;const places=new Map(),packages=new Set();
+ for(const l of lots){if(l.package!==undefined)packages.add(l.package);if(!l.place)continue;const holder=l.status==="captured"?l.custodian:l.owner,committed=l.status==="committed",k=l.place+"|"+committed+"|"+holder;if(!places.has(k))places.set(k,{place:l.place,holder,committed})}
+ m={places:[...places.values()],packages:[...packages]};if(trustedFrozen.has(lots))lotFacts.set(lots,m);return m}
+const lotPlaces=lots=>factsOf(lots).places,lotPackages=lots=>factsOf(lots).packages;
 function validate(s){
  if(light)return true;
  ok(s?.schema==="EVS-strategy-v1"&&["setup","orders"].includes(s.phase)&&nat(s.turn)&&s.day===s.roster.day&&s.day===s.genesis.roster.day+s.turn*s.rules.monthDays,"bad calendar");if(!verifiedRosters.has(s.roster)){U.validate(s.roster);if(trustedFrozen.has(s.roster))verifiedRosters.add(s.roster)}
@@ -1428,12 +1451,12 @@ function validate(s){
  ok(s.groups.every(g=>hexBy.has(g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays&&(g.clock===undefined||nat(g.clock)&&g.clock>=g.marchDays&&g.clock<=s.rules.monthDays)&&(g.hungry===undefined||nat(g.hungry)&&g.hungry<=s.rules.monthDays)&&(g.command===undefined||g.command!==g.owner&&s.factions.includes(g.command))),"invalid group");
  ok(s.relations.every(x=>validRelation(s,x))&&new Set(s.relations.map(x=>[x.a,x.b].sort().join("|"))).size===s.relations.length,"invalid relations");
  let permissionSignature=JSON.stringify(s.factions);if(verifiedPermissions.get(s.permissions)!==permissionSignature){ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"&&(p.construction===undefined||typeof p.construction==="boolean"&&(!p.construction||p.transit&&p.supply))),"invalid permissions");if(trustedFrozen.has(s.permissions))verifiedPermissions.set(s.permissions,permissionSignature)}
- for(let l of s.roster.lots.filter(l=>l.place)){let p=l.place.startsWith("group:")?groupBy.get(l.place.slice(6)):l.place.startsWith("site:")?siteBy.get(l.place.slice(5)):l.place.startsWith("field:")?hexBy.get(l.place.slice(6)):null;ok(p,"orphan physical location");if(l.place.startsWith("group:"))ok(p.owner===(l.status==="captured"?l.custodian:l.owner),"group custody/owner mismatch");if(l.status==="committed")ok(l.place.startsWith("group:")||l.place.startsWith("site:"),"committed outside physical formation")}
+ for(const {place,holder,committed} of lotPlaces(s.roster.lots)){let p=place.startsWith("group:")?groupBy.get(place.slice(6)):place.startsWith("site:")?siteBy.get(place.slice(5)):place.startsWith("field:")?hexBy.get(place.slice(6)):null;ok(p,"orphan physical location");if(place.startsWith("group:"))ok(p.owner===holder,"group custody/owner mismatch");if(committed)ok(place.startsWith("group:")||place.startsWith("site:"),"committed outside physical formation")}
  for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
  for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&(s.food.landed===undefined||nat(s.food.landed))&&foodTotal(s)===s.food.initial+s.food.produced+(s.food.landed??0)-s.food.consumed-s.food.discarded,"supply not conserved");
- if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(s.roster.lots.every(l=>l.package===undefined||pk.get(l.package)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
- else ok(s.roster.lots.every(l=>l.package===undefined),"package lot without package record");
+ if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(lotPackages(s.roster.lots).every(x=>pk.get(x)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
+ else ok(!lotPackages(s.roster.lots).length,"package lot without package record");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
@@ -1547,10 +1570,16 @@ function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,p
 function changeHands(t,id,owner){const i=t.hexes.findIndex(h=>h.id===id);if(t.hexes[i].owner!==owner)t.hexes[i]={...t.hexes[i],owner}}
 // The roster a completed order holds was deep-copied by the roster engine inside this call, so no caller owns it yet: freeze it in place once
 // rather than deep-copying it again at the start of every later order (that repeated copy made long journal replays quadratic).
+// The same change of hands on the same map gives the same map: forecasts found the same depots again and again, and every
+// new map would start the route and supply searches afresh.
+const handed=new WeakMap();
+function sameHands(from,to){
+ if(from.length!==to.length)return null;const moved=[];for(let i=0;i<to.length;i++)if(to[i]!==from[i]){const {owner:a,...x}=from[i],{owner:b,...y}=to[i];if(JSON.stringify(x)!==JSON.stringify(y))return null;moved.push([i,b])}
+ let m=handed.get(from);if(!m){m=new Map();handed.set(from,m)}const k=JSON.stringify(moved);return {map:m.get(k)??null,keep:v=>{if(m.size>200)m.clear();m.set(k,v)}}}
 function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);
  // A map the order copied is its own too: keep the one before if no hex changed hands, otherwise freeze the new one,
  // so that the route and supply searches can go on sharing their work.
- if(t.hexes!==s.hexes&&!trustedFrozen.has(t.hexes)){if(trustedFrozen.has(s.hexes)&&t.hexes.length===s.hexes.length&&t.hexes.every((h,i)=>h===s.hexes[i]))t.hexes=s.hexes;else{if(!light)deepFreeze(t.hexes);trustedFrozen.add(t.hexes)}}
+ if(t.hexes!==s.hexes&&!trustedFrozen.has(t.hexes)){if(trustedFrozen.has(s.hexes)&&t.hexes.length===s.hexes.length&&t.hexes.every((h,i)=>h===s.hexes[i]))t.hexes=s.hexes;else{const known=trustedFrozen.has(s.hexes)?sameHands(s.hexes,t.hexes):null;if(known?.map)t.hexes=known.map;else{if(!light)deepFreeze(t.hexes);trustedFrozen.add(t.hexes);if(!light)known?.keep(t.hexes)}}}
  if(t.roster!==s.roster&&light){for(const x of [t.roster,t.roster.lots,t.roster.cohorts])trustedFrozen.add(x);return t}if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
 // A resource-only transaction cannot change terrain, permissions, formations, calendar,
 // roster lots or engagements. Invariant checks on these fields are done at entry and exit;
@@ -1743,6 +1772,8 @@ function applyOrder(s,ledger,refs,e){
  case "campaign-dice":{
   live();ok(t.turn===0&&t.dice===undefined&&pos(e.seed)&&e.seed<=4294967295&&txt(e.evidence),"the campaign's dice are set once, at the start, with a whole number");t.dice=e.seed;break
  }
+ // Bookkeeping: people of one kind in one place and one state are counted together again (unified_roster.cjs).
+ case "tidy":live();event("tidy");break;
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break
@@ -1982,7 +2013,7 @@ function journal(ledger,refs,genesis,events){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();

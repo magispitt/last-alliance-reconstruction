@@ -115,11 +115,11 @@ function joinAlly(w,f,ally){let next=w;for(const g of w.state.groups.filter(g=>g
 function giveIn(w,g){const s=w.state,SS=S(),to=s.groups.filter(x=>SS.present(s,x)&&SS.relation(s,g.owner,x.owner)==="hostile").sort((a,b)=>C.distance(g.hex,a.hex)-C.distance(g.hex,b.hex)||a.id.localeCompare(b.id))[0];
  return to?{next:E.order(w,{kind:"capitulate",group:g.id,to:to.id,evidence:g.owner+" holds no town and its army is running out of food",reason:"Surrender before starving"}),to}:null}
 // Each month: factions on suggested orders act by themselves; a people the player runs is told once, when it loses its last town.
-function homeless(w,before,others){let next=w;const text=[];
+function homeless(w,before,others){let next=w;const text=[],name=f=>root.EVSMapModel?.realm(f)??f,is=(f,one,many)=>root.EVSMapModel?.verb(f,one,many)??one;
  for(const f of w.state.factions){const x=townless(next,f);if(!x)continue;const auto=!!others?.(f),fresh=!S().townless(before.state,f);
-  if(!auto){if(fresh)text.push(f+" holds no town now. "+(x.ally?"Its armies can join "+x.ally+" (army panel).":x.town?"It has no ally: it can try to retake "+x.town.id+", or surrender (army panel).":"It has no ally and no town to retake: its armies can surrender (army panel)."));continue}
-  if(x.ally){next=joinAlly(next,f,x.ally);text.push(f+" holds no town now; its armies join "+x.ally+", which feeds and commands them.");continue}
-  if(x.town&&!x.tried){next=C.add(next,{name:"Last stand: "+x.town.id,kind:"attack",ids:x.groups.map(g=>g.id),target:{type:"hex",id:x.town.hex},radius:0,autoLoad:true,suggested:true,anywhere:true});text.push(f+" holds no town and has no ally; its armies try to retake "+x.town.id+", whatever the odds.");continue}
+  if(!auto){if(fresh)text.push(name(f)+is(f," holds"," hold")+" no town now. "+(x.ally?is(f,"Its","Their")+" armies can join "+name(x.ally)+" (army panel).":x.town?is(f,"It has no ally: it","They have no ally: they")+" can try to retake "+x.town.id+", or surrender (army panel).":is(f,"It has no ally and no town to retake: its","They have no ally and no town to retake: their")+" armies can surrender (army panel)."));continue}
+  if(x.ally){next=joinAlly(next,f,x.ally);text.push(name(f)+is(f," holds no town now; its"," hold no town now; their")+" armies join "+name(x.ally)+", which "+is(x.ally,"feeds and commands","feed and command")+" them.");continue}
+  if(x.town&&!x.tried){next=C.add(next,{name:"Last stand: "+x.town.id,kind:"attack",ids:x.groups.map(g=>g.id),target:{type:"hex",id:x.town.hex},radius:0,autoLoad:true,suggested:true,anywhere:true});text.push(name(f)+is(f," holds no town and has no ally; its"," hold no town and have no ally; their")+" armies try to retake "+x.town.id+", whatever the odds.");continue}
   // Once the attempt has failed or no town can be reached, each army gives in when its food runs low.
   for(const g of x.groups){const n=by(next.state.groups,g.id);if(!n||n.stock>=S().demand(next.state,n)*LAST_DAYS)continue;const r=giveIn(next,n);if(r){next=r.next;text.push(g.id+" of "+f+" surrenders to "+r.to.owner+" before it starves.")}}}
  return {next,text}}
@@ -354,8 +354,10 @@ function landed(w,since){
  if(!hit)return {kind:"landing",text:"The relief from overseas has landed."};const fight=S().contacts(w.state).some(c=>c.hex===hex);
  return {kind:"landing",hex,assault:true,text:"The enemy holds every landing place of the relief from overseas, so "+(e.landings.length>1?"both fleets attack the more weakly held one together.":"its fleet attacks the most weakly held one.")+(fight?" A battle waits there.":" No enemy army stands in the way.")}}
 const waitsOffshore=w=>S().landings(w.state).held.filter(x=>w.state.genesis.releaseTurn[x.owner]===w.state.turn);
+const SCRAPS=100; // so many lots to spare are worth an entry in the journal
+function tidied(w){return S().spareLots(w.state)>=SCRAPS?E.order(w,{kind:"tidy",reason:"Troops of one kind in one place are counted together"}):w}
 function endMonth(w){
- w=releasePrisoners(w);
+ w=tidied(releasePrisoners(w));
  const close=x=>E.order(x,{kind:"end-month",reason:"Browser month preview after standing operations"}),plans=recoveryPlans(w),plain=close(w);if(!plans.length)return plain;
  // Only troops who ate this month recover, which is known once the month has been worked out.
  const fed=new Set([...plain.state.groups.map(g=>["group:"+g.id,g]),...plain.state.sites.map(d=>["site:"+d.id,d])].filter(([,x])=>x.lastSupply?.deficit===0).map(([k])=>k)),due=plans.filter(p=>fed.has(p.place));

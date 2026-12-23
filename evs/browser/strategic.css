@@ -330,4 +330,7 @@
 .lbb-tick{display:flex;gap:8px;align-items:center;margin:8px 0}.lbb-tick input{margin:0}.lbb-dice{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.lbb-dice button{margin:0;padding:10px 0;font-size:17px}
 .lbb-note{color:#ffb7a8}.lbb-quiet{color:var(--muted);font-size:13px}.lbb-log{flex:1 0 160px;overflow:auto;font-size:13px}.lbb-log .hit{color:#ffc3b4}.lbb-log .turn{color:#f1cf73}.lbb-log hr{border:0;border-top:1px solid var(--edge)}.lbb-help-text ul{margin:0;padding-left:18px}.lbb-help-text li{margin:6px 0}
 @media(min-width:1300px){.lbb .lbb-counter{width:42px;height:42px}.lbb-icon{font-size:20px}.lbb-grade{font-size:8px}}
+/* A crowded zone shows smaller counters, so that the whole board stays in view. */
+.lbb .lbb-stack.many .lbb-counter{width:28px;height:28px}.lbb .lbb-stack.many .lbb-icon{font-size:13px}.lbb .lbb-stack.many .lbb-grade{font-size:6px;margin-top:1px}
+@media(min-width:1300px){.lbb .lbb-stack.many .lbb-counter{width:33px;height:33px}.lbb .lbb-stack.many .lbb-icon{font-size:16px}}
 @media(max-width:900px){.lbb-main{display:block;overflow:auto}.lbb-side{border-left:0;overflow:visible}.lbb-grid20{grid-template-columns:repeat(5,minmax(84px,1fr));grid-template-rows:repeat(4,minmax(96px,auto))}.lbb-field{overflow-x:auto}}
