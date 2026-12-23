@@ -636,14 +636,17 @@ function applyOrder(s,ledger,refs,e){
 // destinations, not through routes. Freight uses explicit supply rights.
 function route(s,actor,from,to,{freight=false}={}){
  validate(s);ok(s.factions.includes(actor)&&H(s,from)&&H(s,to),"unknown route endpoints");
- let hexIndex=ix(s.hexes),edgeKey=(a,b)=>[a,b].sort().join("|"),blocked=new Set(s.blocked.map(a=>edgeKey(...a))),roads=new Set(s.roads.map(a=>edgeKey(...a))),distances=new Map([[from,0]]),prev=new Map(),heap=[[0,from]],closed=new Set(),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+ let hexIndex=ix(s.hexes),edgeKey=(a,b)=>[a,b].sort().join("|"),blocked=new Set(s.blocked.map(a=>edgeKey(...a))),roads=new Set(s.roads.map(a=>edgeKey(...a))),distances=new Map([[from,0]]),prev=new Map(),marked=blocked.size+roads.size>0,heap=[[0,from]],closed=new Set(),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
  function push(x){heap.push(x);let i=heap.length-1;while(i){let p=(i-1)>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p;heap[i]=x}}
  function pop(){let a=heap[0],x=heap.pop();if(heap.length){let i=0;heap[0]=x;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=x[0])break;heap[i]=heap[j];i=j;heap[i]=x}}return a}
- const contested=id=>s.groups.some(g=>g.hex===id&&hostile(s,actor,g.owner)&&present(s,g))||s.sites.some(d=>d.hex===id&&(d.fort||defended(s,d))&&hostile(s,actor,d.owner));
+ // Rights depend on a hex's owner alone, and nothing moves during the search, so both are worked out once for it.
+ const perOwner=f=>{const known=new Map();return o=>{let v=known.get(o);if(v===undefined){v=f(o);known.set(o,v)}return v}},foe=perOwner(o=>hostile(s,actor,o)),enter=perOwner(o=>access(s,actor,{owner:o},freight));
+ const held=new Map(),standing=(id,x)=>{const a=held.get(id);if(a)a.push(x);else held.set(id,[x])};for(const g of s.groups)if(foe(g.owner))standing(g.hex,()=>present(s,g));for(const d of s.sites)if(foe(d.owner))standing(d.hex,()=>d.fort||defended(s,d));
+ const contested=id=>!!held.get(id)?.some(f=>f());
  while(heap.length){let [cost,id]=pop();if(closed.has(id))continue;closed.add(id);if(id===to){let path=[id];while(path[0]!==from)path.unshift(prev.get(path[0]));return {path,cost,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
   if(id!==from&&contested(id))continue;let h=hexIndex.get(id);
-  for(let [dq,dr] of deltas){let n=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!n||closed.has(n.id)||!access(s,actor,n,freight)||freight&&(contested(n.id)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===n.id)))continue;
-   let k=edgeKey(id,n.id);if(blocked.has(k)||s.rules.terrainCost[h.terrain]===null||s.rules.terrainCost[n.terrain]===null)continue;let w=roads.has(k)?s.rules.roadCost:s.rules.terrainCost[n.terrain],d=cost+w;if(d<(distances.get(n.id)??Infinity)){distances.set(n.id,d);prev.set(n.id,id);push([d,n.id])}
+  for(let [dq,dr] of deltas){let n=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!n||closed.has(n.id)||!enter(n.owner)||freight&&(contested(n.id)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===n.id)))continue;
+   if(s.rules.terrainCost[h.terrain]===null||s.rules.terrainCost[n.terrain]===null)continue;let k=marked?edgeKey(id,n.id):null;if(marked&&blocked.has(k))continue;let w=marked&&roads.has(k)?s.rules.roadCost:s.rules.terrainCost[n.terrain],d=cost+w;if(d<(distances.get(n.id)??Infinity)){distances.set(n.id,d);prev.set(n.id,id);push([d,n.id])}
   }
  }return null
 }

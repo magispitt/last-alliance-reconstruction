@@ -908,12 +908,14 @@ function depotGround(s,faction,avoid=[]){
 // Food the depots' owners need for their own armies is left to them. Uses no enemy position: hostile armies are
 // left out, so the answer tells nothing the caller does not know. months is capped at OUTLOOK_MONTHS.
 const OUTLOOK_MONTHS=24;
+// Finished campaigns are never changed in place, so a list of theirs is filed by id once.
+const filed=new WeakMap(),byId=(a,id)=>{let m=filed.get(a);if(!m){m=new Map(a.map(x=>[x.id,x]));filed.set(a,m)}return m.get(id)};
 function outlook(w,ids,hex,{rights=[],site=null,sites=site?[site]:[]}={}){
- const s=w.state,gs=ids.map(id=>by(s.groups,id)).filter(Boolean),g=gs[0];if(!g)return null;const T=s.trains,mine=new Set(ids),hostile=o=>rel(s,g.owner,o)==="hostile",md=s.rules.monthDays;
+ const s=w.state,gs=ids.map(id=>byId(s.groups,id)).filter(Boolean),g=gs[0];if(!g)return null;const T=s.trains,mine=new Set(ids),hostile=o=>rel(s,g.owner,o)==="hostile",md=s.rules.monthDays;
  const permissions=[...s.permissions.filter(p=>!(p.actor===g.owner&&rights.includes(p.owner))),...rights.map(owner=>({actor:g.owner,owner,transit:true,supply:true}))];
- const view={...s,permissions,groups:s.groups.filter(a=>!hostile(a.owner)),sites:sites.length?[...s.sites,...sites.map((hex,i)=>({id:"planned-depot"+(i||""),hex,owner:(o=>o===null||hostile(o)?g.owner:o)(by(s.hexes,hex).owner),stock:0,capacity:1,production:0,fort:0}))]:s.sites};
+ const view={...s,permissions,groups:s.groups.filter(a=>!hostile(a.owner)),sites:sites.length?[...s.sites,...sites.map((hex,i)=>({id:"planned-depot"+(i||""),hex,owner:(o=>o===null||hostile(o)?g.owner:o)(byId(s.hexes,hex).owner),stock:0,capacity:1,production:0,fort:0}))]:s.sites};
  const need=sum(gs,a=>S().demand(s,a))*md,sources=T?.rangeKm?S().trainSources(view,{...g,hex}):s.sites.filter(d=>d.hex===hex&&supply(view,g.owner,d.owner)).map(d=>({site:d.id,hexes:0})),own=new Map(),from=new Map();
- for(const x of sources){const d=by(s.sites,x.site),keep=T?Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8:1;if(!d||!keep)continue;const o=own.get(d.owner)??{stock:0,production:0,got:0,gotStock:0};o.stock+=d.stock;o.production+=d.production??0;o.got+=(d.production??0)*keep;o.gotStock+=d.stock*keep;own.set(d.owner,o)}
+ for(const x of sources){const d=byId(s.sites,x.site),keep=T?Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8:1;if(!d||!keep)continue;const o=own.get(d.owner)??{stock:0,production:0,got:0,gotStock:0};o.stock+=d.stock;o.production+=d.production??0;o.got+=(d.production??0)*keep;o.gotStock+=d.stock*keep;own.set(d.owner,o)}
  let monthly=0,stock=0;for(const [owner,o] of own){const eat=sum(s.groups.filter(a=>a.owner===owner&&!mine.has(a.id)),a=>S().demand(s,a))*md,left=o.production?Math.max(0,1-eat/o.production):0;const m=o.got*left;monthly+=m;stock+=o.gotStock;if(m||o.gotStock)from.set(owner,m)}
  const months=!need?OUTLOOK_MONTHS:monthly>=need?OUTLOOK_MONTHS:Math.min(OUTLOOK_MONTHS,Math.floor(stock/(need-monthly)));
  return {need,monthly:Math.floor(monthly),stock:Math.floor(stock),months,from:[...from].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
