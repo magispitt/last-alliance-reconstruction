@@ -17,6 +17,11 @@ const chase=(w,turn)=>{const v=C.add(w,{name:"Chase",kind:"attack",ids:force,tar
 t("a chase that has not moved for two months does not hold it back; a fresh one does",()=>{
  // The enemy is a few hexes off, on open Eregion land.
  const spot="74,15",near={...won,state:{...won.state,groups:won.state.groups.map(g=>g.id===lindon?{...g,hex:spot}:g)}},w=seen(near,lindon,spot,"101-600");assert.ok(front(march(chase(w,2))));assert.ok(!march(chase(w,5)))});
+t("no attack is suggested that sends no army",()=>{
+ // Straight after a battle only the crews of a beaten enemy are left, so there is nobody to fight.
+ const spot="74,15",near={...won,state:{...won.state,groups:won.state.groups.map(g=>g.id===lindon?{...g,hex:spot}:g)}},turn=won.state.turn,stocks=[["[\"Mordor\",\"orc\",\"AHI\"]",0,900],["crew:Lindon:1",1,600]].map(([stockId,side,n])=>({stockId,side,domain:"personnel",counts:{ready:n}}));
+ const after={...near,state:{...near.state,events:[...near.state.events,{id:"past-settle",kind:"settle",turn,reason:"press-on regression",battleId:"past",settlement:{battleId:"past",day:turn*30,location:spot,scopes:[{id:"main",fieldPossession:0}],stocks}}]}};
+ const rows=G.list(seen(after,lindon,spot,"101-600"),names).filter(x=>x.faction==="Mordor");assert.ok(rows.length);for(const x of rows)assert.ok(x.ids.length||x.kind==="talk",x.title)});
 t("a beaten enemy who got away is still reckoned with",()=>{
  // Last seen where Mordor's armies stand now, so it has fled, perhaps to the next town.
  const free=march(won),strong=seen(won,lindon,town,"more than 36,000",20),x=march(strong);assert.ok(free);assert.ok(!x||x.to!==free.to||/The odds are/.test(x.why));
