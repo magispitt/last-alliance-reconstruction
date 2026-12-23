@@ -1,6 +1,15 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82t** — `evs/releases/EVS-v82t-offline.zip`
+**Current release: v82u** — `evs/releases/EVS-v82u-offline.zip`
+- sha256 `1360cbabf69e5982f4774a093e9ca4188a94862291443af3a52bca8770ed8081`
+- built from fca99af
+- PR 117: fixed armies sent to build a depot on enemy land being turned back every month. Suggested orders offer to cut an enemy's supply road before a hopeless stand, and a people marches to take back its fallen town.
+- PRs 116, 118: New campaign starts in one click, and "You play" picks one side while the others suggest their orders. Continue then stops only for your own side and for new orders to approve, and reports are a few lines.
+- Armies from two places can go in together on one attack, and the march form shows both head counts. A march by hand may cross and stop on open enemy land.
+- An undefended town is taken from the box at the top. Fixed: a battle the desk refused to set up when joined armies knew different things about the enemy.
+- Known limit: an army with no safe place to fall back to cannot be sent back; send the other side back or play the battle.
+
+**Previous release: v82t** — `evs/releases/EVS-v82t-offline.zip`
 - sha256 `15870c4a434c0bb266f827709f41aa91de9aed1ba9a2d8d656ff4935860ec683`
 - built from b88f5b4
 - PR 110: long wars load and think several times faster; a save from month 84 opens in about 14 seconds instead of about a minute.

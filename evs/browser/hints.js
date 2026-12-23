@@ -8,7 +8,7 @@ const TEXT={
  commit:"Nothing has happened yet. Read the plan at the bottom of the page, then press Confirm.",
  diplomacy:"Choose who speaks, then click another realm on the map. You see the odds before you roll.",
  undo:"Undo, next to Continue, takes all of that back. Your campaign saves itself as you go.",
- select:"You run every side. Click an army on the map to give it an order.",
+ select:"Click an army on the map to give it an order.",
  move:"Press Move army, then click where it should go. Later you can simply right-click the destination."
 };
 // What the player has just shown they know. x is the page as it stands, before the same page at the last look.

@@ -15,7 +15,7 @@ const STORY={
  "skirmish":"Only the outer troops of the two armies meet.",
  "no-battle":"One side slips away, so there is no battle unless you decide otherwise."
 };
-const STANCE={offensive:"looking for a fight",defensive:"standing its ground",evasive:"trying to avoid battle"};
+const STANCE={offensive:"looking for a fight",defensive:"standing their ground",evasive:"trying to avoid battle"};
 const count=n=>Number(n).toLocaleString("en-CA"),list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
 // How many men a Lost Battles counter stands for in this battle: the scale follows the size of the armies.
 const GRADES=[["V","veteran"],["A","ordinary"],["L","levy"]],RIDERS=["HC","LC","CA"];
@@ -190,6 +190,9 @@ const SBG_MOST=200;
    text.push(" "+armies([into,...rest])+" join and fight as "+army(into)+".")}
   // A ruling already made for these armies still stands for them once joined.
   const ruling=b.encounter?.recorded?[...w.recon.encounters].reverse().find(r=>r.hex===hex&&r.turn===w.state.turn):null;if(ruling)next=root.EVSPlay.settleEncounter(next,hex,{override:ruling.override??{id:ruling.class,system:ruling.system??undefined},reason:ruling.reason??"Ruling carried over to the joined army"}).next;
+  // Armies that knew different things about the enemy are shown as an open battle. Joined, they could come out as another
+  // kind of fight, so the battle that was offered is recorded as the ruling.
+  else if(!b.encounter)next=root.EVSPlay.settleEncounter(next,hex,{override:{id:"pitched-battle"},reason:"Open battle, as the battle desk showed it before the armies joined"}).next;
   if(!limited)return {next,text:text.join(""),picks:null};
   const lots=new Map(w.state.roster.lots.map(l=>[l.id,l])),out=new Map();
   for(const p of picks){const l=lots.get(p.lotId),at=l.place.slice(6),to="group:"+(moved.get(at)??at),n=next.state.roster.lots.find(z=>z.id===l.id&&z.place===to)??next.state.roster.lots.find(z=>z.cohortId===l.cohortId&&z.place===to&&z.status===l.status);const k=p.side+"|"+n.id,o=out.get(k);if(o)o.quantity+=p.quantity;else out.set(k,{side:p.side,lotId:n.id,quantity:p.quantity})}

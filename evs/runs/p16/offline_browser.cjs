@@ -28,7 +28,7 @@ async function main(){
   const trayText=()=>page.evaluate(()=>[document.getElementById('order-log')?.textContent,document.getElementById('order-summary').textContent].filter(Boolean).join('\n'));
   const advance=async()=>{await page.evaluate(()=>{document.getElementById('preview-turns').checked=true;document.getElementById('advance-span').value='1'});const t=performance.now();await click("#advance");await page.waitForFunction(()=>document.getElementById("advance").getAttribute("aria-busy")!=="true",{},{timeout:180000});await clean();const text=await trayText();return {seconds:(performance.now()-t)/1000,text}};
   times.bootSeconds=await open();check("Extracted offline release boots from disk in real Chromium",await $("#start").isEnabled());
-  await $("#opening-choice").selectOption("p02f-v5");if(!await $("#trains-choice").isChecked())await $("#trains-choice").check();
+  await page.evaluate(()=>{document.querySelector(".campaign-info").open=true});await $("#opening-choice").selectOption("p02f-v5");if(!await $("#trains-choice").isChecked())await $("#trains-choice").check();await page.evaluate(()=>{document.querySelector(".campaign-info").open=false});
   let t=performance.now();await click("#start");await waitStatus("campaign created");times.startSeconds=(performance.now()-t)/1000;
   check("P02F v4 opening with supply trains starts",(await $("#date").innerText()).length>0&&await $("#map").isVisible());await shot("01-opening");
   await click("#ws-command");await page.evaluate(()=>{document.getElementById("more-orders").open=true});await $("#quick-scope").selectOption("army:"+ARMY);await $("#quick-kind").selectOption("march");await $("#quick-hex").fill(DOOM);
