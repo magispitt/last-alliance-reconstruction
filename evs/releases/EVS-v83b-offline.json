@@ -1,0 +1,15 @@
+{
+  "version": "v83b",
+  "entries": 42,
+  "bytes": 4064448,
+  "crc32": "5fa6c609",
+  "sha256": "4a54a3d82e464271aed3f28107d32fd6c48e8721705dcb8f9305d6890a593322",
+  "sourceCommit": "029f17414295d61af386929f83a8b7e4a1c16aad",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83b-offline.zip 029f17414295d61af386929f83a8b7e4a1c16aad",
+  "changes": "Garrisons in captured towns, odds that count generals, creatures and ground (PRs 138, 140, 141, 142); faster Continue, playtest fixes (PR 139)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83a save opens and plays on"
+  }
+}
