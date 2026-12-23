@@ -1200,12 +1200,12 @@ function relation(s,a,b){if(a===b)return "allied";return s.relations.find(x=>x.a
 // Forward depots (owner idea 2026-12-23, journalled setting): an army may also build a depot on enemy land it stands on,
 // and so occupies that hex. Neutral land still needs its owner's construction rights.
 const forwardOnEnemy=(s,actor,owner)=>!!s.forwardDepots&&(owner===null||hostile(s,actor,owner));
-function constructionFriend(s,actor,owner){return actor===owner||forwardOnEnemy(s,actor,owner)||owner!==null&&!hostile(s,actor,owner)&&s.permissions.some(p=>p.actor===actor&&p.owner===owner&&p.transit&&p.supply&&p.construction===true)}
+function constructionFriend(s,actor,owner){return actor===owner||forwardOnEnemy(s,actor,owner)||owner!==null&&!hostile(s,actor,owner)&&s.permissions.some(p=>p.actor===actor&&p.owner===owner&&p.transit&&(p.supply||s.foodApart)&&p.construction===true)}
 const hostile=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="hostile";
 const friendly=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="allied";
 // Explicit neutral supply access permits manual transfers; automatic monthly draws remain allied-only.
 const supplyFriend=(s,a,b)=>friendly(s,a,b)||a!==null&&b!==null&&!hostile(s,a,b)&&s.permissions.some(p=>p.actor===a&&p.owner===b&&p.supply);
-function access(s,a,h,freight=false){return h.owner===a||friendly(s,a,h.owner)||h.owner===null&&!freight||!freight&&hostile(s,a,h.owner)||s.permissions.some(p=>p.actor===a&&p.owner===h.owner&&(freight?p.supply:p.transit))}
+function access(s,a,h,freight=false){return h.owner===a||friendly(s,a,h.owner)||h.owner===null&&!freight||!freight&&hostile(s,a,h.owner)||s.permissions.some(p=>p.actor===a&&p.owner===h.owner&&(freight?p.supply||!!s.foodApart&&p.transit:p.transit))}
 function lotsAt(s,p){let a=s.roster.lots;if(!trustedFrozen.has(a))return a.filter(l=>l.place===p);let m=places.get(a);if(!m){m=new Map();for(let l of a){let v=m.get(l.place)??[];v.push(l);m.set(l.place,v)}places.set(a,m)}return m.get(p)??[]}
 function groupLots(s,id){return lotsAt(s,groupPlace(id))}
 const aboard=l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status);
@@ -1280,7 +1280,7 @@ function validate(s){
  ok(s.sites.every(d=>hexBy.has(d.hex)&&nat(d.stock)&&nat(d.capacity)&&d.stock<=d.capacity&&nat(d.production)&&nat(d.recruitCap)&&nat(d.recruited)&&d.recruited<=d.recruitCap&&nat(d.fort)&&d.owner===hexBy.get(d.hex).owner&&txt(d.owner))&&new Set(s.sites.map(d=>d.hex)).size===s.sites.length,"invalid site");
  ok(s.groups.every(g=>hexBy.has(g.hex)&&s.factions.includes(g.owner)&&nat(g.stock)&&nat(g.capacity)&&g.stock<=g.capacity&&nat(g.spent)&&g.spent<=s.rules.movement&&nat(g.marchDays)&&g.marchDays<=s.rules.monthDays&&(g.clock===undefined||nat(g.clock)&&g.clock>=g.marchDays&&g.clock<=s.rules.monthDays)&&(g.hungry===undefined||nat(g.hungry)&&g.hungry<=s.rules.monthDays)),"invalid group");
  ok(s.relations.every(x=>validRelation(s,x))&&new Set(s.relations.map(x=>[x.a,x.b].sort().join("|"))).size===s.relations.length,"invalid relations");
- let permissionSignature=JSON.stringify(s.factions);if(verifiedPermissions.get(s.permissions)!==permissionSignature){ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"&&(p.construction===undefined||typeof p.construction==="boolean"&&(!p.construction||p.transit&&p.supply))),"invalid permissions");if(trustedFrozen.has(s.permissions))verifiedPermissions.set(s.permissions,permissionSignature)}
+ let permissionSignature=JSON.stringify([s.factions,!!s.foodApart]);if(verifiedPermissions.get(s.permissions)!==permissionSignature){ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"&&(p.construction===undefined||typeof p.construction==="boolean"&&(!p.construction||p.transit&&(p.supply||s.foodApart)))),"invalid permissions");if(trustedFrozen.has(s.permissions))verifiedPermissions.set(s.permissions,permissionSignature)}
  for(let l of s.roster.lots.filter(l=>l.place)){let p=l.place.startsWith("group:")?groupBy.get(l.place.slice(6)):l.place.startsWith("site:")?siteBy.get(l.place.slice(5)):l.place.startsWith("field:")?hexBy.get(l.place.slice(6)):null;ok(p,"orphan physical location");if(l.place.startsWith("group:"))ok(p.owner===(l.status==="captured"?l.custodian:l.owner),"group custody/owner mismatch");if(l.status==="committed")ok(l.place.startsWith("group:")||l.place.startsWith("site:"),"committed outside physical formation")}
  for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
  for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
@@ -1343,7 +1343,7 @@ function trainSourcesNow(s,g,T){
  const blocked=X.blocked,cut=id=>(X.owners.get(id)??[]).some(o=>hostile(s,g.owner,o))||X.siegeHexes.has(id)||!!guarded?.has(id),mayCross=h=>access(s,g.owner,h,true)||!!guarded&&hostile(s,g.owner,h.owner);
  // Searches are also shared between states that agree on everything they read (the same frozen map, and equal
  // relations, permissions, blocked edges and hostile-held hexes for this owner), so a month's previews reuse them.
- let sig=memo.get("#sig|"+g.owner);const facts=sig!==undefined?null:(()=>{const h=[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id).sort();const v=JSON.stringify([s.relations,s.permissions,s.blocked,h,[...X.siegeHexes].sort(),...(guarded?[[...guarded].sort()]:[])]);return v})();
+ let sig=memo.get("#sig|"+g.owner);const facts=sig!==undefined?null:(()=>{const h=[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id).sort();const v=JSON.stringify([s.relations,s.permissions,!!s.foodApart,s.blocked,h,[...X.siegeHexes].sort(),...(guarded?[[...guarded].sort()]:[])]);return v})();
  let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>4000){shared=new Map();trainShared.set(s.hexes,shared)}}
  // Those facts make a long text, so searches are filed under a short number that stands for it.
  if(sig===undefined){sig=facts;if(shared){const k="#no|"+facts;sig=shared.get(k);if(sig===undefined){sig="n"+(++factNo);shared.set(k,sig)}}memo.set("#sig|"+g.owner,sig)}
@@ -1395,7 +1395,7 @@ const trustedFrozen=new WeakSet();
 function deepFreeze(o){if(o&&typeof o==="object"&&!trustedFrozen.has(o)){let leaf=true;for(const k in o){const v=o[k];if(v&&typeof v==="object"){leaf=false;deepFreeze(v)}}if(leaf&&Object.isFrozen(o))return o;Object.freeze(o);if(!leaf||Array.isArray(o))trustedFrozen.add(o)}return o}
 function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);deepFreeze(y);trustedFrozen.add(y);return y}
 // The historical journal is append-only. Share only copied, recursively frozen event objects; the array is always new and the input remains untouched.
-function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)||e.kind==="depot"&&s.forwardDepots?frozenCopy(s.hexes).slice():frozenCopy(s.hexes);return t}
+function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)||e.kind==="depot"&&(s.forwardDepots||s.foodApart)?frozenCopy(s.hexes).slice():frozenCopy(s.hexes);return t}
 // The hexes themselves are shared and frozen; one that changes hands is replaced in the order's own list.
 function changeHands(t,id,owner){const i=t.hexes.findIndex(h=>h.id===id);if(t.hexes[i].owner!==owner)t.hexes[i]={...t.hexes[i],owner}}
 // The roster a completed order holds was deep-copied by the roster engine inside this call, so no caller owns it yet: freeze it in place once
@@ -1476,7 +1476,7 @@ function applyOrder(s,ledger,refs,e){
   ok(!t.sieges.some(z=>z.status==="active"&&[z.attacker,D(t,z.site).owner].includes(e.a)&&[z.attacker,D(t,z.site).owner].includes(e.b)),"lift siege first");t.relations=t.relations.filter(y=>![y.a,y.b].includes(x.a)||![y.a,y.b].includes(x.b));t.relations.push(x);break
  }
  case "permission":{
-  live();ok(t.factions.includes(e.actor)&&t.factions.includes(e.owner)&&e.actor!==e.owner&&typeof e.transit==="boolean"&&typeof e.supply==="boolean"&&(e.construction===undefined||typeof e.construction==="boolean"&&(!e.construction||e.transit&&e.supply&&!hostile(t,e.actor,e.owner)))&&txt(e.evidence),"invalid transit/supply/construction permission");
+  live();ok(t.factions.includes(e.actor)&&t.factions.includes(e.owner)&&e.actor!==e.owner&&typeof e.transit==="boolean"&&typeof e.supply==="boolean"&&(e.construction===undefined||typeof e.construction==="boolean"&&(!e.construction||e.transit&&(e.supply||t.foodApart)&&!hostile(t,e.actor,e.owner)))&&txt(e.evidence),"invalid transit/supply/construction permission");
   t.permissions=t.permissions.filter(p=>p.actor!==e.actor||p.owner!==e.owner);t.permissions.push({actor:e.actor,owner:e.owner,transit:e.transit,supply:e.supply,...(e.construction===undefined?{}:{construction:e.construction})});break
  }
  case "draft":{
@@ -1518,8 +1518,8 @@ function applyOrder(s,ledger,refs,e){
  case "depot":{
   live();let g=getG(e.group),h=H(t,g.hex);const enemyLand=forwardOnEnemy(t,g.owner,h.owner);ok(constructionFriend(t,g.owner,h.owner)&&!localControl(t,g)&&!t.groups.some(a=>a.hex===h.id&&hostile(t,enemyLand?g.owner:h.owner,a.owner)&&present(t,a))&&(!enemyLand||combatReady(t,g))&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex and explicit foreign construction rights");
   if(t.military)Military.payConstruction(t,g.owner,e.capacity,(d,owner)=>activeSite(t,d,owner));
-  if(enemyLand)changeHands(t,h.id,g.owner);
-  let d={id:e.site,hex:h.id,owner:enemyLand?g.owner:h.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
+  if(enemyLand||t.foodApart&&h.owner!==g.owner)changeHands(t,h.id,g.owner);
+  let d={id:e.site,hex:h.id,owner:enemyLand||t.foodApart?g.owner:h.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
  }
  case "disband":{
   live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&g.owner===d.owner&&activeSite(t,d,d.owner)&&g.stock+d.stock<=d.capacity,"disband requires secure own site with storage");
@@ -1591,6 +1591,12 @@ function applyOrder(s,ledger,refs,e){
  }
  // The share of its output a captured settlement gives its new owner (economic_allocation_p02e.cjs).
  // Forward depots setting: on for new campaigns, off (absent) in older ones until the referee turns it on.
+ // Test rule, off unless ordered: leave to cross a neutral people's land no longer includes its food. Trains may pass
+ // with what they carry, a depot built there belongs to its builder with the hex it stands on, and the people's own stores need leave of their own.
+ case "food-apart":{
+  live();ok(e.policy==="food-apart-trial"&&typeof e.enabled==="boolean"&&txt(e.evidence),"the food setting needs the policy, on or off, and the owner's decision");
+  if(e.enabled)t.foodApart=true;else delete t.foodApart;break
+ }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break
