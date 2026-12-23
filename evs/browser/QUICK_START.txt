@@ -12,7 +12,9 @@ right, brings them back. The rest of this page is for looking things up.
 START ("New campaign" shows these choices)
 - Opening: keep the recommended one: every faction fully mobilised, one
   supply hub per region of its land, and border disputes settled at the
-  midline, so there is no unowned land. Older openings are listed below it.
+  midline, so there is no unowned land. Each army's captains, banner
+  bearers and musicians serve beside their own troops. Older openings are
+  listed below it.
 - Supply trains: keep ticked. Armies draw food from depots within 100 km
   (10% of the cargo eaten per 100 km hauled) and trains refill the food they
   carry.
