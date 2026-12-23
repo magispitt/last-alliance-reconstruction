@@ -26,7 +26,7 @@ t("a garrison seen months ago still counts when choosing where to march, for a y
  const on=G.hand(base,"Mordor",true),goal=G.list(on,names)[0];assert.equal(goal.kind,"offensive");assert.match(goal.why,/Nothing is known of its garrison, but one of the enemy's soldiers/);
  const id=base.state.groups.find(g=>g.hex===goal.to&&g.owner==="Eregion")?.id??base.state.groups.find(g=>g.owner==="Eregion").id,w=late=>report(at(on,id,goal.to),"Mordor",id,{hex:goal.to,size:"more than 36,000",later:late});
  assert.ok(!G.list(w(200),names).some(x=>x.kind==="offensive"&&x.to===goal.to));assert.ok(G.list(w(G.POLICY.memoryDays+1),names).some(x=>x.kind==="offensive"&&x.to===goal.to));
- const few=report(at(on,id,goal.to),"Mordor",id,{hex:goal.to,size:"601-3,000",later:90});assert.match(G.list(few,names).find(x=>x.to===goal.to).why,/Last seen there, 3 months ago: about .* The odds are strongly in its favour/)});
+ const few=report(at(on,id,goal.to),"Mordor",id,{hex:goal.to,size:"601-3,000",later:90});assert.match(G.list(few,names).find(x=>x.to===goal.to).why,/Last seen about there, 3 months ago: about .* The odds are strongly in its favour/)});
 // The measure has to agree with the battles the computer plays: a sample of small ones, both sides moving first in turn.
 t("the side that is twice as strong does not lose the battles the computer plays, whatever the numbers",()=>{
  const {M,A,Q}=E.context().C.tactical({}),units=(by,side)=>Object.entries(by).flatMap(([code,q])=>Array.from({length:Math.floor(q/K.nominal(code,1))},(_,i)=>({id:side+":"+code+":"+i,code,side,zone:null,facing:null})));

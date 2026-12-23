@@ -287,6 +287,9 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
   let av=Math.max(0,depot.stock-localReserve(cur,z,depot,id,minimum,urgent)),load=Math.min(need,av,g.capacity-g.stock);
   if(load>0){try{cur=E.order(cur,{kind:"load",group:id,site:depot.id,quantity:load,reason:"Automated logistics: provision army"});x.remaining--;results.push("Loaded "+load+" · "+id+" @ "+depot.id);continue}catch(e){issues.push(id+": "+e.message);break}}
   let room=depot.capacity-depot.stock,q=Math.min(need+Math.max(0,localReserve(cur,z,depot,id,minimum,urgent)-depot.stock),room),plan=findChain(cur,depot.id,allowed,q,id);if(!plan&&urgent)plan=findChain(cur,depot.id,allowed,q,id,null,true);
+  // Nothing can be shipped into the depot here: the supply trains bring food from further off, as they do for an army
+  // that has no depot at all.
+  if(!plan&&s.trains?.rangeKm){const v=trainRefill(cur,g,Math.max(goal,minimum?0:demand*p.targetDays)-g.stock,x,results,issues);if(v!==cur){cur=v;break}}
   if(!plan){issues.push(id+": cannot "+(minimum?"cover remaining monthly rations":"fill reserve")+"; no stocked permitted relay chain / free storage / edge capacity to "+depot.id+" (needs "+need+")");break}
   // A nearly full depot on the way lets only its last free space through each time. One shipment of less than a day's
   // food is sent; repeating it hundreds of times would only use up the month's orders and stop the campaign.

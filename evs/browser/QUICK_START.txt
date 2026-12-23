@@ -42,6 +42,8 @@ LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
 - It judges an enemy by strength, not only by numbers: a veteran counts for
   about two and a half ordinary soldiers, a levy for a third, and a rider for
   two on foot. Every attack it suggests says how good the odds are.
+  After a victory it looks for the next goal, counting a beaten enemy who got
+  away nearby, and stays put when the odds or the food are not there.
 - A big attack that couldn't be fed at its target leaves one army a few hexes
   short of it to build a supply depot. The Move army form offers the same.
 
