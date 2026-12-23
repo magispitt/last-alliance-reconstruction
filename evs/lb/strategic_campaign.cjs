@@ -220,10 +220,16 @@ const trustedFrozen=new WeakSet();
 function deepFreeze(o){if(o&&typeof o==="object"&&!trustedFrozen.has(o)){let leaf=true;for(const k in o){const v=o[k];if(v&&typeof v==="object"){leaf=false;deepFreeze(v)}}if(leaf&&Object.isFrozen(o))return o;Object.freeze(o);if(!leaf||Array.isArray(o))trustedFrozen.add(o)}return o}
 function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);deepFreeze(y);trustedFrozen.add(y);return y}
 // The historical journal is append-only. Share only copied, recursively frozen event objects; the array is always new and the input remains untouched.
-function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)||e.kind==="depot"&&s.forwardDepots?cp(s.hexes):frozenCopy(s.hexes);return t}
+function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)||e.kind==="depot"&&s.forwardDepots?frozenCopy(s.hexes).slice():frozenCopy(s.hexes);return t}
+// The hexes themselves are shared and frozen; one that changes hands is replaced in the order's own list.
+function changeHands(t,id,owner){const i=t.hexes.findIndex(h=>h.id===id);if(t.hexes[i].owner!==owner)t.hexes[i]={...t.hexes[i],owner}}
 // The roster a completed order holds was deep-copied by the roster engine inside this call, so no caller owns it yet: freeze it in place once
 // rather than deep-copying it again at the start of every later order (that repeated copy made long journal replays quadratic).
-function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);if(t.roster!==s.roster&&light){for(const x of [t.roster,t.roster.lots,t.roster.cohorts])trustedFrozen.add(x);return t}if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
+function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);
+ // A map the order copied is its own too: keep the one before if no hex changed hands, otherwise freeze the new one,
+ // so that the route and supply searches can go on sharing their work.
+ if(t.hexes!==s.hexes&&!trustedFrozen.has(t.hexes)){if(trustedFrozen.has(s.hexes)&&t.hexes.length===s.hexes.length&&t.hexes.every((h,i)=>h===s.hexes[i]))t.hexes=s.hexes;else{if(!light)deepFreeze(t.hexes);trustedFrozen.add(t.hexes)}}
+ if(t.roster!==s.roster&&light){for(const x of [t.roster,t.roster.lots,t.roster.cohorts])trustedFrozen.add(x);return t}if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
 // A resource-only transaction cannot change terrain, permissions, formations, calendar,
 // roster lots or engagements. Invariant checks on these fields are done at entry and exit;
 // each sequential stock transfer and each freight edge retains its original checks.
@@ -337,8 +343,8 @@ function applyOrder(s,ledger,refs,e){
  case "depot":{
   live();let g=getG(e.group),h=H(t,g.hex);const enemyLand=forwardOnEnemy(t,g.owner,h.owner);ok(constructionFriend(t,g.owner,h.owner)&&!localControl(t,g)&&!t.groups.some(a=>a.hex===h.id&&hostile(t,enemyLand?g.owner:h.owner,a.owner)&&present(t,a))&&(!enemyLand||combatReady(t,g))&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex and explicit foreign construction rights");
   if(t.military)Military.payConstruction(t,g.owner,e.capacity,(d,owner)=>activeSite(t,d,owner));
-  if(enemyLand)h.owner=g.owner;
-  let d={id:e.site,hex:h.id,owner:h.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
+  if(enemyLand)changeHands(t,h.id,g.owner);
+  let d={id:e.site,hex:h.id,owner:enemyLand?g.owner:h.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
  }
  case "disband":{
   live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&g.owner===d.owner&&activeSite(t,d,d.owner)&&g.stock+d.stock<=d.capacity,"disband requires secure own site with storage");
@@ -463,7 +469,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "occupy":{
   live();let g=getG(e.group),h=H(t,g.hex),d=t.sites.find(x=>x.hex===h.id);
-  ok(combatReady(t,g)&&h.owner!==g.owner&&(h.owner===null||hostile(t,g.owner,h.owner))&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner))&&!d,"occupation requires cleared hex; settlements use explicit capture");h.owner=g.owner;if(d)d.owner=g.owner;break
+  ok(combatReady(t,g)&&h.owner!==g.owner&&(h.owner===null||hostile(t,g.owner,h.owner))&&!t.groups.some(x=>x.hex===h.id&&present(t,x)&&hostile(t,g.owner,x.owner))&&!d,"occupation requires cleared hex; settlements use explicit capture");changeHands(t,h.id,g.owner);if(d)d.owner=g.owner;break
  }
  case "siege":{
   live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&combatReady(t,g)&&d.fort>0&&hostile(t,g.owner,d.owner)&&!besieged(t,d.id)&&txt(e.siege)&&!find(t.sieges,e.siege),"invalid siege");
@@ -494,7 +500,7 @@ function applyOrder(s,ledger,refs,e){
   // A freed settlement goes straight back to the ally who held it at the start. Written in the order, so that campaigns
   // from before this rule replay as they were.
   ok(e.returnTo===undefined||e.returnTo!==null&&e.returnTo===freedFor(t,g.owner,d),"a settlement goes back only to the captor's ally who held it when the war began");
-  const holder=e.returnTo??g.owner;H(t,d.hex).owner=holder;d.owner=holder;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
+  const holder=e.returnTo??g.owner;changeHands(t,d.hex,holder);d.owner=holder;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
  }
  case "battle":{
   live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");

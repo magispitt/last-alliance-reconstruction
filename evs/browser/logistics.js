@@ -324,11 +324,11 @@ function trainRefill(w,g,want,x,results,issues){
  return w;
 }
 // Carried rations cover the whole remaining march, idle days at month ends included, and the rest
-// of the arrival month (P08 finite-march rule).
-function finiteCarry(s,g,p){
+// of the arrival month (P08 finite-march rule), or just the way there for an army that builds a depot at its end.
+function finiteCarry(s,g,p,thereOnly=false){
  const cap=Math.min(s.rules.monthDays,s.rules.movement-g.spent+g.marchDays),md=s.rules.monthDays;let used=g.marchDays,t=0;
  for(let i=1;i<p.path.length;i++){const c=p.tree.cost(p.path[i-1],p.path[i]);if(c==null)return false;if(used+c>cap){t+=md-used;used=0}t+=c;used+=c}
- return g.stock>=S().demand(s,g)*(t+md-used);
+ return g.stock>=S().demand(s,g)*(thereOnly?t:t+md-used);
 }
 function adjust(w,o,g,p,x){
  if(o.infrastructureReady)return infrastructureLeg(w,o,g,p,x);if(o.constructionProject)return constructionLeg(w,o,g,p,x);
@@ -344,8 +344,9 @@ function adjust(w,o,g,p,x){
 
  // P08: a finite march (no promise of indefinite provisioning at the destination) may make its
  // final leg on carried rations when they cover the march and the rest of this month. Holding
- // short of the goal would eat the same rations without reaching it.
- if(o.finiteMarch&&!p.problem&&p.path?.length>1&&p.path.at(-1)===o.target?.id&&finiteCarry(w.state,g,p))return p;
+ // short of the goal would eat the same rations without reaching it. The same goes for an army on its way to build a
+ // depot: nothing can feed it there before it has built one.
+ if((o.finiteMarch||o.base)&&!p.problem&&p.path?.length>1&&p.path.at(-1)===o.target?.id&&finiteCarry(w.state,g,p,!!o.base))return p;
  const s=w.state,z=index(s),demand=z.gDem(g),allowed=members(w,g,o),limit=Math.min(s.rules.movement-g.spent,s.rules.monthDays-g.marchDays,Math.floor(g.stock/demand));
  if(!demand||x.remaining<=0||limit<=0)return p;
  const connect=connector(w,g,allowed),startDist=C.distance(g.hex,p.stage),q0=z.hex.get(g.hex),max=Math.floor(limit/Math.min(...Object.values(s.rules.terrainCost).filter(n=>n>0),s.rules.roadCost));
@@ -887,15 +888,20 @@ function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnCont
  const stopReason=x.stopped?"Logistics preview action limit; run another pass before advancing":cfg.holdDeficit!==false&&risk.length?"Ration deficit blocks the month: "+named+". Resolve supply (see Alerts) or disable the explicit ration hold for referee-approved risk":null;
  return {next:cur,commands:cur.state.events.length-start,results,issues:[...new Set(issues)],stop:!!stopReason,stopReason,risk}
 }
+// Who would hold a depot built there: the land's owner, or the builder on enemy or unclaimed land (forward depots).
+// Not beside an enemy town, nor where the caller knows of an enemy army (avoid). null where none can be built.
+function depotGround(s,faction,avoid=[]){
+ const foes=s.factions.filter(f=>rel(s,faction,f)==="hostile"),towns=s.sites.filter(d=>foes.includes(d.owner)&&((d.production??0)>0||d.fort>0)).map(d=>d.hex),friendsOfFoes=o=>rel(s,faction,o)!=="allied"&&foes.some(f=>rel(s,f,o)==="allied"),beside=(hex,list)=>list.some(h=>C.distance(h,hex)<=2);
+ return h=>beside(h.id,avoid)?null:h.owner===null||foes.includes(h.owner)?s.forwardDepots&&!beside(h.id,towns)?faction:null:friendsOfFoes(h.owner)?null:h.owner}
 // How long these armies could be fed at a hex once they are there, by supply train and any depot on the spot.
 // rights: owners whose depots they would be allowed to draw on besides today's; site: a depot not built yet.
 // Food the depots' owners need for their own armies is left to them. Uses no enemy position: hostile armies are
 // left out, so the answer tells nothing the caller does not know. months is capped at OUTLOOK_MONTHS.
 const OUTLOOK_MONTHS=24;
-function outlook(w,ids,hex,{rights=[],site=null}={}){
+function outlook(w,ids,hex,{rights=[],site=null,sites=site?[site]:[]}={}){
  const s=w.state,gs=ids.map(id=>by(s.groups,id)).filter(Boolean),g=gs[0];if(!g)return null;const T=s.trains,mine=new Set(ids),hostile=o=>rel(s,g.owner,o)==="hostile",md=s.rules.monthDays;
  const permissions=[...s.permissions.filter(p=>!(p.actor===g.owner&&rights.includes(p.owner))),...rights.map(owner=>({actor:g.owner,owner,transit:true,supply:true}))];
- const view={...s,permissions,groups:s.groups.filter(a=>!hostile(a.owner)),sites:site?[...s.sites,{id:"planned-depot",hex:site,owner:by(s.hexes,site).owner,stock:0,capacity:1,production:0,fort:0}]:s.sites};
+ const view={...s,permissions,groups:s.groups.filter(a=>!hostile(a.owner)),sites:sites.length?[...s.sites,...sites.map((hex,i)=>({id:"planned-depot"+(i||""),hex,owner:(o=>o===null||hostile(o)?g.owner:o)(by(s.hexes,hex).owner),stock:0,capacity:1,production:0,fort:0}))]:s.sites};
  const need=sum(gs,a=>S().demand(s,a))*md,sources=T?.rangeKm?S().trainSources(view,{...g,hex}):s.sites.filter(d=>d.hex===hex&&supply(view,g.owner,d.owner)).map(d=>({site:d.id,hexes:0})),own=new Map(),from=new Map();
  for(const x of sources){const d=by(s.sites,x.site),keep=T?Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8:1;if(!d||!keep)continue;const o=own.get(d.owner)??{stock:0,production:0,got:0,gotStock:0};o.stock+=d.stock;o.production+=d.production??0;o.got+=(d.production??0)*keep;o.gotStock+=d.stock*keep;own.set(d.owner,o)}
  let monthly=0,stock=0;for(const [owner,o] of own){const eat=sum(s.groups.filter(a=>a.owner===owner&&!mine.has(a.id)),a=>S().demand(s,a))*md,left=o.production?Math.max(0,1-eat/o.production):0;const m=o.got*left;monthly+=m;stock+=o.gotStock;if(m||o.gotStock)from.set(owner,m)}
@@ -903,29 +909,68 @@ function outlook(w,ids,hex,{rights=[],site=null}={}){
  return {need,monthly:Math.floor(monthly),stock:Math.floor(stock),months,from:[...from].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 }
 // Where one army could build a depot so that supply trains reach the others at a target: within train range of it,
-// on land that is not the enemy's, close to the way there. Asks for food only from neighbours not allied with an
+// close to the way there, on land whose owner allows it or, with forward depots, on enemy land. Asks for food only from neighbours not allied with an
 // enemy, and only from those it takes. Returns {hex,owner,cost,rights,outlook} or null.
-function supplyBase(w,ids,to,{path=[],rights=[],from=null,minMonths=3}={}){
- const s=w.state,T=s.trains;if(!T?.haulage)return null;const g=by(s.groups,ids[0]),reach=Math.floor(T.rangeKm*1000/T.metresPerHex),start=from??g.hex,foes=s.factions.filter(f=>rel(s,g.owner,f)==="hostile"),shy=o=>o===null||foes.includes(o)||rel(s,g.owner,o)!=="allied"&&foes.some(f=>rel(s,f,o)==="allied");
+function supplyBase(w,ids,to,{path=[],rights=[],from=null,minMonths=3,avoid=[]}={}){
+ const s=w.state,T=s.trains;if(!T?.haulage)return null;const g=by(s.groups,ids[0]),ground=depotGround(s,g.owner,avoid),reach=Math.floor(T.rangeKm*1000/T.metresPerHex),start=from??g.hex,foes=s.factions.filter(f=>rel(s,g.owner,f)==="hostile"),shy=o=>o===null||foes.includes(o)||rel(s,g.owner,o)!=="allied"&&foes.some(f=>rel(s,f,o)==="allied");
  const ix=new Map(s.hexes.map(h=>[h.id,h])),sites=new Set(s.sites.map(d=>d.hex)),near=h=>path.length?Math.min(...path.map(p=>C.distance(p,h))):0;
- const cells=s.hexes.filter(h=>h.id!==to&&C.distance(h.id,to)<=reach&&s.rules.terrainCost[h.terrain]!=null&&!sites.has(h.id)&&!shy(h.owner)).map(h=>({h,off:near(h.id),d:C.distance(h.id,to)})).sort((a,b)=>a.off-b.off||b.d-a.d||a.h.id.localeCompare(b.h.id)).slice(0,10);if(!cells.length)return null;
+ const cells=s.hexes.filter(h=>h.id!==to&&C.distance(h.id,to)<=reach&&s.rules.terrainCost[h.terrain]!=null&&!sites.has(h.id)&&ground(h)!==null).map(h=>({h,keeper:ground(h),off:near(h.id),d:C.distance(h.id,to)})).sort((a,b)=>a.off-b.off||b.d-a.d||a.h.id.localeCompare(b.h.id)).slice(0,10);if(!cells.length)return null;
  let best=null;
  for(const c of cells){
-  const around=[...new Set(s.sites.filter(d=>!shy(d.owner)&&d.owner!==g.owner&&rel(s,g.owner,d.owner)!=="allied"&&C.distance(d.hex,c.h.id)<=s.rules.freightRange&&(d.production??0)>0).map(d=>d.owner))],base=[...new Set([...rights,...(c.h.owner===g.owner?[]:[c.h.owner])])];
+  const around=[...new Set(s.sites.filter(d=>!shy(d.owner)&&d.owner!==g.owner&&rel(s,g.owner,d.owner)!=="allied"&&C.distance(d.hex,c.h.id)<=s.rules.freightRange&&(d.production??0)>0).map(d=>d.owner))],base=[...new Set([...rights,...(c.keeper===g.owner?[]:[c.keeper])])];
   let give=base,o=outlook(w,ids,to,{rights:give,site:c.h.id});
   for(let k=0;k<3&&o.months<OUTLOOK_MONTHS;k++){let pick=null;for(const f of around.filter(f=>!give.includes(f)&&!supply(s,g.owner,f))){const v=outlook(w,ids,to,{rights:[...give,f],site:c.h.id});if(v.months>(pick?.v??o).months)pick={f,v}}if(!pick)break;give=[...give,pick.f];o=pick.v}
   if(o.months<minMonths)continue;const open=[...new Set([...give,...O.passageOwners(s,g.owner,start,c.h.id)])],granted={...s,permissions:[...s.permissions.filter(p=>!(p.actor===g.owner&&open.includes(p.owner))),...open.map(owner=>({actor:g.owner,owner,transit:true,supply:true}))]},r=S().route(granted,g.owner,start,c.h.id);if(!r?.edges)continue;
-  const x={hex:c.h.id,owner:c.h.owner,cost:r.cost,rights:open,outlook:o};if(!best||o.months>best.outlook.months||o.months===best.outlook.months&&open.length<best.rights.length)best=x;if(best.outlook.months>=OUTLOOK_MONTHS&&best===x)break
+  const x={hex:c.h.id,owner:c.keeper,cost:r.cost,rights:open,outlook:o};if(!best||o.months>best.outlook.months||o.months===best.outlook.months&&open.length<best.rights.length)best=x;if(best.outlook.months>=OUTLOOK_MONTHS&&best===x)break
  }
  return best
 }
-// Send one army to build that depot: the rights it needs (a referee ruling the caller has shown) and its order.
+// A chain of depots that lets supply trains carry food from further and further off to a force at a target. The first
+// is as in supplyBase; each next one lies within a train's leg of the one before, back along the march. At every step it
+// takes the place, and the neighbours asked for food, that feed the most. It stops once the force is fed, or when
+// another depot adds nothing. planned: places where depots are being
+// built already. Returns {depots:[{hex,owner}],rights,outlook,short}; short is the share of a month still gone hungry.
+function supplyRoad(w,ids,to,{path=[],rights=[],from=null,way=null,most=5,planned=[],avoid=[]}={}){
+ const s=w.state,T=s.trains;path=way?.path??path;if(!T?.haulage||!path.length)return null;const g=by(s.groups,ids[0]),reach=Math.floor(T.rangeKm*1000/T.metresPerHex),leg=s.rules.freightRange,foes=s.factions.filter(f=>rel(s,g.owner,f)==="hostile"),shy=o=>o===null||foes.includes(o)||rel(s,g.owner,o)!=="allied"&&foes.some(f=>rel(s,f,o)==="allied");
+ const ground=depotGround(s,g.owner,avoid),keepers=new Map(),keeper=h=>{if(!keepers.has(h.id))keepers.set(h.id,ground(h));return keepers.get(h.id)};
+ const start=from??g.hex,ix=new Map(s.hexes.map(h=>[h.id,h])),taken=new Set(s.sites.map(d=>d.hex)),fit=h=>h.id!==to&&!planned.includes(h.id)&&s.rules.terrainCost[h.terrain]!=null&&!taken.has(h.id)&&keeper(h)!==null,line=path.map(id=>ix.get(id)),good=(a,b)=>!b||a.monthly>b.monthly||a.monthly===b.monthly&&a.stock>b.stock;
+ // Neighbours with food to spare close to a set of places.
+ const givers=hexes=>[...new Set(s.sites.filter(d=>(d.production??0)>0&&d.owner!==g.owner&&!shy(d.owner)&&rel(s,g.owner,d.owner)!=="allied"&&!supply(s,g.owner,d.owner)&&hexes.some(h=>C.distance(h,d.hex)<=leg)).map(d=>d.owner))];
+ const ask=(sites,give)=>{let o=outlook(w,ids,to,{rights:give,sites});for(let k=0;k<4&&o.months<OUTLOOK_MONTHS;k++){let pick=null;for(const f of givers(sites).filter(f=>!give.includes(f))){const v=outlook(w,ids,to,{rights:[...give,f],sites});if(good(v,pick?.v??o))pick={f,v}}if(!pick)break;give=[...give,pick.f];o=pick.v}return {o,give}};
+ let depots=planned.slice(),give=rights.slice(),o=outlook(w,ids,to,{rights:give,sites:depots}),best={depots,give,o};
+ for(let k=0;k<most&&o.months<OUTLOOK_MONTHS;k++){
+  const back=depots.slice(planned.length).at(-1)??to,far=k?leg:reach,cells=[];
+  // Places on or beside the way back: the ones that gain the most ground.
+  for(const h of s.hexes){const d=C.distance(h.id,back);if(d>far||d<2||!fit(h)||k&&C.distance(h.id,to)<=C.distance(back,to))continue;const off=Math.min(...line.map(p=>C.distance(p.id,h.id)));if(off<=(k?3:reach))cells.push({h,score:C.distance(h.id,start)+off})}
+  cells.sort((a,b)=>a.score-b.score||a.h.id.localeCompare(b.h.id));let pick=null;
+  for(const c of cells.slice(0,6)){const x=ask([...depots,c.h.id],[...new Set([...give,...(keeper(c.h)===g.owner?[]:[keeper(c.h)])])]);if(good(x.o,pick?.o))pick={...x,hex:c.h.id}}
+  if(!pick)break;depots=[...depots,pick.hex];give=pick.give;o=pick.o;if(good(o,best.o))best={depots,give,o};
+ }
+ // Then the way there. The force starts with what it can carry and refills at each month's end from what trains bring;
+ // where it would run out, a depot goes up in the stretch before, wherever it helps the most.
+ const days=way?.cost??line.length*2,stops=[];for(let d=s.rules.monthDays;d<days;d+=s.rules.monthDays)stops.push(line[Math.min(line.length-1,Math.round(d/days*(line.length-1)))].id);
+ const march=(sites,give)=>{let food=2,short=0,low=2,hungry=-1;for(const [i,h] of stops.entries()){const x=outlook(w,ids,h,{rights:give,sites}),got=x.need?(x.monthly+x.stock)/x.need:9;food-=1;if(food+Math.min(got,1)<0||food<=0&&got<1){short+=Math.min(1,1-got);if(hungry<0)hungry=i}food=Math.min(2,Math.max(0,food)+got);low=Math.min(low,food)}return {short,low,hungry}};
+ let all=best.depots,rightsNow=best.give,m=march(all,rightsNow);
+ while(m.short>0.05&&all.length<planned.length+most+1){
+  const before=stops.slice(Math.max(0,m.hungry-2),m.hungry+1),cells=[];
+  for(const h of s.hexes){if(!fit(h)||all.includes(h.id))continue;const d=Math.min(...before.map(b=>C.distance(b,h.id)));if(d<=reach-1)cells.push({h,score:Math.min(...line.map(p=>C.distance(p.id,h.id)))*2+d})}
+  cells.sort((a,b)=>a.score-b.score||a.h.id.localeCompare(b.h.id));let pick=null;const tried=new Set();
+  for(const c of cells){const spot=before.findIndex(b=>C.distance(b,c.h.id)<=reach-1)+"|"+c.h.owner+"|"+Math.floor(c.score/4);if(tried.has(spot)||tried.size>=8)continue;tried.add(spot);
+   let give=[...new Set([...rightsNow,...(keeper(c.h)===g.owner?[]:[keeper(c.h)])])],sites=[...all,c.h.id],v=march(sites,give);
+   for(let k=0;k<2&&v.short>0.05;k++){let add=null;for(const f of givers([c.h.id]).filter(f=>!give.includes(f))){const z=march(sites,[...give,f]);if(z.short<(add?.z??v).short-1e-9)add={f,z}}if(!add)break;give=[...give,add.f];v=add.z}
+   if(!pick||v.short<pick.v.short-1e-9)pick={v,give,sites}}
+  if(!pick||pick.v.short>=m.short-1e-9)break;all=pick.sites;rightsNow=pick.give;m=pick.v;
+ }
+ best={depots:all,give:rightsNow,o:outlook(w,ids,to,{rights:rightsNow,sites:all}),short:m.short};
+ return {short:best.short,depots:best.depots.filter(h=>!planned.includes(h)).map(hex=>({hex,owner:keeper(ix.get(hex))??ix.get(hex).owner})),rights:best.give,outlook:best.o}
+}
+// Send an army, or a few, to build that depot: the rights it needs (a referee ruling the caller has shown) and its order.
 // The planner starts the work when the army gets there; the army then stays and is fed from it.
-function sendBuilder(w,{id,hex,rights=[],name,transportEvidence,evidence,suggested}){
- let cur=w;const faction=by(w.state.groups,id).owner,owner=by(w.state.hexes,hex).owner;
- for(const o of new Set([...rights,owner])){if(o===faction)continue;const p=cur.state.permissions.find(p=>p.actor===faction&&p.owner===o),construction=o===owner||!!p?.construction;if(p?.transit&&p.supply&&!!p.construction===construction)continue;
+function sendBuilder(w,{id,ids=[id],hex,rights=[],name,transportEvidence,evidence,suggested}){
+ let cur=w;const faction=by(w.state.groups,ids[0]).owner,owner=by(w.state.hexes,hex).owner;
+ for(const o of new Set([...rights,owner])){if(o===faction||o===null||rel(w.state,faction,o)==="hostile")continue;const p=cur.state.permissions.find(p=>p.actor===faction&&p.owner===o),construction=o===owner||!!p?.construction;if(p?.transit&&p.supply&&!!p.construction===construction)continue;
   cur=E.order(cur,{kind:"permission",reason:"Supply depot at "+hex,actor:faction,owner:o,transit:true,supply:true,...(construction?{construction:true}:{}),evidence})}
- return C.add(cur,{name,kind:"reinforce",ids:[id],target:{type:"hex",id:hex},radius:0,autoLoad:true,base:true,suggested,transportEvidence})
+ return C.add(cur,{name,kind:"reinforce",ids,target:{type:"hex",id:hex},radius:0,autoLoad:true,base:true,suggested,transportEvidence})
 }
 // P03 M1 gate fixes. Live obligations a donor depot already owes: active recurring freight policies sent
 // from it (when logistics runs) plus pending relay-berth reserves there. Used to protect aid.
@@ -937,5 +982,5 @@ function orderConflicts(w,e){
  if(e?.kind==="aid"){const owed=obligations(w,e.from);if((e.committedSP??0)<owed)return "Aid must protect "+owed+" SP the donor depot already owes (active freight and relay berths); pause or reduce those first"}
  return null
 }
-root.EVSLogistics=Object.freeze({recovery,outlook,supplyBase,sendBuilder,OUTLOOK_MONTHS,obligations,orderConflicts,BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
+root.EVSLogistics=Object.freeze({recovery,outlook,supplyBase,supplyRoad,sendBuilder,OUTLOOK_MONTHS,obligations,orderConflicts,BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
 })(globalThis);

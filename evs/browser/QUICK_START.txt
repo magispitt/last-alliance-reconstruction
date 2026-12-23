@@ -57,8 +57,16 @@ LET FACTIONS SUGGEST THEIR OWN ORDERS (optional)
 - In March 1700 the Númenórean relief lands by itself, as two armies with food for
   60 days. If the enemy holds both landing places, both fleets attack the more
   weakly held one together. Continue stops and says so. After that they take orders like any other.
-- A big attack that couldn't be fed at its target leaves one army a few hexes
-  short of it to build a supply depot. The Move army form offers the same.
+- A faction concentrates its armies. It keeps back only what the enemies it knows
+  of could make necessary, and a tenth of its troops at least. The others gather,
+  march together, and wait a few days' march from the goal until most are up.
+  Those who can't be fed yet follow later as a second wave.
+- When the way is too long to be fed from home, it builds a supply road first: a
+  few armies go ahead, build depots step by step and guard them. Near the goal a
+  small force builds the last one. The Move army form offers that one too.
+- An enemy too strong to meet is beaten through its food: a faction then goes for
+  a depot or town that most of the enemy's food passes through. An army that has
+  to leave an enemy depot burns the stores first.
 
 THE CORE LOOP (the Campaign tab; when something needs you, a box at the top
 says what, with a button that goes there)

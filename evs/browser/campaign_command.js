@@ -136,6 +136,7 @@ function trainTrim(s,g,p,cost){
 // An attack that reaches its target this month with the rest of the month's food in hand needs no fed hex to stop on:
 // the whole stack goes in together instead of the best-fed army arriving alone.
 // So does the army sent to build a supply depot for it (base).
+const MUSTER_HEXES=6,MUSTER_SHARE=2/3; // gameplay parameters
 const lands=o=>o.kind==="attack"&&o.radius===0||o.base===true;
 function landsThisMonth(s,g,o,p){return lands(o)&&!p.problem&&!!p.segment?.length&&p.segment.at(-1)===targetHex(s,o)&&g.stock>=S().demand(s,g)*Math.max(0,s.rules.monthDays-g.marchDays)}
 // hungry: an army falling back that nothing can feed where it stands marches on without food, at the engine's price in
@@ -152,7 +153,7 @@ function planFed(s,g,o){
  if(!demand)return {...f,problem:"No physical ration-consuming group",foodDays};
  if(!txt(o.transportEvidence)&&s.roster.lots.some(l=>l.place==="group:"+g.id&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
  const trained=!!s.trains?.rangeKm,fedMemo=new Map(),fed=(h,left)=>{const k=h+"|"+left;if(!fedMemo.has(k))fedMemo.set(k,trainFed(s,g,h,left));return fedMemo.get(k)};
- const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:lands(o)&&f.months===0?f.rest:Math.max(f.rest,15)); // an attack that lands this month needs this month's food, no more
+ const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:lands(o)&&f.months===0||o.base?f.rest:Math.max(f.rest,15)); // an attack that lands this month needs this month's food, no more; so does an army that builds its own depot there
  let p=f.path,waypoint=f.stage,legDays=f.days,trainHop=false;
  if(need>foodDays){
   if(!o.autoLoad)return {...f,problem:"Carried food insufficient for a provisioned leg; enable local resupply or load in Advanced Orders.",foodDays};
@@ -202,6 +203,10 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
  // The armies of one attack that can all reach the target this month wait for the last of them one step short of it.
  const strike=new Map();if(capOf)for(const o of data(w).operations)if(!o.paused&&o.kind==="attack"&&o.radius===0&&o.members.length>1&&(!only||o.id===only)){let last=0;
   for(const m of o.members){const g=by(w.state.groups,m.id);if(!g||g.owner!==m.owner||distance(g.hex,targetHex(w.state,o)??g.hex)>w.state.rules.monthDays)continue;const p=plan(w.state,g,o);if(landsThisMonth(w.state,g,o,p))last=Math.max(last,Math.max(g.clock??g.marchDays,since)+p.spent)}if(last)strike.set(o.id,last)}
+ // A suggested offensive of several armies gathers a few days' march from its goal, so that they do not come up one by
+ // one and get beaten one by one: nobody goes nearer before most of the force is up.
+ const gathers=(o,s)=>{if(!o.suggested||o.kind!=="attack"||o.radius!==0||o.target.type!=="hex"||o.members.length<2)return false;let near=0,all=0;
+  for(const m of o.members){const g=by(s.groups,m.id);if(!g||g.owner!==m.owner)continue;const n=S().demand(s,g);all+=n;if(distance(g.hex,o.target.id)<=MUSTER_HEXES+2)near+=n}return near<all*MUSTER_SHARE};
  operations: for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0)||(capOf?firstId(a).localeCompare(firstId(b)):0))){
   for(let m of (hooks?.members?hooks.members(current,o):o.members)){
    if(halt(o))break operations;
@@ -224,7 +229,10 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
    try{
     // Local refills only; no automatic freighting, treaties or fictional stocks.
     if(!joining&&!blockedGroup(s,a,O.accessDiagnostic(s,a.owner))){if(hooks?.managed(o))current=hooks.before(current,o,m.id);else local(o,m.id)}
-    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt(o))break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);if(!landsThisMonth(s,a,planned,p))p=trainTrim(s,a,p,(x,y)=>S().edge(s,x,y));claimTrains(s,a,p.segment?.length&&!p.problem?p.segment.at(-1):a.hex);
+    let planned=hooks?.managed(o)?hooks.operation(current,o,m.id):o;if(planned.deploymentHold){issues.push(o.name+" - "+m.id+": "+planned.deploymentHold);continue}let iter=0;while(iter++<12){if(halt(o))break operations;s=current.state;a=by(s.groups,m.id);let p=plan(s,a,planned);if(hooks?.managed(o))p=hooks.adjust(current,planned,a,p);if(!landsThisMonth(s,a,planned,p))p=trainTrim(s,a,p,(x,y)=>S().edge(s,x,y));
+     if(!p.arrived&&!p.retreat&&!p.problem&&p.segment?.length&&gathers(o,s)){let k=0;while(k<p.segment.length&&(distance(p.segment[k],o.target.id)>=MUSTER_HEXES||distance(p.segment[k],o.target.id)>distance(k?p.segment[k-1]:a.hex,o.target.id)))k++;
+      if(!k)p={...p,problem:"Waiting for the rest of the force before the attack."};else if(k<p.segment.length){const segment=p.segment.slice(0,k);let at=a.hex,spent=0;for(const h of segment){spent+=S().edge(s,at,h);at=h}p={...p,segment,spent,waypoint:null}}}
+     claimTrains(s,a,p.segment?.length&&!p.problem?p.segment.at(-1):a.hex);
      // Shared calendar (P06): march only up to today's march day; the rest waits for later days.
      // A formation's calendar clock: it cannot start before the shared elapsed day (time it sat idle is gone).
      const t0=Math.max(a.clock??a.marchDays,since),timed=a.clock!==undefined||t0!==a.marchDays;

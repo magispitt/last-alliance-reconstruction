@@ -30,8 +30,8 @@ const on=G.hand(base,M,true),list=w=>G.list(w,names),order=(w,x)=>C.add(w,{name:
 t("a report is dropped once friendly troops stand on the spot",()=>{
  const w=report(on,M,foe,group(on,west).hex,"3,001-12,000");assert.deepEqual(G.enemies(w,M),[]);assert.equal(G.enemies(report(on,M,foe,"124,14","3,001-12,000"),M).length,1)});
 t("a finished retreat leaves the army free for the next offensive",()=>{
- const first=list(on).find(x=>x.kind==="offensive"),ids=on.state.groups.filter(g=>g.owner===M&&g.hex===group(on,first.ids[0]).hex).map(g=>g.id);
- const w=order(on,{name:"Fall back",kind:"withdraw",ids,to:group(on,ids[0]).hex}),x=list(w).find(x=>x.kind==="offensive");assert.ok(x);assert.deepEqual(x.ids,first.ids)});
+ const big=x=>x.kind==="offensive"||x.kind==="gather",first=list(on).find(big),ids=on.state.groups.filter(g=>g.owner===M&&g.hex===group(on,first.ids[0]).hex).map(g=>g.id);
+ const w=order(on,{name:"Fall back",kind:"withdraw",ids,to:group(on,ids[0]).hex}),x=list(w).find(big);assert.ok(x);assert.deepEqual(x.ids,first.ids)});
 t("an order that a peace made impossible is given up, and Continue is free again",()=>{
  const ids=[west];let w=order(on,{name:"March on Eregion",kind:"attack",ids,to:CITY});
  w=E.order(w,{kind:"relation",a:M,b:A,relation:"neutral",reason:"regression",evidence:"peace"});for(const f of ["Lindon","Khazad-dûm","Mainland Númenóreans","Númenórean relief (1700)"])w=E.order(w,{kind:"relation",a:M,b:f,relation:"neutral",reason:"regression",evidence:"peace"});
