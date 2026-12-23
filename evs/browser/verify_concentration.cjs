@@ -46,7 +46,7 @@ t("enemy armies camped side by side are weighed as one",()=>{
  assert.match(why(one,"more than 36,000"),/about 54,000 men/);assert.match(why(at,"more than 36,000"),/about 162,000 men/)});
 
 const chain=["116,17","106,17","96,17","84,18"],cells=["79,18","80,18","80,17","81,17","79,19"],host=ids(F).slice(2),there=Object.fromEntries(host.map((id,i)=>[id,cells[i%5]])),beside=Object.fromEntries(ids("Eregion").map(id=>[id,"92,22"]));
-const front=seen(open(place(depots(opening,F,chain),{...there,...beside}),"Eregion"),"Eregion",there,"more than 36,000");
+const front=seen(open(place(depots(opening,F,chain),{...there,...beside}),"Eregion",F),"Eregion",there,"more than 36,000");
 t("a side facing an army too strong for it goes for a depot that army's food passes through",()=>{
  const x=list(front,"Eregion").find(x=>x.kind==="cut");assert.ok(x,JSON.stringify(list(front,"Eregion").map(x=>x.title)));assert.ok(chain.includes(x.to));assert.match(x.why,/too strong to meet head on/);
  const o=C.data(G.approve(front,x,names).next).operations[0];assert.deepEqual([o.kind,o.target.id],["attack",x.to]);
@@ -54,6 +54,28 @@ t("a side facing an army too strong for it goes for a depot that army's food pas
  const guard=ids(F)[0],held=seen({...front,state:place(front,{[guard]:"96,17",[ids(F)[1]]:"84,18"}).state},"Eregion",{[guard]:"96,17",[ids(F)[1]]:"84,18"},"more than 36,000");assert.ok(!list(held,"Eregion").some(x=>x.kind==="cut"));
  // Eregion has no report of the host: nothing to cut.
  assert.ok(!list({...front,recon:undefined},"Eregion").some(x=>x.kind==="cut"))});
+
+t("the road is cut before a stand is made that would probably be lost; only allies close by count as help",()=>{
+ const x=list(front,"Eregion"),cut=x.find(x=>x.kind==="cut");assert.ok(!x.some(x=>x.kind==="defend"&&x.ids.some(id=>cut.ids.includes(id))));
+ const allies=hex=>list(place(front,Object.fromEntries(ids("Lindon").map(id=>[id,hex]))),"Eregion").some(x=>x.kind==="cut");
+ assert.ok(allies("62,18"),"Lindon's armies are too far off to help");assert.ok(!allies("76,20"),"with Lindon beside it the host can be met")});
+t("what nobody has reported changes no suggestion: neither where other enemy armies are, nor what is in the enemy's stores",()=>{
+ const plain=w=>JSON.stringify(list(w,"Eregion").map(x=>[x.key,x.ids,x.why])),was=plain(front),[a,b]=ids(F);assert.match(was,/"cut:/);
+ assert.equal(plain(place(front,{[a]:"96,17",[b]:"84,18"})),was);
+ const full=front.state.sites.filter(d=>d.owner===F).sort((a,b)=>b.stock-a.stock)[0],moved=5e6;assert.ok(full.stock>moved);
+ assert.equal(plain({...front,state:{...front.state,sites:front.state.sites.map(d=>d.id===full.id?{...d,stock:d.stock-moved}:d.id==="road-3"?{...d,stock:moved}:d)}}),was)});
+// Mordor at war with the Northmen alone, holding some of their towns.
+const north=towns=>{let w=opening;for(const r of s.relations.filter(r=>r.kind==="hostile"&&[r.a,r.b].includes(F)))w=E.order(w,{kind:"relation",a:r.a,b:r.b,relation:"neutral",evidence:rule,reason:rule});
+ w=E.order(w,{kind:"relation",a:F,b:"Northmen",relation:"hostile",evidence:rule,reason:rule});w=E.order(w,{kind:"forward-depots",policy:"forward-depots-2026-12-23",enabled:true,evidence:rule});
+ const one=ids(F)[2];for(const hex of towns){w=place(w,{[one]:hex});w=E.order(w,{kind:"capture-site",group:one,site:w.state.sites.find(d=>d.hex===hex).id,evidence:rule,reason:rule})}return w};
+t("a people knows that its own town has fallen though no army of its own saw it, and marches to take it back",()=>{
+ const w=north(["146,-34"]),x=list(w,"Northmen").filter(x=>x.to==="146,-34");assert.ok(!Object.keys(w.recon?.intel?.Northmen??{}).length);assert.equal(x.length,1,JSON.stringify(list(w,"Northmen").map(x=>x.title)));
+ // How many hold it stays unknown.
+ const host=place(w,Object.fromEntries(ids(F).slice(3,9).map(id=>[id,"146,-34"])));assert.deepEqual(list(host,"Northmen").map(x=>[x.key,x.why]),list(w,"Northmen").map(x=>[x.key,x.why]))});
+t("an army sent to build a depot on the enemy's open land gets there; any other march still may not stop there",()=>{
+ const [id]=ids(F),w=place(north(["141,-10"]),{[id]:"141,-10"}),spot="140,-14",rights={id,hex:spot,name:"Road",transportEvidence:"fixture",evidence:rule};assert.equal(landOf.get(spot),"Northmen");
+ const built=P.run(L.sendBuilder(w,rights),{maxMonths:1,allowShort:true}).next;assert.equal(built.state.groups.find(g=>g.id===id).hex,spot);
+ const other=C.add(w,{name:"Stand",kind:"reinforce",ids:[id],target:{type:"hex",id:spot},radius:0,autoLoad:true,transportEvidence:"fixture"});assert.match(C.plan(other.state,other.state.groups.find(g=>g.id===id),C.data(other).operations[0]).problem??"",/No permitted route/)});
 
 t("an offensive waits a few days' march from its goal until most of it is up, then goes in",()=>{
  const three=ids(F).slice(0,3),near="84,18",w=open(place(depots(opening,F,chain),{[three[0]]:near,[three[1]]:"96,17",[three[2]]:"96,17",...Object.fromEntries(ids("Eregion").map(id=>[id,"30,26"]))}),F);
@@ -76,9 +98,7 @@ t("a second wave does not go on alone",()=>{
  const busy=w=>{const x=list(w,F);return x.some(x=>x.ids.some(id=>wave.includes(id)))};assert.ok(busy(v));assert.ok(!busy(both))});
 t("where nothing can feed the whole force, as many armies march as can be fed",()=>{
  // Mordor's armies have come to the Northmen's southernmost towns; the next one yields little and the road is long.
- const towns=["136,2","128,8","141,-10"];let w=opening;for(const r of s.relations.filter(r=>r.kind==="hostile"&&[r.a,r.b].includes(F)))w=E.order(w,{kind:"relation",a:r.a,b:r.b,relation:"neutral",evidence:rule,reason:rule});
- w=E.order(w,{kind:"relation",a:F,b:"Northmen",relation:"hostile",evidence:rule,reason:rule});w=E.order(w,{kind:"forward-depots",policy:"forward-depots-2026-12-23",enabled:true,evidence:rule});
- const one=ids(F)[2];for(const hex of towns){w=place(w,{[one]:hex});w=E.order(w,{kind:"capture-site",group:one,site:w.state.sites.find(d=>d.hex===hex).id,evidence:rule,reason:rule})}
+ let w=north(["136,2","128,8","141,-10"]);
  w=place(w,Object.fromEntries(ids(F).filter(id=>!/27-00[126]$/.test(id)).map(id=>[id,"141,-10"])));w=depots(w,F,["140,4","134,4"]);
  const x=list(w,F).find(x=>["offensive","road"].includes(x.kind));assert.ok(x,"everyone stands still");assert.match(x.why,/can be fed there/);assert.ok(x.ids.length<total/2,x.ids.length+" of "+total)});
 t("a relief army whose town the enemy has reached first gets new orders instead of standing still",()=>{
