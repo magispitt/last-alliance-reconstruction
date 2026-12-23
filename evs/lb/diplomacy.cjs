@@ -67,7 +67,7 @@ function profile(f){let p=profiles[f]??["Independent","Preserve local assets or 
 const requests={"trade":{label:"Trade / minor concession",mod:1},"passage":{label:"Military passage",mod:0},"supply":{label:"Supply access",mod:-1},"assistance":{label:"Limited assistance",mod:-1},"non-aggression":{label:"Non-aggression pact",mod:0},"defensive-pact":{label:"Defensive pact",mod:-2},"alliance":{label:"Military alliance",mod:-3},"join-war":{label:"Join war against named opponent",mod:-3},"tribute":{label:"Tribute",mod:-2},"vassalage":{label:"Vassalage / submission",mod:-4},"truce":{label:"Truce",mod:0}};
 const circumstances={"shared-interest":1,"shared-threat":2,"credible-protection":1,"fair-offer":1,"prior-betrayal":-2,"local-risk":-1,"distant-war":-1,"historic-grievance":-2,"overwhelming-force":2};
 const attitudes=["Hostile","Unfriendly","Neutral","Friendly","Allied disposition"],levels=["None","Trade / political support","Transit or supplies","Local defence / limited expedition","Major expedition","Full participation (subject to reserves)"];
-const samePair=(e,a,b)=>pair(e.a,e.b)===pair(a,b),attemptKey=e=>JSON.stringify([e.a,e.b,e.request,e.request==="join-war"?e.opponent??null:null]);
+const samePair=(e,a,b)=>e.a===a&&e.b===b||e.a===b&&e.b===a,attemptKey=e=>JSON.stringify([e.a,e.b,e.request,e.request==="join-war"?e.opponent??null:null]);
 function political(s,a,b){return a===b?"allied":s.relations.find(x=>samePair(x,a,b))?.kind??"neutral"}
 function view(s){
  const score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];

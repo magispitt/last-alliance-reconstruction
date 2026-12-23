@@ -36,6 +36,10 @@ t("on the way, a small fight is settled and told as an estimate",()=>{
  const x=facing(60,60),r=guide.unattended(x,hex);assert.ok(r);assert.match(r.text,/estimated, not played|did not fight/);assert.equal(P.contacts(r.next).length,0);
  const away=guide.unattended(met(60,60),hex);assert.match(away.text,/met but did not fight/);assert.equal(P.contacts(away.next).length,0);
  const run={next:r.next,months:0,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[r.text]};const text=root.EVSReport.run(x,run,root.EVSMapModel.make(x,S));assert.match(text.split("\n")[0],/estimated, not played|did not fight/)});
+t("an army with nobody fit to fight falls back without a battle",()=>{
+ const x=met(60,60);w={...x,state:{...x.state,roster:{...x.state.roster,lots:x.state.roster.lots.map(l=>l.place==="group:"+lindon&&l.status==="ready"?{...l,status:"regrouping"}:l)}}};
+ const go=show().find(y=>y.id==="battle-unfit");assert.equal(go.textContent,"Lindon falls back");const before=w,away=guide.unattended(w,hex);assert.match(away.text,/Lindon had nobody fit to fight/);assert.equal(P.contacts(away.next).length,0);
+ go.click();assert.equal(P.contacts(w).length,0);assert.equal(people(w,"Lindon"),people(before,"Lindon"));assert.equal(w.state.roster.battles.length,0)});
 t("a loser with nowhere to fall back is told apart from one still on the field",()=>{
  const far={...opening,state:{...met(60,60).state,permissions:opening.state.permissions}},x=P.settleEncounter(far,hex,{override:{id:"pitched-battle"},reason:"Both sides fight"}).next;
  const r=guide.estimate(x,hex),e=r.next.state.events.at(-1);assert.ok(["scatter","capitulate","split"].includes(e.kind),e.kind);assert.match(r.back,/has nowhere to fall back/);assert.equal(P.contacts(r.next).length,0);

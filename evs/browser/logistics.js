@@ -96,7 +96,8 @@ function bfsNow(s,z,owner,origin,min,range,fresh){
 function nearbySites(s,z,d){
  let range=s.rules.freightRange,key=d.hex+"|"+range;if(z.near.has(key))return z.near.get(key);
  let h=z.hex.get(d.hex),list=[];
- if(!h||range>40)list=s.sites.filter(a=>C.distance(a.hex,d.hex)<=range);
+ if(h&&s.sites.length<3*range*range)list=s.sites.filter(a=>{const x=z.hex.get(a.hex);return !!x&&S().dist(x,h)<=range});
+ else if(!h||range>40)list=s.sites.filter(a=>C.distance(a.hex,d.hex)<=range);
  else for(let q=-range;q<=range;q++)for(let r=Math.max(-range,-q-range);r<=Math.min(range,-q+range);r++){let a=z.sites.get((h.q+q)+","+(h.r+r));if(a)list.push(a)}
  list.sort((a,b)=>z.siteOrder.get(a.id)-z.siteOrder.get(b.id));z.near.set(key,list);return list
 }
@@ -183,7 +184,7 @@ function reportNow(w){
 // by side, never one module faster. The building formation must stay on the hex; days it spends
 // elsewhere do not count. The depot is founded only when the work is done.
 const BUILD=Object.freeze({perModule:40,moduleDays:30,module:100000});
-function builders(s,g){let n=0;for(const l of s.roster.lots)if(l.place==="group:"+g.id&&["ready","regrouping"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="personnel")n+=l.quantity;return n}
+function builders(s,g){let n=0;for(const l of S().groupLots(s,g.id))if(["ready","regrouping"].includes(l.status)&&S().cohort(s,l.cohortId)?.domain==="personnel")n+=l.quantity;return n}
 function buildDays(people,capacity){const crews=Math.floor(people/BUILD.perModule),modules=Math.ceil(capacity/BUILD.module);return crews?BUILD.moduleDays*Math.ceil(modules/crews):null}
 // End of month: every builder still on its site adds the days it stood there this month.
 function finishesThisMonth(s,b){const g=by(s.groups,b.group);if(!g||g.hex!==b.hex||b.lastTurn>s.turn)return b.days>=b.need;const from=b.lastTurn===s.turn?b.fromDay:0;return b.days+Math.max(0,s.rules.monthDays-Math.max(from,g.marchDays))>=b.need}
@@ -650,12 +651,17 @@ function executeProject(w,o,id,x,results,issues){
   let p=cp(data(next)),j=by(p.projects,job.id);j.done++;let cmd=cp(C.data(next)),op=by(cmd.operations,o.id);if(j.done<j.hexes.length)op.target={type:"hex",id:j.hexes[j.done]};C.validate(next.state,cmd);validate(next.state,p);results.push(job.id+" completed relay "+j.done+"/"+j.hexes.length+" at "+g.hex);return {...next,command:cmd,logistics:p};
  }catch(e){issues.push(job.id+": "+e.message);return next}
 }
+// The campaign with this month's finished depots founded. Kept for a state the engine has frozen, since every forecast of the month asks for it.
+const foundedMemo=new WeakMap();
+function founded(w){
+ const p=w.logistics,keep=S().trustedImmutable(w.state.events)&&S().trustedImmutable(w.state.roster),was=keep?foundedMemo.get(w.state):null;if(was&&was.logistics===p&&was.actor===w.actor&&was.command===w.command)return was.next;
+ let next=w;try{next=monthEnd(w)}catch{}if(keep)foundedMemo.set(w.state,{logistics:p,actor:w.actor,command:w.command,next});return next}
 function projectedRisk(w,groupIds){
  // Reproduce only the food component of end-month's site production, local
  // garrison upkeep and allied co-located automatic group draws, in engine order.
  // No actual food or readiness is modified by this forecast. Relays whose construction
  // finishes this month are founded first, as end-month does (and pay for themselves).
- if(w.logistics?.building?.some(b=>finishesThisMonth(w.state,b))){try{w=monthEnd(w)}catch{}}
+ if(w.logistics?.building?.some(b=>finishesThisMonth(w.state,b)))w=founded(w);
  let s=w.state,z=index(s),stock=new Map(),selected=new Set(groupIds??s.groups.map(g=>g.id)),risks=[],met=S().contacts(s),contacts=new Set(met.map(c=>c.hex)),inside=(g,d)=>{const q=s.sieges.find(q=>q.site===d.id&&q.status==="active");return !!q?.groups?.includes(g.id)&&z.relation(g.owner,q.attacker)==="hostile"},issued=S().issueForecast(s);
  for(let d of s.sites){let produce=issued.get(d.id)??0;let need=z.dDem(d)*s.rules.monthDays;if(groupIds===undefined&&need>d.stock+produce)risks.push({id:d.id,gap:need-d.stock-produce,site:true});stock.set(d.id,Math.max(0,d.stock+produce-need))}
  for(let g of s.groups){let need=z.gDem(g)*Math.max(0,s.rules.monthDays-g.marchDays),d=s.sites.find(d=>d.hex===g.hex&&z.relation(g.owner,d.owner)==="allied"&&(!z.sieges.has(d.hex)||g.owner===d.owner||inside(g,d))&&(!contacts.has(g.hex)||z.sieges.has(d.hex)));let gap=Math.max(0,need-g.stock);

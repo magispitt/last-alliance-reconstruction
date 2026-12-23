@@ -168,7 +168,7 @@ function planFed(s,g,o){
  const f=fullPath(s,g,o),demand=S().demand(s,g),foodDays=demand?Math.floor(g.stock/demand):0;
  if(f.problem||f.arrived||f.retreat)return {...f,foodDays};
  if(!demand)return {...f,problem:"No physical ration-consuming group",foodDays};
- if(!txt(o.transportEvidence)&&s.roster.lots.some(l=>l.place==="group:"+g.id&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&s.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
+ if(!txt(o.transportEvidence)&&S().groupLots(s,g.id).some(l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&S().cohort(s,l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
  const trained=!!s.trains?.rangeKm,fedMemo=new Map(),fed=(h,left)=>{const k=h+"|"+left;if(!fedMemo.has(k))fedMemo.set(k,trainFed(s,g,h,left));return fedMemo.get(k)};
  const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:lands(o)&&f.months===0||o.base?f.rest:Math.max(f.rest,15)); // an attack that lands this month needs this month's food, no more; so does an army that builds its own depot there
  let p=f.path,waypoint=f.stage,legDays=f.days,trainHop=false;

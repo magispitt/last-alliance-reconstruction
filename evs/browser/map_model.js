@@ -183,5 +183,7 @@ function selected(m,sel){
  if(sel.type==="faction")return m.factionIndex.get(sel.id);
  return null
 }
-root.EVSMapModel=Object.freeze({fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected,armyNames});
+// A people as the reports and the map call it, and the verb that goes with that name: "Rhûn holds", "Mountain Men hold".
+const realm=f=>shortName[f]??f,verb=(f,one,many)=>/(s|[Mm]en)$/.test(realm(f))?many:one;
+root.EVSMapModel=Object.freeze({realm,verb,fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected,armyNames});
 })(globalThis);

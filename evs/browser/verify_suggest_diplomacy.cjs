@@ -28,7 +28,7 @@ t("approving rolls once for the position and shows the answer for confirmation",
 // What the faction would propose had its earlier proposals been made some months ago (test fixture, never saved).
 const later=(w,months)=>{const s={...w.state,events:w.state.events.map(e=>e.kind==="diplomacy"?{...e,turn:e.turn-months}:e)};return V.build({...w,state:s},A,{foes:G.enemies(w,A),names,guard:()=>0})[0]};
 t("a refused proposal is not repeated for a year, and then says what changed",()=>{
- const no=dice(1,1,()=>G.approve(state(pressed,{}),ask,names));assert.match(no.summary,/turns down/);assert.equal(D.political(no.next.state,A,ask.b),"neutral");assert.deepEqual(talk(no.next),[]);
+ const no=dice(1,1,()=>G.approve(state(pressed,{}),ask,names));assert.match(no.summary,/turns? down/);assert.equal(D.political(no.next.state,A,ask.b),"neutral");assert.deepEqual(talk(no.next),[]);
  assert.equal(later(no.next,V.POLICY.restMonths-1),undefined);const x=later(no.next,V.POLICY.restMonths);assert.ok(!x||x.b!==ask.b);
  const y=later({...no.next,state:{...no.next.state,factions:no.next.state.factions.filter(f=>[A,ask.b,M].includes(f))}},V.POLICY.againMonths);assert.equal(y.b,ask.b);assert.match(y.changed,/12 months/);assert.doesNotThrow(()=>G.approve(no.next,y,names))});
 t("skipping hides it for six months, also after a save",()=>{

@@ -46,7 +46,7 @@ function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[],told=fa
   else if(!["end-month","supply-trains","captured-output","campaign-dice","battle","settle","schedule","repatriate"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
  // A people driven from its last settlement has nowhere left to draw food or recruits: that comes first.
- const holders=x=>new Set(x.state.sites.map(d=>d.owner)),still=holders(b);for(const f of holders(a))if(f&&!still.has(f))out.push(short(f)+(/s$/.test(short(f))?" have":" has")+" lost the last of "+(/s$/.test(short(f))?"their":"its")+" settlements.");
+ const holders=x=>new Set(x.state.sites.map(d=>d.owner)),still=holders(b);for(const f of holders(a))if(f&&!still.has(f))out.push(short(f)+root.EVSMapModel.verb(f," has"," have")+" lost the last of "+root.EVSMapModel.verb(f,"its","their")+" settlements.");
  out.push(...cap([...new Set(other.filter(Boolean))],"change"));
  // Armies that ended in the same place share a sentence.
  const ended=new Map();let elsewhere=0;for(const [id,e] of marched){const g=s.groups.find(g=>g.id===id);if(!g||busy.includes(id))continue;if(quiet.has(g.owner)){if(!arrived.includes(id))elsewhere++;continue}const d=food?days(s,g):null,k=g.hex+"|"+!!e.halted+"|"+d;ended.set(k,[...(ended.get(k)??[]),{id,hex:g.hex,halted:e.halted,d}])}
@@ -119,7 +119,8 @@ function run(a,r,model){
  if(k==="townless")lines.push(r.event.text.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>{const d=b.state.sites.find(d=>d.id===id);return d?n.place(d.hex):[...a.state.groups,...b.state.groups].some(g=>g.id===id)?names(a,model).army(id):id}));
  if(k==="siege"){const x=root.EVSPlay.siegeStatus(b,r.event.hex);lines.push(group(x.inside.map(g=>n.army(g.id)))+(x.inside.length>1?" have":" has")+" starved for a whole month in "+n.place(r.event.hex)+" and"+(x.inside.length>1?" are":" is")+" ready to surrender. Decide on the battle desk.")}
  else if(r.months)for(const x of root.EVSPlay.sieges?.(b)??[])if(x.quiet)lines.push("The siege of "+n.place(x.site.hex)+" goes on. "+(x.days?"There is food inside for about "+x.days+(x.days===1?" day":" days")+".":"The food inside has run out."));
- if(k==="loss")for(const id of r.event.sites){const d=b.state.sites.find(d=>d.id===id),was=a.state.sites.find(d=>d.id===id);if(was)lines.push(short(was.owner)+(/s$/.test(short(was.owner))?" have":" has")+" lost "+names(a,model).place(was.hex)+(d?" to "+short(d.owner):"")+".")}
+ if(k==="loss")for(const id of r.event.sites){const d=b.state.sites.find(d=>d.id===id),was=a.state.sites.find(d=>d.id===id);if(was)lines.push(short(was.owner)+root.EVSMapModel.verb(was.owner," has"," have")+" lost "+names(a,model).place(was.hex)+(d?" to "+short(d.owner):"")+".")}
+ for(const [foe,mine] of r.event.foes??[])lines.push(short(foe)+root.EVSMapModel.verb(foe," is"," are")+" now at war with "+short(mine)+". Look to the towns within their reach, then continue.");
  if(k==="idle")lines.push(b.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A quiet month. No orders are under way.");
  if(k==="limit")lines.push(r.months===1?"A month passed.":r.months+" months passed and nothing needs you yet.");
  // An order the player approved for them is accounted for; one they gave without asking is not.

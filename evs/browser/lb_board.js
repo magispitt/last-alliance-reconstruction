@@ -58,6 +58,12 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
  const mine=side=>!st.ai.includes(side),zoneOf=g=>g.code[1]==="L"?u(g.guardId)?.zone??null:g.zone,gens=side=>S().generals.filter(g=>g.side===side&&g.status==="active");
  const here=(z,side)=>S().units.filter(x=>up(x)&&x.zone===z&&(side===undefined||x.side===side)),human=()=>!S().ended&&S().phase==="acting"&&mine(S().side)&&!st.job&&!S().pending;
  const say=(text,cls="")=>{if(text)st.log.unshift({text,cls,turn:S().turn});if(st.log.length>200)st.log.pop()};
+ // Moves of the same kind in a row are told as one line.
+ function did(who,units,what,verb){
+  const last=st.log[0];
+  if(last?.verb===verb&&last.who===who&&last.turn===S().turn&&verb!=="attack"){units=[...last.units,...units.filter(x=>!last.units.some(y=>y.id===x.id))];st.log.shift();if(units.length>1)what=plural(units.length,"counter")+" ("+list([...new Set(units.map(troop))])+")"}
+  say(who+": "+what+" "+verb+".");Object.assign(st.log[0],{who,verb,units});
+ }
  const seen=zone=>st.view===0?19-zone:zone,way=f=>st.view===0?(f+2)%4:f; // the player's own side sits at the bottom
  const store=()=>{const n=st.session.journal.length;if(n&&st.saved!==n){save(M.exportSession(st.session));st.saved=n}};
 
@@ -66,7 +72,7 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
   const c=entry.command,s=S(),who=label[before.side]??"";
   if(c.kind==="begin"){say(label[s.side]+" rolls "+c.roll+" and has "+plural(s.commands,"command")+".","turn");return}
   if(c.kind==="activate"){const first=before.units.find(x=>x.id===c.ids[0]),what=c.ids.length===1?title(first):plural(c.ids.length,"counter")+" ("+list([...new Set(c.ids.map(id=>troop(before.units.find(x=>x.id===id))))])+")",r=entry.result;
-   say(who+": "+what+(r.exit?" leave the field":r.attack?" attack":first.zone===null?" deploy":first.zone===r.zone?" turn":" move")+".");if(r.removals?.length)say(plural(r.removals.length,"scythed chariot counter")+" lost in the move.")}
+   did(who,c.ids.map(id=>before.units.find(x=>x.id===id)),what,r.exit?"leave the field":r.attack?"attack":first.zone===null?"deploy":first.zone===r.zone?"turn":"move");if(r.removals?.length)say(plural(r.removals.length,"scythed chariot counter")+" lost in the move.")}
   if(c.kind==="commander"){const g=before.generals.find(x=>x.id===c.id);say(general(g)+(c.zone===null?" leaves the field.":" rides to another zone."))}
   if(c.kind==="attack")for(const x of entry.result){const a=before.units.find(y=>y.id===x.attacker);if(x.automaticRemoval){say(title(a)+" drive off the scythed chariots.");continue}
    const total=x.dice[0]+x.dice[1],need=Math.max(2,total-x.delta+1);say(title(a)+" roll "+total+", need "+need+(x.support?" with help on "+(x.support>0?"its":"the enemy's")+" side":"")+": "+(x.hits?plural(x.hits,"hit"):"no hit")+(x.allOut?", going all out":"")+(x.shattered.length?". "+list(x.shattered.map(id=>title(before.units.find(y=>y.id===id))))+" broken":"")+".",x.hits?"hit":"")}
@@ -158,7 +164,7 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
   if(mv.length)box.className+=" can";if(at.length)box.className+=" foe";if(st.watch.includes(z))box.className+=" watch";if(st.target===z)box.className+=" target";
   if(st.general&&human()&&here(z,s.side).length&&zoneOf(s.generals.find(g=>g.id===st.general))!==z)box.className+=" can";
   const key=s.keyZones.indexOf(z),names=tags.map(t=>GROUND[t]).filter(Boolean),head=el("div","lbb-head");add(head,el("span","",names.join(", ")));if(key>=0)add(head,el("span","lbb-key","★ key"));box.title=[...tags.filter(t=>EFFECT[t]).map(t=>GROUND[t]+": "+EFFECT[t]),key>=0?label[key]+"'s key zone":""].filter(Boolean).join(". ");add(box,head);
-  if(us.length){const f=way(us[0].facing),stack=el("div","lbb-stack f"+f);add(stack,el("span","lbb-face",ARROWS[f]));for(const x of us)add(stack,counter(x));add(box,stack)}
+  if(us.length){const f=way(us[0].facing),stack=el("div","lbb-stack f"+f+(us.length>6?" many":""));add(stack,el("span","lbb-face",ARROWS[f]));for(const x of us)add(stack,counter(x));add(box,stack)}
   for(const side of [0,1])for(const g of gens(side))if(g.code[1]==="C"&&g.zone===z)add(box,chip(g));
   if(mv.length&&st.target!==z)add(box,el("span","lbb-cost",price(Math.min(...mv.map(x=>x.paid)))));if(at.length&&st.target!==z)add(box,el("span","lbb-cost","Attack: "+price(Math.min(...at.map(x=>x.paid)))));
   if(st.target===z){const w=el("div","lbb-ways");for(const x of [...mv,...at].sort((a,b)=>way(a.facing)-way(b.facing)))button(w,x.kind==="move"?ARROWS[way(x.facing)]:x.one?"One attacker, "+x.paid:"Attack, "+x.paid,()=>order(x),{title:x.kind==="move"?"Move here facing "+WAYS[way(x.facing)]+" ("+price(x.paid)+")":""});add(box,w)}

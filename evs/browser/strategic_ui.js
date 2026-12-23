@@ -430,14 +430,16 @@ const span=()=>{if(!askless())return CHAIN_MONTHS;const theirs=suggesting(),ops=
 function theirOrders(at){const G=root.EVSSuggest,on=new Set(G.handed(at)),names={army:model.armyName,place:model.placeName},all=G.list(at,names),forYou=all.filter(x=>x.kind==="talk"&&!on.has(x.b));return {names,rows:all.filter(x=>!forYou.includes(x)),forYou:forYou.map(x=>x.faction+"|"+x.key)}}
 // Settlements of the sides played by hand that the others' new orders have just taken: the campaign stops to say so.
 const lostTowns=(a,b,theirs)=>{const now=new Map(b.sites.map(d=>[d.id,d.owner]));return a.sites.filter(d=>d.owner&&!theirs(d.owner)&&now.get(d.id)!==d.owner).map(d=>d.id)};
+// Wars the others' new orders have just brought to a side played by hand: that too is told at once, before anyone marches.
+const newWars=(a,b,theirs)=>{const at=(s,x,y)=>s.relations.some(r=>r.kind==="hostile"&&(r.a===x&&r.b===y||r.a===y&&r.b===x));return b.relations.filter(r=>r.kind==="hostile"&&!at(a,r.a,r.b)&&(!theirs(r.a)||!theirs(r.b))).map(r=>theirs(r.a)?[r.a,r.b]:[r.b,r.a])};
 // What stops the campaign at a month's end: an ending of the war, or something new the other sides want to do.
 function watching(at){const all=[root.EVSEnding?.watcher(at),root.EVSSuggest?.watcher(at,{army:model.armyName,place:model.placeName})].filter(Boolean);return all.length?cur=>{for(const f of all){const e=f(cur);if(e)return e}return null}:null}
 function continueCampaign(allowShort=false,chain=null){perform(()=>{
  if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
  const auto=askless(),began=w,first=chain?.from??w,longest=chain?.longest??span();let asked=[];
  if(auto){const t=theirOrders(w);asked=t.forYou;if(t.rows.length)w=root.EVSSuggest.approveAll(w,t.names,t.rows).next}
- const at=w;w=began;const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120;const gone=lostTowns(began.state,at.state,suggesting());
- let r=gone.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:{kind:"loss",sites:gone,text:"A settlement was lost."}}:P.run(at,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:longest-(chain?.months??0),allowShort,idleMonth:true,watchFood:true,others:suggesting(),pause:watching(at)});
+ const at=w;w=began;const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120;const gone=lostTowns(began.state,at.state,suggesting()),foes=auto?newWars(began.state,at.state,suggesting()):[];
+ let r=gone.length||foes.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:gone.length?{kind:"loss",sites:gone,foes,text:"A settlement was lost."}:{kind:"war",foes,text:"A new war has begun."}}:P.run(at,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:longest-(chain?.months??0),allowShort,idleMonth:true,watchFood:true,others:suggesting(),pause:watching(at)});
  if(chain)r={...r,from:chain.start,months:chain.months+r.months,monthly:[...chain.monthly,...r.monthly]};
  // Each estimated fight has its own step back: Undo returns to the two armies facing each other.
  const settled=smallFight(r),steps=(chain?.steps??0)+1;let begun=!!chain;
@@ -456,8 +458,8 @@ function continueCampaign(allowShort=false,chain=null){perform(()=>{
  if(changed){el("dock-content").scrollTop=0;if(!begun)remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
  if(r.contact){openContact(r.contact);if(!changed)return}else show();
  if(changed&&kind==="arrival"&&selection?.type==="army")map.jump(location(selection)); // follow the army that was being ordered
- if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:/Your answer is/.test(text)?"A proposal for you":"New suggested orders",siege:"A garrison gives in",landing:"Help from overseas",loss:"A settlement is lost",townless:"A people without towns",ending:"The war has run its course"})[kind]??"What happened",text,log:root.EVSReport?log:""};
- if(!r.contact)msg(kind==="shortage"?"Stopped: some forces will run out of food. The Supply panel shows which, and what to do.":kind==="spotted"?"An enemy has been spotted. Intercept, evade or hold in Intelligence, or continue.":(r.months?"Now "+r.to+". ":"")+text.split("\n")[0]);
+ if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:/Your answer is/.test(text)?"A proposal for you":"New suggested orders",siege:"A garrison gives in",landing:"Help from overseas",loss:"A settlement is lost",war:"A new enemy",townless:"A people without towns",ending:"The war has run its course"})[kind]??"What happened",text,log:root.EVSReport?log:""};
+ if(!r.contact)msg(kind==="shortage"?"Stopped: some forces will run out of food. The Supply panel shows which, and what to do.":kind==="spotted"?"An enemy has been spotted. Give your armies new orders, or continue.":(r.months?"Now "+r.to+". ":"")+text.split("\n")[0]);
  if(changed&&!r.contact)tellEnding();
 })}
 function advancePreview(){perform(()=>{
