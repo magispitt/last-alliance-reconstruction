@@ -34,14 +34,15 @@ function create(ui,hooks){
  const plain=text=>String(text).replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>names()?.groups.has(id)?army(id):id);
  let w=null,again=null,hexChoice=null,system=null,top=null,pointsChoice=700;
  const armies=ids=>root.EVSReport.group(ids.map(army)),bare=t=>t.replace(/\s*\((equipment )?unsplit\)/g,"").replace(/\s*\[[^\]]*\]\s*(·.*)?$/,"");
- const step=(host,n,title,state)=>{const s=put(host,"section");s.className="battle-step"+(state?" "+state:"");put(s,"h3",n+". "+title);return s};
+ const step=(host,n,title,state)=>{const s=put(host,"section");s.className="battle-step"+(state?" "+state:"");put(s,"h3",(n?n+". ":"")+title);return s};
  const note=(host,text)=>{const p=put(host,"p",text);p.className="subtle";return p};
 
  // ---- Steps 1 and 2: a contact that has no battle yet ----
  function warnings(b,muster){
-  const out=[];for(const x of b.sides)for(const g of x.groups){
+  const out=[];for(const x of b.sides){let hurt=0;const from=[];for(const g of x.groups){
    if(g.shortage>0||g.foodDays!==null&&g.foodDays<3)out.push(army(g.id)+" is short of food.");
-   const held=g.held.reduce((n,y)=>n+(y.people&&["wounded","regrouping"].includes(y.status)?y.quantity:0),0);if(held)out.push(people(held)+" of "+army(g.id)+" are wounded or scattered and stay out.");}
+   const held=g.held.reduce((n,y)=>n+(y.people&&["wounded","regrouping"].includes(y.status)?y.quantity:0),0);if(held){hurt+=held;from.push(g.id)}}
+   if(hurt)out.push(people(hurt)+" of "+armies(from)+(hurt===1?" is wounded or scattered and stays out.":" are wounded or scattered and stay out."))}
   for(const d of b.garrison)if(d.ready)out.push(people(d.ready)+" at the "+short(d.owner)+" depot here are not in an army, so they do not fight.");
   if(b.nonparticipants.length)out.push(armies(b.nonparticipants.map(x=>x.id))+(b.nonparticipants.length>1?" are":" is")+" nearby but on neither side.");
   return out;
@@ -51,7 +52,9 @@ function create(ui,hooks){
   if(hexes.length>1){const s=select(host,"Where",hexes.map(h=>[h,place(h)]),hexChoice);s.addEventListener("change",()=>{hexChoice=s.value;system=null;hooks.rerender()})}
   const hex=hexChoice,contact=P.contacts(w).find(c=>c.hex===hex),done=contact&&P.settledAt(w,contact);
   const siege=P.siegeStatus(w,hex);if(siege?.quiet&&!P.storming(w,hex))return besieging(host,hex,siege);
-  if(done&&again!==done.id)return settled(host,hex,done);
+  const last=contact&&lastSkirmish(contact);if(last&&again!==last.id)return afterSkirmish(host,hex,last);
+  if(done&&!last&&again!==done.id)return settled(host,hex,done);
+  if(last)btn(host,"Back to the choices after the skirmish",()=>{again=null;system=null;hooks.rerender()});
   let e,b,rec;try{e=P.encounter(w,hex);rec=P.brief(w,hex,{request:false}).system;b=P.brief(w,hex,{system:"SBG",muster:true,request:false})}catch(x){note(host,"This meeting needs a ruling first: "+plain(x.message)+" Use More options below.");return}
   const cls=b.encounter?.id??null,sides=b.sides,label=sides.map(x=>sideName(x.owners));
   const one=step(host,1,"Who is fighting at "+place(hex));
@@ -159,7 +162,7 @@ function create(ui,hooks){
   const walkers=b.unhorsed.reduce((n,x)=>n+x.quantity,0);
   const used=q.manifest.components.reduce((n,c)=>n+(c.scope==="main"&&c.domain==="personnel"?c.quantity:0),0),stay=(limited?picks.reduce((n,p)=>n+p.quantity,0):b.sides.reduce((n,x)=>n+x.groups.reduce((k,g)=>k+g.troops.reduce((j,t)=>j+t.quantity,0),0),0))-used-walkers;
   hooks.open(id);const lb=system==="LB";system=null;
-  commit(next,GAMES[b.system]+" battle set up at "+place(hex)+". Play it, then enter the result.",{title:"Battle set up",text:label.join(" against ")+" at "+place(hex)+", played with "+GAMES[b.system]+"."+joined+(share?" Detachments fight, sized for "+count(share.points)+" points on the larger side: "+[0,1].map(i=>label[i]+" sends "+(share.share[i]>=.995?"all":"about "+(share.share[i]<.01?"1% or less":Math.round(share.share[i]*100)+"%"))+" of its troops").join(", ")+". The rest wait with their armies."+(share.raised.some(Boolean)?" "+list(label.filter((x,i)=>share.raised[i]))+" fields a quarter of the limit, more than its share, so the odds on the table are closer than in the campaign.":"")+over:"")+(lb?" "+counterScale(q.manifest,label):"")+(lb&&stay>0?" "+people(stay)+" stay out, because the board takes whole units.":"")+(walkers?" "+people(walkers,"rider","riders")+(walkers===1?" has no horse left and stays out.":" have no horse left and stay out."):"")+(b.assets?.skipped.length?" "+list(b.assets.skipped.map(x=>bare(x.name)))+(b.assets.skipped.length===1&&b.assets.skipped[0].quantity===1?" stays":" stay")+" out, because this setup cannot field them.":"")+(skipped.length?" "+count(skipped.reduce((n,x)=>n+x.quantity,0))+" fighters or creatures of "+(skipped.length===1?"one troop type":skipped.length+" troop types")+" have no entry in that game, so your campaign counts them but the table does not.":"")+"\nPlay the game, then enter the result in step 3.",log:root.EVSPlay.briefText(b)+(b.assets?.skipped.length?"\n\nSpecial troops left out:\n"+b.assets.skipped.map(x=>x.name+": "+x.reason).join("\n"):"")+(skipped.length?"\n\nNo table entry:\n"+skipped.map(x=>x.component+": "+x.reason).join("\n"):"")});
+  commit(next,GAMES[b.system]+" battle set up at "+place(hex)+". Play it, then enter the result.",{title:"Battle set up",text:label.join(" against ")+" at "+place(hex)+", played with "+GAMES[b.system]+"."+joined+(share?" Detachments fight, sized for "+count(share.points)+" points on the larger side: "+[0,1].map(i=>label[i]+" sends "+(share.share[i]>=.995?"all":share.share[i]<.01?"1% or less":"about "+Math.round(share.share[i]*100)+"%")+" of its troops").join(", ")+". The rest wait with their armies."+(share.raised.some(Boolean)?" "+list(label.filter((x,i)=>share.raised[i]))+" fields a quarter of the limit, more than its share, so the odds on the table are closer than in the campaign.":"")+over:"")+(lb?" "+counterScale(q.manifest,label):"")+(lb&&stay>0?" "+people(stay)+" stay out, because the board takes whole units.":"")+(walkers?" "+people(walkers,"rider","riders")+(walkers===1?" has no horse left and stays out.":" have no horse left and stay out."):"")+(b.assets?.skipped.length?" "+list(b.assets.skipped.map(x=>bare(x.name)))+(b.assets.skipped.length===1&&b.assets.skipped[0].quantity===1?" stays":" stay")+" out, because this setup cannot field them.":"")+(skipped.length?" "+count(skipped.reduce((n,x)=>n+x.quantity,0))+" fighters or creatures of "+(skipped.length===1?"one troop type":skipped.length+" troop types")+" have no entry in that game, so your campaign counts them but the table does not.":"")+"\nPlay the game, then enter the result in step 3.",log:root.EVSPlay.briefText(b)+(b.assets?.skipped.length?"\n\nSpecial troops left out:\n"+b.assets.skipped.map(x=>x.name+": "+x.reason).join("\n"):"")+(skipped.length?"\n\nNo table entry:\n"+skipped.map(x=>x.component+": "+x.reason).join("\n"):"")});
  }
  // Armies that joined for the battle part again once the two sides no longer face each other.
  function separateAgain(from){const r=root.EVSPlay.regroup(from),n=new Map();for(const x of r.parted)n.set(x.from,[x.id,...(n.get(x.from)??[])]);
@@ -178,8 +181,39 @@ function create(ui,hooks){
   for(const p of picks){const l=lots.get(p.lotId),at=l.place.slice(6),to="group:"+(moved.get(at)??at),n=next.state.roster.lots.find(z=>z.id===l.id&&z.place===to)??next.state.roster.lots.find(z=>z.cohortId===l.cohortId&&z.place===to&&z.status===l.status);const k=p.side+"|"+n.id,o=out.get(k);if(o)o.quantity+=p.quantity;else out.set(k,{side:p.side,lotId:n.id,quantity:p.quantity})}
   return {next,text:text.join(""),picks:[...out.values()]};
  }
+ // Ready soldiers in these armies, and what a 1:1 game counted for on each side.
+ const ready=groups=>{const at=new Set(groups.map(id=>"group:"+id)),men=new Set(w.state.roster.cohorts.filter(c=>c.domain==="personnel").map(c=>c.id));return w.state.roster.lots.reduce((n,l)=>n+(l.status==="ready"&&at.has(l.place)&&men.has(l.cohortId)?l.quantity:0),0)};
+ const fought=(battle,i)=>{const n={};for(const c of battle.settlement.components)if(c.scope==="main"&&c.domain==="personnel"&&c.side===i)for(const [k,q] of Object.entries(c.counts))n[k]=(n[k]??0)+q;return n};
+ const total=n=>Object.values(n).reduce((a,b)=>a+b,0);
+ // The latest 1:1 game here that only detachments fought, read from the campaign itself so that it survives a reload.
+ // It no longer counts once any army here has marched in or fallen back.
+ function lastSkirmish(contact){
+  const x=[...w.state.engagements].reverse().find(x=>x.hex===contact.hex&&x.status==="settled"&&x.groups.some(id=>contact.groups.includes(id)));if(!x)return null;
+  const es=w.state.events,at=es.findIndex(e=>e.kind==="settle"&&e.battleId===x.id),near=new Set([...contact.groups,...x.groups]);if(at<0||es.slice(at).some(e=>["march","retreat"].includes(e.kind)&&near.has(e.group)))return null;
+  const b=w.state.roster.battles.find(b=>b.id===x.id);if(!b?.settlement||b.manifest.scopes.find(s=>s.id==="main")?.system==="LB")return null;
+  const n=[0,1].map(i=>fought(b,i));return ready(contact.groups)-(n[0].ready??0)-(n[1].ready??0)>=total(n[0])+total(n[1])?b:null;
+ }
+ // After a skirmish the armies still face each other: another skirmish, the main battle, or one side backs off.
+ function afterSkirmish(host,hex,battle){
+  const P=root.EVSPlay,s=step(host,0,"After the skirmish at "+place(hex)),last=battle.manifest.scopes.find(x=>x.id==="main").system,told=[];let b;
+  put(s,"p","Only that skirmish is settled. The armies still face each other.");
+  try{b=P.brief(w,hex,{system:"SBG",muster:true,request:false})}catch(x){note(s,"This meeting needs a ruling first: "+plain(x.message)+" Use More options below.");return}
+  for(const i of [0,1]){const n=fought(battle,i),lost=[["dead","killed"],["wounded","wounded"],["captured","captured"],["missing","missing"],["regrouping","scattered"]].filter(([k])=>n[k]).map(([k,t])=>count(n[k])+" "+t),x=b.sides.find(x=>x.owners.some(o=>battle.sides[i].includes(o))),card=put(s,"div");
+   card.className="battle-side";put(card,"strong",sideName(battle.sides[i]));put(card,"span",(lost.length?"Lost "+list(lost)+" of the ":"Lost nobody of the ")+people(total(n))+" in the skirmish."+(x?" "+people(x.groups.reduce((k,g)=>k+g.troops.reduce((j,t)=>j+t.quantity,0),0))+" are ready to fight.":""))}
+  put(s,"strong","What next?");put(s,"br");
+  const choice=(id,text,about,f)=>{btn(s,text,f).id=id;told.push(about)},troops=b.sides.map(x=>x.groups.flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity}))));
+  if(troops.every(x=>x.length)){
+   choice("skirmish-again","Another skirmish","another skirmish sends detachments again",()=>{again=battle.id;system=last;hooks.rerender()});
+   let main=false;try{main=!lbThin(hex,troops.flat(),true)}catch{}
+   if(main)choice("skirmish-main","The main battle in Lost Battles","the main battle brings the whole armies, and the losing side falls back",()=>{again=battle.id;system="LB";hooks.rerender()})}
+  const free=b.sides.filter(x=>{try{P.settleEncounter(w,hex,{override:{id:"no-battle"},reason:"Checking the way back",back:x.side});return true}catch{return false}});
+  for(const x of free){const y=btn(s,"Send "+sideName(x.owners)+" back",()=>separate(hex,"no-battle",x.side));y.className="skirmish-back"}
+  if(free.length)told.push("sending one side back ends it without a battle");
+  if(told.length)note(s,told.map((t,i)=>i?t:t[0].toUpperCase()+t.slice(1)).join("; ")+".");
+  shutter(s,hex);
+ }
  function settled(host,hex,battle){
-  const s=step(host,3,"After the battle at "+place(hex)),rb=w.state.roster.battles.find(x=>x.id===battle.id);const here=new Map(w.state.groups.filter(g=>g.hex===hex).map(g=>["group:"+g.id,g.owner])),foot=new Set(w.state.roster.cohorts.filter(c=>c.domain==="personnel").map(c=>c.id)),
+  const s=step(host,0,"After the battle at "+place(hex)),rb=w.state.roster.battles.find(x=>x.id===battle.id);const here=new Map(w.state.groups.filter(g=>g.hex===hex).map(g=>["group:"+g.id,g.owner])),foot=new Set(w.state.roster.cohorts.filter(c=>c.domain==="personnel").map(c=>c.id)),
    standing=side=>w.state.roster.lots.reduce((n,l)=>n+(l.status==="ready"&&foot.has(l.cohortId)&&rb.sides[side].includes(here.get(l.place))?l.quantity:0),0);
   put(s,"p","The battle is over but both sides are still here. Still fit to fight: "+[0,1].map(i=>sideName(rb.sides[i])+" "+people(standing(i))).join(", ")+". Who falls back?");
   for(const side of [0,1]){const ids=battle.groups.filter(id=>{const g=w.state.groups.find(g=>g.id===id);return g&&g.hex===hex&&ctx().S.present(w.state,g)&&rb.sides[side].includes(g.owner)});
@@ -219,8 +253,8 @@ function create(ui,hooks){
   rates.addEventListener("change",show);own.addEventListener("input",show);show();
   // A 1:1 skirmish between detachments of far larger armies settles only the skirmish (owner, 2026-12-23): its real
   // losses count, but nobody is sent back; the armies still face each other and fight again or withdraw.
-  const waiting=lb?0:w.state.roster.lots.filter(l=>l.status==="ready"&&battle.groups.some(id=>l.place==="group:"+id)&&w.state.roster.cohorts.find(c=>c.id===l.cohortId)?.domain==="personnel").reduce((n,l)=>n+l.quantity,0),skirmish=waiting>=tot[0].personnel+tot[1].personnel;
-  if(skirmish)note(s,"Only detachments fought ("+people(tot[0].personnel+tot[1].personnel)+"; "+people(waiting)+" wait with their armies). The result settles this skirmish only: the losses count, and the armies still face each other afterwards.");
+  const waiting=lb?0:ready(battle.groups),skirmish=waiting>=tot[0].personnel+tot[1].personnel;
+  if(skirmish)note(s,"Only detachments fought ("+people(tot[0].personnel+tot[1].personnel)+"; "+people(waiting)+" wait with their armies). The result settles this skirmish only: the losses count, the armies still face each other, and you then choose what happens next.");
   const after=check(s,"The losing side falls back afterwards");after.checked=!skirmish;if(skirmish)after.parentElement&&(after.parentElement.hidden=true);
   const go=btn(s,"Record the result",()=>{
    if(held&&held.value==="")throw Error("Choose who held the field");const field=won!==null?won:held.value==="none"?null:Number(held.value),{C,ledger,refs}=ctx(),estimate=policy&&policy.value!=="own"?policy.value:null;
@@ -241,7 +275,7 @@ function create(ui,hooks){
    let back="";if(field!==null&&after.checked)try{const ids=battle.groups.filter(id=>{const g=next.state.groups.find(g=>g.id===id);return g&&g.hex===battle.hex&&ctx().S.present(next.state,g)&&rb.sides[1-field].includes(g.owner)});if(ids.length){const r=root.EVSPlay.afterBattle(next,battle.hex,{groups:ids});back=moved(next,r.next);next=r.next}else back=label[1-field]+" has no army left here."}catch(x){back=label[1-field]+" could not fall back: "+plain(x.message)+"."}
    const apart=separateAgain(next);next=apart.next;
    const rule=root.EVSLogistics?.recovery?.(next),loss=i=>{const t=[["dead","killed"],["wounded","wounded"],["captured","captured"],["missing","missing"]].map(([k,n])=>[sum(i,k,"personnel"),n]).filter(x=>x[0]).map(([n,k])=>count(n)+" "+k),away=sum(i,"regrouping","personnel");return label[i]+(t.length?" lost "+list(t)+" of ":" lost nobody of ")+people(tot[i].personnel??0)+"."+(away?" Another "+count(away)+" are scattered"+(rule?.auto?" and rejoin after "+people(rule.scattered,"full month","full months")+" with food.":"."):"")};
-   again=null;commit(next,"Battle recorded. "+(back||"Both sides are still there."),{title:field===null?"A battle without a winner":"Victory for "+label[field],text:[field===null?"Nobody left the field at "+place(battle.hex)+".":label[field]+" held the field at "+place(battle.hex)+".",loss(0),loss(1),back,apart.text].filter(Boolean).join("\n"),log:"Battle "+battle.id+" recorded and settled once.\n"+log});
+   again=null;commit(next,skirmish?"Skirmish recorded. Now choose what happens next.":"Battle recorded. "+(back||"Both sides are still there."),{title:skirmish?field===null?"A skirmish without a winner":label[field]+" won the skirmish":field===null?"A battle without a winner":"Victory for "+label[field],text:[field===null?"Nobody left the field at "+place(battle.hex)+".":label[field]+" held the field at "+place(battle.hex)+".",loss(0),loss(1),back,apart.text].filter(Boolean).join("\n"),log:"Battle "+battle.id+" recorded and settled once.\n"+log});
   });go.className="primary";go.id="battle-record";
   btn(s,"Cancel this battle",()=>commit(E.order(w,{kind:"cancel-battle",battleId:battle.id}),"The battle setup is cancelled. The armies are still facing each other."));
  }

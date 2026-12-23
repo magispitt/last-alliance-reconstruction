@@ -108,8 +108,9 @@ says what, with a button that goes there)
    the field and each side's losses, as percentages or numbers. "Record the
    result" returns the survivors to the campaign and the losing side falls
    back. A detachment game settles only that skirmish: its losses count,
-   nobody is sent back, and the armies still face each other (fight again
-   or send one side back). For Lost Battles the computer can also play the
+   and the armies still face each other. The desk then offers what can come
+   next: another skirmish, the main battle in Lost Battles (when both sides
+   have enough soldiers for it), or sending one side back. For Lost Battles the computer can also play the
    battle for you.
    A Lost Battles counter stands for more men the bigger the battle is, so
    that both armies fit on the board. The setup says how many it is this time.
