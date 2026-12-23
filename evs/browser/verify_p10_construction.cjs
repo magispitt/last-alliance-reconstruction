@@ -34,6 +34,8 @@ t("only days on the site count, and a formation that stays on a finished site ge
  const a=E.order(w,{kind:"end-month",reason:"construction month 1"});assert.equal(a.logistics.building[0].days,30-g.marchDays);assert.ok(!a.state.sites.some(d=>d.hex==="0,1"));
  // Recorded for a different hex (builder not on it): no progress.
  const away={...a,logistics:{...a.logistics,building:[{...a.logistics.building[0],hex:"1,0"}]}},b=E.order(away,{kind:"end-month",reason:"away"});assert.equal(b.logistics.building[0].days,30-g.marchDays);
+ // Left before any work was done: the site is forgotten, so a long war does not fill up with them.
+ const none={...away,logistics:{...away.logistics,building:[{...away.logistics.building[0],days:0}]}};assert.deepEqual(E.order(none,{kind:"end-month",reason:"left"}).logistics.building,[]);
  // Still on the site: the work completes and the depot is founded at month end with no order running.
  const c=E.order(a,{kind:"end-month",reason:"construction month 2"});assert.ok(c.state.sites.some(d=>d.hex==="0,1"&&d.id.startsWith("relay-")));assert.ok(!(c.logistics.building??[]).length)});
 console.log(n+" construction-time checks passed");
