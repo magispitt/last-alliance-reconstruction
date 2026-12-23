@@ -35,9 +35,9 @@ function troopName(c){
  if(!c)return "Unknown asset";
  if(!troopRefs){troopRefs=new Map();for(const r of root.EVS.context().refs){let k=JSON.stringify([r.faction,r.pool]),a=troopRefs.get(k)??[];a.push(r);troopRefs.set(k,a)}}
  const pool=c.sourceRolePool??c.profile??"",refs=troopRefs.get(JSON.stringify([c.faction,pool]))??[];
- const parent=refs.find(r=>r.system==="SBG"&&r.role&&!/captain|banner|musician|stormcaller|champion|scribe/i.test(r.role))?.role??refs.find(r=>r.system==="WotR")?.profile??pool??c.kind;
+ const parent=refs.find(r=>r.system==="SBG"&&r.role&&!/captain|banner|musician|taskmaster|stormcaller|shaman|champion|scribe|dragon knight|fixed host/i.test(r.role))?.role??refs.find(r=>r.system==="WotR")?.profile??pool??c.kind;
  const label=c.label??c.profile??c.kind??"Asset",suffix=(pool?" ["+pool+"]":"")+(c.code?" · "+c.code:"");
- if(label==="ordinary remainder")return (parent||"Ordinary personnel")+suffix;
+ if(label==="ordinary remainder")return (parent||"Ordinary personnel").replace(/^Released /,"")+suffix;
  if(c.domain==="creature"&&c.kind==="pairedMount")return "Mounts for "+parent+suffix;
  if(c.roleStockId)return label+" — "+parent+suffix;
  return label+(pool&&label!==pool?" ["+pool+"]":"")+(c.code?" · "+c.code:"");

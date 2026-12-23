@@ -94,9 +94,9 @@ function build(ledger,campaign,battleId,scale,config,opt={}){
  for(let d of mountDeclarations)ok(mountGroups.get(JSON.stringify([d.target,d.side,d.faction]))===d.quantity,"declared mount count does not equal exact riders");
  for(let c of reservation.commitments)ok(sum(baseOrdinary().filter(r=>r.stockId===c.stockId),r=>r.quantity)===c.quantity,"ordinary commitment not conserved");
  let components=rows.filter(r=>r.quantity);
- // Each external draft stock needs a unique source identity for this local
- // manifest; persistent draft availability is not established by this check.
- ok(new Set(components.filter(r=>r.origin==="external").map(r=>r.stockId)).size===components.filter(r=>r.origin==="external").length,"duplicate external draft stock ID");
+ // An external draft stock may pull several chariot counters of one side, never both sides;
+ // persistent draft availability is not established by this check.
+ for(let r of components.filter(r=>r.origin==="external"))ok(components.every(x=>x.stockId!==r.stockId||x.origin==="external"&&x.side===r.side&&x.faction===r.faction),"duplicate external draft stock ID");
  let scopes=[{id:"main",system:mainSystem},...assignments.filter(x=>!tabletopOnly&&["encounter","siege"].includes(x.mode)).map(x=>({id:"handoff:"+x.id,system:x.system,reason:x.reason,parent:x.parentEncounter?"handoff:"+(groups[x.parentEncounter]??x.parentEncounter):groups[x.id]?"handoff:"+groups[x.id]:null}))];
  // A broodling encounter is part of its parent engagement, not a second battle.
  for(let h of scopes.filter(x=>x.parent)){ok(scopes.some(x=>x.id===h.parent&&!x.parent&&x.system===h.system),"invalid parent scope");for(let r of components.filter(r=>r.scope===h.id))r.scope=h.parent}

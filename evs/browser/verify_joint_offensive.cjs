@@ -1,0 +1,35 @@
+"use strict";
+// Joining an ally's distant war: a force of the size needed builds its own road, gathers at the end of it and strikes
+// together with the ally; peoples who need each other find each other by the ordinary proposals.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","diplomacy_ui.js","campaign_command.js","logistics.js","campaign_play.js","suggest_diplomacy.js","suggest.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,C=root.EVSCommand,P=root.EVSPlay,L=root.EVSLogistics,G=root.EVSSuggest,S=E.context().S,D=E.module("./diplomacy.cjs");
+let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const names={army:id=>id,place:h=>h},ORCS="Northern mountain Orcs",FAR="Rhûn",DWARVES="Northern Longbeards";
+const relate=(w,a,b,relation)=>E.order(w,{kind:"relation",a,b,relation,evidence:"joint offensive regression",reason:"joint offensive regression"});
+const start=E.open("p02f-v5"),goal=start.state.sites.find(d=>d.owner===DWARVES&&d.fort>0).hex,ready=(w,ids)=>{const soldiers=new Set(w.state.roster.cohorts.filter(c=>c.domain==="personnel").map(c=>c.id));
+ return w.state.roster.lots.filter(l=>l.status==="ready"&&soldiers.has(l.cohortId)&&l.place?.startsWith("group:")&&ids.includes(l.place.slice(6))).reduce((n,l)=>n+l.quantity,0)};
+let base=L.configure(start,{enabled:true,build:true});if(!base.state.trains)base=E.order(base,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"joint offensive regression"});
+const talk=(w,f)=>G.list(G.hand(w,f,true),names,{all:true}).filter(x=>x.faction===f&&x.kind==="talk");
+t("a people too weak to attack alone and a larger one with troops to spare find each other, nobody else",()=>{
+ const x=talk(base,ORCS)[0];assert.deepEqual([x.request,x.b],["alliance",FAR]);assert.match(x.why,/not strong enough to take .* by itself/);
+ const y=talk(base,FAR)[0];assert.equal(y.request,"alliance");assert.match(y.why,/larger and has troops to spare/);
+ // When both follow their suggestions, only the larger one asks: its odds are better.
+ assert.deepEqual(G.list(G.hand(G.hand(base,FAR,true),ORCS,true),names,{all:true}).filter(x=>x.kind==="talk").map(x=>x.faction),[FAR]);
+ for(const f of ["Mordor","Lindon","Dorwinion"])assert.deepEqual(talk(base,f),[],f)});
+t("once allied, the weaker one asks it into the war; after that nothing more is asked",()=>{
+ const w=relate(base,FAR,ORCS,"allied"),x=talk(w,ORCS)[0];assert.deepEqual([x.request,x.b,x.opponent],["join-war",FAR,DWARVES]);
+ assert.deepEqual(talk(relate(w,FAR,DWARVES,"hostile"),ORCS),[])});
+const war=(far,near,foe)=>relate(relate(base,far,near,"allied"),far,foe,"hostile");
+let w=G.hand(G.hand(war(FAR,ORCS,DWARVES),FAR,true),ORCS,true);
+t("the distant ally sends a force of the size needed, not its whole army, and the force builds its own road",()=>{
+ const xs=G.list(w,names).filter(x=>x.faction===FAR),x=xs.find(x=>x.kind==="road");assert.ok(x,xs.map(x=>x.title).join());assert.match(x.why,new RegExp("^To help "+ORCS+" against "+DWARVES));
+ const all=w.state.groups.filter(g=>g.owner===FAR).map(g=>g.id),sent=ready(w,x.ids);assert.ok(sent<ready(w,all)/3);
+ assert.ok(!xs.some(x=>["gather","offensive","help"].includes(x.kind)))});
+t("they meet at the end of the road, the ally joins them there, and they strike as one force that has food",()=>{
+ const seen=[];let end=null;
+ for(let m=0;m<16&&!end;m++){const rows=G.list(w,names).filter(x=>x.kind!=="talk");seen.push(...rows);w=G.approveAll(w,names,rows).next;const q=P.run(w,{maxMonths:1,allowShort:true,idleMonth:true,watchFood:true});w=q.next;end=P.contacts(w)[0]??null}
+ const far=seen.find(x=>x.faction===FAR&&x.kind==="gather"),near=seen.find(x=>x.faction===ORCS&&x.kind==="gather");assert.ok(far&&near);assert.equal(near.to,far.to);assert.match(near.why,/joins Rhûn's force there/);
+ assert.ok(end,"no battle");const here=w.state.groups.filter(g=>end.groups.includes(g.id)),hex=here[0].hex,mine=w.state.groups.filter(g=>g.owner===FAR&&g.hex===hex);assert.ok(C.distance(hex,goal)<=6,hex);
+ assert.ok(mine.length>=3,mine.length+" armies");assert.ok(ready(w,mine.map(g=>g.id))>=25000);for(const g of mine)assert.ok(g.stock>0)});
+console.log(n+" joint-offensive checks passed");
