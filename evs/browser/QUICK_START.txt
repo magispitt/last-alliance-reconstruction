@@ -96,9 +96,11 @@ says what, with a button that goes there)
    Battle Game are played 1:1 (one model is one soldier): "Points for the
    larger side" (to start: 1,500 for SBG, 10,000 for WotR; 0 for whole
    armies) sends the same share of
-   each side as a detachment, and the rest wait with their armies. No side
-   fields less than a quarter of the limit, so a very uneven battle is still
-   a game (at most 4 to 1 by points on the table). Each side
+   each side as a detachment, and the rest wait with their armies; the odds
+   on the table match the campaign. A battle drops a game when a side is too
+   small: Lost Battles needs 3 counters a side, War of the Ring 1,000 points
+   a side, and Strategy Battle Game fields whatever there is. The setup says
+   why; a game you pick by hand is kept. Each side
    keeps at least one hero; heroes and beasts you change under "Change who
    fights" come exactly as entered, and the setup says if they take a side
    over the limit.
