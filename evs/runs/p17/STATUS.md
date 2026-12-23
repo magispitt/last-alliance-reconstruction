@@ -1,6 +1,15 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82n** — `evs/releases/EVS-v82n-offline.zip`
+**Current release: v82o** — `evs/releases/EVS-v82o-offline.zip`
+- sha256 `a96a6dcca08e9af8073aa687044ad0e6584629714ab468d3dad9b760a62428f5`
+- built from 3c4e5f6
+- PR 72: starving armies can march hungry, with losses.
+- PR 91: defenders can shut the gates of a fortress; the besieger can starve them out, storm the walls or lift the siege.
+- PR 92: food shipments allow for what the supply trains eat on the way.
+- PR 93: Lost Battles counters are scaled to each battle, up to 24 a side.
+- PR 94: a captured settlement gives its new owner the stored food, then half its normal output (new campaigns; older ones can switch it on).
+
+**Previous release: v82n** — `evs/releases/EVS-v82n-offline.zip`
 - sha256 `0cdde364598c945d146ae8d63157da1594acfe3c816d1d04e4d1586ed698d45f`
 - built from 38a65df
 - PR 89: an approved suggestion that can no longer be carried out is dropped with a line in the report, so Continue goes on; orders given by hand still stop and ask.

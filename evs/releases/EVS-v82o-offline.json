@@ -1,0 +1,15 @@
+{
+  "version": "v82o",
+  "entries": 40,
+  "bytes": 3804627,
+  "crc32": "74823cda",
+  "sha256": "a96a6dcca08e9af8073aa687044ad0e6584629714ab468d3dad9b760a62428f5",
+  "sourceCommit": "3c4e5f6d45538c4c1d82ea67b79971923f58dd02",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82o-offline.zip 3c4e5f6d45538c4c1d82ea67b79971923f58dd02",
+  "changes": "Hungry marches (PR 72); fortress sieges (PR 91); food shipments allow for the trains' own food (PR 92); Lost Battles counters scaled to each battle (PR 93); captured settlements feed their new owner at half output in new campaigns (PR 94)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82n save opens and plays on"
+  }
+}
