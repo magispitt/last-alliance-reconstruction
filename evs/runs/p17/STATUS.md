@@ -1,6 +1,12 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82p** — `evs/releases/EVS-v82p-offline.zip`
+**Current release: v82q** — `evs/releases/EVS-v82q-offline.zip`
+- sha256 `24b3b619da29d138a11ed3e8b28d4f25ef4446bb53deb7b2fa1aab57b5ec7298`
+- built from 575cf6c
+- PR 99: a full depot on the supply road no longer freezes a war; an army with a month's food attacks an enemy army next to it; an army told to fall back marches hungry when nothing can feed it; the Númenórean relief lands by itself in March 1700.
+- PR 100: SBG and WotR detachments keep their heroes.
+
+**Previous release: v82p** — `evs/releases/EVS-v82p-offline.zip`
 - sha256 `a7500dff79f88d6695e04f1bacccd30ceb5e0b6680c415781ce65d4719df30ee`
 - built from 17cd474
 - PR 95: new default opening P02F v5, in which captains, banner bearers and musicians serve beside their own troops. SBG and WotR are played 1:1 with a points limit that fields detachments, and a detachment game settles only that skirmish.
