@@ -127,6 +127,11 @@ says what, with a button that goes there)
    month half of what it normally produces. In a campaign started before this
    rule it gives nothing more: switch it on with Advanced, Campaign > Orders,
    "Captured settlement output".
+   At war, an army may build a supply depot where it stands on enemy land, if no
+   enemy army or town is on that hex; the hex becomes yours. Neutral land still
+   needs that people's leave (Diplomacy). An enemy army that reaches a depot
+   nobody guards can take it with its food, or "Burn the stores". In an older
+   campaign switch it on with Advanced, Campaign > Orders, "Depots on enemy land".
    An army in its own fortress may refuse battle: "Shut the gates". Both sides
    then eat what they have, and Continue goes on around the siege. Storm the
    walls, lift the siege, or wait: after a month without food the defenders

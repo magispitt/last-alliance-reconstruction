@@ -92,7 +92,9 @@ function create(host,ctx){
   const active=s.sieges.find(z=>z.site===d.id&&z.status==="active"),name=placeOf(d.hex),siege=d.fort>0&&!active;
   // The engine invests a fortress before taking it. With nobody inside, both happen in the one click.
   const take=x=>E.order(x,{kind:"capture-site",group:g.id,site:d.id,evidence:"Referee: no enemy force holds "+(d.name??d.id),reason:"Campaign panel: capture"});
-  try{if(!siege)return {next:take(w),name,siege,owner:d.owner};
+  // A plain supply depot (no walls, no town) can also have its stores burnt rather than taken.
+  let burn=null;if(!siege&&!d.fort&&!d.production&&!d.recruitCap&&d.stock>0)try{burn=E.order(w,{kind:"burn-depot",group:g.id,site:d.id,evidence:"Referee: no enemy force holds "+(d.name??d.id),reason:"Campaign panel: burn the stores"})}catch{}
+  try{if(!siege)return {next:take(w),name,siege,owner:d.owner,burn,stock:d.stock};
    const around=E.order(w,{kind:"siege",group:g.id,site:d.id,siege:"siege-"+(s.events.length+1),reason:"Campaign panel: siege"});try{return {next:take(around),name,siege:false,owner:d.owner}}catch{return {next:around,name,siege,owner:d.owner}}}
   catch(x){return {name,owner:d.owner,problem:active?nameOf(g.id)+" is besieging "+name+".":/active defender/.test(x.message)?"Soldiers of "+d.owner+" still hold "+name+" from inside. Form them into a garrison under Advanced, then fight them.":"It cannot be taken now: "+x.message+"."}}
  }
@@ -158,7 +160,7 @@ function create(host,ctx){
   const there=o?.target.type==="hex"&&o.target.id===g.hex&&!E.context().S.contacts(w.state).some(c=>c.hex===g.hex);
   if(o){const p=append(node("p",undefined,"army-order"),node("strong",(there?"Holding ":o.kind==="attack"?"Attacking ":o.kind==="defend"?"Defending ":"Marching to ")+goalOf(o)),node("span",there?" The order is carried out. ":" Continue to carry it out. "));if(w.actor===null)p.append(btn("Stop",()=>{const freed=C.release(w,[g.id]);let cur=freed.next;for(const n of root.EVSLogistics?.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);refreshPlan(cur,nameOf(g.id)+" stops and awaits orders.")}));box.append(p)}
   if(mine&&w.actor===null&&(!o||o.target.type==="hex"&&o.target.id===g.hex)){const z=seizure(g);if(z){const p=node("div",undefined,"passage");p.append(node("strong",z.next?(z.siege?z.name+" is fortified":"Nobody defends "+z.name):z.name+" belongs to "+z.owner));
-   if(z.next){const b=btn((z.siege?"Besiege ":"Take ")+z.name,()=>refreshPlan(o?C.release(z.next,[g.id]).next:z.next,z.siege?nameOf(g.id)+" besieges "+z.name+".":z.name+" now belongs to "+g.owner+"."),"primary");b.id="army-seize";p.append(b)}else p.append(node("p",z.problem,"subtle"));box.append(p)}}
+   if(z.next){const b=btn((z.siege?"Besiege ":"Take ")+z.name,()=>refreshPlan(o?C.release(z.next,[g.id]).next:z.next,z.siege?nameOf(g.id)+" besieges "+z.name+".":z.name+" now belongs to "+g.owner+"."),"primary");b.id="army-seize";p.append(b);if(z.burn){const f=btn("Burn the stores",()=>refreshPlan(o?C.release(z.burn,[g.id]).next:z.burn,nameOf(g.id)+" burns the "+fmt(z.stock)+" rations stored at "+z.name+"."));f.id="army-burn";p.append(f)}}else p.append(node("p",z.problem,"subtle"));box.append(p)}}
   const own=here.filter(x=>x.owner===g.owner),rest=here.filter(x=>x.owner!==g.owner);
   if(own.length&&mine){const d=node("details",undefined,"army-stack"),n=node("summary",mv.with.size?members().length+" armies move together":own.length+" more "+g.owner+(own.length>1?" armies":" army")+" here");d.open=mv.withOpen===true;d.addEventListener("toggle",()=>{mv.withOpen=d.open});d.append(n);
    const changed=()=>{mv.withOpen=true;mv.fail=null;render()};if(own.length>1){const all=check("Move all of them together",own.every(x=>mv.with.has(x.id)),v=>{mv.with=new Set(v?own.map(x=>x.id):[]);changed()});all.children[0].disabled=pending;d.append(all)}
