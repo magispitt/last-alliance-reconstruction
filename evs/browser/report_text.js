@@ -53,8 +53,20 @@ function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[]}={}){
  const only=[...loaded].filter(id=>!marched.has(id)&&!quiet.has(s.groups.find(g=>g.id===id)?.owner));if(only.length)out.push(only.length>2?only.length+" armies took on food.":group(only.map(n.army))+" took on food.");
  return out;
 }
-function sightings(a,b,model,quiet){
- const seen=(root.EVSPlay?.spotted?.(a,b)??[]).filter(x=>x.hostile&&x.first&&!quiet.has(x.observer)),by=new Map(),n=names(b,model);for(const x of seen){const k=x.observer+"|"+x.owner;by.set(k,[...(by.get(k)??[]),x])}
+// Enemies that marched up close to the side being played: 2 hexes is about a week's march. Only what that side has seen.
+const CLOSE=2;
+function beside(a,b,model,quiet){
+ if(!quiet.size)return {lines:[],ids:new Set()};
+ const s=b.state,n=names(b,model),D=root.EVSCommand.distance,was=new Map(a.state.groups.map(g=>[g.id,g.hex])),by=new Map(),ids=new Set(),war=(x,y)=>s.relations.some(r=>r.kind==="hostile"&&(r.a===x&&r.b===y||r.a===y&&r.b===x));
+ for(const g of s.groups){
+  if(!quiet.has(g.owner)||!was.has(g.id)||was.get(g.id)===g.hex||!present(s,g))continue;
+  const mine=x=>!quiet.has(x.owner)&&war(x.owner,g.owner)&&b.recon?.intel?.[x.owner]?.[g.id]?.where.hex===g.hex,close=xs=>xs.filter(x=>mine(x)&&D(x.hex,g.hex)<=CLOSE).sort((x,y)=>D(x.hex,g.hex)-D(y.hex,g.hex)||x.id.localeCompare(y.id))[0];
+  const army=close(s.groups.filter(x=>present(s,x))),near=army??close(s.sites);if(!near||near.hex===g.hex||D(near.hex,was.get(g.id))<=CLOSE)continue;
+  const k=g.hex+"|"+near.hex,x=by.get(k)??{hex:g.hex,near:army?n.army(near.id):n.place(near.hex),ids:[]};x.ids.push(g.id);ids.add(g.id);by.set(k,x)}
+ return {ids,lines:cap([...by.values()].map(x=>group(x.ids.map(n.army))+(x.ids.length>1?" have":" has")+" come up to "+n.place(x.hex)+", close to "+x.near+"."),"enemy approach","enemy approaches")}
+}
+function sightings(a,b,model,quiet,told){
+ const seen=(root.EVSPlay?.spotted?.(a,b)??[]).filter(x=>x.hostile&&x.first&&!quiet.has(x.observer)&&!told.has(x.target)),by=new Map(),n=names(b,model);for(const x of seen){const k=x.observer+"|"+x.owner;by.set(k,[...(by.get(k)??[]),x])}
  return cap([...by.values()].map(xs=>{const x=xs[0],r=b.recon.intel[x.observer][x.target],at=r.where.hex?"at "+n.place(r.where.hex):"near "+n.place(r.where.estimate??r.where.near);
   return "Spotted by "+short(x.observer)+": "+(xs.length>1?xs.length+" "+short(x.owner)+" forces, the first ":x.level>=2?n.army(x.target)+" ":"one "+short(x.owner)+" force of "+r.size.replace("-"," to ")+" people ")+at+"."}),"sighting");
 }
@@ -91,7 +103,8 @@ function run(a,r,model){
  if(k==="shortage"&&/would run out/.test(r.event.text)){let ids=[];try{ids=root.EVSLogistics.projectedRisk(b).filter(x=>!x.site).map(x=>x.id)}catch{}
   lines.push((ids.length?some(ids,n.army):"Some forces")+" would run out of food before the next month ends.")}
  if(k==="decision"||k==="blocker"){const all=r.monthly.at(-1)?.issues??[],why=(k==="decision"?all.filter(root.EVSPlay.needsRuling).at(-1):null)??all.at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"").replace(/^\w+ - [^·]*· /,"").replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>b.state.groups.some(g=>g.id===id)?n.army(id):id)+".")}
- if(k==="suggestion"&&quiet.size)lines.push("The other sides have new orders for you to approve.");
+ if(k==="suggestion"&&quiet.size){const mail=root.EVSSuggest.list(b,n).filter(x=>x.kind==="talk"&&!quiet.has(x.b)&&!on.includes(x.b));
+  if(mail.length)lines.push(...mail.map(x=>short(x.faction)+" "+(x.request==="truce"?"asks "+short(x.b)+" for peace":x.request==="alliance"?"offers "+short(x.b)+" an alliance":x.request==="join-war"?"asks "+short(x.b)+" to join the war against "+short(x.opponent):"has a proposal for "+short(x.b))+". Your answer is on the Campaign tab."));if(!mail.length||!root.EVSSuggestUI?.unasked?.())lines.push("The other sides have new orders for you to approve.")}
  else if(k==="suggestion"||k==="landing"&&(r.event.assault||/cannot land/.test(r.event.text)))lines.push(r.event.text);
  if(k==="siege"){const x=root.EVSPlay.siegeStatus(b,r.event.hex);lines.push(group(x.inside.map(g=>n.army(g.id)))+(x.inside.length>1?" have":" has")+" starved for a whole month in "+n.place(r.event.hex)+" and"+(x.inside.length>1?" are":" is")+" ready to surrender. Decide on the battle desk.")}
  else if(r.months)for(const x of root.EVSPlay.sieges?.(b)??[])if(x.quiet)lines.push("The siege of "+n.place(x.site.hex)+" goes on. "+(x.days?"There is food inside for about "+x.days+(x.days===1?" day":" days")+".":"The food inside has run out."));
@@ -100,7 +113,7 @@ function run(a,r,model){
  // An order the player approved for them is accounted for; one they gave without asking is not.
  lines.push(...dropped(r,n,id=>!!root.EVSSuggestUI?.unasked?.()&&quiet.has(b.state.groups.find(g=>g.id===id)?.owner)));
  const going=k==="arrival"||k==="contact"?[]:underWay(b,model,quiet,busy);
- lines.push(...sightings(a,b,model,quiet),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy}));
+ const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy}));
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
 }
 root.EVSReport=Object.freeze({order,run,changes,group});

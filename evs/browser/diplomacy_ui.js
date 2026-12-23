@@ -153,7 +153,7 @@ function create(panel,hooks){
 // The decision in plain words, shown above the journal details in the shared preview.
 function describe(e){
  if(e.kind==="relation")return {hostile:e.a+" and "+e.b+" will be at war.",neutral:e.a+" and "+e.b+" will no longer be allied.",allied:e.a+" and "+e.b+" will be allied."}[e.relation];
- const g=e.result?.attitudeAfter,mood=g===undefined?"":" Goodwill will be "+(g>0?"+":"")+g+".";
+ const g=e.result?.attitudeAfter,mood=g===undefined?"":" Goodwill between them: "+(g>0?"+":"")+g+".";
  if(e.action==="incident")return "Goodwill between "+e.a+" and "+e.b+" changes."+mood;
  if(e.action==="end")return (e.breach?"The agreement is broken.":"The agreement ends.")+mood;
  const yes=e.result.agreement;return e.b+(yes?" agrees to ":" turns down ")+e.a+"'s proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,e.a,e.b,e.opponent):" Nothing changes between them.")+mood

@@ -21,6 +21,9 @@ t("with the gates shut the campaign goes on, and shutting them twice is refused"
  assert.throws(()=>P.acceptSurrender(shut,HEX),/not ready/)});
 t("only the besiegers' camp is reached by supply trains",()=>{assert.equal(S.trainsReach(shut.state,group(shut,OUT[0])),true);assert.equal(S.trainsReach(shut.state,group(shut,IN[0])),false);assert.equal(S.trainsReach(w.state,group(w,OUT[0])),false)});
 t("a relief army makes it a meeting again; more besiegers do not",()=>{assert.equal(P.waiting(put(shut,[RELIEF],HEX)).length,1);assert.equal(P.waiting(put(shut,["p02b-home-05-003"],HEX)).length,0)});
+t("a relief army that joins the garrison to fight ends the siege, so the two still face the enemy afterwards",()=>{
+ const x=put(shut,[RELIEF],HEX),y=P.joinFor(x,RELIEF,IN[0],HEX);assert.ok(y.state.sieges.every(z=>z.status==="lifted"));assert.equal(P.waiting(y).length,1);
+ const inside=P.joinFor(shut,IN[1],IN[0],HEX);assert.equal(P.waiting(inside).length,0);assert.ok(P.siegeStatus(inside,HEX))});
 t("storming the walls is a battle whatever the armies' orders, and only for this month",()=>{
  const x=month(shut);assert.ok(!P.storming(x,HEX));const y=P.stormWalls(x,HEX).next;assert.ok(P.storming(y,HEX));assert.equal(P.brief(y,HEX,{request:false}).encounter.id,"pitched-battle");
  assert.equal(P.stormWalls(y,HEX).next,y);const z=month(y);assert.equal(z.state.turn,y.state.turn+1);assert.ok(!P.storming(z,HEX))});

@@ -105,6 +105,14 @@ function create(canvas,onSelect,onViewport,onContext){
  function zoomAt(f,x=width/2,y=height/2){if(v){v=M.zoom(v,f,x,y);draw()}}
  function reset(){if(model){v=M.fit(model.bounds,width,height);draw()}}
  function jump(id){let h=model?.hexes.get(id);if(h){v=M.focus(v,h,width,height);draw()}}
+ // Bring a whole route into view, unless it already is.
+ function show(ids){
+  const hs=ids.map(id=>model?.hexes.get(id)).filter(Boolean);if(!hs.length||!v)return;
+  if(hs.length===1){jump(hs[0].id);return}
+  if(hs.every(h=>{const p=M.screen(v,h);return p.x>20&&p.y>20&&p.x<width-20&&p.y<height-20}))return;
+  const xs=hs.map(h=>h.x),ys=hs.map(h=>h.y),to=M.fit({minX:Math.min(...xs)-2,maxX:Math.max(...xs)+2,minY:Math.min(...ys)-2,maxY:Math.max(...ys)+2},width,height,50),k=Math.max(v.minK,Math.min(18,to.k)),at={x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2};
+  v={...v,k,x:width/2-at.x*k,y:height/2-at.y*k};draw()
+ }
  canvas.addEventListener("pointerdown",e=>{if(e.button!==0||!v)return;const p=pos(e);drag={id:e.pointerId,x:p.x,y:p.y,sx:p.x,sy:p.y,moved:false};canvas.setPointerCapture(e.pointerId)});
  canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;let p=pos(e);if(Math.hypot(p.x-drag.sx,p.y-drag.sy)>4)drag.moved=true;if(drag.moved)pan(p.x-drag.x,p.y-drag.y);drag.x=p.x;drag.y=p.y});
  canvas.addEventListener("pointerup",e=>{if(!drag||drag.id!==e.pointerId)return;const old=drag;drag=null;if(!old.moved)pick(pos(e))});
@@ -114,7 +122,7 @@ function create(canvas,onSelect,onViewport,onContext){
  canvas.addEventListener("keydown",e=>{const actions={ArrowLeft:()=>pan(60,0),ArrowRight:()=>pan(-60,0),ArrowUp:()=>pan(0,60),ArrowDown:()=>pan(0,-60),"+":()=>zoomAt(1.3),"=":()=>zoomAt(1.3),"-":()=>zoomAt(1/1.3),"Home":reset};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
  const ro=new ResizeObserver(resize);ro.observe(canvas);
  resize();
- return {setModel(m,resetView=false){model=m;accessInfo=accessActor&&m?root.EVSOrders.accessDiagnostic(m.s,accessActor):null;if(resetView||!v)reset();else draw()},setMode(m,r){mode=m;ref=r;draw()},setSelection(s){selection=s;draw()},setRoute(p,a){planned=p;affordable=a;draw()},setAccess(actor){accessActor=actor;accessInfo=actor&&model?root.EVSOrders.accessDiagnostic(model.s,actor):null;draw()},reset,jump,zoom:zoomAt,pan,draw,viewport:()=>({...v,width,height})}
+ return {setModel(m,resetView=false){model=m;accessInfo=accessActor&&m?root.EVSOrders.accessDiagnostic(m.s,accessActor):null;if(resetView||!v)reset();else draw()},setMode(m,r){mode=m;ref=r;draw()},setSelection(s){selection=s;draw()},setRoute(p,a){planned=p;affordable=a;draw()},setAccess(actor){accessActor=actor;accessInfo=actor&&model?root.EVSOrders.accessDiagnostic(model.s,actor):null;draw()},reset,jump,show,zoom:zoomAt,pan,draw,viewport:()=>({...v,width,height})}
 }
 root.EVSMapView=Object.freeze({create});
 })(globalThis);

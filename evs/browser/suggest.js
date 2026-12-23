@@ -91,12 +91,15 @@ function enemies(w,faction,days=POLICY.reportDays,lost=false){
 }
 // Enemies reported within a few hexes of each other act together, so each is weighed with those beside it.
 const hosts=foes=>foes.map(f=>{const beside=foes.filter(x=>x!==f&&C.distance(x.hex,f.hex)<=POLICY.campHexes);return beside.length?{...f,people:f.people+sum(beside,x=>x.people),might:f.might+sum(beside,x=>x.might)}:f});
+// Whose people a battle record counts. Ordinary troops are listed as [people, ..., counter type]; War of the Ring and the
+// Strategy Battle Game also field crews and heroes, listed as "crew:Mordor:831"; beasts, horses and engines are nobody.
+function troops(stockId){if(stockId.startsWith("[")){const [owner,,code]=JSON.parse(stockId);return {owner,code}}const [kind,owner]=stockId.split(":");return ["crew","hero","personnel"].includes(kind)?{owner,code:null}:null}
 // The enemies it or an ally met in the last battle about a place. Whoever fought there knows who stood on the other
 // side, and most of the wounded and scattered will be back. A skirmish counts only the soldiers who took part.
 function met(s,faction,hex){
  const day=s.turn*s.rules.monthDays;
  for(let i=s.events.length-1;i>=0;i--){const v=s.events[i].kind==="battle"&&s.events[i].request?.reservation;if(!v||!v.location||day-v.day>POLICY.battleDays||C.distance(v.location,hex)>POLICY.aboutHexes)continue;
-  const rows=v.commitments.map(c=>{const [owner,,code]=JSON.parse(c.stockId);return {owner,side:c.side,n:c.quantity,might:c.quantity*worth(code)}}),ours=rows.find(r=>rel(s,faction,r.owner)==="allied");if(!ours)continue;
+  const rows=v.commitments.flatMap(c=>{const t=troops(c.stockId);return t?[{owner:t.owner,side:c.side,n:c.quantity,might:c.quantity*worth(t.code)}]:[]}),ours=rows.find(r=>rel(s,faction,r.owner)==="allied");if(!ours)continue;
   const foes=rows.filter(r=>r.side!==ours.side&&rel(s,faction,r.owner)==="hostile"),people=sum(foes,r=>r.n);if(people)return {people,might:sum(foes,r=>r.might)||sum(foes,r=>r.n*reputation(s,r.owner)),age:Math.max(0,day-v.day)}}
  return null}
 // Straight after a battle both sides know how the other fared: a beaten army's scattered and wounded men are no threat
@@ -104,7 +107,7 @@ function met(s,faction,hex){
 function afterBattle(s,faction,foes){
  const day=s.turn*s.rules.monthDays,left=new Map();
  for(let i=s.events.length-1;i>=0;i--){const b=s.events[i].kind==="settle"&&s.events[i].settlement;if(!b)continue;if(day-b.day>POLICY.reportDays)break;
-  const rows=b.stocks.filter(x=>x.domain==="personnel").map(x=>{const [owner,,code]=JSON.parse(x.stockId);return {owner,side:x.side,n:x.counts.ready,might:x.counts.ready*worth(code)}}),ours=rows.find(x=>rel(s,faction,x.owner)==="allied");if(!ours)continue;
+  const rows=b.stocks.filter(x=>x.domain==="personnel").flatMap(x=>{const t=troops(x.stockId);return t?[{owner:t.owner,side:x.side,n:x.counts.ready,might:x.counts.ready*worth(t.code)}]:[]}),ours=rows.find(x=>rel(s,faction,x.owner)==="allied");if(!ours)continue;
   for(const x of rows)if(x.side!==ours.side){const k=x.owner+"|"+b.location;if(!left.has(k))left.set(k,{owner:x.owner,at:b.location,id:b.battleId,n:0,might:0});const y=left.get(k);if(y.id===b.battleId){y.n+=x.n;y.might+=x.might}}}
  const grown=new Set();
  // Nor is the winner taken for smaller than it showed itself there, whatever a scout reports of one of its armies.

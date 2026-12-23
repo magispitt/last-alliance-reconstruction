@@ -25,4 +25,8 @@ t("playing a side, the report counts the marches of the others",()=>{
  const G=root.EVSSuggest,w=E.open("p02f-v5"),r=f=>({next:E.order(w,{kind:"march",group:f.id,transportEvidence:evidence,path:[w.state.hexes.find(h=>C.distance(h.id,f.hex)===1&&h.owner===f.owner&&w.state.rules.terrainCost[h.terrain]!=null).id]}),event:{kind:"limit"},months:1,monthly:[],to:"April"});
  const one=f=>w.state.groups.find(g=>g.owner===f&&w.state.hexes.some(h=>C.distance(h.id,g.hex)===1&&h.owner===f&&w.state.rules.terrainCost[h.terrain]!=null)),played=x=>({...x,next:G.hand(x.next,G.offered(w).filter(f=>f!=="Eregion"),true)});
  assert.match(R.run(w,played(r(one("Mordor")))),/1 army of the other sides marched/);assert.match(R.run(w,played(r(one("Eregion")))),/Eregion army \d marched to/);assert.match(R.run(w,r(one("Mordor"))),/Mordor army \d+ marched to/)});
+t("playing a side, an enemy it has seen marching up beside it is named",()=>{
+ const G=root.EVSSuggest;let w=E.order(E.open("p02f-v5"),{kind:"relation",a:"Mordor",b:"Eregion",relation:"hostile",evidence});const foe=w.state.groups.find(g=>g.owner==="Mordor"),own=w.state.groups.find(g=>g.owner==="Eregion");
+ const near=w.state.hexes.find(h=>C.distance(h.id,own.hex)===2&&w.state.rules.terrainCost[h.terrain]!=null&&!w.state.groups.some(g=>g.hex===h.id)).id,end=intel=>{const x=G.hand(at(w,{[foe.id]:near}),G.offered(w).filter(f=>f!=="Eregion"),true);return {...x,recon:{...x.recon,intel:intel?{Eregion:{[foe.id]:{where:{hex:near}}}}:{}}}};
+ const told=x=>R.run(w,{next:x,event:{kind:"limit"},months:1,monthly:[],to:"April"});assert.match(told(end(true)),/Mordor army \d+ has come up to .*, close to Eregion army \d/);assert.doesNotMatch(told(end(false)),/come up to/)});
 console.log(n+" report grouping checks passed");

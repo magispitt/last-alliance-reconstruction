@@ -260,7 +260,12 @@ function releasePrisoners(w){const moves=homecoming(w);return moves.length?E.ord
 const APART=["ready","regrouping","wounded","damaged","disabled"];
 function muster(s,id){const g=by(s.groups,id),troops={};for(const l of s.roster.lots)if(l.place==="group:"+id&&l.owner===g.owner&&!l.package&&APART.includes(l.status))troops[l.cohortId]=(troops[l.cohortId]??0)+l.quantity;return {capacity:g.capacity,troops}}
 // Merge one army into another for a battle, keeping a record of both and of the order the first was carrying out.
-function joinFor(w,id,into,hex,operation=null){return E.order(w,{kind:"merge",group:id,into,reason:"Fight as one army at "+hex,joined:{group:muster(w.state,id),into:muster(w.state,into),operation}})}
+// A garrison that fights beside its relief is no longer shut in, so the siege is over.
+function relieved(w,id,into,hex){
+ const s=w.state,z=s.sieges.find(z=>z.status==="active"&&z.groups&&by(s.sites,z.site)?.hex===hex),foe=x=>s.relations.some(r=>r.kind==="hostile"&&(r.a===x&&r.b===z.attacker||r.b===x&&r.a===z.attacker));
+ return z&&foe(by(s.groups,into).owner)&&z.groups.includes(id)!==z.groups.includes(into)?E.order(w,{kind:"lift-siege",siege:z.id,actor:z.attacker,reason:"A relief army joined the garrison"}):w;
+}
+function joinFor(w,id,into,hex,operation=null){const next=relieved(w,id,into,hex);return E.order(next,{kind:"merge",group:id,into,reason:"Fight as one army at "+hex,joined:{group:muster(w.state,id),into:muster(w.state,into),operation}})}
 function regroup(w){
  let next=w;const parted=[],skip=new Set();
  for(;;){
