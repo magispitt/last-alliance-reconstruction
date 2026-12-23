@@ -354,8 +354,10 @@ function landed(w,since){
  if(!hit)return {kind:"landing",text:"The relief from overseas has landed."};const fight=S().contacts(w.state).some(c=>c.hex===hex);
  return {kind:"landing",hex,assault:true,text:"The enemy holds every landing place of the relief from overseas, so "+(e.landings.length>1?"both fleets attack the more weakly held one together.":"its fleet attacks the most weakly held one.")+(fight?" A battle waits there.":" No enemy army stands in the way.")}}
 const waitsOffshore=w=>S().landings(w.state).held.filter(x=>w.state.genesis.releaseTurn[x.owner]===w.state.turn);
+const SCRAPS=100; // so many lots to spare are worth an entry in the journal
+function tidied(w){return S().spareLots(w.state)>=SCRAPS?E.order(w,{kind:"tidy",reason:"Troops of one kind in one place are counted together"}):w}
 function endMonth(w){
- w=releasePrisoners(w);
+ w=tidied(releasePrisoners(w));
  const close=x=>E.order(x,{kind:"end-month",reason:"Browser month preview after standing operations"}),plans=recoveryPlans(w),plain=close(w);if(!plans.length)return plain;
  // Only troops who ate this month recover, which is known once the month has been worked out.
  const fed=new Set([...plain.state.groups.map(g=>["group:"+g.id,g]),...plain.state.sites.map(d=>["site:"+d.id,d])].filter(([,x])=>x.lastSupply?.deficit===0).map(([k])=>k)),due=plans.filter(p=>fed.has(p.place));

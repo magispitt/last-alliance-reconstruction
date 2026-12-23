@@ -42,6 +42,12 @@ t("an army with nobody fit to fight falls back without a battle",()=>{
  // Caught three times on the way, it is told in one sentence.
  const run={next:away.next,months:1,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[away.text,away.text,away.text]},text=root.EVSReport.run(before,run,root.EVSMapModel.make(before,S));assert.match(text,/was caught 3 times with nobody fit to fight/);assert.equal(text.match(/Lindon army/g).length,1);
  go.click();assert.equal(P.contacts(w).length,0);assert.equal(people(w,"Lindon"),people(before,"Lindon"));assert.equal(w.state.roster.battles.length,0)});
+t("troops of one kind in one place are counted together, and nobody is gained or lost",()=>{
+ const lots=start.state.roster.lots,l=lots.find(l=>l.place==="group:"+mordor&&l.status==="ready"&&l.quantity>400),parts=Array.from({length:150},(_,i)=>({...l,id:l.id+"#"+i,quantity:2}));
+ const hurt=lots.find(x=>x.place==="group:"+mordor&&x.status==="ready"&&x!==l&&x.quantity>4&&co.get(x.cohortId).kind==="ordinary"),x={...start,state:{...start.state,roster:{...start.state.roster,lots:[...lots.map(y=>y===l?{...l,quantity:l.quantity-300}:y===hurt?{...hurt,quantity:hurt.quantity-2}:y),...parts,{...hurt,id:"dead-1",status:"dead",quantity:1,battleId:"a"},{...hurt,id:"dead-2",status:"dead",quantity:1,battleId:"b"}]}}};
+ const S0=E.context().S,count=w=>{const m={};for(const l of w.state.roster.lots){const k=[l.cohortId,l.status,l.owner,l.place].join();m[k]=(m[k]??0)+l.quantity}return JSON.stringify(Object.entries(m).sort())};
+ assert.ok(S0.spareLots(x.state)>=150);const next=E.order(x,{kind:"tidy",reason:"Test"});assert.equal(S0.spareLots(next.state),0);assert.equal(count(next),count(x));assert.equal(next.state.roster.lots.filter(l=>l.status==="dead").length,2,"losses keep their battle");
+ assert.equal(E.order(start,{kind:"tidy",reason:"Test"}).state.roster.lots.length,lots.length-S0.spareLots(start.state))});
 t("a loser with nowhere to fall back is told apart from one still on the field",()=>{
  const far={...opening,state:{...met(60,60).state,permissions:opening.state.permissions}},x=P.settleEncounter(far,hex,{override:{id:"pitched-battle"},reason:"Both sides fight"}).next;
  const r=guide.estimate(x,hex),e=r.next.state.events.at(-1);assert.ok(["scatter","capitulate","split"].includes(e.kind),e.kind);assert.match(r.back,/has nowhere to fall back/);assert.equal(P.contacts(r.next).length,0);
