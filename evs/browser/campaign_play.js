@@ -346,6 +346,7 @@ function takeTown(w,o){
 // watchFood: stop when an army goes hungry, or would before the month is out.
 // others: says of a faction that it gives its own orders (see suggest.js). Its hunger, sightings and arrivals do not
 // stop the campaign; what it wants to do about them does, through pause.
+const WALLS=/^resolve battles and field contacts before month end/;
 function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFood=false,pause=null,others=null}={}){
  editable(w);assert(Number.isSafeInteger(maxMonths)&&maxMonths>=1&&maxMonths<=60,"Run length must be 1-60 months");
  let cur=w,months=0,more=0,commands=0,event=null,prevMonth=w;const quiet=id=>!!others&&others([...cur.state.groups,...cur.state.sites].find(x=>x.id===id)?.owner);
@@ -368,6 +369,8 @@ const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused)
   if(!r.advanced&&watchFood&&/^Ration deficit/.test(r.stopReason??"")){event={kind:"shortage",text:"Food would run out before the month ends."};break}
   // Supply for many armies can take more steps than one preview allows. What is done stands, and the month goes on from there.
   if(!r.advanced&&r.commands&&/^Logistics preview action limit/.test(r.stopReason??"")&&more++<20)continue;
+  // An army before enemy walls must besiege them before the month can end. A side that gives its own orders does so now.
+  if(!r.advanced&&WALLS.test(r.stopReason??"")){event=pause?.(cur)??{kind:"blocker",walls:true,text:"An army stands before an undefended enemy fortress and must besiege or take it, or march off, before the month can end."};break}
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
   months++;more=0;const won=towns();
   const gaveIn=sieges(cur).filter(x=>x.starving&&!siegeStatus(prevMonth,x.site.hex)?.starving);if(gaveIn.length){event={kind:"siege",hex:gaveIn[0].site.hex,text:"A starving garrison is ready to surrender."};break}
