@@ -1455,8 +1455,8 @@ function validate(s){
  ok(s.relations.every(x=>validRelation(s,x))&&new Set(s.relations.map(x=>[x.a,x.b].sort().join("|"))).size===s.relations.length,"invalid relations");
  let permissionSignature=JSON.stringify(s.factions);if(verifiedPermissions.get(s.permissions)!==permissionSignature){ok(s.permissions.every(p=>s.factions.includes(p.actor)&&s.factions.includes(p.owner)&&p.actor!==p.owner&&typeof p.transit==="boolean"&&typeof p.supply==="boolean"&&(p.construction===undefined||typeof p.construction==="boolean"&&(!p.construction||p.transit&&p.supply))),"invalid permissions");if(trustedFrozen.has(s.permissions))verifiedPermissions.set(s.permissions,permissionSignature)}
  for(const {place,holder,committed} of lotPlaces(s.roster.lots)){let p=place.startsWith("group:")?groupBy.get(place.slice(6)):place.startsWith("site:")?siteBy.get(place.slice(5)):place.startsWith("field:")?hexBy.get(place.slice(6)):null;ok(p,"orphan physical location");if(place.startsWith("group:"))ok(p.owner===holder,"group custody/owner mismatch");if(committed)ok(place.startsWith("group:")||place.startsWith("site:"),"committed outside physical formation")}
- for(let z of s.sieges){let d=D(s,z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
- for(let e of s.engagements){let b=find(s.roster.battles,e.id);ok(b&&b.status===e.status&&H(s,e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>G(s,id)?.hex===e.hex),"reserved army moved")}
+ for(let z of s.sieges){let d=siteBy.get(z.site);ok(d&&nat(z.months)&&["active","lifted","captured"].includes(z.status)&&s.factions.includes(z.attacker),"invalid siege");if(z.status==="active")ok(d.fort>0&&hostile(s,z.attacker,d.owner)&&s.groups.some(g=>g.hex===d.hex&&g.owner===z.attacker&&present(s,g)),"siege has no besieger")}
+ if(s.engagements.length){const battleBy=new Map(s.roster.battles.map(b=>[b.id,b]));for(let e of s.engagements){let b=battleBy.get(e.id);ok(b&&b.status===e.status&&hexBy.has(e.hex),"engagement/roster mismatch");if(e.status==="reserved")ok(e.groups.every(id=>groupBy.get(id)?.hex===e.hex),"reserved army moved")}}
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&(s.food.landed===undefined||nat(s.food.landed))&&foodTotal(s)===s.food.initial+s.food.produced+(s.food.landed??0)-s.food.consumed-s.food.discarded,"supply not conserved");
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(lotPackages(s.roster.lots).every(x=>pk.get(x)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(!lotPackages(s.roster.lots).length,"package lot without package record");
@@ -1582,7 +1582,7 @@ function sameHands(from,to){
 function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);
  // A map the order copied is its own too: keep the one before if no hex changed hands, otherwise freeze the new one,
  // so that the route and supply searches can go on sharing their work.
- if(t.hexes!==s.hexes&&!trustedFrozen.has(t.hexes)){if(trustedFrozen.has(s.hexes)&&t.hexes.length===s.hexes.length&&t.hexes.every((h,i)=>h===s.hexes[i]))t.hexes=s.hexes;else{const known=trustedFrozen.has(s.hexes)?sameHands(s.hexes,t.hexes):null;if(known?.map)t.hexes=known.map;else{if(!light)deepFreeze(t.hexes);trustedFrozen.add(t.hexes);if(!light)known?.keep(t.hexes)}}}
+ if(t.hexes!==s.hexes&&!trustedFrozen.has(t.hexes)){if(trustedFrozen.has(s.hexes)&&t.hexes.length===s.hexes.length&&t.hexes.every((h,i)=>h===s.hexes[i]))t.hexes=s.hexes;else{const known=trustedFrozen.has(s.hexes)?sameHands(s.hexes,t.hexes):null;if(known?.map)t.hexes=known.map;else{deepFreeze(t.hexes);trustedFrozen.add(t.hexes);known?.keep(t.hexes)}}}
  if(t.roster!==s.roster&&light){for(const x of [t.roster,t.roster.lots,t.roster.cohorts])trustedFrozen.add(x);return t}if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
 // A resource-only transaction cannot change terrain, permissions, formations, calendar,
 // roster lots or engagements. Invariant checks on these fields are done at entry and exit;
@@ -1624,7 +1624,9 @@ function applyResourceBatch(s,events){
  validate(s);ok(Array.isArray(events)&&events.length>0,"nonempty resource batch required");
  const t=cloneForOrder(s,{kind:"freight"}),z=resourceContext(t),added=new Set();
  for(let e of events){ok(resourceKind(e.kind)&&txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!hasEventId(s,e.id)&&!added.has(e.id),"invalid or repeated strategic order");added.add(e.id);applyResource(t,e,z);t.events.push(cp(e))}
- completeJournal(t,s);validate(t);return t
+ completeJournal(t,s);validate(t);
+ // Which depots the trains can reach depends on none of the food moved here.
+ let reach=trainMemo.get(s);if(!reach)trainMemo.set(s,reach=new Map());trainMemo.set(t,reach);return t
 }
 function applyOrder(s,ledger,refs,e){
  validate(s);ok(txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!hasEventId(s,e.id),"invalid or repeated strategic order");
