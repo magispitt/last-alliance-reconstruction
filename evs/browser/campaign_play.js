@@ -184,7 +184,7 @@ const news=(w,before,x)=>x.first&&x.hostile&&!expected(w,x)&&!alreadySeen(before
 function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
  editable(w);assert(Number.isSafeInteger(passes)&&passes>=1&&passes<=5,"Invalid preview pass limit");
  const initial=waiting(w)[0];const done=initial&&settledAt(w,initial);
- if(done)return {next:w,contact:null,settled:{hex:initial.hex,battleId:done.id},stop:true,stopReason:`A strategic decision is required: the battle at ${initial.hex} (${done.id}) is settled but both sides are still in the hex. Choose what happens after the battle (step the side that lost the field back with After the battle), or reserve a new battle.`,advanced:false,commands:0,results:[],issues:[],risk:[]};
+ if(done)return {next:w,contact:null,settled:{hex:initial.hex,groups:initial.groups,battleId:done.id},stop:true,stopReason:`A strategic decision is required. The last battle at ${initial.hex} is over, but both sides are still there. Choose what happens next on the battle desk.`,advanced:false,commands:0,results:[],issues:[],risk:[]};
  if(initial)return {next:w,contact:initial,stop:true,stopReason:`Hostile contact at ${initial.hex}; resolve the battle before advancing`,advanced:false,commands:0,results:[],issues:[],risk:[]};
  const apart=regroup(w);let next=apart.next,results=apart.parted.map(x=>x.id+" and "+x.from+" fought as one army and are separate again."),issues=[],risk=[],stopReason=null,contact=null,attempts=0;const dropped=[];
  // Quick plans explicitly authorize lawful automated surveys. Never expand
@@ -324,6 +324,7 @@ const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused)
   monthly.push({turn:cur.state.turn,date:date(cur.state,cur.state.turn),advanced:r.advanced,results:r.results,dropped:r.dropped??[],issues:r.issues,stopReason:r.stopReason});
   cur=r.next;
   if(r.contact){let cls="";try{const e=encounter(cur,r.contact.hex);cls=e.classification?` ${e.classification.label}${e.classification.system?" ("+e.classification.system+")":""}: ${e.classification.explanation}`:" Needs a referee ruling: "+e.unresolved.join("; ")+"."}catch{}event={kind:"contact",hex:r.contact.hex,groups:r.contact.groups,text:"Hostile contact at "+r.contact.hex+"."+cls+" Resolve it on the battle desk."};break}
+  if(r.settled){event={kind:"contact",hex:r.settled.hex,groups:r.settled.groups,text:"The last battle at "+r.settled.hex+" is over, but both sides are still there. Choose what happens next on the battle desk."};break}
   if(!r.advanced&&r.spotted?.length){event={kind:"spotted",day:r.spottedDay,text:r.stopReason};break}
   if(!r.advanced&&watchFood&&/^Ration deficit/.test(r.stopReason??"")){event={kind:"shortage",text:"Food would run out before the month ends."};break}
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
