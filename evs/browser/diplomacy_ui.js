@@ -158,7 +158,7 @@ function describe(e){
  if(e.kind==="relation")return {hostile:e.a+" and "+e.b+" will be at war.",neutral:e.a+" and "+e.b+" will no longer be allied.",allied:e.a+" and "+e.b+" will be allied."}[e.relation];
  const g=e.result?.attitudeAfter,mood=g===undefined?"":" Goodwill between them: "+(g>0?"+":"")+g+".";
  if(e.action==="incident")return "Goodwill between "+e.a+" and "+e.b+" changes."+mood;
- if(e.action==="end")return (e.breach?"The agreement is broken.":"The agreement ends.")+mood;
+ if(e.action==="end")return "The agreement between "+e.a+" and "+e.b+(e.breach?" is broken.":" ends.")+mood;
  const yes=e.result.agreement;return e.b+(yes?" agrees to ":" turns down ")+e.a+(e.a.endsWith("s")?"'":"'s")+" proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,e.a,e.b,e.opponent):" Nothing changes between them.")+mood
 }
 // Allies are never drawn into a war automatically. For each war that begins between two states, these are the allies
