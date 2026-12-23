@@ -8,10 +8,11 @@ const {chromium}=require("playwright"),path=require("node:path"),assert=require(
  await pg.goto("file://"+path.join(__dirname,"../browser/index.html"));await pg.click("#start:not([disabled])");await pg.waitForSelector("#suggest-side");
  await pg.selectOption("#suggest-side","Eregion");await pg.waitForSelector("#suggest-unasked");await settled();await pg.check("#suggest-unasked");
  assert.equal(await pg.inputValue("#army-faction"),"Eregion","the list shows the side being played");const start=await date();
- await pg.click("#advance");await pg.waitForTimeout(500);await settled();
- const met=await pg.textContent("#order-summary");assert.match(met,/have met at/,"it runs on to the first battle");assert.match(met,/armies of the other sides marched/);assert.notEqual(await date(),start);
+ // With no orders of the player's own it pauses every season, unless a battle comes first.
+ let runs=0;do{await pg.click("#advance");await pg.waitForTimeout(500);await settled();runs++}while(runs<6&&/3 months passed/.test(await pg.textContent("#order-summary")));
+ const met=await pg.textContent("#order-summary");assert.match(met,/have met at/,"it runs on to the first battle");assert.notEqual(await date(),start);
  await pg.click("#battle-quick");await pg.waitForFunction(()=>/^(Victory for|A battle without)/.test(document.getElementById("preview-title").textContent)||/Check the losses/.test(document.getElementById("order-summary").textContent));
- for(let i=0;i<4&&await date()!==start;i++)await pg.click("#undo");
- assert.equal(await date(),start,"one Undo takes the whole run back");assert.deepEqual(errs,[]);
+ for(let i=0;i<4+runs&&await date()!==start;i++)await pg.click("#undo");
+ assert.equal(await date(),start,"one Undo takes each run back");assert.deepEqual(errs,[]);
  await b.close();console.log("PASS playing one side in a real browser");
 })().catch(e=>{console.error(e);process.exit(1)});

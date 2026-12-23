@@ -74,8 +74,8 @@ THE CORE LOOP (the Campaign tab; when something needs you, a box at the top
 says what, with a button that goes there)
 
 1. Order: click an army on the map (or pick it from the list), click "Move
-   army", then click its destination. Click a stack again for its next army,
-   or open "more armies here" to move several together. With an army selected
+   army", then click its destination. Click a stack again for its next army.
+   "Move all together" takes the whole stack; "more armies here" picks some. With an army selected
    you can also just right-click the destination.
    The panel shows the distance and anything the march needs:
    - Neutral land: "Allow passage and march" grants passage as your ruling.
