@@ -17,7 +17,7 @@ function desk(world){
  let w=world,msg="",said=null,active=null;const make=()=>root.EVSBattleGuide.create(ui,{commit:(next,m,r)=>{w=next;msg=m;said=r},open(id){active=id},names:()=>root.EVSMapModel.make(w,S),rerender(){}});let guide=make();
  const show=()=>{const h=node("div");guide.render(h,w,{battles:w.state.engagements.filter(e=>e.status==="reserved"),activeId:active,contacts:P.contacts(w),location:null});return all(h)};
  const find=s=>show().find(x=>x.tag==="button"&&x.textContent===s),press=s=>{const b=find(s);assert.ok(b,"no button: "+s);b.click()};
- const setup=game=>{const ns=show(),g=ns.find(x=>x.textContent==="Game");if(game){g.value=game;g.on.change.forEach(f=>f())}const points=ns.find(x=>/^Points for the larger side/.test(x.textContent));if(points)points.value="700";ns.find(x=>x.textContent==="Set up the battle").click();return g.value};
+ const setup=game=>{const ns=show(),g=ns.find(x=>x.textContent==="Game");if(game){g.value=game;g.on.change.forEach(f=>f())}const points=ns.find(x=>/^Points for each side/.test(x.textContent));if(points)points.value="700";ns.find(x=>x.textContent==="Set up the battle").click();return g.value};
  const record=()=>{const ns=show();ns.find(x=>x.textContent==="Who held the field?").value="0";ns.filter(x=>x.tag==="input"&&/^(Killed|Wounded)$/.test(x.textContent)).forEach(x=>x.value="10");ns.find(x=>x.textContent==="Record the result").click()};
  return {show,find,press,setup,record,reload(){guide=make()},text:()=>show().map(x=>x.textContent).join("\n"),get w(){return w},get msg(){return msg},get said(){return said}};
 }
@@ -40,4 +40,22 @@ t("a choice that cannot be played is left out, and sending one side back ends th
  const d=desk(P.settleEncounter({...start,state:s},at,{override:{id:"pitched-battle"},reason:"Uneven battle check"}).next);d.setup("SBG");d.record();
  assert.ok(d.find(AGAIN));assert.equal(d.find(MAIN),undefined);const back=d.show().filter(x=>x.className==="skirmish-back");assert.ok(back.length,"nobody can back off");
  back[0].click();assert.equal(P.contacts(d.w).filter(c=>c.hex===at).length,0)});
+// Owner 2026-12-23: a side of 200 models or fewer gets Strategy Battle Game even against a large army, each side fielding
+// up to 1,500 points. A small force that keeps losing those skirmishes must never be stuck: each round it gets smaller,
+// and there is always another skirmish or a way back.
+t("a small force that keeps losing skirmishes to a large army is never stuck",()=>{
+ let at;const s=JSON.parse(JSON.stringify(start.state)),co=new Map(s.roster.cohorts.map(c=>[c.id,c])),extra=[];at=s.groups.find(g=>g.id===lindon).hex;s.groups=s.groups.map(g=>g.id===mordor?{...g,hex:at}:g);
+ for(const l of s.roster.lots)if(l.place==="group:"+mordor){const keep=Math.min(l.quantity,co.get(l.cohortId).kind==="ordinary"?8:1);if(l.quantity>keep)extra.push({...l,id:l.id+"#elsewhere",quantity:l.quantity-keep,place:"group:p02b-home-27-006"});l.quantity=keep}
+ s.roster.lots.push(...extra);
+ const d=desk(P.settleEncounter({...start,state:s},at,{override:{id:"pitched-battle"},reason:"Small force check"}).next);
+ const men=()=>P.brief(d.w,at,{system:"SBG",muster:true,request:false}).sides.map(x=>x.groups.reduce((k,g)=>k+g.troops.reduce((j,t)=>j+t.quantity,0),0));
+ const ns=d.show();assert.equal(ns.find(x=>x.textContent==="Game").value,"SBG");assert.equal(ns.find(x=>/^Points for each side/.test(x.textContent)).value,"1500");
+ const small=men().indexOf(Math.min(...men()));let before=men()[small],rounds=0;
+ for(;rounds<12&&P.contacts(d.w).some(c=>c.hex===at);rounds++){
+  const ns=d.show(),g=ns.find(x=>x.textContent==="Game");if(!g){assert.ok(d.find(AGAIN),"no way to fight again, round "+rounds);d.press(AGAIN);continue}
+  ns.find(x=>x.textContent==="Set up the battle").click();
+  const r=d.show();r.find(x=>x.textContent==="Who held the field?").value=String(1-small);r.filter(x=>x.tag==="input"&&/^(Killed|Wounded)$/.test(x.textContent)).forEach(x=>x.value="40");r.find(x=>x.textContent==="Record the result").click();
+  if(!P.contacts(d.w).some(c=>c.hex===at))break;const now=men()[small];assert.ok(now<before,"the small side did not shrink: "+before+" -> "+now);before=now;
+  assert.ok(d.find(AGAIN),"no further skirmish after round "+rounds);assert.ok(d.show().some(x=>x.className==="skirmish-back"),"nobody can fall back after round "+rounds)}
+ assert.ok(rounds>0)});
 console.log(n+" skirmish follow-up checks passed");

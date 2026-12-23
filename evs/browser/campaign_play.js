@@ -502,11 +502,13 @@ function specialPackages(w,sys,hex,sides,picks,wanted,muster){
 // Of the scales that give the larger side 16 to 24 counters (gameplay parameters), the one that leaves the fewest men
 // off the board is used, the smaller scale if equal. Steps of 0.4 keep the numbers round: 100 veteran, 200
 // ordinary or 400 levy foot at a time. A battle that fits at the game's own scale keeps it.
-const BOARD=Object.freeze({most:24,least:16,step:.4,largest:64,few:6});
-// Too uneven for one scale to suit both: the biggest scale that still leaves the smaller side enough counters to lose a few.
+const BOARD=Object.freeze({most:24,least:16,step:.4,largest:64,few:6,crowd:48});
+// Too uneven for one scale to suit both: the biggest scale that still leaves the smaller side enough counters to lose a
+// few, or, when the larger side would then be too many to handle, the biggest scale the game allows.
 function lopsided(make,best,top){
- const few=r=>Math.min(...[0,1].map(k=>r.manifest.config.units.filter(u=>u.side===k).length)),need=Math.min(BOARD.few,few(best));
- for(let k=top;k>=3;k--){let next;try{next=make(Math.round(k*BOARD.step*10)/10)}catch(x){if(/LB minimum/.test(x.message))continue;throw x}if(few(next)>=need)return next}return best;
+ const n=r=>[0,1].map(k=>r.manifest.config.units.filter(u=>u.side===k).length),need=Math.min(BOARD.few,...n(best));let widest=null;
+ for(let k=top;k>=3;k--){let next;try{next=make(Math.round(k*BOARD.step*10)/10)}catch(x){if(/LB minimum/.test(x.message))continue;throw x}
+  widest??=next;if(Math.min(...n(next))>=need)return Math.max(...n(next))>BOARD.crowd?widest:next}return best;
 }
 // Running water through a hex, from the archived river lines, and open water beside it: what the board's ground is made of.
 let waterMemo=null;

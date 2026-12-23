@@ -42,5 +42,7 @@ t("the board offers only orders the rules accept, and every zone the rules allow
    if(c.kind==="activate"&&c.ids.length===ids.length&&c.ids.every(id=>ids.includes(id))){const p=B.activationPlan(s.state,ids,c.actions,{mode:c.options.mode});assert.ok(root.EVSLBBoard.reach(s.state,ids,B,core).some(x=>x.zone===p.zone&&x.facing===p.facing&&(x.to??null)===(p.attack?.to??null)&&x.cost<=p.cost),"missing "+JSON.stringify(c))}}}
   Q.apply(s,c,opt)}}
  assert.ok(tried>60,"only tried "+String(tried))});
-t("a battle of thousands against tens of thousands is set at a scale both can play",()=>{const all=start.state.groups.filter(g=>g.owner==="Mordor").map(g=>g.id),{m}=battle(["p02b-home-18-001",...all.slice(0,9)],"90,20"),n=[0,1].map(k=>m.config.units.filter(u=>u.side===k).length);assert.ok(Math.min(...n)>=6&&Math.max(...n)<=60,n.join(" v "))});
+t("a battle of thousands against tens of thousands is set at a scale both can play",()=>{const host=start.state.groups.filter(g=>g.owner==="Mordor").map(g=>g.id);for(const size of [3,14]){const ids=["p02b-home-18-001",...host.slice(0,size)];let w={...start,state:{...start.state,groups:start.state.groups.map(g=>ids.includes(g.id)?{...g,hex:"90,20"}:g)}};
+ for(const id of ids.slice(2))w=P.joinFor(w,id,ids[1],"90,20");w=P.settleEncounter(w,"90,20",{override:{id:"pitched-battle"},reason:"Both sides fight"}).next;const b=P.brief(w,"90,20",{system:"LB",muster:true});assert.ok(b.request,b.exceptions.at(-1));
+ const n=[0,1].map(k=>b.request.manifest.config.units.filter(u=>u.side===k).length);assert.ok(Math.min(...n)>=3&&Math.max(...n)<=48,n.join(" v "))}});
 console.log(n+" Lost Battles scenario checks passed");
