@@ -31,4 +31,22 @@ t("a hero the referee sets to 0 stays out, so the choice is the referee's",()=>{
  const k=had(0)?0:1,hero=brief.sides[k].groups.flatMap(g=>g.heroes)[0];
  const r=run("SBG",300,ns=>{const x=ns.find(b=>b.tag==="input"&&b.textContent&&hero.name.startsWith(b.textContent));assert.ok(x,"no input for "+hero.name);x.value="0"});
  assert.equal(r.heroes(k),0)});
+// Very uneven battles (v82q test war): 26,000 Elves against a Mordor army whose rank and file have scattered, leaving
+// officers and crews. Lost Battles is not suggested, and both 1:1 games set up a playable skirmish: whole table units,
+// the larger side within the limit, and the smaller side about a quarter of it (whole units round down).
+{const s=JSON.parse(JSON.stringify(start.state)),A=["p02b-home-20-001","p02b-home-20-002","p02b-home-20-003"],B="p02b-home-27-006";s.groups=s.groups.map(g=>[...A,B].includes(g.id)?{...g,hex}:g);
+ const co=new Map(s.roster.cohorts.map(c=>[c.id,c])),dead=[];for(const l of s.roster.lots)if(l.place==="group:"+B&&co.get(l.cohortId).kind==="ordinary"&&co.get(l.cohortId).domain==="personnel"){const keep=Math.round(l.quantity*.01);dead.push({...l,id:l.id+"#scattered",quantity:l.quantity-keep,status:"regrouping",place:null});l.quantity=keep}
+ s.roster.lots=s.roster.lots.filter(l=>l.quantity>0).concat(dead);
+ const uneven=P.settleEncounter({...start,state:s},hex,{override:{id:"pitched-battle"},reason:"Uneven battle check"}).next;
+ for(const game of ["WotR","SBG"])t(game+": a very uneven battle still gives a playable skirmish",()=>{
+  let w=uneven,said=null;const guide=root.EVSBattleGuide.create(ui,{commit:(next,msg,rep)=>{w=next;said=rep},open(){},names:()=>root.EVSMapModel.make(w,S),rerender(){}});
+  const h=node("div");guide.render(h,w,{battles:[],activeId:null,contacts:P.contacts(w),location:null});const ns=all(h),g=ns.find(x=>x.tag==="select"&&x.textContent==="Game");
+  g.value=game;g.on.change.forEach(f=>f());ns.find(x=>x.tag==="input"&&x.textContent==="Points for the larger side (0 = whole armies)").value="700";ns.find(x=>x.textContent==="Set up the battle").click();
+  const m=w.state.roster.battles.at(-1),r=w.drafts.find(d=>d.id===m.id).rosters.main,pts=k=>r.lines.filter(l=>l.side===k).reduce((a,l)=>a+(l.points??0),0);
+  assert.ok(pts(0)<=760&&pts(0)>=500,"larger side "+pts(0));assert.ok(pts(1)>=140,"smaller side "+pts(1));assert.match(said.text,/a quarter of the limit/)});
+ t("the suggested game sets up, and Lost Battles either sets up or says plainly why not",()=>{
+  const go=pickLB=>{let w=uneven,err=null;const guide=root.EVSBattleGuide.create(ui,{commit:(next)=>{w=next},open(){},names:()=>root.EVSMapModel.make(w,S),rerender(){}});
+   const h=node("div");guide.render(h,w,{battles:[],activeId:null,contacts:P.contacts(w),location:null});const ns=all(h),g=ns.find(x=>x.tag==="select"&&x.textContent==="Game");
+   if(pickLB){g.value="LB";g.on.change.forEach(f=>f())}try{ns.find(x=>x.textContent==="Set up the battle").click()}catch(e){err=e.message}return err};
+  assert.equal(go(false),null);const lb=go(true);assert.ok(lb===null||/needs enough ready soldiers on each side for 3 counters/.test(lb),lb)});}
 console.log(n+" detachment hero checks passed");
