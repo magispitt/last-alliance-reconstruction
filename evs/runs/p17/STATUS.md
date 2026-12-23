@@ -1,6 +1,12 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82x** — `evs/releases/EVS-v82x-offline.zip`
+**Current release: v82y** — `evs/releases/EVS-v82y-offline.zip`
+- sha256 `742ab52b8d148e96231631a7ece87b83d9c37e711fe5e3ee6fb9ba672dc49ad1`
+- built from 1194bd3
+- A beaten army with nowhere to fall back slips away to the nearest place its side or an ally holds, within a month's march. It loses 10% per 100 km on the way and arrives scattered. If no such place is in reach, it is taken prisoner. The report says so.
+- A people with no town left can join an ally, which then feeds and commands its armies until one of its towns is freed. With no ally it can try to retake a town, or surrender (army panel). Peoples on suggested orders do this by themselves.
+
+**Previous release: v82x** — `evs/releases/EVS-v82x-offline.zip`
 - sha256 `3ed1eae9510baa2ba96858d879c7e801ee3f67976cd4b2797dd975e98985b908`
 - built from c09a060
 - A fleeing army fights at most one pursuit battle a month. Only a faster army, one mostly of riders or chariots, can catch it again in the month it fell back, and everyone who can catch it that month fights in the same battle.
