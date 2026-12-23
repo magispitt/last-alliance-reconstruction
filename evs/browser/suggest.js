@@ -316,6 +316,7 @@ function build(w,faction,names){
    // Armies from several places go against one enemy as one order; once those chosen are enough, no more are sent.
    const same=out.find(x=>x.kind==="attack"&&x.target===f.first),before=same?all.filter(a=>same.ids.includes(a.id)):[];
    const go=before.slice();for(const a of st.armies.slice().sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))){if(power(go)>=f.might*up.k*POLICY.chaseOdds)break;go.push(a)}
+   if(!go.length)continue; // nobody there is fit to fight, so there is nobody to beat either
    if(same&&go.length===before.length)continue;if(same){out.splice(out.indexOf(same),1);road.passage=[...new Set([...same.passage,...road.passage])]}
    push({kind:"attack",key:same?.key??"attack:"+f.first+":"+st.hex,ids:go.map(a=>a.id),to:f.hex,target:f.first,against:f.owner,passage:road.passage,title:"Attack the enemy "+(f.exact?"at ":"near ")+names.place(f.hex),why:who(go)+" ("+troops(go)+") against "+seen+". "+odds(power(go)/(f.might*up.k))+manForMan(soldiers(go),f)+"."+besides(go,up)});continue}
   if(f.might>=(st.might+beside(st.hex))*ground(w,st.hex).k*POLICY.odds&&near(f.hex,st.hex)<=4&&!st.armies.every(a=>a.op?.kind==="withdraw")&&!homes.some(d=>d.hex===st.hex&&d.fort>0)){

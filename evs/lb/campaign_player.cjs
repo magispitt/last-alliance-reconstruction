@@ -100,7 +100,8 @@ function ordinaryRequest(w,ledger,system,id,hex,selected,{M=1,rounding="strict",
  }
  let m=U.buildManifest(ledger,request),componentGroups={};
  for(let c of m.components){let g=mapping.get(c.stockId);if(c.riderComponent)g=componentGroups[c.riderComponent];ok(g,"guided component mapping failed");componentGroups[c.id]=g}
- return {request,allocation,manifest:m,componentGroups,groups:[...new Set(mapping.values())],...(scene?{scene}:{})}
+ // An army that puts nobody on the board, such as one whose engines or trolls find no place there, is not named in the battle.
+ return {request,allocation,manifest:m,componentGroups,groups:[...new Set(Object.values(componentGroups))],...(scene?{scene}:{})}
 }
 // Guided local tabletop selection, including embedded roles, named heroes
 // and standalone creatures. Multipart companion membership is explicit.
