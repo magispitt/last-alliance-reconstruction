@@ -1227,11 +1227,15 @@ const LANDING_DAYS=60;
 // The troops a delayed people still has waiting at one of its landing places.
 const landingLots=(s,owner,site)=>s.roster.lots.filter(l=>l.place==="site:"+site&&l.owner===owner&&l.status==="inactive"&&!l.package&&["personnel","hardware","creature"].includes(find(s.roster.cohorts,l.cohortId).domain)&&find(s.roster.cohorts,l.cohortId).kind!=="administrative"&&!find(s.roster.cohorts,l.cohortId).conditional);
 // Where each waiting force can land now: its own landing place, or another of that people's while the first is in
-// enemy hands or an enemy army stands there. held: forces that cannot land anywhere yet.
+// enemy hands or an enemy army stands there. With no place free, all of them attack the one the fewest enemy soldiers
+// hold, together (owner 2026-12-23). held: forces that cannot land anywhere, because nobody they are at war with holds it.
+function weakestHeld(s,owner,places){
+ const foes=d=>s.groups.filter(g=>g.hex===d.hex&&hostile(s,owner,g.owner)&&present(s,g)),men=d=>sum(foes(d),g=>sum(groupLots(s,g.id).filter(l=>l.status==="ready"&&find(s.roster.cohorts,l.cohortId).domain==="personnel"),l=>l.quantity));
+ return places.filter(d=>hostile(s,owner,d.owner)||foes(d).length).map(d=>({d,men:men(d)})).sort((a,b)=>a.men-b.men||(a.d.id<b.d.id?-1:1))[0]?.d??null}
 function landings(s){
  const out=[],held=[];for(const [owner,turn] of Object.entries(s.genesis.releaseTurn??{})){if(!turn||s.turn<turn)continue;
-  const places=s.sites.filter(d=>landingLots(s,owner,d.id).length),open=s.sites.filter(d=>d.owner===owner&&activeSite(s,d,owner));
-  for(const d of places){const at=open.find(o=>o.id===d.id)??open[0];if(at)out.push({owner,from:d.id,at:at.id});else held.push({owner,from:d.id})}}
+  const places=s.sites.filter(d=>landingLots(s,owner,d.id).length),open=s.sites.filter(d=>d.owner===owner&&activeSite(s,d,owner)),target=open.length?null:weakestHeld(s,owner,places);
+  for(const d of places){const at=open.find(o=>o.id===d.id)??open[0];if(at)out.push({owner,from:d.id,at:at.id});else if(target)out.push({owner,from:d.id,at:target.id,assault:true});else held.push({owner,from:d.id})}}
  return {ready:out,held};
 }
 const released=(s,owner)=>s.turn>=(s.genesis.releaseTurn?.[owner]??0);
@@ -1457,8 +1461,10 @@ function applyOrder(s,ledger,refs,e){
  // A fleet brings a delayed people's waiting troops ashore as armies, each with LANDING_DAYS of food from overseas
  // (gameplay parameter, chosen by the owner 2026-12-23). Troops already mustered by hand are not waiting any more.
  case "landing":{
-  live();ok(pos(t.genesis.releaseTurn?.[e.owner])&&released(t,e.owner)&&txt(e.evidence)&&Array.isArray(e.landings)&&e.landings.length&&new Set(e.landings.map(x=>x.from)).size===e.landings.length,"landing requires a released people from overseas");
-  for(const x of e.landings){const d=getD(x.at);getD(x.from);ok(d.owner===e.owner&&activeSite(t,d,e.owner),"a fleet lands only at a secure place of its own");
+  live();ok(pos(t.genesis.releaseTurn?.[e.owner])&&released(t,e.owner)&&txt(e.evidence)&&Array.isArray(e.landings)&&e.landings.length&&new Set(e.landings.map(x=>x.from)).size===e.landings.length,"landing requires a released people from overseas");const attack=landings(t).ready.filter(x=>x.owner===e.owner&&x.assault);
+  for(const x of e.landings){const d=getD(x.at);getD(x.from);
+   ok(x.assault===undefined||x.assault===true,"invalid landing");if(x.assault)ok(attack.some(y=>y.from===x.from&&y.at===x.at),"a fleet attacks only when every landing place is in enemy hands, and then the most weakly held");
+   else ok(d.owner===e.owner&&activeSite(t,d,e.owner),"a fleet lands only at a secure place of its own");
    const moves=landingLots(t,e.owner,x.from).map(l=>({lotId:l.id,quantity:l.quantity}));ok(moves.length,"nobody is waiting to land");
    const before=new Set(t.roster.lots.filter(l=>l.status==="ready").map(l=>l.id));event("activate",{moves,evidence:e.evidence});
    const ashore=t.roster.lots.filter(l=>l.place===sitePlace(x.from)&&l.owner===e.owner&&l.status==="ready"&&!before.has(l.id)),food=lotDemand(t,ashore)*LANDING_DAYS;

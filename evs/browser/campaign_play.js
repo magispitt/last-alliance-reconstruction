@@ -284,15 +284,21 @@ function regroup(w){
  }
 }
 // The relief fleet from overseas lands by itself once its date has come (owner 2026-12-23): each waiting force comes
-// ashore as an army at its own landing place, or at the other one while the enemy holds the first. Null if nobody lands.
+// ashore as an army at its own landing place, or at the other one while the enemy holds the first. If the enemy
+// holds both, the whole fleet attacks the more weakly held one. Null if nobody lands.
 function land(w){
  const at=S().landings(w.state).ready;if(!at.length)return null;let next=w;
  for(const owner of new Set(at.map(x=>x.owner))){const mine=at.filter(x=>x.owner===owner),A=root.EVSSuggest,armed=new Set(next.state.groups.map(g=>g.owner)),handed=next.command?.advice?.factions??[];
-  next=E.order(next,{kind:"landing",owner,landings:mine.map(x=>({from:x.from,at:x.at,group:x.from+"-army"})),evidence:"The fleet arrives on its opening date",reason:"Relief from overseas lands"});
+  next=E.order(next,{kind:"landing",owner,landings:mine.map(x=>({from:x.from,at:x.at,group:x.from+"-army",...(x.assault?{assault:true}:{})})),evidence:"The fleet arrives on its opening date",reason:"Relief from overseas lands"});
   // Where every faction gives its own orders, the newcomers do too.
   if(!armed.has(owner)&&armed.size&&[...armed].every(f=>handed.includes(f)))next=A?A.hand(next,owner,true):C.setAdvice(next,a=>{a.factions.push(owner)})}
  return next;
 }
+// What Continue says about a landing that happened since the given number of events.
+function landed(w,since){
+ const e=w.state.events.slice(since).find(e=>e.kind==="landing");if(!e)return null;const hit=e.landings.find(x=>x.assault),hex=hit&&w.state.sites.find(d=>d.id===hit.at).hex;
+ if(!hit)return {kind:"landing",text:"The relief from overseas has landed."};const fight=S().contacts(w.state).some(c=>c.hex===hex);
+ return {kind:"landing",hex,assault:true,text:"The enemy holds every landing place of the relief from overseas, so "+(e.landings.length>1?"both fleets attack the more weakly held one together.":"its fleet attacks the most weakly held one.")+(fight?" A battle waits there.":" No enemy army stands in the way.")}}
 const waitsOffshore=w=>S().landings(w.state).held.filter(x=>w.state.genesis.releaseTurn[x.owner]===w.state.turn);
 function endMonth(w){
  w=releasePrisoners(w);
@@ -313,7 +319,7 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
  editable(w);assert(Number.isSafeInteger(maxMonths)&&maxMonths>=1&&maxMonths<=60,"Run length must be 1-60 months");
  let cur=w,months=0,commands=0,event=null,prevMonth=w;
  // A campaign saved before the fleet could land by itself: it lands now.
- const late=land(w);if(late){cur=prevMonth=late;event={kind:"landing",text:"The relief from overseas has landed."}}
+ const late=land(w);if(late){cur=prevMonth=late;event=landed(late,w.state.events.length)}
 const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused).map(o=>[o.id,status(w,o)?.arrived??0]));
  while(!event){
   const active=C.data(cur).operations.filter(o=>!o.paused);if(!active.length&&(!idleMonth||months)){event={kind:"idle",text:idleMonth?(w.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A month passed. No orders are under way."):"No active orders remain."};break}
@@ -337,7 +343,7 @@ const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused)
   if(done.length||arrived.length){event={kind:"arrival",text:[...done,...arrived.map(({o})=>o.name+": all formations at objective.")].join(" ")};break}
   for(const o of C.data(cur).operations.filter(o=>!o.paused))arrivedBefore.set(o.id,status(cur,o)?.arrived??0);
   const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!hungry.has(g.id)):[];if(starved.length){event={kind:"shortage",text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
-  if(cur.state.events.slice(before.state.events.length).some(e=>e.kind==="landing")){event={kind:"landing",text:"The relief from overseas has landed."};break}
+  event=landed(cur,before.state.events.length);if(event)break;
   if(waitsOffshore(cur).length){event={kind:"landing",text:"The relief from overseas cannot land: the enemy holds every landing place. It waits offshore and lands as soon as one is free."};break}
   // A faction handed over to suggested orders has something new to propose.
   if(pause){event=pause(cur);if(event)break}

@@ -22,10 +22,21 @@ t("it lands once, and its orders can be suggested",()=>{
 // Mordor holds a landing place: its army stands there.
 const taken=(w,ids)=>{const foes=w.state.groups.filter(g=>g.owner==="Mordor");return {...w,state:{...w.state,groups:w.state.groups.map(g=>{const i=foes.indexOf(g);return i>=0&&i<ids.length?{...g,hex:w.state.sites.find(d=>d.id===ids[i]).hex}:g})}}};
 const late=(()=>{let w=eve;w=month(w);return w})(),clear=w=>S.landings(w.state);
-t("a fleet whose landing place the enemy holds lands at the other; with neither free it waits",()=>{
+t("a fleet whose landing place the enemy holds lands at the other",()=>{
  const south=late.state.sites.find(d=>d.id==="relief-south").hex,one=clear(taken(late,["relief-north"]));assert.deepEqual(one.ready.map(x=>x.at),["relief-south","relief-south"]);
- const none=clear(taken(late,["relief-north","relief-south"]));assert.equal(none.ready.length,0);assert.equal(none.held.length,2);
  const w=E.order(taken(late,["relief-north"]),{kind:"landing",owner:RELIEF,landings:one.ready.map(x=>({from:x.from,at:x.at,group:x.from+"-army"})),evidence:"relief regression",reason:"relief regression"});assert.deepEqual(armies(w).map(g=>g.hex),[south,south])});
+t("with the enemy at both landing places, both fleets attack the more weakly held one together and a battle waits there",()=>{
+ const both=taken(late,["relief-north","relief-south"]),site=id=>both.state.sites.find(d=>d.id===id),men=id=>sum(both.state.roster.lots.filter(l=>l.status==="ready"&&l.owner==="Mordor"&&both.state.groups.some(g=>g.hex===site(id).hex&&l.place==="group:"+g.id)&&both.state.roster.cohorts.find(c=>c.id===l.cohortId).domain==="personnel"),l=>l.quantity);
+ assert.notEqual(men("relief-north"),men("relief-south"));const weak=men("relief-north")<men("relief-south")?"relief-north":"relief-south",strong=weak==="relief-north"?"relief-south":"relief-north",at=clear(both);assert.equal(at.held.length,0);assert.deepEqual(at.ready.map(x=>[x.at,x.assault]),[[weak,true],[weak,true]]);
+ const r=next(both),w=r.next;assert.equal(r.event.kind,"landing");assert.match(r.event.text,/both fleets attack the more weakly held one together. A battle waits there/);assert.deepEqual(armies(w).map(g=>g.hex),[site(weak).hex,site(weak).hex]);for(const g of armies(w))assert.equal(g.stock,S.demand(w.state,g)*60);assert.equal(people(w.state),people(both.state));
+ assert.ok(S.contacts(w.state).some(c=>c.hex===site(weak).hex&&armies(w).every(g=>c.groups.includes(g.id))));assert.equal(next(w).event.kind,"contact");
+ const text=root.EVSReport.run(both,r,root.EVSMapModel.make(both,S));assert.match(text,/both fleets attack/);assert.match(text,/attacks from the sea at/);
+ // Never the stronger place, nor by force while a place is free.
+ const order=(w,landings)=>E.order(w,{kind:"landing",owner:RELIEF,landings,evidence:"relief regression",reason:"relief regression"});
+ assert.throws(()=>order(both,[{from:strong,at:strong,group:"a",assault:true}]),/most weakly held/);assert.throws(()=>order(taken(late,["relief-north"]),[{from:"relief-north",at:"relief-north",group:"a",assault:true}]),/most weakly held/);
+ // A place the enemy has taken and left empty is landed at without a battle.
+ const lost={...late,state:{...late.state,sites:late.state.sites.map(d=>d.id.startsWith("relief-")?{...d,owner:"Mordor"}:d),hexes:late.state.hexes.map(h=>late.state.sites.some(d=>d.id.startsWith("relief-")&&d.hex===h.id)?{...h,owner:"Mordor"}:h)}},free=next(lost);
+ assert.match(free.event.text,/No enemy army stands in the way/);assert.equal(armies(free.next).length,2)});
 t("it cannot land early, and a campaign saved after the date lands on the next Continue",()=>{
  assert.equal(clear(eve).ready.length,0);assert.throws(()=>E.order(eve,{kind:"landing",owner:RELIEF,landings:[{from:"relief-north",at:"relief-north",group:"early"}],evidence:"x",reason:"x"}),/released/);
  const r=next(late);assert.equal(r.event.kind,"landing");assert.equal(r.months,0);assert.equal(armies(r.next).length,2)});
