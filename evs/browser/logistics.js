@@ -651,11 +651,11 @@ function executeProject(w,o,id,x,results,issues){
   let p=cp(data(next)),j=by(p.projects,job.id);j.done++;let cmd=cp(C.data(next)),op=by(cmd.operations,o.id);if(j.done<j.hexes.length)op.target={type:"hex",id:j.hexes[j.done]};C.validate(next.state,cmd);validate(next.state,p);results.push(job.id+" completed relay "+j.done+"/"+j.hexes.length+" at "+g.hex);return {...next,command:cmd,logistics:p};
  }catch(e){issues.push(job.id+": "+e.message);return next}
 }
-// The campaign with this month's finished depots founded. Kept for a state the engine has frozen, since every forecast of the month asks for it.
+// The campaign with this month's finished depots founded. It is only looked at and thrown away, so it is not checked as a whole. Kept for a state the engine has frozen, since every forecast of the month asks for it.
 const foundedMemo=new WeakMap();
 function founded(w){
  const p=w.logistics,keep=S().trustedImmutable(w.state.events)&&S().trustedImmutable(w.state.roster),was=keep?foundedMemo.get(w.state):null;if(was&&was.logistics===p&&was.actor===w.actor&&was.command===w.command)return was.next;
- let next=w;try{next=monthEnd(w)}catch{}if(keep)foundedMemo.set(w.state,{logistics:p,actor:w.actor,command:w.command,next});return next}
+ let next=w;try{next=S().lightly(()=>monthEnd(w))}catch{}if(keep)foundedMemo.set(w.state,{logistics:p,actor:w.actor,command:w.command,next});return next}
 function projectedRisk(w,groupIds){
  // Reproduce only the food component of end-month's site production, local
  // garrison upkeep and allied co-located automatic group draws, in engine order.
