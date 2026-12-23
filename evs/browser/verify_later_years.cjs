@@ -14,8 +14,9 @@ const seen=(w,id,hex,size,days=3)=>{const recon=cp(w.recon??R.blank(w.state)),no
 const march=w=>G.list(w,names).find(x=>x.faction==="Mordor"&&x.kind==="offensive"),front=x=>!!x&&x.ids.every(id=>force.includes(id));
 const pick=(w,f,k)=>G.list(w.command?.advice?.factions.includes(f)?w:G.hand(w,f,true),names).filter(x=>x.faction===f&&(!k||x.kind===k)),people=(w,id,hex)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>[id].flat().includes(g.id)?{...g,hex}:g)}});
 t("an outpost taken in the war and past saving does not keep everyone else at home",()=>{
- // Mordor holds the town with one weak army; a far stronger enemy stands beside it.
- const few=people(won,force,"126,13"),w=seen(people(few,force[0],town),lindon,"75,20","more than 36,000");
+ // Mordor holds it with one weak army; a far stronger enemy stands beside it.
+ // Here the outpost is Khazad-dûm, so that Ost-in-Edhil is still a goal the food reaches.
+ const mine="92,10",few=people({...opening,state:{...opening.state,sites:opening.state.sites.map(d=>d.hex===mine?{...d,owner:"Mordor",production:0}:d),hexes:opening.state.hexes.map(h=>h.id===mine?{...h,owner:"Mordor"}:h)}},opening.state.groups.filter(g=>g.hex===mine).map(g=>g.id),"30,26"),guard=opening.state.groups.filter(g=>g.owner==="Mordor"&&g.hex==="126,13").at(-1).id,w=seen(people(few,guard,mine),lindon,"91,11","more than 36,000");
  assert.ok(!pick(w,"Mordor","defend").length);assert.ok(pick(w,"Mordor","offensive").length);
  // The same threat to a town that was Mordor's from the start still holds the others back.
  const home=base.state.sites.find(d=>d.id==="home-27").hex,all=base.state.groups.filter(g=>g.owner==="Mordor").map(g=>g.id),bare=seen(people(base,all,"151,4"),lindon,home,"more than 36,000");assert.ok(!pick(bare,"Mordor","offensive").length)});
@@ -29,4 +30,23 @@ t("a small realm goes for a town it lost, though not for the enemy's own land",(
  assert.ok(pick(people(base,force,"151,4"),"Eregion","offensive").every(x=>base.state.sites.find(d=>d.hex===x.to).owner!=="Mordor"))});
 t("armies left in open country with nothing to do go back to a settlement",()=>{
  const id=base.state.groups.find(g=>g.owner==="Lindon").id,spot="74,24",owner=base.state.hexes.find(h=>h.id===spot).owner,w=E.order(people(base,id,spot),{kind:"permission",actor:"Lindon",owner,transit:true,supply:true,evidence:"later-years regression",reason:"later-years regression"}),x=pick(w,"Lindon","return").find(x=>x.ids.includes(id));assert.ok(x,"no suggestion");assert.ok(base.state.sites.some(d=>d.hex===x.to&&["Lindon","Eregion"].includes(d.owner)));assert.match(x.why,/nothing left to do/)});
+// A battle as the campaign's own record has it: who fought, and what each side had left.
+const fought=(w,at,day,us,them,left=1,won=0)=>{const row=([owner,q],side)=>({stockId:JSON.stringify([owner,"x","AHI"]),domain:"personnel",quantity:q,side}),rows=[row(us,0),row(them,1)],turn=w.state.turn,reason="later-years regression";
+ return {...w,state:{...w.state,events:[...w.state.events,{id:"past-battle",kind:"battle",turn,reason,request:{reservation:{id:"past",day,location:at,commitments:rows.map(({stockId,quantity,side})=>({stockId,quantity,side}))}}},{id:"past-settle",kind:"settle",turn,reason,battleId:"past",settlement:{battleId:"past",day,location:at,scopes:[{id:"main",fieldPossession:won}],stocks:rows.map(r=>({...r,counts:{ready:r.side?Math.round(r.quantity*left):r.quantity}}))}}]}}};
+t("those who fought about a goal are reckoned with again, and a larger force gathers first",()=>{
+ const day=base.state.turn*30,first=march(base);assert.ok(first);const size=first.ids.length,w=fought(base,first.to,day-90,["Mordor",20000],["Lindon",35000]);
+ const x=pick(w,"Mordor").find(x=>["gather","offensive"].includes(x.kind)&&x.key.includes(first.to));assert.ok(x,"nothing suggested");assert.match(x.why,/35,000 men fought the last battle there|In the last battle there/);assert.ok(x.kind==="gather"||x.ids.length>size);
+ if(x.kind==="gather"){const home=base.state.sites.find(d=>d.hex===x.to);assert.equal(home.owner,"Mordor");assert.ok(x.ids.every(id=>base.state.groups.find(g=>g.id===id).hex!==x.to));
+  // Nobody sets out before they are together.
+  assert.ok(!pick(G.approve(w,x,names).next,"Mordor","offensive").length)}
+ // Another people's battle is not known, and an old one is forgotten.
+ assert.deepEqual(march(fought(base,first.to,day-90,["Khand",20000],["Lindon",35000]))?.ids,first.ids);assert.deepEqual(march(fought(base,first.to,day-1000,["Mordor",20000],["Lindon",35000]))?.ids,first.ids)});
+t("after a victory at an enemy town the army takes it, and does not run from the beaten enemy next door",()=>{
+ // The garrison of Ost-in-Edhil has been beaten and stands close by; reports from before the battle still show it large.
+ const open={...base,state:{...base.state,permissions:[...base.state.permissions.filter(p=>p.actor!=="Mordor"),...[...new Set(base.state.hexes.map(h=>h.owner).filter(o=>o&&o!=="Mordor"))].map(owner=>({...base.state.permissions[0],actor:"Mordor",owner,transit:true,supply:true}))]}};
+ const there=people(people(open,base.state.groups.filter(g=>g.hex===town).map(g=>g.id),"30,26"),force.slice(0,2),town),w=seen(there,lindon,"77,18","more than 36,000",0),now=base.state.turn*30;
+ assert.ok(pick(w,"Mordor","withdraw").some(x=>x.ids.includes(force[0])),"without a battle it falls back");
+ const x=pick(fought(w,town,now,["Mordor",20000],["Lindon",40000],.02),"Mordor").find(x=>x.ids.includes(force[0]));assert.equal(x?.kind,"take");assert.match(x.title,/^(Besiege|Take) /)});
+t("a force that would go hungry on the way is not sent, even where one army would get through",()=>{
+ const w=people(won,force,"126,13");assert.ok(!pick(w,"Mordor","offensive").some(x=>x.to==="92,10"&&x.ids.length>1))});
 console.log(n+" later-years checks passed");

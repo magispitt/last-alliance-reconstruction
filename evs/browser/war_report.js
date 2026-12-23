@@ -34,7 +34,7 @@ function armyRealm(s){
 function captures(s){
  const owner=new Map(s.genesis.sites.map(d=>[d.id,d.owner])),realm=armyRealm(s),place=new Map(s.sites.map(d=>[d.id,d])),out=[];
  const step=new Map(s.events.map((e,i)=>[e,i])),all=s.events.filter(e=>e.kind==="capture-site"),last=new Map(all.map(e=>[e.site,e]));
- for(const e of all){const d=place.get(e.site),by=last.get(e.site)===e?d.owner:realm(e.group);out.push({turn:e.turn,step:step.get(e),site:e.site,hex:d.hex,from:owner.get(e.site)??null,by});owner.set(e.site,by)}
+ for(const e of all){const d=place.get(e.site),by=e.returnTo?realm(e.group):last.get(e.site)===e?d.owner:realm(e.group),holder=e.returnTo??by;out.push({turn:e.turn,step:step.get(e),site:e.site,hex:d.hex,from:owner.get(e.site)??null,by,holder});owner.set(e.site,holder)}
  return out;
 }
 // Battles fought to an end, with what each side lost that day. The record made when the battle was settled is used, so
@@ -54,7 +54,7 @@ function build(s){
   if(UNDER_ARMS.includes(l.status))add(arms,l.owner,l.quantity);
   else if(LOST.includes(l.status)&&day.has(l.origin)&&day.get(l.origin)>=(from.get(l.owner)??Infinity)*month)add(lost,l.owner,l.quantity)}
  // Land is measured by what it yields, at the opening's figures; depots that yield nothing do not count.
- const taken=captures(s),worth=new Map(s.genesis.sites.map(d=>[d.id,d.production??0])),land=(f,turn)=>{const at=new Map(s.genesis.sites.map(d=>[d.id,d.owner]));for(const c of taken)if(turn===null||c.turn<turn)at.set(c.site,c.by);return sum([...at].filter(([,o])=>o===f),([id])=>worth.get(id))};
+ const taken=captures(s),worth=new Map(s.genesis.sites.map(d=>[d.id,d.production??0])),land=(f,turn)=>{const at=new Map(s.genesis.sites.map(d=>[d.id,d.owner]));for(const c of taken)if(turn===null||c.turn<turn)at.set(c.site,c.holder);return sum([...at].filter(([,o])=>o===f),([id])=>worth.get(id))};
  const seen=new Set(),out=[];
  for(const start of s.factions){
   if(seen.has(start)||!near.has(start))continue;
@@ -80,7 +80,7 @@ const count=n=>Number(n).toLocaleString("en-CA"),plural=(n,one)=>count(n)+" "+on
 function landText(x){const p=Math.round(Math.abs(x.land)*100);return x.gained===0?"unchanged":(p?p+"%":"under 1%")+(x.gained<0?" lost":" gained")}
 function eventText(x,names){
  const who=fs=>list(fs.map(names.realm));
- if(x.kind==="capture")return names.date(x.turn)+": "+names.realm(x.by)+" took "+names.place(x.hex)+" from "+names.realm(x.from)+".";
+ if(x.kind==="capture")return names.date(x.turn)+": "+names.realm(x.by)+(x.holder!==x.by?" freed ":" took ")+names.place(x.hex)+" from "+names.realm(x.from)+(x.holder!==x.by?" and gave it back to "+names.realm(x.holder):"")+".";
  const [a,b]=x.won===1?[1,0]:[0,1];return names.date(x.turn)+": "+who(x.sides[a])+(x.won===null?" fought ":" beat ")+who(x.sides[b])+" at "+names.place(x.hex)+". Lost "+count(x.lost[a])+" and "+count(x.lost[b])+" soldiers.";
 }
 root.EVSWars=Object.freeze({wars,relations,battles,captures,armyRealm,landText,eventText,plural,list});

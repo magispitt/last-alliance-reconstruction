@@ -213,7 +213,9 @@ function create(ui,hooks){
   shutter(s,hex);
  }
  function settled(host,hex,battle){
-  const s=step(host,0,"After the battle at "+place(hex)),rb=w.state.roster.battles.find(x=>x.id===battle.id);put(s,"p","The battle is over but both sides are still here. Who falls back?");
+  const s=step(host,0,"After the battle at "+place(hex)),rb=w.state.roster.battles.find(x=>x.id===battle.id);const here=new Map(w.state.groups.filter(g=>g.hex===hex).map(g=>["group:"+g.id,g.owner])),foot=new Set(w.state.roster.cohorts.filter(c=>c.domain==="personnel").map(c=>c.id)),
+   standing=side=>w.state.roster.lots.reduce((n,l)=>n+(l.status==="ready"&&foot.has(l.cohortId)&&rb.sides[side].includes(here.get(l.place))?l.quantity:0),0);
+  put(s,"p","The battle is over but both sides are still here. Still fit to fight: "+[0,1].map(i=>sideName(rb.sides[i])+" "+people(standing(i))).join(", ")+". Who falls back?");
   for(const side of [0,1]){const ids=battle.groups.filter(id=>{const g=w.state.groups.find(g=>g.id===id);return g&&g.hex===hex&&ctx().S.present(w.state,g)&&rb.sides[side].includes(g.owner)});
    if(ids.length)btn(s,"Send "+sideName(rb.sides[side])+" back",()=>{const r=root.EVSPlay.afterBattle(w,hex,{groups:ids}),apart=separateAgain(r.next);commit(apart.next,"The campaign can continue.",{title:"After the battle",text:moved(w,r.next)+" "+(apart.text&&apart.text+" ")+"The campaign can continue.",log:r.summary})})}
   shutter(s,hex);

@@ -25,9 +25,9 @@ function items(s,names){
   const rs=changes.filter(r=>r.turn===t&&is(r));for(const [a,bs] of gather(rs.map(r=>[r.a,r.b])))add(t,{rank:1,step:rs[0].step,text:say(names.realm(a),who(bs)),n:bs.length,one,many})}
  const fights=W.battles(s);for(const t of turns(fights))fights.filter(x=>x.turn===t).sort((a,b)=>sum(b.lost,n=>n)-sum(a.lost,n=>n)).forEach((x,i)=>{
   const [a,b]=x.won===1?[1,0]:[0,1];add(t,{rank:i?3:0,step:x.step,text:who(x.sides[a])+(x.won===null?" fought ":" beat ")+who(x.sides[b])+" at "+names.place(x.hex)+", losing "+(x.lost[a]?plural(x.lost[a],"soldier"):"nobody")+" and costing them "+(x.lost[b]?count(x.lost[b]):"none")+".",n:1,one:"battle",many:"battles"})});
- const falls=W.captures(s);for(const t of turns(falls)){const hands=new Map();for(const c of falls.filter(c=>c.turn===t)){const k=JSON.stringify([c.by,c.from]);hands.set(k,[...(hands.get(k)??[]),c])}
+ const falls=W.captures(s);for(const t of turns(falls)){const hands=new Map();for(const c of falls.filter(c=>c.turn===t)){const k=JSON.stringify([c.by,c.from,c.holder]);hands.set(k,[...(hands.get(k)??[]),c])}
   for(const cs of hands.values()){cs.sort((a,b)=>(worth.get(b.site)??0)-(worth.get(a.site)??0));const more=cs.length>NAMED?cs.length-NAMED+1:0,said=cs.slice(0,cs.length-more).map(c=>names.place(c.hex));
-   add(t,{rank:2,step:Math.min(...cs.map(c=>c.step)),text:names.realm(cs[0].by)+" took "+list(more?[...said,plural(more,"other settlement")]:said)+(cs[0].from?" from "+names.realm(cs[0].from):"")+".",n:cs.length,one:"settlement taken",many:"settlements taken"})}}
+   add(t,{rank:2,step:Math.min(...cs.map(c=>c.step)),text:names.realm(cs[0].by)+(cs[0].holder!==cs[0].by?" freed ":" took ")+list(more?[...said,plural(more,"other settlement")]:said)+(cs[0].from?" from "+names.realm(cs[0].from):"")+(cs[0].holder!==cs[0].by?" and gave "+(cs.length>1?"them":"it")+" back to "+names.realm(cs[0].holder):"")+".",n:cs.length,one:"settlement taken",many:"settlements taken"})}}
  // The first time a realm's armies set foot in the land of an enemy or an ally. Whose land it is goes by the opening.
  const land=new Map((s.genesis.hexes??s.hexes).map(h=>[h.id,h.owner])),key=(a,b)=>JSON.stringify([a,b].sort()),stand=new Map(s.genesis.relations.map(r=>[key(r.a,r.b),r.kind])),been=new Set(),queue=changes.slice(),entered=new Map();
  s.events.forEach((e,step)=>{if(e.kind!=="march")return;while(queue.length&&queue[0].turn<=e.turn){const r=queue.shift();stand.set(key(r.a,r.b),r.to);if(r.to==="hostile"||r.from==="hostile")for(const k of [[r.a,r.b],[r.b,r.a]])been.delete(JSON.stringify(k))}
@@ -39,7 +39,7 @@ function items(s,names){
   if(e.kind==="siege"&&!taken.has(e.turn+"|"+e.site))add(e.turn,{rank:4,step,text:names.realm(siege.get(e.siege).attacker)+" laid siege to "+at(e.site)+".",n:1,one:"siege begun",many:"sieges begun"});
   if(e.kind==="lift-siege")add(e.turn,{rank:4,step,text:names.realm(e.actor)+" gave up the siege of "+at(siege.get(e.siege).site)+".",n:1,one:"siege lifted",many:"sieges lifted"});
   if(e.kind==="surrender-site")add(e.turn,{rank:3,step,text:"Troops at "+at(e.site)+" surrendered to "+names.realm(army(e.group))+".",n:1,one:"surrender",many:"surrenders"});
-  if(e.kind==="landing")add(e.turn,{rank:1,step,text:names.realm(e.owner)+" landed at "+list([...new Set(e.landings.map(x=>at(x.at)))])+".",n:1,one:"landing",many:"landings"});
+  if(e.kind==="landing")add(e.turn,{rank:1,step,text:names.realm(e.owner)+(e.landings.some(x=>x.assault)?" attacked from the sea at ":" landed at ")+list([...new Set(e.landings.map(x=>at(x.at)))])+".",n:1,one:"landing",many:"landings"});
   if(e.kind==="repatriate"){const home=new Map();for(const m of e.moves){const id=m.place.slice(m.place.indexOf(":")+1),f=m.place.startsWith("group:")?army(id):site.get(id)?.owner;if(f)home.set(f,(home.get(f)??0)+m.quantity)}
    for(const [f,n] of home)add(e.turn,{rank:5,step,text:plural(n,"prisoner")+" came home to "+names.realm(f)+".",n:1,one:"return of prisoners",many:"returns of prisoners"})}
  });
