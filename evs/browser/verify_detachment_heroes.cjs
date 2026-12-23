@@ -44,13 +44,26 @@ t("a hero the referee sets to 0 stays out, so the choice is the referee's",()=>{
   g.value=game;g.on.change.forEach(f=>f());ns.find(x=>x.tag==="input"&&x.textContent==="Points for the larger side (0 = whole armies)").value="700";ns.find(x=>x.textContent==="Set up the battle").click();
   const m=w.state.roster.battles.at(-1),r=w.drafts.find(d=>d.id===m.id).rosters.main,pts=k=>r.lines.filter(l=>l.side===k).reduce((a,l)=>a+(l.points??0),0);
   assert.ok(pts(0)<=760&&pts(0)>=500,"larger side "+pts(0));assert.ok(pts(1)>0,"smaller side fields nobody");assert.ok(pts(1)<pts(0)/2,"odds not kept "+pts(1)+" v "+pts(0));assert.doesNotMatch(said.text,/quarter/)});
- t("a War of the Ring detachment under 1,000 points a side drops to Strategy Battle Game, with the reason, unless picked by hand",()=>{
+ t("an uneven battle with a side over 200 models suggests War of the Ring, says why, and keeps it",()=>{
   let w=uneven,said=null;const guide=root.EVSBattleGuide.create(ui,{commit:(next,msg,rep)=>{w=next;said=rep},open(){},names:()=>root.EVSMapModel.make(w,S),rerender(){}});
   const h=node("div");guide.render(h,w,{battles:[],activeId:null,contacts:P.contacts(w),location:null});const ns=all(h),g=ns.find(x=>x.tag==="select"&&x.textContent==="Game");
-  assert.equal(g.value,"WotR");ns.find(x=>x.textContent==="Set up the battle").click();assert.match(said.text,/played with Strategy Battle Game\. Strategy Battle Game instead of War of the Ring: with the odds kept, .* under the 1,000 minimum\./)});
+  assert.equal(g.value,"WotR");ns.find(x=>x.textContent==="Set up the battle").click();assert.match(said.text,/played with War of the Ring\. War of the Ring: a side has more than 200 models/)});
  t("the suggested game sets up, and Lost Battles either sets up or says plainly why not",()=>{
   const go=pickLB=>{let w=uneven,err=null;const guide=root.EVSBattleGuide.create(ui,{commit:(next)=>{w=next},open(){},names:()=>root.EVSMapModel.make(w,S),rerender(){}});
    const h=node("div");guide.render(h,w,{battles:[],activeId:null,contacts:P.contacts(w),location:null});const ns=all(h),g=ns.find(x=>x.tag==="select"&&x.textContent==="Game");
    if(pickLB){g.value="LB";g.on.change.forEach(f=>f())}try{ns.find(x=>x.textContent==="Set up the battle").click()}catch(e){err=e.message}return err};
   assert.equal(go(false),null);const lb=go(true);assert.ok(lb===null||/needs enough ready soldiers on each side for 3 counters/.test(lb),lb)});}
+// Owner 2026-12-23: the game is picked by size. Both armies cut to a few dozen soldiers each: Strategy Battle Game,
+// everyone fights (no points limit). Whole armies: Lost Battles.
+t("whole armies suggest Lost Battles",()=>{const h=node("div"),guide=root.EVSBattleGuide.create(ui,{commit(){},open(){},names:()=>root.EVSMapModel.make(met,S),rerender(){}});guide.render(h,met,{battles:[],activeId:null,contacts:P.contacts(met),location:null});assert.equal(all(h).find(x=>x.tag==="select"&&x.textContent==="Game").value,"LB")});
+{const s=JSON.parse(JSON.stringify(start.state));s.groups=s.groups.map(g=>[mordor,lindon].includes(g.id)?{...g,hex}:g);const co=new Map(s.roster.cohorts.map(c=>[c.id,c]));
+ // The rest move to another army of the same owner, elsewhere, so every total is kept.
+ const spare={[mordor]:"p02b-home-27-006",[lindon]:"p02b-home-20-002"},extra=[];
+ for(const l of s.roster.lots)for(const id of [mordor,lindon])if(l.place==="group:"+id){const keep=Math.min(l.quantity,co.get(l.cohortId).kind==="ordinary"?8:1);if(l.quantity>keep)extra.push({...l,id:l.id+"#elsewhere",quantity:l.quantity-keep,place:"group:"+spare[id]});l.quantity=keep}
+ s.roster.lots.push(...extra);
+ const tiny=P.settleEncounter({...start,state:s},hex,{override:{id:"pitched-battle"},reason:"Small battle check"}).next;
+ t("both sides at most 200 models: Strategy Battle Game with everyone fighting",()=>{let w=tiny,said=null;const guide=root.EVSBattleGuide.create(ui,{commit:(next,msg,rep)=>{w=next;said=rep},open(){},names:()=>root.EVSMapModel.make(w,S),rerender(){}});
+  const h=node("div");guide.render(h,w,{battles:[],activeId:null,contacts:P.contacts(w),location:null});const ns=all(h);
+  assert.equal(ns.find(x=>x.tag==="select"&&x.textContent==="Game").value,"SBG");assert.equal(ns.find(x=>x.tag==="input"&&x.textContent==="Points for the larger side (0 = whole armies)").value,"0");
+  ns.find(x=>x.textContent==="Set up the battle").click();assert.match(said.text,/neither side has more than 200 models/);assert.doesNotMatch(said.text,/Detachments fight/)})}
 console.log(n+" detachment hero checks passed");
