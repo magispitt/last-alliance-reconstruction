@@ -297,6 +297,7 @@
 #chronicle::backdrop{background:#000a}
 #chronicle h2{font-size:20px;margin:8px 0}#chronicle h3{font-size:14px;margin:14px 0 2px;color:var(--gold)}#chronicle p{margin:0;line-height:1.5}
 .chronicle-bar{position:sticky;top:0;display:flex;gap:8px;justify-content:flex-end;padding:12px 0;background:inherit}
+.ending-years{border-collapse:collapse;margin:14px 0;width:100%}.ending-years th,.ending-years td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-top:1px solid #64787a66;line-height:1.45}.ending-years th{color:var(--gold)}.ending-years tr>:not(:first-child){width:50%}#chronicle .ending-on{margin:16px 0 8px}
 @media print{body:has(#chronicle)>:not(#chronicle){display:none!important}body:has(#chronicle){display:block;height:auto;overflow:visible;background:#fff}html:has(#chronicle){height:auto;overflow:visible;background:#fff}
  #chronicle{position:static;display:block;width:auto;max-width:none;max-height:none;height:auto;overflow:visible;border:0;padding:0;margin:0;background:#fff;color:#111}#chronicle h2,#chronicle h3{color:#111;break-after:avoid}.chronicle-bar{display:none}}
 .campaign-info select{width:100%;margin:4px 0}
