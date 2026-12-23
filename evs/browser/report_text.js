@@ -15,7 +15,7 @@ function days(s,g){const d=E.context().S.demand(s,g);return d>0?Math.floor(g.sto
 const soldiers=(s,g)=>{const c=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));return s.roster.lots.reduce((n,l)=>n+(l.place==="group:"+g.id&&l.status==="ready"&&c.get(l.cohortId)==="personnel"?l.quantity:0),0)};
 // The orders and movements between two states of the same campaign.
 // quiet: factions not played by hand; their marches are counted, not told. busy: armies the report already places.
-function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[]}={}){
+function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[],told=false}={}){
  const s=b.state,n=names(b,model),had=names(a,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),freed=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
  for(const e of s.events.slice(a.state.events.length)){
   if(e.kind==="march")marched.set(e.group,e);
@@ -36,6 +36,9 @@ function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[]}={}){
   else if(e.kind==="unload")other.push(n.army(e.group)+" stored "+count(e.quantity)+" food at the depot.");
   else if(e.kind==="aid")other.push("Allied food is on its way.");
   else if(e.kind==="retreat")other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".");
+  else if(e.kind==="scatter")other.push(n.army(e.group)+" had nowhere to fall back. Its survivors slip away to "+n.place(e.to)+", and some are lost on the way.");
+  else if(e.kind==="capitulate"){if(!told)other.push(had.army(e.group)+" surrenders to "+had.army(e.to)+". Its soldiers are prisoners until a peace.")}
+  else if(e.kind==="join-ally"){const f=before.get(e.group)?.owner;if(!told&&f)other.push(e.ally?"The armies of "+short(f)+" join "+short(e.ally)+", which feeds and commands them.":"The armies of "+short(f)+" are their own again.")}
   else if(e.kind==="capture-site"&&e.returnTo)other.push(n.army(e.group)+" freed "+n.place(sites.get(e.site)?.hex)+". It goes back to "+short(e.returnTo)+", who held it when the war began.");
   else if(DONE[e.kind]&&!["capture-site","surrender-site"].includes(e.kind)&&quiet.has(before.get(e.group??e.newGroup)?.owner??s.groups.find(g=>g.id===(e.newGroup??e.group))?.owner))continue;
   // Places are named after their holder: a town just taken is told by the name it had.
@@ -112,6 +115,7 @@ function run(a,r,model){
  if(k==="suggestion"&&quiet.size){const mail=root.EVSSuggest.list(b,n).filter(x=>x.kind==="talk"&&!quiet.has(x.b)&&!on.includes(x.b));
   if(mail.length)lines.push(...mail.map(x=>short(x.faction)+" "+(x.request==="truce"?"asks "+short(x.b)+" for peace":x.request==="alliance"?"offers "+short(x.b)+" an alliance":x.request==="join-war"?"asks "+short(x.b)+" to join the war against "+short(x.opponent):"has a proposal for "+short(x.b))+". Your answer is on the Campaign tab."));if(!mail.length||!root.EVSSuggestUI?.unasked?.())lines.push("The other sides have new orders for you to approve.")}
  else if(k==="suggestion"||k==="landing"&&(r.event.assault||/cannot land/.test(r.event.text)))lines.push(r.event.text);
+ if(k==="townless")lines.push(r.event.text.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>{const d=b.state.sites.find(d=>d.id===id);return d?n.place(d.hex):[...a.state.groups,...b.state.groups].some(g=>g.id===id)?names(a,model).army(id):id}));
  if(k==="siege"){const x=root.EVSPlay.siegeStatus(b,r.event.hex);lines.push(group(x.inside.map(g=>n.army(g.id)))+(x.inside.length>1?" have":" has")+" starved for a whole month in "+n.place(r.event.hex)+" and"+(x.inside.length>1?" are":" is")+" ready to surrender. Decide on the battle desk.")}
  else if(r.months)for(const x of root.EVSPlay.sieges?.(b)??[])if(x.quiet)lines.push("The siege of "+n.place(x.site.hex)+" goes on. "+(x.days?"There is food inside for about "+x.days+(x.days===1?" day":" days")+".":"The food inside has run out."));
  if(k==="loss")for(const id of r.event.sites){const d=b.state.sites.find(d=>d.id===id),was=a.state.sites.find(d=>d.id===id);if(was)lines.push(short(was.owner)+(/s$/.test(short(was.owner))?" have":" has")+" lost "+names(a,model).place(was.hex)+(d?" to "+short(d.owner):"")+".")}
@@ -120,7 +124,7 @@ function run(a,r,model){
  // An order the player approved for them is accounted for; one they gave without asking is not.
  lines.push(...dropped(r,n,id=>!!root.EVSSuggestUI?.unasked?.()&&quiet.has(b.state.groups.find(g=>g.id===id)?.owner)));
  const going=k==="arrival"||k==="contact"?[]:underWay(b,model,quiet,busy);
- const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy}));
+ const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy,told:k==="townless"}));
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
 }
 root.EVSReport=Object.freeze({order,run,changes,group});

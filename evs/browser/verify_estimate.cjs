@@ -36,4 +36,10 @@ t("on the way, a small fight is settled and told as an estimate",()=>{
  const x=facing(60,60),r=guide.unattended(x,hex);assert.ok(r);assert.match(r.text,/estimated, not played|did not fight/);assert.equal(P.contacts(r.next).length,0);
  const away=guide.unattended(met(60,60),hex);assert.match(away.text,/met but did not fight/);assert.equal(P.contacts(away.next).length,0);
  const run={next:r.next,months:0,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[r.text]};const text=root.EVSReport.run(x,run,root.EVSMapModel.make(x,S));assert.match(text.split("\n")[0],/estimated, not played|did not fight/)});
+t("a loser with nowhere to fall back is told apart from one still on the field",()=>{
+ const far={...opening,state:{...met(60,60).state,permissions:opening.state.permissions}},x=P.settleEncounter(far,hex,{override:{id:"pitched-battle"},reason:"Both sides fight"}).next;
+ const r=guide.estimate(x,hex),e=r.next.state.events.at(-1);assert.ok(["scatter","capitulate","split"].includes(e.kind),e.kind);assert.match(r.back,/has nowhere to fall back/);assert.equal(P.contacts(r.next).length,0);
+ const say=root.EVSReport.changes(x,r.next,root.EVSMapModel.make(x,S)).join("\n");assert.match(say,/slip away to|surrenders to/);assert.doesNotMatch(say,/p02b|Order carried out/);
+ // With no place of its own in reach its wounded and scattered are taken prisoner with the rest.
+ const cut=guide.estimate({...x,state:{...x.state,rules:{...x.state.rules,movement:0}}},hex);assert.match(cut.back,/surrenders to/);assert.equal(P.contacts(cut.next).length,0)});
 console.log(n+" estimate checks passed");
