@@ -1077,11 +1077,29 @@ globalThis.EVSModules["economic_allocation_p02e.cjs"] = (function(){
 let api;
 "use strict";
 // A single conserved SP budget, split into physical provisions and
-// unconverted local military purchasing power. No credits for capture,
+// unconverted local military purchasing power. No purchasing power for capture,
 // construction or conditional/delayed sites. All spending is journalled
 // by the strategic order that causes it.
 const ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 const MODULE=100000,MODULE_PRICE=15000; // recovered v42 campaign.py build_depot
+// Captured settlements (Angus 2026-12-22, decision card; the half is a gameplay judgement, not a sourced figure):
+// once a journalled "captured-output" order sets it, a settlement held by anyone but its opening owner issues that
+// share of its monthly SP as food from the month after its capture. It gives the captor no purchasing power, and
+// output that finds no storage is lost. The opening owner's account stays suspended until the settlement is retaken.
+// Absent = nothing for a captor, so older saves replay unchanged.
+const CAPTURED_POLICY="captured-output-2026-12-22";
+const output=(m,a,owner)=>owner===a.owner?a.monthlySP:Math.floor(a.monthlySP*(m.captured?.permille??0)/1000);
+function setCaptured(s,permille){
+ s.military.captured={policy:CAPTURED_POLICY,permille};
+ for(const a of s.military.accounts){const d=s.sites.find(x=>x.id===a.site);if(d.owner===a.owner)continue;d.production=output(s.military,a,d.owner);a.capturedTurn??=s.turn}
+}
+// Call after the settlement has changed hands.
+function capture(s,d){
+ const m=s.military,a=m.accounts.find(a=>a.site===d.id);if(!a){d.production=0;return}
+ d.production=output(m,a,d.owner);
+ if(d.owner===a.owner)delete a.capturedTurn;else if(m.captured)a.capturedTurn=s.turn;
+}
+const captorIssue=(s,a,d,active)=>s.military.captured&&d&&d.owner!==a.owner&&a.capturedTurn<s.turn&&active(d,d.owner)?Math.min(d.production,d.capacity-d.stock):0;
 function create(s){
  const policy=s.genesis.p02e;
  ok(Array.isArray(policy.accounts)&&new Set(policy.accounts.map(a=>a.site)).size===policy.accounts.length,"duplicate issue site");
@@ -1095,7 +1113,11 @@ function issue(s,active){
  const m=s.military;ok(m.lastIssueTurn===s.turn,"duplicate/early military issue");
  for(const a of m.accounts){
   const d=s.sites.find(x=>x.id===a.site),eligible=d?.owner===a.owner&&active(d,a.owner);
-  if(!eligible){a.suspendedSP+=a.monthlySP;continue}
+  if(!eligible){
+   a.suspendedSP+=a.monthlySP;const n=captorIssue(s,a,d,active);
+   if(n){a.capturedSP=(a.capturedSP??0)+n;d.stock+=n;s.food.produced+=n}
+   continue;
+  }
   a.issuedSP+=a.monthlySP;a.balanceSP+=a.monthlySP;
   const charge=a.firstIssueDebitSP-a.purchaseSP;ok(charge<=a.balanceSP,"unfunded approved purchase");
   a.purchaseSP+=charge;a.balanceSP-=charge;
@@ -1109,7 +1131,8 @@ function issue(s,active){
 function forecast(s,active){
  const out=new Map();
  for(const a of s.military.accounts){
-  const d=s.sites.find(x=>x.id===a.site);if(!(d?.owner===a.owner&&active(d,a.owner)))continue;
+  const d=s.sites.find(x=>x.id===a.site);
+  if(!(d?.owner===a.owner&&active(d,a.owner))){const n=captorIssue(s,a,d,active);if(n)out.set(d.id,n);continue}
   const balance=a.balanceSP+a.monthlySP-(a.firstIssueDebitSP-a.purchaseSP);
   out.set(d.id,(out.get(d.id)??0)+Math.max(0,Math.min(balance,d.capacity-d.stock)));
  }
@@ -1124,18 +1147,20 @@ function payConstruction(s,owner,capacity,active){
 function validate(s){
  const m=s.military,p=s.genesis.p02e;
  ok(m?.schema==="EVS-military-sp-v1"&&m.lastIssueTurn===s.turn&&m.accounts.length===p.accounts.length,"invalid military ledger calendar");
+ ok(m.captured===undefined||m.captured.policy===CAPTURED_POLICY&&nat(m.captured.permille)&&m.captured.permille<=1000,"invalid captured settlement output");
  for(let i=0;i<m.accounts.length;i++){
   const a=m.accounts[i],b=p.accounts[i],d=s.sites.find(x=>x.id===a.site);
   ok(a.site===b.site&&a.owner===b.owner&&a.monthlySP===b.monthlySP&&a.firstIssueDebitSP===b.firstIssueDebitSP&&d,"military issue identity changed");
   ok([a.issuedSP,a.convertedSP,a.constructionSP,a.purchaseSP,a.balanceSP,a.suspendedSP].every(nat),"negative/invalid military credit");
   ok(a.issuedSP+a.suspendedSP===s.turn*a.monthlySP&&a.issuedSP===a.convertedSP+a.constructionSP+a.purchaseSP+a.balanceSP&&a.purchaseSP===(a.issuedSP?a.firstIssueDebitSP:0),"military account not conserved "+a.site);
-  ok(d.production===(d.owner===a.owner?a.monthlySP:0),"captured/foreign production credit");
+  ok(d.production===output(m,a,d.owner),"captured/foreign production credit");
+  ok((a.capturedSP===undefined||nat(a.capturedSP)&&a.capturedSP<=a.suspendedSP)&&(m.captured&&d.owner!==a.owner?nat(a.capturedTurn)&&a.capturedTurn<=s.turn:a.capturedTurn===undefined),"invalid captured settlement record "+a.site);
  }
- ok(sum(m.accounts,a=>a.convertedSP)===s.food.produced,"duplicate/unfunded provision issue");
+ ok(sum(m.accounts,a=>a.convertedSP+(a.capturedSP??0))===s.food.produced,"duplicate/unfunded provision issue");
  ok(s.sites.every(d=>m.accounts.some(a=>a.site===d.id)||d.production===0),"unauthorised production");
  return true;
 }
-api={create,issue,forecast,payConstruction,constructionCost,validate};
+api={CAPTURED_POLICY,setCaptured,capture,create,issue,forecast,payConstruction,constructionCost,validate};
 
 return api;
 })();
@@ -1493,6 +1518,11 @@ function applyOrder(s,ledger,refs,e){
   ok(pos(e.quantity)&&e.quantity<=a.stock-protect,"aid would breach the donor's protected stock ("+protect+" SP)");
   applyResource(t,{kind:"freight",from:a.id,to:b.id,quantity:e.quantity,path:e.path},resourceContext(t));break
  }
+ // The share of its output a captured settlement gives its new owner (economic_allocation_p02e.cjs).
+ case "captured-output":{
+  live();ok(t.military&&e.policy===Military.CAPTURED_POLICY&&nat(e.permille)&&e.permille<=1000&&txt(e.evidence),"captured settlement output needs an opening with settlement accounts, a share of 0-1000 per thousand and the owner's decision");
+  Military.setCaptured(t,e.permille);break
+ }
  case "supply-trains":{
   live();ok(e.policy===TRAIN_POLICY&&nat(e.rangeKm)&&e.rangeKm<=400&&nat(e.lossPermillePer100km)&&e.lossPermillePer100km<=1000&&txt(e.evidence),"supply train settings need policy, range 0-400 km, loss per 100 km in permille and the owner's decision");
   ok(e.haulage===undefined||typeof e.haulage==="boolean","haulage must be true or false");ok(e.enemyLand===undefined||typeof e.enemyLand==="boolean","enemyLand must be true or false");
@@ -1561,7 +1591,7 @@ function applyOrder(s,ledger,refs,e){
   // Garrison/reserve stocks do not become conqueror's troops. Explicitly
   // evacuate or assess them before control changes.
   ok(!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.owner===d.owner&&!l.package&&["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative"),"active defender stocks need evacuation or disposition first");
-  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(t.military){const a=t.military.accounts.find(a=>a.site===d.id);d.production=a&&a.owner===d.owner?a.monthlySP:0}if(z)z.status="captured";break
+  H(t,d.hex).owner=g.owner;d.owner=g.owner;if(t.military)Military.capture(t,d);if(z)z.status="captured";break
  }
  case "battle":{
   live();let m=U.buildManifest(ledger,e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
