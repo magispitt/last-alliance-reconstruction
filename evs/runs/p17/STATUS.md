@@ -1,6 +1,16 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82s** — `evs/releases/EVS-v82s-offline.zip`
+**Current release: v82t** — `evs/releases/EVS-v82t-offline.zip`
+- sha256 `15870c4a434c0bb266f827709f41aa91de9aed1ba9a2d8d656ff4935860ec683`
+- built from b88f5b4
+- PR 110: long wars load and think several times faster; a save from month 84 opens in about 14 seconds instead of about a minute.
+- PR 111: at war, an army can build a supply depot on enemy land unless an enemy army or town is on that hex. An enemy who reaches an unguarded depot can take its food or burn the stores. On for new campaigns; older ones switch it on under Advanced > Orders > Depots on enemy land.
+- PR 112: the game is suggested by size. Strategy Battle Game when neither side has more than 200 models, Lost Battles when both sides can field 3 counters, War of the Ring in between.
+- PR 114: suggested orders gather a faction into one main force behind a road of depots, with a second wave, and offer to cut the supply road of an enemy too strong to meet.
+- PR 115: each side fields everything it has up to the points limit, and the setup shows the odds on the table next to the campaign odds.
+- Known limit: an army with no safe place to fall back to cannot be sent back; send the other side back or play the battle.
+
+**Previous release: v82s** — `evs/releases/EVS-v82s-offline.zip`
 - sha256 `d9b297213bde8385a39c6c2cc06c62c6384fa2189c0121a0461a2ef00a880f1b`
 - built from 2f34657
 - PR 105: after a skirmish the battle desk shows its losses and offers another skirmish, the main battle in Lost Battles, or sending one side back.
