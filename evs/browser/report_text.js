@@ -39,7 +39,7 @@ function changes(a,b,model,{food=true,arrived=[],quiet=new Set(),busy=[]}={}){
   else if(e.kind==="capture-site"&&e.returnTo)other.push(n.army(e.group)+" freed "+n.place(sites.get(e.site)?.hex)+". It goes back to "+short(e.returnTo)+", who held it when the war began.");
   else if(DONE[e.kind]&&!["capture-site","surrender-site"].includes(e.kind)&&quiet.has(before.get(e.group??e.newGroup)?.owner??s.groups.find(g=>g.id===(e.newGroup??e.group))?.owner))continue;
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+(["capture-site","surrender-site"].includes(e.kind)?" "+n.place(sites.get(e.site)?.hex):"")+".");
-  else if(!["end-month","supply-trains","captured-output","battle","settle","schedule","repatriate"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
+  else if(!["end-month","supply-trains","captured-output","campaign-dice","battle","settle","schedule","repatriate"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
  out.push(...cap([...new Set(other.filter(Boolean))],"change"));
  // Armies that ended in the same place share a sentence.

@@ -1591,6 +1591,11 @@ function applyOrder(s,ledger,refs,e){
  }
  // The share of its output a captured settlement gives its new owner (economic_allocation_p02e.cjs).
  // Forward depots setting: on for new campaigns, off (absent) in older ones until the referee turns it on.
+ // The dice of this campaign: scouting and battles played by the computer follow from this number and the position, so
+ // two campaigns differ, while undoing and repeating a step gives the same answer. Older campaigns have none.
+ case "campaign-dice":{
+  live();ok(t.turn===0&&t.dice===undefined&&pos(e.seed)&&e.seed<=4294967295&&txt(e.evidence),"the campaign's dice are set once, at the start, with a whole number");t.dice=e.seed;break
+ }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break
@@ -1847,7 +1852,9 @@ const h2=t=>hash(t).toString(36)+hash("x"+t).toString(36);
 const checkOf=t=>h2(JSON.stringify({count:t.count,digest:t.digest,levels:t.levels,lastAbs:t.lastAbs,reports:t.reports}));
 function digestOf(start,rows){let d=start??"0";for(const x of rows)d=h2(d+"|"+JSON.stringify(x));return d}
 function die(seed,...parts){return 1+hash(seed+"|"+parts.join("|"))%POLICY.die}
-function seedOf(s){return "seed-"+hash(JSON.stringify(s.genesis??{})).toString(36)}
+function seedOf(s){return "seed-"+hash(JSON.stringify(s.genesis??{})).toString(36)+(s.dice?"-"+s.dice.toString(36):"")}
+// The campaign's dice are set at the start, before any roll, so only the seed needs to change.
+function reseed(r,s){ok(!r.log.length&&!r.trimmed,"Scouting has already begun");return {...r,seed:seedOf(s)}}
 function blank(s){return {schema:"EVS-recon-v1",policy:POLICY.id,seed:seedOf(s),postures:{},start:null,episodes:{},intel:{},log:[]}}
 function validate(s,r){
  ok(r&&r.schema==="EVS-recon-v1"&&r.policy===POLICY.id&&typeof r.seed==="string"&&r.seed.length>0&&r.seed.length<=100,"Invalid reconnaissance record");
@@ -2006,7 +2013,7 @@ function reports(w,faction){
 }
 // Reported size bands become one working number: the middle of the band ("more than" bands count half as much again).
 function sizeOf(x){if(Number.isSafeInteger(x.people))return x.people;const n=(x.size??"").match(/\d[\d,]*/g)?.map(v=>Number(v.replace(/,/g,"")))??[0];return /more than/.test(x.size)?n[0]*1.5:n.length>1?(n[0]+n[1])/2:n[0]}
-api={sizeOf,prime,POLICY,LEVELS,STANCES,blank,validate,profile,stance,timeline,month,startOf,posture,reports,rangeFor,bandOf,sizeBand,die,dist};
+api={sizeOf,prime,reseed,POLICY,LEVELS,STANCES,blank,validate,profile,stance,timeline,month,startOf,posture,reports,rangeFor,bandOf,sizeBand,die,dist};
 
 return api;
 })();

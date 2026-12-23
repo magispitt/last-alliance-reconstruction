@@ -37,7 +37,9 @@ const h2=t=>hash(t).toString(36)+hash("x"+t).toString(36);
 const checkOf=t=>h2(JSON.stringify({count:t.count,digest:t.digest,levels:t.levels,lastAbs:t.lastAbs,reports:t.reports}));
 function digestOf(start,rows){let d=start??"0";for(const x of rows)d=h2(d+"|"+JSON.stringify(x));return d}
 function die(seed,...parts){return 1+hash(seed+"|"+parts.join("|"))%POLICY.die}
-function seedOf(s){return "seed-"+hash(JSON.stringify(s.genesis??{})).toString(36)}
+function seedOf(s){return "seed-"+hash(JSON.stringify(s.genesis??{})).toString(36)+(s.dice?"-"+s.dice.toString(36):"")}
+// The campaign's dice are set at the start, before any roll, so only the seed needs to change.
+function reseed(r,s){ok(!r.log.length&&!r.trimmed,"Scouting has already begun");return {...r,seed:seedOf(s)}}
 function blank(s){return {schema:"EVS-recon-v1",policy:POLICY.id,seed:seedOf(s),postures:{},start:null,episodes:{},intel:{},log:[]}}
 function validate(s,r){
  ok(r&&r.schema==="EVS-recon-v1"&&r.policy===POLICY.id&&typeof r.seed==="string"&&r.seed.length>0&&r.seed.length<=100,"Invalid reconnaissance record");
@@ -196,4 +198,4 @@ function reports(w,faction){
 }
 // Reported size bands become one working number: the middle of the band ("more than" bands count half as much again).
 function sizeOf(x){if(Number.isSafeInteger(x.people))return x.people;const n=(x.size??"").match(/\d[\d,]*/g)?.map(v=>Number(v.replace(/,/g,"")))??[0];return /more than/.test(x.size)?n[0]*1.5:n.length>1?(n[0]+n[1])/2:n[0]}
-module.exports={sizeOf,prime,POLICY,LEVELS,STANCES,blank,validate,profile,stance,timeline,month,startOf,posture,reports,rangeFor,bandOf,sizeBand,die,dist};
+module.exports={sizeOf,prime,reseed,POLICY,LEVELS,STANCES,blank,validate,profile,stance,timeline,month,startOf,posture,reports,rangeFor,bandOf,sizeBand,die,dist};
