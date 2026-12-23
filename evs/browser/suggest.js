@@ -132,13 +132,13 @@ const stacks=list=>{const m=new Map();for(const a of list){const x=m.get(a.hex)?
 function campsOf(list){const out=[];for(const st of stacks(list)){const x=out.find(x=>C.distance(x.hex,st.hex)<=POLICY.campHexes);if(x){x.armies.push(...st.armies);x.ready+=st.ready;x.might+=st.might}else out.push({...st,armies:st.armies.slice()})}return out.sort((a,b)=>b.ready-a.ready||a.hex.localeCompare(b.hex))}
 // Rights a march there would need, and the state with them granted (never committed).
 function way(s,faction,from,to){
- const passage=O.passageOwners(s,faction,from,to),granted={...s,permissions:[...s.permissions.filter(p=>!(p.actor===faction&&passage.includes(p.owner))),...passage.map(o=>{const p=s.permissions.find(p=>p.actor===faction&&p.owner===o);return {...p,actor:faction,owner:o,transit:true,supply:!s.foodApart||!!p?.supply}})]};
+ const passage=O.passageOwners(s,faction,from,to),granted={...s,permissions:[...s.permissions.filter(p=>!(p.actor===faction&&passage.includes(p.owner))),...passage.map(o=>({...s.permissions.find(p=>p.actor===faction&&p.owner===o),actor:faction,owner:o,transit:true,supply:true}))]};
  const open=S().route(s,faction,from,to);if(open?.edges)return {passage:[],route:open};
  const r=S().route(granted,faction,from,to);return r?.edges?{passage,route:r}:null;
 }
 function draft(w,x){
  let cur=w;for(const owner of x.passage??[]){const prior=cur.state.permissions.find(p=>p.actor===x.faction&&p.owner===owner);
-  cur=E.order(cur,{kind:"permission",reason:"Suggested orders: passage",actor:x.faction,owner,transit:true,supply:!cur.state.foodApart||!!prior?.supply,...(prior?.construction?{construction:true}:{}),evidence:"Referee approved "+x.faction+"'s suggested march to "+x.to+" (ruling, not a negotiated agreement)"})}
+  cur=E.order(cur,{kind:"permission",reason:"Suggested orders: passage",actor:x.faction,owner,transit:true,supply:true,...(prior?.construction?{construction:true}:{}),evidence:"Referee approved "+x.faction+"'s suggested march to "+x.to+" (ruling, not a negotiated agreement)"})}
  if(x.kind==="take")return E.order(cur,x.order);
  if(x.kind==="withdraw"&&x.order)cur=E.order(cur,x.order);
  const freed=C.release(cur,x.ids);cur=freed.next;for(const n of L.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=L.cancelNetwork(cur,n.id);
@@ -278,7 +278,7 @@ function build(w,faction,names){
  // 3. Enemy settlements an army is standing in: besiege a fortress, take an open one.
  for(const st of stacks(free()))take(st);
  // 4. Hungry armies get a depot built behind them, or go back to food.
- const granted=o=>s.permissions.some(p=>p.actor===faction&&p.owner===o&&p.transit&&(p.supply||s.foodApart)),reach=s.trains?.haulage?Math.floor(s.trains.rangeKm*1000/s.trains.metresPerHex):0;
+ const granted=o=>s.permissions.some(p=>p.actor===faction&&p.owner===o&&p.transit&&p.supply),reach=s.trains?.haulage?Math.floor(s.trains.rangeKm*1000/s.trains.metresPerHex):0;
  const gaps=new Map(L.projectedRisk(w,all.map(a=>a.id)).map(r=>[r.id,r.gap]));
  for(const st of stacks(free().filter(a=>gaps.get(a.id)>0||!a.op&&a.g.stock<S().demand(s,a.g)*POLICY.foodDays&&!homes.some(d=>d.hex===a.hex)&&!S().trainSources(s,a.g).length))){
   // A depot already being built close by will feed them; otherwise one army of several can step back and build it.
@@ -314,15 +314,12 @@ function build(w,faction,names){
   // A supply road goes up step by step: each depot is built by an army that can get there on the food it carries,
   // the next ones once there is a depot to set out from.
   const build=(road,crew)=>{const from=[...homes.map(d=>d.hex)],steps=[];
-   // Where neutral food needs leave of its own, nobody feeds the builders on the way: the road then grows outward from
-   // home, and each depot has to be one that trains can already fill.
-   const filled=(a,hex)=>{if(!s.foodApart)return true;const o=L.outlook(w,[a.id],hex,{rights:road.rights,sites:[...steps.map(x=>x.hex),hex]});return !!o&&o.monthly>=o.need};
    for(const d of road.depots.slice().reverse()){const a=crew.filter(a=>!steps.some(x=>x.id===a.id)).map(a=>({a,r:from.some(h=>near(h,a.hex)<=2)&&way(s,faction,a.hex,d.hex)})).filter(x=>x.r).sort((x,y)=>x.r.route.cost-y.r.route.cost||x.a.ready-y.a.ready||x.a.id.localeCompare(y.a.id))[0];if(!a)continue;
-    const last=Math.min(...from.map(h=>near(h,d.hex))),days=a.r.route.cost*last/Math.max(1,near(a.a.hex,d.hex));if(Math.min(days,a.r.route.cost)<=POLICY.roadDays&&filled(a.a,d.hex))steps.push({...d,id:a.a.id,a:a.a,pass:a.r.passage})}
+    const last=Math.min(...from.map(h=>near(h,d.hex))),days=a.r.route.cost*last/Math.max(1,near(a.a.hex,d.hex));if(Math.min(days,a.r.route.cost)<=POLICY.roadDays)steps.push({...d,id:a.a.id,a:a.a,pass:a.r.passage})}
    // Too far for all of them: a depot on the way there comes first.
    if(!steps.length){const d=road.depots.at(-1),x=crew.map(a=>({a,r:from.some(h=>near(h,a.hex)<=2)&&way(s,faction,a.hex,d.hex)})).filter(x=>x.r&&x.r.route.path).sort((x,y)=>x.r.route.cost-y.r.route.cost||x.a.ready-y.a.ready||x.a.id.localeCompare(y.a.id))[0];if(!x)return false;
-    const path=x.r.route.path,each=x.r.route.cost/Math.max(1,path.length-1),taken=new Set(s.sites.map(d=>d.hex)),hex=path.filter(h=>!taken.has(h)&&landOf.get(h)&&s.rules.terrainCost[s.hexes.find(c=>c.id===h).terrain]!=null&&(rel(s,faction,landOf.get(h))!=="hostile"||s.forwardDepots)&&!shun.some(f=>near(f,h)<=2)&&Math.min(...from.map(f=>near(f,h)))*each<=POLICY.roadDays&&(!s.foodApart||Math.min(...from.map(f=>near(f,h)))<=s.rules.freightRange)).filter((h,i,a)=>!s.foodApart||i>=a.length-4&&filled(x.a,h)).at(-1);
-    if(!hex||Math.min(...from.map(f=>near(f,hex)))<4)return false;steps.push({hex,owner:s.foodApart||rel(s,faction,landOf.get(hex))==="hostile"?faction:landOf.get(hex),id:x.a.id,a:x.a,pass:x.r.passage});road={...road,depots:[...road.depots,{hex}]}}
+    const path=x.r.route.path,each=x.r.route.cost/Math.max(1,path.length-1),taken=new Set(s.sites.map(d=>d.hex)),hex=path.filter(h=>!taken.has(h)&&landOf.get(h)&&s.rules.terrainCost[s.hexes.find(c=>c.id===h).terrain]!=null&&(rel(s,faction,landOf.get(h))!=="hostile"||s.forwardDepots)&&!shun.some(f=>near(f,h)<=2)&&Math.min(...from.map(f=>near(f,h)))*each<=POLICY.roadDays).at(-1);
+    if(!hex||Math.min(...from.map(f=>near(f,hex)))<4)return false;steps.push({hex,owner:rel(s,faction,landOf.get(hex))==="hostile"?faction:landOf.get(hex),id:x.a.id,a:x.a,pass:x.r.passage});road={...road,depots:[...road.depots,{hex}]}}
    const hands=steps.map(x=>x.a),rest=road.depots.length-steps.length;
    push({kind:"road",key:"road:"+steps.map(d=>d.hex).join("+"),ids:hands.map(a=>a.id),to:steps.at(-1).hex,bases:steps.map(({a,pass,...d})=>d),passage:[...new Set([...road.rights,...steps.flatMap(d=>[d.owner,...d.pass])])].filter(o=>o!==faction&&!granted(o)),name:ROAD+"toward "+names.place(goalNow),title:"Build a supply road toward "+names.place(goalNow),why:who(hands)+" ("+troops(hands)+(hands.length>1?") go":") goes")+" ahead to build and guard "+(steps.length>1?"depots":"a depot")+" at "+steps.map(d=>names.place(d.hex)).join(", ")+(rest?". "+(rest===1?"One more follows":rest+" more follow")+" further on":"")+". Without the road the main force would go hungry on the way or once it is there. With it, it can be fed there "+lasts(road.outlook)+"."});return true};
   // Whether troops can march from one place to another in a few months, so that they count as one force.

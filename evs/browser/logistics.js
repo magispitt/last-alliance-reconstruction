@@ -52,17 +52,16 @@ function index(s){if(indexMemo?.has(s))return indexMemo.get(s);
  const {place,activeGroups}=dem;
  for(let g of s.groups){let a=groupsAt.get(g.hex)??[];a.push(g);groupsAt.set(g.hex,a);if(activeGroups.has(g.id)){let a=occupied.get(g.hex)??[];a.push(g.owner);occupied.set(g.hex,a)}}
  const rels=new Map();for(let r of s.relations){rels.set(r.a+"|"+r.b,r.kind);rels.set(r.b+"|"+r.a,r.kind)}
- const permits=new Set(s.permissions.filter(p=>p.supply).map(p=>p.actor+"|"+p.owner)),crossers=new Set(s.permissions.filter(p=>p.supply||s.foodApart&&p.transit).map(p=>p.actor+"|"+p.owner)),builders=new Set(s.permissions.filter(p=>p.construction&&p.transit&&(p.supply||s.foodApart)).map(p=>p.actor+"|"+p.owner)),relation=(a,b)=>a===b?"allied":rels.get(a+"|"+b)??"neutral";
+ const permits=new Set(s.permissions.filter(p=>p.supply).map(p=>p.actor+"|"+p.owner)),builders=new Set(s.permissions.filter(p=>p.construction&&p.transit&&p.supply).map(p=>p.actor+"|"+p.owner)),relation=(a,b)=>a===b?"allied":rels.get(a+"|"+b)??"neutral";
  const friendly=(a,b)=>b!==null&&b!==undefined&&(relation(a,b)==="allied"||relation(a,b)!=="hostile"&&permits.has(a+"|"+b));
- const crosses=(a,b)=>friendly(a,b)||b!=null&&relation(a,b)!=="hostile"&&crossers.has(a+"|"+b);
  const enemyLand=(a,b)=>!!s.forwardDepots&&(b==null||relation(a,b)==="hostile");
  const canBuild=(a,b)=>a===b||enemyLand(a,b)||b!=null&&relation(a,b)!=="hostile"&&builders.has(a+"|"+b);
  const clear=(a,k)=>!sieges.has(k)&&!(occupied.get(k)??[]).some(b=>relation(a,b)==="hostile");
  // The land owner's own armies must not stand there either, unless the builder is at war with them (forward depot).
  const landClear=(a,k)=>{const o=hex.get(k)?.owner;return o==null||relation(a,o)==="hostile"||clear(o,k)};
- const pass=(a,h)=>h&&s.rules.terrainCost[h.terrain]!=null&&crosses(a,h.owner)&&clear(a,h.id);
+ const pass=(a,h)=>h&&s.rules.terrainCost[h.terrain]!=null&&friendly(a,h.owner)&&clear(a,h.id);
  const gDem=g=>place.get("group:"+g.id)??0,dDem=d=>place.get("site:"+d.id)??0;
- let result={hex,sites,byId,blocked,sieges,occupied,groupsAt,groupById,siteOrder,near:new Map(),relation,friendly,crosses,canBuild,clear,landClear,pass,gDem,dDem};if(indexMemo)indexMemo.set(s,result);return result
+ let result={hex,sites,byId,blocked,sieges,occupied,groupsAt,groupById,siteOrder,near:new Map(),relation,friendly,canBuild,clear,landClear,pass,gDem,dDem};if(indexMemo)indexMemo.set(s,result);return result
 }
 // Trees are scoped to one synchronous calculation. Capacity-aware trees are
 // tied to a state snapshot; fresh nominal trees may be shared across stock-only
@@ -71,7 +70,7 @@ function index(s){if(indexMemo?.has(s))return indexMemo.get(s);
 // to it, so months and armies that agree on those share it (freeTrees, newest signatures kept).
 const freeTrees=new WeakMap(),nearHexes=new WeakMap(),FREE_TREES=1200;
 function neighbours(s,z,h){let m=nearHexes.get(s.hexes);if(!m)nearHexes.set(s.hexes,m=new Map());let a=m.get(h.id);if(!a)m.set(h.id,a=dirs.map(([dq,dr])=>z.hex.get((h.q+dq)+","+(h.r+dr))).filter(Boolean));return a}
-function passKey(s,z,owner){z.passKeys??=new Map();let k=z.passKeys.get(owner);if(k===undefined){const friends=[...new Set([owner,...s.factions])].filter(f=>z.crosses(owner,f)),closed=[...new Set([...z.sieges,...z.occupied.keys()])].filter(h=>h&&!z.clear(owner,h)).sort();z.passKeys.set(owner,k=JSON.stringify([s.rules.terrainCost,s.blocked,friends,closed]))}return k}
+function passKey(s,z,owner){z.passKeys??=new Map();let k=z.passKeys.get(owner);if(k===undefined){const friends=[...new Set([owner,...s.factions])].filter(f=>z.friendly(owner,f)),closed=[...new Set([...z.sieges,...z.occupied.keys()])].filter(h=>h&&!z.clear(owner,h)).sort();z.passKeys.set(owner,k=JSON.stringify([s.rules.terrainCost,s.blocked,friends,closed]))}return k}
 function bfs(s,z,owner,origin,min=1,range=s.rules.freightRange,fresh=false){
  if(!bfsMemo)return bfsNow(s,z,owner,origin,min,range,fresh);
  if(S().trustedImmutable(s.hexes)&&s.rules.edgeFreight>=min){
@@ -901,8 +900,8 @@ function depotGround(s,faction,avoid=[]){
 const OUTLOOK_MONTHS=24;
 function outlook(w,ids,hex,{rights=[],site=null,sites=site?[site]:[]}={}){
  const s=w.state,gs=ids.map(id=>by(s.groups,id)).filter(Boolean),g=gs[0];if(!g)return null;const T=s.trains,mine=new Set(ids),hostile=o=>rel(s,g.owner,o)==="hostile",md=s.rules.monthDays;
- const permissions=[...s.permissions.filter(p=>!(p.actor===g.owner&&rights.includes(p.owner))),...rights.map(owner=>({actor:g.owner,owner,transit:true,supply:!s.foodApart||supply(s,g.owner,owner)}))];
- const view={...s,permissions,groups:s.groups.filter(a=>!hostile(a.owner)),sites:sites.length?[...s.sites,...sites.map((hex,i)=>({id:"planned-depot"+(i||""),hex,owner:(o=>o===null||hostile(o)||s.foodApart?g.owner:o)(by(s.hexes,hex).owner),stock:0,capacity:1,production:0,fort:0}))]:s.sites};
+ const permissions=[...s.permissions.filter(p=>!(p.actor===g.owner&&rights.includes(p.owner))),...rights.map(owner=>({actor:g.owner,owner,transit:true,supply:true}))];
+ const view={...s,permissions,groups:s.groups.filter(a=>!hostile(a.owner)),sites:sites.length?[...s.sites,...sites.map((hex,i)=>({id:"planned-depot"+(i||""),hex,owner:(o=>o===null||hostile(o)?g.owner:o)(by(s.hexes,hex).owner),stock:0,capacity:1,production:0,fort:0}))]:s.sites};
  const need=sum(gs,a=>S().demand(s,a))*md,sources=T?.rangeKm?S().trainSources(view,{...g,hex}):s.sites.filter(d=>d.hex===hex&&supply(view,g.owner,d.owner)).map(d=>({site:d.id,hexes:0})),own=new Map(),from=new Map();
  for(const x of sources){const d=by(s.sites,x.site),keep=T?Math.max(0,1e8-T.lossPermillePer100km*x.hexes*T.metresPerHex)/1e8:1;if(!d||!keep)continue;const o=own.get(d.owner)??{stock:0,production:0,got:0,gotStock:0};o.stock+=d.stock;o.production+=d.production??0;o.got+=(d.production??0)*keep;o.gotStock+=d.stock*keep;own.set(d.owner,o)}
  let monthly=0,stock=0;for(const [owner,o] of own){const eat=sum(s.groups.filter(a=>a.owner===owner&&!mine.has(a.id)),a=>S().demand(s,a))*md,left=o.production?Math.max(0,1-eat/o.production):0;const m=o.got*left;monthly+=m;stock+=o.gotStock;if(m||o.gotStock)from.set(owner,m)}
@@ -918,7 +917,7 @@ function supplyBase(w,ids,to,{path=[],rights=[],from=null,minMonths=3,avoid=[]}=
  const cells=s.hexes.filter(h=>h.id!==to&&C.distance(h.id,to)<=reach&&s.rules.terrainCost[h.terrain]!=null&&!sites.has(h.id)&&ground(h)!==null).map(h=>({h,keeper:ground(h),off:near(h.id),d:C.distance(h.id,to)})).sort((a,b)=>a.off-b.off||b.d-a.d||a.h.id.localeCompare(b.h.id)).slice(0,10);if(!cells.length)return null;
  let best=null;
  for(const c of cells){
-  const around=s.foodApart?[]:[...new Set(s.sites.filter(d=>!shy(d.owner)&&d.owner!==g.owner&&rel(s,g.owner,d.owner)!=="allied"&&C.distance(d.hex,c.h.id)<=s.rules.freightRange&&(d.production??0)>0).map(d=>d.owner))],base=[...new Set([...rights,...(c.keeper===g.owner?[]:[c.keeper])])];
+  const around=[...new Set(s.sites.filter(d=>!shy(d.owner)&&d.owner!==g.owner&&rel(s,g.owner,d.owner)!=="allied"&&C.distance(d.hex,c.h.id)<=s.rules.freightRange&&(d.production??0)>0).map(d=>d.owner))],base=[...new Set([...rights,...(c.keeper===g.owner?[]:[c.keeper])])];
   let give=base,o=outlook(w,ids,to,{rights:give,site:c.h.id});
   for(let k=0;k<3&&o.months<OUTLOOK_MONTHS;k++){let pick=null;for(const f of around.filter(f=>!give.includes(f)&&!supply(s,g.owner,f))){const v=outlook(w,ids,to,{rights:[...give,f],site:c.h.id});if(v.months>(pick?.v??o).months)pick={f,v}}if(!pick)break;give=[...give,pick.f];o=pick.v}
   if(o.months<minMonths)continue;const open=[...new Set([...give,...O.passageOwners(s,g.owner,start,c.h.id)])],granted={...s,permissions:[...s.permissions.filter(p=>!(p.actor===g.owner&&open.includes(p.owner))),...open.map(owner=>({actor:g.owner,owner,transit:true,supply:true}))]},r=S().route(granted,g.owner,start,c.h.id);if(!r?.edges)continue;
@@ -936,7 +935,7 @@ function supplyRoad(w,ids,to,{path=[],rights=[],from=null,way=null,most=5,planne
  const ground=depotGround(s,g.owner,avoid),keepers=new Map(),keeper=h=>{if(!keepers.has(h.id))keepers.set(h.id,ground(h));return keepers.get(h.id)};
  const start=from??g.hex,ix=new Map(s.hexes.map(h=>[h.id,h])),taken=new Set(s.sites.map(d=>d.hex)),fit=h=>h.id!==to&&!planned.includes(h.id)&&s.rules.terrainCost[h.terrain]!=null&&!taken.has(h.id)&&keeper(h)!==null,line=path.map(id=>ix.get(id)),good=(a,b)=>!b||a.monthly>b.monthly||a.monthly===b.monthly&&a.stock>b.stock;
  // Neighbours with food to spare close to a set of places.
- const givers=hexes=>s.foodApart?[]:[...new Set(s.sites.filter(d=>(d.production??0)>0&&d.owner!==g.owner&&!shy(d.owner)&&rel(s,g.owner,d.owner)!=="allied"&&!supply(s,g.owner,d.owner)&&hexes.some(h=>C.distance(h,d.hex)<=leg)).map(d=>d.owner))];
+ const givers=hexes=>[...new Set(s.sites.filter(d=>(d.production??0)>0&&d.owner!==g.owner&&!shy(d.owner)&&rel(s,g.owner,d.owner)!=="allied"&&!supply(s,g.owner,d.owner)&&hexes.some(h=>C.distance(h,d.hex)<=leg)).map(d=>d.owner))];
  const ask=(sites,give)=>{let o=outlook(w,ids,to,{rights:give,sites});for(let k=0;k<4&&o.months<OUTLOOK_MONTHS;k++){let pick=null;for(const f of givers(sites).filter(f=>!give.includes(f))){const v=outlook(w,ids,to,{rights:[...give,f],sites});if(good(v,pick?.v??o))pick={f,v}}if(!pick)break;give=[...give,pick.f];o=pick.v}return {o,give}};
  let depots=planned.slice(),give=rights.slice(),o=outlook(w,ids,to,{rights:give,sites:depots}),best={depots,give,o};
  for(let k=0;k<most&&o.months<OUTLOOK_MONTHS;k++){
@@ -945,8 +944,6 @@ function supplyRoad(w,ids,to,{path=[],rights=[],from=null,way=null,most=5,planne
   for(const h of s.hexes){const d=C.distance(h.id,back);if(d>far||d<2||!fit(h)||k&&C.distance(h.id,to)<=C.distance(back,to))continue;const off=Math.min(...line.map(p=>C.distance(p.id,h.id)));if(off<=(k?3:reach))cells.push({h,score:C.distance(h.id,start)+off})}
   cells.sort((a,b)=>a.score-b.score||a.h.id.localeCompare(b.h.id));let pick=null;
   for(const c of cells.slice(0,6)){const x=ask([...depots,c.h.id],[...new Set([...give,...(keeper(c.h)===g.owner?[]:[keeper(c.h)])])]);if(good(x.o,pick?.o))pick={...x,hex:c.h.id}}
-  // Where neutral food needs leave of its own, nothing may come through until the road reaches the first store that may be used.
-  if(!pick&&s.foodApart&&cells.length){const h=cells[0].h;pick={...ask([...depots,h.id],[...new Set([...give,...(keeper(h)===g.owner?[]:[keeper(h)])])]),hex:h.id}}
   if(!pick)break;depots=[...depots,pick.hex];give=pick.give;o=pick.o;if(good(o,best.o))best={depots,give,o};
  }
  // Then the way there. The force starts with what it can carry and refills at each month's end from what trains bring;
@@ -971,8 +968,8 @@ function supplyRoad(w,ids,to,{path=[],rights=[],from=null,way=null,most=5,planne
 // The planner starts the work when the army gets there; the army then stays and is fed from it.
 function sendBuilder(w,{id,ids=[id],hex,rights=[],name,transportEvidence,evidence,suggested}){
  let cur=w;const faction=by(w.state.groups,ids[0]).owner,owner=by(w.state.hexes,hex).owner;
- for(const o of new Set([...rights,owner])){if(o===faction||o===null||rel(w.state,faction,o)==="hostile")continue;const p=cur.state.permissions.find(p=>p.actor===faction&&p.owner===o),construction=o===owner||!!p?.construction;const food=!w.state.foodApart||!!p?.supply;if(p?.transit&&!!p.supply===food&&!!p.construction===construction)continue;
-  cur=E.order(cur,{kind:"permission",reason:"Supply depot at "+hex,actor:faction,owner:o,transit:true,supply:food,...(construction?{construction:true}:{}),evidence})}
+ for(const o of new Set([...rights,owner])){if(o===faction||o===null||rel(w.state,faction,o)==="hostile")continue;const p=cur.state.permissions.find(p=>p.actor===faction&&p.owner===o),construction=o===owner||!!p?.construction;if(p?.transit&&p.supply&&!!p.construction===construction)continue;
+  cur=E.order(cur,{kind:"permission",reason:"Supply depot at "+hex,actor:faction,owner:o,transit:true,supply:true,...(construction?{construction:true}:{}),evidence})}
  return C.add(cur,{name,kind:"reinforce",ids,target:{type:"hex",id:hex},radius:0,autoLoad:true,base:true,suggested,transportEvidence})
 }
 // P03 M1 gate fixes. Live obligations a donor depot already owes: active recurring freight policies sent
