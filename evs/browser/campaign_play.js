@@ -70,8 +70,10 @@ function rulingUnbroken(s,r){
 // A contact whose hostile formations all fought a battle here that is now settled: the same encounter,
 // already resolved. It needs an after-the-battle decision, not a second automatic stop as a new contact.
 // Armies that have marched since that battle have come back for another.
+// Armies there with no enemy among the others are bystanders: they take no part in the meeting.
+function involved(s,c){const gs=c.groups.map(id=>by(s.groups,id)).filter(Boolean);return gs.filter(g=>gs.some(x=>S().relation(s,g.owner,x.owner)==="hostile")).map(g=>g.id)}
 function settledAt(w,c){
- const gs=new Set(c.groups),x=[...(w.state.engagements??[])].reverse().find(x=>x.hex===c.hex&&x.status==="settled"&&[...gs].every(id=>x.groups.includes(id)));if(!x)return null;
+ const gs=new Set(involved(w.state,c)),x=[...(w.state.engagements??[])].reverse().find(x=>x.hex===c.hex&&x.status==="settled"&&[...gs].every(id=>x.groups.includes(id)));if(!x)return null;
  const es=w.state.events;for(let i=es.length-1;i>=0;i--){if(es[i].kind==="settle"&&es[i].battleId===x.id)return x;if(["march","retreat"].includes(es[i].kind)&&gs.has(es[i].group))return null}
  return x;
 }
@@ -621,18 +623,28 @@ function summary(w,r){
  if(r.advanced)lines.push("",root.EVSOrders.summarize(w,r.next));return lines.join("\n");
 }
 function date(s,turn){const a=s.genesis.calendarStart;if(!a)return `turn ${turn}`;const i=a.month-1+turn;return `${["January","February","March","April","May","June","July","August","September","October","November","December"][i%12]} ${a.era??"S.A."} ${a.year+Math.floor(i/12)}`;}
+function partedElsewhere(w,met,id){
+ for(const back of [undefined,0,1])try{
+  let next=settleEncounter(w,met.hex,{override:{id:"no-battle"},reason:"Forecast: a battle elsewhere",...(back===undefined?{}:{back})}).next;
+  for(const o of C.data(next).operations.filter(o=>o.id!==id&&!o.paused&&o.members.some(m=>met.groups.includes(m.id))))next=C.pause(next,o.id,true);
+  // Whoever is left before enemy walls besieges them, as the month's end asks.
+  for(const d of next.state.sites.filter(d=>d.hex===met.hex&&!next.state.sieges.some(z=>z.site===d.id&&z.status==="active"))){const g=next.state.groups.find(g=>g.hex===d.hex&&S().present(next.state,g)&&S().relation(next.state,g.owner,d.owner)==="hostile");
+   if(g&&d.fort>0)next=E.order(next,{kind:"siege",group:g.id,site:d.id,siege:"siege-"+(next.state.events.length+1),reason:"Forecast: a siege elsewhere"})}
+  return next}catch{}
+ return null;
+}
 // Forecast with exactly the same physical orders as a real campaign advance.
 // Never return the simulated workspace as the proposed commit. Time/batch
 // bounds are uncertainty, not evidence that an objective is impossible.
 function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=30000}={}){
  editable(w);const initial=w.state,o=by(C.data(w).operations,id);assert(o&&!o.paused&&(o.kind!=="mobilize"||o.deployment),"Choose an active movement or reserve expedition operation");
- let cur=w,previews=0,reason=null,outcome="limit",last=null,construction=[],freight=0,marches=0;const arrival=new Map(),start=Date.now(),initialSites=new Set(initial.sites.map(d=>d.id));
+ let cur=w,previews=0,reason=null,outcome="limit",last=null,construction=[],freight=0,marches=0,elsewhere=0;const arrival=new Map(),start=Date.now(),initialSites=new Set(initial.sites.map(d=>d.id));
  // Armies that would go hungry with or without this order do not count against it; the order must feed its own
  // armies and may not take food from anyone who would otherwise be fed.
  let base=null,stuck=false;const already=new Set(),mine=new Set(o.members.map(m=>m.id));
  function hungryAnyway(){
   base??=C.pause(w,id,true);
-  while(!stuck&&base.state.turn<=cur.state.turn&&Date.now()-start<maxMs){const r=advance(base,{budget,allowShort:true});for(const x of r.risk)already.add(x.id);stuck=r.next===base||!!r.contact||!r.advanced&&!r.spotted?.length;base=r.next}
+  while(!stuck&&base.state.turn<=cur.state.turn&&Date.now()-start<maxMs){const r=advance(base,{budget,allowShort:true});for(const x of r.risk)already.add(x.id);const met=r.contact??r.settled,calm=met&&partedElsewhere(r.next,met,id);if(calm){base=calm;continue}stuck=r.next===base||!!r.contact||!r.advanced&&!r.spotted?.length;base=r.next}
   return last.risk.length>0&&last.risk.every(x=>!mine.has(x.id)&&already.has(x.id))
  }
  function observe(){const p=status(cur,by(C.data(cur).operations,id));for(const r of p.rows){if(r.arrived&&!arrival.has(r.id))arrival.set(r.id,date(cur.state,cur.state.turn));if(!r.arrived)arrival.delete(r.id);}return p;}
@@ -645,6 +657,9 @@ function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=30000}={}){
   cur=last.next;
   for(const e of cur.state.events.slice(prev.state.events.length)){if(e.kind==="freight")freight++;if(e.kind==="march")marches++;}
   for(const d of cur.state.sites)if(!initialSites.has(d.id)){initialSites.add(d.id);construction.push({hex:d.hex,owner:d.owner,date:date(initial,prev.state.turn)});}
+  // A battle elsewhere, between others, says nothing about this march. In the forecast alone they part without fighting.
+  const met=last.contact??last.settled;
+  if(met&&!o.members.some(m=>by(cur.state.groups,m.id)?.hex===met.hex)){const calm=partedElsewhere(cur,met,id);if(calm){cur=calm;elsewhere++;continue}}
   if(last.contact){outcome=o.kind==="attack"&&o.members.some(m=>by(cur.state.groups,m.id)?.hex===last.contact.hex)?"contact":"blocked";reason=last.stopReason;break;}
   if(last.spotted?.length&&!last.contact)continue; // a sighting pauses play for a decision; the forecast assumes no change of orders
   if(last.advanced){p=observe();if(complete(p)){outcome="arrived";break;}}
@@ -657,6 +672,7 @@ function forecast(w,id,{budget=120,months=12,maxPreviews=48,maxMs=30000}={}){
  const timeline=marchTimeline(initial,cur.state),md=initial.rules.monthDays;
  for(const r of rows){const x=timeline.get(r.id);if(!x)continue;r.departure=date(initial,x.departTurn);r.departureDay=x.departDay;if(r.paidArrival){r.arrivalTurn=x.lastTurn;r.arrivalDay=x.lastDay;r.arrivalDate=date(initial,x.lastTurn);r.elapsedDays=(x.lastTurn-initial.turn)*md+x.lastDay}}
  const uncertainties=["Assumes no new orders, diplomacy changes or battles beyond those simulated; battle outcomes are not predicted.","Freight and construction are resolved month by month; march days within a month follow the shared calendar."];
+ if(elsewhere)uncertainties.push("Battles between other armies on the way were left out of the calculation.");
  if(outcome==="limit")uncertainties.unshift("The forecast stopped at its limit before every formation arrived.");
  const supplyPlan=outcome==="blocked"||outcome==="limit"?whatItTakes(initial,o):null;
  return {outcome,reason,paidMonths,date:date(cur.state,cur.state.turn),rows,construction,freight,marches,previews,mobilized,issues:last?.issues??[],risk:last?.risk??[],uncertainties,supplyPlan};
@@ -748,5 +764,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

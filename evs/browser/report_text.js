@@ -74,7 +74,7 @@ function sightings(a,b,model,quiet,told){
   return "Spotted by "+short(x.observer)+": "+(xs.length>1?xs.length+" "+short(x.owner)+" forces, the first ":x.level>=2?n.army(x.target)+" ":"one "+short(x.owner)+" force of "+r.size.replace("-"," to ")+" people ")+at+"."}),"sighting");
 }
 function meetings(b,model,only=null){
- const n=names(b,model),s=b.state,out=[];for(const c of root.EVSPlay?.contacts?.(b)??E.context().S.contacts(s)){if(only&&c.hex!==only)continue;const gs=s.groups.filter(g=>g.hex===c.hex&&c.groups.includes(g.id)&&present(s,g));out.push([c.hex,gs.map(g=>g.id)])}
+ const n=names(b,model),s=b.state,out=[];for(const c of root.EVSPlay?.contacts?.(b)??E.context().S.contacts(s)){if(only&&c.hex!==only)continue;const at=root.EVSPlay?.involved?.(s,c)??c.groups,gs=s.groups.filter(g=>g.hex===c.hex&&at.includes(g.id)&&present(s,g));out.push([c.hex,gs.map(g=>g.id)])}
  const by=new Map();for(const [h,ids] of out)by.set(h,new Set([...(by.get(h)??[]),...ids]));return [...by].map(([h,ids])=>group([...ids].map(n.army))+" have met at "+n.place(h)+".");
 }
 function hungry(b,model,was,quiet){const n=names(b,model),old=new Set(was.state.groups.filter(g=>g.lastSupply?.deficit>0).map(g=>g.id)),ids=b.state.groups.filter(g=>g.lastSupply?.deficit>0&&!old.has(g.id)&&!quiet.has(g.owner)).map(g=>g.id);return ids.length?[some(ids,n.army)+" went short of food."]:[]}

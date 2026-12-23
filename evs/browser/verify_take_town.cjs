@@ -27,4 +27,8 @@ t("armies of one people back off together, and not to where an earlier retreat c
  const met=put(w,{[FOE]:NEAR}),side=x=>P.encounter(x,group(x,IDS[0]).hex).sides.find(s=>s.owners.includes(A)).side,back=x=>P.settleEncounter(x,group(x,IDS[0]).hex,{override:{id:"no-battle"},reason:"test",back:side(x)}).next;
  const one=back(met),first=group(one,IDS[0]).hex;assert.notEqual(first,NEAR);assert.equal(group(one,IDS[1]).hex,first);
  const two=back(put(one,{[FOE]:first})),second=group(two,IDS[0]).hex;assert.equal(group(two,IDS[1]).hex,second);assert.ok(![NEAR,first].includes(second),"went back towards "+second)});
+t("a neutral army standing by is not part of the meeting",()=>{
+ const other=w.state.groups.find(g=>g.owner==="Eregion").id,x=put(w,{[FOE]:NEAR,[other]:NEAR}),c=E.context().S.contacts(x.state)[0];
+ assert.ok(c.groups.includes(other));assert.deepEqual([...P.involved(x.state,c)].sort(),[...IDS,FOE].sort());
+ const told=root.EVSReport.run(w,{next:x,event:{kind:"contact",hex:NEAR},contact:{hex:NEAR,groups:c.groups},months:0,monthly:[],to:"April"});assert.match(told,/have met at/);assert.doesNotMatch(told.split("\n").find(l=>/have met at/.test(l)),/Eregion/)});
 console.log(n+" town and retreat checks passed");
