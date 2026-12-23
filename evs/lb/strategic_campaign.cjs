@@ -22,7 +22,10 @@ function screenMap(csv){
 }
 function relation(s,a,b){if(a===b)return "allied";return s.relations.find(x=>x.a===a&&x.b===b||x.a===b&&x.b===a)?.kind??"neutral"}
 // Construction is a separate, explicit and revocable grant; owner retains the depot.
-function constructionFriend(s,actor,owner){return actor===owner||owner!==null&&!hostile(s,actor,owner)&&s.permissions.some(p=>p.actor===actor&&p.owner===owner&&p.transit&&p.supply&&p.construction===true)}
+// Forward depots (owner idea 2026-12-23, journalled setting): an army may also build a depot on enemy land it stands on,
+// and so occupies that hex. Neutral land still needs its owner's construction rights.
+const forwardOnEnemy=(s,actor,owner)=>!!s.forwardDepots&&(owner===null||hostile(s,actor,owner));
+function constructionFriend(s,actor,owner){return actor===owner||forwardOnEnemy(s,actor,owner)||owner!==null&&!hostile(s,actor,owner)&&s.permissions.some(p=>p.actor===actor&&p.owner===owner&&p.transit&&p.supply&&p.construction===true)}
 const hostile=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="hostile";
 const friendly=(s,a,b)=>a!==null&&b!==null&&relation(s,a,b)==="allied";
 // Explicit neutral supply access permits manual transfers; automatic monthly draws remain allied-only.
@@ -217,7 +220,7 @@ const trustedFrozen=new WeakSet();
 function deepFreeze(o){if(o&&typeof o==="object"&&!trustedFrozen.has(o)){let leaf=true;for(const k in o){const v=o[k];if(v&&typeof v==="object"){leaf=false;deepFreeze(v)}}if(leaf&&Object.isFrozen(o))return o;Object.freeze(o);if(!leaf||Array.isArray(o))trustedFrozen.add(o)}return o}
 function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);deepFreeze(y);trustedFrozen.add(y);return y}
 // The historical journal is append-only. Share only copied, recursively frozen event objects; the array is always new and the input remains untouched.
-function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)?cp(s.hexes):frozenCopy(s.hexes);return t}
+function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)||e.kind==="depot"&&s.forwardDepots?cp(s.hexes):frozenCopy(s.hexes);return t}
 // The roster a completed order holds was deep-copied by the roster engine inside this call, so no caller owns it yet: freeze it in place once
 // rather than deep-copying it again at the start of every later order (that repeated copy made long journal replays quadratic).
 function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);if(t.roster!==s.roster&&light){for(const x of [t.roster,t.roster.lots,t.roster.cohorts])trustedFrozen.add(x);return t}if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
@@ -332,8 +335,9 @@ function applyOrder(s,ledger,refs,e){
   for(let p of [e.from,e.to])if(p.startsWith("group:"))getG(p.slice(6));relocate(e.moves,e.from,e.to,a.owner,["ready","regrouping","wounded","damaged","disabled"]);break
  }
  case "depot":{
-  live();let g=getG(e.group),h=H(t,g.hex);ok(constructionFriend(t,g.owner,h.owner)&&!localControl(t,g)&&!t.groups.some(a=>a.hex===h.id&&hostile(t,h.owner,a.owner)&&present(t,a))&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex and explicit foreign construction rights");
+  live();let g=getG(e.group),h=H(t,g.hex);const enemyLand=forwardOnEnemy(t,g.owner,h.owner);ok(constructionFriend(t,g.owner,h.owner)&&!localControl(t,g)&&!t.groups.some(a=>a.hex===h.id&&hostile(t,enemyLand?g.owner:h.owner,a.owner)&&present(t,a))&&(!enemyLand||combatReady(t,g))&&present(t,g)&&txt(e.site)&&!D(t,e.site)&&!t.sites.some(d=>d.hex===h.id)&&pos(e.capacity)&&txt(e.evidence),"forward depot requires clear controlled hex and explicit foreign construction rights");
   if(t.military)Military.payConstruction(t,g.owner,e.capacity,(d,owner)=>activeSite(t,d,owner));
+  if(enemyLand)h.owner=g.owner;
   let d={id:e.site,hex:h.id,owner:h.owner,stock:0,capacity:e.capacity,production:0,recruitCap:0,recruited:0,fort:0};t.sites.push(d);if(e.stock)stockTransfer(g,d,e.stock);break
  }
  case "disband":{
@@ -405,6 +409,16 @@ function applyOrder(s,ledger,refs,e){
   applyResource(t,{kind:"freight",from:a.id,to:b.id,quantity:e.quantity,path:e.path},resourceContext(t));break
  }
  // The share of its output a captured settlement gives its new owner (economic_allocation_p02e.cjs).
+ // Forward depots setting: on for new campaigns, off (absent) in older ones until the referee turns it on.
+ case "forward-depots":{
+  live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
+  if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break
+ }
+ // An enemy army at an undefended supply depot (no walls, no town) may burn its stores instead of taking them.
+ case "burn-depot":{
+  live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&combatReady(t,g)&&hostile(t,g.owner,d.owner)&&!d.fort&&!d.production&&!d.recruitCap&&txt(e.evidence)&&!t.groups.some(x=>x.hex===d.hex&&present(t,x)&&hostile(t,g.owner,x.owner)),"only an undefended supply depot can be burnt");
+  t.food.discarded+=d.stock;d.stock=0;break
+ }
  case "captured-output":{
   live();ok(t.military&&e.policy===Military.CAPTURED_POLICY&&nat(e.permille)&&e.permille<=1000&&txt(e.evidence),"captured settlement output needs an opening with settlement accounts, a share of 0-1000 per thousand and the owner's decision");
   Military.setCaptured(t,e.permille);break
