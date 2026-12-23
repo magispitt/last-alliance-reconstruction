@@ -84,8 +84,11 @@ function tree(s,g,z){
 }
 function timing(s,g,path,cost){let mp=g.spent,md=g.marchDays,days=0,months=0;for(let i=1;i<path.length;i++){let n=cost(path[i-1],path[i]);if(mp+n>s.rules.movement||md+n>s.rules.monthDays){days+=s.rules.monthDays-md;mp=0;md=0;months++}days+=n;mp+=n;md+=n}return {days,months,rest:s.rules.monthDays-md}}
 function localDepot(s,g){let d=s.sites.find(d=>d.hex===g.hex&&d.stock>0&&supply(s,g.owner,d.owner)&&!S().contacts(s).some(c=>c.hex===g.hex)&&!s.sieges.some(z=>z.site===d.id&&z.status==="active"&&d.owner!==g.owner));return d}
+function gotAway(s,id){for(let i=s.events.length-1;i>=0;i--){const e=s.events[i];if(e.kind==="end-month")return false;if(e.kind==="retreat"&&e.group===id)return true}return false}
 function fullPath(s,g,o){
  let target=targetHex(s,o),z=O.accessDiagnostic(s,g.owner);if(!target||!z.ix.has(target))return {problem:"Objective or reinforcement army no longer exists"};
+ // An enemy army that got away after a meeting stays out of reach until next month: a chase catches it once a month.
+ if(o.kind==="attack"&&o.target.type==="group"&&g.hex!==target&&gotAway(s,o.target.id))return {problem:"The enemy army got away this month. The chase goes on next month.",target};
  const block=blockedGroup(s,g,z);if(block&&o.kind!=="withdraw")return {problem:block,contact:true,target};
  // anywhere: a pursuit that goes on when the enemy crosses a third people's land (set by suggested orders).
  // A hostile army may be attacked wherever it stands; entering a third country still needs passage (z.denied).

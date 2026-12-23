@@ -1207,7 +1207,9 @@ const defended=(s,d)=>siteLots(s,d.id).some(l=>l.owner===d.owner&&l.status==="re
 function present(s,g){return groupLots(s,g.id).some(l=>aboard(l)&&l.status!=="captured")}
 function combatReady(s,g){return groupLots(s,g.id).some(l=>{let c=C(s,l.cohortId);return l.status==="ready"&&(c.domain==="personnel"&&!["crew","administrative","marauderCrew"].includes(c.kind)||c.domain==="creature"&&!["pairedMount","draft","mount"].includes(c.kind))})}
 function calendar(s){let x=s.genesis.calendarStart;if(!x)return null;let n=x.month-1+s.turn;return {year:x.year+Math.floor(n/12),month:n%12+1,era:x.era??"S.A."}}
-function contacts(s){let by=new Map();for(let g of s.groups.filter(g=>present(s,g))){let a=by.get(g.hex)??[];a.push(g);by.set(g.hex,a)}return [...by].flatMap(([hex,gs])=>gs.some(g=>gs.some(h=>hostile(s,g.owner,h.owner)))?[{hex,groups:gs.map(g=>g.id)}]:[])}
+// Armies of one people alone in a hex are never in contact, so only shared hexes are looked at closely.
+function contacts(s){const owner=new Map(),shared=new Set();for(const g of s.groups){const o=owner.get(g.hex);if(o===undefined)owner.set(g.hex,g.owner);else if(o!==g.owner)shared.add(g.hex)}if(!shared.size)return [];
+ let by=new Map();for(let g of s.groups.filter(g=>shared.has(g.hex)&&present(s,g))){let a=by.get(g.hex)??[];a.push(g);by.set(g.hex,a)}return [...by].flatMap(([hex,gs])=>gs.some(g=>gs.some(h=>hostile(s,g.owner,h.owner)))?[{hex,groups:gs.map(g=>g.id)}]:[])}
 // Who holds a prisoner: the recorded custodian, or the other side of the battle when custody was left open.
 function captors(s,l){return l.custodian!=="unknown"?[l.custodian]:(s.roster.battles.find(b=>b.id===l.battleId)?.sides??[]).filter(x=>!x.includes(l.owner)).flat()}
 // A siege with defenders inside records who faced each other when the gates shut. That meeting is settled for now:
@@ -1354,7 +1356,8 @@ function issueForecast(s){
  if(s.military)return Military.forecast(s,(d,owner)=>activeSite(s,d,owner));
  return new Map(s.sites.filter(d=>!besieged(s,d.id)&&activeSite(s,d,d.owner)).map(d=>[d.id,Math.min(d.production,d.capacity-d.stock)]));
 }
-function activeSite(s,d,owner){return d&&d.owner===owner&&!contacts(s).some(c=>c.hex===d.hex)&&!besieged(s,d.id)&&!s.groups.some(g=>g.hex===d.hex&&present(s,g)&&hostile(s,owner,g.owner))}
+function activeSite(s,d,owner){if(!d||d.owner!==owner||besieged(s,d.id))return false;
+ const here=s.groups.filter(g=>g.hex===d.hex&&present(s,g));return !here.some(g=>hostile(s,owner,g.owner)||here.some(h=>hostile(s,g.owner,h.owner)))}
 // Freeze only deep copies, never mutate or freeze a caller-owned input. Unchanged immutable geometry/genesis can safely be reused between order snapshots.
 const trustedFrozen=new WeakSet();
 // P17: a frozen object whose values are all primitives is already deeply frozen, so leaves (hexes, lots,

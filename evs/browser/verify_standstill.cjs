@@ -34,5 +34,9 @@ t("an army with the month's food in hand attacks an enemy army next to it where 
  const foe="p02b-home-20-001",w=change({},{[lost]:{hex:"126,30"},[foe]:{hex:far}}),food=army(w,lost).stock/S.demand(w.state,army(w,lost));assert.ok(food>=30,food+" days of food");
  const pass=E.order(w,{kind:"permission",actor:"Mordor",owner:"Native Men of the Southern Westlands",transit:true,supply:false,evidence:"standstill regression",reason:"standstill regression"});
  const v=C.add(pass,{name:"Attack",kind:"attack",ids:[lost],target:{type:"group",id:foe},radius:0,autoLoad:true,anywhere:true,transportEvidence:"standstill regression"}),r=L.run(v,{budget:60,stopOnContact:true});
- assert.equal(r.contact?.hex,far,r.issues.join("; "))});
+ assert.equal(r.contact?.hex,far,r.issues.join("; "));
+ // Whoever gets away is not caught again and again in the same month.
+ const leave=E.order(r.next,{kind:"permission",actor:"Lindon",owner:"Native Men of the Southern Westlands",transit:true,supply:false,evidence:"standstill regression",reason:"standstill regression"}),gone=E.order(leave,{kind:"retreat",group:foe,to:"126,32",reason:"standstill regression"}),held=L.run(gone,{budget:60,stopOnContact:true});
+ assert.ok(!held.contact);assert.match(held.issues.join("; "),/got away this month/);
+ const later=E.order(held.next,{kind:"end-month",reason:"standstill regression"});assert.ok(!/got away/.test(L.run(later,{budget:60,stopOnContact:true}).issues.join("; ")))});
 console.log(n+" standstill checks passed");
