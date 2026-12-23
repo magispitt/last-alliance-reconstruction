@@ -46,4 +46,7 @@ t("an army without the food to get there is not told to attack",()=>{
  const w=report(at(on,{[foe]:"124,14"}),M,foe,"124,14","121-600"),x=list(w).find(x=>x.kind==="attack");assert.ok(x);
  const bare={...w,state:{...w.state,food:{...w.state.food,consumed:w.state.food.consumed+group(w,west).stock},groups:w.state.groups.map(g=>g.id===west?{...g,stock:0}:g)}};
  assert.ok(!list(bare).some(x=>x.kind==="attack"&&x.ids.includes(west)))});
+t("a campaign with more than 500 unfinished depots can be loaded again",()=>{
+ const building=base.state.hexes.slice(0,600).map(h=>({hex:h.id,group:a,owner:M,capacity:100000,need:30,days:1,startTurn:0,lastTurn:0,fromDay:0})),w={...base,logistics:{...base.logistics,building}};
+ assert.equal(E.resume(E.save(w)).logistics.building.length,600)});
 console.log(n+" long-war checks passed");
