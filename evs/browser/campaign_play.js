@@ -400,6 +400,21 @@ function specialPackages(w,sys,hex,sides,picks,wanted,muster){
   catch(e){skipped.push({cohort:c.id,name,quantity:n,reason:e.message})}}
  return {packages:out,skipped};
 }
+// Lost Battles is played on one small board: a counter stands for more men in a big battle, so that both armies fit.
+// Of the scales that give the larger side 16 to 24 counters (gameplay parameters), the one that leaves the fewest men
+// off the board is used, the smaller scale if equal. Steps of 0.4 keep the numbers round: 100 veteran, 200
+// ordinary or 400 levy foot at a time. A battle that fits at the game's own scale keeps it, and so does one with too few men on one side.
+const BOARD=Object.freeze({most:24,least:16,step:.4,largest:64});
+function boardRequest(w,ctx,id,hex,picks,muster){
+ const make=M=>ctx.C.ordinaryRequest(w,ctx.ledger,"LB",id,hex,picks,{M,rounding:M>1?"nearest":"strict",muster}),most=r=>Math.max(...[0,1].map(k=>r.manifest.config.units.filter(u=>u.side===k).length));
+ const share=r=>{const a=r.manifest.ordinaryAllocation;return Math.min(...[0,1].map(k=>{const rows=a.audit.filter(x=>x.side===k),all=rows.reduce((n,x)=>n+x.committed,0);return 1-rows.reduce((n,x)=>n+x.unrepresented,0)/all}))};
+ let best=make(1),n=most(best);if(n<=BOARD.most)return best;
+ for(let k=Math.max(3,Math.floor(n/BOARD.most/BOARD.step*.8)),fits=false,top=0;k*BOARD.step<=BOARD.largest;k++){
+  const M=Math.round(k*BOARD.step*10)/10;let next;try{next=make(M)}catch(x){if(/LB minimum/.test(x.message))break;throw x}
+  const m=most(next);if(m>BOARD.most){if(!fits)best=next;continue}if(m<BOARD.least&&fits)break;
+  const s=share(next);if(!fits||s>top+1e-9){best=next;top=s;fits=true}if(m<BOARD.least)break}
+ return best;
+}
 function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantRequest=true,detachments=null,picks:designated=null,rearguardSide=null,specials=null}={}){
  const e=encounter(w,hex),s=w.state,X=E.module("./encounter_matrix.cjs"),ctx=E.context(),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),M=root.EVSMapModel;
  // The referee's recorded ruling for this contact (with any override) is authoritative over the matrix.
@@ -455,7 +470,7 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantReque
  else{if(cls!=="no-battle"&&restricted.length&&!detachments&&!designated)exceptions.push(`${X.CLASSES[cls].label}: only ${X.CLASSES[cls].participants} fight. Designate the ${restricted.map(k=>"side "+k).join(" and ")} detachment(s): select their troops in the advanced request (formations cannot split while in contact), or name formations that arrived separately as detachments. Main bodies stay out of the battle.`);
  if(cls!=="no-battle"&&sides.every(x=>x.groups.some(g=>g.troops.length&&(!restricted.includes(x.side)||!detachments||detachments.includes(g.id))))){
   const picks=designated??sides.flatMap(x=>x.groups.filter(g=>!restricted.includes(x.side)||!detachments||detachments.includes(g.id)).flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))),bid=id??"battle-"+(s.engagements.length+1);
-  try{request=sys==="LB"?ctx.C.ordinaryRequest(w,ctx.ledger,"LB",bid,hex,picks,{muster}):ctx.C.tabletopRequest(w,ctx.ledger,sys,bid,hex,picks,(assets=specials?specialPackages(w,sys,hex,sides,picks,specials,muster):null)?.packages??[],muster);if(muster||assets?.packages.length)request={...request,musterEvidence:`Referee confirmed actual paired mounts with their riders at ${hex} on campaign day ${s.day} (guided battle brief)`}}
+  try{request=sys==="LB"?boardRequest(w,ctx,bid,hex,picks,muster):ctx.C.tabletopRequest(w,ctx.ledger,sys,bid,hex,picks,(assets=specials?specialPackages(w,sys,hex,sides,picks,specials,muster):null)?.packages??[],muster);if(muster||assets?.packages.length)request={...request,musterEvidence:`Referee confirmed actual paired mounts with their riders at ${hex} on campaign day ${s.day} (guided battle brief)`}}
   catch(x){exceptions.push("Automatic roster request failed: "+x.message+(/one source|same source|merge/.test(x.message)?" (two armies on one side share a troop source; merge them first or use the advanced request)":""))}
  }else if(cls==="no-battle")exceptions.push("No battle: record the encounter and step back instead of reserving a battle");
  else exceptions.push(restricted.length&&detachments?"A designated detachment list leaves a side with no ready troops":"A side has no ready troops to commit");
