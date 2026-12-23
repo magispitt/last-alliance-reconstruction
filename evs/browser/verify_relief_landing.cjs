@@ -45,4 +45,10 @@ t("landing beside a friendly town is no help yet: both armies march on to an all
  let w=landed.next;w={...w,state:{...w.state,relations:[...w.state.relations.filter(r=>!(near.includes(r.a)&&[...near,"Mordor"].includes(r.b)||near.includes(r.b)&&r.a==="Mordor")),...allies.map(a=>({a,b:RELIEF,kind:"allied"})),...near.map(a=>({a,b:"Mordor",kind:"hostile"}))]}};
  w=G.hand(w,[RELIEF],true);const m=root.EVSMapModel.make(w,S),rows=G.list(w,{army:m.armyName,place:m.placeName}),towns=w.state.sites.filter(d=>allies.includes(d.owner)).map(d=>d.hex),at=id=>armies(w).find(g=>g.id===id).hex;
  assert.deepEqual(rows.flatMap(x=>x.ids).sort(),armies(w).map(g=>g.id).sort());for(const x of rows){assert.equal(x.kind,"support");assert.ok(towns.includes(x.to));assert.ok(root.EVSCommand.distance(at(x.ids[0]),x.to)>2);assert.doesNotMatch(x.why,/stay behind/)}});
+t("a sighting elsewhere does not pass a march off as one that gets there",()=>{
+ // Every trial march is answered by a month in which the army has not moved and somebody saw an enemy.
+ const allies=["Eregion","Mainland Númenóreans"],near=[...allies,RELIEF],w={...landed.next,state:{...landed.next.state,relations:[...landed.next.state.relations.filter(r=>!(near.includes(r.a)&&[...near,"Mordor"].includes(r.b)||near.includes(r.b)&&r.a==="Mordor")),...allies.map(a=>({a,b:RELIEF,kind:"allied"})),...near.map(a=>({a,b:"Mordor",kind:"hostile"}))]}};
+ const helped=saw=>{let runs=0;const stub=Object.create(root,{EVSPlay:{value:{...P,run:v=>{runs++;return {next:v,event:{kind:"spotted",text:"Enemy spotted on march day 6: "+saw(v)+" saw an army of Mordor."},monthly:[]}}}},EVSSuggest:{value:null,writable:true}});
+  new Function("globalThis",fs.readFileSync(path.join(__dirname,"suggest.js"),"utf8"))(stub);const g=stub.EVSSuggest.hand(w,[RELIEF],true),m=root.EVSMapModel.make(g,S),rows=stub.EVSSuggest.list(g,{army:m.armyName,place:m.placeName}).filter(x=>x.kind==="support");assert.ok(runs>0&&runs<=200);return rows.length};
+ assert.equal(helped(()=>"Northmen (their-army)"),0);assert.ok(helped(v=>RELIEF+" ("+armies(v).map(g=>g.id).join(", ")+")")>0)});
 console.log(n+" relief checks passed");
