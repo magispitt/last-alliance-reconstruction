@@ -89,7 +89,11 @@ function completeJournal(t,s){
  Object.freeze(t.events);trustedFrozen.add(t.events);journalMeta.set(t.events,{lastTurn,maxOrder});
 }
 function trustedImmutable(x){return !!x&&typeof x==="object"&&trustedFrozen.has(x)}
+// See lightly() in unified_roster.cjs. What comes out of it is not frozen or checked as a whole until keep() has done so.
+let light=false;function lightly(f){const was=light;light=true;try{return U.lightly(f)}finally{light=was}}
+function keep(s){for(const x of [s.roster,s.roster.lots,s.roster.cohorts])trustedFrozen.delete(x);deepFreeze(s.roster);trustedFrozen.add(s.roster);validate(s);return s}
 function validate(s){
+ if(light)return true;
  ok(s?.schema==="EVS-strategy-v1"&&["setup","orders"].includes(s.phase)&&nat(s.turn)&&s.day===s.roster.day&&s.day===s.genesis.roster.day+s.turn*s.rules.monthDays,"bad calendar");if(!verifiedRosters.has(s.roster)){U.validate(s.roster);if(trustedFrozen.has(s.roster))verifiedRosters.add(s.roster)}
  for(let a of [s.sites,s.groups,s.sieges,s.engagements])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"duplicate strategic identity");
  ok(new Set(s.factions).size===s.factions.length&&s.factions.every(txt),"invalid factions");
@@ -141,7 +145,7 @@ function create(ledger,options){
 // no flat monthly cap; rules.edgeFreight is set to HAUL_CAP so every planner sees no edge limit.
 const TRAIN_POLICY="supply-trains-2026-12-20",METRES_PER_HEX=19312,HAUL_CAP=1e12;
 function haulLoss(t,quantity,hexes){return t.trains?.haulage?Math.floor(quantity*t.trains.lossPermillePer100km*hexes*t.trains.metresPerHex/1e8):0}
-const trainMemo=new WeakMap(),trainShared=new WeakMap();
+let factNo=0;const trainMemo=new WeakMap(),trainShared=new WeakMap();
 function trainSources(s,g){
  const T=s.trains;if(!T||!T.rangeKm)return [];
  let known=trainMemo.get(s);if(!known){known=new Map();trainMemo.set(s,known)}const ask="#src|"+g.owner+"|"+g.hex,was=known.get(ask);if(was)return was.slice();
@@ -161,21 +165,32 @@ function trainSourcesNow(s,g,T){
  const blocked=X.blocked,cut=id=>(X.owners.get(id)??[]).some(o=>hostile(s,g.owner,o))||X.siegeHexes.has(id)||!!guarded?.has(id),mayCross=h=>access(s,g.owner,h,true)||!!guarded&&hostile(s,g.owner,h.owner);
  // Searches are also shared between states that agree on everything they read (the same frozen map, and equal
  // relations, permissions, blocked edges and hostile-held hexes for this owner), so a month's previews reuse them.
- const sig=memo.get("#sig|"+g.owner)??(()=>{const h=[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id).sort();const v=JSON.stringify([s.relations,s.permissions,s.blocked,h,[...X.siegeHexes].sort(),...(guarded?[[...guarded].sort()]:[])]);memo.set("#sig|"+g.owner,v);return v})();
+ let sig=memo.get("#sig|"+g.owner);const facts=sig!==undefined?null:(()=>{const h=[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id).sort();const v=JSON.stringify([s.relations,s.permissions,s.blocked,h,[...X.siegeHexes].sort(),...(guarded?[[...guarded].sort()]:[])]);return v})();
  let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>4000){shared=new Map();trainShared.set(s.hexes,shared)}}
+ // Those facts make a long text, so searches are filed under a short number that stands for it.
+ if(sig===undefined){sig=facts;if(shared){const k="#no|"+facts;sig=shared.get(k);if(sig===undefined){sig="n"+(++factNo);shared.set(k,sig)}}memo.set("#sig|"+g.owner,sig)}
  const bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;let hit=memo.get(key);if(!hit){const k2=key+"|"+sig;hit=shared?.get(k2);if(!hit){hit=bfsNow(from,limit);shared?.set(k2,hit)}memo.set(key,hit)}return hit};
- const bfsNow=(from,limit)=>{const seen=new Map([[from,0]]),queue=[from];while(queue.length){const id=queue.shift(),n=seen.get(id),h=hexIndex.get(id);if(n>=limit)continue;
-  for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!x||seen.has(x.id)||s.rules.terrainCost[x.terrain]==null||s.rules.terrainCost[h.terrain]==null||blocked.has([id,x.id].sort().join("|"))||!mayCross(x)||cut(x.id))continue;seen.set(x.id,n+1);queue.push(x.id)}}return seen};
+ // The neighbours a train could ever reach depend on the map alone, and which hexes let this owner through on the
+ // same facts as the searches, so both are worked out once and shared with them.
+ const kept=(key,make)=>{let v=memo.get(key);if(!v){v=shared?.get(key);if(!v){v=make();shared?.set(key,v)}memo.set(key,v)}return v};
+ const next=kept("#next|"+JSON.stringify([s.blocked,s.rules.terrainCost]),()=>new Map()),through=kept("#through|"+g.owner+"|"+sig,()=>new Map());
+ const around=id=>{let a=next.get(id);if(!a){const h=hexIndex.get(id);a=[];if(s.rules.terrainCost[h.terrain]!=null)for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(x&&s.rules.terrainCost[x.terrain]!=null&&!blocked.has([id,x.id].sort().join("|")))a.push(x.id)}next.set(id,a)}return a};
+ const passes=id=>{let v=through.get(id);if(v===undefined){v=mayCross(hexIndex.get(id))&&!cut(id);through.set(id,v)}return v};
+ const bfsNow=(from,limit)=>{const seen=new Map([[from,0]]),queue=[from];for(let i=0;i<queue.length;i++){const n=seen.get(queue[i]);if(n>=limit)continue;for(const x of around(queue[i]))if(!seen.has(x)&&passes(x)){seen.set(x,n+1);queue.push(x)}}return seen};
  // Same test as activeSite(s,d,d.owner), on the indexed state.
- const usable=d=>supplyFriend(s,g.owner,d.owner)&&!X.contactHexes.has(d.hex)&&!X.sieged.has(d.id)&&!(X.owners.get(d.hex)??[]).some(o=>hostile(s,d.owner,o)),seen=bfs(g.hex,reach),best=new Map();
- for(const d of s.sites)if(seen.has(d.hex)&&usable(d))best.set(d.id,seen.get(d.hex));
+ const friends=kept("#friends|"+g.owner+"|"+sig,()=>new Map()),friend=o=>{let v=friends.get(o);if(v===undefined){v=supplyFriend(s,g.owner,o);friends.set(o,v)}return v};
+ const usable=d=>friend(d.owner)&&!X.contactHexes.has(d.hex)&&!X.sieged.has(d.id)&&!(X.owners.get(d.hex)??[]).some(o=>hostile(s,d.owner,o)),best=new Map();
+ // The settlements this owner's trains may use in this state, by hex, in the order of the state's own list.
+ let open=memo.get("#open|"+g.owner);if(!open){open=new Map();for(const d of s.sites)if(usable(d))open.set(d.hex,{id:d.id,hex:d.hex,n:open.size});memo.set("#open|"+g.owner,open)}
+ const within=(from,limit)=>{const key="#in|"+g.owner+"|"+from+"|"+limit;let a=memo.get(key);if(!a){const near=bfs(from,limit);a=[];if(near.size<open.size){for(const [hex,n] of near){const d=open.get(hex);if(d)a.push([d,n])}a.sort((x,y)=>x[0].n-y[0].n)}else for(const d of open.values()){const n=near.get(d.hex);if(n!==undefined)a.push([d,n])}memo.set(key,a)}return a};
+ for(const [d,n] of within(g.hex,reach))best.set(d.id,n);
  // Train haulage (owner 2026-12-21): intermediate depots extend the network. Food may come from any depot
  // linked to a depot in direct range by depot-to-depot legs of at most freightRange hexes; the train's loss
  // is charged on the whole route length. Routes that would eat all the cargo are not offered.
- if(T.haulage){const maxHexes=Math.floor((1e8-1)/Math.max(1,T.lossPermillePer100km*T.metresPerHex)),done=new Set();
-  for(;;){let cur=null;for(const [id,n] of best)if(!done.has(id)&&(cur===null||n<best.get(cur)||n===best.get(cur)&&id<cur))cur=id;if(cur===null)break;done.add(cur);
-   const n=best.get(cur),room=Math.min(s.rules.freightRange,maxHexes-n);if(room<1)continue;const near=bfs(D(s,cur).hex,room);
-   for(const d of s.sites)if(!done.has(d.id)&&near.has(d.hex)&&usable(d)){const m=n+near.get(d.hex);if(m<(best.get(d.id)??Infinity))best.set(d.id,m)}}}
+ if(T.haulage){const maxHexes=Math.floor((1e8-1)/Math.max(1,T.lossPermillePer100km*T.metresPerHex)),done=new Set(),wait=new Map([...best].map(([id,n])=>[id,n]));
+  while(wait.size){let cur=null,n=Infinity;for(const [id,m] of wait)if(m<n||m===n&&id<cur){cur=id;n=m}wait.delete(cur);done.add(cur);
+   const room=Math.min(s.rules.freightRange,maxHexes-n);if(room<1)continue;
+   for(const [d,k] of within(D(s,cur).hex,room))if(!done.has(d.id)){const m=n+k;if(m<(best.get(d.id)??Infinity)){best.set(d.id,m);wait.set(d.id,m)}}}}
  return [...best].map(([site,hexes])=>({site,hexes})).sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site))
 }
 function trainDraw(s,g,gap,stockOf,debit){
@@ -205,7 +220,7 @@ function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);deepFreeze
 function cloneForOrder(s,e){let t=cp({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)?cp(s.hexes):frozenCopy(s.hexes);return t}
 // The roster a completed order holds was deep-copied by the roster engine inside this call, so no caller owns it yet: freeze it in place once
 // rather than deep-copying it again at the start of every later order (that repeated copy made long journal replays quadratic).
-function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
+function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);if(t.roster!==s.roster&&light){for(const x of [t.roster,t.roster.lots,t.roster.cohorts])trustedFrozen.add(x);return t}if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
 // A resource-only transaction cannot change terrain, permissions, formations, calendar,
 // roster lots or engagements. Invariant checks on these fields are done at entry and exit;
 // each sequential stock transfer and each freight edge retains its original checks.
@@ -582,12 +597,13 @@ function journal(ledger,refs,genesis,events){
   if(same(prior.genesis,doc.genesis)&&prior.events.every((e,i)=>same(e,doc.events[i]))){s=prior;start=prior.events.length;validate(s)}
  }
  if(!s)s=create(ledger,doc.genesis);
- for(let i=start;i<doc.events.length;){
+ if(start<doc.events.length)s=lightly(()=>{let s1=s;for(let i=start;i<doc.events.length;){
   if(resourceKind(doc.events[i].kind)){
-   const batch=[];while(i<doc.events.length&&batch.length<512&&resourceKind(doc.events[i].kind)){let {traversed,halted,...input}=doc.events[i++];batch.push(input)}s=applyResourceBatch(s,batch)
-  }else{let {traversed,halted,...input}=doc.events[i++];s=apply(s,ledger,refs,input)}
- }
+   const batch=[];while(i<doc.events.length&&batch.length<512&&resourceKind(doc.events[i].kind)){let {traversed,halted,...input}=doc.events[i++];batch.push(input)}s1=applyResourceBatch(s1,batch)
+  }else{let {traversed,halted,...input}=doc.events[i++];s1=apply(s1,ledger,refs,input)}
+ }return s1});
+ if(start<doc.events.length)keep(s);
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={lightly,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};

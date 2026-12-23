@@ -127,6 +127,11 @@ function draft(w,x){
  if(x.base)cur=L.sendBuilder(cur,{id:x.base.ids[0],hex:x.base.hex,suggested:true,name:"Supply depot for "+x.name.replace(/^March on /,""),transportEvidence:x.hard?TEAMS:undefined,evidence:"Referee approved "+x.faction+"'s suggested supply depot (ruling, not a negotiated agreement)"});
  return L.configure(cur,{enabled:true,build:true,infrastructureFirst:true,holdDeficit:true,fairRations:true,stagger:true});
 }
+// The world a march is tried out in: nobody has other orders, and peoples at peace whose land and depots the march does
+// not use are left out, since their armies neither help nor hinder it and would take most of the time.
+function trialWorld(w,x){
+ const cur=C.release(w,C.data(w).operations.flatMap(o=>o.members.map(m=>m.id))).next,s=cur.state,rights=new Set([...x.passage??[],...s.permissions.filter(p=>p.actor===x.faction&&(p.transit||p.supply)).map(p=>p.owner)]),away=new Set(s.groups.filter(g=>g.owner!==x.faction&&!rights.has(g.owner)&&rel(s,x.faction,g.owner)==="neutral"&&!s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))).map(g=>g.id));
+ return away.size?{...cur,state:{...s,groups:s.groups.filter(g=>!away.has(g.id)),roster:S().freeze({...s.roster,lots:s.roster.lots.filter(l=>!l.place?.startsWith("group:")||!away.has(l.place.slice(6)))})}}:cur}
 // Try an offensive with one army: can it be fed all the way to within striking distance? The result is only "gets
 // there" or "stalls"; anything the trial meets on the way ends it as "gets there" and is not told to the faction.
 const probes=new WeakMap();
@@ -134,10 +139,10 @@ function keepsMoving(w,x,lead,budget){
  x={...x,base:undefined};
  const memo=probes.get(w.state.genesis)??new Map();probes.set(w.state.genesis,memo);const k=x.faction+"|"+lead.hex+"|"+x.to,was=memo.get(k);if(was&&w.state.turn-was.turn<(was.ok?POLICY.probeMonths:POLICY.trialMonths)&&w.state.turn>=was.turn)return was.ok;
  if(budget&&budget.lone--<=0)return false; // another month
- let good=false;try{// Alone: hunger or a held-up order elsewhere says nothing about this march.
-  const alone=C.release(w,C.data(w).operations.flatMap(o=>o.members.map(m=>m.id))).next;let cur=draft(alone,{...x,ids:[lead.id]}),last=lead.hex;
+ let good=false;try{S().lightly(()=>{// Alone: hunger or a held-up order elsewhere says nothing about this march.
+  let cur=draft(trialWorld(w,x),{...x,ids:[lead.id]}),last=lead.hex;
   for(let m=0;m<POLICY.probeMonths;m++){const r=P.run(cur,{maxMonths:1,allowShort:true});cur=r.next;const at=by(cur.state.groups,lead.id)?.hex;if(["contact","spotted","arrival"].includes(r.event.kind)||at&&C.distance(at,x.to)<=POLICY.strikeHexes){good=true;break}if(at===last)break;last=at}
- }catch{good=false}
+ })}catch{good=false}
  memo.set(k,{ok:good,turn:w.state.turn});return good;
 }
 // The same with the whole force: the armies that get there, all of them if most do. Food that carries one army there may not carry eight: they then turn back one by one,
@@ -146,14 +151,14 @@ function arrivesTogether(w,x,force,budget){
  const memo=probes.get(w.state.genesis)??new Map();probes.set(w.state.genesis,memo);
  const k="all|"+x.faction+"|"+force[0].hex+"|"+x.to+"|"+force.length+"|"+(x.base?.hex??""),was=memo.get(k);if(was&&w.state.turn-was.turn<POLICY.trialMonths&&w.state.turn>=was.turn)return was.ids;
  if(!budget.left)return [];budget.left--;
- let ids=[];try{
-  const alone=C.release(w,C.data(w).operations.flatMap(o=>o.members.map(m=>m.id))).next;let cur=draft(alone,x),last="";const going=force.filter(a=>!x.base?.ids.includes(a.id));
+ let ids=[];try{S().lightly(()=>{
+  let cur=draft(trialWorld(w,x),x),last="";const going=force.filter(a=>!x.base?.ids.includes(a.id));
   for(let m=0;m<POLICY.probeMonths;m++){
    const q=P.run(cur,{maxMonths:1,allowShort:true});cur=q.next;const hungry=new Set(L.projectedRisk(cur,going.map(a=>a.id)).filter(r=>r.gap>0).map(r=>r.id)),at=going.map(a=>({a,hex:by(cur.state.groups,a.id)?.hex})).filter(y=>y.hex),front=Math.min(...at.map(y=>C.distance(y.hex,x.to)));
    const up=at.filter(y=>!hungry.has(y.a.id)&&C.distance(y.hex,x.to)<=front+POLICY.strikeHexes).map(y=>y.a),now=at.map(y=>y.hex).join();
    if(front<=POLICY.strikeHexes||["contact","spotted"].includes(q.event.kind)){ids=(sum(up,a=>a.ready)>=sum(going,a=>a.ready)*POLICY.together?force:up).map(a=>a.id);break}
    if(now===last)break;last=now}
- }catch{ids=[]}
+ })}catch{ids=[]}
  memo.set(k,{ids,turn:w.state.turn});return ids;
 }
 const lasts=o=>o.months>=L.OUTLOOK_MONTHS?"for as long as it stays":"for about "+o.months+(o.months===1?" month":" months");
