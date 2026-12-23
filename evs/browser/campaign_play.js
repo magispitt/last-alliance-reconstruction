@@ -554,6 +554,7 @@ function water(hex){
      const x=1.5*q,y=SQ*(r+q/2),t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/len)),d=Math.hypot(ax+t*dx-x,ay+t*dy-y),key=q+","+r;if(d<near&&waterMemo.get(key)!=="river")waterMemo.set(key,what)}}}}
  return waterMemo.get(hex)??null;
 }
+const ground=(w,hex)=>({terrain:by(w.state.hexes,hex)?.terrain??"open",water:water(hex)});
 // The campaign facts a Lost Battles scenario is made from (battle_scenario.cjs turns them into the board).
 function battleScenario(w,hex,sides,specials,field){
  const s=w.state,h=by(s.hexes,hex),site=s.sites.filter(d=>d.hex===hex).sort((a,b)=>(b.fort??0)-(a.fort??0)).find(d=>sides.some(x=>x.owners.includes(d.owner)))??null,holder=site?sides.find(x=>x.owners.includes(site.owner)).side:null,cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c]));
@@ -843,5 +844,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({ground,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

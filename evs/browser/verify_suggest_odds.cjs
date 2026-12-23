@@ -10,8 +10,8 @@ const toMarch=w=>{for(let i=0;i<8;i++){const l=G.list(w,names),x=l.find(x=>x.kin
 const base=E.order(L.configure(E.open("p02f-v4"),{enabled:true,build:true}),{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"suggested odds regression"}),army=(w,id)=>w.state.groups.find(g=>g.id===id);
 const at=(w,id,hex)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>g.id===id?{...g,hex}:g)}});
 const report=(w,f,id,x)=>{const g=army(w,id),recon=cp(w.recon??R.blank(w.state));recon.cursor=w.state.turn*30+(x.later??0);(recon.intel[f]??={})[id]={level:1,label:"Contact",abs:w.state.turn*30,turn:w.state.turn,day:0,owner:g.owner,by:"x",distance:1,where:{hex:x.hex},size:x.size};return {...w,recon}};
-t("an ordinary foot soldier is worth 1, a veteran 2 2/3, a levy 1/3, and a rider twice that",()=>{
- for(const [code,v] of [["AHI",1],["VHI",8/3],["LLI",1/3],["AHC",2],["VHC",16/3]])assert.ok(Math.abs(G.worth(code)-v)<1e-9,code);assert.equal(G.worth(undefined),0);assert.equal(G.worth("hero"),0)});
+t("an ordinary heavy foot soldier is worth 1, and others what the computer's own battles showed",()=>{
+ for(const [code,v] of [["AHI",1],["VHI",2.66],["ALI",.71],["LLI",.21],["AHC",1.42],["VHC",4.08]])assert.ok(Math.abs(G.worth(code)-v)<1e-9,code);assert.equal(G.worth(undefined),0);assert.equal(G.worth("hero"),0)});
 t("a people's reputation comes from its whole establishment, so moving or losing troops gives nothing away",()=>{
  const elf=G.reputation(base.state,"Lindon"),orc=G.reputation(base.state,"Mordor");assert.ok(elf>2.5&&orc<1);
  const w={...base,state:{...base.state,roster:{...base.state.roster,lots:base.state.roster.lots.filter(l=>l.place!=="group:p02b-home-20-001")}}};assert.equal(G.reputation(w.state,"Lindon"),elf)});
@@ -42,4 +42,19 @@ t("the side that is twice as strong does not lose the battles the computer plays
   for(let i=0;i<6;i++){const k=i%2,s=M.create({startTurn:1,AL:4,units:[...units(k?weak:strong,0),...units(k?strong:weak,1)]});Q.auto(s,{aiSides:[0,1],die:A.dice(100+i),human:()=>null});const lost=M.view(s).fieldLoser;assert.notEqual(lost,k);if(lost===1-k)won++}
   assert.ok(won>=4,won+" of 6")}
  assert.ok(men(host)>2*men(elves),"and the winners of the first set were outnumbered")});
+// Generals, creatures and ground.
+const v6=E.order(L.configure(E.open("p02f-v6"),{enabled:true,build:true}),{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"suggested odds regression"});
+const hostile=(w,a,b)=>({...w,state:{...w.state,relations:[...w.state.relations.filter(r=>!([r.a,r.b].includes(a)&&[r.a,r.b].includes(b))),{...w.state.relations[0],a,b,kind:"hostile"}]}});
+const dun=v6.state.groups.find(g=>g.owner==="Dunlending ancestors").id,meet=(id,hex="124,14",size="601-3,000",change=x=>x)=>G.list(report(change(at(at(hostile(G.hand(v6,"Mordor",true),"Mordor","Dunlending ancestors"),dun,hex),id,hex==="124,14"?"125,14":hex)),"Mordor",dun,{hex,size}),names).find(x=>x.kind==="attack"&&x.ids.includes(id));
+t("the odds name the general and the creatures they count",()=>{
+ const x=meet("p02b-home-28-004");assert.ok(x);assert.match(x.why,/That counts Sauron in command and 226 trolls\./);
+ const plain=meet("p02b-home-27-003");assert.ok(plain);assert.doesNotMatch(plain.why,/That counts/)});
+t("a general leads only while alive and ready",()=>{
+ const dead=w=>({...w,state:{...w.state,roster:{...w.state.roster,lots:w.state.roster.lots.map(l=>/hero:/.test(l.cohortId)?{...l,status:"regrouping"}:l)}}});
+ const x=meet("p02b-home-28-004","124,14","601-3,000",dead);assert.ok(x);assert.match(x.why,/That counts 226 trolls\./)});
+t("which general or creatures an unseen army has with it gives nothing away",()=>{
+ const why=w=>G.enemies(report(w,"Mordor",id,{hex:near,size:"3,001-12,000"}),"Mordor"),id=v6.state.groups.find(g=>g.owner==="Lindon").id,w=at(G.hand(v6,"Mordor",true),id,near),a=why(w);assert.ok(a[0]?.might>0);
+ const none={...w,state:{...w.state,roster:{...w.state.roster,lots:w.state.roster.lots.map(l=>l.place==="group:"+id&&/hero:/.test(l.cohortId)?{...l,place:"group:p02b-home-20-002"}:l)}}};assert.deepEqual(why(none),a)});
+t("an enemy who can wait on hills or behind a river is harder to beat, and the suggestion says so",()=>{
+ const g=h=>G.ground(v6,h),all=v6.state.hexes.map(h=>[h.id,g(h.id)]),hill=all.find(([,x])=>x.text==="on hills"),both=all.find(([,x])=>x.text==="on hills behind a river");assert.equal(hill[1].k,G.POLICY.hills);assert.ok(both[1].k>hill[1].k);assert.ok(all.some(([,x])=>x.k===1))});
 console.log(n+" suggested-odds checks passed");
