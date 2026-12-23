@@ -3,7 +3,7 @@
 (function(root){
 "use strict";
 const E=root.EVS,GAMES={LB:"Lost Battles",WotR:"War of the Ring",SBG:"Strategy Battle Game"};
-const GAME_NOTES={LB:"One board, whole armies as counters. You can also let the computer play it out.",WotR:"Companies of infantry and cavalry. Suits big battles.",SBG:"Single models. Suits small fights, or a scaled-down big one."};
+const GAME_NOTES={LB:"One board, whole armies as counters. The bigger the battle, the more men a counter stands for. You can also let the computer play it out.",WotR:"Companies of infantry and cavalry. Suits big battles.",SBG:"Single models. Suits small fights, or a scaled-down big one."};
 const STORY={
  "pitched-battle":"Both armies are ready for each other: an open battle.",
  "meeting-engagement":"The leading troops of the two armies run into each other before the main bodies are up.",
@@ -17,6 +17,14 @@ const STORY={
 };
 const STANCE={offensive:"looking for a fight",defensive:"standing its ground",evasive:"trying to avoid battle"};
 const count=n=>Number(n).toLocaleString("en-CA"),list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
+// How many men a Lost Battles counter stands for in this battle: the scale follows the size of the armies.
+const GRADES=[["V","veteran"],["A","ordinary"],["L","levy"]],RIDERS=["HC","LC","CA"];
+function counterScale(m,label){
+ const a=m?.ordinaryAllocation;if(!a?.membership)return "";const units=m.config.units,big=new Map();
+ for(const u of units){const c=a.membership[u.id],k=(RIDERS.includes(u.code.slice(1))?"R":"F")+u.code[0];if(c)big.set(k,c.nominal)}
+ const say=(kind,noun)=>{const xs=GRADES.filter(([g])=>big.has(kind+g)).map(([g,t])=>count(big.get(kind+g))+" "+t);return xs.length?(xs.length<2?xs[0]:xs.slice(0,-1).join(", ")+" or "+xs.at(-1))+" "+noun:""};
+ return "In this battle one counter stands for about "+[say("F","foot soldiers"),say("R","riders")].filter(Boolean).join(", or ")+". "+label.map((x,i)=>{const n=units.filter(u=>u.side===i).length;return x+" has "+n+(n===1?" counter":" counters")}).join(", ")+".";
+}
 const people=(n,one="soldier",many="soldiers")=>count(n)+" "+(n===1?one:many);
 function create(ui,hooks){
  const {put,btn,number,select,details,autoPlan,setupPacket}=ui,check=(p,label)=>{const x=ui.check(p,label);p.children[p.children.length-1].className="battle-check";return x};
@@ -71,7 +79,12 @@ function create(ui,hooks){
   const none=details(one,"No battle: one side backs off");for(const x of sides)btn(none,"Send "+label[x.side]+" back",()=>separate(hex,"no-battle",x.side));
 
   const two=step(host,2,"Which game will you play?");if(!GAMES[rec])rec="SBG";if(!GAMES[system])system=rec;
-  const pick=select(two,"Game",Object.entries(GAMES).map(([k,v])=>[k,v+(k===rec?" (suggested)":"")]),system),about=note(two,GAME_NOTES[system]);pick.addEventListener("change",()=>{system=pick.value;about.textContent=GAME_NOTES[system]});
+  const pick=select(two,"Game",Object.entries(GAMES).map(([k,v])=>[k,v+(k===rec?" (suggested)":"")]),system),about=note(two,GAME_NOTES[system]);
+  // The scale before setting up, for the troops as they are chosen now.
+  const scale=note(two,""),sized=()=>{scale.textContent="";scale.hidden=true;if(system!=="LB")return;
+   try{const picks=lbPicks(troops.map(([side,t,x])=>({side,lotId:t.lot,quantity:Number(x.value)})).filter(p=>p.quantity>0)),m=P.brief(w,hex,{system:"LB",muster:muster?.checked??false,picks}).request?.manifest;scale.textContent=counterScale(m,label)}catch{}
+   scale.hidden=!scale.textContent};
+  pick.addEventListener("change",()=>{system=pick.value;about.textContent=GAME_NOTES[system];sized()});for(const [,,x] of troops)x.addEventListener("change",sized);sized();
   const go=btn(two,"Set up the battle",()=>{
    const picks=troops.map(([side,t,x])=>{const n=Number(x.value);if(x.value===""||!Number.isSafeInteger(n)||n<0||n>t.quantity)throw Error("Enter 0 to "+count(t.quantity)+" for "+bare(t.name));return {side,lotId:t.lot,quantity:n}}).filter(p=>p.quantity);
    if(rear&&!rear.value)throw Error("Choose who is withdrawing");for(const x of sides)if(!picks.some(p=>p.side===x.side))throw Error("Nobody from "+label[x.side]+" is fighting");
@@ -92,8 +105,10 @@ function create(ui,hooks){
  function separate(hex,override,back=null){const r=root.EVSPlay.settleEncounter(w,hex,{override:override?{id:override}:null,reason:override?"Referee: no battle":"",back});
   commit(r.next,"No battle at "+place(hex)+".",{title:"No battle",text:"The armies at "+place(hex)+" do not fight. "+moved(w,r.next),log:r.summary})}
  function moved(a,b){return b.state.events.slice(a.state.events.length).filter(e=>e.kind==="retreat").map(e=>army(e.group)+" falls back to "+place(e.to)+" and its orders are paused.").join(" ")}
+ // Specialists within the ranks have no counters of their own.
+ function lbPicks(picks){const lots=new Map(w.state.roster.lots.map(l=>[l.id,l])),ranks=new Set(w.state.roster.cohorts.filter(c=>c.roleStockId).map(c=>c.id));return picks.filter(p=>!ranks.has(lots.get(p.lotId).cohortId))}
  function setup(hex,picks,limited,muster,rearguardSide,label,specials=[]){
-  if(system==="LB"){const lots=new Map(w.state.roster.lots.map(l=>[l.id,l])),ranks=new Set(w.state.roster.cohorts.filter(c=>c.roleStockId).map(c=>c.id));picks=picks.filter(p=>!ranks.has(lots.get(p.lotId).cohortId))}
+  if(system==="LB")picks=lbPicks(picks);
   const {C,ledger,refs}=ctx();let from=w,joined="",b=root.EVSPlay.brief(w,hex,{system,muster,picks:limited?picks:null,rearguardSide,specials});
   if(!b.request&&b.exceptions.some(x=>/same source|one source/.test(x))||b.assets?.skipped.some(x=>/same source/.test(x.reason))){const j=join(hex,b,picks,limited);from=j.next;joined=j.text;b=root.EVSPlay.brief(from,hex,{system,muster,picks:j.picks,rearguardSide,specials})}
   if(!b.request)throw Error(plain(b.exceptions.at(-1)??"these armies cannot be set up automatically")+" Use More options.");
@@ -103,7 +118,7 @@ function create(ui,hooks){
   const walkers=b.unhorsed.reduce((n,x)=>n+x.quantity,0);
   const used=q.manifest.components.reduce((n,c)=>n+(c.scope==="main"&&c.domain==="personnel"?c.quantity:0),0),stay=(limited?picks.reduce((n,p)=>n+p.quantity,0):b.sides.reduce((n,x)=>n+x.groups.reduce((k,g)=>k+g.troops.reduce((j,t)=>j+t.quantity,0),0),0))-used-walkers;
   hooks.open(id);const lb=system==="LB";system=null;
-  commit(next,GAMES[b.system]+" battle set up at "+place(hex)+". Play it, then enter the result.",{title:"Battle set up",text:label.join(" against ")+" at "+place(hex)+", played with "+GAMES[b.system]+"."+joined+(lb&&stay>0?" "+people(stay)+" stay out, because the board takes whole units.":"")+(walkers?" "+people(walkers,"rider","riders")+(walkers===1?" has no horse left and stays out.":" have no horse left and stay out."):"")+(b.assets?.skipped.length?" "+list(b.assets.skipped.map(x=>bare(x.name)))+(b.assets.skipped.length===1&&b.assets.skipped[0].quantity===1?" stays":" stay")+" out, because this setup cannot field them.":"")+(skipped.length?" "+count(skipped.reduce((n,x)=>n+x.quantity,0))+" fighters or creatures of "+(skipped.length===1?"one troop type":skipped.length+" troop types")+" have no entry in that game, so your campaign counts them but the table does not.":"")+"\nPlay the game, then enter the result in step 3.",log:root.EVSPlay.briefText(b)+(b.assets?.skipped.length?"\n\nSpecial troops left out:\n"+b.assets.skipped.map(x=>x.name+": "+x.reason).join("\n"):"")+(skipped.length?"\n\nNo table entry:\n"+skipped.map(x=>x.component+": "+x.reason).join("\n"):"")});
+  commit(next,GAMES[b.system]+" battle set up at "+place(hex)+". Play it, then enter the result.",{title:"Battle set up",text:label.join(" against ")+" at "+place(hex)+", played with "+GAMES[b.system]+"."+joined+(lb?" "+counterScale(q.manifest,label):"")+(lb&&stay>0?" "+people(stay)+" stay out, because the board takes whole units.":"")+(walkers?" "+people(walkers,"rider","riders")+(walkers===1?" has no horse left and stays out.":" have no horse left and stay out."):"")+(b.assets?.skipped.length?" "+list(b.assets.skipped.map(x=>bare(x.name)))+(b.assets.skipped.length===1&&b.assets.skipped[0].quantity===1?" stays":" stay")+" out, because this setup cannot field them.":"")+(skipped.length?" "+count(skipped.reduce((n,x)=>n+x.quantity,0))+" fighters or creatures of "+(skipped.length===1?"one troop type":skipped.length+" troop types")+" have no entry in that game, so your campaign counts them but the table does not.":"")+"\nPlay the game, then enter the result in step 3.",log:root.EVSPlay.briefText(b)+(b.assets?.skipped.length?"\n\nSpecial troops left out:\n"+b.assets.skipped.map(x=>x.name+": "+x.reason).join("\n"):"")+(skipped.length?"\n\nNo table entry:\n"+skipped.map(x=>x.component+": "+x.reason).join("\n"):"")});
  }
  // Armies that joined for the battle part again once the two sides no longer face each other.
  function separateAgain(from){const r=root.EVSPlay.regroup(from),n=new Map();for(const x of r.parted)n.set(x.from,[x.id,...(n.get(x.from)??[])]);
@@ -137,6 +152,7 @@ function create(ui,hooks){
   const s=step(host,3,"What happened?");
   if(f.scopes.length>1||f.finalized||scope.status!=="open"){note(s,"This battle has been worked on in the full desk. Finish it under More options.");return}
   const lb=scope.system==="LB",roster=lb?null:d.rosters.main;if(!lb&&!roster){note(s,"This battle still needs a roster. Build it under More options.");return}
+  if(lb&&counterScale(m,label))put(s,"p",counterScale(m,label));
   let played=null;if(lb&&m.config){const {M,A,Q}=ctx().C.tactical(m.config),session=d.transcript?M.replay(d.transcript):null;
    if(session?.state.ended)played=M.view(session);
    else{put(s,"p",session?.journal?.length?"The game on the built-in board is under way. Carry on under More options, or let the computer finish it.":"Play it on your own table and enter the result here, let the computer play both sides, or use the built-in board under More options.");
