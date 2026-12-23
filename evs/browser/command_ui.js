@@ -208,7 +208,7 @@ function create(host,ctx){
  function nextStep(s,p){
   deciding=false;
   const E=root.EVS,S=E?.context?.().S;if(!S)return null;
-  const reserved=s.engagements.filter(e=>e.status==="reserved"),contacts=S.contacts(s),active=p.operations.filter(o=>!o.paused);
+  const reserved=s.engagements.filter(e=>e.status==="reserved"),contacts=S.waiting(s),active=p.operations.filter(o=>!o.paused);
   const now=s.turn*s.rules.monthDays+(w.recon?.cursor??0),hostile=(a,b)=>s.relations.some(r=>(r.a===a&&r.b===b||r.a===b&&r.b===a)&&r.kind==="hostile");
   const sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?nameOf(id):"a force of "+x.owner));
   const hungry=mdl()?.armySupply?s.groups.filter(g=>mdl().armySupply(g.id)?.level==="out"):[];

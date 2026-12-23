@@ -177,12 +177,12 @@ function report(w,id=null){
 // so the outcome never depends on which operation was created first.
 const firstId=o=>o.members.map(m=>m.id).sort()[0]??o.id;
 function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,since=0}={}){
- assert(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let current=w,results=[],issues=[],commands=0,contact=stopOnContact?S().contacts(w.state)[0]:null;
+ assert(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let current=w,results=[],issues=[],commands=0,contact=stopOnContact?S().waiting(w.state)[0]:null;
  // A force under one attack order arrives together: when its first army meets the enemy at the objective, the others
  // that can reach the same hex by the same march day still do. Nobody else moves, and no later day is used.
  let joining=null;
  const halt=o=>!!contact&&(!joining||joining.op!==o?.id)||!!hooks?.stop();
- const checkContact=()=>{if(stopOnContact)contact=S().contacts(current.state)[0]??null;return !!contact};
+ const checkContact=()=>{if(stopOnContact)contact=S().waiting(current.state)[0]??null;return !!contact};
  const push=(o,id,action)=>{results.push(o.name+" · "+id+" — "+action)};
  // Every present formation first claims the train food it would draw where it stands now.
  trainClaims=w.state.trains?.rangeKm?new Map():null;if(trainClaims)for(const g of w.state.groups)if(S().present(w.state,g)&&S().demand(w.state,g))claimTrains(w.state,g,g.hex);
@@ -258,7 +258,7 @@ function mayMeet(s,r){
  return false;
 }
 function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,untilDay=null}={}){
- if(!chronology||S().contacts(w.state).length){const md=w.state.rules.monthDays;return executeOnce(w,only,hooks,{stopOnContact,since:Math.max(0,Math.min(md,(w.recon?.cursor??-1)-w.state.turn*md))})}
+ if(!chronology||S().waiting(w.state).length){const md=w.state.rules.monthDays;return executeOnce(w,only,hooks,{stopOnContact,since:Math.max(0,Math.min(md,(w.recon?.cursor??-1)-w.state.turn*md))})}
  // P11: untilDay stops every formation at that march day (an actionable sighting freezes the month there).
  const last=untilDay??w.state.rules.monthDays,md=w.state.rules.monthDays,since=Math.max(0,Math.min(md,(w.recon?.cursor??-1)-w.state.turn*md));
  if(untilDay===null){const first=executeOnce(w,only,hooks,{stopOnContact,since});if(!mayMeet(w.state,first.next.state))return {...first,calendar:{mode:"single pass",days:null,meeting:null}};hooks?.reset?.()}
@@ -267,7 +267,7 @@ function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,unt
   if(day<=since)continue;const r=executeOnce(cur,only,hooks,{stopOnContact,capOf:()=>day,since});commands+=r.commands;
   for(const e of r.next.state.events.slice(cur.state.events.length))if(e.kind==="march"&&e.traversed?.length){const g=r.next.state.groups.find(x=>x.id===e.group);marched.set(e.group,{hex:g.hex,day:g.marchDays})}
   for(const x of r.results)if(!/ — Marched /.test(x)&&!results.includes(x))results.push(x);{const key=x=>x.split(": ")[0],fresh=new Set(r.issues.map(key));issues=issues.filter(x=>!fresh.has(key(x)));for(const x of r.issues)if(!issues.includes(x))issues.push(x)}
-  cur=r.next;const c=S().contacts(cur.state);if(c.length&&!meeting){meeting={day,hex:c[0].hex,groups:c[0].groups};if(stopOnContact)break}
+  cur=r.next;const c=S().waiting(cur.state);if(c.length&&!meeting){meeting={day,hex:c[0].hex,groups:c[0].groups};if(stopOnContact)break}
   if(hooks?.stop?.())break;
  }
  for(const [id,m] of [...marched].sort((a,b)=>a[0].localeCompare(b[0])))results.push(id+" — Marched to "+m.hex+" (march day "+m.day+")");

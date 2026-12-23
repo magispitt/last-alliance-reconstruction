@@ -15,6 +15,7 @@ function create(host,ctx){
  // The everyday view: only forces that need attention, each with its cause and one suggested fix.
  function diagnose(s,g,st){
   const S=root.EVS.context().S,m=ctx.model(),name=d=>m.siteName(d),friendly=d=>d.owner===g.owner||m.relation(g.owner,d.owner)==="allied";
+  const siege=root.EVSPlay?.siegeStatus({state:s},g.hex);if(siege?.quiet&&siege.inside.some(x=>x.id===g.id))return {why:"It is besieged, so it lives on what is inside the walls.",fix:["Open the battle desk",()=>ctx.battle(g.hex)]};
   if(m.contacts.has(g.hex))return {why:"The enemy is in the same place, so no food gets through.",fix:["Open the battle desk",()=>ctx.battle(g.hex)]};
   const here=s.sites.find(d=>d.hex===g.hex&&friendly(d)),near=S.trainSources?S.trainSources(s,g):[],reach=new Set(near.map(x=>x.site));
   const why=here?name(here)+" can't feed everyone who draws on it.":near.length?"The depots in reach ("+near.slice(0,2).map(x=>name(s.sites.find(d=>d.id===x.site))).join(", ")+") don't hold enough food.":"No friendly depot is close enough to feed it"+(s.trains?.rangeKm?" (supply trains reach "+s.trains.rangeKm+" km).":".");
