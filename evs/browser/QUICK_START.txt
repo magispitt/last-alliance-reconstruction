@@ -60,9 +60,9 @@ PICK A SIDE (optional)
   joins them, and then attack together.
 - It judges an enemy by strength, not only by numbers: a veteran counts for
   about two and a half ordinary heavy foot soldiers, a light one for two thirds,
-  a rider for one or one and a half, and a levy for a fifth. Generals, trolls, wolves,
-  mûmakil and chariots count too, and so do hills and rivers an enemy can wait
-  behind. Every attack it suggests says how good the odds are and what they count.
+  a rider for one, and a levy for a sixth. Generals, trolls, wolves,
+  mûmakil and chariots count too, and so do the hills, rivers and passes an enemy
+  can hold. Every attack it suggests says how good the odds are and what they count.
   After a victory it looks for the next goal, counting a beaten enemy who got
   away nearby, and stays put when the odds or the food are not there.
   It remembers for two years who defended a place, and gathers a larger force before it tries again.
