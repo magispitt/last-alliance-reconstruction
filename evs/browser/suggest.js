@@ -207,7 +207,10 @@ function keepsMoving(w,x,lead,budget){
  if(budget&&budget.lone--<=0)return false; // another month
  let good=false;try{S().lightly(()=>{// Alone: hunger or a held-up order elsewhere says nothing about this march.
   let cur=draft(trialWorld(w,x),{...x,ids:[lead.id]}),last=lead.hex;
-  for(let m=0;m<POLICY.probeMonths;m++){const r=P.run(cur,{maxMonths:1,allowShort:true});cur=r.next;const at=by(cur.state.groups,lead.id)?.hex;if(["contact","spotted","arrival"].includes(r.event.kind)||at&&C.distance(at,x.to)<=POLICY.strikeHexes){good=true;break}if(at===last)break;last=at}
+  // A sighting elsewhere stops the month without saying anything about this march: the trial goes on from there.
+  for(let m=0,stops=0;m<POLICY.probeMonths&&stops<20;stops++){const turn=cur.state.turn,r=P.run(cur,{maxMonths:1,allowShort:true,others:f=>f!==x.faction}),at=by(r.next.state.groups,lead.id)?.hex;cur=r.next;
+   if(r.event.kind==="contact"||r.event.kind==="spotted"&&r.event.text.includes(lead.id)||at&&C.distance(at,x.to)<=POLICY.strikeHexes){good=true;break}
+   if(cur.state.turn===turn&&r.event.kind==="spotted")continue;if(at===last)break;last=at;m++}
  })}catch{good=false}
  memo.set(k,{ok:good,turn:w.state.turn});return good;
 }
