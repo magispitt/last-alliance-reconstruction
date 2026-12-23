@@ -34,7 +34,7 @@ function create(host,ctx){
  function follow(id){if(mv.lead===id)return;mv=freshMove();mv.lead=id;ctx.pickMode?.(false);ctx.route?.([])}
  function picking(on){mv.pick=on;ctx.pickMode?.(on)}
  function setDestination(hex){
-  mv.to=hex;mv.withOpen=false;mv.join=true;mv.way=null;mv.attack=false;mv.supply=false;mv.plan=null;mv.fail=null;picking(false);render()
+  mv.to=hex;mv.frame=true;mv.withOpen=false;mv.join=true;mv.way=null;mv.attack=false;mv.supply=false;mv.plan=null;mv.fail=null;picking(false);render()
  }
  // Armies of the same people already on their way to attack the same place: by default the new ones join them, so that
  // the whole force goes in together instead of piecemeal.
@@ -112,14 +112,20 @@ function create(host,ctx){
  function moveBox(g){
   const box=node("div",undefined,"move-box"),referee=w.actor===null;
   if(mv.pick)box.append(append(node("p",undefined,"pick-hint"),node("strong","Click the destination on the map."),node("span"," Drag to pan, scroll to zoom.")));
-  else if(!mv.to){const b=btn(opOf(g.id)?"Change destination":"Move army",()=>{picking(true);render()},"primary big");b.id="move-army";b.disabled=pending;box.append(b)}
+  else if(!mv.to){const n=members().length,row=node("div",undefined,"command-actions-row"),settled=x=>{const o=opOf(x.id);return !o||o.target.type==="hex"&&o.target.id===x.hex};
+   const b=btn(n>1?"Move "+n+" armies":settled(g)?"Move army":"Change destination",()=>{picking(true);render()},"primary big");b.id="move-army";b.disabled=pending;row.append(b);
+   // A stack usually leaves as one: the armies here that are not on their way elsewhere can go along in one press.
+   const own=w.state.groups.filter(x=>x.hex===g.hex&&x.id!==g.id&&x.owner===g.owner),idle=own.filter(settled);
+   if(n===1&&idle.length){const all=btn(idle.length<own.length?"Move with the "+idle.length+" waiting here":own.length>1?"Move all "+(own.length+1)+" together":"Move both together",()=>{mv.with=new Set(idle.map(x=>x.id));picking(true);render()},"big");all.id="move-all";all.disabled=pending;row.append(all)}
+   box.append(row)}
   if(mv.pick||mv.to){
    const opts=[["","Or choose a named place"],...C.objectives(w.state).map(x=>[x.id,x.name])];if(mv.to&&!opts.some(x=>x[0]===mv.to))opts.push([mv.to,placeOf(mv.to)]);
    const place=select("move-place",opts,mv.to,v=>{if(v)setDestination(v)});place.disabled=pending;box.append(label("Destination",place));
   }
-  if(mv.pick){const b=btn("Cancel",()=>{picking(false);render()});b.disabled=pending;box.append(b);return box}
+  if(mv.pick){const b=btn("Cancel",()=>{mv.with=new Set();picking(false);render()});b.disabled=pending;box.append(b);return box}
   if(!mv.to)return box;
   const p=mv.plan??=planMove();
+  if(mv.frame){mv.frame=false;ctx.frame?.(p.error?[mv.to]:(chosenWay(p)==="direct"?p.direct:p.open).path)}
   if(p.error){box.append(node("p",p.error,"notice"));ctx.route?.([])}
   else{
    const way=chosenWay(p),r=way==="direct"?p.direct:p.open;ctx.route?.(r.path);
@@ -145,7 +151,7 @@ function create(host,ctx){
    const go=btn(verb,()=>march(referee?"plan":"now"),"primary big");go.id="move-go";go.disabled=blocked;row.append(go);
    const other=btn("Pick another destination",()=>{mv.to="";mv.plan=null;mv.fail=null;ctx.route?.([]);picking(true);render()});other.disabled=pending;row.append(other,clearButton());box.append(row);
    if(mv.fail){const f=node("div",undefined,"move-fail");f.id="move-fail";f.append(node("strong","This march can't be confirmed"),node("p",mv.fail.reason));
-    if(way==="direct"&&!mv.supply&&referee)f.append(node("p","Letting the army draw supplies on the way (above) may help.","subtle"));
+    if(way==="direct"&&!mv.supply&&referee){const feed=btn("Let it draw supplies there too",()=>{mv.supply=true;march("plan")},"primary");feed.id="move-supply";feed.disabled=blocked;f.append(feed,node("p","Tries the march again with food from "+p.direct.owners.join(", ")+", granted as your ruling.","subtle"))}
     const now=btn("March as far as this month allows",()=>march("now"));now.id="move-now";now.disabled=blocked;f.append(now,node("p","This moves the army once, using the food it carries, without a plan to feed it afterwards.","subtle"));
     if(farther(g)){const more=btn("March hungry",()=>march("hungry"));more.id="move-hungry";more.disabled=blocked;f.append(more,node("p","Goes on without food for the rest of the month. More soldiers drop out than if it stayed put.","subtle"))}
     const d=node("details");d.append(node("summary","Full forecast"),append(node("div",undefined,"command-result"),node("pre",mv.fail.detail)));f.append(d);box.append(f);if(mv.fail.show){mv.fail.show=false;(root.requestAnimationFrame??(x=>x()))(()=>f.scrollIntoView?.({block:"nearest"}))}}
@@ -180,8 +186,7 @@ function create(host,ctx){
   if(o){const p=append(node("p",undefined,"army-order"),node("strong",(there?"Holding ":o.kind==="attack"?"Attacking ":o.kind==="defend"?"Defending ":"Marching to ")+goalOf(o)),node("span",there?" The order is carried out. ":" Continue to carry it out. "));if(w.actor===null)p.append(btn("Stop",()=>{const freed=C.release(w,[g.id]);let cur=freed.next;for(const n of root.EVSLogistics?.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);refreshPlan(cur,nameOf(g.id)+" stops and awaits orders.")}));box.append(p)}
   const own=here.filter(x=>x.owner===g.owner),rest=here.filter(x=>x.owner!==g.owner);
   if(own.length&&mine){const d=node("details",undefined,"army-stack"),n=node("summary",mv.with.size?members().length+" armies move together":own.length+" more "+g.owner+(own.length>1?" armies":" army")+" here");d.open=mv.withOpen===true;d.addEventListener("toggle",()=>{mv.withOpen=d.open});d.append(n);
-   const changed=()=>{mv.withOpen=true;mv.fail=null;render()};if(own.length>1){const all=check("Move all of them together",own.every(x=>mv.with.has(x.id)),v=>{mv.with=new Set(v?own.map(x=>x.id):[]);changed()});all.children[0].disabled=pending;d.append(all)}
-   const rows=node("div",undefined,"stack-list");d.append(rows);for(const x of inOrder(own)){const c=check("Move together",mv.with.has(x.id),v=>{if(v)mv.with.add(x.id);else mv.with.delete(x.id);changed()});c.children[0].disabled=pending;rows.append(append(node("div",undefined,"stack-row"),armyRow(x,true),c))}box.append(d)}
+   const changed=()=>{mv.withOpen=true;mv.fail=null;render()},rows=node("div",undefined,"stack-list");d.append(rows);for(const x of inOrder(own)){const c=check("Move together",mv.with.has(x.id),v=>{if(v)mv.with.add(x.id);else mv.with.delete(x.id);changed()});c.children[0].disabled=pending;rows.append(append(node("div",undefined,"stack-row"),armyRow(x,true),c))}box.append(d)}
   if(rest.length){const d=node("details",undefined,"army-stack");d.append(node("summary",rest.length+" other "+(rest.length>1?"armies":"army")+" here"));for(const x of rest)d.append(armyRow(x,true));box.append(d)}
   if(mine&&root.EVSPlay)box.append(moveBox(g));else if(!mine)box.append(node("p","Switch Control to "+g.owner+" or Referee to give it orders.","notice"));
   const more=btn("Troops and details",()=>ctx.inspect({type:"army",id:g.id}));more.disabled=false;box.append(more);return box
@@ -265,7 +270,7 @@ function create(host,ctx){
   append(actions,runAll,btn("See routes and what is in the way",()=>{cache={state:s,command:w.command,rows:C.report(w)};quickAnalysis=root.EVSPlay?new Map(p.operations.filter(o=>o.kind!=="mobilize"||o.deployment).map(o=>[o.id,root.EVSPlay.status(w,o,{routes:true})])):null;render()}));host.append(actions);
   host.append(node("p","Orders stay in force month after month, and Continue carries them out.","subtle"));
   if(analysis&&!locked){let a=node("details",undefined,"command-result");a.open=true;a.append(node("summary","What happened last, and what is waiting"),node("pre",C.summary(analysis)));host.append(a)}
-  if(p.operations.length){let list=node("div",undefined,"command-operations"),old=node("details",undefined,"finished-orders"),far=node("details",undefined,"finished-orders"),given=new Set(root.EVSSuggest?.handed(w)??[]),byOthers=o=>given.size>0&&s.groups.some(g=>!given.has(g.owner))&&o.members.every(m=>given.has(m.owner)),shelf=o=>byOthers(o)?far:o.paused?old:list;for(let o of p.operations){
+  if(p.operations.length){let list=node("div",undefined,"command-operations"),old=node("details",undefined,"finished-orders"),far=node("details",undefined,"finished-orders"),given=new Set(root.EVSSuggest?.handed(w)??[]),byOthers=o=>given.size>0&&s.groups.some(g=>!given.has(g.owner))&&o.members.every(m=>given.has(m.owner)),reached=o=>!!root.EVSPlay&&o.kind!=="mobilize"&&!o.autoNetwork&&root.EVSPlay.status(w,o).rows.every(x=>x.arrived),shelf=o=>byOthers(o)?far:o.paused||reached(o)?old:list;for(let o of p.operations){
     let card=node("article",undefined,"command-card"),head=node("div",undefined,"command-card-head"),title=node("div"),plainOrder=!!root.EVSPlay&&o.kind!=="mobilize"&&!o.autoNetwork&&!root.EVSLogistics?.requiresInfrastructure(w,o);append(title,node("strong",plainOrder?(o.kind==="attack"?"Attack ":o.kind==="defend"?"Defend ":"March to ")+goalOf(o):o.name),node("span",plainOrder?(o.paused?"Paused":root.EVSPlay.status(w,o).rows.every(x=>x.arrived)?"Arrived":"Under way"):(o.deployment?"Mobilise & march":o.finiteMarch?"March":C.labels[o.kind])+(o.paused?" · Paused":" · Active"),"subtle"));append(head,title,btn(o.paused?"Resume":"Pause",()=>refreshPlan(C.pause(w,o.id,!o.paused),o.paused?"Order resumed":"Order paused")),btn("Remove",()=>{if(root.confirm("Remove this order? The armies stay where they are.")){let next=w;for(let n of root.EVSLogistics?.data(w).networks??[])if(n.operation===o.id)next=root.EVSLogistics.cancelNetwork(next,n.id);refreshPlan(C.remove(next,o.id),"Order removed, with its supply line") }}));card.append(head);
     let t=o.deployment?"Mobilise up to "+fmt(o.recruits)+" foot/site and march to "+o.deployment.target:o.kind==="mobilize"?"Up to "+fmt(o.recruits)+" ordinary foot per selected site; once only":o.target.type==="group"?"Reinforce "+o.target.id:(C.objectives(s).find(x=>x.id===o.target.id)?.name??o.target.id)+" · "+(o.radius?o.radius+"-hex staging radius":"Exact hex");if(plainOrder){const q=root.EVSPlay.status(w,o);let into=card;if(o.members.length>2){into=node("details");into.append(node("summary",root.EVSReport.group(o.members.map(m=>nameOf(m.id)))));card.append(into)}
      for(const m of inOrder(o.members)){const a=s.groups.find(x=>x.id===m.id),b=btn(nameOf(m.id)+" · "+(a?q.rows.find(x=>x.id===m.id)?.arrived?"arrived":"at "+placeOf(a.hex):"gone"),()=>{if(a)ctx.select({type:"army",id:m.id})},"row-link");b.disabled=!a;into.append(b)}shelf(o).append(card);continue}

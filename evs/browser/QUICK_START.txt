@@ -14,8 +14,6 @@ START
   armies draw food from depots within 100 km (10% of the cargo eaten per 100 km
   hauled). Older openings, and playing without supply trains, are under Campaign
   information at the bottom right: choose there before pressing New campaign.
-- Keep Control on Referee to run every side; pick a faction to play only its
-  orders.
 
 PICK A SIDE (optional)
 - On the Campaign tab, choose the side "You play". The others then suggest their

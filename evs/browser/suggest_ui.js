@@ -18,7 +18,7 @@ function create(host,ctx){
  }
  // Who suggests orders: every faction but the one played, or any choice of them.
  const changeTo=fs=>{const was=G.handed(w),off=was.filter(f=>!fs.includes(f)),on=fs.filter(f=>!was.includes(f));let next=w;if(off.length)next=G.hand(next,off,false);if(on.length)next=G.hand(next,on,true);
-  const own=G.offered(w).filter(f=>!fs.includes(f)),text=!fs.length?"You play every side again. Orders already approved stay in force.":(own.length?"You play "+title(own)+". The other sides suggest":"Every side suggests")+" orders each month, for you to approve, change or skip.";ctx.replace(next,on.length?"Hand over "+title(on):"Take back "+title(off),text)};
+  const own=G.offered(w).filter(f=>!fs.includes(f)),text=!fs.length?"You play every side again. Orders already approved stay in force.":(own.length?"You play "+title(own)+". The other sides suggest":"Every side suggests")+(unasked()&&own.length?" and carry out their orders each month without asking.":" orders each month, for you to approve, change or skip.");ctx.replace(next,on.length?"Hand over "+title(on):"Take back "+title(off),text)};
  const title=fs=>fs.length===G.offered(w).length?"every faction":fs.length>3?fs.length+" factions":fs.join(", "),big=s=>s[0].toUpperCase()+s.slice(1);
  // The common choice in one step: the side you play, with every other side suggesting its own orders.
  function side(){
@@ -45,12 +45,12 @@ function create(host,ctx){
   host.replaceChildren();if(!w||w.actor!==null||w.state.phase!=="orders")return;const on=G.handed(w);
   if(!on.length){if(ctx.selectedArmy())return;const all=G.offered(w);if(!all.length)return;
    const b=node("section",undefined,"suggest-offer"),play=side();b.append(play,node("p","Pick one side and the others suggest their own orders.","subtle"),chooser());host.append(b);return}
-  const box=node("section",undefined,"command-editor suggestions"),head=node("div",undefined,"army-head"),name=big(title(on)),verb=on.length===1||name==="Every faction"?" suggests":" suggest";box.id="suggestions";
+  const box=node("section",undefined,"command-editor suggestions"),head=node("div",undefined,"army-head"),name=big(title(on)),one=on.length===1||name==="Every faction",alone=unasked()&&on.length<G.offered(w).length,verb=alone?(one?" acts alone":" act alone"):one?" suggests":" suggest";box.id="suggestions";
   if(!G.ready(w)){box.append(node("h3",name+verb),node("p","Working out this month's suggestions…","subtle"));host.append(box);if(!locked&&!waiting&&ctx.model()?.s===w.state)work();return}
   const rows=G.list(w,names());
-  if(ctx.selectedArmy()){if(!rows.length)return;box.append(btn(rows.length+(rows.length===1?" suggested order":" suggested orders")+". See "+(rows.length===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
+  if(ctx.selectedArmy()){if(!rows.length||alone)return;box.append(btn(rows.length+(rows.length===1?" suggested order":" suggested orders")+". See "+(rows.length===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
   head.append(node("h3",name+verb),side());box.append(head);
-  if(!(unasked()&&on.length<G.offered(w).length)&&(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
+  if(!alone&&(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
   // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.
   if(on.length<G.offered(w).length){const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.id="suggest-unasked";i.checked=unasked();i.disabled=locked;i.addEventListener("change",()=>{try{root.localStorage.setItem(KEY,i.checked?"1":"0")}catch{}render()});l.append(i,node("span","Carry out their orders without asking"));box.append(l)}
   let into=box;if(rows.length&&on.length>1&&on.length<G.offered(w).length){into=node("details",undefined,"suggest-others");into.open=reading;into.addEventListener("toggle",()=>{reading=into.open});into.append(node("summary",rows.length===1?"Read the order":"Read the "+rows.length+" orders"));box.append(into)}

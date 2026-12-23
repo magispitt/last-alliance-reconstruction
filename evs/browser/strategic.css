@@ -89,8 +89,8 @@
 .campaign-shell .session{flex-shrink:0}
 .campaign-shell .toolbar button,.campaign-shell .toolbar .button{background:#25363a;padding:6px 10px;font-size:13px}
 .campaign-shell .command{padding:8px 18px;gap:12px 18px;background:#203033;align-items:center}
-.date-block{flex:0 1 205px;min-width:170px}
-.date-block .date{margin:1px 0 0;font-size:20px;white-space:normal}
+.date-block{flex:0 1 auto;min-width:205px}
+.date-block .date{margin:1px 0 0;font-size:20px;white-space:nowrap}
 .date-block .date.preview{border-left:3px solid var(--gold);padding-left:7px}
 .campaign-shell .command label{font-size:12px;gap:2px}
 .campaign-shell .command select{padding:5px 8px;min-height:33px;max-width:220px}

@@ -5,7 +5,8 @@ const E=root.EVS,M=root.EVSMapModel,el=id=>document.getElementById(id),status=el
 let w=null,trial=null,model=null,selection=null,mode="military",reference="Lindon",busy=false,marchAccess=null,history=[],pendingEngage=null,pendingContact=null,report=null,negotiating=false;
 // Undo: committed workspaces are immutable snapshots, so undo restores the previous one (keeping the current control selection).
 const UNDO_LIMIT=30,confirmKey="evs-confirm-orders";
-function remember(label){if(w){history.push({w,label});if(history.length>UNDO_LIMIT)history.shift()}}
+// What the tray last told is about the step before this one, so it goes.
+function remember(label){report=null;if(w){history.push({w,label});if(history.length>UNDO_LIMIT)history.shift()}}
 // The shared tray shows a few plain sentences; the engine's own record sits behind "Full log".
 let trayLog="";
 function tray(text,log=""){el("order-summary").textContent=text;el("order-summary").hidden=false;trayLog=log;showLog()}
@@ -126,7 +127,7 @@ el("resume").addEventListener("click",()=>perform(()=>{const r=savedCampaign;if(
 function sessionControls(){const has=!!w;el("resume").hidden=has||!savedCampaign;el("resume").disabled=busy;if(savedCampaign)el("resume").textContent="Continue saved campaign ("+savedCampaign.date+")";el("start").classList.toggle("primary",!has&&!savedCampaign);if(has&&!trial)autosave?.changed(w)}
 function openContact(contact){if(!contact)return;setWorkspace("battles","battle");choose({type:"hex",id:contact.hex});msg("Armies are facing each other at "+(model?.placeName(contact.hex)??contact.hex)+". Decide what happens here before the campaign continues.")}
 const commands=root.EVSCommandUI.create(el("command-editor"),{needs:el("needs-you"),message:msg,location:()=>location(selection),inspect:sel=>{choose(sel);openInspector()},logistics:()=>setWorkspace("command","logistics"),advance:()=>el("advance").click(),intel:()=>setWorkspace("command","intel"),battles:()=>setWorkspace("battles","battle"),selectedArmy:()=>selection?.type==="army"?selection.id:null,contact:openContact,
- model:()=>model,select:sel=>{if(sel){choose(sel);openArmy();return}selection=null;map.setSelection(null);map.setRoute([],[]);details();renderContext();controls()},route:p=>map.setRoute(p,[]),pickMode:on=>{el("map").classList?.toggle("picking",!!on);hintNow()},busy:calculating,prepare:prepareMarch,marchNow,
+ model:()=>model,select:sel=>{if(sel){choose(sel);openArmy();return}selection=null;map.setSelection(null);map.setRoute([],[]);details();renderContext();controls()},route:p=>map.setRoute(p,[]),frame:map.show,pickMode:on=>{el("map").classList?.toggle("picking",!!on);hintNow()},busy:calculating,prepare:prepareMarch,marchNow,
  negotiate:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"passage");negotiating=true},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Campaign command change");w=candidate;msg(message);refresh()},preview:(candidate,summary,contact)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;pendingContact=contact??null;{const [text,log=""]=summary.split("\n\nFull forecast\n");tray(text,log)}msg("Check the plan, then confirm or cancel.");refresh()}});
 // One line of help while a first campaign is being learned; it reads the page and never changes the campaign.
 let hints=null;function hintNow(){hints?.update()}
@@ -134,11 +135,11 @@ if(root.EVSHints)hints=root.EVSHints.create(el("hint"),el("hints-again"),()=>({c
 const suggest=root.EVSSuggestUI&&el("suggest-editor")?root.EVSSuggestUI.create(el("suggest-editor"),{message:msg,status:()=>status.textContent,model:()=>model,selectedArmy:()=>selection?.type==="army"?selection.id:null,busy:calculating,
  show:()=>{selection=null;map.setSelection(null);map.setRoute([],[]);setWorkspace("command","command");refresh()},inspect:hex=>{map.jump(hex)},
  talk:x=>{setWorkspace("diplomacy");diplomacy.preset(x.faction,x.b,x.request,{opponent:x.opponent??undefined,changedCircumstance:x.changed,reasonsOpen:true,...Object.fromEntries(x.circumstances.map(k=>["circ:"+k,true]))})},
- change:(ids,hex)=>{choose({type:"army",id:ids[0]},false);openArmy();commands.planFor(ids,hex);map.jump(hex)},
+ change:(ids,hex)=>{choose({type:"army",id:ids[0]},false);openArmy();commands.planFor(ids,hex)},
  replace:(candidate,label,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember(label);w=candidate;msg(message);refresh()},
  preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;tray(summary);msg("Check the suggested order, then confirm or cancel.");refresh()}}):null;
 const intel=root.EVSIntelUI?root.EVSIntelUI.create(el("intel-editor"),{message:msg,armyName:id=>model?.armyName(id),inspect:sel=>{choose(sel);openInspector()},selectedArmy:()=>selection?.type==="army"?selection.id:null,replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Army stance change");w=candidate;msg(message);refresh()}}):null;
-const logistics=root.EVSLogisticsUI.create(el("logistics-editor"),{message:msg,inspect:sel=>{choose(sel);openInspector()},model:()=>model,advanced:()=>advanced,moveTo:(id,hex)=>{moveArmy(id);commands.setDestination(hex);map.jump(hex)},battle:hex=>openContact({hex}),askSupplies:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"supply")},freight:site=>{showAdvanced(true);activateOrder("freight",{to:site})},continueShort:()=>continueCampaign(true),route:p=>{selectMapMode("logistics");mapHidden=false;map.setRoute(p,[]);if(p?.length)map.jump(p.at(-1));shell()},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Supply network change");w=candidate;msg(message);refresh()},preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;tray(summary);selectMapMode("logistics");msg("Check the supply orders, then confirm or cancel.");refresh()}});
+const logistics=root.EVSLogisticsUI.create(el("logistics-editor"),{message:msg,inspect:sel=>{choose(sel);openInspector()},model:()=>model,advanced:()=>advanced,moveTo:(id,hex)=>{moveArmy(id);commands.setDestination(hex)},battle:hex=>openContact({hex}),askSupplies:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"supply")},freight:site=>{showAdvanced(true);activateOrder("freight",{to:site})},continueShort:()=>continueCampaign(true),route:p=>{selectMapMode("logistics");mapHidden=false;map.setRoute(p,[]);if(p?.length)map.jump(p.at(-1));shell()},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Supply network change");w=candidate;msg(message);refresh()},preview:(candidate,summary)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;tray(summary);selectMapMode("logistics");msg("Check the supply orders, then confirm or cancel.");refresh()}});
 // Each panel has one home. Details, Orders, Alerts and Intelligence can still be opened from another workspace
 // (an Inspect button, say) and then show their tab there until it is left.
 const VISITING=["inspect","orders","intel","alerts"];
@@ -181,7 +182,9 @@ function setPane(next){
 // The core loop (Campaign, Diplomacy, Battles) is the default; Management and the fine controls stay one click away.
 const ADVANCED=["management"],FINE=["preview-field","turns-field","span-field","orders-field"];let advanced=false;
 try{advanced=globalThis.localStorage?.getItem("evs-advanced")==="1"}catch{}
-function showAdvanced(on){advanced=!!on;try{globalThis.localStorage?.setItem("evs-advanced",advanced?"1":"0")}catch{}for(const k of ADVANCED)el("ws-"+k).hidden=!advanced&&workspace!==k;for(const id of FINE)el(id).hidden=!advanced;el("ws-advanced").setAttribute("aria-pressed",String(advanced));el("ws-advanced").textContent=advanced?"Hide advanced":"Advanced";mapViews()}
+// A faction view stops Continue, so its control stays in sight until every side is run again.
+function controlField(){el("actor-field").hidden=!advanced&&(w?.actor??null)===null}
+function showAdvanced(on){advanced=!!on;try{globalThis.localStorage?.setItem("evs-advanced",advanced?"1":"0")}catch{}for(const k of ADVANCED)el("ws-"+k).hidden=!advanced&&workspace!==k;for(const id of FINE)el(id).hidden=!advanced;controlField();el("ws-advanced").setAttribute("aria-pressed",String(advanced));el("ws-advanced").textContent=advanced?"Hide advanced":"Advanced";mapViews()}
 function setWorkspace(key,next=workspaces[key]?.default){
  if(!workspaces[key])return;if(ADVANCED.includes(key)&&!advanced)showAdvanced(true);
  const changed=workspace!==key;workspace=key;mapHidden=false;dockHidden=false;
@@ -333,7 +336,7 @@ function alerts(){
 }
 function search(){
  const p=clear(el("results")),q=el("search").value;if(!model||!q.trim())return;
- const r=M.search(model,q);for(const x of r){const b=button("",()=>{if(commands.picking()&&location(x)){const hex=location(x);commands.setDestination(hex);map.jump(hex);el("search").value="";clear(p);return}choose(x);if(pane==="records"||pane==="alerts")openInspector();el("search").value="";clear(p)},"row-link");append(b,node("span",x.name),node("span",x.type+" · "+x.detail));p.append(b)}if(!r.length)desc(p,"No matches.")
+ const r=M.search(model,q);for(const x of r){const b=button("",()=>{if(commands.picking()&&location(x)){commands.setDestination(location(x));el("search").value="";clear(p);return}choose(x);if(pane==="records"||pane==="alerts")openInspector();el("search").value="";clear(p)},"row-link");append(b,node("span",x.name),node("span",x.type+" · "+x.detail));p.append(b)}if(!r.length)desc(p,"No matches.")
 }
 function options(){
  const a=el("actor"),s=active()?.state;clear(a);
@@ -366,7 +369,7 @@ function drawAllies(box){
  box.append(node("p","Allies you leave unticked stay out."+(trial.command!==w.command?" The arrival forecast below doesn't count allies who join.":""),"subtle"))
 }
 function controls(){
- askAllies();
+ askAllies();controlField();
  const has=!!w;for(const id of ["save","actor","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;
  if(el("preview-budget"))el("preview-budget").disabled=!has||!!trial||busy||w.actor!==null;el("actor").disabled=!has||!!trial||busy;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Set Control to Referee to continue the campaign":"Carry out the orders, month by month, until something needs you";
