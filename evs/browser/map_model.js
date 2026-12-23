@@ -57,7 +57,7 @@ function armySupply(w,S,relation){
  for(const g of s.groups){
   const daily=S.demand(s,g),carried=daily?Math.floor(g.stock/daily):null;
   // Match automatic month-end draws: supply-only neutral permissions enable explicit loads, not automatic allied draws.
-  const depot=s.sites.find(d=>d.hex===g.hex&&["own","allied"].includes(relation(g.owner,d.owner))&&(!sieges.has(d.hex)||g.owner===d.owner)&&(!contacts.has(g.hex)||sieges.has(d.hex)));
+  const depot=s.sites.find(d=>d.hex===g.hex&&["own","allied"].includes(relation(g.owner,d.owner))&&(!sieges.has(d.hex)||g.owner===d.owner||s.sieges.some(z=>z.site===d.id&&z.status==="active"&&z.groups?.includes(g.id)&&relation(g.owner,z.attacker)==="hostile"))&&(!contacts.has(g.hex)||sieges.has(d.hex)));
   const gap=risk?risk.get(g.id)??0:null;
   let train=null;const name=depot?(depot.name??depot.id):null,depotDays=depot&&daily?Math.floor(depot.stock/daily):null;
   let level,label;
@@ -108,7 +108,7 @@ function make(w,S){
  for(const d of s.sites)factionIndex.get(d.owner)?.sites.push(d);
  for(const g of s.groups)factionIndex.get(g.owner)?.groups.push(g);
  for(const l of s.roster.lots){let f=factionIndex.get(l.owner),c=cohorts.get(l.cohortId);if(f&&c?.domain==="personnel"){if(l.status==="ready")f.ready+=l.quantity;if(l.status==="inactive")f.inactive+=l.quantity}}
- const contacts=new Set(S.contacts(s).map(c=>c.hex));
+ const contacts=new Set(S.waiting(s).map(c=>c.hex));
  let supplyMemo=null;const supply=()=>supplyMemo??=armySupply(w,S,relation);
  const battles=new Set((s.engagements??[]).filter(b=>b.status==="reserved").map(b=>b.hex));
  let nameMemo=null,placeMemo=null;

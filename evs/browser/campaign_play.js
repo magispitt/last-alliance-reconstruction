@@ -17,6 +17,43 @@ function eligible(w,scope){
 function reserveSites(w,scope=null){const s=w.state,owners=scope?scopeFactions(w,scope).factions:s.factions,assigned=new Set(C.data(w).operations.filter(o=>o.kind==="mobilize"&&!o.paused).flatMap(o=>o.members.map(m=>m.id)));return s.sites.filter(d=>owners.includes(d.owner)&&!assigned.has(d.id)&&C.reserveCapacity(s,d)>0);}
 function scopes(w,{reserves=false}={}){const groups=available(w),owners=new Set([...groups.map(g=>g.owner),...(reserves?reserveSites(w).map(d=>d.owner):[])]);return [...C.data(w).coalitions.filter(c=>c.factions.some(f=>owners.has(f))).map(c=>["coalition:"+c.id,c.name]),...(reserves&&["Near Harad","Far Harad"].some(f=>owners.has(f))&&["Near Harad","Far Harad"].every(f=>w.state.factions.includes(f))?[["factions:Near Harad|Far Harad","Harad (Near and Far)"]]:[]),...w.state.factions.filter(f=>owners.has(f)).map(f=>["faction:"+f,f]),...groups.map(g=>["army:"+g.id,g.owner+" - "+(g.name??g.id)])];}
 function contacts(w){return S().contacts(w.state);}
+// Meetings that hold up the campaign: every contact except a siege with the defenders inside.
+function waiting(w){return S().waiting(w.state);}
+// ---- Sieges with defenders inside. The owner chose on 2026-12-22 that a fortress may hold out. ----
+// Who could shut the gates here: a fortress whose own side stands in it facing an enemy, not yet besieged.
+function gates(w,hex){
+ const s=w.state,d=s.sites.find(d=>d.hex===hex&&d.fort>0),c=contacts(w).find(c=>c.hex===hex);if(!d||!c||s.sieges.some(z=>z.site===d.id&&z.status==="active"))return null;
+ const rel=(a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral",here=c.groups.map(id=>by(s.groups,id)),attackers=here.filter(g=>rel(g.owner,d.owner)==="hostile"),inside=here.filter(g=>rel(g.owner,d.owner)==="allied");
+ return attackers.length&&inside.length&&inside.every(g=>attackers.every(a=>rel(a.owner,g.owner)==="hostile"))?{site:d,attackers,inside}:null;
+}
+function shutGates(w,hex){
+ editable(w);const x=gates(w,hex);assert(x,"No fortress here whose defenders can shut the gates");const s=w.state;let next=null,problem=null;
+ for(const g of x.attackers){try{next=E.order(w,{kind:"siege",group:g.id,site:x.site.id,siege:"siege-"+(s.events.length+1)+"-"+x.site.id,reason:"The defenders shut the gates"});break}catch(e){problem=e}}
+ if(!next)throw problem;const freed=C.release(next,[...x.attackers,...x.inside].map(g=>g.id));next=freed.next;for(const n of L.data(next).networks??[])if(freed.changed.includes(n.operation))next=L.cancelNetwork(next,n.id);
+ return {next,...x};
+}
+// The siege in a hex: who is where, how long the defenders can eat, and whether they are ready to give in.
+// They give in after one whole month without any food (a gameplay choice, not a historical figure).
+function siegeStatus(w,hex){
+ const s=w.state,c=contacts(w).find(c=>c.hex===hex),z=s.sieges.find(z=>z.status==="active"&&z.groups&&by(s.sites,z.site).hex===hex);if(!c||!z)return null;
+ const d=by(s.sites,z.site),foe=o=>s.relations.some(r=>r.kind==="hostile"&&(r.a===o&&r.b===z.attacker||r.b===o&&r.a===z.attacker)),here=c.groups.map(id=>by(s.groups,id)),inside=here.filter(g=>foe(g.owner)),attackers=here.filter(g=>!foe(g.owner)),daily=sum(inside,g=>S().demand(s,g));
+ return {siege:z,site:d,inside,attackers,quiet:S().heldBySiege(s,c),days:daily?Math.floor((d.stock+sum(inside,g=>g.stock))/daily):null,starving:z.months>0&&inside.length>0&&inside.every(g=>(g.lastSupply?.ratio??0)>=.99&&!(g.stock>0))};
+}
+const sieges=w=>w.state.sieges.filter(z=>z.status==="active"&&z.groups).map(z=>siegeStatus(w,by(w.state.sites,z.site).hex)).filter(Boolean);
+function acceptSurrender(w,hex){
+ editable(w);const x=siegeStatus(w,hex);assert(x?.starving,"The defenders are not ready to surrender");const g=x.attackers.find(g=>g.owner===x.siege.attacker),cs=new Map(w.state.roster.cohorts.map(c=>[c.id,c])),places=new Set([...x.inside.map(g=>"group:"+g.id),"site:"+x.site.id]);let next=w,taken=0;
+ const moves=w.state.roster.lots.filter(l=>places.has(l.place)&&l.owner!==g.owner&&l.quantity>0&&["ready","regrouping","wounded","damaged","disabled","inactive"].includes(l.status)&&cs.get(l.cohortId).domain!=="nonfield"&&cs.get(l.cohortId).kind!=="administrative").map(l=>({lotId:l.id,quantity:l.quantity}));
+ taken=sum(moves,m=>cs.get(by(w.state.roster.lots,m.lotId).cohortId).domain==="personnel"?m.quantity:0);next=E.order(next,{kind:"surrender-site",group:g.id,site:x.site.id,moves,evidence:"The starving garrison gave in",reason:"Garrison surrenders"});
+ next=E.order(next,{kind:"capture-site",group:g.id,site:x.site.id,evidence:"The garrison surrendered",reason:"Garrison surrenders"});return {next,taken,site:x.site,by:x.siege.attacker};
+}
+function liftSiege(w,hex){
+ editable(w);const x=siegeStatus(w,hex);assert(x,"No siege here");let next=E.order(w,{kind:"lift-siege",siege:x.siege.id,actor:x.siege.attacker,reason:"The besiegers leave"});
+ for(const {id} of x.attackers){const p=stepBack(next,by(next.state.groups,id));next=E.order(next,{kind:"retreat",group:id,to:p.retreat,reason:"The besiegers leave"})}return {next,site:x.site};
+}
+// Storming is the besiegers' choice to fight, recorded as this month's ruling, so nobody's old orders turn it into no battle.
+const STORM="The besiegers storm the walls";
+function stormWalls(w,hex){editable(w);assert(siegeStatus(w,hex),"No siege here");return storming(w,hex)?{next:w}:settleEncounter(w,hex,{override:{id:"pitched-battle"},reason:STORM})}
+function storming(w,hex){const c=contacts(w).find(x=>x.hex===hex);return !!c&&brief(w,hex,{request:false}).encounter?.explanation==="Referee override: "+STORM}
 // A ruling belongs to one continuing encounter: any journalled change since it was recorded to the
 // formations it covered (movement, split, merge, disband, retreat), an arrival in its hex, or a relation
 // change between their factions (direct or by any diplomatic agreement) ends it for good, even if the old situation later comes back.
@@ -146,7 +183,7 @@ function alreadySeen(before,x){
 const news=(w,before,x)=>x.first&&x.hostile&&!expected(w,x)&&!alreadySeen(before,x);
 function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
  editable(w);assert(Number.isSafeInteger(passes)&&passes>=1&&passes<=5,"Invalid preview pass limit");
- const initial=contacts(w)[0];const done=initial&&settledAt(w,initial);
+ const initial=waiting(w)[0];const done=initial&&settledAt(w,initial);
  if(done)return {next:w,contact:null,settled:{hex:initial.hex,battleId:done.id},stop:true,stopReason:`A strategic decision is required: the battle at ${initial.hex} (${done.id}) is settled but both sides are still in the hex. Choose what happens after the battle (step the side that lost the field back with After the battle), or reserve a new battle.`,advanced:false,commands:0,results:[],issues:[],risk:[]};
  if(initial)return {next:w,contact:initial,stop:true,stopReason:`Hostile contact at ${initial.hex}; resolve the battle before advancing`,advanced:false,commands:0,results:[],issues:[],risk:[]};
  const apart=regroup(w);let next=apart.next,results=apart.parted.map(x=>x.id+" and "+x.from+" fought as one army and are separate again."),issues=[],risk=[],stopReason=null,contact=null,attempts=0;const dropped=[];
@@ -157,7 +194,7 @@ function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
   const p=prepareNetwork(next,o.id);next=p.next;if(p.issue){issues.push(o.name+": "+p.issue);stopReason="An objective needs a feasible supply network; review the blocker or pause the objective.";break}results.push(o.name+": "+p.summary);
  }
  if(!stopReason)for(let i=0;i<passes;i++){
-  const r=L.run(next,{budget,stopOnContact:true,untilDay});attempts++;next=r.next;results.push(...r.results);issues.push(...r.issues);risk=r.risk??[];contact=r.contact??contacts(next)[0]??null;
+  const r=L.run(next,{budget,stopOnContact:true,untilDay});attempts++;next=r.next;results.push(...r.results);issues.push(...r.issues);risk=r.risk??[];contact=r.contact??waiting(next)[0]??null;
   if(contact){stopReason=`Hostile contact at ${contact.hex}; resolve the battle before advancing`;break;}
   // A physical supply/construction delay can resolve in a paid future month;
   // a missing authorization, target or explicit transport decision cannot.
@@ -277,6 +314,7 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   if(!r.advanced&&watchFood&&/^Ration deficit/.test(r.stopReason??"")){event={kind:"shortage",text:"Food would run out before the month ends."};break}
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
   months++;
+  const gaveIn=sieges(cur).filter(x=>x.starving&&!siegeStatus(prevMonth,x.site.hex)?.starving);if(gaveIn.length){event={kind:"siege",hex:gaveIn[0].site.hex,text:"A starving garrison is ready to surrender."};break}
   // P10: a side first spotting a hostile formation may want to change orders or stance.
   const seen=spotted(prevMonth,cur),before=prevMonth;monthly.at(-1).intel=seen;prevMonth=cur;
   const f=seen.filter(x=>news(cur,before,x));if(f.length){event={kind:"spotted",text:f.slice(0,6).map(x=>x.text).join(" ")+(f.length>6?` And ${f.length-6} more.`:"")+" Review orders and stance before continuing."};break}
@@ -415,6 +453,14 @@ function boardRequest(w,ctx,id,hex,picks,muster){
   const s=share(next);if(!fits||s>top+1e-9){best=next;top=s;fits=true}if(m<BOARD.least)break}
  return best;
 }
+// Hunger and losses can take horses and leave their riders. Riders with no ready horse in their army stay out.
+function seated(s,cohorts,picks){
+ const lots=new Map(s.roster.lots.map(l=>[l.id,l])),horses=new Map,stay=[],out=[],key=(l,c)=>l.place+"|"+l.owner+"|"+c.profile,types=new Set;
+ for(const l of s.roster.lots){const c=cohorts.get(l.cohortId);if(c?.kind!=="pairedMount")continue;const k=key(l,c);types.add(c.faction+"|"+c.profile);horses.set(k,(horses.get(k)??0)+(l.status==="ready"?l.quantity:0))}
+ for(const p of picks){const l=lots.get(p.lotId),c=cohorts.get(l.cohortId);if(c.domain!=="personnel"||!types.has(c.faction+"|"+c.profile)){out.push(p);continue}
+  const k=key(l,c),n=Math.min(p.quantity,horses.get(k)??0);horses.set(k,(horses.get(k)??0)-n);if(n)out.push({...p,quantity:n});if(n<p.quantity)stay.push({group:l.place.slice(6),quantity:p.quantity-n})}
+ return {picks:out,stay};
+}
 function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantRequest=true,detachments=null,picks:designated=null,rearguardSide=null,specials=null}={}){
  const e=encounter(w,hex),s=w.state,X=E.module("./encounter_matrix.cjs"),ctx=E.context(),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),M=root.EVSMapModel;
  // The referee's recorded ruling for this contact (with any override) is authoritative over the matrix.
@@ -465,11 +511,13 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantReque
  const thirdHold=!rec&&e.mixed?.length>0;if(thirdHold)exceptions.push("A formation hostile to both sides is in the hex ("+e.mixed.join(", ")+"); record a referee ruling on the sides before reserving.");
  if(designated)assert(Array.isArray(designated)&&designated.length&&designated.every(p=>[0,1].includes(p?.side)&&sides[p.side].groups.some(g=>g.troops.some(t=>t.lot===p.lotId&&Number.isSafeInteger(p.quantity)&&p.quantity>0&&p.quantity<=t.quantity))),"Designated troops must be ready troops of that side in this battle");
  if(detachments)assert(Array.isArray(detachments)&&detachments.every(d=>sides.some(x=>x.groups.some(g=>g.id===d))),"Detachments must be formations in this battle");
- let request=null,assets=null;
+ let request=null,assets=null;const unhorsed=[];
  if(!wantRequest){}
  else{if(cls!=="no-battle"&&restricted.length&&!detachments&&!designated)exceptions.push(`${X.CLASSES[cls].label}: only ${X.CLASSES[cls].participants} fight. Designate the ${restricted.map(k=>"side "+k).join(" and ")} detachment(s): select their troops in the advanced request (formations cannot split while in contact), or name formations that arrived separately as detachments. Main bodies stay out of the battle.`);
  if(cls!=="no-battle"&&sides.every(x=>x.groups.some(g=>g.troops.length&&(!restricted.includes(x.side)||!detachments||detachments.includes(g.id))))){
-  const picks=designated??sides.flatMap(x=>x.groups.filter(g=>!restricted.includes(x.side)||!detachments||detachments.includes(g.id)).flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))),bid=id??"battle-"+(s.engagements.length+1);
+  let picks=designated??sides.flatMap(x=>x.groups.filter(g=>!restricted.includes(x.side)||!detachments||detachments.includes(g.id)).flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))),bid=id??"battle-"+(s.engagements.length+1);
+  if(muster){const fit=seated(s,cohorts,picks);picks=fit.picks;for(const x of fit.stay){const at=unhorsed.find(y=>y.group===x.group);if(at)at.quantity+=x.quantity;else unhorsed.push({...x})}}
+  for(const x of unhorsed)exceptions.push(`${x.group}: ${x.quantity} riders have no ready mount and stay out`);
   try{request=sys==="LB"?boardRequest(w,ctx,bid,hex,picks,muster):ctx.C.tabletopRequest(w,ctx.ledger,sys,bid,hex,picks,(assets=specials?specialPackages(w,sys,hex,sides,picks,specials,muster):null)?.packages??[],muster);if(muster||assets?.packages.length)request={...request,musterEvidence:`Referee confirmed actual paired mounts with their riders at ${hex} on campaign day ${s.day} (guided battle brief)`}}
   catch(x){exceptions.push("Automatic roster request failed: "+x.message+(/one source|same source|merge/.test(x.message)?" (two armies on one side share a troop source; merge them first or use the advanced request)":""))}
  }else if(cls==="no-battle")exceptions.push("No battle: record the encounter and step back instead of reserving a battle");
@@ -478,7 +526,7 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantReque
  if(restricted.length&&!detachments&&!designated||rgAmbiguous||thirdHold)request=null}
  return {hex,turn:s.turn,day:e.day,date:date(s,s.turn),terrain:h?.terrain??null,hexOwner:h?.owner??null,encounter:cls?{id:cls,label:X.CLASSES[cls].label,table:rec?.matrix?.table??e.classification?.table??null,explanation:rec?.override?"Referee override: "+rec.reason:e.classification?.explanation??"",participants:X.CLASSES[cls].participants,surprised:e.classification?.surprised??null,...(rec?{recorded:true,override:!!rec.override}:{})}:null,
   system:sys,recommended:e.recommended,objectives:cls?OBJECTIVES[cls]??[]:[],objectivesNote:"Objectives are gameplay parameters for the tabletop game, not historical claims.",
-  sides,restricted,rearguardSide:rgSide,detachments,designated,reinforcements,nonparticipants,garrison:site,exceptions,assets,request};
+  sides,restricted,rearguardSide:rgSide,detachments,designated,reinforcements,nonparticipants,garrison:site,exceptions,assets,unhorsed,request};
 }
 // Battle context for setup packets (P14 polish): encounter, objectives, side notes, reinforcements.
 function packetContext(b){
@@ -654,5 +702,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

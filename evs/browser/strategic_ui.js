@@ -408,13 +408,13 @@ function named(text){return text.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>m
 function continueCampaign(allowShort=false){perform(()=>{
  if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
  const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120,r=P.run(w,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:12,allowShort,idleMonth:true,watchFood:true,pause:root.EVSSuggest?.watcher(w,{army:model.armyName,place:model.placeName})??null}),kind=r.event.kind,changed=r.next!==w;
- report=null;const show=()=>{if(kind==="suggestion"){selection=null;map.setSelection(null)}if(kind==="shortage")setWorkspace("command","logistics");else if(["spotted","decision","blocker","suggestion"].includes(kind))setWorkspace("command","command")};
+ report=null;const show=()=>{if(kind==="suggestion"){selection=null;map.setSelection(null)}if(kind==="shortage")setWorkspace("command","logistics");else if(kind==="siege")setWorkspace("battles","battle");else if(["spotted","decision","blocker","suggestion"].includes(kind))setWorkspace("command","command")};
  if(changed&&el("preview-turns")?.checked){trial=r.next;pendingContact=r.contact??null;{const log=P.runSummary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,r,model),named(log));else tray(log)}show();msg("Check what happens, then confirm or cancel.");return}
  const log=named(P.runSummary(w,r,{done:true})),text=root.EVSReport?root.EVSReport.run(w,r,model):log;
  if(changed){remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
  if(r.contact){openContact(r.contact);if(!changed)return}else show();
  if(changed&&kind==="arrival"&&selection?.type==="army"){map.jump(location(selection));el("dock-content").scrollTop=0} // follow the army that was being ordered
- if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:"New suggested orders"})[kind]??"What happened",text,log:root.EVSReport?log:""};
+ if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:"New suggested orders",siege:"A garrison gives in"})[kind]??"What happened",text,log:root.EVSReport?log:""};
  if(!r.contact)msg(kind==="shortage"?"Stopped: some forces will run out of food. The Supply panel shows which, and what to do.":kind==="spotted"?"An enemy has been spotted. Intercept, evade or hold in Intelligence, or continue.":(r.months?"Now "+r.to+". ":"")+text.split("\n")[0])
 })}
 function advancePreview(){perform(()=>{
