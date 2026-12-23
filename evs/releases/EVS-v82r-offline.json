@@ -1,0 +1,15 @@
+{
+  "version": "v82r",
+  "entries": 40,
+  "bytes": 3830597,
+  "crc32": "a5391098",
+  "sha256": "96f12471cc13feb7b2c781372cda7c4f3e4ae290b570837214c11b477e5fb19c",
+  "sourceCommit": "b5ee2437983a46bf7b76bdc922d05935ee4d5ca2",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82r-offline.zip b5ee2437983a46bf7b76bdc922d05935ee4d5ca2",
+  "changes": "Uneven battles set up properly: whole-model detachments, a quarter of the points limit at least, Lost Battles only suggested when both sides can field 3 counters (PR 102)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82q save opens and plays on; the two uneven battles that would not set up on v82q now set up"
+  }
+}

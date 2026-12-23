@@ -1,6 +1,11 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82q** — `evs/releases/EVS-v82q-offline.zip`
+**Current release: v82r** — `evs/releases/EVS-v82r-offline.zip`
+- sha256 `96f12471cc13feb7b2c781372cda7c4f3e4ae290b570837214c11b477e5fb19c`
+- built from b5ee243
+- PR 102: uneven battles set up properly. SBG and WotR detachments come in whole models and companies, no side fields less than a quarter of the points limit, and Lost Battles is suggested only when both sides can field 3 counters.
+
+**Previous release: v82q** — `evs/releases/EVS-v82q-offline.zip`
 - sha256 `24b3b619da29d138a11ed3e8b28d4f25ef4446bb53deb7b2fa1aab57b5ec7298`
 - built from 575cf6c
 - PR 99: a full depot on the supply road no longer freezes a war; an army with a month's food attacks an enemy army next to it; an army told to fall back marches hungry when nothing can feed it; the Númenórean relief lands by itself in March 1700.
