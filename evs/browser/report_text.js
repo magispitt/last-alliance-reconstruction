@@ -77,6 +77,8 @@ function run(a,r,model){
   lines.push((ids.length?group(ids.length>4?[...ids.slice(0,4).map(n.army),ids.length-4+" more"]:ids.map(n.army)):"Some forces")+" would run out of food before the next month ends.")}
  if(k==="decision"||k==="blocker"){const all=r.monthly.at(-1)?.issues??[],why=(k==="decision"?all.filter(root.EVSPlay.needsRuling).at(-1):null)??all.at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"").replace(/^\w+ - [^·]*· /,"").replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>b.state.groups.some(g=>g.id===id)?n.army(id):id)+".")}
  if(k==="suggestion")lines.push(r.event.text);
+ if(k==="siege"){const x=root.EVSPlay.siegeStatus(b,r.event.hex);lines.push(group(x.inside.map(g=>n.army(g.id)))+(x.inside.length>1?" have":" has")+" starved for a whole month in "+n.place(r.event.hex)+" and"+(x.inside.length>1?" are":" is")+" ready to surrender. Decide on the battle desk.")}
+ else if(r.months)for(const x of root.EVSPlay.sieges?.(b)??[])if(x.quiet)lines.push("The siege of "+n.place(x.site.hex)+" goes on. "+(x.days?"There is food inside for about "+x.days+(x.days===1?" day":" days")+".":"The food inside has run out."));
  if(k==="idle")lines.push(b.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A quiet month. No orders are under way.");
  if(k==="limit")lines.push(r.months===1?"A month passed.":r.months+" months passed and nothing needs you yet.");
  lines.push(...dropped(r,n));
