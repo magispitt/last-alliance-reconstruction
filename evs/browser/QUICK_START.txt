@@ -28,8 +28,10 @@ PICK A SIDE (optional)
 - An approved suggestion that can no longer be carried out, for example because
   the enemy has gone where the army may not follow, is dropped by itself, and
   the report says so. An order you gave yourself waits for you to decide.
-- They look after their own food: Continue does not stop when one of their armies
-  runs short, but the report says who went hungry. It still stops for yours.
+- They look after themselves: Continue does not stop for their arrivals, sightings
+  or hunger, only when they have new orders to approve. While you play one side the
+  report counts their marches; the full log and "Orders of the other sides" have
+  the details.
 - They suggest diplomacy too, a few proposals at a time. A faction facing more
   troops than it can hold off asks an ally to join the war or a neighbour for
   an alliance; one that has lost a third of its land or troops asks for peace.
@@ -77,6 +79,8 @@ says what, with a button that goes there)
    - Neutral land: "Allow passage and march" grants passage as your ruling.
      "Negotiate with ..." opens the Diplomacy tab instead.
    - An army already there: march peacefully, or attack and declare war.
+     Armies already on their way to attack the same place are joined by
+     default, so that everyone goes in together.
 2. Forecast: "March" works out the arrival date and food. If the march can't
    be confirmed the panel says why, and nothing is ordered.
 3. Confirm: "Confirm" gives the order, with any passage or war listed

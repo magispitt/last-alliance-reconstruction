@@ -13,4 +13,16 @@ t("only the hunger of armies the player runs stops the campaign",()=>{
  const r=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true});assert.ok(r.event.kind==="shortage"||r.months===0,"the fixture must reach a shortage, got "+r.event.kind);
  const all=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true,others:()=>true});assert.equal(all.months,1);assert.notEqual(all.event.kind,"shortage");
  const none=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true,others:()=>false});assert.equal(none.event.kind,r.event.kind);assert.equal(none.months,r.months)});
+const C=root.EVSCommand,evidence="regression",at=(w,moves)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>moves[g.id]?{...g,hex:moves[g.id]}:g)}});
+t("a march ordered by hand may stop on open enemy land",()=>{
+ const w=E.order(E.open("p02f-v5"),{kind:"relation",a:"Eregion",b:"Native Eriador Men",relation:"hostile",evidence}),g=w.state.groups.find(g=>g.owner==="Eregion"),s=w.state;
+ const goal=s.hexes.filter(h=>h.owner==="Native Eriador Men"&&s.rules.terrainCost[h.terrain]!=null&&!s.sites.some(d=>d.hex===h.id)&&!s.groups.some(x=>x.hex===h.id)).sort((a,b)=>C.distance(a.id,g.hex)-C.distance(b.id,g.hex))[0].id;
+ const r=P.previewObjective(w,{scope:"faction:Eregion",ids:[g.id],target:goal,radius:0,kind:"march",transportEvidence:evidence});assert.ok(r.canCommit,r.summary)});
+t("armies that join an attack from elsewhere wait for each other, and the mark survives a save",()=>{
+ const w=E.open("p02f-v5"),ids=w.state.groups.filter(g=>g.owner==="Eregion").map(g=>g.id),x=C.add(w,{name:"Attack",kind:"attack",ids,target:{type:"hex",id:"66,31"},radius:0,autoLoad:true,together:true});
+ assert.equal(E.resume(E.save(x)).command.operations[0].together,true);assert.throws(()=>C.add(w,{name:"March",kind:"reinforce",ids,target:{type:"hex",id:"66,31"},radius:0,together:true}))});
+t("playing a side, the report counts the marches of the others",()=>{
+ const G=root.EVSSuggest,w=E.open("p02f-v5"),r=f=>({next:E.order(w,{kind:"march",group:f.id,transportEvidence:evidence,path:[w.state.hexes.find(h=>C.distance(h.id,f.hex)===1&&h.owner===f.owner&&w.state.rules.terrainCost[h.terrain]!=null).id]}),event:{kind:"limit"},months:1,monthly:[],to:"April"});
+ const one=f=>w.state.groups.find(g=>g.owner===f&&w.state.hexes.some(h=>C.distance(h.id,g.hex)===1&&h.owner===f&&w.state.rules.terrainCost[h.terrain]!=null)),played=x=>({...x,next:G.hand(x.next,G.offered(w).filter(f=>f!=="Eregion"),true)});
+ assert.match(R.run(w,played(r(one("Mordor")))),/1 army of the other sides marched/);assert.match(R.run(w,played(r(one("Eregion")))),/Eregion army \d marched to/);assert.match(R.run(w,r(one("Mordor"))),/Mordor army \d+ marched to/)});
 console.log(n+" report grouping checks passed");
