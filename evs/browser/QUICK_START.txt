@@ -93,11 +93,11 @@ says what, with a button that goes there)
    side back off). Second, which game: Lost Battles, War of the Ring (1st
    edition) or Strategy Battle Game, with one suggested. "Set up the battle"
    does the rest, including the table roster. War of the Ring and Strategy
-   Battle Game are played 1:1 (one model is one soldier): "Points for the
-   larger side" (to start: 1,500 for SBG, 10,000 for WotR; 0 for whole
-   armies) sends the same share of
-   each side as a detachment, and the rest wait with their armies; the odds
-   on the table match the campaign. The game is suggested by size: Strategy
+   Battle Game are played 1:1 (one model is one soldier): "Points for each
+   side" (to start: 1,500 for SBG, 10,000 for WotR; 0 for whole armies) lets
+   each side field everything it has up to that many points, and the rest
+   wait with their armies. The setup gives the table odds next to the
+   campaign's when they differ. The game is suggested by size: Strategy
    Battle Game when neither side has more than 200 models (everyone fights),
    Lost Battles when both sides have enough soldiers for 3 counters, and War
    of the Ring in between. A War of the Ring side too small for one company
