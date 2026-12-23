@@ -1,6 +1,11 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v82o** — `evs/releases/EVS-v82o-offline.zip`
+**Current release: v82p** — `evs/releases/EVS-v82p-offline.zip`
+- sha256 `a7500dff79f88d6695e04f1bacccd30ceb5e0b6680c415781ce65d4719df30ee`
+- built from 17cd474
+- PR 95: new default opening P02F v5, in which captains, banner bearers and musicians serve beside their own troops. SBG and WotR are played 1:1 with a points limit that fields detachments, and a detachment game settles only that skirmish.
+
+**Previous release: v82o** — `evs/releases/EVS-v82o-offline.zip`
 - sha256 `a96a6dcca08e9af8073aa687044ad0e6584629714ab468d3dad9b760a62428f5`
 - built from 3c4e5f6
 - PR 72: starving armies can march hungry, with losses.

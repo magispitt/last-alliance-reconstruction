@@ -1,0 +1,14 @@
+{
+  "version": "v82p",
+  "entries": 40,
+  "bytes": 3817220,
+  "crc32": "c083947f",
+  "sha256": "a7500dff79f88d6695e04f1bacccd30ceb5e0b6680c415781ce65d4719df30ee",
+  "sourceCommit": "17cd4749e9c81817950b4162052a978066fb418a",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82p-offline.zip 17cd4749e9c81817950b4162052a978066fb418a",
+  "changes": "P02F v5 default opening: officers serve beside their own troops (PR 95); SBG and WotR played 1:1 with points-limited detachments, and a detachment game settles only that skirmish (PR 95)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source"
+  }
+}
