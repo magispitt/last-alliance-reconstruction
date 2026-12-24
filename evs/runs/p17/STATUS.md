@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83e** — `evs/releases/EVS-v83e-offline.zip`
+**Current release: v83f** — `evs/releases/EVS-v83f-offline.zip`
+- sha256 `cc137c964181243167a85865239f075e65782d5cb29f0e88d6009f9e0e9e7a7a`
+- built from 76141da
+- A besieged garrison can come out and fight, once a month, for every faction. If it loses, it goes back inside and the siege goes on. Suggested orders use it when the odds are good, or when food is nearly gone.
+- War of the Ring battles use the nine general battles of the 2009 rulebook: an objective and a set-up, suggested or rolled. Victory points fill in who held the field. The fan-made Battle of the Gwathló is offered where it fits.
+- Continue stops once when the played side's besieged garrison is in its last month of food.
+
+**Previous release: v83e** — `evs/releases/EVS-v83e-offline.zip`
 - sha256 `fb75d52d2d1993f804b47dd9a0b45e24087ff272b5935fdfd5c4f6485e25acdc`
 - built from 49bd979
 - A meeting no longer gets stuck when an army's only fit soldiers are riders without mounts.

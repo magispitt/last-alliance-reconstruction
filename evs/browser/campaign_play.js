@@ -443,6 +443,8 @@ const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused)
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
   months++;more=0;const won=towns();
   const gaveIn=sieges(cur).filter(x=>x.starving&&!others?.(x.siege.attacker)&&!siegeStatus(prevMonth,x.site.hex)?.starving);if(gaveIn.length){event={kind:"siege",hex:gaveIn[0].site.hex,text:"A starving garrison is ready to surrender."};break}
+  // The played side's own garrison is told once, while its last month of food lasts: it can still come out and fight.
+  const low=x=>!!x&&x.days!==null&&x.days<30,last=others?sieges(cur).filter(x=>low(x)&&x.quiet&&x.inside.some(g=>!others(g.owner))&&!low(siegeStatus(prevMonth,x.site.hex))):[];if(last.length){event={kind:"lastfood",hex:last[0].site.hex,text:"A besieged garrison has less than a month of food left."};break}
   // P10: a side first spotting a hostile formation may want to change orders or stance.
   const seen=spotted(prevMonth,cur),before=prevMonth;monthly.at(-1).intel=seen;prevMonth=cur;
   const f=seen.filter(x=>!others?.(x.observer)&&news(cur,before,x));if(f.length){event={kind:"spotted",text:f.slice(0,6).map(x=>x.text).join(" ")+(f.length>6?` And ${f.length-6} more.`:"")+" Review orders and stance before continuing."};break}
