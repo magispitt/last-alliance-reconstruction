@@ -15,6 +15,7 @@ anything can be brought back.
 | Control (top bar) | Press Advanced and it is back in the top bar. To play one side, use "You play" on the Campaign tab instead. |
 | Setup packet on the battle desk: table scale, CSV and JSON downloads | Battles > More options, under the battle. The desk itself has one button, "Open the setup sheet". |
 | "Continue one month anyway" (Campaign > Supply and the advice to wait for food) | Press Continue again. It stops only once for the same shortage. |
+| Diplomacy: "Accept the limited terms" and "Decline" | A yes on limited terms counts as a yes, as it already did for the other sides: both had the same effect. Cancel the agreement below the map to refuse it. |
 | Copies of the Intelligence tab in Military and Battles | Campaign > Intelligence. |
 
 Armies are now called by name in the registers and order lists, with the save-file code after the name.

@@ -10,6 +10,7 @@ const TEXT={
  undo:"Undo, next to Continue, takes all of that back. Your campaign saves itself as you go.",
  side:"Choose the side you play. The others then give their own orders.",
  select:"Click an army on the map to give it an order.",
+ ally:"An enemy army is near, and an ally of yours is not in this war yet. You can ask it to join under Diplomacy.",
  move:"Press Move army, then click where it should go. Later you can simply right-click the destination."
 };
 // What the player has just shown they know. x is the page as it stands, before the same page at the last look.
@@ -18,6 +19,7 @@ function learned(x,before){
  if(x.sided)out.push("side");
  if(x.army)out.push("side","select");
  if(x.moving)out.push("select","move");
+ if(x.pane==="diplomacy")out.push("ally");
  if(x.trial&&x.pane==="diplomacy")out.push("diplomacy");
  if(before?.trial&&!x.trial&&x.campaign!==before.campaign)out.push("commit");
  if(before?.ran&&x.campaign!==before.campaign)out.push("undo");
@@ -25,7 +27,7 @@ function learned(x,before){
 }
 function next(x,done){
  if(!x.campaign||!x.referee||x.busy)return null;
- const want=x.trial?"commit":x.pane==="diplomacy"?"diplomacy":x.pane!=="command"||x.urgent?null:x.ran&&!done.has("undo")?"undo":x.orders?null:x.army?(x.moving?null:"move"):done.has("side")?"select":"side";
+ const want=x.trial?"commit":x.pane==="diplomacy"?"diplomacy":x.pane!=="command"||x.urgent?null:x.ran&&!done.has("undo")?"undo":x.ally&&!done.has("ally")?"ally":x.orders?null:x.army?(x.moving?null:"move"):done.has("side")?"select":"side";
  return want&&!done.has(want)?want:null
 }
 function create(box,again,look,storage){

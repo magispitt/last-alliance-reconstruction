@@ -34,12 +34,11 @@ function verify(files){
  let filter=walk(panel).find(n=>n.attrs["aria-label"]==="Filter troops");filter.value="archers";filter.event("input");ok("filter keeps selected quantities and hides other rows",inputs.filter(n=>n.parent.hidden).length===3&&panel.textContent.includes("Selected: 100 /"));
  const dp=new Elem();let draft;const ui=dip.create(dp,{pending:()=>false,faction:()=>null,preview:e=>draft=e,commit(){},cancel(){}});
  ui.update(w,w,null,false);const set=(k,v,event=true)=>{let n=find(dp,"dip-"+k);n.value=v;if(event)n.event("change");return n},check=(k,v)=>{let n=find(dp,"dip-"+k);n.checked=v;n.event("change")};
- set("a","Lindon");set("b","Dunlending ancestors");set("request","passage");ok("odds shown before rolling",dp.textContent.includes("28% yes, 44% counteroffer, 28% no"));check("circ-distant-war",true);set("die1",3);set("die2",1);
+ set("a","Lindon");set("b","Dunlending ancestors");set("request","passage");ok("odds shown before rolling",dp.textContent.includes("72% yes"));check("circ-distant-war",true);set("die1",3);set("die2",1);
  ok("screenshot shows live refusal",dp.textContent.includes("3 + 1 -1 = 3")&&dp.textContent.includes("Refusal"));
  find(dp,"dip-roll").click();ok("refusal preview canonical",draft?.result.outcome==="refusal"&&draft.result.agreement===false&&draft.terms==="");
  set("die1",6);set("die2",6);set("terms","Unrestricted passage");find(dp,"dip-preview").click();ok("canonical accepted agreement",draft?.result.agreement===true&&draft.result.total===11&&draft.terms==="Unrestricted passage");
- draft=null;set("die1",4);set("die2",4);find(dp,"dip-preview").click();ok("a counteroffer waits for a decision",!draft&&!!find(dp,"dip-accept")&&!!find(dp,"dip-decline"));find(dp,"dip-decline").click();ok("declined counteroffer makes no agreement",draft?.result.agreement===false);
- find(dp,"dip-accept").click();ok("accepted counteroffer records limited terms",draft?.result.agreement===true&&draft.acceptCounteroffer);set("terms","");find(dp,"dip-accept").click();ok("terms are filled in when left blank",draft.terms==="Passage, on limited terms");
+ set("die1",4);set("die2",4);set("terms","");find(dp,"dip-preview").click();ok("limited terms are a yes",draft?.result.outcome==="counteroffer"&&draft.result.agreement===true&&draft.terms==="Passage, on limited terms"&&!find(dp,"dip-accept"));
  return {checks};
 }
 module.exports=verify;
