@@ -33,6 +33,8 @@ const POLICY=Object.freeze({
  siegeLoss:.15,       // besiegers whose food runs out hold on if the fortress gives in before hunger takes this share of them
  foodDays:15,         // an army with less food than this and no depot falls back
  supportHexes:20,     // an ally this much closer to the enemy gets help sent
+ reliefDays:75,       // a besieged ally is relieved by armies no further away than this
+ goOnOdds:1,          // ... who turn back when their side has less strength left than this
  supportMonths:6,     // ... if the help can be fed there for this long
  warMen:1000,         // a force of at least this many, an enemy's or a fighting ally's, shows where the war is
  garrisonLeast:300,   // no garrison smaller than this is left in a captured town
@@ -114,14 +116,27 @@ const odds=r=>r>=2?"The odds are strongly in its favour":r>=1.25?"The odds are i
 // formation of that owner in the hex, so bands are not added up; exact counts are.
 // A garrison shut in by them has not driven them off, so besiegers stay on the list.
 // lost: also those last seen where its own or allied troops stand now. They are gone from there, but not far.
+// The people of a besieged ally tell their allies who stands outside their walls, and whoever took the place was there.
+const outside=new WeakMap();
+function besiegers(w){
+ const s=w.state;let out=outside.get(s);if(out)return out;outside.set(s,out=[]);
+ for(const z of s.sieges){if(!z.groups||!["active","captured"].includes(z.status))continue;const d=by(s.sites,z.site),fell=z.status==="captured",end=fell?s.events.findLast(e=>e.kind==="capture-site"&&e.site===z.site)?.turn??0:s.turn,age=(s.turn-end)*s.rules.monthDays;
+  if(fell&&(d.owner!==z.attacker||age>POLICY.memoryDays))continue;const gs=z.groups.map(id=>by(s.groups,id)).filter(g=>g?.owner===z.attacker),there=besiegedAt(w,gs);if(!there.length)continue;
+  const people=sum(there,a=>a.ready),men=sum(there,a=>a.men),told=fell?[firstOwner(s,d.hex)]:s.groups.filter(g=>g.hex===d.hex&&rel(s,g.owner,z.attacker)==="hostile").map(g=>g.owner);
+  out.push({told,owner:z.attacker,hex:d.hex,exact:true,ids:there.map(a=>a.id),first:there[0].id,age,band:0,counted:people,people,men,might:power(there),beasts:0,lead:0})}
+ return out}
 function enemies(w,faction,days=POLICY.reportDays,lost=false){
  const s=w.state,out=new Map(),walls=new Set(s.sieges.filter(z=>z.status==="active").map(z=>by(s.sites,z.site).hex)),stand=new Set(s.groups.filter(g=>!walls.has(g.hex)&&rel(s,faction,g.owner)==="allied"&&S().present(s,g)).map(g=>g.hex));
+ const heard=besiegers(w).filter(x=>x.age<=days&&rel(s,faction,x.owner)==="hostile"&&x.told.some(f=>f&&(f===faction||rel(s,faction,f)==="allied")));
  for(const x of R().reports(w,faction)){if(rel(s,faction,x.owner)!=="hostile"||x.ageDays>days||!by(s.groups,x.id))continue; // merged or destroyed since
 
-  const hex=x.where.hex??x.where.estimate??x.where.near,k=x.owner+"|"+hex;if(stand.has(hex)!==lost)continue; // its own or allied troops stand there now, so the report is out of date
+  if(heard.some(y=>y.ids.includes(x.id)&&x.ageDays>=y.age))continue;const hex=x.where.hex??x.where.estimate??x.where.near,k=x.owner+"|"+hex;if(stand.has(hex)!==lost)continue; // its own or allied troops stand there now, so the report is out of date
   const e=out.get(k)??{owner:x.owner,hex,exact:!!x.where.hex,ids:[],age:Infinity,band:0,counted:0,men:0,beasts:0,lead:0};
   e.ids.push(x.id);if(x.ageDays<e.age){e.age=x.ageDays;e.first=x.id}if(Number.isSafeInteger(x.people)){e.counted+=x.people;e.men+=counted(x);e.beasts+=beasts(x);e.lead=Math.max(e.lead,ledBy(x))}else e.band=Math.max(e.band,sizeOf(x));out.set(k,e)}
- return [...out.values()].map(e=>{const known=e.counted>=e.band&&e.men>0,people=Math.max(e.band,e.counted);return {...e,people,men:known?e.men:people*reputation(s,e.owner),might:known?(e.men+e.beasts)*(1+e.lead):likely(s,e.owner,people)}}).sort((a,b)=>b.people-a.people||a.hex.localeCompare(b.hex));
+ // Where scouts and the besieged tell of the same place, the fresher and fuller account counts.
+ const all=[...out.values()].map(e=>{const known=e.counted>=e.band&&e.men>0,people=Math.max(e.band,e.counted);return {...e,people,men:known?e.men:people*reputation(s,e.owner),might:known?(e.men+e.beasts)*(1+e.lead):likely(s,e.owner,people)}});
+ if(!lost)for(const {told,...x} of heard){if(stand.has(x.hex))continue;const i=all.findIndex(e=>e.owner===x.owner&&e.hex===x.hex);if(i<0)all.push(x);else if(all[i].people<x.people)all[i]=x}
+ return all.sort((a,b)=>b.people-a.people||a.hex.localeCompare(b.hex));
 }
 // Enemies reported within a few hexes of each other act together, so each is weighed with those beside it.
 const hosts=foes=>foes.map(f=>{const beside=foes.filter(x=>x!==f&&C.distance(x.hex,f.hex)<=POLICY.campHexes);return beside.length?{...f,people:f.people+sum(beside,x=>x.people),men:f.men+sum(beside,x=>x.men),might:f.might+sum(beside,x=>x.might)}:f});
@@ -149,7 +164,7 @@ function afterBattle(s,faction,foes){
 // Who held a hex when the war began.
 const lands=new WeakMap();
 function firstOwner(s,hex){let m=lands.get(s.genesis);if(!m)lands.set(s.genesis,m=new Map(s.genesis.hexes.map(h=>[h.id,h.owner])));return m.get(hex)??null}
-const WAVE="Follow the offensive to ",GATHER="Gather for ",ROAD="Supply road ";
+const WAVE="Follow the offensive to ",RELIEVE="March to the relief of ",RALLY="Gather to relieve ",GATHER="Gather for ",ROAD="Supply road ";
 // besieged: also the armies in a contact, for those who have to decide at the walls of a fortress.
 function forces(w,faction,besieged=false){
  const s=w.state,cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),ready=new Map(),men=new Map(),beasts=new Map(),lead=new Map(),hard=new Set();
@@ -276,7 +291,7 @@ function atWalls(w,faction,names){
   if(z?.siege.attacker!==faction||!z.quiet)continue;
   if(z.starving)add("acceptSurrender",c.hex,z.attackers,z.site.owner,"Accept the surrender of "+names.place(c.hex),"The defenders have gone a whole month without food.");
   else{const x=hungrySiege(w,faction,z);if(!x)continue;const at=names.place(c.hex);
-   if(x.hold)out.push({kind:"hold",key:"hold:"+c.hex,ids:z.attackers.map(g=>g.id),to:c.hex,against:z.site.owner,title:"Hold on at "+at,why:x.why+" Hold on: "+(x.loss>=.005?"until then about "+Math.max(1,Math.round(x.loss*100))+"% of the besiegers drop out from hunger and come back once they are fed":"hardly anyone drops out from hunger until then")+". Falling back would give the siege up."+(x.over?" But beware: "+x.over.owner+"'s force near "+names.place(x.over.hex)+", about "+fmt(rough(x.over.people))+" men, is strong enough to break the siege.":"")});
+   if(x.hold)out.push({kind:"hold",hungry:true,key:"hold:"+c.hex,ids:z.attackers.map(g=>g.id),to:c.hex,against:z.site.owner,title:"Hold on at "+at,why:x.why+" Hold on: "+(x.loss>=.005?"until then about "+Math.max(1,Math.round(x.loss*100))+"% of the besiegers drop out from hunger and come back once they are fed":"hardly anyone drops out from hunger until then")+". Falling back would give the siege up."+(x.over?" But beware: "+x.over.owner+"'s force near "+names.place(x.over.hex)+", about "+fmt(rough(x.over.people))+" men, is strong enough to break the siege.":"")});
    else add("liftSiege",c.hex,z.attackers,z.site.owner,"Lift the siege of "+at,x.why+" "+"By then about "+Math.round(x.loss*100)+"% of the besiegers would have dropped out from hunger."+" Fall back now"+(x.carried>0?", while they still carry food for about "+x.carried+" days.":"."))}}
  return out}
 // Besiegers who run short of food this month: does the fortress give in soon enough to go hungry for it? Defenders give in
@@ -302,6 +317,9 @@ function build(w,faction,names){
  // built a depot guards it while an offensive is under way or the force it feeds is still abroad.
  const ours=new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.hex)),pressing=all.some(a=>a.op?.kind==="attack"&&!(a.op.target.id===a.hex&&ours.has(a.hex))),held=new Set((s.genesis.sites??[]).filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.hex)),afield=all.some(a=>!a.op?.base&&!held.has(a.hex)),newest=lastStep(s,all.filter(a=>a.op?.base)),waits=a=>a.op.base&&(pressing||afield||s.turn-newest<POLICY.roadMonths);
  for(const a of all)if(a.op?.target.type==="hex"&&a.op.target.id===a.hex&&(a.op.base?!waits(a):a.op.kind!=="attack"||ours.has(a.hex)))a.op=null;
+ // A march to a besieged ally ends when there is no siege left to break.
+ const besieged=root.EVSPlay.sieges(w).filter(z=>z.quiet&&rel(s,faction,z.siege.attacker)==="hostile"&&z.inside.length&&z.inside.every(g=>rel(s,faction,g.owner)==="allied"));
+ for(const a of all)if(a.op?.name.startsWith(RELIEVE)&&!besieged.some(z=>z.site.hex===a.op.target.id))a.op=null;
  // Once a depot stands, the smallest of the armies that built it is guard enough. The others are free to go with the rest.
  for(const a of all)if(a.op?.base&&a.op.target.id===a.hex&&s.sites.some(d=>d.hex===a.hex)&&all.some(b=>b!==a&&b.hex===a.hex&&b.op?.base&&b.op.target.id===a.hex&&(b.ready-a.ready||b.id.localeCompare(a.id))<0))a.op=null;
  // A second wave does not go on alone once the main force has been beaten or called back.
@@ -315,6 +333,10 @@ function build(w,faction,names){
  const push=x=>{x.faction=faction;x.passage??=[];x.ids??=[];x.hard=all.some(a=>a.hard&&x.ids.includes(a.id));x.name??=x.title;for(const id of x.ids)used.add(id);out.push(x)};
  // Other ready troops of its own and of allies close to a stack: an army is not outnumbered while they are beside it.
  const friends=s.factions.filter(f=>f!==faction&&rel(s,faction,f)==="allied").flatMap(f=>forces(w,f)),beside=hex=>power([...all,...friends].filter(a=>a.hex!==hex&&near(a.hex,hex)<=2))+power(friends.filter(a=>a.hex===hex));
+ // A relief that its allies have left alone, or that has shrunk too far, does not go on to meet the besiegers by itself.
+ for(const z of besieged){const hex=z.site.hex,to=a=>a.op?.kind==="attack"&&a.op.target.id===hex,go=all.filter(a=>to(a)&&a.op.name.startsWith(RELIEVE)),f=go.length&&each.find(f=>f.hex===hex&&f.owner===z.siege.attacker);if(!f)continue;
+  const still=a=>to(a)||!a.op&&go.some(b=>near(a.hex,b.hex)<=2); // allies beside them may get their orders later this month
+  if(power([...go,...friends.filter(still),...besiegedAt(w,z.inside)])<f.might*ground(w,hex).k*POLICY.goOnOdds)for(const a of go){alone.set(a.id,a.op);a.op=null}}
  const who=a=>a.length===1?names.army(a[0].id):a.length+" armies",people=n=>"about "+fmt(rough(n))+" men",troops=a=>fmt(sum(a,x=>x.ready))+" ready";
  const homes=s.sites.filter(d=>rel(s,faction,d.owner)==="allied"),inside=new Set(s.groups.filter(g=>rel(s,faction,g.owner)==="hostile").map(g=>g.hex)),safe=hex=>!inside.has(hex)&&!foes.some(f=>near(f.hex,hex)<=2); // asked only of its own side's places, which know who stands in them: besiegers, or a people at war with it but not with its ally
  const refuge=(st,ok)=>{let best=null;const need=sum(st.armies,a=>S().demand(s,a.g))*md;
@@ -370,6 +392,8 @@ function build(w,faction,names){
    if(!go.length)continue; // nobody there is fit to fight, so there is nobody to beat either
    if(same&&go.length===before.length)continue;if(same){out.splice(out.indexOf(same),1);road.passage=[...new Set([...same.passage,...road.passage])]}
    push({kind:"attack",key:same?.key??"attack:"+f.first+":"+st.hex,ids:go.map(a=>a.id),to:f.hex,target:f.first,against:f.owner,passage:road.passage,title:"Attack the enemy "+(f.exact?"at ":"near ")+names.place(f.hex),why:who(go)+" ("+troops(go)+") against "+seen+". "+(within(f.hex).length?"The besieged garrison, "+fmt(sum(within(f.hex),a=>a.ready))+" ready, joins in. ":"")+odds(power([...go,...within(f.hex)])/(f.might*up.k))+manForMan(soldiers(go),f)+"."+besides(go,up)});continue}
+  // Whether a relief is strong enough was weighed above with everyone in it, so its first armies do not turn back by themselves.
+  if(st.armies.some(a=>a.op?.name.startsWith(RELIEVE)&&near(f.hex,a.op.target.id)<=2))continue;
   if(f.might>=(st.might+beside(st.hex))*ground(w,st.hex).k*POLICY.odds&&near(f.hex,st.hex)<=4&&!st.armies.every(a=>a.op?.kind==="withdraw")&&!homes.some(d=>d.hex===st.hex&&d.fort>0)){
    const back=refuge(st,d=>near(d.hex,f.hex)>near(st.hex,f.hex));const d=s.forwardDepots&&s.sites.find(d=>d.hex===st.hex&&rel(s,faction,d.owner)==="hostile"),order=d&&{kind:"burn-depot",group:st.armies[0].id,site:d.id,evidence:"Referee approved "+faction+"'s suggestion to burn the stores",reason:"Suggested orders: burn the stores"};let burn=null;if(order&&d.stock>0)try{E.order(w,order);burn=order}catch{}
    if(back)push({kind:"withdraw",...(burn?{order:burn}:{}),key:"withdraw:"+f.first+":"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Fall back to "+names.place(back.d.hex),why:who(st.armies)+" ("+troops(st.armies)+") would be outmatched by "+seen+manForMan(st,f)+(burn?". It burns the enemy's stores here first":"")+". "+back.cost+" days' march."+HUNGRY})}
@@ -425,7 +449,8 @@ function build(w,faction,names){
  for(const st of stacks(free().filter(a=>gaps.get(a.id)>0||!a.op&&a.g.stock<S().demand(s,a.g)*POLICY.foodDays&&!homes.some(d=>d.hex===a.hex)&&!S().trainSources(s,a.g).length))){
   // A depot already being built close by will feed them; otherwise one army of several can step back and build it.
   // Its builder has to be getting there: one that has not marched for some time is hungry itself and builds nothing.
-  if(reach&&all.some(a=>a.op?.base&&(s.turn-a.op.createdTurn<POLICY.stallMonths||lately(s,a))&&near(a.op.target.id,st.hex)<=reach&&!s.sites.some(d=>d.hex===a.op.target.id)))continue;
+  if(reach&&all.some(a=>a.op?.base&&(s.turn-a.op.createdTurn<POLICY.stallMonths||lately(s,a))&&near(a.op.target.id,st.hex)<=reach&&!s.sites.some(d=>d.hex===a.op.target.id))){
+   if(st.armies.some(a=>gaps.get(a.id)>0))out.push({kind:"hold",hungry:true,key:"wait:"+st.hex,faction,ids:[],passage:[],to:st.hex,title:"Wait for the depot near "+names.place(st.hex),why:who(st.armies)+" ("+troops(st.armies)+") will run out of food this month, but a depot that can feed "+(st.armies.length>1?"them":"it")+" is on its way or being built. A month of hunger puts about "+Math.round(s.rules.attritionPermille/10)+"% of the soldiers out of action until they are fed again."});continue}
   const spare=st.armies.length>1&&st.armies.every(a=>!a.op||a.op.target?.id===st.hex)?st.armies.slice().sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))[0]:null,plan=spare?L.supplyBase(w,st.armies.map(a=>a.id),st.hex,{avoid:foes.map(f=>f.hex)}):null;
   if(plan){push({kind:"base",key:"base:"+st.hex,ids:[spare.id],to:plan.hex,passage:plan.rights.filter(o=>!granted(o)),base:{hex:plan.hex,owner:plan.owner,ids:[spare.id]},title:"Build a supply depot at "+names.place(plan.hex),name:names.place(st.hex),why:who([spare])+" steps back to build it. Supply trains can then feed the force at "+names.place(st.hex)+" "+lasts(plan.outlook)+". It goes hungry until the depot is ready, about a month."});for(const a of st.armies)used.add(a.id);continue}
   // Better a place whose food is not already eaten by others, or it would be sent on again next month.
@@ -479,7 +504,28 @@ function build(w,faction,names){
    if(gathering.length)push({kind:"gather",key:"gather:"+h+":"+to,ids:mine.map(a=>a.id),to,passage,title:GATHER+names.place(h)+" at "+names.place(to),why:who(mine)+" ("+troops(mine)+") join"+(mine.length>1?"":"s")+" "+partner+"'s force there, so that both march on "+names.place(h)+" together."});
    else push({kind:"offensive",key:"offensive:"+h,ids:mine.map(a=>a.id),to:h,against:s.sites.find(d=>d.hex===h&&rel(s,faction,d.owner)==="hostile").owner,passage,days:Math.max(...mine.map(a=>a.r.route.cost)),title:"March on "+names.place(h),why:who(mine)+" ("+troops(mine)+") join"+(mine.length>1?"":"s")+" "+partner+"'s attack on "+names.place(h)+"."});
    break}}
- if(!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&!chasing.has(a.id))&&!out.some(x=>["attack","withdraw","defend","take"].includes(x.kind)&&!small(x)||x.request==="truce"&&!putOff(x))&&!foes.some(f=>homes.some(d=>d.owner===faction&&ancestral.has(d.id)&&near(d.hex,f.hex)<=POLICY.threatHexes&&power([...all,...friends].filter(a=>near(a.hex,d.hex)<=2))<f.might))){
+ // A besieged fortress of its own side: break the siege with everyone who can be spared. Where that takes several allies
+ // they first come together at the nearest town of theirs, so that nobody meets the besiegers alone.
+ for(const z of besieged){
+  const hex=z.site.hex,f=enemies(w,faction).find(f=>f.hex===hex&&f.owner===z.siege.attacker);if(!f||out.some(x=>x.kind==="attack"&&x.to===hex))continue;
+  const need=f.might*ground(w,hex).k,going=a=>a.op?.kind==="attack"&&a.op.target.id===hex,{keep}=staying(hex),can=[];if(all.some(going))continue;
+  for(const st of stacks(idle().filter(a=>!keep.has(a.id)&&!a.hard&&a.might>0))){const r=way(s,faction,st.hex,hex);if(r&&r.route.cost<=POLICY.reliefDays)can.push({st,r})}
+  if(!can.length){if(z.site.owner===faction)out.push({kind:"hold",key:"besieged:"+hex,faction,ids:[],passage:[],to:hex,title:names.place(hex)+" can't be relieved now",why:cap(people(f.people))+" of "+f.owner+" besiege "+names.place(hex)+", which has food for about "+z.days+" days. None of your armies that could be spared is within "+POLICY.reliefDays+" days' march."});continue}
+  const own=can.flatMap(x=>x.st.armies),garrison=within(hex),name=RALLY+names.place(hex),allies=friends.filter(a=>a.might>0&&rel(s,a.g.owner,z.siege.attacker)==="hostile"),coming=allies.filter(going),gathering=allies.filter(a=>a.op?.name.startsWith(name)),lone=a=>homes.some(d=>d.hex===a.hex&&d.owner===a.g.owner)&&!friends.some(b=>b!==a&&b.hex===a.hex&&b.g.owner===a.g.owner),spare=allies.filter(a=>!a.op&&!lone(a)&&near(a.hex,hex)<=POLICY.raidHexes); // the only army in a town of its own stays there
+  const whose=xs=>[...new Set(xs.map(a=>a.g.owner))].join(" and "),sure=power([...own,...coming,...garrison]),together=sure+power([...gathering,...spare])*(1-POLICY.guardShare),them=t=>odds(t).replace("its favour","their favour").replace("against it","against them");
+  const rally=homes.filter(d=>d.hex!==hex&&held.has(d.hex)&&near(d.hex,hex)>2&&near(d.hex,hex)<=POLICY.raidHexes&&safe(d.hex)).sort((a,b)=>near(a.hex,hex)-near(b.hex,hex)||a.id.localeCompare(b.id))[0],at=a=>!!rally&&near(a.hex,rally.hex)<=2;
+  const here=own.filter(at),with2=[...coming,...allies.filter(a=>at(a)&&!a.op)],now=power([...here,...with2,...garrison]),tell=cap(people(f.people))+" of "+f.owner+" besiege "+names.place(hex)+", which has food for about "+z.days+" days. ";
+  const march=(go,r,rest)=>{const x={kind:"offensive",faction,relief:true,key:"relief:"+hex,ids:go.map(a=>a.id),to:hex,against:f.owner,passage:[...new Set(can.filter(x=>x.st.armies.some(a=>go.includes(a))).flatMap(x=>x.r.passage))],title:RELIEVE+names.place(hex)};x.name=x.title;x.days=Math.max(...can.filter(x=>x.st.armies.some(a=>go.includes(a))).map(x=>x.r.route.cost));
+   if(!keepsMoving(w,x,go[0]))return false;x.why=tell+who(go)+" ("+troops(go)+") can be there after about "+x.days+" days' march"+(rest.length?", beside "+whose(rest)+(go.length?"'s "+fmt(sum(rest,a=>a.ready)):""):"")+", and the garrison joins in. "+(rest.length?them(r):odds(r))+".";push(x);return true};
+  if(sure>=need*POLICY.odds&&!coming.length){if(march(own,sure/need,[]))continue}
+  else if(here.length&&now>=need*POLICY.odds&&!gathering.some(a=>!at(a))){if(march(here,now/need,with2))continue}
+  else if(rally&&together>=need*POLICY.odds){
+   const away=own.filter(a=>!at(a)),ways=away.length&&can.filter(x=>!at(x.st)).map(x=>way(s,faction,x.st.hex,rally.hex));
+   if(away.length&&ways.every(Boolean)&&(L.outlook(w,own.map(a=>a.id),rally.hex,{rights:ways.flatMap(r=>r.passage)})?.months??0)>=1){
+    push({kind:"gather",relief:true,key:"rally:"+hex+":"+rally.hex,ids:away.map(a=>a.id),to:rally.hex,passage:[...new Set(ways.flatMap(r=>r.passage))],title:name+" at "+names.place(rally.hex),why:tell+who(away)+" ("+troops(away)+") would come together there with "+whose([...gathering,...spare])+" and then march as one. Together, "+them(together/need).replace("The","the")+"."});continue}
+   if(!away.length){out.push({kind:"hold",key:"besieged:"+hex,faction,ids:[],passage:[],to:hex,title:"Wait for your allies at "+names.place(rally.hex),why:tell+"The relief sets out once "+whose([...gathering,...spare].filter(a=>!at(a)))+" "+(whose([...gathering,...spare].filter(a=>!at(a))).includes(" and ")?"have":"has")+" joined you here."});continue}}
+  out.push({kind:"hold",key:"besieged:"+hex,faction,ids:[],passage:[],to:hex,title:names.place(hex)+" can't be relieved now",why:tell+(together>=need*POLICY.odds?"Your side is strong enough, but its armies can't be fed on the way there.":"With the garrison"+(spare.length+gathering.length+coming.length?" and "+whose([...coming,...gathering,...spare]):"")+" the armies close enough have no clear advantage. "+them(together/need)+".")})}
+ if(!out.some(x=>x.relief)&&!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&!chasing.has(a.id))&&!out.some(x=>["attack","withdraw","defend","take"].includes(x.kind)&&!small(x)||x.request==="truce"&&!putOff(x))&&!foes.some(f=>homes.some(d=>d.owner===faction&&ancestral.has(d.id)&&near(d.hex,f.hex)<=POLICY.threatHexes&&power([...all,...friends].filter(a=>near(a.hex,d.hex)<=2))<f.might))){
   // A fortress its own side besieges already needs no second army.
   const invested=new Set(s.sieges.filter(z=>z.status==="active"&&rel(s,faction,z.attacker)==="allied"&&S().contacts(s).some(c=>c.hex===by(s.sites,z.site).hex)).map(z=>z.site));
   const total=sum(all,a=>a.ready),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),mine=yields(faction),places=[...new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="hostile"&&!invested.has(d.id)&&(mine>=yields(d.owner)*POLICY.realmShare||ancestral.has(d.id))&&((d.production??0)>0||d.fort>0||d.name)).map(d=>d.hex))];let tried=0;
