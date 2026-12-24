@@ -19,7 +19,7 @@ t("peoples of one side make an ordinary peace",()=>{const w=ask(on,"Rhûn","Khan
 // The suggestions: a faction that has lost all its land to Mordor.
 const fallen=(w,f)=>{const s=w.state;return {...w,state:{...s,sites:s.sites.map(d=>d.owner===f?{...d,owner:"Mordor"}:d)}}},suggest=(w,f)=>V.build(w,f,{foes:[],guard:()=>0,names:{army:x=>x,place:x=>x}});
 t("a beaten people is advised to submit, one that may not is never told to ask for peace",()=>{
- const x=suggest(fallen(on,"Northmen"),"Northmen")[0];assert.equal(x.title,"Submit to Mordor");assert.match(x.why,/feeds them/);assert.equal(suggest(fallen(before,"Northmen"),"Northmen")[0].title,"Ask Mordor for peace");
+ const x=suggest(fallen(on,"Northmen"),"Northmen")[0];assert.equal(x.title,"Submit to Mordor");assert.match(x.why,/feed them/);assert.equal(suggest(fallen(before,"Northmen"),"Northmen")[0].title,"Ask Mordor for peace");
  assert.equal(suggest(fallen(before,"Eregion"),"Eregion")[0].request,"truce");assert.ok(!suggest(fallen(on,"Eregion"),"Eregion").some(x=>x.request==="truce"))});
 // The suggestions of Sauron's side with no war to fight. Everyone but the peoples named already lets Mordor through and feeds it.
 const G=root.EVSSuggest,S=E.context().S,quiet=[E.open("p02f-v8")].map(w=>w.state.relations.filter(r=>r.kind==="hostile").reduce((w,r)=>E.order(w,{kind:"relation",a:r.a,b:r.b,relation:"neutral",...note}),root.EVSLogistics.configure(E.order(w,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,enemyLand:true,...note}),{enabled:true,build:true})))[0];

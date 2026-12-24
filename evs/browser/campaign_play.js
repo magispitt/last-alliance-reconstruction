@@ -127,7 +127,7 @@ function homeward(w,g){
  const home=s.sites.filter(d=>d.owner===g.owner&&d.hex!==g.hex).sort((a,b)=>C.distance(g.hex,a.hex)-C.distance(g.hex,b.hex)||a.id.localeCompare(b.id))[0];return home?.hex??g.hex;
 }
 const stepBack=(w,g)=>{const p=C.plan(w.state,g,{kind:"withdraw",target:{type:"hex",id:homeward(w,g)},radius:0,autoLoad:true});assert(p.retreat,g.id+": "+(p.problem??"no safe hex to step back to")+"; the referee must rule");return p};
-// Each army falls back and its orders are paused. The armies of one people keep together: the others follow the first
+// Each army falls back and its orders end. The armies of one people keep together: the others follow the first
 // where they can.
 // A beaten army with no hex to fall back to (owner 2026-12-23): its survivors slip away to the nearest place its side or
 // an ally holds within a month's march, or, with none in reach, surrender to the enemy army on the field.
@@ -160,16 +160,20 @@ function homeless(w,before,others){let next=w;const text=[],name=f=>root.EVSMapM
   // Once the attempt has failed or no town can be reached, each army gives in when its food runs low.
   for(const g of x.groups){const n=by(next.state.groups,g.id);if(!n||n.stock>=S().demand(next.state,n)*LAST_DAYS)continue;const r=giveIn(next,n);if(r){next=r.next;text.push(g.id+" of "+f+" surrenders to "+r.to.owner+" before it starves.")}}}
  return {next,text}}
+// An army that falls back drops out of the attack it was part of. A suggested attack goes on with the armies that were not
+// beaten, and its side weighs next whether they are still enough; an order given by hand is paused for the player to decide.
+function dropOut(w,gid,ids){let next=w;for(const o of C.data(w).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))if(!(o.suggested&&o.members.some(m=>!ids.includes(m.id))))next=C.pause(next,o.id,true);else{
+  next=C.release(next,[gid]).next;for(const n of L.data(next).networks??[])if(n.operation===o.id)next=L.cancelNetwork(next,n.id)}
+ return next}
 function fallBack(w,ids,why,moved=[]){
  let next=w;const led=new Map();
  for(const gid of ids){
   const g=by(next.state.groups,gid),go=to=>E.order(next,{kind:"retreat",group:gid,to,reason:why(gid)});let to=led.get(g.owner),then=null;
   if(to)try{then=go(to)}catch{}
   if(!then){let p=null;try{p=stepBack(next,g)}catch{}
-   if(!p?.retreat){const f=flee(next,g,why(gid));next=f.next;moved.push(f.text);for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true);continue}
+   if(!p?.retreat){const f=flee(next,g,why(gid));next=f.next;moved.push(f.text);next=dropOut(next,gid,ids);continue}
    to=p.retreat;then=go(to)}
-  next=then;led.set(g.owner,to);moved.push(gid+" to "+to);
-  for(const o of C.data(next).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))next=C.pause(next,o.id,true)}
+  next=then;led.set(g.owner,to);moved.push(gid+" to "+to);next=dropOut(next,gid,ids)}
  return next;
 }
 function afterBattle(w,hex,{groups=null,reason=""}={}){
