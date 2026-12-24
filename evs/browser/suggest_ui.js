@@ -60,7 +60,7 @@ function create(host,ctx){
   // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.
   const tick=(id,key,text)=>{const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.id=id;i.checked=ticked(key);i.disabled=locked;i.addEventListener("change",()=>{try{root.localStorage.setItem(key,i.checked?"1":"0")}catch{}render()});l.append(i,node("span",text));box.append(l);return l};
   if(on.length<G.offered(w).length)tick("suggest-unasked",KEY,"Carry out their orders without asking");
-  tick("suggest-estimate",GUESS,"Estimate their small Warhammer fights without stopping").title="Only fights too small for Lost Battles between sides nobody plays. The report lists each one, and Undo goes back to the last so that you can play it.";
+  tick("suggest-estimate",GUESS,"Settle their battles without stopping").title="Battles between sides nobody plays. The computer fights the big ones in Lost Battles and estimates the small Warhammer fights. The report lists each one, and Undo goes back to the last so that you can play it.";
   let into=box;if(rows.length&&on.length>1&&on.length<G.offered(w).length){into=node("details",undefined,"suggest-others");into.open=reading;into.addEventListener("toggle",()=>{reading=into.open});into.append(node("summary",rows.length===1?"Read the order":"Read the "+rows.length+" orders"));box.append(into)}
   for(const x of rows)into.append(card(x));
   if(!every.length)box.append(node("p","Nothing more to suggest this month."+(on.length>1?" Factions at peace, or with nothing in reach, keep their armies at home.":""),"subtle"));

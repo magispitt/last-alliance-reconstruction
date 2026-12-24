@@ -382,6 +382,8 @@ function takeTown(w,o){
 // others: says of a faction that it gives its own orders (see suggest.js). Its hunger, sightings and arrivals do not
 // stop the campaign; what it wants to do about them does, through pause.
 const WALLS=/^resolve battles and field contacts before month end/;
+// A besieged garrison can only wait, and the siege's own line counts its days of food: its hunger is no reason to stop.
+function shut(s,id){const x=by(s.sites,id)??by(s.groups,id);return !!x&&(s.sieges??[]).some(z=>{const d=z.status==="active"&&by(s.sites,z.site);return d&&d.hex===x.hex&&(x.id===d.id||S().relation(s,x.owner,z.attacker)==="hostile")})}
 function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFood=false,pause=null,others=null}={}){
  editable(w);assert(Number.isSafeInteger(maxMonths)&&maxMonths>=1&&maxMonths<=60,"Run length must be 1-60 months");
  let cur=w,months=0,more=0,commands=0,event=null,prevMonth=w;const quiet=id=>!!others&&others([...cur.state.groups,...cur.state.sites].find(x=>x.id===id)?.owner);
@@ -393,7 +395,7 @@ const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused)
   towns();const active=C.data(cur).operations.filter(o=>!o.paused);if(!active.length&&(!idleMonth||months)){event={kind:"idle",text:idleMonth?(w.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A month passed. No orders are under way."):"No active orders remain."};break}
   const hungry=new Set([...cur.state.groups,...cur.state.sites].filter(g=>g.lastSupply?.deficit>0).map(g=>g.id));let r=advance(cur,{budget,allowShort});
   // Those already going hungry were reported when it began; only a force newly running out stops the campaign.
-  if(watchFood&&!allowShort&&!r.advanced&&!r.contact&&!r.spotted?.length&&/^Ration deficit/.test(r.stopReason??"")&&r.risk.length&&r.risk.every(x=>hungry.has(x.id)||quiet(x.id)))r=advance(cur,{budget,allowShort:true});
+  if(watchFood&&!allowShort&&!r.advanced&&!r.contact&&!r.spotted?.length&&/^Ration deficit/.test(r.stopReason??"")&&r.risk.length&&r.risk.every(x=>hungry.has(x.id)||quiet(x.id)||shut(cur.state,x.id)))r=advance(cur,{budget,allowShort:true});
   commands+=r.commands;
   monthly.push({turn:cur.state.turn,date:date(cur.state,cur.state.turn),advanced:r.advanced,results:r.results,dropped:r.dropped??[],issues:r.issues,stopReason:r.stopReason});
   cur=r.next;
@@ -419,7 +421,7 @@ const monthly=[],arrivedBefore=new Map(C.data(w).operations.filter(o=>!o.paused)
   const arrived=C.data(cur).operations.filter(o=>!o.paused).map(o=>({o,p:status(cur,o)})).filter(({o,p})=>p&&p.arrived===p.total&&p.total>0&&(arrivedBefore.get(o.id)??0)<p.total);
   if(done.length||won.length||arrived.some(({o})=>mine(o))){event={kind:"arrival",text:[...done,...won,...arrived.map(({o})=>o.name+": all formations at objective.")].join(" ")};break}
   for(const o of C.data(cur).operations.filter(o=>!o.paused))arrivedBefore.set(o.id,status(cur,o)?.arrived??0);
-  const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!hungry.has(g.id)&&!quiet(g.id)):[];if(starved.length){event={kind:"shortage",text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
+  const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!hungry.has(g.id)&&!quiet(g.id)&&!shut(cur.state,g.id)):[];if(starved.length){event={kind:"shortage",text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
   event=landed(cur,before.state.events.length);if(event)break;
   {const h=homeless(cur,before,others);cur=h.next;if(h.text.length){event={kind:"townless",text:h.text.join(" ")};break}}
   if(waitsOffshore(cur).length){event={kind:"landing",text:"The relief from overseas cannot land: the enemy holds every landing place. It waits offshore and lands as soon as one is free."};break}

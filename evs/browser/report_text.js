@@ -35,7 +35,7 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
   else if(e.kind==="landing")for(const x of e.landings){const g=s.groups.find(g=>g.id===x.group);if(g)other.push(n.army(g.id)+(x.assault?" attacks from the sea at ":" landed at ")+n.place(sites.get(x.at)?.hex)+" with "+plural(soldiers(s,g),"soldier")+" and food for "+days(s,g)+" days.")}
   else if(e.kind==="unload")other.push(n.army(e.group)+" stored "+count(e.quantity)+" food at the depot.");
   else if(e.kind==="aid")other.push("Allied food is on its way.");
-  else if(e.kind==="retreat"){if(!fell.includes(n.army(e.group)+" falls back to ")&&!fell.includes(" fall back to "+n.place(e.to)+" and their orders"))other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".")}
+  else if(e.kind==="retreat"){if(!fell.includes(n.army(e.group)+" falls back to ")&&![n,had].some(x=>fell.includes(" fall back to "+x.place(e.to)+" and their orders")))other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".")}
   else if(e.kind==="scatter")other.push(n.army(e.group)+" had nowhere to fall back. Its survivors slip away to "+n.place(e.to)+", and some are lost on the way.");
   else if(e.kind==="capitulate"){if(!told)other.push(had.army(e.group)+" surrenders to "+had.army(e.to)+". Its soldiers are prisoners until a peace.")}
   else if(e.kind==="join-ally"){const f=before.get(e.group)?.owner;if(!told&&f)other.push(e.ally?"The armies of "+short(f)+" join "+short(e.ally)+", which feeds and commands them.":"The armies of "+short(f)+" are their own again.")}
@@ -107,13 +107,13 @@ function dropped(r,n,skip=()=>false){
 function condensed(fights){
  const out=[],by=new Map();for(const x of fights){const m=/^The armies at .+? met, but .+? had nobody fit to fight\. (?:([\d,]+) (?:person is|people are) taken prisoner\. )?(.+?) falls? back to (.+?) and (?:its|their) orders are paused\.$/.exec(x);
   if(!m){out.push(x);continue}const lost=Number((m[1]??"0").replaceAll(",","")),was=by.get(m[2]);
-  if(was){was.n++;was.lost+=lost;out[was.at]=m[2]+" was caught "+was.n+" times with nobody fit to fight, "+(was.lost?"lost "+count(was.lost)+" as prisoners ":"")+"and fell back to "+m[3]+"."}else{by.set(m[2],{n:1,lost,at:out.length});out.push(x)}}
+  if(was){was.n++;was.lost+=lost;out[was.at]=m[2]+(/ armies /.test(m[2])?" were":" was")+" caught "+was.n+" times with nobody fit to fight, "+(was.lost?"lost "+count(was.lost)+" as prisoners ":"")+"and fell back to "+m[3]+"."}else{by.set(m[2],{n:1,lost,at:out.length});out.push(x)}}
  return out}
 // What Continue did, or why it stopped.
 function run(a,r,model){
  const b=r.next,k=r.event.kind,n=names(b,model),lines=[],arrived=[],busy=[];
- // Small fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
- if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," "))),"small fight"));if(r.fights.some(x=>/estimated, not played/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
+ // Fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
+ if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," ").replace(/ The armies that fought together are separate again: [^.]*\./,"").replace(/ Another [\d,]+ are scattered[^.]*\./g,""))),"battle"));if(r.fights.some(x=>/estimated, not played|^The computer fought/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
  // Playing a side: what the others did is in the full log. With every side suggesting, or none, all of it is told.
  const on=root.EVSSuggest?.handed(b)??[],quiet=new Set(on.length&&b.state.groups.some(g=>!on.includes(g.owner))?on:[]);
  if(k==="contact"){arrived.push(...b.state.groups.filter(g=>g.hex===r.contact.hex).map(g=>g.id));lines.push(...meetings(b,model,r.contact.hex),"Decide how the battle is fought on the battle desk.")}

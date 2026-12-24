@@ -31,7 +31,12 @@ t("the same fight always gets the same estimate, and the stronger side wins more
  const wins=[0,0];for(let dice=1;dice<=12;dice++){const r=guide.estimate({...x,state:{...x.state,dice:dice*99991}},hex),b=r.next.state.roster.battles.at(-1);wins[b.sides[r.field].includes("Mordor")?0:1]++}
  assert.ok(wins[0]+wins[1]===12);const strong=facing(200,1);let m=0;for(let dice=1;dice<=12;dice++){const r=guide.estimate({...strong,state:{...strong.state,dice:dice*99991}},hex);if(r.next.state.roster.battles.at(-1).sides[r.field].includes("Mordor"))m++}assert.ok(m>=10,"the far stronger side won "+m+" of 12")});
 t("fights big enough for Lost Battles are not Warhammer fights and are never estimated",()=>{
- w=facing(1e9,1e9);const x=show();assert.ok(!x.some(y=>y.id==="battle-estimate"));assert.ok(!x.some(y=>y.id==="warhammer-fight"));assert.equal(guide.unattended(w,hex),null);assert.equal(guide.unattended(met(1e9,1e9),hex),null)});
+ w=facing(1e9,1e9);const x=show();assert.ok(!x.some(y=>y.id==="battle-estimate"));assert.ok(!x.some(y=>y.id==="warhammer-fight"));assert.throws(()=>guide.estimate(w,hex),/cannot be estimated/)});
+t("on the way, the computer fights a big battle in Lost Battles, and only when asked to",()=>{
+ const x=facing(1e9,1e9);assert.equal(guide.unattended(x,hex,false),null);const r=guide.unattended(x,hex);assert.match(r.text,/^The computer fought a Lost Battles game at .+ against .+/);assert.doesNotMatch(r.text,/estimated/);
+ assert.equal(P.contacts(r.next).length,0,"the loser falls back");const b=r.next.state.engagements.at(-1);assert.equal(b.status,"settled");assert.equal(JSON.stringify(guide.unattended(x,hex).next.state),JSON.stringify(r.next.state),"the same battle ends the same way");
+ for(const f of ["Mordor","Lindon"])assert.equal(people(r.next,f),people(x,f),"every soldier is accounted for");
+ const text=root.EVSReport.run(x,{next:r.next,months:0,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[r.text]},root.EVSMapModel.make(x,S));assert.match(text,/^The computer fought/);assert.match(text,/press Undo/)});
 t("on the way, a small fight is settled and told as an estimate",()=>{
  const x=facing(60,60);assert.equal(guide.unattended(x,hex,false),null,"without estimates it waits for the player");const r=guide.unattended(x,hex);assert.ok(r);assert.match(r.text,/estimated, not played|did not fight/);assert.equal(P.contacts(r.next).length,0);
  const away=guide.unattended(met(60,60),hex);assert.match(away.text,/met but did not fight/);assert.equal(P.contacts(away.next).length,0);

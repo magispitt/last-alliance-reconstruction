@@ -37,4 +37,8 @@ t("the defenders live on the food inside, starve, and then surrender the fortres
  assert.equal(event.kind,"siege");assert.equal(fed,Math.floor(left/30));assert.equal(x.state.turn,fed+1);
  const inside=x.state.roster.lots.filter(l=>IN.some(id=>l.place==="group:"+id)).length;assert.ok(inside>0);
  const y=P.acceptSurrender(x,HEX);assert.ok(y.taken>5000);assert.equal(y.next.state.sites.find(d=>d.hex===HEX).owner,A);assert.equal(P.contacts(y.next).length,0);assert.ok(y.next.state.roster.lots.some(l=>l.owner==="Eregion"&&l.status==="captured"&&l.custodian===A))});
+t("a besieged garrison's hunger does not stop the campaign: it has nothing to decide",()=>{
+ let x=shut;for(let i=0;i<24&&!(P.siegeStatus(x,HEX).days===0&&x.state.groups.some(g=>IN.includes(g.id)&&g.lastSupply?.deficit>0));i++){const r=P.run(x,{idleMonth:true,watchFood:true,others:f=>f!=="Eregion",maxMonths:1});assert.notEqual(r.event.kind,"shortage",r.event.text);x=r.next}
+ const y=P.run(x,{idleMonth:true,watchFood:true,others:f=>f!=="Eregion",maxMonths:1});assert.equal(y.next.state.turn,x.state.turn+1);assert.notEqual(y.event.kind,"shortage");
+ assert.ok(IN.some(id=>group(x,id).lastSupply.deficit>0),"the garrison went hungry on the way")});
 console.log(n+" siege checks passed");

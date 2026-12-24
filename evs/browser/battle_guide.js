@@ -368,18 +368,19 @@ const SBG_MOST=200;
  // ---- A Warhammer fight estimated instead of played ----
  // Everyone ready on both sides, set up at 1:1 in the game that suits the fight, without touching the campaign.
  let sizedUp=null;
- function lineUp(world,hex){
-  const P=root.EVSPlay,was={w,system,byHand,caught,fight,record,settledField,onBoard};let out=null;
+ // Fights big enough for Lost Battles are only lined up when asked for (big), on the ground the campaign gives.
+ function lineUp(world,hex,big=false){
+  const P=root.EVSPlay,was={w,system,byHand,caught,fight,record,settledField,onBoard,weather,firstMove,ground};let out=null;
   try{
-   w=world;caught=next=>{out=next};fight=record=onBoard=null;let b=P.brief(w,hex,{system:"SBG",muster:true,request:false});if(b.encounter?.id==="no-battle")return null;
+   w=world;weather="dry";firstMove="";ground=true;caught=next=>{out=next};fight=record=onBoard=null;let b=P.brief(w,hex,{system:"SBG",muster:true,request:false});if(b.encounter?.id==="no-battle")return null;
    if(!b.encounter?.recorded){w=P.settleEncounter(w,hex,{override:{id:"pitched-battle"},reason:"Both armies fight with everyone they have"}).next;b=P.brief(w,hex,{system:"SBG",muster:true,request:false})}
    const picks=b.sides.flatMap(x=>x.groups.flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))),can=P.fieldable(w),walls=w.state.sites.some(d=>d.hex===hex&&d.fort>0),
     specials=b.sides.flatMap(x=>x.groups.flatMap(g=>[...g.heroes,...g.special].filter(t=>can.has(t.cohort)).map(t=>[x.side+"|"+t.cohort,can.get(t.cohort).kind==="ram"&&!walls?0:t.quantity]))),label=b.sides.map(x=>sideName(x.owners));
-   const {rec}=suggested(hex,b,picks,specials.map(([k,n])=>[Number(k.split("|")[0]),n,w.state.roster.cohorts.find(c=>c.id===k.slice(2))?.kind]),true);if(rec==="LB")return null;
+   const {rec}=suggested(hex,b,picks,specials.map(([k,n])=>[Number(k.split("|")[0]),n,w.state.roster.cohorts.find(c=>c.id===k.slice(2))?.kind]),true);if((rec==="LB")!==big)return null;
    system=rec;byHand=false;setup(hex,picks,true,true,b.rearguardSide??(b.restricted.length===1?b.restricted[0]:null),label,specials,0);if(!out)return null;
-   const battle=out.state.engagements.filter(e=>e.status==="reserved"&&e.hex===hex).at(-1),d=out.drafts.find(x=>x.id===battle.id),lines=d.rosters.main.lines,tot=R().totals(d.fates.manifest,d.rosters.main);
+   const battle=out.state.engagements.filter(e=>e.status==="reserved"&&e.hex===hex).at(-1),d=out.drafts.find(x=>x.id===battle.id);if(big)return {next:out,battle,d,label};const lines=d.rosters.main.lines,tot=R().totals(d.fates.manifest,d.rosters.main);
    return {next:out,battle,d,label,system:d.fates.manifest.scopes.find(x=>x.id==="main").system,points:[0,1].map(i=>Math.round(lines.filter(l=>l.side===i).reduce((n,l)=>n+(l.points??0),0))),people:[0,1].map(i=>tot[i].personnel??0),tot};
-  }finally{({w,system,byHand,caught,fight,record,settledField,onBoard}=was)}
+  }finally{({w,system,byHand,caught,fight,record,settledField,onBoard,weather,firstMove,ground}=was)}
  }
  function forces(hex){if(sizedUp?.w!==w||sizedUp.hex!==hex){let x=null;try{x=lineUp(w,hex)}catch{}sizedUp={w,hex,x}}return sizedUp.x}
  // Gameplay judgement, not history: a side's chance of winning goes by the square of its points against the enemy's, drawn
@@ -397,10 +398,20 @@ const SBG_MOST=200;
     text:"A Warhammer fight at "+where+" ("+GAMES[x.system]+") was estimated, not played: "+x.label.map((n,i)=>n+" with "+people(x.people[i],"model","models")+" and "+count(x.points[i])+" points").join(" against ")+".\n"+r.text};
   }finally{w=was}
  }
+ // A Lost Battles game the computer plays for both sides, with medium losses. When neither army breaks, the side with more
+ // counters left holds the field (gameplay judgement), so that the two do not stand there for the player to part.
+ function simulate(world,hex){
+  const x=lineUp(world,hex,true);if(!x)return null;const was=w;
+  try{
+   const {C,refs}=ctx(),m=x.d.fates.manifest,{M,A,Q}=C.tactical(m.config),game=M.create(m.config);Q.auto(game,{aiSides:[0,1],die:A.dice((world.state.turn*7919+world.state.events.length*104729+Math.imul(world.state.dice??0,2654435761))>>>0),human:()=>null});
+   w=C.draft(x.next,x.battle.id,{kind:"transcript",document:M.exportSession(game)},refs);const played=M.view(game),won=played.fieldLoser===null?null:1-played.fieldLoser,left=[0,1].map(i=>E.module("./native_core.cjs").breakWeight(game.state.units.filter(u=>u.side===i))),field=won??(left[1]>left[0]?1:0);
+   const story="Lost Battles, played by the computer: "+x.label[field]+" held the field",r=book(x.battle,w.drafts.find(y=>y.id===x.battle.id),{field,story,q:null,estimate:"medium",played,won,fallBack:true});
+   return {next:r.next,field,back:r.back,big:true,title:"Victory for "+x.label[field],log:r.log,text:"The computer fought a Lost Battles game at "+place(hex)+", "+x.label.join(" against ")+"."+(won===null?" Neither army broke.":"")+"\n"+r.text};
+  }finally{w=was}
+ }
  const draw=seed=>{let t=(seed+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296};
- // A fight between sides nobody plays, met while the campaign runs on. Null when it needs the player after all: big
- // enough for Lost Battles, a siege, a third side, or armies still facing each other after a battle.
- // Without estimates, only a meeting with a side that has nobody fit to fight is settled: there is nothing to play.
+ // A fight between sides nobody plays, met while the campaign runs on. Null when it needs the player after all: a siege, a third side, or armies still facing each other after a battle.
+ // Small ones are estimated and big ones fought by the computer in Lost Battles. Without estimates, only a meeting with a side that has nobody fit to fight is settled: there is nothing to play.
  function unattended(world,hex,estimates=true){
   const P=root.EVSPlay,c=P.contacts(world).find(c=>c.hex===hex);if(!c||P.siegeStatus(world,hex)||P.gates(world,hex)||P.settledAt(world,c))return null;
   const was=w;try{w=world;if(lastSkirmish(c))return null;const e=P.encounter(world,hex);if(e.mixed.length)return null;
@@ -408,8 +419,8 @@ const SBG_MOST=200;
    if(weak!==null){const r=P.settleEncounter(world,hex,{override:{id:"no-battle"},reason:"Nobody fit to fight",back:weak});return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met, but "+sideName(b.sides.find(x=>x.side===weak).owners)+" had nobody fit to fight. "+moved(world,r.next),plain:true}}
    if(!estimates)return null;
    if(e.classification?.id==="no-battle"&&!P.brief(world,hex,{system:"SBG",request:false}).encounter?.recorded){
-    if(!lineUp(P.settleEncounter(world,hex,{override:{id:"pitched-battle"},reason:"Sizing up the armies"}).next,hex))return null;const r=P.settleEncounter(world,hex);return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met but did not fight. "+moved(world,r.next)}}
-   const r=estimate(world,hex);return P.contacts(r.next).some(c=>c.hex===hex)?null:r}catch{return null}finally{w=was}
+    const r=P.settleEncounter(world,hex);return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met but did not fight. "+moved(world,r.next)}}
+   const r=simulate(world,hex)??estimate(world,hex);return P.contacts(r.next).some(c=>c.hex===hex)?null:r}catch{return null}finally{w=was}
  }
  function render(host,workspace,{battles,activeId,contacts,location}){
   w=workspace;const box=put(host,"div");box.className="battle-guide";top=box;
