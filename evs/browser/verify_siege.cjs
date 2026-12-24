@@ -41,4 +41,7 @@ t("a besieged garrison's hunger does not stop the campaign: it has nothing to de
  let x=shut;for(let i=0;i<24&&!(P.siegeStatus(x,HEX).days===0&&x.state.groups.some(g=>IN.includes(g.id)&&g.lastSupply?.deficit>0));i++){const r=P.run(x,{idleMonth:true,watchFood:true,others:f=>f!=="Eregion",maxMonths:1});assert.notEqual(r.event.kind,"shortage",r.event.text);x=r.next}
  const y=P.run(x,{idleMonth:true,watchFood:true,others:f=>f!=="Eregion",maxMonths:1});assert.equal(y.next.state.turn,x.state.turn+1);assert.notEqual(y.event.kind,"shortage");
  assert.ok(IN.some(id=>group(x,id).lastSupply.deficit>0),"the garrison went hungry on the way")});
+t("the played side's garrison is told once, in its last month of food",()=>{
+ let x=shut,told=[];for(let i=0;i<24&&P.siegeStatus(x,HEX).days!==0;i++){const r=P.run(x,{idleMonth:true,watchFood:true,others:f=>f!=="Eregion",maxMonths:1});x=r.next;if(r.event.kind==="lastfood"){assert.ok(P.siegeStatus(x,HEX).days<30);told.push(x.state.turn)}}
+ assert.equal(told.length,1);x=shut;for(let i=0;i<24&&P.siegeStatus(x,HEX).days!==0;i++){const r=P.run(x,{idleMonth:true,allowShort:true,others:()=>true,maxMonths:1});assert.notEqual(r.event.kind,"lastfood");x=r.next}});
 console.log(n+" siege checks passed");
