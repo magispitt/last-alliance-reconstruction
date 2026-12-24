@@ -15,3 +15,18 @@ Base `bf8cf06`; BRIEF on `claude/project-thread-6pwr1v`; political map/helper fr
 
 *Rounded share of 0.81%; these are diagnostics, not working troops. Six resident/output pairs reproduce BRIEF §3. **All 29 peoples, 39 regions, 26,053 unique land hexes; 26,659 register cohort rows on 23,225 hexes; 2,828 land hexes with no register entry (no inferred residents); no unmatched rows.** Register and regional sums exactly 53,494,036.945900 population and 82,798,064.411500 tGVE (decimal micro-unit arithmetic). These are modelled quantities, not canonical counts. Unregistered is not proof of emptiness. Dwarven numbers here are geographical diagnostics, not a replacement for the separately recalculated Dwarves.
 
+## 2. Why the older army denominators differ
+
+At the **rounded** BRIEF shares (invert soldiers/share only to diagnose scope, never to set populations):
+
+| People | Implied old denominator | Territorial minus implied | Sector/land explanation |
+|---|---:|---:|---|
+| Gondor | 11,637,284 | −1,964,118 | GO01–05/09/10 core lower Anduin, Ithilien, coast; GO06–08 Calenardhon/White Mountains now divided; GO11 Andrast/Drúwaith Iaur, GO12 Harondor excluded. Mountain region alone has 2,956,285 White Mountains-origin people; Harondor has 728,182 total. |
+| Arnor | 8,509,136 | +720,927 | AR01–06/08 native Eriador and AR07 Minhiriath/Eryn Vorn. Map includes 7,656,721 native Eriador Men, 532,756 Eryn Vorn-origin, 512,061 Dunlending-origin, 338,857 Lindon-origin, 95,205 Eregion-origin, 50,894 mainland Númenórean-origin and 42,969 Bruinen locals. These are not all ethnic Dúnedain. |
+| Umbar | 1,743,827 | +180,944 | UM01 cape/harbour, UM02 coastal supply hinterland, UM03 hypothetical northern havens. New outline contains 1,276,398 Umbar-origin and 648,374 Harad-origin; 423,760 Umbar-origin residents are in Far Harad. The old hypothetical mainland Númenórean allocation is not a separate census on these hexes. |
+| Imladris | 124,810 | +112,245 | IM01 Bruinen valley and IM02 defended side valleys: crosswalk 120,632 + 4,317 = 124,949 Bruinen local proxies, not Elven census; new region includes 122,515 Eregion-origin, 78,953 Bruinen locals, 34,357 Eriador Men and 1,231 Northmen. 42,969 Bruinen locals instead fall in Arnor. |
+| Harondor Men | 476,667 | +251,515 | GO12 Poros–Harnen claim vs separate neutral map: 234,942 Harondor-origin, 243,737 Lower Anduin, 166,827 Mordor, 82,675 Harad. |
+| Men of the Mountains | 1,849,383 | +1,224,124 | GO08 Lossarnach/Lamedon/Morthond/Ringló and GO06–07 uplands/defences were Gondor's maximal historical proxy. New independent valleys hold 2,956,285 of 4,083,281 White Mountains-origin residents, plus 85,472 western coastal and smaller groups; 605,682 of that origin still live in Gondor, 415,897 in Calenardhon. |
+
+**Evidence (derived):** original-sector-analogues.csv, original-faction-sector-crosswalk.csv, and exact joined source groups. The crosswalk's maximal corrected sector sums (GO 14.759m, AR 8.601m, UM 1.940m, IM 124,948) are not the same as the implied denominators: different original presets, owner/source geography, subsequent cohorts and rounded rates. The archaeology of the working setup note does not recover an exact numerical bridge; these are quantified scope explanations, not an asserted exact old-account reconciliation. Keep BRIEF working sizes unchanged.
+
