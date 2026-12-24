@@ -34,6 +34,9 @@ t("those too weak alone gather first with an ally, at a town of their side",()=>
 t("a joint relief stands once approved, though the ally beside it has no orders yet; left alone it is halted",()=>{
  const joint=(from,ally)=>{let x=put(put(siege(1,from),lindon.slice(-1),from),field,ally);x=C.add(x,{name:"March to the relief of "+HEX,kind:"attack",ids:lindon.slice(-1),target:{type:"hex",id:HEX},radius:0,autoLoad:true,suggested:true});return G.list(x,names,{advice:true}).filter(r=>r.faction==="Lindon"&&r.ids.includes(lindon.at(-1)))};
  assert.deepEqual(joint("81,11","81,11").map(r=>r.key),[]);assert.ok(joint("64,20","30,26").length)});
+t("the first army of a strong enough relief does not turn back at the sight of the besiegers",()=>{
+ const four=lindon.slice(-4);let x=put(siege(4,TOWN),four.slice(0,1),"73,20");const back=z=>G.list(z,names,{advice:true}).filter(r=>r.faction==="Lindon"&&r.ids.includes(four[0])).map(r=>r.kind);assert.deepEqual(back(x),["withdraw"]);
+ x=C.add(x,{name:"March to the relief of "+HEX,kind:"attack",ids:four,target:{type:"hex",id:HEX},radius:0,autoLoad:true,suggested:true});assert.deepEqual(back(x),[])});
 t("where nobody can help, the reason is given and there is nothing to approve",()=>{
  const x=siege(1,"30,26"),y=find(x,"besieged:"+HEX);assert.equal(y?.kind,"hold",JSON.stringify(y));assert.match(y.title,/can't be relieved now/);assert.match(y.why,/no clear advantage/);
  assert.ok(!G.list(x,names).some(r=>r.kind==="hold"));assert.equal(find(x,"relief:"),undefined);assert.equal(find(x,"rally:"),undefined)});
