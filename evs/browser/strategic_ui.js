@@ -372,14 +372,14 @@ function askAllies(){
  box.hidden=!calls;if(calls)calls.boxes.forEach((c,i)=>{c.checked=calls.joined.has(calls.rows[i]);c.disabled=busy})
 }
 function drawAllies(box){
- clear(box);const {rows}=calls,s=trial.state,join=(list,on)=>{const now=calls,before=new Set(now.joined);for(const r of list)now.joined[on?"add":"delete"](r);
-  perform(()=>{try{const picked=now.rows.filter(r=>now.joined.has(r));trial=picked.reduce((cur,r)=>E.order(cur,root.EVSDiplomacy.allyJoins(r)),now.base);now.trial=trial;el("order-summary").textContent=now.text+(picked.length?"\n\n"+picked.map(r=>r.ally+" joins the war against "+r.attacker+".").join("\n"):"")}catch(e){now.joined=before;throw e}})};
+ const realm=f=>M.realm(f);clear(box);const {rows}=calls,s=trial.state,join=(list,on)=>{const now=calls,before=new Set(now.joined);for(const r of list)now.joined[on?"add":"delete"](r);
+  perform(()=>{try{const picked=now.rows.filter(r=>now.joined.has(r));trial=picked.reduce((cur,r)=>E.order(cur,root.EVSDiplomacy.allyJoins(r)),now.base);now.trial=trial;el("order-summary").textContent=now.text+(picked.length?"\n\n"+picked.map(r=>realm(r.ally)+M.verb(r.ally," joins"," join")+" the war against "+realm(r.attacker)+".").join("\n"):"")}catch(e){now.joined=before;throw e}})};
  for(const attacker of new Set(rows.map(r=>r.attacker))){
-  const mine=rows.filter(r=>r.attacker===attacker),targets=[...new Set(mine.flatMap(r=>r.targets))],group=node("fieldset"),list=node("div");
-  group.append(node("legend",(mine.length===1?"Does "+targets.join(" and ")+"'s ally join":"Which allies of "+targets.join(" and ")+" join")+" the war against "+attacker+"?"));
+  const mine=rows.filter(r=>r.attacker===attacker),targets=[...new Set(mine.flatMap(r=>r.targets))].map(realm),group=node("fieldset"),list=node("div");
+  group.append(node("legend",(mine.length===1?"Does "+targets.join(" and ")+"'s ally join":"Which allies of "+targets.join(" and ")+" join")+" the war against "+realm(attacker)+"?"));
   for(const r of mine){
-   const c=node("input"),l=node("label",undefined,"command-check"),notes=[r.alsoAllied?"also allied with "+attacker+", which would end":r.goodwill?"goodwill to "+attacker+" "+(r.goodwill>0?"+":"")+r.goodwill:"",r.releaseTurn?"arrives "+date(E.context().S.calendar({...s,turn:r.releaseTurn})):""].filter(Boolean);
-   c.type="checkbox";c.addEventListener("change",()=>join([r],c.checked));calls.boxes[rows.indexOf(r)]=c;l.append(c,node("span",r.ally+(notes.length?" ("+notes.join("; ")+")":"")));list.append(l)
+   const c=node("input"),l=node("label",undefined,"command-check"),notes=[r.alsoAllied?"also allied with "+realm(attacker)+", which would end":r.goodwill?"goodwill to "+realm(attacker)+" "+(r.goodwill>0?"+":"")+r.goodwill:"",r.releaseTurn?"arrives "+date(E.context().S.calendar({...s,turn:r.releaseTurn})):""].filter(Boolean);
+   c.type="checkbox";c.addEventListener("change",()=>join([r],c.checked));calls.boxes[rows.indexOf(r)]=c;l.append(c,node("span",realm(r.ally)+(notes.length?" ("+notes.join("; ")+")":"")));list.append(l)
   }
   if(mine.length>1)list.append(button("All of them join",()=>join(mine,true)));
   group.append(list);box.append(group)
