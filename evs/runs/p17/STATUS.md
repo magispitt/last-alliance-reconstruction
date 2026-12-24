@@ -1,6 +1,16 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83c** — `evs/releases/EVS-v83c-offline.zip`
+**Current release: v83d** — `evs/releases/EVS-v83d-offline.zip`
+- sha256 `fdeab2ab7bd02ea6785b39ac466290955282579e1cbf5bd48fa833ba2562c41d`
+- built from 178e3f0
+- Outmatched defenders with food inside shut the gates of their fortress in suggested orders, for every faction. Besiegers accept a starved garrison's surrender and give up a siege they go hungry at.
+- In new campaigns each of the six fortresses can store up to a year of food for its starting troops. Saved campaigns keep their old limits.
+- An army caught with nobody fit to fight loses half its people and animals as prisoners, never more people than the enemy has fit soldiers there. Heroes get away.
+- Distance no longer counts against asking an ally to join a war.
+- An army that has just fallen back is not sent at the same enemy again in the same month.
+- Continue, suggested orders and opening a save are faster late in a long war.
+
+**Previous release: v83c** — `evs/releases/EVS-v83c-offline.zip`
 - sha256 `66547a1e5c92d7e3a087bd788040434eadb6df08b8845a46548fb02cf22a6820`
 - built from a95f90d
 - Suggested orders no longer stop for everybody when an ally's distant war cannot be supplied.
