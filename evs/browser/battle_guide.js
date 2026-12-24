@@ -83,7 +83,7 @@ const SBG_MOST=200;
   let e,b;try{e=P.encounter(w,hex);b=P.brief(w,hex,{system:"SBG",muster:true,request:false})}catch(x){note(host,"This meeting needs a ruling first: "+plain(x.message)+" Use More options below.");return}
   const cls=b.encounter?.id??null,sides=b.sides,label=sides.map(x=>sideName(x.owners));
   const one=step(host,1,"Who is fighting at "+place(hex));
-  put(one,"p",siege&&P.storming(w,hex)?"The besiegers storm the walls of "+place(hex)+".":cls?STORY[cls]:"An open battle.");
+  put(one,"p",siege&&P.storming(w,hex)?"The besiegers storm the walls of "+place(hex)+".":P.sallying(w,hex)?"The garrison of "+place(hex)+" comes out to fight the besiegers. If it loses, it goes back inside and the siege goes on.":cls?STORY[cls]:"An open battle.");
   for(const x of sides){const card=put(one,"div");card.className="battle-side";put(card,"strong",label[x.side]);
    put(card,"span",armies(x.groups.map(g=>g.id))+": "+people(x.groups.reduce((n,g)=>n+g.troops.reduce((k,t)=>k+t.quantity,0),0))+", "+(STANCE[x.stance]??"of mixed intentions")+", "+(x.aware===true?"aware of the enemy":x.aware===false?"taken by surprise":"aware of only part of the enemy")+".")}
   for(const t of warnings(b))note(one,t);
@@ -163,8 +163,12 @@ const SBG_MOST=200;
   put(s,"p",x.starving?"The defenders have gone a whole month without food. They are ready to surrender.":x.days?"There is food inside for about "+people(x.days,"day","days")+".":"The food inside has run out. After a whole month without any, the defenders give in.");
   if(x.starving){const b=btn(s,"Accept the surrender",()=>{const r=P.acceptSurrender(w,hex);commit(r.next,place(hex)+" surrenders.",{title:place(hex)+" surrenders",text:people(r.taken)+" of "+inside+" become prisoners of "+out+", which now holds "+place(hex)+".",log:"Surrender of "+r.site.id})});b.id="siege-surrender";b.className="primary"}
   // The besieger decides, so a player who only holds the walls has nothing to press.
-  const G=root.EVSSuggest,alone=new Set(G?.handed(w)??[]);if(alone.size&&x.attackers.every(g=>alone.has(g.owner))&&x.inside.some(g=>!alone.has(g.owner))){note(s,out+" decides whether to keep up the siege. Continue goes on, and stops if a relief army arrives or the siege ends.");return}
+  const G=root.EVSSuggest,alone=new Set(G?.handed(w)??[]);
+  // The garrison decides whether to come out.
+  const comeOut=()=>{if(!P.canSally(w,hex))return;const b=btn(s,"Come out and fight",()=>{again=null;const r=P.sally(w,hex);commit(r.next,inside+(x.inside.length>1?" come":" comes")+" out of "+place(hex)+" to fight. Now pick the game.")});b.id="siege-sally";note(s,"If the garrison wins, the besiegers fall back and the siege is over. If it loses, whoever is left goes back inside and the siege goes on.")};
+  if(alone.size&&x.attackers.every(g=>alone.has(g.owner))&&x.inside.some(g=>!alone.has(g.owner))){comeOut();note(s,out+" decides whether to keep up the siege. Continue goes on, and stops if a relief army arrives or the siege ends.");return}
   const a=btn(s,"Storm the walls",()=>{again=null;const r=P.stormWalls(w,hex);commit(r.next,out+" will storm the walls of "+place(hex)+". Now pick the game.")});a.id="siege-storm";const l=btn(s,"Lift the siege",()=>{const r=P.liftSiege(w,hex);commit(r.next,"The siege of "+place(hex)+" is lifted.",{title:"The siege is lifted",text:out+" gives up the siege of "+place(hex)+". "+moved(w,r.next),log:"Siege lifted at "+r.site.id})});l.id="siege-lift";
+  if(!alone.size||x.inside.some(g=>!alone.has(g.owner))||x.attackers.every(g=>alone.has(g.owner)))comeOut();
   note(s,"The campaign goes on around a siege. It stops again if a relief army arrives or the defenders are ready to give in.")}
  function separate(hex,override,back=null){const r=root.EVSPlay.settleEncounter(w,hex,{override:override?{id:override}:null,reason:override?"Referee: no battle":"",back});
   commit(r.next,"No battle at "+place(hex)+".",{title:"No battle",text:"The armies at "+place(hex)+" do not fight. "+moved(w,r.next),log:r.summary})}
@@ -348,7 +352,7 @@ const SBG_MOST=200;
  function book(battle,d,{field,story,q,estimate=null,played=null,won=null,fallBack}){
    const f=d.fates,m=f.manifest,scope=f.scopes.find(x=>x.id==="main"),rb=w.state.roster.battles.find(x=>x.id===battle.id),label=rb.sides.map(sideName),roster=scope.system==="LB"?null:d.rosters.main,{C,ledger,refs}=ctx(),
     source=roster??{lines:[],residuals:m.components.filter(c=>c.scope==="main").map(c=>({componentId:c.id,quantity:c.quantity}))},tot=R().totals(m,source);
-   let next;if(roster)next=C.draft(w,battle.id,{kind:"tabletop",scope:"main",event:{fieldPossession:field,fieldStatus:story,removals:[],reports:q.reports,residualReports:q.residualReports,withdrawals:[]}},refs);
+   const sortie=root.EVSPlay.sallying(w,battle.hex);let next;if(roster)next=C.draft(w,battle.id,{kind:"tabletop",scope:"main",event:{fieldPossession:field,fieldStatus:story,removals:[],reports:q.reports,residualReports:q.residualReports,withdrawals:[]}},refs);
    else if(played){const F=E.module("./battle_fates.cjs"),p=estimate?F.policy(estimate):null,session=C.tactical(m.config).M.replay(d.transcript),rest=p?new Set(F.forecast(m,session.state,p).excluded):null,V=E.module("./battle_scenario.cjs"),shared=V.fates(m,session.state,p??F.policy("medium")),own=new Map(shared.map(x=>[x.componentId,x])),heroes=new Set(m.components.filter(c=>c.kind==="hero").map(c=>c.id));
     next=C.draft(w,battle.id,{kind:"LB",event:{reports:p?m.components.filter(c=>c.scope==="main"&&rest.has(c.id)).map(c=>own.get(c.id)??{componentId:c.id,counts:{ready:c.quantity},evidence:"No loss entered"}):q.residualReports.map(x=>heroes.has(x.componentId)&&own.has(x.componentId)?own.get(x.componentId):x),withdrawals:[],...(p?{estimatePolicy:p,acceptEstimatedFates:true}:{}),...(won===null?{fieldAdjudication:{fieldPossession:field,reason:story}}:{})}},refs)}
    // A Lost Battles game on the owner's own table has no board transcript: its totals are recorded as explicit fates.
@@ -359,7 +363,7 @@ const SBG_MOST=200;
    // Prisoners go to the side that held the field; without one their custody stays open.
    const custody={},places={};for(const r of rows.filter(r=>r.counts.captured)){const c=side.get(r.componentId),captor=field===1-c.side?w.state.groups.find(g=>g.hex===battle.hex&&battle.groups.includes(g.id)&&rb.sides[field].includes(g.owner)):null;custody[c.id]=captor?.owner??"unknown";if(captor)places[c.id]="group:"+captor.id}
    next=C.settle(next,ledger,refs,battle.id,custody,places);
-   let back="";if(field!==null&&fallBack)try{const ids=next.state.groups.filter(g=>g.hex===battle.hex&&ctx().S.present(next.state,g)&&rb.sides[1-field].includes(g.owner)).map(g=>g.id);if(ids.length){const r=root.EVSPlay.afterBattle(next,battle.hex,{groups:ids});back=moved(next,r.next);next=r.next}else back=label[1-field]+" has no army left here."}catch(x){back=label[1-field]+" could not fall back: "+plain(x.message)+"."}
+   let back="";if(field!==null&&fallBack)try{const inside=sortie?root.EVSPlay.backInside(next,battle.hex,rb.sides[1-field]):null;if(inside){next=inside.next;back=label[1-field]+(rb.sides[1-field].length>1?" go":" goes")+" back inside the walls of "+place(battle.hex)+", and the siege goes on."}else{const ids=next.state.groups.filter(g=>g.hex===battle.hex&&ctx().S.present(next.state,g)&&rb.sides[1-field].includes(g.owner)).map(g=>g.id);if(ids.length){const r=root.EVSPlay.afterBattle(next,battle.hex,{groups:ids});back=moved(next,r.next);next=r.next}else back=label[1-field]+" has no army left here."}}catch(x){back=label[1-field]+" could not fall back: "+plain(x.message)+"."}
    const apart=separateAgain(next);next=apart.next;
    const rule=root.EVSLogistics?.recovery?.(next),loss=i=>{const t=[["dead","killed"],["wounded","wounded"],["captured","captured"],["missing","missing"]].map(([k,n])=>[sum(i,k,"personnel"),n]).filter(x=>x[0]).map(([n,k])=>count(n)+" "+k),away=sum(i,"regrouping","personnel");return label[i]+(t.length?" lost "+list(t)+" of ":" lost nobody of ")+people(tot[i].personnel??0)+"."+(away?" Another "+count(away)+" are scattered"+(rule?.auto?" and rejoin after "+people(rule.scattered,"full month","full months")+" with food.":"."):"")};
    return {next,back,text:[field===null?"Nobody left the field at "+place(battle.hex)+".":label[field]+" held the field at "+place(battle.hex)+".",loss(0),loss(1),back,apart.text].filter(Boolean).join("\n"),log:"Battle "+battle.id+" recorded and settled once.\n"+log};
@@ -413,14 +417,14 @@ const SBG_MOST=200;
  // A fight between sides nobody plays, met while the campaign runs on. Null when it needs the player after all: a siege, a third side, or armies still facing each other after a battle.
  // Small ones are estimated and big ones fought by the computer in Lost Battles. Without estimates, only a meeting with a side that has nobody fit to fight is settled: there is nothing to play.
  function unattended(world,hex,estimates=true){
-  const P=root.EVSPlay,c=P.contacts(world).find(c=>c.hex===hex);if(!c||P.siegeStatus(world,hex)||P.gates(world,hex)||P.settledAt(world,c))return null;
+  const P=root.EVSPlay,c=P.contacts(world).find(c=>c.hex===hex);if(!c||P.siegeStatus(world,hex)||P.gates(world,hex)&&!P.sallying(world,hex)||P.settledAt(world,c))return null;
   const was=w;try{w=world;if(lastSkirmish(c))return null;const e=P.encounter(world,hex);if(e.mixed.length)return null;
    const b=P.brief(world,hex,{system:"SBG",muster:true,request:false}),weak=unfit(b);
    if(weak!==null){const r=P.settleEncounter(world,hex,{override:{id:"no-battle"},reason:"Nobody fit to fight",back:weak});return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met, but "+sideName(b.sides.find(x=>x.side===weak).owners)+" had nobody fit to fight. "+moved(world,r.next),plain:true}}
    if(!estimates)return null;
    if(e.classification?.id==="no-battle"&&!P.brief(world,hex,{system:"SBG",request:false}).encounter?.recorded){
     const r=P.settleEncounter(world,hex);return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met but did not fight. "+moved(world,r.next)}}
-   const r=simulate(world,hex)??estimate(world,hex);return P.contacts(r.next).some(c=>c.hex===hex)?null:r}catch{return null}finally{w=was}
+   const r=simulate(world,hex)??estimate(world,hex);return P.waiting(r.next).some(c=>c.hex===hex)?null:r}catch{return null}finally{w=was}
  }
  function render(host,workspace,{battles,activeId,contacts,location}){
   w=workspace;const box=put(host,"div");box.className="battle-guide";top=box;

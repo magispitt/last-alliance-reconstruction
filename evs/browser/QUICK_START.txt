@@ -199,8 +199,12 @@ says what, with a button that goes there)
    then eat what they have, and Continue goes on around the siege. Storm the
    walls, lift the siege, or wait: after a month without food the defenders
    are ready to surrender. A relief army brings the fight back.
+   A besieged garrison can also "Come out and fight", once a month. It is an
+   ordinary battle: if it wins, the besiegers fall back; if it loses, whoever
+   is left goes back inside and the siege goes on.
    Peoples on suggested orders shut the gates when they would be outmatched
-   outside, and besiegers accept the surrender when it comes. They never storm
+   outside, come out when the odds favour them, or are even and the food is
+   nearly gone, and besiegers accept the surrender when it comes. They never storm
    by themselves; you can press "Storm the walls" for them, unless they
    besiege you.
 8. Recovery: scattered troops are ready again after one full month and wounded
