@@ -26,7 +26,7 @@ function create(host,ctx){
   const all=G.offered(w),on=G.handed(w),own=all.filter(f=>!on.includes(f)),now=!on.length?"every":!own.length?"none":own.length===1?own[0]:"some";
   const l=node("label","You play "),s=node("select");s.id="suggest-side";s.disabled=locked;
   for(const [v,t] of [["every","every side"],...(now==="some"?[["some",own.length+" sides"]]:[]),...all.map(f=>[f,f]),["none","no side: all of them suggest"]]){const o=node("option",t);o.value=v;s.append(o)}
-  s.value=now;s.addEventListener("change",()=>{const v=s.value;if(v==="some")return;try{changeTo(v==="every"?[]:all.filter(f=>f!==v))}catch(e){ctx.message("Error: "+e.message)}});l.append(s);return l
+  s.value=now;s.addEventListener("change",()=>{const v=s.value;if(v==="some")return;try{changeTo(v==="every"?[]:all.filter(f=>f!==v));if(all.includes(v))ctx.frame?.(v)}catch(e){ctx.message("Error: "+e.message)}});l.append(s);return l
  }
  function chooser(){
   const d=node("details",undefined,"suggest-sides"),on=new Set(G.handed(w)),grid=node("div",undefined,"suggest-grid");d.id="suggest-sides";d.open=choosing;d.addEventListener("toggle",()=>{choosing=d.open});d.append(node("summary","Play several sides"));

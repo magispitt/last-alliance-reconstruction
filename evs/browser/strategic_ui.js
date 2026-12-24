@@ -134,6 +134,7 @@ let hints=null;function hintNow(){hints?.update()}
 if(root.EVSHints)hints=root.EVSHints.create(el("hint"),el("hints-again"),()=>({campaign:w,referee:!!w&&w.actor===null,busy,trial:!!trial,pane,army:selection?.type==="army",moving:commands.moving(),orders:!!w?.command?.operations?.some(o=>!o.paused),urgent:commands.deciding(),ran:!!history.at(-1)?.label.startsWith("Continue (")}),(()=>{try{return globalThis.localStorage}catch{return null}})());
 const suggest=root.EVSSuggestUI&&el("suggest-editor")?root.EVSSuggestUI.create(el("suggest-editor"),{message:msg,status:()=>status.textContent,hidden:()=>pane!=="command",model:()=>model,selectedArmy:()=>selection?.type==="army"?selection.id:null,busy:calculating,
  show:()=>{selection=null;map.setSelection(null);map.setRoute([],[]);setWorkspace("command","command");refresh()},inspect:hex=>{map.jump(hex)},
+ frame:owner=>map.show([...w.state.sites,...w.state.groups].filter(x=>x.owner===owner&&x.hex).map(x=>x.hex),true),
  talk:x=>{setWorkspace("diplomacy");diplomacy.preset(x.faction,x.b,x.request,{opponent:x.opponent??undefined,changedCircumstance:x.changed,reasonsOpen:true,...Object.fromEntries(x.circumstances.map(k=>["circ:"+k,true]))})},
  change:(ids,hex)=>{choose({type:"army",id:ids[0]},false);openArmy();commands.planFor(ids,hex)},
  replace:(candidate,label,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember(label);w=candidate;msg(message);refresh()},
@@ -421,8 +422,8 @@ function suggesting(){const on=new Set(root.EVSSuggest?.handed(w)??[]);return f=
 const askless=()=>{const G=root.EVSSuggest,on=new Set(G?.handed(w)??[]);return on.size>0&&w.state.groups.some(g=>!on.has(g.owner))&&root.EVSSuggestUI?.unasked?.()===true&&!el("preview-turns")?.checked};
 // Fights too small for Lost Battles between sides nobody plays can be estimated on the way, when the player ticks it.
 function smallFight(r){
- if(!r.contact||!root.EVSSuggestUI?.estimates?.()||el("preview-turns")?.checked)return null;const theirs=suggesting(),c=root.EVSPlay.contacts(r.next).find(c=>c.hex===r.contact.hex);
- if(!c||!r.next.state.groups.filter(g=>c.groups.includes(g.id)).every(g=>theirs(g.owner)))return null;return battles.unattended(r.next,c.hex);
+ if(!r.contact||el("preview-turns")?.checked)return null;const theirs=suggesting(),c=root.EVSPlay.contacts(r.next).find(c=>c.hex===r.contact.hex);
+ if(!c||!r.next.state.groups.filter(g=>c.groups.includes(g.id)).every(g=>theirs(g.owner)))return null;return battles.unattended(r.next,c.hex,root.EVSSuggestUI?.estimates?.()===true);
 }
 const CHAIN_MONTHS=12,CHAIN_STEPS=40,IDLE_MONTHS=3;
 // With nothing of the player's own under way the war still goes on, so the pause comes after a season, not a year.
@@ -443,10 +444,10 @@ function continueCampaign(allowShort=false,chain=null){perform(()=>{
  if(chain)r={...r,from:chain.start,months:chain.months+r.months,monthly:[...chain.monthly,...r.monthly]};
  // Each estimated fight has its own step back: Undo returns to the two armies facing each other.
  const settled=smallFight(r),steps=(chain?.steps??0)+1;let begun=!!chain;
- if(settled){if(!begun)remember("Continue");begun=true;const back=r.next;w=back;remember("the last small fight at "+(model.placeName(r.contact.hex)??r.contact.hex));history.at(-1).meets=r.contact.hex;w=began;r={...r,next:settled.next,contact:null,event:{kind:"limit",text:"A small fight was estimated."}}}
+ if(settled){if(!begun)remember("Continue");begun=true;const back=r.next;w=back;remember((settled.plain?"the last meeting at ":"the last small fight at ")+(model.placeName(r.contact.hex)??r.contact.hex));history.at(-1).meets=r.contact.hex;w=began;r={...r,next:settled.next,contact:null,event:{kind:"limit",text:settled.plain?"A beaten army fell back.":"A small fight was estimated."}}}
  const fights=[...(chain?.fights??[]),...(settled?[settled.text]:[])];if(fights.length)r={...r,fights};
  let kind=r.event.kind;const changed=r.next!==first,going=text=>{if(!begun)remember("Continue");w=r.next;map.setRoute([],[]);refresh();const next={from:first,start:r.from,months:r.months,monthly:r.monthly,steps,longest,fights};working(text,()=>continueCampaign(false,next))};
- if(settled&&r.months<longest&&steps<CHAIN_STEPS&&!allowShort&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){going("A small fight was estimated. The campaign goes on.");return}
+ if(settled&&r.months<longest&&steps<CHAIN_STEPS&&!allowShort&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){going((settled.plain?"A beaten army fell back.":"A small fight was estimated.")+" The campaign goes on.");return}
  if(auto&&kind==="suggestion"){const t=theirOrders(r.next);if(!t.forYou.some(k=>!asked.includes(k))){
   if((t.rows.length||r.months>(chain?.months??0))&&r.months<longest&&steps<CHAIN_STEPS&&!allowShort&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){
    going("It is "+r.to+". Nothing needs you yet, so the campaign goes on.");return}

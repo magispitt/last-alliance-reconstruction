@@ -106,10 +106,10 @@ function create(canvas,onSelect,onViewport,onContext){
  function reset(){if(model){v=M.fit(model.bounds,width,height);draw()}}
  function jump(id){let h=model?.hexes.get(id);if(h){v=M.focus(v,h,width,height);draw()}}
  // Bring a whole route into view, unless it already is.
- function show(ids){
+ function show(ids,close=false){
   const hs=ids.map(id=>model?.hexes.get(id)).filter(Boolean);if(!hs.length||!v)return;
   if(hs.length===1){jump(hs[0].id);return}
-  if(hs.every(h=>{const p=M.screen(v,h);return p.x>20&&p.y>20&&p.x<width-20&&p.y<height-20}))return;
+  if(!close&&hs.every(h=>{const p=M.screen(v,h);return p.x>20&&p.y>20&&p.x<width-20&&p.y<height-20}))return;
   const xs=hs.map(h=>h.x),ys=hs.map(h=>h.y),to=M.fit({minX:Math.min(...xs)-2,maxX:Math.max(...xs)+2,minY:Math.min(...ys)-2,maxY:Math.max(...ys)+2},width,height,50),k=Math.max(v.minK,Math.min(18,to.k)),at={x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2};
   v={...v,k,x:width/2-at.x*k,y:height/2-at.y*k};draw()
  }

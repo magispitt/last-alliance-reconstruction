@@ -4,13 +4,17 @@
 const {chromium}=require("playwright"),path=require("node:path"),assert=require("node:assert/strict"),shots=process.env.SHOTS;
 (async()=>{
  const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1440,height:900}}),errs=[];pg.on("pageerror",e=>errs.push(e.message));pg.on("dialog",d=>d.accept());pg.setDefaultTimeout(60000);
- const settled=()=>pg.waitForFunction(()=>document.getElementById("advance").getAttribute("aria-busy")!=="true"&&!/goes on|Working|weighing/.test(document.getElementById("status").textContent)),shot=async n=>{if(shots)await pg.screenshot({path:path.join(shots,n+".png")})};
+ const settled=()=>pg.waitForFunction(()=>document.getElementById("advance").getAttribute("aria-busy")!=="true"&&!/campaign goes on|Working|weighing/.test(document.getElementById("status").textContent)),shot=async n=>{if(shots)await pg.screenshot({path:path.join(shots,n+".png")})};
  await pg.goto("file://"+path.join(process.env.EVS_DIR??path.join(__dirname,"../browser"),"index.html"));await pg.click("#start:not([disabled])");await pg.waitForSelector("#suggest-side");
  await pg.selectOption("#suggest-side","Eregion");await pg.waitForSelector("#suggest-unasked");await settled();await pg.check("#suggest-unasked");
- let runs=0;do{await pg.click("#advance");await pg.waitForTimeout(500);await settled();runs++}while(runs<6&&/3 months passed/.test(await pg.textContent("#order-summary")));
+ let runs=0;do{await pg.click("#advance");await pg.waitForTimeout(500);await settled();runs++}while(runs<30&&!/have met at/.test(await pg.textContent("#order-summary")));
  await pg.waitForSelector("#battle-setup");if(await pg.locator("select[aria-label=Game]").inputValue()!=="LB")await pg.selectOption("select[aria-label=Game]","LB");await shot("desk");
  await pg.click("#battle-setup");await pg.waitForSelector("#battle-board");await shot("ready");const setup=await pg.textContent("#order-summary");assert.match(setup,/moves first/,"the setup describes the field");
  await pg.click("#battle-board");await pg.click(".lbb-act button >> nth=0");
+ // The first turn: ending it with nobody on the field asks once more, and the computer can place the line.
+ const act=t=>pg.locator(".lbb-act button",{hasText:t});await pg.waitForFunction(()=>/Skip|Roll for commands/.test(document.querySelector(".lbb-act").textContent));if(await act("Skip").count())await act("Skip").click();
+ await act("Roll for commands").click();await act("End turn").click();await pg.waitForSelector(".lbb-note");assert.match(await pg.textContent(".lbb-note"),/on the field yet/);
+ await act("place my line").click();if(await act("Skip").count())await act("Skip").click();await pg.waitForFunction(()=>/Roll for commands/.test(document.querySelector(".lbb-act").textContent));assert.ok(await pg.locator(".lbb-zone .lbb-counter.lbb-s0").count()>2,"the line is placed");
  // Plays by clicking until the battle ends: whole zones, attacks first, then towards the enemy.
  const play=turns=>pg.evaluate(async turns=>{
   const $=q=>[...document.querySelectorAll(q)],acts=()=>$(".lbb-act button:not([disabled])"),text=()=>document.querySelector(".lbb-act").textContent;let ended=0,idle=0,tried=new Set();

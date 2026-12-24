@@ -4,12 +4,12 @@
 const {chromium}=require("playwright"),path=require("node:path"),assert=require("node:assert/strict");
 (async()=>{
  const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1440,height:900}}),errs=[];pg.on("pageerror",e=>errs.push(e.message));pg.on("dialog",d=>d.accept());pg.setDefaultTimeout(180000);
- const settled=()=>pg.waitForFunction(()=>document.getElementById("advance").getAttribute("aria-busy")!=="true"&&!/goes on|Working|weighing/.test(document.getElementById("status").textContent)),date=()=>pg.textContent("#date");
+ const settled=()=>pg.waitForFunction(()=>document.getElementById("advance").getAttribute("aria-busy")!=="true"&&!/campaign goes on|Working|weighing/.test(document.getElementById("status").textContent)),date=()=>pg.textContent("#date");
  await pg.goto("file://"+path.join(__dirname,"../browser/index.html"));await pg.click("#start:not([disabled])");await pg.waitForSelector("#suggest-side");
  await pg.selectOption("#suggest-side","Eregion");await pg.waitForSelector("#suggest-unasked");await settled();await pg.check("#suggest-unasked");
  assert.equal(await pg.inputValue("#army-faction"),"Eregion","the list shows the side being played");const start=await date();
  // With no orders of the player's own it pauses every season, unless a battle comes first.
- let runs=0;do{await pg.click("#advance");await pg.waitForTimeout(500);await settled();runs++}while(runs<6&&/3 months passed/.test(await pg.textContent("#order-summary")));
+ let runs=0;do{await pg.click("#advance");await pg.waitForTimeout(500);await settled();runs++}while(runs<30&&!/have met at/.test(await pg.textContent("#order-summary")));
  const met=await pg.textContent("#order-summary");assert.match(met,/have met at/,"it runs on to the first battle");assert.notEqual(await date(),start);
  await pg.click("#battle-quick");await pg.waitForFunction(()=>/^(Victory for|A battle without)/.test(document.getElementById("preview-title").textContent)||/Check the losses/.test(document.getElementById("order-summary").textContent));
  for(let i=0;i<4+runs&&await date()!==start;i++)await pg.click("#undo");

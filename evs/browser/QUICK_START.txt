@@ -43,6 +43,8 @@ PICK A SIDE (optional)
   fights too small for Lost Battles between sides nobody plays. The report lists
   each one as estimated, not played, and Undo goes back to the last one so that
   you can play it. A fight of your own side always stops and waits for you.
+  When one of their armies has nobody fit to fight, it falls back without a
+  stop, ticked or not.
 - They look after themselves: Continue does not stop for their arrivals, sightings
   or hunger, only when they have new orders to approve. While you play one side the
   report tells what you did, and from the others only battles, wars, agreements and
@@ -156,6 +158,8 @@ says what, with a button that goes there)
    have enough soldiers for it), or sending one side back.
    Lost Battles can be played here, whole: "Play it on the board" opens it
    full screen, against the computer or with both sides in your hands. The
+   computer can place your line, finish a turn, or decide the rest of an
+   attack when you would rather not answer every question. The
    ground, camps, surprise, hunger, generals, heroes, creatures and engines
    come from the campaign; "Change the battlefield" in step 2 alters them.
    "How to play" on the board has the rules in short. The board can be left
@@ -195,7 +199,8 @@ says what, with a button that goes there)
    are ready to surrender. A relief army brings the fight back.
    Peoples on suggested orders shut the gates when they would be outmatched
    outside, and besiegers accept the surrender when it comes. They never storm
-   by themselves; you can press "Storm the walls" for them.
+   by themselves; you can press "Storm the walls" for them, unless they
+   besiege you.
 8. Recovery: scattered troops are ready again after one full month and wounded
    troops after two, counting only months in which their army was fed. This is
    a gameplay choice. Change the times, or keep recovery to your own orders,

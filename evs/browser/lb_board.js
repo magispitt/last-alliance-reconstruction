@@ -45,9 +45,10 @@ function reach(s,ids,B,C){
   if(there.length&&there[0].facing!==f)continue;if(consider(a,m)&&!there.length)paths(m,z,f,a,0,new Set([z]))}}
  return [...out.values()];
 }
-function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,save,close,document:doc=root.document,random=null,pace=650}){
+function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,save,close,document:doc=root.document,random=null,pace=650,own:yours=null}){
  const {M,A,Q}=engine,B=E.module("./native_board.cjs"),C=E.module("./native_core.cjs"),J=x=>JSON.parse(JSON.stringify(x));
- const st={session:transcript?M.replay(transcript):M.create(config),ai:null,sel:[],target:null,undo:[],log:[],job:null,front:{},own:false,fast:false,timer:null,view:0,general:null,ride:true,note:"",help:false,saved:null,reverse:undefined,watch:[]};
+ const st={session:transcript?M.replay(transcript):M.create(config),ai:null,sel:[],target:null,undo:[],log:[],job:null,front:{},own:false,fast:false,timer:null,view:0,general:null,ride:true,lend:null,trust:false,warned:0,note:"",help:false,saved:null,reverse:undefined,watch:[]};
+ const head=M.view(M.create(config)).score; // the weaker army's points in hand before the first turn
  const S=()=>st.session.state,u=id=>S().units.find(x=>x.id===id),up=x=>["fresh","spent"].includes(x.status);
  const roll=random??(()=>{const a=new Uint8Array(1);do root.crypto.getRandomValues(a);while(a[0]>=252);return a[0]%6+1});
  const el=(tag,cls,text)=>{const x=doc.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x},add=(p,...xs)=>{for(const x of xs)p.append(x);return p};
@@ -55,8 +56,8 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
  const attempt=fn=>{st.note="";try{fn()}catch(e){st.note=cap(e.message)+"."}draw()};
  const troop=x=>name(x)??TYPES[x.code.slice(1)],title=x=>cap(troop(x)),general=g=>g.name??name(g)??"The general";
  const describe=x=>[title(x),(GRADES[x.code[0]]??"Ordinary")+" "+TYPES[x.code.slice(1)],x.status==="spent"?"spent: one more hit breaks it":"fresh",men(x)?"about "+men(x).toLocaleString("en-CA")+" strong":"",x.activated?"already used this turn":""].filter(Boolean).join(", ");
- const mine=side=>!st.ai.includes(side),zoneOf=g=>g.code[1]==="L"?u(g.guardId)?.zone??null:g.zone,gens=side=>S().generals.filter(g=>g.side===side&&g.status==="active");
- const here=(z,side)=>S().units.filter(x=>up(x)&&x.zone===z&&(side===undefined||x.side===side)),human=()=>!S().ended&&S().phase==="acting"&&mine(S().side)&&!st.job&&!S().pending;
+ const bot=side=>!!st.ai?.includes(side)||st.lend===side,mine=side=>!bot(side),zoneOf=g=>g.code[1]==="L"?u(g.guardId)?.zone??null:g.zone,gens=side=>S().generals.filter(g=>g.side===side&&g.status==="active");
+ const here=(z,side)=>S().units.filter(x=>up(x)&&x.zone===z&&(side===undefined||x.side===side)),human=()=>st.ai!==null&&!S().ended&&S().phase==="acting"&&mine(S().side)&&!st.job&&!S().pending;
  const say=(text,cls="")=>{if(text)st.log.unshift({text,cls,turn:S().turn});if(st.log.length>200)st.log.pop()};
  // Moves of the same kind in a row are told as one line.
  function did(who,units,what,verb){
@@ -89,7 +90,7 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
  function automatic(p,s){
   const x=p.context,side=Q.owner(p,s);
   if(side===null)return st.own&&mine(s.side)?undefined:roll();
-  if(st.ai.includes(side))return A.answer(s,p,{style:"balanced"});
+  if(bot(side)||st.trust)return A.answer(s,p,{style:"balanced"});
   if(p.kind==="lead"){const z=x.zone,pick=st.front[z];return x.eligible.some(y=>y.id===pick)?pick:A.answer(s,p,{style:"balanced"})}
   if(p.kind==="defender"&&x.eligible.every(y=>twin(y,x.eligible[0])))return x.eligible[0].id;
   if(p.kind==="advance"&&!x.units.length)return x.commander?{ids:[],commander:false}:[];
@@ -101,14 +102,14 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
   catch(e){if(!e.ask){st.job=null;throw e}job.prompt=e.ask;job.state=e.state;return}
   st.job=null;st.sel=[];st.target=null;st.undo=[];job.then?.();
  }
- const start=(command,then)=>{st.job={command,answers:[],then};resolve()},answer=v=>{st.job.answers.push(v);st.job.prompt=null;resolve()};
+ const start=(command,then)=>{st.trust=false;st.job={command,answers:[],then};resolve()},answer=v=>{st.job.answers.push(v);st.job.prompt=null;resolve()};
 
  // ---- The computer's turns ----
  function run(){
   root.clearTimeout?.(st.timer);if(!st.ai||st.job||S().ended)return finishUp();const s=S();
   if(s.phase==="ready"&&st.reverse===undefined){const r=A.reversalSide(s);if(r!==null&&mine(r)&&st.ai.includes(s.order[s.orderIndex])){st.job={ask:"reverse"};draw();return}}
-  const c=st.reverse?null:Q.next(st.session,{aiSides:st.ai,die:roll,defaultProfile:{style:"balanced"}});st.watch=[];if(!c){store();return}
-  const go=()=>{attempt(()=>{if(c.kind==="attack")start(c,run);else{if(c.kind==="begin")st.reverse=undefined;const p=perform(c,(q,z)=>automatic(q,z));st.watch=c.kind==="activate"?[p.result.zone,p.result.attack?.to].filter(z=>z!=null):[];st.undo=[];run()}})};
+  const c=st.reverse?null:Q.next(st.session,{aiSides:st.lend===null?st.ai:[...st.ai,st.lend],die:roll,defaultProfile:{style:"balanced"}});st.watch=[];if(!c){store();return}
+  const go=()=>{attempt(()=>{if(c.kind==="attack")start(c,run);else{if(c.kind==="begin")st.reverse=undefined;if(c.kind==="finish")st.lend=null;const p=perform(c,(q,z)=>automatic(q,z));st.watch=c.kind==="activate"?[p.result.zone,p.result.attack?.to].filter(z=>z!=null):[];st.undo=[];run()}})};
   if(st.fast)go();else st.timer=root.setTimeout(go,pace);
  }
  function finishUp(){st.watch=[];if(S().ended)store()}
@@ -130,10 +131,17 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
   if(error){st.undo.pop();throw error}st.sel=[];st.target=null;st.general=null;
   if(S().pending){st.undo=[];start({kind:"attack"},()=>{if(S().ended)store()})}else if(S().ended)store();
  }
- function end(){st.undo=[];perform({kind:"finish"},(p,s)=>automatic(p,s));st.sel=[];st.front={};st.general=null;st.target=null;store();run()}
+ // The computer plays the rest of this turn for the player: a whole line placed, or a tired turn finished.
+ function lend(){st.lend=S().side;st.undo=[];st.sel=[];st.target=null;st.general=null;run()}
+ const onField=side=>S().units.some(x=>up(x)&&x.side===side&&x.zone!==null);
+ function end(){
+  if(!onField(S().side)&&st.warned!==S().turn){st.warned=S().turn;throw Error("nobody of "+label[S().side]+" is on the field yet, and an army left in reserve can break without a fight. Press End turn again to wait all the same")}
+  st.undo=[];perform({kind:"finish"},(p,s)=>automatic(p,s));st.sel=[];st.front={};st.general=null;st.target=null;store();run()}
  function pick(id){const x=u(id);if(human()&&x.side!==S().side&&options.some(o=>o.kind==="attack"&&o.to===x.zone))return clicked(x.zone);if(!human()||x.side!==S().side||x.activated){st.look=id;return}st.look=null;st.target=null;st.general=null;
   if(st.sel.includes(id))st.sel=st.sel.filter(y=>y!==id);else st.sel=st.sel.length&&u(st.sel[0]).zone===x.zone?[...st.sel,id]:[id]}
- function all(z){st.look=null;st.general=null;st.target=null;st.sel=here(z,S().side).filter(x=>!x.activated).map(x=>x.id)}
+ function all(z){st.look=null;st.general=null;st.target=null;st.sel=here(z,S().side).filter(x=>!x.activated).map(x=>x.id);
+  // A zone only holds so many: from the reserve, take as many as can go in together.
+  if(z===null)while(st.sel.length>1&&!reach(S(),st.sel,B,C).length)st.sel.pop()}
  let options=[];
  function clicked(z){
   if(!human())return;
@@ -170,8 +178,13 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
   if(st.target===z){const w=el("div","lbb-ways");for(const x of [...mv,...at].sort((a,b)=>way(a.facing)-way(b.facing)))button(w,x.kind==="move"?ARROWS[way(x.facing)]:x.one?"One attacker, "+x.paid:"Attack, "+x.paid,()=>order(x),{title:x.kind==="move"?"Move here facing "+WAYS[way(x.facing)]+" ("+price(x.paid)+")":""});add(box,w)}
   box.addEventListener("click",()=>attempt(()=>clicked(z)));return box;
  }
- const strength=side=>{const n=C.breakWeight(S().units.filter(x=>x.side===side));return label[side]+": "+n+(n===1?" counter":" counters")+" left, "+M.view(st.session).score[side]+" points"};
+ const strength=side=>{const n=C.breakWeight(S().units.filter(x=>x.side===side));return label[side]+": "+n+(n===1?" counter":" counters")+" left"};
+ const points=()=>"Points so far: "+[0,1].map(i=>label[i]+" "+M.view(st.session).score[i]).join(", ")+". They only matter if neither army breaks.";
+ // Every question of one attack can be left to the computer, so that a fight with many counters stays a few clicks.
  function question(p){
+  asked(p);if(st.job?.prompt&&st.job.prompt.kind!=="die"&&st.job.command.kind==="attack")button(p,"Let the computer decide the rest of this attack",()=>{const {prompt,state}=st.job;st.go=null;st.trust=true;answer(A.answer(state,prompt,{style:"balanced"}))});
+ }
+ function asked(p){
   const {prompt,state:s}=st.job,x=prompt.context;
   if(prompt.kind==="die"){add(p,el("h3","","Roll one die"));dicePad(p,n=>answer(n));return}
   if(prompt.kind==="attacker"){const from=s.pending,d=x.defender;add(p,el("h3","",x.performed.length?"Who attacks next?":"Who leads the attack?"));add(p,el("p","","Facing you: "+title(d)+", "+(d.status==="spent"?"spent":"fresh")+". Attack weight used: "+x.used+" of "+x.limit+"."));const done=new Set();
@@ -191,13 +204,13 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
  function dicePad(p,then){const d=el("div","lbb-dice");for(let n=1;n<=6;n++)button(d,String(n),()=>then(n));add(p,d)}
  function panel(p){
   const s=S();if(st.note)add(p,el("p","lbb-note",st.note)); 
-  if(!st.ai){add(p,el("h3","","Who plays?"));for(const i of [0,1])button(p,"You play "+label[i]+", the computer "+label[1-i],()=>{st.ai=[1-i];st.view=i;run()},{cls:"primary"});button(p,"Play both sides yourself",()=>{st.ai=[];st.view=0;run()});own(p);return}
-  if(s.ended){const v=C.victoryLevel(M.view(st.session).score);add(p,el("h3","",s.fieldLoser===null?"Neither army broke":"Victory for "+label[1-s.fieldLoser]),el("p","",s.fieldLoser===null?"":label[s.fieldLoser]+" broke and left the field."),el("p","",v.winner===null?"On points the battle is a draw.":"On points: "+(/^[aeiou]/.test(v.level)?"an ":"a ")+v.level+" victory for "+label[v.winner]+", "+M.view(st.session).score.join(" to ")+"."));button(p,"Back to the campaign",leave,{cls:"primary"});return}
+  if(!st.ai){add(p,el("h3","","Who plays?"));for(const i of yours===1?[1,0]:[0,1])button(p,"You play "+label[i]+", the computer "+label[1-i],()=>{st.ai=[1-i];st.view=i;run()},{cls:yours===null||yours===i?"primary":""});button(p,"Play both sides yourself",()=>{st.ai=[];st.view=0;run()});own(p);return}
+  if(s.ended){const v=C.victoryLevel(M.view(st.session).score);add(p,el("h3","",s.fieldLoser===null?"Neither army broke":"Victory for "+label[1-s.fieldLoser]),el("p","",s.fieldLoser===null?"":label[s.fieldLoser]+" broke and left the field."),el("p","",v.winner===null?"On points the battle is a draw.":"On points: "+(/^[aeiou]/.test(v.level)?"an ":"a ")+v.level+" victory for "+label[v.winner]+", "+M.view(st.session).score.join(" to ")+"."+(head.some(n=>n)&&s.fieldLoser===null?" "+label[head[0]?0:1]+", the weaker army, started with "+Math.max(...head)+".":"")));button(p,"Back to the campaign",leave,{cls:"primary"});return}
   if(st.job?.ask==="reverse"){add(p,el("h3","","Move first this turn?"),el("p","","Your brilliant general can seize the initiative once in the battle."));button(p,"Move first",()=>{st.job=null;st.reverse=true;begin(true)},{cls:"primary"});button(p,"Keep the order",()=>{st.job=null;st.reverse=false;run()});return}
   if(st.job?.dice){add(p,el("h3","",st.job.what),el("p","",st.job.dice.length?"First die: "+st.job.dice[0]:""));dicePad(p,n=>{const j=st.job;j.dice.push(n);if(j.dice.length===j.need)j.then(j.dice)});return}
   if(st.job?.prompt)return question(p);
   const side=s.phase==="acting"?s.side:s.order[s.orderIndex];
-  if(st.ai.includes(side)){add(p,el("h3","",label[side]+" is moving"));button(p,"Skip to my turn",()=>{st.fast=true;run()});return}
+  if(bot(side)){add(p,el("h3","",label[side]+" is moving"));button(p,st.lend===side?"Skip to the end of this turn":"Skip to my turn",()=>{st.fast=true;run()});return}
   if(s.phase==="ready"){add(p,el("h3","",label[side]+": turn "+s.turn));button(p,st.own?"Enter your roll for commands":"Roll for commands",()=>begin(),{cls:"primary"});const r=A.reversalSide(s);if(r!==null&&mine(r))button(p,label[r]+" seizes the initiative",()=>begin(true));own(p);return}
   if(s.pending){button(p,"Fight the attack",()=>start({kind:"attack"},()=>{if(S().ended)store()}),{cls:"primary"});return}
   add(p,el("h3","",label[side]+": "+plural(s.commands,"command")+" left"));
@@ -215,13 +228,14 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
   else add(p,el("p","","Pick your counters on the board or in reserve. Click a zone to take everyone in it."));
   if(st.look&&u(st.look))add(p,el("p","lbb-quiet",describe(u(st.look))+"."));
   const r=el("div","lbb-row");button(r,"Undo",()=>{const x=st.undo.pop();st.session.state=x.state;st.session.journal.length=x.n;st.log=x.log;st.saved=null;st.sel=[];st.target=null},{off:!st.undo.length,title:"Takes back orders until dice are rolled"});button(r,"End turn",end,{cls:"primary"});add(p,r);
+  button(p,onField(side)?"Let the computer finish this turn":"Let the computer place my line",lend,{title:"The computer spends the commands that are left"});
  }
  function own(p){const l=el("label","lbb-tick"),c=el("input");c.type="checkbox";c.checked=st.own;c.addEventListener("change",()=>{st.own=c.checked;draw()});add(l,c,el("span","","I roll my own dice"));add(p,l)}
  function reserves(side){const us=S().units.filter(x=>up(x)&&x.zone===null&&x.side===side),gs=gens(side).filter(g=>g.code[1]==="C"&&g.zone===null);if(!us.length&&!gs.length)return el("div","lbb-reserve empty");const box=el("div","lbb-reserve");add(box,el("strong","",label[side]+" in reserve"));for(const x of us)add(box,counter(x,{reserve:true}));for(const g of gs)add(box,chip(g));
   if(human()&&side===S().side&&us.some(x=>!x.activated))button(box,"Select all",()=>all(null));return box}
  function draw(){
   const s=S();options=human()&&st.sel.length?reach(s,st.sel,B,C):[];const old=shell.querySelector?.(".lbb-log")?.scrollTop;shell.replaceChildren();
-  const top=el("header","lbb-top");add(top,el("strong","",label.join(" against ")),el("span","","Turn "+s.turn+" of 10"),el("span","",[s.wet?"Wet":"",s.overcast?"Overcast":"",s.dust?"Dusty":""].filter(Boolean).join(", ")),el("span","lbb-t0",strength(0)),el("span","lbb-t1",strength(1)));
+  const top=el("header","lbb-top");top.title=points();add(top,el("strong","",label.join(" against ")),el("span","","Turn "+s.turn+" of 10"),el("span","",[s.wet?"Wet":"",s.overcast?"Overcast":"",s.dust?"Dusty":""].filter(Boolean).join(", ")),el("span","lbb-t0",strength(0)),el("span","lbb-t1",strength(1)));
   button(top,st.help?"Hide the rules":"How to play",()=>{st.help=!st.help});button(top,s.ended?"Close":"Save and close",leave,{title:st.job?"The attack under way starts again when you come back":""});add(shell,top);
   const main=el("div","lbb-main"),field=el("div","lbb-field"),far=1-st.view,side=el("aside","lbb-side"),grid=el("div","lbb-grid20"),act=el("section","lbb-act"),log=el("section","lbb-log");
   add(field,reserves(far));for(let i=0;i<20;i++)add(grid,zone(seen(i)));add(field,grid,reserves(st.view));
