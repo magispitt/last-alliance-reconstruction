@@ -494,8 +494,9 @@ function applyOrder(s,ledger,refs,e){
   const wasHaul=!!t.trains?.haulage;t.trains={policy:TRAIN_POLICY,rangeKm:e.rangeKm,lossPermillePer100km:e.lossPermillePer100km,metresPerHex:METRES_PER_HEX,consumedByTrainsSP:t.trains?.consumedByTrainsSP??0,...(e.enemyLand?{enemyLand:true}:{})};
   if(e.haulage){ok(Object.keys(t.freight).length===0||wasHaul,"switch on train haulage at a month start, before this month's freight");t.trains.haulage=true;t.rules.edgeFreight=HAUL_CAP}else if(wasHaul)t.rules.edgeFreight=defaults.edgeFreight;break
  }
+ // parting: armies that had joined for a battle go their own ways after it, though the enemy is still there.
  case "split":{
-  live();let a=getG(e.group);ok(!localControl(t,a)&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
+  live();let a=getG(e.group);ok((!localControl(t,a)||e.parting===true&&!t.engagements.some(x=>x.status==="reserved"&&x.groups.includes(a.id)))&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
   let b=newGroup(e.newGroup,a.owner,a.hex,e.capacity,e.stock,a.spent,a.marchDays);if(a.clock!==undefined)b.clock=a.clock;if(a.hungry)b.hungry=a.hungry;a.capacity-=e.capacity;a.stock-=e.stock;
   relocate(e.moves,groupPlace(a.id),groupPlace(b.id),a.owner,["ready","regrouping","wounded","damaged","disabled"]);ok(present(t,a)&&present(t,b),"split needs two nonempty groups");
   let load=demand(t,a)+demand(t,b),share=load?Math.floor(a.shortage*demand(t,b)/load):0;a.shortage-=share;b.shortage=share;break
