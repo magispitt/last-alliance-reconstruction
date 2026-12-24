@@ -94,7 +94,7 @@ function manForMan(st,f,start=", because "){const k=(f.men/f.people)/(st.men/st.
 const unitWorth=new Map();function worth(code){if(!code)return 0;let v=unitWorth.get(code);if(v===undefined){v=0;if(WEIGHT[code])v=WEIGHT[code]*500/E.module("./campaign_commitment.cjs").nominal(code,1);unitWorth.set(code,v)}return v}
 const fights=c=>c?.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId?worth(c.code):0;
 // Generals by the ledger: what each adds to the force it leads. Several are worth no more than the best of them.
-let generals=null;function leads(stockId){if(!generals){generals=new Map();for(const r of E.module("./evs_tactical_manifest.cjs").catalog(E.context().ledger))if(r.generalCode)generals.set(r.id,{bonus:POLICY.lead[r.generalCode[0]]??0,profile:r.profile??null,name:r.label.replace(/ \(.*/,"")})}return generals.get(stockId)??null}
+const generalsOf=new WeakMap();function leads(stockId){const ledger=E.context().ledger;let generals=generalsOf.get(ledger);if(!generals){generalsOf.set(ledger,generals=new Map());for(const r of E.module("./evs_tactical_manifest.cjs").catalog(ledger))if(r.generalCode)generals.set(r.id,{bonus:POLICY.lead[r.generalCode[0]]??0,profile:r.profile??null,name:r.label.replace(/ \(.*/,"")})}return generals.get(stockId)??null}
 const soldiers=xs=>({men:sum(xs,a=>a.men),ready:sum(xs,a=>a.ready)});
 // The strength of armies that fight together: their soldiers and creatures, and their best general.
 const power=xs=>sum(xs,a=>a.might)*(1+Math.max(0,...xs.map(a=>a.lead?.bonus??0)));
@@ -115,7 +115,7 @@ function reputation(s,people){const x=establishment(s,people);return x?.v?x.v/x.
 function likely(s,people,n){const x=establishment(s,people);if(!x?.v)return n;return n*(x.v+x.beasts)/x.n*(1+x.best*Math.min(1,x.led*Math.max(n,POLICY.ledMen)/x.n))}
 // A counted enemy has its troop types listed too.
 const counted=x=>sum(x.roster??[],l=>l.quantity*worth(/ ([VAL][A-Z]{2})$/.exec(l.name)?.[1])),beasts=x=>sum(x.roster??[],l=>l.quantity*(CREATURE[/ (\w+)$/.exec(l.name)?.[1]]?.worth??0));
-const ledBy=x=>{leads(null);return Math.max(0,...[...generals.values()].filter(g=>g.profile&&(x.roster??[]).some(l=>l.name.endsWith(g.profile+" hero"))).map(g=>g.bonus))};
+const ledBy=x=>{leads(null);return Math.max(0,...[...generalsOf.get(E.context().ledger).values()].filter(g=>g.profile&&(x.roster??[]).some(l=>l.name.endsWith(g.profile+" hero"))).map(g=>g.bonus))};
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 const odds=r=>r>=2?"The odds are strongly in its favour":r>=1.25?"The odds are in its favour":r>=.8?"The odds are about even":r>=.5?"The odds are against it":"The odds are strongly against it";
 // Enemies as the faction knows them, one entry per owner and reported place. A size band already covers every
@@ -768,11 +768,11 @@ function build(w,faction,names,planning=false){
  // Whoever got no better order gives up the impossible one, so that it no longer holds up the campaign.
  for(const o of new Set(free().map(a=>dead.get(a.id)).filter(Boolean))){const armies=free().filter(a=>dead.get(a.id)===o);
   push({kind:"halt",key:"halt:"+o.id,ids:armies.map(a=>a.id),to:armies[0].hex,title:"Give up: "+o.name,why:who(armies)+" can't carry out this order any more: "+(rel(s,faction,landOf.get(o.target.id)??faction)==="hostile"?(o.kind==="attack"?"there is no way there":"the enemy holds the place now"):"there is no way there without passage, or the target is gone")+". Approving stands "+(armies.length>1?"them":"it")+" down."})}
- // 7. Sauron's side has troops to spare and nothing to do with them: war on a neighbour who takes no side, for its land
+ // 7. Sauron's side (whoever is called Evil outright in peoples.cjs, as Mordor is, and those allied with it) has troops to spare and nothing to do with them: war on a neighbour who takes no side, for its land
  // (owner 2026-12-24: no limit on how many or how far). Those who already let its armies through and feed them serve it
  // well enough, and are left alone. War is declared only where the attack can begin at once, by the same rules as any
  // other offensive, food included, and that order goes with it. From far away the armies first move up.
- const sauron=faction==="Mordor"||rel(s,faction,"Mordor")==="allied",side=D().camp(faction),busy=["attack","offensive","road","gather","regroup","cut","defend","withdraw","wave"];
+ const sauron=[faction,...s.factions.filter(f=>rel(s,faction,f)==="allied")].some(f=>D().profile(f).alignment==="Evil"),side=D().camp(faction),busy=["attack","offensive","road","gather","regroup","cut","defend","withdraw","wave"];
  if(!planning&&s.peaceTerms&&sauron&&POLICY.claims.includes(side)&&!moving&&!lead.length&&!pressing&&!all.some(a=>[GATHER,REGROUP,ROAD].some(k=>a.op?.name?.startsWith(k)))&&!out.some(x=>busy.includes(x.kind)&&!small(x)||x.kind==="talk")){
   const theirs=faction+(faction.endsWith("s")?"'":"'s"),rows=[],lands=s.sites.filter(d=>(d.production??0)>0&&rel(s,faction,d.owner)==="neutral"&&D().camp(d.owner)!==side&&!granted(d.owner)),spareAll=sum(idle(),a=>a.ready);
   for(const st of campsOf(idle())){const first=new Map();for(const d of lands.slice().sort((a,b)=>near(a.hex,st.hex)-near(b.hex,st.hex)||a.id.localeCompare(b.id)))if(!first.has(d.owner))first.set(d.owner,d);

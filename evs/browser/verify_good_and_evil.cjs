@@ -38,4 +38,9 @@ t("from far away the armies first move up over land they may cross, and war is d
  const at=w.state.sites.find(d=>d.hex===m.to);assert.equal(at.owner,"Mordor");const go=G.approve(w,m,names(w)).next;assert.equal(D.political(go.state,"Mordor","Calenardhon allies"),"neutral","no war yet");
  assert.deepEqual(advice(go,["claim","muster"]),[],"one gathering at a time, and no war before it is there");
  const there={...go,state:{...go.state,groups:go.state.groups.map(g=>m.ids.includes(g.id)?{...g,hex:m.to}:g)}},y=advice(there,["claim","muster"]);assert.equal(y.length,1);assert.equal(y[0].title,"Declare war on Calenardhon allies");});
+t("whose side is Sauron's goes by the list of peoples, not by the name of Mordor",()=>{
+ const P=E.module("./peoples.cjs"),mordor=P["Mordor"].is,rhun=P["Rhûn"].is,w=only(idle,"Harondor Men");
+ try{P["Mordor"].is=["Evil-leaning",...mordor.slice(1)];assert.deepEqual(advice(w,["claim","muster"]),[],"no dark lord in this war");
+  P["Rhûn"].is=["Evil",...rhun.slice(1)];const x=advice(E.order(w,{kind:"relation",a:"Mordor",b:"Rhûn",relation:"allied",...note}),["claim","muster"]);assert.equal(x.length,1);assert.equal(x[0].title,"Declare war on Harondor Men")}
+ finally{P["Mordor"].is=mordor;P["Rhûn"].is=rhun}});
 console.log(n+" peace-terms checks passed");
