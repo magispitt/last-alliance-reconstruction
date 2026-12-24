@@ -31,6 +31,10 @@ t("riders whose horses are lost stay out, and the rest fight",()=>{
  const horses=w.state.roster.lots.filter(l=>l.place==="group:"+IN[0]&&l.cohortId.includes("mount-profile"));assert.ok(horses.length);const lame=horses[0].id,ids=[OUT[0],IN[0]];
  let x={...w,state:{...w.state,groups:w.state.groups.map(g=>g.hex===HEX&&!ids.includes(g.id)?{...g,hex:"77,19"}:g),roster:{...w.state.roster,lots:w.state.roster.lots.map(l=>l.id===lame?{...l,status:"regrouping"}:l)}}};
  for(const system of ["LB","SBG","WotR"]){const fight=y=>P.settleEncounter(y,HEX,{override:{id:"pitched-battle"},reason:"siege test"}).next,full=P.brief(fight({...x,state:{...x.state,roster:w.state.roster}}),HEX,{system,muster:true}),b=P.brief(fight(x),HEX,{system,muster:true});assert.deepEqual(full.unhorsed,[]);assert.deepEqual(b.unhorsed.map(z=>z.group),[IN[0]]);assert.equal(b.unhorsed[0].quantity,horses[0].quantity);assert.ok(b.request,b.exceptions.at(-1))}});
+t("part of the besiegers can leave and the others keep the siege, but not all of those who began it",()=>{
+ const x=P.leaveSiege(shut,HEX,[OUT[0]]).next;assert.notEqual(group(x,OUT[0]).hex,HEX);assert.equal(group(x,OUT[1]).hex,HEX);const z=P.siegeStatus(x,HEX);assert.ok(z.quiet);assert.deepEqual(z.attackers.map(g=>g.id),[OUT[1]]);
+ const y=month(x);assert.equal(y.state.turn,x.state.turn+1);assert.ok(P.siegeStatus(y,HEX).quiet);
+ assert.throws(()=>P.leaveSiege(shut,HEX,OUT),/has to stay/);assert.throws(()=>P.leaveSiege(shut,HEX,[]),/Choose/);assert.throws(()=>P.leaveSiege(shut,HEX,[OUT[0],IN[0]]),/Choose/)});
 t("lifting the siege sends the besiegers off",()=>{const x=P.liftSiege(shut,HEX).next;assert.equal(P.contacts(x).length,0);for(const id of OUT)assert.notEqual(group(x,id).hex,HEX);assert.ok(x.state.sieges.every(z=>z.status==="lifted"))});
 t("the defenders live on the food inside, starve, and then surrender the fortress",()=>{
  let x=shut,event=null,fed=0,left=P.siegeStatus(shut,HEX).days;for(let i=0;i<24&&event?.kind!=="siege";i++){const r=P.run(x,{idleMonth:true,allowShort:true,maxMonths:1});x=r.next;event=r.event;if(r.months&&IN.every(id=>!group(x,id).lastSupply.deficit))fed++}

@@ -46,7 +46,10 @@ t("they are told to hold on when it gives in soon, which is no order: nothing to
  assert.equal(walls(x,"Mordor"),undefined);assert.ok(!G.list(x,names).some(r=>r.kind==="hold"));
  // What the advice promises is what happens.
  let z=x,k=0;while(!P.siegeStatus(z,HEX).starving&&k++<6)z=E.order(z,{kind:"end-month",reason:"hungry siege"});assert.equal(k,2);assert.equal(walls(z,"Mordor")?.act,"acceptSurrender")});
-t("besiegers with enough food get no such advice",()=>{const s=shut.state;assert.equal(advice(hand({...shut,state:{...s,sieges:s.sieges.map(z=>({...z,months:1}))}},"Mordor")),undefined)});
+t("besiegers with enough food get no such advice",()=>{const s=shut.state;assert.ok(!["hold","liftSiege"].includes((x=>x?.act??x?.kind)(advice(hand({...shut,state:{...s,sieges:s.sieges.map(z=>({...z,months:1}))}},"Mordor")))))});
+t("with far more besiegers than the garrison calls for, some are sent away and the rest keep the siege",()=>{
+ const x=hand(put(shut,mordor,HEX),"Mordor"),y=walls(x,"Mordor");assert.equal(y?.act,"leaveSiege",JSON.stringify(y));assert.match(y.why,/ready stay and keep the siege/);
+ const z=G.approve(x,y,names).next,q=P.siegeStatus(z,HEX);assert.ok(q.quiet);assert.equal(q.attackers.length,mordor.length-y.ids.length);assert.ok(z.state.groups.filter(g=>y.ids.includes(g.id)).every(g=>g.hex!==HEX));assert.equal(walls(z,"Mordor"),undefined)});
 t("a hungry army whose depot is already on its way is told to wait for it, not left without a word",()=>{
  const at="84,13",[a,b]=mordor;let x=empty(put(w,[a,b],at),[a]);x=C.add(x,{name:"Supply depot",kind:"reinforce",ids:[b],target:{type:"hex",id:"85,11"},radius:0,autoLoad:true,base:true,suggested:true});x=hand(x,"Mordor");
  const y=G.list(x,names,{advice:true}).find(r=>r.key==="wait:"+at);assert.equal(y?.kind,"hold",JSON.stringify(G.list(x,names,{advice:true}).map(r=>r.key)));assert.equal(y.hungry,true);assert.match(y.why,/a depot that can feed .* is on its way or being built/)});

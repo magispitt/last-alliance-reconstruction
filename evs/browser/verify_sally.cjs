@@ -44,6 +44,9 @@ t("besiegers who lose fall back and the siege is over",()=>{
 t("the battle desk offers it to whoever holds the walls, not to a player who only besieges",()=>{
  assert.ok(has(show(strong),"siege-sally"));assert.ok(has(show(hand(strong,"Mordor")),"siege-sally"));assert.ok(!has(show(hand(strong,"Mordor")),"siege-storm"));assert.ok(!has(show(hand(strong,"Eregion")),"siege-sally"));assert.ok(has(show(hand(strong,"Eregion")),"siege-storm"));
  const b=show(strong).find(y=>y.id==="siege-sally");b.click();assert.ok(P.sallying(cur,HEX));assert.match(show(cur).map(y=>y.textContent).join("\n"),/comes out to fight the besiegers/)});
+t("the battle desk lets the player send some of the besiegers away",()=>{
+ const xs=show(strong),box=xs.find(y=>y.id==="siege-part"),first=all(box).find(y=>y.tag==="input");first.checked=true;all(box).find(y=>y.id==="siege-leave").click();
+ assert.equal(P.siegeStatus(cur,HEX).attackers.length,11);assert.equal(said.title,"Part of the besiegers leave");assert.match(said.text,/goes on\. .+ falls back to /);assert.ok(!has(show(besieged(1)),"siege-part"))});
 t("suggested orders come out when the odds are good, never when they are hopeless, even with the food nearly gone",()=>{
  assert.equal(walls(hand(strong,"Eregion"),"Eregion"),undefined);assert.equal(walls(hand(hungry(strong),"Eregion"),"Eregion"),undefined);
  const x=hand(weak,"Eregion"),y=walls(x,"Eregion");assert.equal(y?.act,"sally");assert.ok(P.sallying(G.approve(x,y,names).next,HEX));assert.equal(walls(lost&&hand(lost,"Eregion"),"Eregion"),undefined)});
