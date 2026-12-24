@@ -1,6 +1,12 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83g** — `evs/releases/EVS-v83g-offline.zip`
+**Current release: v83h** — `evs/releases/EVS-v83h-offline.zip`
+- sha256 `e6311fd93fc86c248a5c71d5391bfbe187102d5294c5019f566b602a69339504`
+- built from 3627933
+- Suggested orders: the Númenórean relief, or any people without land, goes on to where its allies are fighting once no enemy is near it.
+- Suggested orders no longer send a hungry army to a town where an army hostile to it stands.
+
+**Previous release: v83g** — `evs/releases/EVS-v83g-offline.zip`
 - sha256 `83bd395566da94f7645be52cb8a7f4fccef5c5cd539939fe95c4a0bd1bf968ca`
 - built from 897ddd6
 - A war can go on after 1701: played to March 1707 without faults. Suggested orders that are long over leave the list of orders, which could fill up in a busy war and stop the campaign.
