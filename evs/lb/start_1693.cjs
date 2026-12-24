@@ -5,6 +5,8 @@ module.exports={
  year:1693,
  title:"War of the Elves and Sauron",age:"Second Age",
  intro:"It is S.A. 1693, and the war of the Elves and Sauron is beginning.",
+ // Its peoples, troops and heroes, and what each costs in the tabletop games (files in evs/reference).
+ books:{ledger:"v47a_lb_reconstruction.json",prices:{SBG:"v46b_sbg_points_by_model.csv",WotR:"v46a_wotr_points_by_profile.csv",SBGIndependent:"v46b_sbg_independent_points.csv",WotRIndependent:"v46a_wotr_independent_points.csv"}},
  // The openings a campaign can begin from, the newest first: new campaigns take that one unless another is picked. The
  // older ones stay, because saves name the opening they were made from.
  openings:[
