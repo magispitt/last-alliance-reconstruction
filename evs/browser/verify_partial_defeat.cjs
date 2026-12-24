@@ -71,4 +71,13 @@ t("a town already besieged is a matter for the relief, not for a march to defend
  const defend=w=>list(w).some(x=>x.kind==="defend"&&x.to===fort.hex);assert.ok(!defend(told));
  // The same enemy near the same town, with no siege: troops are sent there.
  assert.ok(defend(seen(place(opening,{...all(M,camp2),[c]:near}),{[c]:near},"3,001-12,000")))});
+t("armies falling back with food for the way do not stand still because nobody can feed them where the first month ends",()=>{
+ const three=force.slice(0,3),at=place(opening,all(three,"76,15")),w=C.add(open(at,F),{name:"Fall back to "+camp,kind:"withdraw",ids:three,target:{type:"hex",id:camp},radius:0,autoLoad:true,suggested:true,hungry:true,transportEvidence:rule});
+ let x=w;for(let i=0;i<2;i++)x=P.run(x,{maxMonths:1,allowShort:true,idleMonth:true}).next;
+ for(const id of three)assert.equal(x.state.groups.find(g=>g.id===id).hex,camp)});
+t("a large force whose men are mostly scattered gathers near the front, not at home",()=>{
+ const at=open(place(opening,all(force,"73,25")),F),kinds=new Map(at.state.roster.cohorts.map(c=>[c.id,c])),left=new Set(),few=at.state.roster.lots.map(l=>{
+  if(!force.some(id=>l.place==="group:"+id)||l.status!=="ready"||kinds.get(l.cohortId)?.domain!=="personnel")return l;if(!left.has(l.place)){left.add(l.place);return l}return {...l,status:"regrouping"}});
+ const w=seen({...at,state:{...at.state,roster:{...at.state.roster,lots:few}}},{[lindon[0]]:"71,25"},"12,001-50,000"),x=list(w).find(x=>x.ids.includes(force[0]));
+ assert.equal(x?.kind,"withdraw",JSON.stringify(list(w).map(x=>x.title)));assert.ok(C.distance(x.to,"73,25")<=20,x.title)});
 console.log(n+" checks passed");
