@@ -1,0 +1,15 @@
+{
+  "version": "v83k",
+  "entries": 43,
+  "bytes": 4130508,
+  "crc32": "cb4559c5",
+  "sha256": "61fd3ed5c55eb560f234d575daa5c47350d6deed9d5bd1c9db1da37a4c748e2e",
+  "sourceCommit": "72107870fdb65456b22f6aaf853b3f49ac92a294",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83k-offline.zip 72107870fdb65456b22f6aaf853b3f49ac92a294",
+  "changes": "The supply road suggestion stays on the list, and hungry besiegers get advice (PR 171)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83j save opens and plays on"
+  }
+}

@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83j** — `evs/releases/EVS-v83j-offline.zip`
+**Current release: v83k** — `evs/releases/EVS-v83k-offline.zip`
+- sha256 `61fd3ed5c55eb560f234d575daa5c47350d6deed9d5bd1c9db1da37a4c748e2e`
+- built from 7210787
+- Approving only "Gather" keeps the supply road on the list of suggestions.
+- Besiegers who run short of food are told whether to hold on or lift the siege, and why, on the Campaign tab and in the Supply panel.
+- Armies elsewhere no longer attack a garrison that a siege has shut in.
+
+**Previous release: v83j** — `evs/releases/EVS-v83j-offline.zip`
 - sha256 `962c1a5fadc587a6db344766747e172a8e8ab5e1c9f61bf110fbc0894a957544`
 - built from 5892c7c
 - "Suggest orders for my side" on the Campaign tab lists what your own armies could do. You approve, change or skip each one, and Hide puts the list away.
