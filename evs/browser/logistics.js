@@ -69,7 +69,7 @@ function index(s){if(indexMemo?.has(s))return indexMemo.get(s);
 // changes only when the exact access/terrain/occupation/siege signature matches.
 // Without a binding freight capacity a tree depends only on the map, the owner's supply rights and the hexes closed
 // to it, so months and armies that agree on those share it (freeTrees, newest signatures kept).
-const freeTrees=new WeakMap(),nearHexes=new WeakMap(),FREE_TREES=1200;
+const nearHexes=new WeakMap(),FREE_TREES=1200;let freeTrees=null;
 function neighbours(s,z,h){let m=nearHexes.get(s.hexes);if(!m)nearHexes.set(s.hexes,m=new Map());let a=m.get(h.id);if(!a)m.set(h.id,a=dirs.map(([dq,dr])=>z.hex.get((h.q+dq)+","+(h.r+dr))).filter(Boolean));return a}
 function passKey(s,z,owner){z.passKeys??=new Map();let k=z.passKeys.get(owner);if(k===undefined){const friends=[...new Set([owner,...s.factions])].filter(f=>z.friendly(owner,f)),closed=[...new Set([...z.sieges,...z.occupied.keys()])].filter(h=>h&&!z.clear(owner,h)).sort();z.passKeys.set(owner,k={rights:JSON.stringify([s.rules.terrainCost,s.blocked,friends]),closed})}return k}
 function bfs(s,z,owner,origin,min=1,range=s.rules.freightRange,fresh=false){
@@ -77,7 +77,7 @@ function bfs(s,z,owner,origin,min=1,range=s.rules.freightRange,fresh=false){
  if(S().trustedImmutable(s.hexes)&&s.rules.edgeFreight>=min){
   z.maxFreight??=Object.values(s.freight).reduce((a,b)=>Math.max(a,b),0);
   if(fresh||s.rules.edgeFreight-z.maxFreight>=min){
-   let m=freeTrees.get(s.hexes);if(!m)freeTrees.set(s.hexes,m=new Map());const {rights,closed}=passKey(s,z,owner),key=owner+"|"+origin+"|"+range+"|"+rights;
+   freeTrees??=S().recent(S().RECENT_MAPS);let m=freeTrees.get(s.hexes);if(!m)freeTrees.set(s.hexes,m=new Map());const {rights,closed}=passKey(s,z,owner),key=owner+"|"+origin+"|"+range+"|"+rights;
    // Armies move all the time, but a tree depends only on the closed hexes it could have come to: those are looked for in
    // the tree without any, and most often there are none.
    const kept=(k,make)=>{let v=m.get(k);if(v)m.delete(k);else{v=make();while(m.size>=FREE_TREES)m.delete(m.keys().next().value)}m.set(k,v);return v};
