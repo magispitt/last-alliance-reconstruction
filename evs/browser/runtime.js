@@ -1,4 +1,4 @@
-/* EVS v83p: campaign facade over statically linked browser modules and local reference data. */
+/* EVS v83q: campaign facade over statically linked browser modules and local reference data. */
 (function(){
  "use strict";
  const modules=Object.create(null),data=Object.create(null);
@@ -68,5 +68,5 @@
  function order(w,input){const {C,S,ledger,refs}=init(),R=modules["reconnaissance.cjs"];const conflict=globalThis.EVSLogistics?.orderConflicts?.(w,input);if(conflict)throw Error(conflict);if(!R)return C.order(w,ledger,refs,input);w=R.prime(w);if(input?.kind==="campaign-dice"){const next=C.order(w,ledger,refs,input);return {...next,recon:R.reseed(next.recon??w.recon,next.state)}}if(input?.kind!=="end-month")return C.order(w,ledger,refs,input);if(globalThis.EVSLogistics?.monthEnd)w=globalThis.EVSLogistics.monthEnd(w);const next=C.order(w,ledger,refs,input),m=R.month(w,S);return {...next,recon:R.startOf(m.recon,next.state)}}
  function resourceBatch(w,inputs){const {C,ledger,refs}=init();return C.resourceBatch(w,ledger,refs,inputs)}
  function runVerification(){const {ledger,refs}=init();return modules["verify_v55b.cjs"](moduleAPI,ledger,refs,source)}
- globalThis.EVS=Object.freeze({version:"v83p",open,resume,order,resourceBatch,serialize:w=>JSON.stringify(w),save,context:init,module:moduleAPI,runVerification});
+ globalThis.EVS=Object.freeze({version:"v83q",open,resume,order,resourceBatch,serialize:w=>JSON.stringify(w),save,context:init,module:moduleAPI,runVerification});
 })();
