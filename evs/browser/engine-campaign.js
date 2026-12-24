@@ -857,7 +857,7 @@ function deployOpening(s,d){
  add(d.groups,"id","ready");add(d.fixed,"site","ready");add(d.reserves,"site","inactive");
  ok(used.every((n,i)=>n===d.refs[i][2]),"source lot not conserved");
 }
-const cohort=(s,id)=>s.cohorts.find(c=>c.id===id),lot=(s,id)=>s.lots.find(l=>l.id===id);
+const cohort=(s,id)=>s.cohorts.find(c=>c.id===id);
 function validate(s){
  ok(s?.schema==="EVS-unified-roster-v1"&&nat(s.day)&&txt(s.genesis?.assumption),"invalid persistent state");
  for(let a of [s.cohorts,s.lots,s.battles,s.plans,s.events])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"invalid or duplicate identities");
@@ -891,9 +891,16 @@ function begin(s,e,kind){
  if(light){const t={...s,cohorts:s.cohorts.slice(),lots:s.lots.map(l=>({...l})),plans:s.plans.map(p=>({...p})),battles:FIGHTS.has(kind)?s.battles.map(b=>b.status==="reserved"?cp(b):b):s.battles.slice(),events:s.events.slice(),day:e.day};t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t}
  let t=cp({...s,events:[],cohorts:[],battles:[]});t.battles=s.battles.map(ownBattle);t.cohorts=s.cohorts.map(c=>deepFrozen(c)?c:cp(c));t.events=s.events.map(safeJournalEntry);t.day=e.day;t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t
 }
-function finish(t){t.lots=t.lots.filter(l=>l.quantity);if(!light)validate(t);return t}
-function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}
-function held(s,id){return sum(s.plans.filter(p=>p.status==="pending"&&p.lotId===id),p=>p.quantity)}
+function finish(t){working.delete(t);t.lots=t.lots.filter(l=>l.quantity);if(!light)validate(t);return t}
+// The working copy of one step, by lot id and by what its pending recoveries hold. Late in a long war there are thousands
+// of both, and looking through them all for every lot moved made each month, and opening a save, slower and slower.
+// Only the steps below change a working copy: lots are added through add() alone, and plans through plan() and close().
+const working=new WeakMap();
+function index(t){let x=working.get(t);if(!x){x={lots:new Map(),held:new Map(),plans:new Map()};for(const l of t.lots)if(!x.lots.has(l.id))x.lots.set(l.id,l);for(const p of t.plans){if(!x.plans.has(p.id))x.plans.set(p.id,p);if(p.status==="pending")x.held.set(p.lotId,(x.held.get(p.lotId)??0)+p.quantity)}working.set(t,x)}return x}
+const lot=(t,id)=>index(t).lots.get(id),held=(t,id)=>index(t).held.get(id)??0;
+function add(t,l){const x=index(t);ok(pos(l.quantity)&&!x.lots.has(l.id),"invalid/new lot identity");t.lots.push(l);x.lots.set(l.id,l);return l}
+function plan(t,p){const x=index(t);t.plans.push(p);x.plans.set(p.id,p);x.held.set(p.lotId,(x.held.get(p.lotId)??0)+p.quantity)}
+function close(t,p,status){const x=index(t);p.status=status;x.held.set(p.lotId,x.held.get(p.lotId)-p.quantity)}
 function debit(t,l,n){ok(pos(n)&&n<=l.quantity-held(t,l.id),"lot unavailable or scheduled");l.quantity-=n}
 // Physical location is optional for the standalone roster. Strategic mode
 // uses this same property on every lot, not a parallel inventory.
@@ -937,7 +944,7 @@ function reserve(s,ledger,e){
  let picks=e.lotPicks?new Map():null;if(picks)e.lotPicks.forEach((p,i)=>{const x=picks.get(p.lotId);if(x){x.left+=p.quantity}else picks.set(p.lotId,{left:p.quantity,order:i})});
  // Canonical designation is strict: every named lot must exist, be ready in its owner's custody and hold
  // the whole named quantity; afterwards every named quantity must have been debited exactly.
- if(picks)for(const [id,p] of picks){const l=t.lots.find(l=>l.id===id);ok(l&&l.status==="ready"&&l.owner===l.custodian&&p.left<=l.quantity-held(t,id),"designated lot "+id+" is missing, not ready or smaller than the named quantity")}
+ if(picks)for(const [id,p] of picks){const l=lot(t,id);ok(l&&l.status==="ready"&&l.owner===l.custodian&&p.left<=l.quantity-held(t,id),"designated lot "+id+" is missing, not ready or smaller than the named quantity")}
  let overrides=e.owners??{},locations=e.locations??{},usedLocations=new Set(),usedOwners=new Set(),allocations=[];
  // A current muster attests exact selected physical package and rider pairing;
  // no stale per-battle readiness certificate is reusable.
@@ -1017,7 +1024,7 @@ function settle(s,e,refs){
   }lotsByComponent.set(c.id,out)
  }
  ok(Object.keys(custody).every(k=>used.has(k)),"unused capture custody");
- for(let p of doc.recoveryPlans.filter(p=>p.status==="pending")){let lid=lotsByComponent.get(p.componentId)?.[p.from];ok(lid&&p.due>=t.day,"invalid imported recovery");t.plans.push({id:key(b.id,p.id),lotId:lid,from:p.from,to:p.to,quantity:p.quantity,due:p.due,status:"pending",evidence:p.evidence,origin:b.id})}
+ for(let p of doc.recoveryPlans.filter(p=>p.status==="pending")){let lid=lotsByComponent.get(p.componentId)?.[p.from];ok(lid&&p.due>=t.day,"invalid imported recovery");plan(t,{id:key(b.id,p.id),lotId:lid,from:p.from,to:p.to,quantity:p.quantity,due:p.due,status:"pending",evidence:p.evidence,origin:b.id})}
  b.status="settled";b.closedDay=e.day;b.settlement=cp(doc);return finish(t)
 }
 const transitions={ready:["inactive","regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed"],inactive:["dead","destroyed","damaged","missing"],regrouping:["ready","wounded","captured","missing","disabled","dead"],wounded:["regrouping","missing","disabled","dead"],captured:["regrouping","wounded","damaged","ready","disabled","dead","destroyed"],missing:["regrouping","wounded","captured","damaged","ready","disabled","dead","destroyed"],unassessed:["ready","regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed"],disabled:["dead"],damaged:["ready","destroyed","captured","missing"],dead:[],destroyed:[]};
@@ -1034,12 +1041,12 @@ function move(s,e){
 }
 function schedule(s,e){
  let t=begin(s,e,"schedule");ok(Array.isArray(e.plans)&&e.plans.length,"recovery plans required");
- for(let p of e.plans){let l=lot(t,p.lotId);ok(l&&txt(p.id)&&!t.plans.some(x=>x.id===p.id)&&pos(p.quantity)&&p.quantity<=l.quantity-held(t,l.id)&&nat(p.due)&&p.due>=t.day&&txt(p.evidence)&&({wounded:"regrouping",regrouping:"ready",damaged:"ready"})[l.status]===p.to,"invalid recovery plan");t.plans.push({...cp(p),from:l.status,status:"pending",origin:e.id})}return finish(t)
+ for(let p of e.plans){let l=lot(t,p.lotId);ok(l&&txt(p.id)&&!index(t).plans.has(p.id)&&pos(p.quantity)&&p.quantity<=l.quantity-held(t,l.id)&&nat(p.due)&&p.due>=t.day&&txt(p.evidence)&&({wounded:"regrouping",regrouping:"ready",damaged:"ready"})[l.status]===p.to,"invalid recovery plan");plan(t,{...cp(p),from:l.status,status:"pending",origin:e.id})}return finish(t)
 }
-function cancelPlan(s,e){let t=begin(s,e,"cancel-plan"),p=t.plans.find(p=>p.id===e.planId);ok(p?.status==="pending","pending plan required");p.status="cancelled";return finish(t)}
+function cancelPlan(s,e){let t=begin(s,e,"cancel-plan"),p=t.plans.find(p=>p.id===e.planId);ok(p?.status==="pending","pending plan required");close(t,p,"cancelled");return finish(t)}
 function advance(s,e){
  let t=begin(s,e,"advance");
- for(let p of t.plans.filter(p=>p.status==="pending"&&p.due<=t.day).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id))){let l=lot(t,p.lotId);ok(l&&l.status===p.from,"recovery cohort unavailable");p.status="applied";p.appliedDay=p.due;debit(t,l,p.quantity);add(t,{...l,id:key("recovery",p.id),status:p.to,quantity:p.quantity,origin:e.id})}return finish(t)
+ for(let p of t.plans.filter(p=>p.status==="pending"&&p.due<=t.day).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id))){let l=lot(t,p.lotId);ok(l&&l.status===p.from,"recovery cohort unavailable");close(t,p,"applied");p.appliedDay=p.due;debit(t,l,p.quantity);add(t,{...l,id:key("recovery",p.id),status:p.to,quantity:p.quantity,origin:e.id})}return finish(t)
 }
 // Battles and recoveries leave people of one kind, in one place and in the same state, spread over many small lots. This
 // joins them into one lot, so that a long war does not grow slower and its save larger for nothing. Only people and things
@@ -1498,7 +1505,7 @@ function create(ledger,options){
 // no flat monthly cap; rules.edgeFreight is set to HAUL_CAP so every planner sees no edge limit.
 const TRAIN_POLICY="supply-trains-2026-12-20",METRES_PER_HEX=19312,HAUL_CAP=1e12;
 function haulLoss(t,quantity,hexes){return t.trains?.haulage?Math.floor(quantity*t.trains.lossPermillePer100km*hexes*t.trains.metresPerHex/1e8):0}
-let factNo=0;const trainMemo=new WeakMap(),trainShared=new WeakMap();
+let factNo=0;const trainMemo=new WeakMap(),trainShared=new WeakMap(),reached=new WeakMap();
 function trainSources(s,g){
  const T=s.trains;if(!T||!T.rangeKm)return [];
  let known=trainMemo.get(s);if(!known){known=new Map();trainMemo.set(s,known)}const ask="#src|"+g.owner+"|"+g.hex,was=known.get(ask);if(was)return was.slice();
@@ -1515,36 +1522,50 @@ function trainSourcesNow(s,g,T){
  // Trains in enemy land (T.enemyLand): a train may cross enemy-owned hexes where no enemy army stands and no
  // unbesieged enemy fortress or garrison holds the ground. Without it, trains never enter enemy land.
  const guarded=T.enemyLand?new Set(s.sites.filter(d=>hostile(s,g.owner,d.owner)&&(d.fort>0||defended(s,d))).map(d=>d.hex)):null;
- const blocked=X.blocked,cut=id=>(X.owners.get(id)??[]).some(o=>hostile(s,g.owner,o))||X.siegeHexes.has(id)||!!guarded?.has(id),mayCross=h=>access(s,g.owner,h,true)||!!guarded&&hostile(s,g.owner,h.owner);
- // Searches are also shared between states that agree on everything they read (the same frozen map, and equal
- // relations, permissions, blocked edges and hostile-held hexes for this owner), so a month's previews reuse them.
- let sig=memo.get("#sig|"+g.owner);const facts=sig!==undefined?null:(()=>{const h=[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id).sort();const v=JSON.stringify([s.relations,s.permissions,s.blocked,h,[...X.siegeHexes].sort(),...(guarded?[[...guarded].sort()]:[])]);return v})();
- let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>4000){shared=new Map();trainShared.set(s.hexes,shared)}}
- // Those facts make a long text, so searches are filed under a short number that stands for it.
- if(sig===undefined){sig=facts;if(shared){const k="#no|"+facts;sig=shared.get(k);if(sig===undefined){sig="n"+(++factNo);shared.set(k,sig)}}memo.set("#sig|"+g.owner,sig)}
- const bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;let hit=memo.get(key);if(!hit){const k2=key+"|"+sig;hit=shared?.get(k2);if(!hit){hit=bfsNow(from,limit);shared?.set(k2,hit)}memo.set(key,hit)}return hit};
+ const blocked=X.blocked,mayCross=h=>access(s,g.owner,h,true)||!!guarded&&hostile(s,g.owner,h.owner);
+ // Where the trains cannot go in this state: enemy armies, sieges and held enemy ground.
+ let shut=memo.get("#shut|"+g.owner);if(!shut){shut=new Set([...[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id),...X.siegeHexes,...(guarded??[])]);memo.set("#shut|"+g.owner,shut)}
+ // Searches are shared between states with the same frozen map, relations, permissions and blocked edges. Armies move
+ // all the time, but a search depends only on those that stand where it could come, so it is filed under just these.
+ let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>12000){shared=new Map();trainShared.set(s.hexes,shared)}}
+ // Those facts make a long text, so they are filed under a short number that stands for it.
+ let sig=memo.get("#sig");if(sig===undefined){sig=JSON.stringify([s.relations,s.permissions,s.blocked]);if(shared){const k="#no|"+sig;sig=shared.get(k);if(sig===undefined){sig="n"+(++factNo);shared.set(k,sig)}}memo.set("#sig",sig)}
+ const none=new Set(),unhindered=(from,limit)=>fromShared(g.owner+"|"+from+"|"+limit+"|"+sig,()=>bfsNow(from,limit,none)),bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;return kept(key,()=>{
+  const free=unhindered(from,limit),near=[];for(const h of shut)if(h!==from&&free.has(h))near.push(h);
+  return near.length?fromShared(key+"|"+sig+"|"+near.sort().join("|"),()=>bfsNow(from,limit,shut)):free})};
+ const fromShared=(key,make)=>{let v=shared?.get(key);if(!v){v=make();shared?.set(key,v)}return v};
  // The neighbours a train could ever reach depend on the map alone, and which hexes let this owner through on the
  // same facts as the searches, so both are worked out once and shared with them.
- const kept=(key,make)=>{let v=memo.get(key);if(!v){v=shared?.get(key);if(!v){v=make();shared?.set(key,v)}memo.set(key,v)}return v};
- const next=kept("#next|"+JSON.stringify([s.blocked,s.rules.terrainCost]),()=>new Map()),through=kept("#through|"+g.owner+"|"+sig,()=>new Map());
+ const kept=(key,make)=>{let v=memo.get(key);if(!v){v=make();memo.set(key,v)}return v};
+ const next=kept("#next",()=>fromShared("#next|"+JSON.stringify([s.blocked,s.rules.terrainCost]),()=>new Map())),through=kept("#through|"+g.owner,()=>fromShared("#through|"+g.owner+"|"+sig,()=>new Map()));
  const around=id=>{let a=next.get(id);if(!a){const h=hexIndex.get(id);a=[];if(s.rules.terrainCost[h.terrain]!=null)for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(x&&s.rules.terrainCost[x.terrain]!=null&&!blocked.has([id,x.id].sort().join("|")))a.push(x.id)}next.set(id,a)}return a};
- const passes=id=>{let v=through.get(id);if(v===undefined){v=mayCross(hexIndex.get(id))&&!cut(id);through.set(id,v)}return v};
- const bfsNow=(from,limit)=>{const seen=new Map([[from,0]]),queue=[from];for(let i=0;i<queue.length;i++){const n=seen.get(queue[i]);if(n>=limit)continue;for(const x of around(queue[i]))if(!seen.has(x)&&passes(x)){seen.set(x,n+1);queue.push(x)}}return seen};
+ const passes=id=>{let v=through.get(id);if(v===undefined){v=mayCross(hexIndex.get(id));through.set(id,v)}return v};
+ const bfsNow=(from,limit,shut)=>{const seen=new Map([[from,0]]),queue=[from];for(let i=0;i<queue.length;i++){const n=seen.get(queue[i]);if(n>=limit)continue;for(const x of around(queue[i]))if(!seen.has(x)&&!shut.has(x)&&passes(x)){seen.set(x,n+1);queue.push(x)}}return seen};
  // Same test as activeSite(s,d,d.owner), on the indexed state.
- const friends=kept("#friends|"+g.owner+"|"+sig,()=>new Map()),friend=o=>{let v=friends.get(o);if(v===undefined){v=supplyFriend(s,g.owner,o);friends.set(o,v)}return v};
+ const friends=kept("#friends|"+g.owner,()=>fromShared("#friends|"+g.owner+"|"+sig,()=>new Map())),friend=o=>{let v=friends.get(o);if(v===undefined){v=supplyFriend(s,g.owner,o);friends.set(o,v)}return v};
  const usable=d=>friend(d.owner)&&!X.contactHexes.has(d.hex)&&!X.sieged.has(d.id)&&!(X.owners.get(d.hex)??[]).some(o=>hostile(s,d.owner,o)),best=new Map();
  // The settlements this owner's trains may use in this state, by hex, in the order of the state's own list.
- let open=memo.get("#open|"+g.owner);if(!open){open=new Map();for(const d of s.sites)if(usable(d))open.set(d.hex,{id:d.id,hex:d.hex,n:open.size});memo.set("#open|"+g.owner,open)}
- const within=(from,limit)=>{const key="#in|"+g.owner+"|"+from+"|"+limit;let a=memo.get(key);if(!a){const near=bfs(from,limit);a=[];if(near.size<open.size){for(const [hex,n] of near){const d=open.get(hex);if(d)a.push([d,n])}a.sort((x,y)=>x[0].n-y[0].n)}else for(const d of open.values()){const n=near.get(d.hex);if(n!==undefined)a.push([d,n])}memo.set(key,a)}return a};
- for(const [d,n] of within(g.hex,reach))best.set(d.id,n);
+ // Two states with the same settlements open share one list, and with it what each search finds there.
+ const open=kept("#open|"+g.owner,()=>{const m=new Map();for(const d of s.sites)if(usable(d))m.set(d.hex,{id:d.id,hex:d.hex});return fromShared("#open|"+[...m.values()].map(d=>d.id+"@"+d.hex).join("|"),()=>m)});
+ // One search as far as any leg may go serves every shorter leg: a[1] is how many hexes away.
+ const far=Math.max(reach,s.rules.freightRange),within=from=>{const near=bfs(from,far);let by=reached.get(near);if(!by)reached.set(near,by=new WeakMap());let a=by.get(open);if(!a){a=[];if(near.size<open.size){for(const [hex,n] of near){const d=open.get(hex);if(d)a.push([d,n])}}else for(const d of open.values()){const n=near.get(d.hex);if(n!==undefined)a.push([d,n])}by.set(open,a)}return a};
+ // The whole answer, too, depends only on the enemies that stand where a leg from here or from an open settlement could
+ // come. It is kept with the list of open settlements, so a month's orders do not work it out again after every step.
+ let answers=null,ask="";if(shared&&T.haulage){
+  let all=reached.get(open);if(!all)reached.set(open,all=new Map());const who=g.owner+"|"+sig+"|"+far;
+  const facing=kept("#facing|"+g.owner,()=>{const hs=s.sites.filter(d=>friend(d.owner)).map(d=>d.hex),u=fromShared("#land|"+who+"|"+hs.join("|"),()=>{const u=new Set();for(const h of hs)for(const x of unhindered(h,far).keys())u.add(x);return u});return [...shut].filter(h=>u.has(h)).sort().join(",")}),mine=unhindered(g.hex,far);
+  ask=[who,g.hex,reach,s.rules.freightRange,T.lossPermillePer100km,T.metresPerHex,facing,open.has(g.hex)?"":[...shut].filter(h=>mine.has(h)).sort().join(",")].join("|");
+  answers=all;const known=all.get(ask);if(known)return known;if(all.size>3000)all.clear()}
+ for(const [d,n] of within(g.hex))if(n<=reach)best.set(d.id,n);
  // Train haulage (owner 2026-12-21): intermediate depots extend the network. Food may come from any depot
  // linked to a depot in direct range by depot-to-depot legs of at most freightRange hexes; the train's loss
  // is charged on the whole route length. Routes that would eat all the cargo are not offered.
- if(T.haulage){const maxHexes=Math.floor((1e8-1)/Math.max(1,T.lossPermillePer100km*T.metresPerHex)),done=new Set(),wait=new Map([...best].map(([id,n])=>[id,n]));
-  while(wait.size){let cur=null,n=Infinity;for(const [id,m] of wait)if(m<n||m===n&&id<cur){cur=id;n=m}wait.delete(cur);done.add(cur);
+ if(T.haulage){const maxHexes=Math.floor((1e8-1)/Math.max(1,T.lossPermillePer100km*T.metresPerHex)),done=new Set(),wait=[],later=(id,n)=>{(wait[n]??=[]).push(id)};for(const [id,n] of best)later(id,n);
+  // Nearest first; a depot reached again by a shorter way is dealt with there, and passed over later.
+  for(let n=0;n<wait.length;n++)for(let i=0;i<(wait[n]?.length??0);i++){const cur=wait[n][i];if(done.has(cur))continue;done.add(cur);
    const room=Math.min(s.rules.freightRange,maxHexes-n);if(room<1)continue;
-   for(const [d,k] of within(D(s,cur).hex,room))if(!done.has(d.id)){const m=n+k;if(m<(best.get(d.id)??Infinity)){best.set(d.id,m);wait.set(d.id,m)}}}}
- return [...best].map(([site,hexes])=>({site,hexes})).sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site))
+   for(const [d,k] of within(D(s,cur).hex))if(k<=room&&!done.has(d.id)){const m=n+k;if(m<(best.get(d.id)??Infinity)){best.set(d.id,m);later(d.id,m)}}}}
+ const answer=[...best].map(([site,hexes])=>({site,hexes})).sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site));answers?.set(ask,answer);return answer
 }
 function trainDraw(s,g,gap,stockOf,debit){
  let got=0,lost=0;if(!s.trains||gap<=0)return {got,lost};

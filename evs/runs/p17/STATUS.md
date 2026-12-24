@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83f** — `evs/releases/EVS-v83f-offline.zip`
+**Current release: v83g** — `evs/releases/EVS-v83g-offline.zip`
+- sha256 `83bd395566da94f7645be52cb8a7f4fccef5c5cd539939fe95c4a0bd1bf968ca`
+- built from 897ddd6
+- A war can go on after 1701: played to March 1707 without faults. Suggested orders that are long over leave the list of orders, which could fill up in a busy war and stop the campaign.
+- Late months take about half the time, and a long save opens faster. The outcome is the same.
+- During a long Continue the page shows the month it has come to.
+
+**Previous release: v83f** — `evs/releases/EVS-v83f-offline.zip`
 - sha256 `cc137c964181243167a85865239f075e65782d5cb29f0e88d6009f9e0e9e7a7a`
 - built from 76141da
 - A besieged garrison can come out and fight, once a month, for every faction. If it loses, it goes back inside and the siege goes on. Suggested orders use it when the odds are good, or when food is nearly gone.

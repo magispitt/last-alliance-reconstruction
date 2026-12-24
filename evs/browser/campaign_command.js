@@ -11,6 +11,8 @@ const spots=new Map(),spot=id=>{let v=spots.get(id);if(!v){v=id.split(",").map(N
 const distance=(a,b)=>{const [q,r]=spot(a),[x,y]=spot(b);return (Math.abs(q-x)+Math.abs(r-y)+Math.abs(q+r-x-y))/2};
 function defaults(s){const c=(id,name,prefix)=>({id,name,factions:s.factions.filter(f=>D().profile(f).alignment.startsWith(prefix))});return {schema:"EVS-command-plan-v1",coalitions:[c("good","Good (suggested)","Good"),c("evil","Evil (suggested)","Evil")].filter(x=>x.factions.length),operations:[]}}
 function data(w){return w.command??defaults(w.state)}
+const mapIds=new WeakMap();
+function onMap(s,id){if(!S().trustedImmutable(s.hexes))return s.hexes.some(h=>h.id===id);let ids=mapIds.get(s.hexes);if(!ids)mapIds.set(s.hexes,ids=new Set(s.hexes.map(h=>h.id)));return ids.has(id)}
 function validate(s,p){
  assert(p?.schema==="EVS-command-plan-v1"&&Array.isArray(p.coalitions)&&Array.isArray(p.operations),"Invalid campaign command plan");
  assert(p.coalitions.length<=100&&p.operations.length<=500,"Too many campaign plans");
@@ -22,7 +24,7 @@ function validate(s,p){
   assert(Array.isArray(o.members)&&o.members.length&&uniq(o.members.map(x=>x.id))&&o.members.every(x=>txt(x.id)&&s.factions.includes(x.owner)),"Invalid operation participants");
   if(!o.paused)for(let x of o.members){const k=(o.kind==="mobilize"?"site:":"army:")+x.id;assert(!active.has(k),"Participant already assigned to an active operation: "+x.id);active.add(k)}
   if(o.kind==="mobilize"){assert(nat(o.recruits)&&o.recruits>0&&Array.isArray(o.completed)&&uniq(o.completed.map(x=>x.id))&&o.completed.every(x=>o.members.some(m=>m.id===x.id)&&nat(x.quantity)&&x.quantity>0&&x.quantity<=o.recruits&&txt(x.group)&&(x.operation===undefined||txt(x.operation))),"Invalid mobilization");if(o.deployment){const d=o.deployment;assert(d.target&&s.hexes.some(h=>h.id===d.target&&s.rules.terrainCost[h.terrain]!=null)&&Array.isArray(d.requests)&&d.requests.length===o.members.length&&uniq(d.requests.map(q=>q.id))&&d.requests.every(q=>o.members.some(m=>m.id===q.id)&&nat(q.quantity)&&q.quantity>0&&q.quantity<=o.recruits)&&(d.existing===undefined||txt(d.existing))&&o.completed.every(c=>c.quantity===d.requests.find(q=>q.id===c.id)?.quantity&&txt(c.operation)),"Invalid reserve expedition");}}
-  else {assert(o.target&&["hex","group"].includes(o.target.type)&&txt(o.target.id)&&nat(o.radius)&&o.radius<=12,"Invalid operation objective");assert(o.target.type==="group"||s.hexes.some(h=>h.id===o.target.id),"Objective is not on this map")}
+  else {assert(o.target&&["hex","group"].includes(o.target.type)&&txt(o.target.id)&&nat(o.radius)&&o.radius<=12,"Invalid operation objective");assert(o.target.type==="group"||onMap(s,o.target.id),"Objective is not on this map")}
  }
  for(const o of p.operations.filter(o=>o.deployment)){const d=o.deployment,links=[...(d.existing?[d.existing]:[]),...o.completed.map(c=>c.operation)];assert(uniq(links)&&!links.includes(o.id),"Invalid expedition operation links");for(const id of links){const child=by(p.operations,id),c=o.completed.find(c=>c.operation===id);assert(!child||child.finiteMarch&&child.target.id===d.target&&(!c||child.members.length===1&&child.members[0].id===c.group),"Invalid linked expedition march")}}
  if(p.advice!==undefined)assert(p.advice&&Array.isArray(p.advice.factions)&&uniq(p.advice.factions)&&p.advice.factions.every(f=>s.factions.includes(f))&&Array.isArray(p.advice.skipped)&&p.advice.skipped.length<=200&&p.advice.skipped.every(x=>txt(x?.key)&&nat(x.turn)),"Invalid suggested-orders record");
@@ -34,15 +36,13 @@ function createCoalition(w,name,factions,id){
  assert(txt(name)&&factions.length,"Name and select coalition factions");
  return edit(w,p=>{let n=1;while(p.coalitions.some(x=>x.id==="coalition-"+n))n++;let c={id:id??"coalition-"+n,name:name.trim(),factions:[...new Set(factions)]};let i=p.coalitions.findIndex(x=>x.id===c.id);if(i>=0)p.coalitions[i]=c;else p.coalitions.push(c)})
 }
-// Finished orders stay on the list as a record. A long war with orders for every side fills it, and a full list used
-// to refuse every new order, so the oldest finished ones make room. An order still under way always stays, and so does
-// what refers to another record: a reserve expedition with its marches, and a people's last stand, which is made once.
-const KEEP=400,CLEAR=100; // the list is cut back by CLEAR once it holds KEEP orders; neither changes what an army does
-function retire(p){
- if(p.operations.length<KEEP)return;
- const linked=new Set(p.operations.flatMap(o=>o.deployment?[o.id,o.deployment.existing,...o.completed.map(c=>c.operation)]:[]));
- const old=new Set(p.operations.filter(o=>o.paused&&o.kind!=="mobilize"&&!linked.has(o.id)&&!o.name.startsWith("Last stand: ")).slice(0,CLEAR).map(o=>o.id));
- p.operations=p.operations.filter(o=>!old.has(o.id));
+// Suggested orders that are over stay on the list as a record. A long war leaves four or so a month, and the list holds
+// 500 in all, so once it is long those over a year old go. Orders given by hand and unfinished ones always
+// stay, and so does a last stand, which a people without towns makes only once.
+const LONG_LIST=300,OLD_MONTHS=12;
+function forgetOld(p,s){
+ if(p.operations.length<LONG_LIST)return;const linked=new Set(p.operations.flatMap(o=>o.deployment?[o.id,o.deployment.existing,...o.completed.map(c=>c.operation)]:[]));
+ p.operations=p.operations.filter(o=>!(o.paused&&o.suggested)||linked.has(o.id)||o.name.startsWith("Last stand: ")||o.createdTurn>s.turn-OLD_MONTHS);
 }
 function add(w,input){
  let s=w.state,kind=input.kind,arr=kind==="mobilize"?s.sites:s.groups;
@@ -50,7 +50,8 @@ function add(w,input){
  assert(uniq(input.ids)&&input.ids.every(id=>by(arr,id)),"Invalid or duplicate selected participant");
  let target=kind==="mobilize"?null:input.target,radius=kind==="mobilize"?0:input.radius;
  if(kind!=="mobilize"){assert(target?.type==="hex"?s.hexes.some(h=>h.id===target.id):target?.type==="group"&&!!by(s.groups,target.id),"Choose a valid objective");assert(!input.ids.includes(target.id)||target.type!=="group","An army cannot reinforce itself");}
- return edit(w,p=>{retire(p);const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1+Math.max(0,...[...used].map(id=>+(/^op-(\d+)$/.exec(id)?.[1]??0)));while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(input.base===true?{base:true}:{}),...(input.anywhere===true?{anywhere:true}:{}),...(input.suggested===true?{suggested:true}:{}),...(input.together===true?{together:true}:{}),...(input.hungry===true?{hungry:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
+ // A number is not used again: an unfinished depot may still refer to the order that had it.
+ return edit(w,p=>{forgetOld(p,s);const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=Math.max(0,...[...used].map(id=>+(/^op-(\d+)$/.exec(id)?.[1]??0)))+1;while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(input.base===true?{base:true}:{}),...(input.anywhere===true?{anywhere:true}:{}),...(input.suggested===true?{suggested:true}:{}),...(input.together===true?{together:true}:{}),...(input.hungry===true?{hungry:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
 }
 function pause(w,id,value){return edit(w,p=>{let o=by(p.operations,id);assert(o,"Unknown operation");o.paused=!!value;if(o.deployment)for(const child of [o.deployment.existing,...o.completed.map(c=>c.operation)]){const a=by(p.operations,child);if(a&&a.finiteMarch&&(value||a.members.some(m=>by(w.state.groups,m.id)?.hex!==a.target.id)))a.paused=!!value}})}
 function remove(w,id){return edit(w,p=>{const o=by(p.operations,id);assert(o,"Unknown operation");const linked=o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[];p.operations=p.operations.filter(o=>o.id!==id&&!linked.includes(o.id))})}
@@ -147,16 +148,18 @@ function fullPath(s,g,o){
 // Train food a depot can still give: its stock less what other formations planning this month have already
 // counted on (trainClaims). With haulage the sources include depots reached through the depot network.
 let trainClaims=null;
+const siteIds=new WeakMap();
+function siteOf(s,id){let m=siteIds.get(s.sites);if(!m||m.size!==s.sites.length)siteIds.set(s.sites,m=new Map(s.sites.map(d=>[d.id,d])));return m.get(id)}
 function trainBase(s,d){return d.stock}
 function claimedBy(siteId,except){let n=0;if(trainClaims)for(const [gid,m] of trainClaims)if(gid!==except)n+=m.get(siteId)??0;return n}
 function trainKeep(T,hexes){return Math.max(0,1e8-T.lossPermillePer100km*hexes*T.metresPerHex)/1e8}
 // A hex is train-fed when its depots in range, after haulage loss and other formations' claims, plus the
 // food still carried on arrival cover a full month's rations (the engine draws trains first, then carried food).
-function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h})){const d=s.sites.find(d=>d.id===x.site);if(d)got+=Math.max(0,trainBase(s,d)-claimedBy(d.id,g.id))*trainKeep(T,x.hexes)}return got>=demand*s.rules.monthDays}
+function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h})){const d=siteOf(s,x.site);if(d)got+=Math.max(0,trainBase(s,d)-claimedBy(d.id,g.id))*trainKeep(T,x.hexes)}return got>=demand*s.rules.monthDays}
 // Record what a formation at hex h will draw from trains this month (nearest first, as the engine does).
 function claimTrains(s,g,h){if(!trainClaims||!s.trains?.rangeKm)return;const T=s.trains,m=new Map();let left=S().demand(s,g)*s.rules.monthDays;
  if(s.sites.some(d=>d.hex===h&&d.owner===g.owner))left=0;
- for(const x of S().trainSources(s,{...g,hex:h})){if(left<=0)break;const d=s.sites.find(d=>d.id===x.site),k=trainKeep(T,x.hexes);if(!d||!k)continue;const take=Math.min(Math.max(0,trainBase(s,d)-claimedBy(d.id,g.id)),Math.ceil(left/k));if(take>0){m.set(d.id,take);left-=take*k}}
+ for(const x of S().trainSources(s,{...g,hex:h})){if(left<=0)break;const d=siteOf(s,x.site),k=trainKeep(T,x.hexes);if(!d||!k)continue;const take=Math.min(Math.max(0,trainBase(s,d)-claimedBy(d.id,g.id)),Math.ceil(left/k));if(take>0){m.set(d.id,take);left-=take*k}}
  trainClaims.set(g.id,m)}
 function trainTrim(s,g,p,cost){
  if(!s.trains?.rangeKm||p.problem||p.arrived||p.retreat||!p.segment?.length)return p;const demand=S().demand(s,g);if(!demand)return p;

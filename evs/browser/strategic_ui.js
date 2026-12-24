@@ -427,6 +427,7 @@ function smallFight(r){
  if(!r.contact||el("preview-turns")?.checked)return null;const theirs=suggesting(),c=root.EVSPlay.contacts(r.next).find(c=>c.hex===r.contact.hex);
  if(!c||!r.next.state.groups.filter(g=>c.groups.includes(g.id)).every(g=>theirs(g.owner)))return null;return battles.unattended(r.next,c.hex,root.EVSSuggestUI?.estimates?.()===true);
 }
+const REST_MS=1500,canRest=()=>typeof root.requestAnimationFrame==="function"&&typeof root.setTimeout==="function";
 const CHAIN_MONTHS=12,CHAIN_STEPS=40,IDLE_MONTHS=3;
 // With nothing of the player's own under way the war still goes on, so the pause comes after a season, not a year.
 const span=()=>{if(!askless())return CHAIN_MONTHS;const theirs=suggesting(),ops=root.EVSCommand.data(w).operations;return ops.some(o=>!o.paused&&o.members.some(m=>!theirs(m.owner))&&root.EVSPlay.status(w,o)?.rows.some(x=>!x.arrived))?CHAIN_MONTHS:IDLE_MONTHS};
@@ -439,16 +440,18 @@ const newWars=(a,b,theirs)=>{const at=(s,x,y)=>s.relations.some(r=>r.kind==="hos
 function watching(at){const all=[root.EVSEnding?.watcher(at),root.EVSSuggest?.watcher(at,{army:model.armyName,place:model.placeName})].filter(Boolean);return all.length?(cur,met)=>{for(const f of all){const e=f(cur,met);if(e)return e}return null}:null}
 function continueCampaign(allowShort=false,chain=null){perform(()=>{
  if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
- const auto=askless(),began=w,first=chain?.from??w,longest=chain?.longest??span();let asked=[];
- if(auto){const t=theirOrders(w);asked=t.forYou;if(t.rows.length)w=root.EVSSuggest.approveAll(w,t.names,t.rows).next}
+ const auto=askless(),began=w,first=chain?.from??w,longest=chain?.longest??span(),carry=chain?.carry??null;let asked=chain?.asked??[];
+ if(auto&&!carry){const t=theirOrders(w);asked=t.forYou;if(t.rows.length)w=root.EVSSuggest.approveAll(w,t.names,t.rows).next}
  const at=w;w=began;const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120;const gone=lostTowns(began.state,at.state,suggesting()),foes=auto?newWars(began.state,at.state,suggesting()):[];
- let r=gone.length||foes.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:gone.length?{kind:"loss",sites:gone,foes,text:"A settlement was lost."}:{kind:"war",foes,text:"A new war has begun."}}:P.run(at,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:longest-(chain?.months??0),allowShort,idleMonth:true,watchFood:true,others:suggesting(),pause:watching(at)});
+ let stopFor=chain?.pause??null;let r=gone.length||foes.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:gone.length?{kind:"loss",sites:gone,foes,text:"A settlement was lost."}:{kind:"war",foes,text:"A new war has begun."}}:P.run(at,{budget,maxMonths:allowShort||el("advance-span")?.value==="1"?1:longest-(chain?.months??0),allowShort,idleMonth:true,watchFood:true,others:suggesting(),pause:chain?.pause??(stopFor=watching(at)),restAfter:canRest()?REST_MS:null,carry});
  if(chain)r={...r,from:chain.start,months:chain.months+r.months,monthly:[...chain.monthly,...r.monthly]};
  // Each estimated fight has its own step back: Undo returns to the two armies facing each other.
- const settled=smallFight(r),steps=(chain?.steps??0)+1;let begun=!!chain;
+ const settled=smallFight(r),steps=(chain?.steps??0)+(carry?0:1);let begun=!!chain;
  if(settled){if(!begun)remember("Continue");begun=true;const back=r.next;w=back;remember((settled.plain?"the last meeting at ":"the last battle at ")+(model.placeName(r.contact.hex)??r.contact.hex));history.at(-1).meets=r.contact.hex;w=began;r={...r,next:settled.next,contact:null,event:{kind:"limit",text:aside(settled)}}}
  const fights=[...(chain?.fights??[]),...(settled?[settled.text]:[])];if(fights.length)r={...r,fights};
- let kind=r.event.kind;const changed=r.next!==first,going=text=>{if(!begun)remember("Continue");w=r.next;map.setRoute([],[]);refresh();const next={from:first,start:r.from,months:r.months,monthly:r.monthly,steps,longest,fights};working(text,()=>continueCampaign(false,next))};
+ let kind=r.event.kind;const changed=r.next!==first,going=(text,resting={})=>{if(!begun)remember("Continue");w=r.next;map.setRoute([],[]);refresh();const next={from:first,start:r.from,months:r.months,monthly:r.monthly,steps,longest,fights,...resting};working(text,()=>continueCampaign(!!resting.carry&&allowShort,next))};
+ // A long run hands back now and then, so that the page can show the month it has come to.
+ if(kind==="rest"){going("It is "+r.to+". The campaign goes on.",{carry:r.carry,pause:stopFor,asked});return}
  if(settled&&r.months<longest&&steps<CHAIN_STEPS&&!allowShort&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){going(aside(settled)+" The campaign goes on.");return}
  if(auto&&kind==="suggestion"){const t=theirOrders(r.next);if(!t.forYou.some(k=>!asked.includes(k))){
   if((t.rows.length||r.months>(chain?.months??0))&&r.months<longest&&steps<CHAIN_STEPS&&!allowShort&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){
@@ -482,7 +485,7 @@ el("advance").addEventListener("click",()=>{
  // Render the busy state before entering the bounded synchronous planner. In
  // environments without animation frames, retain the ordinary immediate path.
  if(typeof root.requestAnimationFrame!=="function"||typeof root.setTimeout!=="function")return go();
- working("Working through the month. This can take a few seconds.",go);
+ working("Working through "+(root.EVSPlay?.date(w.state,w.state.turn)??"the month")+"."+(w.state.events.length>5000?" So late in a long war a month can take half a minute.":" This can take a few seconds."),go);
 });
 function working(text,go){
  const a=el("advance");busy=true;controls();a.textContent="Marching…";a.setAttribute("aria-busy","true");msg(text);
