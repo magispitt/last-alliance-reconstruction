@@ -1,0 +1,15 @@
+{
+  "version": "v83j",
+  "entries": 43,
+  "bytes": 4125821,
+  "crc32": "33c9e3bc",
+  "sha256": "962c1a5fadc587a6db344766747e172a8e8ab5e1c9f61bf110fbc0894a957544",
+  "sourceCommit": "5892c7c7d92c9dc9130352ff26648f5c84a8d0a2",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83j-offline.zip 5892c7c7d92c9dc9130352ff26648f5c84a8d0a2",
+  "changes": "Suggested orders for the side you play, on request (PR 169)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83i save opens and plays on"
+  }
+}

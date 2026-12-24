@@ -1,6 +1,11 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83i** — `evs/releases/EVS-v83i-offline.zip`
+**Current release: v83j** — `evs/releases/EVS-v83j-offline.zip`
+- sha256 `962c1a5fadc587a6db344766747e172a8e8ab5e1c9f61bf110fbc0894a957544`
+- built from 5892c7c
+- "Suggest orders for my side" on the Campaign tab lists what your own armies could do. You approve, change or skip each one, and Hide puts the list away.
+
+**Previous release: v83i** — `evs/releases/EVS-v83i-offline.zip`
 - sha256 `ad2c4705714b39fb0ee69f6b69d515065581f6505917020e3c5352f13b1f121e`
 - built from e1dee68
 - Alerts are in plain words and only about the side you play.
