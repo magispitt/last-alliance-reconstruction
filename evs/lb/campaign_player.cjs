@@ -122,7 +122,9 @@ function tabletopRequest(w,ledger,system,id,hex,selected,packages=[],muster=fals
  }
  for(let p of packages){let x=p.primary,{c,g}=get(x),r=find(cat,c.stockId);ok(r?.modes.includes("encounter")&&!r.includedInOrdinary,"primary requires encounter-capable special source");
   let a={id:p.id??"asset-"+(allocations.length+1),side:x.side,mode:"encounter",system,reason:p.reason??"Explicit local special asset",parts:[addSpecial(c.stockId,x.quantity,x.side,g)]};
-  for(let [k,kind] of [["crewParts","crew"],["trollParts","giant"],["riderParts","marauderCrew"]])if(p[k]?.length){a[k]=p[k].map(y=>{let z=get({...y,side:x.side});ok(z.c.kind===kind&&z.g===g,"package companion must be co-located in same army");return addSpecial(z.c.stockId,y.quantity,x.side,g)})}
+  for(let [k,kind] of [["crewParts","crew"],["trollParts","giant"],["riderParts","marauderCrew"]])if(p[k]?.length){let by=new Map(); // after a battle one crew can stand in several lots; it is still one part
+   for(let y of p[k]){let z=get({...y,side:x.side});ok(z.c.kind===kind&&z.g===g,"package companion must be co-located in same army");addSpecial(z.c.stockId,y.quantity,x.side,g);by.set(z.c.stockId,(by.get(z.c.stockId)??0)+y.quantity)}
+   a[k]=[...by].map(([stockId,quantity])=>({stockId,quantity}))}
   if(r.crewPer){a.crewConfirmed=x.quantity*r.crewPer;a.crewEvidence=p.evidence}
   if(r.kind==="chariot"){let y=p.draft,z=get({...y,side:x.side});ok(z.c.kind==="draft"&&z.g===g,"local draft pool required");a.horsesPerVehicle=p.horsesPerVehicle;a.draughtConfirmed=y.quantity;a.draughtEvidence=p.evidence;draftTeams[a.id]={stockId:z.c.stockId,quantity:y.quantity,faction:z.c.faction,evidence:p.evidence};setGroup(z.c.stockId,g,x.side)}
   if(p.parentEncounter)a.parentEncounter=p.parentEncounter;
