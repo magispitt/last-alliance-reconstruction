@@ -401,13 +401,16 @@ function refresh(reset=false){
  if(selection&&!M.selected(model,selection))selection=null;
  if(a.actor!==null)reference=a.actor;
  options();map.setMode(mode,reference);map.setSelection(selection);el("mode-title").textContent=M.labels[mode];
- el("date").textContent=(trial?"PLAN · ":"")+date(model.calendar);
+ el("names-year").placeholder=M.inWords(M.yearOf(a.state));el("date").textContent=(trial?"PLAN · ":"")+date(model.calendar);
  el("date").classList.toggle("preview",!!trial);el("warning").textContent=(trial?"This plan is not confirmed yet. Export save still saves the campaign without it. ":"")+(model?.restored?"Borders of the Second Age are our best estimate.":"This save keeps the older map it was started on.");
  details();legends();alerts();search();renderContext();controls()
 }
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
-// Names from after the campaign's date, off unless asked for; the choice is kept in this browser.
-{const box=el("later-names");try{box.checked=globalThis.localStorage?.getItem("evs-later-names")==="1"}catch{}M.showLater(box.checked);box.addEventListener("change",()=>{M.showLater(box.checked);try{globalThis.localStorage?.setItem("evs-later-names",box.checked?"1":"0")}catch{}model=null;refresh()})}
+// The year whose names the map shows: the campaign's own unless another is typed; the choice is kept in this browser.
+{const box=el("names-year"),KEY="evs-names-year",keep=x=>{try{x?globalThis.localStorage?.setItem(KEY,x):globalThis.localStorage?.removeItem(KEY)}catch{}};let was="";
+ try{was=globalThis.localStorage?.getItem(KEY)??(globalThis.localStorage?.getItem("evs-later-names")==="1"?"T.A. 3018":"");globalThis.localStorage?.removeItem("evs-later-names")}catch{}
+ const set=text=>{const year=M.readYear(text);was=year===null?"":M.inWords(year);box.value=was;keep(was);M.namesOf(year)};set(was);
+ box.addEventListener("change",()=>{const text=box.value;if(text.trim()&&M.readYear(text)===null){box.value=was;msg("Write a year such as S.A. 3429 or T.A. 3018. An empty box shows the names of the campaign's own year.");return}set(text);model=null;refresh();if(w)msg(was?"The map shows the names of "+was+". Borders and towns stay those of the campaign.":"The map shows the names of the campaign's own year.")})}
 for(const [m,label] of VIEWS){let b=button(label,()=>selectMapMode(m));b.setAttribute("aria-pressed",String(m===mode));el("modes").append(b)}mapViews();
 for(const key of Object.keys(workspaces))el("ws-"+key).addEventListener("click",()=>setWorkspace(key));
 el("ws-advanced").addEventListener("click",()=>{const on=!advanced;if(!on&&ADVANCED.includes(workspace))setWorkspace("command","command");showAdvanced(on);controls()});showAdvanced(advanced);
