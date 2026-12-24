@@ -439,12 +439,13 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   if(watchFood&&!allowShort&&!r.advanced&&!r.contact&&!r.spotted?.length&&/^Ration deficit/.test(r.stopReason??"")&&r.risk.length&&r.risk.every(x=>known.has(x.id)||fed(x.id)))r=advance(cur,{budget,allowShort:true});
   commands+=r.commands;
   monthly.push({turn:cur.state.turn,date:date(cur.state,cur.state.turn),advanced:r.advanced,results:r.results,dropped:r.dropped??[],issues:r.issues,stopReason:r.stopReason});
-  cur=r.next;
+  const from=cur;cur=r.next;
   // Defenders who give their own orders may shut the gates of their fortress instead of fighting.
   if(r.contact&&(event=pause?.(cur,r.contact.hex)??null))break;
   if(r.contact){let cls="";try{const e=encounter(cur,r.contact.hex);cls=e.classification?` ${e.classification.label}${e.classification.system?" ("+e.classification.system+")":""}: ${e.classification.explanation}`:" Needs a referee ruling: "+e.unresolved.join("; ")+"."}catch{}event={kind:"contact",hex:r.contact.hex,groups:r.contact.groups,text:"Hostile contact at "+r.contact.hex+"."+cls+" Resolve it on the battle desk."};break}
   if(r.settled){event={kind:"contact",hex:r.settled.hex,groups:r.settled.groups,text:"The last battle at "+r.settled.hex+" is over, but both sides are still there. Choose what happens next on the battle desk."};break}
-  if(!r.advanced&&r.spotted?.length&&r.commands&&r.spotted.every(x=>others?.(x.observer))){event=pause?.(cur)??rest();if(event)break;continue}
+  // What only sides nobody plays have spotted stops nothing, whether or not anyone moved before it.
+  if(!r.advanced&&r.spotted?.length&&(r.commands||cur!==from&&more++<20)&&r.spotted.every(x=>others?.(x.observer))){event=pause?.(cur)??rest();if(event)break;continue}
   if(!r.advanced&&r.spotted?.length){event={kind:"spotted",day:r.spottedDay,text:r.stopReason};break}
   if(!r.advanced&&watchFood&&/^Ration deficit/.test(r.stopReason??"")){event={kind:"shortage",ids:r.risk.map(x=>x.id).filter(id=>!known.has(id)&&!fed(id)),text:"Food would run out before the month ends."};break}
   // Supply for many armies can take more steps than one preview allows. What is done stands, and the month goes on from there.

@@ -1,0 +1,22 @@
+"use strict";
+// A new war told to the side being played: what a declaration brings, who called an enemy in, and leave to cross many lands.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","diplomacy_ui.js","report_text.js","campaign_command.js","logistics.js","campaign_play.js","suggest_diplomacy.js","suggest.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,D=E.module("./diplomacy.cjs"),R=root.EVSReport,w=E.order(E.open("p02f-v9"),{kind:"peace-terms",policy:"good-and-evil-2026-12-24",enabled:true,evidence:"test",reason:"test"}),ME="Mordor",ALLY="Khazad-dûm";let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const war=(x,a,b)=>E.order(x,{kind:"relation",a,b,relation:"hostile",evidence:"test",reason:"test"}),allow=(x,owner)=>E.order(x,{kind:"permission",actor:ME,owner,transit:true,supply:true,evidence:"test",reason:"test"});
+t("declaring war says what it brings and how it can end",()=>{
+ assert.equal(R.order(w,war(w,ME,"Northmen")),"Mordor and Northmen are at war.\nEach may then enter the other's land and attack its towns, but not draw food from its depots.\nThis war can end only if Northmen give in.");
+ assert.match(R.order(w,war(w,ME,ALLY)),/No peace can end this war\.$/)});
+t("leave to cross many lands is one sentence that names them all",()=>{
+ const lands=["Northmen","Dorwinion","Rhûn","Khand","Dunlending ancestors","Hostile Mountain Men"],x=lands.reduce(allow,w);
+ assert.equal(R.order(w,x),"Mordor may cross the land of Northmen, Dorwinion, Rhûn, Khand, Dunlendings and Mountain Men and use the supplies there.")});
+t("an enemy called in comes first, with who asked and the food lost",()=>{
+ const before=allow(w,ALLY),e={kind:"diplomacy",action:"negotiate",reason:"test",evidence:"test",a:"Eregion",b:ALLY,request:"join-war",opponent:ME,coercion:false,circumstances:[],method:"direct",dice:null,direct:"agreement",acceptCounteroffer:false,terms:"Join the war",level:0,expires:null,changedCircumstance:""};e.result=D.preview(before.state,e);
+ const next=E.order(before,e),text=R.run(before,{next,months:0,monthly:[],event:{kind:"war",foes:[[ALLY,ME]]},fights:["Rhûn beat Iron Hills."],to:"May S.A. 1694"},null).split("\n");
+ assert.equal(text[0],"Khazad-dûm is now at war with Mordor, called in by Eregion. Mordor can no longer draw food from its depots.");assert.equal(text[1],"Look to the towns within their reach, then continue.");
+ assert.equal(text.filter(x=>/Khazad-dûm/.test(x)).length,1)});
+t("what only sides nobody plays have spotted does not stop the campaign",()=>{
+ const P=root.EVSPlay,x=war(w,"Khazad-dûm","Lórinand"),seen=P.advance(x);assert.ok(seen.spotted.length&&!seen.commands);
+ const r=P.run(x,{maxMonths:1,idleMonth:true,others:f=>f!==ME});assert.equal(r.event.kind==="spotted",false);assert.equal(r.months,1);
+ assert.equal(P.run(x,{maxMonths:1,idleMonth:true}).event.kind,"spotted")});
+console.log(n+" new enemy checks passed");

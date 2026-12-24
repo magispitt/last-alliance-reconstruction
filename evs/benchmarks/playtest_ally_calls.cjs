@@ -27,7 +27,7 @@ const {chromium}=require("playwright"),path=require("node:path"),assert=require(
  await pg.click("#move-army");await pg.selectOption("#move-place","76,19");await pg.getByText("Attack and declare war on Eregion").click();
  if(await pg.locator("#move-teams").count())await pg.click("#move-teams");await pg.click("#move-go");
  await pg.waitForSelector("#preview-tray:not([hidden]), #move-fail",{timeout:60000});if(await pg.locator("#move-fail").count()){console.log("Forecast declined; marching this month: "+await pg.textContent("#move-fail p"));await pg.click("#move-now");await pg.waitForSelector("#preview-tray:not([hidden])")}
- assert.match(await box.textContent(),/Which allies of Eregion join the war against Dunlending ancestors\?/);const forecast=/forecast below/.test(await box.textContent());
+ assert.match(await box.textContent(),/Which allies of Eregion join the war against Dunlendings\?/);const forecast=/forecast below/.test(await box.textContent());
  await box.getByRole("button",{name:"All of them join"}).click();if(process.argv[3])await pg.screenshot({path:process.argv[3]});await pg.click("#confirm");
  assert.equal(await status("Khazad-dûm","Dunlending ancestors"),"At war");await pg.click("#advance");await pg.waitForFunction(()=>document.querySelector("#advance").getAttribute("aria-busy")==="false",null,{timeout:120000});
  console.log("Attack previewed "+(forecast?"with a forecast":"for this month")+"; Continue then said: "+await pg.textContent("#status"));

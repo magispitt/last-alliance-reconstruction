@@ -133,18 +133,19 @@ function create(panel,hooks){
   input("terms","Terms or notes (optional)",retained("terms")??"","text",holder);
   const show=btn("Show the result",()=>submit());show.id="dip-preview";holder.append(show);own.hidden=barred;body.append(own);
   const change=el("div",undefined,"command-actions-row"),relation=(text,to,why)=>{const x=btn(text,()=>preview({kind:"relation",reason:"Browser diplomacy",a,b,relation:to,evidence:"Referee: "+why}));x.id="dip-"+to;change.append(x)};
-  if(status!=="hostile")relation("Declare war on "+b,"hostile",a+" declares war on "+b);
+  if(status!=="hostile")relation("Declare war on "+realm(b),"hostile",a+" declares war on "+b);
   if(status==="allied"&&!v.agreements.some(x=>x.status==="active"&&x.type==="alliance"&&[x.a,x.b].includes(a)&&[x.a,x.b].includes(b)))relation("End the alliance","neutral",a+" ends its alliance with "+b);
   body.append(change);
   title();const watch=()=>{title();refreshOutcome()};for(const n of [...Object.values(fields),...checks.map(c=>c.input)]){n.addEventListener("input",watch);n.addEventListener("change",watch)}
-  renderProfiles();refreshOutcome();lock()
+  renderProfiles();renderRecord();refreshOutcome();lock()
  }
  function renderRecord(){
-  record.replaceChildren();if(!shown)return;const s=shown.state,v=D.view(s),live=v.agreements.filter(a=>a.status==="active"),fold=(title)=>{const d=el("details",undefined,"dip-fold");d.append(el("summary",title));record.append(d);return d};
+  record.replaceChildren();if(!shown)return;const s=shown.state,v=D.view(s),all=v.agreements.filter(a=>a.status==="active"),me=val("a"),live=all.filter(x=>x.a===me||x.b===me),rest=all.filter(x=>!live.includes(x)),fold=(title)=>{const d=el("details",undefined,"dip-fold");d.append(el("summary",title));record.append(d);return d};
   const name=a=>D.requests[a.type].label;
-  record.append(el("h3","Agreements made in play ("+live.length+")"));if(!live.length)record.append(el("p","None yet. Alliances and rights from the opening are in the list at the top.","subtle"));
-  for(const a of live.slice().reverse()){let p=el("section",undefined,"dip-agreement");p.append(el("strong",realm(a.a)+" and "+realm(a.b)+": "+(PROPOSALS.includes(a.type)?label(a.type):name(a)+" (a record only)")),el("p","Since "+when(s,a)+(a.terms.startsWith(PROPOSALS.includes(a.type)?label(a.type):"\0")?a.terms.slice(label(a.type).length).replace(/^, /," · "):" · "+a.terms)+(a.opponent&&!a.terms.includes(a.opponent)?" · against "+a.opponent:"")+(a.reviewDue?" · REVIEW DUE":"")));
-   const end=(text,breach)=>{const x=btn(text,()=>preview({kind:"diplomacy",action:"end",agreement:a.id,breach,reason:"Browser diplomacy: end",evidence:"Referee: "+(breach?"agreement broken":"agreement ended")}));x.className="dip-end";return x},row=el("div",undefined,"command-actions-row");row.append(end("End it",false),end("Break it (goodwill falls by 2)",true));p.append(row);record.append(p)}
+  record.append(el("h3",realm(me)+(realm(me).endsWith("s")?"'":"'s")+" agreements made in play ("+live.length+")"));if(!live.length)record.append(el("p","None yet. Alliances and rights from the opening are in the list at the top.","subtle"));
+  const draw=(list,into)=>{for(const a of list.slice().reverse()){let p=el("section",undefined,"dip-agreement");p.append(el("strong",realm(a.a)+" and "+realm(a.b)+": "+(PROPOSALS.includes(a.type)?label(a.type):name(a)+" (a record only)")),el("p","Since "+when(s,a)+(a.terms.startsWith(PROPOSALS.includes(a.type)?label(a.type):"\0")?a.terms.slice(label(a.type).length).replace(/^, /," · "):" · "+a.terms)+(a.opponent&&!a.terms.includes(a.opponent)?" · against "+a.opponent:"")+(a.reviewDue?" · REVIEW DUE":"")));
+   const end=(text,breach)=>{const x=btn(text,()=>preview({kind:"diplomacy",action:"end",agreement:a.id,breach,reason:"Browser diplomacy: end",evidence:"Referee: "+(breach?"agreement broken":"agreement ended")}));x.className="dip-end";return x},row=el("div",undefined,"command-actions-row");row.append(end("End it",false),end("Break it (goodwill falls by 2)",true));p.append(row);into.append(p)}};
+  draw(live,record);if(rest.length)draw(rest,fold("Agreements between other sides ("+rest.length+")"));
   const notable=D.reviews(s).filter(r=>r.kind!=="border");if(notable.length){const d=fold("Worth a look ("+notable.length+")");for(const r of notable.slice(0,40))d.append(el("p",r.text))}
   const g=fold("Change goodwill by ruling"),n=el("select"),why=el("input");n.id="dip-change";why.id="dip-evidence";why.placeholder="What happened";for(const x of [2,1,-1,-2]){const o=el("option",signed(x));o.value=String(x);n.append(o)}n.value="1";
   const post=btn("Change goodwill between the two factions above",()=>{if(!why.value.trim()){notice.textContent="Say what happened first.";return}preview({kind:"diplomacy",action:"incident",a:val("a"),b:val("b"),change:Number(n.value),reason:"Browser diplomacy: incident",evidence:why.value.trim()})});post.id="dip-incident";g.append(n,why,post);

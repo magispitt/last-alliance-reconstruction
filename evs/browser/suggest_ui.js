@@ -48,7 +48,9 @@ function create(host,ctx){
   const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row");c.append(node("strong",(several?x.faction+": ":"")+x.title),node("p",x.why));
   // Advice to hold on takes no order: the besiegers stay where they are.
   if(x.kind==="hold"){row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,"Skipped for this month: "+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));c.append(row);return c}
-  if(x.passage.length)c.append(node("p","Needs passage and supplies through "+x.passage.map(f=>root.EVSMapModel?.realm(f)??f).join(", ")+". Approving allows them as your ruling, after you confirm.","subtle"));
+  if(x.passage.length){const lands=x.passage.map(f=>root.EVSMapModel?.realm(f)??f).join(", "),ruling="Approving allows them as your ruling, after you confirm.";
+   if(x.passage.length<5)c.append(node("p","Needs passage and supplies through "+lands+". "+ruling,"subtle"));
+   else{const d=node("details",undefined,"subtle");d.append(node("summary","Needs passage and supplies through "+x.passage.length+" lands. "+ruling),node("p",lands+"."));c.append(d)}}
   if(x.kind==="talk")c.append(node("p","Approving rolls the dice and shows the answer before anything changes.","subtle"));
   row.append(btn("Approve",()=>{const a=G.approve(w,x,names());if(a.confirm)ctx.preview(a.next,a.summary);else ctx.replace(a.next,x.faction+": "+x.title,"Approved: "+x.title+". Continue carries it out.")},"primary"));
   if(!["take","walls","claim"].includes(x.kind))row.append(btn("Change",()=>x.kind==="talk"?ctx.talk(x):ctx.change(x.ids,x.to)));
