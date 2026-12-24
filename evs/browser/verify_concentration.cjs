@@ -43,7 +43,7 @@ t("with no known enemy near its towns only about a tenth stays; a known one near
 t("enemy armies camped side by side are weighed as one",()=>{
  const host=ids(F).slice(0,6),at=Object.fromEntries(host.map((id,i)=>[id,["80,18","80,17","81,17"][i%3]])),one=Object.fromEntries(host.slice(0,1).map(id=>[id,"80,18"]));
  const why=(at,size)=>list(seen(place(opening,at),"Eregion",at,size),"Eregion").find(x=>["defend","attack"].includes(x.kind))?.why??"";
- assert.match(why(one,"more than 36,000"),/about 54,000 men/);assert.match(why(at,"more than 36,000"),/about 162,000 men/)});
+ assert.match(why(one,"more than 36,000"),/about 54,000 men/);assert.match(why(at,"more than 36,000"),/about 152,000 men/)});
 
 const chain=["116,17","106,17","96,17","84,18"],cells=["79,18","80,18","80,17","81,17","79,19"],host=ids(F).slice(2),there=Object.fromEntries(host.map((id,i)=>[id,cells[i%5]])),beside=Object.fromEntries(ids("Eregion").map(id=>[id,"92,22"]));
 const front=seen(open(place(depots(opening,F,chain),{...there,...beside}),"Eregion",F),"Eregion",there,"more than 36,000");

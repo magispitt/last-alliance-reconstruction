@@ -12,7 +12,7 @@ const start=E.open("p02f-v5"),goal=start.state.sites.find(d=>d.owner===DWARVES&&
 let base=L.configure(start,{enabled:true,build:true});if(!base.state.trains)base=E.order(base,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,evidence:"joint offensive regression"});
 const talk=(w,f)=>G.list(G.hand(w,f,true),names,{all:true}).filter(x=>x.faction===f&&x.kind==="talk");
 t("a people too weak to attack alone and a larger one with troops to spare find each other, nobody else",()=>{
- const x=talk(base,ORCS)[0];assert.deepEqual([x.request,x.b],["alliance",FAR]);assert.match(x.why,/not strong enough to take .* by itself/);
+ const x=talk(base,ORCS)[0];assert.deepEqual([x.request,x.b],["alliance",FAR]);assert.match(x.why,/not strong enough to take .* alone/);
  const y=talk(base,FAR)[0];assert.equal(y.request,"alliance");assert.match(y.why,/larger and has troops to spare/);
  // When both follow their suggestions, only the larger one asks: its odds are better.
  assert.deepEqual(G.list(G.hand(G.hand(base,FAR,true),ORCS,true),names,{all:true}).filter(x=>x.kind==="talk").map(x=>x.faction),[FAR]);
