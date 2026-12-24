@@ -126,7 +126,7 @@ function brief(text){
  const held=/(?:^|\. ?)([^.]+?) held the field at ([^.]+)\./.exec(text),losses=[...text.matchAll(/(?:^|\. ?)([^.]+?) lost ([^.]*?) of ([\d,]+) soldiers?\b/g)];
  if(!/estimated, not played|^The computer fought/.test(text)||!held||losses.length!==2)return text;
  const total=x=>(x.match(/[\d,]+/g)??[]).reduce((n,y)=>n+Number(y.replaceAll(",","")),0),won=losses.find(x=>x[1]===held[1]),beaten=losses.find(x=>x!==won);if(!won)return text;
- return held[1]+(/Neither army broke/.test(text)?" held the field against ":" beat ")+beaten[1]+" at "+held[2]+". Killed, wounded or missing: "+[beaten,won].map(x=>x[1]+" "+count(total(x[2]))+" of "+x[3]).join(", ")+"."+(/^The computer/.test(text)?" (Lost Battles, played by the computer)":" (Warhammer fight, estimated, not played)")+(/ ([\d,]+ prisoners? of [^.]*freed[^.]*\.)/.exec(text)?.[0]??"");
+ return held[1]+(/Neither army broke/.test(text)?" held the field against ":" beat ")+beaten[1]+" at "+held[2]+". Killed, wounded or missing: "+[beaten,won].map(x=>x[1]+" "+count(total(x[2]))+" of "+x[3]).join(", ")+"."+(/^The computer/.test(text)?" (Lost Battles, played by the computer)":" (Warhammer fight, estimated, not played)");
 }
 // What Continue did, or why it stopped.
 function run(a,r,model){
