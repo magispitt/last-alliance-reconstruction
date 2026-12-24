@@ -23,15 +23,18 @@ t("a side played by hand gets the suggestions it would get if handed over, and s
  assert.ok(!G.list(G.skip(M,mine[0]),names,{of:["Mordor"]}).some(x=>x.key===mine[0].key))});
 t("every faction with an army can ask",()=>{for(const f of G.offered(base)){const w=play(f);assert.ok(G.list(w,names,{of:[f]}).every(x=>x.faction===f),f)}});
 // The panel, on a page that works nothing out by itself (no timer): the lists are prepared here.
-const host=new Elem("div");let w=M,army=null,ordered=[];
+const host=new Elem("div");let w=M,army=null,ordered=[],looked=0;
 const ui=root.EVSSuggestUI.create(host,{model:()=>({s:w.state,armyName:names.army,placeName:names.place}),selectedArmy:()=>army,message:m=>{if(m)throw Error(m)},status:()=>"",hidden:()=>false,busy:(m,f)=>f(),
- show:()=>{army=null;ui.update(w,false)},preview:next=>ordered.push(next),replace:next=>ordered.push(next)});
+ show:()=>{army=null;ui.update(w,false)},preview:next=>{looked++;ordered.push(next)},replace:next=>ordered.push(next)});
 const find=id=>all(host).find(x=>x.id===id),button=text=>all(host).find(x=>x.tag==="button"&&x.textContent===text),see=()=>{ui.update(w,false);ui.update(w,false)};
 t("the panel offers it, lists nothing before it is asked, and approves one order at a time",()=>{
  see();assert.ok(find("suggest-mine"));assert.ok(!find("own-suggestions").textContent.includes(told[0].title));
  find("suggest-mine").click();const own=find("own-suggestions");assert.match(own.textContent,/Suggestions for Mordor/);for(const x of told)assert.ok(own.textContent.includes(x.title));
  assert.deepEqual(ordered,[]);all(own).find(x=>x.textContent==="Approve").click();assert.equal(ordered.length,1);assert.ok(C.data(ordered[0]).operations.length);
  button("Hide").click();assert.ok(find("suggest-mine"))});
+t("approving all of them acts at once, unless passage or an answer needs a look first",()=>{
+ see();find("suggest-mine").click();const rows=told.filter(x=>x.kind!=="hold");assert.ok(rows.length>1);const asks=rows.some(x=>x.passage.length||x.kind==="talk"),was=ordered.length;looked=0;
+ find("suggest-mine-all").click();assert.equal(ordered.length,was+1);assert.equal(looked,asks?1:0);assert.deepEqual(C.data(ordered.at(-1)).operations,C.data(G.approveAll(w,names,rows).next).operations);button("Hide").click()});
 t("with one of your armies selected it is one line; with another side's army it is not there",()=>{
  army=w.state.groups.find(g=>g.owner==="Mordor").id;see();assert.ok(find("suggest-mine"));find("suggest-mine").click();assert.equal(army,null);assert.match(find("own-suggestions").textContent,/Suggestions for Mordor/);
  army=w.state.groups.find(g=>g.owner==="Mordor").id;see();assert.match(find("own-suggestions").textContent,/for your side\. See/);

@@ -164,7 +164,7 @@ function create(host,ctx){
  }
  function armyRow(g,here=false){
   const o=opOf(g.id),st=mdl()?.armySupply?.(g.id),b=btn("",()=>ctx.select({type:"army",id:g.id}),"row-link");b.disabled=false;
-  return append(b,node("span",nameOf(g.id)),node("span",fmt(readyOf(g.id))+" ready · "+(o?"to "+goalOf(o):here?"no orders":placeOf(g.hex))+(st&&["low","out"].includes(st.level)?" · "+({low:"food running low",out:"short of food"})[st.level]:"")))
+  return append(b,node("span",nameOf(g.id)),node("span",fmt(readyOf(g.id))+" ready · "+(o&&!(o.target.type==="hex"&&o.target.id===g.hex)?(here?"":"at "+placeOf(g.hex)+", ")+"to "+goalOf(o):here?"no orders":"at "+placeOf(g.hex))+(st&&["low","out"].includes(st.level)?" · "+({low:"food running low",out:"short of food"})[st.level]:"")))
  }
  function armyCard(s){
   const id=ctx.selectedArmy?.(),g=s.groups.find(x=>x.id===id),box=node("section",undefined,"command-editor army-card");box.id="army-card";
@@ -245,7 +245,8 @@ function create(host,ctx){
   const now=s.turn*s.rules.monthDays+(w.recon?.cursor??0),hostile=(a,b)=>s.relations.some(r=>(r.a===a&&r.b===b||r.a===b&&r.b===a)&&r.kind==="hostile");
   // Factions that suggest their own orders look after their own armies.
   const theirs=new Set(root.EVSSuggest?.handed(w)??[]),sighted=[];for(const [f,known] of Object.entries(w.recon?.intel??{}))if(!theirs.has(f))for(const [id,x] of Object.entries(known))if(hostile(f,x.owner)&&now-x.abs<=7&&s.groups.some(g=>g.id===id))sighted.push(f+" sees "+(x.level>=2?nameOf(id):"a force of "+x.owner));
-  const hungry=mdl()?.armySupply?s.groups.filter(g=>!theirs.has(g.owner)&&mdl().armySupply(g.id)?.level==="out"):[];
+  // An army that already went hungry last month is under Alerts, and one falling back to food is seen to.
+  const seeking=root.EVSPlay?.toFood(w)??new Set(),hungry=mdl()?.armySupply?s.groups.filter(g=>!theirs.has(g.owner)&&!(g.lastSupply?.deficit>0)&&!seeking.has(g.id)&&mdl().armySupply(g.id)?.level==="out"):[];
   // An army standing in an enemy settlement it can take or besiege, unless it is only passing through.
   let claim=null;const hexes=new Set(s.sites.map(d=>d.hex));for(const g of s.groups)if(!claim&&!theirs.has(g.owner)&&hexes.has(g.hex)&&S.present(s,g)){const o=opOf(g.id);if(o&&!(o.target.type==="hex"&&o.target.id===g.hex))continue;const z=seizure(g);if(z?.next)claim={g,z}}
   let stage,text,action=null,second=null;

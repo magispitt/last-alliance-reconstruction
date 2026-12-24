@@ -11,6 +11,9 @@ t("only the hunger of armies the player runs stops the campaign",()=>{
  // Every store and pack is empty, so the first month brings hunger.
  const w=E.open("p02f-v4"),held=[...w.state.sites,...w.state.groups].reduce((n,x)=>n+x.stock,0),base={...w,state:{...w.state,food:{...w.state.food,discarded:w.state.food.discarded+held},sites:w.state.sites.map(d=>({...d,stock:0})),groups:w.state.groups.map(g=>({...g,stock:0}))}};
  const r=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true});assert.ok(r.event.kind==="shortage"||r.months===0,"the fixture must reach a shortage, got "+r.event.kind);
+ // Told once, the same armies don't stop it again, and the event names only those it hasn't told of.
+ assert.ok(r.event.ids.length);const again=P.run(r.next,{maxMonths:1,watchFood:true,idleMonth:true,told:id=>r.event.ids.includes(id)});assert.equal(again.months,1);assert.notEqual(again.event.kind,"shortage");
+ const rest=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true,told:id=>id!==r.event.ids[0]});assert.deepEqual(rest.event.ids,[r.event.ids[0]]);
  const all=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true,others:()=>true});assert.equal(all.months,1);assert.notEqual(all.event.kind,"shortage");
  const none=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true,others:()=>false});assert.equal(none.event.kind,r.event.kind);assert.equal(none.months,r.months)});
 const C=root.EVSCommand,evidence="regression",at=(w,moves)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>moves[g.id]?{...g,hex:moves[g.id]}:g)}});
@@ -21,10 +24,10 @@ t("a march ordered by hand may stop on open enemy land",()=>{
 t("armies that join an attack from elsewhere wait for each other, and the mark survives a save",()=>{
  const w=E.open("p02f-v5"),ids=w.state.groups.filter(g=>g.owner==="Eregion").map(g=>g.id),x=C.add(w,{name:"Attack",kind:"attack",ids,target:{type:"hex",id:"66,31"},radius:0,autoLoad:true,together:true});
  assert.equal(E.resume(E.save(x)).command.operations[0].together,true);assert.throws(()=>C.add(w,{name:"March",kind:"reinforce",ids,target:{type:"hex",id:"66,31"},radius:0,together:true}))});
-t("playing a side, the report counts the marches of the others",()=>{
+t("playing a side, the report leaves out the marches of the others",()=>{
  const G=root.EVSSuggest,w=E.open("p02f-v5"),r=f=>({next:E.order(w,{kind:"march",group:f.id,transportEvidence:evidence,path:[w.state.hexes.find(h=>C.distance(h.id,f.hex)===1&&h.owner===f.owner&&w.state.rules.terrainCost[h.terrain]!=null).id]}),event:{kind:"limit"},months:1,monthly:[],to:"April"});
  const one=f=>w.state.groups.find(g=>g.owner===f&&w.state.hexes.some(h=>C.distance(h.id,g.hex)===1&&h.owner===f&&w.state.rules.terrainCost[h.terrain]!=null)),played=x=>({...x,next:G.hand(x.next,G.offered(w).filter(f=>f!=="Eregion"),true)});
- assert.match(R.run(w,played(r(one("Mordor")))),/1 army of the other sides marched/);assert.match(R.run(w,played(r(one("Eregion")))),/Eregion army \d marched to/);assert.match(R.run(w,r(one("Mordor"))),/Mordor army \d+ marched to/)});
+ assert.doesNotMatch(R.run(w,played(r(one("Mordor")))),/marched/);assert.match(R.run(w,played(r(one("Eregion")))),/Eregion army \d marched to/);assert.match(R.run(w,r(one("Mordor"))),/Mordor army \d+ marched to/)});
 t("playing a side, an enemy it has seen marching up beside it is named",()=>{
  const G=root.EVSSuggest;let w=E.order(E.open("p02f-v5"),{kind:"relation",a:"Mordor",b:"Eregion",relation:"hostile",evidence});const foe=w.state.groups.find(g=>g.owner==="Mordor"),own=w.state.groups.find(g=>g.owner==="Eregion");
  const near=w.state.hexes.find(h=>C.distance(h.id,own.hex)===2&&w.state.rules.terrainCost[h.terrain]!=null&&!w.state.groups.some(g=>g.hex===h.id)).id,end=intel=>{const x=G.hand(at(w,{[foe.id]:near}),G.offered(w).filter(f=>f!=="Eregion"),true);return {...x,recon:{...x.recon,intel:intel?{Eregion:{[foe.id]:{where:{hex:near}}}}:{}}}};
