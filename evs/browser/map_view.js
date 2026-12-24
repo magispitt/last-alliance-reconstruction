@@ -85,7 +85,7 @@ function create(canvas,onSelect,onViewport,onContext){
     for(const [name,q,r,n] of model.mapData.labels)if(n>900)label(M.shortName[name]??name,q,r,11)
    }
   }else if(k<13){
-   const anchors=[["home-20","Lindon"],["home-06","Eregion"],["home-18","Khazad-dûm"],["home-27","Mordor"],["home-09","Greenwood"],["home-15","Iron Hills"],["home-37","Rhûn"],["home-17","Khand"],["home-11","Near Harad"],["home-13","Far Harad"],["home-04","Dorwinion"],["home-00","Blue Mountains"]];
+   const anchors=root.EVS.module("./starts.cjs").of(model.s)?.anchors??[];
    for(const [id,label] of anchors){let d=model.sites.get(id),h=d&&model.hexes.get(d.hex);if(h){let p=M.screen(v,h);if(visible(p))text(label,p.x+8,p.y-11)}}
   }
   for(let i=1;i<planned.length;i++)line(planned[i-1],planned[i],"#192426",5.5);
