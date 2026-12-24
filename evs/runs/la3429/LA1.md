@@ -40,3 +40,16 @@ Enedwaith and southern Greenwood adjustments transfer the proportion attributabl
 ## 4. Imladris: Elves are not Men
 
 Tolkien's *Unfinished Tales*, History of Galadriel and Celeborn, and *Lord of the Rings*, Appendix B, SA1697 (read through Tolkien Gateway's [Sack of Eregion](https://tolkiengateway.net/wiki/Sack_of_Eregion), [SA1697](https://tolkiengateway.net/wiki/Second_Age_1697) and [Eriador](https://tolkiengateway.net/wiki/Eriador)) identify Elrond's Eregion refugees and a separate route through Khazad-dûm toward Lórinand. No numbers are supplied. The limited identifiable proxy pool is 122,515 Eregion-origin residents in Imladris plus 191,198 in ruined Eregion (not all Eregion-origin cohorts elsewhere). Separate Imladris's 114,540 human-origin residents and cap those at the same sparse density. The low/middle/high **guesses** use refugee survival 2.50/4.81, midpoint to 100%, 100%; and Imladris share 25%, 50%, 75% of those survivors. These are intentionally broad sensitivity parameters, not Elven growth or mortality rates. The survivors not assigned to Imladris go to Lórinand; any loss is explicitly an unlocated balance, not a proven death. The proposal does not silently count the same Eregion residents twice. Refugee ethnicity and total are the weakest inputs; other Eregion-origin cohorts outside the two focal regions remain unverified.
+
+## 5. Output and food
+
+Middle estimates preserve the destination region's exact baseline tGVE per resident, rather than treating military SP as literal farming. Formula: output × 2.25% / 0.00085, floor yearly and divide by 12, floor monthly. LA1 pools each people before eventual depot-level rounding (no catchments created). All regional output and yearly/monthly SP ranges are in `people.json`.
+
+| People | Middle tGVE/yr (rounded) | Monthly SP | Working personnel ×30 | Before animal/other costs |
+|---|---:|---:|---:|---:|
+| Gondor | 15,287,524 | 33,722,479 | 2,827,860 | 30,894,619 |
+| Arnor | 9,885,648 | 21,806,577 | 2,067,720 | 19,738,857 |
+| Umbar | 4,487,214 | 9,898,267 | 423,750 | 9,474,517 |
+| Imladris | 260,525 | 574,687 | 217,170 | 357,517 |
+
+An animal adds 60 SP/month; no 3429 animal quantities are approved yet, so the comparison is a personnel-only lower bound, not a physical supply guarantee. The remaining SP could at most feed 514,910 / 328,980 / 157,908 / 5,958 animals respectively if nothing else used it. Construction, upkeep, freight, carried food, storage, and lawful routes are later work. The builder and verifier run in under a minute without packages. Verified exact original register totals and every land hex once; all three proposed population totals equal the original plus respectively −10,914,032.545888, −1,988,959.046696, and +9,248,981.420315 unlocated net demographic balances. Internal transfers cancel exactly. These balances are explicitly uncertain, not a disappearance of people without account. All output arithmetic and marks verified.

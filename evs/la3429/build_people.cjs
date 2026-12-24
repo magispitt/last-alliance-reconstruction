@@ -25,5 +25,21 @@ function baseline(){
  assert.equal(groups.reduce((n,r)=>n+Math.round(r.baseline.residents*SCALE),0),total.p);assert.equal(groups.reduce((n,r)=>n+Math.round(r.baseline.outputTgve*SCALE),0),total.v);
  return {schema:"LA3429-people-v1",date:"March S.A. 3429",status:"DRAFT, territorial 1693 register diagnostic, not adopted",inputs:{registerSHA256:sha(regFile),politicalMapSHA256:sha(mapPath),mapHelperSHA256:sha(helper),harondor:"Harondor Men"},method:{mark:"derived",reason:"Exact micro-unit sums; SP=floor(floor(tGVE*450/17)/12), indicative pooled issue, before separate depot rounding; no new depots or rights.",source:"BRIEF.md §5; P01R approved allocation",rate:0.0225,tgvePerSP:0.00085},totals:{hexes:index.size,registerHexes:registered.size,cohortRows:lines.length,residents:unit(total.p),outputTgve:unit(total.v),mark:"derived",source,reason:"All register rows joined; one mapped region for each land hex."},peoples:groups,regions:out};
 }
-if(require.main===module){const b=baseline();if(process.argv.includes("--baseline"))process.stdout.write(JSON.stringify(b)+"\n");else{for(const p of b.peoples)console.log(p.people,p.hexCount,p.baseline.residents,p.baseline.outputTgve,p.baseline.supplyPoints.monthly);console.log(b.totals)}}
-module.exports={baseline,SCALE,sp};
+// The scenario output preserves each destination's own baseline tGVE/person.
+function proposal(b=baseline()){
+ const plan=require("./population_plan.cjs"),{keys,U}=plan,scenarios=keys.map((_,i)=>plan.scenario(b,i));
+ const range=ns=>({low:Math.min(...ns),middle:ns[1],high:Math.max(...ns)});
+ const ratio=(x,y,z)=>{assert(y>0,"unresolved zero-population rate");return Number((BigInt(x)*BigInt(z)+BigInt(y)/2n)/BigInt(y))};
+ const make=(ps,vs)=>({residents:range(ps.map(unit)),outputTgve:range(vs.map(unit)),monthlySupplyPoints:range(vs.map(v=>sp(v).monthly)),yearlySupplyPoints:range(vs.map(v=>sp(v).yearly)),scenarioValues:Object.fromEntries(keys.map((key,i)=>[key,{residents:unit(ps[i]),outputTgve:unit(vs[i]),monthlySupplyPoints:sp(vs[i]).monthly,yearlySupplyPoints:sp(vs[i]).yearly}]))});
+ const regions=b.regions.map(r=>{
+  const ps=scenarios.map(s=>s.p.get(r.id)),baseP=U(r.baseline.residents),baseV=U(r.baseline.outputTgve),vs=ps.map(n=>ratio(baseV,baseP,n));
+  const [mark,source,reason]=plan.regionEvidence[r.id]||["guess","carry",plan.evidence.carry.reason];
+  return {...r,...make(ps,vs),outputPerResidentTgve:baseV/baseP,mark,source,reason,...(r.id==="imladris"?{ethnicity:{elves:range(scenarios.map(s=>unit(s.imladrisEthnicity.elves))),men:range(scenarios.map(s=>unit(s.imladrisEthnicity.men))),mark:"guess",source:"refugees, refugeeScenario, thin",reason:"Source-group proxies and explicit refugee sensitivity, not census."}}:{})};
+ });
+ const sum=(rs,key,field)=>rs.reduce((a,r)=>a+U(r.scenarioValues[key][field]),0);
+ const aggregate=rs=>make(keys.map(k=>sum(rs,k,"residents")),keys.map(k=>sum(rs,k,"outputTgve")));
+ const peoples=b.peoples.map(p=>({...p,...aggregate(regions.filter(r=>r.people===p.people)),mark:"derived",source:"Disjoint regional scenario sums; see each region's evidence.",reason:"Pooled sum, not racial census; range is min/max of joint scenarios, not the sum of independent extrema."}));
+ return {...b,status:"DRAFT, proposed 3429 demographic scenarios; no adopted opening or working army change",method:{...b.method,outputMark:"derived",outputReason:"Each region's baseline tGVE/resident multiplied by scenario residents, rounded to nearest micro-tGVE; destination rate applies to all arrivals. No new productivity coefficient. Pooled national SP before future per-depot rounding; no depot allocation in LA1.",rangeReason:"Three joint scenarios named low/middle/high by parameter rank; each row shows min/middle/max across them. Migration recipients can have reversed extrema; sum scenarioValues, not independent extrema.",age:"No unsupported compounded growth over 1693–3429; explicit balances for population differences."},evidence:plan.evidence,peoples,regions,proposalTotals:{...aggregate(regions),mark:"derived",source:"All disjoint regions and scenario ledgers",reason:"Baseline plus net external demographic balances; internal transfers cancel."},demographicLedgers:Object.fromEntries(keys.map((key,i)=>[key,scenarios[i].ledger]))};
+}
+module.exports={baseline,proposal,SCALE,sp};
+if(require.main===module){const b=baseline();if(process.argv.includes("--baseline"))process.stdout.write(JSON.stringify(b)+"\n");else{const p=proposal(b);const file=path.join(__dirname,"people.json");fs.writeFileSync(file,JSON.stringify(p)+"\n");console.log("Wrote",file,p.totals);for(const row of p.peoples)console.log(row.people,row.residents,row.outputTgve.middle,row.monthlySupplyPoints.middle)}}
