@@ -127,7 +127,7 @@ function besiegers(w){
  return out}
 function enemies(w,faction,days=POLICY.reportDays,lost=false){
  const s=w.state,out=new Map(),walls=new Set(s.sieges.filter(z=>z.status==="active").map(z=>by(s.sites,z.site).hex)),stand=new Set(s.groups.filter(g=>!walls.has(g.hex)&&rel(s,faction,g.owner)==="allied"&&S().present(s,g)).map(g=>g.hex));
- const heard=besiegers(w).filter(x=>x.age<=days&&rel(s,faction,x.owner)==="hostile"&&x.told.some(f=>f&&f!==faction&&rel(s,faction,f)==="allied"));
+ const heard=besiegers(w).filter(x=>x.age<=days&&rel(s,faction,x.owner)==="hostile"&&x.told.some(f=>f&&(f===faction||rel(s,faction,f)==="allied")));
  for(const x of R().reports(w,faction)){if(rel(s,faction,x.owner)!=="hostile"||x.ageDays>days||!by(s.groups,x.id))continue; // merged or destroyed since
 
   if(heard.some(y=>y.ids.includes(x.id)&&x.ageDays>=y.age))continue;const hex=x.where.hex??x.where.estimate??x.where.near,k=x.owner+"|"+hex;if(stand.has(hex)!==lost)continue; // its own or allied troops stand there now, so the report is out of date
@@ -508,7 +508,7 @@ function build(w,faction,names){
   const hex=z.site.hex,f=enemies(w,faction).find(f=>f.hex===hex&&f.owner===z.siege.attacker);if(!f||out.some(x=>x.kind==="attack"&&x.to===hex))continue;
   const need=f.might*ground(w,hex).k,going=a=>a.op?.kind==="attack"&&a.op.target.id===hex,{keep}=staying(hex),can=[];if(all.some(going))continue;
   for(const st of stacks(idle().filter(a=>!keep.has(a.id)&&!a.hard&&a.might>0))){const r=way(s,faction,st.hex,hex);if(r&&r.route.cost<=POLICY.reliefDays)can.push({st,r})}
-  if(!can.length)continue;
+  if(!can.length){if(z.site.owner===faction)out.push({kind:"hold",key:"besieged:"+hex,faction,ids:[],passage:[],to:hex,title:names.place(hex)+" can't be relieved now",why:cap(people(f.people))+" of "+f.owner+" besiege "+names.place(hex)+", which has food for about "+z.days+" days. None of your armies that could be spared is within "+POLICY.reliefDays+" days' march."});continue}
   const own=can.flatMap(x=>x.st.armies),garrison=within(hex),name=RALLY+names.place(hex),allies=friends.filter(a=>a.might>0&&rel(s,a.g.owner,z.siege.attacker)==="hostile"),coming=allies.filter(going),gathering=allies.filter(a=>a.op?.name.startsWith(name)),lone=a=>homes.some(d=>d.hex===a.hex&&d.owner===a.g.owner)&&!friends.some(b=>b!==a&&b.hex===a.hex&&b.g.owner===a.g.owner),spare=allies.filter(a=>!a.op&&!lone(a)&&near(a.hex,hex)<=POLICY.raidHexes); // the only army in a town of its own stays there
   const whose=xs=>[...new Set(xs.map(a=>a.g.owner))].join(" and "),sure=power([...own,...coming,...garrison]),together=sure+power([...gathering,...spare])*(1-POLICY.guardShare),them=t=>odds(t).replace("its favour","their favour").replace("against it","against them");
   const rally=homes.filter(d=>d.hex!==hex&&held.has(d.hex)&&near(d.hex,hex)>2&&near(d.hex,hex)<=POLICY.raidHexes&&safe(d.hex)).sort((a,b)=>near(a.hex,hex)-near(b.hex,hex)||a.id.localeCompare(b.id))[0],at=a=>!!rally&&near(a.hex,rally.hex)<=2;

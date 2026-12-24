@@ -48,4 +48,10 @@ t("allies who march on the same place meet the enemy in one battle",()=>{
  for(const [i,ids] of [lindon.slice(-4),field].entries())x=C.add(x,{name:"March to the relief of "+HEX,kind:"attack",ids,target:{type:"hex",id:HEX},radius:0,autoLoad:true,suggested:true});
  const r=C.execute(x,null,null,{stopOnContact:true});assert.equal(r.contact?.hex,HEX);const at=id=>r.next.state.groups.find(g=>g.id===id).hex;
  for(const id of [...lindon.slice(-4),...field])assert.equal(at(id),HEX,id+" was left behind")});
+t("Mordor's side gets the same: its ally marches to the relief of its fortress, and it hears of the siege itself",()=>{
+ const M="126,13",rhun=mine("Rhûn");let x=E.order(w,{kind:"relation",a:"Rhûn",b:"Mordor",relation:"allied",evidence:"relief test"});for(const b of ["Lindon","Eregion"])x=E.order(x,{kind:"relation",a:"Rhûn",b,relation:"hostile",evidence:"relief test"});
+ x=hand(put(put(x,mordor,"151,4"),mordor.slice(0,1),M),"Mordor");x=put(x,lindon,M);x=G.approve(x,walls(x,"Mordor"),names).next;
+ const seen=(n,foes)=>{let z=put(put(x,rhun.slice(0,n),"143,6"),lindon.slice(foes),"13,27");z={...z,state:{...z.state,sieges:z.state.sieges.map(q=>({...q,groups:q.groups.filter(id=>!lindon.slice(foes).includes(id))}))}};return G.list(hand(z,"Rhûn","Mordor"),names,{advice:true})};
+ const all=seen(24,2),few=seen(4,10);assert.equal(all.find(r=>r.faction==="Rhûn"&&r.key==="relief:"+M)?.kind,"offensive",JSON.stringify(all.map(r=>r.key)));
+ assert.equal(few.find(r=>r.faction==="Rhûn"&&r.to===M)?.kind,"hold");assert.match(few.find(r=>r.faction==="Mordor"&&r.to===M)?.why,/None of your armies .* within 75 days/)});
 console.log(n+" checks passed");
