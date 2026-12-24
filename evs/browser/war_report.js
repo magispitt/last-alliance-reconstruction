@@ -43,7 +43,7 @@ function battles(s){
  const cohort=new Map(s.roster.cohorts.map(c=>[c.id,c])),record=new Map(s.roster.battles.map(b=>[b.id,b])),step=new Map(s.events.flatMap((e,i)=>e.kind==="settle"?[[e.battleId,i]]:[])),fell=new Map();
  for(const l of s.roster.lots)if(l.battleId&&LOST.includes(l.status)&&cohort.get(l.cohortId).domain==="personnel"){const k=l.battleId+"|"+l.owner;fell.set(k,(fell.get(k)??0)+l.quantity)}
  return s.engagements.filter(x=>x.status==="settled").map(x=>{const b=record.get(x.id),rows=b.settlement?.components?.filter(c=>c.domain==="personnel");
-  return {kind:"battle",id:x.id,system:b.manifest.scopes.find(y=>y.id==="main")?.system??null,fought:b.sides.map((fs,i)=>rows?sum(rows.filter(c=>c.side===i&&c.scope!=="reserve"),c=>sum(Object.values(c.counts),n=>n)):0),step:step.get(x.id)??0,turn:Math.floor(b.manifest.day/s.rules.monthDays),hex:x.hex,sides:b.sides,won:x.field??null,lost:b.sides.map((fs,i)=>rows?sum(rows.filter(c=>c.side===i),c=>sum(LOST,k=>c.counts[k]??0)):sum(fs,f=>fell.get(x.id+"|"+f)??0))}});
+  return {kind:"battle",id:x.id,system:b.manifest.scopes?.find(y=>y.id==="main")?.system??null,fought:b.sides.map((fs,i)=>rows?sum(rows.filter(c=>c.side===i&&c.scope!=="reserve"),c=>sum(Object.values(c.counts),n=>n)):0),step:step.get(x.id)??0,turn:Math.floor(b.manifest.day/s.rules.monthDays),hex:x.hex,sides:b.sides,won:x.field??null,lost:b.sides.map((fs,i)=>rows?sum(rows.filter(c=>c.side===i),c=>sum(LOST,k=>c.counts[k]??0)):sum(fs,f=>fell.get(x.id+"|"+f)??0))}});
 }
 function build(s){
  const since=began(s),near=new Map(),from=new Map();
