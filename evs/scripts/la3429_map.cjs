@@ -46,6 +46,7 @@ const REGIONS=[
  ["orc-mountains","Northern Misty Mountains, Gundabad and Grey Mountains","Mountain Orcs","reading",0,"Orcs took Gundabad soon after 1697, held it long and infested the Grey Mountains ("+PM+")"+TG+". That they still held it in 3429 is a reading. The Orcs called after the Iron Hills in the 1693 game are counted here."],
  ["east-grey-mountains","Eastern Grey Mountains","Northern Longbeards","guess",1,"A last home for the Longbeards driven from Gundabad."],
  ["iron-hills","Iron Hills","Iron Hills","reading",0,"Dwarves of the Iron Hills ("+PM+"). The outline is that of the 1693 game."],
+ ["erebor","Erebor, the mountain","Iron Hills","reading",1,"Erebor belonged to the Longbeards from at least the early Second Age ("+PM+")"+TG+". Its city came only in T.A. 1999. Giving it to the Iron Hills, the nearest Longbeards, is a reading."],
  ["lorinand","Lórinand","Lórinand","source",0,"Amdír's people between the mountains and the Great River. "+UT+TG],
  ["celebrant","Field of Celebrant","Lórinand","reading",1,"Between the Celebrant and the Limlight, next to the forest."],
  ["south-greenwood","Greenwood south of the Dwarf-road","Lórinand","reading",1,"Early in the age Lórinand \"extended into the forests on both sides of the Great River, including the region where afterwards was Dol Guldur\" ("+UT+", The History of Galadriel and Celeborn). Oropher held it later and had moved north by the end of the age. That Lórinand took it back is a reading, chosen by Angus, 2026-12-24."],
@@ -69,6 +70,7 @@ const SOURCED=[["lindon","arnor"],["arnor","imladris"],["arnor","eregion"],["arn
  ["greenwood","south-greenwood"],["greenwood","vales"]];
 // Regions whose holder is still open. The first is the one drawn, and the one in REGIONS.
 const CHOICES={harondor:{region:"harondor",holders:["Gondor","Harondor Men"]}};
+const EREBOR=["136,-41","137,-42"]; // the two mountain hexes
 const ISLAND=["water","outside"];
 // Rivers are in map units; a hex centre is at x=1.5q, y=sqrt(3)(r+q/2). "row" below is r+q/2, "q" the column.
 function regions(map,hydro){
@@ -96,6 +98,7 @@ function regions(map,hydro){
  const ids=map.cells.map(([q,r,,t,,a])=>{
   if(ISLAND.includes(map.terrains[t]))return null;const was=map.names[a];if(!was)return null;
   const row=r+q/2;
+  if(EREBOR.includes(q+","+r))return "erebor";
   if(dist(q,r,82,24)<=2&&was!=="Fangorn Ents")return "calenardhon"; // Isengard
   switch(was){
    case "Lindon":return q>lune(row)?"arnor":row<41.5||q<30&&row<43.5?"lindon":"harlindon";
@@ -126,7 +129,7 @@ function regions(map,hydro){
  const pos=new Map(map.cells.map((c,i)=>[c[0]+","+c[1],i])),around=i=>[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]].map(([a,b])=>pos.get((map.cells[i][0]+a)+","+(map.cells[i][1]+b))).filter(j=>j!==undefined&&ids[j]);
  const seen=new Set();
  ids.forEach((id,i)=>{if(!id||seen.has(i))return;const part=[i];seen.add(i);for(const x of part)for(const j of around(x))if(ids[j]===id&&!seen.has(j)){seen.add(j);part.push(j)}
-  if(part.length>2)return;const n={};for(const x of part)for(const j of around(x))if(ids[j]!==id)n[ids[j]]=(n[ids[j]]??0)+1;const best=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];if(best)for(const x of part)ids[x]=best[0]});
+  if(part.length>2||id==="erebor")return;const n={};for(const x of part)for(const j of around(x))if(ids[j]!==id)n[ids[j]]=(n[ids[j]]??0)+1;const best=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];if(best)for(const x of part)ids[x]=best[0]});
  return ids
 }
 function build(){
