@@ -21,7 +21,10 @@ function create(host,ctx){
  }
  // Who suggests orders: every faction but the one played, or any choice of them.
  const changeTo=fs=>{const was=G.handed(w),off=was.filter(f=>!fs.includes(f)),on=fs.filter(f=>!was.includes(f));let next=w;if(off.length)next=G.hand(next,off,false);if(on.length)next=G.hand(next,on,true);
-  const own=G.offered(w).filter(f=>!fs.includes(f)),text=!fs.length?"You play every side again. Orders already approved stay in force.":(own.length?"You play "+title(own)+". The other sides suggest":"Every side suggests")+(unasked()&&own.length?" and carry out their orders each month without asking.":" orders each month, for you to approve, change or skip.");ctx.replace(next,on.length?"Hand over "+title(on):"Take back "+title(off),text)};
+  const own=G.offered(w).filter(f=>!fs.includes(f)),text=!fs.length?"You play every side again. Orders already approved stay in force.":(own.length?"You play "+title(own)+standing(own)+". The other sides suggest":"Every side suggests")+(unasked()&&own.length?" and carry out their orders each month without asking.":" orders each month, for you to approve, change or skip.");ctx.replace(next,on.length?"Hand over "+title(on):"Take back "+title(off),text)};
+ // At the outset a player should know which war they are in, and with whom.
+ const standing=own=>{if(own.length!==1)return "";const D=root.EVS.module("./diplomacy.cjs"),s=w.state,active=f=>s.sites.some(d=>d.owner===f&&(d.production??0)>0),of=k=>s.factions.filter(f=>f!==own[0]&&active(f)&&D.political(s,own[0],f)===k).map(root.EVSMapModel.realm),war=of("hostile"),with_=of("allied"),say=a=>a.length>4?a.length+" peoples":a.join(", ").replace(/, ([^,]*)$/," and $1");
+  return (war.length?", at war with "+say(war):", at peace")+(with_.length?" and allied with "+say(with_):"")};
  const title=fs=>fs.length===G.offered(w).length?"every faction":fs.length>3?fs.length+" factions":fs.join(", "),big=s=>s[0].toUpperCase()+s.slice(1);
  const said=key=>key===KEY?(unasked()?"The other sides now carry out their orders each month without asking.":"The other sides now ask you to approve their orders."):estimates()?"Battles between the other sides no longer stop the campaign.":"The campaign now stops at every battle.";
  // The common choice in one step: the side you play, with every other side suggesting its own orders.

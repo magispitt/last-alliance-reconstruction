@@ -104,7 +104,7 @@ ok("ordinary month preview and commit keep Advanced off",ids["ws-management"].hi
  const rule=async(request,why)=>{await ds("method","direct");await ds("request",request);await ds("direct","agreement");if(why)df("changedCircumstance",why);await dp();await commit()};
  ids["confirm-orders"].checked=false;await press("hostile");ok("declaring war always asks first",!ids.confirm.disabled&&D.political((await exported()).state,"Lindon","Khand")==="neutral");ids["confirm-orders"].checked=true;await commit();ok("war declared from the Diplomacy tab",D.political((await exported()).state,"Lindon","Khand")==="hostile");
  // Good and Evil do not negotiate in a new campaign, but a people of Men can submit.
- await ds("method","direct");await ds("request","truce");await ds("direct","agreement");await press("preview");ok("Elves can't ask Khand for peace, and the form says why",ids.confirm.disabled&&/do not negotiate/.test(db("error").textContent));
+ await ds("request","truce");await press("preview");ok("Elves can't ask Khand for peace, and the form says why instead of offering dice",ids.confirm.disabled&&db("roll").hidden&&/do not negotiate/.test(ids["diplomacy-editor"].textContent));
  await ds("a","Khand");await ds("b","Lindon");
  await rule("truce");await press("hostile");await commit();await rule("truce","A second war");dsave=await exported();ok("peace can be made again after a broken peace",D.political(dsave.state,"Lindon","Khand")==="neutral"&&D.view(dsave.state).agreements.filter(a=>a.type==="truce").map(a=>a.status).join()==="ended,active");
  // Agreements from older saves that the form no longer offers still load and are listed.

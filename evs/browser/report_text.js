@@ -121,11 +121,18 @@ function condensed(fights){
   if(!m){out.push(x);continue}const lost=Number((m[1]??"0").replaceAll(",","")),was=by.get(m[2]);
   if(was){was.n++;was.lost+=lost;out[was.at]=m[2]+(/ armies /.test(m[2])?" were":" was")+" caught "+was.n+" times with nobody fit to fight, "+(was.lost?"lost "+count(was.lost)+" as prisoners ":"")+"and fell back to "+m[3]+"."}else{by.set(m[2],{n:1,lost,at:out.length});out.push(x)}}
  return out}
+// A battle between other sides, in one line: who won, and what each side lost. The full account is in the full log.
+function brief(text){
+ const held=/(?:^|\. ?)([^.]+?) held the field at ([^.]+)\./.exec(text),losses=[...text.matchAll(/(?:^|\. ?)([^.]+?) lost ([^.]*?) of ([\d,]+) soldiers?\b/g)];
+ if(!/estimated, not played|^The computer fought/.test(text)||!held||losses.length!==2)return text;
+ const total=x=>(x.match(/[\d,]+/g)??[]).reduce((n,y)=>n+Number(y.replaceAll(",","")),0),won=losses.find(x=>x[1]===held[1]),beaten=losses.find(x=>x!==won);if(!won)return text;
+ return held[1]+(/Neither army broke/.test(text)?" held the field against ":" beat ")+beaten[1]+" at "+held[2]+". Killed, wounded or missing: "+[beaten,won].map(x=>x[1]+" "+count(total(x[2]))+" of "+x[3]).join(", ")+"."+(/^The computer/.test(text)?" (Lost Battles, played by the computer)":" (Warhammer fight, estimated, not played)");
+}
 // What Continue did, or why it stopped.
 function run(a,r,model){
  const b=r.next,k=r.event.kind,n=names(b,model),lines=[],arrived=[],busy=[];
  // Fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
- if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," ").replace(/ The armies that fought together are separate again: [^.]*\./,"").replace(/ Another [\d,]+ are scattered[^.]*\./g,""))),"battle"));if(r.fights.some(x=>/estimated, not played|^The computer fought/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
+ if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," ").replace(/ The armies that fought together are separate again: [^.]*\./,"").replace(/ Another [\d,]+ are scattered[^.]*\./g,"")).map(brief)),"battle"));if(r.fights.some(x=>/estimated, not played|^The computer fought/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
  // Playing a side: what the others did is in the full log. With every side suggesting, or none, all of it is told.
  const on=root.EVSSuggest?.handed(b)??[],quiet=new Set(on.length&&b.state.groups.some(g=>!on.includes(g.owner))?on:[]);
  if(k==="contact"){arrived.push(...b.state.groups.filter(g=>g.hex===r.contact.hex).map(g=>g.id));lines.push(...meetings(b,model,r.contact.hex),"Decide how the battle is fought on the battle desk.")}
@@ -153,5 +160,5 @@ function run(a,r,model){
  const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy,fell:(r.fights??[]).join(" "),told:k==="townless",sieges:k==="siege"||!r.months?[]:(root.EVSPlay.sieges?.(b)??[]).filter(x=>x.quiet&&!a.state.sieges.some(z=>z.id===x.siege.id)).map(x=>x.site.id)}));
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
 }
-root.EVSReport=Object.freeze({order,run,changes,group,freedBy,freedText});
+root.EVSReport=Object.freeze({order,run,changes,group,freedBy,freedText,brief});
 })(globalThis);

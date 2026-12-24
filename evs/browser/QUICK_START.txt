@@ -90,6 +90,9 @@ PICK A SIDE (optional)
   the mainland Númenóreans are allies of the Elves at peace with Mordor. Ask them in
   under Diplomacy, "Join a war"; sides that suggest their own orders ask by themselves
   when they are threatened.
+  Diplomacy lists such allies at the top; click one to ask it. The reasons that count
+  are ticked by themselves, and a yes is likelier once enemy armies come near the
+  ally's own lands. After a no, ask again when something has changed.
   Erebor belongs to the Dwarves of the Iron Hills, who number 5,784 with it. It has no
   town yet.
 - A faction concentrates its armies. It keeps back only what the enemies it knows
