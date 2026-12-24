@@ -6,40 +6,63 @@ const terrain={water:"#4c8ca3",open:"#d9e6a4",forest:"#638c55",hills:"#b7b08b",m
 // Display-only repair of place names whose accented letters were lost (U+FFFD) in the archived hydrography source.
 const placeNames={"Amon D\ufffdn": "Amon D\u00een", "Ann\ufffdminas": "Ann\u00faminas", "An\ufffdrien": "An\u00f3rien", "Barad-d\ufffdr": "Barad-d\u00fbr", "Carn D\ufffdm": "Carn D\u00fbm", "Dr\ufffdwaith Iaur": "Dr\u00fawaith Iaur", "Haudh-in-Gwan\ufffdr": "Haudh-in-Gwan\u00fbr", "Khazad D\ufffdm": "Khazad-d\u00fbm", "L\ufffdrien": "L\u00f3rien", "Nan Curun\ufffdr": "Nan Curun\u00edr", "Tiauar-in-Dr\ufffdedain": "Tiauar-in-Dr\u00faedain", "Ud\ufffdn": "Ud\u00fbn"};
 // When each name on the map came into use, so that the map can show the names of the campaign's own year.
-// Every step is [first year, name from then on, source]; the last one is the register's own name. null: older than
-// the war, no year known. Years count on from the Second Age, which ended in 3441: T.A. 1 is 3442. "c." marks a
-// year the source gives only roughly, or one read from the event it depends on. LotR = The Lord of the Rings,
-// UT = Unfinished Tales. A place that is not listed has no date in the sources used here and is always shown.
-const TA=y=>3441+y,B="LotR, Appendix B",A="LotR, Appendix A",CE="UT, Cirion and Eorl",GC="UT, Galadriel and Celeborn";
+// Every step is [first year, name from then on, source]; without a name it is the register's own. null: older than
+// any year the sources give. Years count on from the Second Age, which ended in 3441: T.A. 1 is 3442. "c." marks a
+// year the source gives only roughly, or one read from the event the name depends on. A place that is not listed has
+// no date in the sources used here and is always shown. Checked on 2026-12-24 against the passages quoted by Tolkien
+// Gateway, not against the printed books. LotR = The Lord of the Rings, UT = Unfinished Tales, PM = The Peoples of
+// Middle-earth, VT = Vinyar Tengwar.
+const TA=y=>3441+y,B="LotR, Appendix B",A="LotR, Appendix A",F="LotR, Appendix F",CE="UT, Cirion and Eorl",GC="UT, Galadriel and Celeborn",GF="UT, The Disaster of the Gladden Fields";
 const DATED={
+ "Khazad-dûm":[[null,,"The Silmarillion, Of the Sindar"],[TA(1981),"Moria",B+", c."]],"Bree":[[null,,"LotR, At the Sign of the Prancing Pony"]],
+ "Edhellond":[[null,,GC]],"Tharbad":[[null,,GC]],"Umbar":[[null,,F]],"Erech":[[null,,F]],"Eilenach":[[null,,"VT 42"]],"Min-Rimmon":[[null,,F]],
  "Mithlond":[[1,,B]],"Grey Havens":[[1,,B]],"Eregion":[[750,,B+", c."]],"Ost-in-Edhil":[[750,,GC+", c."]],
- "Lond Daer":[[800,,"UT, Aldarion and Erendis, c."]],"Mordor":[[1000,,B+", c."]],"Barad-dûr":[[1600,,B]],
- "Rivendell":[[1697,,B]],"Umbar":[[null,,B]],"Pelargir":[[2350,,B]],
- "Annúminas":[[3320,,B+", c."]],"Fornost Erain":[[3320,,B+", c."]],"Osgiliath":[[3320,,B+", c."]],"Minas Ithil":[[3320,,B+", c."]],
- "Minas Tirith":[[3320,"Minas Anor",B+", c."],[TA(2002),,B+", c."]],"Anórien":[[3320,,B+", c."]],"Isengard":[[3320,,B+", c."]],
- "Harondor":[[3320,,B+", c."]],"Dor-en-Ernil":[[3320,,"UT, Cirion and Eorl, c."]],
- "Mt Doom":[[null,"Orodruin",B],[3429,,A+", c."]],"Dagorlad":[[3434,,B]],"Dead Marshes":[[3434,,"LotR, The Passage of the Marshes, c."]],
- "Cerin Amroth":[[3434,,GC+", c."]],"Durthang":[[TA(1),,"LotR, The Land of Shadow, c."]],
- "Arthedain":[[TA(861),,A]],"Cardolan":[[TA(861),,A]],"Rhudaur":[[TA(861),,A]],
- "Rhosgobel":[[TA(1000),,B+", c."]],
- "Mirkwood":[[null,"Greenwood the Great",B],[TA(1050),,B+", c."]],"Dol Guldur":[[null,"Amon Lanc",GC],[TA(1050),,B+", c."]],
- "Emyn-nu-Fuin":[[null,"Emyn Duir","UT, The Disaster of the Gladden Fields"],[TA(1050),,B+", c."]],"Halls of the Elven King":[[TA(1050),,GC+", c."]],
- "Argonath":[[TA(1248),,A+", c."]],"Angmar":[[TA(1300),,B+", c."]],"Carn Dûm":[[TA(1300),,B+", c."]],
- "The Greenway":[[TA(1975),,"LotR, At the Sign of the Prancing Pony, c."]],"Buhr Fram":[[TA(1977),,A+", c."]],"Dol Amroth":[[TA(1981),,B+", c."]],
- "Goblin Gate":[[TA(2480),,B+", c."]],"Rohan":[[TA(2510),,B]],"Dunland":[[TA(2510),,A+", c."]],"Firien Wood":[[TA(2510),,CE+", c."]],
+ "Lond Daer":[[800,"Vinyalondë","UT, Aldarion and Erendis, c."],[2350,,GC+", c."]],
+ "Mordor":[[1000,,B+", c."]],"Morannon Gate":[[1000,,"LotR, The Black Gate is Closed, c."]],"Barad-dûr":[[1600,,B]],
+ "Rivendell":[[1697,,B]],"Old Forest":[[1701,,"UT, Aldarion and Erendis, c."]],"Pelargir":[[2350,,B]],
+ "Annúminas":[[3320,,"PM, The Tale of Years of the Second Age"]],"Fornost Erain":[[3320,,B+", c."]],"Osgiliath":[[3320,,B+", c."]],
+ "Minas Ithil":[[3320,,B+", c."],[TA(2002),"Minas Morgul",B+", c."]],"Minas Tirith":[[3320,"Minas Anor",B+", c."],[TA(2002),,"LotR, Minas Tirith, c."]],
+ "Anórien":[[3320,,CE+", c."]],"Isengard":[[3320,,B+", c."]],"Dor-en-Ernil":[[3320,,CE+", c."]],"Emyn Arnen":[[3320,,"VT 42, c."]],
+ "Mt Doom":[[null,"Orodruin",B],[3429,,A]],"Dagorlad":[[3434,,B+", c."]],"Dead Marshes":[[3434,,"LotR, The Passage of the Marshes, c."]],
+ "Cirith Ungol":[[null,"Cirith Dúath",GF],[TA(1),,GF+", c."]],"Cerin Amroth":[[TA(1),,GC+", c."]],"Durthang":[[TA(1),,"LotR, The Land of Shadow, c."]],
+ "Harondor":[[TA(830),,A+", c."]],"Arthedain":[[TA(861),,B]],"Cardolan":[[TA(861),,B]],"Rhudaur":[[TA(861),,B]],"Trollsahws":[[TA(861),,"PM, The Heirs of Elendil, c."]],
+ "Emyn-nu-Fuin":[[null,"Emyn Duir",GF],[TA(1000),,GF+", c."]],"Rhosgobel":[[TA(1000),,B+", c."]],
+ "Mirkwood":[[null,"Greenwood the Great",B],[TA(1050),,B+", c."],[TA(3019),"Eryn Lasgalen",B]],"Halls of the Elven King":[[TA(1050),,GC+", c."]],
+ "Dol Guldur":[[null,"Amon Lanc",GF],[TA(1100),,B+", c."]],"Argonath":[[TA(1248),,A+", c."]],
+ "Angmar":[[TA(1300),,B+", c."]],"Carn Dûm":[[TA(1300),,B+", c."]],"Shire":[[TA(1601),,B]],
+ "Buhr Fram":[[TA(1977),,CE+", c."]],"Dol Amroth":[[TA(1981),,GC+", c."]],
+ "Lórien":[[null,"Lórinand",GC],[TA(1981),,GC+", c."]],"Caras Galadhon":[[TA(1981),,GC+", c."]],
+ "Goblin Gate":[[TA(2480),,B+", c."]],"Rohan":[[TA(2510),,B]],"Dunland":[[TA(2510),,F+", c."]],
+ "Firien Wood":[[null,"Eryn Fuir","VT 42"],[TA(2510),,"VT 42, c."]],
  "Halifirien":[[null,"Eilenaer",CE],[TA(2),"Amon Anwar",CE+", c."],[TA(2510),,CE+", c."]],
- "Edoras":[[TA(2569),,B]],"Dale":[[TA(2590),,A+", c."]],"Helm's Deep":[[TA(2758),,B]],"Nan Curunír":[[TA(2759),,B]],
- "Haudh-in-Gwanûr":[[TA(2885),,B]],"Henneth Arnen":[[TA(2901),,B]],"Long Cleeve":[[TA(2747),,B+", c."]]
+ "Edoras":[[TA(2569),,B+", c."]],"Dale":[[TA(2590),,B+", c."]],
+ "Helm's Deep":[[TA(2759),,A+", c."]],"Nan Curunír":[[TA(2759),,A+", c."]],"The Greenway":[[TA(2759),,"LotR, At the Sign of the Prancing Pony, c."]],
+ "Haudh-in-Gwanûr":[[TA(2885),,B]],"Henneth Arnen":[[TA(2901),,B]],"Carrock":[[TA(2941),,"The Hobbit, Queer Lodgings, c."]]
 };
-for(const name of ["Shire","The Hill","The Stockbrook","The Marish","Overbourne Marshes","Rushock Bog","Bindbale Wood","Girdley Island","Bridge Fields","Michel Delving","Oatbarton","Hobbiton","Sackville","Greenfields","Whitfurrows","Waterbury","Bywater","Overhill","BrackenBorings","Little Delving","Frogmorton","Nobottle","NeedleHole","Scary","Stock","Tuckborough","Gamwich","Greenholm","Hardbottle","Rushey","Willowbottom","Pincup","Waymeet","Whitwell","Tookbank","Longbottom","Tighfield"])DATED[name]=[[TA(1601),,B]];
+// The villages are at most as old as the Shire; no text gives their own years.
+for(const name of ["The Hill","The Stockbrook","The Marish","Overbourne Marshes","Rushock Bog","Bindbale Wood","Girdley Island","Bridge Fields","Michel Delving","Oatbarton","Hobbiton","Sackville","Greenfields","Whitfurrows","Waterbury","Bywater","Overhill","BrackenBorings","Little Delving","Frogmorton","Nobottle","NeedleHole","Scary","Stock","Tuckborough","Gamwich","Greenholm","Hardbottle","Rushey","Willowbottom","Pincup","Waymeet","Whitwell","Tookbank","Longbottom","Tighfield","Long Cleeve"])DATED[name]=[[TA(1601),,B+", c."]];
 for(const name of ["Bucklebury","The High Hay","Haysend","Newbury"])DATED[name]=[[TA(2340),,B+", c."]];
+// What became of places and realms in canon: [year, what happened, source]. A ruin keeps its name on the map, as on
+// Tolkien's own; a campaign that starts after the year can read here that the place is empty.
+const ENDS={
+ "Eregion":[[1697,"laid waste",B]],"Ost-in-Edhil":[[1697,"destroyed",B]],
+ "Barad-dûr":[[3441,"levelled",B],[TA(2951),"rebuilt",B],[TA(3019),"destroyed",B]],
+ "Annúminas":[[TA(861),"deserted by then","PM, The Tale of Years of the Third Age"]],
+ "Cardolan":[[TA(1409),"overrun by Angmar",A],[TA(1636),"emptied by the Great Plague",B]],"Rhudaur":[[TA(1409),"held by Angmar",A]],
+ "Arthedain":[[TA(1974),"ended",B]],"Fornost Erain":[[TA(1974),"taken by Angmar",B]],"Angmar":[[TA(1975),"ended",B]],
+ "Khazad-dûm":[[TA(1981),"abandoned",B]],"Edhellond":[[TA(1981),"deserted",GC]],"Minas Ithil":[[TA(2002),"taken by the Nazgûl",B]],
+ "Osgiliath":[[TA(2475),"ruined",B]],"Buhr Fram":[[TA(2510),"abandoned",B+", c."]],"Dale":[[TA(2770),"destroyed",B],[TA(2944),"rebuilt",B]],
+ "Tharbad":[[TA(2912),"ruined and deserted",B]],"Esgaroth":[[TA(2941),"burnt by Smaug, then rebuilt",B]],"Dol Guldur":[[TA(3019),"destroyed",B]]
+};
 const absolute=c=>c.year+(c.era==="T.A."?3441:0),inWords=y=>y>3441?"T.A. "+(y-3441):"S.A. "+y;
 // The name a place bore in a year; null when it had none yet.
 function nameIn(name,year){const steps=DATED[name];if(!steps)return name;const at=steps.filter(([from])=>from===null||from<=year).at(-1);return at?at[1]??name:null}
+const cite=source=>" ("+source.replace(/, c\.$/,"")+")",about=source=>source.endsWith(", c.")?"about ":"";
 // Where the date of a place's name comes from, for the search list.
 function nameDate(name){
- const steps=DATED[name]??Object.values(DATED).find(a=>a.some(x=>x[1]===name));if(!steps)return "no date known for this name";
- const [from,,source]=steps.find(x=>(x[1]??name)===name),about=source.endsWith(", c.");return (from===null?"an older name, year unknown":"name from "+(about?"about ":"")+inWords(from))+" ("+source.replace(/, c\.$/,"")+")"
+ const place=DATED[name]?name:Object.keys(DATED).find(k=>DATED[k].some(x=>x[1]===name)),step=place&&DATED[place].find(x=>(x[1]??place)===name),ends=ENDS[place??name]??[];
+ return [!step?"no date known for this name":step[0]===null?"an older name, year unknown"+cite(step[2]):"name from "+about(step[2])+inWords(step[0])+cite(step[2]),
+  ...ends.map(([y,what,source],i)=>(i?"":"in canon ")+what+" "+about(source)+inWords(y)+cite(source))].join("; ")
 }
 let later=false;const pointsMemo=new Map();
 // Names from after the campaign's date are left out unless the player asks for them.
@@ -49,7 +72,7 @@ function places(year){
  if(!pointsMemo.has(year))pointsMemo.set(year,all.map(([name,...x])=>[nameIn(name,year),...x]).filter(x=>x[0]!==null));return pointsMemo.get(year)
 }
 // The named places of a campaign at its present date, [name, q, r, status], as the map shows them.
-const placesNow=s=>places(absolute(root.EVS.context().S.calendar(s)));
+const yearOf=s=>absolute(root.EVS.context().S.calendar(s)),placesNow=s=>places(yearOf(s));
 let recovered=null,hydro=null;
 function referenceData(){
  if(!recovered&&root.EVS){const source=root.EVS.context().source;recovered=JSON.parse(source("v63a_recovered_map.json"));hydro=JSON.parse(source("v63a_recovered_hydrography.json"));const named=hydro.points.map(([n,...x])=>[placeNames[n]??n,...x]),goals=new Set(named.filter(x=>x[3]==="campaign_objective").map(x=>x[0]));hydro.points=named.filter(x=>x[3]==="campaign_objective"||!goals.has(x[0]))}
@@ -176,7 +199,7 @@ function armyNames(s){
 function siteName(s,d){
  const who=shortName[d.owner]??d.owner,raw=d.name??d.id;
  if(/ conditional reserve proxy$/.test(raw))return raw.replace(/ conditional reserve proxy$/," outpost");
- if(/ landing proxy$/.test(raw))return raw.replace(/ landing proxy$/," landing");
+ if(/ landing proxy$/.test(raw)){const at=raw.replace(/ landing proxy$/,"");return (later?at:nameIn(at,yearOf(s))??at)+" landing"}
  if(/ home-\d+$/.test(raw)){
   const at=x=>{const [q,r]=x.hex.split(",").map(Number);return [q*1.5,(r+q/2)*Math.sqrt(3)]},from=raw.replace(/ home-\d+$/,""),all=s.sites.filter(x=>(x.name??"").replace(/ home-\d+$/,"")===from&&x.name!==from),here=at(d);
   const people=shortName[from]??from;if(all.length<2)return people+" main depot";
@@ -230,5 +253,5 @@ function selected(m,sel){
 }
 // A people as the reports and the map call it, and the verb that goes with that name: "Rhûn holds", "Mountain Men hold".
 const realm=f=>shortName[f]??f,verb=(f,one,many)=>/(s|[Mm]en)$/.test(realm(f))?many:one;
-root.EVSMapModel=Object.freeze({realm,verb,fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected,armyNames,showLater,placesNow,nameIn,nameDate,dated:Object.keys(DATED)});
+root.EVSMapModel=Object.freeze({realm,verb,fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected,armyNames,showLater,placesNow,nameIn,nameDate,dated:Object.keys(DATED),ended:Object.keys(ENDS)});
 })(globalThis);
