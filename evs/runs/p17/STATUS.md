@@ -1,6 +1,15 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83p** — `evs/releases/EVS-v83p-offline.zip`
+**Current release: v83q** — `evs/releases/EVS-v83q-offline.zip`
+- sha256 `11a23b5fc21ceb27c89be3b5c62f4cda69701c643da73bc7e99353a4501d4907`
+- built from 1ea1652
+- After a partial defeat a large force regroups near the front and goes on when the odds are better, for every faction. Before, it went home.
+- Diplomacy lists the allies who are not in your war yet, counts the reasons for a yes by itself, and says when to ask again after a no. A hint appears when an enemy comes near.
+- Declaring war says what it brings and how the war can end. An ally called in against you is told first in the report.
+- Continue no longer stops for an enemy that only other sides have spotted. Battles between other sides take one line.
+- The box "Names of" above the map shows the place names of any year, such as S.A. 3429 or T.A. 3018. It replaces the "Later names" tick.
+
+**Previous release: v83p** — `evs/releases/EVS-v83p-offline.zip`
 - sha256 `b7b79c1a7122d041378564a8cfd85a076ff90adbf271da5ff38b59332c3a186f`
 - built from 8a8124c
 - In new campaigns only Lindon and Eregion start at war with Mordor. Khazad-dûm and the mainland Númenóreans are allies of the Elves who can be called in.
