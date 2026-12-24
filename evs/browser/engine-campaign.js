@@ -1,4 +1,50 @@
 // Statically linked from evs/lb; do not edit. See build_browser.cjs.
+globalThis.EVSModules["relief_size.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// The size of the Númenórean relief of S.A. 1700 (owner decision 2026-12-24).
+// The source ledger holds 9,733 people: what the relief's War of the Ring points bought when a third of them went on
+// 396 siege engines. The engines were cut to 36 later and the head count stayed. Every other people was raised to the
+// full number its population and mobilisation rate give; this rule does the same for the relief:
+//   Númenor in S.A. 1693, about 3,580,507 (interpolated between 2 million c. S.A. 1032 and 15 million in 3319, after The
+//   Nature of Middle-earth as reported by Tolkien Gateway) x 0.8066667% (the Byzantine expedition rate of the western
+//   Men) = 28,883, less 2,750 already on the mainland = 26,133. Conditional, not an attested number: Tolkien gives none.
+// The approved make-up stays: 55% warriors, 40% archers, 5% guards, with officers and engines in the old proportion and
+// 10 people to a bolt thrower and 3 to a stone engine, counted inside the 26,133.
+// A campaign names its rule in genesis.roster.relief; without one the ledger stands, so older openings and saves are
+// untouched. A published rule must never change: add a new one instead.
+const RELIEF="Númenórean relief (1700)",FULL="relief-26133-2026-12-24";
+const RULES={[FULL]:{people:26133,troops:{num:{all:13968,officers:[199,199,140]},numa:{all:10158,officers:[145,145,102]},fountain:{all:1270,officers:[19,19,13]}},engines:{avenger:64,treb:32},crew:{avenger:10,treb:3}}};
+const cache=new WeakMap(),sum=a=>a.reduce((n,x)=>n+x,0);
+function resize(ledger,{people,troops,engines,crew}){
+ const old=ledger.factions.find(f=>f.faction===RELIEF);if(!old)throw Error("No relief in the ledger");
+ const f=JSON.parse(JSON.stringify(old)),count=new Map();
+ for(const [id,{all,officers}] of Object.entries(troops)){
+  const g=f.sourceGroups[id],rows=[...officers,all-sum(officers)];if(!g||g.sourceRows.length!==rows.length||Object.keys(g.quality).length!==1)throw Error("Unexpected relief rows");
+  g.quantity=all;g.quality={[Object.keys(g.quality)[0]]:all};g.sourceRows.forEach((r,i)=>{r.quantity=rows[i];count.set(r.row,rows[i])})}
+ for(const a of f.attachments)a.quantity=count.get(a.row);
+ for(const a of f.specialAssets)a.quantity=engines[a.id];
+ f.groups={VHI:troops.num.all+troops.fountain.all,VAR:troops.numa.all};
+ const ordinary=sum(Object.values(troops).map(x=>x.all)),support=sum(Object.keys(engines).map(k=>engines[k]*crew[k])),machines=sum(Object.values(engines));
+ if(ordinary+support+f.audit.namedHeroesAndChampions!==people)throw Error("Relief does not add up");
+ Object.assign(f.audit,{grossPeople:people,ordinaryPeople:ordinary,otherPersonnelResidual:support,engines:machines,grossEngines:machines});
+ const auditSum={...ledger.auditSum};for(const k of ["grossPeople","ordinaryPeople","otherPersonnelResidual","engines","grossEngines"])auditSum[k]+=f.audit[k]-old.audit[k];
+ // Valuations of the old army; nothing in play reads them.
+ for(const k of ["wotrPoints","sbgPoints","rawFV","rawUnits","referenceFV","referenceUnits"])delete f[k];
+ return Object.freeze({...ledger,auditSum,factions:ledger.factions.map(x=>x===old?f:x)});
+}
+// The ledger as a campaign with this rule reads it.
+function sized(ledger,rule){
+ if(rule===undefined||ledger.relief===rule)return ledger;
+ if(ledger.relief!==undefined||ledger.grades!==undefined||!Object.hasOwn(RULES,rule))throw Error("Unknown relief size rule: "+rule);
+ let known=cache.get(ledger);if(!known)cache.set(ledger,known={});
+ return known[rule]??=Object.freeze({...resize(ledger,RULES[rule]),relief:rule});
+}
+api={sized,RELIEF,FULL,RULES};
+
+return api;
+})();
 globalThis.EVSModules["troop_grades.cjs"] = (function(){
 "use strict";
 let api;
@@ -9,6 +55,7 @@ let api;
 // keep their names (they are identities), and only the grade the game plays them at changes.
 // A campaign names its rule in genesis.roster.grades; without one the ledger's own grades stand, so older openings and
 // saves are untouched. A published rule must never change: add a new one instead.
+const Relief=globalThis.EVSModules["relief_size.cjs"];
 const VETERAN=["hc","westknight","sent","galguard","galk","galkbow","khaz","iron","anc","vault","fountain","husc","huscshield","huscbow","serp","serpc","serpcbow","watch","watchbow","half"];
 const LEVY=["mil","milbow","wild"];
 const RULES={"one-grade-2026-12-23":profile=>VETERAN.includes(profile)?"V":LEVY.includes(profile)?"L":"A"};
@@ -20,10 +67,11 @@ function graded(ledger,rule){
  let known=cache.get(ledger);if(!known)cache.set(ledger,known={});
  return known[rule]??=Object.freeze({...ledger,grades:rule});
 }
-// The ledger as this campaign reads it.
-const forCampaign=(ledger,state)=>graded(ledger,state.genesis.roster.grades);
+// The ledger as a campaign reads it: with the relief at the size (relief_size.cjs) and the grades its roster names.
+const forRoster=(ledger,roster)=>ledger.grades!==undefined&&ledger.grades===roster.grades&&ledger.relief===roster.relief?ledger:graded(Relief.sized(ledger,roster.relief),roster.grades);
+const forCampaign=(ledger,state)=>forRoster(ledger,state.genesis.roster);
 const code=(ledger,profile,quality,role)=>(ledger.grades===undefined?quality:RULES[ledger.grades](profile))+role;
-api={graded,forCampaign,code,VETERAN,LEVY,ONE_GRADE:"one-grade-2026-12-23"};
+api={graded,forRoster,forCampaign,code,VETERAN,LEVY,ONE_GRADE:"one-grade-2026-12-23"};
 
 return api;
 })();
@@ -802,7 +850,7 @@ const person=["hero","crew","administrative","marauderCrew"],hardware=["artiller
 const cid=(stockId,roleStockId=null)=>key(stockId,roleStockId);
 const componentCohort=c=>cid(c.stockId,c.kind==="pairedMount"?"mount-profile:"+c.profile:c.roleStockId??null);
 function partition(ledger,options){
- ledger=G.graded(ledger,options.grades);
+ ledger=G.forRoster(ledger,options);
  let s=K.create(ledger,{assumption:options.assumption}),cat=T.catalog(ledger),ordinary=s.stocks,roles=cat.filter(x=>x.includedInOrdinary),left=new Map(ordinary.map(x=>[x.id,x.input])),out=[],overrides=options.roleQuality??{},seen=new Set();
  // Reserve explicitly specified partitions before assigning unspecified roles.
  for(let role of [...roles.filter(x=>Object.hasOwn(overrides,x.id)),...roles.filter(x=>!Object.hasOwn(overrides,x.id))]){
@@ -938,7 +986,7 @@ function buildManifest(ledger,request){
  return B.build(ledger,s,request.reservation.id,request.scale,cfg,request.options??{})
 }
 function reserve(s,ledger,e){
- let t=begin(s,e,"reserve"),m=buildManifest(G.graded(ledger,s.genesis.grades),e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
+ let t=begin(s,e,"reserve"),m=buildManifest(G.forRoster(ledger,s.genesis),e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
  ok(Array.isArray(e.sides)&&e.sides.length===2&&e.sides.every(a=>Array.isArray(a)&&a.length&&a.every(txt))&&new Set(e.sides.flat()).size===e.sides.flat().length,"explicit disjoint side owners required");
  ok(e.lotPicks==null||Array.isArray(e.lotPicks)&&e.lotPicks.every(p=>txt(p?.lotId)&&pos(p.quantity)),"invalid designated lots");
  let picks=e.lotPicks?new Map():null;if(picks)e.lotPicks.forEach((p,i)=>{const x=picks.get(p.lotId);if(x){x.left+=p.quantity}else picks.set(p.lotId,{left:p.quantity,order:i})});
@@ -3715,6 +3763,35 @@ function make(ledger,source){
 }
 function opening(ledger,refs,source){return S.create(ledger,make(ledger,source))}
 api={make,opening,YEAR};
+
+return api;
+})();
+globalThis.EVSModules["evs_opening_p02f_v8.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// P02F-v8 (2026-12-24, owner decision): the P02F-v7 opening with the Númenórean relief at the 26,133 people its
+// population and rate give, as every other people already is (relief_size.cjs has the calculation). Two thirds still
+// land by Mithlond and one third by Lond Daer in March 1700. Nothing else changes.
+const V7=globalThis.EVSModules["evs_opening_p02f_v7.cjs"],R=globalThis.EVSModules["relief_size.cjs"],S=globalThis.EVSModules["strategic_campaign.cjs"],U=globalThis.EVSModules["unified_roster.cjs"];
+const NORTH="relief-north",SOUTH="relief-south";
+function make(ledger,source){
+ const options=V7.make(ledger,source),d=options.roster.openingDeployment,rule=R.RULES[R.FULL],people=rule.people;
+ options.roster.relief=R.FULL;options.openingVersion="p02f-v8";
+ const quantity=new Map(U.partition(ledger,options.roster).filter(c=>c.faction===R.RELIEF).map(c=>[c.id,c])),place=new Map();
+ for(const r of d.reserves)if(r.owner===R.RELIEF)for(const part of r.parts)place.set(part[0],{site:r.site,part});
+ const halves=new Map();for(const i of place.keys()){const id=d.refs[i][0];halves.set(id,[...(halves.get(id)??[]),i])}
+ for(const [id,refs] of halves){
+  // A third goes south, rounded down; an engine's crew goes with it.
+  const c=quantity.get(id),all=c?.quantity,per=c?.kind==="crew"?rule.crew[c.profile]:1,south=refs.length>1?Math.floor(all/per/3)*per:place.get(refs[0]).site===SOUTH?all:0;if(!all||refs.length>2)throw Error("relief stock without a landing "+id);
+  for(const i of refs){const at=place.get(i),n=at.site===SOUTH?south:at.site===NORTH?all-south:0;if(!n)throw Error("relief stock without a landing "+id);d.refs[i][2]=n;at.part[1]=n}}
+ // The landing places can muster and feed the larger force: 60 days of its food, as before.
+ for(const x of options.sites)if(x.id===NORTH||x.id===SOUTH){x.recruitCap=people;x.capacity=people*60}
+ options.assumption+=" P02F-v8: the relief of 1700 numbers 26,133, by the same calculation as the other peoples (owner decision); conditional, Tolkien gives no number.";
+ return options;
+}
+function opening(ledger,refs,source){return S.create(ledger,make(ledger,source))}
+api={make,opening};
 
 return api;
 })();
