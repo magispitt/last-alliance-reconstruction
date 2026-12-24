@@ -24,7 +24,7 @@ t("a side played by hand gets the suggestions it would get if handed over, and s
 t("every faction with an army can ask",()=>{for(const f of G.offered(base)){const w=play(f);assert.ok(G.list(w,names,{of:[f]}).every(x=>x.faction===f),f)}});
 // The panel, on a page that works nothing out by itself (no timer): the lists are prepared here.
 const host=new Elem("div");let w=M,army=null,ordered=[];
-const ui=root.EVSSuggestUI.create(host,{model:()=>({s:w.state,armyName:names.army,placeName:names.place}),selectedArmy:()=>army,message:m=>{throw Error(m)},status:()=>"",hidden:()=>false,busy:(m,f)=>f(),
+const ui=root.EVSSuggestUI.create(host,{model:()=>({s:w.state,armyName:names.army,placeName:names.place}),selectedArmy:()=>army,message:m=>{if(m)throw Error(m)},status:()=>"",hidden:()=>false,busy:(m,f)=>f(),
  show:()=>{army=null;ui.update(w,false)},preview:next=>ordered.push(next),replace:next=>ordered.push(next)});
 const find=id=>all(host).find(x=>x.id===id),button=text=>all(host).find(x=>x.tag==="button"&&x.textContent===text),see=()=>{ui.update(w,false);ui.update(w,false)};
 t("the panel offers it, lists nothing before it is asked, and approves one order at a time",()=>{
@@ -37,4 +37,7 @@ t("with one of your armies selected it is one line; with another side's army it 
  army=w.state.groups.find(g=>g.owner==="Mordor").id;see();assert.match(find("own-suggestions").textContent,/for your side\. See/);
  army=w.state.groups.find(g=>g.owner==="Eregion").id;see();assert.equal(find("own-suggestions"),undefined)});
 t("it is not there when every side is played by hand or none is",()=>{army=null;w=base;see();assert.equal(find("suggest-mine"),undefined);w=G.hand(base,G.offered(base),true);see();assert.equal(find("own-suggestions"),undefined)});
+t("approving only the gathering leaves the road that goes with it on the list",()=>{
+ const gather=told.find(x=>x.kind==="gather"),road=told.find(x=>x.kind==="road");assert.ok(gather&&road);
+ const left=G.list(G.approve(M,gather,names).next,names,{of:["Mordor"]}).find(x=>x.kind==="road");assert.deepEqual([left?.to,left?.ids],[road.to,road.ids])});
 console.log(n+" own-side suggestion checks passed");

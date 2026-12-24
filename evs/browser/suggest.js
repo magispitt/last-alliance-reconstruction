@@ -30,6 +30,7 @@ const POLICY=Object.freeze({
  battleDays:720,      // those who fought about a goal this recently are expected to defend it again
  campHexes:2,         // armies this close to each other set out together
  gatherMonths:3,      // forces gather only where they can be fed for this long
+ siegeLoss:.15,       // besiegers whose food runs out hold on if the fortress gives in before hunger takes this share of them
  foodDays:15,         // an army with less food than this and no depot falls back
  supportHexes:20,     // an ally this much closer to the enemy gets help sent
  supportMonths:6,     // ... if the help can be fed there for this long
@@ -274,8 +275,22 @@ function atWalls(w,faction,names){
    if(ours.length&&r>=(last?1:POLICY.odds))add("sally",c.hex,z.inside,z.siege.attacker,"Come out of "+names.place(c.hex)+" and fight",fmt(sum(ours,a=>a.ready))+" ready against about "+fmt(rough(sum(foe,a=>a.ready)))+" besiegers. "+odds(r)+"."+(last?" The food inside lasts about "+z.days+" more days.":"")+" If the garrison loses, it goes back inside.")}
   if(z?.siege.attacker!==faction||!z.quiet)continue;
   if(z.starving)add("acceptSurrender",c.hex,z.attackers,z.site.owner,"Accept the surrender of "+names.place(c.hex),"The defenders have gone a whole month without food.");
-  else if(z.siege.months>0&&z.attackers.every(g=>g.lastSupply?.deficit>0&&g.stock<S().demand(s,g)*POLICY.foodDays))add("liftSiege",c.hex,z.attackers,z.site.owner,"Lift the siege of "+names.place(c.hex),"The besiegers are out of food, and the defenders have enough for about "+z.days+" days.")}
+  else{const x=hungrySiege(w,faction,z);if(!x)continue;const at=names.place(c.hex);
+   if(x.hold)out.push({kind:"hold",key:"hold:"+c.hex,ids:z.attackers.map(g=>g.id),to:c.hex,against:z.site.owner,title:"Hold on at "+at,why:x.why+" Hold on: "+(x.loss>=.005?"until then about "+Math.max(1,Math.round(x.loss*100))+"% of the besiegers drop out from hunger and come back once they are fed":"hardly anyone drops out from hunger until then")+". Falling back would give the siege up."+(x.over?" But beware: "+x.over.owner+"'s force near "+names.place(x.over.hex)+", about "+fmt(rough(x.over.people))+" men, is strong enough to break the siege.":"")});
+   else add("liftSiege",c.hex,z.attackers,z.site.owner,"Lift the siege of "+at,x.why+" "+"By then about "+Math.round(x.loss*100)+"% of the besiegers would have dropped out from hunger."+" Fall back now"+(x.carried>0?", while they still carry food for about "+x.carried+" days.":"."))}}
  return out}
+// Besiegers who run short of food this month: does the fortress give in soon enough to go hungry for it? Defenders give in
+// after one whole month without food. Each hungry month puts a small share of the besiegers out of action until they are fed.
+function hungrySiege(w,faction,z){
+ const s=w.state,ids=z.attackers.map(g=>g.id),md=s.rules.monthDays;if(!(sum(L.projectedRisk(w,ids),r=>r.gap)>0))return null;
+ const need=sum(z.attackers,g=>S().demand(s,g))*md,stock=sum(z.attackers,g=>g.stock),stay=L.outlook(w,ids,z.site.hex),months=Math.ceil(z.days/md)+1;if(!need)return null;
+ // Months of hunger until then, after what they carry, what lies in the depots in reach and what keeps coming in.
+ const hungry=Math.max(0,months-(stock+(stay?.stock??0)+(stay?.monthly??0)*months)/need),loss=1-(1-s.rules.attritionPermille/1000)**hungry;
+ // The strongest enemy force reported close by could come to the fortress's help. That is told, not decided on here.
+ const near=hosts(enemies(w,faction).filter(f=>f.hex!==z.site.hex&&C.distance(f.hex,z.site.hex)<=POLICY.reliefHexes)).sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))[0],inside=besiegedAt(w,z.inside),over=!!near&&near.might+power(inside)>=power(besiegedAt(w,z.attackers))*(1-loss)*POLICY.odds;
+ const carried=Math.floor(stock/(need/md));
+ return {hold:loss<=POLICY.siegeLoss,loss,carried,over:over?near:null,
+  why:(z.attackers.length>1?z.attackers.length+" armies are":"One army is")+" running out of food outside. The defenders "+(z.days>0?"have food for about "+z.days+" more days":"have none left")+" and give in after a whole month without any, "+(months>1?"in about "+months+" months":"at the end of this month")+"."}}
 // All suggestions for one faction, most pressing first. names: {army(id), place(hex)} for the wording.
 function build(w,faction,names){
  const s=w.state,all=forces(w,faction),each=afterBattle(s,faction,enemies(w,faction)),foes=hosts(each),out=[],used=new Set(),md=s.rules.monthDays;
@@ -291,6 +306,8 @@ function build(w,faction,names){
  for(const a of all)if(a.op?.base&&a.op.target.id===a.hex&&s.sites.some(d=>d.hex===a.hex)&&all.some(b=>b!==a&&b.hex===a.hex&&b.op?.base&&b.op.target.id===a.hex&&(b.ready-a.ready||b.id.localeCompare(a.id))<0))a.op=null;
  // A second wave does not go on alone once the main force has been beaten or called back.
  const alone=new Map();if(!all.some(a=>a.op?.kind==="attack"&&!a.op.name.startsWith(WAVE)))for(const a of all)if(a.op?.name.startsWith(WAVE)){alone.set(a.id,a.op);a.op=null}
+ // A garrison its own side has shut in threatens nobody outside and can't be got at. The siege deals with it.
+ const shut=new Set(root.EVSPlay.sieges(w).filter(z=>z.quiet&&rel(s,faction,z.siege.attacker)==="allied").map(z=>z.site.hex));if(shut.size)foes.splice(0,foes.length,...hosts(each.filter(f=>!shut.has(f.hex))));
  const near=(a,b)=>C.distance(a,b),free=()=>all.filter(a=>!used.has(a.id)),halted=new Set(all.filter(a=>stuck(s,a)).map(a=>a.id)),idle=()=>free().filter(a=>!a.op||halted.has(a.id));
  // A few armies chasing a small enemy do not hold back the main force.
  const everyone=sum(all,a=>a.ready),chasing=new Set();for(const o of new Set(all.map(a=>a.op).filter(o=>o?.kind==="attack"&&o.target.type==="group"))){const xs=all.filter(a=>a.op===o);if(sum(xs,a=>a.ready)<=everyone*POLICY.chaseShare)for(const a of xs)chasing.add(a.id)}
@@ -506,7 +523,14 @@ function build(w,faction,names){
    if(!rally)return sent.length>0;if(awaited(rally.hex,goal.hex))return true;
    push({kind:"offensive",key:"offensive:"+goal.hex,ids:pick.map(a=>a.id),to:goal.hex,passage:goal.way.passage,days:way(s,faction,rally.hex,goal.hex)?.route.cost??0,against:s.sites.find(d=>d.hex===goal.hex&&rel(s,faction,d.owner)==="hostile").owner,title:"March on "+name,why:strength()+" "+who(pick)+" march from "+names.place(rally.hex)+"."});return true};
   let goalNow=null;const shun=known.filter(f=>f.age<=POLICY.fledDays).map(f=>f.hex); // no depot beside a known enemy army
-  // While forces are gathering, nobody sets out.
+  // While forces are gathering, nobody sets out. The road is laid meanwhile, also when only the gathering was approved.
+  const coming=all.filter(a=>a.op?.name?.startsWith(GATHER)),target=coming.length&&!builders.length&&!planned.length?toward(coming[0]):null;
+  if(target&&places.includes(target)){
+   const rally=coming[0].op.target.id,from=way(s,faction,rally,target);
+   if(from&&!joint(target,from.route.cost)){
+    const orders=coming.map(a=>a.op);for(const a of coming)a.op=null;const {keep,spare}=staying(target);coming.forEach((a,i)=>{a.op=orders[i]});goalNow=target;
+    const r=L.supplyRoad(w,[...coming,...all.filter(a=>!a.op&&a.hex===rally&&!keep.has(a.id))].map(a=>a.id),target,{avoid:shun,way:from.route,rights:from.passage,from:rally,planned});
+    if(r?.depots.length>1&&r.outlook.months>=POLICY.gatherMonths)build(r,free().filter(a=>!a.op&&keep.has(a.id)&&spare.has(a.id)))}}
   if(!all.some(a=>a.op?.name?.startsWith(GATHER)))search:for(const st of sets){tried=0;
    // A captured settlement keeps its smallest army as a garrison.
    const here=st.armies.slice().sort((a,b)=>b.ready-a.ready||a.id.localeCompare(b.id));if(here.length>1&&!manned.has(st.hex)&&homes.some(d=>d.hex===st.hex)&&!homes.some(d=>d.hex===st.hex&&ancestral.has(d.id)))here.pop();
@@ -626,12 +650,13 @@ function build(w,faction,names){
 }
 // What is already worked out for this position, per faction.
 function known(w){const key=JSON.stringify([w.command?.operations??[],(w.command?.advice?.skipped??[]).filter(x=>x.until).map(x=>x.key)]);let at=cache.get(w.state);if(!at||at.key!==key||at.recon!==w.recon)cache.set(w.state,at={key,recon:w.recon,rows:new Map()});return at.rows}
+// advice: also advice that takes no order, such as to hold on at a siege.
 // of: whose suggestions to list. Without it, the factions handed over; the player may also ask for a side they play.
-function list(w,names,{all=false,of=handed(w)}={}){
+function list(w,names,{all=false,of=handed(w),advice=false}={}){
  if(!w||w.state.phase!=="orders")return [];const m=known(w),rows=of.flatMap(f=>{if(!m.has(f))m.set(f,build(w,f,names));return m.get(f)}).filter(x=>!x.unless||!handed(w).includes(x.unless)&&!of.includes(x.unless));
  const skipped=new Set((w.command?.advice?.skipped??[]).filter(x=>x.turn===w.state.turn||x.until>w.state.turn).map(x=>x.key));
  const shown=new Map();let room=root.EVSEnvoys?.room(w)??0;
- return all?rows:rows.filter(x=>{if(skipped.has(x.faction+"|"+x.key)||skipped.has(P.droppedKey(x.faction,x.target??x.to)))return false;if(x.kind==="talk")return room-->0;const n=shown.get(x.faction)??0;shown.set(x.faction,n+1);return n<POLICY.limit});
+ return all?rows:rows.filter(x=>{if(x.kind==="hold")return advice;if(skipped.has(x.faction+"|"+x.key)||skipped.has(P.droppedKey(x.faction,x.target??x.to)))return false;if(x.kind==="talk")return room-->0;const n=shown.get(x.faction)??0;shown.set(x.faction,n+1);return n<POLICY.limit});
 }
 // Whether list() is already worked out for this position (it can take several seconds when an offensive is tried out).
 const waitingFor=(w,of=handed(w))=>of.filter(f=>!known(w).has(f));
@@ -664,5 +689,5 @@ function watcher(w,names){
   if(met){const x=shutter(cur,met);if(!x||!handed(cur).includes(x.faction))return null;const row=atWalls(cur,x.faction,names).find(y=>y.act==="shutGates"&&y.to===met),key=x.faction+"|"+row.key;if(seen.has(key))return null;seen.add(key);return {kind:"suggestion",text:x.faction+" suggests: "+row.title+"."}}
   const fresh=list(cur,names).filter(x=>!seen.has(x.faction+"|"+x.key));for(const x of list(cur,names,{all:true}))seen.add(x.faction+"|"+x.key);return fresh.length?{kind:"suggestion",text:fresh.map(x=>x.faction+" suggests: "+x.title+".").join(" ")}:null};
 }
-root.EVSSuggest=Object.freeze({POLICY,offered,answers,handed,hand,work,waitingFor,approveAll,skip,enemies,odds,worth,ground,reputation,ready,list,approve,watcher,shutter});
+root.EVSSuggest=Object.freeze({POLICY,offered,answers,handed,hand,work,waitingFor,approveAll,skip,enemies,odds,worth,ground,reputation,ready,list,approve,watcher,shutter,sieges:atWalls});
 })(globalThis);

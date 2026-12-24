@@ -133,7 +133,7 @@ const commands=root.EVSCommandUI.create(el("command-editor"),{needs:el("needs-yo
 let hints=null;function hintNow(){hints?.update()}
 if(root.EVSHints)hints=root.EVSHints.create(el("hint"),el("hints-again"),()=>({campaign:w,referee:!!w&&w.actor===null,busy,trial:!!trial,pane,army:selection?.type==="army",sided:!!w&&(root.EVSSuggest?.handed(w).length??0)>0,moving:commands.moving(),orders:!!w?.command?.operations?.some(o=>!o.paused),urgent:commands.deciding(),ran:!!history.at(-1)?.label.startsWith("Continue (")}),(()=>{try{return globalThis.localStorage}catch{return null}})());
 const suggest=root.EVSSuggestUI&&el("suggest-editor")?root.EVSSuggestUI.create(el("suggest-editor"),{message:msg,status:()=>status.textContent,hidden:()=>pane!=="command",model:()=>model,selectedArmy:()=>selection?.type==="army"?selection.id:null,busy:calculating,
- show:()=>{selection=null;map.setSelection(null);map.setRoute([],[]);setWorkspace("command","command");refresh()},inspect:hex=>{map.jump(hex)},
+ carryOn:()=>continueCampaign(true),show:()=>{selection=null;map.setSelection(null);map.setRoute([],[]);setWorkspace("command","command");refresh()},inspect:hex=>{map.jump(hex)},
  frame:owner=>map.show([...w.state.sites,...w.state.groups].filter(x=>x.owner===owner&&x.hex).map(x=>x.hex),true),
  talk:x=>{setWorkspace("diplomacy");diplomacy.preset(x.faction,x.b,x.request,{opponent:x.opponent??undefined,changedCircumstance:x.changed,reasonsOpen:true,...Object.fromEntries(x.circumstances.map(k=>["circ:"+k,true]))})},
  change:(ids,hex)=>{choose({type:"army",id:ids[0]},false);openArmy();commands.planFor(ids,hex)},
