@@ -86,6 +86,12 @@ PICK A SIDE (optional)
   weakly held one together. Continue stops and says so. After that they take orders like any other.
   In a new campaign the relief numbers 26,133, worked out from Númenor's population like
   the other peoples' armies; campaigns already begun keep 9,733.
+- In a new campaign only Lindon and Eregion are at war with Mordor. Khazad-dûm and
+  the mainland Númenóreans are allies of the Elves at peace with Mordor. Ask them in
+  under Diplomacy, "Join a war"; sides that suggest their own orders ask by themselves
+  when they are threatened.
+  Erebor belongs to the Dwarves of the Iron Hills, who number 5,784 with it. It has no
+  town yet.
 - A faction concentrates its armies. It keeps back only what the enemies it knows
   of could make necessary, and a tenth of its troops at least. The others gather,
   march together, and wait a few days' march from the goal until most are up.
