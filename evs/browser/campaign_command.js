@@ -34,13 +34,23 @@ function createCoalition(w,name,factions,id){
  assert(txt(name)&&factions.length,"Name and select coalition factions");
  return edit(w,p=>{let n=1;while(p.coalitions.some(x=>x.id==="coalition-"+n))n++;let c={id:id??"coalition-"+n,name:name.trim(),factions:[...new Set(factions)]};let i=p.coalitions.findIndex(x=>x.id===c.id);if(i>=0)p.coalitions[i]=c;else p.coalitions.push(c)})
 }
+// Finished orders stay on the list as a record. A long war with orders for every side fills it, and a full list used
+// to refuse every new order, so the oldest finished ones make room. An order still under way always stays, and so does
+// what refers to another record: a reserve expedition with its marches, and a people's last stand, which is made once.
+const KEEP=400,CLEAR=100; // the list is cut back by CLEAR once it holds KEEP orders; neither changes what an army does
+function retire(p){
+ if(p.operations.length<KEEP)return;
+ const linked=new Set(p.operations.flatMap(o=>o.deployment?[o.id,o.deployment.existing,...o.completed.map(c=>c.operation)]:[]));
+ const old=new Set(p.operations.filter(o=>o.paused&&o.kind!=="mobilize"&&!linked.has(o.id)&&!o.name.startsWith("Last stand: ")).slice(0,CLEAR).map(o=>o.id));
+ p.operations=p.operations.filter(o=>!old.has(o.id));
+}
 function add(w,input){
  let s=w.state,kind=input.kind,arr=kind==="mobilize"?s.sites:s.groups;
  assert(kinds.includes(kind)&&txt(input.name)&&Array.isArray(input.ids)&&input.ids.length,"Select operation, name and participants");
  assert(uniq(input.ids)&&input.ids.every(id=>by(arr,id)),"Invalid or duplicate selected participant");
  let target=kind==="mobilize"?null:input.target,radius=kind==="mobilize"?0:input.radius;
  if(kind!=="mobilize"){assert(target?.type==="hex"?s.hexes.some(h=>h.id===target.id):target?.type==="group"&&!!by(s.groups,target.id),"Choose a valid objective");assert(!input.ids.includes(target.id)||target.type!=="group","An army cannot reinforce itself");}
- return edit(w,p=>{const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1;while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(input.base===true?{base:true}:{}),...(input.anywhere===true?{anywhere:true}:{}),...(input.suggested===true?{suggested:true}:{}),...(input.together===true?{together:true}:{}),...(input.hungry===true?{hungry:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
+ return edit(w,p=>{retire(p);const used=new Set(p.operations.flatMap(o=>[o.id,...(o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[])]));let n=1+Math.max(0,...[...used].map(id=>+(/^op-(\d+)$/.exec(id)?.[1]??0)));while(used.has("op-"+n))n++;let o={id:"op-"+n,name:input.name.trim(),kind,members:input.ids.map(id=>({id,owner:by(arr,id).owner})),paused:false,autoLoad:input.autoLoad!==false,createdTurn:s.turn,...(input.autoNetwork===true?{autoNetwork:true}:{}),...(input.finiteMarch===true?{finiteMarch:true}:{}),...(input.base===true?{base:true}:{}),...(input.anywhere===true?{anywhere:true}:{}),...(input.suggested===true?{suggested:true}:{}),...(input.together===true?{together:true}:{}),...(input.hungry===true?{hungry:true}:{}),...(txt(input.transportEvidence)?{transportEvidence:input.transportEvidence.trim()}:{})};if(kind==="mobilize"){o.recruits=input.recruits;o.completed=[];if(input.deployment)o.deployment=cp(input.deployment)}else{o.target=cp(target);o.radius=radius}p.operations.push(o)})
 }
 function pause(w,id,value){return edit(w,p=>{let o=by(p.operations,id);assert(o,"Unknown operation");o.paused=!!value;if(o.deployment)for(const child of [o.deployment.existing,...o.completed.map(c=>c.operation)]){const a=by(p.operations,child);if(a&&a.finiteMarch&&(value||a.members.some(m=>by(w.state.groups,m.id)?.hex!==a.target.id)))a.paused=!!value}})}
 function remove(w,id){return edit(w,p=>{const o=by(p.operations,id);assert(o,"Unknown operation");const linked=o.deployment?[o.deployment.existing,...o.completed.map(c=>c.operation)]:[];p.operations=p.operations.filter(o=>o.id!==id&&!linked.includes(o.id))})}
