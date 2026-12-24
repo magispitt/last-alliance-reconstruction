@@ -13,6 +13,7 @@ function calculate(s,a,b,request,selected,coercion,method,dice,direct){
 const PROPOSALS=["passage","supply","truce","alliance","join-war"],LABELS={passage:"Passage",supply:"Supplies",truce:"Peace",alliance:"Alliance","join-war":"Join a war"},label=k=>LABELS[k]??D.requests[k].label;
 const PICK_THREE="Choose at most three reasons. A shared threat and credible protection count as one, and overwhelming force needs a threat.";
 const realm=f=>root.EVSMapModel?.realm(f)??f,verb=(f,one,many)=>root.EVSMapModel?.verb(f,one,many)??one;
+const FEEDS=(a,b)=>" "+a+" gives in: "+b+"'s armies may cross its land and draw food from its depots.";
 function effect(k,a,b,foe,goes=" goes"){return ({passage:a+"'s armies may cross "+b+"'s land.",supply:a+"'s armies may draw food from "+b+"'s depots.",truce:"The war between "+a+" and "+b+" ends.",alliance:a+" and "+b+" may cross each other's land and share food.","join-war":b+goes+" to war with "+(foe||"the enemy you name")+"."})[k]??""}
 // The engine keeps one live agreement of a kind per pair. An offered proposal has no effect in force, so a live
 // agreement of the same kind is a leftover (for example a peace since broken by war) and is closed first.
@@ -99,7 +100,7 @@ function create(panel,hooks){
   const line=el("p",({hostile:"At war",allied:"Allied",neutral:"Neutral"})[status]+" · goodwill "+signed(v.attitude(a,b))+" ("+D.attitudes[v.attitude(a,b)+2].toLowerCase()+")","dip-status");body.append(line);
   const options=offers(s,a,b);select("request","Proposal",options.map(k=>[k,label(k)+" ("+signed(D.requests[k].mod)+")"]),retained("request"),rerender);const request=val("request");
   if(request==="join-war"){const foes=s.factions.filter(f=>f!==a&&f!==b),mine=foes.filter(f=>D.political(s,a,f)==="hostile"&&D.political(s,b,f)!=="hostile");select("opponent","Against",(mine.length?mine:foes).map(f=>[f,realm(f)]),retained("opponent")??"Mordor",rerender)}
-  body.append(el("p",effect(request,realm(a),realm(b),val("opponent")&&realm(val("opponent")),verb(b," goes"," go")),"dip-effect"));
+  body.append(el("p",effect(request,realm(a),realm(b),val("opponent")&&realm(val("opponent")),verb(b," goes"," go"))+(request==="truce"?({submission:FEEDS(realm(a),realm(b)),peace:""})[D.terms(s,a,b)]??" But Good and Evil do not negotiate. Only peoples of Men can give in, and the Númenóreans never do.":""),"dip-effect"));
   input("changedCircumstance","You proposed this before. What has changed since?",retained("changedCircumstance")??"");
   const reasons=el("details",undefined,"dip-reasons"),picked=()=>checks.filter(c=>c.input.checked).length+(checked("coercion")?1:0),sum=el("summary"),title=()=>{sum.textContent="Reasons that change the odds"+(picked()?" ("+picked()+" chosen)":" (optional)")};reasons.append(sum);reasons.open=!!retained("reasonsOpen")||Object.keys(D.circumstances).some(k=>retained("circ:"+k))||!!retained("coercion");
   const grid=el("div",undefined,"dip-circumstances"),tick=(id,text,help,on)=>{let l=el("label"),c=el("input");c.type="checkbox";c.id=id;c.checked=!!on;l.title=help;c.setAttribute("aria-label",text+": "+help);l.append(c,el("span",text),el("small",help));grid.append(l);return c};
@@ -161,7 +162,7 @@ function describe(e){
  const g=e.result?.attitudeAfter,mood=" Goodwill between them: "+(g>0?"+":"")+g+".",A=realm(e.a),B=realm(e.b);
  if(e.action==="incident")return "Goodwill between "+A+" and "+B+" changes."+(g===undefined?"":mood);
  if(e.action==="end")return "The agreement between "+A+" and "+B+(e.breach?" is broken.":" ends.");
- const yes=e.result.agreement;return B+(yes?verb(e.b," agrees"," agree")+" to ":verb(e.b," turns"," turn")+" down ")+A+(A.endsWith("s")?"'":"'s")+" proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,A,B,e.opponent&&realm(e.opponent),verb(e.b," goes"," go")):" Nothing changes between them.")
+ const yes=e.result.agreement;return B+(yes?verb(e.b," agrees"," agree")+" to ":verb(e.b," turns"," turn")+" down ")+A+(A.endsWith("s")?"'":"'s")+" proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,A,B,e.opponent&&realm(e.opponent),verb(e.b," goes"," go"))+(e.result.submission?FEEDS(A,B):""):" Nothing changes between them.")
 }
 // Allies are never drawn into a war automatically. For each war that begins between two states, these are the allies
 // of the faction attacked who are not yet fighting the attacker, one row per ally and attacker, for the referee to decide.
