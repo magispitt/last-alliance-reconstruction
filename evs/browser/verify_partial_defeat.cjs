@@ -46,4 +46,23 @@ t("nobody chases a small enemy into the arms of a stronger one",()=>{
  const small={[lindon[0]]:"74,25"},x=w=>list(w).filter(x=>x.kind==="attack");
  assert.ok(x(seen(front,small,"3,001-12,000")).length);
  const both=seen(seen(front,small,"3,001-12,000"),{[lindon[1]]:"76,19",[lindon[2]]:"76,15"},"12,001-50,000");assert.equal(x(both).length,0)});
+t("armies short of food go on to where their force comes together when that is nearer than home",()=>{
+ const some=force.slice(0,3),at=open(place(opening,{...all(some,"73,28"),...all(force.slice(3),camp)}),F),left=g=>some.includes(g.id)?Math.floor(g.capacity/30):g.stock,eaten=at.state.groups.reduce((n,g)=>n+g.stock-left(g),0),store=at.state.sites.find(d=>d.owner==="Rhûn").id;
+ // The food they lack stands in a store far away, so that none disappears, and nobody there feeds them.
+ const low={...at,state:{...at.state,groups:at.state.groups.map(g=>({...g,stock:left(g)})),sites:at.state.sites.map(d=>d.id===store?{...d,stock:d.stock+eaten,capacity:d.capacity+eaten}:d),permissions:at.state.permissions.map(p=>p.actor===F?{...p,supply:false}:p)}};
+ const go=name=>C.add(low,{name,kind:"reinforce",ids:force,target:{type:"hex",id:camp},radius:0,autoLoad:true,suggested:true,hungry:true,finiteMarch:true});
+ assert.ok(!list(go("Regroup for "+town+" at "+camp)).some(x=>x.ids.some(id=>some.includes(id))));
+ assert.ok(list(go("Any other march")).some(x=>x.kind==="food"&&x.ids.some(id=>some.includes(id))))});
+
+t("a beaten army months away from home is no guard: the armies at home stay there",()=>{
+ const home=M.slice(0,2),rest=M.slice(2),w=C.add(open(place(opening,{...all(home,"140,23"),...all(rest,camp)}),F),{name:"Fall back to 140,23",kind:"withdraw",ids:rest,target:{type:"hex",id:"140,23"},radius:0,autoLoad:true,suggested:true,hungry:true});
+ const x=list(w).filter(x=>x.ids.some(id=>home.includes(id)));assert.deepEqual(x.map(x=>x.title),[])});
+
+t("a town already besieged is a matter for the relief, not for a march to defend it",()=>{
+ const [a]=M,[b,c]=lindon,far=opening.state.sites.filter(d=>d.owner===F),fort=far.find(d=>d.fort>0),near=opening.state.hexes.find(h=>C.distance(h.id,fort.hex)===5&&opening.state.rules.terrainCost[h.terrain]!=null).id;
+ const camp2=far.map(d=>d.hex).filter(h=>C.distance(h,near)>8&&C.distance(h,fort.hex)>8).sort((x,y)=>C.distance(x,fort.hex)-C.distance(y,fort.hex))[0],at=place(opening,{...all(M.slice(1),camp2),[a]:fort.hex,[b]:fort.hex,[c]:near});
+ const told=seen(P.shutGates(at,fort.hex).next,{[c]:near},"3,001-12,000");assert.ok(P.sieges(told).some(z=>z.site.hex===fort.hex&&z.quiet));
+ const defend=w=>list(w).some(x=>x.kind==="defend"&&x.to===fort.hex);assert.ok(!defend(told));
+ // The same enemy near the same town, with no siege: troops are sent there.
+ assert.ok(defend(seen(place(opening,{...all(M,camp2),[c]:near}),{[c]:near},"3,001-12,000")))});
 console.log(n+" checks passed");
