@@ -5,6 +5,7 @@
 // keep their names (they are identities), and only the grade the game plays them at changes.
 // A campaign names its rule in genesis.roster.grades; without one the ledger's own grades stand, so older openings and
 // saves are untouched. A published rule must never change: add a new one instead.
+const Relief=require("./relief_size.cjs");
 const VETERAN=["hc","westknight","sent","galguard","galk","galkbow","khaz","iron","anc","vault","fountain","husc","huscshield","huscbow","serp","serpc","serpcbow","watch","watchbow","half"];
 const LEVY=["mil","milbow","wild"];
 const RULES={"one-grade-2026-12-23":profile=>VETERAN.includes(profile)?"V":LEVY.includes(profile)?"L":"A"};
@@ -16,7 +17,8 @@ function graded(ledger,rule){
  let known=cache.get(ledger);if(!known)cache.set(ledger,known={});
  return known[rule]??=Object.freeze({...ledger,grades:rule});
 }
-// The ledger as this campaign reads it.
-const forCampaign=(ledger,state)=>graded(ledger,state.genesis.roster.grades);
+// The ledger as a campaign reads it: with the relief at the size (relief_size.cjs) and the grades its roster names.
+const forRoster=(ledger,roster)=>ledger.grades!==undefined&&ledger.grades===roster.grades&&ledger.relief===roster.relief?ledger:graded(Relief.sized(ledger,roster.relief),roster.grades);
+const forCampaign=(ledger,state)=>forRoster(ledger,state.genesis.roster);
 const code=(ledger,profile,quality,role)=>(ledger.grades===undefined?quality:RULES[ledger.grades](profile))+role;
-module.exports={graded,forCampaign,code,VETERAN,LEVY,ONE_GRADE:"one-grade-2026-12-23"};
+module.exports={graded,forRoster,forCampaign,code,VETERAN,LEVY,ONE_GRADE:"one-grade-2026-12-23"};

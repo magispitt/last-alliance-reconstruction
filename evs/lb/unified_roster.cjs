@@ -7,7 +7,7 @@ const person=["hero","crew","administrative","marauderCrew"],hardware=["artiller
 const cid=(stockId,roleStockId=null)=>key(stockId,roleStockId);
 const componentCohort=c=>cid(c.stockId,c.kind==="pairedMount"?"mount-profile:"+c.profile:c.roleStockId??null);
 function partition(ledger,options){
- ledger=G.graded(ledger,options.grades);
+ ledger=G.forRoster(ledger,options);
  let s=K.create(ledger,{assumption:options.assumption}),cat=T.catalog(ledger),ordinary=s.stocks,roles=cat.filter(x=>x.includedInOrdinary),left=new Map(ordinary.map(x=>[x.id,x.input])),out=[],overrides=options.roleQuality??{},seen=new Set();
  // Reserve explicitly specified partitions before assigning unspecified roles.
  for(let role of [...roles.filter(x=>Object.hasOwn(overrides,x.id)),...roles.filter(x=>!Object.hasOwn(overrides,x.id))]){
@@ -143,7 +143,7 @@ function buildManifest(ledger,request){
  return B.build(ledger,s,request.reservation.id,request.scale,cfg,request.options??{})
 }
 function reserve(s,ledger,e){
- let t=begin(s,e,"reserve"),m=buildManifest(G.graded(ledger,s.genesis.grades),e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
+ let t=begin(s,e,"reserve"),m=buildManifest(G.forRoster(ledger,s.genesis),e.request);ok(m.day===e.day&&!t.battles.some(b=>b.id===m.battleId),"duplicate or misdated battle");
  ok(Array.isArray(e.sides)&&e.sides.length===2&&e.sides.every(a=>Array.isArray(a)&&a.length&&a.every(txt))&&new Set(e.sides.flat()).size===e.sides.flat().length,"explicit disjoint side owners required");
  ok(e.lotPicks==null||Array.isArray(e.lotPicks)&&e.lotPicks.every(p=>txt(p?.lotId)&&pos(p.quantity)),"invalid designated lots");
  let picks=e.lotPicks?new Map():null;if(picks)e.lotPicks.forEach((p,i)=>{const x=picks.get(p.lotId);if(x){x.left+=p.quantity}else picks.set(p.lotId,{left:p.quantity,order:i})});
