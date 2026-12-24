@@ -519,7 +519,10 @@ function build(w,faction,names,planning=false){
   const spare=st.armies.length>1&&st.armies.every(a=>!a.op||a.op.target?.id===st.hex)?st.armies.slice().sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))[0]:null,plan=spare?L.supplyBase(w,st.armies.map(a=>a.id),st.hex,{avoid:foes.map(f=>f.hex)}):null;
   if(plan){push({kind:"base",key:"base:"+st.hex,ids:[spare.id],to:plan.hex,passage:plan.rights.filter(o=>!granted(o)),base:{hex:plan.hex,owner:plan.owner,ids:[spare.id]},title:"Build a supply depot at "+names.place(plan.hex),name:names.place(st.hex),why:who([spare])+" steps back to build it. Supply trains can then feed the force at "+names.place(st.hex)+" "+lasts(plan.outlook)+". It goes hungry until the depot is ready, about a month."});for(const a of st.armies)used.add(a.id);continue}
   // Better a place whose food is not already eaten by others, or it would be sent on again next month.
-  const spares=d=>(L.outlook(w,st.armies.map(a=>a.id),d.hex)?.months??0)>=POLICY.gatherMonths,back=refuge(st,spares)??refuge(st,()=>true);if(!back||st.armies.every(a=>a.op?.target?.id===back.d.hex&&a.op.hungry))continue;
+  const spares=d=>(L.outlook(w,st.armies.map(a=>a.id),d.hex)?.months??0)>=POLICY.gatherMonths,home=refuge(st,spares)??refuge(st,()=>true),
+   // Nor all the way home where a people that feeds its armies has enough for them on nearer ground.
+   guest=nearFront([st],st.hex,st.might).filter(x=>x.hex!==st.hex&&!(x.days>=home?.cost)).sort((a,b)=>a.days-b.days||a.hex.localeCompare(b.hex))[0],back=guest?{d:{hex:guest.hex},cost:guest.days}:home;
+  if(!back||st.armies.every(a=>a.op?.target?.id===back.d.hex&&(a.op.hungry||a.op.kind==="withdraw")))continue;
   // Those on their way to where their force comes together find food there, and sooner than at home.
   if(st.armies.every(a=>a.op?.name.startsWith(REGROUP)&&a.op.target.id!==a.hex&&a.op.target.id===st.armies[0].op.target.id)&&((r=>r?.edges?r.cost:Infinity)(S().route(s,faction,st.hex,st.armies[0].op.target.id)))<=back.cost)continue;
   push({kind:"food",key:"food:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Fall back to food at "+names.place(back.d.hex),why:who(st.armies)+" will run out of food where "+(st.armies.length>1?"they stand":"it stands")+". "+back.cost+" days' march."+HUNGRY})}
