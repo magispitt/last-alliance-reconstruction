@@ -117,6 +117,6 @@ function open(w,x,names){
   make("p",GOES_ON).className="ending-on";make("p",c.source).className="subtle"}});
 }
 // For Continue: the run stops when an ending has come about.
-const watcher=w=>{const told=shown(w);return cur=>{const x=due(cur);return x&&!told.some(y=>y.kind===x.kind)?{kind:"ending",text:"The war in the west has run its course: "+title(cur.state,x.kind).replace(/^Peace/,"peace")+"."}:null}};
+const watcher=w=>{const told=shown(w);return cur=>{const x=due(cur);return x&&!told.some(y=>y.kind===x.kind)?{kind:"ending",text:"The war in "+plot(cur.state).words.west+" has run its course: "+title(cur.state,x.kind).replace(/^Peace/,"peace")+"."}:null}};
 root.EVSEnding=Object.freeze({due,mark,shown,tell,page,open,watcher,title});
 })(globalThis);

@@ -52,7 +52,8 @@ let api;
 // The starting points. What belongs to one war and not to the game stands in its own file: the title and the first words
 // of the page, its openings, the sides of the war, how it can end and what canon says of it. Land, towns, armies and
 // first relations are in the openings (evs_opening_*.cjs). Nothing here is saved.
-// A new war is its file, its openings and a line in STARTS; static_link.cjs lists the files for the browser. A start with
+// A new war is its file, its openings, a line in STARTS and one in peoples.cjs for each new people; static_link.cjs lists
+// the files for the browser. A start with
 // hidden:true loads and plays, but is not offered to the player.
 const STARTS=[globalThis.EVSModules["start_1693.cjs"]];
 // The starting point of a campaign is the one whose year its calendar begins in; one without a calendar is of 1693. Null
@@ -60,6 +61,92 @@ const STARTS=[globalThis.EVSModules["start_1693.cjs"]];
 function of(s){const c=s.genesis.calendarStart;return c?STARTS.find(x=>x.year===c.year&&(x.era??"S.A.")===(c.era??"S.A."))??null:STARTS[0]}
 const opening=id=>STARTS.flatMap(x=>x.openings).find(o=>o.id===id)??null,offered=()=>STARTS.filter(x=>!x.hidden);
 api={of,opening,offered,STARTS};
+
+return api;
+})();
+globalThis.EVSModules["peoples.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// Every people and realm the game knows, by the name it has in the engine. A new war adds a line for each new people;
+// nothing here is saved. All parts are optional:
+//  is      its temperament for diplomacy: leaning, ambition, fear, whom it leans towards, what it resents. The first word
+//          of the leaning gives its side: Good, Evil, or neither. Provisional, not canonical allegiance.
+//  men     true for a people of Men that may end a war by submitting (the Númenóreans never do).
+//  name    how the map, reports and lists call it, where that is shorter than its own name.
+//  colour  its colour on the map: "#..." or the name it has in the palette of the recovered map.
+api={
+ "Lindon":{is:["Good","Protect the Eldar and western lands; organize resistance","Sauron's domination","Eregion, Khazad-dûm, Númenóreans","Attack on Elven lands"]},
+ "Eregion":{is:["Good","Preserve independence, people and Rings","Destruction or seizure of Rings","Lindon, Khazad-dûm","Sauron's demands"]},
+ "Lórinand":{is:["Good","Protect woodland communities","War reaching the forests","Khazad-dûm, Eldar","Forest destruction"],colour:"Lorinand"},
+ "Greenwood":{is:["Good","Woodland independence","Costly distant wars","Other woodland peoples","Threats to forests"]},
+ "Khazad-dûm":{is:["Good","Protect stronghold, commerce and Eregion ties","Isolation and incursions","Eregion, Dwarves","Threat to gates or trade"],colour:"Longbeard Dwarves"},
+ "Blue Mountains Dwarves":{is:["Good","Protect settlements and trade","Loss of ancestral lands","Lindon, Dwarves","Attack on settlements"],name:"Blue Mountains"},
+ "Northern Longbeards":{is:["Good","Defend northern strongholds","Mountain Orc incursions","Other Dwarves","Northern raids"],colour:"Longbeard Dwarves"},
+ "Iron Hills":{is:["Good","Protect mines and eastern trade","Regional conquest","Other Dwarves","Iron Hills Orc raids"],colour:"Longbeard Dwarves"},
+ "Mainland Númenóreans":{is:["Good","Protect settlements, shipping and influence","Loss of coastal footholds","Lindon, Eregion","Sauron's advance; resistance to encroachment"],name:"Númenórean colony",colour:"Mainland Numenoreans"},
+ "Númenórean relief (1700)":{is:["Good","Relieve allies and defeat Sauron","Collapse of allied resistance","Lindon, mainland Númenóreans","Threat to allies; unavailable before release"]},
+ "Native Eriador Men":{is:["Good-leaning","Homeland and independence","Foreign domination","Protective Eldar","Requisition or occupation"],men:true,name:"Eriador peoples"},
+ "Calenardhon allies":{is:["Good-leaning","Protect crossings and settlements","Incursion","Protective neighbours","Encroachment"],men:true,name:"Calenardhon"},
+ "Northmen":{is:["Good-leaning","Independence and regional security","Foreign domination","Defenders of autonomy","Raids"],men:true},
+ "Dorwinion":{is:["Neutral","Preserve trade and prosperity","Interrupted trade and occupation","Reliable trading partners","Trade disruption"],men:true},
+ "Bruinen valley local inhabitants":{is:["Neutral","Preserve valley and autonomy","Foreign armies","Protective neighbours","Invasion"],men:true,name:"Bruinen valley",colour:"Native Eriador Men"},
+ "Lower Anduin Men":{is:["Neutral","Security and independence","Occupation of river settlements","Local defenders","Forced passage"],men:true,name:"Lower Anduin",colour:"Native Men of the Southern Westlands"},
+ "Men of Anórien and Ithilien":{is:["Neutral","Survive beside Mordor","Mordor's expansion","Credible protection","Encroachment"],men:true,name:"Anórien",colour:"Native Men of the Southern Westlands"},
+ "Western coastal Men":{is:["Neutral","Coastal security and commerce","Exploitation","Fair traders","Forced labour or requisition"],men:true,name:"Western coast",colour:"Native Men of the Southern Westlands"},
+ "Harondor Men":{is:["Neutral","Survive between great powers","Destruction by larger armies","Credible protection","Invasion or coercion"],men:true,name:"Harondor",colour:"Native Men of the Southern Westlands"},
+ "Central Anduin frontier Men":{is:["Neutral","Local autonomy","Distant war","Local neighbours","Immediate threats"],men:true,name:"Central Anduin",colour:"Native Men of the Southern Westlands"},
+ "Native peoples of future Umbar":{is:["Neutral","Maritime commerce and independence","Foreign domination","Reliable trading partners","Coastal encroachment"],men:true,name:"Umbar peoples",colour:"Native coastal Men of future Umbar"},
+ "Mordor":{is:["Evil","Recover Rings and dominate Middle-earth","Defeat of Sauron's power","Willing or subordinate partners","Resistance to demands"]},
+ "Rhûn":{is:["Evil-leaning","Regional influence, wealth and autonomy","Subordination or defeat","Beneficial partners","Unfulfilled promises"],men:true,colour:"Rhun"},
+ "Khand":{is:["Evil-leaning","Wealth, prestige and security","Costly foreign obligations","Rewarding partners","Broken promises"],men:true},
+ "Near Harad":{is:["Evil-leaning","Regional power, trade and independence","Foreign domination","Useful partners","Encroachment"],men:true,colour:"#c99b4d"},
+ "Far Harad":{is:["Evil-leaning","Protect resources and regional interests","Distant wars","Beneficial partners","Excessive demands"],men:true,colour:"#b3843f"},
+ "Dunlending ancestors":{is:["Evil-leaning","Defend or recover ancestral lands","Númenórean encroachment","Opponents of encroachment","Displacement or exploitation"],men:true,name:"Dunlendings",colour:"Men of Minhiriath and Enedwaith"},
+ "Men of Eryn Vorn":{is:["Evil-leaning","Protect forests and autonomy","Foreign exploitation","Partners respecting autonomy","Deforestation"],men:true,name:"Eryn Vorn",colour:"Men of Minhiriath and Enedwaith"},
+ "Hostile Mountain Men":{is:["Evil-leaning","Local independence","Outside control","Opportunistic partners","Territorial intrusion"],men:true,name:"Mountain Men",colour:"White Mountains and Calenardhon"},
+ "Northern mountain Orcs":{is:["Evil-leaning","Expansion, plunder, survival","Dwarven retaliation","Mordor when useful","Regional conflict"],colour:"Northern Orcs"},
+ "Iron Hills Orcs":{is:["Evil-leaning","Local expansion and survival","Dwarven retaliation","Mordor when useful","Regional conflict"],colour:"Northern Orcs"},
+ "Fangorn":{is:["Independent","Preserve forests; local intervention","Destruction of trees","Forest protectors","Forest damage"]},
+ "Western woods":{is:["Independent","Protect woodland inhabitants","Destruction of woods","Local protectors","Deforestation"]},
+ "Gardens east of Anduin":{is:["Independent","Preserve gardens","Destruction of cultivated land","Local protectors","Threat to gardens"]},
+ "Western Drúedain refuge":{is:["Independent","Protect homes and community","Displacement","Trusted local allies","Threat to refuge"],men:true},
+ "Eastern Drúedain refuge":{is:["Independent","Protect homes and community","Displacement","Trusted local allies","Threat to refuge"],men:true},
+ "Northwestern Forodwaith":{is:["Independent","Protect remote homes; avoid distant war","Invasion","Local kin","Encroachment"],men:true},
+ "Northern Misty Mountains":{is:["Independent","Protect lairs, territory or local nests","Displacement","Case-specific local cooperation","Intrusion"]},
+ "Númenor off-map":{is:["Independent","Preserve homeland and exceptional local assets","Loss of homeland","Númenóreans","Threat to homeland"]},
+ "Western Ephel Dúath":{is:["Independent","Protect local lairs and feeding grounds","Expulsion or destruction","Case-specific; not automatic Mordor allegiance","Intrusion"]},
+ "Northern Greenwood":{is:["Independent","Protect lairs and hunting grounds","Expulsion or destruction","Case-specific; not automatic woodland allegiance","Intrusion"]},
+ "Southern Greenwood":{is:["Independent","Protect lairs and hunting grounds","Expulsion or destruction","Case-specific; not automatic woodland allegiance","Intrusion"]},
+ "Central/southern Misty Mountains":{is:["Independent","Defend lairs and mountain territory","Displacement","Case-specific","Intrusion"]},
+ "Grey Mountains":{is:["Independent","Protect mountain territory and lairs","Displacement","Case-specific","Intrusion"]},
+ "Southern Misty Mountains":{is:["Independent","Protect mountain territory and lairs","Displacement","Case-specific","Intrusion"]},
+ "Grey Mountains / Withered Heath":{is:["Independent","Seek treasure and preserve lairs; individual ambition","Loss of hoards","Only exceptional bargains","Intrusion or tempting rewards"]},
+ "Khazad-dûm depths":{is:["Independent","Remain hidden or defend individual lairs","Discovery or expulsion","No presumption of allegiance","Intrusion"]},
+ "Northern Ered Luin depths":{is:["Independent","Preserve hidden lairs","Discovery","No presumption of allegiance","Intrusion"]},
+ "Grey Mountains depths":{is:["Independent","Preserve hidden lairs","Discovery","No presumption of allegiance","Intrusion"]},
+ "Northern Misty Mountains caves":{is:["Independent","Protect caves and local assets","Expulsion","Case-specific","Intrusion"]},
+ "Ered Lithui":{is:["Independent","Preserve local lairs or individual interests","Destruction","Case-specific","Threat or opportunity"]},
+ "Mordor / Núrn":{is:["Independent","Preserve local assets and interests","Destruction or coercion","Case-specific","Threat or opportunity"]},
+ "Sauron external networks":{is:["Independent","Exceptional mission-specific interests","Loss of access or exposure","Case-specific links to Sauron","Threat or opportunity"]},
+ "Barad-dûr":{is:["Independent","Exceptional site-specific interests","Destruction or exposure","Case-specific","Threat to stronghold"]},
+ "Morannon":{is:["Independent","Exceptional site-specific interests","Destruction or displacement","Case-specific","Threat to site"]},
+ "Sammath Naur":{is:["Independent","Exceptional site-specific interests","Destruction","Case-specific","Threat to site"]},
+ "Old Forest":{is:["Independent","Protect forest and local inhabitants; no expedition presumed","Forest destruction","Local protectors","Threat to woods"]},
+ "Beyond mapped Middle-earth":{is:["Independent","Pursue individual interests outside mapped theatre","Uncertain","Case-specific","Exceptional encounter"]},
+ "Harad trade network":{is:["Independent","Preserve local trade or asset availability","Disrupted trade","Beneficial trading partners","Disruption"]},
+ "Men of Minhiriath and Enedwaith":{men:true,name:"Minhiriath / Enedwaith"},
+ "Native Men of the Southern Westlands":{men:true,name:"Southern Westlands"},
+ "Druedain":{men:true,name:"Drúedain"},
+ "Forodwaith":{men:true,name:"Forodwaith"},
+ "Entwives of the gardens and Dagorlad":{name:"Entwives’ gardens"},
+ "Native coastal Men of future Umbar":{name:"Umbar peoples"},
+ "Mainland Numenoreans":{name:"Númenórean colony"},
+ "White Mountains and Calenardhon":{name:"Hostile Mountain Men"},
+ "Fangorn Ents":{name:"Fangorn"},
+ "Rhun":{name:"Rhûn"},
+ "Lorinand":{name:"Lórinand"}
+};
 
 return api;
 })();
@@ -1249,69 +1336,8 @@ let api;
 "use strict";
 // Event-sourced referee diplomacy; no new physical assets or autonomous decisions.
 const ok=(v,m)=>{if(!v)throw Error(m)},txt=x=>typeof x==="string"&&x.trim().length>0,pair=(a,b)=>JSON.stringify([a,b].sort()),clamp=n=>Math.max(-2,Math.min(2,n));
-const profiles={
-"Lindon":["Good","Protect the Eldar and western lands; organize resistance","Sauron's domination","Eregion, Khazad-dûm, Númenóreans","Attack on Elven lands"],
-"Eregion":["Good","Preserve independence, people and Rings","Destruction or seizure of Rings","Lindon, Khazad-dûm","Sauron's demands"],
-"Lórinand":["Good","Protect woodland communities","War reaching the forests","Khazad-dûm, Eldar","Forest destruction"],
-"Greenwood":["Good","Woodland independence","Costly distant wars","Other woodland peoples","Threats to forests"],
-"Khazad-dûm":["Good","Protect stronghold, commerce and Eregion ties","Isolation and incursions","Eregion, Dwarves","Threat to gates or trade"],
-"Blue Mountains Dwarves":["Good","Protect settlements and trade","Loss of ancestral lands","Lindon, Dwarves","Attack on settlements"],
-"Northern Longbeards":["Good","Defend northern strongholds","Mountain Orc incursions","Other Dwarves","Northern raids"],
-"Iron Hills":["Good","Protect mines and eastern trade","Regional conquest","Other Dwarves","Iron Hills Orc raids"],
-"Mainland Númenóreans":["Good","Protect settlements, shipping and influence","Loss of coastal footholds","Lindon, Eregion","Sauron's advance; resistance to encroachment"],
-"Númenórean relief (1700)":["Good","Relieve allies and defeat Sauron","Collapse of allied resistance","Lindon, mainland Númenóreans","Threat to allies; unavailable before release"],
-"Native Eriador Men":["Good-leaning","Homeland and independence","Foreign domination","Protective Eldar","Requisition or occupation"],
-"Calenardhon allies":["Good-leaning","Protect crossings and settlements","Incursion","Protective neighbours","Encroachment"],
-"Northmen":["Good-leaning","Independence and regional security","Foreign domination","Defenders of autonomy","Raids"],
-"Dorwinion":["Neutral","Preserve trade and prosperity","Interrupted trade and occupation","Reliable trading partners","Trade disruption"],
-"Bruinen valley local inhabitants":["Neutral","Preserve valley and autonomy","Foreign armies","Protective neighbours","Invasion"],
-"Lower Anduin Men":["Neutral","Security and independence","Occupation of river settlements","Local defenders","Forced passage"],
-"Men of Anórien and Ithilien":["Neutral","Survive beside Mordor","Mordor's expansion","Credible protection","Encroachment"],
-"Western coastal Men":["Neutral","Coastal security and commerce","Exploitation","Fair traders","Forced labour or requisition"],
-"Harondor Men":["Neutral","Survive between great powers","Destruction by larger armies","Credible protection","Invasion or coercion"],
-"Central Anduin frontier Men":["Neutral","Local autonomy","Distant war","Local neighbours","Immediate threats"],
-"Native peoples of future Umbar":["Neutral","Maritime commerce and independence","Foreign domination","Reliable trading partners","Coastal encroachment"],
-"Mordor":["Evil","Recover Rings and dominate Middle-earth","Defeat of Sauron's power","Willing or subordinate partners","Resistance to demands"],
-"Rhûn":["Evil-leaning","Regional influence, wealth and autonomy","Subordination or defeat","Beneficial partners","Unfulfilled promises"],
-"Khand":["Evil-leaning","Wealth, prestige and security","Costly foreign obligations","Rewarding partners","Broken promises"],
-"Near Harad":["Evil-leaning","Regional power, trade and independence","Foreign domination","Useful partners","Encroachment"],
-"Far Harad":["Evil-leaning","Protect resources and regional interests","Distant wars","Beneficial partners","Excessive demands"],
-"Dunlending ancestors":["Evil-leaning","Defend or recover ancestral lands","Númenórean encroachment","Opponents of encroachment","Displacement or exploitation"],
-"Men of Eryn Vorn":["Evil-leaning","Protect forests and autonomy","Foreign exploitation","Partners respecting autonomy","Deforestation"],
-"Hostile Mountain Men":["Evil-leaning","Local independence","Outside control","Opportunistic partners","Territorial intrusion"],
-"Northern mountain Orcs":["Evil-leaning","Expansion, plunder, survival","Dwarven retaliation","Mordor when useful","Regional conflict"],
-"Iron Hills Orcs":["Evil-leaning","Local expansion and survival","Dwarven retaliation","Mordor when useful","Regional conflict"],
-"Fangorn":["Independent","Preserve forests; local intervention","Destruction of trees","Forest protectors","Forest damage"],
-"Western woods":["Independent","Protect woodland inhabitants","Destruction of woods","Local protectors","Deforestation"],
-"Gardens east of Anduin":["Independent","Preserve gardens","Destruction of cultivated land","Local protectors","Threat to gardens"],
-"Western Drúedain refuge":["Independent","Protect homes and community","Displacement","Trusted local allies","Threat to refuge"],
-"Eastern Drúedain refuge":["Independent","Protect homes and community","Displacement","Trusted local allies","Threat to refuge"]};
-Object.assign(profiles,{
-"Northwestern Forodwaith":["Independent","Protect remote homes; avoid distant war","Invasion","Local kin","Encroachment"],
-"Northern Misty Mountains":["Independent","Protect lairs, territory or local nests","Displacement","Case-specific local cooperation","Intrusion"],
-"Númenor off-map":["Independent","Preserve homeland and exceptional local assets","Loss of homeland","Númenóreans","Threat to homeland"],
-"Western Ephel Dúath":["Independent","Protect local lairs and feeding grounds","Expulsion or destruction","Case-specific; not automatic Mordor allegiance","Intrusion"],
-"Northern Greenwood":["Independent","Protect lairs and hunting grounds","Expulsion or destruction","Case-specific; not automatic woodland allegiance","Intrusion"],
-"Southern Greenwood":["Independent","Protect lairs and hunting grounds","Expulsion or destruction","Case-specific; not automatic woodland allegiance","Intrusion"],
-"Central/southern Misty Mountains":["Independent","Defend lairs and mountain territory","Displacement","Case-specific","Intrusion"],
-"Grey Mountains":["Independent","Protect mountain territory and lairs","Displacement","Case-specific","Intrusion"],
-"Southern Misty Mountains":["Independent","Protect mountain territory and lairs","Displacement","Case-specific","Intrusion"],
-"Grey Mountains / Withered Heath":["Independent","Seek treasure and preserve lairs; individual ambition","Loss of hoards","Only exceptional bargains","Intrusion or tempting rewards"],
-"Khazad-dûm depths":["Independent","Remain hidden or defend individual lairs","Discovery or expulsion","No presumption of allegiance","Intrusion"],
-"Northern Ered Luin depths":["Independent","Preserve hidden lairs","Discovery","No presumption of allegiance","Intrusion"],
-"Grey Mountains depths":["Independent","Preserve hidden lairs","Discovery","No presumption of allegiance","Intrusion"],
-"Northern Misty Mountains caves":["Independent","Protect caves and local assets","Expulsion","Case-specific","Intrusion"],
-"Ered Lithui":["Independent","Preserve local lairs or individual interests","Destruction","Case-specific","Threat or opportunity"],
-"Mordor / Núrn":["Independent","Preserve local assets and interests","Destruction or coercion","Case-specific","Threat or opportunity"],
-"Sauron external networks":["Independent","Exceptional mission-specific interests","Loss of access or exposure","Case-specific links to Sauron","Threat or opportunity"],
-"Barad-dûr":["Independent","Exceptional site-specific interests","Destruction or exposure","Case-specific","Threat to stronghold"],
-"Morannon":["Independent","Exceptional site-specific interests","Destruction or displacement","Case-specific","Threat to site"],
-"Sammath Naur":["Independent","Exceptional site-specific interests","Destruction","Case-specific","Threat to site"],
-"Old Forest":["Independent","Protect forest and local inhabitants; no expedition presumed","Forest destruction","Local protectors","Threat to woods"],
-"Beyond mapped Middle-earth":["Independent","Pursue individual interests outside mapped theatre","Uncertain","Case-specific","Exceptional encounter"],
-"Harad trade network":["Independent","Preserve local trade or asset availability","Disrupted trade","Beneficial trading partners","Disruption"]
-});
-function profile(f){let p=profiles[f]??["Independent","Preserve local assets or pursue individual interests","Loss of home or autonomy","Case-by-case","Immediate threat or opportunity"];return {faction:f,alignment:p[0],ambition:p[1],fear:p[2],affinity:p[3],grievance:p[4],objective:p[1],note:"Provisional referee personality, not canonical allegiance or automatic mobilization."}}
+const PEOPLES=globalThis.EVSModules["peoples.cjs"],known=f=>Object.hasOwn(PEOPLES,f)?PEOPLES[f]:null;
+function profile(f){let p=known(f)?.is??["Independent","Preserve local assets or pursue individual interests","Loss of home or autonomy","Case-by-case","Immediate threat or opportunity"];return {faction:f,alignment:p[0],ambition:p[1],fear:p[2],affinity:p[3],grievance:p[4],objective:p[1],note:"Provisional referee personality, not canonical allegiance or automatic mobilization."}}
 const requests={"trade":{label:"Trade / minor concession",mod:1},"passage":{label:"Military passage",mod:0},"supply":{label:"Supply access",mod:-1},"assistance":{label:"Limited assistance",mod:-1},"non-aggression":{label:"Non-aggression pact",mod:0},"defensive-pact":{label:"Defensive pact",mod:-2},"alliance":{label:"Military alliance",mod:-3},"join-war":{label:"Join war against named opponent",mod:-3},"tribute":{label:"Tribute",mod:-2},"vassalage":{label:"Vassalage / submission",mod:-4},"truce":{label:"Truce",mod:0}};
 const circumstances={"shared-interest":1,"shared-threat":2,"credible-protection":1,"fair-offer":1,"prior-betrayal":-2,"local-risk":-1,"distant-war":-1,"historic-grievance":-2,"overwhelming-force":2};
 const attitudes=["Hostile","Unfriendly","Neutral","Friendly","Allied disposition"],levels=["None","Trade / political support","Transit or supplies","Local defence / limited expedition","Major expedition","Full participation (subject to reserves)"];
@@ -1321,12 +1347,11 @@ function political(s,a,b){return a===b?"allied":s.relations.find(x=>samePair(x,a
 // Númenóreans excepted, may still end its war by submitting, on whichever side it fights: it stops fighting, lets the
 // victor's armies through and feeds them. Elves, Dwarves, Orcs and Sauron never do. Peoples of one side, or of neither,
 // make peace as before. Null where no peace can be asked for.
-const MEN=new Set(["Native Eriador Men","Bruinen valley local inhabitants","Men of Minhiriath and Enedwaith","Calenardhon allies","Central Anduin frontier Men","Lower Anduin Men","Men of Anórien and Ithilien","Harondor Men","Western coastal Men","Native peoples of future Umbar","Native Men of the Southern Westlands","Northmen","Dorwinion","Rhûn","Khand","Near Harad","Far Harad","Dunlending ancestors","Hostile Mountain Men","Men of Eryn Vorn","Druedain","Western Drúedain refuge","Eastern Drúedain refuge","Forodwaith","Northwestern Forodwaith"]);
 function camp(f){const a=profile(f).alignment;return a.startsWith("Good")?"good":a.startsWith("Evil")?"evil":"free"}
 function terms(s,a,b){
  if(!s.peaceTerms||political(s,a,b)!=="hostile")return "peace";
  const first=(s.genesis.relations??[]).some(r=>r.kind==="hostile"&&samePair(r,a,b));
- return !first&&camp(a)===camp(b)?"peace":MEN.has(a)?"submission":null}
+ return !first&&camp(a)===camp(b)?"peace":known(a)?.men?"submission":null}
 // Whether a people has submitted to another and still keeps to it.
 function submitted(s,a,b){return !!s.peaceTerms&&political(s,a,b)!=="hostile"&&view(s).agreements.some(x=>x.status==="active"&&x.submission&&x.a===a&&x.b===b)}
 function view(s){
