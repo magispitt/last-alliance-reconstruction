@@ -54,6 +54,12 @@ t("armies short of food go on to where their force comes together when that is n
  assert.ok(!list(go("Regroup for "+town+" at "+camp)).some(x=>x.ids.some(id=>some.includes(id))));
  assert.ok(list(go("Any other march")).some(x=>x.kind==="food"&&x.ids.some(id=>some.includes(id))))});
 
+t("armies short of food go to a nearer place that is allowed to feed them, not all the way home",()=>{
+ const some=force.slice(0,3),spot="84,24",host=opening.state.sites.find(d=>d.hex===camp).owner,at=open(place(opening,{...all(some,spot),...all(force.slice(3),camp)}),F),left=g=>some.includes(g.id)?Math.floor(g.capacity/30):g.stock,eaten=at.state.groups.reduce((n,g)=>n+g.stock-left(g),0),store=at.state.sites.find(d=>d.owner==="Rhûn").id;
+ const low=feeds=>({...at,state:{...at.state,groups:at.state.groups.map(g=>({...g,stock:left(g)})),sites:at.state.sites.map(d=>d.id===store?{...d,stock:d.stock+eaten,capacity:d.capacity+eaten}:d),permissions:at.state.permissions.map(p=>p.actor===F?{...p,supply:feeds&&p.owner===host}:p)}}),food=w=>list(w).find(x=>x.kind==="food"&&x.ids.some(id=>some.includes(id)));
+ const own=food(low(false)),guest=food(low(true)),owner=x=>opening.state.sites.find(d=>d.hex===x.to)?.owner;
+ assert.equal(own&&owner(own),F);assert.equal(guest&&owner(guest),host);assert.ok(L.outlook(low(true),guest.ids,guest.to).months>=3)});
+
 t("a beaten army months away from home is no guard: the armies at home stay there",()=>{
  const home=M.slice(0,2),rest=M.slice(2),w=C.add(open(place(opening,{...all(home,"140,23"),...all(rest,camp)}),F),{name:"Fall back to 140,23",kind:"withdraw",ids:rest,target:{type:"hex",id:"140,23"},radius:0,autoLoad:true,suggested:true,hungry:true});
  const x=list(w).filter(x=>x.ids.some(id=>home.includes(id)));assert.deepEqual(x.map(x=>x.title),[])});
