@@ -274,7 +274,7 @@ function warOverview(p,s){
  if(quiet.length)box.append(node("p",(quiet.length===all.length?"At war, no fighting yet: ":"Also at war, no fighting yet: ")+quiet.join("; ")+".","subtle"));
  // Only what has been confirmed is told, never an order still being looked at.
  if(root.EVSChronicle)box.append(button("Read the chronicle",()=>root.EVSChronicle.open(root.EVSChronicle.tell(w.state,names)),"open-chronicle"));
- if(root.EVSEnding)for(const x of root.EVSEnding.shown(w))box.append(button(root.EVSEnding.TITLE[x.kind]??"How the war ended",()=>root.EVSEnding.open(w,x,names),"open-ending"));
+ if(root.EVSEnding)for(const x of root.EVSEnding.shown(w))box.append(button(root.EVSEnding.title(w.state,x.kind),()=>root.EVSEnding.open(w,x,names),"open-ending"));
 }
 // An ending of the war that has come about is shown once, over the campaign; what was decided stays in the save.
 function tellEnding(){

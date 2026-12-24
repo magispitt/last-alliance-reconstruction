@@ -625,12 +625,11 @@ function battleScenario(w,hex,sides,specials,field){
  return {apart,scenario:{names,lots,ground:{terrain:h?.terrain??"open",water:water(hex),coast:beside(1)},holder:holder!==null&&sallying(w,hex)?1-holder:holder,walls:!!site?.fort,seed:hex+"|"+s.turn,sides:sides.map(x=>({aware:x.aware,stance:x.stance,tired:tired(x),camp:holder===x.side?site.fort?"fortifiedCamp":"camp":null})),...field}};
 }
 // What a War of the Ring scenario is chosen from: the same facts the Lost Battles board is made of.
-// The Gwathló: Mordor or its allies on one side of that river, and Elves of Eriador, Númenóreans or their allies on the other.
-const NORTH=["Lindon","Eregion","Mainland Númenóreans","Númenórean relief (1700)"];
+// The Gwathló: one side of the campaign's war there against the other (lb/starts.cjs).
 function onGwathlo(w,hex,sides){
- water(hex);if(!GWATHLO.has(hex)||sides.length!==2)return false;
- const with_=(x,lords)=>x.owners.some(o=>lords.some(l=>o===l||S().relation(w.state,o,l)==="allied")),dark=sides.filter(x=>with_(x,["Mordor"]));
- return dark.length===1&&with_(sides.find(x=>x!==dark[0]),NORTH);
+ water(hex);const lords=E.module("./starts.cjs").of(w.state)?.gwathlo;if(!lords||!GWATHLO.has(hex)||sides.length!==2)return false;
+ const with_=(x,who)=>x.owners.some(o=>who.some(l=>o===l||S().relation(w.state,o,l)==="allied")),dark=sides.filter(x=>with_(x,lords[0]));
+ return dark.length===1&&with_(sides.find(x=>x!==dark[0]),lords[1]);
 }
 // Places whose ground the rulebook describes for a later battle.
 const PLACES=[["isen","80,30",1],["moria","92,10",0],["lorien","100,4",2]];
