@@ -93,22 +93,26 @@ function create(host,hooks){
  // Automatic roster plan: for each principal component pick the bulk source row (largest
  // item pool; matching role where the troops have one), pack as many whole items as the
  // physical troops fill, attach paired mounts, and keep each line only if the canonical
- // packer accepts it. Remainders stay as explicit residuals. Edit or extend lines afterwards.
+ // packer accepts it. Engines, chariots and mûmakil bring the crew and teams that came with them. Remainders stay as explicit residuals. Edit or extend lines afterwards.
  function autoPlan(m,scopeId,stock=w.state.roster){
   const P=ctx().P,refs=ctx().refs,system=m.scopes.find(x=>x.id===scopeId).system,cs=m.components.filter(c=>c.scope===scopeId),opts=P.options(m,scopeId,refs);
   const left=new Map(cs.map(c=>[c.id,c.quantity])),used=new Map(),plan=[],skipped=[],companion=new Set(["pairedMount","draft","crew","mount","marauderCrew"]);
   for(const c of [...cs].filter(c=>!companion.has(c.kind)&&c.part!=="companion").sort((a,b)=>b.quantity-a.quantity)){
    const choices=(opts.find(o=>o.componentId===c.id)?.choices??[]).filter(x=>x.points!==null).map(x=>({...x,ref:refs.find(r=>r.table===x.table&&r.line===x.line)})).filter(x=>x.ref)
     .sort((a,b)=>(c.role?(P.roleMatch(c.role,b.role)?1:0)-(P.roleMatch(c.role,a.role)?1:0):0)||b.itemsAvailable-a.itemsAvailable);
-   const mounts=cs.filter(x=>x.kind==="pairedMount"&&x.riderComponent===c.id);let done=false,why="no priced "+system+" source row for "+c.profile;
+   const mounts=cs.filter(x=>x.kind==="pairedMount"&&x.riderComponent===c.id),team=c.part==="primary"?cs.filter(x=>x.assignment===c.assignment&&x.part==="companion"):[];let done=false,why="no priced "+system+" source row for "+c.profile;
    for(const x of choices){
     const key=x.table+":"+x.line,per=system==="SBG"?x.ref.dimensions:{personnel:0,creature:0,hardware:0,[x.ref.primaryDomain]:x.ref.size,...(x.ref.unit==="mounted"?{personnel:x.ref.size,creature:x.ref.size}:{})};
     const own=per[c.domain]||0;if(!own){why="source row does not count "+c.domain;continue}
     const mountPer=c.domain==="personnel"?per.creature||0:0,mountLeft=mounts.reduce((n,y)=>n+left.get(y.id),0);
-    const other=Object.entries(per).filter(([k,v])=>v&&k!==c.domain&&!(k==="creature"&&mountPer&&mounts.length));if(other.length){why=x.profile+" needs "+other.map(([k])=>k).join(", ")+" from other components";continue}
-    let items=Math.min(Math.floor(left.get(c.id)/own),x.itemsAvailable-(used.get(key)??0),mountPer?Math.floor(mountLeft/mountPer):Infinity);
+    const crewed=team.length>0;
+    const other=Object.entries(per).filter(([k,v])=>v&&k!==c.domain&&!(k==="creature"&&mountPer&&mounts.length)&&!(crewed&&team.some(y=>y.domain===k)));if(other.length){why=x.profile+" needs "+other.map(([k])=>k).join(", ")+" from other components";continue}
+    let items=Math.min(Math.floor(left.get(c.id)/own),x.itemsAvailable-(used.get(key)??0),mountPer&&!crewed?Math.floor(mountLeft/mountPer):Infinity);
+    // What each crew gives: the entry's own number of models in SBG, the whole crew in WotR.
+    const crew=n=>{if(!crewed)return [];if(system==="WotR")return team.map(y=>({componentId:y.id,quantity:y.quantity*n/c.quantity}));
+     return Object.entries(per).filter(([k,v])=>v&&k!==c.domain).flatMap(([k,v])=>{let need=v*n;const got=[];for(const y of team.filter(y=>y.domain===k)){const q=Math.min(need,left.get(y.id));if(q){got.push({componentId:y.id,quantity:q});need-=q}}return got})};
     while(items>0){
-     const members=[{componentId:c.id,quantity:items*own}];let need=items*mountPer;
+     const members=[{componentId:c.id,quantity:items*own},...crew(items)];let need=crewed?0:items*mountPer;
      for(const y of mounts){if(!need)break;const q=Math.min(need,left.get(y.id));if(q){members.push({componentId:y.id,quantity:q});need-=q}}
      let k=plan.length+1;while(plan.some(l=>l.id==="auto-"+k))k++;
      const line={id:"auto-"+k,items,members,reference:{table:x.table,line:x.line},roleEvidence:"Auto roster: "+(x.role??x.profile)+" chosen as the default representation of "+c.profile+"; edit if the referee rules otherwise"};
@@ -117,7 +121,7 @@ function create(host,hooks){
     }
     if(done)break;
    }
-   if(!done)skipped.push({quantity:c.quantity,component:c.profile+" (side "+c.side+", "+c.quantity+")",reason:why});
+   if(!done)skipped.push({id:c.id,quantity:c.quantity,component:c.profile+" (side "+c.side+", "+c.quantity+")",reason:why});
   }
   return {plan,skipped,residual:[...left].filter(([,n])=>n>0).map(([id,n])=>{const c=cs.find(x=>x.id===id);return {component:(c?.profile??id)+" (side "+c?.side+")",quantity:n}})};
  }

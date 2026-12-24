@@ -13,6 +13,7 @@ anything can be brought back.
 | Diplomatic reference (top bar) | Diplomacy > Speaking for. It sets whose relations the map and Details show. |
 | Buttons that only opened another tab: Diplomacy and Supply network (Campaign > Armies > More orders), Campaign command and Supply map (Campaign > Supply) | The Diplomacy tab, Campaign > Supply and Campaign > Armies. Opening Supply already switches the map to the Supply view. |
 | Control (top bar) | Press Advanced and it is back in the top bar. To play one side, use "You play" on the Campaign tab instead. |
+| Setup packet on the battle desk: table scale, CSV and JSON downloads | Battles > More options, under the battle. The desk itself has one button, "Open the setup sheet". |
 | Copies of the Intelligence tab in Military and Battles | Campaign > Intelligence. |
 
 Armies are now called by name in the registers and order lists, with the save-file code after the name.

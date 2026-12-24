@@ -18,7 +18,7 @@ function desk(world){
  const show=()=>{const h=node("div");guide.render(h,w,{battles:w.state.engagements.filter(e=>e.status==="reserved"),activeId:active,contacts:P.contacts(w),location:null});return all(h)};
  const find=s=>show().find(x=>x.tag==="button"&&x.textContent===s),press=s=>{const b=find(s);assert.ok(b,"no button: "+s);b.click()};
  const setup=game=>{const ns=show(),g=ns.find(x=>x.textContent==="Game");if(game){g.value=game;g.on.change.forEach(f=>f())}const points=ns.find(x=>/^Points for each side/.test(x.textContent));if(points)points.value="700";ns.find(x=>x.textContent==="Set up the battle").click();return g.value};
- const record=()=>{const ns=show();ns.find(x=>x.textContent==="Who held the field?").value="0";ns.filter(x=>x.tag==="input"&&/^(Killed|Wounded)$/.test(x.textContent)).forEach(x=>x.value="10");ns.find(x=>x.textContent==="Record the result").click()};
+ const record=()=>{const ns=show();ns.find(x=>x.textContent==="Who held the field?").value="0";ns.find(x=>x.textContent.startsWith("Enter losses as")).value="percent";ns.filter(x=>x.tag==="input"&&/^(Killed|Wounded)$/.test(x.textContent)).forEach(x=>x.value="10");ns.find(x=>x.textContent==="Record the result").click()};
  return {show,find,press,setup,record,reload(){guide=make()},text:()=>show().map(x=>x.textContent).join("\n"),get w(){return w},get msg(){return msg},get said(){return said}};
 }
 const MAIN="The main battle in Lost Battles",AGAIN="Another skirmish";
@@ -54,7 +54,7 @@ t("a small force that keeps losing skirmishes to a large army is never stuck",()
  for(;rounds<12&&P.contacts(d.w).some(c=>c.hex===at);rounds++){
   const ns=d.show(),g=ns.find(x=>x.textContent==="Game");if(!g){assert.ok(d.find(AGAIN),"no way to fight again, round "+rounds);d.press(AGAIN);continue}
   ns.find(x=>x.textContent==="Set up the battle").click();
-  const r=d.show();r.find(x=>x.textContent==="Who held the field?").value=String(1-small);r.filter(x=>x.tag==="input"&&/^(Killed|Wounded)$/.test(x.textContent)).forEach(x=>x.value="40");r.find(x=>x.textContent==="Record the result").click();
+  const r=d.show();r.find(x=>x.textContent==="Who held the field?").value=String(1-small);r.find(x=>x.textContent.startsWith("Enter losses as")).value="percent";r.filter(x=>x.tag==="input"&&/^(Killed|Wounded)$/.test(x.textContent)).forEach(x=>x.value="40");r.find(x=>x.textContent==="Record the result").click();
   if(!P.contacts(d.w).some(c=>c.hex===at))break;const now=men()[small];assert.ok(now<before,"the small side did not shrink: "+before+" -> "+now);before=now;
   assert.ok(d.find(AGAIN),"no further skirmish after round "+rounds);assert.ok(d.show().some(x=>x.className==="skirmish-back"),"nobody can fall back after round "+rounds)}
  assert.ok(rounds>0)});

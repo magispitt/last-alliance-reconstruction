@@ -338,3 +338,4 @@
 
 /* War of the Ring scenarios in the battle desk */
 .scenario-rules ul{margin:4px 0 10px;padding-left:20px}.scenario-rules li{margin:3px 0;line-height:1.45}
+.table-sheet table{border-collapse:collapse;width:100%;margin:4px 0 8px}.table-sheet th,.table-sheet td{text-align:left;vertical-align:top;padding:4px 10px 4px 0;border-top:1px solid #64787a66}.table-sheet ul{margin:4px 0;padding-left:20px;line-height:1.5}

@@ -15,4 +15,9 @@ t("bad input is rejected: more losses than engaged, fractions, missing domain",(
  assert.throws(()=>R.quick(manifest,roster,{sides:[{dead:200},{}]}),/more losses/);assert.throws(()=>R.quick(manifest,roster,{sides:[{dead:1.5},{}]}),/whole numbers/);
  assert.throws(()=>R.quick(manifest,roster,{sides:[{hardwareDestroyed:1},{}]}),/no engaged hardware/)});
 t("unassessed survivors are left out, not lost",()=>{const q=R.quick(manifest,roster,{sides:[{dead:1},{}],survivors:["unassessed","unassessed"]});assert.equal(q.reports.length+q.residualReports.length,1)});
+t("a named hero's fate is fixed, and mounts and beasts take their own losses",()=>{
+ const m={components:[...manifest.components,{id:"hero",side:0,domain:"personnel",kind:"hero"},{id:"horse",side:0,domain:"creature",kind:"pairedMount"}]},r={lines:[...roster.lines,{id:"L4",side:0,members:[{componentId:"hero",quantity:1},{componentId:"horse",quantity:20}]}],residuals:[]};
+ const q=R.quick(m,r,{sides:[{dead:100,mountsDead:4,beastsDead:2},{}],fates:{hero:"wounded"}}),of=id=>q.reports.find(x=>x.componentId===id).counts;
+ assert.deepEqual(of("hero"),{wounded:1});assert.equal(of("horse").dead,4);assert.equal(of("h").dead,2);assert.throws(()=>R.quick(m,r,{sides:[{dead:101},{}],fates:{hero:"ready"}}),/more losses/);assert.throws(()=>R.quick(m,r,{sides:[{},{}],fates:{nobody:"dead"}}),/unknown fate/)});
+t("models lost at the table split into killed, wounded and missing",()=>{const rates={dead:.08,wounded:.12,missing:.05};assert.deepEqual(R.share(25,rates),{dead:8,wounded:12,missing:5});for(const k of [0,1,2,3,7,999]){const x=R.share(k,rates);assert.equal(x.dead+x.wounded+x.missing,k)}});
 console.log(n+" battle_result tests passed");

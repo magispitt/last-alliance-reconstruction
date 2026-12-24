@@ -661,6 +661,8 @@ function seated(s,cohorts,picks){
  return {picks:out,stay};
 }
 function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantRequest=true,detachments=null,picks:designated=null,rearguardSide=null,specials=null,field=null}={}){
+ // One kind of engine or beast can stand in several lots of an army; ask for the sum.
+ if(specials)specials=[...specials.reduce((a,[k,n])=>a.set(k,(a.get(k)??0)+n),new Map())];
  const e=encounter(w,hex),s=w.state,X=E.module("./encounter_matrix.cjs"),ctx=E.context(),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),M=root.EVSMapModel;
  // The referee's recorded ruling for this contact (with any override) is authoritative over the matrix.
  // A ruling only stands while the same formations are present under the same relations; any change needs a fresh one.
