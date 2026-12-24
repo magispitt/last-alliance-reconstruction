@@ -180,7 +180,9 @@ says what, with a button that goes there)
    A beaten army with nowhere to fall back slips away to the nearest place its
    side or an ally holds within a month's march, losing 10% per 100 km on the
    way, and arrives scattered; with no such place in reach it is taken
-   prisoner. A people with no town left can join an ally, who then feeds and
+   prisoner. An army caught with nobody fit to fight loses half its people as
+   prisoners each time, but no more than the enemy has fit soldiers there.
+   A people with no town left can join an ally, who then feeds and
    commands its armies until one of its towns is freed; with no ally it can
    try to retake a town or surrender (army panel). Peoples on suggested
    orders do this by themselves.

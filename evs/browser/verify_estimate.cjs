@@ -36,12 +36,24 @@ t("on the way, a small fight is settled and told as an estimate",()=>{
  const x=facing(60,60),r=guide.unattended(x,hex);assert.ok(r);assert.match(r.text,/estimated, not played|did not fight/);assert.equal(P.contacts(r.next).length,0);
  const away=guide.unattended(met(60,60),hex);assert.match(away.text,/met but did not fight/);assert.equal(P.contacts(away.next).length,0);
  const run={next:r.next,months:0,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[r.text]};const text=root.EVSReport.run(x,run,root.EVSMapModel.make(x,S));assert.match(text.split("\n")[0],/estimated, not played|did not fight/)});
-t("an army with nobody fit to fight falls back without a battle",()=>{
- const x=met(60,60);w={...x,state:{...x.state,roster:{...x.state.roster,lots:x.state.roster.lots.map(l=>l.place==="group:"+lindon&&l.status==="ready"?{...l,status:"regrouping"}:l)}}};
- const go=show().find(y=>y.id==="battle-unfit");assert.equal(go.textContent,"Lindon falls back");const before=w,away=guide.unattended(w,hex);assert.match(away.text,/Lindon had nobody fit to fight/);assert.equal(P.contacts(away.next).length,0);
- // Caught three times on the way, it is told in one sentence.
- const run={next:away.next,months:1,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[away.text,away.text,away.text]},text=root.EVSReport.run(before,run,root.EVSMapModel.make(before,S));assert.match(text,/was caught 3 times with nobody fit to fight/);assert.equal(text.match(/Lindon army/g).length,1);
- go.click();assert.equal(P.contacts(w).length,0);assert.equal(people(w,"Lindon"),people(before,"Lindon"));assert.equal(w.state.roster.battles.length,0)});
+// Lindon's army at the hex with everyone scattered, or wounded.
+const spent=(m,l,status="regrouping")=>{const x=met(m,l);return {...x,state:{...x.state,roster:{...x.state.roster,lots:x.state.roster.lots.map(l=>l.place==="group:"+lindon&&l.status==="ready"&&co.get(l.cohortId).domain!=="hardware"?{...l,status}:l)}}}};
+const men=(w,id,f)=>w.state.roster.lots.reduce((n,l)=>n+(l.place==="group:"+id&&l.owner===f&&co.get(l.cohortId).domain==="personnel"?l.quantity:0),0);
+const captives=w=>w.state.roster.lots.reduce((n,l)=>n+(l.status==="captured"&&l.owner==="Lindon"&&co.get(l.cohortId).domain==="personnel"?l.quantity:0),0);
+t("an army with nobody fit to fight falls back without a battle, and half of it is taken prisoner",()=>{
+ for(const status of ["regrouping","wounded"]){
+  w=spent(1e9,60,status);const go=show().find(y=>y.id==="battle-unfit");assert.equal(go.textContent,"Lindon falls back");const before=w,had=men(w,lindon,"Lindon"),away=guide.unattended(w,hex);
+  assert.match(away.text,/Lindon had nobody fit to fight\. [\d,]+ people are taken prisoner\. .+ falls back to /);assert.equal(P.contacts(away.next).length,0);
+  const took=captives(away.next);assert.ok(took<=had/2&&took>=had/2-10,took+" of "+had);assert.equal(men(away.next,lindon,"Lindon"),had-took);assert.equal(men(away.next,mordor,"Lindon"),took,"they go with the captors");
+  // Caught three times on the way, it is told in one sentence.
+  const run={next:away.next,months:1,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[away.text,away.text,away.text]},text=root.EVSReport.run(before,run,root.EVSMapModel.make(before,S));assert.match(text,new RegExp("was caught 3 times with nobody fit to fight, lost "+(3*took).toLocaleString("en-CA")+" as prisoners and fell back to"));assert.equal(text.match(/Lindon army/g).length,1);
+  go.click();assert.equal(P.contacts(w).length,0);assert.equal(captives(w),took);assert.equal(people(w,"Lindon"),people(before,"Lindon"));assert.equal(w.state.roster.battles.length,0);assert.match(said.text,/people are taken prisoner/)}});
+t("a small enemy force takes no more prisoners than it has fit soldiers, whichever people is caught",()=>{
+ const x=spent(1,1e9),fit=S.fighters(x.state,x.state.groups.find(g=>g.id===mordor)),r=guide.unattended(x,hex);assert.ok(fit>0&&fit<men(x,lindon,"Lindon")/2);assert.equal(captives(r.next),fit);
+ const y=met(1e9,1e9),z={...y,state:{...y.state,roster:{...y.state.roster,lots:y.state.roster.lots.map(l=>l.place==="group:"+mordor&&l.status==="ready"&&co.get(l.cohortId).domain!=="hardware"?{...l,status:"regrouping"}:l)}}},q=guide.unattended(z,hex);assert.match(q.text,/Mordor had nobody fit to fight\. [\d,]+ people are taken prisoner/)});
+t("when neither army can fight nobody is taken, and an army that can fight is never overrun",()=>{
+ const x=spent(60,60),both={...x,state:{...x.state,roster:{...x.state.roster,lots:x.state.roster.lots.map(l=>l.place==="group:"+mordor&&l.status==="ready"&&co.get(l.cohortId).domain!=="hardware"?{...l,status:"regrouping"}:l)}}},r=guide.unattended(both,hex);assert.ok(r);assert.equal(captives(r.next),0);assert.doesNotMatch(r.text,/prisoner/);
+ assert.throws(()=>E.order(met(60,60),{kind:"overrun",groups:[lindon],to:mordor,evidence:"test",reason:"test"}),/nobody fit to fight/)});
 t("troops of one kind in one place are counted together, and nobody is gained or lost",()=>{
  const lots=start.state.roster.lots,l=lots.find(l=>l.place==="group:"+mordor&&l.status==="ready"&&l.quantity>400),parts=Array.from({length:150},(_,i)=>({...l,id:l.id+"#"+i,quantity:2}));
  const hurt=lots.find(x=>x.place==="group:"+mordor&&x.status==="ready"&&x!==l&&x.quantity>4&&co.get(x.cohortId).kind==="ordinary"),x={...start,state:{...start.state,roster:{...start.state.roster,lots:[...lots.map(y=>y===l?{...l,quantity:l.quantity-300}:y===hurt?{...hurt,quantity:hurt.quantity-2}:y),...parts,{...hurt,id:"dead-1",status:"dead",quantity:1,battleId:"a"},{...hurt,id:"dead-2",status:"dead",quantity:1,battleId:"b"}]}}};

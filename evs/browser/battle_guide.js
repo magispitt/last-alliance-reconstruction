@@ -88,7 +88,7 @@ const SBG_MOST=200;
   const friends=b.reinforcements.filter(r=>r.days!=null);if(friends.length)note(one,"Could arrive later: "+list(friends.slice(0,4).map(r=>army(r.id)+" (about "+people(Math.ceil(r.days),"day","days")+")"))+".");
   shutter(one,hex);
   // An army whose people are all wounded or scattered cannot be set up on any table.
-  const weak=unfit(b);if(weak!==null){note(one,label[weak]+" has nobody fit to fight, so there is no battle.");const go=btn(one,label[weak]+" falls back",()=>separate(hex,"no-battle",weak));go.className="primary";go.id="battle-unfit";return}
+  const weak=unfit(b);if(weak!==null){note(one,label[weak]+" has nobody fit to fight, so there is no battle. The enemy takes prisoners, up to half of the army, before the rest get away.");const go=btn(one,label[weak]+" falls back",()=>separate(hex,"no-battle",weak));go.className="primary";go.id="battle-unfit";return}
   if(cls==="no-battle"){
    const back=e.sides.find(x=>x.stance==="evasive")??e.sides[1];
    btn(one,"Let "+sideName(back.owners)+" slip away",()=>separate(hex,null));
@@ -167,7 +167,9 @@ const SBG_MOST=200;
   const joined=new Map();for(const x of root.EVSPlay.regroup(b).parted)joined.set(x.from,[...(joined.get(x.from)??[]),x.id]);
   const by=new Map();for(const e of b.state.events.slice(a.state.events.length))if(e.kind==="retreat")by.set(e.to,[...(by.get(e.to)??[]),e.group,...(joined.get(e.group)??[])]);
   const gone=b.state.events.slice(a.state.events.length).flatMap(e=>e.kind==="scatter"?[army(e.group)+" has nowhere to fall back. Its survivors slip away to "+place(e.to)+", and some are lost on the way."]:e.kind==="capitulate"?[army(e.group)+" has nowhere to fall back and surrenders to "+army(e.to)+"."]:[]);
-  return [...[...by].map(([to,ids])=>armies(ids)+(ids.length>1?" fall back to ":" falls back to ")+place(to)+" and "+(ids.length>1?"their":"its")+" orders are paused."),...gone].join(" ")}
+  const held=x=>x.state.roster.lots.reduce((n,l)=>n+(l.status==="captured"&&domain.get(l.cohortId)==="personnel"?l.quantity:0),0),domain=new Map(b.state.roster.cohorts.map(c=>[c.id,c.domain]));
+  const caught=b.state.events.slice(a.state.events.length).some(e=>e.kind==="overrun")&&!gone.length?held(b)-held(a):0;
+  return [...(caught?[people(caught,"person is","people are")+" taken prisoner."]:[]),...[...by].map(([to,ids])=>armies(ids)+(ids.length>1?" fall back to ":" falls back to ")+place(to)+" and "+(ids.length>1?"their":"its")+" orders are paused."),...gone].join(" ")}
  // Specialists within the ranks have no counters of their own.
  // The points limit applies to each side by itself (owner 2026-12-23), so a small side is never cut for its enemy's size;
  // the table odds are then kinder to it than the campaign's, and the setup says so.
