@@ -43,7 +43,7 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
   else if(DONE[e.kind]&&!["capture-site","surrender-site"].includes(e.kind)&&quiet.has(before.get(e.group??e.newGroup)?.owner??s.groups.find(g=>g.id===(e.newGroup??e.group))?.owner))continue;
   // Places are named after their holder: a town just taken is told by the name it had.
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+(["capture-site","surrender-site"].includes(e.kind)?" "+had.place(sites.get(e.site)?.hex):"")+".");
-  else if(!["end-month","supply-trains","captured-output","campaign-dice","tidy","battle","settle","schedule","repatriate","overrun"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
+  else if(!["end-month","supply-trains","captured-output","campaign-dice","peace-terms","tidy","battle","settle","schedule","repatriate","overrun"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
  // A people driven from its last settlement has nowhere left to draw food or recruits: that comes first.
  const holders=x=>new Set(x.state.sites.map(d=>d.owner)),still=holders(b);for(const f of holders(a))if(f&&!still.has(f))out.push(short(f)+root.EVSMapModel.verb(f," has"," have")+" lost the last of "+root.EVSMapModel.verb(f,"its","their")+" settlements.");

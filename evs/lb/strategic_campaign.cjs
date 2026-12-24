@@ -446,6 +446,10 @@ function applyOrder(s,ledger,refs,e){
  }
  // Bookkeeping: people of one kind in one place and one state are counted together again (unified_roster.cjs).
  case "tidy":live();event("tidy");break;
+ case "peace-terms":{
+  live();ok(e.policy==="peace-terms-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"peace terms setting needs the policy, on or off, and the owner's decision");
+  if(e.enabled)t.peaceTerms=true;else delete t.peaceTerms;break
+ }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break
