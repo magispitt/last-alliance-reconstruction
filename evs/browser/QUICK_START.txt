@@ -18,6 +18,9 @@ START
   retainers and knights are veteran, militia and Wild Men are levy, and everyone
   else is ordinary, Orcs included. Campaigns you have already saved keep the
   grades they started with.
+- A fortress can store up to a year of food for the troops it starts with, as
+  Roman forts did (Tacitus, Agricola 22). It fills only from its own surplus.
+  Campaigns already begun keep their old storehouses.
 
 PICK A SIDE (optional)
 - On the Campaign tab, choose the side "You play". The others then suggest their
