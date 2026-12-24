@@ -18,4 +18,9 @@ t("another war is its data: it opens, saves, loads and ends by its own words",()
  const x=E.open("check-v1"),saved=E.save(x);assert.equal(of(x.state).title,"A check");assert.equal(JSON.parse(saved).opening,"check-v1");assert.equal(JSON.stringify(E.resume(saved)),JSON.stringify(x));
  assert.equal(root.EVSMapModel.yearOf(x.state),2999);assert.equal(X.due(x),null);assert.equal(of(s).title,"War of the Elves and Sauron");
  assert.equal(E.module("./starts.cjs").offered().length,before);assert.throws(()=>E.open("no-such-opening"),/Unknown opening/);STARTS.pop()});
+t("a new people is one line: its side, whether it may submit, and its name on the map",()=>{
+ const P=E.module("./peoples.cjs"),D=E.module("./diplomacy.cjs");P["Folk of the check"]={is:["Evil-leaning","Check","Check","Check","Check"],men:true};
+ const w={peaceTerms:true,genesis:{relations:[]},events:[],relations:[{a:"Folk of the check",b:"Lindon",kind:"hostile"}]};assert.equal(D.camp("Folk of the check"),"evil");assert.equal(D.terms(w,"Folk of the check","Lindon"),"submission");assert.equal(D.terms(w,"Lindon","Folk of the check"),null);
+ delete P["Folk of the check"];assert.equal(D.camp("Folk of the check"),"free");assert.equal(D.camp("toString"),"free");
+ for(const [f,x] of Object.entries(P)){assert.ok(!x.is||x.is.length===5&&x.is.every(y=>y.trim()),f);assert.equal(root.EVSMapModel.realm(f),x.name??f)}});
 console.log("PASS starting points: "+n+" checks");

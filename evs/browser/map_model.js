@@ -83,8 +83,8 @@ function referenceData(){
  if(!recovered&&root.EVS){const source=root.EVS.context().source;recovered=JSON.parse(source("v63a_recovered_map.json"));hydro=JSON.parse(source("v63a_recovered_hydrography.json"));const named=hydro.points.map(([n,...x])=>[placeNames[n]??n,...x]),goals=new Set(named.filter(x=>x[3]==="campaign_objective").map(x=>x[0]));hydro.points=named.filter(x=>x[3]==="campaign_objective"||!goals.has(x[0]))}
  return {recovered,hydro}
 }
-const aliases={"Lórinand":"Lorinand","Rhûn":"Rhun","Mainland Númenóreans":"Mainland Numenoreans","Native peoples of future Umbar":"Native coastal Men of future Umbar","Hostile Mountain Men":"White Mountains and Calenardhon","Khazad-dûm":"Longbeard Dwarves","Northern Longbeards":"Longbeard Dwarves","Iron Hills":"Longbeard Dwarves","Northern mountain Orcs":"Northern Orcs","Iron Hills Orcs":"Northern Orcs","Bruinen valley local inhabitants":"Native Eriador Men","Dunlending ancestors":"Men of Minhiriath and Enedwaith","Men of Eryn Vorn":"Men of Minhiriath and Enedwaith","Central Anduin frontier Men":"Native Men of the Southern Westlands","Harondor Men":"Native Men of the Southern Westlands","Lower Anduin Men":"Native Men of the Southern Westlands","Men of Anórien and Ithilien":"Native Men of the Southern Westlands","Western coastal Men":"Native Men of the Southern Westlands"};
-const shortName={"Forodwaith":"Forodwaith","Native Eriador Men":"Eriador peoples","Men of Minhiriath and Enedwaith":"Minhiriath / Enedwaith","Native Men of the Southern Westlands":"Southern Westlands","Druedain":"Drúedain","Entwives of the gardens and Dagorlad":"Entwives’ gardens","Native coastal Men of future Umbar":"Umbar peoples","Mainland Numenoreans":"Númenórean colony","White Mountains and Calenardhon":"Hostile Mountain Men","Fangorn Ents":"Fangorn","Rhun":"Rhûn","Lorinand":"Lórinand","Men of Anórien and Ithilien":"Anórien","Native peoples of future Umbar":"Umbar peoples","Bruinen valley local inhabitants":"Bruinen valley","Central Anduin frontier Men":"Central Anduin","Dunlending ancestors":"Dunlendings","Blue Mountains Dwarves":"Blue Mountains","Lower Anduin Men":"Lower Anduin","Western coastal Men":"Western coast","Mainland Númenóreans":"Númenórean colony","Hostile Mountain Men":"Mountain Men","Men of Eryn Vorn":"Eryn Vorn","Harondor Men":"Harondor","Calenardhon allies":"Calenardhon"};
+// Names and colours of peoples and realms (lb/peoples.cjs).
+const peoples=root.EVS?.module("./peoples.cjs")??{},shortName=Object.fromEntries(Object.entries(peoples).filter(([,x])=>x.name).map(([f,x])=>[f,x.name]));
 const dip={own:"#3c8c90",allied:"#6b9a77",hostile:"#b76055",neutral:"#b9b4a5",friendly:"#8daa91",unfriendly:"#bf9474",unassigned:"#777b78"};
 const labels={terrain:"Terrain",political:"Realms",diplomatic:"Relations",military:"Armies",economic:"Production",logistics:"Supply"};
 const fmt=n=>Number(n??0).toLocaleString("en-US"), bound=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -97,8 +97,8 @@ function axial(x,y){
 }
 function factionColor(name){
  if(name==null)return "#e6e4df";
- if(name==="Near Harad")return "#c99b4d";if(name==="Far Harad")return "#b3843f";
- const palette=referenceData().recovered?.palette,c=palette?.[aliases[name]??name];if(c)return c;
+ const own=peoples[name]?.colour;if(own?.startsWith("#"))return own;
+ const palette=referenceData().recovered?.palette,c=palette?.[own??name];if(c)return c;
  let h=2166136261;for(let i=0;i<name.length;i++){h^=name.charCodeAt(i);h=Math.imul(h,16777619)}
  return "hsl("+((h>>>0)%360)+" "+(34+((h>>>8)%21))+"% "+(42+((h>>>16)%19))+"%)";
 }
