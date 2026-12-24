@@ -103,10 +103,10 @@ function factionColor(name){
  return "hsl("+((h>>>0)%360)+" "+(34+((h>>>8)%21))+"% "+(42+((h>>>16)%19))+"%)";
 }
 // Display names use source roster references, without changing physical IDs.
-let troopRefs=null;
+let troopRefs=null,troopRefsOf=null;
 function troopName(c){
  if(!c)return "Unknown asset";
- if(!troopRefs){troopRefs=new Map();for(const r of root.EVS.context().refs){let k=JSON.stringify([r.faction,r.pool]),a=troopRefs.get(k)??[];a.push(r);troopRefs.set(k,a)}}
+ const {refs:prices}=root.EVS.context();if(troopRefsOf!==prices){troopRefsOf=prices;troopRefs=new Map();for(const r of prices){let k=JSON.stringify([r.faction,r.pool]),a=troopRefs.get(k)??[];a.push(r);troopRefs.set(k,a)}}
  const pool=c.sourceRolePool??c.profile??"",refs=troopRefs.get(JSON.stringify([c.faction,pool]))??[];
  const parent=refs.find(r=>r.system==="SBG"&&r.role&&!/captain|banner|musician|taskmaster|stormcaller|shaman|champion|scribe|dragon knight|fixed host/i.test(r.role))?.role??refs.find(r=>r.system==="WotR")?.profile??pool??c.kind;
  const label=c.label??c.profile??c.kind??"Asset",suffix=(pool?" ["+pool+"]":"")+(c.code?" · "+c.code:"");

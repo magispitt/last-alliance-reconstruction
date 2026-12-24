@@ -9,6 +9,8 @@ api={
  year:1693,
  title:"War of the Elves and Sauron",age:"Second Age",
  intro:"It is S.A. 1693, and the war of the Elves and Sauron is beginning.",
+ // Its peoples, troops and heroes, and what each costs in the tabletop games (files in evs/reference).
+ books:{ledger:"v47a_lb_reconstruction.json",prices:{SBG:"v46b_sbg_points_by_model.csv",WotR:"v46a_wotr_points_by_profile.csv",SBGIndependent:"v46b_sbg_independent_points.csv",WotRIndependent:"v46a_wotr_independent_points.csv"}},
  // The openings a campaign can begin from, the newest first: new campaigns take that one unless another is picked. The
  // older ones stay, because saves name the opening they were made from.
  openings:[
@@ -50,11 +52,12 @@ globalThis.EVSModules["starts.cjs"] = (function(){
 let api;
 "use strict";
 // The starting points. What belongs to one war and not to the game stands in its own file: the title and the first words
-// of the page, its openings, the sides of the war, how it can end and what canon says of it. Land, towns, armies and
-// first relations are in the openings (evs_opening_*.cjs). Nothing here is saved.
-// A new war is its file, its openings, a line in STARTS and one in peoples.cjs for each new people; static_link.cjs lists
-// the files for the browser. A start with
-// hidden:true loads and plays, but is not offered to the player.
+// of the page, its books (peoples, troops, prices), its openings, the sides of the war, how it can end and what canon
+// says of it. Nothing here is saved.
+// A new war is its file, a line in STARTS and one in peoples.cjs for each new people. Its opening is a data file with the
+// land, towns, armies and first relations (opening_data.cjs); the 1693 openings are older and each has a module. The
+// browser gets a module from static_link.cjs and a data file from build_browser.cjs. A start with hidden:true loads and
+// plays, but is not offered to the player.
 const STARTS=[globalThis.EVSModules["start_1693.cjs"]];
 // The starting point of a campaign is the one whose year its calendar begins in; one without a calendar is of 1693. Null
 // for a year that has none.
@@ -1084,16 +1087,18 @@ function create(ledger,options){
 // P02E projection: preserve every baseline cohort, and audit every source-lot
 // allocation independently. No existing ordinary mount funds the draught purchase.
 function deployOpening(s,d){
- const x=d.draft;
- ok(x.owner==="Khand"&&x.quantity===2348&&x.priceSP===720&&txt(x.evidence),"unapproved external team");
- const c={id:cid(x.stockId),stockId:x.stockId,roleStockId:null,faction:x.owner,profile:"draft horse",label:"external draft team",kind:"draft",domain:"creature",quantity:x.quantity,conditional:false,external:true,evidence:x.evidence};
- ok(!s.cohorts.some(y=>y.id===c.id),"draft already exists");s.cohorts.push(c);
+ const x=d.draft; // an opening without a purchase of draught animals names none
+ if(x){
+  ok(x.owner==="Khand"&&x.quantity===2348&&x.priceSP===720&&txt(x.evidence),"unapproved external team");
+  const c={id:cid(x.stockId),stockId:x.stockId,roleStockId:null,faction:x.owner,profile:"draft horse",label:"external draft team",kind:"draft",domain:"creature",quantity:x.quantity,conditional:false,external:true,evidence:x.evidence};
+  ok(!s.cohorts.some(y=>y.id===c.id),"draft already exists");s.cohorts.push(c);
+ }
  const by=new Map(s.cohorts.map(c=>[c.id,c])),used=d.refs.map(()=>0);
  s.lots=[];
  function add(rows,location,status){
   for(const r of rows){ok(txt(r.owner)&&txt(r[location]),"bad P02E deployment");for(const [i,n] of r.parts){
    const ref=d.refs[i];ok(ref&&pos(n)&&r.owner===ref[1],"bad source deployment");
-   const id=ref[0]===x.stockId?c.id:ref[0],co=by.get(id);ok(co&&co.faction===r.owner,"unknown source cohort");
+   const id=ref[0]===x?.stockId?cid(ref[0]):ref[0],co=by.get(id);ok(co&&co.faction===r.owner,"unknown source cohort");
    ok(status!=="ready"||(!co.conditional&&co.domain!=="nonfield"&&co.kind!=="administrative"),"conditional/nonfield stock activated");
    used[i]+=n;s.lots.push({id:key("p02e",i,s.lots.length),cohortId:id,owner:r.owner,custodian:r.owner,status,quantity:n,origin:"p02e-source:"+i,place:(location==="id"?"group:":"site:")+r[location]});
   }}
@@ -2319,6 +2324,77 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
 api={recent,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+
+return api;
+})();
+globalThis.EVSModules["opening_data.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// An opening made from data alone. A starting point lists it as {id, data:"file.json", label}; nothing about it is code.
+// The file holds:
+//   assumption, calendarStart {year,month,era}, rules, relations, permissions, releaseTurn   as strategic_campaign.cjs takes them
+//   grades      the rule for troop grades (troop_grades.cjs)
+//   slotCap     the most people, animals and engines in one army
+//   land        {map, regions, picks}: the shared hex map and a file that gives each land hex a region and a holder
+//               (la3429_political_map.json); or hexes, a plain list
+//   towns       [{id, name, owner, hex, fort, production, stock, capacity}]; production is food a month. Without a stock
+//               a town opens with 60 days of food for the soldiers on its hex, and without a capacity it has room for
+//               its stock and a month's production
+//   armies      [{id, owner, hex, troops:{"he":1200,"named:Elrond":1,"avenger":4}}], by the troop ids of the ledger.
+//               Soldiers are counted with their officers; horses go with their riders and crews with their engines.
+//               garrison:true puts them in the town on that hex instead of in an army
+// Every soldier, hero and engine the ledger gives a people has to stand somewhere, or the file is refused.
+const S=globalThis.EVSModules["strategic_campaign.cjs"],U=globalThis.EVSModules["unified_roster.cjs"];
+const DAYS=60,ok=(v,m)=>{if(!v)throw Error("Opening data: "+m)},sum=(a,f=x=>x)=>a.reduce((n,x)=>n+f(x),0),sea=["water","outside"];
+// Shares of a whole number by weight, the largest remainders first. No share is above its weight while total <= the weights' sum.
+function shares(total,weights){
+ const all=sum(weights),out=weights.map(w=>all?Math.floor(total*w/all):0),rest=weights.map((w,i)=>[all?total*w%all:0,i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
+ for(let k=0,left=total-sum(out);k<left;k++)out[rest[k][1]]++;return out;
+}
+function land(source,{map,regions,picks={}}){
+ const cells=JSON.parse(source(map)),d=JSON.parse(source(regions)),holder=d.regions.map(r=>r.holder),of=[];
+ for(const [k,v] of Object.entries(picks)){const c=d.choices?.[k];ok(c?.holders.includes(v),"unknown choice "+k+": "+v);holder[d.regions.findIndex(r=>r.id===c.region)]=v}
+ for(const [n,count] of d.runs)for(let k=0;k<count;k++)of.push(n);ok(of.length===cells.cells.length,"the regions do not fit the map");
+ // Edge cells the scan left open are the terrain the map shows there, or sea where no region reaches.
+ return {blocked:cells.blocked.map(([a,b,c,e])=>[S.hexId(a,b),S.hexId(c,e)]),hexes:cells.cells.map(([q,r,ext,t,shown,...x],i)=>{
+  const n=of[i],drawn=cells.terrains[t],terrain=drawn!=="review"?drawn:n?cells.terrains[shown]:"water",grade=cells.mountainGrades[x.at(-1)];ok(!n||!sea.includes(terrain),"land in the sea at "+S.hexId(q,r));
+  return {id:S.hexId(q,r),q,r,terrain,owner:n?holder[n-1]:null,...(n?{region:d.regions[n-1].id}:{}),...(grade?{mountainGrade:grade}:{})}})};
+}
+// Who stands where: every cohort of the roster shared out over the armies that hold its troop type.
+function deployment(cohorts,armies,rest){
+ const refs=[],parts=armies.map(()=>[]),reserves=new Map(),used=new Set(),place=(c,list)=>{refs.push([c.id,c.faction,c.quantity]);for(const [to,n] of list)if(n)to.push([refs.length-1,n]);used.add(c.id)};
+ for(const f of new Set(cohorts.filter(c=>!c.conditional).map(c=>c.faction))){
+  const mine=cohorts.filter(c=>c.faction===f&&!c.conditional),at=armies.map((a,i)=>[a,parts[i]]).filter(([a])=>a.owner===f);
+  for(const id of new Set(at.flatMap(([a])=>Object.keys(a.troops)))){
+   const own=mine.filter(c=>(c.mountProfile??c.profile)===id),here=at.filter(([a])=>a.troops[id]),want=here.map(([a])=>a.troops[id]);
+   const men=own.filter(c=>["ordinary","embedded","magic","hero"].includes(c.kind)).sort((a,b)=>a.quantity-b.quantity),things=own.filter(c=>c.domain!=="personnel"&&c.kind!=="pairedMount"),main=men.length?men:things,have=sum(main,c=>c.quantity);
+   ok(have,f+" has no "+id);ok(sum(want)===have,f+" has "+have+" "+id+", but its armies hold "+sum(want));
+   const room=[...want];for(const c of main)place(c,shares(c.quantity,room).map((n,i)=>{room[i]-=n;return [here[i][1],n]}));
+   for(const c of own)if(!main.includes(c)&&["crew","pairedMount"].includes(c.kind))place(c,shares(c.quantity,want).map((n,i)=>[here[i][1],n]));
+  }
+ }
+ // What takes no part in a campaign yet waits at home: scribes, spare crews and the conditional stock of a region.
+ for(const c of cohorts){if(used.has(c.id))continue;
+  ok(c.conditional||["administrative","marauderCrew"].includes(c.kind),c.faction+": "+c.quantity+" "+c.profile+" stand nowhere");
+  const site=rest(c.faction);ok(site,c.faction+" has no town for its "+c.profile);if(!reserves.has(site))reserves.set(site,{site,owner:c.faction,parts:[]});place(c,[[reserves.get(site).parts,c.quantity]])}
+ return {refs,parts,reserves:[...reserves.values()]};
+}
+function make(ledger,source,{id,data}){
+ const D=typeof data==="string"?JSON.parse(source(data)):data,ground=D.land?land(source,D.land):{hexes:D.hexes,blocked:D.blocked??[]},at=new Map(ground.hexes.map(h=>[h.id,h]));
+ const roster={baseline:"inactive",assumption:D.assumption,day:0,...(D.grades?{grades:D.grades}:{})},cohorts=U.partition(ledger,roster),by=new Map(cohorts.map(c=>[c.id,c])),towns=new Map();
+ for(const t of D.towns){const h=at.get(t.hex);ok(h&&!sea.includes(h.terrain),t.id+" is not on land");ok(h.owner===t.owner,t.id+" is "+t.owner+"'s, on land of "+h.owner);ok(!towns.has(t.hex),t.id+" shares its hex with "+towns.get(t.hex)?.id);towns.set(t.hex,t)}
+ for(const a of D.armies){ok(at.get(a.hex)?.owner===a.owner,a.id+" does not stand on its own land");ok(!a.garrison||towns.has(a.hex),a.id+" has no town to hold")}
+ const {refs,parts,reserves}=deployment(cohorts,D.armies,f=>D.towns.find(t=>t.owner===f)?.id),rules=D.rules??{},food={personnel:rules.personFood??1,creature:rules.creatureFood??2,hardware:rules.hardwareFood??0};
+ const all=D.armies.map((a,i)=>{const slots=sum(parts[i],p=>p[1]),dailySP=sum(parts[i],([r,n])=>n*food[by.get(refs[r][0]).domain]);ok(slots,a.id+" is empty");ok(a.garrison||slots<=D.slotCap,a.id+" holds "+slots+", more than "+D.slotCap);return {...a,parts:parts[i],slots,dailySP}}),armies=all.filter(a=>!a.garrison);
+ const sites=D.towns.map(({id,name,owner,hex,fort=0,production=0,stock,capacity})=>{stock??=DAYS*sum(all.filter(a=>a.hex===hex),a=>a.dailySP);return {id,...(name?{name}:{}),owner,hex,fort,production,stock,capacity:capacity??stock+production,recruitCap:sum(reserves.filter(r=>r.site===id),r=>sum(r.parts,p=>p[1]))}});
+ return {assumption:D.assumption,openingVersion:id,calendarStart:D.calendarStart,rules,hexes:ground.hexes,blocked:ground.blocked,sites,
+  factions:[...new Set([...ground.hexes.map(h=>h.owner),...cohorts.map(c=>c.faction),...D.relations.flatMap(r=>[r.a,r.b])])].filter(Boolean),relations:D.relations,permissions:D.permissions??[],releaseTurn:D.releaseTurn??{},
+  roster:{...roster,openingDeployment:{refs,groups:armies.map(({id,owner,parts})=>({id,owner,parts})),fixed:all.filter(a=>a.garrison).map(a=>({site:towns.get(a.hex).id,owner:a.owner,parts:a.parts})),reserves}},
+  p02e:{slotCap:D.slotCap,groups:armies.map(({id,owner,hex,slots,dailySP})=>({id,owner,hex,stock:DAYS*dailySP,capacity:DAYS*dailySP,slots,dailySP})),accounts:sites.filter(d=>d.production).map(d=>({site:d.id,owner:d.owner,monthlySP:d.production,firstIssueDebitSP:0}))}};
+}
+const opening=(ledger,refs,source,entry)=>S.create(ledger,make(ledger,source,entry));
+api={make,opening,land,shares};
 
 return api;
 })();
