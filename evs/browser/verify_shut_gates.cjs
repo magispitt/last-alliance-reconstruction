@@ -34,7 +34,17 @@ t("besiegers accept the surrender of a starved garrison",()=>{
  let x=empty(hand(shut,"Mordor"),IN,true);assert.equal(walls(x,"Mordor"),undefined);
  x={...x,state:{...x.state,sieges:x.state.sieges.map(z=>({...z,months:1}))}};
  const y=walls(x,"Mordor");assert.equal(y?.act,"acceptSurrender");const z=G.approve(x,y,names).next;assert.equal(z.state.sites.find(d=>d.hex===HEX).owner,"Mordor");assert.equal(P.contacts(z).length,0)});
-t("besiegers with no food left lift the siege",()=>{
- let x=empty(hand(shut,"Mordor"),mordor);x={...x,state:{...x.state,sieges:x.state.sieges.map(z=>({...z,months:1}))}};
- assert.equal(walls(x,"Mordor")?.act,"liftSiege")});
+// Besiegers whom nobody feeds, and defenders with food for this many days.
+const siege=days=>{const x=empty(hand(shut,"Mordor"),[...mordor,...IN],true),s=x.state,site=s.sites.find(d=>d.hex===HEX),z=P.siegeStatus(x,HEX),eat=z.inside.reduce((n,g)=>n+E.context().S.demand(s,g),0),stock=eat*days;
+ const groups=s.groups.map(({lastSupply,...g})=>IN.includes(g.id)?g:{...g,...(lastSupply?{lastSupply}:{})});
+ return {...x,state:{...s,groups,permissions:s.permissions.filter(p=>p.actor!=="Mordor"),sites:s.sites.map(d=>d===site?{...d,stock,capacity:Math.max(stock,d.capacity)}:d),food:{...s.food,discarded:s.food.discarded-stock},sieges:s.sieges.map(z=>({...z,months:1}))}}};
+const advice=x=>G.list(x,names,{advice:true}).find(r=>r.faction==="Mordor"&&r.to===HEX);
+t("besiegers with no food left lift the siege of a fortress that can hold out much longer",()=>{
+ const x=siege(400),y=walls(x,"Mordor");assert.equal(y?.act,"liftSiege");assert.match(y.why,/food for about 400 more days .* in about 15 months\. By then about 2\d% of the besiegers/);assert.equal(P.contacts(G.approve(x,y,names).next).length,0)});
+t("they are told to hold on when it gives in soon, which is no order: nothing to approve, and Continue goes on",()=>{
+ const x=siege(20),y=advice(x);assert.equal(y?.kind,"hold",JSON.stringify(y));assert.match(y.why,/in about 2 months\. Hold on: until then about 4%/);
+ assert.equal(walls(x,"Mordor"),undefined);assert.ok(!G.list(x,names).some(r=>r.kind==="hold"));
+ // What the advice promises is what happens.
+ let z=x,k=0;while(!P.siegeStatus(z,HEX).starving&&k++<6)z=E.order(z,{kind:"end-month",reason:"hungry siege"});assert.equal(k,2);assert.equal(walls(z,"Mordor")?.act,"acceptSurrender")});
+t("besiegers with enough food get no such advice",()=>{const s=shut.state;assert.equal(advice(hand({...shut,state:{...s,sieges:s.sieges.map(z=>({...z,months:1}))}},"Mordor")),undefined)});
 console.log(n+" checks passed");

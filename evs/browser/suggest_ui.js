@@ -43,7 +43,9 @@ function create(host,ctx){
  }
  function card(x,several=G.handed(w).length>1){
   const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row");c.append(node("strong",(several?x.faction+": ":"")+x.title),node("p",x.why));
-  if(x.passage.length)c.append(node("p","Needs passage and supplies through "+x.passage.join(", ")+". Approving allows them as your ruling, after you confirm.","subtle"));
+  // Advice to hold on takes no order: the besiegers stay where they are.
+  if(x.kind==="hold"){row.append(btn("Continue one month anyway",()=>ctx.carryOn()),btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,"Skipped for this month: "+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));c.append(row);return c}
+  if(x.passage.length)c.append(node("p","Needs passage and supplies through "+x.passage.map(f=>root.EVSMapModel?.realm(f)??f).join(", ")+". Approving allows them as your ruling, after you confirm.","subtle"));
   if(x.kind==="talk")c.append(node("p","Approving rolls the dice and shows the answer before anything changes.","subtle"));
   row.append(btn("Approve",()=>{const a=G.approve(w,x,names());if(a.confirm)ctx.preview(a.next,a.summary);else ctx.replace(a.next,x.faction+": "+x.title,"Approved: "+x.title+". Continue carries it out.")},"primary"));
   if(!["take","walls"].includes(x.kind))row.append(btn("Change",()=>x.kind==="talk"?ctx.talk(x):ctx.change(x.ids,x.to)));
@@ -59,10 +61,10 @@ function create(host,ctx){
   const box=node("section",undefined,"command-editor suggestions");box.id="own-suggestions";
   if(!advised().length){box.append(askButton(army?"link":undefined));host.append(box);return}
   if(!G.ready(w,own)){if(army)return;box.append(node("h3","Suggestions for "+title(own)),node("p","Working out this month's suggestions…","subtle"));host.append(box);return}
-  const [toYou,rows]=sorted(G.list(w,names(),{of:own})),n=toYou.length+rows.length;
+  const [toYou,rows]=sorted(G.list(w,names(),{of:own,advice:true})),n=toYou.length+rows.length;
   if(army){if(!n)return;box.append(btn(n+(n===1?" suggestion":" suggestions")+" for your side. See "+(n===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
   const head=node("div",undefined,"army-head");head.append(node("h3","Suggestions for "+title(own)),btn("Hide",()=>{asked=false;render()}));box.append(head);
-  if(rows.length>1){const go=btn("Approve all "+rows.length,()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)});go.id="suggest-mine-all";box.append(go)}
+  const orders=rows.filter(x=>x.kind!=="hold");if(orders.length>1){const go=btn("Approve all "+orders.length,()=>{const a=G.approveAll(w,names(),orders);ctx.preview(a.next,a.summary)});go.id="suggest-mine-all";box.append(go)}
   for(const x of toYou)box.append(proposal(x));for(const x of rows)box.append(card(x,own.length>1));
   if(!n)box.append(node("p","Nothing to suggest for your side this month.","subtle"));host.append(box)
  }
@@ -73,10 +75,10 @@ function create(host,ctx){
   ownSide();if(!locked&&!waiting&&!G.ready(w,wanted())&&ctx.model()?.s===w.state)work();
   const box=node("section",undefined,"command-editor suggestions"),head=node("div",undefined,"army-head"),name=big(title(on)),one=on.length===1||name==="Every faction",alone=unasked()&&on.length<G.offered(w).length,verb=alone?(one?" acts alone":" act alone"):one?" suggests":" suggest";box.id="suggestions";
   if(!G.ready(w)){box.append(node("h3",name+verb),node("p","Working out this month's suggestions…","subtle"));host.append(box);return}
-  const every=G.list(w,names()),[toYou,rows]=sorted(every);
+  const every=G.list(w,names(),{advice:!alone}),[toYou,rows]=sorted(every);
   if(ctx.selectedArmy()){const n=alone?0:rows.length,text=[toYou.length?(toYou.length===1?"A proposal waits":toYou.length+" proposals wait")+" for your answer":"",n?n+(n===1?" suggested order":" suggested orders"):""].filter(Boolean).join(". ");if(!text)return;box.append(btn(text+". See "+(toYou.length+n===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
   head.append(node("h3",name+verb),side());box.append(head);for(const x of toYou)box.append(proposal(x));
-  if(!alone&&(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
+  const orders=rows.filter(x=>x.kind!=="hold");if(!alone&&(orders.length>1||orders.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(orders.length>1?"Approve all "+orders.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),orders);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
   // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.
   const tick=(id,key,text)=>{const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.id=id;i.checked=ticked(key);i.disabled=locked;i.addEventListener("change",()=>{try{root.localStorage.setItem(key,i.checked?"1":"0")}catch{}ctx.message(said(key));render()});l.append(i,node("span",text));box.append(l);return l};
   if(on.length<G.offered(w).length)tick("suggest-unasked",KEY,"Carry out their orders without asking");
