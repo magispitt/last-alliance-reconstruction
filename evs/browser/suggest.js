@@ -626,17 +626,18 @@ function build(w,faction,names){
 }
 // What is already worked out for this position, per faction.
 function known(w){const key=JSON.stringify([w.command?.operations??[],(w.command?.advice?.skipped??[]).filter(x=>x.until).map(x=>x.key)]);let at=cache.get(w.state);if(!at||at.key!==key||at.recon!==w.recon)cache.set(w.state,at={key,recon:w.recon,rows:new Map()});return at.rows}
-function list(w,names,{all=false}={}){
- if(!w||w.state.phase!=="orders")return [];const m=known(w),rows=handed(w).flatMap(f=>{if(!m.has(f))m.set(f,build(w,f,names));return m.get(f)}).filter(x=>!x.unless||!handed(w).includes(x.unless));
+// of: whose suggestions to list. Without it, the factions handed over; the player may also ask for a side they play.
+function list(w,names,{all=false,of=handed(w)}={}){
+ if(!w||w.state.phase!=="orders")return [];const m=known(w),rows=of.flatMap(f=>{if(!m.has(f))m.set(f,build(w,f,names));return m.get(f)}).filter(x=>!x.unless||!handed(w).includes(x.unless)&&!of.includes(x.unless));
  const skipped=new Set((w.command?.advice?.skipped??[]).filter(x=>x.turn===w.state.turn||x.until>w.state.turn).map(x=>x.key));
  const shown=new Map();let room=root.EVSEnvoys?.room(w)??0;
  return all?rows:rows.filter(x=>{if(skipped.has(x.faction+"|"+x.key)||skipped.has(P.droppedKey(x.faction,x.target??x.to)))return false;if(x.kind==="talk")return room-->0;const n=shown.get(x.faction)??0;shown.set(x.faction,n+1);return n<POLICY.limit});
 }
 // Whether list() is already worked out for this position (it can take several seconds when an offensive is tried out).
-const waitingFor=w=>handed(w).filter(f=>!known(w).has(f));
-function ready(w){return w.state.phase!=="orders"||!waitingFor(w).length}
+const waitingFor=(w,of=handed(w))=>of.filter(f=>!known(w).has(f));
+function ready(w,of){return w.state.phase!=="orders"||!waitingFor(w,of).length}
 // Work out the factions still missing, for about this long; the caller comes back for the rest.
-function work(w,names,ms=1500){const end=Date.now()+ms;for(const f of waitingFor(w)){known(w).set(f,build(w,f,names));if(Date.now()>=end)break}}
+function work(w,names,ms=1500,of){const end=Date.now()+ms;for(const f of waitingFor(w,of)){known(w).set(f,build(w,f,names));if(Date.now()>=end)break}}
 // Approve: the same orders a player would give. Granting passage is a ruling, so the caller shows it for confirmation.
 function approve(w,x,names,answer=null){
  if(w.actor!==null)throw Error("Switch control to Referee to approve suggested orders");

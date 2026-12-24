@@ -6,14 +6,16 @@ const G=root.EVSSuggest;
 // Remembered in this browser, like the hints: whether the sides nobody plays act without asking.
 const KEY="evs-others-act",GUESS="evs-estimate-fights",ticked=key=>{try{return root.localStorage?.getItem(key)==="1"}catch{return false}},unasked=()=>ticked(KEY),estimates=()=>ticked(GUESS);
 function create(host,ctx){
- let w=null,locked=true,waiting=false,choosing=false,reading=false,settled="";
+ let w=null,locked=true,waiting=false,choosing=false,reading=false,settled="",asked=false;
+ // Sides the player has kept, and those among them that asked for suggestions (until hidden again).
+ const played=()=>{const on=G.handed(w);return on.length?G.offered(w).filter(f=>!on.includes(f)):[]},advised=()=>asked?played():[],wanted=()=>[...advised(),...G.handed(w)];
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
  const btn=(text,fn,cls)=>{const b=node("button",text,cls);b.type="button";b.disabled=locked;b.addEventListener("click",()=>{try{fn()}catch(e){ctx.message("Error: "+e.message)}});return b};
  const names=()=>{const m=ctx.model();return {army:m.armyName,place:m.placeName}};
  // The list is worked out a couple of seconds at a time, so the page stays usable while many factions think.
  // Each part puts the earlier message back, because the next one only follows while the Campaign tab is open.
  function work(){
-  waiting=true;const go=()=>{waiting=false;if(!w||locked||ctx.hidden?.()||G.ready(w))return;const was=ctx.status(),left=G.waitingFor(w);try{ctx.busy((left.length===1?left[0]+" is weighing its options.":left.length+" factions are weighing their options, "+left[0]+" next.")+" This can take up to half a minute.",()=>{G.work(w,names());ctx.message(settled)})}catch(e){ctx.message("Error: "+e.message)}
+  waiting=true;const go=()=>{waiting=false;if(!w||locked||ctx.hidden?.()||G.ready(w,wanted()))return;const was=ctx.status(),left=G.waitingFor(w,wanted());try{ctx.busy((left.length===1?left[0]+" is weighing its options.":left.length+" factions are weighing their options, "+left[0]+" next.")+" This can take up to half a minute.",()=>{G.work(w,names(),undefined,wanted());ctx.message(settled)})}catch(e){ctx.message("Error: "+e.message)}
    if(!/weighing/.test(was))settled=was};
   if(typeof root.setTimeout==="function")root.setTimeout(go,0);else go();
  }
@@ -38,8 +40,8 @@ function create(host,ctx){
   const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row"),text={truce:" asks "+x.b+" for peace",alliance:" asks "+x.b+" for an alliance","join-war":" asks "+x.b+" to join the war against "+x.opponent}[x.request];c.append(node("strong",x.faction+text),node("p",x.why.replace(/ Odds: .*$/,"")),node("p","You play "+x.b+", so the answer is yours.","subtle"));
   const say=(t,answer,cls)=>btn(t,()=>{const a=G.approve(w,x,names(),answer);ctx.preview(a.next,a.summary)},cls);row.append(say("Say yes","agreement","primary"),say("Say no","refusal"),btn("Answer later",()=>ctx.replace(G.skip(w,x),"Put off "+x.title,x.faction+" may ask again in some months.")),btn("Show on map",()=>ctx.inspect(x.to)));c.append(row);return c
  }
- function card(x){
-  const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row");c.append(node("strong",(G.handed(w).length>1?x.faction+": ":"")+x.title),node("p",x.why));
+ function card(x,several=G.handed(w).length>1){
+  const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row");c.append(node("strong",(several?x.faction+": ":"")+x.title),node("p",x.why));
   if(x.passage.length)c.append(node("p","Needs passage and supplies through "+x.passage.join(", ")+". Approving allows them as your ruling, after you confirm.","subtle"));
   if(x.kind==="talk")c.append(node("p","Approving rolls the dice and shows the answer before anything changes.","subtle"));
   row.append(btn("Approve",()=>{const a=G.approve(w,x,names());if(a.confirm)ctx.preview(a.next,a.summary);else ctx.replace(a.next,x.faction+": "+x.title,"Approved: "+x.title+". Continue carries it out.")},"primary"));
@@ -47,13 +49,30 @@ function create(host,ctx){
   row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,(x.kind==="talk"?"Skipped for some months: ":"Skipped for this month: ")+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));
   c.append(row);return c
  }
+ const askButton=cls=>{const b=btn("Suggest orders for my side",()=>{asked=true;if(ctx.selectedArmy())ctx.show();else render()},cls);b.id="suggest-mine";b.title="Lists what your own armies could do this month. Nothing happens until you approve an order.";return b};
+ const sorted=rows=>{const toYou=rows.filter(x=>x.kind==="talk"&&G.answers(w,x.b));return [toYou,rows.filter(x=>!toYou.includes(x))]};
+ // The player's own side: suggestions only when asked for, then after every month until hidden. Each one waits for approval.
+ function ownSide(){
+  const own=played();if(!own.length)return;
+  const army=ctx.selectedArmy(),owner=army&&w.state.groups.find(g=>g.id===army)?.owner;if(army&&!own.includes(owner))return;
+  const box=node("section",undefined,"command-editor suggestions");box.id="own-suggestions";
+  if(!advised().length){box.append(askButton(army?"link":undefined));host.append(box);return}
+  if(!G.ready(w,own)){if(army)return;box.append(node("h3","Suggestions for "+title(own)),node("p","Working out this month's suggestions…","subtle"));host.append(box);return}
+  const [toYou,rows]=sorted(G.list(w,names(),{of:own})),n=toYou.length+rows.length;
+  if(army){if(!n)return;box.append(btn(n+(n===1?" suggestion":" suggestions")+" for your side. See "+(n===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
+  const head=node("div",undefined,"army-head");head.append(node("h3","Suggestions for "+title(own)),btn("Hide",()=>{asked=false;render()}));box.append(head);
+  if(rows.length>1){const go=btn("Approve all "+rows.length,()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)});go.id="suggest-mine-all";box.append(go)}
+  for(const x of toYou)box.append(proposal(x));for(const x of rows)box.append(card(x,own.length>1));
+  if(!n)box.append(node("p","Nothing to suggest for your side this month.","subtle"));host.append(box)
+ }
  function render(){
   host.replaceChildren();if(!w||w.actor!==null||w.state.phase!=="orders")return;const on=G.handed(w);
   if(!on.length){if(ctx.selectedArmy())return;const all=G.offered(w);if(!all.length)return;
    const b=node("section",undefined,"suggest-offer"),play=side();b.append(play,node("p","Pick one side and the others suggest their own orders.","subtle"),chooser());host.append(b);return}
+  ownSide();if(!locked&&!waiting&&!G.ready(w,wanted())&&ctx.model()?.s===w.state)work();
   const box=node("section",undefined,"command-editor suggestions"),head=node("div",undefined,"army-head"),name=big(title(on)),one=on.length===1||name==="Every faction",alone=unasked()&&on.length<G.offered(w).length,verb=alone?(one?" acts alone":" act alone"):one?" suggests":" suggest";box.id="suggestions";
-  if(!G.ready(w)){box.append(node("h3",name+verb),node("p","Working out this month's suggestions…","subtle"));host.append(box);if(!locked&&!waiting&&ctx.model()?.s===w.state)work();return}
-  const every=G.list(w,names()),toYou=every.filter(x=>x.kind==="talk"&&G.answers(w,x.b)),rows=every.filter(x=>!toYou.includes(x));
+  if(!G.ready(w)){box.append(node("h3",name+verb),node("p","Working out this month's suggestions…","subtle"));host.append(box);return}
+  const every=G.list(w,names()),[toYou,rows]=sorted(every);
   if(ctx.selectedArmy()){const n=alone?0:rows.length,text=[toYou.length?(toYou.length===1?"A proposal waits":toYou.length+" proposals wait")+" for your answer":"",n?n+(n===1?" suggested order":" suggested orders"):""].filter(Boolean).join(". ");if(!text)return;box.append(btn(text+". See "+(toYou.length+n===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
   head.append(node("h3",name+verb),side());box.append(head);for(const x of toYou)box.append(proposal(x));
   if(!alone&&(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
