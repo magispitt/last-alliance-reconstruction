@@ -35,7 +35,7 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
   else if(e.kind==="landing")for(const x of e.landings){const g=s.groups.find(g=>g.id===x.group);if(g)other.push(n.army(g.id)+(x.assault?" attacks from the sea at ":" landed at ")+n.place(sites.get(x.at)?.hex)+" with "+plural(soldiers(s,g),"soldier")+" and food for "+days(s,g)+" days.")}
   else if(e.kind==="unload")other.push(n.army(e.group)+" stored "+count(e.quantity)+" food at the depot.");
   else if(e.kind==="aid")other.push("Allied food is on its way.");
-  else if(e.kind==="retreat"){if(!fell.includes(n.army(e.group)+" falls back to "))other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".")}
+  else if(e.kind==="retreat"){if(!fell.includes(n.army(e.group)+" falls back to ")&&!fell.includes(" fall back to "+n.place(e.to)+" and their orders"))other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".")}
   else if(e.kind==="scatter")other.push(n.army(e.group)+" had nowhere to fall back. Its survivors slip away to "+n.place(e.to)+", and some are lost on the way.");
   else if(e.kind==="capitulate"){if(!told)other.push(had.army(e.group)+" surrenders to "+had.army(e.to)+". Its soldiers are prisoners until a peace.")}
   else if(e.kind==="join-ally"){const f=before.get(e.group)?.owner;if(!told&&f)other.push(e.ally?"The armies of "+short(f)+" join "+short(e.ally)+", which feeds and commands them.":"The armies of "+short(f)+" are their own again.")}
@@ -71,10 +71,15 @@ function beside(a,b,model,quiet){
   const k=g.hex+"|"+near.hex,x=by.get(k)??{hex:g.hex,near:army?n.army(near.id):n.place(near.hex),ids:[]};x.ids.push(g.id);ids.add(g.id);by.set(k,x)}
  return {ids,lines:cap([...by.values()].map(x=>group(x.ids.map(n.army))+(x.ids.length>1?" have":" has")+" come up to "+n.place(x.hex)+", close to "+x.near+"."),"enemy approach","enemy approaches")}
 }
+// How far an enemy stands from the observer's nearest settlement or army: 12 miles a hex, to the nearest ten.
+function whereabouts(b,observer,hex,n,known){
+ const D=root.EVSCommand.distance,s=b.state,near=[...s.sites.filter(d=>d.owner===observer),...s.groups.filter(g=>g.owner===observer&&present(s,g))].map(x=>[x.hex,D(x.hex,hex)]).sort((x,y)=>x[1]-y[1])[0],far=near?near[1]:Infinity;
+ return {far,text:!far?"at "+n.place(hex):!near||s.sites.some(d=>d.hex===hex)?(known?"at ":"near ")+n.place(hex):"about "+count(Math.max(10,Math.round(far*1.2)*10))+" miles from "+n.place(near[0])};
+}
 function sightings(a,b,model,quiet,told){
  const seen=(root.EVSPlay?.spotted?.(a,b)??[]).filter(x=>x.hostile&&x.first&&!quiet.has(x.observer)&&!told.has(x.target)),by=new Map(),n=names(b,model);for(const x of seen){const k=x.observer+"|"+x.owner;by.set(k,[...(by.get(k)??[]),x])}
- return cap([...by.values()].map(xs=>{const x=xs[0],r=b.recon.intel[x.observer][x.target],at=r.where.hex?"at "+n.place(r.where.hex):"near "+n.place(r.where.estimate??r.where.near);
-  return "Spotted by "+short(x.observer)+": "+(xs.length>1?xs.length+" "+short(x.owner)+" forces, the first ":x.level>=2?n.army(x.target)+" ":"one "+short(x.owner)+" force of "+r.size.replace("-"," to ")+" people ")+at+"."}),"sighting");
+ return cap([...by.values()].map(xs=>{const away=x=>{const r=b.recon.intel[x.observer][x.target].where;return whereabouts(b,x.observer,r.hex??r.estimate??r.near,n,!!r.hex)};xs.sort((x,y)=>away(x).far-away(y).far);const x=xs[0],r=b.recon.intel[x.observer][x.target],at=away(x).text;
+  return "Spotted by "+short(x.observer)+": "+(xs.length>1?xs.length+" "+short(x.owner)+" forces, the nearest ":x.level>=2?n.army(x.target)+" ":"one "+short(x.owner)+" force of "+r.size.replace("-"," to ")+" people ")+at+"."}),"sighting");
 }
 function meetings(b,model,only=null){
  const n=names(b,model),s=b.state,out=[];for(const c of root.EVSPlay?.contacts?.(b)??E.context().S.contacts(s)){if(only&&c.hex!==only)continue;const at=root.EVSPlay?.involved?.(s,c)??c.groups,gs=s.groups.filter(g=>g.hex===c.hex&&at.includes(g.id)&&present(s,g));out.push([c.hex,gs.map(g=>g.id)])}
@@ -100,7 +105,7 @@ function dropped(r,n,skip=()=>false){
 }
 // An army nobody of which can fight may be caught and fall back several times in a season: that is one sentence.
 function condensed(fights){
- const out=[],by=new Map();for(const x of fights){const m=/^The armies at .+? met, but .+? had nobody fit to fight\. (?:([\d,]+) (?:person is|people are) taken prisoner\. )?(.+?) falls back to (.+?) and its orders are paused\.$/.exec(x);
+ const out=[],by=new Map();for(const x of fights){const m=/^The armies at .+? met, but .+? had nobody fit to fight\. (?:([\d,]+) (?:person is|people are) taken prisoner\. )?(.+?) falls? back to (.+?) and (?:its|their) orders are paused\.$/.exec(x);
   if(!m){out.push(x);continue}const lost=Number((m[1]??"0").replaceAll(",","")),was=by.get(m[2]);
   if(was){was.n++;was.lost+=lost;out[was.at]=m[2]+" was caught "+was.n+" times with nobody fit to fight, "+(was.lost?"lost "+count(was.lost)+" as prisoners ":"")+"and fell back to "+m[3]+"."}else{by.set(m[2],{n:1,lost,at:out.length});out.push(x)}}
  return out}

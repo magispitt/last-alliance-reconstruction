@@ -258,7 +258,7 @@ function create(host,hooks){
   let sel=select(host,"Reserved battle",battles.map(b=>[b.id,b.id+" · "+b.hex]),activeId);sel.addEventListener("change",()=>{activeId=sel.value;scopeId="main";render()});let b=battles.find(x=>x.id===activeId),d=w.drafts.find(x=>x.id===activeId);
   if(!d)btn(host,"Open battle draft",()=>{requireRef();hooks.commit(C().startDraft(w,activeId),"Battle draft opened.")});else desk(host,d,b)
  }
- return {unattended:(world,hex)=>guide?.unattended(world,hex)??null,open(id){requireRef();if(!w.state.engagements.some(b=>b.id===id&&b.status==="reserved"))throw Error("Reserved battle required");activeId=id;scopeId="main";render()},update(workspace,pending){w=workspace;locked=pending;if(last===w&&lastLock===locked)return;last=w;lastLock=locked;render()}};
+ return {unattended:(world,hex,estimates=true)=>guide?.unattended(world,hex,estimates)??null,open(id){requireRef();if(!w.state.engagements.some(b=>b.id===id&&b.status==="reserved"))throw Error("Reserved battle required");activeId=id;scopeId="main";render()},update(workspace,pending){w=workspace;locked=pending;if(last===w&&lastLock===locked)return;last=w;lastLock=locked;render()}};
 }
 root.EVSBattles={create};
 })(globalThis);

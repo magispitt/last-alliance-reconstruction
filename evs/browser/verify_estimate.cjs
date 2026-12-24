@@ -33,7 +33,7 @@ t("the same fight always gets the same estimate, and the stronger side wins more
 t("fights big enough for Lost Battles are not Warhammer fights and are never estimated",()=>{
  w=facing(1e9,1e9);const x=show();assert.ok(!x.some(y=>y.id==="battle-estimate"));assert.ok(!x.some(y=>y.id==="warhammer-fight"));assert.equal(guide.unattended(w,hex),null);assert.equal(guide.unattended(met(1e9,1e9),hex),null)});
 t("on the way, a small fight is settled and told as an estimate",()=>{
- const x=facing(60,60),r=guide.unattended(x,hex);assert.ok(r);assert.match(r.text,/estimated, not played|did not fight/);assert.equal(P.contacts(r.next).length,0);
+ const x=facing(60,60);assert.equal(guide.unattended(x,hex,false),null,"without estimates it waits for the player");const r=guide.unattended(x,hex);assert.ok(r);assert.match(r.text,/estimated, not played|did not fight/);assert.equal(P.contacts(r.next).length,0);
  const away=guide.unattended(met(60,60),hex);assert.match(away.text,/met but did not fight/);assert.equal(P.contacts(away.next).length,0);
  const run={next:r.next,months:0,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[r.text]};const text=root.EVSReport.run(x,run,root.EVSMapModel.make(x,S));assert.match(text.split("\n")[0],/estimated, not played|did not fight/)});
 // Lindon's army at the hex with everyone scattered, or wounded.
@@ -42,7 +42,7 @@ const men=(w,id,f)=>w.state.roster.lots.reduce((n,l)=>n+(l.place==="group:"+id&&
 const captives=w=>w.state.roster.lots.reduce((n,l)=>n+(l.status==="captured"&&l.owner==="Lindon"&&co.get(l.cohortId).domain==="personnel"?l.quantity:0),0);
 t("an army with nobody fit to fight falls back without a battle, and half of it is taken prisoner",()=>{
  for(const status of ["regrouping","wounded"]){
-  w=spent(1e9,60,status);const go=show().find(y=>y.id==="battle-unfit");assert.equal(go.textContent,"Lindon falls back");const before=w,had=men(w,lindon,"Lindon"),away=guide.unattended(w,hex);
+  w=spent(1e9,60,status);const go=show().find(y=>y.id==="battle-unfit");assert.equal(go.textContent,"Lindon falls back");const before=w,had=men(w,lindon,"Lindon"),away=guide.unattended(w,hex);assert.equal(JSON.stringify(guide.unattended(w,hex,false)),JSON.stringify(away),"no estimate is needed for it");
   assert.match(away.text,/Lindon had nobody fit to fight\. [\d,]+ people are taken prisoner\. .+ falls back to /);assert.equal(P.contacts(away.next).length,0);
   const took=captives(away.next);assert.ok(took<=had/2&&took>=had/2-10,took+" of "+had);assert.equal(men(away.next,lindon,"Lindon"),had-took);assert.equal(men(away.next,mordor,"Lindon"),took,"they go with the captors");
   // Caught three times on the way, it is told in one sentence.
@@ -51,6 +51,11 @@ t("an army with nobody fit to fight falls back without a battle, and half of it 
 t("a small enemy force takes no more prisoners than it has fit soldiers, whichever people is caught",()=>{
  const x=spent(1,1e9),fit=S.fighters(x.state,x.state.groups.find(g=>g.id===mordor)),r=guide.unattended(x,hex);assert.ok(fit>0&&fit<men(x,lindon,"Lindon")/2);assert.equal(captives(r.next),fit);
  const y=met(1e9,1e9),z={...y,state:{...y.state,roster:{...y.state.roster,lots:y.state.roster.lots.map(l=>l.place==="group:"+mordor&&l.status==="ready"&&co.get(l.cohortId).domain!=="hardware"?{...l,status:"regrouping"}:l)}}},q=guide.unattended(z,hex);assert.match(q.text,/Mordor had nobody fit to fight\. [\d,]+ people are taken prisoner/)});
+t("an army whose last ready soldiers are riders without mounts falls back too, instead of a battle nobody can set up",()=>{
+ const x=met(1e9,1e9),army=x.state.groups.find(g=>["Mordor","Lindon"].includes(g.owner)&&x.state.roster.lots.some(l=>l.place==="group:"+g.id&&l.status==="ready"&&co.get(l.cohortId).kind==="pairedMount"));assert.ok(army);
+ const rider=l=>{const c=co.get(l.cohortId);return c.domain==="personnel"&&x.state.roster.cohorts.some(m=>m.kind==="pairedMount"&&m.faction===c.faction&&m.profile===c.profile)},foe=army.owner==="Lindon"?mordor:lindon;
+ const s={...x.state,groups:x.state.groups.map(g=>g.id===army.id?{...g,hex}:[mordor,lindon].includes(g.id)&&g.id!==foe?{...g,hex:x.state.groups.find(y=>y.id===spare[g.owner]).hex}:g),roster:{...x.state.roster,lots:x.state.roster.lots.map(l=>l.place==="group:"+army.id&&l.status==="ready"&&!rider(l)&&co.get(l.cohortId).domain!=="hardware"?{...l,status:"regrouping"}:l)}},y={...x,state:s};
+ const r=guide.unattended(y,hex,false);assert.ok(r);assert.match(r.text,new RegExp(army.owner+" had nobody fit to fight"));assert.equal(P.contacts(r.next).length,0);w=y;assert.match(show().map(z=>z.textContent).join(" "),/Riders without a mount cannot fight/)});
 t("when neither army can fight nobody is taken, and an army that can fight is never overrun",()=>{
  const x=spent(60,60),both={...x,state:{...x.state,roster:{...x.state.roster,lots:x.state.roster.lots.map(l=>l.place==="group:"+mordor&&l.status==="ready"&&co.get(l.cohortId).domain!=="hardware"?{...l,status:"regrouping"}:l)}}},r=guide.unattended(both,hex);assert.ok(r);assert.equal(captives(r.next),0);assert.doesNotMatch(r.text,/prisoner/);
  assert.throws(()=>E.order(met(60,60),{kind:"overrun",groups:[lindon],to:mordor,evidence:"test",reason:"test"}),/nobody fit to fight/)});
