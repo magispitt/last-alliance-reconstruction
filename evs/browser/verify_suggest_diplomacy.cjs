@@ -42,6 +42,12 @@ t("distance is not held against an ally asked to join a war",()=>{
  const s=pressed.state,far="Iron Hills",w=state(pressed,{relations:[...s.relations.filter(r=>[r.a,r.b].every(f=>[A,M].includes(f))),{a:A,b:far,kind:"allied"}]}),x=talk(w)[0];
  assert.deepEqual([x.request,x.b],["join-war",far]);assert.ok(!x.circumstances.includes("distant-war"));assert.doesNotMatch(x.why,/far from its lands/);
  const T=root.EVSDiplomacy,odds=c=>T.calculate(w.state,A,far,"join-war",c,false,"dice",[4,4],null).total;assert.equal(odds(x.circumstances)-odds([...x.circumstances,"distant-war"]),1)});
+t("nobody is asked to fight a people of its own side, not even by an ally",()=>{
+ // A people of neither side is threatened, and only peoples of Sauron's side are left to ask.
+ const F="Central Anduin frontier Men",evil=["Hostile Mountain Men","Rhûn"],s=base.state,hex=s.sites.find(d=>d.owner===F&&d.production>0).hex;
+ const ask=(enemy,kind)=>V.build({...base,state:{...s,factions:[F,enemy,...evil],relations:[{a:F,b:enemy,kind:"hostile"},...evil.map(b=>({a:F,b,kind}))]}},F,{foes:[{owner:enemy,hex,people:9999,might:9999}],names,guard:()=>0});
+ for(const kind of ["neutral","allied"])assert.deepEqual(ask(M,kind),[],kind);
+ const x=ask("Lindon","allied")[0];assert.equal(x?.request,"join-war");assert.ok(evil.includes(x.b))});
 // Settlements in other hands, as a capture leaves them (test fixture, never saved).
 const take=(w,which,owner)=>{const hs=new Set(w.state.sites.filter(which).map(d=>d.hex));return state(w,{sites:w.state.sites.map(d=>hs.has(d.hex)?{...d,owner,production:0}:d),hexes:w.state.hexes.map(h=>hs.has(h.id)?{...h,owner}:h)})};
 const taken=take(on,d=>d.id===site.id,M);
