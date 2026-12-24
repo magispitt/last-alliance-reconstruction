@@ -577,11 +577,13 @@ function specialPackages(w,sys,hex,sides,picks,wanted,muster){
  for(const {side,here,l,r,n:ask} of todo){let n=Math.min(ask,l.quantity-(used.get(l.id)??0));if(n<1)continue;const c=cohorts.get(l.cohortId),name=root.EVSMapModel?.troopName?root.EVSMapModel.troopName(c):c.id;
   const parts=[],take=(what,n,fit)=>{const got=[];for(const y of [...here].sort((a,b)=>b.quantity-a.quantity)){if(n<1)break;const z=cohorts.get(y.cohortId);if(!fit(rows.get(z.stockId)??{},z))continue;const q=Math.min(n,y.quantity-(used.get(y.id)??0));if(q>0){got.push({lotId:y.id,quantity:q});n-=q}}if(n>0)throw Error("not enough "+what+" here");parts.push(...got);return got};
   const ofCrew=y=>y.kind==="crew"&&y.faction===r.faction&&(r.kind==="mumak"?y.profile==="mumcrew":y.profile===r.profile&&y.sourceRow===r.sourceRow);
-  // A package draws its crew from one lot, so a crew held in several lots makes several packages.
-  if(r.crewPer){const most=Math.max(0,...here.filter(y=>ofCrew(rows.get(cohorts.get(y.cohortId).stockId)??{})).map(y=>Math.floor((y.quantity-(used.get(y.id)??0))/r.crewPer)));if(most&&most<n){todo.push({side,here,l,r,n:n-most});n=most}}
+  // Only as many as the crews and trolls fit for work here can serve; the rest stay out.
+  const spare=fit=>here.reduce((k,y)=>{const z=cohorts.get(y.cohortId);return k+(fit(rows.get(z.stockId)??{},z)?y.quantity-(used.get(y.id)??0):0)},0),isTroll=y=>y.kind==="giant"&&y.profile==="troll";
+  const served=Math.min(r.crewPer?Math.floor(spare(ofCrew)/r.crewPer):Infinity,r.requiresTroll?spare(isTroll):Infinity);
+  if(served<n){skipped.push({cohort:c.id,name,quantity:n-served,reason:"not enough "+(r.crewPer&&Math.floor(spare(ofCrew)/r.crewPer)===served?"crew":"trolls")+" here"});n=served;if(!n)continue}
   try{const p={id:"asset-"+(out.length+1),primary:{lotId:l.id,quantity:n,side},evidence:"Referee confirmed the crews and teams present at "+hex};
    if(r.crewPer)p.crewParts=take("crew",n*r.crewPer,ofCrew);
-   if(r.requiresTroll)p.trollParts=take("trolls",n,y=>y.kind==="giant"&&y.profile==="troll");
+   if(r.requiresTroll)p.trollParts=take("trolls",n,isTroll);
    if(r.kind==="marauder")p.riderParts=take("riders",n*3,y=>y.kind==="marauderCrew");
    if(r.kind==="chariot"){const [d]=take("draught horses",n*2,(y,z)=>z.kind==="draft");assert(d.quantity===n*2,"draught horses are split");p.draft=d;p.horsesPerVehicle=2}
    ctx.C.tabletopRequest(w,ctx.ledger,sys,"check",hex,picks,[...out,p],muster);out.push(p);for(const y of [p.primary,...parts])used.set(y.lotId,(used.get(y.lotId)??0)+y.quantity)}
