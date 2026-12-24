@@ -41,7 +41,7 @@ const REGIONS=[
  ["gondor","Gondor","Gondor","source",0,"The Isen was its western border ("+UT+"); Ithilien with Minas Ithil its eastern land ("+RP+")"+TG],
  ["calenardhon","Calenardhon","Gondor","reading",1,"Isengard was built by the Exiles on the north-western tip of Gondor ("+RP+"). The Limlight as northern border is a reading, from later texts."],
  ["emyn-muil","Emyn Muil","Gondor","source",1,"East of the Anduin only the Emyn Muil and the marshes made a true northern border"+TG+", Gondor"],
- ["harondor","Harondor","Gondor","guess",1,"Given to Gondor in the project's older 3429 work, approved by Angus. Tolkien Gateway thinks Gondor probably won it only in the Third Age."],
+ ["harondor","Harondor","Harondor Men","guess",1,"Its own neutral people, chosen by Angus, 2026-12-24. Tolkien Gateway thinks Gondor probably won it only in the Third Age. No text says who lived there."],
  ["khazad-dum","Central Misty Mountains","Khazad-dûm","reading",0,"Durin's folk held Khazad-dûm; how much of the mountains around it is a reading."],
  ["orc-mountains","Northern Misty Mountains, Gundabad and Grey Mountains","Mountain Orcs","reading",0,"Orcs took Gundabad soon after 1697, held it long and infested the Grey Mountains ("+PM+")"+TG+". That they still held it in 3429 is a reading. The Orcs called after the Iron Hills in the 1693 game are counted here."],
  ["east-grey-mountains","Eastern Grey Mountains","Northern Longbeards","guess",1,"A last home for the Longbeards driven from Gundabad."],
@@ -69,7 +69,7 @@ const SOURCED=[["lindon","arnor"],["arnor","imladris"],["arnor","eregion"],["arn
  ["calenardhon","enedwaith"],["calenardhon","dunland"],["druwaith-iaur","enedwaith"],["druwaith-iaur","enedwaith-coast"],["gondor","mordor"],["harondor","mordor"],["rhovanion","mordor"],["emyn-muil","gardens"],
  ["greenwood","south-greenwood"],["greenwood","vales"]];
 // Regions whose holder is still open. The first is the one drawn, and the one in REGIONS.
-const CHOICES={harondor:{region:"harondor",holders:["Gondor","Harondor Men"]}};
+const CHOICES={harondor:{region:"harondor",holders:["Harondor Men","Gondor"]}};
 const EREBOR=["136,-41","137,-42"]; // the two mountain hexes
 const ISLAND=["water","outside"];
 // Rivers are in map units; a hex centre is at x=1.5q, y=sqrt(3)(r+q/2). "row" below is r+q/2, "q" the column.

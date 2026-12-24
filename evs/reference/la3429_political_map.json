@@ -260,10 +260,10 @@
   {
    "id": "harondor",
    "name": "Harondor",
-   "holder": "Gondor",
+   "holder": "Harondor Men",
    "basis": "guess",
    "thin": true,
-   "why": "Given to Gondor in the project's older 3429 work, approved by Angus. Tolkien Gateway thinks Gondor probably won it only in the Third Age."
+   "why": "Its own neutral people, chosen by Angus, 2026-12-24. Tolkien Gateway thinks Gondor probably won it only in the Third Age. No text says who lived there."
   },
   {
    "id": "khazad-dum",
@@ -520,8 +520,8 @@
   "harondor": {
    "region": "harondor",
    "holders": [
-    "Gondor",
-    "Harondor Men"
+    "Harondor Men",
+    "Gondor"
    ]
   }
  },
