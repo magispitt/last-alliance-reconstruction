@@ -81,9 +81,9 @@ function participants(w,{kind="assemble",factions=[],center=null,radius=null}={}
 }
 function blockedGroup(s,g,z){return s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))?"Reserved battle":z.contacts.has(g.hex)||z.sieges.has(g.hex)||S().contacts(s).some(c=>c.hex===g.hex)?"Hostile contact / siege":null}
 // Hex neighbours and march costs of one map, shared by every route search on it (the hex list is frozen).
-const grids=new WeakMap();
+let grids=null;
 function grid(s,z){
- const trusted=S().trustedImmutable(s.hexes),sig=trusted?JSON.stringify([s.rules.terrainCost,s.rules.roadCost,s.roads,s.blocked]):null;let m=trusted?grids.get(s.hexes):null;if(m?.sig===sig&&m)return m;
+ const trusted=S().trustedImmutable(s.hexes),sig=trusted?JSON.stringify([s.rules.terrainCost,s.rules.roadCost,s.roads,s.blocked]):null;grids??=S().recent(S().RECENT_MAPS);let m=trusted?grids.get(s.hexes):null;if(m?.sig===sig&&m)return m;
  const n=s.hexes.length,at=new Map(s.hexes.map((h,i)=>[h.id,i])),near=new Int32Array(n*6).fill(-1),step=new Float64Array(n*6),roads=new Set(s.roads.map(x=>key(...x))),owners=[...new Set(s.hexes.map(h=>h.owner))],own=new Map(owners.map((o,i)=>[o,i])),owner=Int32Array.from(s.hexes,h=>own.get(h.owner));
  for(let i=0;i<n;i++){const h=s.hexes[i];for(let d=0;d<6;d++){const j=at.get((h.q+dir[d][0])+","+(h.r+dir[d][1]));if(j===undefined)continue;const v=s.hexes[j],ed=key(h.id,v.id);if(z.imp(v)||z.blocked.has(ed))continue;near[i*6+d]=j;step[i*6+d]=roads.has(ed)?s.rules.roadCost:s.rules.terrainCost[v.terrain]}}
  m={sig,at,near,step,owner,owners,roads,trees:new Map()};if(trusted)grids.set(s.hexes,m);return m;

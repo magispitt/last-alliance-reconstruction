@@ -25,4 +25,8 @@ t("a month cut off at any of its days is the same whether taken from the whole m
  for(const m of months.slice(-4)){const trail={},whole=L.run(m,{...options,trail});assert.equal(JSON.stringify(whole),JSON.stringify(L.run(m,options)));
   for(const day of [...trail.days?.keys()??[]].filter(d=>d%5===2).reverse()){days++;const cut=()=>JSON.stringify(L.run(m,{...options,untilDay:day,trail})),again=JSON.stringify(L.run(m,{...options,untilDay:day}));assert.equal(cut(),again);assert.equal(cut(),again)}}
  assert.ok(days>=4,"days compared: "+days)});
+t("the searches of only the latest few maps are remembered, so that a long war does not fill the browser's memory",()=>{
+ const m=S.recent(2),a={},b={},c={};m.set(a,1);m.set(b,2);assert.equal(m.get(a),1);m.set(c,3);assert.equal(m.get(b),undefined);assert.equal(m.get(a),1);assert.equal(m.get(c),3);m.delete(a);assert.equal(m.get(a),undefined);
+ assert.ok(S.RECENT_MAPS<=4);
+ for(const f of ["logistics.js","campaign_command.js"])assert.ok(fs.readFileSync(path.join(__dirname,f),"utf8").includes("S().recent(S().RECENT_MAPS)"),f)});
 console.log(n+" same-dice checks passed");
