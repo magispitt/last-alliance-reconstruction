@@ -27,7 +27,7 @@ function create(panel,hooks){
  body.id="dip-fields";profiles.id="dip-profiles";record.id="dip-record";notice.id="dip-error";localPreview.id="dip-result";notice.setAttribute("role","status");
  panel.append(body,notice,localPreview,profiles,record);
  function row(label,n,parent=body){let l=el("label");l.className="order-field";l.append(el("span",label),n);parent.append(l);n._row=l;return n}
- function select(key,label,options,preferred,fn,parent){let n=el("select");n.id="dip-"+key;for(const [v,t] of options){let o=el("option",t);o.value=String(v);n.append(o)}n.value=options.some(([v])=>String(v)===String(preferred))?String(preferred):String(options[0]?.[0]??"");fields[key]=n;row(label,n,parent);if(fn)n.addEventListener("change",fn);return n}
+ function select(key,label,options,preferred,fn,parent){let n=el("select");n.id="dip-"+key;const heads=new Map();for(const [v,t,under] of options){let o=el("option",t);o.value=String(v);if(!under){n.append(o);continue}if(!heads.has(under)){const g=el("optgroup");g.label=under;heads.set(under,g);n.append(g)}heads.get(under).append(o)}n.value=options.some(([v])=>String(v)===String(preferred))?String(preferred):String(options[0]?.[0]??"");fields[key]=n;row(label,n,parent);if(fn)n.addEventListener("change",fn);return n}
  function input(key,label,value="",type="text",parent){let n=el(type==="textarea"?"textarea":"input");n.id="dip-"+key;if(type!=="textarea")n.type=type;n.value=String(value);fields[key]=n;row(label,n,parent);return n}
  const val=k=>fields[k]?.value??"",checked=k=>!!fields[k]?.checked,signed=n=>(n>0?"+":"")+n;
  const permission=(s,a,b)=>s.permissions.find(p=>p.actor===a&&p.owner===b);
@@ -91,7 +91,7 @@ function create(panel,hooks){
  }
  function render(keep={}){
   body.replaceChildren();notice.textContent="";fields={};checks=[];outcomeBox=null;if(!base){profiles.hidden=true;return}
-  const s=base.state,v=D.view(s),factions=s.factions.map(f=>[f,realm(f)]),retained=k=>keep[k];
+  const s=base.state,v=D.view(s),armed=new Set(s.groups.map(g=>g.owner)),factions=[...s.factions.filter(f=>armed.has(f)).map(f=>[f,realm(f),"With an army"]),...s.factions.filter(f=>!armed.has(f)).map(f=>[f,realm(f),"Without an army"])],retained=k=>keep[k];
   const state=()=>{let a={};for(const [k,n] of Object.entries(fields))a[k]=n.type==="checkbox"?n.checked:n.value;for(const c of checks)a["circ:"+c.key]=c.input.checked;return a},rerender=()=>render(state());
   select("a","Speaking for",factions,retained("a")??base.actor??"Lindon",()=>{chosen=true;hooks.speaker?.(val("a"));rerender()});const a=val("a");
   body.append(relationsList(s,a));

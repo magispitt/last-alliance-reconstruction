@@ -1,7 +1,7 @@
 "use strict";
 // Suggested orders at the walls of a fortress: outmatched defenders shut the gates, and besiegers take the surrender.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
-for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","suggest.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","suggest.js","report_text.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
 const E=root.EVS,P=root.EVSPlay,L=root.EVSLogistics,G=root.EVSSuggest;
 let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const names={army:id=>id,place:h=>h},A="Dunlending ancestors",HEX="76,19",IN=["p02b-home-06-003","p02b-home-07-001"];
@@ -26,6 +26,10 @@ t("Continue asks a side that gives its own orders first, once, and never one pla
  assert.equal(run(host)?.kind,"contact");
  const x=hand(host,"Eregion"),pause=G.watcher(put(x,mordor,w.state.groups.find(g=>g.id===mordor[0]).hex),names),first=P.run(x,{idleMonth:true,allowShort:true,maxMonths:1,pause}).event;
  assert.equal(first.kind,"suggestion");assert.match(first.text,/Shut the gates/);assert.equal(P.run(x,{idleMonth:true,allowShort:true,maxMonths:1,pause}).event.kind,"contact")});
+t("the report says who besieges whom when a siege begins, once, and after that that it goes on",()=>{
+ const before=hand(host,"Eregion"),month=x=>P.run(x,{idleMonth:true,allowShort:true,maxMonths:1}),first=month(shut),text=root.EVSReport.run(before,first);
+ assert.match(text,/The defenders have shut the gates of .*, and Mordor besieges it\./);assert.doesNotMatch(text,/began a siege|goes on/);
+ assert.match(root.EVSReport.run(first.next,first),/The siege of .* goes on\./)});
 t("besiegers accept the surrender of a starved garrison",()=>{
  let x=empty(hand(shut,"Mordor"),IN,true);assert.equal(walls(x,"Mordor"),undefined);
  x={...x,state:{...x.state,sieges:x.state.sieges.map(z=>({...z,months:1}))}};

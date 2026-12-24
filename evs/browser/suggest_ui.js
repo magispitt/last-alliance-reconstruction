@@ -21,6 +21,7 @@ function create(host,ctx){
  const changeTo=fs=>{const was=G.handed(w),off=was.filter(f=>!fs.includes(f)),on=fs.filter(f=>!was.includes(f));let next=w;if(off.length)next=G.hand(next,off,false);if(on.length)next=G.hand(next,on,true);
   const own=G.offered(w).filter(f=>!fs.includes(f)),text=!fs.length?"You play every side again. Orders already approved stay in force.":(own.length?"You play "+title(own)+". The other sides suggest":"Every side suggests")+(unasked()&&own.length?" and carry out their orders each month without asking.":" orders each month, for you to approve, change or skip.");ctx.replace(next,on.length?"Hand over "+title(on):"Take back "+title(off),text)};
  const title=fs=>fs.length===G.offered(w).length?"every faction":fs.length>3?fs.length+" factions":fs.join(", "),big=s=>s[0].toUpperCase()+s.slice(1);
+ const said=key=>key===KEY?(unasked()?"The other sides now carry out their orders each month without asking.":"The other sides now ask you to approve their orders."):estimates()?"Battles between the other sides no longer stop the campaign.":"The campaign now stops at every battle.";
  // The common choice in one step: the side you play, with every other side suggesting its own orders.
  function side(){
   const all=G.offered(w),on=G.handed(w),own=all.filter(f=>!on.includes(f)),now=!on.length?"every":!own.length?"none":own.length===1?own[0]:"some";
@@ -58,7 +59,7 @@ function create(host,ctx){
   head.append(node("h3",name+verb),side());box.append(head);for(const x of toYou)box.append(proposal(x));
   if(!alone&&(rows.length>1||rows.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(rows.length>1?"Approve all "+rows.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),rows);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
   // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.
-  const tick=(id,key,text)=>{const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.id=id;i.checked=ticked(key);i.disabled=locked;i.addEventListener("change",()=>{try{root.localStorage.setItem(key,i.checked?"1":"0")}catch{}render()});l.append(i,node("span",text));box.append(l);return l};
+  const tick=(id,key,text)=>{const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.id=id;i.checked=ticked(key);i.disabled=locked;i.addEventListener("change",()=>{try{root.localStorage.setItem(key,i.checked?"1":"0")}catch{}ctx.message(said(key));render()});l.append(i,node("span",text));box.append(l);return l};
   if(on.length<G.offered(w).length)tick("suggest-unasked",KEY,"Carry out their orders without asking");
   tick("suggest-estimate",GUESS,"Settle their battles without stopping").title="Battles between sides nobody plays. The computer fights the big ones in Lost Battles and estimates the small Warhammer fights. The report lists each one, and Undo goes back to the last so that you can play it.";
   let into=box;if(rows.length&&on.length>1&&on.length<G.offered(w).length){into=node("details",undefined,"suggest-others");into.open=reading;into.addEventListener("toggle",()=>{reading=into.open});into.append(node("summary",rows.length===1?"Read the order":"Read the "+rows.length+" orders"));box.append(into)}
@@ -68,5 +69,5 @@ function create(host,ctx){
  }
  return {update:(next,disabled)=>{w=next;locked=!!disabled;render()}}
 }
-root.EVSSuggestUI=Object.freeze({create,unasked,estimates});
+root.EVSSuggestUI=Object.freeze({create,unasked,estimates,settle:()=>{try{root.localStorage.setItem(GUESS,"1")}catch{}}});
 })(globalThis);

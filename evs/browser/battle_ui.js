@@ -247,7 +247,7 @@ function create(host,hooks){
   btn(p,"Cancel the whole battle",()=>{requireRef();hooks.preview(E.order(w,{kind:"cancel-battle",battleId:activeId}),"Cancel the whole battle and drop what was entered?")})
  }
  // The three-step guide sits on top; the full desk stays below it, folded, for special cases.
- const guide=root.EVSBattleGuide&&root.EVSPlay?root.EVSBattleGuide.create({put,btn,field,number,select,details,check,autoPlan,setupPacket},{names:hooks.names,commit:(candidate,message,report)=>{requireRef();hooks.commit(candidate,message,report)},open:id=>{activeId=id;scopeId="main"},rerender:()=>render()}):null;
+ const guide=root.EVSBattleGuide&&root.EVSPlay?root.EVSBattleGuide.create({put,btn,field,number,select,details,check,autoPlan,setupPacket},{names:hooks.names,commit:(candidate,message,report)=>{requireRef();hooks.commit(candidate,message,report)},open:id=>{activeId=id;scopeId="main"},rerender:()=>render(),settle:()=>{hooks.message?.("The computer settles battles between the other sides from now on. Press Continue.");render()}}):null;
  let moreOpen=false;
  function render(){
   host.replaceChildren();if(!w){put(host,"p","Load a campaign to prepare battles.");return}if(locked||w.actor!==null){put(host,"p","To use the battle desk, set Control to Referee, and confirm or cancel the plan below the map.");return}
