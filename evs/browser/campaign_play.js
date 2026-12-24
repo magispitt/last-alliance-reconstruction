@@ -587,13 +587,13 @@ function lopsided(make,best,top){
   widest??=next;if(Math.min(...n(next))>=need)return Math.max(...n(next))>BOARD.crowd?widest:next}return best;
 }
 // Running water through a hex, from the archived river lines, and open water beside it: what the board's ground is made of.
-let waterMemo=null;
+let waterMemo=null;const GWATHLO=new Set;
 function water(hex){
  if(!waterMemo){waterMemo=new Map();const near=Math.sqrt(3)/2,SQ=Math.sqrt(3);
-  for(const [,kind,pts] of JSON.parse(E.context().source("v63a_recovered_hydrography.json")).rivers){const what=/^River/.test(kind)?"river":kind==="Stream"?"stream":null;if(!what)continue;
+  for(const [name,kind,pts] of JSON.parse(E.context().source("v63a_recovered_hydrography.json")).rivers){const what=/^River/.test(kind)?"river":kind==="Stream"?"stream":null;if(!what)continue;
    for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by2]=pts[i],dx=bx-ax,dy=by2-ay,len=dx*dx+dy*dy||1;
     for(let q=Math.floor(Math.min(ax,bx)/1.5-1);q<=Math.ceil(Math.max(ax,bx)/1.5+1);q++)for(let r=Math.floor(Math.min(ay,by2)/SQ-q/2-1);r<=Math.ceil(Math.max(ay,by2)/SQ-q/2+1);r++){
-     const x=1.5*q,y=SQ*(r+q/2),t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/len)),d=Math.hypot(ax+t*dx-x,ay+t*dy-y),key=q+","+r;if(d<near&&waterMemo.get(key)!=="river")waterMemo.set(key,what)}}}}
+     const x=1.5*q,y=SQ*(r+q/2),t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/len)),d=Math.hypot(ax+t*dx-x,ay+t*dy-y),key=q+","+r;if(d>=near)continue;if(name==="Gwathló")GWATHLO.add(key);if(waterMemo.get(key)!=="river")waterMemo.set(key,what)}}}}
  return waterMemo.get(hex)??null;
 }
 const ground=(w,hex)=>({terrain:by(w.state.hexes,hex)?.terrain??"open",water:water(hex)});
@@ -611,9 +611,19 @@ function battleScenario(w,hex,sides,specials,field){
  return {apart,scenario:{names,lots,ground:{terrain:h?.terrain??"open",water:water(hex),coast:beside(1)},holder:holder!==null&&sallying(w,hex)?1-holder:holder,walls:!!site?.fort,seed:hex+"|"+s.turn,sides:sides.map(x=>({aware:x.aware,stance:x.stance,tired:tired(x),camp:holder===x.side?site.fort?"fortifiedCamp":"camp":null})),...field}};
 }
 // What a War of the Ring scenario is chosen from: the same facts the Lost Battles board is made of.
+// The Gwathló: Mordor or its allies on one side of that river, and Elves of Eriador, Númenóreans or their allies on the other.
+const NORTH=["Lindon","Eregion","Mainland Númenóreans","Númenórean relief (1700)"];
+function onGwathlo(w,hex,sides){
+ water(hex);if(!GWATHLO.has(hex)||sides.length!==2)return false;
+ const with_=(x,lords)=>x.owners.some(o=>lords.some(l=>o===l||S().relation(w.state,o,l)==="allied")),dark=sides.filter(x=>with_(x,["Mordor"]));
+ return dark.length===1&&with_(sides.find(x=>x!==dark[0]),NORTH);
+}
+// Places whose ground the rulebook describes for a later battle.
+const PLACES=[["isen","80,30",1],["moria","92,10",0],["lorien","100,4",2]];
+const placeOf=(w,hex)=>PLACES.find(([id,at,near])=>root.EVSCommand.distance(hex,at)<=near&&(id!=="lorien"||ground(w,hex).terrain==="forest"))?.[0]??null;
 function fieldFacts(w,hex,b){
- const {scenario:x}=battleScenario(w,hex,b.sides,null,null),c=E.module("./battle_scenario.cjs").conditions(x),site=w.state.sites.find(d=>d.hex===hex&&d.fort)??w.state.sites.find(d=>d.hex===hex&&d.production>0)??null;
- return {cls:b.encounter?.id??null,sallying:sallying(w,hex),walls:x.walls,holder:x.holder,town:!!site,site:site?.id??null,terrain:x.ground.terrain,water:x.ground.water,defender:c.defender,surprised:c.surprised,withdrawing:b.rearguardSide??(b.restricted.length===1?b.restricted[0]:null)};
+ const {scenario:x}=battleScenario(w,hex,b.sides,null,null),c=E.module("./battle_scenario.cjs").conditions(x);
+ return {cls:b.encounter?.id??null,sallying:sallying(w,hex),walls:x.walls,holder:x.holder,town:w.state.sites.some(d=>d.hex===hex&&(d.fort||d.production>0)),terrain:x.ground.terrain,water:x.ground.water,defender:c.defender,surprised:c.surprised,gwathlo:onGwathlo(w,hex,b.sides),place:placeOf(w,hex)};
 }
 function boardRequest(w,ctx,id,hex,picks,muster,scenario=null){
  const best=boardScale(w,ctx,id,hex,picks,muster);if(!scenario)return best;const a=best.manifest.ordinaryAllocation;
