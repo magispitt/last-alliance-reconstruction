@@ -14,6 +14,7 @@ anything can be brought back.
 | Buttons that only opened another tab: Diplomacy and Supply network (Campaign > Armies > More orders), Campaign command and Supply map (Campaign > Supply) | The Diplomacy tab, Campaign > Supply and Campaign > Armies. Opening Supply already switches the map to the Supply view. |
 | Control (top bar) | Press Advanced and it is back in the top bar. To play one side, use "You play" on the Campaign tab instead. |
 | Setup packet on the battle desk: table scale, CSV and JSON downloads | Battles > More options, under the battle. The desk itself has one button, "Open the setup sheet". |
+| "Continue one month anyway" (Campaign > Supply and the advice to wait for food) | Press Continue again. It stops only once for the same shortage. |
 | Copies of the Intelligence tab in Military and Battles | Campaign > Intelligence. |
 
 Armies are now called by name in the registers and order lists, with the save-file code after the name.

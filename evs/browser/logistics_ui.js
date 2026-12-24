@@ -44,7 +44,7 @@ function create(host,ctx){
   if(!out.length&&!low.length&&!sites.length)host.append(node("p",w.actor?"Every "+w.actor+" army is fed.":on.size&&playing?"Every army of the side you play is fed.":"Every army is fed.","supply-fine"));
   // Hungry besiegers can't just march off: say whether the siege is worth holding on for.
   if(out.length&&root.EVSSuggest)for(const f of new Set(out.map(x=>x.g.owner)))for(const x of root.EVSSuggest.sieges(w,f,{army:m.armyName,place:m.placeName}))if(x.kind==="hold"||x.act==="liftSiege"){const box=node("section",undefined,"command-editor");box.append(node("h3",x.title),node("p",x.why));host.append(box)}
-  if((out.length||sites.length)&&w.actor===null){const box=node("section",undefined,"command-editor"),b=btn("Continue one month anyway",ctx.continueShort);b.id="supply-anyway";box.append(node("p","The campaign stops here so you can act. You can also let them go hungry: part of each hungry force drops out to regroup."),b);host.append(box)}
+  if((out.length||sites.length)&&w.actor===null){host.append(node("p","You can also press Continue and let them go hungry: part of each hungry force then drops out to regroup.","subtle"))}
   const p=L.data(w);if(!p.enabled||!p.build){const box=node("section",undefined,"command-editor"),b=btn("Let supply run itself",()=>save(L.configure(w,{enabled:true,build:true}),"Supply now runs itself."),"primary");b.id="supply-auto";box.append(node("p","Automatic supply is off in this campaign. When on, it stocks armies, moves food between depots and builds the depots your orders need."),b);host.append(box)}
   else host.append(node("p","Supply runs itself: armies draw from depots in reach, food moves between depots, and depots your orders need are built.","subtle"))
  }

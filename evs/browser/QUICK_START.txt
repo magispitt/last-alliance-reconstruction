@@ -185,6 +185,9 @@ says what, with a button that goes there)
    "How to play" on the board has the rules in short. The board can be left
    and taken up again. The computer can also play the battle for you.
    "Let the computer fight it" does all three steps at once, with medium losses.
+   If neither army breaks, the one with more of its army left holds the field.
+   Undo goes one step back, so that you can choose otherwise. After the last
+   battle the page goes back to the Campaign tab.
    Each new campaign has its own dice, so two campaigns can turn out differently. Undoing a battle and letting the
    computer fight it again in the same position gives the same result.
    A Lost Battles counter stands for more men the bigger the battle is, so
@@ -247,8 +250,9 @@ faction attacked join in. Tick them, or press "All of them join", then commit.
 Allies you leave unticked stay out; their alliance stands.
 
 SUPPLY (Campaign > Supply) runs itself. The panel lists only the forces that
-will run short, why, and a suggested fix. "Continue one month anyway" lets
-them go hungry.
+will run short, why, and a suggested fix. Continue stops once for each army that
+starts to run short. Press it again to go on: they then go hungry. An army that is
+falling back to food on a suggested order does not stop it.
 
 MAP: "Armies" shows who is where, "Realms" who owns what, "Supply" how full
 the depots are. The Diplomacy tab colours the map by relations.
