@@ -3,7 +3,7 @@
 // points, the setup sheet says in plain words all a player needs, one figure for soldiers lost is split and shown before it
 // is recorded, and the player says what became of each hero.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
-for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","report_text.js","war_report.js","wotr_scenarios.js","chronicle.js","table_sheet.js","battle_guide.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","report_text.js","war_report.js","wotr_scenarios.js","chronicle.js","lb_board.js","table_sheet.js","battle_guide.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
 const E=root.EVS,P=root.EVSPlay,S=E.context().S,ui_src=fs.readFileSync(path.join(__dirname,"battle_ui.js"),"utf8");
 const autoPlan=new Function("E","ctx",ui_src.slice(ui_src.indexOf(" function autoPlan("),ui_src.indexOf(" function packing("))+"return autoPlan")(E,()=>E.context());
 let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
@@ -16,7 +16,7 @@ const ui={put,btn:(h,s,f)=>Object.assign(put(h,"button",s),{click:f}),number:(h,
 function play(game,points){
  let w=met,said=null;const guide=root.EVSBattleGuide.create(ui,{commit:(next,msg,rep)=>{w=next;said=rep},open(){},names:()=>root.EVSMapModel.make(w,S),rerender(){}});
  const show=()=>{const h=node("div"),b=w.state.engagements.filter(e=>e.status==="reserved");guide.render(h,w,{battles:b,activeId:b[0]?.id,contacts:P.contacts(w),location:null});return all(h)};
- const ns=show(),g=ns.find(x=>x.tag==="select"&&x.textContent==="Game");g.value=game;g.on.change.forEach(f=>f());ns.find(x=>x.textContent==="Points for each side (0 = whole armies)").value=String(points);ns.find(x=>x.textContent==="Set up the battle").click();
+ const ns=show(),g=ns.find(x=>x.tag==="select"&&x.textContent==="Game");g.value=game;g.on.change.forEach(f=>f());const cap=ns.find(x=>x.textContent==="Points for each side (0 = whole armies)");if(cap)cap.value=String(points);ns.find(x=>x.textContent==="Set up the battle").click();
  return {show,world:()=>w,said:()=>said,draft:()=>w.drafts.at(-1)};
 }
 const {refs}=E.context(),T=root.EVSTableSheet,label=["Lindon","Mordor"];
@@ -49,4 +49,15 @@ t("soldiers lost are split before they are recorded, and a hero's fate is the pl
  assert.ok(ns.some(y=>/^This records: .*2 killed, 8 wounded.*8 killed, 14 wounded, 8 missing/.test(y.textContent)),ns.map(y=>y.textContent).filter(y=>/^This records/.test(y)).join());
  const pick=ns.find(y=>y.tag==="select"&&y.textContent===hero.label.replace(/\s*\(.*$/,""));assert.ok(pick,"a choice for "+hero.label);pick.value="captured";ns.find(y=>y.textContent==="Record the result").click();
  const ledger=x.world().state.roster,b=ledger.battles.at(-1),lots=ledger.lots.filter(l=>l.cohortId===ledger.cohorts.find(c=>c.stockId===hero.stockId).id);assert.ok(b.settlement);assert.equal(lots.filter(l=>l.status==="captured").reduce((n,l)=>n+l.quantity,0),1)});
+t("Lost Battles on one's own table: a sheet of counters, and the counters at the end give the losses",()=>{
+ const x=play("LB",0),m=x.draft().fates.manifest,ns=x.show(),count=i=>m.config.units.filter(u=>u.side===i).length,men=i=>m.components.filter(c=>c.side===i&&c.scope==="main"&&c.domain==="personnel").reduce((k,c)=>k+c.quantity,0);assert.ok(ns.some(y=>y.textContent==="Open the setup sheet"));
+ const text=T.page({title:"x",html:T.counters(m,{label,name:()=>null,title:"Lindon against Mordor",scale:"",score:[0,12],heroes:["Elrond"]})}).replace(/<style>.*<\/style>/,"").replace(/<[^>]+>/g," ");
+ for(const part of ["Lindon: "+count(0)+" counters","Mordor: "+count(1)+" counters","key zone","moves first","Mordor starts with 12 points in hand","Elrond: came through"])assert.ok(text.includes(part),part);assert.doesNotMatch(text,/undefined|NaN|p02b|null/);
+ const says=()=>ns.find(y=>/^This records|^Check|had only/.test(y.textContent)).textContent,held=ns.find(y=>y.textContent==="Who held the field?"),box=(name,i)=>ns.filter(y=>y.textContent===name)[i],tell=()=>held.on.change.forEach(f=>f());
+ assert.equal(ns.find(y=>y.textContent==="Enter losses as").value,"counters");held.value="0";box("Counters shattered",1).value=String(count(1)+1);tell();assert.match(says(),/Mordor had only/);
+ box("Counters shattered",1).value="2";box("Counters spent",0).value="3";tell();assert.match(says(),/Lindon [\d,]+ killed, [\d,]+ wounded, [\d,]+ scattered; Mordor [\d,]+ killed/);
+ const hero=m.components.find(c=>c.kind==="hero"&&c.scope==="main"&&c.side===0),name=hero.label.replace(/\s*\(.*$/,"");ns.find(y=>y.tag==="select"&&y.textContent===name).value="wounded";ns.find(y=>y.textContent==="Record the result").click();
+ const f=x.world().state.roster.battles.at(-1).settlement;assert.ok(f);assert.match(x.said().text,new RegExp(name+" was wounded\\."));
+ const away=label.map(l=>Number(x.said().text.match(new RegExp(l+" lost .* Another ([\\d,]+) are scattered"))[1].replaceAll(",","")));assert.ok(away[1]>men(1)/2,"an army that broke is scattered");assert.ok(away[0]<men(0)/4);
+ const told=root.EVSWars.battles(x.world().state).at(-1);assert.equal(told.won,0,"the campaign knows who won");assert.deepEqual(told.fought,[men(0),men(1)]);assert.equal(told.system,"LB")});
 console.log(n+" table sheet checks passed");

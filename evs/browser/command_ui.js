@@ -25,6 +25,13 @@ function create(host,ctx){
  const O=root.EVSOrders,E=root.EVS,opOf=id=>C.data(w).operations.find(o=>!o.paused&&o.kind!=="mobilize"&&o.members.some(m=>m.id===id))??null;
  const mdl=()=>ctx.model?.()??null,nameOf=id=>mdl()?.armyName(id)??id,placeOf=hex=>mdl()?.placeName(hex)??hex,days=n=>fmt(n)+(n===1?" day":" days");
  const inOrder=xs=>xs.slice().sort((a,b)=>nameOf(a.id).localeCompare(nameOf(b.id),undefined,{numeric:true}));
+ // Who is with the army but cannot fight, and when they can again.
+ function unfit(g){
+  const co=new Map(w.state.roster.cohorts.map(c=>[c.id,c])),n={regrouping:0,wounded:0},heroes=[],rule=root.EVSLogistics?.recovery?.(w);
+  for(const l of w.state.roster.lots){if(l.place!=="group:"+g.id||!(l.status in n)||l.owner!==g.owner)continue;const c=co.get(l.cohortId);if(c.domain!=="personnel")continue;if(c.kind==="hero")heroes.push(root.EVSMapModel.troopName(c).replace(/\s*[([].*$/,"")+(l.status==="wounded"?" is wounded.":" was driven off and is on the way back."));else n[l.status]+=l.quantity}
+  const back=k=>rule?.auto?", back after "+rule[k]+(rule[k]===1?" full month":" full months")+" with food":"",say=[n.regrouping?fmt(n.regrouping)+" scattered"+back("scattered"):"",n.wounded?fmt(n.wounded)+" wounded"+back("wounded"):""].filter(Boolean);
+  return [say.length?"Not fit to fight: "+say.join("; ")+".":"",...heroes].filter(Boolean).join(" ");
+ }
  const readyOf=id=>mdl()?.tally("group:"+id).readyPersonnel??0;
  const goalOf=o=>o.target.type==="group"?nameOf(o.target.id):placeOf(o.target.id);
  function hardware(ids){const cs=new Map(w.state.roster.cohorts.map(c=>[c.id,c])),places=new Set(ids.map(id=>"group:"+id));return w.state.roster.lots.some(l=>places.has(l.place)&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&cs.get(l.cohortId)?.domain==="hardware")}
@@ -191,6 +198,7 @@ function create(host,ctx){
    box.append(p)}
    if(g.command)box.append(node("p","Fights under "+g.command+" until one of "+g.owner+"'s towns is freed.","subtle"))}
   const m=node("div",undefined,"metrics");for(const [k,v] of [["Ready troops",fmt(readyOf(g.id))],["Food",({ok:"Fed",low:"Running low",out:"Short",none:"Not needed",unknown:"Unknown"})[st?.level]??"Unknown"],["Marching days left this month",left]])if(!mv.to)m.append(append(node("div",undefined,"metric"),node("strong",v),node("span",k)));if(!mv.to)box.append(m);
+  if(!mv.to){const t=unfit(g);if(t)box.append(node("p",t,"subtle"))}
   if(!mv.to&&st&&["low","out"].includes(st.level))box.append(node("p",st.label,"notice"));
   if(o){const p=append(node("p",undefined,"army-order"),node("strong",(there?"Holding ":o.kind==="attack"?"Attacking ":o.kind==="defend"?"Defending ":"Marching to ")+goalOf(o)),node("span",there?" The order is carried out. ":" Continue to carry it out. "));if(w.actor===null)p.append(btn("Stop",()=>{const freed=C.release(w,[g.id]);let cur=freed.next;for(const n of root.EVSLogistics?.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);refreshPlan(cur,nameOf(g.id)+" stops and awaits orders.")}));box.append(p)}
   const own=here.filter(x=>x.owner===g.owner),rest=here.filter(x=>x.owner!==g.owner);
