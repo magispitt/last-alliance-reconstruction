@@ -39,10 +39,12 @@ PICK A SIDE (optional)
   Continue then runs month after month until something needs you: a battle
   anywhere, your own arrivals, sightings and hunger, or an offer made to your
   side. One Undo takes the whole run back.
-- "Estimate their small Warhammer fights without stopping" (off at first) settles
-  fights too small for Lost Battles between sides nobody plays. The report lists
-  each one as estimated, not played, and Undo goes back to the last one so that
-  you can play it. A fight of your own side always stops and waits for you.
+- "Settle their battles without stopping" (off at first) settles battles between
+  sides nobody plays. The computer fights the big ones in Lost Battles, with
+  medium losses; if neither army breaks, the one with more counters left holds
+  the field. Fights too small for that are Warhammer fights, and are listed as
+  estimated, not played. Undo goes back to the last one so that you can play
+  it. A fight of your own side, or a siege, always stops and waits for you.
   When one of their armies has nobody fit to fight, it falls back without a
   stop, ticked or not.
 - They look after themselves: Continue does not stop for their arrivals, sightings
@@ -142,6 +144,18 @@ says what, with a button that goes there)
    keeps at least one hero; heroes and beasts you change under "Change who
    fights" come exactly as entered, and the setup says if they take a side
    over the limit.
+   War of the Ring battles use the scenarios of the 1st edition rulebook: three
+   objectives (The High Ground, Seize the Prize, The Field of Swords) times
+   three set-ups (Shieldwalls, Battle for the Pass, Maelstrom of Battle), nine
+   battles in all. A pair that fits the situation is suggested; choose any
+   other, or press "Roll for both" to roll as the book does. The rules are
+   summarised there, in step 3 and on the setup sheet. Enter each side's
+   victory points in step 3; they fill in who held the field, which you can
+   still change.
+   A battle on the Gwathlo between Sauron's side and Elves, Numenoreans or
+   their allies also offers the fan-made Battle of the Gwathlo, with the armies
+   and points of the campaign. At the Fords of Isen, in Lothlorien and in the
+   halls of Khazad-dum you get an idea for the table's terrain.
    A fight too small for Lost Battles is marked as a Warhammer fight, with the
    models and points on each side. Play it, or press "Estimate the result": the
    side with more points is likelier to win, the campaign's dice decide, and Undo
@@ -197,8 +211,13 @@ says what, with a button that goes there)
    then eat what they have, and Continue goes on around the siege. Storm the
    walls, lift the siege, or wait: after a month without food the defenders
    are ready to surrender. A relief army brings the fight back.
+   A besieged garrison can also "Come out and fight", once a month. It is an
+   ordinary battle: if it wins, the besiegers fall back; if it loses, whoever
+   is left goes back inside and the siege goes on. The same goes for a
+   garrison that fights beside a relief army; the relief falls back.
    Peoples on suggested orders shut the gates when they would be outmatched
-   outside, and besiegers accept the surrender when it comes. They never storm
+   outside, come out when the odds favour them, or are even and the food is
+   nearly gone, and besiegers accept the surrender when it comes. They never storm
    by themselves; you can press "Storm the walls" for them, unless they
    besiege you.
 8. Recovery: scattered troops are ready again after one full month and wounded

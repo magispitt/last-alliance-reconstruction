@@ -37,6 +37,9 @@ function items(s,names){
  for(const [k,{step,os}] of entered){const [t,f,how]=JSON.parse(k);add(t,{rank:how==="hostile"?3:4,step,text:names.realm(f)+(how==="hostile"?" marched into the land of ":" sent an army to the land of ")+who(os)+".",n:1,one:"march abroad",many:"marches abroad"})}
  const taken=new Set(falls.map(c=>c.turn+"|"+c.site));
  s.events.forEach((e,step)=>{
+  if(e.kind==="siege"&&root.EVSPlay&&e.reason===root.EVSPlay.BACK){add(e.turn,{rank:4,step,text:"The garrison of "+at(e.site)+" was beaten and went back inside the walls.",n:1,one:"sally beaten back",many:"sallies beaten back"});return}
+  if(e.kind==="lift-siege"&&root.EVSPlay&&e.reason===root.EVSPlay.SALLY){add(e.turn,{rank:4,step,text:"The garrison of "+at(siege.get(e.siege).site)+" came out to fight the besiegers.",n:1,one:"sally",many:"sallies"});return}
+  if(e.kind==="lift-siege"&&root.EVSPlay&&e.reason===root.EVSPlay.RELIEF)return; // the battle itself is told
   if(e.kind==="siege"&&!taken.has(e.turn+"|"+e.site))add(e.turn,{rank:4,step,text:names.realm(siege.get(e.siege).attacker)+" laid siege to "+at(e.site)+".",n:1,one:"siege begun",many:"sieges begun"});
   if(e.kind==="lift-siege")add(e.turn,{rank:4,step,text:names.realm(e.actor)+" gave up the siege of "+at(siege.get(e.siege).site)+".",n:1,one:"siege lifted",many:"sieges lifted"});
   if(e.kind==="surrender-site")add(e.turn,{rank:3,step,text:"Troops at "+at(e.site)+" surrendered to "+names.realm(army(e.group))+".",n:1,one:"surrender",many:"surrenders"});

@@ -99,6 +99,12 @@ t("a hungry army that gets no closer to the depot it was sent to build goes back
  const id=ids(F)[0],spot="112,18",at=place(now,{[id]:"113,18"}),had=at.state.groups.find(g=>g.id===id).stock,store=at.state.sites.find(d=>d.owner===F&&d.capacity-d.stock>=had).id;
  const poor={...at,state:{...at.state,groups:at.state.groups.map(g=>g.id===id?{...g,stock:0}:g),sites:at.state.sites.map(d=>d.id===store?{...d,stock:d.stock+had}:d)}},sent=L.sendBuilder(poor,{id,hex:spot,name:"Supply road",transportEvidence:"fixture",evidence:rule,suggested:true});
  const back=createdTurn=>list({...sent,command:{...sent.command,operations:sent.command.operations.map(o=>({...o,createdTurn}))}},F).some(x=>x.kind==="food"&&x.ids.includes(id));assert.ok(!back(now.state.turn),"just sent");assert.ok(back(0),"waited for its own depot")});
+t("a hungry army is not sent to an ally's town where an enemy of its own stands",()=>{
+ // Khazad-dûm's army stands in the field without food. First the place it falls back to; then an army at war with it alone stands there.
+ const own="Khazad-dûm",id=ids(own)[0],had=armies(own)[0].stock,store=s.sites.find(d=>d.owner===F&&d.capacity-d.stock>=had).id,goTo=w=>list(w,own).find(x=>["food","return"].includes(x.kind)&&x.ids.includes(id))?.to,starve=w=>({...w,state:{...w.state,groups:w.state.groups.map(g=>g.id===id?{...g,stock:0}:g),sites:w.state.sites.map(d=>d.id===store?{...d,stock:d.stock+had}:d)}});
+ const bare=starve(place(opening,{[id]:"88,12"})),first=goTo(bare);assert.ok(first);
+ const third=ids("Bruinen valley local inhabitants")[0],w=place(bare,{[third]:first}),both=[own,"Bruinen valley local inhabitants"],feud={...w,state:{...w.state,relations:[...w.state.relations.filter(r=>!(both.includes(r.a)&&both.includes(r.b))),{...w.state.relations.find(r=>r.kind==="hostile"),a:both[0],b:both[1]}]}};
+ const other=goTo(feud);assert.ok(other,"no other place");assert.notEqual(other,first);assert.equal(goTo(w),first,"a neutral army there is no hindrance")});
 t("a second wave does not go on alone",()=>{
  const wave=ids(F).slice(0,2),v=C.add(open(opening,F),{name:"Follow the offensive to "+town,kind:"attack",ids:wave,target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"}),both=C.add(v,{name:"March on "+town,kind:"attack",ids:ids(F).slice(2,6),target:{type:"hex",id:town},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"});
  const busy=w=>{const x=list(w,F);return x.some(x=>x.ids.some(id=>wave.includes(id)))};assert.ok(busy(v));assert.ok(!busy(both))});

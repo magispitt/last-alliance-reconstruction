@@ -146,6 +146,7 @@ function create(host,hooks){
   const base={sides:[0,1].map(i=>rb?.sides?.[i]?.length?rb.sides[i].join(" + "):"Side "+i),terrain:h?.terrain??null,date:root.document?.getElementById?.("date")?.textContent??null};
   // P14 polish: carry the encounter brief (class, objectives, stance and awareness, reinforcements) onto the sheet.
   let extra={};try{const P=root.EVSPlay;if(P?.brief){const b=P.brief(w,m.location,{system:d.fates.manifest.system??null,request:false}),rec=(w.recon?.encounters??[]).filter(x=>x.hex===m.location).pop();extra=P.packetContext(b);if(rec){const X=E.module("./encounter_matrix.cjs");extra.encounter=(X.CLASSES[rec.class]?.label??rec.class)+(rec.reason?" (referee: "+rec.reason+")":"")}}}catch{extra={}}
+  const W=root.EVSWotRScenarios;if(d.scenario&&W){const s=W.sheet(d.scenario);extra.objectives=[s.title,...s.parts.flatMap(([t,l])=>l.map(y=>t+": "+y))];extra.objectivesNote=s.source}
   return {...base,...extra,sides:base.sides,terrain:base.terrain??extra.terrain??null,date:base.date??extra.date}}
  function setupPacket(p,d,r){
   const T=E.module("./tabletop_packet.cjs"),lb=!r,unit=lb?"counter":r.system==="SBG"?"model":"company",box=put(p,"div");box.className="roster-sheet-tools";

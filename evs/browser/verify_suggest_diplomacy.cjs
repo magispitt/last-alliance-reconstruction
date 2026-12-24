@@ -44,18 +44,10 @@ t("distance is not held against an ally asked to join a war",()=>{
  const T=root.EVSDiplomacy,odds=c=>T.calculate(w.state,A,far,"join-war",c,false,"dice",[4,4],null).total;assert.equal(odds(x.circumstances)-odds([...x.circumstances,"distant-war"]),1)});
 // Settlements in other hands, as a capture leaves them (test fixture, never saved).
 const take=(w,which,owner)=>{const hs=new Set(w.state.sites.filter(which).map(d=>d.hex));return state(w,{sites:w.state.sites.map(d=>hs.has(d.hex)?{...d,owner,production:0}:d),hexes:w.state.hexes.map(h=>hs.has(h.id)?{...h,owner}:h)})};
-const s0=f=>on.state.hexes.find(h=>h.owner===f).id;
 const taken=take(on,d=>d.id===site.id,M);
 t("a losing faction asks the enemy that took its land for peace, and marches on nobody meanwhile",()=>{
  const l=G.list(taken,names),x=l.find(x=>x.kind==="talk");assert.deepEqual([x.request,x.b],["truce",M]);assert.match(x.why,/has lost \d+% of its land/);assert.deepEqual(x.circumstances,["fair-offer"]);assert.ok(!l.some(x=>x.kind==="offensive"));
  const a=dice(6,6,()=>G.approve(taken,x,names));assert.equal(D.political(a.next.state,A,M),"neutral");assert.ok(!a.next.state.permissions.some(p=>p.actor===M&&p.owner===A&&p.transit))});
-t("where the setting is on, a winner with an army in the loser's land is 2 less willing, and the loser still asks",()=>{
- const inside=on.state.hexes.find(h=>h.owner===A).id,put=(w,hex)=>state(w,{groups:w.state.groups.map(g=>g.id===foe?{...g,hex}:g)}),set=(w,enabled=true)=>E.order(w,{kind:"peace-terms",policy:"peace-terms-2026-12-23",enabled,evidence:"suggested diplomacy regression",reason:"suggested diplomacy regression"});
- const there=put(taken,inside),away=put(taken,s0(M)),mod=(w,a,b)=>D.pressure(w.state,{a,b,request:"truce"});
- assert.equal(mod(there,A,M),0);assert.equal(mod(set(there),A,M),-2);assert.equal(mod(set(away),A,M),0);assert.equal(mod(set(there),M,A),0);assert.equal(mod(set(set(there),false),A,M),0);
- const x=talk(set(there))[0],y=talk(there)[0];assert.deepEqual([x.request,x.b],["truce",M]);const c=x.chance,o=y.chance;assert.equal(Math.round((o.yes+o.limited)*36),21);assert.equal(Math.round((c.yes+c.limited)*36),10);
- // The answer recorded in the journal follows the same odds: 4 + 3 is a yes today and a no with the setting.
- assert.equal(D.political(dice(4,3,()=>G.approve(there,y,names)).next.state,A,M),"neutral");assert.equal(D.political(dice(4,3,()=>G.approve(set(there),x,names)).next.state,A,M),"hostile")});
 t("the same rules work for every faction, at most three proposals a month, and each side's peace counts in approve all",()=>{
  // Mordor in the same position: it has lost most of its own land to Eregion.
  const w=G.hand(take(base,d=>d.owner===M,A),M,true),x=talk(w)[0];assert.deepEqual([x.faction,x.request,x.b],[M,"truce",A]);

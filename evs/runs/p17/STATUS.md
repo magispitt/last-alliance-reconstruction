@@ -1,6 +1,30 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83d** — `evs/releases/EVS-v83d-offline.zip`
+**Current release: v83g** — `evs/releases/EVS-v83g-offline.zip`
+- sha256 `83bd395566da94f7645be52cb8a7f4fccef5c5cd539939fe95c4a0bd1bf968ca`
+- built from 897ddd6
+- A war can go on after 1701: played to March 1707 without faults. Suggested orders that are long over leave the list of orders, which could fill up in a busy war and stop the campaign.
+- Late months take about half the time, and a long save opens faster. The outcome is the same.
+- During a long Continue the page shows the month it has come to.
+
+**Previous release: v83f** — `evs/releases/EVS-v83f-offline.zip`
+- sha256 `cc137c964181243167a85865239f075e65782d5cb29f0e88d6009f9e0e9e7a7a`
+- built from 76141da
+- A besieged garrison can come out and fight, once a month, for every faction. If it loses, it goes back inside and the siege goes on. Suggested orders use it when the odds are good, or when food is nearly gone.
+- War of the Ring battles use the nine general battles of the 2009 rulebook: an objective and a set-up, suggested or rolled. Victory points fill in who held the field. The fan-made Battle of the Gwathló is offered where it fits.
+- Continue stops once when the played side's besieged garrison is in its last month of food.
+
+**Previous release: v83e** — `evs/releases/EVS-v83e-offline.zip`
+- sha256 `fb75d52d2d1993f804b47dd9a0b45e24087ff272b5935fdfd5c4f6485e25acdc`
+- built from 49bd979
+- A meeting no longer gets stuck when an army's only fit soldiers are riders without mounts.
+- A Lost Battles game closed in the middle of a turn opens again where it was left.
+- On the Lost Battles board the computer can place your line, finish your turn or decide the rest of an attack.
+- The battle desk opens the battle that waits for you before a quiet siege. Besieged players no longer see the besieger's buttons, and see how long the food lasts.
+- New tick, off at first: "Settle their battles without stopping". The computer fights big battles between sides nobody plays in Lost Battles and estimates the small Warhammer fights; the report marks each one.
+- Continue no longer stops for a besieged garrison's hunger, or for other sides' armies with nobody fit to fight.
+
+**Previous release: v83d** — `evs/releases/EVS-v83d-offline.zip`
 - sha256 `fdeab2ab7bd02ea6785b39ac466290955282579e1cbf5bd48fa833ba2562c41d`
 - built from 178e3f0
 - Outmatched defenders with food inside shut the gates of their fortress in suggested orders, for every faction. Besiegers accept a starved garrison's surrender and give up a siege they go hungry at.

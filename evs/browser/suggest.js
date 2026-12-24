@@ -33,6 +33,7 @@ const POLICY=Object.freeze({
  foodDays:15,         // an army with less food than this and no depot falls back
  supportHexes:20,     // an ally this much closer to the enemy gets help sent
  supportMonths:6,     // ... if the help can be fed there for this long
+ warMen:1000,         // a force of at least this many, an enemy's or a fighting ally's, shows where the war is
  garrisonLeast:300,   // no garrison smaller than this is left in a captured town
  garrisonMost:1/2,    // an army that leaves one gives up at most this share of its soldiers
  // Measured in 8,587 random Lost Battles games the computer played against itself, not historical claims:
@@ -110,9 +111,10 @@ const cap=t=>t[0].toUpperCase()+t.slice(1);
 const odds=r=>r>=2?"The odds are strongly in its favour":r>=1.25?"The odds are in its favour":r>=.8?"The odds are about even":r>=.5?"The odds are against it":"The odds are strongly against it";
 // Enemies as the faction knows them, one entry per owner and reported place. A size band already covers every
 // formation of that owner in the hex, so bands are not added up; exact counts are.
+// A garrison shut in by them has not driven them off, so besiegers stay on the list.
 // lost: also those last seen where its own or allied troops stand now. They are gone from there, but not far.
 function enemies(w,faction,days=POLICY.reportDays,lost=false){
- const s=w.state,out=new Map(),stand=new Set(s.groups.filter(g=>rel(s,faction,g.owner)==="allied"&&S().present(s,g)).map(g=>g.hex));
+ const s=w.state,out=new Map(),walls=new Set(s.sieges.filter(z=>z.status==="active").map(z=>by(s.sites,z.site).hex)),stand=new Set(s.groups.filter(g=>!walls.has(g.hex)&&rel(s,faction,g.owner)==="allied"&&S().present(s,g)).map(g=>g.hex));
  for(const x of R().reports(w,faction)){if(rel(s,faction,x.owner)!=="hostile"||x.ageDays>days||!by(s.groups,x.id))continue; // merged or destroyed since
 
   const hex=x.where.hex??x.where.estimate??x.where.near,k=x.owner+"|"+hex;if(stand.has(hex)!==lost)continue; // its own or allied troops stand there now, so the report is out of date
@@ -252,17 +254,24 @@ const lasts=o=>o.months>=L.OUTLOOK_MONTHS?"for as long as it stays":"for about "
 const IMPOSSIBLE=/No permitted route|Military passage|explicit hostile relationship|no longer exists|Objective is a hostile contact/i;
 const cache=new WeakMap();
 // At the walls of a fortress. Defenders who would be outmatched outside shut the gates, by the test that makes an army in
-// the field fall back. Besiegers take the surrender of a starved garrison, and give up a siege they go hungry at.
+// the field fall back. A garrison comes out when it is as much stronger as an army has to be to attack in the field, or, with
+// food for less than a month, when the odds are at least even. Besiegers take the surrender of a starved garrison, and give up a siege they go hungry at.
 function shutter(w,hex){
- const x=root.EVSPlay.gates(w,hex);if(!x)return null;const s=w.state,here=(gs,f)=>[...new Set(gs.map(g=>g.owner))].flatMap(o=>forces(w,o,true)).filter(f),ids=new Set([...x.attackers,...x.inside].map(g=>g.id)),faction=x.inside.some(g=>g.owner===x.site.owner)?x.site.owner:x.inside[0].owner,
+ const x=root.EVSPlay.gates(w,hex);if(!x||root.EVSPlay.sallying(w,hex))return null;const s=w.state,here=(gs,f)=>[...new Set(gs.map(g=>g.owner))].flatMap(o=>forces(w,o,true)).filter(f),ids=new Set([...x.attackers,...x.inside].map(g=>g.id)),faction=x.inside.some(g=>g.owner===x.site.owner)?x.site.owner:x.inside[0].owner,
   foe=here(x.attackers,a=>a.hex===hex&&ids.has(a.id)),inside=here(x.inside,a=>a.hex===hex&&ids.has(a.id)),near=s.factions.filter(f=>rel(s,faction,f)==="allied").flatMap(f=>forces(w,f)).filter(a=>a.hex!==hex&&C.distance(a.hex,hex)<=2),
   daily=sum(x.inside,g=>S().demand(s,g)),days=Math.floor((x.site.stock+sum(x.inside,g=>g.stock))/Math.max(1,daily));
  return foe.length&&days>=POLICY.foodDays&&power(foe)>=(power(inside)+power(near))*ground(w,hex).k*POLICY.odds?{...x,faction,foe,ready:inside,days}:null}
+// The armies at the walls as fighting forces, and who speaks for a garrison.
+const besiegedAt=(w,gs)=>{const ids=new Set(gs.map(g=>g.id));return [...new Set(gs.map(g=>g.command??g.owner))].flatMap(o=>forces(w,o,true)).filter(a=>ids.has(a.id))};
+const sallier=z=>z.inside.some(g=>g.owner===z.site.owner)?z.site.owner:z.inside[0]?.owner;
 function atWalls(w,faction,names){
  const s=w.state,out=[],add=(act,hex,gs,against,title,why)=>out.push({kind:"walls",act,key:act+":"+hex,ids:gs.map(g=>g.id),to:hex,against,title,why}),P=root.EVSPlay;
  for(const c of S().contacts(s)){
   const x=shutter(w,c.hex),z=P.siegeStatus(w,c.hex);
   if(x?.faction===faction)add("shutGates",c.hex,x.inside,x.attackers[0].owner,"Shut the gates of "+names.place(c.hex),fmt(sum(x.ready,a=>a.ready))+" ready would be outmatched by "+x.attackers[0].owner+", "+"about "+fmt(rough(sum(x.foe,a=>a.ready)))+" men, outside the walls. There is food inside for about "+x.days+" days.");
+  if(z&&sallier(z)===faction&&!z.starving&&P.canSally(w,c.hex)){
+   const ours=besiegedAt(w,z.inside),foe=besiegedAt(w,z.attackers),r=power(ours)/(power(foe)*ground(w,c.hex).k||1),last=z.days<s.rules.monthDays;
+   if(ours.length&&r>=(last?1:POLICY.odds))add("sally",c.hex,z.inside,z.siege.attacker,"Come out of "+names.place(c.hex)+" and fight",fmt(sum(ours,a=>a.ready))+" ready against about "+fmt(rough(sum(foe,a=>a.ready)))+" besiegers. "+odds(r)+"."+(last?" The food inside lasts about "+z.days+" more days.":"")+" If the garrison loses, it goes back inside.")}
   if(z?.siege.attacker!==faction||!z.quiet)continue;
   if(z.starving)add("acceptSurrender",c.hex,z.attackers,z.site.owner,"Accept the surrender of "+names.place(c.hex),"The defenders have gone a whole month without food.");
   else if(z.siege.months>0&&z.attackers.every(g=>g.lastSupply?.deficit>0&&g.stock<S().demand(s,g)*POLICY.foodDays))add("liftSiege",c.hex,z.attackers,z.site.owner,"Lift the siege of "+names.place(c.hex),"The besiegers are out of food, and the defenders have enough for about "+z.days+" days.")}
@@ -290,7 +299,7 @@ function build(w,faction,names){
  // Other ready troops of its own and of allies close to a stack: an army is not outnumbered while they are beside it.
  const friends=s.factions.filter(f=>f!==faction&&rel(s,faction,f)==="allied").flatMap(f=>forces(w,f)),beside=hex=>power([...all,...friends].filter(a=>a.hex!==hex&&near(a.hex,hex)<=2))+power(friends.filter(a=>a.hex===hex));
  const who=a=>a.length===1?names.army(a[0].id):a.length+" armies",people=n=>"about "+fmt(rough(n))+" men",troops=a=>fmt(sum(a,x=>x.ready))+" ready";
- const homes=s.sites.filter(d=>rel(s,faction,d.owner)==="allied"),safe=hex=>!foes.some(f=>near(f.hex,hex)<=2);
+ const homes=s.sites.filter(d=>rel(s,faction,d.owner)==="allied"),inside=new Set(s.groups.filter(g=>rel(s,faction,g.owner)==="hostile").map(g=>g.hex)),safe=hex=>!inside.has(hex)&&!foes.some(f=>near(f.hex,hex)<=2); // asked only of its own side's places, which know who stands in them: besiegers, or a people at war with it but not with its ally
  const refuge=(st,ok)=>{let best=null;const need=sum(st.armies,a=>S().demand(s,a.g))*md;
   for(const d of homes.filter(d=>d.hex!==st.hex&&safe(d.hex)&&d.stock+(d.production??0)>=need&&ok(d)).sort((a,b)=>near(a.hex,st.hex)-near(b.hex,st.hex)).slice(0,4)){const r=S().route(s,faction,st.hex,d.hex);if(r?.edges&&(!best||r.cost<best.cost))best={d,cost:r.cost}}return best};
  const raise=ds=>sum(ds,d=>(d.recruitCap??0)*reputation(s,d.owner)); // the strength some lands can raise
@@ -323,6 +332,8 @@ function build(w,faction,names){
   push({kind:"garrison",key:"garrison:"+d.id,ids:[m.army.id],to:d.hex,site:d.id,title:"Leave a garrison at "+names.place(d.hex),why:(m.whole?names.army(m.army.id)+" ("+fmt(m.size)+" ready) stays":fmt(m.size)+" soldiers of "+names.army(m.army.id)+" stay as an army of their own")+". The town can feed that many for as long as they stay."});
   // The rest of a divided army can get another order in the same month.
   if(!m.whole){const a=by(all,m.army.id);used.delete(a.id);for(const k of ["might","men"])a[k]*=1-m.size/a.ready;a.ready-=m.size}}
+ // A besieged garrison on its side joins in when a relief army comes, so it counts with whoever marches there.
+ const shutIn=new Map(root.EVSPlay.sieges(w).filter(z=>z.inside.length&&z.inside.every(g=>rel(s,faction,g.owner)==="allied")).map(z=>[z.site.hex,besiegedAt(w,z.inside)])),within=hex=>shutIn.get(hex)??[];
  const fell=new Set();for(let i=s.events.length-1;i>=0&&s.events[i].turn===s.turn;i--)if(s.events[i].kind==="retreat")fell.add(s.events[i].group);
  // 1. Reported enemies close to an army: attack, or fall back. An undefended enemy settlement it stands in comes first.
  for(const st of stacks(free())){
@@ -332,16 +343,16 @@ function build(w,faction,names){
   if(f.might<(st.might+beside(st.hex))*POLICY.odds&&take(st))continue;
   if(f.might<st.might*POLICY.odds&&awaited(st.hex))continue;
   const road=way(s,faction,st.hex,f.hex),fed=!!road&&!st.armies.some(a=>dead.get(a.id)?.target.id===f.first)&&st.armies.every(a=>a.g.stock>=S().demand(s,a.g)*road.route.cost);
-  if(fed&&st.might>=f.might*up.k*POLICY.odds&&f.age<=R().POLICY.refreshDays){if(engaged)continue;
+  if(fed&&power([...st.armies,...within(f.hex)])>=f.might*up.k*POLICY.odds&&f.age<=R().POLICY.refreshDays){if(engaged)continue;
    // An army that has fallen back this month, beaten or because no battle was played, does not turn straight round.
    if(near(f.hex,st.hex)<=2&&st.armies.some(a=>fell.has(a.id)))continue;
    // As many as it takes to win clearly; the others stay with the main force.
    // Armies from several places go against one enemy as one order; once those chosen are enough, no more are sent.
    const same=out.find(x=>x.kind==="attack"&&x.target===f.first),before=same?all.filter(a=>same.ids.includes(a.id)):[];
-   const go=before.slice();for(const a of st.armies.slice().sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))){if(power(go)>=f.might*up.k*POLICY.chaseOdds)break;go.push(a)}
+   const go=before.slice();for(const a of st.armies.slice().sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))){if(power([...go,...within(f.hex)])>=f.might*up.k*POLICY.chaseOdds)break;go.push(a)}
    if(!go.length)continue; // nobody there is fit to fight, so there is nobody to beat either
    if(same&&go.length===before.length)continue;if(same){out.splice(out.indexOf(same),1);road.passage=[...new Set([...same.passage,...road.passage])]}
-   push({kind:"attack",key:same?.key??"attack:"+f.first+":"+st.hex,ids:go.map(a=>a.id),to:f.hex,target:f.first,against:f.owner,passage:road.passage,title:"Attack the enemy "+(f.exact?"at ":"near ")+names.place(f.hex),why:who(go)+" ("+troops(go)+") against "+seen+". "+odds(power(go)/(f.might*up.k))+manForMan(soldiers(go),f)+"."+besides(go,up)});continue}
+   push({kind:"attack",key:same?.key??"attack:"+f.first+":"+st.hex,ids:go.map(a=>a.id),to:f.hex,target:f.first,against:f.owner,passage:road.passage,title:"Attack the enemy "+(f.exact?"at ":"near ")+names.place(f.hex),why:who(go)+" ("+troops(go)+") against "+seen+". "+(within(f.hex).length?"The besieged garrison, "+fmt(sum(within(f.hex),a=>a.ready))+" ready, joins in. ":"")+odds(power([...go,...within(f.hex)])/(f.might*up.k))+manForMan(soldiers(go),f)+"."+besides(go,up)});continue}
   if(f.might>=(st.might+beside(st.hex))*ground(w,st.hex).k*POLICY.odds&&near(f.hex,st.hex)<=4&&!st.armies.every(a=>a.op?.kind==="withdraw")&&!homes.some(d=>d.hex===st.hex&&d.fort>0)){
    const back=refuge(st,d=>near(d.hex,f.hex)>near(st.hex,f.hex));const d=s.forwardDepots&&s.sites.find(d=>d.hex===st.hex&&rel(s,faction,d.owner)==="hostile"),order=d&&{kind:"burn-depot",group:st.armies[0].id,site:d.id,evidence:"Referee approved "+faction+"'s suggestion to burn the stores",reason:"Suggested orders: burn the stores"};let burn=null;if(order&&d.stock>0)try{E.order(w,order);burn=order}catch{}
    if(back)push({kind:"withdraw",...(burn?{order:burn}:{}),key:"withdraw:"+f.first+":"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Fall back to "+names.place(back.d.hex),why:who(st.armies)+" ("+troops(st.armies)+") would be outmatched by "+seen+manForMan(st,f)+(burn?". It burns the enemy's stores here first":"")+". "+back.cost+" days' march."+HUNGRY})}
@@ -384,7 +395,7 @@ function build(w,faction,names){
   const d=menaced(f);if(!d)continue;
   const near2=[...all,...friends].filter(a=>near(a.hex,d.hex)<=2||a.op?.target?.id===d.hex),up=ground(w,d.hex).k,guard=power(near2)*up;if(sent.has(d.hex)||guard>=f.might)continue;
   let gap=f.might-guard;const pick=[];for(const st of stacks(idle().filter(a=>near(a.hex,d.hex)>2)).sort((a,b)=>near(a.hex,d.hex)-near(b.hex,d.hex))){const r=S().route(s,faction,st.hex,d.hex);if(!r?.edges||r.cost>POLICY.defendDays)continue;for(const a of st.armies)if(gap>0){pick.push(a);gap-=a.might*up}if(gap<=0)break}
-  const stand=power([...near2,...pick])*up;
+  const stand=power([...near2,...within(d.hex),...pick])*up;
   if(stand/f.might<(held.has(d.hex)?.5:.8))continue; // too few to make a stand, or not worth one at a place taken in the war
   sent.add(d.hex);
   if(pick.length)push({kind:"defend",key:"defend:"+d.id,ids:pick.map(a=>a.id),to:d.hex,title:"Defend "+names.place(d.hex),why:f.owner+" reported "+(f.exact?"at ":"near ")+names.place(f.hex)+", "+people(f.people)+". "+(near2.length?fmt(sum(near2,a=>a.ready))+" ready there now":"No army is there now")+"; send "+who(pick)+" ("+troops(pick)+"). "+odds(stand/f.might).replace("The odds","With them there, the odds").replace("its favour","their favour").replace("against it","against them")+manForMan(soldiers(pick),f)+"."+besides([...near2,...pick])});
@@ -585,6 +596,20 @@ function build(w,faction,names){
   const off=(hex,es)=>Math.min(Infinity,...known.filter(k=>es.includes(k.owner)).map(k=>near(k.hex,hex)),...es.flatMap(lands).map(d=>near(d.hex,hex))),landless=!lands(faction).length;
   const help=[...new Set(friends.map(a=>a.g.owner))].map(f=>({f,es:enemiesOf(f).filter(e=>mineAtWar.includes(e))})).filter(x=>x.es.length&&Number.isFinite(gap(x.f,x.es))&&gap(x.f,x.es)+POLICY.supportHexes<=own);
   const helping=a=>help.some(x=>lands(x.f).some(d=>at(a,d.hex)&&off(d.hex,x.es)<=POLICY.raidHexes));
+  // Whoever has no land of its own goes where the war is, not just to a town that was once close to it: near an enemy
+  // force it has lately heard of, or close to allies who march on the enemy, make a stand or fall back before him.
+  const war=landless?[...hosts(known.filter(f=>f.age<=POLICY.fledDays)).filter(f=>f.people>=POLICY.warMen).map(f=>f.hex),
+   ...campsOf(friends.filter(a=>help.some(x=>x.f===a.g.owner)&&(["attack","defend","withdraw"].includes(a.op?.kind)||a.op?.name.startsWith("Defend ")))).filter(x=>x.ready>=POLICY.warMen).map(x=>x.hex)]:[],toWar=hex=>Math.min(Infinity,...war.map(h=>near(h,hex)));
+  if(war.length)for(const st of stacks(idle())){
+   const here=toWar(st.hex);if(here<=POLICY.threatHexes)continue;
+   const ids=st.armies.map(a=>a.id);let n=0;
+   for(const d of homes.filter(d=>help.some(x=>x.f===d.owner)&&safe(d.hex)&&near(d.hex,st.hex)>2&&toWar(d.hex)+POLICY.threatHexes<=here).sort((a,b)=>toWar(a.hex)-toWar(b.hex)||near(a.hex,st.hex)-near(b.hex,st.hex)||a.id.localeCompare(b.id))){
+    const r=way(s,faction,st.hex,d.hex);if(!r||r.route.cost>POLICY.defendDays*2)continue;
+    const stay=L.outlook(w,ids,d.hex,{rights:r.passage});if(!stay||stay.months<POLICY.supportMonths)continue;
+    if(++n>3)break;
+    const x={kind:"support",key:"front:"+d.hex+":"+st.hex,faction,ids,to:d.hex,passage:r.passage,hard:st.armies.some(a=>a.hard),title:"Join the allies' war at "+names.place(d.hex)};x.name=x.title;
+    if(!keepsMoving(w,x,st.armies[0]))continue;
+    x.why=who(st.armies)+" ("+troops(st.armies)+") from "+names.place(st.hex)+", where no enemy is near. The fighting is close to "+names.place(d.hex)+". "+r.route.cost+" days' march. The force can be fed there "+lasts(stay)+".";push(x);break}}
   if(help.length&&(landless||!all.some(helping)))for(const st of stacks(idle().filter(a=>!landless||!helping(a)))){
    const force=[];let n=0;for(const a of st.armies)if(landless||n+a.ready<=total*(1-POLICY.guardShare)){force.push(a);n+=a.ready}if(!force.length)continue;
    const goal=help.flatMap(x=>lands(x.f).filter(d=>safe(d.hex)&&near(d.hex,st.hex)>2).map(d=>({...x,d,off:off(d.hex,x.es)}))).filter(x=>x.off<=POLICY.raidHexes||x.off+POLICY.supportHexes<=off(st.hex,x.es))

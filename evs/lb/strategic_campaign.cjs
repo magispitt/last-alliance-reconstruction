@@ -161,7 +161,7 @@ function create(ledger,options){
 // no flat monthly cap; rules.edgeFreight is set to HAUL_CAP so every planner sees no edge limit.
 const TRAIN_POLICY="supply-trains-2026-12-20",METRES_PER_HEX=19312,HAUL_CAP=1e12;
 function haulLoss(t,quantity,hexes){return t.trains?.haulage?Math.floor(quantity*t.trains.lossPermillePer100km*hexes*t.trains.metresPerHex/1e8):0}
-let factNo=0;const trainMemo=new WeakMap(),trainShared=new WeakMap();
+let factNo=0;const trainMemo=new WeakMap(),trainShared=new WeakMap(),reached=new WeakMap();
 function trainSources(s,g){
  const T=s.trains;if(!T||!T.rangeKm)return [];
  let known=trainMemo.get(s);if(!known){known=new Map();trainMemo.set(s,known)}const ask="#src|"+g.owner+"|"+g.hex,was=known.get(ask);if(was)return was.slice();
@@ -178,36 +178,50 @@ function trainSourcesNow(s,g,T){
  // Trains in enemy land (T.enemyLand): a train may cross enemy-owned hexes where no enemy army stands and no
  // unbesieged enemy fortress or garrison holds the ground. Without it, trains never enter enemy land.
  const guarded=T.enemyLand?new Set(s.sites.filter(d=>hostile(s,g.owner,d.owner)&&(d.fort>0||defended(s,d))).map(d=>d.hex)):null;
- const blocked=X.blocked,cut=id=>(X.owners.get(id)??[]).some(o=>hostile(s,g.owner,o))||X.siegeHexes.has(id)||!!guarded?.has(id),mayCross=h=>access(s,g.owner,h,true)||!!guarded&&hostile(s,g.owner,h.owner);
- // Searches are also shared between states that agree on everything they read (the same frozen map, and equal
- // relations, permissions, blocked edges and hostile-held hexes for this owner), so a month's previews reuse them.
- let sig=memo.get("#sig|"+g.owner);const facts=sig!==undefined?null:(()=>{const h=[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id).sort();const v=JSON.stringify([s.relations,s.permissions,s.blocked,h,[...X.siegeHexes].sort(),...(guarded?[[...guarded].sort()]:[])]);return v})();
- let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>4000){shared=new Map();trainShared.set(s.hexes,shared)}}
- // Those facts make a long text, so searches are filed under a short number that stands for it.
- if(sig===undefined){sig=facts;if(shared){const k="#no|"+facts;sig=shared.get(k);if(sig===undefined){sig="n"+(++factNo);shared.set(k,sig)}}memo.set("#sig|"+g.owner,sig)}
- const bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;let hit=memo.get(key);if(!hit){const k2=key+"|"+sig;hit=shared?.get(k2);if(!hit){hit=bfsNow(from,limit);shared?.set(k2,hit)}memo.set(key,hit)}return hit};
+ const blocked=X.blocked,mayCross=h=>access(s,g.owner,h,true)||!!guarded&&hostile(s,g.owner,h.owner);
+ // Where the trains cannot go in this state: enemy armies, sieges and held enemy ground.
+ let shut=memo.get("#shut|"+g.owner);if(!shut){shut=new Set([...[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id),...X.siegeHexes,...(guarded??[])]);memo.set("#shut|"+g.owner,shut)}
+ // Searches are shared between states with the same frozen map, relations, permissions and blocked edges. Armies move
+ // all the time, but a search depends only on those that stand where it could come, so it is filed under just these.
+ let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>12000){shared=new Map();trainShared.set(s.hexes,shared)}}
+ // Those facts make a long text, so they are filed under a short number that stands for it.
+ let sig=memo.get("#sig");if(sig===undefined){sig=JSON.stringify([s.relations,s.permissions,s.blocked]);if(shared){const k="#no|"+sig;sig=shared.get(k);if(sig===undefined){sig="n"+(++factNo);shared.set(k,sig)}}memo.set("#sig",sig)}
+ const none=new Set(),unhindered=(from,limit)=>fromShared(g.owner+"|"+from+"|"+limit+"|"+sig,()=>bfsNow(from,limit,none)),bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;return kept(key,()=>{
+  const free=unhindered(from,limit),near=[];for(const h of shut)if(h!==from&&free.has(h))near.push(h);
+  return near.length?fromShared(key+"|"+sig+"|"+near.sort().join("|"),()=>bfsNow(from,limit,shut)):free})};
+ const fromShared=(key,make)=>{let v=shared?.get(key);if(!v){v=make();shared?.set(key,v)}return v};
  // The neighbours a train could ever reach depend on the map alone, and which hexes let this owner through on the
  // same facts as the searches, so both are worked out once and shared with them.
- const kept=(key,make)=>{let v=memo.get(key);if(!v){v=shared?.get(key);if(!v){v=make();shared?.set(key,v)}memo.set(key,v)}return v};
- const next=kept("#next|"+JSON.stringify([s.blocked,s.rules.terrainCost]),()=>new Map()),through=kept("#through|"+g.owner+"|"+sig,()=>new Map());
+ const kept=(key,make)=>{let v=memo.get(key);if(!v){v=make();memo.set(key,v)}return v};
+ const next=kept("#next",()=>fromShared("#next|"+JSON.stringify([s.blocked,s.rules.terrainCost]),()=>new Map())),through=kept("#through|"+g.owner,()=>fromShared("#through|"+g.owner+"|"+sig,()=>new Map()));
  const around=id=>{let a=next.get(id);if(!a){const h=hexIndex.get(id);a=[];if(s.rules.terrainCost[h.terrain]!=null)for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(x&&s.rules.terrainCost[x.terrain]!=null&&!blocked.has([id,x.id].sort().join("|")))a.push(x.id)}next.set(id,a)}return a};
- const passes=id=>{let v=through.get(id);if(v===undefined){v=mayCross(hexIndex.get(id))&&!cut(id);through.set(id,v)}return v};
- const bfsNow=(from,limit)=>{const seen=new Map([[from,0]]),queue=[from];for(let i=0;i<queue.length;i++){const n=seen.get(queue[i]);if(n>=limit)continue;for(const x of around(queue[i]))if(!seen.has(x)&&passes(x)){seen.set(x,n+1);queue.push(x)}}return seen};
+ const passes=id=>{let v=through.get(id);if(v===undefined){v=mayCross(hexIndex.get(id));through.set(id,v)}return v};
+ const bfsNow=(from,limit,shut)=>{const seen=new Map([[from,0]]),queue=[from];for(let i=0;i<queue.length;i++){const n=seen.get(queue[i]);if(n>=limit)continue;for(const x of around(queue[i]))if(!seen.has(x)&&!shut.has(x)&&passes(x)){seen.set(x,n+1);queue.push(x)}}return seen};
  // Same test as activeSite(s,d,d.owner), on the indexed state.
- const friends=kept("#friends|"+g.owner+"|"+sig,()=>new Map()),friend=o=>{let v=friends.get(o);if(v===undefined){v=supplyFriend(s,g.owner,o);friends.set(o,v)}return v};
+ const friends=kept("#friends|"+g.owner,()=>fromShared("#friends|"+g.owner+"|"+sig,()=>new Map())),friend=o=>{let v=friends.get(o);if(v===undefined){v=supplyFriend(s,g.owner,o);friends.set(o,v)}return v};
  const usable=d=>friend(d.owner)&&!X.contactHexes.has(d.hex)&&!X.sieged.has(d.id)&&!(X.owners.get(d.hex)??[]).some(o=>hostile(s,d.owner,o)),best=new Map();
  // The settlements this owner's trains may use in this state, by hex, in the order of the state's own list.
- let open=memo.get("#open|"+g.owner);if(!open){open=new Map();for(const d of s.sites)if(usable(d))open.set(d.hex,{id:d.id,hex:d.hex,n:open.size});memo.set("#open|"+g.owner,open)}
- const within=(from,limit)=>{const key="#in|"+g.owner+"|"+from+"|"+limit;let a=memo.get(key);if(!a){const near=bfs(from,limit);a=[];if(near.size<open.size){for(const [hex,n] of near){const d=open.get(hex);if(d)a.push([d,n])}a.sort((x,y)=>x[0].n-y[0].n)}else for(const d of open.values()){const n=near.get(d.hex);if(n!==undefined)a.push([d,n])}memo.set(key,a)}return a};
- for(const [d,n] of within(g.hex,reach))best.set(d.id,n);
+ // Two states with the same settlements open share one list, and with it what each search finds there.
+ const open=kept("#open|"+g.owner,()=>{const m=new Map();for(const d of s.sites)if(usable(d))m.set(d.hex,{id:d.id,hex:d.hex});return fromShared("#open|"+[...m.values()].map(d=>d.id+"@"+d.hex).join("|"),()=>m)});
+ // One search as far as any leg may go serves every shorter leg: a[1] is how many hexes away.
+ const far=Math.max(reach,s.rules.freightRange),within=from=>{const near=bfs(from,far);let by=reached.get(near);if(!by)reached.set(near,by=new WeakMap());let a=by.get(open);if(!a){a=[];if(near.size<open.size){for(const [hex,n] of near){const d=open.get(hex);if(d)a.push([d,n])}}else for(const d of open.values()){const n=near.get(d.hex);if(n!==undefined)a.push([d,n])}by.set(open,a)}return a};
+ // The whole answer, too, depends only on the enemies that stand where a leg from here or from an open settlement could
+ // come. It is kept with the list of open settlements, so a month's orders do not work it out again after every step.
+ let answers=null,ask="";if(shared&&T.haulage){
+  let all=reached.get(open);if(!all)reached.set(open,all=new Map());const who=g.owner+"|"+sig+"|"+far;
+  const facing=kept("#facing|"+g.owner,()=>{const hs=s.sites.filter(d=>friend(d.owner)).map(d=>d.hex),u=fromShared("#land|"+who+"|"+hs.join("|"),()=>{const u=new Set();for(const h of hs)for(const x of unhindered(h,far).keys())u.add(x);return u});return [...shut].filter(h=>u.has(h)).sort().join(",")}),mine=unhindered(g.hex,far);
+  ask=[who,g.hex,reach,s.rules.freightRange,T.lossPermillePer100km,T.metresPerHex,facing,open.has(g.hex)?"":[...shut].filter(h=>mine.has(h)).sort().join(",")].join("|");
+  answers=all;const known=all.get(ask);if(known)return known;if(all.size>3000)all.clear()}
+ for(const [d,n] of within(g.hex))if(n<=reach)best.set(d.id,n);
  // Train haulage (owner 2026-12-21): intermediate depots extend the network. Food may come from any depot
  // linked to a depot in direct range by depot-to-depot legs of at most freightRange hexes; the train's loss
  // is charged on the whole route length. Routes that would eat all the cargo are not offered.
- if(T.haulage){const maxHexes=Math.floor((1e8-1)/Math.max(1,T.lossPermillePer100km*T.metresPerHex)),done=new Set(),wait=new Map([...best].map(([id,n])=>[id,n]));
-  while(wait.size){let cur=null,n=Infinity;for(const [id,m] of wait)if(m<n||m===n&&id<cur){cur=id;n=m}wait.delete(cur);done.add(cur);
+ if(T.haulage){const maxHexes=Math.floor((1e8-1)/Math.max(1,T.lossPermillePer100km*T.metresPerHex)),done=new Set(),wait=[],later=(id,n)=>{(wait[n]??=[]).push(id)};for(const [id,n] of best)later(id,n);
+  // Nearest first; a depot reached again by a shorter way is dealt with there, and passed over later.
+  for(let n=0;n<wait.length;n++)for(let i=0;i<(wait[n]?.length??0);i++){const cur=wait[n][i];if(done.has(cur))continue;done.add(cur);
    const room=Math.min(s.rules.freightRange,maxHexes-n);if(room<1)continue;
-   for(const [d,k] of within(D(s,cur).hex,room))if(!done.has(d.id)){const m=n+k;if(m<(best.get(d.id)??Infinity)){best.set(d.id,m);wait.set(d.id,m)}}}}
- return [...best].map(([site,hexes])=>({site,hexes})).sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site))
+   for(const [d,k] of within(D(s,cur).hex))if(k<=room&&!done.has(d.id)){const m=n+k;if(m<(best.get(d.id)??Infinity)){best.set(d.id,m);later(d.id,m)}}}}
+ const answer=[...best].map(([site,hexes])=>({site,hexes})).sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site));answers?.set(ask,answer);return answer
 }
 function trainDraw(s,g,gap,stockOf,debit){
  let got=0,lost=0;if(!s.trains||gap<=0)return {got,lost};
@@ -446,10 +460,6 @@ function applyOrder(s,ledger,refs,e){
  }
  // Bookkeeping: people of one kind in one place and one state are counted together again (unified_roster.cjs).
  case "tidy":live();event("tidy");break;
- case "peace-terms":{
-  live();ok(e.policy==="peace-terms-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"peace terms setting needs the policy, on or off, and the owner's decision");
-  if(e.enabled)t.peaceTerms=true;else delete t.peaceTerms;break
- }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break
@@ -498,8 +508,9 @@ function applyOrder(s,ledger,refs,e){
   const wasHaul=!!t.trains?.haulage;t.trains={policy:TRAIN_POLICY,rangeKm:e.rangeKm,lossPermillePer100km:e.lossPermillePer100km,metresPerHex:METRES_PER_HEX,consumedByTrainsSP:t.trains?.consumedByTrainsSP??0,...(e.enemyLand?{enemyLand:true}:{})};
   if(e.haulage){ok(Object.keys(t.freight).length===0||wasHaul,"switch on train haulage at a month start, before this month's freight");t.trains.haulage=true;t.rules.edgeFreight=HAUL_CAP}else if(wasHaul)t.rules.edgeFreight=defaults.edgeFreight;break
  }
+ // parting: armies that had joined for a battle go their own ways after it, though the enemy is still there.
  case "split":{
-  live();let a=getG(e.group);ok(!localControl(t,a)&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
+  live();let a=getG(e.group);ok((!localControl(t,a)||e.parting===true&&!t.engagements.some(x=>x.status==="reserved"&&x.groups.includes(a.id)))&&pos(e.capacity)&&e.capacity<=a.capacity&&nat(e.stock)&&e.stock<=a.stock&&e.stock<=e.capacity&&a.stock-e.stock<=a.capacity-e.capacity,"invalid split logistics");
   let b=newGroup(e.newGroup,a.owner,a.hex,e.capacity,e.stock,a.spent,a.marchDays);if(a.clock!==undefined)b.clock=a.clock;if(a.hungry)b.hungry=a.hungry;a.capacity-=e.capacity;a.stock-=e.stock;
   relocate(e.moves,groupPlace(a.id),groupPlace(b.id),a.owner,["ready","regrouping","wounded","damaged","disabled"]);ok(present(t,a)&&present(t,b),"split needs two nonempty groups");
   let load=demand(t,a)+demand(t,b),share=load?Math.floor(a.shortage*demand(t,b)/load):0;a.shortage-=share;b.shortage=share;break

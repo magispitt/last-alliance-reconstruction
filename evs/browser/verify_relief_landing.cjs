@@ -37,6 +37,14 @@ t("with the enemy at both landing places, both fleets attack the more weakly hel
  // A place the enemy has taken and left empty is landed at without a battle.
  const lost={...late,state:{...late.state,sites:late.state.sites.map(d=>d.id.startsWith("relief-")?{...d,owner:"Mordor"}:d),hexes:late.state.hexes.map(h=>late.state.sites.some(d=>d.id.startsWith("relief-")&&d.hex===h.id)?{...h,owner:"Mordor"}:h)}},free=next(lost);
  assert.match(free.event.text,/No enemy army stands in the way/);assert.equal(armies(free.next).length,2)});
+t("where no enemy is near any more, it goes on to its allies' war, but stays with an enemy close by",()=>{
+ // It stands at Khazad-dûm, where an enemy was seen half a year ago; Lindon's main force makes a stand at Ost-in-Edhil.
+ const C=root.EVSCommand,R=E.module("./reconnaissance.cjs"),names={army:x=>x,place:h=>h},L=root.EVSLogistics,w0=G.hand(E.order(L.configure(landed.next,{enabled:true,build:true}),{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,enemyLand:true,evidence:"relief regression"}),RELIEF,true),own=armies(w0).map(g=>g.id),lindon=w0.state.groups.filter(g=>g.owner==="Lindon").map(g=>g.id),foe=w0.state.groups.find(g=>g.owner==="Mordor");
+ const camp=w0.state.sites.find(d=>d.hex==="76,19"),placed={...w0,state:{...w0.state,groups:w0.state.groups.map(g=>own.includes(g.id)?{...g,hex:"92,10"}:lindon.includes(g.id)?{...g,hex:"74,20"}:g)}},stand=C.add(placed,{name:"Defend "+camp.hex,kind:"reinforce",ids:lindon,target:{type:"hex",id:camp.hex},radius:0,autoLoad:true,suggested:true});
+ const seen=(w,hex,days)=>{const recon=JSON.parse(JSON.stringify(w.recon??R.blank(w.state))),now=w.state.turn*30;recon.cursor=now;(recon.intel[RELIEF]??={})[foe.id]={level:1,label:"Contact",abs:now-days,turn:w.state.turn,day:0,owner:"Mordor",by:"x",distance:1,where:{hex},size:"3,001-12,000"};return {...w,recon}};
+ const go=w=>G.list(w,names,{all:true}).filter(x=>x.faction===RELIEF&&x.kind==="support");
+ const x=go(seen(stand,"100,6",190));assert.equal(x.length,1);assert.match(x[0].title,/^Join the allies' war at /);assert.deepEqual([...x[0].ids].sort(),[...own].sort());assert.ok(C.distance(x[0].to,"74,20")<=8,x[0].to);
+ assert.equal(go(seen(stand,"97,8",5)).length,0,"an enemy is close by")});
 t("it cannot land early, and a campaign saved after the date lands on the next Continue",()=>{
  assert.equal(clear(eve).ready.length,0);assert.throws(()=>E.order(eve,{kind:"landing",owner:RELIEF,landings:[{from:"relief-north",at:"relief-north",group:"early"}],evidence:"x",reason:"x"}),/released/);
  const r=next(late);assert.equal(r.event.kind,"landing");assert.equal(r.months,0);assert.equal(armies(r.next).length,2)});

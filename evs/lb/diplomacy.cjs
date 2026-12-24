@@ -80,15 +80,6 @@ function view(s){
  }
  return {agreements:[...agreements.values()].map(a=>({...a,reviewDue:a.status==="active"&&a.expires!==null&&s.turn>=a.expires})),attempts,notes,attitude:(a,b)=>a===b?2:score.get(pair(a,b))??({hostile:-2,allied:2,neutral:0})[political(s,a,b)]}
 }
-// Peace terms setting (peaceTerms; on for new campaigns, absent in older ones): a side that is winning, with an army in
-// the other's land, is less willing to make peace. It is winning when the side that asks has lost at least as large a
-// share of its opening land. The 2 is a gameplay parameter, not a sourced number.
-const PRESSING=-2;
-function landLost(s,f){const now=new Map(s.sites.map(d=>[d.id,d.owner]));let all=0,gone=0;for(const d of s.genesis.sites)if(d.owner===f&&d.production>0){all+=d.production;if(now.get(d.id)!==f)gone+=d.production}return all?gone/all:0}
-function pressure(s,e){
- if(!s.peaceTerms||e.request!=="truce"||e.a===e.b||political(s,e.a,e.b)!=="hostile")return 0;
- const home=new Set(s.genesis.hexes.filter(h=>h.owner===e.a).map(h=>h.id)),inside=new Set(s.groups.filter(g=>g.owner===e.b&&home.has(g.hex)).map(g=>"group:"+g.id));
- return inside.size&&s.roster.lots.some(l=>l.status==="ready"&&inside.has(l.place))&&landLost(s,e.a)>=landLost(s,e.b)?PRESSING:0}
 function diceOutcome(n){return n<=2?"outraged-refusal":n<=5?"refusal":n<=8?"counteroffer":n<=11?"agreement":"enthusiastic-agreement"}
 function preview(s,e){
  ok(e&&["negotiate","end","incident"].includes(e.action)&&txt(e.evidence),"Diplomacy requires action and explicit referee rationale");const v=view(s);
@@ -100,7 +91,7 @@ function preview(s,e){
  ok(Array.isArray(e.circumstances)&&new Set(e.circumstances).size===e.circumstances.length&&e.circumstances.every(k=>Object.hasOwn(circumstances,k))&&e.circumstances.length<=3,"Select at most three distinct circumstances");
  ok(!(e.circumstances.includes("shared-threat")&&e.circumstances.includes("credible-protection")),"Do not double-count threat and protection");
  ok(!e.circumstances.includes("overwhelming-force")||e.coercion,"Overwhelming force requires coercion");
- const modifier=before+requests[e.request].mod+e.circumstances.reduce((n,k)=>n+circumstances[k],0)+(e.coercion?1:0)+pressure(s,e);
+ const modifier=before+requests[e.request].mod+e.circumstances.reduce((n,k)=>n+circumstances[k],0)+(e.coercion?1:0);
  let outcome,total=null;
  if(e.method==="dice"){ok(Array.isArray(e.dice)&&e.dice.length===2&&e.dice.every(x=>Number.isInteger(x)&&x>=1&&x<=6),"Two explicit D6 results required");total=e.dice[0]+e.dice[1]+modifier;outcome=diceOutcome(total)}
  else{ok(e.method==="direct"&&["outraged-refusal","refusal","counteroffer","agreement","enthusiastic-agreement"].includes(e.direct),"Choose a direct referee outcome");outcome=e.direct}
@@ -161,4 +152,4 @@ function reviews(s){
  if(s.turn>0&&s.turn%12===0)out.push({kind:"annual",text:"Annual diplomatic review; revisit only materially changed situations."});
  return out
 }
-module.exports={pressure,profile,requests,circumstances,attitudes,levels,political,view,diceOutcome,preview,apply,reviews,standing};
+module.exports={profile,requests,circumstances,attitudes,levels,political,view,diceOutcome,preview,apply,reviews,standing};

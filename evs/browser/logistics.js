@@ -20,7 +20,7 @@ function validate(s,p){
  ok(Array.isArray(p.priorities)&&uniq(p.priorities.map(x=>x.id))&&p.priorities.every(x=>txt(x.id)&&nat(x.priority)&&x.priority<=9),"Invalid operation priorities");
  ok(nat(p.nextPolicy)&&p.nextPolicy>0&&Array.isArray(p.policies)&&p.policies.length<=500&&uniq(p.policies.map(x=>x.id)),"Invalid recurring freight policies");
  for(let a of p.policies)ok(/^freight-\d+$/.test(a.id)&&txt(a.from)&&txt(a.to)&&a.from!==a.to&&nat(a.quantity)&&a.quantity>0&&nat(a.priority)&&a.priority<=9&&typeof a.paused==="boolean"&&(a.paths===undefined||Array.isArray(a.paths)&&a.paths.length>0&&a.paths.every(p=>Array.isArray(p)&&p.length>=2&&p.length-1<=s.rules.freightRange&&uniq(p)&&p.every(h=>typeof h==="string"))),"Invalid recurring freight policy");
- ok(p.projects===undefined||Array.isArray(p.projects)&&uniq(p.projects.map(x=>x.id))&&p.projects.every(x=>txt(x.id)&&txt(x.operation)&&txt(x.group)&&s.factions.includes(x.owner)&&Array.isArray(x.hexes)&&uniq(x.hexes)&&x.hexes.every(h=>s.hexes.some(q=>q.id===h))&&nat(x.done)&&x.done<=x.hexes.length&&(x.batch===undefined||txt(x.batch))&&(x.repairTurn===undefined||nat(x.repairTurn))),"Invalid relay construction project");
+ ok(p.projects===undefined||Array.isArray(p.projects)&&uniq(p.projects.map(x=>x.id))&&p.projects.every(x=>txt(x.id)&&txt(x.operation)&&txt(x.group)&&s.factions.includes(x.owner)&&Array.isArray(x.hexes)&&uniq(x.hexes)&&x.hexes.every(h=>hexIndex(s).has(h))&&nat(x.done)&&x.done<=x.hexes.length&&(x.batch===undefined||txt(x.batch))&&(x.repairTurn===undefined||nat(x.repairTurn))),"Invalid relay construction project");
  ok(p.traffic===undefined||nat(p.traffic.turn)&&p.traffic.turn<=s.turn&&Array.isArray(p.traffic.arrivals)&&p.traffic.arrivals.length<=2000&&uniq(p.traffic.arrivals.map(a=>a.id+"|"+a.hex))&&p.traffic.arrivals.every(a=>txt(a.id)&&txt(a.hex)&&nat(a.quantity)&&a.quantity>0),"Invalid monthly departure reservations");
  ok(p.nextProject===undefined||nat(p.nextProject)&&p.nextProject>0,"Invalid relay project ID");
  ok(p.building===undefined||Array.isArray(p.building)&&p.building.length<=s.hexes.length&&uniq(p.building.map(b=>b.hex))&&p.building.every(b=>txt(b.hex)&&txt(b.group)&&s.factions.includes(b.owner)&&nat(b.capacity)&&b.capacity>0&&nat(b.need)&&nat(b.days)&&nat(b.startTurn)&&nat(b.lastTurn)&&nat(b.fromDay)&&b.fromDay<=s.rules.monthDays),"Invalid relay construction");
@@ -37,9 +37,10 @@ const priority=(w,id)=>by(data(w).priorities,id)?.priority??5;
 const opFor=(w,g)=>C.data(w).operations.find(o=>!o.paused&&o.kind!=="mobilize"&&o.members.some(m=>m.id===g.id&&m.owner===g.owner));
 function members(w,g,o=opFor(w,g)){let a=new Set([g.owner,...data(w).contributors]);for(let c of C.data(w).coalitions)if(c.factions.includes(g.owner))for(let f of c.factions)a.add(f);if(o)for(let m of o.members)a.add(m.owner);return a}
 function sumDemand(s,lots){const ix=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));return sum(lots.filter(l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)),l=>l.quantity*({personnel:s.rules.personFood,creature:s.rules.creatureFood,hardware:s.rules.hardwareFood}[ix.get(l.cohortId)]??0))}
-let indexMemo=null,bfsMemo=null,hexMemo=null,rosterMemo=null,pendingMemo=null,policyMemo=null;
-function withMemo(fn){if(indexMemo)return fn();graphMemo=new WeakMap();indexMemo=new WeakMap();bfsMemo=new WeakMap();hexMemo=new WeakMap();rosterMemo=new WeakMap();pendingMemo=new WeakMap();policyMemo=new WeakMap();try{return fn()}finally{graphMemo=indexMemo=bfsMemo=hexMemo=rosterMemo=pendingMemo=policyMemo=null}}
-function hexIndex(s){const a=s.hexes;if(!hexMemo||!S().trustedImmutable(a))return new Map(a.map(h=>[h.id,h]));let ix=hexMemo.get(a);if(!ix){ix=new Map(a.map(h=>[h.id,h]));hexMemo.set(a,ix)}return ix}
+let indexMemo=null,bfsMemo=null,rosterMemo=null,pendingMemo=null,policyMemo=null;
+function withMemo(fn){if(indexMemo)return fn();graphMemo=new WeakMap();indexMemo=new WeakMap();bfsMemo=new WeakMap();rosterMemo=new WeakMap();pendingMemo=new WeakMap();policyMemo=new WeakMap();try{return fn()}finally{graphMemo=indexMemo=bfsMemo=rosterMemo=pendingMemo=policyMemo=null}}
+const hexMemo=new WeakMap();
+function hexIndex(s){const a=s.hexes;let ix=hexMemo.get(a);if(!ix&&!S().trustedImmutable(a))return new Map(a.map(h=>[h.id,h]));if(!ix){ix=new Map(a.map(h=>[h.id,h]));hexMemo.set(a,ix)}return ix}
 function index(s){if(indexMemo?.has(s))return indexMemo.get(s);
  const hex=hexIndex(s),sites=new Map(s.sites.map(d=>[d.hex,d])),byId=new Map(s.sites.map(d=>[d.id,d])),blocked=new Set(s.blocked.map(x=>edge(...x))),sieges=new Set(s.sieges.filter(z=>z.status==="active").map(z=>byId.get(z.site)?.hex));
  const occupied=new Map(),groupsAt=new Map(),groupById=new Map(s.groups.map(g=>[g.id,g])),siteOrder=new Map(s.sites.map((d,i)=>[d.id,i]));
@@ -59,9 +60,9 @@ function index(s){if(indexMemo?.has(s))return indexMemo.get(s);
  const clear=(a,k)=>!sieges.has(k)&&!(occupied.get(k)??[]).some(b=>relation(a,b)==="hostile");
  // The land owner's own armies must not stand there either, unless the builder is at war with them (forward depot).
  const landClear=(a,k)=>{const o=hex.get(k)?.owner;return o==null||relation(a,o)==="hostile"||clear(o,k)};
- const pass=(a,h)=>h&&s.rules.terrainCost[h.terrain]!=null&&friendly(a,h.owner)&&clear(a,h.id);
+ const passable=(a,h)=>h&&s.rules.terrainCost[h.terrain]!=null&&friendly(a,h.owner),pass=(a,h)=>passable(a,h)&&clear(a,h.id);
  const gDem=g=>place.get("group:"+g.id)??0,dDem=d=>place.get("site:"+d.id)??0;
- let result={hex,sites,byId,blocked,sieges,occupied,groupsAt,groupById,siteOrder,near:new Map(),relation,friendly,canBuild,clear,landClear,pass,gDem,dDem};if(indexMemo)indexMemo.set(s,result);return result
+ let result={hex,sites,byId,blocked,sieges,occupied,groupsAt,groupById,siteOrder,near:new Map(),relation,friendly,canBuild,clear,landClear,pass,passable,gDem,dDem};if(indexMemo)indexMemo.set(s,result);return result
 }
 // Trees are scoped to one synchronous calculation. Capacity-aware trees are
 // tied to a state snapshot; fresh nominal trees may be shared across stock-only
@@ -70,25 +71,27 @@ function index(s){if(indexMemo?.has(s))return indexMemo.get(s);
 // to it, so months and armies that agree on those share it (freeTrees, newest signatures kept).
 const freeTrees=new WeakMap(),nearHexes=new WeakMap(),FREE_TREES=1200;
 function neighbours(s,z,h){let m=nearHexes.get(s.hexes);if(!m)nearHexes.set(s.hexes,m=new Map());let a=m.get(h.id);if(!a)m.set(h.id,a=dirs.map(([dq,dr])=>z.hex.get((h.q+dq)+","+(h.r+dr))).filter(Boolean));return a}
-function passKey(s,z,owner){z.passKeys??=new Map();let k=z.passKeys.get(owner);if(k===undefined){const friends=[...new Set([owner,...s.factions])].filter(f=>z.friendly(owner,f)),closed=[...new Set([...z.sieges,...z.occupied.keys()])].filter(h=>h&&!z.clear(owner,h)).sort();z.passKeys.set(owner,k=JSON.stringify([s.rules.terrainCost,s.blocked,friends,closed]))}return k}
+function passKey(s,z,owner){z.passKeys??=new Map();let k=z.passKeys.get(owner);if(k===undefined){const friends=[...new Set([owner,...s.factions])].filter(f=>z.friendly(owner,f)),closed=[...new Set([...z.sieges,...z.occupied.keys()])].filter(h=>h&&!z.clear(owner,h)).sort();z.passKeys.set(owner,k={rights:JSON.stringify([s.rules.terrainCost,s.blocked,friends]),closed})}return k}
 function bfs(s,z,owner,origin,min=1,range=s.rules.freightRange,fresh=false){
  if(!bfsMemo)return bfsNow(s,z,owner,origin,min,range,fresh);
  if(S().trustedImmutable(s.hexes)&&s.rules.edgeFreight>=min){
   z.maxFreight??=Object.values(s.freight).reduce((a,b)=>Math.max(a,b),0);
   if(fresh||s.rules.edgeFreight-z.maxFreight>=min){
-   let m=freeTrees.get(s.hexes);if(!m)freeTrees.set(s.hexes,m={n:0,by:new Map()});const sig=passKey(s,z,owner);let a=m.by.get(sig);if(!a)m.by.set(sig,a=new Map());
-   const key=origin+"|"+range;let v=a.get(key);if(v)return v;
-   v=bfsNow(s,z,owner,origin,min,range,true);while(m.n>=FREE_TREES){const [old,x]=m.by.entries().next().value;if(old===sig&&m.by.size===1){m.n=0;a.clear();break}if(old===sig){m.by.delete(old);m.by.set(old,x);continue}m.by.delete(old);m.n-=x.size}
-   a.set(key,v);m.n++;return v
+   let m=freeTrees.get(s.hexes);if(!m)freeTrees.set(s.hexes,m=new Map());const {rights,closed}=passKey(s,z,owner),key=owner+"|"+origin+"|"+range+"|"+rights;
+   // Armies move all the time, but a tree depends only on the closed hexes it could have come to: those are looked for in
+   // the tree without any, and most often there are none.
+   const kept=(k,make)=>{let v=m.get(k);if(v)m.delete(k);else{v=make();while(m.size>=FREE_TREES)m.delete(m.keys().next().value)}m.set(k,v);return v};
+   const open=kept(key,()=>bfsNow(s,z,owner,origin,min,range,true,z.passable)),near=closed.filter(h=>open.hops.has(h));
+   return near.length?kept(key+"|"+near.join("|"),()=>bfsNow(s,z,owner,origin,min,range,true)):open
   }
  }
  let memo=bfsMemo.get(s);if(!memo){memo=new Map();bfsMemo.set(s,memo)}const key=JSON.stringify([owner,origin,min,range,fresh]);
  if(memo.has(key))return memo.get(key);
  const value=bfsNow(s,z,owner,origin,min,range,fresh);if(memo.size>=48)memo.delete(memo.keys().next().value);memo.set(key,value);return value
 }
-function bfsNow(s,z,owner,origin,min,range,fresh){
- const prev=new Map(),hops=new Map(),queue=[],edges=!fresh||z.blocked.size>0;if(!z.pass(owner,z.hex.get(origin))||fresh&&s.rules.edgeFreight<min)return {hops:new Map(z.pass(owner,z.hex.get(origin))?[[origin,0]]:[]),path:k=>k===origin&&z.pass(owner,z.hex.get(origin))?[origin]:null};hops.set(origin,0);queue.push(origin);
- for(let i=0;i<queue.length;i++){let h=z.hex.get(queue[i]),n=hops.get(h.id);if(n>=range)continue;for(let v of neighbours(s,z,h)){let k=v.id;if(hops.has(k))continue;if(edges){let ed=edge(h.id,k);if(z.blocked.has(ed)||s.rules.edgeFreight-(fresh?0:s.freight[ed]??0)<min)continue}if(!z.pass(owner,v))continue;hops.set(k,n+1);prev.set(k,h.id);queue.push(k)}}
+function bfsNow(s,z,owner,origin,min,range,fresh,pass=z.pass){
+ const prev=new Map(),hops=new Map(),queue=[],edges=!fresh||z.blocked.size>0;if(!pass(owner,z.hex.get(origin))||fresh&&s.rules.edgeFreight<min)return {hops:new Map(pass(owner,z.hex.get(origin))?[[origin,0]]:[]),path:k=>k===origin&&pass(owner,z.hex.get(origin))?[origin]:null};hops.set(origin,0);queue.push(origin);
+ for(let i=0;i<queue.length;i++){let h=z.hex.get(queue[i]),n=hops.get(h.id);if(n>=range)continue;for(let v of neighbours(s,z,h)){let k=v.id;if(hops.has(k))continue;if(edges){let ed=edge(h.id,k);if(z.blocked.has(ed)||s.rules.edgeFreight-(fresh?0:s.freight[ed]??0)<min)continue}if(!pass(owner,v))continue;hops.set(k,n+1);prev.set(k,h.id);queue.push(k)}}
  return {hops,path:k=>{if(!hops.has(k))return null;let a=[k];while(a[0]!==origin)a.unshift(prev.get(a[0]));return a}}
 }
 // Enumerate the exact same nearby depots in original site order, without
@@ -114,12 +117,13 @@ function reserve(w,z,d,except=null,urgent=false){const days=data(w).reserveDays,
 function donorStock(w,z,d,except=null,urgent=false){return Math.max(0,d.stock-reserve(w,z,d,except,urgent))}
 function localReserve(w,z,d,id,minimum,urgent=false){const s=w.state,days=Math.max(data(w).reserveDays,s.rules.monthDays);let n=z.dDem(d)*days+(urgent?0:pendingBerthReserve(w,z,d,id,true));for(let g of z.groupsAt.get(d.hex)??[])if(g.id!==id&&z.friendly(g.owner,d.owner)){let assigned=opFor(w,g)?.autoLoad;if(assigned&&minimum&&!urgent)continue;let remaining=assigned?Math.max(0,s.rules.monthDays-g.marchDays):Math.max(0,days-g.marchDays);n+=Math.max(0,z.gDem(g)*remaining-g.stock)}return n}
 let graphMemo=null;
+// The depots' links, each worked out when it is first asked for: a search from one army's depots never comes to most of the world.
 function graph(w,min=1){if(graphMemo&&min===1&&graphMemo.has(w.state))return graphMemo.get(w.state);
- let s=w.state,z=index(s),links=new Map(),trees=new Map();
- for(let a of s.sites){if(a.capacity<=0||!z.clear(a.owner,a.hex))continue;let t=bfs(s,z,a.owner,a.hex,min);trees.set(a.id,t);let es=[];
-  for(let b of nearbySites(s,z,a))if(a.id!==b.id&&b.capacity>0&&z.friendly(a.owner,b.owner)&&z.clear(a.owner,b.hex)){let path=t.path(b.hex);if(path?.length>1)es.push({from:a.id,to:b.id,path,cap:pathCapacity(s,path)})}links.set(a.id,es)
- }
- const r={z,links,trees};if(graphMemo&&min===1)graphMemo.set(w.state,r);return r
+ const s=w.state,z=index(s),known=new Map(),trees=new Map(),able=id=>{const a=z.byId.get(id);return a&&a.capacity>0&&z.clear(a.owner,a.hex)?a:null};
+ const tree=id=>{if(!trees.has(id)){const a=able(id);trees.set(id,a?bfs(s,z,a.owner,a.hex,min):undefined)}return trees.get(id)};
+ const links=id=>{let es=known.get(id);if(!es){es=[];const a=able(id);if(a){const t=tree(id);
+  for(let b of nearbySites(s,z,a))if(a.id!==b.id&&b.capacity>0&&z.friendly(a.owner,b.owner)&&z.clear(a.owner,b.hex)){let path=t.path(b.hex);if(path?.length>1)es.push({from:a.id,to:b.id,path,cap:pathCapacity(s,path)})}}known.set(id,es)}return es};
+ const r={z,links,tree};if(graphMemo&&min===1)graphMemo.set(w.state,r);return r
 }
 // How much can pass through a depot on the way. A full one sends on food it holds before it takes the same quantity in
 // (see ship), so its free space is not the limit; at the last depot it is.
@@ -223,11 +227,11 @@ function ensureRelay(w,g,x,results,issues){
  x.remaining--;results.push("Established "+gid+" at "+g.hex+" ("+p.relayCapacity+" storage; no food created)");return v
 }
 function connector(w,g,allowed){
- const s=w.state,{z,links,trees}=graph(w),reachable=new Map(),q=[];
+ const s=w.state,{z,links,tree}=graph(w),reachable=new Map(),q=[];
  for(let d of s.sites)if(allowed.has(d.owner)){let stock=donorStock(w,z,d,g.id);if(stock>0){reachable.set(d.id,stock);q.push(d.id)}}
- for(let i=0;i<q.length;i++){const id=q[i];for(let l of links.get(id)??[]){let room=z.byId.get(l.to).capacity-z.byId.get(l.to).stock,budget=Math.min(reachable.get(id),l.cap,room);if(budget>(reachable.get(l.to)??0)){reachable.set(l.to,budget);q.push(l.to)}}}
+ for(let i=0;i<q.length;i++){const id=q[i];for(let l of links(id)){let room=z.byId.get(l.to).capacity-z.byId.get(l.to).stock,budget=Math.min(reachable.get(id),l.cap,room);if(budget>(reachable.get(l.to)??0)){reachable.set(l.to,budget);q.push(l.to)}}}
  return hex=>{let cap=new Map(),owner=z.hex.get(hex)?.owner;if(!owner||!z.friendly(g.owner,owner))return null;
-  for(let [id,budget] of reachable){let t=trees.get(id),a=z.byId.get(id);if(!t?.hops.has(hex)||!t.hops.get(hex)||!z.friendly(a.owner,owner))continue;let path=t.path(hex),k=edge(path.at(-2),hex),v=Math.min(budget,pathCapacity(s,path));cap.set(k,Math.max(cap.get(k)??0,v))}
+  for(let [id,budget] of reachable){let t=tree(id),a=z.byId.get(id);if(!t?.hops.has(hex)||!t.hops.get(hex)||!z.friendly(a.owner,owner))continue;let path=t.path(hex),k=edge(path.at(-2),hex),v=Math.min(budget,pathCapacity(s,path));cap.set(k,Math.max(cap.get(k)??0,v))}
   let capacity=sum([...cap.values()],n=>n);return capacity>0?{capacity}:null
  }
 }
@@ -656,7 +660,13 @@ const foundedMemo=new WeakMap();
 function founded(w){
  const p=w.logistics,keep=S().trustedImmutable(w.state.events)&&S().trustedImmutable(w.state.roster),was=keep?foundedMemo.get(w.state):null;if(was&&was.logistics===p&&was.actor===w.actor&&was.command===w.command)return was.next;
  let next=w;try{next=S().lightly(()=>monthEnd(w))}catch{}if(keep)foundedMemo.set(w.state,{logistics:p,actor:w.actor,command:w.command,next});return next}
+// The same campaign is asked for its shortages many times in a month, so the last answer for each state is kept.
+const riskMemo=new WeakMap();
 function projectedRisk(w,groupIds){
+ if(groupIds!==undefined||!S().trustedImmutable(w.state.events)||!S().trustedImmutable(w.state.roster))return shortages(w,groupIds);
+ let was=riskMemo.get(w.state);if(!was||was.logistics!==w.logistics||was.command!==w.command||was.actor!==w.actor){was={logistics:w.logistics,command:w.command,actor:w.actor,risks:shortages(w)};riskMemo.set(w.state,was)}
+ return was.risks.map(r=>({...r}))}
+function shortages(w,groupIds){
  // Reproduce only the food component of end-month's site production, local
  // garrison upkeep and allied co-located automatic group draws, in engine order.
  // No actual food or readiness is modified by this forecast. Relays whose construction

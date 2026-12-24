@@ -18,7 +18,6 @@ const POLICY=Object.freeze({
  sharedHexes:15,      // an enemy this close to the neighbour's lands threatens it too
  callHexes:100,       // a people too weak to attack by itself finds one whose lands are this close to the enemy
  callChance:1/4,      // ... and may ask it into that war with this chance of a yes
- peaceChance:1/6,     // a losing people asks for peace with this chance of a yes, where winners are less willing
  minChance:1/3        // no proposal with a smaller chance of a yes, limited terms included
 });
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),pct=x=>Math.round(x*100)+"%";
@@ -84,7 +83,7 @@ function build(w,faction,{foes,guard,tooHard=()=>null,unhurried=()=>false,names,
   const score=c=>c.yes*2+c.limited;rows.sort((a,b)=>b.ally-a.ally||score(b.x.chance)-score(a.x.chance)||a.far-b.far||a.x.b.localeCompare(b.x.b));return rows.length?finish(rows[0].x):[]}
  // 1. Losing: peace, leaving the enemy what it has taken.
  if(Math.max(lost.land,lost.troops)>=POLICY.losing){
-  const x=offer("truce",foe.owner,null,[...(lost.takers.some(t=>t.owner===foe.owner)?["fair-offer"]:[]),...betrayed(foe.owner)],foe.owner,s.peaceTerms?POLICY.peaceChance:POLICY.minChance);
+  const x=offer("truce",foe.owner,null,[...(lost.takers.some(t=>t.owner===foe.owner)?["fair-offer"]:[]),...betrayed(foe.owner)]);
   if(x){x.why=faction+" has lost "+(lost.land>=lost.troops?pct(lost.land)+" of its land":pct(lost.troops)+" of its troops")+". "+foe.text[0]+(x.circumstances.includes("fair-offer")?" Peace would leave "+foe.owner+" what it has taken.":"");return finish(x)}
  }
  // 2. Threatened: an ally not yet in this war, or else a neighbour on neither side.
