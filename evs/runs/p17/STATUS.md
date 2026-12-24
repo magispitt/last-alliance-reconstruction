@@ -1,6 +1,16 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83d** — `evs/releases/EVS-v83d-offline.zip`
+**Current release: v83e** — `evs/releases/EVS-v83e-offline.zip`
+- sha256 `fb75d52d2d1993f804b47dd9a0b45e24087ff272b5935fdfd5c4f6485e25acdc`
+- built from 49bd979
+- A meeting no longer gets stuck when an army's only fit soldiers are riders without mounts.
+- A Lost Battles game closed in the middle of a turn opens again where it was left.
+- On the Lost Battles board the computer can place your line, finish your turn or decide the rest of an attack.
+- The battle desk opens the battle that waits for you before a quiet siege. Besieged players no longer see the besieger's buttons, and see how long the food lasts.
+- New tick, off at first: "Settle their battles without stopping". The computer fights big battles between sides nobody plays in Lost Battles and estimates the small Warhammer fights; the report marks each one.
+- Continue no longer stops for a besieged garrison's hunger, or for other sides' armies with nobody fit to fight.
+
+**Previous release: v83d** — `evs/releases/EVS-v83d-offline.zip`
 - sha256 `fdeab2ab7bd02ea6785b39ac466290955282579e1cbf5bd48fa833ba2562c41d`
 - built from 178e3f0
 - Outmatched defenders with food inside shut the gates of their fortress in suggested orders, for every faction. Besiegers accept a starved garrison's surrender and give up a siege they go hungry at.

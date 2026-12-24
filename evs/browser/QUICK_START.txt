@@ -39,10 +39,12 @@ PICK A SIDE (optional)
   Continue then runs month after month until something needs you: a battle
   anywhere, your own arrivals, sightings and hunger, or an offer made to your
   side. One Undo takes the whole run back.
-- "Estimate their small Warhammer fights without stopping" (off at first) settles
-  fights too small for Lost Battles between sides nobody plays. The report lists
-  each one as estimated, not played, and Undo goes back to the last one so that
-  you can play it. A fight of your own side always stops and waits for you.
+- "Settle their battles without stopping" (off at first) settles battles between
+  sides nobody plays. The computer fights the big ones in Lost Battles, with
+  medium losses; if neither army breaks, the one with more counters left holds
+  the field. Fights too small for that are Warhammer fights, and are listed as
+  estimated, not played. Undo goes back to the last one so that you can play
+  it. A fight of your own side, or a siege, always stops and waits for you.
   When one of their armies has nobody fit to fight, it falls back without a
   stop, ticked or not.
 - They look after themselves: Continue does not stop for their arrivals, sightings
