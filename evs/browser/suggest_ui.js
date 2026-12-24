@@ -44,7 +44,7 @@ function create(host,ctx){
  function card(x,several=G.handed(w).length>1){
   const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row");c.append(node("strong",(several?x.faction+": ":"")+x.title),node("p",x.why));
   // Advice to hold on takes no order: the besiegers stay where they are.
-  if(x.kind==="hold"){if(x.hungry)row.append(btn("Continue one month anyway",()=>ctx.carryOn()));row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,"Skipped for this month: "+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));c.append(row);return c}
+  if(x.kind==="hold"){row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,"Skipped for this month: "+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));c.append(row);return c}
   if(x.passage.length)c.append(node("p","Needs passage and supplies through "+x.passage.map(f=>root.EVSMapModel?.realm(f)??f).join(", ")+". Approving allows them as your ruling, after you confirm.","subtle"));
   if(x.kind==="talk")c.append(node("p","Approving rolls the dice and shows the answer before anything changes.","subtle"));
   row.append(btn("Approve",()=>{const a=G.approve(w,x,names());if(a.confirm)ctx.preview(a.next,a.summary);else ctx.replace(a.next,x.faction+": "+x.title,"Approved: "+x.title+". Continue carries it out.")},"primary"));
@@ -52,6 +52,9 @@ function create(host,ctx){
   row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,(x.kind==="talk"?"Skipped for some months: ":"Skipped for this month: ")+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));
   c.append(row);return c
  }
+ // Like a single Approve: at once, unless passage or an answer from another people needs a look first.
+ function approveAll(rows){const a=G.approveAll(w,names(),rows);if(rows.some(x=>x.passage.length||x.kind==="talk")){ctx.preview(a.next,a.summary);return}
+  const left=/^Left out: .*/m.exec(a.summary)?.[0];ctx.replace(a.next,"Approve suggested orders","Approved "+a.approved+(a.approved===1?" order":" orders")+". Continue carries "+(a.approved===1?"it":"them")+" out."+(left?" "+left:""))}
  const askButton=cls=>{const b=btn("Suggest orders for my side",()=>{asked=true;if(ctx.selectedArmy())ctx.show();else render()},cls);b.id="suggest-mine";b.title="Lists what your own armies could do this month. Nothing happens until you approve an order.";return b};
  const sorted=rows=>{const toYou=rows.filter(x=>x.kind==="talk"&&G.answers(w,x.b));return [toYou,rows.filter(x=>!toYou.includes(x))]};
  // The player's own side: suggestions only when asked for, then after every month until hidden. Each one waits for approval.
@@ -64,7 +67,7 @@ function create(host,ctx){
   const [toYou,rows]=sorted(G.list(w,names(),{of:own,advice:true})),n=toYou.length+rows.length;
   if(army){if(!n)return;box.append(btn(n+(n===1?" suggestion":" suggestions")+" for your side. See "+(n===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
   const head=node("div",undefined,"army-head");head.append(node("h3","Suggestions for "+title(own)),btn("Hide",()=>{asked=false;render()}));box.append(head);
-  const orders=rows.filter(x=>x.kind!=="hold");if(orders.length>1){const go=btn("Approve all "+orders.length,()=>{const a=G.approveAll(w,names(),orders);ctx.preview(a.next,a.summary)});go.id="suggest-mine-all";box.append(go)}
+  const orders=rows.filter(x=>x.kind!=="hold");if(orders.length>1){const go=btn("Approve all "+orders.length,()=>approveAll(orders));go.id="suggest-mine-all";box.append(go)}
   for(const x of toYou)box.append(proposal(x));for(const x of rows)box.append(card(x,own.length>1));
   if(!n)box.append(node("p","Nothing to suggest for your side this month.","subtle"));host.append(box)
  }
@@ -78,7 +81,7 @@ function create(host,ctx){
   const every=G.list(w,names(),{advice:!alone}),[toYou,rows]=sorted(every);
   if(ctx.selectedArmy()){const n=alone?0:rows.length,text=[toYou.length?(toYou.length===1?"A proposal waits":toYou.length+" proposals wait")+" for your answer":"",n?n+(n===1?" suggested order":" suggested orders"):""].filter(Boolean).join(". ");if(!text)return;box.append(btn(text+". See "+(toYou.length+n===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
   head.append(node("h3",name+verb),side());box.append(head);for(const x of toYou)box.append(proposal(x));
-  const orders=rows.filter(x=>x.kind!=="hold");if(!alone&&(orders.length>1||orders.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(orders.length>1?"Approve all "+orders.length:"Approve 1 order",()=>{const a=G.approveAll(w,names(),orders);ctx.preview(a.next,a.summary)},"primary");go.id="suggest-all";box.append(go)}
+  const orders=rows.filter(x=>x.kind!=="hold");if(!alone&&(orders.length>1||orders.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(orders.length>1?"Approve all "+orders.length:"Approve 1 order",()=>approveAll(orders),"primary");go.id="suggest-all";box.append(go)}
   // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.
   const tick=(id,key,text)=>{const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.id=id;i.checked=ticked(key);i.disabled=locked;i.addEventListener("change",()=>{try{root.localStorage.setItem(key,i.checked?"1":"0")}catch{}ctx.message(said(key));render()});l.append(i,node("span",text));box.append(l);return l};
   if(on.length<G.offered(w).length)tick("suggest-unasked",KEY,"Carry out their orders without asking");

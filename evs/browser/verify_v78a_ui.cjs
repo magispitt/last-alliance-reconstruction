@@ -106,7 +106,7 @@ async function verify(files){
   await loadB(L.configure(hungry,{enabled:true,build:true}));const h0=JSON.stringify((await exported()).state);await onward();ok("With automatic supply, Continue stops before the hungry month",JSON.stringify((await exported()).state)===h0&&!ids["logistics-panel"].hidden);
   ok("Supply names only the armies in need, why, and a fix, without planning settings",le.textContent.includes("1 army will run out of food this month")&&le.textContent.includes("No friendly depot is close enough")&&walk(le).some(x=>x.tagName==="BUTTON"&&x.textContent==="Plan that march")&&!lf("log-enabled"));
   await walk(le).find(x=>x.tagName==="BUTTON"&&x.textContent==="Plan that march").click();flush();ok("The suggested fix opens the march, ready to approve",!!field("move-go")&&field("move-place").value!=="");
-  await ids["pane-logistics"].click();flush();await lf("supply-anyway").click();flush();ok("The referee can continue one month regardless",(await exported()).state.turn===hungry.state.turn+1);
+  await ids["pane-logistics"].click();flush();await onward();ok("Pressing Continue again goes on without the food",(await exported()).state.turn>hungry.state.turn);
   await ids["ws-advanced"].click();flush();await ids["pane-logistics"].click();flush();ok("Planning settings are under Advanced",!!lf("log-enabled"));await ids["ws-advanced"].click();flush()}
  return {version:E.version,checks};
 }
