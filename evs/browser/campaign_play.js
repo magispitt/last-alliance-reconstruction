@@ -610,6 +610,11 @@ function battleScenario(w,hex,sides,specials,field){
  const beside=by2=>s.hexes.some(o=>o.terrain==="water"&&C.distance(o.id,hex)===by2),tired=x=>{const all=sum(x.groups,g=>sum(g.troops,t=>t.quantity)),hurt=sum(x.groups.filter(g=>g.shortage>0||by(s.groups,g.id).hungry>0),g=>sum(g.troops,t=>t.quantity));return hurt*2>all};
  return {apart,scenario:{names,lots,ground:{terrain:h?.terrain??"open",water:water(hex),coast:beside(1)},holder:holder!==null&&sallying(w,hex)?1-holder:holder,walls:!!site?.fort,seed:hex+"|"+s.turn,sides:sides.map(x=>({aware:x.aware,stance:x.stance,tired:tired(x),camp:holder===x.side?site.fort?"fortifiedCamp":"camp":null})),...field}};
 }
+// What a War of the Ring scenario is chosen from: the same facts the Lost Battles board is made of.
+function fieldFacts(w,hex,b){
+ const {scenario:x}=battleScenario(w,hex,b.sides,null,null),c=E.module("./battle_scenario.cjs").conditions(x),site=w.state.sites.find(d=>d.hex===hex&&d.fort)??w.state.sites.find(d=>d.hex===hex&&d.production>0)??null;
+ return {cls:b.encounter?.id??null,sallying:sallying(w,hex),walls:x.walls,holder:x.holder,town:!!site,site:site?.id??null,terrain:x.ground.terrain,water:x.ground.water,defender:c.defender,surprised:c.surprised,withdrawing:b.rearguardSide??(b.restricted.length===1?b.restricted[0]:null)};
+}
 function boardRequest(w,ctx,id,hex,picks,muster,scenario=null){
  const best=boardScale(w,ctx,id,hex,picks,muster);if(!scenario)return best;const a=best.manifest.ordinaryAllocation;
  return ctx.C.ordinaryRequest(w,ctx.ledger,"LB",id,hex,picks,{M:a.M,rounding:a.rounding,muster,scenario});
@@ -888,5 +893,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({ground,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
