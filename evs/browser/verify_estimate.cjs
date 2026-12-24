@@ -37,6 +37,17 @@ t("on the way, the computer fights a big battle in Lost Battles, and only when a
  assert.equal(P.contacts(r.next).length,0,"the loser falls back");const b=r.next.state.engagements.at(-1);assert.equal(b.status,"settled");assert.equal(JSON.stringify(guide.unattended(x,hex).next.state),JSON.stringify(r.next.state),"the same battle ends the same way");
  for(const f of ["Mordor","Lindon"])assert.equal(people(r.next,f),people(x,f),"every soldier is accounted for");
  const text=root.EVSReport.run(x,{next:r.next,months:0,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[r.text]},root.EVSMapModel.make(x,S));assert.match(text,/^The computer fought/);assert.match(text,/press Undo/)});
+t("the winner frees its own and its allies' prisoners held by the beaten army, and nobody else's (owner 2026-12-24)",()=>{
+ // Fixture: the beaten army holds some of the winner's people, of its ally's and of a people not on its side. How they were taken does not matter here.
+ const strong=facing(200,1),hold=(x,[id,owner],from)=>{const s=structuredClone(x.state);for(const o of from){const l=s.roster.lots.find(l=>l.owner===o&&l.status==="ready"&&l.place?.startsWith("group:")&&![mordor,lindon].includes(l.place.slice(6))&&co.get(l.cohortId).domain==="personnel"&&l.quantity>=50);Object.assign(l,{status:"captured",custodian:owner,place:"group:"+id})}return {...x,state:s}};
+ const held=(w,o)=>w.state.roster.lots.reduce((n,l)=>n+(l.owner===o&&l.status==="captured"?l.quantity:0),0),field=r=>r.next.state.roster.battles.at(-1).sides[r.field].includes("Mordor"),ally=start.state.relations.filter(r=>r.kind==="allied"&&[r.a,r.b].includes("Mordor")).map(r=>r.a==="Mordor"?r.b:r.a).find(f=>start.state.roster.lots.some(l=>l.owner===f&&l.place?.startsWith("group:"))),other="Khazad-dûm";
+ const from=["Mordor",other,...(ally?[ally]:[])],x=hold(strong,[lindon,"Lindon"],from),fight=(x,f)=>{for(let d=1;d<40;d++){const r=guide.estimate({...x,state:{...x.state,dice:d*99991}},hex);if(field(r)===f)return r}};
+ const r=fight(x,true),e=r.next.state.events.find(e=>e.kind==="settle"),before=held(x,"Mordor");assert.ok(before>0&&held(x,other)>0);assert.equal(held(r.next,"Mordor"),0);assert.equal(held(r.next,other),held(x,other));if(ally)assert.equal(held(r.next,ally),0);
+ assert.equal(e.freed.reduce((a,m)=>a+m.quantity,0),before+(ally?held(x,ally):0));for(const f of from)assert.equal(people(r.next,f),people(x,f),"nobody is made or lost");
+ for(const m of e.freed){const id=m.place.slice(m.place.indexOf(":")+1),at=r.next.state.groups.find(g=>g.id===id)??r.next.state.sites.find(d=>d.id===id);assert.ok(from.includes(at.owner));assert.notEqual(at.hex,hex)}
+ assert.match(r.text,/ prisoners of .*Mordor.* were freed and are on the way home\./);assert.ok(root.EVSReport.changes(x,r.next).some(l=>/were freed and are on the way home/.test(l)));
+ // The other way about: a beaten army's people stay prisoners of the winner.
+ const y=hold(strong,[mordor,"Mordor"],["Lindon"]),q=fight(y,true);assert.ok(held(q.next,"Lindon")>=held(y,"Lindon"));assert.ok(!q.next.state.events.some(e=>e.freed));});
 t("on the way, a small fight is settled and told as an estimate",()=>{
  const x=facing(60,60);assert.equal(guide.unattended(x,hex,false),null,"without estimates it waits for the player");const r=guide.unattended(x,hex);assert.ok(r);assert.match(r.text,/estimated, not played|did not fight/);assert.equal(P.contacts(r.next).length,0);
  const away=guide.unattended(met(60,60),hex);assert.match(away.text,/met but did not fight/);assert.equal(P.contacts(away.next).length,0);

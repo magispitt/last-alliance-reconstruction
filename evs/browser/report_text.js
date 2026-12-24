@@ -15,11 +15,19 @@ function names(b,model){const M=root.EVSMapModel.make(b,E.context().S);return {a
 const begun=(b,n,x)=>"The defenders have shut the gates of "+n.place(x.site.hex)+", and "+short(x.siege.attacker)+root.EVSMapModel.verb(x.siege.attacker," besieges"," besiege")+" it. ";
 function days(s,g){const d=E.context().S.demand(s,g);return d>0?Math.floor(g.stock/d):null}
 const soldiers=(s,g)=>{const c=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));return s.roster.lots.reduce((n,l)=>n+(l.place==="group:"+g.id&&l.status==="ready"&&c.get(l.cohortId)==="personnel"?l.quantity:0),0)};
+// Prisoners freed because the side that held them was beaten: how many of each people.
+function freedBy(s,events,before=new Map()){
+ const sites=new Map(s.sites.map(d=>[d.id,d])),out=new Map();
+ for(const e of events)for(const m of e.freed??[]){const id=m.place.slice(m.place.indexOf(":")+1),home=m.place.startsWith("group:")?before.get(id)??s.groups.find(g=>g.id===id):sites.get(id);if(home)out.set(home.owner,(out.get(home.owner)??0)+m.quantity)}
+ return out;
+}
+const freedText=by=>{const n=[...by.values()].reduce((a,x)=>a+x,0);return plural(n,"prisoner")+" of "+[...by.keys()].map(short).join(" and ")+(n===1?" was freed and is on the way home.":" were freed and are on the way home.")};
 // The orders and movements between two states of the same campaign.
 // quiet: factions not played by hand; their marches are counted, not told. busy: armies the report already places.
 function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[],told=false,sieges=[]}={}){
- const s=b.state,n=names(b,model),had=names(a,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),freed=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
+ const s=b.state,n=names(b,model),had=names(a,model),out=[],marched=new Map(),other=[],before=new Map(a.state.groups.map(g=>[g.id,g])),sites=new Map(s.sites.map(d=>[d.id,d]));let freight=0,loaded=new Set(),fit=new Map(),freed=new Map(),rescued=new Map(),domains=new Map(s.roster.cohorts.map(c=>[c.id,c.domain]));
  for(const e of s.events.slice(a.state.events.length)){
+  if(e.freed)for(const [f,n] of freedBy(s,[e],before))rescued.set(f,(rescued.get(f)??0)+n);
   if(e.kind==="march")marched.set(e.group,e);
   else if(e.kind==="repatriate"){for(const m of e.moves){const id=m.place.slice(m.place.indexOf(":")+1),home=m.place.startsWith("group:")?before.get(id)??s.groups.find(g=>g.id===id):sites.get(id);if(home)freed.set(home.owner,(freed.get(home.owner)??0)+m.quantity)}}
   else if(e.kind==="schedule"){if(!e.plans.every(p=>p.id.startsWith(root.EVSPlay?.AUTO)))other.push("Recovery planned for "+plural(e.plans.length,"group")+" of troops.");for(const p of e.plans)if(p.to==="ready"&&p.place&&domains.get(p.cohortId)==="personnel")fit.set(p.place,(fit.get(p.place)??0)+p.quantity)}
@@ -55,6 +63,7 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
  // Armies that ended in the same place share a sentence.
  const ended=new Map();for(const [id,e] of marched){const g=s.groups.find(g=>g.id===id);if(!g||busy.includes(id)||quiet.has(g.owner))continue;const d=food?days(s,g):null,k=g.hex+"|"+!!e.halted+"|"+d;ended.set(k,[...(ended.get(k)??[]),{id,hex:g.hex,halted:e.halted,d}])}
  out.push(...cap([...ended.values()].map(xs=>({text:group(xs.map(x=>n.army(x.id)))+" marched to "+n.place(xs[0].hex)+(xs[0].halted?" and met the enemy there":"")+(xs[0].d===null?"":", with "+plural(xs[0].d,"day")+" of food")+".",ids:xs.map(x=>x.id)})).filter(x=>!x.ids.every(id=>arrived.includes(id))).map(x=>x.text),"march"));
+ if(rescued.size)out.push(freedText(rescued));
  out.push(...cap([...freed].map(([f,q])=>plural(q,"prisoner")+(q===1?" has":" have")+" come home to "+short(f)+" after the peace."),"homecoming"));
  const back=new Map();for(const [place,q] of fit){const id=place.slice(place.indexOf(":")+1),owner=(place.startsWith("group:")?s.groups.find(g=>g.id===id)??before.get(id):sites.get(id))?.owner;if(owner&&!quiet.has(owner))back.set(owner,[...(back.get(owner)??[]),{place,id,q}])}
  out.push(...cap([...back].map(([f,xs])=>{const q=xs.reduce((n,x)=>n+x.q,0);return plural(q,"scattered or wounded soldier")+(q===1?" is":" are")+" fit to fight again in "+(xs.length>1?xs.length+" "+(xs.every(x=>x.place.startsWith("group:"))?short(f)+" armies":"places of "+short(f)):xs[0].place.startsWith("group:")?n.army(xs[0].id):n.place(sites.get(xs[0].id)?.hex))+"."}),"recovery"));
@@ -144,5 +153,5 @@ function run(a,r,model){
  const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy,fell:(r.fights??[]).join(" "),told:k==="townless",sieges:k==="siege"||!r.months?[]:(root.EVSPlay.sieges?.(b)??[]).filter(x=>x.quiet&&!a.state.sieges.some(z=>z.id===x.siege.id)).map(x=>x.site.id)}));
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
 }
-root.EVSReport=Object.freeze({order,run,changes,group});
+root.EVSReport=Object.freeze({order,run,changes,group,freedBy,freedText});
 })(globalThis);

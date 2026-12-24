@@ -55,6 +55,32 @@ function contacts(s){const owner=new Map(),shared=new Set();for(const g of s.gro
  let by=new Map();for(let g of s.groups.filter(g=>shared.has(g.hex)&&present(s,g))){let a=by.get(g.hex)??[];a.push(g);by.set(g.hex,a)}return [...by].flatMap(([hex,gs])=>gs.some(g=>gs.some(h=>hostile(s,g.owner,h.owner)))?[{hex,groups:gs.map(g=>g.id)}]:[])}
 // Who holds a prisoner: the recorded custodian, or the other side of the battle when custody was left open.
 function captors(s,l){return l.custodian!=="unknown"?[l.custodian]:(s.roster.battles.find(b=>b.id===l.battleId)?.sides??[]).filter(x=>!x.includes(l.owner)).flat()}
+// Where a freed prisoner goes: scattered to the nearest safe settlement of their own, one with a month of food for them
+// if there is one, joining an army of theirs that stands there. With no settlement, the nearest army; with neither, null.
+// ended: the battle on that hex ends with this order, so its prisoners can leave.
+function homeward(s,ended=null){
+ const h=new Map(),spot=id=>{let x=h.get(id);if(!x){const [q,r]=id.split(",").map(Number);h.set(id,x={q,r})}return x},reserved=new Set(s.engagements.filter(x=>x.status==="reserved").map(x=>x.hex)),unsafe=new Set([...contacts(s).map(c=>c.hex),...s.sieges.filter(z=>z.status==="active").map(z=>D(s,z.site).hex),...reserved]);
+ return l=>{const from=location(s,l.place)?.hex;if(!from||from!==ended&&reserved.has(from))return null;
+  const near=(a,b)=>dist(spot(a.hex),spot(from))-dist(spot(b.hex),spot(from))||a.id.localeCompare(b.id),need=l.quantity*s.rules.personFood*s.rules.monthDays,safe=x=>x.owner===l.owner&&!unsafe.has(x.hex);
+  const homes=s.sites.filter(safe).sort(near),home=homes.find(d=>d.stock>=need)??homes[0],army=s.groups.filter(g=>safe(g)&&present(s,g)&&(!home||g.hex===home.hex)).sort(near)[0];
+  return army?groupPlace(army.id):home?sitePlace(home.id):null}
+}
+// The prisoners an order frees (owner 2026-12-24, every faction): when the army that holds them is beaten in battle, caught
+// or surrenders, or the town that holds them is taken, the winners free all of their own people and of their allies.
+// Those lying in nobody's custody on the field go free with the field.
+const FREEING=["settle","overrun","capitulate","surrender-site","capture-site"];
+function rescued(s,e){
+ if(!FREEING.includes(e.kind))return [];
+ const held=s.roster.lots.filter(l=>l.status==="captured"&&l.place&&C(s,l.cohortId).domain==="personnel");if(!held.length)return [];
+ let winners,places,hex;const at=(hex,owners)=>s.groups.filter(g=>g.hex===hex&&owners(g.owner)).map(g=>groupPlace(g.id));
+ if(e.kind==="settle"){const x=find(s.engagements,e.battleId),f=e.settlement?.scopes?.find(z=>z.id==="main")?.fieldPossession,sides=s.roster.battles.find(b=>b.id===e.battleId)?.sides;if(!x||!sides||f!==0&&f!==1)return [];
+  winners=sides[f];hex=x.hex;places=at(hex,o=>sides[1-f].includes(o))}
+ else if(e.kind==="overrun"||e.kind==="capitulate"){const to=G(s,e.to);if(!to)return [];winners=[to.owner];places=(e.groups??[e.group]).map(groupPlace)}
+ else{const g=G(s,e.group),d=D(s,e.site);if(!g||!d)return [];winners=[g.owner];hex=d.hex;places=[sitePlace(d.id),...at(hex,o=>hostile(s,g.owner,o))]}
+ const from=new Set(places),field=hex?fieldPlace(hex):null,own=o=>winners.some(w=>relation(s,w,o)==="allied"),foe=k=>winners.some(w=>hostile(s,w,k));
+ return held.filter(l=>own(l.owner)&&(from.has(l.place)||l.place===field&&captors(s,l).length&&captors(s,l).every(foe)));
+}
+function rescue(s,e){const lots=rescued(s,e);if(!lots.length)return [];const to=homeward(s,e.kind==="settle"?find(s.engagements,e.battleId).hex:null);return lots.map(l=>({lotId:l.id,quantity:l.quantity,place:to(l)})).filter(m=>m.place)}
 // A siege with defenders inside records who faced each other when the gates shut. That meeting is settled for now:
 // it no longer waits for a battle, until an enemy of the besieger who was not there (a relief army) arrives.
 const siegeAt=(s,hex)=>s.sieges.find(z=>z.status==="active"&&D(s,z.site).hex===hex);
@@ -335,6 +361,12 @@ function applyOrder(s,ledger,refs,e){
  const relocate=(moves,from,to,owner,allowed)=>{ok(Array.isArray(moves)&&moves.length&&new Set(moves.map(x=>x.lotId)).size===moves.length,"explicit distinct physical lots required");place(moves.map(m=>{let l=L(t,m.lotId);ok(l&&l.place===from&&l.owner===owner&&allowed.includes(l.status)&&!l.package&&pos(m.quantity)&&m.quantity<=l.quantity,"lot not available at origin");return {...m,place:to}}))};
  const stockTransfer=(a,b,n)=>{ok(pos(n)&&a.stock>=n&&b.stock+n<=b.capacity,"insufficient food or storage");a.stock-=n;b.stock+=n};
  const live=()=>ok(t.phase==="orders","seal initial deployment first");
+ // Prisoners set free by this order. Written in the order, so that campaigns from before this rule replay as they were.
+ const free=()=>{if(e.freed===undefined)return;const may=new Map(rescued(s,e).map(l=>[l.id,l]));
+  ok(Array.isArray(e.freed)&&e.freed.length&&new Set(e.freed.map(m=>m.lotId)).size===e.freed.length,"explicit freed prisoners required");
+  for(const m of e.freed){const l=may.get(m.lotId),dest=location(t,m.place);ok(l&&m.quantity===l.quantity,"only the winners' own people and their allies' held by the beaten side go free");ok(dest?.owner===l.owner&&!contacts(s).some(c=>c.hex===dest.hex)&&!s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===dest.hex),"prisoners return to a secure place of their own")}
+  const rid=key("strategy",e.id,seq);event("move",{evidence:"Freed when the side that held them was beaten",moves:e.freed.map(m=>({lotId:m.lotId,quantity:m.quantity,to:"regrouping"}))});
+  place(e.freed.map((m,i)=>({lotId:key(rid,i),quantity:m.quantity,place:m.place})).filter(m=>L(t,m.lotId).place!==m.place))};
  const siegeCleanup=()=>{for(let z of t.sieges.filter(z=>z.status==="active")){let d=D(t,z.site);if(!t.groups.some(g=>g.owner===z.attacker&&g.hex===d.hex&&present(t,g)))z.status="lifted"}};
  switch(e.kind){
  case "deploy":{
@@ -506,7 +538,7 @@ function applyOrder(s,ledger,refs,e){
   g.hex=at.id;g.spent=t.rules.movement;g.marchDays=t.rules.monthDays;if(g.clock!==undefined)g.clock=t.rules.monthDays;siegeCleanup();break
  }
  case "capitulate":{
-  live();let g=getG(e.group),to=getG(e.to);ok((townless(t,g.owner)||to.hex===g.hex)&&hostile(t,g.owner,to.owner)&&present(t,to)&&txt(e.evidence)&&!t.engagements.some(x=>x.status==="reserved"&&x.groups.includes(g.id)),"an army surrenders to an enemy army on its own hex, or to any enemy army once its people hold no town");
+  live();free();let g=getG(e.group),to=getG(e.to);ok((townless(t,g.owner)||to.hex===g.hex)&&hostile(t,g.owner,to.owner)&&present(t,to)&&txt(e.evidence)&&!t.engagements.some(x=>x.status==="reserved"&&x.groups.includes(g.id)),"an army surrenders to an enemy army on its own hex, or to any enemy army once its people hold no town");
   const lots=groupLots(t,g.id).filter(l=>["ready","regrouping","wounded","damaged","disabled"].includes(l.status)&&C(t,l.cohortId).domain!=="nonfield"&&C(t,l.cohortId).kind!=="administrative");ok(lots.length,"nobody left to surrender");
   let rid=key("strategy",e.id,seq);event("surrender",{moves:lots.map(l=>({lotId:l.id,quantity:l.quantity,custodian:to.owner})),evidence:e.evidence});
   place(lots.map((l,i)=>({lotId:L(t,key(rid,i)).id,quantity:l.quantity,place:groupPlace(to.id)})));
@@ -573,7 +605,7 @@ function applyOrder(s,ledger,refs,e){
  // what stragglers and wounded lost at Betanzos and Talavera in 1809 (runs/caught-unfit/README.md). They are prisoners,
  // who go home after a peace. Heroes get away.
  case "overrun":{
-  live();ok(Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length&&txt(e.evidence),"name the armies that were caught");
+  live();free();ok(Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length&&txt(e.evidence),"name the armies that were caught");
   const gs=e.groups.map(getG),to=getG(e.to),foes=t.groups.filter(x=>x.hex===to.hex&&gs.every(g=>hostile(t,g.owner,x.owner)));
   ok(gs.every(g=>g.hex===to.hex&&present(t,g)&&!fighters(t,g))&&foes.includes(to)&&fighters(t,to),"only armies with nobody fit to fight are caught, by an enemy army on their hex that can fight");
   const held=l=>sum(t.roster.plans.filter(p=>p.status==="pending"&&p.lotId===l.id),p=>p.quantity);
@@ -584,7 +616,7 @@ function applyOrder(s,ledger,refs,e){
   if(moves.length){const rid=key("strategy",e.id,seq);event("surrender",{moves,evidence:e.evidence});place(moves.map((m,i)=>({lotId:key(rid,i),quantity:m.quantity,place:groupPlace(to.id)})))}break
  }
  case "surrender-site":{
-  live();let g=getG(e.group),d=getD(e.site),z=t.sieges.find(z=>z.site===d.id&&z.status==="active");
+  live();free();let g=getG(e.group),d=getD(e.site),z=t.sieges.find(z=>z.site===d.id&&z.status==="active");
   ok(g.hex===d.hex&&combatReady(t,g)&&hostile(t,g.owner,d.owner)&&(!d.fort||z?.attacker===g.owner)&&txt(e.evidence)&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===d.hex),"explicit local surrender requires cleared battle reservations");
   // Only existing located enemy military stock is surrendered. Inactive
   // civilians/nonfield stocks stay in place, not converted into prisoners.
@@ -597,7 +629,7 @@ function applyOrder(s,ledger,refs,e){
   place(moves);siegeCleanup();break
  }
  case "capture-site":{
-  live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&combatReady(t,g)&&hostile(t,g.owner,d.owner)&&txt(e.evidence)&&!t.groups.some(x=>x.hex===d.hex&&present(t,x)&&hostile(t,g.owner,x.owner))&&!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.status==="committed"),"site not cleared");
+  live();free();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&combatReady(t,g)&&hostile(t,g.owner,d.owner)&&txt(e.evidence)&&!t.groups.some(x=>x.hex===d.hex&&present(t,x)&&hostile(t,g.owner,x.owner))&&!t.roster.lots.some(l=>l.place===sitePlace(d.id)&&l.status==="committed"),"site not cleared");
   let z=t.sieges.find(z=>z.site===d.id&&z.status==="active");ok(!d.fort||z&&z.attacker===g.owner,"fortified capture requires siege");
   // Garrison/reserve stocks do not become conqueror's troops. Explicitly
   // evacuate or assess them before control changes.
@@ -623,7 +655,7 @@ function applyOrder(s,ledger,refs,e){
   let captured=t.roster.lots.filter(l=>l.battleId===x.id&&l.status==="captured"),moves=[];
   ok(Object.keys(e.capturePlaces??{}).every(id=>captured.some(l=>l.componentId===id&&l.custodian!=="unknown")),"unused capture destination");
   for(let l of captured){let dest=e.capturePlaces?.[l.componentId];if(l.custodian==="unknown")dest=fieldPlace(x.hex);let p=location(t,dest);ok(p&&p.hex===x.hex&&(l.custodian==="unknown"?dest===fieldPlace(x.hex):p.owner===l.custodian),"captives require local explicit custody destination");moves.push({lotId:l.id,quantity:l.quantity,place:dest})}
-  place(moves.filter(m=>L(t,m.lotId).place!==m.place));x.status="settled";x.field=e.settlement.scopes.find(z=>z.id==="main").fieldPossession;siegeCleanup();break
+  place(moves.filter(m=>L(t,m.lotId).place!==m.place));x.status="settled";x.field=e.settlement.scopes.find(z=>z.id==="main").fieldPossession;free();siegeCleanup();break
  }
  case "disposition":{
   live();ok(txt(e.evidence)&&Array.isArray(e.moves)&&e.moves.length,"explicit disposition required");
@@ -741,4 +773,4 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={recent,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={recent,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
