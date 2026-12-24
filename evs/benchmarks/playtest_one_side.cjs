@@ -8,6 +8,9 @@ const {chromium}=require("playwright"),path=require("node:path"),assert=require(
  await pg.goto("file://"+path.join(__dirname,"../browser/index.html"));await pg.click("#start:not([disabled])");await pg.waitForSelector("#suggest-side");
  await pg.selectOption("#suggest-side","Eregion");await pg.waitForSelector("#suggest-unasked");await settled();await pg.check("#suggest-unasked");
  assert.equal(await pg.inputValue("#army-faction"),"Eregion","the list shows the side being played");const start=await date();
+ // The player may ask what their own side could do; nothing is ordered by asking.
+ await pg.click("#suggest-mine");await pg.waitForFunction(()=>/Suggestions for Eregion/.test(document.getElementById("suggest-editor").textContent)&&!/Working out/.test(document.getElementById("suggest-editor").textContent));await settled();
+ assert.equal(await date(),start);await pg.click("#own-suggestions >> text=Hide");await pg.waitForSelector("#suggest-mine");
  // With no orders of the player's own it pauses every season, unless a battle comes first.
  let runs=0;do{await pg.click("#advance");await pg.waitForTimeout(500);await settled();runs++}while(runs<30&&!/have met at/.test(await pg.textContent("#order-summary")));
  const met=await pg.textContent("#order-summary");assert.match(met,/have met at/,"it runs on to the first battle");assert.notEqual(await date(),start);
