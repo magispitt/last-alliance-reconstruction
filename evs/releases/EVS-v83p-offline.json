@@ -1,0 +1,15 @@
+{
+  "version": "v83p",
+  "entries": 44,
+  "bytes": 4209538,
+  "crc32": "15b5eef2",
+  "sha256": "b7b79c1a7122d041378564a8cfd85a076ff90adbf271da5ff38b59332c3a186f",
+  "sourceCommit": "8a8124c1cc345aa9b80db75850d53a2da1a4d50f",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83p-offline.zip 8a8124c1cc345aa9b80db75850d53a2da1a4d50f",
+  "changes": "New campaigns start with only Lindon and Eregion at war with Mordor and Erebor in the hands of the Iron Hills Dwarves (PR 193); Good and Evil never negotiate, losing Men may submit, evil may attack peoples who take no side (PR 195); prisoners are freed when those who hold them are beaten (PR 190); one people's hunger no longer stops the supply of others (PR 191); fewer clicks in the middle of a war (PR 187); memory in long wars (PR 186)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83o save opens and plays on"
+  }
+}

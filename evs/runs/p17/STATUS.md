@@ -1,6 +1,16 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83o** — `evs/releases/EVS-v83o-offline.zip`
+**Current release: v83p** — `evs/releases/EVS-v83p-offline.zip`
+- sha256 `b7b79c1a7122d041378564a8cfd85a076ff90adbf271da5ff38b59332c3a186f`
+- built from 8a8124c
+- In new campaigns only Lindon and Eregion start at war with Mordor. Khazad-dûm and the mainland Númenóreans are allies of the Elves who can be called in.
+- Erebor belongs to the Dwarves of the Iron Hills, who number 5,784 with it. It has no town yet.
+- In new campaigns Good and Evil never negotiate. Men who are losing may submit, except the Númenóreans. Sauron and his allies may attack peoples who take no side; the good side seeks allies among them.
+- Prisoners go free when the army or town that holds them is beaten or taken, for every faction, in saved campaigns too.
+- A hungry army no longer stops the supply trains of peoples it shares no food with.
+- Continue stops once for each new shortage of food. Approve all acts at once. Long wars need much less memory.
+
+**Previous release: v83o** — `evs/releases/EVS-v83o-offline.zip`
 - sha256 `64fc8c16bd1ecaf5a2cf0112e65fe441296eec86b7dc64074858f607e5936e0e`
 - built from aecc153
 - War of the Ring and Strategy Battle Game: Open the setup sheet in step 3 shows both armies, the ground, who attacks, the scenario and what to write down.
