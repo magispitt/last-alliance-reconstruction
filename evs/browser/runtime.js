@@ -50,7 +50,8 @@
    if(opening!==null){const o=openingOf(opening);if(o.sig!==genesisSig)throw Error("This save was made from a different version of the "+opening+" opening");genesis=o.genesis}
    else if(!genesis||sig(JSON.stringify(genesis))!==genesisSig)throw Error("Save opening fingerprint mismatch");
    if(!Array.isArray(events))throw Error("Save has no event journal");
-   state=S.journal(ledger,refs,genesis,events);if(JSON.stringify(state.events)!==JSON.stringify(events)||sig(JSON.stringify(state))!==stateSig)throw Error("strategic journal/snapshot mismatch");
+   const fits=text=>sig(text)===stateSig;try{state=S.journal(ledger,refs,genesis,events,{careful:false,fits})}catch{state=null}
+   state??=S.journal(ledger,refs,genesis,events,{fits});if(!state||JSON.stringify(state.events)!==JSON.stringify(events))throw Error("strategic journal/snapshot mismatch");
    d={schema:"EVS-player-workspace-v1",state,actor:rest.actor,drafts:rest.drafts,...rest};
   }
   if(d?.schema==="EVS-player-workspace-v1"){

@@ -259,7 +259,7 @@ function alreadySeen(before,x){
  return known.length>0&&R.sizeOf(x)<=Math.max(...known)*SAME_FORCE.growth;
 }
 const news=(w,before,x)=>x.first&&x.hostile&&!expected(w,x)&&!alreadySeen(before,x);
-function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
+function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false,trail={}}={}){
  editable(w);assert(Number.isSafeInteger(passes)&&passes>=1&&passes<=5,"Invalid preview pass limit");
  const initial=waiting(w)[0];const done=initial&&settledAt(w,initial);
  if(done)return {next:w,contact:null,settled:{hex:initial.hex,groups:initial.groups,battleId:done.id},stop:true,stopReason:`A strategic decision is required. The last battle at ${initial.hex} is over, but both sides are still there. Choose what happens next on the battle desk.`,advanced:false,commands:0,results:[],issues:[],risk:[]};
@@ -272,7 +272,7 @@ function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
   const p=prepareNetwork(next,o.id);next=p.next;if(p.issue){issues.push(o.name+": "+p.issue);stopReason="An objective needs a feasible supply network; review the blocker or pause the objective.";break}results.push(o.name+": "+p.summary);
  }
  if(!stopReason)for(let i=0;i<passes;i++){
-  const r=L.run(next,{budget,stopOnContact:true,untilDay});attempts++;next=r.next;results.push(...r.results);issues.push(...r.issues);risk=r.risk??[];contact=r.contact??waiting(next)[0]??null;
+  const r=L.run(next,{budget,stopOnContact:true,untilDay,trail:attempts?null:trail});attempts++;next=r.next;results.push(...r.results);issues.push(...r.issues);risk=r.risk??[];contact=r.contact??waiting(next)[0]??null;
   if(contact){stopReason=`Hostile contact at ${contact.hex}; resolve the battle before advancing`;break;}
   // A physical supply/construction delay can resolve in a paid future month;
   // a missing authorization, target or explicit transport decision cannot.
@@ -289,13 +289,13 @@ function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false}={}){
  const R=E.module("./reconnaissance.cjs");
  // A contact later in the month must not hide an earlier first sighting: cut the month at the sighting.
  if(contact&&untilDay===null){const cday=Math.max(0,...next.state.groups.filter(g=>g.hex===contact.hex).map(g=>g.clock??g.marchDays)),probe=R.month(next,S(),{untilDay:cday}),hit=probe.fresh.filter(x=>x.day<cday&&news(w,w,x)).sort((a,b)=>a.day-b.day)[0];
-  if(hit){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort});if(cut.spotted?.length&&!cut.contact)return cut}
+  if(hit){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort,trail});if(cut.spotted?.length&&!cut.contact)return cut}
   // No earlier sighting: commit the reconnaissance through the contact day (same-day sightings included).
   next={...next,recon:probe.recon}}
  if(untilDay!==null){const stopDay=contact?Math.min(untilDay,Math.max(0,...next.state.groups.filter(g=>g.hex===contact.hex).map(g=>g.clock??g.marchDays))):untilDay,m=R.month(next,S(),{untilDay:stopDay});next={...next,recon:m.recon};const seen=m.fresh.filter(x=>x.first&&x.hostile);
   return {next,commands:next.state.events.length-w.state.events.length,results,dropped,issues:[...new Set(issues)],risk,contact,stop:true,stopReason:stopReason??(seen.length?`Enemy spotted on march day ${untilDay}: `+seen.map(x=>`${x.observer} (${x.by}) saw ${x.target} of ${x.owner}`).join("; ")+". Choose to intercept, evade, hold or carry on.":null),spotted:seen,spottedDay:untilDay,advanced:false,attempts};}
  if(!stopReason&&!contact){const probe=R.month(next,S()),hit=probe.fresh.filter(x=>news(w,w,x)).sort((a,b)=>a.day-b.day)[0];
-  if(hit&&hit.day<w.state.rules.monthDays){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort});if(cut.spotted?.length&&!cut.contact)return cut;}}
+  if(hit&&hit.day<w.state.rules.monthDays){const cut=advance(w,{passes,budget,untilDay:hit.day,allowShort,trail});if(cut.spotted?.length&&!cut.contact)return cut;}}
  if(!stopReason){try{next=endMonth(next);next=land(next)??next;for(const o of C.data(next).operations.filter(o=>(o.finiteMarch||o.deployment)&&!o.paused)){const p=status(next,o);if(p.arrived===p.total){next=C.pause(next,o.id,true);results.push(o.name+": expedition completed; formations available for a new assignment.");}}}catch(e){stopReason=e.message;}}
  return {next,commands:next.state.events.length-w.state.events.length,results,dropped,issues:[...new Set(issues)],risk,contact,stop:!!stopReason,stopReason,advanced:next.state.turn>w.state.turn,attempts};
 }
