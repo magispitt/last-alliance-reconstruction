@@ -226,7 +226,9 @@ function report(w,id=null){
 const firstId=o=>o.members.map(m=>m.id).sort()[0]??o.id;
 // Attacks on the same enemy army by peoples not at war with each other are one hunt: whoever can catch it this month fights in one battle.
 const hunts=o=>o.kind==="attack"&&o.radius===0&&o.target.type==="group";
-const together=(s,a,b)=>a.id===b.id||hunts(a)&&hunts(b)&&a.target.id===b.target.id&&a.members.every(x=>b.members.every(y=>rel(s,x.owner,y.owner)!=="hostile"));
+// So are suggested attacks by allies on the same place, a relief of a besieged ally above all.
+const joint=o=>o.suggested&&o.kind==="attack"&&o.radius===0&&o.target.type==="hex";
+const together=(s,a,b)=>a.id===b.id||a.target.id===b.target.id&&(hunts(a)&&hunts(b)&&a.members.every(x=>b.members.every(y=>rel(s,x.owner,y.owner)!=="hostile"))||joint(a)&&joint(b)&&a.members.every(x=>b.members.every(y=>rel(s,x.owner,y.owner)==="allied")));
 // An army on the march this month is not waited for: it could slip away while the others come up.
 function marching(s,id){for(let i=s.events.length-1;i>=0;i--){const e=s.events[i];if(e.kind==="end-month"||e.kind==="retreat"&&e.group===id)return false;if(e.kind==="march"&&e.group===id)return true}return false}
 function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,since=0}={}){
@@ -243,13 +245,14 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
  function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(d.stock,g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
  // The armies of one attack that can all reach the target this month wait for the last of them one step short of it.
  const strike=new Map();if(capOf){const attacks=data(w).operations.filter(o=>!o.paused&&o.kind==="attack"&&o.radius===0&&(!only||o.id===only)),due=new Map();
-  for(const o of attacks)if(o.members.length>1||hunts(o)&&attacks.some(x=>x!==o&&together(w.state,x,o))){let last=0;
+  for(const o of attacks)if(o.members.length>1||(hunts(o)||joint(o))&&attacks.some(x=>x!==o&&together(w.state,x,o))){let last=0;
    for(const m of o.members){const g=by(w.state.groups,m.id);if(!g||g.owner!==m.owner||distance(g.hex,targetHex(w.state,o)??g.hex)>w.state.rules.monthDays)continue;const p=plan(w.state,g,o);if(landsThisMonth(w.state,g,o,p))last=Math.max(last,Math.max(g.clock??g.marchDays,since)+p.spent)}if(last)due.set(o,last)}
   for(const o of due.keys()){const alone=hunts(o)&&marching(w.state,o.target.id);strike.set(o.id,Math.max(...[...due].filter(([x])=>x===o||!alone&&together(w.state,x,o)).map(x=>x[1])))}}
  // An offensive of several armies that was suggested, or that armies joined from elsewhere (together), gathers a few days' march from its goal, so that they do not come up one by
  // one and get beaten one by one: nobody goes nearer before most of the force is up.
- const gathers=(o,s)=>{if(!o.suggested&&!o.together||o.kind!=="attack"||o.radius!==0||o.target.type!=="hex"||o.members.length<2)return false;let near=0,all=0;
-  for(const m of o.members){const g=by(s.groups,m.id);if(!g||g.owner!==m.owner)continue;const n=S().demand(s,g);all+=n;if(distance(g.hex,o.target.id)<=MUSTER_HEXES+2)near+=n}return near<all*MUSTER_SHARE};
+ const gathers=(o,s)=>{if(!o.suggested&&!o.together||o.kind!=="attack"||o.radius!==0||o.target.type!=="hex")return false;let near=0,all=0;
+  const force=joint(o)?data(current).operations.filter(x=>x===o||x.id===o.id||!x.paused&&together(s,x,o)).flatMap(x=>x.members):o.members;if(force.length<2)return false;
+  for(const m of force){const g=by(s.groups,m.id);if(!g||g.owner!==m.owner)continue;const n=S().demand(s,g);all+=n;if(distance(g.hex,o.target.id)<=MUSTER_HEXES+2)near+=n}return near<all*MUSTER_SHARE};
  operations: for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0)||(capOf?firstId(a).localeCompare(firstId(b)):0))){
   for(let m of (hooks?.members?hooks.members(current,o):o.members)){
    if(halt(o)){if(joining)continue operations;break operations}
@@ -297,7 +300,7 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
     }
    }catch(e){issues.push(o.name+" · "+m.id+": "+e.message)}
   }
-  if(joining&&!hunts(joining.op))break;
+  if(joining&&!hunts(joining.op)&&!joint(joining.op))break;
  }
  if(joining)contact=S().contacts(current.state).find(c=>c.hex===joining.hex)??contact;
  return {next:current,commands,results,issues,...(contact?{contact}:{})}

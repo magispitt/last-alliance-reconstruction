@@ -2,7 +2,7 @@
 // Suggested orders at the walls of a fortress: outmatched defenders shut the gates, and besiegers take the surrender.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
 for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","suggest.js","report_text.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
-const E=root.EVS,P=root.EVSPlay,L=root.EVSLogistics,G=root.EVSSuggest;
+const E=root.EVS,P=root.EVSPlay,L=root.EVSLogistics,G=root.EVSSuggest,C=root.EVSCommand;
 let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const names={army:id=>id,place:h=>h},A="Dunlending ancestors",HEX="76,19",IN=["p02b-home-06-003","p02b-home-07-001"];
 let w=L.configure(E.open("p02f-v4"),{enabled:true,build:true});
@@ -47,4 +47,7 @@ t("they are told to hold on when it gives in soon, which is no order: nothing to
  // What the advice promises is what happens.
  let z=x,k=0;while(!P.siegeStatus(z,HEX).starving&&k++<6)z=E.order(z,{kind:"end-month",reason:"hungry siege"});assert.equal(k,2);assert.equal(walls(z,"Mordor")?.act,"acceptSurrender")});
 t("besiegers with enough food get no such advice",()=>{const s=shut.state;assert.equal(advice(hand({...shut,state:{...s,sieges:s.sieges.map(z=>({...z,months:1}))}},"Mordor")),undefined)});
+t("a hungry army whose depot is already on its way is told to wait for it, not left without a word",()=>{
+ const at="84,13",[a,b]=mordor;let x=empty(put(w,[a,b],at),[a]);x=C.add(x,{name:"Supply depot",kind:"reinforce",ids:[b],target:{type:"hex",id:"85,11"},radius:0,autoLoad:true,base:true,suggested:true});x=hand(x,"Mordor");
+ const y=G.list(x,names,{advice:true}).find(r=>r.key==="wait:"+at);assert.equal(y?.kind,"hold",JSON.stringify(G.list(x,names,{advice:true}).map(r=>r.key)));assert.equal(y.hungry,true);assert.match(y.why,/a depot that can feed .* is on its way or being built/)});
 console.log(n+" checks passed");
