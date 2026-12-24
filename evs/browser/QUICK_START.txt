@@ -144,6 +144,13 @@ says what, with a button that goes there)
    keeps at least one hero; heroes and beasts you change under "Change who
    fights" come exactly as entered, and the setup says if they take a side
    over the limit.
+   War of the Ring battles come with a scenario from the 1st edition rulebook:
+   its three general objectives (with their victory points and three set-ups) and
+   ten battles made general, such as a river crossing, an ambush or a fight
+   before the gates. The one that fits the situation is suggested; pick any
+   other under "Scenario". The rules are summarised there, in step 3 and on the
+   setup sheet. Enter the victory points or the winner in step 3, and it fills
+   in who held the field, which you can still change.
    A fight too small for Lost Battles is marked as a Warhammer fight, with the
    models and points on each side. Play it, or press "Estimate the result": the
    side with more points is likelier to win, the campaign's dice decide, and Undo
