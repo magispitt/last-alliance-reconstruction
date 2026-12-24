@@ -16,6 +16,8 @@ const evidence={
  cal:{mark:"source",source:"Tolkien, Unfinished Tales, Aldarion and Erendis and History of Galadriel and Celeborn (via https://tolkiengateway.net/wiki/Calenardhon)",reason:"Second Age travel and war; later plague is not evidence of SA3429 depopulation."},
  har:{mark:"source",source:"BRIEF §1 and Tolkien geography (via https://tolkiengateway.net/wiki/South_Gondor)",reason:"Separate neutral Harondor is settled by owner; later desertification and wars are not evidence of the same conditions in SA3429."},
  green:{mark:"source",source:"Tolkien, Unfinished Tales, History of Galadriel and Celeborn (read through https://tolkiengateway.net/wiki/Elves_of_Thranduil)",reason:"Oropher withdrew north in stages; the exact numbers, dates and southern boundary are not measured."},
+ refugees:{mark:"source",source:"Tolkien, Unfinished Tales, History of Galadriel and Celeborn; The Lord of the Rings, Appendix B, SA1697 (read through https://tolkiengateway.net/wiki/Sack_of_Eregion and https://tolkiengateway.net/wiki/Second_Age_1697); https://tolkiengateway.net/wiki/Eriador",reason:"Elrond escaped with the remnant of the Noldor of Eregion and established Imladris; others fled through Khazad-dûm toward Lórinand. Men and Elves joined him. No refugee headcounts or proportions."},
+ refugeeScenario:{mark:"guess",source:"refugees, recovery",reason:"Use only Eregion-origin cohorts inside Imladris and ruined Eregion as identifiable pool; illustrative survival 2.50/4.81, midpoint to 1, 1; Imladris share 1/4, 1/2, 3/4. English shock amplitude is not an Elven mortality measurement. Other survivors go to Lórinand, unlocated residual explicit; revise with quantitative or geographical evidence."},
  core:{mark:"derived",source:"recovery, settlers, realms",reason:"Analogical recovery scenarios: low 2.83/4.81, middle 1 (no unsupported net change), high 2.83/1.90. Not a measured Tolkien population or an extrapolated growth rate."},
  thin:{mark:"derived",source:"iceland, durness, highlands, grid",reason:"Cap carry-forward residents at 323 km² per hex times densities 50000/103000, 1208/570, 19/2.58998811 persons/km². Not a claim that all thin regions are identical; high may retain baseline. Map's thin designation is itself a reading."},
  carry:{mark:"guess",source:"BRIEF §3; territorial register",reason:"No revised evidence in LA1 scope: retain 1693 register diagnostic. Change only with later regional evidence; not an adopted 3429 census."},
@@ -24,6 +26,9 @@ const evidence={
 };
 const core=[2.83/4.81,1,2.83/1.90],forest=[1.90/4.81,2.83/4.81,1],density=[50000/103000,1208/570,19/2.58998811];
 const regionEvidence={
+ imladris:["guess","refugees, refugeeScenario, thin","Separate local Men (sparse cap) from Eregion Elven refugee scenario. Density cap applies to Men only; refugee enclave may exceed it."],
+ eregion:["guess","refugees, refugeeScenario, thin","Redistribute identified Eregion-origin Elves; remaining human-origin proxy sparse capped, with explicit residual."],
+ lorinand:["guess","refugees, refugeeScenario","Unchanged base plus conditional Eregion refugee share; not a measured refugee census."],
  arnor:["derived","core, forests, recovery","Core recovery factors, but Eryn Vorn/Dunlending origin proxy uses forest stress retention 1.90/4.81, 2.83/4.81, 1; not an exact forest boundary."],
  gondor:["derived","core","Existing mainland colony and local population can recover; no separate unknown Ship of the Faithful headcount added."],
  umbar:["derived","core","Older colonial and local population; same recovery envelope as Gondor and Arnor absent quantified differences."],
@@ -49,6 +54,22 @@ function scenario(b,i){
   if(dst){const named=group(id,id==="enedwaith"?"Dunlending ancestors":"Greenwood");const moved=Math.round(removed*named/prior);move(id,dst,moved,"relocation",id==="enedwaith"?"Conditional eastward migration to Dunland.":"Conditional northward withdrawal.")}
   target(id,prior-removed,"thin, residual","Unlocated part of sparse-settlement adjustment; not silently removed.");
  }
- return {p,ledger};
+ // Refugee population: source-group assignment is itself a territorial proxy, not proof of ethnicity.
+ const pool=["imladris","eregion"].map(id=>[id,group(id,"Eregion")]);
+ const menI=p.get("imladris")-pool[0][1],menE=p.get("eregion")-pool[1][1];
+ const keptI=cap("imladris",menI),keptE=cap("eregion",menE);
+ move("imladris",null,menI-keptI,"thin, residual","Sparse Men adjustment; no evidence of destination.");
+ move("eregion",null,menE-keptE,"thin, residual","Remaining human-origin proxy in ruined Eregion.");
+ const survival=[2.50/4.81,(1+2.50/4.81)/2,1][i],share=[.25,.50,.75][i];
+ let elves=0;
+ for(const [id,count] of pool){
+  const survivors=Math.round(count*survival),toI=Math.round(survivors*share),toL=survivors-toI;
+  move(id,null,count-survivors,"refugeeScenario, residual","Unlocated refugee balance, not asserted deaths.");
+  if(id!=="imladris")move(id,"imladris",toI,"refugeeScenario","Conditional Elrond remnant from Eregion.");
+  move(id,"lorinand",toL,"refugeeScenario","Conditional refuge through the Dwarf realm.");
+  elves+=toI;
+ }
+ if(p.get("imladris")!==keptI+elves||p.get("eregion")!==keptE)throw Error("refugee balance");
+ return {p,ledger,imladrisEthnicity:{elves,men:keptI,poolMicro:pool.reduce((a,[,v])=>a+v,0)}};
 }
 module.exports={keys,evidence,regionEvidence,scenario,U};
