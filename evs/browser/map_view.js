@@ -79,7 +79,7 @@ function create(canvas,onSelect,onViewport,onContext){
     const box={l:x-w/2,r:x+w/2,t:y-size*.65,b:y+size*.65};if(box.l<0||box.r>width||box.t<0||box.b>height||placed.some(b=>box.l<b.r&&box.r>b.l&&box.t<b.b&&box.b>b.t))return;placed.push(box);text(name,x,y,"center","#f8ebcb",size)};
    if(mode==="political"||mode==="diplomatic")for(const [name,q,r,n] of model.mapData.labels){if(n>=45||k>=6)label(M.shortName[name]??name,q,r,n>800?12:10)}
    else{
-    const principal=new Set(["Ered Luin","Misty Mountains","Ered Mithrin","Iron Hills","Ered Nimrais","Ephel Duath","Ered Lithui","Sea of Rhun","Sea of Nurn","Sea of Nurnen","Nenuial","Lake Evendim","Long Lake","Mt Doom","Dagorlad","Greenwood","Greenwood the Great","Mithlond","Lond Daer","Ost-in-Edhil","Gundabad","Barad-dûr","Rivendell","Umbar","Harnen"]);
+    const principal=new Set(["Ered Luin","Misty Mountains","Ered Mithrin","Iron Hills","Ered Nimrais","Ephel Duath","Ered Lithui","Sea of Rhun","Sea of Nurn","Sea of Nurnen","Nenuial","Lake Evendim","Long Lake","Mt Doom","Orodruin","Dagorlad","Greenwood","Greenwood the Great","Mithlond","Lond Daer","Ost-in-Edhil","Gundabad","Barad-dûr","Rivendell","Umbar","Harnen","Rohan","Minas Tirith","Shire","Angmar","Mirkwood"]);
     const named=new Set(model.s.sites.map(d=>model.siteName(d)));
     for(const [name,q,r,status] of [...model.hydro.points].sort((a,b)=>(b[3]==="campaign_objective")-(a[3]==="campaign_objective"))){if(k>=13&&(model.sitesAt.has(q+","+r)||named.has(name)))continue; /* the settlement label already names it */if(k>=9||principal.has(name)||status==="campaign_objective")label(name,q,r,10)}
     for(const [name,q,r,n] of model.mapData.labels)if(n>900)label(M.shortName[name]??name,q,r,11)

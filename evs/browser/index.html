@@ -3,7 +3,7 @@
 <title>EVS — War of the Elves and Sauron</title><link rel="stylesheet" href="strategic.css">
 </head><body class="campaign-shell">
 <header class="mast">
- <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v83m (P17)</div></div>
+ <div class="brand"><h1>War of the Elves and Sauron</h1><div class="subtle">Second Age grand campaign · EVS v83n (P17)</div></div>
  <div class="session"><div class="toolbar"><span id="saved-state" class="subtle" role="status"></span><button id="resume" class="primary" hidden>Continue saved campaign</button><button id="start" class="primary" disabled>New campaign</button><label class="button">Import save<input id="load" type="file" accept=".json,application/json" disabled></label><button id="save" disabled>Export save</button></div></div>
 </header>
 <section class="command" aria-label="Campaign controls">
@@ -21,6 +21,7 @@
  <section class="map-panel" id="map-panel" aria-label="Strategic map">
   <div class="map-top">
    <nav class="modes" aria-label="Map modes" id="modes"></nav>
+   <label class="later-names" title="Places and names from after the campaign's date, such as Rohan and Minas Tirith. Names with no known date are always shown."><input id="later-names" type="checkbox">Later names</label>
    <div class="search-panel map-search"><label for="search" class="sr">Find a faction, army, settlement or axial coordinates</label><input id="search" type="search" placeholder="Search map…" disabled autocomplete="off"><div id="results" class="results" aria-live="polite"></div></div>
   </div>
   <div class="map-wrap">

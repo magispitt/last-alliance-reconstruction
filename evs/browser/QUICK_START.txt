@@ -248,6 +248,10 @@ them go hungry.
 
 MAP: "Armies" shows who is where, "Realms" who owns what, "Supply" how full
 the depots are. The Diplomacy tab colours the map by relations.
+The names are those of the campaign's own year. Tick "Later names" above the map to
+add places and names from after it, such as Rohan and Minas Tirith. Names whose
+date Tolkien's texts don't give are always shown; searching for a place shows its
+date.
 
 SAVE: the campaign saves itself in this browser after every step. Next time,
 click "Continue saved campaign". Starting or importing another campaign keeps

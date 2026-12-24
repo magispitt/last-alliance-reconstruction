@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83m** — `evs/releases/EVS-v83m-offline.zip`
+**Current release: v83n** — `evs/releases/EVS-v83n-offline.zip`
+- sha256 `423fa3b960fd97013d3a13bcb074ed3c8af9f6952cce96d52bbaf694473a960b`
+- built from c909b92
+- In new campaigns the Númenórean relief of March 1700 numbers 26,133 instead of 9,733, by the same calculation as the other peoples. Saved campaigns keep theirs.
+- The map shows the names of the campaign's own year: Greenwood the Great, Amon Lanc and Orodruin in 1693. Tick Later names above the map for Rohan, Minas Tirith and the rest.
+- Searching for a place shows where the date of its name comes from, or that none is known.
+
+**Previous release: v83m** — `evs/releases/EVS-v83m-offline.zip`
 - sha256 `c49d6fd9145e5694e36b6df7102489c93142109249f9b3f55f88dbe54184e6d7`
 - built from 429cc83
 - Opening a save from March 1702 in the browser takes about 15 s instead of 35 s.

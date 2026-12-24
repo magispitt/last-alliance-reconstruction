@@ -402,6 +402,8 @@ function refresh(reset=false){
  details();legends();alerts();search();renderContext();controls()
 }
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
+// Names from after the campaign's date, off unless asked for; the choice is kept in this browser.
+{const box=el("later-names");try{box.checked=globalThis.localStorage?.getItem("evs-later-names")==="1"}catch{}M.showLater(box.checked);box.addEventListener("change",()=>{M.showLater(box.checked);try{globalThis.localStorage?.setItem("evs-later-names",box.checked?"1":"0")}catch{}model=null;refresh()})}
 for(const [m,label] of VIEWS){let b=button(label,()=>selectMapMode(m));b.setAttribute("aria-pressed",String(m===mode));el("modes").append(b)}mapViews();
 for(const key of Object.keys(workspaces))el("ws-"+key).addEventListener("click",()=>setWorkspace(key));
 el("ws-advanced").addEventListener("click",()=>{const on=!advanced;if(!on&&ADVANCED.includes(workspace))setWorkspace("command","command");showAdvanced(on);controls()});showAdvanced(advanced);

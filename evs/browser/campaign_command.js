@@ -63,13 +63,15 @@ function release(w,ids){
 }
 // An army that comes back from a merge takes up its place in the order it had been carrying out.
 function rejoin(w,operation,id){return edit(w,p=>{const o=by(p.operations,operation);if(o&&!o.members.some(m=>m.id===id)&&!p.operations.some(x=>!x.paused&&!o.paused&&x.members.some(m=>m.id===id)))o.members.push({id,owner:by(w.state.groups,id).owner})})}
+// A shortcut appears once its place bears a name; without the map module every one is offered.
+function shown(s,list){const now=root.EVSMapModel&&new Set(root.EVSMapModel.placesNow(s).filter(p=>p[3]==="campaign_objective").map(p=>p[1]+","+p[2]));return list.filter(p=>!now||now.has(p.id)).map(p=>({...p}))}
 let named=null;const namedOn=new WeakMap();
 function objectives(s){
- const costs=JSON.stringify(s.rules.terrainCost),was=namedOn.get(s.hexes);if(was?.costs===costs)return was.list.map(p=>({...p}));
+ const costs=JSON.stringify(s.rules.terrainCost),was=namedOn.get(s.hexes);if(was?.costs===costs)return shown(s,was.list);
  named??=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points.filter(p=>p[3]==="campaign_objective").map(([name,q,r])=>({name,id:q+","+r}));
  const ids=new Set(named.map(p=>p.id)),hex=new Map(s.hexes.filter(h=>ids.has(h.id)).map(h=>[h.id,h]));
  const list=named.filter(p=>hex.has(p.id)&&s.rules.terrainCost[hex.get(p.id).terrain]!=null);
- if(S().trustedImmutable(s.hexes))namedOn.set(s.hexes,{costs,list});return list.map(p=>({...p}))
+ if(S().trustedImmutable(s.hexes))namedOn.set(s.hexes,{costs,list});return shown(s,list)
 }
 function targetHex(s,o){return o.target.type==="group"?by(s.groups,o.target.id)?.hex:o.target.id}
 function participants(w,{kind="assemble",factions=[],center=null,radius=null}={}){

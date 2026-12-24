@@ -110,6 +110,7 @@
 .workspace-layout[data-map-hidden=true],.workspace-layout[data-dock-hidden=true]{grid-template-columns:minmax(0,1fr)}
 .workspace-layout .map-panel{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;border-radius:var(--radius)}
 .map-top{position:relative;background:#223235;border-bottom:1px solid var(--edge);display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 8px;z-index:2}
+.map-top .later-names{display:flex;gap:5px;align-items:center;font-size:12px;white-space:nowrap;cursor:pointer}
 .map-top .modes{flex:1 1 360px;padding:0;border:0;gap:3px}
 .map-top .modes button{flex:1 1 auto;font-size:12px;padding:5px 8px;min-height:34px;background:#283a3e}
 .map-top .modes button[aria-pressed=true]{background:#cbae78;color:#162528}
