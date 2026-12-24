@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83k** — `evs/releases/EVS-v83k-offline.zip`
+**Current release: v83l** — `evs/releases/EVS-v83l-offline.zip`
+- sha256 `e317dfbe6e0b3b6b4eac94804bf7bb534ce9477776ef82885ffb55f48363e119`
+- built from 0ef18e3
+- Suggested orders have the allies of a besieged fortress gather and march to its relief together, for every faction.
+- When a fortress cannot be relieved, or a depot is needed first, the suggestions say so and why.
+- Allies on a suggested attack reach the battle on the same day.
+
+**Previous release: v83k** — `evs/releases/EVS-v83k-offline.zip`
 - sha256 `61fd3ed5c55eb560f234d575daa5c47350d6deed9d5bd1c9db1da37a4c748e2e`
 - built from 7210787
 - Approving only "Gather" keeps the supply road on the list of suggestions.
