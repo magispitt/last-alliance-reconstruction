@@ -6,7 +6,8 @@ function manualSession(game){
  function apply(session,command,provider=()=>{throw Error("decision required")}){
   ok(command&&typeof command==="object"&&!Array.isArray(command),"command object required");
   const s=clone(session.state),decisions=[];
-  const ask=(kind,context)=>{let prompt={kind,context:clone(context)},answer=provider(clone(prompt),clone(s));ok(answer!==undefined,"missing answer for "+kind);decisions.push({prompt,answer:clone(answer)});return clone(answer)};
+  // One who answers from the prompt alone, as a replay does for every die, is not handed a copy of the whole game.
+  const ask=(kind,context)=>{let prompt={kind,context:clone(context)},answer=provider(clone(prompt),provider.length===1?undefined:clone(s));ok(answer!==undefined,"missing answer for "+kind);decisions.push({prompt,answer:clone(answer)});return clone(answer)};
   const choose=(kind,us,z)=>us.length===1?us[0].id:ask(kind,{zone:z,eligible:us});
   const boolean=(kind,context)=>{let b=ask(kind,context);ok(typeof b==="boolean","boolean decision required");return b};
   let result;

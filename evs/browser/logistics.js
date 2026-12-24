@@ -363,7 +363,7 @@ function adjust(w,o,g,p,x){
   let h=z.hex.get((q0.q+dq)+","+(q0.r+dr));if(!h||h.id===g.hex)continue;
   let cost=p.tree.ds.get(h.id),remaining=C.distance(h.id,p.stage);if(!cost||cost>limit||remaining>=startDist||p.z.contacts.has(h.id)||p.z.sieges.has(h.id)||!z.clear(g.owner,h.id))continue;
   let d=z.sites.get(h.id),eligible=d?z.friendly(g.owner,d.owner):z.canBuild(g.owner,h.owner)&&z.landClear(g.owner,h.id);if(!eligible)continue;
-  const others=sum(s.groups.filter(a=>a.id!==g.id&&a.hex===h.id),a=>z.gDem(a)*s.rules.monthDays),berth=others?Math.ceil(others/s.rules.edgeFreight):0;
+  const others=sum((z.groupsAt.get(h.id)??[]).filter(a=>a.id!==g.id),a=>z.gDem(a)*s.rules.monthDays),berth=others?Math.ceil(others/s.rules.edgeFreight):0;
   let path=p.tree.path(h.id);if(!path||path.length<2)continue;
   // The network can use each edge only once up to its remaining shared capacity.
   let local=d?.stock??0;
@@ -863,10 +863,16 @@ function observeCorridors(w,only=null){
 }
 
 function run(w,options={}){return withMemo(()=>runNow(w,options))}
-function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnContact=false,untilDay=null}={}){
+// trail: {} given to a whole month's run is filled in; given again with untilDay, for the same campaign and options, the
+// month up to that day is taken from it instead of being worked out a second time.
+function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnContact=false,untilDay=null,trail=null}={}){
  ok(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let cur=w,results=[],issues=[],x={remaining:Math.max(1,Math.min(1000,budget)),stopped:false,claims:new Map(),stopOnContact},start=w.state.events.length;
  const contactResult=(contact)=>({next:cur,commands:cur.state.events.length-start,results,issues:[...new Set(issues)],stop:true,stopReason:"Hostile contact at "+contact.hex+"; resolve battle before continuing",contact,risk:[]});
  if(stopOnContact){const contact=S().waiting(cur.state)[0];if(contact)return contactResult(contact)}
+ const assigned=()=>cur.state.groups.filter(g=>opFor(cur,g)?.autoLoad&&(!only||opFor(cur,g)?.id===only)).sort((a,b)=>priority(cur,opFor(cur,b).id)-priority(cur,opFor(cur,a).id)||a.id.localeCompare(b.id));
+ let cfg,r=null;const known=untilDay!==null&&trail?.days?.get(untilDay);
+ if(known){({x,cfg}=trail);x.remaining=known.hooks.remaining;x.stopped=known.hooks.stopped;x.claims=new Map(known.hooks.claims);results=[...known.hooks.results];issues=[...known.hooks.issues];r=C.stopAt(trail.days,untilDay,{stopOnContact})}
+ else{
  if(data(cur).enabled&&data(cur).fairRations!==false)cur=rationAllocation(cur,only,x,results,issues);
  if(policies&&!x.stopped)cur=replanCorridors(cur,only,results,issues);
  if(policies&&!x.stopped){for(let n of data(cur).networks??[]){if(n.activated)continue;let z=index(cur.state);if(n.lines.every(l=>l.legs.every(a=>z.sites.has(a.from)&&z.sites.has(a.to)))&&(n.marchStops??[]).every(h=>z.sites.has(h))){try{let old=new Set(data(cur).policies.map(a=>a.id));cur=activateNetwork(cur,n);let added=data(cur).policies.filter(a=>!old.has(a.id)),i=0;cur=edit(cur,p=>{let q=by(p.networks,n.id);q.activated=true;q.policyIds=n.lines.map(l=>l.legs.length?added[i++].id:null)});results.push("Activated recurring deliveries for "+n.id)}catch(e){issues.push(n.id+": "+e.message)}}}
@@ -881,8 +887,7 @@ function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnCont
    }
    if(rounds>24){x.stopped=true;issues.push(p.id+": shipment pass limit; preview again")}
   }}
- const cfg=data(cur);if(operations&&!x.stopped)cur=repairConstruction(cur,only,results,issues);if(operations&&!x.stopped)cur=splitLarge(cur,only,x,results,issues);
- const assigned=()=>cur.state.groups.filter(g=>opFor(cur,g)?.autoLoad&&(!only||opFor(cur,g)?.id===only)).sort((a,b)=>priority(cur,opFor(cur,b).id)-priority(cur,opFor(cur,a).id)||a.id.localeCompare(b.id));
+ cfg=data(cur);if(operations&&!x.stopped)cur=repairConstruction(cur,only,results,issues);if(operations&&!x.stopped)cur=splitLarge(cur,only,x,results,issues);
  const inArea=(w,o,id)=>{let g=by(w.state.groups,id),h=o.target?.type==="group"?by(w.state.groups,o.target.id)?.hex:o.target?.id;return !!g&&!!h&&C.distance(g.hex,h)<=o.radius};
  // First cover actual remaining monthly rations for every participating group,
  // then allow moving armies to fill travel reserves. Refills after movement
@@ -895,9 +900,11 @@ function runNow(w,{only=null,operations=true,policies=true,budget=120,stopOnCont
   if(cfg.enabled&&!x.stopped)cur=prepareRecruitment(cur,only,x,results,issues);
   const hooks=cfg.enabled?{priority:o=>priority(cur,o.id),members:(w,o)=>orderedMembers(w,o),recruitReady,onMarch:(w,o,id,p)=>recordAdmission(w,o,id,p),before:(w,o,id)=>{if(requiresInfrastructure(w,o)&&!x.deployments.get(o.id)?.ready)return w;let v=service(executeProject(w,o,id,x,results,issues),o,id,x,results,issues,true);if(data(v).projects?.some(j=>j.operation===o.id&&j.done<j.hexes.length)&&!projectedRisk(v).length)v=service(v,o,id,x,results,issues,false);return prepareInfrastructureLeg(v,o,id,x,results,issues)},after:(w,o,id)=>service(executeProject(w,o,id,x,results,issues),o,id,x,results,issues,true),adjust:(w,o,g,p)=>adjust(w,o,g,p,x),operation:(w,o,id)=>stageOperation(w,o,id,x,issues),stop:()=>x.stopped,managed:o=>o.autoLoad}:null;
   // A shared-calendar re-run starts from the same state: restore the run's counters and messages.
-  if(hooks){const snap={remaining:x.remaining,stopped:x.stopped,claims:new Map(x.claims)},r0=results.length,i0=issues.length;hooks.reset=()=>{x.remaining=snap.remaining;x.stopped=snap.stopped;x.claims=new Map(snap.claims);results.length=r0;issues.length=i0}}
-  let r=C.execute(cur,only,hooks,{stopOnContact,untilDay});cur=r.next;results.push(...r.results);issues.push(...r.issues);if(r.contact)return contactResult(r.contact);
- }
+  if(hooks){const snap={remaining:x.remaining,stopped:x.stopped,claims:new Map(x.claims)},r0=results.length,i0=issues.length;hooks.save=()=>({remaining:x.remaining,stopped:x.stopped,claims:new Map(x.claims),results:[...results],issues:[...issues]});hooks.reset=()=>{x.remaining=snap.remaining;x.stopped=snap.stopped;x.claims=new Map(snap.claims);results.length=r0;issues.length=i0}}
+  if(trail&&hooks&&untilDay===null)Object.assign(trail,{x,cfg,days:new Map()});
+  r=C.execute(cur,only,hooks,{stopOnContact,untilDay,trail:untilDay===null?trail?.days:null});
+ }}
+ if(r){cur=r.next;results.push(...r.results);issues.push(...r.issues);if(r.contact)return contactResult(r.contact)}
  if(cfg.enabled&&!x.stopped&&cfg.fairRations!==false)cur=rationAllocation(cur,only,x,results,issues);
  if(cfg.enabled&&!x.stopped)for(let minimum of (cfg.fairRations===false?[true,false]:[false])){if(!minimum&&projectedRisk(cur).length)break;for(let g of [...assigned(),...(minimum&&!only?cur.state.groups.filter(g=>!opFor(cur,g)):[])]){let o=opFor(cur,g);if(!minimum&&cfg.fairRations!==false&&(o&&requiresInfrastructure(cur,o)&&!x.deployments?.get(o.id)?.ready||(cfg.projects??[]).some(j=>j.group===g.id&&j.operation===o?.id&&j.done===j.hexes.length)))continue;cur=service(cur,o,g.id,x,results,issues,minimum);if(x.stopped)break}if(x.stopped)break}
  if(policies&&!x.stopped)cur=observeCorridors(cur,only);

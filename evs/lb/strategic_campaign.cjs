@@ -93,8 +93,9 @@ function journalFacts(events){
 function hasEventId(s,id){const n=orderNumber(id),meta=journalMeta.get(s.events);return n&&meta&&n>meta.maxOrder?false:s.events.some(e=>e.id===id)}
 function completeJournal(t,s){
  const prior=journalFacts(s.events);let {lastTurn,maxOrder}=prior;
- for(let i=s.events.length;i<t.events.length;i++){let e=t.events[i];ok(e.turn>=lastTurn&&e.turn<=t.turn&&txt(e.id)&&txt(e.reason),"bad strategic journal");lastTurn=e.turn;maxOrder=Math.max(maxOrder,orderNumber(e.id));deepFreeze(e)}
- Object.freeze(t.events);trustedFrozen.add(t.events);journalMeta.set(t.events,{lastTurn,maxOrder});
+ for(let i=replaying?replaying.count:s.events.length;i<t.events.length;i++){let e=t.events[i];ok(e.turn>=lastTurn&&e.turn<=t.turn&&txt(e.id)&&txt(e.reason),"bad strategic journal");lastTurn=e.turn;maxOrder=Math.max(maxOrder,orderNumber(e.id));deepFreeze(e)}
+ // What lightly() makes is thrown away, and freezing a list of thousands of orders for it takes time.
+ if(replaying)replaying.count=t.events.length;else{if(!light)Object.freeze(t.events);trustedFrozen.add(t.events)}journalMeta.set(t.events,{lastTurn,maxOrder});
 }
 function trustedImmutable(x){return !!x&&typeof x==="object"&&trustedFrozen.has(x)}
 // See lightly() in unified_roster.cjs. What comes out of it is not frozen or checked as a whole until keep() has done so.
@@ -161,44 +162,51 @@ function create(ledger,options){
 // no flat monthly cap; rules.edgeFreight is set to HAUL_CAP so every planner sees no edge limit.
 const TRAIN_POLICY="supply-trains-2026-12-20",METRES_PER_HEX=19312,HAUL_CAP=1e12;
 function haulLoss(t,quantity,hexes){return t.trains?.haulage?Math.floor(quantity*t.trains.lossPermillePer100km*hexes*t.trains.metresPerHex/1e8):0}
-let factNo=0;const trainMemo=new WeakMap(),trainShared=new WeakMap(),reached=new WeakMap();
+// The map as the trains see it: every hex with its open neighbours. That depends on the ground alone, never on who holds
+// it, so one campaign needs it once.
+const grounds=new WeakMap();let searchNo=0;
+function groundOf(s){
+ const kind=JSON.stringify([s.blocked,s.rules.terrainCost]),own=trustedFrozen.has(s.genesis);let by=own?grounds.get(s.genesis):null;const known=by?.get(kind);if(known)return known;
+ const cost=s.rules.terrainCost,at=new Map(s.hexes.map((h,i)=>[h.id,{id:h.id,i,q:h.q,r:h.r,open:cost[h.terrain]!=null,next:null,seen:0}])),shut=new Set(s.blocked.map(a=>[...a].sort().join("|")));
+ const next=x=>{if(x.next)return x.next;const a=[];if(x.open)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]]){const y=at.get(hexId(x.q+dq,x.r+dr));if(y?.open&&!shut.has([x.id,y.id].sort().join("|")))a.push(y)}return x.next=a};
+ const ground={at,next,key:"g"+(++factNo)};if(own){if(!by)grounds.set(s.genesis,by=new Map());by.set(kind,ground)}return ground}
+let factNo=0;const trainMemo=new WeakMap(),trainShared=new WeakMap(),reached=new WeakMap(),facts=new Map(),rightsOf=new WeakMap();
 function trainSources(s,g){
  const T=s.trains;if(!T||!T.rangeKm)return [];
  let known=trainMemo.get(s);if(!known){known=new Map();trainMemo.set(s,known)}const ask="#src|"+g.owner+"|"+g.hex,was=known.get(ask);if(was)return was.slice();
  const answer=trainSourcesNow(s,g,T);known.set(ask,answer);return answer.slice();
 }
 function trainSourcesNow(s,g,T){
- const reach=Math.floor(T.rangeKm*1000/T.metresPerHex);const hexIndex=ix(s.hexes),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+ const reach=Math.floor(T.rangeKm*1000/T.metresPerHex);
  // Hex searches depend only on the map, blocked edges, rights and hostile positions: memoised per state, with the
  // state's present formations, contacts and sieges indexed once (these scans dominated openings with many depots).
  const memo=trainMemo.get(s);
  let X=memo.get("#ctx");if(!X){const owners=new Map();for(const x of s.groups)if(present(s,x)){const a=owners.get(x.hex)??[];a.push(x.owner);owners.set(x.hex,a)}
   const sieged=new Set(s.sieges.filter(z=>z.status==="active").map(z=>z.site));
-  X={owners,sieged,siegeHexes:new Set([...sieged].map(id=>D(s,id).hex)),contactHexes:new Set(contacts(s).map(c=>c.hex)),blocked:new Set(s.blocked.map(a=>[...a].sort().join("|")))};memo.set("#ctx",X)}
+  X={owners,sieged,siegeHexes:new Set([...sieged].map(id=>D(s,id).hex)),contactHexes:new Set(contacts(s).map(c=>c.hex))};memo.set("#ctx",X)}
  // Trains in enemy land (T.enemyLand): a train may cross enemy-owned hexes where no enemy army stands and no
  // unbesieged enemy fortress or garrison holds the ground. Without it, trains never enter enemy land.
- const guarded=T.enemyLand?new Set(s.sites.filter(d=>hostile(s,g.owner,d.owner)&&(d.fort>0||defended(s,d))).map(d=>d.hex)):null;
- const blocked=X.blocked,mayCross=h=>access(s,g.owner,h,true)||!!guarded&&hostile(s,g.owner,h.owner);
+ const mayCross=h=>access(s,g.owner,h,true)||!!T.enemyLand&&hostile(s,g.owner,h.owner);
  // Where the trains cannot go in this state: enemy armies, sieges and held enemy ground.
- let shut=memo.get("#shut|"+g.owner);if(!shut){shut=new Set([...[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id),...X.siegeHexes,...(guarded??[])]);memo.set("#shut|"+g.owner,shut)}
- // Searches are shared between states with the same frozen map, relations, permissions and blocked edges. Armies move
- // all the time, but a search depends only on those that stand where it could come, so it is filed under just these.
+ let shut=memo.get("#shut|"+g.owner);if(!shut){shut=new Set([...[...X.owners].filter(([,os])=>os.some(o=>hostile(s,g.owner,o))).map(([id])=>id),...X.siegeHexes,...(T.enemyLand?s.sites.filter(d=>hostile(s,g.owner,d.owner)&&(d.fort>0||defended(s,d))).map(d=>d.hex):[])]);memo.set("#shut|"+g.owner,shut)}
+ // Searches are shared between states with the same frozen map and ground, and the same peoples through whose land these
+ // trains may pass and whose settlements they may use. Armies move all the time, but a search depends only on those that
+ // stand where it could come, so it is filed under just these.
  let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>12000){shared=new Map();trainShared.set(s.hexes,shared)}}
- // Those facts make a long text, so they are filed under a short number that stands for it.
- let sig=memo.get("#sig");if(sig===undefined){sig=JSON.stringify([s.relations,s.permissions,s.blocked]);if(shared){const k="#no|"+sig;sig=shared.get(k);if(sig===undefined){sig="n"+(++factNo);shared.set(k,sig)}}memo.set("#sig",sig)}
+ const kept=(key,make)=>{let v=memo.get(key);if(!v){v=make();memo.set(key,v)}return v};
+ // Which peoples these are is a long text, so it is filed under a short number that stands for it.
+ // They change only with a treaty, a war or a right of passage, so the answer is kept with the list of those rights.
+ const rights=kept("#rights|"+g.owner,()=>{const ground=kept("#ground",()=>groundOf(s)),granted=trustedFrozen.has(s.permissions),pacts=kept("#pacts",()=>JSON.stringify([s.relations,s.factions,!!T.enemyLand])),ask=ground.key+"|"+g.owner+"|"+pacts;
+  let by=granted?rightsOf.get(s.permissions):null;if(granted&&!by)rightsOf.set(s.permissions,by=new Map());const before=by?.get(ask);if(before)return before;
+  const cross=new Set([...s.factions,null].filter(o=>mayCross({owner:o}))),friends=new Set(s.factions.filter(o=>supplyFriend(s,g.owner,o))),text=ground.key+"|"+JSON.stringify([[...cross],[...friends]]);let sig=facts.get(text);if(!sig)facts.set(text,sig="n"+(++factNo));const r={ground,cross,friends,sig};by?.set(ask,r);return r}),{ground,cross,sig}=rights;
  const none=new Set(),unhindered=(from,limit)=>fromShared(g.owner+"|"+from+"|"+limit+"|"+sig,()=>bfsNow(from,limit,none)),bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;return kept(key,()=>{
   const free=unhindered(from,limit),near=[];for(const h of shut)if(h!==from&&free.has(h))near.push(h);
   return near.length?fromShared(key+"|"+sig+"|"+near.sort().join("|"),()=>bfsNow(from,limit,shut)):free})};
  const fromShared=(key,make)=>{let v=shared?.get(key);if(!v){v=make();shared?.set(key,v)}return v};
- // The neighbours a train could ever reach depend on the map alone, and which hexes let this owner through on the
- // same facts as the searches, so both are worked out once and shared with them.
- const kept=(key,make)=>{let v=memo.get(key);if(!v){v=make();memo.set(key,v)}return v};
- const next=kept("#next",()=>fromShared("#next|"+JSON.stringify([s.blocked,s.rules.terrainCost]),()=>new Map())),through=kept("#through|"+g.owner,()=>fromShared("#through|"+g.owner+"|"+sig,()=>new Map()));
- const around=id=>{let a=next.get(id);if(!a){const h=hexIndex.get(id);a=[];if(s.rules.terrainCost[h.terrain]!=null)for(const [dq,dr] of deltas){const x=hexIndex.get(hexId(h.q+dq,h.r+dr));if(x&&s.rules.terrainCost[x.terrain]!=null&&!blocked.has([id,x.id].sort().join("|")))a.push(x.id)}next.set(id,a)}return a};
- const passes=id=>{let v=through.get(id);if(v===undefined){v=mayCross(hexIndex.get(id));through.set(id,v)}return v};
- const bfsNow=(from,limit,shut)=>{const seen=new Map([[from,0]]),queue=[from];for(let i=0;i<queue.length;i++){const n=seen.get(queue[i]);if(n>=limit)continue;for(const x of around(queue[i]))if(!seen.has(x)&&!shut.has(x)&&passes(x)){seen.set(x,n+1);queue.push(x)}}return seen};
+ const bfsNow=(from,limit,shut)=>{const no=++searchNo,seen=new Map([[from,0]]),first=ground.at.get(from),queue=[first],far=[0];first.seen=no;
+  for(let i=0;i<queue.length;i++){const n=far[i];if(n>=limit)break;for(const x of ground.next(queue[i]))if(x.seen!==no){x.seen=no;if(!shut.has(x.id)&&cross.has(s.hexes[x.i].owner)){seen.set(x.id,n+1);queue.push(x);far.push(n+1)}}}return seen};
  // Same test as activeSite(s,d,d.owner), on the indexed state.
- const friends=kept("#friends|"+g.owner,()=>fromShared("#friends|"+g.owner+"|"+sig,()=>new Map())),friend=o=>{let v=friends.get(o);if(v===undefined){v=supplyFriend(s,g.owner,o);friends.set(o,v)}return v};
+ const friend=o=>rights.friends.has(o);
  const usable=d=>friend(d.owner)&&!X.contactHexes.has(d.hex)&&!X.sieged.has(d.id)&&!(X.owners.get(d.hex)??[]).some(o=>hostile(s,d.owner,o)),best=new Map();
  // The settlements this owner's trains may use in this state, by hex, in the order of the state's own list.
  // Two states with the same settlements open share one list, and with it what each search finds there.
@@ -209,7 +217,7 @@ function trainSourcesNow(s,g,T){
  // come. It is kept with the list of open settlements, so a month's orders do not work it out again after every step.
  let answers=null,ask="";if(shared&&T.haulage){
   let all=reached.get(open);if(!all)reached.set(open,all=new Map());const who=g.owner+"|"+sig+"|"+far;
-  const facing=kept("#facing|"+g.owner,()=>{const hs=s.sites.filter(d=>friend(d.owner)).map(d=>d.hex),u=fromShared("#land|"+who+"|"+hs.join("|"),()=>{const u=new Set();for(const h of hs)for(const x of unhindered(h,far).keys())u.add(x);return u});return [...shut].filter(h=>u.has(h)).sort().join(",")}),mine=unhindered(g.hex,far);
+  const facing=kept("#facing|"+g.owner,()=>{const hs=s.sites.filter(d=>friend(d.owner)).map(d=>d.hex),from=fromShared("#from|"+who+"|"+hs.join("|"),()=>hs.map(h=>unhindered(h,far)));return [...shut].filter(h=>from.some(m=>m.has(h))).sort().join(",")}),mine=unhindered(g.hex,far);
   ask=[who,g.hex,reach,s.rules.freightRange,T.lossPermillePer100km,T.metresPerHex,facing,open.has(g.hex)?"":[...shut].filter(h=>mine.has(h)).sort().join(",")].join("|");
   answers=all;const known=all.get(ask);if(known)return known;if(all.size>3000)all.clear()}
  for(const [d,n] of within(g.hex))if(n<=reach)best.set(d.id,n);
@@ -249,7 +257,11 @@ function frozenCopy(x){if(trustedFrozen.has(x))return x;const y=cp(x);deepFreeze
 // The historical journal is append-only. Share only copied, recursively frozen event objects; the array is always new and the input remains untouched.
 // The same copy as cp for plain data, without the text in between: entries that are undefined are left out.
 function plain(x){if(x===null||typeof x!=="object")return x;if(Array.isArray(x)){const a=new Array(x.length);for(let i=0;i<x.length;i++)a[i]=x[i]===undefined?null:plain(x[i]);return a}const o={};for(const k in x){const v=x[k];if(v!==undefined)o[k]=v!==null&&typeof v==="object"?plain(v):v}return o}
-function cloneForOrder(s,e){let t=plain({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)||e.kind==="depot"&&s.forwardDepots?frozenCopy(s.hexes).slice():frozenCopy(s.hexes);return t}
+// Opening a save goes through all its orders at once, and nobody ever sees the state between two of them. Then every order
+// works on the same groups, sites and order list instead of copying them all, thousands of times over. What comes out is
+// checked against the save, and if it differs the orders are gone through again with a copy for each (see journal()).
+let replaying=null;
+function cloneForOrder(s,e){let t=replaying?{...s}:plain({...s,genesis:null,hexes:null,roster:null,permissions:null,events:null});if(!replaying)t.events=journalMeta.has(s.events)?s.events.slice():s.events.map(frozenCopy);t.permissions=frozenCopy(s.permissions);t.genesis=frozenCopy(s.genesis);t.roster=frozenCopy(s.roster);t.hexes=["occupy","capture-site"].includes(e.kind)||e.kind==="depot"&&s.forwardDepots?frozenCopy(s.hexes).slice():frozenCopy(s.hexes);return t}
 // The hexes themselves are shared and frozen; one that changes hands is replaced in the order's own list.
 function changeHands(t,id,owner){const i=t.hexes.findIndex(h=>h.id===id);if(t.hexes[i].owner!==owner)t.hexes[i]={...t.hexes[i],owner}}
 // The roster a completed order holds was deep-copied by the roster engine inside this call, so no caller owns it yet: freeze it in place once
@@ -263,7 +275,7 @@ function sameHands(from,to){
 function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);
  // A map the order copied is its own too: keep the one before if no hex changed hands, otherwise freeze the new one,
  // so that the route and supply searches can go on sharing their work.
- if(t.hexes!==s.hexes&&!trustedFrozen.has(t.hexes)){if(trustedFrozen.has(s.hexes)&&t.hexes.length===s.hexes.length&&t.hexes.every((h,i)=>h===s.hexes[i]))t.hexes=s.hexes;else{const known=trustedFrozen.has(s.hexes)?sameHands(s.hexes,t.hexes):null;if(known?.map)t.hexes=known.map;else{deepFreeze(t.hexes);trustedFrozen.add(t.hexes);known?.keep(t.hexes)}}}
+ if(t.hexes!==s.hexes&&!trustedFrozen.has(t.hexes)){if(trustedFrozen.has(s.hexes)&&t.hexes.length===s.hexes.length&&t.hexes.every((h,i)=>h===s.hexes[i]))t.hexes=s.hexes;else{const known=trustedFrozen.has(s.hexes)?sameHands(s.hexes,t.hexes):null;if(known?.map)t.hexes=known.map;else{if(known){t.hexes.forEach((h,i)=>{if(h!==s.hexes[i])deepFreeze(h)});Object.freeze(t.hexes)}else deepFreeze(t.hexes);trustedFrozen.add(t.hexes);known?.keep(t.hexes)}}}
  if(t.roster!==s.roster&&light){for(const x of [t.roster,t.roster.lots,t.roster.cohorts])trustedFrozen.add(x);return t}if(t.roster!==s.roster&&!trustedFrozen.has(t.roster)){deepFreeze(t.roster);trustedFrozen.add(t.roster)}return t}
 // A resource-only transaction cannot change terrain, permissions, formations, calendar,
 // roster lots or engagements. Invariant checks on these fields are done at entry and exit;
@@ -700,22 +712,29 @@ function replay(ledger,refs,doc){
  ok(same(s,doc),"strategic journal/snapshot mismatch");return s
 }
 // P17 compact saves: rebuild the state from its genesis and event journal alone. The caller
-// checks the result against the save's own state signature.
-function journal(ledger,refs,genesis,events){
+// checks the result against the save's own state signature: fits(text of the state) says whether it is the one saved.
+// Not careful: one working copy for all orders, for a caller who checks the result and goes back to the careful way if
+// it does not fit. A careful second look starts from the beginning.
+function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  const doc={genesis,events},ledgerKey=JSON.stringify(ledger),refsKey=JSON.stringify(refs);
  let s=null,start=0;
- if(replayPrefix&&replayPrefix.ledgerKey===ledgerKey&&replayPrefix.refsKey===refsKey&&Array.isArray(doc.events)&&doc.events.length>=replayPrefix.count){
+ if(!(careful&&fits)&&replayPrefix&&replayPrefix.ledgerKey===ledgerKey&&replayPrefix.refsKey===refsKey&&Array.isArray(doc.events)&&doc.events.length>=replayPrefix.count){
   const prior=JSON.parse(replayPrefix.snapshot);
   if(same(prior.genesis,doc.genesis)&&prior.events.every((e,i)=>same(e,doc.events[i]))){s=prior;start=prior.events.length;validate(s)}
  }
  if(!s)s=create(ledger,doc.genesis);
- if(start<doc.events.length)s=lightly(()=>{let s1=s;for(let i=start;i<doc.events.length;){
-  if(resourceKind(doc.events[i].kind)){
-   const batch=[];while(i<doc.events.length&&batch.length<512&&resourceKind(doc.events[i].kind)){let {traversed,halted,...input}=doc.events[i++];batch.push(input)}s1=applyResourceBatch(s1,batch)
-  }else{let {traversed,halted,...input}=doc.events[i++];s1=apply(s1,ledger,refs,input)}
- }return s1});
- if(start<doc.events.length)keep(s);
- const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
+ const step=x=>{const {traversed,halted,...input}=x;return careful?input:plain(input)};
+ if(start<doc.events.length)s=lightly(()=>{let s1=careful?s:{...plain({...s,genesis:null,hexes:null,roster:null}),genesis:s.genesis,hexes:s.hexes,roster:s.roster},was=replaying;
+  if(!careful)replaying={count:s1.events.length};
+  try{for(let i=start;i<doc.events.length;){
+   if(resourceKind(doc.events[i].kind)){
+    const batch=[];while(i<doc.events.length&&batch.length<512&&resourceKind(doc.events[i].kind))batch.push(step(doc.events[i++]));s1=applyResourceBatch(s1,batch)
+   }else s1=apply(s1,ledger,refs,step(doc.events[i++]))}}finally{replaying=was}
+  if(!careful){const {genesis,hexes,roster,permissions,events:all,...rest}=s1;s1={...s1,...plain(rest)};Object.freeze(all);trustedFrozen.add(all)}
+  return s1});
+ if(start<doc.events.length){keep(s);Object.freeze(s.events)}
+ const snapshot=JSON.stringify(s);if(fits&&!fits(snapshot))return null;
+ replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
 module.exports={fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};

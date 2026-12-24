@@ -231,7 +231,8 @@ const joint=o=>o.suggested&&o.kind==="attack"&&o.radius===0&&o.target.type==="he
 const together=(s,a,b)=>a.id===b.id||a.target.id===b.target.id&&(hunts(a)&&hunts(b)&&a.members.every(x=>b.members.every(y=>rel(s,x.owner,y.owner)!=="hostile"))||joint(a)&&joint(b)&&a.members.every(x=>b.members.every(y=>rel(s,x.owner,y.owner)==="allied")));
 // An army on the march this month is not waited for: it could slip away while the others come up.
 function marching(s,id){for(let i=s.events.length-1;i>=0;i--){const e=s.events[i];if(e.kind==="end-month"||e.kind==="retreat"&&e.group===id)return false;if(e.kind==="march"&&e.group===id)return true}return false}
-function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,since=0}={}){
+// enough(state): asked after each army; once it says yes the pass may end, because its result will not be used.
+function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,since=0,enough=null}={}){
  assert(w.actor===null&&w.state.phase==="orders","Switch to referee in the orders phase");let current=w,results=[],issues=[],commands=0,contact=stopOnContact?S().waiting(w.state)[0]:null;
  // A force under one attack order, or hunting one enemy army, arrives together: when its first army meets the enemy at the objective, the others
  // that can reach the same hex by the same march day still do. Nobody else moves, and no later day is used.
@@ -256,6 +257,7 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
  operations: for(let o of data(w).operations.filter(o=>!o.paused&&(!only||o.id===only)).sort((a,b)=>(hooks?.priority(b)??0)-(hooks?.priority(a)??0)||(capOf?firstId(a).localeCompare(firstId(b)):0))){
   for(let m of (hooks?.members?hooks.members(current,o):o.members)){
    if(halt(o)){if(joining)continue operations;break operations}
+   if(enough?.(current.state))break operations;
    let s=current.state,a=by(o.kind==="mobilize"?s.sites:s.groups,m.id);if(!a||a.owner!==m.owner){issues.push(o.name+" · "+m.id+": participant missing or changed ownership");continue}
    if(o.kind==="mobilize"){
     if(by(o.completed,m.id))continue;
@@ -311,22 +313,26 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
 // on each march day every formation may march only up to that day (in priority order within the
 // day; equal priorities in formation-id order), so armies move side by side and meet where and when their timings bring them together,
 // not where the processing order put them. Unused march days stay available after a stop.
-function mayMeet(s,r){
+function mayMeet(s){
  // Hexes each formation held during the single pass: where it started and every hex it marched
  // through. Hostile formations whose hexes come within one hex of each other may have met at a
  // different time than the processing order suggests, so only then is the day-by-day replay run.
  const held=new Map(s.groups.filter(g=>S().present(s,g)).map(g=>[g.id,new Set([g.hex])])),moved=new Set();
- for(const e of r.events.slice(s.events.length)){const h=held.get(e.group);if(!h)continue;const xs=e.kind==="march"?e.traversed??[]:e.kind==="retreat"?[e.to]:[];if(xs.length)moved.add(e.group);for(const x of xs)h.add(x)}
- if(!moved.size)return false;const owner=new Map(s.groups.map(g=>[g.id,g.owner]));
- for(const a of moved)for(const [b,hb] of held){if(a===b||rel(s,owner.get(a),owner.get(b))!=="hostile")continue;
-  for(const x of held.get(a))for(const y of hb)if(distance(x,y)<=1)return true}
- return false;
+ const owner=new Map(s.groups.map(g=>[g.id,g.owner]));let read=s.events.length,met=false;
+ // Hexes are only ever added, so the answer can be asked for during the pass: a yes stays a yes.
+ return r=>{if(met)return true;const fresh=new Set();
+  for(;read<r.events.length;read++){const e=r.events[read],h=held.get(e.group);if(!h)continue;const xs=e.kind==="march"?e.traversed??[]:e.kind==="retreat"?[e.to]:[];if(xs.length){moved.add(e.group);fresh.add(e.group)}for(const x of xs)h.add(x)}
+  for(const a of fresh)for(const [b,hb] of held){if(a===b||rel(s,owner.get(a),owner.get(b))!=="hostile")continue;
+   for(const x of held.get(a))for(const y of hb)if(distance(x,y)<=1)return met=true}
+  return false};
 }
-function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,untilDay=null}={}){
+// trail: a Map to be filled with how things stood after each march day, so that the same month cut off at one of
+// those days (stopAt) need not be marched again.
+function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,untilDay=null,trail=null}={}){
  if(!chronology||S().waiting(w.state).length){const md=w.state.rules.monthDays;return executeOnce(w,only,hooks,{stopOnContact,since:Math.max(0,Math.min(md,(w.recon?.cursor??-1)-w.state.turn*md))})}
  // P11: untilDay stops every formation at that march day (an actionable sighting freezes the month there).
  const last=untilDay??w.state.rules.monthDays,md=w.state.rules.monthDays,since=Math.max(0,Math.min(md,(w.recon?.cursor??-1)-w.state.turn*md));
- if(untilDay===null){const first=executeOnce(w,only,hooks,{stopOnContact,since});if(!mayMeet(w.state,first.next.state))return {...first,calendar:{mode:"single pass",days:null,meeting:null}};hooks?.reset?.()}
+ if(untilDay===null){const meets=mayMeet(w.state),first=executeOnce(w,only,hooks,{stopOnContact,since,enough:meets});if(!meets(first.next.state))return {...first,calendar:{mode:"single pass",days:null,meeting:null}};hooks?.reset?.()}
  let cur=w,commands=0,results=[],issues=[],meeting=null,day=0;const marched=new Map();
  for(day=1;day<=last;day++){
   if(day<=since)continue;const r=executeOnce(cur,only,hooks,{stopOnContact,capOf:()=>day,since});commands+=r.commands;
@@ -334,10 +340,19 @@ function execute(w,only=null,hooks=null,{stopOnContact=false,chronology=true,unt
   for(const x of r.results)if(!/ — Marched /.test(x)&&!results.includes(x))results.push(x);{const key=x=>x.split(": ")[0],fresh=new Set(r.issues.map(key));issues=issues.filter(x=>!fresh.has(key(x)));for(const x of r.issues)if(!issues.includes(x))issues.push(x)}
   cur=r.next;const c=S().waiting(cur.state);if(c.length&&!meeting){meeting={day,hex:c[0].hex,groups:c[0].groups};if(stopOnContact)break}
   if(hooks?.stop?.())break;
+  trail?.set(day,{next:cur,commands,results:[...results],issues:[...issues],meeting,marched:new Map(marched),trainClaims,hooks:hooks?.save?.()});
  }
+ return monthMarched({next:cur,commands,results,issues,meeting,marched},{days:Math.min(day,last),stopOnContact,untilDay});
+}
+// The month of an earlier run (trail) as it would have been with untilDay set to that day.
+function stopAt(trail,day,{stopOnContact=false}={}){
+ const at=trail.get(day);trainClaims=at.trainClaims;
+ return monthMarched({...at,results:[...at.results],issues:[...at.issues]},{days:day,stopOnContact,untilDay:day});
+}
+function monthMarched({next,commands,results,issues,meeting,marched},{days,stopOnContact,untilDay}){
  for(const [id,m] of [...marched].sort((a,b)=>a[0].localeCompare(b[0])))results.push(id+" — Marched to "+m.hex+" (march day "+m.day+")");
  if(meeting)results.unshift("Shared calendar: "+meeting.groups.join(" and ")+" meet at "+meeting.hex+" on march day "+meeting.day+(stopOnContact?"; all formations stop at that day":""));
- const out={next:cur,commands,results,issues,calendar:{mode:"day by day",days:Math.min(day,last),meeting,...(untilDay!==null?{untilDay}:{})}};
+ const out={next,commands,results,issues,calendar:{mode:"day by day",days,meeting,...(untilDay!==null?{untilDay}:{})}};
  if(stopOnContact&&meeting)out.contact={hex:meeting.hex,groups:meeting.groups};return out;
 }
 function summary(r){return ["Campaign command · "+r.commands+" strategic order(s)",...r.results,...(r.issues.length?["","Requires attention / holds:",...r.issues]:[])].join("\n")}
@@ -345,5 +360,5 @@ function summary(r){return ["Campaign command · "+r.commands+" strategic order(
 function setAdvice(w,fn){return edit(w,p=>{const a=p.advice??{factions:[],skipped:[]};a.skipped=a.skipped.filter(x=>x.turn===w.state.turn||x.until>w.state.turn);fn(a);if(a.factions.length)p.advice=a;else delete p.advice})}
 // The endings of the war already shown (ending.js): {kind, turn, since}.
 function addEnding(w,x){return edit(w,p=>{p.endings=[...(p.endings??[]),x]})}
-root.EVSCommand=Object.freeze({rejoin,setAdvice,addEnding,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,summary,plan,distance,reserveCapacity,mobilization});
+root.EVSCommand=Object.freeze({rejoin,setAdvice,addEnding,kinds,labels,data,validate,createCoalition,add,pause,remove,release,objectives,participants,report,execute,stopAt,summary,plan,distance,reserveCapacity,mobilization});
 })(globalThis);

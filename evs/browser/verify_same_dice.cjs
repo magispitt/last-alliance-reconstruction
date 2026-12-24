@@ -1,0 +1,28 @@
+"use strict";
+// The quick ways of working (opening a save, cutting a month off at a sighting) give exactly what the slow ways give.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","diplomacy_ui.js","campaign_command.js","logistics.js","campaign_play.js","suggest_diplomacy.js","suggest.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,P=root.EVSPlay,L=root.EVSLogistics,G=root.EVSSuggest,{S,ledger,refs}=E.context();
+let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const names={army:id=>id,place:h=>h},note={evidence:"same-dice regression",reason:"same-dice regression"};
+let seed=5;Math.random=()=>(seed=seed*48271%2147483647)/2147483647;
+// A war of every faction on its suggested orders and proposals, always with the same dice. Every month as ordered, before it was played, is kept.
+let w=L.configure(E.open("p02f-v7"),{enabled:true,build:true});
+for(const o of [{kind:"campaign-dice",seed:5},{kind:"forward-depots",policy:"forward-depots-2026-12-23",enabled:true},{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,enemyLand:true}])w=E.order(w,{...o,...note});
+w=G.hand(w,G.offered(w),true);const months=[];
+for(let i=0;i<14&&!P.waiting(w).length;i++){const rows=G.list(w,names);if(rows.length)w=G.approveAll(w,names,rows).next;months.push(w);w=P.run(w,{maxMonths:1,allowShort:true,idleMonth:true}).next}
+const text=E.save(w),save=()=>JSON.parse(text);
+t("a save opens to the same campaign whether its orders are gone through quickly or carefully",()=>{
+ const {events}=save(),journal=o=>JSON.stringify(S.journal(ledger,refs,w.state.genesis,events,o));for(const k of ["march","freight","load"])assert.ok(events.some(e=>e.kind===k),k);
+ const whole=JSON.stringify(w.state);assert.equal(journal({careful:false}),whole);assert.equal(journal({careful:true}),whole);assert.equal(E.save(E.resume(text)),text)});
+t("a save that was changed is refused",()=>{
+ const change=f=>{const d=save();f(d);assert.throws(()=>E.resume(JSON.stringify(d)))};
+ change(d=>{d.events.pop()});change(d=>{d.events.find(e=>e.kind==="march").path.pop()});change(d=>{d.events.find(e=>e.quantity>1).quantity--});change(d=>{d.stateSig="0"+d.stateSig})});
+t("a campaign opened from a save goes on exactly as the one that was never closed",()=>{
+ const go=w=>E.save(P.run(w,{maxMonths:1,allowShort:true,idleMonth:true}).next);assert.equal(go(E.resume(E.save(months.at(-1)))),go(months.at(-1)))});
+t("a month cut off at any of its days is the same whether taken from the whole month or marched again",()=>{
+ const options={budget:120,stopOnContact:true};let days=0;
+ for(const m of months.slice(-4)){const trail={},whole=L.run(m,{...options,trail});assert.equal(JSON.stringify(whole),JSON.stringify(L.run(m,options)));
+  for(const day of [...trail.days?.keys()??[]].filter(d=>d%5===2).reverse()){days++;const cut=()=>JSON.stringify(L.run(m,{...options,untilDay:day,trail})),again=JSON.stringify(L.run(m,{...options,untilDay:day}));assert.equal(cut(),again);assert.equal(cut(),again)}}
+ assert.ok(days>=4,"days compared: "+days)});
+console.log(n+" same-dice checks passed");
