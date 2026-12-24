@@ -483,6 +483,11 @@ function encounterSummary(e){
 // Record the encounter (with an optional referee override and reason). A No battle result also steps
 // the side that avoids battle (the referee's choice, else the evasive side, else side 1) back to the nearest safe adjacent hex
 // and pauses its orders, so the two do not walk straight back into each other.
+// A side that slips away with nobody fit to fight does not get away whole: the strongest enemy army takes prisoners.
+function overrun(w,groups,others){
+ const s=w.state,SS=S(),n=id=>SS.fighters(s,by(s.groups,id)),to=others.slice().sort((a,b)=>n(b)-n(a)||a.localeCompare(b))[0];if(!to||!n(to)||groups.some(n))return w;
+ return E.order(w,{kind:"overrun",groups:groups.slice(),to,evidence:"Caught with nobody fit to fight",reason:"Caught with nobody fit to fight"});
+}
 function settleEncounter(w,hex,{override=null,reason="",back:chosen=null}={}){
  editable(w);const X=E.module("./encounter_matrix.cjs"),e=encounter(w,hex);
  if(override){assert(X.CLASSES[override.id??e.classification?.id]&&(override.system===undefined||override.system===null||X.SYSTEMS[override.system])&&(override.rearguardSide===undefined||[0,1].includes(override.rearguardSide)),"Unknown class, system or rearguard side");assert(typeof reason==="string"&&reason.trim().length>=3,"Give a reason for the override")}
@@ -492,6 +497,7 @@ function settleEncounter(w,hex,{override=null,reason="",back:chosen=null}={}){
  let next={...w,recon:{...e.recon,encounters:[...(e.recon.encounters??[]),record]}},moved=[];
  if(id==="no-battle"){
   const back=e.sides[chosen]??e.sides.find(x=>x.stance==="evasive")??e.sides[1];
+  next=overrun(next,back.groups,e.sides.find(x=>x!==back).groups);
   next=fallBack(next,back.groups,gid=>"No battle at "+hex+" (P12): "+gid+" steps back",moved);
  }
  return {next,record,summary:encounterSummary(e)+"\n"+(override?`Referee override: ${X.CLASSES[id].label}${system?" with "+system:""}. Reason: ${reason.trim()}`:`Recorded: ${X.CLASSES[id].label}${system?", "+system:""}.`)+(moved.length?"\nNo battle: "+moved.join("; ")+" (orders paused).":"")};

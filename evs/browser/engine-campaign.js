@@ -1380,6 +1380,8 @@ const siteLots=(s,id)=>lotsAt(s,sitePlace(id));
 const defended=(s,d)=>siteLots(s,d.id).some(l=>l.owner===d.owner&&l.status==="ready"&&!l.package&&["personnel","creature"].includes(C(s,l.cohortId).domain));
 function present(s,g){return groupLots(s,g.id).some(l=>aboard(l)&&l.status!=="captured")}
 function combatReady(s,g){return groupLots(s,g.id).some(l=>{let c=C(s,l.cohortId);return l.status==="ready"&&(c.domain==="personnel"&&!["crew","administrative","marauderCrew"].includes(c.kind)||c.domain==="creature"&&!["pairedMount","draft","mount"].includes(c.kind))})}
+// Nobody in this army can fight: no soldier ready, only wounded, scattered and unarmed people.
+const fighters=(s,g)=>sum(groupLots(s,g.id).filter(l=>{const c=C(s,l.cohortId);return l.status==="ready"&&(c.kind==="ordinary"||!!c.roleStockId)}),l=>l.quantity);
 function calendar(s){let x=s.genesis.calendarStart;if(!x)return null;let n=x.month-1+s.turn;return {year:x.year+Math.floor(n/12),month:n%12+1,era:x.era??"S.A."}}
 // Armies of one people alone in a hex are never in contact, so only shared hexes are looked at closely.
 function contacts(s){const owner=new Map(),shared=new Set();for(const g of s.groups){const o=owner.get(g.hex);if(o===undefined)owner.set(g.hex,g.owner);else if(o!==g.owner)shared.add(g.hex)}if(!shared.size)return [];
@@ -1872,6 +1874,21 @@ function applyOrder(s,ledger,refs,e){
  case "lift-siege":{
   live();let z=find(t.sieges,e.siege);ok(z?.status==="active"&&e.actor===z.attacker&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===D(t,z.site).hex),"invalid lift");z.status="lifted";break
  }
+ // Armies with nobody fit to fight, caught by an enemy (owner 2026-12-23, every faction): half their people and animals
+ // are taken before the rest get away, but no more people than the enemy has fit soldiers there to take them. Half is
+ // what stragglers and wounded lost at Betanzos and Talavera in 1809 (runs/caught-unfit/README.md). They are prisoners,
+ // who go home after a peace. Heroes get away.
+ case "overrun":{
+  live();ok(Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length&&txt(e.evidence),"name the armies that were caught");
+  const gs=e.groups.map(getG),to=getG(e.to),foes=t.groups.filter(x=>x.hex===to.hex&&gs.every(g=>hostile(t,g.owner,x.owner)));
+  ok(gs.every(g=>g.hex===to.hex&&present(t,g)&&!fighters(t,g))&&foes.includes(to)&&fighters(t,to),"only armies with nobody fit to fight are caught, by an enemy army on their hex that can fight");
+  const held=l=>sum(t.roster.plans.filter(p=>p.status==="pending"&&p.lotId===l.id),p=>p.quantity);
+  const lots=gs.flatMap(g=>groupLots(t,g.id)).filter(l=>["ready","regrouping","wounded"].includes(l.status)&&["personnel","creature"].includes(C(t,l.cohortId).domain)&&!["administrative","hero","magic"].includes(C(t,l.cohortId).kind)).map(l=>({l,n:l.quantity-held(l)}));
+  const people=sum(lots.filter(x=>C(t,x.l.cohortId).domain==="personnel"),x=>x.n),taken=Math.min(Math.floor(people/2),sum(foes,x=>fighters(t,x))),run=new Map(),moves=[];
+  // Counted along all people, then all animals, so that many small lots lose the same share as one large one.
+  if(taken)for(const {l,n} of lots){const k=C(t,l.cohortId).domain,was=run.get(k)??0,q=Math.floor((was+n)*taken/people)-Math.floor(was*taken/people);run.set(k,was+n);if(q)moves.push({lotId:l.id,quantity:q,custodian:to.owner})}
+  if(moves.length){const rid=key("strategy",e.id,seq);event("surrender",{moves,evidence:e.evidence});place(moves.map((m,i)=>({lotId:key(rid,i),quantity:m.quantity,place:groupPlace(to.id)})))}break
+ }
  case "surrender-site":{
   live();let g=getG(e.group),d=getD(e.site),z=t.sieges.find(z=>z.site===d.id&&z.status==="active");
   ok(g.hex===d.hex&&combatReady(t,g)&&hostile(t,g.owner,d.owner)&&(!d.fort||z?.attacker===g.owner)&&txt(e.evidence)&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===d.hex),"explicit local surrender requires cleared battle reservations");
@@ -2023,7 +2040,7 @@ function journal(ledger,refs,genesis,events){
  const snapshot=JSON.stringify(s);replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
