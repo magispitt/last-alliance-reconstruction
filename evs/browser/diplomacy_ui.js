@@ -104,7 +104,8 @@ function create(panel,hooks){
   const reasons=el("details",undefined,"dip-reasons"),picked=()=>checks.filter(c=>c.input.checked).length+(checked("coercion")?1:0),sum=el("summary"),title=()=>{sum.textContent="Reasons that change the odds"+(picked()?" ("+picked()+" chosen)":" (optional)")};reasons.append(sum);reasons.open=!!retained("reasonsOpen")||Object.keys(D.circumstances).some(k=>retained("circ:"+k))||!!retained("coercion");
   const grid=el("div",undefined,"dip-circumstances"),tick=(id,text,help,on)=>{let l=el("label"),c=el("input");c.type="checkbox";c.id=id;c.checked=!!on;l.title=help;c.setAttribute("aria-label",text+": "+help);l.append(c,el("span",text),el("small",help));grid.append(l);return c};
   fields.coercion=tick("dip-coercion","Threaten them (+1)","Always costs 1 goodwill. Needed for overwhelming force.",retained("coercion"));
-  for(const [k,n] of Object.entries(D.circumstances))checks.push({key:k,input:tick("dip-circ-"+k,k.replaceAll("-"," ").replace(/^./,x=>x.toUpperCase())+" ("+signed(n)+")",circumstancesHelp[k],retained("circ:"+k))});
+  // Distance is not held against an ally asked to join a war.
+  for(const [k,n] of Object.entries(D.circumstances))if(k!=="distant-war"||request!=="join-war"||status!=="allied")checks.push({key:k,input:tick("dip-circ-"+k,k.replaceAll("-"," ").replace(/^./,x=>x.toUpperCase())+" ("+signed(n)+")",circumstancesHelp[k],retained("circ:"+k))});
   reasons.append(el("p","Up to three, plus a threat.","subtle"),grid);body.append(reasons);
   outcomeBox=el("div",undefined,"dip-outcome");outcomeBox.setAttribute("role","status");body.append(outcomeBox);
   rollButton=btn("Roll the dice",roll,"primary big");rollButton.id="dip-roll";body.append(rollButton);

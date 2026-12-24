@@ -17,7 +17,7 @@ const POLICY=Object.freeze({
  neighbourHexes:50,   // lands this close count as neighbours who may be asked
  sharedHexes:15,      // an enemy this close to the neighbour's lands threatens it too
  callHexes:100,       // a people too weak to attack by itself finds one whose lands are this close to the enemy
- callChance:1/4,      // ... and may ask it into a distant war with this chance of a yes
+ callChance:1/4,      // ... and may ask it into that war with this chance of a yes
  minChance:1/3        // no proposal with a smaller chance of a yes, limited terms included
 });
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),pct=x=>Math.round(x*100)+"%";
@@ -71,10 +71,11 @@ function build(w,faction,{foes,guard,tooHard=()=>null,unhurried=()=>false,names,
   // Only the largest people that could tip that war is asked, or offers.
   const helper=weak=>s.factions.filter(x=>x!==weak&&rel(weak,x)!=="hostile"&&unhurried(x)&&suits(weak,x)).sort((x,y)=>yields(y)-yields(x)||x.localeCompare(y))[0];
   const best=helper(faction),spare=unhurried(faction);
+  // Distance is not held against an ally (owner's decision, 2026-12-23).
   for(const b of s.factions){if(b===faction)continue;
    const help=b===best?suits(faction,b):null,give=!help&&spare&&rel(faction,b)==="neutral"&&helper(b)===faction?suits(b,faction):null,{goal,far}=help??give??{};if(!goal)continue;
    const ally=rel(faction,b)==="allied";if(rel(faction,b)==="hostile"||help&&rel(b,goal.owner)!=="neutral")continue;
-   const x=offer(ally?"join-war":"alliance",b,ally?goal.owner:null,["shared-interest",...(give?["credible-protection"]:far<=POLICY.sharedHexes?["shared-threat"]:["distant-war"]),...betrayed(b)].slice(0,3),goal.owner,POLICY.callChance);if(!x)continue;
+   const x=offer(ally?"join-war":"alliance",b,ally?goal.owner:null,["shared-interest",...(give?["credible-protection"]:far<=POLICY.sharedHexes?["shared-threat"]:ally?[]:["distant-war"]),...betrayed(b)].slice(0,3),goal.owner,POLICY.callChance);if(!x)continue;
    x.why=give?b+" is on the same side, at war, and not strong enough to take "+names.place(goal.hex)+" from "+goal.owner+" by itself. "+faction+" is larger and has troops to spare. An ally can later join the war."
     :faction+" is not strong enough to take "+names.place(goal.hex)+" from "+goal.owner+" by itself. "+b+" is "+(ally?"an ally not yet in this war":"larger, on the same side, and has troops to spare")+"."+(ally?"":" An ally can later be asked to join the war.");
    if(help&&!ally)x.unless=b; // where that one follows its suggestions too, it makes the offer, with better odds
@@ -92,9 +93,9 @@ function build(w,faction,{foes,guard,tooHard=()=>null,unhurried=()=>false,names,
   if(b===faction||b===foe.owner||!released(s,b)||rel(faction,b)==="hostile"||rel(b,foe.owner)==="allied")continue;
   const at=lands(b).map(d=>d.hex);if(!at.length||[camp(faction),camp(b)].sort().join()==="evil,good")continue;
   const far=gap(own.length?own.map(d=>d.hex):lost.gone.map(d=>d.hex),at),ally=rel(faction,b)==="allied",fighting=rel(b,foe.owner)==="hostile";if(ally&&fighting||!ally&&far>POLICY.neighbourHexes)continue;
-  const close=gap(at,spots)<=POLICY.sharedHexes,why=[...(fighting?["shared-interest"]:[]),...(close||fighting?["shared-threat"]:["distant-war"]),...(ally&&close?["local-risk"]:[]),...betrayed(b)].slice(0,3);
+  const close=gap(at,spots)<=POLICY.sharedHexes,why=[...(fighting?["shared-interest"]:[]),...(close||fighting?["shared-threat"]:ally?[]:["distant-war"]),...(ally&&close?["local-risk"]:[]),...betrayed(b)].slice(0,3);
   const x=offer(ally?"join-war":"alliance",b,ally?foe.owner:null,why);if(!x)continue;
-  x.why=foe.text[0]+" "+b+(ally?" is an ally not yet in this war":fighting?" is also at war with "+foe.owner:" takes neither side")+(close&&!fighting?", and "+foe.owner+" is close to its lands too":!fighting&&!close?", but the war is far from its lands":"")+".";rows.push({x,far,ally});
+  x.why=foe.text[0]+" "+b+(ally?" is an ally not yet in this war":fighting?" is also at war with "+foe.owner:" takes neither side")+(close&&!fighting?", and "+foe.owner+" is close to its lands too":!fighting&&!close&&!ally?", but the war is far from its lands":"")+".";rows.push({x,far,ally});
  }
  const score=c=>c.yes*2+c.limited;rows.sort((a,b)=>b.ally-a.ally||score(b.x.chance)-score(a.x.chance)||a.far-b.far||a.x.b.localeCompare(b.x.b));
  return rows.length?finish(rows[0].x):[];

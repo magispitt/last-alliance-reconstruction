@@ -38,6 +38,10 @@ t("skipping hides it for six months, also after a save",()=>{
 t("an ally that stayed out is asked to join the war before any neighbour",()=>{
  const s=pressed.state,w=state(pressed,{relations:s.relations.map(r=>[r.a,r.b].includes("Khazad-dûm")&&[r.a,r.b].includes(M)?{...r,kind:"neutral"}:r)}),x=talk(w)[0];
  assert.deepEqual([x.request,x.b,x.opponent],["join-war","Khazad-dûm",M]);const a=dice(6,6,()=>G.approve(w,x,names));assert.equal(D.political(a.next.state,"Khazad-dûm",M),"hostile")});
+t("distance is not held against an ally asked to join a war",()=>{
+ const s=pressed.state,far="Iron Hills",w=state(pressed,{relations:[...s.relations.filter(r=>[r.a,r.b].every(f=>[A,M].includes(f))),{a:A,b:far,kind:"allied"}]}),x=talk(w)[0];
+ assert.deepEqual([x.request,x.b],["join-war",far]);assert.ok(!x.circumstances.includes("distant-war"));assert.doesNotMatch(x.why,/far from its lands/);
+ const T=root.EVSDiplomacy,odds=c=>T.calculate(w.state,A,far,"join-war",c,false,"dice",[4,4],null).total;assert.equal(odds(x.circumstances)-odds([...x.circumstances,"distant-war"]),1)});
 // Settlements in other hands, as a capture leaves them (test fixture, never saved).
 const take=(w,which,owner)=>{const hs=new Set(w.state.sites.filter(which).map(d=>d.hex));return state(w,{sites:w.state.sites.map(d=>hs.has(d.hex)?{...d,owner,production:0}:d),hexes:w.state.hexes.map(h=>hs.has(h.id)?{...h,owner}:h)})};
 const taken=take(on,d=>d.id===site.id,M);
