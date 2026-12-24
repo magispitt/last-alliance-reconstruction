@@ -62,7 +62,7 @@ function deployOpening(s,d){
  add(d.groups,"id","ready");add(d.fixed,"site","ready");add(d.reserves,"site","inactive");
  ok(used.every((n,i)=>n===d.refs[i][2]),"source lot not conserved");
 }
-const cohort=(s,id)=>s.cohorts.find(c=>c.id===id),lot=(s,id)=>s.lots.find(l=>l.id===id);
+const cohort=(s,id)=>s.cohorts.find(c=>c.id===id);
 function validate(s){
  ok(s?.schema==="EVS-unified-roster-v1"&&nat(s.day)&&txt(s.genesis?.assumption),"invalid persistent state");
  for(let a of [s.cohorts,s.lots,s.battles,s.plans,s.events])ok(Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>txt(x.id)),"invalid or duplicate identities");
@@ -96,9 +96,16 @@ function begin(s,e,kind){
  if(light){const t={...s,cohorts:s.cohorts.slice(),lots:s.lots.map(l=>({...l})),plans:s.plans.map(p=>({...p})),battles:FIGHTS.has(kind)?s.battles.map(b=>b.status==="reserved"?cp(b):b):s.battles.slice(),events:s.events.slice(),day:e.day};t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t}
  let t=cp({...s,events:[],cohorts:[],battles:[]});t.battles=s.battles.map(ownBattle);t.cohorts=s.cohorts.map(c=>deepFrozen(c)?c:cp(c));t.events=s.events.map(safeJournalEntry);t.day=e.day;t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t
 }
-function finish(t){t.lots=t.lots.filter(l=>l.quantity);if(!light)validate(t);return t}
-function add(t,l){ok(pos(l.quantity)&&!lot(t,l.id),"invalid/new lot identity");t.lots.push(l);return l}
-function held(s,id){return sum(s.plans.filter(p=>p.status==="pending"&&p.lotId===id),p=>p.quantity)}
+function finish(t){working.delete(t);t.lots=t.lots.filter(l=>l.quantity);if(!light)validate(t);return t}
+// The working copy of one step, by lot id and by what its pending recoveries hold. Late in a long war there are thousands
+// of both, and looking through them all for every lot moved made each month, and opening a save, slower and slower.
+// Only the steps below change a working copy: lots are added through add() alone, and plans through plan() and close().
+const working=new WeakMap();
+function index(t){let x=working.get(t);if(!x){x={lots:new Map(),held:new Map(),plans:new Map()};for(const l of t.lots)if(!x.lots.has(l.id))x.lots.set(l.id,l);for(const p of t.plans){if(!x.plans.has(p.id))x.plans.set(p.id,p);if(p.status==="pending")x.held.set(p.lotId,(x.held.get(p.lotId)??0)+p.quantity)}working.set(t,x)}return x}
+const lot=(t,id)=>index(t).lots.get(id),held=(t,id)=>index(t).held.get(id)??0;
+function add(t,l){const x=index(t);ok(pos(l.quantity)&&!x.lots.has(l.id),"invalid/new lot identity");t.lots.push(l);x.lots.set(l.id,l);return l}
+function plan(t,p){const x=index(t);t.plans.push(p);x.plans.set(p.id,p);x.held.set(p.lotId,(x.held.get(p.lotId)??0)+p.quantity)}
+function close(t,p,status){const x=index(t);p.status=status;x.held.set(p.lotId,x.held.get(p.lotId)-p.quantity)}
 function debit(t,l,n){ok(pos(n)&&n<=l.quantity-held(t,l.id),"lot unavailable or scheduled");l.quantity-=n}
 // Physical location is optional for the standalone roster. Strategic mode
 // uses this same property on every lot, not a parallel inventory.
@@ -142,7 +149,7 @@ function reserve(s,ledger,e){
  let picks=e.lotPicks?new Map():null;if(picks)e.lotPicks.forEach((p,i)=>{const x=picks.get(p.lotId);if(x){x.left+=p.quantity}else picks.set(p.lotId,{left:p.quantity,order:i})});
  // Canonical designation is strict: every named lot must exist, be ready in its owner's custody and hold
  // the whole named quantity; afterwards every named quantity must have been debited exactly.
- if(picks)for(const [id,p] of picks){const l=t.lots.find(l=>l.id===id);ok(l&&l.status==="ready"&&l.owner===l.custodian&&p.left<=l.quantity-held(t,id),"designated lot "+id+" is missing, not ready or smaller than the named quantity")}
+ if(picks)for(const [id,p] of picks){const l=lot(t,id);ok(l&&l.status==="ready"&&l.owner===l.custodian&&p.left<=l.quantity-held(t,id),"designated lot "+id+" is missing, not ready or smaller than the named quantity")}
  let overrides=e.owners??{},locations=e.locations??{},usedLocations=new Set(),usedOwners=new Set(),allocations=[];
  // A current muster attests exact selected physical package and rider pairing;
  // no stale per-battle readiness certificate is reusable.
@@ -222,7 +229,7 @@ function settle(s,e,refs){
   }lotsByComponent.set(c.id,out)
  }
  ok(Object.keys(custody).every(k=>used.has(k)),"unused capture custody");
- for(let p of doc.recoveryPlans.filter(p=>p.status==="pending")){let lid=lotsByComponent.get(p.componentId)?.[p.from];ok(lid&&p.due>=t.day,"invalid imported recovery");t.plans.push({id:key(b.id,p.id),lotId:lid,from:p.from,to:p.to,quantity:p.quantity,due:p.due,status:"pending",evidence:p.evidence,origin:b.id})}
+ for(let p of doc.recoveryPlans.filter(p=>p.status==="pending")){let lid=lotsByComponent.get(p.componentId)?.[p.from];ok(lid&&p.due>=t.day,"invalid imported recovery");plan(t,{id:key(b.id,p.id),lotId:lid,from:p.from,to:p.to,quantity:p.quantity,due:p.due,status:"pending",evidence:p.evidence,origin:b.id})}
  b.status="settled";b.closedDay=e.day;b.settlement=cp(doc);return finish(t)
 }
 const transitions={ready:["inactive","regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed"],inactive:["dead","destroyed","damaged","missing"],regrouping:["ready","wounded","captured","missing","disabled","dead"],wounded:["regrouping","missing","disabled","dead"],captured:["regrouping","wounded","damaged","ready","disabled","dead","destroyed"],missing:["regrouping","wounded","captured","damaged","ready","disabled","dead","destroyed"],unassessed:["ready","regrouping","wounded","captured","missing","disabled","dead","damaged","destroyed"],disabled:["dead"],damaged:["ready","destroyed","captured","missing"],dead:[],destroyed:[]};
@@ -239,12 +246,12 @@ function move(s,e){
 }
 function schedule(s,e){
  let t=begin(s,e,"schedule");ok(Array.isArray(e.plans)&&e.plans.length,"recovery plans required");
- for(let p of e.plans){let l=lot(t,p.lotId);ok(l&&txt(p.id)&&!t.plans.some(x=>x.id===p.id)&&pos(p.quantity)&&p.quantity<=l.quantity-held(t,l.id)&&nat(p.due)&&p.due>=t.day&&txt(p.evidence)&&({wounded:"regrouping",regrouping:"ready",damaged:"ready"})[l.status]===p.to,"invalid recovery plan");t.plans.push({...cp(p),from:l.status,status:"pending",origin:e.id})}return finish(t)
+ for(let p of e.plans){let l=lot(t,p.lotId);ok(l&&txt(p.id)&&!index(t).plans.has(p.id)&&pos(p.quantity)&&p.quantity<=l.quantity-held(t,l.id)&&nat(p.due)&&p.due>=t.day&&txt(p.evidence)&&({wounded:"regrouping",regrouping:"ready",damaged:"ready"})[l.status]===p.to,"invalid recovery plan");plan(t,{...cp(p),from:l.status,status:"pending",origin:e.id})}return finish(t)
 }
-function cancelPlan(s,e){let t=begin(s,e,"cancel-plan"),p=t.plans.find(p=>p.id===e.planId);ok(p?.status==="pending","pending plan required");p.status="cancelled";return finish(t)}
+function cancelPlan(s,e){let t=begin(s,e,"cancel-plan"),p=t.plans.find(p=>p.id===e.planId);ok(p?.status==="pending","pending plan required");close(t,p,"cancelled");return finish(t)}
 function advance(s,e){
  let t=begin(s,e,"advance");
- for(let p of t.plans.filter(p=>p.status==="pending"&&p.due<=t.day).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id))){let l=lot(t,p.lotId);ok(l&&l.status===p.from,"recovery cohort unavailable");p.status="applied";p.appliedDay=p.due;debit(t,l,p.quantity);add(t,{...l,id:key("recovery",p.id),status:p.to,quantity:p.quantity,origin:e.id})}return finish(t)
+ for(let p of t.plans.filter(p=>p.status==="pending"&&p.due<=t.day).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id))){let l=lot(t,p.lotId);ok(l&&l.status===p.from,"recovery cohort unavailable");close(t,p,"applied");p.appliedDay=p.due;debit(t,l,p.quantity);add(t,{...l,id:key("recovery",p.id),status:p.to,quantity:p.quantity,origin:e.id})}return finish(t)
 }
 // Battles and recoveries leave people of one kind, in one place and in the same state, spread over many small lots. This
 // joins them into one lot, so that a long war does not grow slower and its save larger for nothing. Only people and things

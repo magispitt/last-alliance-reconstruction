@@ -49,4 +49,10 @@ t("an army without the food to get there is not told to attack",()=>{
 t("a campaign with more than 500 unfinished depots can be loaded again",()=>{
  const building=base.state.hexes.slice(0,600).map(h=>({hex:h.id,group:a,owner:M,capacity:100000,need:30,days:1,startTurn:0,lastTurn:0,fromDay:0})),w={...base,logistics:{...base.logistics,building}};
  assert.equal(E.resume(E.save(w)).logistics.building.length,600)});
+t("a very long war never fills the list of orders: old suggested orders that are over go, all others stay",()=>{
+ const over=(n,x)=>({id:"op-"+n,name:"Old march "+n,kind:"reinforce",members:[{id:a,owner:M}],paused:true,autoLoad:true,createdTurn:0,suggested:true,target:{type:"hex",id:CITY},radius:0,...x});
+ const list=Array.from({length:499},(_,i)=>over(i+1));list[3]=over(4,{suggested:undefined});list[7]=over(8,{createdTurn:35});
+ const late={...base,state:{...base.state,turn:40},command:{...C.data(base),operations:list}},march={kind:"reinforce",name:"New march",ids:[west],target:{type:"hex",id:CITY},radius:0,suggested:true};
+ const w=C.add(late,march);assert.deepEqual(C.data(w).operations.map(o=>o.name),["Old march 4","Old march 8","New march"]);assert.equal(C.data(late).operations.length,499);
+ const short={...late,command:{...late.command,operations:list.slice(0,200)}};assert.equal(C.data(C.add(short,march)).operations.length,201)});
 console.log(n+" long-war checks passed");
