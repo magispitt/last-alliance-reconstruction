@@ -64,15 +64,20 @@ function nameDate(name){
  return [!step?"no date known for this name":step[0]===null?"an older name, year unknown"+cite(step[2]):"name from "+about(step[2])+inWords(step[0])+cite(step[2]),
   ...ends.map(([y,what,source],i)=>(i?"":"in canon ")+what+" "+about(source)+inWords(y)+cite(source))].join("; ")
 }
-let later=false;const pointsMemo=new Map();
-// Names from after the campaign's date are left out unless the player asks for them.
-function showLater(on){later=!!on}
+let chosen=null;const pointsMemo=new Map(),LAST=TA(3021);
+// The map shows the names of the campaign's own year, or of another year the player asks for: null goes back.
+function namesOf(year){chosen=year}
+// "S.A. 3429", "TA 3018" or "3018 t.a."; a bare number is a year of the Second Age. Null when it is no such year.
+function readYear(text){
+ const m=/^(?:([st])\.? ?a\.?)? ?(\d{1,4}) ?(?:([st])\.? ?a\.?)?$/i.exec(text.trim());if(!m||m[1]&&m[3])return null;
+ const n=Number(m[2]),third=(m[1]??m[3]??"s").toLowerCase()==="t",year=third?TA(n):n;return n>=1&&(third?year<=LAST:n<=3441)?year:null
+}
 function places(year){
- const all=referenceData().hydro?.points??[];if(later)return all;
+ const all=referenceData().hydro?.points??[];
  if(!pointsMemo.has(year))pointsMemo.set(year,all.map(([name,...x])=>[nameIn(name,year),...x]).filter(x=>x[0]!==null));return pointsMemo.get(year)
 }
 // The named places of a campaign at its present date, [name, q, r, status], as the map shows them.
-const yearOf=s=>absolute(root.EVS.context().S.calendar(s)),placesNow=s=>places(yearOf(s));
+const yearOf=s=>absolute(root.EVS.context().S.calendar(s)),namesYear=s=>chosen??yearOf(s),placesNow=s=>places(namesYear(s));
 let recovered=null,hydro=null;
 function referenceData(){
  if(!recovered&&root.EVS){const source=root.EVS.context().source;recovered=JSON.parse(source("v63a_recovered_map.json"));hydro=JSON.parse(source("v63a_recovered_hydrography.json"));const named=hydro.points.map(([n,...x])=>[placeNames[n]??n,...x]),goals=new Set(named.filter(x=>x[3]==="campaign_objective").map(x=>x[0]));hydro.points=named.filter(x=>x[3]==="campaign_objective"||!goals.has(x[0]))}
@@ -169,7 +174,7 @@ function make(w,S){
   stats.set(place,a);return a
  }
  const restored=["v42-restored-v63a","v42-restored-v63b","v42-restored-v64a"].includes(s.genesis.geographyRevision);
- const {recovered,hydro:register}=referenceData(),calendar=S.calendar(s),hydro=register&&{...register,points:places(absolute(calendar))};
+ const {recovered,hydro:register}=referenceData(),calendar=S.calendar(s),hydro=register&&{...register,points:placesNow(s)};
  const xy=[...hexes.values()].filter(h=>h.terrain!=="outside"),xs=xy.map(h=>h.x),ys=xy.map(h=>h.y);
  const bounds={minX:Math.min(...xs)-1,maxX:Math.max(...xs)+1,minY:Math.min(...ys)-SQ/2,maxY:Math.max(...ys)+SQ/2};
  const factionIndex=new Map(s.factions.map(f=>[f,{name:f,hexes:owners.get(f)??0,sites:[],groups:[],ready:0,inactive:0}]));
@@ -199,7 +204,7 @@ function armyNames(s){
 function siteName(s,d){
  const who=shortName[d.owner]??d.owner,raw=d.name??d.id;
  if(/ conditional reserve proxy$/.test(raw))return raw.replace(/ conditional reserve proxy$/," outpost");
- if(/ landing proxy$/.test(raw)){const at=raw.replace(/ landing proxy$/,"");return (later?at:nameIn(at,yearOf(s))??at)+" landing"}
+ if(/ landing proxy$/.test(raw)){const at=raw.replace(/ landing proxy$/,"");return (nameIn(at,namesYear(s))??at)+" landing"}
  if(/ home-\d+$/.test(raw)){
   const at=x=>{const [q,r]=x.hex.split(",").map(Number);return [q*1.5,(r+q/2)*Math.sqrt(3)]},from=raw.replace(/ home-\d+$/,""),all=s.sites.filter(x=>(x.name??"").replace(/ home-\d+$/,"")===from&&x.name!==from),here=at(d);
   const people=shortName[from]??from;if(all.length<2)return people+" main depot";
@@ -253,5 +258,5 @@ function selected(m,sel){
 }
 // A people as the reports and the map call it, and the verb that goes with that name: "Rhûn holds", "Mountain Men hold".
 const realm=f=>shortName[f]??f,verb=(f,one,many)=>/(s|[Mm]en)$/.test(realm(f))?many:one;
-root.EVSMapModel=Object.freeze({realm,verb,fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected,armyNames,showLater,placesNow,nameIn,nameDate,dated:Object.keys(DATED),ended:Object.keys(ENDS)});
+root.EVSMapModel=Object.freeze({realm,verb,fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected,armyNames,namesOf,readYear,inWords,yearOf,placesNow,nameIn,nameDate,dated:Object.keys(DATED),ended:Object.keys(ENDS)});
 })(globalThis);
