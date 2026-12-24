@@ -1445,6 +1445,10 @@ const hexId=(q,r)=>q+","+r,dist=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b
 const indexes=new WeakMap(),places=new WeakMap(),verifiedHexes=new WeakMap(),verifiedPermissions=new WeakMap(),verifiedRosters=new WeakSet();
 function ix(a){if(!trustedFrozen.has(a))return new Map(a.map(x=>[x.id,x]));let m=indexes.get(a);if(!m){m=new Map(a.map(x=>[x.id,x]));indexes.set(a,m)}return m}
 const find=(a,id)=>trustedFrozen.has(a)?ix(a).get(id):a.find(x=>x.id===id),H=(s,id)=>find(s.hexes,id),G=(s,id)=>find(s.groups,id),D=(s,id)=>find(s.sites,id),C=(s,id)=>find(s.roster.cohorts,id),L=(s,id)=>find(s.roster.lots,id);
+// Work remembered for the latest few maps or states only. In a long war every town that changes hands makes a new map, and
+// Undo keeps many states: remembering the searches of all of them would fill the browser's memory.
+function recent(most){const m=new Map();return {get(k){const v=m.get(k);if(v!==undefined){m.delete(k);m.set(k,v)}return v},set(k,v){m.delete(k);m.set(k,v);if(m.size>most)m.delete(m.keys().next().value)},delete:k=>m.delete(k)}}
+const RECENT_MAPS=2,RECENT_STATES=8;
 const groupPlace=id=>"group:"+id,sitePlace=id=>"site:"+id,fieldPlace=id=>"field:"+id;
 function screenMap(csv){
  let rows=csv.trim().split(/\r?\n/);ok(rows.shift()==="column,row,terrain","unexpected terrain screen header");
@@ -1604,7 +1608,7 @@ function groundOf(s){
  const cost=s.rules.terrainCost,at=new Map(s.hexes.map((h,i)=>[h.id,{id:h.id,i,q:h.q,r:h.r,open:cost[h.terrain]!=null,next:null,seen:0}])),shut=new Set(s.blocked.map(a=>[...a].sort().join("|")));
  const next=x=>{if(x.next)return x.next;const a=[];if(x.open)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]]){const y=at.get(hexId(x.q+dq,x.r+dr));if(y?.open&&!shut.has([x.id,y.id].sort().join("|")))a.push(y)}return x.next=a};
  const ground={at,next,key:"g"+(++factNo)};if(own){if(!by)grounds.set(s.genesis,by=new Map());by.set(kind,ground)}return ground}
-let factNo=0;const trainMemo=new WeakMap(),trainShared=new WeakMap(),reached=new WeakMap(),facts=new Map(),rightsOf=new WeakMap();
+let factNo=0;const trainMemo=recent(RECENT_STATES),trainShared=recent(RECENT_MAPS),reached=new WeakMap(),facts=new Map(),rightsOf=new WeakMap();
 function trainSources(s,g){
  const T=s.trains;if(!T||!T.rangeKm)return [];
  let known=trainMemo.get(s);if(!known){known=new Map();trainMemo.set(s,known)}const ask="#src|"+g.owner+"|"+g.hex,was=known.get(ask);if(was)return was.slice();
@@ -1702,10 +1706,10 @@ function changeHands(t,id,owner){const i=t.hexes.findIndex(h=>h.id===id);if(t.he
 // rather than deep-copying it again at the start of every later order (that repeated copy made long journal replays quadratic).
 // The same change of hands on the same map gives the same map: forecasts found the same depots again and again, and every
 // new map would start the route and supply searches afresh.
-const handed=new WeakMap();
+const handed=recent(RECENT_MAPS);
 function sameHands(from,to){
  if(from.length!==to.length)return null;const moved=[];for(let i=0;i<to.length;i++)if(to[i]!==from[i]){const {owner:a,...x}=from[i],{owner:b,...y}=to[i];if(JSON.stringify(x)!==JSON.stringify(y))return null;moved.push([i,b])}
- let m=handed.get(from);if(!m){m=new Map();handed.set(from,m)}const k=JSON.stringify(moved);return {map:m.get(k)??null,keep:v=>{if(m.size>200)m.clear();m.set(k,v)}}}
+ let m=handed.get(from);if(!m){m=new Map();handed.set(from,m)}const k=JSON.stringify(moved);return {map:m.get(k)??null,keep:v=>{if(m.size>=24)m.clear();m.set(k,v)}}}
 function apply(s,ledger,refs,e){if(resourceKind(e.kind))return applyResourceBatch(s,[e]);const t=applyOrder(s,ledger,refs,e);
  // A map the order copied is its own too: keep the one before if no hex changed hands, otherwise freeze the new one,
  // so that the route and supply searches can go on sharing their work.
@@ -2171,7 +2175,7 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={recent,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
