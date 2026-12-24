@@ -248,5 +248,5 @@ function open({config,transcript=null,label,name=()=>null,men=()=>null,engine,sa
  doc.addEventListener?.("keydown",keys);doc.body.append(shell);draw();
  return {st,shell,draw,order,pick,all,answer,begin,end,options:()=>options,close:leave};
 }
-root.EVSLBBoard=Object.freeze({open,reach});
+root.EVSLBBoard=Object.freeze({open,reach,words:Object.freeze({TYPES,GRADES,ABILITY,GROUND})});
 })(globalThis);
