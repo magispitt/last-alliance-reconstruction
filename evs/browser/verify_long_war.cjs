@@ -55,4 +55,10 @@ t("a very long war never fills the list of orders: old suggested orders that are
  const late={...base,state:{...base.state,turn:40},command:{...C.data(base),operations:list}},march={kind:"reinforce",name:"New march",ids:[west],target:{type:"hex",id:CITY},radius:0,suggested:true};
  const w=C.add(late,march);assert.deepEqual(C.data(w).operations.map(o=>o.name),["Old march 4","Old march 8","New march"]);assert.equal(C.data(late).operations.length,499);
  const short={...late,command:{...late.command,operations:list.slice(0,200)}};assert.equal(C.data(C.add(short,march)).operations.length,201)});
+t("a run that rests now and then, so that the page can show the month, ends exactly as one that never rests",()=>{
+ const ready=G.approveAll(on,names,list(on)).next,others=o=>o===M,watch=()=>{let asked=0;return cur=>{asked++;return cur.state.turn>=5?{kind:"suggestion",text:"asked "+asked}:null}};
+ for(const at of [base,ready]){const opts={maxMonths:4,idleMonth:true,watchFood:true,others},whole=P.run(at,{...opts,pause:watch()}),pause=watch(),months=[];
+  let r={next:at,months:0},rests=0;do{r=P.run(r.next,{...opts,maxMonths:4-months.length,pause,restAfter:0,carry:r.carry??null});months.push(...r.monthly.filter(x=>x.advanced));if(r.event.kind==="rest")rests++}while(r.event.kind==="rest"&&rests<20);
+  assert.equal(E.save(r.next),E.save(whole.next));assert.equal(r.event.kind,whole.event.kind);if(whole.event.kind!=="limit")assert.equal(r.event.text,whole.event.text);
+  assert.equal(months.length,whole.months);assert.ok(rests>=whole.months-1&&rests>0)}});
 console.log(n+" long-war checks passed");
