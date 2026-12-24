@@ -143,7 +143,7 @@ function stepDraft(d,action,refs){
  switch(action.kind){
  case "pack":ok(f.scopes.find(x=>x.id===action.scope)?.status==="open","scope closed");t.rosters[action.scope]=P.pack(m,action.scope,refs,action.plan);break;
  // The table scenario a War of the Ring game is played by. It changes nothing in the campaign.
- case "scenario":{const x=action.scenario;ok(f.scopes.some(y=>y.id==="main"&&y.system==="WotR"&&y.status==="open")&&x&&/^[a-z-]{1,40}$/.test(x.id)&&/^[a-z-]{1,40}$/.test(x.deploy)&&[0,1].includes(x.a)&&Object.keys(x).length===3,"invalid War of the Ring scenario");t.scenario=cp(x);break}
+ case "scenario":{const x=action.scenario;ok(f.scopes.some(y=>y.id==="main"&&y.system==="WotR"&&y.status==="open")&&x&&/^[a-z-]{1,40}$/.test(x.id)&&/^[a-z-]{1,40}$/.test(x.deploy)&&Object.keys(x).length===2,"invalid War of the Ring scenario");t.scenario=cp(x);break}
  case "transcript":{ok(f.scopes[0].system==="LB"&&f.scopes[0].status==="open"&&same(action.document.config,m.config),"wrong or closed tactical scenario");let {M}=tactical(m.config);t.transcript=M.exportSession(M.replay(action.document));break}
  case "tabletop":ok(t.rosters[action.scope],"pack roster first");t.fates=F.recordTabletop(f,t.rosters[action.scope],e);break;
  case "LB":ok(t.transcript,"play/import tactical transcript first");t.fates=F.recordLB(f,t.transcript,e);break;
