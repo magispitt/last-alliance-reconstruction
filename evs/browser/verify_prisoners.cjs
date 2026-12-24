@@ -27,4 +27,21 @@ t("a realm without a settlement gets them back at its army; without either they 
  const strip=(w,armies)=>{const s=structuredClone(w.state);for(const d of s.sites)if(d.owner==="Eregion")d.owner="Lindon";if(armies)s.groups=s.groups.filter(g=>g.owner!=="Eregion");return {...w,state:s}};
  const w=strip(peace(held),false),moves=P.homecoming(w);assert.equal(moves.length,2);assert.ok(moves.every(m=>m.place.startsWith("group:")));
  const bare=strip(peace(held),true);assert.deepEqual(P.homecoming(bare),[])});
+t("the side that takes the town or catches the army holding them frees them, and only its own (owner 2026-12-24)",()=>{
+ const {ledger,refs}=E.context(),freer=held.state.groups.find(g=>g.owner==="Eregion"&&!held.state.contacts?.length&&A.present(held.state,g)&&!lost.some(l=>l.place==="group:"+g.id)),give=(w,f)=>{const s=structuredClone(w.state);f(s);return {...w,state:s}},count=(w,o="Eregion")=>w.state.roster.lots.reduce((n,l)=>n+(l.owner===o&&l.status==="captured"&&people.has(l.cohortId)?l.quantity:0),0);
+ // The army that guards them gives itself up to Eregion's army on its hex.
+ const met=give(held,s=>{s.groups.find(g=>g.id===freer.id).hex=keeper.hex}),e={kind:"capitulate",group:keeper.id,to:freer.id,evidence:"test",reason:"test"},w=E.order(met,e),done=w.state.events.at(-1);
+ assert.equal(done.freed.reduce((n,m)=>n+m.quantity,0),back);assert.equal(count(w),0);assert.equal(total(w),total(met));assert.ok(count(w,"Mordor")>0,"those who gave up are prisoners now");
+ for(const m of done.freed){const id=m.place.slice(m.place.indexOf(":")+1),at=[...w.state.groups,...w.state.sites].find(x=>x.id===id);assert.equal(at.owner,"Eregion");assert.notEqual(at.hex,keeper.hex)}
+ assert.ok(root.EVSReport.changes(met,w).includes(back.toLocaleString("en-CA")+" prisoners of Eregion were freed and are on the way home."));
+ // An order from before the rule names nobody and replays as it was; an order cannot free whom it likes.
+ const raw=x=>({state:S(x)}),S=x=>A.apply(met.state,ledger,refs,{...e,id:"by-hand",turn:met.state.turn,...x});assert.equal(count(raw({})),back);
+ assert.throws(()=>S({freed:[{...done.freed[0],quantity:1}]}),/only the winners/);assert.throws(()=>S({freed:[{...done.freed[0],place:"site:"+met.state.sites.find(d=>d.owner==="Mordor").id}]}),/secure place/);
+ assert.throws(()=>A.apply(met.state,ledger,refs,{...e,id:"by-hand",turn:met.state.turn,freed:[{lotId:met.state.roster.lots.find(l=>l.owner==="Lindon").id,quantity:1,place:done.freed[0].place}]}),/only the winners/);
+ // A town of Mordor's in which they are held, or whose field they lie on, is taken; a Mordor captive there stays one.
+ const town=held.state.sites.find(d=>d.owner==="Mordor"&&!d.fort&&!held.state.groups.some(g=>g.hex===d.hex));
+ for(const place of ["site:"+town.id,"field:"+town.hex]){const x=give(held,s=>{s.groups.find(g=>g.id===freer.id).hex=town.hex;for(const l of s.roster.lots){if(lost.some(y=>y.id===l.id))l.place=place;else if(l.place==="site:"+town.id&&l.status!=="captured"&&!["civilian","inactive"].includes(l.status))l.place="site:"+s.sites.find(d=>d.owner==="Mordor"&&d.id!==town.id).id}});
+  const y=E.order(x,{kind:"capture-site",group:freer.id,site:town.id,evidence:"test"});assert.equal(count(y),0);assert.equal(total(y),total(x));assert.equal(y.state.events.at(-1).freed.length,2)}
+ // Others who hold nobody free nobody.
+ assert.equal(E.order(give(base,s=>{s.groups.find(g=>g.id===freer.id).hex=keeper.hex}),e).state.events.at(-1).freed,undefined)});
 console.log("PASS prisoners: "+n+" checks");

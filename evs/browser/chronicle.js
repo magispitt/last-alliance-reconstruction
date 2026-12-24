@@ -44,8 +44,10 @@ function items(s,names){
   if(e.kind==="lift-siege")add(e.turn,{rank:4,step,text:names.realm(e.actor)+" gave up the siege of "+at(siege.get(e.siege).site)+".",n:1,one:"siege lifted",many:"sieges lifted"});
   if(e.kind==="surrender-site")add(e.turn,{rank:3,step,text:"Troops at "+at(e.site)+" surrendered to "+names.realm(army(e.group))+".",n:1,one:"surrender",many:"surrenders"});
   if(e.kind==="landing")add(e.turn,{rank:1,step,text:names.realm(e.owner)+(e.landings.some(x=>x.assault)?" attacked from the sea at ":" landed at ")+list([...new Set(e.landings.map(x=>at(x.at)))])+".",kind:"landing",who:[e.owner],n:1,one:"landing",many:"landings"});
-  if(e.kind==="repatriate"){const home=new Map();for(const m of e.moves){const id=m.place.slice(m.place.indexOf(":")+1),f=m.place.startsWith("group:")?army(id):site.get(id)?.owner;if(f)home.set(f,(home.get(f)??0)+m.quantity)}
-   for(const [f,n] of home)add(e.turn,{rank:5,step,text:plural(n,"prisoner")+" came home to "+names.realm(f)+".",n:1,one:"return of prisoners",many:"returns of prisoners"})}
+  // Prisoners by the people they belong to: freed when the side that held them was beaten, or sent home after a peace.
+  const homes=moves=>{const by=new Map();for(const m of moves){const id=m.place.slice(m.place.indexOf(":")+1),f=m.place.startsWith("group:")?army(id):site.get(id)?.owner;if(f)by.set(f,(by.get(f)??0)+m.quantity)}return by};
+  if(e.freed)for(const [f,n] of homes(e.freed))add(e.turn,{rank:4,step,text:plural(n,"prisoner")+" of "+names.realm(f)+(n===1?" was":" were")+" freed.",n:1,one:"freeing of prisoners",many:"freeings of prisoners"});
+  if(e.kind==="repatriate")for(const [f,n] of homes(e.moves))add(e.turn,{rank:5,step,text:plural(n,"prisoner")+" came home to "+names.realm(f)+".",n:1,one:"return of prisoners",many:"returns of prisoners"})
  });
  return by;
 }

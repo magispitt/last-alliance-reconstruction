@@ -27,6 +27,8 @@ function order(w,ledger,refs,input){
  let e={...cp(input),id:input.id??(()=>{let n=w.state.events.length+1;while(S.hasEventId(w.state,"order-"+n))n++;return "order-"+n})(),turn:w.state.turn,reason:input.reason??"Manual campaign order"};
  authorize(w,e);
  if(e.kind==="capture-site"&&e.returnTo===undefined){const g=find(w.state.groups,e.group),d=find(w.state.sites,e.site),ally=g&&d&&S.freedFor(w.state,g.owner,d);if(ally)e.returnTo=ally}
+ // held:true (a skirmish, which beats no army) frees nobody and is not written down.
+ const held=e.held;delete e.held;if(!held&&e.freed===undefined){const freed=S.rescue(w.state,e);if(freed.length)e.freed=freed}
  let state=S.apply(w.state,ledger,refs,e);
  return {...w,state,drafts:w.drafts.filter(d=>find(state.engagements,d.id)?.status==="reserved")}
 }
@@ -161,8 +163,9 @@ function stepDraft(d,action,refs){
  t.actions.push(cp(action));return t
 }
 function draft(w,id,action,refs){manifest(w,id);let x=startDraft(w,id),d=find(x.drafts,id),t=stepDraft(d,action,refs);if(action.kind==="pack")U.validateRosterRoles(w.state.roster,t.fates.manifest,t.rosters[action.scope],refs);return {...x,drafts:x.drafts.map(a=>a.id===id?t:a)}}
-function settle(w,ledger,refs,id,custody,capturePlaces){
- let d=find(w.drafts,id);ok(d?.fates.finalized,"finalize draft first");return order(w,ledger,refs,{kind:"settle",battleId:id,settlement:F.exportSettlement(d.fates),custody,capturePlaces})
+// beaten:false when only detachments fought, so that no army was driven off and no prisoners go free.
+function settle(w,ledger,refs,id,custody,capturePlaces,{beaten=true}={}){
+ let d=find(w.drafts,id);ok(d?.fates.finalized,"finalize draft first");return order(w,ledger,refs,{kind:"settle",battleId:id,settlement:F.exportSettlement(d.fates),custody,capturePlaces,...(beaten?{}:{held:true})})
 }
 // state: an already proven strategic state (compact saves replay the journal first).
 function replay(ledger,refs,w,state){
