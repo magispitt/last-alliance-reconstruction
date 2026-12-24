@@ -80,7 +80,8 @@ function create(canvas,onSelect,onViewport,onContext){
    if(mode==="political"||mode==="diplomatic")for(const [name,q,r,n] of model.mapData.labels){if(n>=45||k>=6)label(M.shortName[name]??name,q,r,n>800?12:10)}
    else{
     const principal=new Set(["Ered Luin","Misty Mountains","Ered Mithrin","Iron Hills","Ered Nimrais","Ephel Duath","Ered Lithui","Sea of Rhun","Sea of Nurn","Sea of Nurnen","Nenuial","Lake Evendim","Long Lake","Mt Doom","Dagorlad","Greenwood","Greenwood the Great","Mithlond","Lond Daer","Ost-in-Edhil","Gundabad","Barad-dûr","Rivendell","Umbar","Harnen"]);
-    for(const [name,q,r,status] of [...model.hydro.points].sort((a,b)=>(b[3]==="campaign_objective")-(a[3]==="campaign_objective"))){if(k>=13&&model.sitesAt.has(q+","+r))continue; /* the settlement label already names it */if(k>=9||principal.has(name)||status==="campaign_objective")label(name,q,r,10)}
+    const named=new Set(model.s.sites.map(d=>model.siteName(d)));
+    for(const [name,q,r,status] of [...model.hydro.points].sort((a,b)=>(b[3]==="campaign_objective")-(a[3]==="campaign_objective"))){if(k>=13&&(model.sitesAt.has(q+","+r)||named.has(name)))continue; /* the settlement label already names it */if(k>=9||principal.has(name)||status==="campaign_objective")label(name,q,r,10)}
     for(const [name,q,r,n] of model.mapData.labels)if(n>900)label(M.shortName[name]??name,q,r,11)
    }
   }else if(k<13){
@@ -122,7 +123,7 @@ function create(canvas,onSelect,onViewport,onContext){
  canvas.addEventListener("keydown",e=>{const actions={ArrowLeft:()=>pan(60,0),ArrowRight:()=>pan(-60,0),ArrowUp:()=>pan(0,60),ArrowDown:()=>pan(0,-60),"+":()=>zoomAt(1.3),"=":()=>zoomAt(1.3),"-":()=>zoomAt(1/1.3),"Home":reset};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
  const ro=new ResizeObserver(resize);ro.observe(canvas);
  resize();
- return {setModel(m,resetView=false){model=m;accessInfo=accessActor&&m?root.EVSOrders.accessDiagnostic(m.s,accessActor):null;if(resetView||!v)reset();else draw()},setMode(m,r){mode=m;ref=r;draw()},setSelection(s){selection=s;draw()},setRoute(p,a){planned=p;affordable=a;draw()},setAccess(actor){accessActor=actor;accessInfo=actor&&model?root.EVSOrders.accessDiagnostic(model.s,actor):null;draw()},reset,jump,show,zoom:zoomAt,pan,draw,viewport:()=>({...v,width,height})}
+ return {setModel(m,resetView=false){model=m;accessInfo=accessActor&&m?root.EVSOrders.accessDiagnostic(m.s,accessActor):null;if(resetView||!v)reset();else draw()},setMode(m,r){mode=m;ref=r;draw()},setSelection(s){selection=s;draw()},setRoute(p,a){planned=p;affordable=a;draw()},setAccess(actor){accessActor=actor;accessInfo=actor&&model?root.EVSOrders.accessDiagnostic(model.s,actor):null;draw()},reset,jump,show,look(x){if(v&&x.k){v={...v,k:x.k,x:x.x,y:x.y};draw()}},zoom:zoomAt,pan,draw,viewport:()=>({...v,width,height})}
 }
 root.EVSMapView=Object.freeze({create});
 })(globalThis);

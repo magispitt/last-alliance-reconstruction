@@ -8,13 +8,15 @@ const TEXT={
  commit:"Nothing has happened yet. Read the plan at the bottom of the page, then press Confirm.",
  diplomacy:"Choose who speaks, then click another realm on the map. You see the odds before you roll.",
  undo:"Undo, next to Continue, takes all of that back. Your campaign saves itself as you go.",
+ side:"Choose the side you play. The others then give their own orders.",
  select:"Click an army on the map to give it an order.",
  move:"Press Move army, then click where it should go. Later you can simply right-click the destination."
 };
 // What the player has just shown they know. x is the page as it stands, before the same page at the last look.
 function learned(x,before){
  const out=[];
- if(x.army)out.push("select");
+ if(x.sided)out.push("side");
+ if(x.army)out.push("side","select");
  if(x.moving)out.push("select","move");
  if(x.trial&&x.pane==="diplomacy")out.push("diplomacy");
  if(before?.trial&&!x.trial&&x.campaign!==before.campaign)out.push("commit");
@@ -23,7 +25,7 @@ function learned(x,before){
 }
 function next(x,done){
  if(!x.campaign||!x.referee||x.busy)return null;
- const want=x.trial?"commit":x.pane==="diplomacy"?"diplomacy":x.pane!=="command"||x.urgent?null:x.ran&&!done.has("undo")?"undo":x.orders?null:x.army?(x.moving?null:"move"):"select";
+ const want=x.trial?"commit":x.pane==="diplomacy"?"diplomacy":x.pane!=="command"||x.urgent?null:x.ran&&!done.has("undo")?"undo":x.orders?null:x.army?(x.moving?null:"move"):done.has("side")?"select":"side";
  return want&&!done.has(want)?want:null
 }
 function create(box,again,look,storage){

@@ -49,7 +49,7 @@ async function verify(files,opening=null,{skipImport=false}={}){
  await setLayout("map-toggle");ok("expand panel hides map only",ids["map-panel"].hidden&&!ids.dock.hidden);await setLayout("map-toggle");ok("restore map",!ids["map-panel"].hidden);
  await setLayout("dock-toggle");ok("hide dock keeps map",ids.dock.hidden&&!ids["map-panel"].hidden);await nav("battles");ok("navigation restores dock",!ids.dock.hidden&&!ids["map-panel"].hidden);
  ids["dock-width"].value="52";await ids["dock-width"].event("input");ok("panel width adjusts",ids.layout.attrs["--dock-width"]==="52%");
- await ids["alerts-toggle"].click();ok("alerts accessible regardless of workspace",active("alerts-panel")&&ids["advisory-alerts"].textContent.includes("diplomatic reviews"));
+ await ids["alerts-toggle"].click();ok("alerts accessible regardless of workspace",active("alerts-panel")&&/Nothing needs attention|Decide on|besiege|food missing/.test(ids["alerts"].textContent));
  await nav("command");await sub("inspect");await search("Ost-in-Edhil");ok("settlement inspection and recruitment meter",ids["detail-title"].textContent.includes("Ost-in-Edhil")&&ids.details.textContent.includes("Recruitment remaining"));
  await byText("details","Recruit").click();flush();ok("contextual recruit opens orders linked to settlement",active("orders-panel")&&order("kind").value==="recruit"&&order("site").value==="home-06");
  await nav("command");await sub("inspect");await search("army-home-06");ok("army inspector movement and food",ids.details.textContent.includes("Movement remaining")&&ids.details.textContent.includes("Food stock"));

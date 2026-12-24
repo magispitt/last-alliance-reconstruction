@@ -87,6 +87,8 @@ const SBG_MOST=200;
   const cls=b.encounter?.id??null,sides=b.sides,label=sides.map(x=>sideName(x.owners));
   const one=step(host,1,"Who is fighting at "+place(hex));
   put(one,"p",siege&&P.storming(w,hex)?"The besiegers storm the walls of "+place(hex)+".":P.sallying(w,hex)?"The garrison of "+place(hex)+" comes out to fight the besiegers. If it loses, it goes back inside and the siege goes on.":cls?STORY[cls]:"An open battle.");
+  const suggests=new Set(root.EVSSuggest?.handed(w)??[]),others=suggests.size>0&&sides.every(x=>x.owners.every(o=>suggests.has(o)));
+  if(others&&root.EVSSuggestUI?.estimates()===false){note(one,"Neither side is yours.");const b=btn(one,"Settle battles like this from now on",()=>{root.EVSSuggestUI.settle();hooks.settle?.()});b.id="battle-settle";b.title="The computer fights battles between sides you don't play, and the report lists each one. A tick on the Campaign tab turns this off again."}
   for(const x of sides){const card=put(one,"div");card.className="battle-side";put(card,"strong",label[x.side]);
    put(card,"span",armies(x.groups.map(g=>g.id))+": "+people(x.groups.reduce((n,g)=>n+g.troops.reduce((k,t)=>k+t.quantity,0),0))+", "+(STANCE[x.stance]??"of mixed intentions")+", "+(x.aware===true?"aware of the enemy":x.aware===false?"taken by surprise":"aware of only part of the enemy")+".")}
   for(const t of warnings(b))note(one,t);
@@ -102,7 +104,7 @@ const SBG_MOST=200;
   // Rearguard fights need to know who is withdrawing when their orders do not say.
   let rear=null;if(["rearguard-action","rearguard-envelopment"].includes(cls)&&!b.restricted.length)rear=select(one,"Who is withdrawing?",[["","Choose"],...sides.map(x=>[String(x.side),label[x.side]])]);
   const walls=w.state.sites.some(d=>d.hex===hex&&d.fort>0);
-  const troops=[],specials=[],can=P.fieldable(w),fighters=details(one,b.restricted.length||rear?"How many of each troop type fight":"Change who fights");fighters.open=b.restricted.length>0||!!rear;
+  const troops=[],specials=[],can=P.fieldable(w),fighters=details(one,b.restricted.length||rear?"How many of each troop type fight":"Change who fights");fighters.open=!others&&(b.restricted.length>0||!!rear);
   if(b.restricted.length||rear)note(fighters,(PART[b.encounter.participants]??"In this kind of fight only part of each army fights.")+" Lower the numbers for the troops that stay behind.");
   for(const x of sides)for(const g of x.groups){put(fighters,"h4",army(g.id));for(const t of g.troops)troops.push([x.side,t,number(fighters,bare(t.name),t.quantity,t.quantity)]);
    // Heroes, trolls, beasts and engines. Rams have no gate to break in an open battle, so they start at 0.

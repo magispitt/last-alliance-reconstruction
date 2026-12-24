@@ -1,7 +1,7 @@
 /* EVS campaign command workspace; previews use the shared transactional tray. */
 (function(root){
 "use strict";
-const C=root.EVSCommand,M=root.EVSMapModel;
+const C=root.EVSCommand,M=root.EVSMapModel,realm=f=>M.realm(f);
 function create(host,ctx){
  let w=null,locked=true,pending=false,form={kind:"assemble",name:"",filter:"all",target:"hex:76,19",custom:"76,19",radius:0,region:"",regionRadius:12,recruits:1000,autoLoad:true,ids:new Set()},coalitionName="",coalitionId="",coalitionFactions=new Set(),analysis=null,cache=null,quick={scope:"",kind:"march",target:"",radius:0,recruits:1000,excluded:new Set()},quickAnalysis=null,quickReport=null,quickRoutes=null,quickSupply=null;
  const node=(tag,text,cls)=>{let n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n},btn=(text,fn,cls)=>{let b=node("button",text,cls);b.type="button";b.disabled=locked;b.addEventListener("click",()=>safe(fn));return b},safe=fn=>{try{fn()}catch(e){ctx.message("Error: "+e.message)}};
@@ -74,7 +74,7 @@ function create(host,ctx){
   const p=mv.plan,friends=joined(p),all=[...members(),...friends],stay=staying(p),depot=kind!=="now"&&stay.plan&&wantsDepot(p)?stay:null,ids=depot?all.filter(id=>id!==depot.builder):all,g=w.state.groups.find(x=>x.id===mv.lead),passage=chosenWay(p)==="direct"?p.direct.owners:[],supply=mv.supply&&passage.length>0,to=mv.to;
   const evidence=hardware(ids)?"Referee: engines and other hardware move broken down with the army's own draught teams and crews":undefined;
   if(kind==="now"||kind==="hungry"){ctx.marchNow({ids:members(),to,war:p.war,passage,supply,evidence,hungry:kind==="hungry"});return}
-  const names=root.EVSReport.group(ids.map(nameOf)),steps=[(p.attack?"Attack at ":"March to ")+placeOf(to)+": "+names,...p.war.map(o=>"Declares war: "+g.owner+" on "+o),...(passage.length?["Grants "+g.owner+" military passage"+(supply?" and supplies":"")+" through "+passage.join(", ")+" (your ruling, not a negotiated agreement)"]:[]),...(depot?[nameOf(depot.builder)+" stops at "+placeOf(depot.plan.hex)+" to build a supply depot."+(depot.extra.length?" This grants "+g.owner+" passage and supplies through "+depot.extra.join(", ")+" (your ruling).":"")+" Once it is ready, about a month later, the others can be fed "+monthsText(depot.plan.outlook.months)+"."]:[])];
+  const names=root.EVSReport.group(ids.map(nameOf)),steps=[(p.attack?"Attack at ":"March to ")+placeOf(to)+": "+names,...p.war.map(o=>"Declares war: "+g.owner+" on "+o),...(passage.length?["Grants "+g.owner+" military passage"+(supply?" and supplies":"")+" through "+passage.map(realm).join(", ")+" (your ruling, not a negotiated agreement)"]:[]),...(depot?[nameOf(depot.builder)+" stops at "+placeOf(depot.plan.hex)+" to build a supply depot."+(depot.extra.length?" This grants "+g.owner+" passage and supplies through "+depot.extra.join(", ")+" (your ruling).":"")+" Once it is ready, about a month later, the others can be fed "+monthsText(depot.plan.outlook.months)+"."]:[])];
   ctx.busy("Working out the march and its food…",()=>{
    const freed=C.release(ctx.prepare({owner:g.owner,war:p.war,passage,supply,why:"Campaign panel: "+names+" to "+to}),all);let cur=freed.next;
    for(const n of root.EVSLogistics.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=root.EVSLogistics.cancelNetwork(cur,n.id);
@@ -95,7 +95,7 @@ function create(host,ctx){
   if(!reason)return "No arrival could be confirmed.";
   if(/Projected ration shortages/.test(reason)){const ids=(f?.risk??[]).map(x=>x.id).filter(id=>w.state.groups.some(g=>g.id===id)),mine=members().filter(id=>ids.includes(id)),others=ids.filter(id=>!mine.includes(id));
    return mine.length?(mine.length===members().length&&mine.length>1?"These armies":mine.map(nameOf).slice(0,3).join(", ")+(mine.length>3?" and "+(mine.length-3)+" more":""))+" would run out of food on the way, and no depot on the route can feed "+(mine.length>1?"them":"it")+".":others.length?"This march would take the food of "+others.map(nameOf).slice(0,3).join(", ")+(others.length>3?" and "+(others.length-3)+" more":"")+".":"The march would leave someone without food."}
-  if(/^Forecast limit reached/.test(reason))return "No arrival could be worked out within a year of marching, or within the time allowed for the calculation.";
+  if(/^Forecast limit reached/.test(reason))return "They would not get there within a year. Most often that is because the food runs out on the way.";
   const text=reason.replace(/^A strategic decision is required[^.]*\.\s*/,"").replace(/^[^·]*· [^:]*: /,"");return (text||reason).replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>w.state.groups.some(g=>g.id===id)?nameOf(id):id)
  }
  // An enemy settlement the army stands in: take it, or besiege it when it is fortified.
@@ -138,11 +138,11 @@ function create(host,ctx){
     if(p.hostile)box.append(node("p",(p.others.length?"Enemy there: "+who:"An enemy "+town)+". This is an attack.","notice"));
     else box.append(pickOne("move-intent",false,"March there peacefully. "+(p.others.length?"Neutral army there: "+who:"It is a "+town),!mv.attack,v=>mv.attack=v),pickOne("move-intent",true,"Attack and declare war on "+foes.join(", "),mv.attack,v=>mv.attack=v))}
    const more=p.attack?allies():[];if(more.length){const c=check("Go in together with "+root.EVSReport.group(more.map(nameOf))+", already on the way",mv.join!==false,v=>{mv.join=v;mv.fail=null;render()});c.id="move-join";c.children[0].disabled=pending;box.append(c)}
-   if(p.direct&&p.open)box.append(pickOne("move-way","open","Stay on land already open to "+g.owner+": "+days(p.open.cost),way==="open",v=>mv.way=v),pickOne("move-way","direct","Shorter way through "+p.direct.owners.join(", ")+": "+days(p.direct.cost)+", needs passage",way==="direct",v=>mv.way=v));
+   if(p.direct&&p.open)box.append(pickOne("move-way","open","Stay on land already open to "+g.owner+": "+days(p.open.cost),way==="open",v=>mv.way=v),pickOne("move-way","direct","Shorter way through "+p.direct.owners.map(realm).join(", ")+": "+days(p.direct.cost)+", needs passage",way==="direct",v=>mv.way=v));
    if(way==="direct"){
-    const card=node("div",undefined,"passage");card.append(node("strong","Needs passage through "+p.direct.owners.join(", ")));
+    const card=node("div",undefined,"passage");card.append(node("strong","Needs passage through "+p.direct.owners.map(realm).join(", ")));
     if(referee){const c=check("Also let the army draw supplies there",mv.supply,v=>{mv.supply=v;mv.fail=null;render()});card.append(node("p","Marching grants it as your ruling. To play it out instead, negotiate first; the destination is kept.","subtle"),c);
-     for(const o of p.direct.owners.slice(0,4)){const b=btn("Negotiate with "+o,()=>ctx.negotiate(g.owner,o));b.disabled=pending;card.append(b)}}
+     for(const o of p.direct.owners.slice(0,4)){const b=btn("Negotiate with "+realm(o),()=>ctx.negotiate(g.owner,o));b.disabled=pending;card.append(b)}}
     else card.append(node("p","Set Control to Referee to allow or negotiate it.","subtle"));box.append(card)}
    const stay=staying(p);if(stay.short){const c=node("div",undefined,"passage");c.id="move-food";c.append(node("strong",stay.out.months?"They can be fed there "+monthsText(stay.out.months):"Nothing can feed them once they are there"),node("p",(stay.out.months?"":"They would have only the food they carry. ")+(stay.plan?"":"A friendly depot within supply train range would keep them fed."),"subtle"));
     if(stay.plan)c.append(check("Have "+nameOf(stay.builder)+" stop at "+placeOf(stay.plan.hex)+" and build a supply depot. The rest can then be fed "+monthsText(stay.plan.outlook.months)+".",wantsDepot(p),v=>{mv.depot=v;render()}),...(stay.extra.length?[node("p","Needs passage and supplies through "+stay.extra.join(", ")+", granted as your ruling.","subtle")]:[]));box.append(c)}
@@ -154,7 +154,7 @@ function create(host,ctx){
    const go=btn(verb,()=>march(referee?"plan":"now"),"primary big");go.id="move-go";go.disabled=blocked;row.append(go);
    const other=btn("Pick another destination",()=>{mv.to="";mv.plan=null;mv.fail=null;ctx.route?.([]);picking(true);render()});other.disabled=pending;row.append(other,clearButton());box.append(row);
    if(mv.fail){const f=node("div",undefined,"move-fail");f.id="move-fail";f.append(node("strong","This march can't be confirmed"),node("p",mv.fail.reason));
-    if(way==="direct"&&!mv.supply&&referee){const feed=btn("Let it draw supplies there too",()=>{mv.supply=true;march("plan")},"primary");feed.id="move-supply";feed.disabled=blocked;f.append(feed,node("p","Tries the march again with food from "+p.direct.owners.join(", ")+", granted as your ruling.","subtle"))}
+    if(way==="direct"&&!mv.supply&&referee){const feed=btn("Let it draw supplies there too",()=>{mv.supply=true;march("plan")},"primary");feed.id="move-supply";feed.disabled=blocked;f.append(feed,node("p","Tries the march again with food from "+p.direct.owners.map(realm).join(", ")+", granted as your ruling.","subtle"))}
     const now=btn("March as far as this month allows",()=>march("now"));now.id="move-now";now.disabled=blocked;f.append(now,node("p","This moves the army once, using the food it carries, without a plan to feed it afterwards.","subtle"));
     if(farther(g)){const more=btn("March hungry",()=>march("hungry"));more.id="move-hungry";more.disabled=blocked;f.append(more,node("p","Goes on without food for the rest of the month. More soldiers drop out than if it stayed put.","subtle"))}
     const d=node("details");d.append(node("summary","Full forecast"),append(node("div",undefined,"command-result"),node("pre",mv.fail.detail)));f.append(d);box.append(f);if(mv.fail.show){mv.fail.show=false;(root.requestAnimationFrame??(x=>x()))(()=>f.scrollIntoView?.({block:"nearest"}))}}

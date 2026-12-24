@@ -8,7 +8,8 @@ let page=start,box,again,h;const open=()=>{box=new Elem();again=new Elem();h=H.c
 let n=0;const ok=(name,got,want)=>{assert.equal(got,want,name);n++};
 open();
 ok("nothing before a campaign starts",see({}),null);
-ok("a new campaign asks for an army",see({campaign:"a"}),"select");
+ok("a new campaign asks which side you play",see({campaign:"a"}),"side");
+ok("then it asks for an army",see({campaign:"a2",sided:true}),"select");
 ok("a selected army asks for a move",see({army:true}),"move");
 ok("no hint while the form asks for a destination",see({moving:true}),null);
 ok("a preview asks for a commit",see({trial:true}),"commit");
