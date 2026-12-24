@@ -22,6 +22,8 @@ const POLICY=Object.freeze({
 });
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),pct=x=>Math.round(x*100)+"%";
 const camp=f=>{const a=D.profile(f).alignment;return a.startsWith("Good")?"good":a.startsWith("Evil")?"evil":"free"};
+// Nobody is asked to fight a people of its own side.
+const sided=(b,enemy)=>camp(b)!=="free"&&camp(b)===camp(enemy);
 const released=(s,f)=>(s.genesis.releaseTurn?.[f]??0)<=s.turn;
 const asked=(s,a)=>s.events.filter(e=>e.kind==="diplomacy"&&e.action==="negotiate"&&e.a===a);
 function chance(s,a,b,request,circumstances){
@@ -74,7 +76,7 @@ function build(w,faction,{foes,guard,tooHard=()=>null,unhurried=()=>false,names,
   // Distance is not held against an ally (owner's decision, 2026-12-23).
   for(const b of s.factions){if(b===faction)continue;
    const help=b===best?suits(faction,b):null,give=!help&&spare&&rel(faction,b)==="neutral"&&helper(b)===faction?suits(b,faction):null,{goal,far}=help??give??{};if(!goal)continue;
-   const ally=rel(faction,b)==="allied";if(rel(faction,b)==="hostile"||help&&rel(b,goal.owner)!=="neutral")continue;
+   const ally=rel(faction,b)==="allied";if(rel(faction,b)==="hostile"||sided(b,goal.owner)||help&&rel(b,goal.owner)!=="neutral")continue;
    const x=offer(ally?"join-war":"alliance",b,ally?goal.owner:null,["shared-interest",...(give?["credible-protection"]:far<=POLICY.sharedHexes?["shared-threat"]:ally?[]:["distant-war"]),...betrayed(b)].slice(0,3),goal.owner,POLICY.callChance);if(!x)continue;
    x.why=give?b+" is on the same side, at war, and not strong enough to take "+names.place(goal.hex)+" from "+goal.owner+" by itself. "+faction+" is larger and has troops to spare. An ally can later join the war."
     :faction+" is not strong enough to take "+names.place(goal.hex)+" from "+goal.owner+" by itself. "+b+" is "+(ally?"an ally not yet in this war":"larger, on the same side, and has troops to spare")+"."+(ally?"":" An ally can later be asked to join the war.");
@@ -90,7 +92,7 @@ function build(w,faction,{foes,guard,tooHard=()=>null,unhurried=()=>false,names,
  const spots=[...lands(foe.owner).map(d=>d.hex),...foes.filter(f=>f.owner===foe.owner).map(f=>f.hex)];
  const rows=[];
  for(const b of s.factions){
-  if(b===faction||b===foe.owner||!released(s,b)||rel(faction,b)==="hostile"||rel(b,foe.owner)==="allied")continue;
+  if(b===faction||b===foe.owner||sided(b,foe.owner)||!released(s,b)||rel(faction,b)==="hostile"||rel(b,foe.owner)==="allied")continue;
   const at=lands(b).map(d=>d.hex);if(!at.length||[camp(faction),camp(b)].sort().join()==="evil,good")continue;
   const far=gap(own.length?own.map(d=>d.hex):lost.gone.map(d=>d.hex),at),ally=rel(faction,b)==="allied",fighting=rel(b,foe.owner)==="hostile";if(ally&&fighting||!ally&&far>POLICY.neighbourHexes)continue;
   const close=gap(at,spots)<=POLICY.sharedHexes,why=[...(fighting?["shared-interest"]:[]),...(close||fighting?["shared-threat"]:ally?[]:["distant-war"]),...(ally&&close?["local-risk"]:[]),...betrayed(b)].slice(0,3);
