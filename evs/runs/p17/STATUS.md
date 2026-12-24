@@ -1,6 +1,15 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83n** — `evs/releases/EVS-v83n-offline.zip`
+**Current release: v83o** — `evs/releases/EVS-v83o-offline.zip`
+- sha256 `64fc8c16bd1ecaf5a2cf0112e65fe441296eec86b7dc64074858f607e5936e0e`
+- built from aecc153
+- War of the Ring and Strategy Battle Game: Open the setup sheet in step 3 shows both armies, the ground, who attacks, the scenario and what to write down.
+- Siege engines come to the table, as many as have a full crew fit for work, and count in estimated fights.
+- Each side stays within its points. Enter one number of soldiers lost; the split into killed, wounded and missing is shown first. Say what became of each named hero.
+- Some of the armies besieging a fortress can leave while the rest stay.
+- More places on the map go by their name of the year. Suggested diplomacy no longer asks a people to fight its own side.
+
+**Previous release: v83n** — `evs/releases/EVS-v83n-offline.zip`
 - sha256 `423fa3b960fd97013d3a13bcb074ed3c8af9f6952cce96d52bbaf694473a960b`
 - built from c909b92
 - In new campaigns the Númenórean relief of March 1700 numbers 26,133 instead of 9,733, by the same calculation as the other peoples. Saved campaigns keep theirs.
