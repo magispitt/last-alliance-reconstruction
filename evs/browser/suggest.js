@@ -33,6 +33,7 @@ const POLICY=Object.freeze({
  foodDays:15,         // an army with less food than this and no depot falls back
  supportHexes:20,     // an ally this much closer to the enemy gets help sent
  supportMonths:6,     // ... if the help can be fed there for this long
+ warMen:1000,         // a force of at least this many, an enemy's or a fighting ally's, shows where the war is
  garrisonLeast:300,   // no garrison smaller than this is left in a captured town
  garrisonMost:1/2,    // an army that leaves one gives up at most this share of its soldiers
  // Measured in 8,587 random Lost Battles games the computer played against itself, not historical claims:
@@ -298,7 +299,7 @@ function build(w,faction,names){
  // Other ready troops of its own and of allies close to a stack: an army is not outnumbered while they are beside it.
  const friends=s.factions.filter(f=>f!==faction&&rel(s,faction,f)==="allied").flatMap(f=>forces(w,f)),beside=hex=>power([...all,...friends].filter(a=>a.hex!==hex&&near(a.hex,hex)<=2))+power(friends.filter(a=>a.hex===hex));
  const who=a=>a.length===1?names.army(a[0].id):a.length+" armies",people=n=>"about "+fmt(rough(n))+" men",troops=a=>fmt(sum(a,x=>x.ready))+" ready";
- const homes=s.sites.filter(d=>rel(s,faction,d.owner)==="allied"),safe=hex=>!foes.some(f=>near(f.hex,hex)<=2);
+ const homes=s.sites.filter(d=>rel(s,faction,d.owner)==="allied"),inside=new Set(s.groups.filter(g=>rel(s,faction,g.owner)==="hostile").map(g=>g.hex)),safe=hex=>!inside.has(hex)&&!foes.some(f=>near(f.hex,hex)<=2); // asked only of its own side's places, which know who stands in them: besiegers, or a people at war with it but not with its ally
  const refuge=(st,ok)=>{let best=null;const need=sum(st.armies,a=>S().demand(s,a.g))*md;
   for(const d of homes.filter(d=>d.hex!==st.hex&&safe(d.hex)&&d.stock+(d.production??0)>=need&&ok(d)).sort((a,b)=>near(a.hex,st.hex)-near(b.hex,st.hex)).slice(0,4)){const r=S().route(s,faction,st.hex,d.hex);if(r?.edges&&(!best||r.cost<best.cost))best={d,cost:r.cost}}return best};
  const raise=ds=>sum(ds,d=>(d.recruitCap??0)*reputation(s,d.owner)); // the strength some lands can raise
@@ -595,6 +596,20 @@ function build(w,faction,names){
   const off=(hex,es)=>Math.min(Infinity,...known.filter(k=>es.includes(k.owner)).map(k=>near(k.hex,hex)),...es.flatMap(lands).map(d=>near(d.hex,hex))),landless=!lands(faction).length;
   const help=[...new Set(friends.map(a=>a.g.owner))].map(f=>({f,es:enemiesOf(f).filter(e=>mineAtWar.includes(e))})).filter(x=>x.es.length&&Number.isFinite(gap(x.f,x.es))&&gap(x.f,x.es)+POLICY.supportHexes<=own);
   const helping=a=>help.some(x=>lands(x.f).some(d=>at(a,d.hex)&&off(d.hex,x.es)<=POLICY.raidHexes));
+  // Whoever has no land of its own goes where the war is, not just to a town that was once close to it: near an enemy
+  // force it has lately heard of, or close to allies who march on the enemy, make a stand or fall back before him.
+  const war=landless?[...hosts(known.filter(f=>f.age<=POLICY.fledDays)).filter(f=>f.people>=POLICY.warMen).map(f=>f.hex),
+   ...campsOf(friends.filter(a=>help.some(x=>x.f===a.g.owner)&&(["attack","defend","withdraw"].includes(a.op?.kind)||a.op?.name.startsWith("Defend ")))).filter(x=>x.ready>=POLICY.warMen).map(x=>x.hex)]:[],toWar=hex=>Math.min(Infinity,...war.map(h=>near(h,hex)));
+  if(war.length)for(const st of stacks(idle())){
+   const here=toWar(st.hex);if(here<=POLICY.threatHexes)continue;
+   const ids=st.armies.map(a=>a.id);let n=0;
+   for(const d of homes.filter(d=>help.some(x=>x.f===d.owner)&&safe(d.hex)&&near(d.hex,st.hex)>2&&toWar(d.hex)+POLICY.threatHexes<=here).sort((a,b)=>toWar(a.hex)-toWar(b.hex)||near(a.hex,st.hex)-near(b.hex,st.hex)||a.id.localeCompare(b.id))){
+    const r=way(s,faction,st.hex,d.hex);if(!r||r.route.cost>POLICY.defendDays*2)continue;
+    const stay=L.outlook(w,ids,d.hex,{rights:r.passage});if(!stay||stay.months<POLICY.supportMonths)continue;
+    if(++n>3)break;
+    const x={kind:"support",key:"front:"+d.hex+":"+st.hex,faction,ids,to:d.hex,passage:r.passage,hard:st.armies.some(a=>a.hard),title:"Join the allies' war at "+names.place(d.hex)};x.name=x.title;
+    if(!keepsMoving(w,x,st.armies[0]))continue;
+    x.why=who(st.armies)+" ("+troops(st.armies)+") from "+names.place(st.hex)+", where no enemy is near. The fighting is close to "+names.place(d.hex)+". "+r.route.cost+" days' march. The force can be fed there "+lasts(stay)+".";push(x);break}}
   if(help.length&&(landless||!all.some(helping)))for(const st of stacks(idle().filter(a=>!landless||!helping(a)))){
    const force=[];let n=0;for(const a of st.armies)if(landless||n+a.ready<=total*(1-POLICY.guardShare)){force.push(a);n+=a.ready}if(!force.length)continue;
    const goal=help.flatMap(x=>lands(x.f).filter(d=>safe(d.hex)&&near(d.hex,st.hex)>2).map(d=>({...x,d,off:off(d.hex,x.es)}))).filter(x=>x.off<=POLICY.raidHexes||x.off+POLICY.supportHexes<=off(st.hex,x.es))

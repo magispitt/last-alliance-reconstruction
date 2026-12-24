@@ -53,4 +53,10 @@ t("after a victory at an enemy town the army takes it, and does not run from the
  const x=pick(fought(w,town,now,["Mordor",20000],["Lindon",40000],.02),"Mordor").find(x=>x.ids.includes(force[0]));assert.equal(x?.kind,"take");assert.match(x.title,/^(Besiege|Take) /)});
 t("a force that would go hungry on the way is not sent, even where one army would get through",()=>{
  const w=people(won,force,"126,13");assert.ok(!pick(w,"Mordor","offensive").some(x=>x.to==="92,10"&&x.ids.length>1))});
+t("a long record of finished orders does not stop new ones, and no number is used twice",()=>{
+ const id=force[0],give=w=>C.add(w,{name:"March",kind:"reinforce",ids:[id],target:{type:"hex",id:"80,17"},radius:0,finiteMarch:true,suggested:true}),now={...opening,state:{...opening.state,turn:20}},first=give(opening),done=first.command.operations[0];
+ const past=k=>({...done,id:"op-"+(k+1),paused:true,createdTurn:k<400?0:15}),list=[{...done,members:[{id:force[1],owner:"Mordor"}]},{...past(1),name:"Last stand: home-18"},...Array.from({length:498},(_,k)=>past(k+2))];
+ const w=give({...now,command:{...first.command,operations:list}}),ops=C.data(w).operations;
+ assert.ok(ops.length<=401);for(const keep of ["op-1","op-2","op-500"])assert.ok(ops.some(o=>o.id===keep),keep);assert.ok(!ops.some(o=>o.id==="op-3"));
+ assert.equal(ops.at(-1).id,"op-501");assert.equal(ops.at(-1).members[0].id,id);assert.equal(w.state,now.state)});
 console.log(n+" later-years checks passed");
