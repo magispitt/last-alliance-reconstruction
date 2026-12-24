@@ -1,6 +1,15 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83h** — `evs/releases/EVS-v83h-offline.zip`
+**Current release: v83i** — `evs/releases/EVS-v83i-offline.zip`
+- sha256 `ad2c4705714b39fb0ee69f6b69d515065581f6505917020e3c5352f13b1f121e`
+- built from e1dee68
+- Alerts are in plain words and only about the side you play.
+- The report says who besieges whom when a siege begins, and when none of your armies has orders.
+- Diplomacy opens with the whole map, and its lists put peoples with armies first.
+- The battle desk offers to settle battles between other sides from then on.
+- The first hint asks which side you play. Hobbit villages, founded in T.A. 1601, are off the map.
+
+**Previous release: v83h** — `evs/releases/EVS-v83h-offline.zip`
 - sha256 `e6311fd93fc86c248a5c71d5391bfbe187102d5294c5019f566b602a69339504`
 - built from 3627933
 - Suggested orders: the Númenórean relief, or any people without land, goes on to where its allies are fighting once no enemy is near it.
