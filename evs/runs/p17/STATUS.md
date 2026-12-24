@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83l** — `evs/releases/EVS-v83l-offline.zip`
+**Current release: v83m** — `evs/releases/EVS-v83m-offline.zip`
+- sha256 `c49d6fd9145e5694e36b6df7102489c93142109249f9b3f55f88dbe54184e6d7`
+- built from 429cc83
+- Opening a save from March 1702 in the browser takes about 15 s instead of 35 s.
+- The slowest Continue timed there takes 11 s instead of 19 s with every side acting, and 7 s instead of 12 s with one side.
+- The same dice give the same campaign as before.
+
+**Previous release: v83l** — `evs/releases/EVS-v83l-offline.zip`
 - sha256 `e317dfbe6e0b3b6b4eac94804bf7bb534ce9477776ef82885ffb55f48363e119`
 - built from 0ef18e3
 - Suggested orders have the allies of a besieged fortress gather and march to its relief together, for every faction.
