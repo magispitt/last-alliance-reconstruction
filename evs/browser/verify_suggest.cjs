@@ -39,6 +39,10 @@ t("skipping hides a suggestion for this month only, and saves keep the hand-over
  const back=E.resume(E.save(w));assert.deepEqual(G.handed(back),[F]);assert.deepEqual(G.list(back,names),[]);
  const later=E.order(w,{kind:"end-month",reason:"suggested orders regression"});assert.equal(G.list(later,names).length,first.length)});
 const foe="p02b-home-24-001",west="p02b-home-27-006";
+t("an army that has just fallen back is not sent straight at the same enemy again",()=>{
+ const spot=on.state.groups.find(g=>g.id===west).hex,[q,r]=spot.split(",").map(Number),near=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]].map(([a,b])=>(q+a)+","+(r+b)).find(h=>on.state.hexes.some(x=>x.id===h));
+ const w=report(at(on,foe,near),foe,{hex:near,size:"601-3,000"}),sent=v=>G.list(v,names).some(x=>x.kind==="attack"&&x.ids.includes(west)),back=id=>({...w,state:{...w.state,events:[...w.state.events,{id:"past-retreat",kind:"retreat",group:id,to:spot,turn:w.state.turn,reason:"suggestion regression"}]}});
+ assert.ok(sent(w));assert.ok(!sent(back(west)));assert.ok(sent(back(foe)))});
 t("an outnumbered enemy reported close by is attacked; a much stronger one is avoided",()=>{
  const near="124,14";let w=report(at(on,foe,near),foe,{hex:near,size:"601-3,000"});let l=G.list(w,names),x=l.find(x=>x.kind==="attack");
  assert.ok(x,JSON.stringify(l));assert.equal(x.target,foe);assert.deepEqual(x.ids,[west]);assert.ok(!l.some(x=>x.kind==="offensive"));

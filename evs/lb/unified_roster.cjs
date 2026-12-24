@@ -93,7 +93,7 @@ function begin(s,e,kind){
  // Keep fresh arrays and privately trusted, recursively frozen entries. Copy external
  // entries before freezing, so an input snapshot is never mutated or aliased.
  // P17: cohorts are never mutated here; a recursively frozen cohort (strategic snapshots) is shared, any other is copied.
- if(light){const t={...s,cohorts:s.cohorts.slice(),lots:s.lots.map(l=>({...l})),plans:s.plans.map(p=>({...p})),battles:FIGHTS.has(kind)?cp(s.battles):s.battles.slice(),events:s.events.slice(),day:e.day};t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t}
+ if(light){const t={...s,cohorts:s.cohorts.slice(),lots:s.lots.map(l=>({...l})),plans:s.plans.map(p=>({...p})),battles:FIGHTS.has(kind)?s.battles.map(b=>b.status==="reserved"?cp(b):b):s.battles.slice(),events:s.events.slice(),day:e.day};t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t}
  let t=cp({...s,events:[],cohorts:[],battles:[]});t.battles=s.battles.map(ownBattle);t.cohorts=s.cohorts.map(c=>deepFrozen(c)?c:cp(c));t.events=s.events.map(safeJournalEntry);t.day=e.day;t.events.push(freezeJournalEntry({id:e.id,day:e.day,reason:e.reason,kind,input:cp(e)}));return t
 }
 function finish(t){t.lots=t.lots.filter(l=>l.quantity);if(!light)validate(t);return t}

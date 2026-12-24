@@ -323,6 +323,7 @@ function build(w,faction,names){
   push({kind:"garrison",key:"garrison:"+d.id,ids:[m.army.id],to:d.hex,site:d.id,title:"Leave a garrison at "+names.place(d.hex),why:(m.whole?names.army(m.army.id)+" ("+fmt(m.size)+" ready) stays":fmt(m.size)+" soldiers of "+names.army(m.army.id)+" stay as an army of their own")+". The town can feed that many for as long as they stay."});
   // The rest of a divided army can get another order in the same month.
   if(!m.whole){const a=by(all,m.army.id);used.delete(a.id);for(const k of ["might","men"])a[k]*=1-m.size/a.ready;a.ready-=m.size}}
+ const fell=new Set();for(let i=s.events.length-1;i>=0&&s.events[i].turn===s.turn;i--)if(s.events[i].kind==="retreat")fell.add(s.events[i].group);
  // 1. Reported enemies close to an army: attack, or fall back. An undefended enemy settlement it stands in comes first.
  for(const st of stacks(free())){
   const f=foes.find(f=>near(f.hex,st.hex)<=POLICY.threatHexes&&f.people>0);if(!f)continue;
@@ -332,6 +333,8 @@ function build(w,faction,names){
   if(f.might<st.might*POLICY.odds&&awaited(st.hex))continue;
   const road=way(s,faction,st.hex,f.hex),fed=!!road&&!st.armies.some(a=>dead.get(a.id)?.target.id===f.first)&&st.armies.every(a=>a.g.stock>=S().demand(s,a.g)*road.route.cost);
   if(fed&&st.might>=f.might*up.k*POLICY.odds&&f.age<=R().POLICY.refreshDays){if(engaged)continue;
+   // An army that has fallen back this month, beaten or because no battle was played, does not turn straight round.
+   if(near(f.hex,st.hex)<=2&&st.armies.some(a=>fell.has(a.id)))continue;
    // As many as it takes to win clearly; the others stay with the main force.
    // Armies from several places go against one enemy as one order; once those chosen are enough, no more are sent.
    const same=out.find(x=>x.kind==="attack"&&x.target===f.first),before=same?all.filter(a=>same.ids.includes(a.id)):[];
