@@ -80,6 +80,43 @@ api={sized,RELIEF,FULL,RULES};
 
 return api;
 })();
+globalThis.EVSModules["dwarf_size.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// The Iron Hills Dwarves with Erebor (owner decision 2026-12-24). The Longbeards held the mountain from at least the
+// early Second Age (The Peoples of Middle-earth, Of Dwarves and Men, as reported by Tolkien Gateway); the town came in
+// T.A. 1999. evs/runs/2026-12-24-erebor-dwarves.md has the calculation, by the project's own rates for the Iron Hills:
+//   2 hexes, 645.98 km2, x 3.68993567 people per km2 = 2,384 people more, 99,753 in all; x 5.7987555% = 5,784 soldiers,
+//   138 more than the 5,646 in the source ledger. Conditional, not an attested number: Tolkien gives none.
+// The 138 are ordinary soldiers in the ledger's own proportions of troop types and grades; officers and engines stay.
+// A campaign names its rule in genesis.roster.dwarves; without one the ledger stands, so older openings and saves are
+// untouched. A published rule must never change: add a new one instead.
+const OWNER="Iron Hills",EREBOR="erebor-5784-2026-12-24";
+const RULES={[EREBOR]:{people:5784,added:{dw:{A:22,V:22},dw2h:{A:22,V:22},dwa:{A:2,V:1},dwr:{A:10,V:4},dwrbase:{A:5,V:2},dwr2h:{A:5,V:2},khaz:{V:6},iron:{V:7},anc:{V:3},vault:{V:3}}}};
+const cache=new WeakMap();
+function resize(ledger,{people,added}){
+ const old=ledger.factions.find(f=>f.faction===OWNER);if(!old)throw Error("No Iron Hills Dwarves in the ledger");
+ const f=JSON.parse(JSON.stringify(old));let more=0;
+ for(const [id,grades] of Object.entries(added)){const g=f.sourceGroups[id];if(!g)throw Error("Unexpected Iron Hills rows");
+  for(const [grade,n] of Object.entries(grades)){const code=grade+g.role;if(!(g.quality[grade]>0)||!(f.groups[code]>0))throw Error("Unexpected Iron Hills grades");
+   g.quality[grade]+=n;g.quantity+=n;g.sourceRows.at(-1).quantity+=n;f.groups[code]+=n;more+=n}}
+ f.audit.grossPeople+=more;f.audit.ordinaryPeople+=more;if(f.audit.grossPeople!==people)throw Error("The Iron Hills Dwarves do not add up");
+ // Valuations of the old army; nothing in play reads them.
+ for(const k of ["wotrPoints","sbgPoints","rawFV","rawUnits","referenceFV","referenceUnits"])delete f[k];
+ return Object.freeze({...ledger,auditSum:{...ledger.auditSum,grossPeople:ledger.auditSum.grossPeople+more,ordinaryPeople:ledger.auditSum.ordinaryPeople+more},factions:ledger.factions.map(x=>x===old?f:x)});
+}
+// The ledger as a campaign with this rule reads it.
+function sized(ledger,rule){
+ if(rule===undefined||ledger.dwarves===rule)return ledger;
+ if(ledger.dwarves!==undefined||ledger.grades!==undefined||!Object.hasOwn(RULES,rule))throw Error("Unknown Iron Hills size rule: "+rule);
+ let known=cache.get(ledger);if(!known)cache.set(ledger,known={});
+ return known[rule]??=Object.freeze({...resize(ledger,RULES[rule]),dwarves:rule});
+}
+api={sized,OWNER,EREBOR,RULES};
+
+return api;
+})();
 globalThis.EVSModules["troop_grades.cjs"] = (function(){
 "use strict";
 let api;
@@ -90,7 +127,7 @@ let api;
 // keep their names (they are identities), and only the grade the game plays them at changes.
 // A campaign names its rule in genesis.roster.grades; without one the ledger's own grades stand, so older openings and
 // saves are untouched. A published rule must never change: add a new one instead.
-const Relief=globalThis.EVSModules["relief_size.cjs"];
+const Relief=globalThis.EVSModules["relief_size.cjs"],Dwarves=globalThis.EVSModules["dwarf_size.cjs"];
 const VETERAN=["hc","westknight","sent","galguard","galk","galkbow","khaz","iron","anc","vault","fountain","husc","huscshield","huscbow","serp","serpc","serpcbow","watch","watchbow","half"];
 const LEVY=["mil","milbow","wild"];
 const RULES={"one-grade-2026-12-23":profile=>VETERAN.includes(profile)?"V":LEVY.includes(profile)?"L":"A"};
@@ -102,8 +139,9 @@ function graded(ledger,rule){
  let known=cache.get(ledger);if(!known)cache.set(ledger,known={});
  return known[rule]??=Object.freeze({...ledger,grades:rule});
 }
-// The ledger as a campaign reads it: with the relief at the size (relief_size.cjs) and the grades its roster names.
-const forRoster=(ledger,roster)=>ledger.grades!==undefined&&ledger.grades===roster.grades&&ledger.relief===roster.relief?ledger:graded(Relief.sized(ledger,roster.relief),roster.grades);
+// The ledger as a campaign reads it: with the relief (relief_size.cjs) and the Iron Hills Dwarves (dwarf_size.cjs)
+// at the size and everyone at the grades its roster names.
+const forRoster=(ledger,roster)=>ledger.grades!==undefined&&ledger.grades===roster.grades&&ledger.relief===roster.relief&&ledger.dwarves===roster.dwarves?ledger:graded(Dwarves.sized(Relief.sized(ledger,roster.relief),roster.dwarves),roster.grades);
 const forCampaign=(ledger,state)=>forRoster(ledger,state.genesis.roster);
 const code=(ledger,profile,quality,role)=>(ledger.grades===undefined?quality:RULES[ledger.grades](profile))+role;
 api={graded,forRoster,forCampaign,code,VETERAN,LEVY,ONE_GRADE:"one-grade-2026-12-23"};
@@ -3871,6 +3909,46 @@ function make(ledger,source){
  // The landing places can muster and feed the larger force: 60 days of its food, as before.
  for(const x of options.sites)if(x.id===NORTH||x.id===SOUTH){x.recruitCap=people;x.capacity=people*60}
  options.assumption+=" P02F-v8: the relief of 1700 numbers 26,133, by the same calculation as the other peoples (owner decision); conditional, Tolkien gives no number.";
+ return options;
+}
+function opening(ledger,refs,source){return S.create(ledger,make(ledger,source))}
+api={make,opening};
+
+return api;
+})();
+globalThis.EVSModules["evs_opening_p02f_v9.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// P02F-v9 (2026-12-24, owner decisions): the P02F-v8 opening with two changes.
+// Only Lindon and Eregion are at war with Mordor in March 1693. Khazad-dûm and the mainland Númenóreans keep their
+// alliance with the Elves and are at peace with Mordor until the ordinary proposal "join a war" calls them in. The
+// relief of 1700 is still at war when it lands.
+// Erebor belongs to the Longbeards of the Iron Hills, without a town, and they have the soldiers and the food that the
+// two hexes give by the project's own rates (dwarf_size.cjs).
+const V8=globalThis.EVSModules["evs_opening_p02f_v8.cjs"],D=globalThis.EVSModules["dwarf_size.cjs"],S=globalThis.EVSModules["strategic_campaign.cjs"],U=globalThis.EVSModules["unified_roster.cjs"];
+const CALLED=["Khazad-dûm","Mainland Númenóreans"],LAND=["136,-41","137,-42"],BEFORE="Northmen";
+// Food a month: what the land gives the Dwarves, and what the Northmen's nearest depot loses.
+const FOOD={"home-15":9174,"p02c-139,-39":-396},DAYS=60;
+function erebor(ledger,options){
+ for(const id of LAND){const h=options.hexes.find(h=>h.id===id);if(h?.owner!==BEFORE)throw Error("Erebor has changed hands: "+id);h.owner=h.claim=D.OWNER;h.evidence+="; Longbeard land from at least the early Second Age (The Peoples of Middle-earth, Of Dwarves and Men); no town"}
+ options.roster.dwarves=D.EREBOR;const people=D.RULES[D.EREBOR].people,d=options.roster.openingDeployment;
+ const quantity=new Map(U.partition(ledger,options.roster).filter(c=>c.faction===D.OWNER).map(c=>[c.id,c.quantity])),parts=[...d.groups,...d.reserves].flatMap(x=>x.parts);
+ const mine=d.refs.map((r,i)=>[r,i]).filter(([r])=>r[1]===D.OWNER),known=new Set(mine.map(([r])=>r[0])),spare=[...quantity.keys()].filter(id=>!known.has(id));
+ // The grades are shared out again over the larger stocks, so an officer can move from one grade to the other.
+ for(const [r,i] of mine){const at=parts.filter(p=>p[0]===i);if(at.length!==1||at[0][1]!==r[2])throw Error("unexpected Iron Hills deployment "+r[0]);
+  if(!quantity.has(r[0]))r[0]=spare.shift();const n=quantity.get(r[0]);if(!n)throw Error("Iron Hills troops have changed");r[2]=at[0][1]=n;quantity.delete(r[0])}
+ if(quantity.size)throw Error("Iron Hills troops without a place");
+ for(const [id,change] of Object.entries(FOOD)){const x=options.sites.find(x=>x.id===id);x.production+=change;x.capacity+=change;options.p02e.accounts.find(a=>a.site===id).monthlySP+=change;
+  if(x.owner!==D.OWNER)continue;
+  const more=people-x.recruitCap,g=options.p02e.groups.find(g=>g.owner===D.OWNER);x.recruitCap=x.referenceReserve=people;g.slots+=more;g.dailySP+=more*options.rules.personFood;
+  for(const y of [x,g]){y.stock+=more*DAYS;y.capacity+=more*DAYS}}
+}
+function make(ledger,source){
+ const options=V8.make(ledger,source),at=x=>x.kind==="hostile"&&[x.a,x.b].includes("Mordor")&&CALLED.some(f=>[x.a,x.b].includes(f));
+ if(options.relations.filter(at).length!==CALLED.length)throw Error("the wars of the P02F-v8 opening have changed");
+ options.relations=options.relations.filter(x=>!at(x));erebor(ledger,options);options.openingVersion="p02f-v9";
+ options.assumption+=" P02F-v9: Khazad-dûm and the mainland Númenóreans begin at peace with Mordor, as allies of the Elves who can be called in; Erebor belongs to the Iron Hills Dwarves, who number 5,784 with it (owner decisions).";
  return options;
 }
 function opening(ledger,refs,source){return S.create(ledger,make(ledger,source))}

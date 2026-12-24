@@ -3,7 +3,7 @@
 // journal plus fingerprints, instead of copying the whole map. Every shipped opening must load.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
 for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","data-opening.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
-const E=root.EVS,openings=["v81a","p02e-v1","p02f-v1","p02f-v2","p02f-v3","p02f-v4","p02f-v5","p02f-v6","p02f-v7","p02f-v8"];
+const E=root.EVS,openings=["v81a","p02e-v1","p02f-v1","p02f-v2","p02f-v3","p02f-v4","p02f-v5","p02f-v6","p02f-v7","p02f-v8","p02f-v9"];
 for(const c of openings){
  const w=E.open(c),b=E.save(w),d=JSON.parse(b);
  assert.equal(d.schema,"EVS-save-v2");assert.equal(d.opening,c);assert(!("genesis" in d)&&!("state" in d),c+" save copies the map");
