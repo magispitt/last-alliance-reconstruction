@@ -6,7 +6,7 @@ const root={};
 for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","data-opening.js","map_model.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
 const E=root.EVS,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const f=E.open("p02f-v1"),e=E.open("p02e-v1");
-t("the menu offers the P02F openings, v9 selected by default",()=>{const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");for(const v of ["p02f-v1","p02f-v2","p02f-v3","p02f-v4","p02f-v5","p02f-v6","p02f-v7","p02f-v8","p02f-v9","p02e-v1","v81a"])assert(html.includes('<option value="'+v+'"'),v);assert.match(html,/<option value="p02f-v9" selected>/)});
+t("the menu offers every opening, v9 first, and every one of them can be opened",()=>{const {openings}=E.module("./starts.cjs").offered()[0];assert.deepEqual(openings.map(o=>o.id),["p02f-v9","p02f-v8","p02f-v7","p02f-v6","p02f-v5","p02f-v4","p02f-v3","p02f-v2","p02f-v1","p02e-v1","v81a"]);for(const o of openings)assert(o.label&&typeof E.module("./"+o.module).opening==="function",o.id)});
 t("35 whole formations move within their own faction; nothing else changes",()=>{
  const moved=f.state.groups.filter(g=>e.state.groups.find(x=>x.id===g.id).hex!==g.hex);assert.equal(moved.length,35);assert.equal(f.state.groups.length,142);
  for(const g of moved)assert.equal(f.state.hexes.find(h=>h.id===g.hex).owner,g.owner);

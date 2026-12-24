@@ -77,24 +77,24 @@ function lead(s,x,names){
 const LATER=12; // years after canon's war that the table has room for
 // Each year in at most three sentences: a landing, war or peace in the west, the richest conquest, the heaviest battle.
 function years(s,x,names){
- const {enemy:SAURON,west:WEST,canon:CANON}=plot(s),main=i=>i.who?.some(f=>f===SAURON||WEST.has(f)),by=new Map();
+ const {enemy:SAURON,west:WEST,canon:CANON,words}=plot(s),main=i=>i.who?.some(f=>f===SAURON||WEST.has(f)),by=new Map();
  for(const [turn,xs] of Ch.items(s,names))if(turn<x.turn)for(const i of xs)if(i.kind&&main(i)){const y=year(s,turn);by.set(y,[...(by.get(y)??[]),{...i,turn}])}
  const end=year(s,x.turn),rows=[];
  for(const y of new Set([...by.keys(),...Object.keys(CANON).map(Number)])){const xs=by.get(y)??[],best=k=>xs.filter(i=>i.kind===k).sort((a,b)=>(b.weight??0)-(a.weight??0))[0];
   const told=[best("landing"),best("relation"),best("capture"),best("battle")].filter(Boolean).slice(0,3).sort((a,b)=>a.turn-b.turn||a.step-b.step),more=sum(xs.filter(i=>i.kind==="battle"&&!told.includes(i)),()=>1);
   const text=told.map(i=>i.text).join(" ")+(more?(told.length?" ":"")+"There "+(more===1?"was ":"were ")+W.plural(more,told.some(i=>i.kind==="battle")?"other battle":"battle")+".":"");
-  rows.push({year:y,here:text||(y>end?"":"A quiet year in the west."),canon:CANON[y]??"",weight:sum(xs,i=>i.kind==="battle"?i.weight:0)+(best("capture")||best("landing")||best("relation")?1e6:0)})}
+  rows.push({year:y,here:text||(y>end?"":"A quiet year in "+words.west+"."),canon:CANON[y]??"",weight:sum(xs,i=>i.kind==="battle"?i.weight:0)+(best("capture")||best("landing")||best("relation")?1e6:0)})}
  const later=rows.filter(r=>!r.canon),keep=new Set(later.slice().sort((a,b)=>b.weight-a.weight||a.year-b.year).slice(0,LATER));
  return {rows:rows.filter(r=>r.canon||keep.has(r)).sort((a,b)=>a.year-b.year).map(({weight,...r})=>r),left:later.length-keep.size};
 }
 // The cost of the war in the west: battles and soldiers lost by each side, towns in other hands, named heroes lost.
 function reckoning(s,x,names){
- const {enemy:SAURON,west:WEST}=plot(s),side=camp(s),out=[],fights=W.battles(s).filter(b=>b.turn<x.turn&&b.sides.some(fs=>fs.some(f=>side.has(f)))&&b.sides.some(fs=>fs.some(f=>WEST.has(f)&&!side.has(f))));let evil=0,good=0;
+ const {enemy:SAURON,west:WEST,words}=plot(s),side=camp(s),out=[],fights=W.battles(s).filter(b=>b.turn<x.turn&&b.sides.some(fs=>fs.some(f=>side.has(f)))&&b.sides.some(fs=>fs.some(f=>WEST.has(f)&&!side.has(f))));let evil=0,good=0;
  for(const b of fights)b.sides.forEach((fs,i)=>{if(fs.some(f=>side.has(f)))evil+=b.lost[i];else good+=b.lost[i]});
- if(fights.length)out.push(["Battles",W.plural(fights.length,"battle")+" between Sauron and the west. Sauron's side lost "+W.plural(evil,"soldier")+" and the west "+W.plural(good,"soldier")+"."]);
+ if(fights.length)out.push(["Battles",W.plural(fights.length,"battle")+" between "+words.enemy+" and "+words.west+". "+words.enemy+"'s side lost "+W.plural(evil,"soldier")+" and "+words.west+" "+W.plural(good,"soldier")+"."]);
  const worth=new Map(opening(s).filter(d=>d.production>0).map(d=>[d.id,d])),hold=new Map();for(const c of W.captures(s))if(c.turn<x.turn&&worth.has(c.site))hold.set(c.site,c.holder);
  const moved=[...hold].map(([id,f])=>({d:worth.get(id),f})).filter(y=>y.f!==y.d.owner&&[y.f,y.d.owner].some(f=>f===SAURON||WEST.has(f))),to=new Map();for(const y of moved){const k=JSON.stringify([y.f,y.d.owner]);to.set(k,[...(to.get(k)??[]),y.d])}
- out.push(["Towns",to.size?[...to].map(([k,ds])=>{const [f,o]=JSON.parse(k);return names.realm(f)+" holds "+(ds.length>4?W.plural(ds.length,"town"):W.list(ds.map(d=>names.place(d.hex))))+", once "+names.realm(o)+"'s."}).join(" "):"No town in the west is in new hands."]);
+ out.push(["Towns",to.size?[...to].map(([k,ds])=>{const [f,o]=JSON.parse(k);return names.realm(f)+" holds "+(ds.length>4?W.plural(ds.length,"town"):W.list(ds.map(d=>names.place(d.hex))))+", once "+names.realm(o)+"'s."}).join(" "):"No town in "+words.west+" is in new hands."]);
  const hero=new Map(s.roster.cohorts.filter(c=>c.kind==="hero"&&/^named:/.test(c.profile??"")).map(c=>[c.id,c.label.replace(/ \(.*\)$/,"")])),day=new Map(s.roster.events.map(e=>[e.id,e.day])),lost={dead:[],captured:[],missing:[]};
  for(const l of s.roster.lots)if(l.quantity>0&&lost[l.status]&&hero.has(l.cohortId)&&day.has(l.origin)&&day.get(l.origin)<x.turn*s.rules.monthDays)lost[l.status].push(hero.get(l.cohortId)+" ("+year(s,Math.floor(day.get(l.origin)/s.rules.monthDays))+")");
  const say=[["dead","Slain"],["captured","Taken prisoner"],["missing","Missing"]].filter(([k])=>lost[k].length).map(([k,label])=>label+": "+W.list([...new Set(lost[k])])+".");out.push(["Heroes",say.join(" ")||"No named hero was lost."]);
