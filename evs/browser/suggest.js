@@ -30,6 +30,7 @@ const POLICY=Object.freeze({
  battleDays:720,      // those who fought about a goal this recently are expected to defend it again
  campHexes:2,         // armies this close to each other set out together
  gatherMonths:3,      // forces gather only where they can be fed for this long
+ siegeOdds:2,         // besiegers who stay behind are at least this much stronger than the garrison if it comes out
  siegeLoss:.15,       // besiegers whose food runs out hold on if the fortress gives in before hunger takes this share of them
  foodDays:15,         // an army with less food than this and no depot falls back
  supportHexes:20,     // an ally this much closer to the enemy gets help sent
@@ -199,7 +200,7 @@ function way(s,faction,from,to){
  const r=S().route(granted,faction,from,to);return r?.edges?{passage,route:r}:null;
 }
 function draft(w,x){
- if(x.kind==="walls")return root.EVSPlay[x.act](w,x.to).next;
+ if(x.kind==="walls")return root.EVSPlay[x.act](w,x.to,...(x.act==="leaveSiege"?[x.ids]:[])).next;
  let cur=w;for(const owner of x.passage??[]){const prior=cur.state.permissions.find(p=>p.actor===x.faction&&p.owner===owner);
   cur=E.order(cur,{kind:"permission",reason:"Suggested orders: passage",actor:x.faction,owner,transit:true,supply:true,...(prior?.construction?{construction:true}:{}),evidence:"Referee approved "+x.faction+"'s suggested march to "+x.to+" (ruling, not a negotiated agreement)"})}
  if(x.kind==="take"){cur=E.order(cur,x.order);return x.order.kind==="capture-site"?man(cur,x.faction,x.order.site)?.next??cur:cur}
@@ -290,10 +291,22 @@ function atWalls(w,faction,names){
    if(ours.length&&r>=(last?1:POLICY.odds))add("sally",c.hex,z.inside,z.siege.attacker,"Come out of "+names.place(c.hex)+" and fight",fmt(sum(ours,a=>a.ready))+" ready against about "+fmt(rough(sum(foe,a=>a.ready)))+" besiegers. "+odds(r)+"."+(last?" The food inside lasts about "+z.days+" more days.":"")+" If the garrison loses, it goes back inside.")}
   if(z?.siege.attacker!==faction||!z.quiet)continue;
   if(z.starving)add("acceptSurrender",c.hex,z.attackers,z.site.owner,"Accept the surrender of "+names.place(c.hex),"The defenders have gone a whole month without food.");
-  else{const x=hungrySiege(w,faction,z);if(!x)continue;const at=names.place(c.hex);
+  else{const x=hungrySiege(w,faction,z),at=names.place(c.hex),go=spareBesiegers(w,z,x);
+   if(go.armies.length)add("leaveSiege",c.hex,go.armies,z.site.owner,"Send "+(go.armies.length>1?go.armies.length+" armies":names.army(go.armies[0].id))+" away from the siege of "+at,(x?x.why+" ":"")+fmt(sum(go.stay,a=>a.ready))+" ready stay and keep the siege, enough against the garrison of "+fmt(rough(sum(go.inside,a=>a.ready)))+(go.near?" and "+go.near.owner+"'s force near "+names.place(go.near.hex):"")+". "+fmt(sum(go.armies,a=>a.ready))+" ready are free for something else"+(x?", and fewer mouths have to be fed outside the walls":"")+".");
+   if(go.armies.length||!x)continue;
    if(x.hold)out.push({kind:"hold",hungry:true,key:"hold:"+c.hex,ids:z.attackers.map(g=>g.id),to:c.hex,against:z.site.owner,title:"Hold on at "+at,why:x.why+" Hold on: "+(x.loss>=.005?"until then about "+Math.max(1,Math.round(x.loss*100))+"% of the besiegers drop out from hunger and come back once they are fed":"hardly anyone drops out from hunger until then")+". Falling back would give the siege up."+(x.over?" But beware: "+x.over.owner+"'s force near "+names.place(x.over.hex)+", about "+fmt(rough(x.over.people))+" men, is strong enough to break the siege.":"")});
    else add("liftSiege",c.hex,z.attackers,z.site.owner,"Lift the siege of "+at,x.why+" "+"By then about "+Math.round(x.loss*100)+"% of the besiegers would have dropped out from hunger."+" Fall back now"+(x.carried>0?", while they still carry food for about "+x.carried+" days.":"."))}}
  return out}
+// Which of the besiegers can leave: those who stay must beat the garrison if it comes out, also together with the strongest
+// enemy force reported close by. Worked out for all besiegers at once, so that two allies do not both count on the other.
+function spareBesiegers(w,z,hungry){ // hungry: what hungrySiege says of them all
+ const s=w.state,faction=z.siege.attacker,none={armies:[]},at=besiegedAt(w,z.attackers),inside=besiegedAt(w,z.inside),k=ground(w,z.site.hex).k;if(at.length<2||!hungry&&z.days<s.rules.monthDays)return none;
+ const near=hosts(enemies(w,faction).filter(f=>f.hex!==z.site.hex&&C.distance(f.hex,z.site.hex)<=POLICY.reliefHexes)).sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))[0],need=Math.max(power(inside)*POLICY.siegeOdds,near?(near.might+power(inside))*POLICY.odds:0)/k;
+ let stay=at.slice();const armies=[];for(const a of at.slice().sort((a,b)=>b.might-a.might||a.id.localeCompare(b.id))){const rest=stay.filter(x=>x!==a);if(power(rest)>=need&&rest.some(x=>x.g.owner===faction)){stay=rest;armies.push(a)}}
+ // Where food is short, some leave only if that lets the others see the siege through. Otherwise a few men more or less
+ // are not worth an order.
+ const left=hungry&&armies.length?hungrySiege(w,faction,{...z,attackers:stay.map(a=>a.g)}):null;
+ return armies.length&&(hungry?!!left&&left.loss<=POLICY.siegeLoss&&hungry.loss-left.loss>=.02:sum(armies,a=>a.ready)>=sum(at,a=>a.ready)*POLICY.joinShare)?{armies,stay,inside,near}:none}
 // Besiegers who run short of food this month: does the fortress give in soon enough to go hungry for it? Defenders give in
 // after one whole month without food. Each hungry month puts a small share of the besiegers out of action until they are fed.
 function hungrySiege(w,faction,z){

@@ -50,6 +50,14 @@ function liftSiege(w,hex){
  editable(w);const x=siegeStatus(w,hex);assert(x,"No siege here");let next=E.order(w,{kind:"lift-siege",siege:x.siege.id,actor:x.siege.attacker,reason:"The besiegers leave"});
  for(const {id} of x.attackers){const p=stepBack(next,by(next.state.groups,id));next=E.order(next,{kind:"retreat",group:id,to:p.retreat,reason:"The besiegers leave"})}return {next,site:x.site};
 }
+// Some besiegers march off and the rest keep the siege (owner 2026-12-24, every faction). At least one army of the people
+// that began it has to stay with somebody fit to fight. Those who leave step back one hex, as when the siege is lifted.
+function leaveSiege(w,hex,ids){
+ editable(w);const x=siegeStatus(w,hex);assert(x,"No siege here");const go=x.attackers.filter(g=>ids.includes(g.id));assert(go.length&&go.length===new Set(ids).size,"Choose which of the besieging armies leave");
+ assert(x.attackers.some(g=>!ids.includes(g.id)&&g.owner===x.siege.attacker&&S().fighters(w.state,g)>0),"At least one army of "+x.siege.attacker+" that can fight has to stay, or the siege is over");
+ const freed=C.release(w,ids);let next=freed.next;for(const n of L.data(next).networks??[])if(freed.changed.includes(n.operation))next=L.cancelNetwork(next,n.id);
+ for(const {id} of go){const p=stepBack(next,by(next.state.groups,id));next=E.order(next,{kind:"retreat",group:id,to:p.retreat,reason:"Part of the besiegers leave"})}return {next,site:x.site};
+}
 // Storming is the besiegers' choice to fight, recorded as this month's ruling, so nobody's old orders turn it into no battle.
 const STORM="The besiegers storm the walls";
 function stormWalls(w,hex){editable(w);assert(siegeStatus(w,hex),"No siege here");return storming(w,hex)?{next:w}:settleEncounter(w,hex,{override:{id:"pitched-battle"},reason:STORM})}
@@ -909,5 +917,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,leaveSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
