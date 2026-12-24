@@ -10,4 +10,12 @@ t("every people and settlement a starting point names is in its opening",()=>{co
  for(const f of [ending.enemy,...ending.elves,ending.gate,...ending.west,...gwathlo.flat()])assert.ok(s.factions.includes(f),f);for(const [id] of anchors)assert.ok(s.sites.some(d=>d.id===id),id)});
 t("a war of another year is not told the endings of 1693",()=>{const late={...other(3429),turn:120};
  assert.equal(X.due({state:late}),null);assert.equal(X.title(late,"peace"),"How the war ended")});
+// A war of its own on four hexes, added as data alone: its years, peoples and wording are invented for this check.
+t("another war is its data: it opens, saves, loads and ends by its own words",()=>{
+ root.EVSModules["evs_opening_check.cjs"]={opening:ledger=>E.context().S.create(ledger,{openingVersion:"check-v1",assumption:"Check of a second start; not a reconstruction",calendarStart:{year:2999,month:5,era:"S.A."},factions:["Lindon","Dorwinion","Mordor","Eregion"],roster:{baseline:"inactive",assumption:"Check",day:0},
+  hexes:[[0,0,"Lindon"],[1,0,"Dorwinion"],[2,0,"Mordor"],[0,1,"Eregion"]].map(([q,r,owner])=>({id:q+","+r,q,r,owner,terrain:"open"})),sites:[["west","0,0","Lindon"],["east","2,0","Mordor"]].map(([id,hex,owner])=>({id,hex,owner,stock:10000,capacity:20000,production:1000,recruitCap:1000,fort:0})),relations:[{a:"Lindon",b:"Mordor",kind:"hostile"}]})};
+ const before=E.module("./starts.cjs").offered().length;STARTS.push({year:2999,hidden:true,title:"A check",age:"Second Age",intro:"",openings:[{id:"check-v1",module:"evs_opening_check.cjs",label:"Check"}],anchors:[["west","Lindon"]]});
+ const x=E.open("check-v1"),saved=E.save(x);assert.equal(of(x.state).title,"A check");assert.equal(JSON.parse(saved).opening,"check-v1");assert.equal(JSON.stringify(E.resume(saved)),JSON.stringify(x));
+ assert.equal(root.EVSMapModel.yearOf(x.state),2999);assert.equal(X.due(x),null);assert.equal(of(s).title,"War of the Elves and Sauron");
+ assert.equal(E.module("./starts.cjs").offered().length,before);assert.throws(()=>E.open("no-such-opening"),/Unknown opening/);STARTS.pop()});
 console.log("PASS starting points: "+n+" checks");

@@ -287,7 +287,7 @@ function tellEnding(){
 }
 function details(){
  const p=clear(el("details")),title=el("detail-title");
- if(!model){title.textContent="Campaign overview";desc(p,"Start a new S.A. 1693 campaign or import an existing save.");return}
+ if(!model){title.textContent="Campaign overview";desc(p,"Start a new campaign or import an existing save.");return}
  const s=model.s,x=M.selected(model,selection);
  if(!x){title.textContent="Campaign overview";
   const ready=[...model.factionIndex.values()].reduce((n,f)=>n+f.ready,0),reserve=[...model.factionIndex.values()].reduce((n,f)=>n+f.inactive,0);
@@ -401,11 +401,15 @@ function refresh(reset=false){
  if(selection&&!M.selected(model,selection))selection=null;
  if(a.actor!==null)reference=a.actor;
  options();map.setMode(mode,reference);map.setSelection(selection);el("mode-title").textContent=M.labels[mode];
- el("names-year").placeholder=M.inWords(M.yearOf(a.state));el("date").textContent=(trial?"PLAN · ":"")+date(model.calendar);
- el("date").classList.toggle("preview",!!trial);el("warning").textContent=(trial?"This plan is not confirmed yet. Export save still saves the campaign without it. ":"")+(model?.restored?"Borders of the Second Age are our best estimate.":"This save keeps the older map it was started on.");
+ el("names-year").placeholder=M.inWords(M.yearOf(a.state));headline(E.module("./starts.cjs").of(a.state));el("date").textContent=(trial?"PLAN · ":"")+date(model.calendar);
+ el("date").classList.toggle("preview",!!trial);el("warning").textContent=(trial?"This plan is not confirmed yet. Export save still saves the campaign without it. ":"")+(model?.restored?"Borders of the "+(E.module("./starts.cjs").of(a.state)?.age??"time")+" are our best estimate.":"This save keeps the older map it was started on.");
  details();legends();alerts();search();renderContext();controls()
 }
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
+// The war's own words, and the openings a new campaign can take: the newest of each war, then the older ones.
+function headline(start){if(!start)return;el("war-title").textContent=start.title;el("war-age").textContent=start.age;if(root.document)root.document.title="EVS — "+start.title;if(el("war-intro"))el("war-intro").textContent=start.intro}
+{const box=clear(el("opening-choice")),{offered}=E.module("./starts.cjs"),old=node("optgroup"),add=(to,o,text)=>{const x=node("option",text);x.value=o.id;to.append(x)},several=offered().length>1;old.label="Older openings";
+ for(const x of offered()){const [first,...rest]=x.openings;add(box,first,(several?x.title+": ":"")+first.label);for(const o of rest)add(old,o,o.label)}if(old.children.length)box.append(old);box.value=offered()[0].openings[0].id;headline(offered()[0])}
 // The year whose names the map shows: the campaign's own unless another is typed; the choice is kept in this browser.
 {const box=el("names-year"),KEY="evs-names-year",keep=x=>{try{x?globalThis.localStorage?.setItem(KEY,x):globalThis.localStorage?.removeItem(KEY)}catch{}};let was="";
  try{was=globalThis.localStorage?.getItem(KEY)??(globalThis.localStorage?.getItem("evs-later-names")==="1"?"T.A. 3018":"");globalThis.localStorage?.removeItem("evs-later-names")}catch{}
