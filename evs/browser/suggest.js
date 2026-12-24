@@ -223,7 +223,7 @@ function draft(w,x){
  const freed=C.release(cur,x.ids);cur=freed.next;for(const n of L.data(cur).networks??[])if(freed.changed.includes(n.operation))cur=L.cancelNetwork(cur,n.id);
  if(x.kind==="halt")return cur;
  const attack=["attack","offensive","wave","cut"].includes(x.kind),rest=x.ids.filter(id=>!x.base?.ids.includes(id)&&!x.bases?.some(b=>b.id===id));
- if(rest.length)cur=C.add(cur,{name:x.name,kind:attack?"attack":x.kind==="withdraw"?"withdraw":"reinforce",ids:rest,target:x.target?{type:"group",id:x.target}:{type:"hex",id:x.to},radius:0,autoLoad:true,suggested:true,anywhere:!!x.target,hungry:x.kind==="withdraw"||x.kind==="food",finiteMarch:!attack&&x.kind!=="withdraw",transportEvidence:x.hard?TEAMS:undefined});
+ if(rest.length)cur=C.add(cur,{name:x.name,kind:attack?"attack":x.kind==="withdraw"?"withdraw":"reinforce",ids:rest,target:x.target?{type:"group",id:x.target}:{type:"hex",id:x.to},radius:0,autoLoad:true,suggested:true,anywhere:!!x.target,hungry:["withdraw","food","regroup"].includes(x.kind),finiteMarch:!attack&&x.kind!=="withdraw",transportEvidence:x.hard?TEAMS:undefined});
  for(const b of x.bases??[])cur=L.sendBuilder(cur,{id:b.id,hex:b.hex,suggested:true,name:x.name,transportEvidence:x.hard?TEAMS:undefined,evidence:"Referee approved "+x.faction+"'s suggested supply road (ruling, not a negotiated agreement)"});
  // One army builds the depot that keeps the others fed. The logistics planner starts the work when it gets there.
  if(x.base)cur=L.sendBuilder(cur,{ids:x.base.ids,hex:x.base.hex,suggested:true,name:"Supply depot for "+x.name.replace(/^March on /,""),transportEvidence:x.hard?TEAMS:undefined,evidence:"Referee approved "+x.faction+"'s suggested supply depot (ruling, not a negotiated agreement)"});
@@ -495,11 +495,12 @@ function build(w,faction,names,planning=false){
  // Outmatched even with everyone near: the road is cut rather than a stand made that will probably be lost.
  cutRoad(1,false);
  // 2. Settlements a reported enemy threatens and nobody near is strong enough to hold.
- const menaced=f=>homes.filter(d=>d.owner===faction&&near(d.hex,f.hex)<=POLICY.threatHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex)||(b.production??0)-(a.production??0))[0];
+ // A town already shut in by besiegers is the relief's business, further down.
+ const menaced=f=>homes.filter(d=>d.owner===faction&&!besieged.some(z=>z.site.hex===d.hex)&&near(d.hex,f.hex)<=POLICY.threatHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex)||(b.production??0)-(a.production??0))[0];
  const sent=new Set();for(const f of [...foes].sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))){
   const d=menaced(f);if(!d)continue;
   const near2=[...all,...friends].filter(a=>near(a.hex,d.hex)<=2||a.op?.target?.id===d.hex),up=ground(w,d.hex).k,guard=power(near2)*up;if(sent.has(d.hex)||guard>=f.might)continue;
-  let gap=f.might-guard;const pick=[];for(const st of stacks(idle().filter(a=>near(a.hex,d.hex)>2)).sort((a,b)=>near(a.hex,d.hex)-near(b.hex,d.hex))){const r=S().route(s,faction,st.hex,d.hex);if(!r?.edges||r.cost>POLICY.defendDays)continue;for(const a of st.armies)if(gap>0){pick.push(a);gap-=a.might*up}if(gap<=0)break}
+  let gap=f.might-guard;const pick=[];for(const st of stacks(idle().filter(a=>near(a.hex,d.hex)>2)).sort((a,b)=>near(a.hex,d.hex)-near(b.hex,d.hex))){const r=S().route(s,faction,st.hex,d.hex);if(!r?.edges||r.cost>(held.has(d.hex)?POLICY.defendDays:POLICY.reliefDays))continue;for(const a of st.armies)if(gap>0){pick.push(a);gap-=a.might*up}if(gap<=0)break}
   const stand=power([...near2,...within(d.hex),...pick])*up;
   if(stand/f.might<(held.has(d.hex)?.5:.8))continue; // too few to make a stand, or not worth one at a place taken in the war
   sent.add(d.hex);
@@ -519,6 +520,8 @@ function build(w,faction,names,planning=false){
   if(plan){push({kind:"base",key:"base:"+st.hex,ids:[spare.id],to:plan.hex,passage:plan.rights.filter(o=>!granted(o)),base:{hex:plan.hex,owner:plan.owner,ids:[spare.id]},title:"Build a supply depot at "+names.place(plan.hex),name:names.place(st.hex),why:who([spare])+" steps back to build it. Supply trains can then feed the force at "+names.place(st.hex)+" "+lasts(plan.outlook)+". It goes hungry until the depot is ready, about a month."});for(const a of st.armies)used.add(a.id);continue}
   // Better a place whose food is not already eaten by others, or it would be sent on again next month.
   const spares=d=>(L.outlook(w,st.armies.map(a=>a.id),d.hex)?.months??0)>=POLICY.gatherMonths,back=refuge(st,spares)??refuge(st,()=>true);if(!back||st.armies.every(a=>a.op?.target?.id===back.d.hex&&a.op.hungry))continue;
+  // Those on their way to where their force comes together find food there, and sooner than at home.
+  if(st.armies.every(a=>a.op?.name.startsWith(REGROUP)&&a.op.target.id!==a.hex&&a.op.target.id===st.armies[0].op.target.id)&&((r=>r?.edges?r.cost:Infinity)(S().route(s,faction,st.hex,st.armies[0].op.target.id)))<=back.cost)continue;
   push({kind:"food",key:"food:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Fall back to food at "+names.place(back.d.hex),why:who(st.armies)+" will run out of food where "+(st.armies.length>1?"they stand":"it stands")+". "+back.cost+" days' march."+HUNGRY})}
  // An army left on the land of a side that has made peace goes home. It needs that side's leave to cross its land.
  const landOf=new Map(s.hexes.map(h=>[h.id,h.owner]));
@@ -546,8 +549,10 @@ function build(w,faction,names,planning=false){
   for(const f of [...foes].sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))){const d=menaced(f);if(!d)continue;
    const up=ground(w,d.hex).k,by2=all.filter(a=>near(a.hex,d.hex)<=2&&(!a.op||a.op.target?.id===d.hex)),fixed=[...friends.filter(a=>near(a.hex,d.hex)<=2),...by2.filter(a=>a.op||keep.has(a.id))];if(power([...fixed,...by2.filter(a=>!fixed.includes(a))])*up<f.might)continue;
    for(const a of by2.filter(a=>!fixed.includes(a)).sort((a,b)=>b.might-a.might||a.id.localeCompare(b.id))){if(power(fixed)*up>=f.might)break;keep.add(a.id);spare.delete(a.id);fixed.push(a)}}
-  let held=sum(all.filter(a=>keep.has(a.id)||a.op&&a.op.kind!=="attack"&&!a.op.name.startsWith(GATHER)),a=>a.ready);
-  for(const a of all.filter(a=>!a.op&&!keep.has(a.id)).sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id))){if(held>=everyone*POLICY.guardShare)break;keep.add(a.id);spare.add(a.id);held+=a.ready}
+  // An army still far away on its way back guards nothing yet; one that stands near a town of its own is chosen first.
+  const athome=a=>towns.some(d=>near(d.hex,a.hex)<=POLICY.raidHexes),away=a=>(a.op.kind==="withdraw"||a.op.hungry||a.op.name.startsWith(REGROUP))&&!athome(a);
+  let held=sum(all.filter(a=>keep.has(a.id)||a.op&&a.op.kind!=="attack"&&!a.op.name.startsWith(GATHER)&&!away(a)),a=>a.ready);
+  for(const a of all.filter(a=>!a.op&&!keep.has(a.id)).sort((a,b)=>athome(b)-athome(a)||a.ready-b.ready||a.id.localeCompare(b.id))){if(held>=everyone*POLICY.guardShare)break;keep.add(a.id);spare.add(a.id);held+=a.ready}
   return {keep,spare}};
  // 5a. An ally's force has come from far away for a goal close by: whoever can be spared goes with it, first to the place
  // where it gathers and then on to the goal.
@@ -670,6 +675,10 @@ function build(w,faction,names,planning=false){
     if(short())continue;
     // Small forces do not set out by themselves while most of the troops stand elsewhere.
     if(n<sum(all.filter(a=>!a.op?.base&&!keep.has(a.id)&&joins(a.hex,st.hex)),a=>a.ready)*POLICY.mainShare)continue;
+    // Nor does a small part of them go on a long march by itself, however far away the others are.
+    if(goal.way.route.cost>POLICY.defendDays&&n<sum(all.filter(a=>!a.op?.base&&!keep.has(a.id)),a=>a.ready+a.back)*POLICY.scoutShare)continue;
+    // Straight after a battle that scattered most of them they first gather their men again, which takes a month.
+    if(sum(force,a=>a.back)>n)continue;
     // What is left of a force in the field does not go on alone against an enemy nobody has seen.
     if(!foe&&(halted.size||!homes.some(d=>d.hex===st.hex))&&n<total*POLICY.scoutShare)continue;
     if(tried++>=3)break;
