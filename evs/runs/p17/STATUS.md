@@ -1,6 +1,14 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83q** — `evs/releases/EVS-v83q-offline.zip`
+**Current release: v83r** — `evs/releases/EVS-v83r-offline.zip`
+- sha256 `78e16c58158cc862e47c3afca8f7e89a455feef4a9db495a795e614a1f49b662`
+- built from 125bcca
+- Lost Battles on your own table has a setup sheet, and losses are entered as counters left at the end. A win entered this way now frees prisoners.
+- Battle records say who won and what each side lost. An army says who is out of its ranks and when they return.
+- Suggested orders keep guards at home and no longer send small parts of an army on marches of more than four months.
+- Suggested orders send hungry armies to the nearest place that may feed them, neutral peoples included.
+
+**Previous release: v83q** — `evs/releases/EVS-v83q-offline.zip`
 - sha256 `11a23b5fc21ceb27c89be3b5c62f4cda69701c643da73bc7e99353a4501d4907`
 - built from 1ea1652
 - After a partial defeat a large force regroups near the front and goes on when the odds are better, for every faction. Before, it went home.
