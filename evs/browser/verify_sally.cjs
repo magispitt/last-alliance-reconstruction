@@ -21,7 +21,8 @@ const month=x=>{const t0=x.state.turn;for(let i=0;i<6&&x.state.turn===t0;i++)x=P
 const node=(tag,text)=>({tag,textContent:text??"",children:[],on:{},value:"",checked:false,hidden:false,append(...x){this.children.push(...x)},addEventListener(k,f){(this.on[k]??=[]).push(f)}});
 const add=(h,tag,text)=>{const x=node(tag,text);h.children.push(x);return x},all=h=>h.children.flatMap(c=>[c,...all(c)]);
 const ui={put:add,btn:(h,s,f)=>Object.assign(add(h,"button",s),{click:f}),number:(h,l,v)=>Object.assign(add(h,"input",l),{value:String(v)}),select:(h,l,o,v)=>Object.assign(add(h,"select",l),{value:String(v??o[0]?.[0]??"")}),check:(h,l)=>add(h,"input",l),details:(h,l)=>add(h,"details",l),autoPlan,setupPacket(){}};
-let cur=null,said=null;const guide=root.EVSBattleGuide.create(ui,{commit:(next,m,r)=>{cur=next;said=r},open(){},names:()=>root.EVSMapModel.make(cur??w,S),rerender(){}});
+// The page draws itself again after every change, as the real one does.
+let cur=null,said=null;const guide=root.EVSBattleGuide.create(ui,{commit:(next,m,r)=>{show(next);said=r},open(){},names:()=>root.EVSMapModel.make(cur??w,S),rerender(){}});
 const show=x=>{cur=x;const h=node("div");guide.render(h,cur,{battles:cur.state.engagements.filter(e=>e.status==="reserved"),activeId:null,contacts:P.contacts(cur),location:null});return all(h)},has=(xs,id)=>xs.some(y=>y.id===id);
 const walls=(x,f)=>G.list(x,names).find(r=>r.kind==="walls"&&r.faction===f),strong=besieged(12),weak=besieged(1,.05);
 t("a garrison that comes out ends the siege, and the campaign waits for an ordinary battle",()=>{
@@ -33,7 +34,7 @@ t("outside its walls the garrison attacks and the besiegers stand",()=>{
  const m=P.stormWalls(one,HEX).next;assert.equal(P.brief(m,HEX,{system:"LB",muster:true}).scene.defender,side(m))});
 let lost=null;
 t("a garrison that loses goes back inside, the siege goes on, and it cannot try again the same month",()=>{
- const x=P.sally(strong,HEX).next,r=guide.unattended(x,HEX);assert.ok(r,"the computer can fight it");lost=r.next;assert.match(r.text,/go(es)? back inside the walls of .+, and the siege goes on\./);
+ const x=P.sally(strong,HEX).next,r=guide.unattended(x,HEX);assert.ok(r,"the computer can fight it");lost=r.next;assert.match(r.text,/goes back inside the walls of .+, and the siege goes on\./);
  for(const g of lost.state.groups.filter(g=>IN.includes(g.id)))assert.equal(g.hex,HEX);assert.equal(P.waiting(lost).length,0);assert.ok(P.siegeStatus(lost,HEX));assert.equal(lost.state.sites.find(d=>d.hex===HEX).owner,"Eregion");
  for(const f of ["Mordor","Eregion"])assert.equal(people(lost,f),people(x,f),"every soldier is accounted for");
  assert.ok(!P.canSally(lost,HEX));const next=month(lost);assert.equal(next.state.turn,lost.state.turn+1);assert.ok(P.siegeStatus(next,HEX));
@@ -57,6 +58,20 @@ t("a relief army counts the garrison that will join it",()=>{
   for(const id of mordor.slice(0,m))(recon.intel.Eregion??={})[id]={level:1,label:"Contact",abs:recon.cursor,turn:x.state.turn,day:0,owner:"Mordor",by:RELIEF,distance:1,where:{hex:HEX},size:"3,001-12,000"};
   const y={...x,recon};assert.ok(G.enemies(y,"Eregion").some(e=>e.hex===HEX),"a garrison shut in does not hide its besiegers");const a=G.list(hand(y,"Eregion"),names,{all:true}).find(r=>r.kind==="attack"&&r.to===HEX);if(a)told.push(a.why)}
  assert.ok(told.some(y=>/The besieged garrison, [\d,]+ ready, joins in/.test(y)),JSON.stringify(told))});
+// Fought by the computer; Mordor holds the field, also when neither army broke.
+const beaten=(x,none)=>{if(none){show(x).find(y=>y.id==="battle-setup").click()}else show(x).find(y=>y.id==="battle-quick").click();const r=cur.state.engagements.find(e=>e.status==="reserved");if(!r)return;const ys=show(cur),held=ys.find(y=>y.tag==="select"&&/held the field/.test(y.textContent));if(held)held.value=none??String(cur.state.roster.battles.find(b=>b.id===r.id).sides.findIndex(s=>s.includes("Mordor")));ys.find(y=>y.id==="battle-record").click()};
+t("a garrison that loses beside a relief army goes back inside too, and only the relief falls back",()=>{
+ const ally=w.state.groups.find(g=>g.owner==="Lindon"&&w.state.roster.lots.some(l=>l.place==="group:"+g.id&&l.status==="ready"&&l.quantity>500)).id;
+ for(const id of [RELIEF,ally]){let x=put(strong,[id],HEX);assert.equal(P.waiting(x).length,1);assert.ok(P.cameOut(x,HEX));x=P.settleEncounter(x,HEX,{override:{id:"pitched-battle"},reason:"Relief arrives"}).next;
+  beaten(x);assert.match(said.title,/Victory for Mordor/,id);assert.match(said.text,/The garrison goes back inside the walls of .+ falls? back to /);
+  assert.equal(P.waiting(cur).length,0);const z=P.siegeStatus(cur,HEX);assert.ok(z.quiet);const inside=z.inside.map(g=>g.id);assert.ok(inside.length&&inside.every(i=>IN.includes(i)));
+  const g=cur.state.groups.find(g=>g.id===id);assert.ok(g&&g.hex!==HEX,"the relief is outside");for(const f of ["Mordor","Eregion","Lindon"])assert.equal(people(cur,f),people(x,f),"every soldier is accounted for");
+  assert.equal(month(cur).state.turn,cur.state.turn+1)}});
+t("when nobody left the field, sending the garrison's side back sends it inside",()=>{
+ const x=P.settleEncounter(put(strong,[RELIEF],HEX),HEX,{override:{id:"pitched-battle"},reason:"Relief arrives"}).next;for(const y0 of [x,P.sally(strong,HEX).next]){beaten(y0,"none");
+  assert.equal(P.waiting(cur).length,1);show(cur).find(y=>y.textContent==="Send Eregion back").click();assert.match(said.text,/goes back inside the walls/);assert.ok(P.siegeStatus(cur,HEX).inside.every(g=>IN.includes(g.id)))}});
+t("a garrison beaten when its walls are stormed does not go back inside",()=>{
+ const x=P.stormWalls(strong,HEX).next;assert.equal(P.cameOut(x,HEX),null);beaten(x);assert.match(said.title,/Victory for Mordor/);assert.doesNotMatch(said.text,/back inside/);assert.ok(cur.state.groups.filter(g=>IN.includes(g.id)).every(g=>g.hex!==HEX))});
 t("the report and the chronicle tell of it",()=>{
  const run={next:lost,months:0,monthly:[],event:{kind:"limit",text:""},to:"January 1693"},m=root.EVSMapModel.make(strong,S),text=root.EVSReport.run(strong,run,m);assert.doesNotMatch(text,/undefined/);assert.match(text,/came out to fight the besiegers/);
  const c=root.EVSChronicle.tell(lost.state,{realm:f=>f,place:h=>h,date:t=>String(t)});assert.doesNotMatch(JSON.stringify(c),/gave up the siege/);assert.match(JSON.stringify(c),/came out to fight the besiegers.*sally beaten back/)});

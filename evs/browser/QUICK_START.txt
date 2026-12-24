@@ -201,7 +201,8 @@ says what, with a button that goes there)
    are ready to surrender. A relief army brings the fight back.
    A besieged garrison can also "Come out and fight", once a month. It is an
    ordinary battle: if it wins, the besiegers fall back; if it loses, whoever
-   is left goes back inside and the siege goes on.
+   is left goes back inside and the siege goes on. The same goes for a
+   garrison that fights beside a relief army; the relief falls back.
    Peoples on suggested orders shut the gates when they would be outmatched
    outside, come out when the odds favour them, or are even and the food is
    nearly gone, and besiegers accept the surrender when it comes. They never storm
