@@ -131,7 +131,7 @@ const commands=root.EVSCommandUI.create(el("command-editor"),{needs:el("needs-yo
  negotiate:(a,b)=>{setWorkspace("diplomacy");diplomacy.preset(a,b,"passage");negotiating=true},replace:(candidate,message)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");remember("Campaign command change");w=candidate;msg(message);refresh()},preview:(candidate,summary,contact)=>{if(!w||trial||busy||w.actor!==null)throw Error("Confirm or cancel the plan below the map first, and set Control to Referee");trial=candidate;pendingContact=contact??null;{const [text,log=""]=summary.split("\n\nFull forecast\n");tray(text,log)}msg("Check the plan, then confirm or cancel.");refresh()}});
 // One line of help while a first campaign is being learned; it reads the page and never changes the campaign.
 let hints=null;function hintNow(){hints?.update()}
-if(root.EVSHints)hints=root.EVSHints.create(el("hint"),el("hints-again"),()=>({campaign:w,referee:!!w&&w.actor===null,busy,trial:!!trial,pane,army:selection?.type==="army",moving:commands.moving(),orders:!!w?.command?.operations?.some(o=>!o.paused),urgent:commands.deciding(),ran:!!history.at(-1)?.label.startsWith("Continue (")}),(()=>{try{return globalThis.localStorage}catch{return null}})());
+if(root.EVSHints)hints=root.EVSHints.create(el("hint"),el("hints-again"),()=>({campaign:w,referee:!!w&&w.actor===null,busy,trial:!!trial,pane,army:selection?.type==="army",sided:!!w&&(root.EVSSuggest?.handed(w).length??0)>0,moving:commands.moving(),orders:!!w?.command?.operations?.some(o=>!o.paused),urgent:commands.deciding(),ran:!!history.at(-1)?.label.startsWith("Continue (")}),(()=>{try{return globalThis.localStorage}catch{return null}})());
 const suggest=root.EVSSuggestUI&&el("suggest-editor")?root.EVSSuggestUI.create(el("suggest-editor"),{message:msg,status:()=>status.textContent,hidden:()=>pane!=="command",model:()=>model,selectedArmy:()=>selection?.type==="army"?selection.id:null,busy:calculating,
  show:()=>{selection=null;map.setSelection(null);map.setRoute([],[]);setWorkspace("command","command");refresh()},inspect:hex=>{map.jump(hex)},
  frame:owner=>map.show([...w.state.sites,...w.state.groups].filter(x=>x.owner===owner&&x.hex).map(x=>x.hex),true),
@@ -186,10 +186,13 @@ try{advanced=globalThis.localStorage?.getItem("evs-advanced")==="1"}catch{}
 // A faction view stops Continue, so its control stays in sight until every side is run again.
 function controlField(){el("actor-field").hidden=!advanced&&(w?.actor??null)===null}
 function showAdvanced(on){advanced=!!on;try{globalThis.localStorage?.setItem("evs-advanced",advanced?"1":"0")}catch{}for(const k of ADVANCED)el("ws-"+k).hidden=!advanced&&workspace!==k;for(const id of FINE)el(id).hidden=!advanced;controlField();el("ws-advanced").setAttribute("aria-pressed",String(advanced));el("ws-advanced").textContent=advanced?"Hide advanced":"Advanced";mapViews()}
+let wide=null;
 function setWorkspace(key,next=workspaces[key]?.default){
  if(!workspaces[key])return;if(ADVANCED.includes(key)&&!advanced)showAdvanced(true);
  const changed=workspace!==key;workspace=key;mapHidden=false;dockHidden=false;
  if(changed&&workspaces[key].mode)selectMapMode(workspaces[key].mode);else if(changed&&mode==="diplomatic")selectMapMode("military");
+ // Relations are about the whole map, so it is shown whole. Leaving puts the earlier view back, unless the map was moved.
+ if(changed&&model)if(key==="diplomacy"){const was=map.viewport();map.reset();wide={was,now:map.viewport()}}else if(wide){const {was,now}=wide,v=map.viewport();wide=null;if(["k","x","y"].every(i=>v[i]===now[i]))map.look(was)}
  setPane(next);if(changed)el("dock-content").scrollTop=0
 }
 function openInspector(){mapHidden=false;setPane("inspect")}
@@ -329,17 +332,21 @@ function legends(){
  if(["terrain","military","economic","logistics"].includes(mode))for(const [name,color] of Object.entries(M.terrain).filter(([n])=>n!=="outside"))key(name==="review"?"Unresolved":name,color);
 }
 function alerts(){
- const p=clear(el("alerts")),advisory=clear(el("advisory-alerts"));let n=0;
- if(model){const s=model.s;
-  for(const h of model.contacts){row(p,"Hostile contact · "+h,"Review battle or disengagement",{type:"hex",id:h},true);n++}for(const b of s.engagements.filter(b=>b.status==="reserved")){p.append(button("Reserved battle · "+b.id,()=>{choose({type:"hex",id:b.hex});setWorkspace("battles");if(!trial&&!busy&&w?.actor===null)battles.open(b.id)},"row-link"));n++}
-  for(const z of s.sieges.filter(z=>z.status==="active")){row(p,"Active siege · "+z.site,z.attacker,{type:"site",id:z.site},true);n++}
-  for(const g of s.groups.filter(g=>g.shortage>0||g.lastSupply?.deficit>0)){row(p,"Supply deficit · "+model.armyName(g.id),M.fmt(g.lastSupply?.deficit??g.shortage),{type:"army",id:g.id},true);n++}
-  for(const g of s.groups.filter(g=>!(g.shortage>0||g.lastSupply?.deficit>0)&&model.armySupply?.(g.id)?.level==="out")){row(p,"Short of food at month end · "+model.armyName(g.id),g.owner+" · "+M.fmt(model.armySupply(g.id).gap)+" food missing",{type:"army",id:g.id},true);n++}
-  for(const d of s.sites.filter(d=>d.lastSupply?.deficit>0)){row(p,"Settlement deficit · "+model.siteName(d),M.fmt(d.lastSupply.deficit),{type:"site",id:d.id},true);n++}
-  for(const [f,t] of Object.entries(s.genesis.releaseTurn??{}))if(t===s.turn){row(p,"Recruitment unlocked",f,{type:"faction",id:f},true);n++}
-  const reviews=E.module("./diplomacy.cjs").reviews(s);if(reviews.length){advisory.append(node("h3","Advisory"),button(reviews.length+" diplomatic reviews",()=>setWorkspace("diplomacy"),"row-link"),node("p","Passage reviews are not compulsory negotiations.","subtle"))}
+ const p=clear(el("alerts"));let n=0;
+ if(model){const s=model.s,theirs=suggesting(),short=f=>M.shortName[f]??f,food=n=>M.fmt(n)+" food missing",at=h=>model.placeName(h);
+  // Playing a side: other sides' hungry armies are their own business. With every side in one hand, all are listed.
+  const mine=o=>!theirs(o)||s.groups.every(g=>theirs(g.owner));
+  for(const h of model.contacts){row(p,"Armies facing each other at "+at(h),"Decide on the battle desk",{type:"hex",id:h},true);n++}for(const b of s.engagements.filter(b=>b.status==="reserved")){p.append(button("Battle waiting for its result at "+at(b.hex),()=>{choose({type:"hex",id:b.hex});setWorkspace("battles");if(!trial&&!busy&&w?.actor===null)battles.open(b.id)},"row-link"));n++}
+  for(const z of s.sieges.filter(z=>z.status==="active")){row(p,short(z.attacker)+M.verb(z.attacker," besieges "," besiege ")+at(s.sites.find(d=>d.id===z.site)?.hex),"",{type:"site",id:z.site},true);n++}
+  // Several hungry armies of one people share a line, which leads to the Supply panel; one alone leads to that army.
+  const starved=g=>g.shortage>0||g.lastSupply?.deficit>0,hungry=(gs,text,gap)=>{const by=new Map();for(const g of gs)by.set(g.owner,[...(by.get(g.owner)??[]),g]);
+   for(const xs of by.values()){const name=root.EVSReport?.group(xs.map(g=>model.armyName(g.id)))??xs.map(g=>g.id).join(", "),missing=food(xs.reduce((n,g)=>n+gap(g),0));if(xs.length>1)p.append(button(name+text+": "+missing,()=>setWorkspace("command","logistics"),"row-link"));else row(p,name+text,missing,{type:"army",id:xs[0].id},true);n++}};
+  hungry(s.groups.filter(g=>mine(g.owner)&&starved(g))," went hungry last month",g=>g.lastSupply?.deficit??g.shortage);
+  hungry(s.groups.filter(g=>mine(g.owner)&&!starved(g)&&model.armySupply?.(g.id)?.level==="out")," will run out of food this month",g=>model.armySupply(g.id).gap);
+  for(const d of s.sites.filter(d=>mine(d.owner)&&d.lastSupply?.deficit>0)){row(p,model.siteName(d)+" went hungry last month",food(d.lastSupply.deficit),{type:"site",id:d.id},true);n++}
+  for(const [f,t] of Object.entries(s.genesis.releaseTurn??{}))if(t===s.turn&&mine(f)){row(p,short(f)+" can now raise troops","",{type:"faction",id:f},true);n++}
  }
- if(!n)desc(p,model?"No current contacts, active sieges or recorded shortages.":"No campaign loaded.");el("alert-count").textContent=String(n);el("alerts-toggle").classList.toggle("has-alerts",n>0)
+ if(!n)desc(p,model?"Nothing needs attention: no battles, sieges or hungry armies.":"No campaign loaded.");el("alert-count").textContent=String(n);el("alerts-toggle").classList.toggle("has-alerts",n>0)
 }
 function search(){
  const p=clear(el("results")),q=el("search").value;if(!model||!q.trim())return;
@@ -377,7 +384,7 @@ function drawAllies(box){
 }
 function controls(){
  askAllies();controlField();
- const has=!!w;for(const id of ["save","actor","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;
+ const has=!!w;for(const id of ["save","actor","search","overview","zoom-in","zoom-out","fit"])el(id).disabled=!has||busy;el("overview").hidden=!selection;
  if(el("preview-budget"))el("preview-budget").disabled=!has||!!trial||busy||w.actor!==null;el("actor").disabled=!has||!!trial||busy;el("advance").disabled=!has||!!trial||busy||w.actor!==null;
  el("advance").title=has&&w.actor!==null?"Set Control to Referee to continue the campaign":"Carry out the orders, month by month, until something needs you";
  {const b=el("order-preview");if(b)b.textContent=confirmOrders()?"Check order":"Give order"}el("undo").disabled=!has||!history.length||!!trial||busy||(w.actor!==null&&history.at(-1).w.actor!==w.actor);el("undo").title=history.length?"Undo: "+history.at(-1).label:"Nothing to undo";el("confirm").disabled=!trial||busy;el("cancel").disabled=!trial||busy;const k=trial?.state.events.at(-1)?.kind;if(trial)report=null;el("preview-tray").hidden=!trial&&!report;el("order-summary").hidden=!trial&&!report;el("confirm").hidden=el("cancel").hidden=!trial;el("report-close").hidden=!!trial||!report;el("preview-note").textContent=trial?"Nothing has happened yet":report?.changed===false?"Nothing has changed yet":"Undo takes it back";if(report)el("order-summary").textContent=report.text;showLog();el("preview-title").textContent=!trial&&report?report.title:k==="end-month"?"Check the month":k==="diplomacy"?"Check the agreement":k==="battle"||k==="settle"||k==="cancel-battle"?"Check the battle":"Check the order";
