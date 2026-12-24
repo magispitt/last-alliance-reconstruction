@@ -1250,12 +1250,24 @@ const circumstances={"shared-interest":1,"shared-threat":2,"credible-protection"
 const attitudes=["Hostile","Unfriendly","Neutral","Friendly","Allied disposition"],levels=["None","Trade / political support","Transit or supplies","Local defence / limited expedition","Major expedition","Full participation (subject to reserves)"];
 const samePair=(e,a,b)=>e.a===a&&e.b===b||e.a===b&&e.b===a,attemptKey=e=>JSON.stringify([e.a,e.b,e.request,e.request==="join-war"?e.opponent??null:null]);
 function political(s,a,b){return a===b?"allied":s.relations.find(x=>samePair(x,a,b))?.kind??"neutral"}
+// Peace terms setting (peaceTerms; absent in older campaigns): Good and Evil do not negotiate. A people of Men,
+// Númenóreans excepted, may still end its war by submitting, on whichever side it fights: it stops fighting, lets the
+// victor's armies through and feeds them. Elves, Dwarves, Orcs and Sauron never do. Peoples of one side, or of neither,
+// make peace as before. Null where no peace can be asked for.
+const MEN=new Set(["Native Eriador Men","Bruinen valley local inhabitants","Men of Minhiriath and Enedwaith","Calenardhon allies","Central Anduin frontier Men","Lower Anduin Men","Men of Anórien and Ithilien","Harondor Men","Western coastal Men","Native peoples of future Umbar","Native Men of the Southern Westlands","Northmen","Dorwinion","Rhûn","Khand","Near Harad","Far Harad","Dunlending ancestors","Hostile Mountain Men","Men of Eryn Vorn","Druedain","Western Drúedain refuge","Eastern Drúedain refuge","Forodwaith","Northwestern Forodwaith"]);
+function camp(f){const a=profile(f).alignment;return a.startsWith("Good")?"good":a.startsWith("Evil")?"evil":"free"}
+function terms(s,a,b){
+ if(!s.peaceTerms||political(s,a,b)!=="hostile")return "peace";
+ const first=(s.genesis.relations??[]).some(r=>r.kind==="hostile"&&samePair(r,a,b));
+ return !first&&camp(a)===camp(b)?"peace":MEN.has(a)?"submission":null}
+// Whether a people has submitted to another and still keeps to it.
+function submitted(s,a,b){return !!s.peaceTerms&&political(s,a,b)!=="hostile"&&view(s).agreements.some(x=>x.status==="active"&&x.submission&&x.a===a&&x.b===b)}
 function view(s){
  const score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];
  for(const e of s.events){
   if(e.kind==="relation")score.set(pair(e.a,e.b),e.relation==="hostile"?-2:e.relation==="allied"?2:0);
   if(e.kind!=="diplomacy")continue;
-  if(e.action==="negotiate"){attempts.set(attemptKey(e),e);score.set(pair(e.a,e.b),e.result.attitudeAfter);if(e.result.agreement)agreements.set(e.id,{id:e.id,a:e.a,b:e.b,type:e.request,terms:e.terms,level:e.level,opponent:e.opponent??null,turn:e.turn,expires:e.expires??null,status:"active",coerced:e.coercion,conditional:e.result.outcome==="counteroffer"})}
+  if(e.action==="negotiate"){attempts.set(attemptKey(e),e);score.set(pair(e.a,e.b),e.result.attitudeAfter);if(e.result.agreement)agreements.set(e.id,{id:e.id,a:e.a,b:e.b,type:e.request,terms:e.terms,level:e.level,opponent:e.opponent??null,turn:e.turn,expires:e.expires??null,status:"active",...(e.result.submission?{submission:true}:{}),coerced:e.coercion,conditional:e.result.outcome==="counteroffer"})}
   else if(e.action==="end"){let a=agreements.get(e.agreement);if(a){a.status=e.breach?"breached":"ended";a.endedTurn=e.turn;score.set(pair(a.a,a.b),e.result.attitudeAfter)}}
   else if(e.action==="incident"){score.set(pair(e.a,e.b),e.result.attitudeAfter);notes.push(e)}
  }
@@ -1272,6 +1284,8 @@ function preview(s,e){
  ok(Array.isArray(e.circumstances)&&new Set(e.circumstances).size===e.circumstances.length&&e.circumstances.every(k=>Object.hasOwn(circumstances,k))&&e.circumstances.length<=3,"Select at most three distinct circumstances");
  ok(!(e.circumstances.includes("shared-threat")&&e.circumstances.includes("credible-protection")),"Do not double-count threat and protection");
  ok(!e.circumstances.includes("overwhelming-force")||e.coercion,"Overwhelming force requires coercion");
+ const asked=["truce","non-aggression","alliance"].includes(e.request)?terms(s,e.a,e.b):"peace";
+ ok(asked!==null&&(asked==="peace"||e.request==="truce"),asked===null?"Good and Evil do not negotiate; only a people of Men, Númenóreans excepted, can submit":"This people can only submit: propose peace");
  const modifier=before+requests[e.request].mod+e.circumstances.reduce((n,k)=>n+circumstances[k],0)+(e.coercion?1:0);
  let outcome,total=null;
  if(e.method==="dice"){ok(Array.isArray(e.dice)&&e.dice.length===2&&e.dice.every(x=>Number.isInteger(x)&&x>=1&&x<=6),"Two explicit D6 results required");total=e.dice[0]+e.dice[1]+modifier;outcome=diceOutcome(total)}
@@ -1285,7 +1299,7 @@ function preview(s,e){
   if(["passage","supply"].includes(e.request))ok(political(s,e.a,e.b)!=="hostile","Negotiate a truce before granting access to an enemy");
  }
  let delta=outcome==="outraged-refusal"?-1:outcome==="enthusiastic-agreement"?1:0;if(e.coercion)delta--;
- return {outcome,modifier,total,agreement,attitudeBefore:before,attitudeAfter:clamp(before+delta)}
+ return {outcome,modifier,total,agreement,attitudeBefore:before,attitudeAfter:clamp(before+delta),...(asked==="submission"&&agreement?{submission:true}:{})}
 }
 function apply(s,e,api){
  let result=preview(s,e);ok(JSON.stringify(result)===JSON.stringify(e.result),"Diplomacy result does not match recorded decision");
@@ -1294,6 +1308,7 @@ function apply(s,e,api){
   if(e.request==="alliance")api.relation(e.a,e.b,"allied");
   if(e.request==="join-war")api.relation(e.b,e.opponent,"hostile");
   if(["truce","non-aggression"].includes(e.request)&&political(s,e.a,e.b)==="hostile")api.relation(e.a,e.b,"neutral");
+  if(result.submission)api.permission(e.b,e.a,true,true);
  }
  if(e.action==="end"){let a=view(s).agreements.find(x=>x.id===e.agreement);
   if(["passage","supply"].includes(a.type)){let p=s.permissions.find(x=>x.actor===a.a&&x.owner===a.b);api.permission(a.a,a.b,a.type!=="passage"&&!!p?.transit,a.type!=="supply"&&!!p?.supply)}
@@ -1333,7 +1348,7 @@ function reviews(s){
  if(s.turn>0&&s.turn%12===0)out.push({kind:"annual",text:"Annual diplomatic review; revisit only materially changed situations."});
  return out
 }
-api={profile,requests,circumstances,attitudes,levels,political,view,diceOutcome,preview,apply,reviews,standing};
+api={camp,terms,submitted,profile,requests,circumstances,attitudes,levels,political,view,diceOutcome,preview,apply,reviews,standing};
 
 return api;
 })();
@@ -1942,6 +1957,10 @@ function applyOrder(s,ledger,refs,e){
  }
  // Bookkeeping: people of one kind in one place and one state are counted together again (unified_roster.cjs).
  case "tidy":live();event("tidy");break;
+ case "peace-terms":{
+  live();ok(e.policy==="good-and-evil-2026-12-24"&&typeof e.enabled==="boolean"&&txt(e.evidence),"peace terms setting needs the policy, on or off, and the owner's decision");
+  if(e.enabled)t.peaceTerms=true;else delete t.peaceTerms;break
+ }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break
