@@ -5,11 +5,54 @@ const SQ=Math.sqrt(3), modes=["terrain","political","diplomatic","military","eco
 const terrain={water:"#4c8ca3",open:"#d9e6a4",forest:"#638c55",hills:"#b7b08b",mountain:"#8b7f72",wetland:"#7ea79b",tundra:"#d9e2d5",desolation:"#9b9078",desert:"#dcc18a",review:"#b4a5a0",outside:"#4c8ca3"};
 // Display-only repair of place names whose accented letters were lost (U+FFFD) in the archived hydrography source.
 const placeNames={"Amon D\ufffdn": "Amon D\u00een", "Ann\ufffdminas": "Ann\u00faminas", "An\ufffdrien": "An\u00f3rien", "Barad-d\ufffdr": "Barad-d\u00fbr", "Carn D\ufffdm": "Carn D\u00fbm", "Dr\ufffdwaith Iaur": "Dr\u00fawaith Iaur", "Haudh-in-Gwan\ufffdr": "Haudh-in-Gwan\u00fbr", "Khazad D\ufffdm": "Khazad-d\u00fbm", "L\ufffdrien": "L\u00f3rien", "Nan Curun\ufffdr": "Nan Curun\u00edr", "Tiauar-in-Dr\ufffdedain": "Tiauar-in-Dr\u00faedain", "Ud\ufffdn": "Ud\u00fbn"};
-// Hobbit villages and the Shire were founded in T.A. 1601 (The Lord of the Rings, Appendix B), long after this war.
-const later=new Set(["Shire","The Hill","The Stockbrook","The Marish","Overbourne Marshes","Rushock Bog","Bindbale Wood","Girdley Island","Bridge Fields","The High Hay","Michel Delving","Oatbarton","Hobbiton","Sackville","Greenfields","Whitfurrows","Waterbury","Bywater","Overhill","BrackenBorings","Little Delving","Frogmorton","Nobottle","NeedleHole","Scary","Stock","Tuckborough","Long Cleeve","Gamwich","Greenholm","Hardbottle","Newbury","Rushey","Haysend","Bucklebury","Willowbottom","Pincup","Waymeet","Whitwell","Tookbank","Longbottom","Tighfield"]);
+// When each name on the map came into use, so that the map can show the names of the campaign's own year.
+// Every step is [first year, name from then on, source]; the last one is the register's own name. null: older than
+// the war, no year known. Years count on from the Second Age, which ended in 3441: T.A. 1 is 3442. "c." marks a
+// year the source gives only roughly, or one read from the event it depends on. LotR = The Lord of the Rings,
+// UT = Unfinished Tales. A place that is not listed has no date in the sources used here and is always shown.
+const TA=y=>3441+y,B="LotR, Appendix B",A="LotR, Appendix A",CE="UT, Cirion and Eorl",GC="UT, Galadriel and Celeborn";
+const DATED={
+ "Mithlond":[[1,,B]],"Grey Havens":[[1,,B]],"Eregion":[[750,,B+", c."]],"Ost-in-Edhil":[[750,,GC+", c."]],
+ "Lond Daer":[[800,,"UT, Aldarion and Erendis, c."]],"Mordor":[[1000,,B+", c."]],"Barad-dûr":[[1600,,B]],
+ "Rivendell":[[1697,,B]],"Umbar":[[null,,B]],"Pelargir":[[2350,,B]],
+ "Annúminas":[[3320,,B+", c."]],"Fornost Erain":[[3320,,B+", c."]],"Osgiliath":[[3320,,B+", c."]],"Minas Ithil":[[3320,,B+", c."]],
+ "Minas Tirith":[[3320,"Minas Anor",B+", c."],[TA(2002),,B+", c."]],"Anórien":[[3320,,B+", c."]],"Isengard":[[3320,,B+", c."]],
+ "Harondor":[[3320,,B+", c."]],"Dor-en-Ernil":[[3320,,"UT, Cirion and Eorl, c."]],
+ "Mt Doom":[[null,"Orodruin",B],[3429,,A+", c."]],"Dagorlad":[[3434,,B]],"Dead Marshes":[[3434,,"LotR, The Passage of the Marshes, c."]],
+ "Cerin Amroth":[[3434,,GC+", c."]],"Durthang":[[TA(1),,"LotR, The Land of Shadow, c."]],
+ "Arthedain":[[TA(861),,A]],"Cardolan":[[TA(861),,A]],"Rhudaur":[[TA(861),,A]],
+ "Rhosgobel":[[TA(1000),,B+", c."]],
+ "Mirkwood":[[null,"Greenwood the Great",B],[TA(1050),,B+", c."]],"Dol Guldur":[[null,"Amon Lanc",GC],[TA(1050),,B+", c."]],
+ "Emyn-nu-Fuin":[[null,"Emyn Duir","UT, The Disaster of the Gladden Fields"],[TA(1050),,B+", c."]],"Halls of the Elven King":[[TA(1050),,GC+", c."]],
+ "Argonath":[[TA(1248),,A+", c."]],"Angmar":[[TA(1300),,B+", c."]],"Carn Dûm":[[TA(1300),,B+", c."]],
+ "The Greenway":[[TA(1975),,"LotR, At the Sign of the Prancing Pony, c."]],"Buhr Fram":[[TA(1977),,A+", c."]],"Dol Amroth":[[TA(1981),,B+", c."]],
+ "Goblin Gate":[[TA(2480),,B+", c."]],"Rohan":[[TA(2510),,B]],"Dunland":[[TA(2510),,A+", c."]],"Firien Wood":[[TA(2510),,CE+", c."]],
+ "Halifirien":[[null,"Eilenaer",CE],[TA(2),"Amon Anwar",CE+", c."],[TA(2510),,CE+", c."]],
+ "Edoras":[[TA(2569),,B]],"Dale":[[TA(2590),,A+", c."]],"Helm's Deep":[[TA(2758),,B]],"Nan Curunír":[[TA(2759),,B]],
+ "Haudh-in-Gwanûr":[[TA(2885),,B]],"Henneth Arnen":[[TA(2901),,B]],"Long Cleeve":[[TA(2747),,B+", c."]]
+};
+for(const name of ["Shire","The Hill","The Stockbrook","The Marish","Overbourne Marshes","Rushock Bog","Bindbale Wood","Girdley Island","Bridge Fields","Michel Delving","Oatbarton","Hobbiton","Sackville","Greenfields","Whitfurrows","Waterbury","Bywater","Overhill","BrackenBorings","Little Delving","Frogmorton","Nobottle","NeedleHole","Scary","Stock","Tuckborough","Gamwich","Greenholm","Hardbottle","Rushey","Willowbottom","Pincup","Waymeet","Whitwell","Tookbank","Longbottom","Tighfield"])DATED[name]=[[TA(1601),,B]];
+for(const name of ["Bucklebury","The High Hay","Haysend","Newbury"])DATED[name]=[[TA(2340),,B+", c."]];
+const absolute=c=>c.year+(c.era==="T.A."?3441:0),inWords=y=>y>3441?"T.A. "+(y-3441):"S.A. "+y;
+// The name a place bore in a year; null when it had none yet.
+function nameIn(name,year){const steps=DATED[name];if(!steps)return name;const at=steps.filter(([from])=>from===null||from<=year).at(-1);return at?at[1]??name:null}
+// Where the date of a place's name comes from, for the search list.
+function nameDate(name){
+ const steps=DATED[name]??Object.values(DATED).find(a=>a.some(x=>x[1]===name));if(!steps)return "no date known for this name";
+ const [from,,source]=steps.find(x=>(x[1]??name)===name),about=source.endsWith(", c.");return (from===null?"an older name, year unknown":"name from "+(about?"about ":"")+inWords(from))+" ("+source.replace(/, c\.$/,"")+")"
+}
+let later=false;const pointsMemo=new Map();
+// Names from after the campaign's date are left out unless the player asks for them.
+function showLater(on){later=!!on}
+function places(year){
+ const all=referenceData().hydro?.points??[];if(later)return all;
+ if(!pointsMemo.has(year))pointsMemo.set(year,all.map(([name,...x])=>[nameIn(name,year),...x]).filter(x=>x[0]!==null));return pointsMemo.get(year)
+}
+// The named places of a campaign at its present date, [name, q, r, status], as the map shows them.
+const placesNow=s=>places(absolute(root.EVS.context().S.calendar(s)));
 let recovered=null,hydro=null;
 function referenceData(){
- if(!recovered&&root.EVS){const source=root.EVS.context().source;recovered=JSON.parse(source("v63a_recovered_map.json"));hydro=JSON.parse(source("v63a_recovered_hydrography.json"));const named=hydro.points.map(([n,...x])=>[placeNames[n]??n,...x]),goals=new Set(named.filter(x=>x[3]==="campaign_objective").map(x=>x[0]));hydro.points=named.filter(x=>!later.has(x[0])&&(x[3]==="campaign_objective"||!goals.has(x[0])))}
+ if(!recovered&&root.EVS){const source=root.EVS.context().source;recovered=JSON.parse(source("v63a_recovered_map.json"));hydro=JSON.parse(source("v63a_recovered_hydrography.json"));const named=hydro.points.map(([n,...x])=>[placeNames[n]??n,...x]),goals=new Set(named.filter(x=>x[3]==="campaign_objective").map(x=>x[0]));hydro.points=named.filter(x=>x[3]==="campaign_objective"||!goals.has(x[0]))}
  return {recovered,hydro}
 }
 const aliases={"Lórinand":"Lorinand","Rhûn":"Rhun","Mainland Númenóreans":"Mainland Numenoreans","Native peoples of future Umbar":"Native coastal Men of future Umbar","Hostile Mountain Men":"White Mountains and Calenardhon","Khazad-dûm":"Longbeard Dwarves","Northern Longbeards":"Longbeard Dwarves","Iron Hills":"Longbeard Dwarves","Northern mountain Orcs":"Northern Orcs","Iron Hills Orcs":"Northern Orcs","Bruinen valley local inhabitants":"Native Eriador Men","Dunlending ancestors":"Men of Minhiriath and Enedwaith","Men of Eryn Vorn":"Men of Minhiriath and Enedwaith","Central Anduin frontier Men":"Native Men of the Southern Westlands","Harondor Men":"Native Men of the Southern Westlands","Lower Anduin Men":"Native Men of the Southern Westlands","Men of Anórien and Ithilien":"Native Men of the Southern Westlands","Western coastal Men":"Native Men of the Southern Westlands"};
@@ -103,7 +146,7 @@ function make(w,S){
   stats.set(place,a);return a
  }
  const restored=["v42-restored-v63a","v42-restored-v63b","v42-restored-v64a"].includes(s.genesis.geographyRevision);
- const {recovered,hydro}=referenceData();
+ const {recovered,hydro:register}=referenceData(),calendar=S.calendar(s),hydro=register&&{...register,points:places(absolute(calendar))};
  const xy=[...hexes.values()].filter(h=>h.terrain!=="outside"),xs=xy.map(h=>h.x),ys=xy.map(h=>h.y);
  const bounds={minX:Math.min(...xs)-1,maxX:Math.max(...xs)+1,minY:Math.min(...ys)-SQ/2,maxY:Math.max(...ys)+SQ/2};
  const factionIndex=new Map(s.factions.map(f=>[f,{name:f,hexes:owners.get(f)??0,sites:[],groups:[],ready:0,inactive:0}]));
@@ -115,7 +158,7 @@ function make(w,S){
  const battles=new Set((s.engagements??[]).filter(b=>b.status==="reserved").map(b=>b.hex));
  let nameMemo=null,placeMemo=null;
  const armyName=id=>(nameMemo??=armyNames(s)).get(id)??id,placeName=hex=>(placeMemo??=hexNames(s,restored?hydro.points:[])).get(hex)??((h=>h?.owner?shortName[h.owner]??h.owner:"unowned land")(hexes.get(hex))+" "+hex);
- return {armyName,placeName,siteName:d=>placeName(d.hex),s,restored,mapData:restored?recovered:null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,battles,armySupply:id=>supply().get(id),calendar:S.calendar(s)}
+ return {armyName,placeName,siteName:d=>placeName(d.hex),s,restored,mapData:restored?recovered:null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,battles,armySupply:id=>supply().get(id),calendar}
 }
 // Display names only; orders, saves and records keep the engine IDs. Numbers follow the opening order of a
 // faction's formations, then creation order, and count merged or disbanded ones, so a name never shifts.
@@ -172,7 +215,7 @@ function search(m,query,limit=80){
  let out=[],add=(type,id,name,detail,hex)=>{if([id,name,detail].join(" ").toLowerCase().includes(q))out.push({type,id,name,detail,hex})};
  for(const d of m.s.sites)add("site",d.id,m.siteName?m.siteName(d):d.name??d.id,d.owner,d.hex);
  for(const g of m.s.groups)add("army",g.id,m.armyName?m.armyName(g.id):g.id,g.id+" · "+g.owner,g.hex);
- if(m.hydro)for(const [name,q,r,status] of m.hydro.points){let id=q+","+r;add("hex",id,name,status,id)}
+ if(m.hydro)for(const [name,q,r,status] of m.hydro.points){let id=q+","+r;add("hex",id,name,"Place, "+nameDate(name),id)}
  for(const f of m.factionIndex.values())add("faction",f.name,f.name,"Faction",f.sites[0]?.hex??f.groups[0]?.hex??[...m.hexes.values()].find(h=>h.owner===f.name)?.id);
  const h=m.hexes.get(q.replace(/\s/g,""));if(h)out.unshift({type:"hex",id:h.id,name:"Hex "+h.id,detail:h.terrain,hex:h.id});
  return out.filter((x,i)=>out.findIndex(y=>y.type===x.type&&y.id===x.id&&y.name===x.name)===i).slice(0,limit)
@@ -187,5 +230,5 @@ function selected(m,sel){
 }
 // A people as the reports and the map call it, and the verb that goes with that name: "Rhûn holds", "Mountain Men hold".
 const realm=f=>shortName[f]??f,verb=(f,one,many)=>/(s|[Mm]en)$/.test(realm(f))?many:one;
-root.EVSMapModel=Object.freeze({realm,verb,fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected,armyNames});
+root.EVSMapModel=Object.freeze({realm,verb,fielded,SUPPLY_COLORS,SQ,modes,terrain,dip,labels,shortName,fmt,troopName,bound,point,axial,factionColor,make,fit,screen,zoom,focus,hit,fill,supply,supplyColor,search,selected,armyNames,showLater,placesNow,nameIn,nameDate,dated:Object.keys(DATED)});
 })(globalThis);

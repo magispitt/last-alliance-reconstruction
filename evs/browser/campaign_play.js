@@ -191,7 +191,7 @@ function draft(w,{scope,ids,target,radius=3,kind="assemble",together=false,trans
  assert(w.state.hexes.some(h=>h.id===target&&w.state.rules.terrainCost[h.terrain]!=null),"Choose a traversable map objective");
  assert(Number.isSafeInteger(radius)&&radius>=0&&radius<=12,"Staging radius must be 0–12 hexes");
  const march=kind==="march";if(march)radius=0;
- const point=JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points.find(p=>p[1]+","+p[2]===target),name=point?`${point[0]} (${target})`:target,autoNetwork=!march&&!(kind==="attack"&&radius===0),label=march?"March":C.labels[kind];
+ const point=(root.EVSMapModel?root.EVSMapModel.placesNow(w.state):JSON.parse(E.context().source("v63a_recovered_hydrography.json")).points).find(p=>p[1]+","+p[2]===target),name=point?`${point[0]} (${target})`:target,autoNetwork=!march&&!(kind==="attack"&&radius===0),label=march?"March":C.labels[kind];
  // A finite move uses the existing exact-hex reinforcement and relay rules;
  // unlike concentration it does not promise a permanent full-army berth.
  let next=C.add(w,{name:label+" - "+name,kind:march?"reinforce":kind,ids,target:{type:"hex",id:target},radius,autoLoad:true,autoNetwork,finiteMarch:march,together,transportEvidence});
