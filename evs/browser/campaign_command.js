@@ -64,7 +64,7 @@ function release(w,ids){
 // An army that comes back from a merge takes up its place in the order it had been carrying out.
 function rejoin(w,operation,id){return edit(w,p=>{const o=by(p.operations,operation);if(o&&!o.members.some(m=>m.id===id)&&!p.operations.some(x=>!x.paused&&!o.paused&&x.members.some(m=>m.id===id)))o.members.push({id,owner:by(w.state.groups,id).owner})})}
 // A shortcut appears once its place bears a name; without the map module every one is offered.
-function shown(s,list){const now=root.EVSMapModel&&new Set(root.EVSMapModel.placesNow(s).filter(p=>p[3]==="campaign_objective").map(p=>p[1]+","+p[2]));return list.filter(p=>!now||now.has(p.id)).map(p=>({...p}))}
+function shown(s,list){const M=root.EVSMapModel,now=M&&new Map(M.placesNow(s).filter(p=>p[3]==="campaign_objective").map(p=>[p[1]+","+p[2],p[0]]));return list.filter(p=>!now||now.has(p.id)).map(p=>({...p,name:now?.get(p.id)??p.name}))}
 let named=null;const namedOn=new WeakMap();
 function objectives(s){
  const costs=JSON.stringify(s.rules.terrainCost),was=namedOn.get(s.hexes);if(was?.costs===costs)return shown(s,was.list);
