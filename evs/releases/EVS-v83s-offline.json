@@ -1,0 +1,15 @@
+{
+  "version": "v83s",
+  "entries": 44,
+  "bytes": 4256069,
+  "crc32": "426230f4",
+  "sha256": "5acecd500fa7facd1f3656d69c13fedfa509c2506bcd6c670e2e53e087a559bb",
+  "sourceCommit": "bf20d5ac9add16c9953cbc9905ce883b2a0ee90f",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83s-offline.zip bf20d5ac9add16c9953cbc9905ce883b2a0ee90f",
+  "changes": "Suggested orders no longer fail when a chased army shuts itself in a fortress, a fault of v83q and v83r (PR 211); armies falling back no longer stand still (PR 209); shorter reports on marches, the fall of the relief's coast is news and not a stop, words on peace and prisoners (release PR)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83r save opens and plays on"
+  }
+}

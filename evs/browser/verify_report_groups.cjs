@@ -28,6 +28,10 @@ t("playing a side, the report leaves out the marches of the others",()=>{
  const G=root.EVSSuggest,w=E.open("p02f-v5"),r=f=>({next:E.order(w,{kind:"march",group:f.id,transportEvidence:evidence,path:[w.state.hexes.find(h=>C.distance(h.id,f.hex)===1&&h.owner===f.owner&&w.state.rules.terrainCost[h.terrain]!=null).id]}),event:{kind:"limit"},months:1,monthly:[],to:"April"});
  const one=f=>w.state.groups.find(g=>g.owner===f&&w.state.hexes.some(h=>C.distance(h.id,g.hex)===1&&h.owner===f&&w.state.rules.terrainCost[h.terrain]!=null)),played=x=>({...x,next:G.hand(x.next,G.offered(w).filter(f=>f!=="Eregion"),true)});
  assert.doesNotMatch(R.run(w,played(r(one("Mordor")))),/marched/);assert.match(R.run(w,played(r(one("Eregion")))),/Eregion army \d marched to/);assert.match(R.run(w,r(one("Mordor"))),/Mordor army \d+ marched to/)});
+t("marches to more than two places are counted, not listed",()=>{
+ const w=E.open("p02f-v5"),s=w.state,near=g=>s.hexes.find(h=>C.distance(h.id,g.hex)===1&&h.owner===g.owner&&s.rules.terrainCost[h.terrain]!=null)?.id,seen=new Set(),gs=s.groups.filter(g=>{const to=near(g);if(!to||seen.has(to)||seen.size===3)return false;seen.add(to);return true});
+ const told=k=>R.run(w,{next:gs.slice(0,k).reduce((c,g)=>E.order(c,{kind:"march",group:g.id,transportEvidence:evidence,path:[near(g)]}),w),event:{kind:"limit"},months:1,monthly:[],to:"April"});
+ assert.equal(gs.length,3);assert.match(told(2),/marched to/);assert.match(told(3),/3 armies marched on\./);assert.doesNotMatch(told(3),/marched to/)});
 t("playing a side, an enemy it has seen marching up beside it is named",()=>{
  const G=root.EVSSuggest;let w=E.order(E.open("p02f-v5"),{kind:"relation",a:"Mordor",b:"Eregion",relation:"hostile",evidence});const foe=w.state.groups.find(g=>g.owner==="Mordor"),own=w.state.groups.find(g=>g.owner==="Eregion");
  const near=w.state.hexes.find(h=>C.distance(h.id,own.hex)===2&&w.state.rules.terrainCost[h.terrain]!=null&&!w.state.groups.some(g=>g.hex===h.id)).id,end=intel=>{const x=G.hand(at(w,{[foe.id]:near}),G.offered(w).filter(f=>f!=="Eregion"),true);return {...x,recon:{...x.recon,intel:intel?{Eregion:{[foe.id]:{where:{hex:near}}}}:{}}}};

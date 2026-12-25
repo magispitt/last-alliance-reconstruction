@@ -436,7 +436,8 @@ el("start").addEventListener("click",()=>perform(()=>{if((w||savedCampaign)&&!ro
 // asks for a commit instead. It only ever carries out orders already approved, so it never declares war or grants passage.
 function named(text){return text.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>model?.groups.has(id)?model.armyName(id):id)}
 // Factions that suggest their own orders look after themselves: only what they want to do next stops the campaign.
-function suggesting(){const on=new Set(root.EVSSuggest?.handed(w)??[]);return f=>on.has(f)}
+// So does a people whose fleet has not landed yet: what happens to its coast is news, not the player's loss.
+function suggesting(){const on=new Set(root.EVSSuggest?.handed(w)??[]),s=w?.state;return f=>on.has(f)||on.size>0&&(s.genesis.releaseTurn?.[f]??0)>s.turn}
 // Playing some sides with "Carry out their orders without asking": the other sides' new orders are approved as they
 // come, month after month, until something needs the player. chain is the run so far; one Undo takes all of it back.
 const askless=()=>{const G=root.EVSSuggest,on=new Set(G?.handed(w)??[]);return on.size>0&&w.state.groups.some(g=>!on.has(g.owner))&&root.EVSSuggestUI?.unasked?.()===true&&!el("preview-turns")?.checked};

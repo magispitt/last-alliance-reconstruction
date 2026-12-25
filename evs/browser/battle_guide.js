@@ -71,7 +71,9 @@ const SBG_MOST=200;
    if(g.shortage>0||g.foodDays!==null&&g.foodDays<3)out.push(army(g.id)+" is short of food.");
    const held=g.held.reduce((n,y)=>n+(y.people&&["wounded","regrouping"].includes(y.status)?y.quantity:0),0);if(held){hurt+=held;from.push(g.id)}}
    const C=new Map(w.state.roster.cohorts.map(c=>[c.id,c])),at=new Set(x.groups.map(g=>"group:"+g.id));
-   for(const [k,t] of [["wounded","is wounded and stays out."],["regrouping","is not back with the army yet and stays out."]])for(const l of w.state.roster.lots)if(l.status===k&&at.has(l.place)&&C.get(l.cohortId).kind==="hero")out.push(nameOf(C.get(l.cohortId)).replace(/\s*\(.*$/,"")+" "+t);
+   for(const [k,one,many] of [["wounded","is wounded and stays out.","are wounded and stay out."],["regrouping","is not back with the army yet and stays out.","are not back with the army yet and stay out."]]){
+    const who=w.state.roster.lots.filter(l=>l.status===k&&at.has(l.place)&&C.get(l.cohortId).kind==="hero").map(l=>nameOf(C.get(l.cohortId)).replace(/\s*\(.*$/,""));
+    if(who.length)out.push((who.length>1?who.slice(0,-1).join(", ")+" and "+who.at(-1):who[0])+" "+(who.length>1?many:one))}
    if(hurt)out.push(people(hurt)+" of "+armies(from)+(hurt===1?" is wounded or scattered and stays out.":" are wounded or scattered and stay out."))}
   for(const d of b.garrison)if(d.ready)out.push(people(d.ready)+" at the "+short(d.owner)+" depot here are not in an army, so they do not fight.");
   if(b.nonparticipants.length)out.push(armies(b.nonparticipants.map(x=>x.id))+(b.nonparticipants.length>1?" are":" is")+" nearby but on neither side.");
