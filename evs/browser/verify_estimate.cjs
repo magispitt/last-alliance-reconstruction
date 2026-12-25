@@ -64,6 +64,12 @@ t("an army with nobody fit to fight falls back without a battle, and half of it 
   // Caught three times on the way, it is told in one sentence.
   const run={next:away.next,months:1,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[away.text,away.text,away.text]},text=root.EVSReport.run(before,run,root.EVSMapModel.make(before,S));assert.match(text,new RegExp("was caught 3 times with nobody fit to fight, lost "+(3*took).toLocaleString("en-CA")+" as prisoners and fell back to"));assert.equal(text.match(/Lindon army/g).length,1);
   go.click();assert.equal(P.contacts(w).length,0);assert.equal(captives(w),took);assert.equal(people(w,"Lindon"),people(before,"Lindon"));assert.equal(w.state.roster.battles.length,0);assert.match(said.text,/people are taken prisoner/)}});
+t("bands whose last soldier is taken prisoner do not keep the others from falling back",()=>{
+ // Six remnants of Mordor's at one place, some of a single soldier, stopped a long war in April 1701.
+ const x=spent(1e9,60),s=x.state,own=s.groups.find(g=>g.id===lindon),from=s.roster.lots.filter(l=>l.place==="group:"+lindon&&l.quantity>1&&["regrouping","wounded"].includes(l.status)&&co.get(l.cohortId)?.kind==="ordinary").slice(0,1)[0],bands=["band-1","band-2","band-3","band-4"];assert.ok(from);
+ const y={...x,state:{...s,groups:[...s.groups,...bands.map(id=>({...own,id,stock:0}))],roster:{...s.roster,lots:[...s.roster.lots.map(l=>l===from?{...l,quantity:l.quantity-bands.length}:l),...bands.map(id=>({...from,id:from.id+"#"+id,quantity:1,place:"group:"+id}))]}}};
+ const r=guide.unattended(y,hex);assert.ok(r);assert.equal(P.contacts(r.next).length,0);
+ const left=bands.filter(id=>men(r.next,id,"Lindon"));assert.ok(left.length&&left.length<bands.length,"some bands are taken whole: "+left.length);assert.ok(left.every(id=>r.next.state.groups.find(g=>g.id===id).hex!==hex))});
 t("a small enemy force takes no more prisoners than it has fit soldiers, whichever people is caught",()=>{
  const x=spent(1,1e9),fit=S.fighters(x.state,x.state.groups.find(g=>g.id===mordor)),r=guide.unattended(x,hex);assert.ok(fit>0&&fit<men(x,lindon,"Lindon")/2);assert.equal(captives(r.next),fit);
  const y=met(1e9,1e9),z={...y,state:{...y.state,roster:{...y.state.roster,lots:y.state.roster.lots.map(l=>l.place==="group:"+mordor&&l.status==="ready"&&co.get(l.cohortId).domain!=="hardware"?{...l,status:"regrouping"}:l)}}},q=guide.unattended(z,hex);assert.match(q.text,/Mordor had nobody fit to fight\. [\d,]+ people are taken prisoner/)});
