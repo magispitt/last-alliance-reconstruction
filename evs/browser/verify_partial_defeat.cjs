@@ -80,4 +80,8 @@ t("a large force whose men are mostly scattered gathers near the front, not at h
   if(!force.some(id=>l.place==="group:"+id)||l.status!=="ready"||kinds.get(l.cohortId)?.domain!=="personnel")return l;if(!left.has(l.place)){left.add(l.place);return l}return {...l,status:"regrouping"}});
  const w=seen({...at,state:{...at.state,roster:{...at.state.roster,lots:few}}},{[lindon[0]]:"71,25"},"12,001-50,000"),x=list(w).find(x=>x.ids.includes(force[0]));
  assert.equal(x?.kind,"withdraw",JSON.stringify(list(w).map(x=>x.title)));assert.ok(C.distance(x.to,"73,25")<=20,x.title)});
+t("orders are still suggested when the army being chased has shut itself in a fortress",()=>{
+ const haven="30,26",[a,b]=M,inside=lindon.filter(id=>opening.state.groups.find(g=>g.id===id).hex===haven),near2=opening.state.hexes.find(h=>C.distance(h.id,haven)===4&&opening.state.rules.terrainCost[h.terrain]!=null).id;
+ const at=P.shutGates(open(place(opening,{[a]:haven,[b]:near2}),F),haven).next;assert.ok(P.sieges(at).some(z=>z.site.hex===haven));
+ const w=C.add(seen(at,{[inside[0]]:haven},"3,001-12,000"),{name:"Attack the enemy at "+haven,kind:"attack",ids:[b],target:{type:"group",id:inside[0]},radius:0,autoLoad:true,anywhere:true,suggested:true});assert.ok(Array.isArray(list(w)))});
 console.log(n+" checks passed");
