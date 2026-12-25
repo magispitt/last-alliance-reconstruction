@@ -1,0 +1,15 @@
+{
+  "version": "v83t",
+  "entries": 44,
+  "bytes": 4265715,
+  "crc32": "a672e5ad",
+  "sha256": "3f866d7e25c320156653dc5f29e17a7936d295f8515cead4060d2ebb47d57e7c",
+  "sourceCommit": "be120f49699a2f2c60764e1ed88041c49552d9e1",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83t-offline.zip be120f49699a2f2c60764e1ed88041c49552d9e1",
+  "changes": "A dead end late in long wars is gone: soldiers freed from prison take the field again, and an army at their town can be fought (PR 214); beaten armies with nobody fit fall back by themselves, clearer stops, faster months (PR 214); the chief fortress keeps a garrison (PR 213); no needless supply depots (PR 215)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83s save opens and plays on"
+  }
+}
