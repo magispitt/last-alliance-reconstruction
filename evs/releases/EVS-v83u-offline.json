@@ -1,0 +1,15 @@
+{
+  "version": "v83u",
+  "entries": 44,
+  "bytes": 4273426,
+  "crc32": "39d7bc93",
+  "sha256": "d75e4337b3b0bb1acdef2c26382a9545a746d1d902f58996f2da4e7d4488e1dd",
+  "sourceCommit": "a5c00ca0e86f60cf4b8b05dc8ea66e9ebec229de",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83u-offline.zip a5c00ca0e86f60cf4b8b05dc8ea66e9ebec229de",
+  "changes": "Wars run to the end of 1701: two more dead ends gone (riders without mounts, PR 219; a band captured whole, PR 220) and the ending comes when Sauron is driven out (PR 220); late months about a third faster and a stop after three months without a march (PRs 218, 219); large fed forces wait near the front (PR 216)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83t save opens and plays on"
+  }
+}
