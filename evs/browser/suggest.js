@@ -36,6 +36,7 @@ const POLICY=Object.freeze({
  siegeLoss:.15,       // besiegers whose food runs out hold on if the fortress gives in before hunger takes this share of them
  foodDays:15,         // an army with less food than this and no depot falls back
  supportHexes:20,     // an ally this much closer to the enemy gets help sent
+ frontShare:1/4,      // a force of at least this share of the ready troops waits near the front as long as it is fed there
  waitMonths:6,        // unbeaten troops with food wait this long near the enemy for a new chance before they go home
  reliefDays:75,       // a besieged ally is relieved by armies no further away than this
  goOnOdds:1,          // ... who turn back when their side has less strength left than this
@@ -577,6 +578,12 @@ function build(w,faction,names,planning=false){
   let held=sum(all.filter(a=>keep.has(a.id)||a.op&&a.op.kind!=="attack"&&!a.op.name.startsWith(GATHER)&&!away(a)),a=>a.ready);
   for(const a of all.filter(a=>!a.op&&!keep.has(a.id)).sort((a,b)=>athome(b)-athome(a)||a.ready-b.ready||a.id.localeCompare(b.id))){if(held>=everyone*POLICY.guardShare)break;keep.add(a.id);spare.add(a.id);held+=a.ready}
   return {keep,spare}};
+ // A large force without orders that can be fed where it stands, nearer to the enemy than to a town of its own, waits there:
+ // the next offensive gathers around it. It stays close enough to home to be called back, and those needed as guards go.
+ const front=st=>{const close=xs=>xs.slice().sort((a,b)=>near(a,st.hex)-near(b,st.hex)||a.localeCompare(b))[0],goal=close(hostileTo),home=close(towns.map(d=>d.hex));
+  if(!goal||!home||st.ready<everyone*POLICY.frontShare||near(goal,st.hex)>=near(home,st.hex)||foes.some(f=>near(f.hex,st.hex)<=2)||!(way(s,faction,st.hex,home)?.route.cost<=POLICY.defendDays))return [];
+  const {keep}=staying(goal),stay=st.armies.filter(a=>!keep.has(a.id));
+  return sum(stay,a=>a.ready)>=everyone*POLICY.frontShare&&(L.outlook(w,stay.map(a=>a.id),st.hex)?.months??0)>=POLICY.gatherMonths?stay:[]};
  // 5a. An ally's force has come from far away for a goal close by: whoever can be spared goes with it, first to the place
  // where it gathers and then on to the goal.
  if(!out.some(x=>["attack","withdraw","regroup","defend","take"].includes(x.kind)&&!small(x))&&!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&!chasing.has(a.id))){
@@ -687,7 +694,7 @@ function build(w,faction,names,planning=false){
     // Bring everyone who can be spared together first, at the settlement nearest the goal that can feed them all.
     if(st===largest&&!halted.size){
      const pool=stacks(free().filter(a=>!a.op&&!keep.has(a.id))),all2=pool.flatMap(x=>x.armies),might=power(all2);
-     for(const rally of pool.filter(x=>homes.some(d=>d.hex===x.hex)&&(st.ready<sum(all2,a=>a.ready)/2||x.hex===st.hex)).sort((a,b)=>near(a.hex,goal.hex)-near(b.hex,goal.hex)||a.hex.localeCompare(b.hex))){
+     for(const rally of pool.filter(x=>front(x).length||homes.some(d=>d.hex===x.hex)&&(st.ready<sum(all2,a=>a.ready)/2||x.hex===st.hex)).sort((a,b)=>near(a.hex,goal.hex)-near(b.hex,goal.hex)||a.hex.localeCompare(b.hex))){
       const come=pool.filter(x=>x!==rally).filter(x=>joins(x.hex,rally.hex)).flatMap(x=>x.armies),both=[...rally.armies,...come];if(!both.some(a=>a.hex===st.hex))continue;
       if(sum(come,a=>a.ready)<total*POLICY.joinShare){if(rally===st)break;continue}if(sum(both,a=>a.ready)<n)continue;
       if(foe&&foe.might*POLICY.odds>power(both))continue;const stay=L.outlook(w,both.map(a=>a.id),rally.hex);if(stay&&stay.months<POLICY.gatherMonths)continue;
@@ -754,7 +761,8 @@ function build(w,faction,names,planning=false){
  // Armies left standing in open country with nothing to do go back to a settlement, unless they wait there for others of
  // their force or stand with allies who do.
  if(!out.some(x=>["attack","offensive","return"].includes(x.kind))&&!pressing)for(const st of stacks(idle().filter(a=>!a.op&&!homes.some(d=>d.hex===a.hex)&&landOf.get(a.hex)!==faction&&!lately(s,a,patient(a)?POLICY.waitMonths:POLICY.stallMonths)&&![...all,...friends].some(b=>[GATHER,REGROUP].some(k=>b.op?.name.startsWith(k))&&near(b.op.target.id,a.hex)<=2&&b.op.target.id!==b.hex&&(s.turn-b.op.createdTurn<POLICY.stallMonths||lately(s,b)))))){
-  const back=refuge(st,()=>true);if(back)push({kind:"return",key:"return:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Return to "+names.place(back.d.hex),why:who(st.armies)+(st.armies.length>1?" have":" has")+" nothing left to do there. "+back.cost+" days' march."})}
+  const wait=front(stacks(all.filter(a=>a.hex===st.hex&&!a.op))[0]).map(a=>a.id);if(st.armies.every(a=>wait.includes(a.id)))continue;st.armies=st.armies.filter(a=>!wait.includes(a.id));
+  const back=refuge(st,()=>true);if(back)push({kind:"return",key:"return:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Return to "+names.place(back.d.hex),why:who(st.armies)+(st.armies.length>1?" have":" has")+(wait.length?" to guard the towns at home. The others wait near the front for the next offensive. ":" nothing left to do there. ")+back.cost+" days' march."})}
  // 6. Help for an ally who stands much closer to a common enemy: as many as can be fed there.
  const enemiesOf=f=>s.factions.filter(e=>rel(s,f,e)==="hostile"),mineAtWar=enemiesOf(faction);
  joining||=out.some(x=>x.kind==="take"&&jointFor(faction,x.to));
