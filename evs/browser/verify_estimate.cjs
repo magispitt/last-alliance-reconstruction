@@ -59,7 +59,7 @@ const captives=w=>w.state.roster.lots.reduce((n,l)=>n+(l.status==="captured"&&l.
 t("an army with nobody fit to fight falls back without a battle, and half of it is taken prisoner",()=>{
  for(const status of ["regrouping","wounded"]){
   w=spent(1e9,60,status);const go=show().find(y=>y.id==="battle-unfit");assert.equal(go.textContent,"Lindon falls back");const before=w,had=men(w,lindon,"Lindon"),away=guide.unattended(w,hex);assert.equal(JSON.stringify(guide.unattended(w,hex,false)),JSON.stringify(away),"no estimate is needed for it");
-  assert.match(away.text,/Lindon had nobody fit to fight\. [\d,]+ people are taken prisoner\. .+ falls back to /);assert.equal(P.contacts(away.next).length,0);
+  assert.deepEqual(away.caught,["Lindon"]);assert.match(away.text,/Lindon had nobody fit to fight\. [\d,]+ people are taken prisoner\. .+ falls back to /);assert.equal(P.contacts(away.next).length,0);
   const took=captives(away.next);assert.ok(took<=had/2&&took>=had/2-10,took+" of "+had);assert.equal(men(away.next,lindon,"Lindon"),had-took);assert.equal(men(away.next,mordor,"Lindon"),took,"they go with the captors");
   // Caught three times on the way, it is told in one sentence.
   const run={next:away.next,months:1,monthly:[],event:{kind:"limit",text:""},to:"January 1693",fights:[away.text,away.text,away.text]},text=root.EVSReport.run(before,run,root.EVSMapModel.make(before,S));assert.match(text,new RegExp("was caught 3 times with nobody fit to fight, lost "+(3*took).toLocaleString("en-CA")+" as prisoners and fell back to"));assert.equal(text.match(/Lindon army/g).length,1);

@@ -395,8 +395,32 @@ function landed(w,since){
 const waitsOffshore=w=>S().landings(w.state).held.filter(x=>w.state.genesis.releaseTurn[x.owner]===w.state.turn);
 const SCRAPS=100; // so many lots to spare are worth an entry in the journal
 function tidied(w){return S().spareLots(w.state)>=SCRAPS?E.order(w,{kind:"tidy",reason:"Troops of one kind in one place are counted together"}):w}
+// Soldiers in a settlement who belong to no army: freed prisoners who came home, above all, once they are fit again.
+// (Troops an order disbanded into a town stay there.) They join an army of theirs that stands there, or form one of their own when there are enough of them.
+const HOME_ARMY=100,HOME_DAYS=60,HOME="Soldiers who had come home take the field again";
+function loose(w,ready){
+ const s=w.state,cs=new Map(s.roster.cohorts.map(c=>[c.id,c])),sites=new Map(s.sites.map(d=>["site:"+d.id,d])),out=new Map();
+ for(const l of s.roster.lots){const d=sites.get(l.place),c=cs.get(l.cohortId);if(!d||l.owner!==d.owner||l.package||!l.quantity||ready&&!l.battleId||!(ready?["ready"]:["ready","regrouping","wounded","damaged"]).includes(l.status)||c.domain==="nonfield"||c.kind==="administrative"||s.turn<(s.genesis.releaseTurn?.[d.owner]??0))continue;
+  const x=out.get(d.id)??{site:d,moves:[],lots:[],men:0};x.moves.push({lotId:l.id,quantity:l.quantity});x.lots.push(l);if(["personnel","creature"].includes(c.domain))x.men+=l.quantity;out.set(d.id,x)}
+ return [...out.values()].filter(x=>x.men);
+}
+const homeArmy=(w,x,kind,reason)=>{const daily=S().lotDemand(w.state,x.lots),capacity=daily*HOME_DAYS;return E.order(w,{kind,site:x.site.id,group:"home-army-"+(w.state.events.length+1),capacity,stock:Math.min(x.site.stock,capacity),moves:x.moves,reason})};
+function homeArmies(w){
+ for(const x of loose(w,true)){const s=w.state,here=s.groups.filter(g=>g.hex===x.site.hex&&S().present(s,g));if(here.some(g=>S().relation(s,g.owner,x.site.owner)==="hostile")||S().besieged(s,x.site.id))continue;
+  const army=here.find(g=>g.owner===x.site.owner);if(!army&&x.men<HOME_ARMY)continue;
+  try{w=army?E.order(w,{kind:"transfer",from:"site:"+x.site.id,to:"group:"+army.id,moves:x.moves,reason:HOME}):homeArmy(w,x,"form",HOME)}catch{}}
+ return w;
+}
+// With an enemy army before the town and no army of their own there, they come out, however few: otherwise the enemy could neither
+// fight them nor take the town, and the month could not end.
+function turnOut(w){
+ for(const x of loose(w,false)){const s=w.state,here=s.groups.filter(g=>g.hex===x.site.hex&&S().present(s,g));
+  if(here.some(g=>g.owner===x.site.owner)||!here.some(g=>S().relation(s,g.owner,x.site.owner)==="hostile"))continue;
+  try{w=homeArmy(w,x,"garrison","The soldiers in the town come out to face the enemy")}catch{}}
+ return w;
+}
 function endMonth(w){
- w=tidied(releasePrisoners(w));
+ w=tidied(homeArmies(releasePrisoners(w)));
  const close=x=>E.order(x,{kind:"end-month",reason:"Browser month preview after standing operations"}),plans=recoveryPlans(w),plain=close(w);if(!plans.length)return plain;
  // Only troops who ate this month recover, which is known once the month has been worked out.
  const fed=new Set([...plain.state.groups.map(g=>["group:"+g.id,g]),...plain.state.sites.map(d=>["site:"+d.id,d])].filter(([,x])=>x.lastSupply?.deficit===0).map(([k])=>k)),due=plans.filter(p=>fed.has(p.place));
@@ -437,7 +461,7 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
  const monthly=[],arrivedBefore=carry?.arrivedBefore??new Map(C.data(w).operations.filter(o=>!o.paused).map(o=>[o.id,status(w,o)?.arrived??0]));
  const towns=()=>{const was=cur;for(const o of C.data(cur).operations.filter(o=>!o.paused&&!o.members.every(m=>others?.(m.owner))))cur=takeTown(cur,o);return cur===was?[]:["The army took the town."]};
  while(!event){
-  towns();const active=C.data(cur).operations.filter(o=>!o.paused);if(!active.length&&(!idleMonth||passed())){event={kind:"idle",text:idleMonth?(w.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A month passed. No orders are under way."):"No active orders remain."};break}
+  towns();cur=turnOut(cur);const active=C.data(cur).operations.filter(o=>!o.paused);if(!active.length&&(!idleMonth||passed())){event={kind:"idle",text:idleMonth?(w.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A month passed. No orders are under way."):"No active orders remain."};break}
   const seeking=toFood(cur),fed=id=>quiet(id)||shut(cur.state,id)||seeking.has(id),known=new Set([...cur.state.groups,...cur.state.sites].filter(g=>g.lastSupply?.deficit>0||told?.(g.id)).map(g=>g.id));let r=advance(cur,{budget,allowShort});
   // Those already going hungry were reported when it began; only a force newly running out stops the campaign.
   if(watchFood&&!allowShort&&!r.advanced&&!r.contact&&!r.spotted?.length&&/^Ration deficit/.test(r.stopReason??"")&&r.risk.length&&r.risk.every(x=>known.has(x.id)||fed(x.id)))r=advance(cur,{budget,allowShort:true});
@@ -455,7 +479,7 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   // Supply for many armies can take more steps than one preview allows. What is done stands, and the month goes on from there.
   if(!r.advanced&&r.commands&&/^Logistics preview action limit/.test(r.stopReason??"")&&more++<20)continue;
   // An army before enemy walls must besiege them before the month can end. A side that gives its own orders does so now.
-  if(!r.advanced&&WALLS.test(r.stopReason??"")){event=pause?.(cur)??{kind:"blocker",walls:true,text:"An army stands before an undefended enemy fortress and must besiege or take it, or march off, before the month can end."};break}
+  if(!r.advanced&&WALLS.test(r.stopReason??"")){const out=turnOut(cur);if(out!==cur){cur=out;continue}event=pause?.(cur)??{kind:"blocker",walls:true,text:"An army stands before an undefended enemy fortress and must besiege or take it, or march off, before the month can end."};break}
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
   months++;more=0;const won=towns();
   const gaveIn=sieges(cur).filter(x=>x.starving&&!others?.(x.siege.attacker)&&!siegeStatus(prevMonth,x.site.hex)?.starving);if(gaveIn.length){event={kind:"siege",hex:gaveIn[0].site.hex,text:"A starving garrison is ready to surrender."};break}

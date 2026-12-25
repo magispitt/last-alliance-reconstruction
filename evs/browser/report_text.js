@@ -60,6 +60,7 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
   else if(e.kind==="siege"&&sieges.includes(e.site))continue;
   else if(DONE[e.kind]&&!["capture-site","surrender-site"].includes(e.kind)&&quiet.has(before.get(e.group??e.newGroup)?.owner??s.groups.find(g=>g.id===(e.newGroup??e.group))?.owner))continue;
   // Places are named after their holder: a town just taken is told by the name it had.
+  else if(e.kind==="form"&&/had come home/.test(e.reason??""))other.push(n.army(e.group)+" was formed at "+n.place(sites.get(e.site)?.hex)+" from soldiers who had come home.");
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+(["capture-site","surrender-site"].includes(e.kind)?" "+had.place(sites.get(e.site)?.hex):"")+".");
   else if(!["end-month","supply-trains","captured-output","campaign-dice","peace-terms","tidy","battle","settle","schedule","repatriate","overrun"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
@@ -131,11 +132,13 @@ function dropped(r,n,skip=()=>false){
  return cap([...by.values()].map(x=>"Suggested order dropped: "+x.name+" ("+group([...x.ids].map(n.army))+"), because "+x.why+"."),"dropped order");
 }
 // An army nobody of which can fight may be caught and fall back several times in a season: that is one sentence.
-function condensed(fights){
+// Another side's losing fewer than TRIFLE men that way is left to the full log.
+const TRIFLE=100;
+function condensed(fights,own=null){
  const out=[],by=new Map();for(const x of fights){const m=/^The armies at .+? met, but .+? had nobody fit to fight\. (?:([\d,]+) (?:person is|people are) taken prisoner\. )?(.+?) falls? back to (.+?) and (?:its|their) orders are paused\.$/.exec(x);
   if(!m){out.push(x);continue}const lost=Number((m[1]??"0").replaceAll(",","")),was=by.get(m[2]);
-  if(was){was.n++;was.lost+=lost;out[was.at]=m[2]+(/ armies /.test(m[2])?" were":" was")+" caught "+was.n+" times with nobody fit to fight, "+(was.lost?"lost "+count(was.lost)+" as prisoners ":"")+"and fell back to "+m[3]+"."}else{by.set(m[2],{n:1,lost,at:out.length});out.push(x)}}
- return out}
+  if(was){was.n++;was.lost+=lost;out[was.at]=m[2]+(/ armies /.test(m[2])?" were":" was")+" caught "+was.n+" times with nobody fit to fight, "+(was.lost?"lost "+count(was.lost)+" as prisoners ":"")+"and fell back to "+m[3]+"."}else{by.set(m[2],{n:1,lost,at:out.length,...(own&&!own.some(f=>m[2].startsWith(f+" "))?{minor:true}:{})});out.push(x)}}
+ const less=new Set([...by.values()].filter(x=>x.minor&&x.lost<TRIFLE).map(x=>x.at));return out.filter((_,i)=>!less.has(i))}
 // A battle between other sides, in one line: who won, and what each side lost. The full account is in the full log.
 function brief(text){
  const held=/(?:^|\. ?)([^.]+?) held the field at ([^.]+)\./.exec(text),losses=[...text.matchAll(/(?:^|\. ?)([^.]+?) lost ([^.]*?) of ([\d,]+) soldiers?\b/g)];
@@ -150,16 +153,20 @@ function run(a,r,model){
  const foes=r.event.foes??[];for(const [foe,mine] of foes){const e=b.state.events.slice(a.state.events.length).find(e=>callsIn(e,foe,mine)),fed=b.state.permissions.some(p=>p.actor===mine&&p.owner===foe&&p.supply);
   lines.push(short(foe)+root.EVSMapModel.verb(foe," is"," are")+" now at war with "+short(mine)+(e?", called in by "+short(e.a):"")+"."+(fed?" "+short(mine)+" can no longer draw food from "+root.EVSMapModel.verb(foe,"its","their")+" depots.":""))}
  if(foes.length)lines.push("Look to the towns within their reach, then continue.");
- // Fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
- if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," ").replace(/ The armies that fought together are separate again: [^.]*\./,"").replace(/ Another [\d,]+ are scattered[^.]*\./g,"")).map(brief)),"battle"));if(r.fights.some(x=>/estimated, not played|^The computer fought/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
  // Playing a side: what the others did is in the full log. With every side suggesting, or none, all of it is told.
  const on=root.EVSSuggest?.handed(b)??[],quiet=new Set(on.length&&b.state.groups.some(g=>!on.includes(g.owner))?on:[]);
+ // Fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
+ if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," ").replace(/ The armies that fought together are separate again: [^.]*\./,"").replace(/ Another [\d,]+ are scattered[^.]*\./g,"")),quiet.size?b.state.factions.filter(f=>!quiet.has(f)).map(short):null).map(brief),"battle"));if(r.fights.some(x=>/estimated, not played|^The computer fought/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
  if(k==="contact"){arrived.push(...b.state.groups.filter(g=>g.hex===r.contact.hex).map(g=>g.id));lines.push(...meetings(b,model,r.contact.hex),"Decide how the battle is fought on the battle desk.")}
  if(k==="arrival"){const now=new Map((b.command?.operations??[]).map(o=>[o.id,o]));for(const o of [...now.values(),...(a.command?.operations??[]).filter(o=>!now.has(o.id))]){const old=a.command?.operations?.find(x=>x.id===o.id);if(o.paused&&(!old||old.paused)||o.kind==="mobilize"||o.target?.type!=="hex"||o.members.every(m=>quiet.has(m.owner)))continue;const was=old?root.EVSPlay.status(a,old):null,p=now.has(o.id)?root.EVSPlay.status(b,o):{total:o.members.length,arrived:o.members.filter(m=>b.state.groups.find(g=>g.id===m.id)?.hex===o.target.id).length};
   if(p.total&&p.arrived===p.total&&(!was||was.arrived<was.total||old&&!old.paused&&(o.paused||!now.has(o.id)))){arrived.push(...o.members.map(m=>m.id));lines.push(group(o.members.map(m=>n.army(m.id)))+(o.members.length>1?" have":" has")+" reached "+n.place(o.target.id)+".")}}if(!lines.length)lines.push("The new army has arrived.")}
  if(k==="shortage"&&/would run out/.test(r.event.text)){const ids=(r.event.ids??[]).filter(id=>b.state.groups.some(g=>g.id===id));
   lines.push((ids.length?some(ids,n.army):"Some forces")+" would run out of food before the next month ends.")}
- if(r.event.walls)lines.push(r.event.text);
+ if(r.event.walls){
+  const rel=(x,y)=>b.state.relations.some(z=>z.kind==="hostile"&&(z.a===x&&z.b===y||z.a===y&&z.b===x)),held=new Set(b.state.sieges.filter(z=>z.status==="active").map(z=>z.site)),at=[];
+  for(const d of b.state.sites)if(d.owner&&d.fort>0&&!held.has(d.id)){const gs=b.state.groups.filter(g=>g.hex===d.hex&&present(b.state,g)&&rel(g.owner,d.owner));if(gs.length)at.push([d,gs])}
+  for(const [d,gs] of at){const many=gs.length>1;lines.push(group(gs.map(g=>n.army(g.id)))+(many?" stand":" stands")+" before "+n.place(d.hex)+", which nobody defends. "+(many?"They":"It")+" must take it, besiege it or march off before the month can end."+(on.length&&!root.EVSSuggestUI?.unasked?.()&&gs.every(g=>on.includes(g.owner))?" Approve "+(many?"their":"its")+" orders on the Campaign tab.":""))}
+  if(!at.length)lines.push(r.event.text)}
  else if(k==="decision"||k==="blocker"){const all=r.monthly.at(-1)?.issues??[],why=(k==="decision"?all.filter(root.EVSPlay.needsRuling).at(-1):null)??all.at(-1)??r.event.text;lines.push("The campaign cannot go on yet: "+why.replace(/;.*$/,"").replace(/\.$/,"").replace(/^\w+ - [^·]*· /,"").replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,id=>b.state.groups.some(g=>g.id===id)?n.army(id):id)+".")}
  if(k==="suggestion"&&quiet.size){const mail=root.EVSSuggest.list(b,n).filter(x=>x.kind==="talk"&&!quiet.has(x.b)&&!on.includes(x.b));
   if(mail.length)lines.push(...mail.map(x=>{const is=(one,many)=>root.EVSMapModel.verb(x.faction,one,many);return short(x.faction)+" "+(x.request==="truce"&&x.submits?is("offers","offer")+" to submit to "+short(x.b):x.request==="truce"?is("asks","ask")+" "+short(x.b)+" for peace":x.request==="alliance"?is("offers","offer")+" "+short(x.b)+" an alliance":x.request==="join-war"?is("asks","ask")+" "+short(x.b)+" to join the war against "+short(x.opponent):is("has","have")+" a proposal for "+short(x.b))+". Your answer is on the Campaign tab."}));if(!mail.length||!root.EVSSuggestUI?.unasked?.())lines.push("The other sides have new orders for you to approve.")}

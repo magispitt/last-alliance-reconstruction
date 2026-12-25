@@ -34,7 +34,7 @@ t("a neutral army standing by is not part of the meeting",()=>{
 t("an army left before empty enemy walls holds the month up in plain words, unless its side gives its own orders",()=>{
  const f=w.state.sites.find(d=>d.fort>0&&d.owner==="Eregion"),x=put(E.order(w,{kind:"relation",a:A,b:"Eregion",relation:"hostile",evidence}),Object.fromEntries([...w.state.groups.filter(g=>g.hex===f.hex).map(g=>[g.id,NEAR]),...IDS.map(id=>[id,f.hex])]));
  const clear={...x,state:{...x.state,groups:x.state.groups.map(g=>g.hex===NEAR?{...g,hex:g.owner==="Eregion"||g.owner==="Lindon"?w.state.sites.find(d=>d.owner==="Lindon").hex:g.hex}:g)}};
- const r=run(clear);assert.equal(r.event.kind,"blocker");assert.match(root.EVSReport.run(clear,r),/must besiege or take it/);
+ const r=run(clear);assert.equal(r.event.kind,"blocker");assert.match(root.EVSReport.run(clear,r),/which nobody defends\. .*must take it, besiege it or march off/);
  assert.equal(run(clear,{pause:()=>({kind:"suggestion",text:"siege"})}).event.kind,"suggestion")});
 t("a march is worked out past a battle fought elsewhere",()=>{
  const met=put(w,{[FOE]:TOWN,[IDS[0]]:TOWN}),x=C.add(met,{name:"Away",kind:"reinforce",ids:[IDS[1]],target:{type:"hex",id:"66,31"},radius:0,autoLoad:true}),f=P.forecast(x,x.command.operations.at(-1).id);
