@@ -152,6 +152,21 @@ t("a road goes on from the depots built on a neighbour's land, not from the star
  // The first depot toward Ost-in-Edhil stands in the Southern Westlands, whose people let Mordor through.
  const keeper=landOf.get("105,22"),calm={...hub,state:{...hub.state,relations:hub.state.relations.map(r=>[r.a,r.b].includes("Khazad-dûm")&&[r.a,r.b].includes(F)?{...r,kind:"neutral"}:r)}},built=depots(calm,keeper,["105,22"]),w={...built,state:{...built.state,permissions:[...built.state.permissions,{...built.state.permissions[0],actor:F,owner:keeper,transit:true,supply:true}]}},x=list(w,F).find(x=>x.kind==="road");assert.ok(x,list(w,F).map(x=>x.title).join()); // With only the places of its own and its allies to set out from, every new depot would lie behind that one.
  assert.ok(x.bases.some(b=>C.distance(b.hex,town)<C.distance("105,22",town)),x.bases.map(b=>b.hex).join())});
+// So many armies of Mordor at a well-stocked depot on a neighbour's land near Khazad-dûm, 79 days from home, the rest in a town of theirs.
+const atFront=(n,at={})=>{const spot="98,15",all=ids(F),w=depots(open(place(opening,{...Object.fromEntries(all.map((id,i)=>[id,i<n?spot:"126,13"])),...at}),F),landOf.get(spot),[spot]);let want=9e6;const sites=w.state.sites.map(d=>{if(d.hex===spot||d.owner!==F)return d;const x=Math.min(want,Math.floor(d.stock/2));want-=x;return {...d,stock:d.stock-x}}).map(d=>d.hex===spot?{...d,stock:9e6-want}:d),v={...w,state:{...w.state,sites}};return Object.keys(at).length?seen(v,F,at,"more than 36,000"):v};
+t("a large, well-fed force near the front waits there, and the next offensive gathers around it",()=>{
+ const x=list(atFront(5),F).find(x=>x.kind==="gather");assert.equal(x?.to,"98,15");assert.ok(!x.ids.some(id=>ids(F).slice(0,5).includes(id)));
+ // The enemy is too strong for an attack: nobody is sent home but the guards the towns need, since every army is at the front.
+ const strong=Object.fromEntries(["Lindon","Eregion","Khazad-dûm"].flatMap(ids).map((id,i)=>[id,i%2?"92,8":"82,11"])),l=list(atFront(ids(F).length,strong),F),home=l.filter(x=>x.kind==="return").flatMap(x=>x.ids);
+ assert.ok(!l.some(x=>x.kind==="offensive"));assert.ok(home.length>=1&&home.length<=3,l.map(x=>x.title+": "+x.ids).join("\n"));assert.match(l.find(x=>x.kind==="return").why,/guard the towns at home/)});
+t("a builder who does not get on holds up nobody, and the road goes on with a depot closer by",()=>{
+ // All of Mordor's armies stand at home, two months after the war began. The first depot of the road has a builder.
+ let old={...hub,state:{...hub.state,relations:hub.state.relations.map(r=>[r.a,r.b].includes("Khazad-dûm")&&[r.a,r.b].includes(F)?{...r,kind:"neutral"}:r)}};for(let i=0;i<2;i++)old=P.run(old,{maxMonths:1,allowShort:true,idleMonth:true}).next;assert.equal(old.state.turn,2);
+ const road=list(old,F).find(x=>x.kind==="road"),b=road.bases[0],at=old.state.groups.find(g=>g.id===b.id).hex,laid=since=>{const w=G.approve(old,road,names).next,d=C.data(w);return {...w,command:{...d,operations:d.operations.map(o=>o.base?{...o,createdTurn:since}:o)}}};
+ const next=w=>list(w,F).filter(x=>["road","offensive","gather"].includes(x.kind));
+ assert.deepEqual(next(laid(2)),[]);const x=next(laid(0))[0];assert.ok(x);assert.ok(x.kind!=="road"||C.distance(x.bases[0].hex,at)<C.distance(b.hex,at))});
+t("troops who wait near the front are called back when an enemy comes near a town of their own",()=>{
+ const x=list(atFront(12,Object.fromEntries(ids("Lindon").slice(0,3).map(id=>[id,"124,12"]))),F).find(x=>x.kind==="defend");assert.equal(x?.to,"126,13");assert.equal(x.ids.filter(id=>ids(F).slice(0,12).includes(id)).length,12)});
 t("a people that goes to an ally's help keeps a garrison in its chief fortress and does not follow month by month until nobody is left",()=>{
  const f="Lindon",haven="30,26",kinds=new Map(s.roster.cohorts.map(c=>[c.id,c.domain])),men=new Map(ids(f).map(id=>[id,s.roster.lots.filter(l=>l.place==="group:"+id&&l.status==="ready"&&kinds.get(l.cohortId)==="personnel").reduce((n,l)=>n+l.quantity,0)])),total=[...men.values()].reduce((a,b)=>a+b,0),gone=new Set(),smallest=armies(f).filter(g=>g.hex===haven).map(g=>g.id).sort((a,b)=>men.get(a)-men.get(b))[0];let w=opening;
  for(let i=0;i<5;i++){const x=list(w,f).find(x=>x.kind==="support");if(!x)break;for(const id of x.ids)gone.add(id);w=G.approve(w,x,names).next}
