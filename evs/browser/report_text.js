@@ -183,6 +183,8 @@ function run(a,r,model){
  lines.push(...dropped(r,n,id=>!!root.EVSSuggestUI?.unasked?.()&&quiet.has(b.state.groups.find(g=>g.id===id)?.owner)));
  const going=!r.months||k==="arrival"||k==="contact"?[]:underWay(b,model,quiet,busy);
  const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...going,...changes(a,b,model,{food:false,arrived,quiet,busy,foes,fell:(r.fights??[]).join(" "),told:k==="townless",sieges:k==="siege"||!r.months?[]:(root.EVSPlay.sieges?.(b)??[]).filter(x=>x.quiet&&!a.state.sieges.some(z=>z.id===x.siege.id)).map(x=>x.site.id)}));
+ // A landing is the reason the campaign stopped, so it is told first.
+ if(k==="landing"){const sea=lines.filter(x=>/ landed at | attacks from the sea at /.test(x));lines.splice(0,lines.length,...sea,...lines.filter(x=>!sea.includes(x)))}
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
 }
 root.EVSReport=Object.freeze({order,run,changes,group,freedBy,freedText,brief});
