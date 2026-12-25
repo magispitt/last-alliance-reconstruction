@@ -15,6 +15,7 @@ const POLICY=Object.freeze({
  reportDays:30,       // older reports are ignored
  memoryDays:360,      // ... except when choosing where to march: a garrison seen this long ago still counts
  realmShare:1/2,      // no offensive into a realm whose land yields more than twice as much as the faction's own
+ guardHexes:3,        // one army guards the depots of its side this close to its own
  guardShare:.1,       // at least this share of the ready troops guards the supply road and the towns
  postShare:1/5,       // ... and an army of up to this share stays in the chief fortress as its garrison
  raidHexes:24,        // a known enemy this close to a settlement has to be guarded against
@@ -352,8 +353,8 @@ function build(w,faction,names,planning=false){
  // A march to a besieged ally ends when there is no siege left to break.
  const besieged=root.EVSPlay.sieges(w).filter(z=>z.quiet&&rel(s,faction,z.siege.attacker)==="hostile"&&z.inside.length&&z.inside.every(g=>rel(s,faction,g.owner)==="allied"));
  for(const a of all)if(a.op?.name.startsWith(RELIEVE)&&!besieged.some(z=>z.site.hex===a.op.target.id))a.op=null;
- // Once a depot stands, the smallest of the armies that built it is guard enough. The others are free to go with the rest.
- for(const a of all)if(a.op?.base&&a.op.target.id===a.hex&&s.sites.some(d=>d.hex===a.hex)&&all.some(b=>b!==a&&b.hex===a.hex&&b.op?.base&&b.op.target.id===a.hex&&(b.ready-a.ready||b.id.localeCompare(a.id))<0))a.op=null;
+ // Once a depot stands, one army is guard enough for it and for the others close by: the smallest. The rest are free to go with the main force.
+ const guards=[];for(const a of all.filter(a=>a.op?.base&&a.op.target.id===a.hex&&s.sites.some(d=>d.hex===a.hex)).sort((a,b)=>a.ready-b.ready||a.id.localeCompare(b.id)))if(guards.some(b=>C.distance(a.hex,b.hex)<=POLICY.guardHexes))a.op=null;else guards.push(a);
  // A second wave does not go on alone once the main force has been beaten or called back.
  const alone=new Map();if(!all.some(a=>a.op?.kind==="attack"&&!a.op.name.startsWith(WAVE)))for(const a of all)if(a.op?.name.startsWith(WAVE)){alone.set(a.id,a.op);a.op=null}
  // A garrison its own side has shut in threatens nobody outside and can't be got at. The siege deals with it.
@@ -667,7 +668,7 @@ function build(w,faction,names,planning=false){
    if(from&&!joint(target,from.route.cost)){
     const orders=coming.map(a=>a.op);for(const a of coming)a.op=null;const {keep,spare}=staying(target);coming.forEach((a,i)=>{a.op=orders[i]});goalNow=target;
     const r=L.supplyRoad(w,[...coming,...all.filter(a=>!a.op&&a.hex===rally&&!keep.has(a.id))].map(a=>a.id),target,{avoid:shun,way:from.route,rights:from.passage,from:rally,planned});
-    if(r?.depots.length>1&&r.outlook.months>=POLICY.gatherMonths)build(r,free().filter(a=>!a.op&&keep.has(a.id)&&spare.has(a.id)))}}
+    if(r?.legs>1&&r.depots.length&&r.outlook.months>=POLICY.gatherMonths)build(r,free().filter(a=>!a.op&&keep.has(a.id)&&spare.has(a.id)))}}
   if(!all.some(a=>a.op?.name?.startsWith(GATHER)||a.op?.name?.startsWith(REGROUP)))search:for(const st of sets){tried=0;
    // A captured settlement keeps its smallest army as a garrison.
    const here=st.armies.slice().sort((a,b)=>b.ready-a.ready||a.id.localeCompare(b.id));if(here.length>1&&!manned.has(st.hex)&&homes.some(d=>d.hex===st.hex)&&!homes.some(d=>d.hex===st.hex&&ancestral.has(d.id)))here.pop();
@@ -692,7 +693,7 @@ function build(w,faction,names,planning=false){
       if(foe&&foe.might*POLICY.odds>power(both))continue;const stay=L.outlook(w,both.map(a=>a.id),rally.hex);if(stay&&stay.months<POLICY.gatherMonths)continue;
       push({kind:"gather",goal:goal.hex,key:"gather:"+goal.hex+":"+rally.hex,ids:come.map(a=>a.id),to:rally.hex,title:GATHER+names.place(goal.hex)+" at "+names.place(rally.hex),why:who(come)+" ("+troops(come)+") join the "+fmt(sum(rally.armies,a=>a.ready))+" ready there, so that the whole force marches as one. "+(foe?cap(people(foe.people))+(battle?" fought the last battle there":" were last seen about there")+". Together, "+odds(power(both)/foe.might).replace("The odds","the odds").replace("its favour","their favour").replace("against it","against them")+".":"")});
       // The road is laid meanwhile.
-      const from=way(s,faction,rally.hex,goal.hex),r=from&&lay(both.map(a=>a.id),rally.hex,from);if(r?.depots.length>1&&!planned.length)build(r,all.filter(a=>keep.has(a.id)&&!used.has(a.id)&&spare.has(a.id)));
+      const from=way(s,faction,rally.hex,goal.hex),r=from&&lay(both.map(a=>a.id),rally.hex,from);if(r?.legs>1&&r.depots.length&&!planned.length)build(r,all.filter(a=>keep.has(a.id)&&!used.has(a.id)&&spare.has(a.id)));
       break search}}
     if(short())continue;
     // Small forces do not set out by themselves while most of the troops stand elsewhere.
@@ -716,7 +717,7 @@ function build(w,faction,names,planning=false){
      let k=force.length;if(!base(k)){let low=0;while(k-low>1){const mid=low+k>>1;if(base(mid))low=mid;else k=mid}
       const part=force.slice(0,low);if(low&&(foe?foe.might*POLICY.odds<=power(part):sum(part,a=>a.ready)>=total*POLICY.fedShare)){force.splice(0,force.length,...part);n=sum(force,a=>a.ready);x.ids=part.map(a=>a.id);x.hard=force.some(a=>a.hard);stay=there([]);few=true}}}
     if(force.length>1){road=lay(x.ids,st.hex,goal.way);
-     if(road?.depots.length>1){const crew=[...all.filter(a=>spare.has(a.id)&&!used.has(a.id)),...force.slice().reverse()];if(planned.length||crew.length>road.depots.length+1&&build(road,crew))break search}
+     if(road?.legs>1&&road.depots.length){const crew=[...all.filter(a=>spare.has(a.id)&&!used.has(a.id)),...force.slice().reverse()];if(planned.length||crew.length>road.depots.length+1&&build(road,crew))break search}
      if(stay&&stay.months<L.OUTLOOK_MONTHS){if(planned.length)stay=there(planned);
       if(stay.months<L.OUTLOOK_MONTHS)plan=L.supplyBase(w,x.ids,goal.hex,{avoid:shun,path:goal.way.route.path,rights:x.passage,from:st.hex,minMonths:Math.max(3,stay.months+1)})}
      if(plan){x.passage=[...new Set([...x.passage,...plan.rights])].filter(o=>!granted(o));const far=near(st.hex,plan.hex)/Math.max(1,near(st.hex,goal.hex))*goal.way.route.cost+10,full=a=>a.g.stock>=S().demand(s,a.g)*far,van=[],row=[...force.filter(full).reverse(),...force.filter(a=>!full(a)).reverse()];for(const a of row){if(van.length&&(sum(van,a=>a.ready)>=n*POLICY.vanShare||van.length>=force.length-1))break;van.push(a)}

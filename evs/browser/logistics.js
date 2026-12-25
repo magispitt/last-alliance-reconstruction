@@ -1000,7 +1000,12 @@ function supplyRoad(w,ids,to,{path=[],rights=[],from=null,way=null,most=5,planne
   if(!pick||pick.v.short>=m.short-1e-9)break;all=pick.sites;rightsNow=pick.give;m=pick.v;
  }
  best={depots:all,give:rightsNow,o:outlook(w,ids,to,{rights:rightsNow,sites:all}),short:m.short};
- return {short:best.short,depots:best.depots.filter(h=>!planned.includes(h)).map(hex=>({hex,owner:keeper(ix.get(hex))??ix.get(hex).owner})),rights:best.give,outlook:best.o}
+ // A depot without which the force is fed just as well, because another within the reach of a supply train does the same, is
+ // left out. Those further apart stay even so: the road is built from one to the next.
+ const own=s.sites.filter(d=>rel(s,g.owner,d.owner)==="allied"||supply(s,g.owner,d.owner)).map(d=>d.hex),legs=best.depots.length-planned.length;
+ for(const h of all.slice(planned.length).reverse()){const sites=best.depots.filter(x=>x!==h);if(![...own,...sites].some(x=>C.distance(x,h)<=reach))continue;const o=outlook(w,ids,to,{rights:rightsNow,sites});
+  if(o.months<best.o.months||o.months<OUTLOOK_MONTHS&&o.monthly<best.o.monthly)continue;const v=march(sites,rightsNow);if(v.short<=best.short+1e-9)best={...best,depots:sites,o,short:v.short}}
+ return {short:best.short,legs,depots:best.depots.filter(h=>!planned.includes(h)).map(hex=>({hex,owner:keeper(ix.get(hex))??ix.get(hex).owner})),rights:best.give,outlook:best.o}
 }
 // Send an army, or a few, to build that depot: the rights it needs (a referee ruling the caller has shown) and its order.
 // The planner starts the work when the army gets there; the army then stays and is fed from it.

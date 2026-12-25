@@ -134,6 +134,20 @@ t("once a depot stands, one of the armies that built it is guard enough and the 
  w=depots({...w,command:{...data,operations:data.operations.map(o=>({...o,base:true}))}},F,[spot,"88,24"]);
  const used=list(w,F).filter(x=>["gather","offensive","road","wave"].includes(x.kind)).flatMap(x=>x.ids).filter(id=>crew.includes(id));
  assert.equal(used.length,crew.length-1,list(w,F).map(x=>x.title+": "+x.ids).join("\n"))});
+t("depots close together share one guard, those further along the road keep their own",()=>{
+ // Three depots within three hexes of each other and one far behind. The main force is beside the three.
+ const crew=["004","007","009","008"].map(k=>"p02b-home-28-"+k),spots=["95,20","97,20","95,22","107,22"],rest=ids(F).filter(id=>!crew.includes(id));assert.ok(spots.slice(0,3).every(a=>spots.slice(0,3).every(b=>C.distance(a,b)<=3)));
+ let w=open(place(opening,{...Object.fromEntries(crew.map((id,i)=>[id,spots[i]])),...Object.fromEntries(rest.map(id=>[id,"95,21"]))}),F);
+ for(const [i,id] of crew.entries())w=C.add(w,{name:"Supply depot "+i+" for "+town,kind:"reinforce",ids:[id],target:{type:"hex",id:spots[i]},radius:0,autoLoad:true,suggested:true,transportEvidence:"fixture"});
+ const data=C.data(w);w=depots({...w,command:{...data,operations:data.operations.map(o=>({...o,base:true}))}},F,[...spots,"95,21"]);
+ const used=list(w,F).filter(x=>["gather","offensive","road","wave"].includes(x.kind)).flatMap(x=>x.ids).filter(id=>crew.includes(id));
+ assert.equal(used.length,2,list(w,F).map(x=>x.title+": "+x.ids).join("\n"));assert.ok(!used.includes(crew[3]))});
+t("a supply road has no depot without which the army would be fed just as well",()=>{
+ // Eleven armies on the way through the lands of peoples who let Mordor pass: two depots do, where four were asked for before.
+ const from="98,15",to="92,10",some=ids(F).slice(0,11),rights=["Druedain","Hostile Mountain Men","Fangorn Ents","Longbeard Dwarves","Men of Minhiriath and Enedwaith","Native Eriador Men","Calenardhon allies","Western Ephel Dúath","Native Men of the Southern Westlands","Dunlending ancestors"];
+ const calm=place({...opening,state:{...s,relations:[...s.relations.filter(r=>!(["Lindon","Eregion"].some(f=>[r.a,r.b].includes(f))&&[r.a,r.b].includes("Native Eriador Men"))),...["Lindon","Eregion"].map(a=>({...s.relations[0],a,b:"Native Eriador Men",kind:"allied"}))]}},Object.fromEntries(some.map(id=>[id,from])));
+ const granted={...calm.state,permissions:[...calm.state.permissions,...rights.map(owner=>({...calm.state.permissions[0],actor:F,owner,transit:true,supply:true}))]},road=L.supplyRoad(calm,some,to,{way:S.route(granted,F,from,to),from,rights}),hexes=road.depots.map(d=>d.hex);
+ assert.equal(road.short,0);assert.equal(road.outlook.months,L.OUTLOOK_MONTHS);assert.equal(hexes.length,2,hexes.join(" "))});
 t("a road goes on from the depots built on a neighbour's land, not from the start again",()=>{
  // The first depot toward Ost-in-Edhil stands in the Southern Westlands, whose people let Mordor through.
  const keeper=landOf.get("105,22"),calm={...hub,state:{...hub.state,relations:hub.state.relations.map(r=>[r.a,r.b].includes("Khazad-dûm")&&[r.a,r.b].includes(F)?{...r,kind:"neutral"}:r)}},built=depots(calm,keeper,["105,22"]),w={...built,state:{...built.state,permissions:[...built.state.permissions,{...built.state.permissions[0],actor:F,owner:keeper,transit:true,supply:true}]}},x=list(w,F).find(x=>x.kind==="road");assert.ok(x,list(w,F).map(x=>x.title).join()); // With only the places of its own and its allies to set out from, every new depot would lie behind that one.
