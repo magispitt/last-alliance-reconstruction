@@ -88,7 +88,7 @@ api={
  "Northern Longbeards":{is:["Good","Defend northern strongholds","Mountain Orc incursions","Other Dwarves","Northern raids"],colour:"Longbeard Dwarves"},
  "Iron Hills":{is:["Good","Protect mines and eastern trade","Regional conquest","Other Dwarves","Iron Hills Orc raids"],colour:"Longbeard Dwarves"},
  "Mainland Númenóreans":{is:["Good","Protect settlements, shipping and influence","Loss of coastal footholds","Lindon, Eregion","Sauron's advance; resistance to encroachment"],name:"Númenórean colony",colour:"Mainland Numenoreans"},
- "Númenórean relief (1700)":{is:["Good","Relieve allies and defeat Sauron","Collapse of allied resistance","Lindon, mainland Númenóreans","Threat to allies; unavailable before release"]},
+ "Númenórean relief (1700)":{name:"Númenórean relief",is:["Good","Relieve allies and defeat Sauron","Collapse of allied resistance","Lindon, mainland Númenóreans","Threat to allies; unavailable before release"]},
  "Native Eriador Men":{is:["Good-leaning","Homeland and independence","Foreign domination","Protective Eldar","Requisition or occupation"],men:true,name:"Eriador peoples"},
  "Calenardhon allies":{is:["Good-leaning","Protect crossings and settlements","Incursion","Protective neighbours","Encroachment"],men:true,name:"Calenardhon"},
  "Northmen":{is:["Good-leaning","Independence and regional security","Foreign domination","Defenders of autonomy","Raids"],men:true},

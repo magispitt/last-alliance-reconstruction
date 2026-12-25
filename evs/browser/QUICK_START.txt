@@ -54,6 +54,8 @@ PICK A SIDE (optional)
 - They suggest diplomacy too, a few proposals at a time. A faction facing more
   troops than it can hold off asks an ally to join the war or a neighbour for
   an alliance; one that has lost a third of its land or troops asks for peace.
+  Good and Evil never negotiate: between them, only Men who are losing can end a
+  war, by submitting. The Númenóreans never do.
   A small people at war that is too weak to attack, and a large one of the same
   side with troops to spare, offer each other an alliance.
   Approve rolls the dice and shows the answer first. Change opens it on the
@@ -241,8 +243,9 @@ says what, with a button that goes there)
 8. Recovery: scattered troops are ready again after one full month and wounded
    troops after two, counting only months in which their army was fed. This is
    a gameplay choice. Change the times, or keep recovery to your own orders,
-   under Advanced, Management, Recovery & custody. Prisoners come
-   home at the end of the month once the two sides are at peace.
+   under Advanced, Management, Recovery & custody. Prisoners go
+   free when the army or town that holds them is beaten or taken, or at the
+   end of the month once the two sides are at peace.
 
 HOW THE WARS ARE GOING: with nothing selected, Details on the Campaign tab lists
 each war: who is on each side, soldiers lost, soldiers under arms, land won or

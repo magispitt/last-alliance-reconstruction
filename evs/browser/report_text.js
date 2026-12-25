@@ -53,7 +53,7 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
   else if(e.kind==="aid")other.push("Allied food is on its way.");
   else if(e.kind==="retreat"){if(!fell.includes(n.army(e.group)+" falls back to ")&&![n,had].some(x=>fell.includes(" fall back to "+x.place(e.to)+" and their orders")))other.push(n.army(e.group)+" falls back to "+n.place(e.to)+".")}
   else if(e.kind==="scatter")other.push(n.army(e.group)+" had nowhere to fall back. Its survivors slip away to "+n.place(e.to)+", and some are lost on the way.");
-  else if(e.kind==="capitulate"){if(!told)other.push(had.army(e.group)+" surrenders to "+had.army(e.to)+". Its soldiers are prisoners until a peace.")}
+  else if(e.kind==="capitulate"){if(!told)other.push(had.army(e.group)+" surrenders to "+had.army(e.to)+". Its soldiers are prisoners until their captors are beaten, or peace comes.")}
   else if(e.kind==="join-ally"){const f=before.get(e.group)?.owner;if(!told&&f)other.push(e.ally?"The armies of "+short(f)+" join "+short(e.ally)+", which feeds and commands them.":"The armies of "+short(f)+" are their own again.")}
   else if(e.kind==="capture-site"&&e.returnTo)other.push(n.army(e.group)+" freed "+n.place(sites.get(e.site)?.hex)+". It goes back to "+short(e.returnTo)+", who held it when the war began.");
   else if(e.kind==="lift-siege"||e.kind==="siege"&&e.reason===root.EVSPlay.BACK){const at=n.place(sites.get(e.site??s.sieges.find(z=>z.id===e.siege)?.site)?.hex);other.push(e.kind==="siege"?"The beaten garrison of "+at+" went back inside the walls, and the siege goes on.":e.reason===root.EVSPlay.SALLY?"The garrison of "+at+" came out to fight the besiegers.":e.reason===root.EVSPlay.RELIEF?"The garrison of "+at+" fought beside the relief army.":"The siege of "+at+" is over.")}
@@ -68,7 +68,11 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
  out.push(...cap([...new Set(other.filter(Boolean))],"change"));
  // Armies that ended in the same place share a sentence.
  const ended=new Map();for(const [id,e] of marched){const g=s.groups.find(g=>g.id===id);if(!g||busy.includes(id)||quiet.has(g.owner))continue;const d=food?days(s,g):null,k=g.hex+"|"+!!e.halted+"|"+d;ended.set(k,[...(ended.get(k)??[]),{id,hex:g.hex,halted:e.halted,d}])}
- out.push(...cap([...ended.values()].map(xs=>({text:group(xs.map(x=>n.army(x.id)))+" marched to "+n.place(xs[0].hex)+(xs[0].halted?" and met the enemy there":"")+(xs[0].d===null?"":", with "+plural(xs[0].d,"day")+" of food")+".",ids:xs.map(x=>x.id)})).filter(x=>!x.ids.every(id=>arrived.includes(id))).map(x=>x.text),"march"));
+ const paces=[...ended.values()].filter(xs=>!xs.every(x=>arrived.includes(x.id))),met=paces.filter(xs=>xs[0].halted),on=paces.filter(xs=>!xs[0].halted);
+ // Where each army is after part of a month is for the map: more than two places are counted. An order's own preview (food) names them all.
+ const many=!food&&on.length>2;
+ out.push(...cap((many?met:paces).map(xs=>group(xs.map(x=>n.army(x.id)))+" marched to "+n.place(xs[0].hex)+(xs[0].halted?" and met the enemy there":"")+(xs[0].d===null?"":", with "+plural(xs[0].d,"day")+" of food")+"."),"march"));
+ if(many)out.push(on.reduce((k,xs)=>k+xs.length,0)+" armies marched on.");
  if(rescued.size)out.push(freedText(rescued));
  out.push(...cap([...freed].map(([f,q])=>plural(q,"prisoner")+(q===1?" has":" have")+" come home to "+short(f)+" after the peace."),"homecoming"));
  const back=new Map();for(const [place,q] of fit){const id=place.slice(place.indexOf(":")+1),owner=(place.startsWith("group:")?s.groups.find(g=>g.id===id)??before.get(id):sites.get(id))?.owner;if(owner&&!quiet.has(owner))back.set(owner,[...(back.get(owner)??[]),{place,id,q}])}
