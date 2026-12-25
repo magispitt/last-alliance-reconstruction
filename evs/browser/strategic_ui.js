@@ -454,36 +454,47 @@ const REST_MS=1500,canRest=()=>typeof root.requestAnimationFrame==="function"&&t
 const CHAIN_MONTHS=12,CHAIN_STEPS=40,IDLE_MONTHS=3;
 // With nothing of the player's own under way the war still goes on, so the pause comes after a season, not a year.
 const span=()=>{if(!askless())return CHAIN_MONTHS;const theirs=suggesting(),ops=root.EVSCommand.data(w).operations;return ops.some(o=>!o.paused&&o.members.some(m=>!theirs(m.owner))&&root.EVSPlay.status(w,o)?.rows.some(x=>!x.arrived))?CHAIN_MONTHS:IDLE_MONTHS};
-function theirOrders(at){const G=root.EVSSuggest,on=new Set(G.handed(at)),names={army:model.armyName,place:model.placeName},all=G.list(at,names),forYou=all.filter(x=>x.kind==="talk"&&!on.has(x.b));return {names,rows:all.filter(x=>!forYou.includes(x)),forYou:forYou.map(x=>x.faction+"|"+x.key)}}
+// near: after a battle on the way only those it concerns think again at once; the others do so at the month's end.
+function theirOrders(at,near=null){const G=root.EVSSuggest,on=new Set(G.handed(at)),names={army:model.armyName,place:model.placeName},all=G.list(at,names,near?{of:G.handed(at).filter(f=>near.has(f))}:{}),forYou=all.filter(x=>x.kind==="talk"&&!on.has(x.b));return {names,rows:all.filter(x=>!forYou.includes(x)),open:forYou,forYou:forYou.map(x=>x.faction+"|"+x.key)}}
+// Whom a battle concerns: those who fought it, and everyone with an army within some days' march.
+const NEWS_HEXES=20;
+const concerned=(at,hex,ids)=>new Set(at.state.groups.filter(g=>ids.includes(g.id)||root.EVSCommand.distance(g.hex,hex)<=NEWS_HEXES).map(g=>g.owner));
 // Settlements of the sides played by hand that the others' new orders have just taken: the campaign stops to say so.
 const lostTowns=(a,b,theirs)=>{const now=new Map(b.sites.map(d=>[d.id,d.owner]));return a.sites.filter(d=>d.owner&&!theirs(d.owner)&&now.get(d.id)!==d.owner).map(d=>d.id)};
 // Wars the others' new orders have just brought to a side played by hand: that too is told at once, before anyone marches.
 const newWars=(a,b,theirs)=>{const at=(s,x,y)=>s.relations.some(r=>r.kind==="hostile"&&(r.a===x&&r.b===y||r.a===y&&r.b===x));return b.relations.filter(r=>r.kind==="hostile"&&!at(a,r.a,r.b)&&(!theirs(r.a)||!theirs(r.b))).map(r=>theirs(r.a)?[r.a,r.b]:[r.b,r.a])};
 // What stops the campaign at a month's end: an ending of the war, or something new the other sides want to do.
-function watching(at){const all=[root.EVSEnding?.watcher(at),root.EVSSuggest?.watcher(at,{army:model.armyName,place:model.placeName})].filter(Boolean);return all.length?(cur,met)=>{for(const f of all){const e=f(cur,met);if(e)return e}return null}:null}
+// Orders that nobody has marched on for a season count as none: the army waits for something that may never come.
+function standing(from){
+ const theirs=suggesting();return (cur,met=null)=>{const s=cur.state;if(met||s.turn-from<IDLE_MONTHS)return null;let months=0;
+  for(let i=s.events.length-1;i>=0&&months<=IDLE_MONTHS;i--){const e=s.events[i];if(e.kind==="end-month"){if(++months>IDLE_MONTHS)break}else if(e.kind==="march"&&!theirs(s.groups.find(g=>g.id===e.group)?.owner))return null}
+  return {kind:"limit",still:IDLE_MONTHS,text:"None of your armies has marched for "+IDLE_MONTHS+" months."}};
+}
+function watching(at,from=null,left=null){const all=[root.EVSEnding?.watcher(at),root.EVSSuggest?.watcher(at,{army:model.armyName,place:model.placeName},left),from===null?null:standing(from)].filter(Boolean);return all.length?(cur,met)=>{for(const f of all){const e=f(cur,met);if(e)return e}return null}:null}
 // The armies the player was last told are running short, this month: pressing Continue again goes on with them.
 let warned={turn:-1,ids:new Set()};
 function continueCampaign(chain=null){perform(()=>{
  if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
- const auto=askless(),began=w,first=chain?.from??w,longest=chain?.longest??span(),carry=chain?.carry??null;let asked=chain?.asked??[];
- if(auto&&!carry){const t=theirOrders(w);asked=t.forYou;if(t.rows.length)w=root.EVSSuggest.approveAll(w,t.names,t.rows).next}
+ const auto=askless(),began=w,first=chain?.from??w,longest=chain?.longest??span(),carry=chain?.carry??null;let asked=chain?.asked??[],left=null;
+ if(auto&&!carry){const t=theirOrders(w,chain?.near);asked=chain?.near?[...new Set([...asked,...t.forYou])]:t.forYou;left=t.open;if(t.rows.length){const done=root.EVSSuggest.approveAll(w,t.names,t.rows);w=done.next;if(done.approved<t.rows.length)left=null}}
  const at=w;w=began;const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120;const gone=lostTowns(began.state,at.state,suggesting()),foes=auto?newWars(began.state,at.state,suggesting()):[];
- let stopFor=chain?.pause??null;let r=gone.length||foes.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:gone.length?{kind:"loss",sites:gone,foes,text:"A settlement was lost."}:{kind:"war",foes,text:"A new war has begun."}}:P.run(at,{budget,maxMonths:el("advance-span")?.value==="1"?1:longest-(chain?.months??0),idleMonth:true,watchFood:true,told:id=>warned.turn===began.state.turn&&warned.ids.has(id),others:suggesting(),pause:chain?.pause??(stopFor=watching(at)),restAfter:canRest()?REST_MS:null,carry});
+ let stopFor=chain?.pause??null;let r=gone.length||foes.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:gone.length?{kind:"loss",sites:gone,foes,text:"A settlement was lost."}:{kind:"war",foes,text:"A new war has begun."}}:P.run(at,{budget,maxMonths:el("advance-span")?.value==="1"?1:longest-(chain?.months??0),idleMonth:true,watchFood:true,told:id=>warned.turn===began.state.turn&&warned.ids.has(id),others:suggesting(),pause:chain?.pause??(stopFor=watching(at,auto?first.state.turn:null,left)),restAfter:canRest()?REST_MS:null,carry});
  if(chain)r={...r,from:chain.start,months:chain.months+r.months,monthly:[...chain.monthly,...r.monthly]};
  // Each estimated fight has its own step back: Undo returns to the two armies facing each other.
- const settled=smallFight(r),caught=!!settled?.caught?.some(f=>!suggesting()(f)),steps=(chain?.steps??0)+(carry?0:1);let begun=!!chain;
+ const met=r.contact,settled=smallFight(r),caught=!!settled?.caught?.some(f=>!suggesting()(f)),steps=(chain?.steps??0)+(carry?0:1);let begun=!!chain;
  if(settled){if(!begun)remember("Continue");begun=true;const back=r.next;w=back;remember((settled.plain?"the last meeting at ":"the last battle at ")+(model.placeName(r.contact.hex)??r.contact.hex));history.at(-1).meets=r.contact.hex;w=began;r={...r,next:settled.next,contact:null,event:{kind:caught?"caught":"limit",text:aside(settled)}}}
  const fights=[...(chain?.fights??[]),...(settled?[settled.text]:[])];if(fights.length)r={...r,fights};
  let kind=r.event.kind;const changed=r.next!==first,going=(text,resting={})=>{if(!begun)remember("Continue");w=r.next;map.setRoute([],[]);refresh();const next={from:first,start:r.from,months:r.months,monthly:r.monthly,steps,longest,fights,...resting};working(text,()=>continueCampaign(next))};
  // A long run hands back now and then, so that the page can show the month it has come to.
  if(kind==="rest"){going("It is "+r.to+". The campaign goes on.",{carry:r.carry,pause:stopFor,asked});return}
  // The player hears at once of an army of theirs that was caught.
- if(settled&&!caught&&r.months<longest&&steps<CHAIN_STEPS&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){going(aside(settled)+" The campaign goes on.");return}
+ if(settled&&!caught&&r.months<longest&&steps<CHAIN_STEPS&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){going(aside(settled)+" The campaign goes on.",{pause:stopFor,asked,near:concerned(r.next,met.hex,met.groups)});return}
  if(auto&&kind==="suggestion"){const t=theirOrders(r.next);if(!t.forYou.some(k=>!asked.includes(k))){
-  if((t.rows.length||r.months>(chain?.months??0))&&r.months<longest&&steps<CHAIN_STEPS&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){
+  const still=standing(first.state.turn)(r.next);
+  if(!still&&(t.rows.length||r.months>(chain?.months??0))&&r.months<longest&&steps<CHAIN_STEPS&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){
    going("It is "+r.to+". Nothing needs you yet, so the campaign goes on.");return}
   // Their new orders go out by themselves with the next Continue.
-  kind="limit";r={...r,event:{...r.event,kind}}}}
+  kind="limit";r={...r,event:still??{...r.event,kind}}}}
  if(kind==="shortage"){const t=r.next.state.turn;warned={turn:t,ids:new Set([...(warned.turn===t?warned.ids:[]),...r.event.ids])}}
  report=null;const show=()=>{if(kind==="suggestion"){selection=null;map.setSelection(null)}if(kind==="shortage")setWorkspace("command","logistics");else if(["siege","lastfood"].includes(kind))setWorkspace("battles","battle");else if(["spotted","decision","blocker","suggestion"].includes(kind))setWorkspace("command","command")};
  if(changed&&el("preview-turns")?.checked){trial=r.next;pendingContact=r.contact??null;{const log=P.runSummary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,r,model),named(log));else tray(log)}show();msg("Check what happens, then confirm or cancel.");return}

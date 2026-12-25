@@ -882,8 +882,9 @@ function approveAll(w,names,rows=list(w,names)){
 }
 // For Continue: stop at the end of a month in which a suggestion appears that was not there before. met: the place where
 // armies have just met; there only the defenders' wish to shut their gates comes before the battle.
-function watcher(w,names){
- if(!handed(w).length)return null;const seen=new Set(list(w,names,{all:true}).map(x=>x.faction+"|"+x.key));
+// left: what is still open after the caller has approved the rest, when it knows; working it out again takes seconds.
+function watcher(w,names,left=null){
+ if(!handed(w).length)return null;const seen=new Set((left??list(w,names,{all:true})).map(x=>x.faction+"|"+x.key));
  return (cur,met=null)=>{
   if(met){const x=shutter(cur,met);if(!x||!handed(cur).includes(x.faction))return null;const row=atWalls(cur,x.faction,names).find(y=>y.act==="shutGates"&&y.to===met),key=x.faction+"|"+row.key;if(seen.has(key))return null;seen.add(key);return {kind:"suggestion",text:x.faction+" suggests: "+row.title+"."}}
   const fresh=list(cur,names).filter(x=>!seen.has(x.faction+"|"+x.key));for(const x of list(cur,names,{all:true}))seen.add(x.faction+"|"+x.key);return fresh.length?{kind:"suggestion",text:fresh.map(x=>x.faction+" suggests: "+x.title+".").join(" ")}:null};

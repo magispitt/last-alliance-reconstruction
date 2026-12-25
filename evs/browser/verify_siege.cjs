@@ -31,6 +31,11 @@ t("riders whose horses are lost stay out, and the rest fight",()=>{
  const horses=w.state.roster.lots.filter(l=>l.place==="group:"+IN[0]&&l.cohortId.includes("mount-profile"));assert.ok(horses.length);const lame=horses[0].id,ids=[OUT[0],IN[0]];
  let x={...w,state:{...w.state,groups:w.state.groups.map(g=>g.hex===HEX&&!ids.includes(g.id)?{...g,hex:"77,19"}:g),roster:{...w.state.roster,lots:w.state.roster.lots.map(l=>l.id===lame?{...l,status:"regrouping"}:l)}}};
  for(const system of ["LB","SBG","WotR"]){const fight=y=>P.settleEncounter(y,HEX,{override:{id:"pitched-battle"},reason:"siege test"}).next,full=P.brief(fight({...x,state:{...x.state,roster:w.state.roster}}),HEX,{system,muster:true}),b=P.brief(fight(x),HEX,{system,muster:true});assert.deepEqual(full.unhorsed,[]);assert.deepEqual(b.unhorsed.map(z=>z.group),[IN[0]]);assert.equal(b.unhorsed[0].quantity,horses[0].quantity);assert.ok(b.request,b.exceptions.at(-1))}});
+t("with no horse left in any army there, the battle can be set up without the player confirming any",()=>{
+ // Freed prisoners come home without their mounts (found in July 1701 of a long war).
+ const at="group:",ids=[OUT[0],IN[0]],gone=new Set(w.state.roster.lots.filter(l=>l.cohortId.includes("mount-profile")).map(l=>l.id)),x={...w,state:{...w.state,groups:w.state.groups.map(g=>g.hex===HEX&&!ids.includes(g.id)?{...g,hex:"77,19"}:g),roster:{...w.state.roster,lots:w.state.roster.lots.map(l=>gone.has(l.id)&&l.place.startsWith(at)?{...l,status:"captured"}:l)}}};
+ const y=P.settleEncounter(x,HEX,{override:{id:"pitched-battle"},reason:"siege test"}).next;
+ for(const system of ["LB","SBG","WotR"]){const b=P.brief(y,HEX,{system});assert.ok(b.request,b.exceptions.at(-1));assert.ok(b.unhorsed.some(z=>z.group===IN[0]))}});
 t("part of the besiegers can leave and the others keep the siege, but not all of those who began it",()=>{
  const x=P.leaveSiege(shut,HEX,[OUT[0]]).next;assert.notEqual(group(x,OUT[0]).hex,HEX);assert.equal(group(x,OUT[1]).hex,HEX);const z=P.siegeStatus(x,HEX);assert.ok(z.quiet);assert.deepEqual(z.attackers.map(g=>g.id),[OUT[1]]);
  const y=month(x);assert.equal(y.state.turn,x.state.turn+1);assert.ok(P.siegeStatus(y,HEX).quiet);

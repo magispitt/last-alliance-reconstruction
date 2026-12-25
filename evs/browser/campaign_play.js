@@ -743,6 +743,8 @@ function brief(w,hex,{system=null,id=null,reach=4,muster=false,request:wantReque
  const thirdHold=!rec&&e.mixed?.length>0;if(thirdHold)exceptions.push("A formation hostile to both sides is in the hex ("+e.mixed.join(", ")+"); record a referee ruling on the sides before reserving.");
  if(designated)assert(Array.isArray(designated)&&designated.length&&designated.every(p=>[0,1].includes(p?.side)&&sides[p.side].groups.some(g=>g.troops.some(t=>t.lot===p.lotId&&Number.isSafeInteger(p.quantity)&&p.quantity>0&&p.quantity<=t.quantity))),"Designated troops must be ready troops of that side in this battle");
  if(detachments)assert(Array.isArray(detachments)&&detachments.every(d=>sides.some(x=>x.groups.some(g=>g.id===d))),"Detachments must be formations in this battle");
+ // With no horse or warg left in any army here there is no muster to confirm: riders without a mount simply stay out.
+ if(!muster&&!sides.some(x=>x.groups.some(g=>g.special.some(y=>y.kind==="pairedMount")))){const code=new Map(s.roster.lots.map(l=>[l.id,cohorts.get(l.cohortId)?.code??""]));muster=sides.some(x=>x.groups.some(g=>g.troops.some(t=>["HC","LC","CA"].includes(code.get(t.lot).slice(1)))))}
  let request=null,assets=null,scene=null;const unhorsed=[];
  const seat=picks=>{const fit=seated(s,cohorts,picks);for(const x of fit.stay){const at=unhorsed.find(y=>y.group===x.group);if(at)at.quantity+=x.quantity;else unhorsed.push({...x})}return fit.picks};
  if(!wantRequest){if(muster)seat(sides.flatMap(x=>x.groups.flatMap(g=>g.troops.map(t=>({side:x.side,lotId:t.lot,quantity:t.quantity})))))}
