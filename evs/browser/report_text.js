@@ -60,6 +60,7 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
   else if(e.kind==="siege"&&sieges.includes(e.site))continue;
   else if(DONE[e.kind]&&!["capture-site","surrender-site"].includes(e.kind)&&quiet.has(before.get(e.group??e.newGroup)?.owner??s.groups.find(g=>g.id===(e.newGroup??e.group))?.owner))continue;
   // Places are named after their holder: a town just taken is told by the name it had.
+  else if(e.kind==="form"&&/had come home/.test(e.reason??""))other.push(n.army(e.group)+" was formed at "+n.place(sites.get(e.site)?.hex)+" from soldiers who had come home.");
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+(["capture-site","surrender-site"].includes(e.kind)?" "+had.place(sites.get(e.site)?.hex):"")+".");
   else if(!["end-month","supply-trains","captured-output","campaign-dice","peace-terms","tidy","battle","settle","schedule","repatriate","overrun"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
