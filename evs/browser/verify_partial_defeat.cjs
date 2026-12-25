@@ -84,4 +84,19 @@ t("orders are still suggested when the army being chased has shut itself in a fo
  const haven="30,26",[a,b]=M,inside=lindon.filter(id=>opening.state.groups.find(g=>g.id===id).hex===haven),near2=opening.state.hexes.find(h=>C.distance(h.id,haven)===4&&opening.state.rules.terrainCost[h.terrain]!=null).id;
  const at=P.shutGates(open(place(opening,{[a]:haven,[b]:near2}),F),haven).next;assert.ok(P.sieges(at).some(z=>z.site.hex===haven));
  const w=C.add(seen(at,{[inside[0]]:haven},"3,001-12,000"),{name:"Attack the enemy at "+haven,kind:"attack",ids:[b],target:{type:"group",id:inside[0]},radius:0,autoLoad:true,anywhere:true,suggested:true});assert.ok(Array.isArray(list(w)))});
+t("a force no one place can feed waits divided over several, and is not sent home again after two months",()=>{
+ // As if no place could feed more than five armies.
+ const tight={...root,EVSLogistics:{...L,outlook:(w,ids,...x)=>{const o=L.outlook(w,ids,...x);return o&&ids.length>5?{...o,months:0}:o}}};new Function("globalThis",fs.readFileSync(path.join(__dirname,"suggest.js"),"utf8"))(tight);
+ const of=w=>tight.EVSSuggest.list(tight.EVSSuggest.hand(w,F,true),names,{all:true}).filter(x=>x.faction===F),low=new Set(),split=open(place(opening,{...all(force.slice(0,4),camp),...all(force.slice(4),"90,33")}),F),hurt={...split,state:{...split.state,roster:{...split.state.roster,lots:split.state.roster.lots.map(l=>l.place!=="group:"+force[0]||l.status!=="ready"||low.has(l.cohortId)||low.size>0?l:(low.add(l.cohortId),{...l,status:"regrouping"}))}}};
+ const w=march(seen(hurt,big(4),"36,001-90,000"),force),x=of(w).filter(x=>x.ids.some(id=>force.includes(id)));
+ assert.ok(x.every(x=>x.kind==="regroup"),JSON.stringify(x.map(x=>x.title)));assert.equal(new Set(x.map(x=>x.to)).size,2);assert.deepEqual(x.flatMap(x=>x.ids).sort(),force.slice().sort());
+ // Three months after they got there, too far from the enemy to count as near him.
+ const part=force.slice(0,3),spot="95,29",later=name=>{let w=C.add(open(place(opening,all(part,"90,33")),F),{name,kind:"reinforce",ids:part,target:{type:"hex",id:spot},radius:0,autoLoad:true,suggested:true,finiteMarch:true,transportEvidence:rule});
+  for(let i=0;w.state.turn<4&&i<8;i++)w=P.run(w,{maxMonths:1,allowShort:true,idleMonth:true}).next;assert.equal(w.state.turn,4);assert.ok(part.every(id=>w.state.groups.find(g=>g.id===id).hex===spot));return list(w).filter(x=>x.kind==="return"&&x.ids.some(id=>part.includes(id)))};
+ assert.ok(later("Any other march").length);assert.deepEqual(later("Regroup for "+town+" at "+spot),[])});
+t("an army that can get no nearer to a gathering does not keep the others from setting out",()=>{
+ // Seven stand at the place; the eighth has stood two hexes away since the order was given three months ago.
+ let quiet=opening;for(let i=0;quiet.state.turn<3&&i<8;i++)quiet=P.run(quiet,{maxMonths:1,allowShort:true,idleMonth:true}).next;assert.equal(quiet.state.turn,3);
+ const at=open(place(quiet,{...all(force.slice(0,7),camp),[force[7]]:"81,27"}),F),w=C.add(at,{name:"Regroup for "+town+" at "+camp,kind:"reinforce",ids:force,target:{type:"hex",id:camp},radius:0,autoLoad:true,suggested:true,finiteMarch:true}),given=turn=>{const x=JSON.parse(JSON.stringify(w.command));x.operations.at(-1).createdTurn=turn;return {...w,command:x}};
+ const go=w=>list(w).some(x=>["offensive","road","gather"].includes(x.kind));assert.ok(!go(given(3)));assert.ok(go(given(0)))});
 console.log(n+" checks passed");

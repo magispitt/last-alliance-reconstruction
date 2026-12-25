@@ -138,4 +138,9 @@ t("a road goes on from the depots built on a neighbour's land, not from the star
  // The first depot toward Ost-in-Edhil stands in the Southern Westlands, whose people let Mordor through.
  const keeper=landOf.get("105,22"),calm={...hub,state:{...hub.state,relations:hub.state.relations.map(r=>[r.a,r.b].includes("Khazad-dûm")&&[r.a,r.b].includes(F)?{...r,kind:"neutral"}:r)}},built=depots(calm,keeper,["105,22"]),w={...built,state:{...built.state,permissions:[...built.state.permissions,{...built.state.permissions[0],actor:F,owner:keeper,transit:true,supply:true}]}},x=list(w,F).find(x=>x.kind==="road");assert.ok(x,list(w,F).map(x=>x.title).join()); // With only the places of its own and its allies to set out from, every new depot would lie behind that one.
  assert.ok(x.bases.some(b=>C.distance(b.hex,town)<C.distance("105,22",town)),x.bases.map(b=>b.hex).join())});
+t("a people that goes to an ally's help keeps a garrison in its chief fortress and does not follow month by month until nobody is left",()=>{
+ const f="Lindon",haven="30,26",kinds=new Map(s.roster.cohorts.map(c=>[c.id,c.domain])),men=new Map(ids(f).map(id=>[id,s.roster.lots.filter(l=>l.place==="group:"+id&&l.status==="ready"&&kinds.get(l.cohortId)==="personnel").reduce((n,l)=>n+l.quantity,0)])),total=[...men.values()].reduce((a,b)=>a+b,0),gone=new Set(),smallest=armies(f).filter(g=>g.hex===haven).map(g=>g.id).sort((a,b)=>men.get(a)-men.get(b))[0];let w=opening;
+ for(let i=0;i<5;i++){const x=list(w,f).find(x=>x.kind==="support");if(!x)break;for(const id of x.ids)gone.add(id);w=G.approve(w,x,names).next}
+ assert.ok(gone.size);assert.ok(!gone.has(smallest),"the garrison stays");
+ const left=[...men].filter(([id])=>!gone.has(id)).reduce((n,x)=>n+x[1],0);assert.ok(left>=total*.1&&left<=total*.25,left+" of "+total)});
 console.log(n+" concentration checks passed");
