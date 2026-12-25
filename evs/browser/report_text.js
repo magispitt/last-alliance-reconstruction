@@ -178,7 +178,7 @@ function run(a,r,model){
  else if(r.months)for(const x of root.EVSPlay.sieges?.(b)??[])if(x.quiet)lines.push((a.state.sieges.some(z=>z.id===x.siege.id)?"The siege of "+n.place(x.site.hex)+" goes on. ":begun(b,n,x))+(x.days?"There is food inside for about "+x.days+(x.days===1?" day":" days")+".":"The food inside has run out."));
  if(k==="loss")for(const id of r.event.sites){const d=b.state.sites.find(d=>d.id===id),was=a.state.sites.find(d=>d.id===id);if(was)lines.push(short(was.owner)+root.EVSMapModel.verb(was.owner," has"," have")+" lost "+names(a,model).place(was.hex)+(d?" to "+short(d.owner):"")+".")}
  if(k==="idle")lines.push(b.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A quiet month. No orders are under way.");
- if(k==="limit"){const idle=quiet.size&&!(b.command?.operations??[]).some(o=>!o.paused&&o.members.some(m=>!quiet.has(m.owner)));lines.push((r.months===1?"A month passed":r.months+" months passed")+(idle?". None of your armies has orders.":r.months===1?".":" and nothing needs you yet."))}
+ if(k==="limit"){const idle=quiet.size&&!(b.command?.operations??[]).some(o=>!o.paused&&o.members.some(m=>!quiet.has(m.owner)));lines.push((r.months===1?"A month passed":r.months+" months passed")+(idle?". None of your armies has orders.":r.event.still?". None of your armies has marched for "+r.event.still+" months.":r.months===1?".":" and nothing needs you yet."))}
  // An order the player approved for them is accounted for; one they gave without asking is not.
  lines.push(...dropped(r,n,id=>!!root.EVSSuggestUI?.unasked?.()&&quiet.has(b.state.groups.find(g=>g.id===id)?.owner)));
  const going=!r.months||k==="arrival"||k==="contact"?[]:underWay(b,model,quiet,busy);
