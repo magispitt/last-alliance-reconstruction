@@ -446,7 +446,9 @@ const askless=()=>{const G=root.EVSSuggest,on=new Set(G?.handed(w)??[]);return o
 const aside=x=>x.plain?"A beaten army fell back.":x.big?"The computer fought a battle.":"A small fight was estimated.";
 function smallFight(r){
  if(!r.contact||el("preview-turns")?.checked)return null;const theirs=suggesting(),c=root.EVSPlay.contacts(r.next).find(c=>c.hex===r.contact.hex);
- if(!c||!r.next.state.groups.filter(g=>c.groups.includes(g.id)).every(g=>theirs(g.owner)))return null;return battles.unattended(r.next,c.hex,root.EVSSuggestUI?.estimates?.()===true);
+ if(!c)return null;
+ // Where one side has nobody fit to fight there is nothing to choose, whoever plays it: that army falls back by itself.
+ const ours=!r.next.state.groups.filter(g=>c.groups.includes(g.id)).every(g=>theirs(g.owner));return battles.unattended(r.next,c.hex,!ours&&root.EVSSuggestUI?.estimates?.()===true);
 }
 const REST_MS=1500,canRest=()=>typeof root.requestAnimationFrame==="function"&&typeof root.setTimeout==="function";
 const CHAIN_MONTHS=12,CHAIN_STEPS=40,IDLE_MONTHS=3;
@@ -469,13 +471,14 @@ function continueCampaign(chain=null){perform(()=>{
  let stopFor=chain?.pause??null;let r=gone.length||foes.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:gone.length?{kind:"loss",sites:gone,foes,text:"A settlement was lost."}:{kind:"war",foes,text:"A new war has begun."}}:P.run(at,{budget,maxMonths:el("advance-span")?.value==="1"?1:longest-(chain?.months??0),idleMonth:true,watchFood:true,told:id=>warned.turn===began.state.turn&&warned.ids.has(id),others:suggesting(),pause:chain?.pause??(stopFor=watching(at)),restAfter:canRest()?REST_MS:null,carry});
  if(chain)r={...r,from:chain.start,months:chain.months+r.months,monthly:[...chain.monthly,...r.monthly]};
  // Each estimated fight has its own step back: Undo returns to the two armies facing each other.
- const settled=smallFight(r),steps=(chain?.steps??0)+(carry?0:1);let begun=!!chain;
- if(settled){if(!begun)remember("Continue");begun=true;const back=r.next;w=back;remember((settled.plain?"the last meeting at ":"the last battle at ")+(model.placeName(r.contact.hex)??r.contact.hex));history.at(-1).meets=r.contact.hex;w=began;r={...r,next:settled.next,contact:null,event:{kind:"limit",text:aside(settled)}}}
+ const settled=smallFight(r),caught=!!settled?.caught?.some(f=>!suggesting()(f)),steps=(chain?.steps??0)+(carry?0:1);let begun=!!chain;
+ if(settled){if(!begun)remember("Continue");begun=true;const back=r.next;w=back;remember((settled.plain?"the last meeting at ":"the last battle at ")+(model.placeName(r.contact.hex)??r.contact.hex));history.at(-1).meets=r.contact.hex;w=began;r={...r,next:settled.next,contact:null,event:{kind:caught?"caught":"limit",text:aside(settled)}}}
  const fights=[...(chain?.fights??[]),...(settled?[settled.text]:[])];if(fights.length)r={...r,fights};
  let kind=r.event.kind;const changed=r.next!==first,going=(text,resting={})=>{if(!begun)remember("Continue");w=r.next;map.setRoute([],[]);refresh();const next={from:first,start:r.from,months:r.months,monthly:r.monthly,steps,longest,fights,...resting};working(text,()=>continueCampaign(next))};
  // A long run hands back now and then, so that the page can show the month it has come to.
  if(kind==="rest"){going("It is "+r.to+". The campaign goes on.",{carry:r.carry,pause:stopFor,asked});return}
- if(settled&&r.months<longest&&steps<CHAIN_STEPS&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){going(aside(settled)+" The campaign goes on.");return}
+ // The player hears at once of an army of theirs that was caught.
+ if(settled&&!caught&&r.months<longest&&steps<CHAIN_STEPS&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){going(aside(settled)+" The campaign goes on.");return}
  if(auto&&kind==="suggestion"){const t=theirOrders(r.next);if(!t.forYou.some(k=>!asked.includes(k))){
   if((t.rows.length||r.months>(chain?.months??0))&&r.months<longest&&steps<CHAIN_STEPS&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){
    going("It is "+r.to+". Nothing needs you yet, so the campaign goes on.");return}
@@ -488,7 +491,7 @@ function continueCampaign(chain=null){perform(()=>{
  if(changed){el("dock-content").scrollTop=0;if(!begun)remember("Continue ("+r.from+(r.months?" to "+r.to:"")+")");w=r.next;map.setRoute([],[]);refresh()}
  if(r.contact){openContact(r.contact);if(!changed)return}else show();
  if(changed&&kind==="arrival"&&selection?.type==="army")map.jump(location(selection)); // follow the army that was being ordered
- if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:/Your answer is/.test(text)?"A proposal for you":"New suggested orders",siege:"A garrison gives in",lastfood:"Food is running out",landing:"Help from overseas",loss:"A settlement is lost",war:"A new enemy",townless:"A people without towns",ending:"The war has run its course"})[kind]??"What happened",text,log:root.EVSReport?log+(r.fights?.length?"\n\nBattles settled on the way\n"+r.fights.join("\n"):""):""};
+ if(changed||kind!=="shortage")report={changed,title:({contact:"The armies have met",spotted:"Enemy spotted",arrival:"Arrived",shortage:"Food is running out",decision:"A decision is needed",blocker:"Held up",suggestion:/Your answer is/.test(text)?"A proposal for you":"New suggested orders",siege:"A garrison gives in",lastfood:"Food is running out",landing:"Help from overseas",loss:"A settlement is lost",war:"A new enemy",caught:"An army was caught",townless:"A people without towns",ending:"The war has run its course"})[kind]??"What happened",text,log:root.EVSReport?log+(r.fights?.length?"\n\nBattles settled on the way\n"+r.fights.join("\n"):""):""};
  const fought=(r.fights??[]).filter(x=>!/had nobody fit to fight/.test(x)).length;
  if(!r.contact)msg(kind==="shortage"?"Stopped: some forces will run out of food. The Supply panel shows which, and what to do. Continue goes on without.":kind==="spotted"?"An enemy has been spotted. Give your armies new orders, or continue.":(r.months?"Now "+r.to+". ":"")+(fought?(fought>1?fought+" battles were":"A battle was")+" settled on the way.":text.split("\n")[0]));
  if(changed&&!r.contact)tellEnding();

@@ -131,11 +131,13 @@ function dropped(r,n,skip=()=>false){
  return cap([...by.values()].map(x=>"Suggested order dropped: "+x.name+" ("+group([...x.ids].map(n.army))+"), because "+x.why+"."),"dropped order");
 }
 // An army nobody of which can fight may be caught and fall back several times in a season: that is one sentence.
-function condensed(fights){
+// Another side's losing fewer than TRIFLE men that way is left to the full log.
+const TRIFLE=100;
+function condensed(fights,own=null){
  const out=[],by=new Map();for(const x of fights){const m=/^The armies at .+? met, but .+? had nobody fit to fight\. (?:([\d,]+) (?:person is|people are) taken prisoner\. )?(.+?) falls? back to (.+?) and (?:its|their) orders are paused\.$/.exec(x);
   if(!m){out.push(x);continue}const lost=Number((m[1]??"0").replaceAll(",","")),was=by.get(m[2]);
-  if(was){was.n++;was.lost+=lost;out[was.at]=m[2]+(/ armies /.test(m[2])?" were":" was")+" caught "+was.n+" times with nobody fit to fight, "+(was.lost?"lost "+count(was.lost)+" as prisoners ":"")+"and fell back to "+m[3]+"."}else{by.set(m[2],{n:1,lost,at:out.length});out.push(x)}}
- return out}
+  if(was){was.n++;was.lost+=lost;out[was.at]=m[2]+(/ armies /.test(m[2])?" were":" was")+" caught "+was.n+" times with nobody fit to fight, "+(was.lost?"lost "+count(was.lost)+" as prisoners ":"")+"and fell back to "+m[3]+"."}else{by.set(m[2],{n:1,lost,at:out.length,...(own&&!own.some(f=>m[2].startsWith(f+" "))?{minor:true}:{})});out.push(x)}}
+ const less=new Set([...by.values()].filter(x=>x.minor&&x.lost<TRIFLE).map(x=>x.at));return out.filter((_,i)=>!less.has(i))}
 // A battle between other sides, in one line: who won, and what each side lost. The full account is in the full log.
 function brief(text){
  const held=/(?:^|\. ?)([^.]+?) held the field at ([^.]+)\./.exec(text),losses=[...text.matchAll(/(?:^|\. ?)([^.]+?) lost ([^.]*?) of ([\d,]+) soldiers?\b/g)];
@@ -150,10 +152,10 @@ function run(a,r,model){
  const foes=r.event.foes??[];for(const [foe,mine] of foes){const e=b.state.events.slice(a.state.events.length).find(e=>callsIn(e,foe,mine)),fed=b.state.permissions.some(p=>p.actor===mine&&p.owner===foe&&p.supply);
   lines.push(short(foe)+root.EVSMapModel.verb(foe," is"," are")+" now at war with "+short(mine)+(e?", called in by "+short(e.a):"")+"."+(fed?" "+short(mine)+" can no longer draw food from "+root.EVSMapModel.verb(foe,"its","their")+" depots.":""))}
  if(foes.length)lines.push("Look to the towns within their reach, then continue.");
- // Fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
- if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," ").replace(/ The armies that fought together are separate again: [^.]*\./,"").replace(/ Another [\d,]+ are scattered[^.]*\./g,"")).map(brief)),"battle"));if(r.fights.some(x=>/estimated, not played|^The computer fought/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
  // Playing a side: what the others did is in the full log. With every side suggesting, or none, all of it is told.
  const on=root.EVSSuggest?.handed(b)??[],quiet=new Set(on.length&&b.state.groups.some(g=>!on.includes(g.owner))?on:[]);
+ // Fights between sides nobody plays that were settled on the way: they come first, so that they can still be played.
+ if(r.fights?.length){lines.push(...cap(condensed(r.fights.map(x=>x.replace(/\n/g," ").replace(/ The armies that fought together are separate again: [^.]*\./,"").replace(/ Another [\d,]+ are scattered[^.]*\./g,"")),quiet.size?b.state.factions.filter(f=>!quiet.has(f)).map(short):null).map(brief),"battle"));if(r.fights.some(x=>/estimated, not played|^The computer fought/.test(x)))lines.push("To play the last of them yourself, press Undo.")}
  if(k==="contact"){arrived.push(...b.state.groups.filter(g=>g.hex===r.contact.hex).map(g=>g.id));lines.push(...meetings(b,model,r.contact.hex),"Decide how the battle is fought on the battle desk.")}
  if(k==="arrival"){const now=new Map((b.command?.operations??[]).map(o=>[o.id,o]));for(const o of [...now.values(),...(a.command?.operations??[]).filter(o=>!now.has(o.id))]){const old=a.command?.operations?.find(x=>x.id===o.id);if(o.paused&&(!old||old.paused)||o.kind==="mobilize"||o.target?.type!=="hex"||o.members.every(m=>quiet.has(m.owner)))continue;const was=old?root.EVSPlay.status(a,old):null,p=now.has(o.id)?root.EVSPlay.status(b,o):{total:o.members.length,arrived:o.members.filter(m=>b.state.groups.find(g=>g.id===m.id)?.hex===o.target.id).length};
   if(p.total&&p.arrived===p.total&&(!was||was.arrived<was.total||old&&!old.paused&&(o.paused||!now.has(o.id)))){arrived.push(...o.members.map(m=>m.id));lines.push(group(o.members.map(m=>n.army(m.id)))+(o.members.length>1?" have":" has")+" reached "+n.place(o.target.id)+".")}}if(!lines.length)lines.push("The new army has arrived.")}

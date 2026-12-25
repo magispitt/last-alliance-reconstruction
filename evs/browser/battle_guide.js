@@ -506,7 +506,7 @@ const SBG_MOST=200;
   const P=root.EVSPlay,c=P.contacts(world).find(c=>c.hex===hex);if(!c||P.siegeStatus(world,hex)||P.gates(world,hex)&&!P.sallying(world,hex)||P.settledAt(world,c))return null;
   const was=w;try{w=world;if(lastSkirmish(c))return null;const e=P.encounter(world,hex);if(e.mixed.length)return null;
    const b=P.brief(world,hex,{system:"SBG",muster:true,request:false}),weak=unfit(b);
-   if(weak!==null){const r=P.settleEncounter(world,hex,{override:{id:"no-battle"},reason:"Nobody fit to fight",back:weak});return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met, but "+sideName(b.sides.find(x=>x.side===weak).owners)+" had nobody fit to fight. "+moved(world,r.next),plain:true}}
+   if(weak!==null){const r=P.settleEncounter(world,hex,{override:{id:"no-battle"},reason:"Nobody fit to fight",back:weak});return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met, but "+sideName(b.sides.find(x=>x.side===weak).owners)+" had nobody fit to fight. "+moved(world,r.next),plain:true,caught:b.sides.find(x=>x.side===weak).owners}}
    if(!estimates)return null;
    if(e.classification?.id==="no-battle"&&!P.brief(world,hex,{system:"SBG",request:false}).encounter?.recorded){
     const r=P.settleEncounter(world,hex);return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met but did not fight. "+moved(world,r.next)}}

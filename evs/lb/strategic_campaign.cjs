@@ -200,7 +200,7 @@ function groundOf(s){
  const cost=s.rules.terrainCost,at=new Map(s.hexes.map((h,i)=>[h.id,{id:h.id,i,q:h.q,r:h.r,open:cost[h.terrain]!=null,next:null,seen:0}])),shut=new Set(s.blocked.map(a=>[...a].sort().join("|")));
  const next=x=>{if(x.next)return x.next;const a=[];if(x.open)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]]){const y=at.get(hexId(x.q+dq,x.r+dr));if(y?.open&&!shut.has([x.id,y.id].sort().join("|")))a.push(y)}return x.next=a};
  const ground={at,next,key:"g"+(++factNo)};if(own){if(!by)grounds.set(s.genesis,by=new Map());by.set(kind,ground)}return ground}
-let factNo=0;const trainMemo=recent(RECENT_STATES),trainShared=recent(RECENT_MAPS),reached=new WeakMap(),facts=new Map(),rightsOf=new WeakMap();
+let factNo=0,lastSearched=null;const trainMemo=recent(RECENT_STATES),trainShared=recent(RECENT_MAPS),reached=new WeakMap(),facts=new Map(),rightsOf=new WeakMap();
 function trainSources(s,g){
  const T=s.trains;if(!T||!T.rangeKm)return [];
  let known=trainMemo.get(s);if(!known){known=new Map();trainMemo.set(s,known)}const ask="#src|"+g.owner+"|"+g.hex,was=known.get(ask);if(was)return was.slice();
@@ -222,17 +222,22 @@ function trainSourcesNow(s,g,T){
  // Searches are shared between states with the same frozen map and ground, and the same peoples through whose land these
  // trains may pass and whose settlements they may use. Armies move all the time, but a search depends only on those that
  // stand where it could come, so it is filed under just these.
- let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>12000){shared=new Map();trainShared.set(s.hexes,shared)}}
+ // When some land changes hands, the searches that could not have come there still hold: they are taken from the map used last.
+ let shared=null;if(trustedImmutable(s.hexes)){shared=trainShared.get(s.hexes);if(!shared||shared.size>12000){shared=new Map();trainShared.set(s.hexes,shared);
+  const old=lastSearched;if(old&&old.hexes!==s.hexes&&old.hexes.length===s.hexes.length){const moved=[];let same=true;for(let i=0;i<s.hexes.length;i++){const a=s.hexes[i],b=old.hexes[i];if(a!==b){if(a.id!==b.id){same=false;break}if(a.owner!==b.owner)moved.push(a)}}if(same)shared.older={from:old.shared,moved}}
+  if(old)old.shared.older=null}
+  lastSearched={hexes:s.hexes,shared}}
  const kept=(key,make)=>{let v=memo.get(key);if(!v){v=make();memo.set(key,v)}return v};
  // Which peoples these are is a long text, so it is filed under a short number that stands for it.
  // They change only with a treaty, a war or a right of passage, so the answer is kept with the list of those rights.
  const rights=kept("#rights|"+g.owner,()=>{const ground=kept("#ground",()=>groundOf(s)),granted=trustedFrozen.has(s.permissions),pacts=kept("#pacts",()=>JSON.stringify([s.relations,s.factions,!!T.enemyLand])),ask=ground.key+"|"+g.owner+"|"+pacts;
   let by=granted?rightsOf.get(s.permissions):null;if(granted&&!by)rightsOf.set(s.permissions,by=new Map());const before=by?.get(ask);if(before)return before;
   const cross=new Set([...s.factions,null].filter(o=>mayCross({owner:o}))),friends=new Set(s.factions.filter(o=>supplyFriend(s,g.owner,o))),text=ground.key+"|"+JSON.stringify([[...cross],[...friends]]);let sig=facts.get(text);if(!sig)facts.set(text,sig="n"+(++factNo));const r={ground,cross,friends,sig};by?.set(ask,r);return r}),{ground,cross,sig}=rights;
- const none=new Set(),unhindered=(from,limit)=>fromShared(g.owner+"|"+from+"|"+limit+"|"+sig,()=>bfsNow(from,limit,none)),bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;return kept(key,()=>{
+ const none=new Set(),unhindered=(from,limit)=>searched(g.owner+"|"+from+"|"+limit+"|"+sig,from,limit,()=>bfsNow(from,limit,none)),bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;return kept(key,()=>{
   const free=unhindered(from,limit),near=[];for(const h of shut)if(h!==from&&free.has(h))near.push(h);
-  return near.length?fromShared(key+"|"+sig+"|"+near.sort().join("|"),()=>bfsNow(from,limit,shut)):free})};
+  return near.length?searched(key+"|"+sig+"|"+near.sort().join("|"),from,limit,()=>bfsNow(from,limit,shut)):free})};
  const fromShared=(key,make)=>{let v=shared?.get(key);if(!v){v=make();shared?.set(key,v)}return v};
+ const searched=(key,from,limit,make)=>fromShared(key,()=>{const old=shared?.older,v=old?.from.get(key);if(!v)return make();const at=H(s,from);return old.moved.some(h=>dist(at,h)<=limit)?make():v});
  const bfsNow=(from,limit,shut)=>{const no=++searchNo,seen=new Map([[from,0]]),first=ground.at.get(from),queue=[first],far=[0];first.seen=no;
   for(let i=0;i<queue.length;i++){const n=far[i];if(n>=limit)break;for(const x of ground.next(queue[i]))if(x.seen!==no){x.seen=no;if(!shut.has(x.id)&&cross.has(s.hexes[x.i].owner)){seen.set(x.id,n+1);queue.push(x);far.push(n+1)}}}return seen};
  // Same test as activeSite(s,d,d.owner), on the indexed state.
@@ -247,7 +252,7 @@ function trainSourcesNow(s,g,T){
  // come. It is kept with the list of open settlements, so a month's orders do not work it out again after every step.
  let answers=null,ask="";if(shared&&T.haulage){
   let all=reached.get(open);if(!all)reached.set(open,all=new Map());const who=g.owner+"|"+sig+"|"+far;
-  const facing=kept("#facing|"+g.owner,()=>{const hs=s.sites.filter(d=>friend(d.owner)).map(d=>d.hex),from=fromShared("#from|"+who+"|"+hs.join("|"),()=>hs.map(h=>unhindered(h,far)));return [...shut].filter(h=>from.some(m=>m.has(h))).sort().join(",")}),mine=unhindered(g.hex,far);
+  const facing=kept("#facing|"+g.owner,()=>{const hs=s.sites.filter(d=>friend(d.owner)).map(d=>d.hex),from=fromShared("#from|"+who+"|"+hs.join("|"),()=>{const all=new Set();for(const h of hs)for(const x of unhindered(h,far).keys())all.add(x);return all});return [...shut].filter(h=>from.has(h)).sort().join(",")}),mine=unhindered(g.hex,far);
   ask=[who,g.hex,reach,s.rules.freightRange,T.lossPermillePer100km,T.metresPerHex,facing,open.has(g.hex)?"":[...shut].filter(h=>mine.has(h)).sort().join(",")].join("|");
   answers=all;const known=all.get(ask);if(known)return known;if(all.size>3000)all.clear()}
  for(const [d,n] of within(g.hex))if(n<=reach)best.set(d.id,n);
