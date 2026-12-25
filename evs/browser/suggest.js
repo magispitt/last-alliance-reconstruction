@@ -23,6 +23,7 @@ const POLICY=Object.freeze({
  vanShare:1/5,        // share of the force that goes ahead to build and guard the depot near the goal
  joinShare:.15,       // others join a force first, or follow it, when they bring at least this share of the ready troops
  roadMonths:6,        // the builders of a supply road wait this long for the next step
+ roadHexes:5,         // a depot this close to the way lies on it
  roadDays:50,         // a builder goes no further than this from the last depot, on the food it carries
  breadShare:1/4,      // a town is taken on the way for its food when that feeds at least this share of the force
  chaseShare:1/3,      // up to this share of the ready troops may chase an enemy while the main force goes on
@@ -253,6 +254,10 @@ function keepsMoving(w,x,lead,budget){
  })}catch{good=false}
  memo.set(k,{ok:good,turn:w.state.turn});return good;
 }
+// Builders who stood still on the way to their depot: nobody is sent there from the same place again for a while.
+const halts=w=>{const memo=probes.get(w.state.genesis)??new Map();probes.set(w.state.genesis,memo);return memo};
+const halt=(w,faction,from,to)=>{const k="build|"+faction+"|"+from+"|"+to;if(!halting(w,faction,from,to))halts(w).set(k,w.state.turn)};
+const halting=(w,faction,from,to)=>{const was=halts(w).get("build|"+faction+"|"+from+"|"+to);return was!==undefined&&w.state.turn>=was&&w.state.turn-was<POLICY.trialMonths};
 // The same with the whole force: the armies that get there, all of them if most do. Food that carries one army there may not carry eight: they then turn back one by one,
 // and whoever is left meets the enemy alone. Most of the force has to be up with the leaders, and fed, near the goal.
 function arrivesTogether(w,x,force,budget){
@@ -348,9 +353,9 @@ function build(w,faction,names,planning=false){
  // built a depot guards it while an offensive is under way or the force it feeds is still abroad.
  const ours=new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.hex)),pressing=all.some(a=>a.op?.kind==="attack"&&!(a.op.target.id===a.hex&&ours.has(a.hex))),held=new Set((s.genesis.sites??[]).filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.hex)),afield=all.some(a=>!a.op?.base&&!held.has(a.hex)),newest=lastStep(s,all.filter(a=>a.op?.base)),waits=a=>a.op.base&&(pressing||afield||s.turn-newest<POLICY.roadMonths);
  for(const a of all)if(a.op?.target.type==="hex"&&a.op.target.id===a.hex&&(a.op.base?!waits(a):a.op.kind!=="attack"||ours.has(a.hex)))a.op=null;
- // One that has not come any nearer to a gathering for two months, perhaps because the place can feed no more, holds up
- // nobody else: the others would wait for it for ever.
- for(const a of all)if(a.op&&[GATHER,REGROUP].some(k=>a.op.name.startsWith(k))&&s.turn-a.op.createdTurn>=POLICY.stallMonths&&!lately(s,a))a.op=null;
+ // One that has not come any nearer to a gathering, or to the place where it was to build a depot, for two months, perhaps
+ // because the food on the way does not reach so far, holds up nobody else: the others would wait for it for ever.
+ for(const a of all)if(a.op&&(a.op.base&&a.op.suggested?a.op.target.id!==a.hex:[GATHER,REGROUP].some(k=>a.op.name.startsWith(k)))&&s.turn-a.op.createdTurn>=POLICY.stallMonths&&!lately(s,a)){if(a.op.base)halt(w,faction,a.hex,a.op.target.id);a.op=null}
  // A march to a besieged ally ends when there is no siege left to break.
  const besieged=root.EVSPlay.sieges(w).filter(z=>z.quiet&&rel(s,faction,z.siege.attacker)==="hostile"&&z.inside.length&&z.inside.every(g=>rel(s,faction,g.owner)==="allied"));
  for(const a of all)if(a.op?.name.startsWith(RELIEVE)&&!besieged.some(z=>z.site.hex===a.op.target.id))a.op=null;
@@ -635,12 +640,12 @@ function build(w,faction,names,planning=false){
   const build=(road,crew)=>{
    // Depots it has built on a neighbour's land count too, or the road would never get past the first of them.
    const begun=new Set((s.genesis.sites??[]).map(d=>d.id)),from=[...homes,...s.sites.filter(d=>!begun.has(d.id)&&!homes.includes(d)&&granted(d.owner))].map(d=>d.hex),steps=[];
-   for(const d of road.depots.slice().reverse()){const a=crew.filter(a=>!steps.some(x=>x.id===a.id)).map(a=>({a,r:from.some(h=>near(h,a.hex)<=2)&&way(s,faction,a.hex,d.hex)})).filter(x=>x.r).sort((x,y)=>x.r.route.cost-y.r.route.cost||x.a.ready-y.a.ready||x.a.id.localeCompare(y.a.id))[0];if(!a)continue;
+   for(const d of road.depots.slice().reverse()){const a=crew.filter(a=>!steps.some(x=>x.id===a.id)).map(a=>({a,r:from.some(h=>near(h,a.hex)<=2)&&!halting(w,faction,a.hex,d.hex)&&way(s,faction,a.hex,d.hex)})).filter(x=>x.r).sort((x,y)=>x.r.route.cost-y.r.route.cost||x.a.ready-y.a.ready||x.a.id.localeCompare(y.a.id))[0];if(!a)continue;
     const last=Math.min(...from.map(h=>near(h,d.hex))),days=a.r.route.cost*last/Math.max(1,near(a.a.hex,d.hex));if(Math.min(days,a.r.route.cost)<=POLICY.roadDays)steps.push({...d,id:a.a.id,a:a.a,pass:a.r.passage})}
-   // Too far for all of them: a depot on the way there comes first.
+   // Too far for all of them: a depot on the way there comes first, half as far off where a builder has already been stuck.
    if(!steps.length){const d=road.depots.at(-1),x=crew.map(a=>({a,r:from.some(h=>near(h,a.hex)<=2)&&way(s,faction,a.hex,d.hex)})).filter(x=>x.r&&x.r.route.path).sort((x,y)=>x.r.route.cost-y.r.route.cost||x.a.ready-y.a.ready||x.a.id.localeCompare(y.a.id))[0];if(!x)return false;
-    const path=x.r.route.path,each=x.r.route.cost/Math.max(1,path.length-1),taken=new Set(s.sites.map(d=>d.hex)),hex=path.filter(h=>!taken.has(h)&&landOf.get(h)&&s.rules.terrainCost[s.hexes.find(c=>c.id===h).terrain]!=null&&(rel(s,faction,landOf.get(h))!=="hostile"||s.forwardDepots)&&!shun.some(f=>near(f,h)<=2)&&Math.min(...from.map(f=>near(f,h)))*each<=POLICY.roadDays).at(-1);
-    if(!hex||Math.min(...from.map(f=>near(f,hex)))<4)return false;steps.push({hex,owner:rel(s,faction,landOf.get(hex))==="hostile"?faction:landOf.get(hex),id:x.a.id,a:x.a,pass:x.r.passage});road={...road,depots:[...road.depots,{hex}]}}
+    const path=x.r.route.path,reach=halting(w,faction,x.a.hex,d.hex)?POLICY.roadDays/2:POLICY.roadDays,each=x.r.route.cost/Math.max(1,path.length-1),taken=new Set(s.sites.map(d=>d.hex)),hex=path.filter(h=>!taken.has(h)&&landOf.get(h)&&s.rules.terrainCost[s.hexes.find(c=>c.id===h).terrain]!=null&&(rel(s,faction,landOf.get(h))!=="hostile"||s.forwardDepots)&&!shun.some(f=>near(f,h)<=2)&&Math.min(...from.map(f=>near(f,h)))*each<=reach).at(-1);
+    if(!hex||Math.min(...from.map(f=>near(f,hex)))<4||halting(w,faction,x.a.hex,hex))return false;steps.push({hex,owner:rel(s,faction,landOf.get(hex))==="hostile"?faction:landOf.get(hex),id:x.a.id,a:x.a,pass:x.r.passage});road={...road,depots:[...road.depots,{hex}]}}
    const hands=steps.map(x=>x.a),rest=road.depots.length-steps.length;
    push({kind:"road",goal:goalNow,key:"road:"+steps.map(d=>d.hex).join("+"),ids:hands.map(a=>a.id),to:steps.at(-1).hex,bases:steps.map(({a,pass,...d})=>d),passage:[...new Set([...road.rights,...steps.flatMap(d=>[d.owner,...d.pass])])].filter(o=>o!==faction&&!granted(o)),name:ROAD+"toward "+names.place(goalNow),title:"Build a supply road toward "+names.place(goalNow),why:who(hands)+" ("+troops(hands)+(hands.length>1?") go":") goes")+" ahead to build and guard "+(steps.length>1?"depots":"a depot")+" at "+steps.map(d=>names.place(d.hex)).join(", ")+(rest?". "+(rest===1?"One more follows":rest+" more follow")+" further on":"")+". Without the road the main force would go hungry on the way or once it is there. With it, it can be fed there "+lasts(road.outlook)+"."});return true};
   // Whether troops can march from one place to another in a few months, so that they count as one force.
@@ -686,7 +691,10 @@ function build(w,faction,names,planning=false){
    if(goals.length&&here.length>1){const g=goals[0],ids=here.map(a=>a.id),need=sum(here,a=>S().demand(s,a.g))*md,fed=L.outlook(w,ids,g.hex,{rights:g.way.passage,sites:planned}),own=hex=>sum(s.sites.filter(d=>d.hex===hex&&rel(s,faction,d.owner)==="hostile"),d=>d.production??0)*(s.military?.captured?.permille??0)/1000;
     if(fed&&fed.months<L.OUTLOOK_MONTHS&&own(g.hex)<need*POLICY.breadShare){const town=places.filter(h=>h!==g.hex&&h!==st.hex&&near(h,g.hex)<=s.rules.freightRange&&own(h)>=need*POLICY.breadShare&&sum(known.filter(f=>near(f.hex,h)<=2),f=>f.might)*POLICY.odds<=power(here)).sort((a,b)=>own(b)-own(a)||a.localeCompare(b))[0],r=town&&way(s,faction,st.hex,town);
      if(r)goals.splice(0,goals.length,{hex:town,way:r,bread:g.hex},...goals.filter(x=>x.hex!==town))}}
+   const laying=planned;
    for(const goal of goals){goalNow=goal.hex;
+    // Only depots still to be built on the way there matter: one meant for another road or another force holds up nobody here.
+    const planned=laying.filter(h=>goal.way.route.path.some(p=>near(p,h)<=POLICY.roadHexes));
     const {battle,foe}=defence(goal.hex),up=ground(w,goal.hex);
     const {keep,spare}=staying(goal.hex),force=here.filter(a=>!keep.has(a.id)),short=()=>!!foe&&foe.might*POLICY.odds>power(force);if(!force.length)continue;let n=sum(force,a=>a.ready),road=null,few=false;
     const lay=(ids,from,route)=>{const r=L.supplyRoad(w,ids,goal.hex,{avoid:shun,way:route.route,rights:route.passage,from,planned});return r?.depots.length&&r.outlook.months>=POLICY.gatherMonths?r:null};
@@ -718,13 +726,15 @@ function build(w,faction,names,planning=false){
     // An open town with no known defender, close enough for the food carried, is itself the next depot once it is taken.
     const open=!foe&&goal.way.route.cost<=POLICY.roadDays&&s.sites.filter(d=>d.hex===goal.hex).every(d=>!(d.fort>0)),there=sites=>L.outlook(w,x.ids,goal.hex,{rights:x.passage,sites:[...sites,...(open?[goal.hex]:[])]});
     let stay=there([]),plan=null;
+    // How many of the force something can be done with, at most, short of all of them, and whether so many are strong enough.
+    const most=can=>{let low=0,k=force.length;while(k-low>1){const mid=low+k>>1;if(can(mid))low=mid;else k=mid}return low},enough=part=>part.length>0&&(foe?foe.might*POLICY.odds<=power(part):sum(part,a=>a.ready)>=total*POLICY.fedShare);
+    const crew=part=>[...all.filter(a=>spare.has(a.id)&&!used.has(a.id)),...part.slice().reverse()];
     // Where nothing could feed them all, as many go as can be fed, if they are enough by themselves.
     if(force.length>1&&stay&&!stay.months&&!planned.length&&!lay(x.ids,st.hex,goal.way)){
      const base=k=>L.supplyBase(w,x.ids.slice(0,k),goal.hex,{avoid:shun,path:goal.way.route.path,rights:x.passage,from:st.hex,minMonths:POLICY.gatherMonths});
-     let k=force.length;if(!base(k)){let low=0;while(k-low>1){const mid=low+k>>1;if(base(mid))low=mid;else k=mid}
-      const part=force.slice(0,low);if(low&&(foe?foe.might*POLICY.odds<=power(part):sum(part,a=>a.ready)>=total*POLICY.fedShare)){force.splice(0,force.length,...part);n=sum(force,a=>a.ready);x.ids=part.map(a=>a.id);x.hard=force.some(a=>a.hard);stay=there([]);few=true}}}
+     if(!base(force.length)){const part=force.slice(0,most(base));if(enough(part)){force.splice(0,force.length,...part);n=sum(force,a=>a.ready);x.ids=part.map(a=>a.id);x.hard=force.some(a=>a.hard);stay=there([]);few=true}}}
     if(force.length>1){road=lay(x.ids,st.hex,goal.way);
-     if(road?.legs>1&&road.depots.length){const crew=[...all.filter(a=>spare.has(a.id)&&!used.has(a.id)),...force.slice().reverse()];if(planned.length||crew.length>road.depots.length+1&&build(road,crew))break search}
+     if(road?.legs>1&&road.depots.length){const hands=crew(force);if(planned.length||hands.length>road.depots.length+1&&build(road,hands))break search}
      if(stay&&stay.months<L.OUTLOOK_MONTHS){if(planned.length)stay=there(planned);
       if(stay.months<L.OUTLOOK_MONTHS)plan=L.supplyBase(w,x.ids,goal.hex,{avoid:shun,path:goal.way.route.path,rights:x.passage,from:st.hex,minMonths:Math.max(3,stay.months+1)})}
      if(plan){x.passage=[...new Set([...x.passage,...plan.rights])].filter(o=>!granted(o));const far=near(st.hex,plan.hex)/Math.max(1,near(st.hex,goal.hex))*goal.way.route.cost+10,full=a=>a.g.stock>=S().demand(s,a.g)*far,van=[],row=[...force.filter(full).reverse(),...force.filter(a=>!full(a)).reverse()];for(const a of row){if(van.length&&(sum(van,a=>a.ready)>=n*POLICY.vanShare||van.length>=force.length-1))break;van.push(a)}
@@ -734,7 +744,10 @@ function build(w,faction,names,planning=false){
     if(!x.base&&!keepsMoving(w,x,force[0],budget))continue; // with a depot on the way, one army alone says little
     if(force.length>1){
      // If the food carries only some of them, only those go, provided they are enough by themselves.
-     const fed=arrivesTogether(w,x,force,budget);if(!fed.length)continue;
+     const fed=arrivesTogether(w,x,force,budget);
+     // Not even with a depot near the goal: then a road is built for as many as it can feed.
+     if(!fed.length){const part=planned.length||st!==largest?[]:force.slice(0,most(k=>!!lay(x.ids.slice(0,k),st.hex,goal.way))),way2=enough(part)&&lay(part.map(a=>a.id),st.hex,goal.way),hands=crew(part);
+      if(way2?.legs>1&&hands.length>way2.depots.length+1&&build(way2,hands))break search;continue}
      if(fed.length<force.length){force.splice(0,force.length,...force.filter(a=>fed.includes(a.id)));n=sum(force,a=>a.ready);x.ids=fed;x.hard=force.some(a=>a.hard);if(short()||!foe&&n<total*(few?POLICY.fedShare:POLICY.scoutShare))continue;
       if(x.base){plan=null;x.base=undefined;x.passage=goal.way.passage;stay=there([]);if(!stay?.months)continue}}}
     const owner=s.sites.find(d=>d.hex===goal.hex&&rel(s,faction,d.owner)==="hostile").owner;
