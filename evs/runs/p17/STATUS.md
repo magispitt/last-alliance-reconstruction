@@ -1,6 +1,14 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83s** — `evs/releases/EVS-v83s-offline.zip`
+**Current release: v83t** — `evs/releases/EVS-v83t-offline.zip`
+- sha256 `3f866d7e25c320156653dc5f29e17a7936d295f8515cead4060d2ebb47d57e7c`
+- built from be120f4
+- Prisoners who come home take the field again once they are fit, and come out when an enemy stands at their town. Before, they stayed there for good, and in one war the month could no longer end.
+- A beaten army with nobody fit to fight falls back by itself. Continue stops only when it is yours.
+- Late months are faster. When armies stand before an undefended fortress, the report names them.
+- Suggested orders: a people keeps a garrison in its chief fortress, waiting armies no longer stall, and needless supply depots are not built.
+
+**Previous release: v83s** — `evs/releases/EVS-v83s-offline.zip`
 - sha256 `5acecd500fa7facd1f3656d69c13fedfa509c2506bcd6c670e2e53e087a559bb`
 - built from bf20d5a
 - Suggested orders no longer fail for every side when an army was chasing one that has shut itself in a fortress. v83q and v83r had this fault.
