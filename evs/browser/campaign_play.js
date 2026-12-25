@@ -168,6 +168,8 @@ function dropOut(w,gid,ids){let next=w;for(const o of C.data(w).operations.filte
 function fallBack(w,ids,why,moved=[]){
  let next=w;const led=new Map();
  for(const gid of ids){
+  // A band whose last soldiers were taken prisoner has nobody left to fall back.
+  if(!S().present(next.state,by(next.state.groups,gid))){next=dropOut(next,gid,ids);continue}
   const g=by(next.state.groups,gid),go=to=>E.order(next,{kind:"retreat",group:gid,to,reason:why(gid)});let to=led.get(g.owner),then=null;
   if(to)try{then=go(to)}catch{}
   if(!then){let p=null;try{p=stepBack(next,g)}catch{}

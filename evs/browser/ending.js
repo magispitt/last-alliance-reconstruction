@@ -31,7 +31,7 @@ function drivenOut(s){
  if(!s.relations.some(r=>r.kind==="hostile"&&(r.a===SAURON&&WEST.has(r.b)||r.b===SAURON&&WEST.has(r.a))))return null;
  // Allies who live in Eriador are at home there; armies sent into it are not.
  const natives=new Set(opening(s).filter(d=>west(d.hex)).map(d=>d.owner)),sent=f=>side.has(f)&&!natives.has(f);
- if(s.sites.some(taken)||s.groups.some(g=>(sent(g.owner)||g.command===SAURON)&&west(g.hex)&&S().present(s,g)))return null;
+ if(s.sites.some(taken)||s.groups.some(g=>(sent(g.owner)||g.command===SAURON&&!natives.has(g.owner))&&west(g.hex)&&S().present(s,g)))return null;
  const realm=W.armyRealm(s),site=new Map(s.sites.map(d=>[d.id,d])),fights=W.battles(s).filter(x=>eriador(x.hex)&&x.sides.flat().some(sent)&&x.sides.flat().some(f=>WEST.has(f)));
  const held=W.captures(s).filter(c=>west(c.hex)&&site.get(c.site).production>0),won=held.filter(c=>eriador(c.hex)&&side.has(c.holder)&&first.get(c.site)!==c.holder);if(!fights.length&&!won.length)return null;
  // The last month with a battle there, a town of his there, or an army of his on that land.

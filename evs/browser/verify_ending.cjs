@@ -28,7 +28,9 @@ t("an army that stays, or a town he keeps, is no ending; an army destroyed there
  assert.equal(kind(world(60,{events:[...raid,{kind:"capture-site",turn:6,site:"ere",group:"m1"}],fights:[battle],owners:{ere:M}})),null);
  assert.equal(X.due(world(60,{events:[march(5,"eregion")],fights:[battle],groups:[{id:"m1",owner:M,hex:"eregion",gone:true}]})).since,7)});
 t("allies who live in Eriador are at home there; allies sent there are not",()=>{const relations=ally=>[rel(M,L,"hostile"),rel(M,G,"hostile"),rel(M,ally,"allied")],with_=(ally,hex)=>world(60,{events:raid,fights:[battle],relations:relations(ally),groups:[{id:"m1",owner:M,hex:"plain"},{id:"a1",owner:ally,hex}]});
- assert.equal(kind(with_(D,"dunland")),"driven-out");assert.equal(kind(with_("Iron Hills","eregion")),null)});
+ assert.equal(kind(with_(D,"dunland")),"driven-out");assert.equal(kind(with_("Iron Hills","eregion")),null);
+ // A people of Eriador that has lost its towns and follows Sauron's orders is still no army he sent there; anyone else under his orders is.
+ const under=(owner,hex)=>{const w=with_(owner,hex);w.state.groups[1].command=M;return kind(w)};assert.equal(under(D,"eregion"),"driven-out");assert.equal(under("Iron Hills","eregion"),null)});
 const falls=[{kind:"capture-site",turn:4,site:"ere",group:"m1"},{kind:"capture-site",turn:9,site:"lin",group:"m1"}];
 t("Sauron prevails when Lindon and Eregion have held no town for half a year",()=>{const at=n=>world(n,{events:falls,owners:{ere:M,lin:M}});
  assert.equal(kind(at(14)),null);assert.deepEqual(X.due(at(15)),{kind:"prevails",turn:15,since:9});assert.equal(kind(world(60,{events:falls.slice(0,1),owners:{ere:M}})),null)});
