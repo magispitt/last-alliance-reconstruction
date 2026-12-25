@@ -431,8 +431,9 @@ function build(w,faction,names,planning=false){
   for(const st of camps){const back=refuge(st,d=>!foes.some(f=>near(f.hex,d.hex)<near(f.hex,st.hex)&&near(f.hex,d.hex)<=POLICY.threatHexes));if(back)push({kind:"withdraw",key:"giveup:"+goal+":"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Fall back to "+names.place(back.d.hex),why:tell+(shared?"No place near the front can feed them all while they wait. ":"Even with everyone near, the odds would be poor. ")+back.cost+" days' march."+HUNGRY})}
  }
  // An enemy force is not gone after where his armies close enough to help it are together stronger than its own side's there.
- const lured=hex=>{const his=each.filter(f=>!shut.has(f.hex)&&near(f.hex,hex)<=POLICY.reliefHexes);return his.length>1&&power([...all,...friends].filter(a=>near(a.hex,hex)<=POLICY.reliefHexes))<together(s,his).might*POLICY.goOnOdds};
- for(const a of all)if(a.op?.kind==="attack"&&a.op.target.type==="group"&&lured(foes.find(f=>f.ids.includes(a.op.target.id)).hex)){alone.set(a.id,a.op);a.op=null}
+ const lured=hex=>{if(!hex)return false; // nothing is known of him now, or he is shut in
+  const his=each.filter(f=>!shut.has(f.hex)&&near(f.hex,hex)<=POLICY.reliefHexes);return his.length>1&&power([...all,...friends].filter(a=>near(a.hex,hex)<=POLICY.reliefHexes))<together(s,his).might*POLICY.goOnOdds};
+ for(const a of all)if(a.op?.kind==="attack"&&a.op.target.type==="group"&&lured(foes.find(f=>f.ids.includes(a.op.target.id))?.hex)){alone.set(a.id,a.op);a.op=null}
  // 1. Reported enemies close to an army: attack, or fall back. An undefended enemy settlement it stands in comes first.
  for(const st of stacks(free())){
   const f=foes.find(f=>near(f.hex,st.hex)<=POLICY.threatHexes&&f.people>0);if(!f)continue;
