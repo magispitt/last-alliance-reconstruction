@@ -1,6 +1,14 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83t** — `evs/releases/EVS-v83t-offline.zip`
+**Current release: v83u** — `evs/releases/EVS-v83u-offline.zip`
+- sha256 `d75e4337b3b0bb1acdef2c26382a9545a746d1d902f58996f2da4e7d4488e1dd`
+- built from a5c00ca
+- Two more dead ends late in long wars are gone. Riders who came home without their mounts stay out of battle, and a small band captured whole no longer keeps the armies beside it from falling back.
+- The ending of the war comes when Sauron has been driven out of Eriador. Before, local people under his orders could put it off for good.
+- Late months are about a third faster. Continue stops after three months in which none of your armies has marched.
+- Suggested orders: a large, well-fed force waits near the front instead of standing still far behind it.
+
+**Previous release: v83t** — `evs/releases/EVS-v83t-offline.zip`
 - sha256 `3f866d7e25c320156653dc5f29e17a7936d295f8515cead4060d2ebb47d57e7c`
 - built from be120f4
 - Prisoners who come home take the field again once they are fit, and come out when an enemy stands at their town. Before, they stayed there for good, and in one war the month could no longer end.
