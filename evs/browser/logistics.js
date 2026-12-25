@@ -658,9 +658,23 @@ function executeProject(w,o,id,x,results,issues){
 }
 // The campaign with this month's finished depots founded. It is only looked at and thrown away, so it is not checked as a whole. Kept for a state the engine has frozen, since every forecast of the month asks for it.
 const foundedMemo=new WeakMap();
+// Food moves far more often in a month than anything a depot's founding depends on. So what one founding added is used
+// again for a later state in which all of that is the same; foundingKey names it. null: nothing is finished this month.
+let lastFounding=null;
+function foundingKey(w){
+ const s=w.state,at=new Set(s.sites.map(d=>d.hex)),done=w.logistics.building.filter(b=>!at.has(b.hex)&&finishesThisMonth(s,b)&&by(s.groups,b.group)?.hex===b.hex);if(!done.length)return null;
+ const near=new Set([...at,...done.map(b=>b.hex)]);
+ return JSON.stringify([w.actor,s.turn,done.map(b=>[b.hex,b.group,b.capacity]),s.sites.map(d=>[d.id,d.owner,d.fort]),s.groups.filter(g=>near.has(g.hex)).map(g=>[g.id,g.owner,g.hex]),s.relations.map(r=>[r.a,r.b,r.kind]),s.sieges,s.engagements.filter(x=>x.status==="reserved"),s.military,!!s.forwardDepots]);
+}
 function founded(w){
- const p=w.logistics,keep=S().trustedImmutable(w.state.events)&&S().trustedImmutable(w.state.roster),was=keep?foundedMemo.get(w.state):null;if(was&&was.logistics===p&&was.actor===w.actor&&was.command===w.command)return was.next;
- let next=w;try{next=S().lightly(()=>monthEnd(w))}catch{}if(keep)foundedMemo.set(w.state,{logistics:p,actor:w.actor,command:w.command,next});return next}
+ const p=w.logistics,s=w.state,keep=S().trustedImmutable(s.events)&&S().trustedImmutable(s.roster),was=keep?foundedMemo.get(s):null;if(was&&was.logistics===p&&was.actor===w.actor&&was.command===w.command)return was.next;
+ const key=keep?foundingKey(w):"",l=lastFounding;let next=w;
+ if(key!==null){
+  if(keep&&l&&l.key===key&&l.roster===s.roster&&l.hexes===s.hexes&&l.permissions===s.permissions&&l.genesis===s.genesis)next={...w,state:{...s,sites:[...s.sites,...l.sites],hexes:l.after.hexes,military:l.after.military}};
+  else{try{next=S().lightly(()=>monthEnd(w))}catch{}
+   if(keep){const old=new Map(s.sites.map(d=>[d.id,d])),t=next.state;
+    lastFounding=t.sites.every(d=>!old.has(d.id)||old.get(d.id).stock===d.stock&&old.get(d.id).owner===d.owner)?{key,roster:s.roster,hexes:s.hexes,permissions:s.permissions,genesis:s.genesis,sites:t.sites.filter(d=>!old.has(d.id)),after:{hexes:t.hexes,military:t.military}}:null}}}
+ if(keep)foundedMemo.set(s,{logistics:p,actor:w.actor,command:w.command,next});return next}
 // The same campaign is asked for its shortages many times in a month, so the last answer for each state is kept.
 const riskMemo=new WeakMap();
 function projectedRisk(w,groupIds){
@@ -1025,5 +1039,5 @@ function orderConflicts(w,e){
  if(e?.kind==="aid"){const owed=obligations(w,e.from);if((e.committedSP??0)<owed)return "Aid must protect "+owed+" SP the donor depot already owes (active freight and relay berths); pause or reduce those first"}
  return null
 }
-root.EVSLogistics=Object.freeze({recovery,outlook,supplyBase,supplyRoad,sendBuilder,OUTLOOK_MONTHS,obligations,orderConflicts,BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
+root.EVSLogistics=Object.freeze({founded,recovery,outlook,supplyBase,supplyRoad,sendBuilder,OUTLOOK_MONTHS,obligations,orderConflicts,BUILD,buildDays,monthEnd,data,validate,buildRight,configure,setPriority,addPolicy,pausePolicy,removePolicy,route,report,policyStatus,planLine,planParallel,planNetwork,planOperationNetwork,requiresInfrastructure,deploymentStatus,cancelNetwork,activateNetwork,scheduleParallel,suggestLines,scheduleRelays,repairConstruction,transitAdmission,replanCorridors,projectedRisk,run,findChain,members,priority});
 })(globalThis);

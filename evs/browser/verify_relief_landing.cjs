@@ -14,7 +14,7 @@ t("Continue stops in March 1700 with both armies ashore, fed for 60 days, everyo
  assert.deepEqual(armies(w).map(g=>g.hex).sort(),s.sites.filter(d=>d.id.startsWith("relief-")).map(d=>d.hex).sort());
  for(const g of armies(w))assert.equal(g.stock,S.demand(s,g)*60);assert.equal(people(s),people(eve.state));
  assert.ok(!s.roster.lots.some(l=>l.owner===RELIEF&&l.status==="inactive"&&l.place));assert.equal(s.food.landed,sum(armies(w),g=>g.stock));
- const text=root.EVSReport.run(eve,landed,root.EVSMapModel.make(eve,S));assert.match(text,/landed at .* soldiers and food for 60 days/);
+ const text=root.EVSReport.run(eve,landed,root.EVSMapModel.make(eve,S));assert.match(text.split("\n")[0],/landed at .* soldiers and food for 60 days/);
  assert.equal(E.resume(E.save(w)).state.turn,84)});
 t("it lands once, and its orders can be suggested",()=>{
  const again=next(landed.next);assert.notEqual(again.event.kind,"landing");assert.equal(armies(again.next).length,2);assert.ok(G.offered(landed.next).includes(RELIEF)&&!G.handed(landed.next).includes(RELIEF));

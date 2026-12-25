@@ -25,6 +25,17 @@ t("a month cut off at any of its days is the same whether taken from the whole m
  for(const m of months.slice(-4)){const trail={},whole=L.run(m,{...options,trail});assert.equal(JSON.stringify(whole),JSON.stringify(L.run(m,options)));
   for(const day of [...trail.days?.keys()??[]].filter(d=>d%5===2).reverse()){days++;const cut=()=>JSON.stringify(L.run(m,{...options,untilDay:day,trail})),again=JSON.stringify(L.run(m,{...options,untilDay:day}));assert.equal(cut(),again);assert.equal(cut(),again)}}
  assert.ok(days>=4,"days compared: "+days)});
+t("depots finished this month are counted the same when only food has moved since they were last worked out",()=>{
+ const open=(s,g)=>!s.sites.some(d=>d.hex===g.hex)&&s.hexes.find(h=>h.id===g.hex).owner===g.owner,beside=(s,g)=>s.sites.find(d=>d.hex===g.hex&&d.owner===g.owner&&d.stock<d.capacity&&g.stock>9);let seen=0,founded=0;
+ for(const at of months){const s=at.state,b=s.groups.find(g=>open(s,g)),g=s.groups.find(g=>beside(s,g));if(!b||!g)continue;const d=beside(s,g);
+  // One army stands on open land of its own, where its depot is ready at the month's end.
+  const m={...at,logistics:{...at.logistics,building:[{hex:b.hex,group:b.id,owner:b.owner,capacity:100000,need:1,days:1,startTurn:s.turn,lastTurn:s.turn,fromDay:0}]}};
+  // An unfrozen copy is always worked out from the start.
+  const fresh=x=>JSON.stringify(L.projectedRisk({...x,state:JSON.parse(JSON.stringify(x.state))}));let v=m;
+  for(let k=0;k<3;k++){v={...E.order(v,{kind:"unload",group:g.id,site:d.id,quantity:3,...note}),logistics:m.logistics};assert.equal(JSON.stringify(L.projectedRisk(v)),fresh(v));seen++}
+  if(L.founded(v).state.sites.length===s.sites.length+1)founded++}
+ assert.ok(founded>0,"no depot was founded");
+ assert.ok(seen>=3,"forecasts compared: "+seen)});
 t("the searches of only the latest few maps are remembered, so that a long war does not fill the browser's memory",()=>{
  const m=S.recent(2),a={},b={},c={};m.set(a,1);m.set(b,2);assert.equal(m.get(a),1);m.set(c,3);assert.equal(m.get(b),undefined);assert.equal(m.get(a),1);assert.equal(m.get(c),3);m.delete(a);assert.equal(m.get(a),undefined);
  assert.ok(S.RECENT_MAPS<=4);
