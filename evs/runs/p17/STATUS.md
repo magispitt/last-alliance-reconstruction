@@ -1,6 +1,13 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83r** — `evs/releases/EVS-v83r-offline.zip`
+**Current release: v83s** — `evs/releases/EVS-v83s-offline.zip`
+- sha256 `5acecd500fa7facd1f3656d69c13fedfa509c2506bcd6c670e2e53e087a559bb`
+- built from bf20d5a
+- Suggested orders no longer fail for every side when an army was chasing one that has shut itself in a fortress. v83q and v83r had this fault.
+- Armies falling back go on when they carry food for the way. Before, some stood still for months.
+- Reports count marches to more than two places in one line.
+
+**Previous release: v83r** — `evs/releases/EVS-v83r-offline.zip`
 - sha256 `78e16c58158cc862e47c3afca8f7e89a455feef4a9db495a795e614a1f49b662`
 - built from 125bcca
 - Lost Battles on your own table has a setup sheet, and losses are entered as counters left at the end. A win entered this way now frees prisoners.
