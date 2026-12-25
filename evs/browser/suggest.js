@@ -371,7 +371,9 @@ function build(w,faction,names,planning=false){
  const small=x=>x.kind==="attack"&&sum(all.filter(a=>x.ids.includes(a.id)),a=>a.ready)<=everyone*POLICY.chaseShare;
  const push=x=>{x.faction=faction;x.passage??=[];x.ids??=[];x.hard=all.some(a=>a.hard&&x.ids.includes(a.id));x.name??=x.title;for(const id of x.ids)used.add(id);out.push(x)};
  // Other ready troops of its own and of allies close to a stack: an army is not outnumbered while they are beside it.
- const friends=s.factions.filter(f=>f!==faction&&rel(s,faction,f)==="allied").flatMap(f=>forces(w,f)),beside=hex=>power([...all,...friends].filter(a=>a.hex!==hex&&near(a.hex,hex)<=2))+power(friends.filter(a=>a.hex===hex));
+ // So do those besieging a fortress there, as far as they are stronger than the garrison they shut in.
+ const friends=s.factions.filter(f=>f!==faction&&rel(s,faction,f)==="allied").flatMap(f=>forces(w,f)),outside=root.EVSPlay.sieges(w).filter(z=>z.quiet&&rel(s,faction,z.siege.attacker)==="allied").map(z=>({hex:z.site.hex,might:Math.max(0,power(besiegedAt(w,z.attackers))-power(besiegedAt(w,z.inside)))}));
+ const beside=hex=>power([...all,...friends].filter(a=>a.hex!==hex&&near(a.hex,hex)<=2))+power(friends.filter(a=>a.hex===hex))+sum(outside.filter(z=>z.hex!==hex&&near(z.hex,hex)<=2),z=>z.might);
  // A relief that its allies have left alone, or that has shrunk too far, does not go on to meet the besiegers by itself.
  for(const z of besieged){const hex=z.site.hex,to=a=>a.op?.kind==="attack"&&a.op.target.id===hex,go=all.filter(a=>to(a)&&a.op.name.startsWith(RELIEVE)),f=go.length&&each.find(f=>f.hex===hex&&f.owner===z.siege.attacker);if(!f)continue;
   const still=a=>to(a)||!a.op&&go.some(b=>near(a.hex,b.hex)<=2); // allies beside them may get their orders later this month
@@ -454,6 +456,20 @@ function build(w,faction,names,planning=false){
  const lured=hex=>{if(!hex)return false; // nothing is known of him now, or he is shut in
   const his=each.filter(f=>!shut.has(f.hex)&&near(f.hex,hex)<=POLICY.reliefHexes);return his.length>1&&power([...all,...friends].filter(a=>near(a.hex,hex)<=POLICY.reliefHexes))<together(s,his).might*POLICY.goOnOdds};
  for(const a of all)if(a.op?.kind==="attack"&&a.op.target.type==="group"&&lured(foes.find(f=>f.ids.includes(a.op.target.id))?.hex)){alone.set(a.id,a.op);a.op=null}
+ // A town a reported enemy threatens, and who can defend it: those there or on their way, and as many more as it takes. Whoever
+ // falls back this month counts where it goes to, not where it was.
+ const heads=(a,d)=>{const x=out.find(x=>x.kind==="withdraw"&&x.ids.includes(a.id));return x?near(x.to,d.hex)<=2:near(a.hex,d.hex)<=2||a.op?.target?.id===d.hex};
+ const threatened=f=>homes.filter(d=>d.owner===faction&&!besieged.some(z=>z.site.hex===d.hex)&&near(d.hex,f.hex)<=POLICY.threatHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex)||(b.production??0)-(a.production??0))[0];
+ // Depots and towns gained in the war are not each defended by a part of the force, which would march from one to the next:
+ // everyone makes a stand together at the one where most of its strength close by already is, if that place feeds it. One that is safe with those it has stays as it is.
+ const by2=d=>all.filter(a=>heads(a,d)),mass=d=>power(by2(d))+sum(outside.filter(z=>near(z.hex,d.hex)<=2),z=>z.might);
+ const menaced=f=>{const d=threatened(f);if(!d||held.has(d.hex)||mass(d)*ground(w,d.hex).k>=f.might)return d;
+  return homes.filter(x=>x.owner===faction&&!held.has(x.hex)&&!besieged.some(z=>z.site.hex===x.hex)&&near(x.hex,d.hex)<=POLICY.reliefHexes).map(x=>({x,n:mass(x)})).sort((a,b)=>b.n-a.n||near(a.x.hex,d.hex)-near(b.x.hex,d.hex)||a.x.hex.localeCompare(b.x.hex)).find((c,i,cs)=>i===cs.length-1||c.n>0&&(L.outlook(w,by2(c.x).map(a=>a.id),c.x.hex)?.months??0)>=1).x};
+ const defenders=(d,f,days)=>{const there=[...all,...friends].filter(a=>heads(a,d)),up=ground(w,d.hex).k,guard=(power(there)+sum(outside.filter(z=>near(z.hex,d.hex)<=2),z=>z.might))*up,pick=[];let gap=f.might-guard;
+  const fed=xs=>held.has(d.hex)||(L.outlook(w,[...there.filter(a=>all.includes(a)),...xs].map(a=>a.id),d.hex)?.months??0)>=1;
+  if(gap>0)for(const st of stacks(idle().filter(a=>near(a.hex,d.hex)>2)).sort((a,b)=>near(a.hex,d.hex)-near(b.hex,d.hex))){const r=S().route(s,faction,st.hex,d.hex);if(!r?.edges||r.cost>days)continue;for(const a of st.armies)if(gap>0&&fed([...pick,a])){pick.push(a);gap-=a.might*up}if(gap<=0)break}
+  const stand=(guard+power([...within(d.hex),...pick])*up)/f.might;
+  return {there,guard,pick,stand,holds:stand>=(held.has(d.hex)?.5:.8)}}; // too few to make a stand, or not worth one at a place taken in the war
  // 1. Reported enemies close to an army: attack, or fall back. An undefended enemy settlement it stands in comes first.
  for(const st of stacks(free())){
   const f=foes.find(f=>near(f.hex,st.hex)<=POLICY.threatHexes&&f.people>0);if(!f)continue;
@@ -477,8 +493,11 @@ function build(w,faction,names,planning=false){
   // Armies already on their way to where their force comes together keep going.
   if(st.armies.every(a=>a.op?.name.startsWith(REGROUP)&&a.op.target.id!==a.hex&&near(a.op.target.id,f.hex)>near(a.hex,f.hex)))continue;
   if(f.might>=(st.might+beside(st.hex))*ground(w,st.hex).k*POLICY.odds&&near(f.hex,st.hex)<=4&&!st.armies.every(a=>a.op?.kind==="withdraw")&&!homes.some(d=>d.hex===st.hex&&d.fort>0)){
+   // It stays by a town of its own when enough others reach it before the enemy can to make a stand together: they are sent below.
+   const town=menaced(f),march=town&&near(town.hex,st.hex)<=2&&S().route(s,f.owner,f.hex,town.hex);
+   if(march?.edges&&(x=>x.pick.length>0&&x.holds)(defenders(town,f,march.cost)))continue;
    // A part of a larger force falls back on the rest of it, if together they can stand and be fed there.
-   const main=stacks(all.filter(a=>!st.armies.includes(a)&&near(a.hex,st.hex)<=POLICY.supportHexes)).find(m=>near(m.hex,st.hex)>2&&near(m.hex,f.hex)>near(st.hex,f.hex)&&!homes.some(d=>d.hex===m.hex)&&(power([...m.armies,...st.armies])+beside(m.hex))*POLICY.odds>f.might&&(L.outlook(w,[...m.armies,...st.armies].map(a=>a.id),m.hex)?.months??0)>=1),join=main&&S().route(s,faction,st.hex,main.hex);
+   const main=stacks(all.filter(a=>!st.armies.includes(a)&&near(a.hex,st.hex)<=POLICY.supportHexes)).find(m=>near(m.hex,st.hex)>2&&near(m.hex,f.hex)>near(st.hex,f.hex)&&!homes.some(d=>d.hex===m.hex&&held.has(d.hex))&&(power([...m.armies,...st.armies])+beside(m.hex))*POLICY.odds>f.might&&(L.outlook(w,[...m.armies,...st.armies].map(a=>a.id),m.hex)?.months??0)>=1),join=main&&S().route(s,faction,st.hex,main.hex);
    // A large part of all its troops does not go home either while a place near the front can feed it.
    const mates=main?[]:[st,...stacks(all.filter(a=>!st.armies.includes(a)&&near(a.hex,st.hex)<=POLICY.supportHexes&&!homes.some(d=>d.hex===a.hex)))],scattered=sum(mates.flatMap(x=>x.armies),a=>a.back),spot=sum(mates,x=>x.ready)+scattered>=everyone*POLICY.chaseShare&&nearFront(mates,st.hex,power(mates.flatMap(x=>x.armies))+scattered).find(x=>x.hex!==st.hex);
    const back=join?.edges?{d:{hex:main.hex},cost:join.cost,main}:spot?{d:{hex:spot.hex},cost:spot.days}:refuge(st,d=>near(d.hex,f.hex)>near(st.hex,f.hex));const d=s.forwardDepots&&s.sites.find(d=>d.hex===st.hex&&rel(s,faction,d.owner)==="hostile"),order=d&&{kind:"burn-depot",group:st.armies[0].id,site:d.id,evidence:"Referee approved "+faction+"'s suggestion to burn the stores",reason:"Suggested orders: burn the stores"};let burn=null;if(order&&d.stock>0)try{E.order(w,order);burn=order}catch{}
@@ -517,15 +536,11 @@ function build(w,faction,names,planning=false){
  cutRoad(1,false);
  // 2. Settlements a reported enemy threatens and nobody near is strong enough to hold.
  // A town already shut in by besiegers is the relief's business, further down.
- const menaced=f=>homes.filter(d=>d.owner===faction&&!besieged.some(z=>z.site.hex===d.hex)&&near(d.hex,f.hex)<=POLICY.threatHexes).sort((a,b)=>near(a.hex,f.hex)-near(b.hex,f.hex)||(b.production??0)-(a.production??0))[0];
  const sent=new Set();for(const f of [...foes].sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex))){
   const d=menaced(f);if(!d)continue;
-  const near2=[...all,...friends].filter(a=>near(a.hex,d.hex)<=2||a.op?.target?.id===d.hex),up=ground(w,d.hex).k,guard=power(near2)*up;if(sent.has(d.hex)||guard>=f.might)continue;
-  let gap=f.might-guard;const pick=[];for(const st of stacks(idle().filter(a=>near(a.hex,d.hex)>2)).sort((a,b)=>near(a.hex,d.hex)-near(b.hex,d.hex))){const r=S().route(s,faction,st.hex,d.hex);if(!r?.edges||r.cost>(held.has(d.hex)?POLICY.defendDays:POLICY.reliefDays))continue;for(const a of st.armies)if(gap>0){pick.push(a);gap-=a.might*up}if(gap<=0)break}
-  const stand=power([...near2,...within(d.hex),...pick])*up;
-  if(stand/f.might<(held.has(d.hex)?.5:.8))continue; // too few to make a stand, or not worth one at a place taken in the war
+  if(sent.has(d.hex))continue;const {there:near2,guard,pick,stand,holds}=defenders(d,f,held.has(d.hex)?POLICY.defendDays:POLICY.reliefDays);if(guard>=f.might||!holds)continue;
   sent.add(d.hex);
-  if(pick.length)push({kind:"defend",key:"defend:"+d.id,ids:pick.map(a=>a.id),to:d.hex,title:"Defend "+names.place(d.hex),why:f.owner+" reported "+(f.exact?"at ":"near ")+names.place(f.hex)+", "+people(f.people)+". "+(near2.length?fmt(sum(near2,a=>a.ready))+" ready there now":"No army is there now")+"; send "+who(pick)+" ("+troops(pick)+"). "+odds(stand/f.might).replace("The odds","With them there, the odds").replace("its favour","their favour").replace("against it","against them")+manForMan(soldiers(pick),f)+"."+besides([...near2,...pick])});
+  if(pick.length)push({kind:"defend",key:"defend:"+d.id,ids:pick.map(a=>a.id),to:d.hex,title:"Defend "+names.place(d.hex),why:f.owner+" reported "+(f.exact?"at ":"near ")+names.place(f.hex)+", "+people(f.people)+". "+(near2.length?fmt(sum(near2,a=>a.ready))+" ready there now":"No army is there now")+"; send "+who(pick)+" ("+troops(pick)+"). "+odds(stand).replace("The odds","With them there, the odds").replace("its favour","their favour").replace("against it","against them")+manForMan(soldiers(pick),f)+"."+besides([...near2,...pick])});
  }
  // 3. Enemy settlements an army is standing in: besiege a fortress, take an open one.
  for(const st of stacks(free()))take(st);

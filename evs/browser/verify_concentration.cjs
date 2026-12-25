@@ -172,4 +172,13 @@ t("a people that goes to an ally's help keeps a garrison in its chief fortress a
  for(let i=0;i<5;i++){const x=list(w,f).find(x=>x.kind==="support");if(!x)break;for(const id of x.ids)gone.add(id);w=G.approve(w,x,names).next}
  assert.ok(gone.size);assert.ok(!gone.has(smallest),"the garrison stays");
  const left=[...men].filter(([id])=>!gone.has(id)).reduce((n,x)=>n+x[1],0);assert.ok(left>=total*.1&&left<=total*.25,left+" of "+total)});
+t("an enemy stronger than a part of a force meets the whole of it at one place, not one part after another",()=>{
+ // Armies of Mordor at two depots a fortnight apart, the rest at home; Lindon's come close to the weaker one.
+ const near="88,24",main="95,20",all=ids(F),lindon=ids("Lindon"),west=[...lindon,...ids("Eregion")],stand=(few,many,foe)=>{const at={...Object.fromEntries(all.map((id,i)=>[id,i<few?near:i<few+many?main:"126,13"])),...Object.fromEntries(west.map((id,i)=>[id,i<3?foe:"13,27"]))};
+  return list(seen(open(place(depots(opening,F,[near,main]),at),F),F,Object.fromEntries(west.slice(0,3).map(id=>[id,foe])),"3,001-12,000"),F)};
+ // The enemy is there before any help: the part falls back on the main force and nobody marches to the place it leaves.
+ for(const many of [3,5]){const l=stand(2,many,"84,25"),text=l.map(x=>x.title+": "+x.ids).join("\n"),back=l.find(x=>x.kind==="withdraw");
+  assert.equal(back?.to,main,text);assert.deepEqual(back.ids,all.slice(0,2));assert.ok(l.filter(x=>x.kind==="defend").every(x=>x.to===main),text)}
+ // Further off, those who are near come to where most already stand.
+ const l=stand(2,3,"84,22").filter(x=>x.kind==="defend");assert.deepEqual([...new Set(l.map(x=>x.to))],[main]);assert.ok(l[0].ids.includes(all[0]))});
 console.log(n+" concentration checks passed");
