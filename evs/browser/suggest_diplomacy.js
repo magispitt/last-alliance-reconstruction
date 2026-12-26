@@ -11,6 +11,7 @@ const POLICY=Object.freeze({
  monthLimit:3,        // proposals a month from all factions together
  restMonths:3,        // a faction waits this long after a proposal before the next
  againMonths:12,      // the same proposal is repeated after this long, or once more land is lost
+ againPercent:75,     // ... but an ally who refused to join a war is asked again once this much of the chance is back
  skipMonths:6,        // a skipped proposal stays away for this long
  losing:1/3,          // share of its opening land or troops lost before a faction asks for peace
  threatHexes:8,       // a reported enemy this close to a settlement threatens it
@@ -56,13 +57,14 @@ function build(w,faction,{foes,guard,tooHard=()=>null,unhurried=()=>false,names,
  const betrayed=b=>D.view(s).agreements.some(a=>a.status==="breached"&&[a.a,a.b].includes(faction)&&[a.a,a.b].includes(b))?["prior-betrayal"]:[];
  const offer=(request,b,opponent,circumstances,against=opponent,least=POLICY.minChance)=>{
   const last=mine.filter(e=>e.b===b&&e.request===request&&(e.opponent??null)===opponent).at(-1),more=last&&s.events.some(e=>e.kind==="capture-site"&&e.turn>=last.turn&&lost.gone.some(d=>d.id===e.site));
-  if(last&&!more&&s.turn-last.turn<POLICY.againMonths)return null;
-  const c=chance(s,faction,b,request,circumstances);if(c.yes+c.limited<least)return null;
-  return {kind:"talk",faction,request,b,opponent,circumstances,chance:c,changed:last?(more?is(faction,"has","have")+" lost more land since.":s.turn-last.turn+" months have passed since."):"",key:"talk:"+request+":"+(foe?.owner??against),foe:foe?.owner??against,ids:[],passage:[]};
+  const war=request==="join-war",left=war&&last?D.patience(s,faction,b,opponent):null;
+  if(last&&!more&&(left?left.percent<POLICY.againPercent:s.turn-last.turn<POLICY.againMonths))return null;
+  const c=chance(s,faction,b,request,circumstances);if(left){c.yes*=left.percent/100;c.limited*=left.percent/100}if(c.yes+c.limited<least)return null;
+  return {kind:"talk",faction,request,b,opponent,circumstances,chance:c,left,changed:last?(more?is(faction,"has","have")+" lost more land since.":s.turn-last.turn+" months have passed since."):"",key:"talk:"+request+":"+(foe?.owner??against),foe:foe?.owner??against,ids:[],passage:[]};
  };
  const finish=x=>{const to=lands(x.b)[0]??s.sites.find(d=>d.owner===x.b);x.to=to?.hex;
   x.title={truce:x.submits?"Submit to "+called(x.b):"Ask "+called(x.b)+" for peace",alliance:"Ask "+called(x.b)+" for an alliance","join-war":"Ask "+called(x.b)+" to join the war against "+(x.opponent&&called(x.opponent))}[x.request];
-  x.why+=" Odds: "+pct(x.chance.yes)+" yes, "+pct(x.chance.limited)+" yes on limited terms.";
+  x.why+=" Odds: "+pct(x.chance.yes)+" yes, "+pct(x.chance.limited)+" yes on limited terms."+(x.left&&(x.left.cleared||x.left.recovers!==null)?" "+T.refused(s,x.left):"");
   try{order(s,x,[1,1])}catch{return []}return [x]};
  const gap=(a,b)=>{let m=Infinity;for(const x of a)for(const y of b)m=Math.min(m,near(x,y));return m};
  if(!foe){const asked=call();return asked.length?asked:befriend()}
@@ -114,21 +116,23 @@ function build(w,faction,{foes,guard,tooHard=()=>null,unhurried=()=>false,names,
  return rows.length?finish(rows[0].x):[];
 }
 // answer: what the player decides for the side asked, instead of the dice.
-function order(s,x,dice,answer=null){
+function order(s,x,dice,answer=null,roll=1){
  const e={kind:"diplomacy",action:"negotiate",reason:"Suggested diplomacy",evidence:"Referee approved "+x.faction+"'s suggested proposal to "+x.b+(answer?" (its player answered)":" (2D6)"),a:x.faction,b:x.b,request:x.request,opponent:x.opponent,coercion:false,circumstances:x.circumstances,method:answer?"direct":"dice",dice:answer?null:dice,direct:answer,acceptCounteroffer:true,terms:T.label(x.request)+(x.opponent?" against "+x.opponent:""),level:0,expires:null,changedCircumstance:x.changed};
+ if(x.request==="join-war"){const p=D.patience(s,x.faction,x.b,x.opponent);e.again={percent:p.percent,threat:p.threat,roll:answer||p.percent===100?null:roll}}
  if(!answer&&D.diceOutcome(dice[0]+dice[1]+T.calculate(s,x.faction,x.b,x.request,x.circumstances,false,"dice",dice,null).modifier)==="counteroffer")e.terms+=", on limited terms";
  return {...e,result:D.preview(s,e)};
 }
 // The dice belong to the position: cancelling the preview and approving again gives the same answer.
 const rolls=new WeakMap(),die=()=>1+Math.floor(Math.random()*6);
 function ask(w,x,answer=null){
- const m=rolls.get(w.state)??new Map(),k=JSON.stringify([x.faction,x.b,x.request,x.opponent]);rolls.set(w.state,m);if(!m.has(k))m.set(k,[die(),die()]);
+ const m=rolls.get(w.state)??new Map(),k=JSON.stringify([x.faction,x.b,x.request,x.opponent]);rolls.set(w.state,m);if(!m.has(k))m.set(k,{dice:[die(),die()]});const luck=m.get(k);
+ if(x.request==="join-war"&&!luck.roll&&D.patience(w.state,x.faction,x.b,x.opponent).percent<100)luck.roll=1+Math.floor(Math.random()*100); // only an ally who refused before
  let cur=w;for(const a of T.leftovers(w.state,x.faction,x.b,x.request)){const e={kind:"diplomacy",action:"end",agreement:a.id,breach:false,reason:"Suggested diplomacy: end",evidence:"Referee: superseded by a new proposal"};e.result=D.preview(cur.state,e);cur=E.order(cur,e)}
- const e=order(cur.state,x,m.get(k),answer),sign=e.result.modifier;cur=E.order(cur,e);
+ const e=order(cur.state,x,luck.dice,answer,luck.roll),sign=e.result.modifier;cur=E.order(cur,e);
  // Peace leaves armies where they stand, and they need leave to cross what is no longer enemy land.
  let stay="";if(x.request==="truce"&&e.result.agreement){const land=new Map(w.state.hexes.map(h=>[h.id,h.owner])),left=[[x.faction,x.b],[x.b,x.faction]].map(([a,b])=>[a,b,w.state.groups.filter(g=>g.owner===a&&land.get(g.hex)===b).length]).filter(r=>r[2]);
   stay=left.map(([a,b,n])=>" "+n+" of "+a+"'s armies "+(n===1?"stands":"stand")+" on "+b+"'s land and "+(n===1?"needs":"need")+" passage to leave.").join("")}
- return {next:cur,event:e,text:answer?x.title+": "+x.b+(answer==="agreement"?" says yes. ":" says no. ")+T.describe(e)+stay:x.title+": rolled "+e.dice.join(" + ")+(sign?(sign>0?" + ":" − ")+Math.abs(sign):"")+" = "+e.result.total+(e.result.outcome==="counteroffer"?", a yes on limited terms":"")+". "+T.describe(e)+stay};
+ return {next:cur,event:e,text:answer?x.title+": "+x.b+(answer==="agreement"?" says yes. ":" says no. ")+T.describe(e)+stay:x.title+": rolled "+e.dice.join(" + ")+(sign?(sign>0?" + ":" − ")+Math.abs(sign):"")+" = "+e.result.total+(e.result.outcome==="counteroffer"?", a yes on limited terms":"")+(e.again?.roll?"; asked again: "+e.again.roll+" of 100, at most "+e.again.percent+" for a yes":"")+". "+T.describe(e)+stay};
 }
 // Few at a time: what is left of the month's allowance for all factions together.
 const room=w=>Math.max(0,POLICY.monthLimit-w.state.events.filter(e=>e.kind==="diplomacy"&&e.action==="negotiate"&&e.turn===w.state.turn&&e.reason==="Suggested diplomacy").length);
