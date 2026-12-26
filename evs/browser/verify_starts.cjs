@@ -6,10 +6,10 @@ const read=n=>fs.readFileSync(path.join(__dirname,"../reference",n),"utf8");
 const E=root.EVS,X=root.EVSEnding,{of,STARTS}=E.module("./starts.cjs");let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const w=E.open("p02f-v8"),s=w.state,other=year=>({...s,genesis:{...s.genesis,calendarStart:{year,month:3,era:"S.A."}}});
 t("a 1693 campaign and one without a calendar are of 1693; other years and ages are of none",()=>{
- assert.equal(of(s),STARTS[0]);assert.equal(of({genesis:{}}),STARTS[0]);assert.equal(of(other(3429)),null);assert.equal(of({genesis:{calendarStart:{year:1693,month:1,era:"T.A."}}}),null)});
+ assert.equal(of(s),STARTS[0]);assert.equal(of({genesis:{}}),STARTS[0]);assert.equal(of(other(3429)),STARTS[1]);assert.equal(of(other(3000)),null);assert.equal(of({genesis:{calendarStart:{year:1693,month:1,era:"T.A."}}}),null)});
 t("every people and settlement a starting point names is in its opening",()=>{const {ending,gwathlo,anchors}=of(s);
  for(const f of [ending.enemy,...ending.elves,ending.gate,...ending.west,...gwathlo.flat()])assert.ok(s.factions.includes(f),f);for(const [id] of anchors)assert.ok(s.sites.some(d=>d.id===id),id)});
-t("a war of another year is not told the endings of 1693",()=>{const late={...other(3429),turn:120};
+t("a war of another year is not told the endings of 1693",()=>{const late={...other(3000),turn:120};
  assert.equal(X.due({state:late}),null);assert.equal(X.title(late,"peace"),"How the war ended")});
 // A war of its own on four hexes, added as data alone: its years, peoples and wording are invented for this check.
 t("another war is its data: it opens, saves, loads and ends by its own words",()=>{
@@ -36,6 +36,19 @@ t("the shared map and a file of regions give the land: the same ground as 1693, 
  const O=E.module("./opening_data.cjs"),g=O.land(read,{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Harondor Men"}}),old=E.open("p02f-v9").state,by=new Map(old.hexes.map(h=>[h.id,h]));
  assert.equal(g.hexes.length,old.hexes.length);for(const h of g.hexes){assert.equal(h.terrain,by.get(h.id).terrain,h.id);assert.equal(h.owner===null,["water","outside"].includes(h.terrain),h.id)}
  assert.deepEqual(g.blocked,old.blocked);assert.ok(g.hexes.some(h=>h.owner==="Harondor Men"));assert.throws(()=>O.land(read,{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Mordor"}}),/unknown choice/)});
+// The Last Alliance: its numbers are checked in la3429/verify_all.cjs, here only that the game knows all of it.
+t("3429 opens and saves, is not offered yet, and every people in it has a name, a side and a colour",()=>{
+ const x=E.open("la3429-v1"),s=x.state,P=E.module("./peoples.cjs"),D=E.module("./diplomacy.cjs"),M=root.EVSMapModel,m=M.make(x,E.context().S);assert.equal(of(s),STARTS[1]);assert.ok(!E.module("./starts.cjs").offered().includes(STARTS[1]));
+ for(const f of s.factions)assert.ok(P[f]?.is||f==="Forodwaith",f);assert.equal(D.camp("Mordor"),"evil");for(const f of ["Gondor","Arnor","Lindon","Imladris"])assert.equal(D.camp(f),"good");
+ assert.ok(m.restored);const labels=m.mapData.labels;assert.ok(labels.some(l=>l[0]==="Gondor"&&l[3]>1000)&&!labels.some(l=>l[0]==="Eregion"));for(const [f,q,r] of labels)assert.equal(m.hexes.get(q+","+r).owner,f);
+ assert.ok(M.make(w,E.context().S).mapData.labels.some(l=>l[0]==="Eregion"));const saved=E.save(x);assert.equal(JSON.parse(saved).opening,"la3429-v1");assert.equal(E.save(E.resume(saved)),saved);E.open("p02f-v9")});
+t("neutrals can start as friends: goodwill lasts until something happens between them, and fits only neutrals",()=>{
+ let x=E.open("la3429-v1");const D=E.module("./diplomacy.cjs"),mood=(a,b)=>D.view(x.state).attitude(a,b);
+ for(const a of ["Lindon","Imladris"])for(const b of ["Gondor","Arnor"]){assert.equal(mood(a,b),1);assert.equal(mood(b,a),1);assert.equal(D.political(x.state,a,b),"neutral")}
+ assert.equal(mood("Greenwood","Gondor"),0);assert.equal(mood("Gondor","Mordor"),-2);
+ const e={kind:"diplomacy",action:"incident",a:"Gondor",b:"Lindon",change:-2,reason:"Check",evidence:"Check"};x=E.order(x,{...e,id:"check-incident",turn:0,result:D.preview(x.state,e)});assert.equal(mood("Lindon","Gondor"),-1);assert.equal(mood("Lindon","Arnor"),1);
+ const O=E.module("./opening_data.cjs"),{ledger}=E.context(),data=JSON.parse(E.context().source("la3429/opening.json")),bad=g=>()=>O.make(ledger,E.context().source,{id:"bad",data:{...data,goodwill:g}});
+ for(const g of [{a:"Gondor",b:"Mordor",value:1},{a:"Gondor",b:"Nobody",value:1},{a:"Gondor",b:"Lindon",value:3}])assert.throws(bad([g]),/bad goodwill/);E.open("p02f-v9")});
 // Two peoples on a made-up strip of nine hexes: one with its 1693 army, one with an army list of plain numbers.
 const lists={peoples:[{people:"Eregion",as1693:true},{people:"Mainland Númenóreans",troops:{num:1654,numa:763,fountain:127},engines:{avenger:12,treb:3}}]};
 t("an opening is a data file: army lists, land, towns, armies and the first war, with no code of its own",()=>{

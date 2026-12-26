@@ -113,6 +113,7 @@
   },
   {
    "id": "home-00",
+   "name": "Blue Mountains Dwarves home-00",
    "owner": "Blue Mountains Dwarves",
    "hex": "20,10",
    "fort": 0,
@@ -127,6 +128,7 @@
   },
   {
    "id": "home-04",
+   "name": "Dorwinion home-04",
    "owner": "Dorwinion",
    "hex": "163,-30",
    "fort": 0,
@@ -176,6 +178,7 @@
   },
   {
    "id": "home-12",
+   "name": "Far Harad home-12",
    "owner": "Far Harad",
    "hex": "125,67",
    "fort": 0,
@@ -183,6 +186,7 @@
   },
   {
    "id": "home-13",
+   "name": "Far Harad home-13",
    "owner": "Far Harad",
    "hex": "159,50",
    "fort": 0,
@@ -315,6 +319,7 @@
   },
   {
    "id": "home-08",
+   "name": "Greenwood home-08",
    "owner": "Greenwood",
    "hex": "120,-27",
    "fort": 0,
@@ -322,6 +327,7 @@
   },
   {
    "id": "home-09",
+   "name": "Greenwood home-09",
    "owner": "Greenwood",
    "hex": "126,-38",
    "fort": 0,
@@ -387,6 +393,7 @@
   },
   {
    "id": "home-15",
+   "name": "Iron Hills home-15",
    "owner": "Iron Hills",
    "hex": "150,-50",
    "fort": 0,
@@ -394,6 +401,7 @@
   },
   {
    "id": "home-17",
+   "name": "Khand home-17",
    "owner": "Khand",
    "hex": "186,12",
    "fort": 0,
@@ -424,6 +432,7 @@
   },
   {
    "id": "home-19",
+   "name": "Lindon home-19",
    "owner": "Lindon",
    "hex": "22,36",
    "fort": 0,
@@ -461,6 +470,7 @@
   },
   {
    "id": "home-10",
+   "name": "Lórinand home-10",
    "owner": "Lórinand",
    "hex": "129,-22",
    "fort": 0,
@@ -468,6 +478,7 @@
   },
   {
    "id": "home-21",
+   "name": "Lórinand home-21",
    "owner": "Lórinand",
    "hex": "99,4",
    "fort": 0,
@@ -475,6 +486,7 @@
   },
   {
    "id": "home-22",
+   "name": "Lórinand home-22",
    "owner": "Lórinand",
    "hex": "103,1",
    "fort": 0,
@@ -635,6 +647,7 @@
   },
   {
    "id": "home-16",
+   "name": "Mountain Orcs home-16",
    "owner": "Mountain Orcs",
    "hex": "135,-51",
    "fort": 0,
@@ -642,6 +655,7 @@
   },
   {
    "id": "home-34",
+   "name": "Mountain Orcs home-34",
    "owner": "Mountain Orcs",
    "hex": "124,-46",
    "fort": 0,
@@ -649,6 +663,7 @@
   },
   {
    "id": "home-11",
+   "name": "Near Harad home-11",
    "owner": "Near Harad",
    "hex": "103,71",
    "fort": 0,
@@ -726,6 +741,7 @@
   },
   {
    "id": "home-37",
+   "name": "Rhûn home-37",
    "owner": "Rhûn",
    "hex": "196,-43",
    "fort": 0,
@@ -733,6 +749,7 @@
   },
   {
    "id": "home-38",
+   "name": "Rhûn home-38",
    "owner": "Rhûn",
    "hex": "201,-79",
    "fort": 0,
@@ -905,6 +922,28 @@
    "a": "Iron Hills",
    "b": "Mountain Orcs",
    "kind": "hostile"
+  }
+ ],
+ "goodwill": [
+  {
+   "a": "Lindon",
+   "b": "Gondor",
+   "value": 1
+  },
+  {
+   "a": "Lindon",
+   "b": "Arnor",
+   "value": 1
+  },
+  {
+   "a": "Imladris",
+   "b": "Gondor",
+   "value": 1
+  },
+  {
+   "a": "Imladris",
+   "b": "Arnor",
+   "value": 1
   }
  ],
  "permissions": [
@@ -3749,6 +3788,36 @@
     "why": "As in 1693"
    }
   ],
+  "goodwill": [
+   {
+    "a": "Lindon",
+    "b": "Gondor",
+    "value": 1,
+    "mark": "decided",
+    "why": "Friends since Elendil landed, but no alliance before 3430: Angus, 26 December 2026"
+   },
+   {
+    "a": "Lindon",
+    "b": "Arnor",
+    "value": 1,
+    "mark": "decided",
+    "why": "Friends since Elendil landed, but no alliance before 3430: Angus, 26 December 2026"
+   },
+   {
+    "a": "Imladris",
+    "b": "Gondor",
+    "value": 1,
+    "mark": "decided",
+    "why": "Friends since Elendil landed, but no alliance before 3430: Angus, 26 December 2026"
+   },
+   {
+    "a": "Imladris",
+    "b": "Arnor",
+    "value": 1,
+    "mark": "decided",
+    "why": "Friends since Elendil landed, but no alliance before 3430: Angus, 26 December 2026"
+   }
+  ],
   "passage": [
    {
     "guest": "Gondor",
@@ -3799,6 +3868,6 @@
     "why": "Elendil was Gil-galad's friend. The formal Alliance came in 3430, so they start as friendly neutrals"
    }
   ],
-  "placement": "By the food of each town's land, as in 1693 (derived). Minas Ithil holds one full army instead of the 880 its share gives: a guess, for the city that watched Mordor; its land feeds 13,000. Heroes stand at their seats"
+  "placement": "By the food of each town's land, as in 1693 (derived). Minas Ithil holds one full army instead of the 860 its share gives: a guess, for the city that watched Mordor; its land feeds 13,000. Heroes stand at their seats"
  }
 }

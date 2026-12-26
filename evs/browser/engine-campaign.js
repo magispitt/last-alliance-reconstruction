@@ -47,6 +47,24 @@ api={
 
 return api;
 })();
+globalThis.EVSModules["start_3429.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// The war of the Last Alliance, S.A. 3429: what belongs to this starting point and not to the game. Its land, peoples,
+// armies and first relations are worked out in evs/la3429; its reports are in evs/runs/la3429. Hidden from the player
+// until it plays through.
+api={
+ year:3429,hidden:true,
+ title:"War of the Last Alliance",age:"Second Age",
+ intro:"It is March, S.A. 3429. Sauron has come back to Mordor and is about to strike at Gondor. Isildur holds Minas Ithil and Anárion holds Minas Anor. Elendil rules Arnor in the north, and no alliance with Gil-galad has been made yet.",
+ // The 1693 tables give the prices of its troops, and lists the peoples and how many they are.
+ books:{...globalThis.EVSModules["start_1693.cjs"].books,lists:"la3429/armies.json"},
+ openings:[{id:"la3429-v1",data:"la3429/opening.json",label:"March 3429, before the attack on Minas Ithil"}]
+};
+
+return api;
+})();
 globalThis.EVSModules["starts.cjs"] = (function(){
 "use strict";
 let api;
@@ -59,7 +77,7 @@ let api;
 // books.lists names (ledger_data.cjs); the 1693 openings are older and each has a module. The browser gets a module from
 // static_link.cjs and a data file from build_browser.cjs. A start with hidden:true loads and plays, but is not offered
 // to the player.
-const STARTS=[globalThis.EVSModules["start_1693.cjs"]];
+const STARTS=[globalThis.EVSModules["start_1693.cjs"],globalThis.EVSModules["start_3429.cjs"]];
 // The starting point of a campaign is the one whose year its calendar begins in; one without a calendar is of 1693. Null
 // for a year that has none.
 function of(s){const c=s.genesis.calendarStart;return c?STARTS.find(x=>x.year===c.year&&(x.era??"S.A.")===(c.era??"S.A."))??null:STARTS[0]}
@@ -139,6 +157,19 @@ api={
  "Old Forest":{is:["Independent","Protect forest and local inhabitants; no expedition presumed","Forest destruction","Local protectors","Threat to woods"]},
  "Beyond mapped Middle-earth":{is:["Independent","Pursue individual interests outside mapped theatre","Uncertain","Case-specific","Exceptional encounter"]},
  "Harad trade network":{is:["Independent","Preserve local trade or asset availability","Disrupted trade","Beneficial trading partners","Disruption"]},
+ // S.A. 3429, the Last Alliance; the peoples both wars know stand above.
+ "Gondor":{is:["Good","Hold the south against Mordor","Mordor at its border","Arnor, faithful Númenóreans, Elves","Sauron's assaults"],colour:"Mainland Numenoreans"},
+ "Arnor":{is:["Good","Guard the north and the bond with Gondor","Loss of the southern kingdom","Gondor, Lindon, Imladris","Sauron's return"],colour:"Native Eriador Men"},
+ "Imladris":{is:["Good","Keep the valley as a refuge of the Eldar","Siege of the valley","Lindon, Arnor","Attack on Elven lands"],colour:"Eregion"},
+ "Umbar":{is:["Evil-leaning","Sea power and revenge on the Faithful","Subordination to Gondor","Sauron, the King's Men","Elendil's kingdoms"],colour:"#6d5576"},
+ "Dunlendings":{is:["Evil-leaning","Defend or recover ancestral lands","Númenórean encroachment","Opponents of encroachment","Displacement or exploitation"],men:true,colour:"Men of Minhiriath and Enedwaith"},
+ "Men of the Mountains":{is:["Neutral","Keep their valleys","War between Gondor and Mordor","Whoever is stronger","Service under oath"],men:true,colour:"White Mountains and Calenardhon"},
+ "Hill-men of the North":{is:["Neutral","Local independence","Outside control","Opportunistic partners","Territorial intrusion"],men:true,name:"Hill-men",colour:"#a08f86"},
+ "Drúedain":{is:["Independent","Protect homes and community","Displacement","Trusted local allies","Threat to refuge"],men:true,colour:"Druedain"},
+ "Men of the Vales of Anduin":{is:["Good-leaning","Independence and regional security","Foreign domination","Elves and Dwarves nearby","Raids"],men:true,name:"Vales of Anduin",colour:"#9ccf9a"},
+ "Northmen of Rhovanion":{is:["Good-leaning","Independence and regional security","Foreign domination","Defenders of autonomy","Raids"],men:true,name:"Rhovanion",colour:"Northmen"},
+ "Mountain Orcs":{is:["Evil-leaning","Expansion, plunder, survival","Dwarven retaliation","Mordor when useful","Regional conflict"],colour:"Northern Orcs"},
+ "Entwives":{is:["Independent","Preserve gardens","Destruction of cultivated land","Local protectors","Threat to gardens"],colour:"Entwives of the gardens and Dagorlad"},
  "Men of Minhiriath and Enedwaith":{men:true,name:"Minhiriath / Enedwaith"},
  "Native Men of the Southern Westlands":{men:true,name:"Southern Westlands"},
  "Druedain":{men:true,name:"Drúedain"},
@@ -1448,7 +1479,7 @@ function terms(s,a,b){
 // Whether a people has submitted to another and still keeps to it.
 function submitted(s,a,b){return !!s.peaceTerms&&political(s,a,b)!=="hostile"&&view(s).agreements.some(x=>x.status==="active"&&x.submission&&x.a===a&&x.b===b)}
 function view(s){
- const score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];
+ const first=new Map((s.genesis.goodwill??[]).map(x=>[pair(x.a,x.b),x.value])),score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];
  for(const e of s.events){
   if(e.kind==="relation")score.set(pair(e.a,e.b),e.relation==="hostile"?-2:e.relation==="allied"?2:0);
   if(e.kind!=="diplomacy")continue;
@@ -1456,7 +1487,7 @@ function view(s){
   else if(e.action==="end"){let a=agreements.get(e.agreement);if(a){a.status=e.breach?"breached":"ended";a.endedTurn=e.turn;score.set(pair(a.a,a.b),e.result.attitudeAfter)}}
   else if(e.action==="incident"){score.set(pair(e.a,e.b),e.result.attitudeAfter);notes.push(e)}
  }
- return {agreements:[...agreements.values()].map(a=>({...a,reviewDue:a.status==="active"&&a.expires!==null&&s.turn>=a.expires})),attempts,notes,attitude:(a,b)=>a===b?2:score.get(pair(a,b))??({hostile:-2,allied:2,neutral:0})[political(s,a,b)]}
+ return {agreements:[...agreements.values()].map(a=>({...a,reviewDue:a.status==="active"&&a.expires!==null&&s.turn>=a.expires})),attempts,notes,attitude:(a,b)=>a===b?2:score.get(pair(a,b))??first.get(pair(a,b))??({hostile:-2,allied:2,neutral:0})[political(s,a,b)]}
 }
 // An ally asked again to join the same war after a refusal (owner's rule, 2026-12-25; gameplay numbers, not history).
 // Each refusal halves the chance of a yes, and the penalty fades evenly over a year. An army of the enemy that has
@@ -2443,6 +2474,7 @@ let api;
 // An opening made from data alone. A starting point lists it as {id, data:"file.json", label}; nothing about it is code.
 // The file holds:
 //   assumption, calendarStart {year,month,era}, rules, relations, permissions, releaseTurn   as strategic_campaign.cjs takes them
+//   goodwill    [{a, b, value}]: neutrals who start as friends (+1, +2) or not (-1, -2); every other pair starts at 0
 //   grades      the rule for troop grades (troop_grades.cjs)
 //   slotCap     the most people, animals and engines in one army
 //   land        {map, regions, picks}: the shared hex map and a file that gives each land hex a region and a holder
@@ -2469,6 +2501,12 @@ function land(source,{map,regions,picks={}}){
  return {blocked:cells.blocked.map(([a,b,c,e])=>[S.hexId(a,b),S.hexId(c,e)]),hexes:cells.cells.map(([q,r,ext,t,shown,...x],i)=>{
   const n=of[i],drawn=cells.terrains[t],terrain=drawn!=="review"?drawn:n?cells.terrains[shown]:"water",grade=cells.mountainGrades[x.at(-1)];ok(!n||!sea.includes(terrain),"land in the sea at "+S.hexId(q,r));
   return {id:S.hexId(q,r),q,r,terrain,owner:n?holder[n-1]:null,...(n?{region:d.regions[n-1].id}:{}),...(grade?{mountainGrade:grade}:{})}})};
+}
+// Goodwill before the first month. War and alliance bring their own, so only neutrals can have it.
+function friends(D,factions){
+ const same=(x,y)=>x.a===y.a&&x.b===y.b||x.a===y.b&&x.b===y.a,all=D.goodwill??[];
+ for(const [i,x] of all.entries())ok(x.a!==x.b&&factions.includes(x.a)&&factions.includes(x.b)&&[-2,-1,1,2].includes(x.value)&&!all.slice(0,i).some(y=>same(x,y))&&!D.relations.some(r=>r.kind!=="neutral"&&same(x,r)),"bad goodwill between "+x.a+" and "+x.b);
+ return all.length?{goodwill:all}:{};
 }
 // Who stands where: every cohort of the roster shared out over the armies that hold its troop type.
 function deployment(cohorts,armies,rest){
@@ -2497,8 +2535,10 @@ function make(ledger,source,{id,data}){
  const {refs,parts,reserves}=deployment(cohorts,D.armies,f=>D.towns.find(t=>t.owner===f)?.id),rules=D.rules??{},food={personnel:rules.personFood??1,creature:rules.creatureFood??2,hardware:rules.hardwareFood??0};
  const all=D.armies.map((a,i)=>{const slots=sum(parts[i],p=>p[1]),dailySP=sum(parts[i],([r,n])=>n*food[by.get(refs[r][0]).domain]);ok(slots,a.id+" is empty");ok(a.garrison||slots<=D.slotCap,a.id+" holds "+slots+", more than "+D.slotCap);return {...a,parts:parts[i],slots,dailySP}}),armies=all.filter(a=>!a.garrison);
  const sites=D.towns.map(({id,name,owner,hex,fort=0,production=0,stock,capacity})=>{stock??=DAYS*sum(all.filter(a=>a.hex===hex),a=>a.dailySP);return {id,...(name?{name}:{}),owner,hex,fort,production,stock,capacity:capacity??stock+production,recruitCap:sum(reserves.filter(r=>r.site===id),r=>sum(r.parts,p=>p[1]))}});
- return {assumption:D.assumption,openingVersion:id,calendarStart:D.calendarStart,rules,hexes:ground.hexes,blocked:ground.blocked,sites,
-  factions:[...new Set([...ground.hexes.map(h=>h.owner),...cohorts.map(c=>c.faction),...D.relations.flatMap(r=>[r.a,r.b])])].filter(Boolean),relations:D.relations,permissions:D.permissions??[],releaseTurn:D.releaseTurn??{},
+ const factions=[...new Set([...ground.hexes.map(h=>h.owner),...cohorts.map(c=>c.faction),...D.relations.flatMap(r=>[r.a,r.b])])].filter(Boolean);
+ // An opening on the shared map is drawn with its rivers and names.
+ return {assumption:D.assumption,openingVersion:id,calendarStart:D.calendarStart,...(D.land?{geographyRevision:"v42-restored-v64a"}:{}),rules,hexes:ground.hexes,blocked:ground.blocked,sites,
+  factions,...friends(D,factions),relations:D.relations,permissions:D.permissions??[],releaseTurn:D.releaseTurn??{},
   roster:{...roster,openingDeployment:{refs,groups:armies.map(({id,owner,parts})=>({id,owner,parts})),fixed:all.filter(a=>a.garrison).map(a=>({site:towns.get(a.hex).id,owner:a.owner,parts:a.parts})),reserves}},
   p02e:{slotCap:D.slotCap,groups:armies.map(({id,owner,hex,slots,dailySP})=>({id,owner,hex,stock:DAYS*dailySP,capacity:DAYS*dailySP,slots,dailySP})),accounts:sites.filter(d=>d.production).map(d=>({site:d.id,owner:d.owner,monthlySP:d.production,firstIssueDebitSP:0}))}};
 }
