@@ -41,7 +41,7 @@ function create(host,ctx){
  }
  // A proposal to a side you play waits for your own answer.
  function proposal(x){
-  const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row"),text={truce:x.submits?" offers to submit to "+x.b:" asks "+x.b+" for peace",alliance:" asks "+x.b+" for an alliance","join-war":" asks "+x.b+" to join the war against "+x.opponent}[x.request];c.append(node("strong",x.faction+text),node("p",x.why.replace(/ Odds: .*$/,"")),node("p","You play "+x.b+", so the answer is yours.","subtle"));
+  const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row"),text={truce:x.submits?" offers to submit to "+x.b:" asks "+x.b+" for peace",alliance:" asks "+x.b+" for an alliance",supply:" asks "+x.b+" to feed its armies","join-war":" asks "+x.b+" to join the war against "+x.opponent}[x.request];c.append(node("strong",x.faction+text),node("p",x.why.replace(/ Odds: .*$/,"")),node("p","You play "+x.b+", so the answer is yours.","subtle"));
   const say=(t,answer,cls)=>btn(t,()=>{const a=G.approve(w,x,names(),answer);ctx.preview(a.next,a.summary)},cls);row.append(say("Say yes","agreement","primary"),say("Say no","refusal"),btn("Answer later",()=>ctx.replace(G.skip(w,x),"Put off "+x.title,x.faction+" may ask again in some months.")),btn("Show on map",()=>ctx.inspect(x.to)));c.append(row);return c
  }
  function card(x,several=G.handed(w).length>1){

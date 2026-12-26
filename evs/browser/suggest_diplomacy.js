@@ -43,11 +43,11 @@ function losses(s,f){
 // not easily win. outweighed(f): the same place where all its enemies together outweigh its side.
 // Peoples are named as on the map, with the verb that goes with the name: "Northmen take", "Central Anduin takes".
 const called=f=>root.EVSMapModel?.realm(f)??f,is=(f,one,many)=>called(f)+" "+(root.EVSMapModel?.verb(f,one,many)??one),its=f=>root.EVSMapModel?.verb(f,"its","their")??"its";
-function build(w,faction,{foes,guard,tooHard=()=>null,outweighed=()=>null,unhurried=()=>false,names,rough=Math.round}){
+function build(w,faction,{foes,guard,tooHard=()=>null,outweighed=()=>null,aim=()=>null,unhurried=()=>false,names,rough=Math.round}){
  const s=w.state,near=C.distance,rel=(a,b)=>D.political(s,a,b),mine=asked(s,faction);
- if(!released(s,faction)||mine.some(e=>s.turn-e.turn<POLICY.restMonths))return [];
+ if(!released(s,faction)||mine.some(e=>s.turn-e.turn<POLICY.restMonths))return []; // courting counts too: envoys take time
  // The state does not change here, so each people is judged once.
- const kept=f=>{const m=new Map();return (...x)=>{const k=x.join("|");if(!m.has(k))m.set(k,f(...x));return m.get(k)}};tooHard=kept(tooHard);outweighed=kept(outweighed);unhurried=kept(unhurried);
+ const kept=f=>{const m=new Map();return (...x)=>{const k=x.join("|");if(!m.has(k))m.set(k,f(...x));return m.get(k)}};tooHard=kept(tooHard);outweighed=kept(outweighed);aim=kept(aim);unhurried=kept(unhurried);
  const lands=f=>s.sites.filter(d=>d.owner===f&&(d.production??0)>0),own=lands(faction),lost=losses(s,faction),list=a=>a.length>3?a.slice(0,3).join(", ")+" and "+(a.length-3)+" more":a.join(", ").replace(/, ([^,]*)$/," and $1");
  // Who presses it: enemies holding its land, then reported enemies too strong for the troops beside a settlement.
  const press=new Map(),add=(owner,weight,text)=>{const p=press.get(owner)??{owner,weight:0,text:[]};p.weight+=weight;p.text.push(text);press.set(owner,p)};
@@ -63,18 +63,22 @@ function build(w,faction,{foes,guard,tooHard=()=>null,outweighed=()=>null,unhurr
   return {kind:"talk",faction,request,b,opponent,circumstances,chance:c,left,changed:last?(more?is(faction,"has","have")+" lost more land since.":s.turn-last.turn+" months have passed since."):"",key:"talk:"+request+":"+(foe?.owner??against),foe:foe?.owner??against,ids:[],passage:[]};
  };
  const finish=x=>{const to=lands(x.b)[0]??s.sites.find(d=>d.owner===x.b);x.to=to?.hex;
-  x.title={truce:x.submits?"Submit to "+called(x.b):"Ask "+called(x.b)+" for peace",alliance:"Ask "+called(x.b)+" for an alliance","join-war":"Ask "+called(x.b)+" to join the war against "+(x.opponent&&called(x.opponent))}[x.request];
+  x.title={truce:x.submits?"Submit to "+called(x.b):"Ask "+called(x.b)+" for peace",alliance:"Ask "+called(x.b)+" for an alliance",supply:"Ask "+called(x.b)+" for food for its armies","join-war":"Ask "+called(x.b)+" to join the war against "+(x.opponent&&called(x.opponent))}[x.request];
   x.why+=" Odds: "+pct(x.chance.yes)+" yes, "+pct(x.chance.limited)+" yes on limited terms."+(x.left&&(x.left.cleared||x.left.recovers!==null)?" "+T.refused(s,x.left):"");
   try{order(s,x,[1,1])}catch{return []}return [x]};
  const gap=(a,b)=>{let m=Infinity;for(const x of a)for(const y of b)m=Math.min(m,near(x,y));return m};
- if(!foe){const asked=call();return asked.length?asked:befriend()}
+ if(!foe){const asked=call();return asked.length?asked:court()}
  // 3. Not threatened: a people that can't take even the nearest enemy place, or whose enemies outweigh it, and one of
  // its own side with troops to spare find each other, at any distance (owner's decision, 2026-12-25). An ally is asked
  // into the war; a larger people on neither side offers its protection or is asked for an alliance, and later into it.
  function call(){
   const yields=f=>sum(lands(f),d=>d.production??0),rows=[],goals=new Map(),need=f=>{if(!goals.has(f)){const hard=tooHard(f);goals.set(f,{hard,goal:hard??outweighed(f)})}return goals.get(f)};
   if(camp(faction)==="free"||!own.length)return [];
+  // An ally is asked against whoever holds the place its side now aims for. One already called into the war is asked again
+  // when that place belongs to somebody else, also where help is no longer badly needed: it said yes to this war.
+  const joined=(a,b)=>D.view(s).agreements.some(x=>x.type==="join-war"&&x.status==="active"&&x.a===a&&x.b===b);
   const suits=(weak,strong)=>{
+   const next=rel(weak,strong)==="allied"?aim(weak):null;if(next&&next.leader===weak&&rel(strong,next.owner)==="neutral"&&(need(weak).goal||joined(weak,strong))&&released(s,strong)&&camp(weak)===camp(strong)){const far=gap(lands(strong).map(d=>d.hex),[next.hex]);if(Number.isFinite(far))return {goal:next,hard:null,far,ally:true,again:joined(weak,strong)}}
    if(camp(weak)!==camp(strong)||!released(s,weak)||!released(s,strong)||rel(weak,strong)==="hostile")return null;
    const ally=rel(weak,strong)==="allied";if(!ally&&yields(strong)<=yields(weak))return null;
    const {hard,goal}=need(weak);if(!goal||rel(strong,goal.owner)!=="neutral"||hard&&!ally&&tooHard(weak,strong))return null;
@@ -85,23 +89,34 @@ function build(w,faction,{foes,guard,tooHard=()=>null,outweighed=()=>null,unhurr
   const spare=unhurried(faction),asks=helpers(faction);
   // Distance is not held against an ally (owner's decision, 2026-12-23).
   for(const b of s.factions){if(b===faction)continue;
-   const help=asks.find(h=>h.x===b)?.fit,give=!help&&spare&&rel(faction,b)==="neutral"&&helpers(b)[0]?.x===faction?suits(b,faction):null,fit=help??give;if(!fit)continue;const {goal,hard,far,ally}=fit;
+   const help=asks.find(h=>h.x===b)?.fit,give=!help&&spare&&rel(faction,b)==="neutral"&&helpers(b)[0]?.x===faction?suits(b,faction):null,fit=help??give;if(!fit)continue;const {goal,hard,far,ally,again}=fit;
    if(sided(b,goal.owner)||D.submitted(s,b,goal.owner))continue;
    const x=offer(ally?"join-war":"alliance",b,ally?goal.owner:null,["shared-interest",...(give?["credible-protection"]:far<=POLICY.sharedHexes?["shared-threat"]:ally?[]:["distant-war"]),...betrayed(b)].slice(0,3),goal.owner,POLICY.callChance);if(!x)continue;
    const trouble=f=>hard?is(f,"is","are")+" not strong enough to take "+names.place(goal.hex)+" from "+called(goal.owner)+" alone. ":"The enemies of "+called(f)+" can together raise more troops than "+its(f)+" side can easily beat. ";
    x.why=give?is(b,"is","are")+" on the same side and at war. "+trouble(b)+is(faction,"is larger and has","are larger and have")+" troops to spare. An ally can later join the war."
-    :trouble(faction)+(ally?is(b,"is an ally","are allies")+" not yet in this war":is(b,"is larger, on the same side, and has","are larger, on the same side, and have")+" troops to spare")+"."+(ally?"":" An ally can later be asked to join the war.");
+    :(again?is(b,"has","have")+" already joined this war. "+called(faction)+" now "+(its(faction)==="its"?"marches":"march")+" on "+names.place(goal.hex)+", which belongs to "+called(goal.owner)+", ":"")+(again?"and "+called(b)+" "+(its(b)==="its"?"is":"are")+" not at war with "+(its(goal.owner)==="its"?"it":"them")+" yet.":trouble(faction)+(ally?is(b,"is an ally","are allies")+" not yet in this war":is(b,"is larger, on the same side, and has","are larger, on the same side, and have")+" troops to spare")+"."+(ally?"":" An ally can later be asked to join the war."));
    if(help&&!ally)x.unless=b; // where that one follows its suggestions too, it makes the offer, with better odds
    rows.push({x,ally,far,rank:help?asks.findIndex(h=>h.x===b):0})}
   const score=c=>c.yes*2+c.limited;rows.sort((a,b)=>b.ally-a.ally||a.rank-b.rank||score(b.x.chance)-score(a.x.chance)||a.far-b.far||a.x.b.localeCompare(b.x.b));return rows.length?finish(rows[0].x):[]}
- // The good side seeks friends among peoples who take no side, where an enemy of its own comes close to both.
- function befriend(){
-  if(!s.peaceTerms||camp(faction)!=="good"||!own.length)return [];
-  const rows=[],enemies=s.factions.filter(f=>camp(f)==="evil"&&rel(faction,f)==="hostile").map(f=>({f,at:[...lands(f).map(d=>d.hex),...foes.filter(x=>x.owner===f).map(x=>x.hex)]}));
-  for(const b of s.factions){if(b===faction||camp(b)==="evil"||!released(s,b)||rel(faction,b)!=="neutral")continue;const at=lands(b).map(d=>d.hex);if(!at.length)continue;
-   const far=gap(own.map(d=>d.hex),at),e=enemies.map(e=>({f:e.f,d:gap(at,e.at)})).sort((x,y)=>x.d-y.d||x.f.localeCompare(y.f))[0];if(far>POLICY.neighbourHexes||!e||e.d>POLICY.sharedHexes||D.submitted(s,b,e.f)||rel(b,e.f)==="allied")continue;
-   const x=offer("alliance",b,null,["shared-interest","shared-threat",...betrayed(b)],e.f);if(!x)continue;x.why=is(e.f,"is","are")+" close to the lands of "+called(b)+", and "+is(b,"takes","take")+" no side in this war. An ally can later be asked to join it.";rows.push({x,far})}
-  rows.sort((a,b)=>a.far-b.far||a.x.b.localeCompare(b.x.b));return rows.length?finish(rows[0].x):[]}
+ // Whoever is at war courts the peoples in reach that take no side (owner 2026-12-26), the most valuable first: what the
+ // land yields, more where an enemy could win or already draws food from it, and more the closer it lies to the war. Its
+ // own side, and those of neither, are asked for an alliance. A people of the other side makes none, but may be asked by
+ // Sauron's for food. In campaigns with the peace terms; it waits for whatever is more urgent.
+ function court(){
+  if(!s.peaceTerms||!own.length)return [];
+  const side=camp(faction),mates=s.factions.filter(f=>f===faction||rel(faction,f)==="allied"),dark=mates.some(f=>D.profile(f).alignment==="Evil"),enemies=s.factions.filter(f=>rel(faction,f)==="hostile");if(!enemies.length&&!dark)return [];
+  const war=[...enemies.flatMap(f=>lands(f).map(d=>d.hex)),...foes.filter(f=>enemies.includes(f.owner)).map(f=>f.hex)],from=s.sites.filter(d=>d.owner===faction||mates.includes(d.owner)&&(d.production??0)>0).map(d=>d.hex),yields=f=>sum(lands(f),d=>d.production),mine=yields(faction);
+  const eats=(f,b)=>s.permissions.some(p=>p.actor===f&&p.owner===b&&p.supply),rows=[];
+  for(const b of s.factions){if(b===faction||!released(s,b)||rel(faction,b)!=="neutral"||enemies.some(e=>rel(b,e)==="allied"||D.submitted(s,b,e))||mates.some(f=>rel(b,f)==="hostile"))continue;
+   const at=lands(b).map(d=>d.hex);if(!at.length||gap(from,at)>POLICY.neighbourHexes)continue;
+   const other=[side,camp(b)].sort().join()==="evil,good";if(other&&(!dark||eats(faction,b)))continue;
+   const far=gap(at,war),common=enemies.some(e=>rel(b,e)==="hostile"),rivals=enemies.filter(e=>eats(e,b)||[camp(e),camp(b)].sort().join()!=="evil,good"&&gap(lands(e).map(d=>d.hex),at)<=POLICY.neighbourHexes);
+   const near2=far<=POLICY.sharedHexes&&!other,why=[...(common||camp(b)===side?["shared-interest"]:[]),...(near2?["shared-threat"]:mine>yields(b)?["credible-protection"]:[]),...betrayed(b)].slice(0,3);
+   const x=offer(other?"supply":"alliance",b,null,why,b);if(!x)continue;x.court=true;x.key="talk:court:"+b;x.foe=null;
+   const fed=rivals.filter(e=>eats(e,b));
+   x.why=(common?is(b,"is","are")+" also at war with "+called(enemies.find(e=>rel(b,e)==="hostile")):is(b,"takes","take")+" no side in this war")+". "+(other?"If "+is(b,"feeds","feed")+" the armies of "+called(faction)+", there is no need to conquer "+(its(b)==="its"?"it":"them")+".":"An ally shares its food and can later be asked to join the war.")+(fed.length?" "+is(fed[0],"draws","draw")+" food from "+its(b)+" land today.":rivals.length?" "+called(rivals[0])+" could win "+(its(b)==="its"?"it":"them")+" over instead.":"");
+   rows.push({x,far,worth:yields(b)*(rivals.length?2:1)*(x.chance.yes+x.chance.limited)/(1+Math.min(far,1e3)/POLICY.neighbourHexes)})}
+  rows.sort((a,b)=>b.worth-a.worth||a.far-b.far||a.x.b.localeCompare(b.x.b));return rows.length?finish(rows[0].x):[]}
  // 1. Losing: peace, leaving the enemy what it has taken.
  const terms=D.terms(s,faction,foe.owner);
  if(terms&&Math.max(lost.land,lost.troops)>=POLICY.losing){
@@ -120,7 +135,7 @@ function build(w,faction,{foes,guard,tooHard=()=>null,outweighed=()=>null,unhurr
   x.why=foe.text[0]+" "+(ally?is(b,"is an ally","are allies")+" not yet in this war":fighting?is(b,"is","are")+" also at war with "+called(foe.owner):is(b,"takes","take")+" neither side")+(close&&!fighting?", and "+is(foe.owner,"is","are")+" close to "+its(b)+" lands too":!fighting&&!close&&!ally?", but the war is far from "+its(b)+" lands":"")+".";rows.push({x,far,ally});
  }
  const score=c=>c.yes*2+c.limited;rows.sort((a,b)=>b.ally-a.ally||score(b.x.chance)-score(a.x.chance)||a.far-b.far||a.x.b.localeCompare(b.x.b));
- return rows.length?finish(rows[0].x):[];
+ return rows.length?finish(rows[0].x):court();
 }
 // answer: what the player decides for the side asked, instead of the dice.
 function order(s,x,dice,answer=null,roll=1){
