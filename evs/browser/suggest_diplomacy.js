@@ -125,7 +125,8 @@ function order(s,x,dice,answer=null,roll=1){
 // The dice belong to the position: cancelling the preview and approving again gives the same answer.
 const rolls=new WeakMap(),die=()=>1+Math.floor(Math.random()*6);
 function ask(w,x,answer=null){
- const m=rolls.get(w.state)??new Map(),k=JSON.stringify([x.faction,x.b,x.request,x.opponent]);rolls.set(w.state,m);if(!m.has(k))m.set(k,{dice:[die(),die()],roll:1+Math.floor(Math.random()*100)});const luck=m.get(k);
+ const m=rolls.get(w.state)??new Map(),k=JSON.stringify([x.faction,x.b,x.request,x.opponent]);rolls.set(w.state,m);if(!m.has(k))m.set(k,{dice:[die(),die()]});const luck=m.get(k);
+ if(x.request==="join-war"&&!luck.roll&&D.patience(w.state,x.faction,x.b,x.opponent).percent<100)luck.roll=1+Math.floor(Math.random()*100); // only an ally who refused before
  let cur=w;for(const a of T.leftovers(w.state,x.faction,x.b,x.request)){const e={kind:"diplomacy",action:"end",agreement:a.id,breach:false,reason:"Suggested diplomacy: end",evidence:"Referee: superseded by a new proposal"};e.result=D.preview(cur.state,e);cur=E.order(cur,e)}
  const e=order(cur.state,x,luck.dice,answer,luck.roll),sign=e.result.modifier;cur=E.order(cur,e);
  // Peace leaves armies where they stand, and they need leave to cross what is no longer enemy land.
