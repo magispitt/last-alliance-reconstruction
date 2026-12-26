@@ -53,4 +53,11 @@ t("with far more besiegers than the garrison calls for, some are sent away and t
 t("a hungry army whose depot is already on its way is told to wait for it, not left without a word",()=>{
  const at="84,13",[a,b]=mordor;let x=empty(put(w,[a,b],at),[a]);x=C.add(x,{name:"Supply depot",kind:"reinforce",ids:[b],target:{type:"hex",id:"85,11"},radius:0,autoLoad:true,base:true,suggested:true});x=hand(x,"Mordor");
  const y=G.list(x,names,{advice:true}).find(r=>r.key==="wait:"+at);assert.equal(y?.kind,"hold",JSON.stringify(G.list(x,names,{advice:true}).map(r=>r.key)));assert.equal(y.hungry,true);assert.match(y.why,/a depot that can feed .* is on its way or being built/)});
+t("besiegers leave when an army close by and the garrison would clearly outmatch them, not for a smaller one",()=>{
+ const R=E.module("./reconnaissance.cjs"),lindon=w.state.groups.filter(g=>g.owner==="Lindon").map(g=>g.id),near="72,21",come=size=>{const who=lindon.slice(0,1),x=put(put(hand(shut,"Mordor"),mordor.slice(6),"140,40"),who,near),recon=JSON.parse(JSON.stringify(x.recon??R.blank(x.state)));recon.cursor=x.state.turn*30;
+  for(const id of who)(recon.intel.Mordor??={})[id]={level:1,label:"Contact",abs:recon.cursor,turn:x.state.turn,day:0,owner:"Lindon",by:"x",distance:1,where:{hex:near},size};return {...x,recon}};
+ const many=come("3,001-12,000"),y=walls(many,"Mordor");assert.equal(y?.act,"liftSiege",JSON.stringify(y));assert.match(y.why,/^Lindon's force near .* outmatch the besiegers/);assert.equal(P.contacts(G.approve(many,y,names).next).length,0);
+ assert.notEqual(walls(come("600 or fewer"),"Mordor")?.act,"liftSiege");
+ // With the rest of their own army beside them they stay.
+ assert.notEqual(walls(put(many,mordor.slice(6),"77,20"),"Mordor")?.act,"liftSiege")});
 console.log(n+" checks passed");

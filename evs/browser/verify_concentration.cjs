@@ -181,4 +181,11 @@ t("an enemy stronger than a part of a force meets the whole of it at one place, 
   assert.equal(back?.to,main,text);assert.deepEqual(back.ids,all.slice(0,2));assert.ok(l.filter(x=>x.kind==="defend").every(x=>x.to===main),text)}
  // Further off, those who are near come to where most already stand.
  const l=stand(2,3,"84,22").filter(x=>x.kind==="defend");assert.deepEqual([...new Set(l.map(x=>x.to))],[main]);assert.ok(l[0].ids.includes(all[0]))});
+t("where no place can feed everyone, as many gather as it can feed, if they are enough",()=>{
+ // Two of Lindon's armies near the goal are too many for either camp of Mordor alone; no place feeds more than thirteen armies.
+ const few=n=>{const r={...root,EVSLogistics:{...L,outlook:(w,ids,...x)=>{const y=L.outlook(w,ids,...x);return ids.length>n?{...y,months:0}:y}}};new Function("globalThis",fs.readFileSync(path.join(__dirname,"suggest.js"),"utf8"))(r);return w=>r.EVSSuggest.list(r.EVSSuggest.hand(w,F,true),names,{all:true}).filter(x=>x.faction===F)};
+ const all=ids(F),A="88,24",B="95,20",foe={[ids("Lindon")[0]]:"91,12",[ids("Lindon")[1]]:"92,12"},far=[...ids("Lindon").slice(2),...ids("Eregion")];
+ const w=seen(open(place(depots(opening,F,[A,B]),{...Object.fromEntries(all.map((id,i)=>[id,i<8?A:B])),...Object.fromEntries(far.map(id=>[id,"13,27"])),...foe}),F),F,foe,"3,001-12,000");
+ const some=few(13)(w).find(x=>x.kind==="gather"),everyone=few(99)(w).find(x=>x.kind==="gather");assert.equal(some?.to,B);assert.equal(everyone?.to,B);
+ assert.ok(some.ids.length<everyone.ids.length&&all.length-8+some.ids.length<=13);assert.ok(!few(6)(w).some(x=>x.kind==="gather"),"too few to win")});
 console.log(n+" concentration checks passed");
