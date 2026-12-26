@@ -288,7 +288,7 @@ function disposition(state){
  ok(state.ended&&state.evsTactical,"completed adapted battle required");let m=state.evsTactical;
  return {assignments:m.assignments.map(a=>({...clone(a),tacticalStatus:a.target?(a.mode==="general"?state.generals.find(g=>g.id===a.target)?.status:state.units.find(u=>u.id===a.target)?.status)??null:null,assetFate:"unassessed",supportUsed:m.supports.filter(s=>s.allocationId===a.id).reduce((n,s)=>n+s.used,0)})),audit:clone(m.audit),pendingHandoffs:m.assignments.filter(a=>["encounter","siege"].includes(a.mode)).map(a=>clone(a)),note:"No deaths, injuries, crew losses, mount losses or campaign availability inferred."};
 }
-api={catalog,effects,budget,prepare,disposition};
+api={crewPer,catalog,effects,budget,prepare,disposition};
 
 return api;
 })();

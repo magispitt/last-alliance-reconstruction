@@ -25,7 +25,8 @@
   if(contexts.has(start?.books))return contexts.get(start.books);
   const C=modules["campaign_player.cjs"],S=modules["strategic_campaign.cjs"],P=modules["tabletop_roster.cjs"],O=modules["evs_opening_v64a.cjs"];
   if(!C||!S||!P||!O||!start)throw Error("Incomplete game bundle");
-  const {ledger:name,prices}=start.books,ledger=JSON.parse(source(name)),refs=P.references(Object.fromEntries(Object.entries(prices).map(([table,file])=>[table,source(file)])));
+  const {ledger:name,prices,lists}=start.books;let ledger=JSON.parse(source(name)),refs=P.references(Object.fromEntries(Object.entries(prices).map(([table,file])=>[table,source(file)])));
+  if(lists)({ledger,refs}=modules["ledger_data.cjs"].make(ledger,refs,JSON.parse(source(lists))));
   const context={C,S,P,O,ledger,refs,source};contexts.set(start.books,context);return context;
  }
  const enter=(start,x)=>{current=start;return x};

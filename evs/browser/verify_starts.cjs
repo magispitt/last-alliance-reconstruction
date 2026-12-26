@@ -36,17 +36,17 @@ t("the shared map and a file of regions give the land: the same ground as 1693, 
  const O=E.module("./opening_data.cjs"),g=O.land(read,{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Harondor Men"}}),old=E.open("p02f-v9").state,by=new Map(old.hexes.map(h=>[h.id,h]));
  assert.equal(g.hexes.length,old.hexes.length);for(const h of g.hexes){assert.equal(h.terrain,by.get(h.id).terrain,h.id);assert.equal(h.owner===null,["water","outside"].includes(h.terrain),h.id)}
  assert.deepEqual(g.blocked,old.blocked);assert.ok(g.hexes.some(h=>h.owner==="Harondor Men"));assert.throws(()=>O.land(read,{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Mordor"}}),/unknown choice/)});
-// Two peoples of the 1693 books, with their numbers, on a made-up strip of nine hexes.
-const books=(...names)=>{const all=JSON.parse(E.context().source(STARTS[0].books.ledger)),factions=all.factions.filter(f=>names.includes(f.faction));return {...all,independent:[],factions,auditSum:Object.fromEntries(Object.keys(all.auditSum).map(k=>[k,factions.reduce((n,f)=>n+(f.audit[k]??0),0)]))}};
-t("an opening is a data file: land, towns, armies and the first war, with no code of its own",()=>{
- const L=books("Eregion","Mainland Númenóreans"),troops=f=>{const x=L.factions.find(y=>y.faction===f),out={};for(const g of Object.values(x.sourceGroups))out[g.id]=g.quantity;for(const a of [...x.specialAssets,...x.heroes])out[a.id]=(out[a.id]??0)+a.quantity;return out};
+// Two peoples on a made-up strip of nine hexes: one with its 1693 army, one with an army list of plain numbers.
+const lists={peoples:[{people:"Eregion",as1693:true},{people:"Mainland Númenóreans",troops:{num:1654,numa:763,fountain:127},engines:{avenger:12,treb:3}}]};
+t("an opening is a data file: army lists, land, towns, armies and the first war, with no code of its own",()=>{
+ const L=E.module("./ledger_data.cjs").make(E.context().ledger,E.context().refs,lists).ledger,troops=f=>{const x=L.factions.find(y=>y.faction===f),out={};for(const g of Object.values(x.sourceGroups))out[g.id]=g.quantity;for(const a of [...x.specialAssets,...x.heroes])out[a.id]=(out[a.id]??0)+a.quantity;return out};
  const half=(o,k)=>Object.fromEntries(Object.entries(o).map(([id,n])=>[id,k?n-Math.floor(n/3):Math.floor(n/3)]).filter(([,n])=>n)),cut=(owner,hexes,extra)=>[0,1].flatMap(k=>{let left=half(troops(owner),k);const out=[];while(Object.values(left).some(n=>n)){let room=4000;const take={};for(const id in left){const n=Math.min(left[id],room);if(n)take[id]=n;left[id]-=n;room-=n}out.push({id:owner+"-"+k+"-"+out.length,owner,hex:hexes[k],troops:take,...(k?{}:extra)})}return out});
  const hexes=[0,1,2,3,4,5,6,7,8].map(q=>({id:q+",0",q,r:0,terrain:q===4?"forest":"open",owner:q<4?"Eregion":"Mainland Númenóreans"}));
  const data={assumption:"Check of an opening made from data; not a reconstruction",calendarStart:{year:2997,month:3,era:"S.A."},grades:"one-grade-2026-12-23",slotCap:10000,hexes,
   towns:[{id:"west",name:"West",owner:"Eregion",hex:"0,0",fort:1,production:900000},{id:"west-camp",owner:"Eregion",hex:"2,0"},{id:"east",name:"East",owner:"Mainland Númenóreans",hex:"8,0",production:90000},{id:"east-camp",owner:"Mainland Númenóreans",hex:"6,0"}],
   armies:[...cut("Eregion",["0,0","2,0"],{garrison:true}),...cut("Mainland Númenóreans",["8,0","6,0"])],relations:[{a:"Eregion",b:"Mainland Númenóreans",kind:"hostile"}]};
- root.EVSData("check-ledger",JSON.stringify(L));root.EVSData("check-opening",JSON.stringify(data));
- STARTS.push({year:2997,hidden:true,title:"A check",age:"Second Age",intro:"",books:{...STARTS[0].books,ledger:"check-ledger"},openings:[{id:"data-v1",data:"check-opening",label:"Check"}],anchors:[]});
+ root.EVSData("check-lists",JSON.stringify(lists));root.EVSData("check-opening",JSON.stringify(data));
+ STARTS.push({year:2997,hidden:true,title:"A check",age:"Second Age",intro:"",books:{...STARTS[0].books,lists:"check-lists"},openings:[{id:"data-v1",data:"check-opening",label:"Check"}],anchors:[]});
  let x=E.open("data-v1"),s=x.state;const count=(f,p)=>s.roster.lots.filter(l=>l.owner===f&&p(l)).reduce((n,l)=>n+l.quantity,0),C=new Map(s.roster.cohorts.map(c=>[c.id,c]));
  for(const f of L.factions){assert.equal(count(f.faction,l=>C.get(l.cohortId).domain==="personnel"),f.audit.grossPeople);assert.ok(count(f.faction,l=>l.place==="site:west"&&l.status==="ready")||f.faction!=="Eregion")}
  for(const g of s.groups){const lots=s.roster.lots.filter(l=>l.place==="group:"+g.id),n=k=>lots.filter(l=>k(C.get(l.cohortId))).reduce((a,l)=>a+l.quantity,0);
