@@ -35,7 +35,7 @@ function deployment(cohorts,armies,rest){
  for(const f of new Set(cohorts.filter(c=>!c.conditional).map(c=>c.faction))){
   const mine=cohorts.filter(c=>c.faction===f&&!c.conditional),at=armies.map((a,i)=>[a,parts[i]]).filter(([a])=>a.owner===f);
   for(const id of new Set(at.flatMap(([a])=>Object.keys(a.troops)))){
-   const own=mine.filter(c=>(c.mountProfile??c.profile)===id),here=at.filter(([a])=>a.troops[id]),want=here.map(([a])=>a.troops[id]);
+   const own=mine.filter(c=>(c.mountProfile??c.profile)===id||id==="mum"&&c.profile==="mumcrew"),here=at.filter(([a])=>a.troops[id]),want=here.map(([a])=>a.troops[id]);
    const men=own.filter(c=>["ordinary","embedded","magic","hero"].includes(c.kind)).sort((a,b)=>a.quantity-b.quantity),things=own.filter(c=>c.domain!=="personnel"&&c.kind!=="pairedMount"),main=men.length?men:things,have=sum(main,c=>c.quantity);
    ok(have,f+" has no "+id);ok(sum(want)===have,f+" has "+have+" "+id+", but its armies hold "+sum(want));
    const room=[...want];for(const c of main)place(c,shares(c.quantity,room).map((n,i)=>{room[i]-=n;return [here[i][1],n]}));
