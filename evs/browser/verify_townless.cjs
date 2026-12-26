@@ -1,0 +1,42 @@
+"use strict";
+// A people with no town left, and a beaten army with nowhere to fall back (owner 2026-12-23, every faction).
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js","campaign_play.js","report_text.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,P=root.EVSPlay,S=E.context().S,C=root.EVSCommand;let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const o=(w,e)=>E.order(w,{evidence:"regression",reason:"regression",...e});
+let base=E.open("p02f-v5");const F="Iron Hills",FOE="Iron Hills Orcs",ALLY="Northern Longbeards";
+base=o(base,{kind:"relation",a:F,b:FOE,relation:"hostile"});
+const st=base.state,army=st.groups.find(g=>g.owner===F),foe=st.groups.find(g=>g.owner===FOE),town=st.sites.find(d=>d.owner===F&&d.production>0);
+const at=(w,m)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>m[g.id]?{...g,hex:m[g.id]}:g)}});
+const lots=(w,id)=>w.state.roster.lots.filter(l=>l.place==="group:"+id);
+// The Orcs take the only town of the Iron Hills while its army is away (fixture moves, never saved).
+const away=st.groups.find(g=>g.owner===ALLY).hex;
+const gone=o(at(base,{[foe.id]:town.hex,[army.id]:away}),{kind:"capture-site",group:foe.id,site:town.id});
+t("joining an ally needs a people with no town and an ally that holds one",()=>{assert.equal(S.townless(base.state,F),false);assert.throws(()=>o(base,{kind:"join-ally",group:army.id,ally:ALLY}));
+ assert.equal(S.townless(gone.state,F),true);if(S.relation(gone.state,F,ALLY)!=="allied")assert.throws(()=>o(gone,{kind:"join-ally",group:army.id,ally:ALLY}),/only an army/);const w=o(o(gone,{kind:"relation",a:F,b:ALLY,relation:"allied"}),{kind:"join-ally",group:army.id,ally:ALLY});assert.equal(w.state.groups.find(g=>g.id===army.id).command,ALLY)});
+t("the armies come back when one of their towns is freed",()=>{let w=o(o(gone,{kind:"relation",a:F,b:ALLY,relation:"allied"}),{kind:"join-ally",group:army.id,ally:ALLY});
+ const freer=w.state.groups.find(g=>g.owner===ALLY);w=o(w,{kind:"relation",a:ALLY,b:FOE,relation:"hostile"});w=at(w,{[freer.id]:town.hex,...Object.fromEntries(w.state.groups.filter(g=>g.hex===town.hex&&g.id!==freer.id).map(g=>[g.id,"150,-40"]))});
+ w=o(w,{kind:"capture-site",group:freer.id,site:town.id,returnTo:F});assert.equal(w.state.sites.find(d=>d.id===town.id).owner,F);assert.equal(w.state.groups.find(g=>g.id===army.id).command,undefined)});
+t("an army of a people with no town can surrender; its soldiers become prisoners and nothing is lost",()=>{const w=o(at(gone,{[army.id]:town.hex}),{kind:"capitulate",group:army.id,to:foe.id});assert.equal(w.state.groups.some(g=>g.id===army.id),false);
+ const caught=w.state.roster.lots.filter(l=>l.place==="group:"+foe.id&&l.status==="captured"&&l.owner===F);assert.ok(caught.length);assert.throws(()=>o(base,{kind:"capitulate",group:army.id,to:foe.id}),/surrenders to an enemy army/)});
+const fear=foe.hex;const cornered=o(at(base,{[army.id]:fear,[foe.id]:fear}),{kind:"relation",a:F,b:FOE,relation:"hostile"});
+t("a beaten army slips away to the nearest place of its own, losing some on the way, the rest scattered",()=>{const g=cornered.state.groups.find(g=>g.id===army.id),d=P.refuge(cornered,g);assert.ok(d,"a refuge in reach");
+ const w=o(cornered,{kind:"scatter",group:army.id,to:d.hex}),h=w.state.groups.find(x=>x.id===army.id),hexes=C.distance(fear,d.hex),men=k=>lots(w,army.id).filter(l=>l.status===k).reduce((a,l)=>a+l.quantity,0);
+ assert.equal(h.hex,d.hex);assert.equal(men("ready"),0);assert.ok(men("regrouping")>0);const before=lots(cornered,army.id).filter(l=>S.context?1:1).reduce((a,l)=>a,0);
+ const lost=w.state.roster.lots.filter(l=>l.owner===F&&l.status==="missing").reduce((a,l)=>a+l.quantity,0)-cornered.state.roster.lots.filter(l=>l.owner===F&&l.status==="missing").reduce((a,l)=>a+l.quantity,0);
+ const share=lost/(lost+men("regrouping")+men("wounded"));assert.ok(Math.abs(share-Math.min(1,0.1*hexes*19.312/100))<0.02,"loss "+share+" over "+hexes+" hexes")});
+t("with no place in reach it surrenders to the army that beat it",()=>{const far={...cornered,state:{...cornered.state,rules:{...cornered.state.rules,movement:0}}};assert.equal(P.refuge(far,far.state.groups.find(g=>g.id===army.id)),null);
+ const f=P.flee(far,far.state.groups.find(g=>g.id===army.id),"Regression: cornered");assert.match(f.text,/surrenders to Iron Hills Orcs/);assert.equal(f.next.state.groups.some(g=>g.id===army.id),false)});
+t("sending a cornered army back no longer needs a ruling: far from home, it is taken prisoner",()=>{const M="p02b-home-27-001",Li="p02b-home-20-001",x=start2=>start2;
+ const w0=E.open("p02f-v5"),met=P.settleEncounter(at(w0,{[M]:"90,20",[Li]:"90,20"}),"90,20",{override:{id:"pitched-battle"},reason:"Both sides fight"}).next;
+ const side=P.encounter(met,"90,20").sides.findIndex(x=>x.owners.includes("Lindon"));const r=P.settleEncounter(met,"90,20",{override:{id:"no-battle"},reason:"Cornered check",back:side});
+ assert.match(r.summary,/surrenders to Mordor|slip away/);assert.equal(r.next.state.groups.some(g=>g.id===Li&&g.hex==="90,20"),false)});
+// Factions on suggested orders act by themselves each month; a side the player runs is only told.
+const alone=s0=>{let w=s0;for(const r of w.state.relations.filter(r=>[r.a,r.b].includes(F)&&r.kind==="allied"))w=o(w,{kind:"relation",a:r.a,b:r.b,relation:"neutral"});return w};
+t("on suggested orders it joins its ally",()=>{const w=o(gone,{kind:"relation",a:F,b:ALLY,relation:"allied"}),h=P.homeless(w,base,f=>f===F);assert.match(h.text.join(" "),/join Northern Longbeards/);assert.equal(h.next.state.groups.find(g=>g.id===army.id).command,ALLY);
+ const told=P.homeless(w,base,()=>false);assert.match(told.text.join(" "),/can join Northern Longbeards/);assert.equal(told.next,w)});
+t("with no ally it tries to retake its town, then surrenders when food runs low",()=>{const w=alone(gone);let h=P.homeless(w,base,f=>f===F);assert.match(h.text.join(" "),/try to retake home-15/);assert.ok(C.data(h.next).operations.some(x=>x.name==="Last stand: home-15"));
+ const had=h.next.state.groups.find(g=>g.id===army.id).stock,hungry={...h.next,state:{...h.next.state,food:{...h.next.state.food,discarded:h.next.state.food.discarded+had},groups:h.next.state.groups.map(g=>g.id===army.id?{...g,stock:0}:g)}};const r=P.homeless(hungry,base,f=>f===F);assert.match(r.text.join(" "),/surrenders to Iron Hills Orcs before it starves/);assert.equal(r.next.state.groups.some(g=>g.id===army.id),false)});
+t("the report names the people, the army and the town in plain words",()=>{const M=root.EVSMapModel.make(gone.state?gone:base,S);
+ for(const w of [o(gone,{kind:"relation",a:F,b:ALLY,relation:"allied"}),alone(gone)]){const h=P.homeless(w,base,f=>f===F),text=root.EVSReport.run(w,{next:h.next,months:0,monthly:[],event:{kind:"townless",text:h.text.join(" ")},to:"January"},M);assert.match(text,/^Iron Hills hold no town/);assert.doesNotMatch(text,/home-15|p02b|Order carried out/)}});
+console.log(n+" townless and cornered checks passed");

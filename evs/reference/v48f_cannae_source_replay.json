@@ -1,0 +1,873 @@
+{
+  "status": "Full published four-turn example, compatible reconstructed omissions; not terminal battle",
+  "source": "Lost Battles pp77–86, Figs3–6; earlier Fig33 fixture",
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "71e159299731bcb0443c44a37d6f5117d61b858d",
+    "manual_session.cjs": "28ffa3002f0d18f466bd13c6958da08082beadcb",
+    "scenario_isolation_tests.cjs": "40ae6c5012d18ceb2a5ebc96a989dbeb5d8ea3ec",
+    "cannae_source_replay.cjs": "bf7e7047ccde2a61470703953b14ba2c44a5f600"
+  },
+  "checks": [
+    "Printed initial FV 70/84",
+    "p78 Roman 11 commands",
+    "p79 combined exemptions pay double move",
+    "p79 group costs two",
+    "p79 three skirmishers cost three",
+    "p79 all 18 Romans deployed, all commands spent",
+    "p79 Punic 12 commands",
+    "p80 Numidians use four exemptions",
+    "p80 Spanish cavalry use two exemptions",
+    "p80 nine commands remain",
+    "p80 18 Punic deployed, zero commands",
+    "p81 source deployment next turn",
+    "p81 11 Roman commands",
+    "p81 one ordinary command after Varro exemption",
+    "p81 sum 7, adjusted 9, all-out one hit",
+    "p81 both lead skirmishers spent",
+    "p81 seven ordinary commands remain",
+    "p81 three commands remain",
+    "p82 two ordinary commands remain",
+    "p82 Roman right cavalry hits Celtic lead",
+    "p82 spent LI no longer leads Roman centre",
+    "p82 Punic ten commands",
+    "p82 Hasdrubal double bonus and second horse all-out",
+    "p82 Roman horse shattered and three Punic horse advance",
+    "p82 seven commands remain",
+    "p82 three commands remain after infantry moves",
+    "p82 Numidian first misses, second half-weight all-out",
+    "p82 Varro failed rally and became lead",
+    "p83 Carthage reverses turn with thirteen commands",
+    "p83 Hasdrubal pays two veteran double moves",
+    "p83 ten commands remain",
+    "p83 left centre screened double hit, compulsory spent LI lead ",
+    "p83 six commands remaining",
+    "p83 right centre spends all six commands",
+    "p83 right centre two Roman units spent, Punic LI all-out",
+    "p83 Hannibal exemptions fund activation and first two attacks",
+    "p83 centre Roman LI stays out of lead",
+    "p84 Roman twelve commands",
+    "p84 both Roman cavalry bonuses miss Numidians",
+    "p84 one hit on Punic right centre",
+    "p84 encircled right centre three attacks, no hits",
+    "p84 Roman centre first all-out and same Punic HI shattered",
+    "p84 Punic morale one; skirmishers survive",
+    "p84 turn three complete",
+    "p83/Fig5 Spanish horse in central rear, Celtic horse in right rear",
+    "p84 Punic eleven commands",
+    "p84 spent Spanish horse behind Varro",
+    "p84-85 Numidians shatter Varro guard and rout other horse",
+    "p85 Roman levy left centre survives first morale",
+    "p85 Hasdrubal normal move on exemption",
+    "p85 Punic left centre one hit and compulsory Roman skirmisher",
+    "p85 Punic right centre one hit and compulsory Roman skirmisher",
+    "p85 exposed levy shattered and other levy routs",
+    "p85 Celtic attacks cost two commands",
+    "p85 Punic centre retirement uses five commands",
+    "p85 Romans seven commands",
+    "p85 Roman left centre costs four",
+    "p85 Roman right centre one hit, two commands",
+    "p85 four fresh legions advance, three spent units hold own key zone",
+    "p86 published interim score 59/44"
+  ],
+  "activationCount": 55,
+  "individualAttacks": 46,
+  "score": [
+    59,
+    44
+  ],
+  "verification": {
+    "nativeSuite": 276,
+    "isolation": 4,
+    "total": 280,
+    "execution": "Two JavaScript runtime batches, no CI"
+  },
+  "romanThree": {
+    "turn": 4,
+    "side": 0,
+    "commands": 0,
+    "units": [
+      [
+        "R-leg-1",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-2",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-3",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-4",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-5",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-6",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-7",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-8",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-9",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-10",
+        8,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-11",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-12",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-sk-1",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-lev-1",
+        6,
+        2,
+        "spent"
+      ],
+      [
+        "R-lev-2",
+        8,
+        2,
+        "spent"
+      ],
+      [
+        "R-horse-1",
+        5,
+        2,
+        "shattered"
+      ],
+      [
+        "R-horse-2",
+        9,
+        2,
+        "fresh"
+      ],
+      [
+        "R-horse-3",
+        9,
+        2,
+        "spent"
+      ],
+      [
+        "C-vhi-1",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-2",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-3",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-4",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-1",
+        12,
+        0,
+        "shattered"
+      ],
+      [
+        "C-hi-2",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-3",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-4",
+        12,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-5",
+        12,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-6",
+        13,
+        0,
+        "spent"
+      ],
+      [
+        "C-li-1",
+        12,
+        0,
+        "spent"
+      ],
+      [
+        "C-li-2",
+        13,
+        0,
+        "spent"
+      ],
+      [
+        "C-vhc-1",
+        2,
+        1,
+        "fresh"
+      ],
+      [
+        "C-vhc-2",
+        2,
+        1,
+        "spent"
+      ],
+      [
+        "C-hc-1",
+        1,
+        2,
+        "spent"
+      ],
+      [
+        "C-hc-2",
+        5,
+        1,
+        "fresh"
+      ],
+      [
+        "C-lc-1",
+        14,
+        0,
+        "fresh"
+      ],
+      [
+        "C-lc-2",
+        14,
+        0,
+        "spent"
+      ]
+    ],
+    "generals": [
+      [
+        "Paullus",
+        "active",
+        0,
+        0
+      ],
+      [
+        "Varro",
+        "active",
+        0,
+        0
+      ],
+      [
+        "Hannibal",
+        "active",
+        2,
+        0
+      ],
+      [
+        "Hasdrubal",
+        "active",
+        0,
+        2
+      ]
+    ],
+    "leads": {
+      "1": "C-hc-1",
+      "2": "C-vhc-1",
+      "5": "C-hc-2",
+      "6": "R-leg-1",
+      "7": "R-leg-6",
+      "8": "R-leg-11",
+      "9": "R-horse-2",
+      "11": "C-hi-2",
+      "12": "C-hi-4",
+      "13": "C-vhi-3",
+      "14": "C-lc-1"
+    }
+  },
+  "punicFour": {
+    "turn": 4,
+    "side": 1,
+    "commands": 0,
+    "units": [
+      [
+        "R-leg-1",
+        6,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-2",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-3",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-4",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-5",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-6",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-7",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-8",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-9",
+        7,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-10",
+        8,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-11",
+        8,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-12",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-sk-1",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-lev-1",
+        6,
+        2,
+        "shattered"
+      ],
+      [
+        "R-lev-2",
+        8,
+        2,
+        "routed"
+      ],
+      [
+        "R-horse-1",
+        5,
+        2,
+        "shattered"
+      ],
+      [
+        "R-horse-2",
+        9,
+        2,
+        "shattered"
+      ],
+      [
+        "R-horse-3",
+        9,
+        2,
+        "routed"
+      ],
+      [
+        "C-vhi-1",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-2",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-3",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-4",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-1",
+        12,
+        0,
+        "shattered"
+      ],
+      [
+        "C-hi-2",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-3",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-4",
+        17,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-5",
+        17,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-6",
+        13,
+        0,
+        "spent"
+      ],
+      [
+        "C-li-1",
+        17,
+        0,
+        "spent"
+      ],
+      [
+        "C-li-2",
+        13,
+        0,
+        "spent"
+      ],
+      [
+        "C-vhc-1",
+        3,
+        2,
+        "fresh"
+      ],
+      [
+        "C-vhc-2",
+        4,
+        2,
+        "spent"
+      ],
+      [
+        "C-hc-1",
+        1,
+        2,
+        "spent"
+      ],
+      [
+        "C-hc-2",
+        5,
+        1,
+        "fresh"
+      ],
+      [
+        "C-lc-1",
+        9,
+        0,
+        "spent"
+      ],
+      [
+        "C-lc-2",
+        9,
+        0,
+        "spent"
+      ]
+    ],
+    "generals": [
+      [
+        "Paullus",
+        "active",
+        0,
+        0
+      ],
+      [
+        "Varro",
+        "lost",
+        0,
+        0
+      ],
+      [
+        "Hannibal",
+        "active",
+        0,
+        4
+      ],
+      [
+        "Hasdrubal",
+        "active",
+        0,
+        2
+      ]
+    ],
+    "leads": {
+      "1": "C-hc-1",
+      "3": "C-vhc-1",
+      "4": "C-vhc-2",
+      "5": "C-hc-2",
+      "6": "R-leg-2",
+      "7": "R-leg-6",
+      "8": "R-leg-12",
+      "9": "C-lc-1",
+      "11": "C-hi-2",
+      "13": "C-vhi-3",
+      "17": "C-hi-4"
+    }
+  },
+  "romanFour": {
+    "turn": 5,
+    "side": 0,
+    "commands": 0,
+    "units": [
+      [
+        "R-leg-1",
+        6,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-2",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-3",
+        6,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-4",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-5",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-6",
+        12,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-7",
+        12,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-8",
+        12,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-9",
+        12,
+        2,
+        "fresh"
+      ],
+      [
+        "R-leg-10",
+        8,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-11",
+        8,
+        2,
+        "spent"
+      ],
+      [
+        "R-leg-12",
+        8,
+        2,
+        "fresh"
+      ],
+      [
+        "R-sk-1",
+        7,
+        2,
+        "spent"
+      ],
+      [
+        "R-lev-1",
+        6,
+        2,
+        "shattered"
+      ],
+      [
+        "R-lev-2",
+        8,
+        2,
+        "routed"
+      ],
+      [
+        "R-horse-1",
+        5,
+        2,
+        "shattered"
+      ],
+      [
+        "R-horse-2",
+        9,
+        2,
+        "shattered"
+      ],
+      [
+        "R-horse-3",
+        9,
+        2,
+        "routed"
+      ],
+      [
+        "C-vhi-1",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-2",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-3",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-vhi-4",
+        13,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-1",
+        12,
+        0,
+        "shattered"
+      ],
+      [
+        "C-hi-2",
+        11,
+        0,
+        "spent"
+      ],
+      [
+        "C-hi-3",
+        11,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-4",
+        17,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-5",
+        17,
+        0,
+        "fresh"
+      ],
+      [
+        "C-hi-6",
+        13,
+        0,
+        "spent"
+      ],
+      [
+        "C-li-1",
+        17,
+        0,
+        "spent"
+      ],
+      [
+        "C-li-2",
+        13,
+        0,
+        "spent"
+      ],
+      [
+        "C-vhc-1",
+        3,
+        2,
+        "fresh"
+      ],
+      [
+        "C-vhc-2",
+        4,
+        2,
+        "spent"
+      ],
+      [
+        "C-hc-1",
+        1,
+        2,
+        "spent"
+      ],
+      [
+        "C-hc-2",
+        5,
+        1,
+        "fresh"
+      ],
+      [
+        "C-lc-1",
+        9,
+        0,
+        "spent"
+      ],
+      [
+        "C-lc-2",
+        9,
+        0,
+        "spent"
+      ]
+    ],
+    "generals": [
+      [
+        "Paullus",
+        "active",
+        0,
+        1
+      ],
+      [
+        "Varro",
+        "lost",
+        0,
+        0
+      ],
+      [
+        "Hannibal",
+        "active",
+        0,
+        4
+      ],
+      [
+        "Hasdrubal",
+        "active",
+        0,
+        2
+      ]
+    ],
+    "leads": {
+      "1": "C-hc-1",
+      "3": "C-vhc-1",
+      "4": "C-vhc-2",
+      "5": "C-hc-2",
+      "6": "R-leg-2",
+      "7": "R-leg-4",
+      "8": "R-leg-12",
+      "9": "C-lc-1",
+      "11": "C-vhi-1",
+      "12": "R-leg-6",
+      "13": "C-vhi-3",
+      "17": "C-hi-4"
+    }
+  }
+}

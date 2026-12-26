@@ -1,0 +1,70 @@
+name: EVS v78a coalition acceptance and performance
+on:
+  push:
+    paths:
+      - 'evs/benchmarks/benchmark_v78a_coalition.cjs'
+      - '.github/workflows/evs-v78a-coalition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact archived blobs and extract inputs
+        run: |
+          set -euo pipefail
+          check() { test "$(git hash-object "$1")" = "$2"; }
+          check evs/runs/checkpoints/EVS-v75a-deployment-turn102-checkpoint.zip 75c85ba5ca53acf3ad8bab4bad6f986c73e65816
+          check evs/runs/checkpoints/EVS-v75a-deployment-turn107-complete.zip 5dad25310886b63570f5b91c2d9bc05232aa72e8
+          check evs/releases/EVS-v75a-offline.zip 43454fc2a82d32762b9dec5e8c38e0d1362790ba
+          check evs/releases/EVS-v77a-offline.zip 0d810425fa82c0ca568350cc9ae3744b7b412a59
+          check evs/releases/EVS-v78a-offline.zip 8400d1665ff71ba5c702f0a3477b1d825938f198
+          for v in v75a v77a v78a; do unzip -q "evs/releases/EVS-$v-offline.zip" -d "$RUNNER_TEMP/$v"; done
+          unzip -q evs/runs/checkpoints/EVS-v75a-deployment-turn102-checkpoint.zip -d "$RUNNER_TEMP/turn102"
+          unzip -q evs/runs/checkpoints/EVS-v75a-deployment-turn107-complete.zip -d "$RUNNER_TEMP/turn107"
+          ls "$RUNNER_TEMP/turn102" "$RUNNER_TEMP/turn107"
+          sha256sum "$RUNNER_TEMP/turn102/deploy80-paid-turn102-save.json" "$RUNNER_TEMP/turn102/deployment-scenario.json" "$RUNNER_TEMP/turn107/deploy81-next-save.json"
+      - name: v75a original full coalition comparison
+        run: node evs/benchmarks/benchmark_v78a_coalition.cjs "$RUNNER_TEMP/v75a" "$RUNNER_TEMP/turn102/deploy80-paid-turn102-save.json" "$RUNNER_TEMP/turn102/deployment-scenario.json" "$RUNNER_TEMP/turn107/deploy81-next-save.json" "$RUNNER_TEMP/v75a-coalition.json" legacy 5
+      - name: v77a optimized engine same checkpoint and budget
+        run: node evs/benchmarks/benchmark_v78a_coalition.cjs "$RUNNER_TEMP/v77a" "$RUNNER_TEMP/turn102/deploy80-paid-turn102-save.json" "$RUNNER_TEMP/turn102/deployment-scenario.json" "$RUNNER_TEMP/turn107/deploy81-next-save.json" "$RUNNER_TEMP/v77a-coalition.json" legacy 5
+      - name: v78a player workflow same checkpoint and budget with save replay
+        run: node --max-old-space-size=6144 evs/benchmarks/benchmark_v78a_coalition.cjs "$RUNNER_TEMP/v78a" "$RUNNER_TEMP/turn102/deploy80-paid-turn102-save.json" "$RUNNER_TEMP/turn102/deployment-scenario.json" "$RUNNER_TEMP/turn107/deploy81-next-save.json" "$RUNNER_TEMP/v78a-coalition.json" player 5 reload
+      - name: Summarize same-runner comparison
+        run: |
+          node -e 'const fs=require("node:fs"),p=process.env.RUNNER_TEMP,rs=["v75a","v77a","v78a"].map(v=>JSON.parse(fs.readFileSync(`${p}/${v}-coalition.json`,"utf8"))); console.log("COMPARISON "+JSON.stringify(rs.map(r=>({version:r.version,mode:r.mode,wallSeconds:r.wallSeconds,plannerSeconds:r.plannerSeconds,orders:r.totalPhysicalOrders,passes:r.totalPasses,previews:r.totalPreviews,fullArrivals:r.fullArrivals,months:r.paidMonths,stock:r.final.stock,comparison:r.referenceComparison,coldReplay:r.replayColdSeconds,warmReplay:r.replayWarmSeconds}))));'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v78a-coalition-matched-results
+          path: ${{ runner.temp }}/*-coalition.json
+  default-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact archive and v78a offline release
+        run: |
+          set -euo pipefail
+          test "$(git hash-object evs/runs/checkpoints/EVS-v75a-deployment-turn102-checkpoint.zip)" = 75c85ba5ca53acf3ad8bab4bad6f986c73e65816
+          test "$(git hash-object evs/runs/checkpoints/EVS-v75a-deployment-turn107-complete.zip)" = 5dad25310886b63570f5b91c2d9bc05232aa72e8
+          test "$(git hash-object evs/releases/EVS-v78a-offline.zip)" = 8400d1665ff71ba5c702f0a3477b1d825938f198
+          unzip -q evs/releases/EVS-v78a-offline.zip -d "$RUNNER_TEMP/v78a"
+          unzip -q evs/runs/checkpoints/EVS-v75a-deployment-turn102-checkpoint.zip -d "$RUNNER_TEMP/turn102"
+          unzip -q evs/runs/checkpoints/EVS-v75a-deployment-turn107-complete.zip -d "$RUNNER_TEMP/turn107"
+      - name: One complete paid month with actual default player budget
+        run: node evs/benchmarks/benchmark_v78a_coalition.cjs "$RUNNER_TEMP/v78a" "$RUNNER_TEMP/turn102/deploy80-paid-turn102-save.json" "$RUNNER_TEMP/turn102/deployment-scenario.json" "$RUNNER_TEMP/turn107/deploy81-next-save.json" "$RUNNER_TEMP/v78a-default.json" default 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v78a-coalition-default-preview-result
+          path: ${{ runner.temp }}/v78a-default.json

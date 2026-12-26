@@ -1,0 +1,15 @@
+{
+  "version": "v83r",
+  "entries": 44,
+  "bytes": 4254789,
+  "crc32": "43d8fea9",
+  "sha256": "78e16c58158cc862e47c3afca8f7e89a455feef4a9db495a795e614a1f49b662",
+  "sourceCommit": "125bccaa214e4cfe4bdb0347140fa10893cc242a",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83r-offline.zip 125bccaa214e4cfe4bdb0347140fa10893cc242a",
+  "changes": "Lost Battles on your own table has a setup sheet and short loss entry, battle records and armies show what a battle changed, a hand-entered Lost Battles win frees prisoners (PR 207); suggested orders no longer scatter armies far from the war (PR 204), and hungry armies go to the nearest place that may feed them (PR 208); a war names its own books and opening data, no change to play (PRs 205, 206)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83q save opens and plays on"
+  }
+}

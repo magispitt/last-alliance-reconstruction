@@ -1,0 +1,104 @@
+{
+  "status": "Synthetic terminal-state accounting and verification, not battle results",
+  "sourceBlobs": {
+    "native_core.cjs": "40ee0cc1ba51abfd4492050f893f3646fc7ef6cb",
+    "native_board.cjs": "562175c89a50af2df5a1ea31128a1748f83a6f5a",
+    "native_game.cjs": "825a9402df834f1fce8f45abb9dacfcb44373d92",
+    "historical_fixtures.cjs": "c8be153cc73f888039153afbaceb7c188ba3b166",
+    "historical_holdouts.cjs": "bae11891467a7172b9ee8a67570b933c4ee8970f",
+    "campaign_outcome.cjs": "e7ab797a3d2342d0c999cae4f1371364114ba82e",
+    "historical_pilot.cjs": "175173e28656d95391fd3c4b12848a15f6e939c5",
+    "historical_casualty_calibration.cjs": "3e9b6552c2d04dd509033673d969d8c6af3bd1dd"
+  },
+  "checks": [
+    "400 sample runs exactly reproduced",
+    "shattered fatality rate at least ten times spent",
+    "holdout scenarios cannot alter fit",
+    "personnel conserved, pursuit 0",
+    "personnel conserved, pursuit 1",
+    "personnel conserved, pursuit 2",
+    "greater pursuit increases fatalities on exposed side",
+    "pursuit does not change other side",
+    "no default wounds or missing assumptions"
+  ],
+  "forecasts": [
+    {
+      "pursuitBySide": [
+        1,
+        0
+      ],
+      "pursuitShare": {
+        "routed": 0.5,
+        "shattered": 0.5
+      },
+      "totals": [
+        {
+          "side": 0,
+          "representedPeople": 89692,
+          "estimatedFatalities": 602,
+          "survivorsUnresolved": 89090
+        },
+        {
+          "side": 1,
+          "representedPeople": 186336,
+          "estimatedFatalities": 10823,
+          "survivorsUnresolved": 175513
+        }
+      ]
+    },
+    {
+      "pursuitBySide": [
+        1,
+        1
+      ],
+      "pursuitShare": {
+        "routed": 0.5,
+        "shattered": 0.5
+      },
+      "totals": [
+        {
+          "side": 0,
+          "representedPeople": 89692,
+          "estimatedFatalities": 602,
+          "survivorsUnresolved": 89090
+        },
+        {
+          "side": 1,
+          "representedPeople": 186336,
+          "estimatedFatalities": 21334,
+          "survivorsUnresolved": 165002
+        }
+      ]
+    },
+    {
+      "pursuitBySide": [
+        1,
+        2
+      ],
+      "pursuitShare": {
+        "routed": 0.5,
+        "shattered": 0.5
+      },
+      "totals": [
+        {
+          "side": 0,
+          "representedPeople": 89692,
+          "estimatedFatalities": 602,
+          "survivorsUnresolved": 89090
+        },
+        {
+          "side": 1,
+          "representedPeople": 186336,
+          "estimatedFatalities": 31845,
+          "survivorsUnresolved": 154491
+        }
+      ]
+    }
+  ],
+  "fixture": "Lindon vs Rhûn",
+  "notes": [
+    "Deaths estimated only; survivors include wounded, disabled, missing, captured and fit. No assumption about their distribution.",
+    "Pursuit factor and fraction exposed are uncalibrated; side-specific inputs must be justified by actual retreat/pursuit circumstances. Neutral pursuit=1 recovers fitted rates.",
+    "Named generals, mounts, vehicles, animals, and other attachments require separate fate tracking. No campaign state mutation."
+  ]
+}

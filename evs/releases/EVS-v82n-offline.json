@@ -1,0 +1,15 @@
+{
+  "version": "v82n",
+  "entries": 40,
+  "bytes": 3782742,
+  "crc32": "5f49b642",
+  "sha256": "0cdde364598c945d146ae8d63157da1594acfe3c816d1d04e4d1586ed698d45f",
+  "sourceCommit": "38a65df85fd0b4be863472665696e3cd77ea5a87",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82n-offline.zip 38a65df85fd0b4be863472665696e3cd77ea5a87",
+  "changes": "Approved suggestions that can no longer be carried out are dropped with a line in the report (PR 89)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82m save opens and plays on"
+  }
+}

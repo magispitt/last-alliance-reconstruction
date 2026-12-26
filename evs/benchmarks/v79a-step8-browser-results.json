@@ -1,0 +1,178 @@
+{
+  "source": "052847dceb9a8b77fc592be9b60297552b8f136c",
+  "smokeRun": 50185625824,
+  "smokeJob": 154769496795,
+  "smoke": {
+    "mode": "smoke",
+    "checks": [
+      "Local application boots in real Chromium",
+      "Historical opening and canvas visible",
+      "Historical opening includes actual map and armies",
+      "Player-facing batch choices available; Standard stays default",
+      "Historical army objective preview uses its physical location",
+      "Historical objective preserves exact group and roster state",
+      "Supply survey explicitly previews lawful construction",
+      "Export during preview preserves committed save bytes",
+      "Cancel is transactional",
+      "Supply workspace shows authorized capacity networks",
+      "Real month paid; constructed depot, actual freight and army arrival",
+      "Supplied campaign pays all rations",
+      "Strategic attack preview",
+      "First contact stops before month advance",
+      "Commit automatically opens battle desk",
+      "Unresolved hostile contact blocks further advancement",
+      "LB reservation is previewed",
+      "Native battle board rendered",
+      "Human command journaled in native battle",
+      "Battle resumes after actual import",
+      "Native engine plays to terminal state",
+      "Terminal tactical battle settles once in strategic campaign",
+      "Close, reopen, import and re-export byte-exactly",
+      "After explicit retreat and pause, campaign resumes paid-month preview",
+      "Campaign continues after battle settlement",
+      "SBG creates a reserved, source-priced tabletop roster",
+      "WotR creates a reserved, source-priced tabletop roster",
+      "No uncaught browser exceptions"
+    ],
+    "measurements": [
+      {
+        "scenario": "construction",
+        "seconds": 0.16416791700000613,
+        "summary": [
+          "Advance to turn 1",
+          "3 strategic order(s) in 1 planner pass(es)."
+        ]
+      },
+      {
+        "scenario": "construction",
+        "seconds": 0.1410275830000028,
+        "summary": [
+          "Advance to turn 2",
+          "4 strategic order(s) in 1 planner pass(es)."
+        ]
+      },
+      {
+        "scenario": "settled-roundtrip",
+        "seconds": 0.3749541529999988
+      }
+    ],
+    "errors": [],
+    "browser": "159.0.8154.58"
+  },
+  "budgetRun": 50185131022,
+  "budgetJob": 154767795375,
+  "budget": {
+    "mode": "budget",
+    "checks": [
+      "Local application boots in real Chromium",
+      "Budget 120 completes first month in player UI",
+      "Budget 120 pays all world rations",
+      "Budget 120 preserves roster and rules",
+      "Budget 120 food ledger reconciles",
+      "Budget 1000 completes first month in player UI",
+      "Budget 1000 pays all world rations",
+      "Budget 1000 preserves roster and rules",
+      "Budget 1000 food ledger reconciles",
+      "No uncaught browser exceptions"
+    ],
+    "measurements": [
+      {
+        "budget": 120,
+        "importSeconds": 16.874543455999998,
+        "previews": 8,
+        "previewSeconds": 26.020743571000004,
+        "maxPreviewSeconds": 5.6313276960000005,
+        "rows": [
+          {
+            "seconds": 1.7922072060000027,
+            "headline": [
+              "Logistics preview action limit; run another pass before advancing",
+              "320 strategic order(s) in 3 planner pass(es)."
+            ]
+          },
+          {
+            "seconds": 1.7083677729999982,
+            "headline": [
+              "Logistics preview action limit; run another pass before advancing",
+              "347 strategic order(s) in 3 planner pass(es)."
+            ]
+          },
+          {
+            "seconds": 5.6313276960000005,
+            "headline": [
+              "Logistics preview action limit; run another pass before advancing",
+              "354 strategic order(s) in 3 planner pass(es)."
+            ]
+          },
+          {
+            "seconds": 5.422424825999995,
+            "headline": [
+              "Logistics preview action limit; run another pass before advancing",
+              "360 strategic order(s) in 3 planner pass(es)."
+            ]
+          },
+          {
+            "seconds": 2.535834820000004,
+            "headline": [
+              "Logistics preview action limit; run another pass before advancing",
+              "355 strategic order(s) in 3 planner pass(es)."
+            ]
+          },
+          {
+            "seconds": 2.501342650999999,
+            "headline": [
+              "Logistics preview action limit; run another pass before advancing",
+              "351 strategic order(s) in 3 planner pass(es)."
+            ]
+          },
+          {
+            "seconds": 2.653110867000003,
+            "headline": [
+              "Logistics preview action limit; run another pass before advancing",
+              "357 strategic order(s) in 3 planner pass(es)."
+            ]
+          },
+          {
+            "seconds": 3.776127732000001,
+            "headline": [
+              "Advance to turn 103",
+              "192 strategic order(s) in 2 planner pass(es)."
+            ]
+          }
+        ],
+        "physicalOrders": 2635,
+        "stock": 49816061
+      },
+      {
+        "budget": 1000,
+        "importSeconds": 1.1337741960000058,
+        "previews": 2,
+        "previewSeconds": 12.622577325999998,
+        "maxPreviewSeconds": 9.322047393,
+        "rows": [
+          {
+            "seconds": 9.322047393,
+            "headline": [
+              "Logistics preview action limit; run another pass before advancing",
+              "2469 strategic order(s) in 3 planner pass(es)."
+            ]
+          },
+          {
+            "seconds": 3.300529932999998,
+            "headline": [
+              "Advance to turn 103",
+              "89 strategic order(s) in 1 planner pass(es)."
+            ]
+          }
+        ],
+        "physicalOrders": 2557,
+        "stock": 49794778
+      }
+    ],
+    "errors": [],
+    "browser": "159.0.8154.58"
+  },
+  "regressionRun": 50185131024,
+  "regressionPassed": 51,
+  "regressionFailed": 0
+}

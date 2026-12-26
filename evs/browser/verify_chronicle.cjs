@@ -1,0 +1,32 @@
+"use strict";
+// The chronicle tells only what the save records, a line or two a month. Small hand-made campaign, then the real opening.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","data-opening.js","war_report.js","chronicle.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const Ch=root.EVSChronicle,E=root.EVS;let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
+const names={realm:f=>f,place:h=>h,date:t=>"month "+t},site=(id,owner,production=0)=>({id,hex:id,owner,production}),sites=["c1","c2","c3","c4","c5"].map((id,i)=>site(id,"C",i));
+const rel=(a,b,kind)=>({a,b,kind}),row=(side,dead,wounded,domain="personnel")=>({side,domain,counts:{ready:9,dead,wounded,captured:0}});
+const base=()=>({turn:9,day:270,rules:{monthDays:30},genesis:{relations:[rel("A","C","hostile"),rel("B","C","neutral"),rel("A","B","allied")],sites,hexes:[{id:"h0",owner:"A"},{id:"h1",owner:"C"},{id:"h2",owner:"N"},{id:"h3",owner:"B"}]},sites,hexes:[],sieges:[],groups:[{id:"a1",owner:"A"},{id:"b1",owner:"B"}],engagements:[],events:[],roster:{cohorts:[{id:"A",domain:"personnel"}],battles:[],lots:[]}});
+const told=(s,f)=>{f(s);s.events.forEach((e,i)=>{e.id??="e"+i});return Object.fromEntries(Ch.tell(s,names).months.map(m=>[m.turn,m.text]))};
+const march=(turn,group,...traversed)=>({kind:"march",turn,group,traversed});
+const fight=(s,id,turn,won,...rows)=>{s.engagements.push({id,hex:"field "+id,status:"settled",field:won});s.roster.battles.push({id,manifest:{day:turn*30+12},sides:[["A","B"],["C"]],settlement:{components:rows}});s.events.push({kind:"settle",turn,battleId:id})};
+
+t("quiet months, passages and routine orders are left out",()=>{const s=base();s.events=[march(1,"a1","h0","h2"),{kind:"permission",turn:2,actor:"A",owner:"N",transit:true},{kind:"end-month",turn:3},{kind:"load",turn:4,group:"a1"}];
+ assert.deepEqual(told(s,()=>{}),{});assert.equal(Ch.tell(s,names).opening,"At war when the campaign began: A against C.")});
+t("the first march into an enemy's or an ally's land is told once, and again after a new war",()=>{const s=base();
+ s.events=[march(1,"a1","h0","h1"),march(2,"a1","h1"),march(2,"a1","h3"),{kind:"relation",turn:3,a:"A",b:"C",relation:"neutral"},march(4,"a1","h1"),{kind:"relation",turn:5,a:"A",b:"C",relation:"hostile"},march(6,"a1","h1")];
+ assert.deepEqual(told(s,()=>{}),{1:"A marched into the land of C.",2:"A sent an army to the land of B.",3:"A made peace with C.",5:"War began between A and C.",6:"A marched into the land of C."})});
+t("treaties: allies who join, alliances made and ended",()=>{const s=base(),deal=(turn,request,a,b,opponent,agreement=true)=>({kind:"diplomacy",action:"negotiate",turn,request,a,b,opponent,result:{agreement}});
+ s.events=[deal(1,"join-war","A","B","C"),deal(2,"alliance","A","N",null),{...deal(2,"truce","A","C",null,false)},deal(3,"truce","A","C"),deal(3,"truce","B","C"),{kind:"relation",turn:4,a:"A",b:"B",relation:"neutral"}];
+ assert.deepEqual(told(s,()=>{}),{1:"War began between B and C.",2:"A became allied with N.",3:"C made peace with A and B.",4:"The alliance between A and B ended."})});
+t("a battle gives the losses recorded that day, even after prisoners come home",()=>{const s=base();
+ assert.deepEqual(told(s,s=>{fight(s,"x",1,1,row(0,40,500),row(1,5,3),row(1,99,0,"creature"));fight(s,"y",2,null,row(0,0,1),row(1,1,0))}),{1:"C beat A and B at field x, losing 5 soldiers and costing them 40.",2:"A and B fought C at field y, losing nobody and costing them 1."})});
+t("captures are one sentence, the richest first, and a siege that ends in capture is not told twice",()=>{const s=base();s.sites=sites.map(d=>({...d,owner:"A"}));s.sieges=[{id:"z",site:"c5",attacker:"A"},{id:"y",site:"c4",attacker:"A"}];
+ assert.deepEqual(told(s,s=>{s.events=[{kind:"siege",turn:1,siege:"y",site:"c4",group:"a1"},{kind:"siege",turn:2,siege:"z",site:"c5",group:"a1"},...sites.map(d=>({kind:"capture-site",turn:2,site:d.id,group:"a1"}))]}),{1:"A laid siege to c4.",2:"A took c5, c4 and 3 other settlements from C."})});
+t("events are told in the order they happened, and a crowded month counts what it leaves out",()=>{const s=base();
+ const text=told(s,s=>{s.events.push(march(1,"a1","h1"));for(let i=0;i<6;i++)fight(s,"near the long ford of the river "+i,1,0,row(0,i,0),row(1,10*i,0))})[1];
+ assert.equal(text,"A and B beat C at field near the long ford of the river 4, losing 4 soldiers and costing them 40. A and B beat C at field near the long ford of the river 5, losing 5 soldiers and costing them 50. Also 4 battles and 1 march abroad.");assert.ok(text.length<290,text.length+" "+text)});
+t("prisoners who come home are told by people",()=>{const s=base();assert.deepEqual(told(s,s=>{s.events=[{kind:"repatriate",turn:7,moves:[{place:"group:b1",quantity:700},{place:"group:b1",quantity:500}]}]}),{7:"1,200 prisoners came home to B."})});
+t("prisoners freed when the side that held them was beaten are told by people",()=>{const s=base();assert.deepEqual(told(s,s=>{s.events=[{kind:"settle",battleId:"x",turn:7,freed:[{place:"group:b1",quantity:700},{place:"site:c1",quantity:1}]}]}),{7:"700 prisoners of B were freed. 1 prisoner of C was freed."})});
+t("the saved page is complete and escapes names",()=>{const p=Ch.page({title:"T",opening:"A & <B>",months:[{date:"May",text:"x"}]});assert.match(p,/A &amp; &lt;B&gt;/);assert.match(p,/<h2>May<\/h2><p>x<\/p>/);assert.match(Ch.page({title:"T",opening:"",months:[]}),/Nothing has happened yet/)});
+t("the real opening has its wars and no months, and telling changes nothing",()=>{const s=E.open("p02f-v4").state,before=JSON.stringify(s),c=Ch.tell(s,names);assert.equal(JSON.stringify(s),before);assert.deepEqual(c.months,[]);assert.match(c.opening,/Mordor against /)});
+console.log("PASS chronicle: "+n+" checks");

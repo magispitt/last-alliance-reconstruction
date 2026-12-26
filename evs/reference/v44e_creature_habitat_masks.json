@@ -1,0 +1,435 @@
+{
+  "source": "v44e_idraluna_terrain_screen.csv",
+  "coordinate_system": "original PNG pixels divided by 7, visually drawn from overview; not canonical boundaries; first polygon wins",
+  "polygons": {
+    "grey": [
+      [
+        505,
+        79
+      ],
+      [
+        655,
+        77
+      ],
+      [
+        710,
+        78
+      ],
+      [
+        801,
+        90
+      ],
+      [
+        802,
+        147
+      ],
+      [
+        747,
+        152
+      ],
+      [
+        675,
+        146
+      ],
+      [
+        609,
+        139
+      ],
+      [
+        505,
+        146
+      ]
+    ],
+    "misty": [
+      [
+        470,
+        98
+      ],
+      [
+        504,
+        106
+      ],
+      [
+        525,
+        144
+      ],
+      [
+        560,
+        177
+      ],
+      [
+        575,
+        238
+      ],
+      [
+        556,
+        283
+      ],
+      [
+        526,
+        325
+      ],
+      [
+        490,
+        363
+      ],
+      [
+        454,
+        419
+      ],
+      [
+        409,
+        424
+      ],
+      [
+        404,
+        383
+      ],
+      [
+        443,
+        342
+      ],
+      [
+        466,
+        310
+      ],
+      [
+        486,
+        277
+      ],
+      [
+        500,
+        242
+      ],
+      [
+        493,
+        201
+      ],
+      [
+        473,
+        166
+      ],
+      [
+        414,
+        163
+      ],
+      [
+        413,
+        130
+      ],
+      [
+        466,
+        135
+      ]
+    ],
+    "greenwood": [
+      [
+        573,
+        117
+      ],
+      [
+        699,
+        115
+      ],
+      [
+        733,
+        140
+      ],
+      [
+        739,
+        222
+      ],
+      [
+        751,
+        288
+      ],
+      [
+        745,
+        347
+      ],
+      [
+        704,
+        377
+      ],
+      [
+        606,
+        374
+      ],
+      [
+        571,
+        344
+      ],
+      [
+        577,
+        285
+      ],
+      [
+        588,
+        228
+      ],
+      [
+        567,
+        167
+      ]
+    ],
+    "ephel": [
+      [
+        651,
+        451
+      ],
+      [
+        687,
+        460
+      ],
+      [
+        701,
+        497
+      ],
+      [
+        697,
+        559
+      ],
+      [
+        715,
+        612
+      ],
+      [
+        774,
+        625
+      ],
+      [
+        831,
+        604
+      ],
+      [
+        893,
+        559
+      ],
+      [
+        947,
+        549
+      ],
+      [
+        958,
+        575
+      ],
+      [
+        912,
+        616
+      ],
+      [
+        850,
+        650
+      ],
+      [
+        757,
+        660
+      ],
+      [
+        684,
+        635
+      ],
+      [
+        657,
+        595
+      ],
+      [
+        650,
+        533
+      ],
+      [
+        645,
+        481
+      ]
+    ],
+    "eredlithui": [
+      [
+        654,
+        439
+      ],
+      [
+        715,
+        444
+      ],
+      [
+        781,
+        446
+      ],
+      [
+        842,
+        443
+      ],
+      [
+        917,
+        438
+      ],
+      [
+        922,
+        477
+      ],
+      [
+        843,
+        481
+      ],
+      [
+        790,
+        492
+      ],
+      [
+        710,
+        488
+      ],
+      [
+        661,
+        480
+      ]
+    ],
+    "iron_hills": [
+      [
+        757,
+        145
+      ],
+      [
+        883,
+        146
+      ],
+      [
+        890,
+        189
+      ],
+      [
+        852,
+        199
+      ],
+      [
+        777,
+        189
+      ]
+    ]
+  },
+  "misty_split_y": 280,
+  "counts": {
+    "misty_south": {
+      "forest": 43,
+      "open": 70,
+      "hills": 7,
+      "mountain": 164,
+      "review": 8,
+      "water": 1
+    },
+    "misty_north": {
+      "open": 92,
+      "hills": 35,
+      "mountain": 274,
+      "forest": 10,
+      "review": 5,
+      "water": 1,
+      "wetland": 2
+    },
+    "grey": {
+      "tundra": 213,
+      "mountain": 113,
+      "review": 1,
+      "open": 156,
+      "forest": 44,
+      "water": 3,
+      "hills": 36,
+      "wetland": 9,
+      "desolation": 38
+    },
+    "greenwood_north": {
+      "forest": 408,
+      "open": 121,
+      "review": 6,
+      "mountain": 40,
+      "wetland": 6,
+      "water": 3
+    },
+    "greenwood_south": {
+      "open": 238,
+      "forest": 343,
+      "review": 1,
+      "hills": 8,
+      "water": 1
+    },
+    "ephel_west": {
+      "desolation": 52,
+      "open": 39,
+      "forest": 12,
+      "mountain": 122,
+      "review": 8,
+      "hills": 17,
+      "water": 1
+    },
+    "eredlithui": {
+      "desolation": 26,
+      "open": 158,
+      "mountain": 123,
+      "hills": 14
+    },
+    "ephel_south_east": {
+      "mountain": 173,
+      "hills": 52,
+      "open": 151
+    },
+    "iron_hills": {
+      "open": 115,
+      "mountain": 52,
+      "forest": 2,
+      "hills": 9
+    }
+  },
+  "hex_area_km2": 322.99135186329073,
+  "split_rules": {
+    "misty": "y<280 north; otherwise south",
+    "greenwood": "y<260 north; otherwise south",
+    "ephel": "x<715 and y<620 west; otherwise south/east"
+  },
+  "areas": {
+    "misty_south": {
+      "mountain": 52970.58170557968,
+      "mountainHills": 55231.52116862271,
+      "forest": 13888.628130121502
+    },
+    "misty_north": {
+      "mountain": 88499.63041054166,
+      "mountainHills": 99804.32772575684,
+      "forest": 3229.913518632907
+    },
+    "grey": {
+      "mountain": 36498.02276055185,
+      "mountainHills": 48125.71142763032,
+      "forest": 14211.619481984791
+    },
+    "greenwood_north": {
+      "mountain": 12919.654074531629,
+      "mountainHills": 12919.654074531629,
+      "forest": 131780.47156022262
+    },
+    "greenwood_south": {
+      "mountain": 0,
+      "mountainHills": 2583.930814906326,
+      "forest": 110786.03368910872
+    },
+    "ephel_west": {
+      "mountain": 39404.94492732147,
+      "mountainHills": 44895.79790899741,
+      "forest": 3875.896222359489
+    },
+    "eredlithui": {
+      "mountain": 39727.93627918476,
+      "mountainHills": 44249.81520527083,
+      "forest": 0
+    },
+    "ephel_south_east": {
+      "mountain": 55877.5038723493,
+      "mountainHills": 72673.05416924041,
+      "forest": 0
+    },
+    "iron_hills": {
+      "mountain": 16795.550296891117,
+      "mountainHills": 19702.472463660735,
+      "forest": 645.9827037265815
+    }
+  }
+}

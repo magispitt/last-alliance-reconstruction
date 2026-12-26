@@ -1,0 +1,32 @@
+{
+  "version": "v57a",
+  "sourceCommit": "60c8d11e7e98667f0ad42e9ce78393b991ff51b1",
+  "verifiedCandidate": "a371013d9bc8dccb87b7705628ee92123ffef1a9",
+  "execution": "Exact candidate files fetched through GitHub, executed in V8 with actual opening and mocked DOM/canvas/events. No real browser or Node run.",
+  "checks": {
+    "model": 16,
+    "interaction": 26,
+    "total": 42,
+    "passed": true
+  },
+  "opening": {
+    "hexes": 20679,
+    "sites": 72,
+    "groups": 31,
+    "factionOrIndependentRegionIDs": 59,
+    "readyPersonnel": 185475
+  },
+  "allHexRoundtrips": 20679,
+  "allCenterHitTests": 20679,
+  "groupDemandParity": 31,
+  "modeCount": 6,
+  "mockedCanvasFills": 1296,
+  "aprilWorkspaceJSONCharacters": 10104329,
+  "limitations": [
+    "No actual browser DOM/render/performance/download run; GitHub not resolvable in browser container",
+    "No real independent Node parity or full prior suite rerun",
+    "Provisional geography; v42 archive unavailable",
+    "Full strategic order entry, new diplomacy and tactical GUI not implemented",
+    "No CI, main/frozen baseline or live orders changed"
+  ]
+}

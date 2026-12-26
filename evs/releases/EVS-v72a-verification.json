@@ -1,0 +1,22 @@
+{
+  "version": "v72a",
+  "sourceCommit": "1313ce90ff9ac45128408a35bfcda16805b4a3e8",
+  "zipBlob": "4fa8db97a66dd341cd2ad8092caceb4feef7f53d",
+  "entries": 26,
+  "bytes": 2788083,
+  "crc32": "b6a20b57",
+  "acceptance": "Incremental release; full coalition Step 9 NOT passed.",
+  "tests": {
+    "legacyCore": 23,
+    "mockedUI": 61,
+    "infrastructure": 17,
+    "coordination": 16,
+    "fullBufferRegression": "pass",
+    "actualPaidMonths": 16,
+    "arrived": 52321,
+    "total": 150423,
+    "allArrivedFiveMonths": false,
+    "realBrowser": false,
+    "checkpointUpload": false
+  }
+}

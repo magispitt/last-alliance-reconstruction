@@ -1,0 +1,45 @@
+{
+  "turn": 107,
+  "actualMonthsSince43": 64,
+  "theatres": [
+    {
+      "name": "evil:98,-29",
+      "personnel": 39438,
+      "groups": 25,
+      "radius": 5
+    },
+    {
+      "name": "good:76,19",
+      "personnel": 47426,
+      "groups": 27,
+      "radius": 2
+    },
+    {
+      "name": "evil:76,19",
+      "personnel": 48321,
+      "groups": 24,
+      "radius": 8
+    },
+    {
+      "name": "good:98,-29",
+      "personnel": 15238,
+      "groups": 12,
+      "radius": 2
+    }
+  ],
+  "groups": 96,
+  "worldRationNeed": 5564250,
+  "worldRationDeficit": 0,
+  "physicalSites": 899,
+  "activatedNetworks": 4,
+  "events": 63835,
+  "food": {
+    "initial": 26830644,
+    "produced": 618103527,
+    "consumed": 595374750,
+    "discarded": 0
+  },
+  "remainingStock": 49559421,
+  "ordersDuringFivePaidMonths": 13436,
+  "seconds": 330.75
+}

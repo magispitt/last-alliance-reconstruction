@@ -1,0 +1,24 @@
+{
+  "version": "v63a",
+  "sourceCommit": "3d87be90ea14e444ceaf54966cb3131727db53cb",
+  "zip": "EVS-v63a-offline.zip",
+  "bytes": 2567729,
+  "entries": 22,
+  "crc32": "5eb95afb",
+  "sha256": "b1ef331070d0e93f9a0f550c7f29f732037365315fa86cb68f42537bcaf05ad6",
+  "gitBlob": "ab57fb08017a1d964607de88b134123e1633002a",
+  "verified": "Local source-byte and CRC verification, unzip -t, exact remote git blob SHA and length verified",
+  "actualBrowser": "Not certified: Chromium executable missing",
+  "focusedGeography": "passed",
+  "nativeBrowserParity": "passed (opening and workspace)",
+  "canvasMock": {
+    "modes": 6,
+    "distinctLabels": 57,
+    "fillCalls": 1092,
+    "strokeCalls": 5594,
+    "zoomFit": "passed"
+  },
+  "battleAssertions": 31,
+  "managementAssertions": 42,
+  "fullBrowserShapedOrderHarness": "pending"
+}

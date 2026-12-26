@@ -1,0 +1,4 @@
+Front,Good profile,Evil profile,Good companies,Evil companies,Direct companies each,Good attack dice,Evil attack dice,Good hit probability,Evil hit probability,Good expected raw hits,Evil expected raw hits,Probability Good more raw hits,Probability equal raw hits,Probability Evil more raw hits
+Eregion,High Elf Archer Regiment,Mordor Orc shields,6,9,3,36,36,0.3333333333333333,0.3333333333333333,12,12,0.4502611359133107,0.09947772817338273,0.45026113591330663
+Eregion,High Elf Archer Regiment,Morannon Orc shields,6,6,3,36,27,0.1666666666666667,0.3333333333333333,6,9,0.14507693345140263,0.07901165885153202,0.7759114076970653
+Gundabad,Dwarf Warrior shields,Goblin shields,6,9,3,33,36,0.3333333333333333,0.08333333333333333,11,3,0.9912921780041435,0.005200149467961022,0.003507672527895491

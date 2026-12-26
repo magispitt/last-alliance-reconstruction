@@ -1,0 +1,2516 @@
+{
+  "schema": "EVS-P02F-restationing-v2",
+  "openingVersion": "p02f-v2",
+  "sources": {
+    "p02e": "5f6633bdfdbc3668beda4c71e1b650836adddc66e053a7bdf65f356fc474fd4d",
+    "p02fV1": "779a036189287e4577ac0371ef84cd99ecc372ec1809e7b23f7b87d6e512b9a9"
+  },
+  "scope": [
+    "Eregion",
+    "Greenwood"
+  ],
+  "policy": "Whole placement first; capacity only up to final exact 60-day demand stock. Minimum 2 split parents in Greenwood, two children each; existing lots and embedded/hero core stay intact. Stable first feasible issue-constrained search after proving old-capacity search impossible.",
+  "placements": [
+    {
+      "parent": "p02b-home-06-001",
+      "owner": "Eregion",
+      "from": "home-06",
+      "pieces": [
+        {
+          "id": "p02b-home-06-001",
+          "site": "home-07",
+          "parts": [
+            [
+              1052,
+              1
+            ],
+            [
+              1231,
+              14
+            ],
+            [
+              1240,
+              38
+            ],
+            [
+              1233,
+              12
+            ],
+            [
+              1223,
+              128
+            ],
+            [
+              1224,
+              106
+            ],
+            [
+              1227,
+              55
+            ],
+            [
+              1230,
+              24
+            ],
+            [
+              1237,
+              6384
+            ],
+            [
+              1683,
+              720
+            ],
+            [
+              1684,
+              379
+            ]
+          ],
+          "dailySP": 7899,
+          "slots": 7861,
+          "personnel": 7823
+        }
+      ]
+    },
+    {
+      "parent": "p02b-home-07-001",
+      "owner": "Eregion",
+      "from": "home-07",
+      "pieces": [
+        {
+          "id": "p02b-home-07-001",
+          "site": "home-06",
+          "parts": [
+            [
+              18,
+              14
+            ],
+            [
+              19,
+              14
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              28,
+              1
+            ],
+            [
+              21,
+              8
+            ],
+            [
+              22,
+              8
+            ],
+            [
+              23,
+              5
+            ],
+            [
+              29,
+              1
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              27,
+              2
+            ],
+            [
+              24,
+              3
+            ],
+            [
+              1054,
+              97
+            ],
+            [
+              25,
+              2
+            ],
+            [
+              26,
+              2
+            ],
+            [
+              1685,
+              1659
+            ],
+            [
+              1686,
+              964
+            ],
+            [
+              1687,
+              507
+            ],
+            [
+              773,
+              90
+            ]
+          ],
+          "dailySP": 3551,
+          "slots": 3454,
+          "personnel": 3357
+        }
+      ]
+    },
+    {
+      "parent": "p02b-home-09-003",
+      "owner": "Greenwood",
+      "from": "home-09",
+      "pieces": [
+        {
+          "id": "p02b-home-09-003",
+          "site": "home-08",
+          "parts": [
+            [
+              1280,
+              153
+            ],
+            [
+              1290,
+              95
+            ],
+            [
+              60,
+              1
+            ],
+            [
+              61,
+              1
+            ],
+            [
+              31,
+              1
+            ],
+            [
+              33,
+              1
+            ],
+            [
+              35,
+              1
+            ],
+            [
+              30,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              43,
+              1
+            ],
+            [
+              45,
+              1
+            ],
+            [
+              47,
+              1
+            ],
+            [
+              42,
+              1
+            ],
+            [
+              44,
+              1
+            ],
+            [
+              46,
+              1
+            ],
+            [
+              1296,
+              9738
+            ]
+          ],
+          "dailySP": 10000,
+          "slots": 10000,
+          "personnel": 10000
+        }
+      ]
+    },
+    {
+      "parent": "p02b-home-09-004",
+      "owner": "Greenwood",
+      "from": "home-08",
+      "pieces": [
+        {
+          "id": "p02b-home-09-004",
+          "site": "p02c-132,-35",
+          "parts": [
+            [
+              1281,
+              50
+            ],
+            [
+              1285,
+              151
+            ],
+            [
+              1276,
+              73
+            ],
+            [
+              1296,
+              2544
+            ],
+            [
+              1300,
+              5340
+            ],
+            [
+              1701,
+              141
+            ]
+          ],
+          "dailySP": 8299,
+          "slots": 8299,
+          "personnel": 8299
+        }
+      ]
+    },
+    {
+      "parent": "p02b-home-10-002",
+      "owner": "Greenwood",
+      "from": "home-10",
+      "pieces": [
+        {
+          "id": "p02b-home-10-002",
+          "site": "p02c-124,-22",
+          "parts": [
+            [
+              63,
+              4
+            ],
+            [
+              39,
+              72
+            ],
+            [
+              36,
+              24
+            ],
+            [
+              38,
+              24
+            ],
+            [
+              41,
+              17
+            ],
+            [
+              56,
+              32
+            ],
+            [
+              55,
+              10
+            ],
+            [
+              59,
+              7
+            ],
+            [
+              49,
+              50
+            ],
+            [
+              52,
+              35
+            ],
+            [
+              1702,
+              806
+            ],
+            [
+              1705,
+              187
+            ],
+            [
+              1707,
+              117
+            ],
+            [
+              1708,
+              47
+            ],
+            [
+              780,
+              239
+            ],
+            [
+              775,
+              1361
+            ],
+            [
+              778,
+              1777
+            ],
+            [
+              779,
+              592
+            ],
+            [
+              776,
+              2841
+            ]
+          ],
+          "dailySP": 8242,
+          "slots": 8242,
+          "personnel": 8242
+        }
+      ]
+    },
+    {
+      "parent": "p02b-home-10-001",
+      "owner": "Greenwood",
+      "from": "p02c-132,-35",
+      "pieces": [
+        {
+          "id": "p02b-home-10-001",
+          "site": "home-10",
+          "parts": [
+            [
+              62,
+              4
+            ],
+            [
+              37,
+              72
+            ],
+            [
+              40,
+              51
+            ],
+            [
+              54,
+              32
+            ],
+            [
+              58,
+              22
+            ],
+            [
+              57,
+              10
+            ],
+            [
+              51,
+              50
+            ],
+            [
+              48,
+              17
+            ],
+            [
+              50,
+              17
+            ],
+            [
+              53,
+              12
+            ],
+            [
+              1703,
+              269
+            ],
+            [
+              1704,
+              561
+            ],
+            [
+              1706,
+              350
+            ],
+            [
+              774,
+              4085
+            ],
+            [
+              777,
+              947
+            ]
+          ],
+          "dailySP": 6499,
+          "slots": 6499,
+          "personnel": 6499
+        }
+      ]
+    },
+    {
+      "parent": "p02b-home-08-001",
+      "owner": "Greenwood",
+      "from": "home-08",
+      "pieces": [
+        {
+          "id": "p02b-home-08-001",
+          "site": "home-09",
+          "parts": [
+            [
+              1241,
+              1
+            ],
+            [
+              1253,
+              34
+            ],
+            [
+              1256,
+              101
+            ],
+            [
+              1242,
+              1
+            ],
+            [
+              1261,
+              63
+            ],
+            [
+              1243,
+              1
+            ],
+            [
+              1244,
+              48
+            ],
+            [
+              1247,
+              145
+            ],
+            [
+              1271,
+              5674
+            ]
+          ],
+          "dailySP": 6068,
+          "slots": 6068,
+          "personnel": 6068
+        },
+        {
+          "id": "p02b-home-08-001-p02f2-detachment-1",
+          "site": "p02c-132,-35",
+          "parts": [
+            [
+              1274,
+              1182
+            ],
+            [
+              1275,
+              477
+            ],
+            [
+              1688,
+              1610
+            ],
+            [
+              1692,
+              663
+            ]
+          ],
+          "dailySP": 3932,
+          "slots": 3932,
+          "personnel": 3932
+        }
+      ]
+    },
+    {
+      "parent": "p02b-home-08-003",
+      "owner": "Greenwood",
+      "from": "p02c-124,-22",
+      "pieces": [
+        {
+          "id": "p02b-home-08-003",
+          "site": "p02c-124,-22",
+          "parts": [
+            [
+              1252,
+              1
+            ],
+            [
+              1255,
+              34
+            ],
+            [
+              1257,
+              71
+            ],
+            [
+              1259,
+              63
+            ],
+            [
+              1264,
+              15
+            ],
+            [
+              1265,
+              1
+            ],
+            [
+              1266,
+              1
+            ],
+            [
+              1267,
+              8
+            ],
+            [
+              1268,
+              8
+            ],
+            [
+              1245,
+              145
+            ],
+            [
+              1249,
+              34
+            ],
+            [
+              1273,
+              3546
+            ],
+            [
+              1694,
+              95
+            ]
+          ],
+          "dailySP": 4022,
+          "slots": 4022,
+          "personnel": 4022
+        },
+        {
+          "id": "p02b-home-08-003-p02f2-detachment-1",
+          "site": "p02c-133,-27",
+          "parts": [
+            [
+              1270,
+              2718
+            ],
+            [
+              1272,
+              1891
+            ],
+            [
+              1690,
+              1120
+            ]
+          ],
+          "dailySP": 5729,
+          "slots": 5729,
+          "personnel": 5729
+        }
+      ]
+    }
+  ],
+  "capacityChanges": [
+    {
+      "site": "home-07",
+      "owner": "Eregion",
+      "hex": "81,11",
+      "oldCapacitySP": 941374,
+      "newCapacitySP": 1074780,
+      "requiredStockSP": 1074780
+    },
+    {
+      "site": "p02c-124,-22",
+      "owner": "Greenwood",
+      "hex": "124,-22",
+      "oldCapacitySP": 593352,
+      "newCapacitySP": 735840,
+      "requiredStockSP": 735840
+    },
+    {
+      "site": "p02c-132,-35",
+      "owner": "Greenwood",
+      "hex": "132,-35",
+      "oldCapacitySP": 493785,
+      "newCapacitySP": 733860,
+      "requiredStockSP": 733860
+    },
+    {
+      "site": "p02c-133,-27",
+      "owner": "Greenwood",
+      "hex": "133,-27",
+      "oldCapacitySP": 281604,
+      "newCapacitySP": 343740,
+      "requiredStockSP": 343740
+    }
+  ],
+  "balances": [
+    {
+      "site": "home-00",
+      "owner": "Blue Mountains Dwarves",
+      "component": "18,10",
+      "hex": "20,10",
+      "issueSP": 202033,
+      "beforeDemandSP": 122370,
+      "afterDemandSP": 122370,
+      "beforeStockSP": 244740,
+      "afterStockSP": 244740,
+      "oldCapacitySP": 446773,
+      "newCapacitySP": 446773,
+      "balanceSP": 79663
+    },
+    {
+      "site": "p02c-25,8",
+      "owner": "Blue Mountains Dwarves",
+      "component": "18,10",
+      "hex": "25,8",
+      "issueSP": 19612,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 119612,
+      "newCapacitySP": 119612,
+      "balanceSP": 19612
+    },
+    {
+      "site": "home-01",
+      "owner": "Bruinen valley local inhabitants",
+      "component": "92,-5",
+      "hex": "92,-5",
+      "issueSP": 470492,
+      "beforeDemandSP": 30840,
+      "afterDemandSP": 30840,
+      "beforeStockSP": 61680,
+      "afterStockSP": 61680,
+      "oldCapacitySP": 532172,
+      "newCapacitySP": 532172,
+      "balanceSP": 439652
+    },
+    {
+      "site": "home-02",
+      "owner": "Calenardhon allies",
+      "component": "103,14",
+      "hex": "103,14",
+      "issueSP": 1163791,
+      "beforeDemandSP": 128580,
+      "afterDemandSP": 128580,
+      "beforeStockSP": 257160,
+      "afterStockSP": 257160,
+      "oldCapacitySP": 1420951,
+      "newCapacitySP": 1420951,
+      "balanceSP": 1035211
+    },
+    {
+      "site": "home-03",
+      "owner": "Central Anduin frontier Men",
+      "component": "112,16",
+      "hex": "112,16",
+      "issueSP": 1605505,
+      "beforeDemandSP": 2280,
+      "afterDemandSP": 2280,
+      "beforeStockSP": 4560,
+      "afterStockSP": 4560,
+      "oldCapacitySP": 1610065,
+      "newCapacitySP": 1610065,
+      "balanceSP": 1603225
+    },
+    {
+      "site": "home-04",
+      "owner": "Dorwinion",
+      "component": "146,-15",
+      "hex": "163,-30",
+      "issueSP": 7849098,
+      "beforeDemandSP": 821880,
+      "afterDemandSP": 821880,
+      "beforeStockSP": 1643760,
+      "afterStockSP": 1643760,
+      "oldCapacitySP": 9492858,
+      "newCapacitySP": 9492858,
+      "balanceSP": 7027218
+    },
+    {
+      "site": "home-05",
+      "owner": "Dunlending ancestors",
+      "component": "66,31",
+      "hex": "66,31",
+      "issueSP": 3186142,
+      "beforeDemandSP": 885480,
+      "afterDemandSP": 885480,
+      "beforeStockSP": 1770960,
+      "afterStockSP": 1770960,
+      "oldCapacitySP": 4957102,
+      "newCapacitySP": 4957102,
+      "balanceSP": 2300662
+    },
+    {
+      "site": "home-06",
+      "owner": "Eregion",
+      "component": "72,21",
+      "hex": "76,19",
+      "issueSP": 382715,
+      "beforeDemandSP": 484470,
+      "afterDemandSP": 354030,
+      "beforeStockSP": 968940,
+      "afterStockSP": 708060,
+      "oldCapacitySP": 1952495,
+      "newCapacitySP": 1952495,
+      "balanceSP": 28685
+    },
+    {
+      "site": "home-07",
+      "owner": "Eregion",
+      "component": "72,21",
+      "hex": "81,11",
+      "issueSP": 628314,
+      "beforeDemandSP": 406950,
+      "afterDemandSP": 537390,
+      "beforeStockSP": 813900,
+      "afterStockSP": 1074780,
+      "oldCapacitySP": 941374,
+      "newCapacitySP": 1074780,
+      "balanceSP": 90924
+    },
+    {
+      "site": "home-12",
+      "owner": "Far Harad",
+      "component": "101,81",
+      "hex": "125,67",
+      "issueSP": 194684,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 3690364,
+      "newCapacitySP": 3690364,
+      "balanceSP": 194684
+    },
+    {
+      "site": "p02c-132,66",
+      "owner": "Far Harad",
+      "component": "101,81",
+      "hex": "132,66",
+      "issueSP": 64102,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 264102,
+      "newCapacitySP": 264102,
+      "balanceSP": 64102
+    },
+    {
+      "site": "p02c-140,62",
+      "owner": "Far Harad",
+      "component": "101,81",
+      "hex": "140,62",
+      "issueSP": 598427,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 798427,
+      "newCapacitySP": 798427,
+      "balanceSP": 598427
+    },
+    {
+      "site": "p02c-148,57",
+      "owner": "Far Harad",
+      "component": "101,81",
+      "hex": "148,57",
+      "issueSP": 620792,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 820792,
+      "newCapacitySP": 820792,
+      "balanceSP": 620792
+    },
+    {
+      "site": "p02c-156,52",
+      "owner": "Far Harad",
+      "component": "101,81",
+      "hex": "156,52",
+      "issueSP": 361194,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 561194,
+      "newCapacitySP": 561194,
+      "balanceSP": 361194
+    },
+    {
+      "site": "home-13",
+      "owner": "Far Harad",
+      "component": "101,81",
+      "hex": "159,50",
+      "issueSP": 1481339,
+      "beforeDemandSP": 1009260,
+      "afterDemandSP": 1009260,
+      "beforeStockSP": 2018520,
+      "afterStockSP": 2018520,
+      "oldCapacitySP": 2991119,
+      "newCapacitySP": 2991119,
+      "balanceSP": 472079
+    },
+    {
+      "site": "p02c-125,74",
+      "owner": "Far Harad",
+      "component": "101,81",
+      "hex": "125,74",
+      "issueSP": 586640,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 786640,
+      "newCapacitySP": 786640,
+      "balanceSP": 586640
+    },
+    {
+      "site": "p02c-121,80",
+      "owner": "Far Harad",
+      "component": "101,81",
+      "hex": "121,80",
+      "issueSP": 3160215,
+      "beforeDemandSP": 1393470,
+      "afterDemandSP": 1393470,
+      "beforeStockSP": 2786940,
+      "afterStockSP": 2786940,
+      "oldCapacitySP": 3160215,
+      "newCapacitySP": 3160215,
+      "balanceSP": 1766745
+    },
+    {
+      "site": "home-08",
+      "owner": "Greenwood",
+      "component": "110,-29",
+      "hex": "120,-27",
+      "issueSP": 660646,
+      "beforeDemandSP": 839910,
+      "afterDemandSP": 590940,
+      "beforeStockSP": 1679820,
+      "afterStockSP": 1181880,
+      "oldCapacitySP": 2627586,
+      "newCapacitySP": 2627586,
+      "balanceSP": 69706
+    },
+    {
+      "site": "p02c-126,-37",
+      "owner": "Greenwood",
+      "component": "110,-29",
+      "hex": "126,-37",
+      "issueSP": 121499,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 421499,
+      "newCapacitySP": 421499,
+      "balanceSP": 121499
+    },
+    {
+      "site": "home-09",
+      "owner": "Greenwood",
+      "component": "110,-29",
+      "hex": "126,-38",
+      "issueSP": 466655,
+      "beforeDemandSP": 568980,
+      "afterDemandSP": 451020,
+      "beforeStockSP": 1137960,
+      "afterStockSP": 902040,
+      "oldCapacitySP": 3226095,
+      "newCapacitySP": 3226095,
+      "balanceSP": 15635
+    },
+    {
+      "site": "p02c-124,-22",
+      "owner": "Greenwood",
+      "component": "110,-29",
+      "hex": "124,-22",
+      "issueSP": 393352,
+      "beforeDemandSP": 292530,
+      "afterDemandSP": 367920,
+      "beforeStockSP": 585060,
+      "afterStockSP": 735840,
+      "oldCapacitySP": 593352,
+      "newCapacitySP": 735840,
+      "balanceSP": 25432
+    },
+    {
+      "site": "home-10",
+      "owner": "Greenwood",
+      "component": "110,-29",
+      "hex": "129,-22",
+      "issueSP": 729255,
+      "beforeDemandSP": 759030,
+      "afterDemandSP": 706740,
+      "beforeStockSP": 1518060,
+      "afterStockSP": 1413480,
+      "oldCapacitySP": 1813715,
+      "newCapacitySP": 1813715,
+      "balanceSP": 22515
+    },
+    {
+      "site": "p02c-132,-35",
+      "owner": "Greenwood",
+      "component": "110,-29",
+      "hex": "132,-35",
+      "issueSP": 393785,
+      "beforeDemandSP": 194970,
+      "afterDemandSP": 366930,
+      "beforeStockSP": 389940,
+      "afterStockSP": 733860,
+      "oldCapacitySP": 493785,
+      "newCapacitySP": 733860,
+      "balanceSP": 26855
+    },
+    {
+      "site": "p02c-133,-27",
+      "owner": "Greenwood",
+      "component": "110,-29",
+      "hex": "133,-27",
+      "issueSP": 181604,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 171870,
+      "beforeStockSP": 0,
+      "afterStockSP": 343740,
+      "oldCapacitySP": 281604,
+      "newCapacitySP": 343740,
+      "balanceSP": 9734
+    },
+    {
+      "site": "home-14",
+      "owner": "Harondor Men",
+      "component": "117,45",
+      "hex": "117,45",
+      "issueSP": 1871855,
+      "beforeDemandSP": 66180,
+      "afterDemandSP": 66180,
+      "beforeStockSP": 132360,
+      "afterStockSP": 132360,
+      "oldCapacitySP": 2004215,
+      "newCapacitySP": 2004215,
+      "balanceSP": 1805675
+    },
+    {
+      "site": "home-41",
+      "owner": "Hostile Mountain Men",
+      "component": "100,27",
+      "hex": "95,35",
+      "issueSP": 1296045,
+      "beforeDemandSP": 519990,
+      "afterDemandSP": 519990,
+      "beforeStockSP": 1039980,
+      "afterStockSP": 1039980,
+      "oldCapacitySP": 2336025,
+      "newCapacitySP": 2336025,
+      "balanceSP": 776055
+    },
+    {
+      "site": "p02c-101,29",
+      "owner": "Hostile Mountain Men",
+      "component": "100,27",
+      "hex": "101,29",
+      "issueSP": 493724,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 519990,
+      "newCapacitySP": 519990,
+      "balanceSP": 493724
+    },
+    {
+      "site": "p02c-105,27",
+      "owner": "Hostile Mountain Men",
+      "component": "100,27",
+      "hex": "105,27",
+      "issueSP": 916961,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 916961,
+      "newCapacitySP": 916961,
+      "balanceSP": 916961
+    },
+    {
+      "site": "p02c-95,29",
+      "owner": "Hostile Mountain Men",
+      "component": "100,27",
+      "hex": "95,29",
+      "issueSP": 106057,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 306057,
+      "newCapacitySP": 306057,
+      "balanceSP": 106057
+    },
+    {
+      "site": "p02c-90,33",
+      "owner": "Hostile Mountain Men",
+      "component": "100,27",
+      "hex": "90,33",
+      "issueSP": 62086,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 262086,
+      "newCapacitySP": 262086,
+      "balanceSP": 62086
+    },
+    {
+      "site": "p02c-91,38",
+      "owner": "Hostile Mountain Men",
+      "component": "100,27",
+      "hex": "91,38",
+      "issueSP": 2617980,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 2617980,
+      "newCapacitySP": 2617980,
+      "balanceSP": 2617980
+    },
+    {
+      "site": "home-40",
+      "owner": "Hostile Mountain Men",
+      "component": "76,28",
+      "hex": "79,27",
+      "issueSP": 203626,
+      "beforeDemandSP": 19290,
+      "afterDemandSP": 19290,
+      "beforeStockSP": 38580,
+      "afterStockSP": 38580,
+      "oldCapacitySP": 242206,
+      "newCapacitySP": 242206,
+      "balanceSP": 184336
+    },
+    {
+      "site": "home-15",
+      "owner": "Iron Hills",
+      "component": "150,-50",
+      "hex": "150,-50",
+      "issueSP": 369023,
+      "beforeDemandSP": 169380,
+      "afterDemandSP": 169380,
+      "beforeStockSP": 338760,
+      "afterStockSP": 338760,
+      "oldCapacitySP": 707783,
+      "newCapacitySP": 707783,
+      "balanceSP": 199643
+    },
+    {
+      "site": "home-16",
+      "owner": "Iron Hills Orcs",
+      "component": "135,-51",
+      "hex": "135,-51",
+      "issueSP": 134405,
+      "beforeDemandSP": 53040,
+      "afterDemandSP": 53040,
+      "beforeStockSP": 106080,
+      "afterStockSP": 106080,
+      "oldCapacitySP": 240485,
+      "newCapacitySP": 240485,
+      "balanceSP": 81365
+    },
+    {
+      "site": "home-17",
+      "owner": "Khand",
+      "component": "162,23",
+      "hex": "186,12",
+      "issueSP": 6083120,
+      "beforeDemandSP": 5848920,
+      "afterDemandSP": 5848920,
+      "beforeStockSP": 11697840,
+      "afterStockSP": 11697840,
+      "oldCapacitySP": 17780960,
+      "newCapacitySP": 17780960,
+      "balanceSP": 234200
+    },
+    {
+      "site": "p02c-193,5",
+      "owner": "Khand",
+      "component": "162,23",
+      "hex": "193,5",
+      "issueSP": 1070247,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1270247,
+      "newCapacitySP": 1270247,
+      "balanceSP": 1070247
+    },
+    {
+      "site": "p02c-200,0",
+      "owner": "Khand",
+      "component": "162,23",
+      "hex": "200,0",
+      "issueSP": 13814606,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 13814606,
+      "newCapacitySP": 13814606,
+      "balanceSP": 13814606
+    },
+    {
+      "site": "home-18",
+      "owner": "Khazad-dûm",
+      "component": "92,10",
+      "hex": "92,10",
+      "issueSP": 353036,
+      "beforeDemandSP": 167250,
+      "afterDemandSP": 167250,
+      "beforeStockSP": 334500,
+      "afterStockSP": 334500,
+      "oldCapacitySP": 687536,
+      "newCapacitySP": 687536,
+      "balanceSP": 185786
+    },
+    {
+      "site": "home-19",
+      "owner": "Lindon",
+      "component": "10,17",
+      "hex": "22,36",
+      "issueSP": 398970,
+      "beforeDemandSP": 248430,
+      "afterDemandSP": 248430,
+      "beforeStockSP": 496860,
+      "afterStockSP": 496860,
+      "oldCapacitySP": 1544770,
+      "newCapacitySP": 1544770,
+      "balanceSP": 150540
+    },
+    {
+      "site": "home-20",
+      "owner": "Lindon",
+      "component": "10,17",
+      "hex": "30,26",
+      "issueSP": 2430190,
+      "beforeDemandSP": 2068530,
+      "afterDemandSP": 2068530,
+      "beforeStockSP": 4137060,
+      "afterStockSP": 4137060,
+      "oldCapacitySP": 7303270,
+      "newCapacitySP": 7303270,
+      "balanceSP": 361660
+    },
+    {
+      "site": "p02c-22,30",
+      "owner": "Lindon",
+      "component": "10,17",
+      "hex": "22,30",
+      "issueSP": 357328,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 557328,
+      "newCapacitySP": 557328,
+      "balanceSP": 357328
+    },
+    {
+      "site": "p02c-13,27",
+      "owner": "Lindon",
+      "component": "10,17",
+      "hex": "13,27",
+      "issueSP": 1136025,
+      "beforeDemandSP": 642480,
+      "afterDemandSP": 642480,
+      "beforeStockSP": 1284960,
+      "afterStockSP": 1284960,
+      "oldCapacitySP": 1320492,
+      "newCapacitySP": 1320492,
+      "balanceSP": 493545
+    },
+    {
+      "site": "p02c-12,36",
+      "owner": "Lindon",
+      "component": "10,17",
+      "hex": "12,36",
+      "issueSP": 84467,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 184467,
+      "newCapacitySP": 184467,
+      "balanceSP": 84467
+    },
+    {
+      "site": "home-23",
+      "owner": "Lower Anduin Men",
+      "component": "109,37",
+      "hex": "109,37",
+      "issueSP": 18529391,
+      "beforeDemandSP": 1207860,
+      "afterDemandSP": 1207860,
+      "beforeStockSP": 2415720,
+      "afterStockSP": 2415720,
+      "oldCapacitySP": 20945111,
+      "newCapacitySP": 20945111,
+      "balanceSP": 17321531
+    },
+    {
+      "site": "home-21",
+      "owner": "Lórinand",
+      "component": "100,1",
+      "hex": "99,4",
+      "issueSP": 73403,
+      "beforeDemandSP": 68640,
+      "afterDemandSP": 68640,
+      "beforeStockSP": 137280,
+      "afterStockSP": 137280,
+      "oldCapacitySP": 210683,
+      "newCapacitySP": 210683,
+      "balanceSP": 4763
+    },
+    {
+      "site": "home-22",
+      "owner": "Lórinand",
+      "component": "100,1",
+      "hex": "103,1",
+      "issueSP": 62274,
+      "beforeDemandSP": 7560,
+      "afterDemandSP": 7560,
+      "beforeStockSP": 15120,
+      "afterStockSP": 15120,
+      "oldCapacitySP": 90126,
+      "newCapacitySP": 90126,
+      "balanceSP": 54714
+    },
+    {
+      "site": "home-24",
+      "owner": "Mainland Númenóreans",
+      "component": "42,45",
+      "hex": "45,45",
+      "issueSP": 234866,
+      "beforeDemandSP": 80190,
+      "afterDemandSP": 80190,
+      "beforeStockSP": 160380,
+      "afterStockSP": 160380,
+      "oldCapacitySP": 395246,
+      "newCapacitySP": 395246,
+      "balanceSP": 154676
+    },
+    {
+      "site": "home-25",
+      "owner": "Men of Anórien and Ithilien",
+      "component": "118,18",
+      "hex": "118,18",
+      "issueSP": 7411893,
+      "beforeDemandSP": 667860,
+      "afterDemandSP": 667860,
+      "beforeStockSP": 1335720,
+      "afterStockSP": 1335720,
+      "oldCapacitySP": 8747613,
+      "newCapacitySP": 8747613,
+      "balanceSP": 6744033
+    },
+    {
+      "site": "home-26",
+      "owner": "Men of Eryn Vorn",
+      "component": "39,42",
+      "hex": "39,42",
+      "issueSP": 462121,
+      "beforeDemandSP": 143280,
+      "afterDemandSP": 143280,
+      "beforeStockSP": 286560,
+      "afterStockSP": 286560,
+      "oldCapacitySP": 748681,
+      "newCapacitySP": 748681,
+      "balanceSP": 318841
+    },
+    {
+      "site": "home-27",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "126,13",
+      "issueSP": 373119,
+      "beforeDemandSP": 236730,
+      "afterDemandSP": 236730,
+      "beforeStockSP": 473460,
+      "afterStockSP": 473460,
+      "oldCapacitySP": 3758179,
+      "newCapacitySP": 3758179,
+      "balanceSP": 136389
+    },
+    {
+      "site": "p02c-133,13",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "133,13",
+      "issueSP": 206285,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 606285,
+      "newCapacitySP": 606285,
+      "balanceSP": 206285
+    },
+    {
+      "site": "p02c-141,8",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "141,8",
+      "issueSP": 78395,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 278395,
+      "newCapacitySP": 278395,
+      "balanceSP": 78395
+    },
+    {
+      "site": "p02c-149,7",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "149,7",
+      "issueSP": 1229812,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1429812,
+      "newCapacitySP": 1429812,
+      "balanceSP": 1229812
+    },
+    {
+      "site": "home-28",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "151,4",
+      "issueSP": 2312960,
+      "beforeDemandSP": 2092170,
+      "afterDemandSP": 2092170,
+      "beforeStockSP": 4184340,
+      "afterStockSP": 4184340,
+      "oldCapacitySP": 9219300,
+      "newCapacitySP": 9219300,
+      "balanceSP": 220790
+    },
+    {
+      "site": "p02c-128,19",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "128,19",
+      "issueSP": 242157,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 442157,
+      "newCapacitySP": 442157,
+      "balanceSP": 242157
+    },
+    {
+      "site": "p02c-128,24",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "128,24",
+      "issueSP": 278034,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 478034,
+      "newCapacitySP": 478034,
+      "balanceSP": 278034
+    },
+    {
+      "site": "p02c-136,14",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "136,14",
+      "issueSP": 26482,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 126482,
+      "newCapacitySP": 126482,
+      "balanceSP": 26482
+    },
+    {
+      "site": "p02c-136,9",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "136,9",
+      "issueSP": 131207,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 231207,
+      "newCapacitySP": 231207,
+      "balanceSP": 131207
+    },
+    {
+      "site": "p02c-133,24",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "133,24",
+      "issueSP": 424636,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 624636,
+      "newCapacitySP": 624636,
+      "balanceSP": 424636
+    },
+    {
+      "site": "p02c-140,23",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "140,23",
+      "issueSP": 5993872,
+      "beforeDemandSP": 2716800,
+      "afterDemandSP": 2716800,
+      "beforeStockSP": 5433600,
+      "afterStockSP": 5433600,
+      "oldCapacitySP": 5993872,
+      "newCapacitySP": 5993872,
+      "balanceSP": 3277072
+    },
+    {
+      "site": "p02c-145,15",
+      "owner": "Mordor",
+      "component": "124,13",
+      "hex": "145,15",
+      "issueSP": 1832638,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1932638,
+      "newCapacitySP": 1932638,
+      "balanceSP": 1832638
+    },
+    {
+      "site": "home-29",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "46,29",
+      "issueSP": 2259533,
+      "beforeDemandSP": 502980,
+      "afterDemandSP": 502980,
+      "beforeStockSP": 1005960,
+      "afterStockSP": 1005960,
+      "oldCapacitySP": 3265493,
+      "newCapacitySP": 3265493,
+      "balanceSP": 1756553
+    },
+    {
+      "site": "home-30",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "51,19",
+      "issueSP": 1608810,
+      "beforeDemandSP": 1000500,
+      "afterDemandSP": 1000500,
+      "beforeStockSP": 2001000,
+      "afterStockSP": 2001000,
+      "oldCapacitySP": 3609810,
+      "newCapacitySP": 3609810,
+      "balanceSP": 608310
+    },
+    {
+      "site": "p02c-58,24",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "58,24",
+      "issueSP": 1442226,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1742226,
+      "newCapacitySP": 1742226,
+      "balanceSP": 1442226
+    },
+    {
+      "site": "home-31",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "64,24",
+      "issueSP": 1392525,
+      "beforeDemandSP": 506100,
+      "afterDemandSP": 506100,
+      "beforeStockSP": 1012200,
+      "afterStockSP": 1012200,
+      "oldCapacitySP": 2404725,
+      "newCapacitySP": 2404725,
+      "balanceSP": 886425
+    },
+    {
+      "site": "p02c-40,23",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "40,23",
+      "issueSP": 810508,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1010508,
+      "newCapacitySP": 1010508,
+      "balanceSP": 810508
+    },
+    {
+      "site": "p02c-44,16",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "44,16",
+      "issueSP": 1483640,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1683640,
+      "newCapacitySP": 1683640,
+      "balanceSP": 1483640
+    },
+    {
+      "site": "p02c-48,6",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "48,6",
+      "issueSP": 1935317,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 2009580,
+      "newCapacitySP": 2009580,
+      "balanceSP": 1935317
+    },
+    {
+      "site": "p02c-57,11",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "57,11",
+      "issueSP": 1790632,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1990632,
+      "newCapacitySP": 1990632,
+      "balanceSP": 1790632
+    },
+    {
+      "site": "p02c-59,3",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "59,3",
+      "issueSP": 2025342,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 2025342,
+      "newCapacitySP": 2025342,
+      "balanceSP": 2025342
+    },
+    {
+      "site": "p02c-63,15",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "63,15",
+      "issueSP": 1547972,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1747972,
+      "newCapacitySP": 1747972,
+      "balanceSP": 1547972
+    },
+    {
+      "site": "p02c-67,7",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "67,7",
+      "issueSP": 947458,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1147458,
+      "newCapacitySP": 1147458,
+      "balanceSP": 947458
+    },
+    {
+      "site": "p02c-67,-9",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "67,-9",
+      "issueSP": 2068538,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 2068538,
+      "newCapacitySP": 2068538,
+      "balanceSP": 2068538
+    },
+    {
+      "site": "p02c-71,-21",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "71,-21",
+      "issueSP": 0,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 200000,
+      "newCapacitySP": 200000,
+      "balanceSP": 0
+    },
+    {
+      "site": "p02c-79,2",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "79,2",
+      "issueSP": 469652,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 669652,
+      "newCapacitySP": 669652,
+      "balanceSP": 469652
+    },
+    {
+      "site": "p02c-84,-6",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "84,-6",
+      "issueSP": 451432,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 751432,
+      "newCapacitySP": 751432,
+      "balanceSP": 451432
+    },
+    {
+      "site": "p02c-83,-22",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "83,-22",
+      "issueSP": 283952,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 383952,
+      "newCapacitySP": 383952,
+      "balanceSP": 283952
+    },
+    {
+      "site": "p02c-91,-5",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "91,-5",
+      "issueSP": 150480,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 250480,
+      "newCapacitySP": 250480,
+      "balanceSP": 150480
+    },
+    {
+      "site": "p02c-94,-16",
+      "owner": "Native Eriador Men",
+      "component": "31,35",
+      "hex": "94,-16",
+      "issueSP": 240248,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 340248,
+      "newCapacitySP": 340248,
+      "balanceSP": 240248
+    },
+    {
+      "site": "home-32",
+      "owner": "Native peoples of future Umbar",
+      "component": "100,86",
+      "hex": "104,86",
+      "issueSP": 6914758,
+      "beforeDemandSP": 322800,
+      "afterDemandSP": 322800,
+      "beforeStockSP": 645600,
+      "afterStockSP": 645600,
+      "oldCapacitySP": 7560358,
+      "newCapacitySP": 7560358,
+      "balanceSP": 6591958
+    },
+    {
+      "site": "home-11",
+      "owner": "Near Harad",
+      "component": "100,66",
+      "hex": "103,71",
+      "issueSP": 436158,
+      "beforeDemandSP": 241080,
+      "afterDemandSP": 241080,
+      "beforeStockSP": 482160,
+      "afterStockSP": 482160,
+      "oldCapacitySP": 4358718,
+      "newCapacitySP": 4358718,
+      "balanceSP": 195078
+    },
+    {
+      "site": "p02c-110,71",
+      "owner": "Near Harad",
+      "component": "100,66",
+      "hex": "110,71",
+      "issueSP": 126726,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 326726,
+      "newCapacitySP": 326726,
+      "balanceSP": 126726
+    },
+    {
+      "site": "p02c-117,62",
+      "owner": "Near Harad",
+      "component": "100,66",
+      "hex": "117,62",
+      "issueSP": 4526284,
+      "beforeDemandSP": 1720200,
+      "afterDemandSP": 1720200,
+      "beforeStockSP": 3440400,
+      "afterStockSP": 3440400,
+      "oldCapacitySP": 4526284,
+      "newCapacitySP": 4526284,
+      "balanceSP": 2806084
+    },
+    {
+      "site": "home-33",
+      "owner": "Northern Longbeards",
+      "component": "98,-29",
+      "hex": "98,-29",
+      "issueSP": 270186,
+      "beforeDemandSP": 169260,
+      "afterDemandSP": 169260,
+      "beforeStockSP": 338520,
+      "afterStockSP": 338520,
+      "oldCapacitySP": 608706,
+      "newCapacitySP": 608706,
+      "balanceSP": 100926
+    },
+    {
+      "site": "home-34",
+      "owner": "Northern mountain Orcs",
+      "component": "124,-46",
+      "hex": "124,-46",
+      "issueSP": 450506,
+      "beforeDemandSP": 279360,
+      "afterDemandSP": 279360,
+      "beforeStockSP": 558720,
+      "afterStockSP": 558720,
+      "oldCapacitySP": 1009226,
+      "newCapacitySP": 1009226,
+      "balanceSP": 171146
+    },
+    {
+      "site": "home-35",
+      "owner": "Northmen",
+      "component": "100,-1",
+      "hex": "105,-23",
+      "issueSP": 610525,
+      "beforeDemandSP": 147900,
+      "afterDemandSP": 147900,
+      "beforeStockSP": 295800,
+      "afterStockSP": 295800,
+      "oldCapacitySP": 906325,
+      "newCapacitySP": 906325,
+      "balanceSP": 462625
+    },
+    {
+      "site": "p02c-108,-14",
+      "owner": "Northmen",
+      "component": "100,-1",
+      "hex": "108,-14",
+      "issueSP": 780562,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 780562,
+      "newCapacitySP": 780562,
+      "balanceSP": 780562
+    },
+    {
+      "site": "home-36",
+      "owner": "Northmen",
+      "component": "123,10",
+      "hex": "157,-46",
+      "issueSP": 612383,
+      "beforeDemandSP": 335400,
+      "afterDemandSP": 335400,
+      "beforeStockSP": 670800,
+      "afterStockSP": 670800,
+      "oldCapacitySP": 1283183,
+      "newCapacitySP": 1283183,
+      "balanceSP": 276983
+    },
+    {
+      "site": "p02c-146,-34",
+      "owner": "Northmen",
+      "component": "123,10",
+      "hex": "146,-34",
+      "issueSP": 70478,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 335400,
+      "newCapacitySP": 335400,
+      "balanceSP": 70478
+    },
+    {
+      "site": "p02c-141,-22",
+      "owner": "Northmen",
+      "component": "123,10",
+      "hex": "141,-22",
+      "issueSP": 53436,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 253436,
+      "newCapacitySP": 253436,
+      "balanceSP": 53436
+    },
+    {
+      "site": "p02c-141,-10",
+      "owner": "Northmen",
+      "component": "123,10",
+      "hex": "141,-10",
+      "issueSP": 361917,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 361917,
+      "newCapacitySP": 361917,
+      "balanceSP": 361917
+    },
+    {
+      "site": "p02c-136,2",
+      "owner": "Northmen",
+      "component": "123,10",
+      "hex": "136,2",
+      "issueSP": 1144193,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 1144193,
+      "newCapacitySP": 1144193,
+      "balanceSP": 1144193
+    },
+    {
+      "site": "p02c-128,8",
+      "owner": "Northmen",
+      "component": "123,10",
+      "hex": "128,8",
+      "issueSP": 580927,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 580927,
+      "newCapacitySP": 580927,
+      "balanceSP": 580927
+    },
+    {
+      "site": "p02c-139,-39",
+      "owner": "Northmen",
+      "component": "123,10",
+      "hex": "139,-39",
+      "issueSP": 335790,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 335790,
+      "newCapacitySP": 335790,
+      "balanceSP": 335790
+    },
+    {
+      "site": "home-37",
+      "owner": "Rhûn",
+      "component": "158,-60",
+      "hex": "196,-43",
+      "issueSP": 17527439,
+      "beforeDemandSP": 6739500,
+      "afterDemandSP": 6739500,
+      "beforeStockSP": 13479000,
+      "afterStockSP": 13479000,
+      "oldCapacitySP": 25340399,
+      "newCapacitySP": 25340399,
+      "balanceSP": 10787939
+    },
+    {
+      "site": "p02c-196,-55",
+      "owner": "Rhûn",
+      "component": "158,-60",
+      "hex": "196,-55",
+      "issueSP": 2691953,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 2891953,
+      "newCapacitySP": 2891953,
+      "balanceSP": 2691953
+    },
+    {
+      "site": "p02c-196,-67",
+      "owner": "Rhûn",
+      "component": "158,-60",
+      "hex": "196,-67",
+      "issueSP": 2878044,
+      "beforeDemandSP": 0,
+      "afterDemandSP": 0,
+      "beforeStockSP": 0,
+      "afterStockSP": 0,
+      "oldCapacitySP": 3078044,
+      "newCapacitySP": 3078044,
+      "balanceSP": 2878044
+    },
+    {
+      "site": "home-38",
+      "owner": "Rhûn",
+      "component": "158,-60",
+      "hex": "201,-79",
+      "issueSP": 1191675,
+      "beforeDemandSP": 1085460,
+      "afterDemandSP": 1085460,
+      "beforeStockSP": 2170920,
+      "afterStockSP": 2170920,
+      "oldCapacitySP": 9128635,
+      "newCapacitySP": 9128635,
+      "balanceSP": 106215
+    },
+    {
+      "site": "home-39",
+      "owner": "Western coastal Men",
+      "component": "89,47",
+      "hex": "89,47",
+      "issueSP": 7022592,
+      "beforeDemandSP": 436980,
+      "afterDemandSP": 436980,
+      "beforeStockSP": 873960,
+      "afterStockSP": 873960,
+      "oldCapacitySP": 7896552,
+      "newCapacitySP": 7896552,
+      "balanceSP": 6585612
+    },
+    {
+      "site": "p02d-dol-guldur",
+      "owner": "Lórinand",
+      "component": "111,-1",
+      "hex": "115,-4",
+      "issueSP": 106207,
+      "beforeDemandSP": 59460,
+      "afterDemandSP": 59460,
+      "beforeStockSP": 118920,
+      "afterStockSP": 118920,
+      "oldCapacitySP": 225127,
+      "newCapacitySP": 225127,
+      "balanceSP": 46747
+    },
+    {
+      "site": "p02d-umbar-isolated",
+      "owner": "Native peoples of future Umbar",
+      "component": "100,71",
+      "hex": "91,91",
+      "issueSP": 2285445,
+      "beforeDemandSP": 106620,
+      "afterDemandSP": 106620,
+      "beforeStockSP": 213240,
+      "afterStockSP": 213240,
+      "oldCapacitySP": 2498685,
+      "newCapacitySP": 2498685,
+      "balanceSP": 2178825
+    }
+  ],
+  "proof": [
+    {
+      "owner": "Eregion",
+      "minimumSplits": 0,
+      "wholeSearchVisited": 12,
+      "capacityIncreaseSP": 133406,
+      "wholeMoves": 2
+    },
+    {
+      "owner": "Greenwood",
+      "minimumSplits": 2,
+      "minimumChildren": 4,
+      "wholeFitIssueSP": 2643693,
+      "totalDemandSP": 2655420,
+      "oneSplitSearch": [
+        {
+          "parent": "p02b-home-08-001",
+          "wholeLeaves": 0,
+          "visited": 3592
+        },
+        {
+          "parent": "p02b-home-08-002",
+          "wholeLeaves": 0,
+          "visited": 1980
+        },
+        {
+          "parent": "p02b-home-08-003",
+          "wholeLeaves": 0,
+          "visited": 1980
+        },
+        {
+          "parent": "p02b-home-09-001",
+          "wholeLeaves": 0,
+          "visited": 1980
+        },
+        {
+          "parent": "p02b-home-09-002",
+          "wholeLeaves": 0,
+          "visited": 1980
+        },
+        {
+          "parent": "p02b-home-09-003",
+          "wholeLeaves": 0,
+          "visited": 3592
+        },
+        {
+          "parent": "p02b-home-09-004",
+          "wholeLeaves": 0,
+          "visited": 1980
+        },
+        {
+          "parent": "p02b-home-09-005",
+          "wholeLeaves": 0,
+          "visited": 1980
+        },
+        {
+          "parent": "p02b-home-10-001",
+          "wholeLeaves": 0,
+          "visited": 1980
+        },
+        {
+          "parent": "p02b-home-10-002",
+          "wholeLeaves": 0,
+          "visited": 1980
+        }
+      ],
+      "unchangedCapacityTwoSplitSearch": [
+        {
+          "parents": [
+            "p02b-home-08-001",
+            "p02b-home-08-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-001",
+            "p02b-home-08-003"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-001",
+            "p02b-home-09-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-001",
+            "p02b-home-09-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-001",
+            "p02b-home-09-003"
+          ],
+          "wholeLeaves": 0,
+          "visited": 523
+        },
+        {
+          "parents": [
+            "p02b-home-08-001",
+            "p02b-home-09-004"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-001",
+            "p02b-home-09-005"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-001",
+            "p02b-home-10-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-001",
+            "p02b-home-10-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-002",
+            "p02b-home-08-003"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-002",
+            "p02b-home-09-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-002",
+            "p02b-home-09-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-002",
+            "p02b-home-09-003"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-002",
+            "p02b-home-09-004"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-002",
+            "p02b-home-09-005"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-002",
+            "p02b-home-10-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-002",
+            "p02b-home-10-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-003",
+            "p02b-home-09-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-003",
+            "p02b-home-09-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-003",
+            "p02b-home-09-003"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-08-003",
+            "p02b-home-09-004"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-003",
+            "p02b-home-09-005"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-003",
+            "p02b-home-10-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-08-003",
+            "p02b-home-10-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-001",
+            "p02b-home-09-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-001",
+            "p02b-home-09-003"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-09-001",
+            "p02b-home-09-004"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-001",
+            "p02b-home-09-005"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-001",
+            "p02b-home-10-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-001",
+            "p02b-home-10-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-002",
+            "p02b-home-09-003"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-09-002",
+            "p02b-home-09-004"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-002",
+            "p02b-home-09-005"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-002",
+            "p02b-home-10-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-002",
+            "p02b-home-10-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-003",
+            "p02b-home-09-004"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-09-003",
+            "p02b-home-09-005"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-09-003",
+            "p02b-home-10-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-09-003",
+            "p02b-home-10-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 433
+        },
+        {
+          "parents": [
+            "p02b-home-09-004",
+            "p02b-home-09-005"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-004",
+            "p02b-home-10-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-004",
+            "p02b-home-10-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-005",
+            "p02b-home-10-001"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-09-005",
+            "p02b-home-10-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        },
+        {
+          "parents": [
+            "p02b-home-10-001",
+            "p02b-home-10-002"
+          ],
+          "wholeLeaves": 0,
+          "visited": 212
+        }
+      ],
+      "selectedParents": [
+        "p02b-home-08-001",
+        "p02b-home-08-003"
+      ],
+      "selectedVisited": 1963,
+      "selectedWholeLeaves": 421,
+      "selectedPackVisits": 454
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Trial,Year,Month,Edges reached,Route edges,Models,Required SP,Consumed SP,Efficiency,Baggage remaining,Final hex
+Mordor unprepared,1693,4,11,99,720,21600,18720,75,0,I2026-C148-R073
+Lindon unprepared,1693,4,24,46,480,14400,11520,75,0,I2026-C054-R046
+Lindon prepared,1693,8,24,46,480,14400,14400,100,0,I2026-C054-R046
+Lindon prepared,1693,9,45,46,480,14400,14400,100,0,I2026-C075-R057
+Lindon prepared,1693,10,46,46,480,14400,14400,100,0,I2026-C076-R057
+Eregion transfer,1693,4,8,8,120,43200,43200,100,0,I2026-C076-R057

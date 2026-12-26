@@ -1,0 +1,28 @@
+{
+  "version": "EVS-v75a",
+  "turn": 96,
+  "actualMonthsSinceTurn43": 53,
+  "worldDailyDemand": 185475,
+  "coalitionPersonnel": 150423,
+  "arrived": 132152,
+  "missingEndpoints": 0,
+  "networksActivated": 4,
+  "lastSupplyDeficits": 0,
+  "files": [
+    {
+      "name": "deploy79-paid-turn96-save.json",
+      "bytes": 31446002,
+      "sha256": "add9e57ede4a4ba46ba201122735ac99bc305c4adaab01c93f39e1439049d7dd"
+    },
+    {
+      "name": "deployment-scenario.json",
+      "bytes": 4918,
+      "sha256": "54aaadee04c7e80b82b5406def7d0e6c839178603534a5cd3ee94e2dfe9e4287"
+    },
+    {
+      "name": "EVS-v75a-deployment-turn96-checkpoint.zip",
+      "bytes": 1711034,
+      "sha256": "865d26125fb7f953201e5fb200028acd4c5c7b44d373030dcf50ba29d5c3e1ca"
+    }
+  ]
+}

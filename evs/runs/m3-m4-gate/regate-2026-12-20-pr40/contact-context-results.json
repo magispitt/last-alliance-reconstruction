@@ -1,0 +1,106 @@
+[
+  {
+    "name": "R5 exact contact horizon and later bounds commit identical same-day sighting rolls",
+    "status": "PASS",
+    "detail": [
+      {
+        "horizon": 3,
+        "cursor": 3,
+        "rolls": 4
+      },
+      {
+        "horizon": 4,
+        "cursor": 3,
+        "rolls": 4
+      },
+      {
+        "horizon": 12,
+        "cursor": 3,
+        "rolls": 4
+      },
+      {
+        "horizon": 30,
+        "cursor": 3,
+        "rolls": 4
+      }
+    ]
+  },
+  {
+    "name": "R5 two freezes then exact or later contact horizon preserve cursor and journal",
+    "status": "PASS",
+    "detail": {
+      "freezes": [
+        4,
+        8
+      ],
+      "bounds": [
+        10,
+        11,
+        20
+      ],
+      "contact": 11
+    }
+  },
+  {
+    "name": "B3 new neutral arrival invalidates recorded context and can be ruled afresh",
+    "status": "PASS",
+    "detail": {
+      "old": "{\"groups\":[\"a-army\",\"b-army\"],\"relations\":[\"Eregion|Mordor|hostile\"]}",
+      "new": "{\"groups\":[\"0-third\",\"a-army\",\"b-army\"],\"relations\":[\"Dunlending ancestors|Eregion|neutral\",\"Dunlending ancestors|Mordor|neutral\",\"Eregion|Mordor|hostile\"]}"
+    }
+  },
+  {
+    "name": "B3 neutral departure invalidates ruling",
+    "status": "PASS",
+    "detail": {
+      "old": "{\"groups\":[\"0-third\",\"a-army\",\"b-army\"],\"relations\":[\"Dunlending ancestors|Eregion|neutral\",\"Dunlending ancestors|Mordor|neutral\",\"Eregion|Mordor|hostile\"]}",
+      "new": "{\"groups\":[\"a-army\",\"b-army\"],\"relations\":[\"Eregion|Mordor|hostile\"]}"
+    }
+  },
+  {
+    "name": "B3 all splits in contested contact hex lawfully held; retreat/split/rearrival changes context",
+    "status": "PASS",
+    "detail": {
+      "old": "{\"groups\":[\"0-third\",\"a-army\",\"b-army\"],\"relations\":[\"Dunlending ancestors|Eregion|neutral\",\"Dunlending ancestors|Mordor|neutral\",\"Eregion|Mordor|hostile\"]}",
+      "new": "{\"groups\":[\"0-third\",\"a-army\",\"b-army\",\"third-child\"],\"relations\":[\"Dunlending ancestors|Eregion|neutral\",\"Dunlending ancestors|Mordor|neutral\",\"Eregion|Mordor|hostile\"]}"
+    }
+  },
+  {
+    "name": "B3 hostile side merge reduces exact formation context",
+    "status": "PASS",
+    "detail": {
+      "old": "{\"groups\":[\"a-army\",\"b-army\",\"b-child\"],\"relations\":[\"Eregion|Mordor|hostile\"]}",
+      "new": "{\"groups\":[\"a-army\",\"b-army\"],\"relations\":[\"Eregion|Mordor|hostile\"]}"
+    }
+  },
+  {
+    "name": "B3 escalation and de-escalation each invalidate previous ruling",
+    "status": "FAIL",
+    "detail": "prior neutral ruling resurrected after intervening three-way conflict"
+  },
+  {
+    "name": "B3 hostile ruling not resurrected after relations change away and back",
+    "status": "FAIL",
+    "detail": "old triple-party ruling resurrects after intervening diplomacy"
+  },
+  {
+    "name": "B3 a bystander leaving and returning does not resurrect earlier ruling",
+    "status": "FAIL",
+    "detail": "old ruling resurrected after a lawful departure and return"
+  },
+  {
+    "name": "B3 actual PR39 contextless two-side ruling still loads; cannot clear triple-party hold",
+    "status": "PASS",
+    "detail": {
+      "legacy": true,
+      "mixed": [
+        "b-army"
+      ]
+    }
+  },
+  {
+    "name": "B3 legacy contextless ruling cannot carry over after a named defender merges out",
+    "status": "FAIL",
+    "detail": "legacy subset check accepted a ruling naming a formation no longer present"
+  }
+]

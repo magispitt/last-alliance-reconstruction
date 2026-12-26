@@ -1,0 +1,15 @@
+{
+  "version": "v82v",
+  "entries": 40,
+  "bytes": 3909829,
+  "crc32": "4ab33c99",
+  "sha256": "eaad0f3b797adbbb7f84c612c8ede87de849eee3100f965cfebe17e8569009da",
+  "sourceCommit": "f3eb54e1549291054425d37402cc41173a179a80",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82v-offline.zip f3eb54e1549291054425d37402cc41173a179a80",
+  "changes": "Fixes a crash that stopped Continue after a War of the Ring or Strategy Battle Game battle with crewed engines; relief armies are no longer besieged; the other sides can act without asking and computer battles take one click (PR 119); proposals to your side are yours to answer (PR 120); whole stacks move in one press",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82u save opens and plays on; the save on which v82u's Continue failed opens and plays on; a siege, a War of the Ring skirmish and a Lost Battles main battle played in sequence shortly before packaging"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "version": "v72a",
+  "isolatedTest": true,
+  "turn": 61,
+  "paidMonthsSinceTurn43": 18,
+  "sourceReleaseCommit": "47548a058559cfd5f234867be516c28f8b60fe5e",
+  "checkpoint": {
+    "archive": "EVS-v72a-deployment-turn61-checkpoint.zip",
+    "bytes": 1203370,
+    "sha256": "0cd516b483ce6e376d17be924c55ecc142ae4ae3e7d07436d8e63dcf9ef066fa",
+    "gitBlob": "ea964acf398f140732333bc72c7f54c7de5631a8",
+    "entries": [
+      {
+        "name": "deploy72-next-save.json",
+        "bytes": 26065231,
+        "sha256": "e51de37996eebcba442f9ef67403a447a7390dab2e9412cb552c0a4eea066346"
+      },
+      {
+        "name": "deployment-scenario.json",
+        "bytes": 4918,
+        "sha256": "54aaadee04c7e80b82b5406def7d0e6c839178603534a5cd3ee94e2dfe9e4287"
+      }
+    ]
+  },
+  "verification": {
+    "strategicStateValid": true,
+    "commandPlanValid": true,
+    "logisticsPlanValid": true,
+    "lastSupplyDeficits": 0,
+    "contacts": 0,
+    "worldDailyDemand": 185475,
+    "monthlyProduction": 13415322,
+    "edgeFreight": 100000,
+    "physicalSites": 692,
+    "requiredEndpointsMissing": 81,
+    "theatres": [
+      {
+        "name": "Good Ost-in-Edhil",
+        "arrived": 37987,
+        "required": 47426
+      },
+      {
+        "name": "Good Gundabad",
+        "arrived": 14334,
+        "required": 15238
+      },
+      {
+        "name": "Evil Ost-in-Edhil",
+        "arrived": 100,
+        "required": 48321
+      },
+      {
+        "name": "Evil Gundabad",
+        "arrived": 0,
+        "required": 39438
+      }
+    ],
+    "allArrivedFiveMonths": false
+  },
+  "resume": "Extract both files. Run node evs/browser/verify_v72a_deployment.cjs deploy72-next-save.json deployment-scenario.json 2 next.json from a source checkout, with suitable local output paths. Do not use a live campaign save."
+}

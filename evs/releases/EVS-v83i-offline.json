@@ -1,0 +1,15 @@
+{
+  "version": "v83i",
+  "entries": 43,
+  "bytes": 4123475,
+  "crc32": "684a8065",
+  "sha256": "ad2c4705714b39fb0ee69f6b69d515065581f6505917020e3c5352f13b1f121e",
+  "sourceCommit": "e1dee68140dc4414644331ae829ecc15a0ed43e9",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83i-offline.zip e1dee68140dc4414644331ae829ecc15a0ed43e9",
+  "changes": "What a new player meets in the first campaign year: plain alerts, sieges told when they begin, whole map for Diplomacy, one button for battles between other sides",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83h save opens and plays on"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "deterministic approved-resource candidate and physical/fiscal schedule verification; failed readiness scenarios explicitly retained",
+  "checks": {
+    "sourceRows": 26659,
+    "oldParents": 42,
+    "lotChecks": 1866,
+    "formations": 142,
+    "depots": 101,
+    "scenarios": 204,
+    "turns": 1424,
+    "siteTurns": 17584,
+    "underflowRecords": 771,
+    "freightOrders": 1957,
+    "engineEdges": 766
+  },
+  "readiness": {
+    "scenarios": 204,
+    "failed": 119,
+    "poiFailed": 71,
+    "underflowDepots": 50
+  },
+  "manifestSHA256": "8c3a535c2c0b7f116921a9b6aae3992df92c48549feba03456ab60d4132d4926",
+  "scenarioEvidenceSHA256": "b000c2b1cd4fda31a8ed5f1aa81f4b51c5f951b698ff6c6f020b9e7e89c128e6",
+  "seconds": 12.846
+}

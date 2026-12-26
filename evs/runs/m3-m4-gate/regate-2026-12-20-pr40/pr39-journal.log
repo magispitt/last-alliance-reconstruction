@@ -1,0 +1,15 @@
+PASS R1 new journal existing successful rows have a report digest and unmodified save replays {"rows":22,"digest":"1mvpjr18c0uzt"}
+PASS R1 delete failed row {"index":0,"pair":["Central Anduin frontier Men","p02b-home-25-001"],"day":0}
+PASS R1 insert duplicate or forged row {"insertAt":1}
+PASS R1 rearrange different pairs on SAME calendar day {"indices":[0,1],"day":0}
+PASS R1 edit valid-looking report estimate/owner with no row edits {"target":"p02b-home-05-001","where":{"hex":"133,14"},"owner":"Mordor"}
+PASS R1 delete successful report {"target":"p02b-home-05-001"}
+PASS R1 genuine legacy journal from PR38 loads byte-exact and remains usable {"legacyRows":10,"turn":1}
+PASS R1 generate >5,000 genuine rolls, trim over two checkpoints, keep replay and conservation {"factions":19,"checkpoints":[{"turn":4,"retained":5000,"count":544,"lastAbs":7,"digest":"1sns4y01wyaxmf"},{"turn":5,"retained":5000,"count":1768,"lastAbs":35,"digest":"rvvthv1gwfs36"}],"stale":{"observer":"Blue Mountains Dwarves","target":"g0","abs":0},"total":6768}
+PASS R1 reject removed retained row after trim {"index":777,"abs":56}
+PASS R1 reject report changed for pair whose last successful roll remains retained {"observer":"Northern Longbeards","target":"g10","abs":84}
+PASS R1 reject forged stale report whose producing roll was trimmed {"observer":"Blue Mountains Dwarves","target":"g0","abs":0}
+PASS R1 reject deletion of stale report whose producing roll was trimmed {"observer":"Blue Mountains Dwarves","target":"g0","abs":0}
+PASS R1 reject changed trim checkpoint count without changing chain {"old":1768,"forged":1769}
+{"PASS":13,"FAIL":0,"NOT TESTED":0}
+exit=0

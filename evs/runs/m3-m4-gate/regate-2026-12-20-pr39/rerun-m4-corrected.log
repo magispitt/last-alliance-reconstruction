@@ -1,0 +1,34 @@
+PASS real P02F v2 mid-month contact, physical brief, four-hex reinforcements and bystanders {"day":16,"participants":[[["audit-dunland",1200]],[["audit-eregion",1200]]],"reinforcements":[{"id":"audit-support","owner":"Eregion","side":1,"hex":"74,23","distance":1,"days":2,"note":null}],"nonparticipants":[],"exception":[]}
+PASS LB real opening request, one reservation, actual physical counts and shared table scale {"system":"LB","scale":1,"totals":[{"counters":5,"personnel":2500,"generals":0,"unrepresented":500},{"counters":12,"personnel":3000,"generals":0,"unrepresented":0}],"rosterLines":null,"uncommittedReinforcements":0}
+PASS WotR real opening request, one reservation, actual physical counts and shared table scale {"system":"WotR","scale":6,"totals":[{"campaignItems":150,"tableItems":25,"knownPoints":3750,"tablePoints":625,"unpricedLines":0,"personnel":1200,"creatures":0,"hardware":0,"residualTroops":0},{"campaignItems":150,"tableItems":25,"knownPoints":9000,"tablePoints":1500,"unpricedLines":0,"personnel":1200,"creatures":0,"hardware":0,"residualTroops":0}],"rosterLines":2,"uncommittedReinforcements":1}
+PASS SBG real opening request, one reservation, actual physical counts and shared table scale {"system":"SBG","scale":9,"totals":[{"campaignItems":1200,"tableItems":133,"knownPoints":9600,"tablePoints":1064,"unpricedLines":0,"personnel":1200,"creatures":0,"hardware":0,"residualTroops":0},{"campaignItems":1200,"tableItems":133,"knownPoints":13200,"tablePoints":1463,"unpricedLines":0,"personnel":1200,"creatures":0,"hardware":0,"residualTroops":0}],"rosterLines":2,"uncommittedReinforcements":1}
+PASS a below-minimum LB force is refused with an explicit alternative {"reason":"Automatic roster request failed: LB minimum not met; change scale or use tabletop"}
+PASS impossible points target is flagged instead of claiming that the packet fits {"target":1,"max":11}
+PASS cancel reservation restores all physical ready quantities and stock, keeps cancelled history; replay {"battle":"audit-SBG","restored":2400}
+PASS quick result actual TTRPG roster: exact per-side casualties once, wounded/captives/regrouping, settlement and replay {"battle":"audit-SBG","dead":[7,11],"wounded":5,"captured":3,"regrouping":1186,"field":0}
+PASS post-settlement campaign does not immediately repeat the same resolved encounter {"event":"decision"}
+PASS explicit lawful retreat and dated recovery preserve captives, allow real standing march and month payment {"event":"limit","turn":1,"winner":"73,25","retreat":"73,24","recovery":"applied"}
+PASS same troop source across two local armies is responsibly blocked rather than double counted {"groups":[["audit-dunland"],["audit-eregion","audit-eregion-2"]],"exception":"Automatic roster request failed: same source must be in one participating group; merge first (two armies on one side share a troop source; merge them first or use the advanced request)"}
+PASS meeting engagement/skirmish requires actual designated vanguard/rearguard, not automatic full-roster commitment {"class":"skirmish","exceptions":["Skirmish: only offensive vanguard vs evasive rearguard fight. Designate the side 0 and side 1 detachment(s): select their troops in the advanced request (formations cannot split while in contact), or name formations that arrived separately as detachments. Main bodies stay out of the battle."]}
+PASS nearby neutral formation is listed but not committed {"bystanders":[{"id":"0-third","owner":"Dunlending ancestors","hex":"1,-1","distance":1}]}
+PASS allied hostile-to-opponent third party joins correct side {"sides":[["0-third","a-army"],["b-army"]],"exceptions":["Side 1 has current reports on only some of the opposing formations"]}
+PASS neutral third party sorted first does not hide actual two-sided contact; listed as bystander {"nonparticipants":[{"id":"0-third","owner":"Dunlending ancestors","hex":"1,0","distance":0}]}
+PASS sieged depot brief accounts for actual unformed defenders (not just depot stock) and reserve links siege {"garrison":[{"id":"b","owner":"Mordor","stock":57120,"capacity":120000,"fort":1,"siege":"audit-siege","ready":24,"troops":[{"lot":"[\"[\\\"strategy\\\",\\\"order-5\\\",0]\",0]","name":"Taskmaster [orcbow] · ALI","quantity":24}],"reserves":[]}],"siege":"audit-siege"}
+PASS stood-down reserve package at battle hex is never committed or activated {"reservePersonnel":8,"reserved":88}
+PASS enemy army cuts actual train line; isolated army consumes carry, not depot stock {"cutHex":"1,0","isolatedCarryBefore":2688,"after":1440,"depotStock":57120}
+{"PASS":18,"FAIL":0,"NOT TESTED":0}
+PASS B1 impossible and attainable targets report exact fit/overage {"impossible":11,"overage":10,"attainable":[1064,1463]}
+PASS B2 afterBattle decision, real retreat, paused loser and resumed winner {"decision":"decision","retreat":"73,24","winner":"73,25","turn":1}
+PASS B3 one neutral in the hex is listed exactly once, cannot block or join {"rows":[{"id":"0-third","owner":"Dunlending ancestors","hex":"1,0","distance":0}]}
+PASS B3 hostile-to-both third party holds automatic reservation pending a ruling ["Formations hostile to both sides are present: b-army"]
+PASS B4 meeting-engagement actual natural hold and exact partial lot reservation {"restricted":[0,1],"picks":[[0,8],[1,8]],"committed":16}
+PASS B4 skirmish actual natural hold and exact partial lot reservation {"restricted":[0,1],"picks":[[0,8],[1,8]],"committed":16}
+PASS B4 rearguard-action actual natural hold and exact partial lot reservation {"restricted":[1],"picks":[[0,48],[1,8]],"committed":56}
+PASS B4 rearguard-envelopment actual natural hold and exact partial lot reservation {"restricted":[1],"picks":[[0,48],[1,8]],"committed":56}
+PASS R6 recorded class override restricts even a naturally unrestricted contact {"class":"meeting-engagement","restricted":[0,1]}
+PASS R6 override to rearguard action without an evasive side cannot silently reserve whole armies {"restricted":[],"exceptions":["Referee ruling recorded: Rearguard action with SBG (Audit explicit referee ruling)","Rearguard action: the stances and awareness do not show which side is the rearguard; name it (rearguard side 0 or 1) before anything is reserved."]}
+PASS R6 override to rearguard envelopment with both aware needs an explicit restricted side {"restricted":[]}
+PASS B4 separate arriving formations designated, co-located main body remains ready {"groups":["a-vanguard","b-vanguard"],"quantity":16,"mainBodies":80}
+PASS B5 garrison simultaneously lists ready held defenders and excluded reserve package {"ready":24,"reserves":8,"committed":88}
+{"PASS":13,"FAIL":0,"NOT TESTED":0}
+exit=0

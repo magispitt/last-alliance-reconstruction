@@ -1,0 +1,175 @@
+Policy,Method,Region,Points,Personnel,Riders,Annual SP,FF count,Ordinary command spend,Solver status
+full_corrected,B,Lindon,616395,54616,2724,30871700,616,136500,0
+full_corrected,C,Lindon,1011810,89676,4488,50751060,1011,224200,0
+no_magic_assassin_dragonknight,B,Lindon,616395,54616,2724,30871700,616,136500,0
+no_magic_assassin_dragonknight,C,Lindon,1011810,89676,4488,50751060,1011,224200,0
+leader_only,B,Lindon,616445,61964,3096,35047300,616,77450,0
+leader_only,C,Lindon,891835,89676,4488,50751060,891,112100,0
+full_corrected,B,Eregion,193040,16914,864,9642570,193,43200,0
+full_corrected,C,Eregion,319350,28062,1404,15879690,319,71600,0
+no_magic_assassin_dragonknight,B,Eregion,193040,16914,864,9642570,193,43200,0
+no_magic_assassin_dragonknight,C,Eregion,319350,28062,1404,15879690,319,71600,0
+leader_only,B,Eregion,193070,19266,960,10886490,193,24600,0
+leader_only,C,Eregion,280975,28062,1404,15879690,280,35800,0
+full_corrected,B,Lórinand,27270,2690,48,1174570,27,8400,0
+full_corrected,C,Lórinand,44070,4378,72,1887050,44,13600,0
+no_magic_assassin_dragonknight,B,Lórinand,27210,2906,72,1349770,27,6600,0
+no_magic_assassin_dragonknight,C,Lórinand,39770,4378,72,1887050,39,9700,0
+leader_only,B,Lórinand,27170,3422,60,1489930,27,3800,0
+leader_only,C,Lórinand,34545,4378,72,1887050,34,4850,0
+full_corrected,B,Khazad-dûm,27380,2709,0,988785,27,6590,0
+full_corrected,C,Khazad-dûm,56345,5577,0,2035605,56,13495,0
+no_magic_assassin_dragonknight,B,Khazad-dûm,27380,2709,0,988785,27,6590,0
+no_magic_assassin_dragonknight,C,Khazad-dûm,56345,5577,0,2035605,56,13495,0
+leader_only,B,Khazad-dûm,27715,3195,0,1166175,27,3400,0
+leader_only,C,Khazad-dûm,47975,5577,0,2035605,47,5950,0
+full_corrected,B,Mainland Númenóreans,8160,1362,0,497130,8,2800,0
+full_corrected,C,Mainland Númenóreans,16740,2673,0,975645,16,5400,0
+no_magic_assassin_dragonknight,B,Mainland Númenóreans,8160,1362,0,497130,8,2800,0
+no_magic_assassin_dragonknight,C,Mainland Númenóreans,16740,2673,0,975645,16,5400,0
+leader_only,B,Mainland Númenóreans,8280,1698,0,619770,8,1750,0
+leader_only,C,Mainland Númenóreans,13815,2673,0,975645,13,2700,0
+full_corrected,B,Native Eriador Men,160275,36576,0,13350240,160,52890,0
+full_corrected,C,Native Eriador Men,281115,64080,0,23389200,281,92685,0
+no_magic_assassin_dragonknight,B,Native Eriador Men,160275,36576,0,13350240,160,52890,0
+no_magic_assassin_dragonknight,C,Native Eriador Men,281115,64080,0,23389200,281,92685,0
+leader_only,B,Native Eriador Men,160185,44208,0,16135920,160,33000,0
+leader_only,C,Native Eriador Men,232330,64080,0,23389200,232,47850,0
+full_corrected,B,Northmen,23640,2124,804,4003320,23,6125,0
+full_corrected,C,Northmen,109585,9492,3780,18641280,109,27950,0
+no_magic_assassin_dragonknight,B,Northmen,23640,2124,804,4003320,23,6125,0
+no_magic_assassin_dragonknight,C,Northmen,109585,9492,3780,18641280,109,27950,0
+leader_only,B,Northmen,23435,2424,960,4739160,23,3100,0
+leader_only,C,Northmen,92510,9492,3780,18641280,92,12100,0
+full_corrected,B,Mordor,380265,51880,2052,22097830,380,182025,0
+full_corrected,C,Mordor,1112640,152200,5904,64659750,1112,536625,0
+no_magic_assassin_dragonknight,B,Mordor,380005,67291,2664,28665640,380,131500,0
+no_magic_assassin_dragonknight,C,Mordor,856215,152200,5904,64659750,856,298125,0
+leader_only,B,Mordor,380380,86830,3456,37015745,380,68050,0
+leader_only,C,Mordor,663815,152200,5904,64659750,663,119250,0
+full_corrected,B,Harad,309845,29073,6744,39048795,309,98615,0
+full_corrected,C,Harad,1058220,99086,23076,133568830,1058,341310,0
+no_magic_assassin_dragonknight,B,Harad,309785,30439,7092,41054105,309,89630,0
+no_magic_assassin_dragonknight,C,Harad,1007945,99086,23076,133568830,1007,295160,0
+leader_only,B,Harad,309670,36211,8412,48714725,309,53200,0
+leader_only,C,Harad,846810,99086,23076,133568830,846,146900,0
+full_corrected,B,Khand,374025,30797,8640,50403215,374,117000,0
+full_corrected,C,Khand,1455075,119895,33636,196179105,1455,455500,0
+no_magic_assassin_dragonknight,B,Khand,374025,30797,8640,50403215,374,117000,0
+no_magic_assassin_dragonknight,C,Khand,1455075,119895,33636,196179105,1455,455500,0
+leader_only,B,Khand,374025,37018,10380,60567370,374,70300,0
+leader_only,C,Khand,1210525,119895,33636,196179105,1210,227750,0
+full_corrected,B,Dunlending ancestors,70855,18936,0,6911640,70,20415,0
+full_corrected,C,Dunlending ancestors,84960,22704,0,8286960,84,24495,0
+no_magic_assassin_dragonknight,B,Dunlending ancestors,70855,18936,0,6911640,70,20415,0
+no_magic_assassin_dragonknight,C,Dunlending ancestors,84960,22704,0,8286960,84,24495,0
+leader_only,B,Dunlending ancestors,70925,22272,0,8129280,70,12400,0
+leader_only,C,Dunlending ancestors,72240,22704,0,8286960,72,12600,0
+full_corrected,B,Men of Eryn Vorn,8830,2352,0,858480,8,2540,0
+full_corrected,C,Men of Eryn Vorn,18135,4776,0,1743240,18,5235,0
+no_magic_assassin_dragonknight,B,Men of Eryn Vorn,8830,2352,0,858480,8,2540,0
+no_magic_assassin_dragonknight,C,Men of Eryn Vorn,18135,4776,0,1743240,18,5235,0
+leader_only,B,Men of Eryn Vorn,8950,2808,0,1024920,8,1550,0
+leader_only,C,Men of Eryn Vorn,15400,4776,0,1743240,15,2700,0
+full_corrected,B,Hostile Mountain Men,33700,9528,0,3477720,33,9000,0
+full_corrected,C,Hostile Mountain Men,63455,17976,0,6561240,63,16945,0
+no_magic_assassin_dragonknight,B,Hostile Mountain Men,33700,9528,0,3477720,33,9000,0
+no_magic_assassin_dragonknight,C,Hostile Mountain Men,63455,17976,0,6561240,63,16945,0
+leader_only,B,Hostile Mountain Men,33560,11040,0,4029600,33,5350,0
+leader_only,C,Hostile Mountain Men,54660,17976,0,6561240,54,8750,0
+full_corrected,B,Iron Hills,28045,2758,0,1006670,28,6715,0
+full_corrected,C,Iron Hills,55080,5646,0,2060790,55,13745,0
+no_magic_assassin_dragonknight,B,Iron Hills,28045,2758,0,1006670,28,6715,0
+no_magic_assassin_dragonknight,C,Iron Hills,55080,5646,0,2060790,55,13745,0
+leader_only,B,Iron Hills,28130,3243,0,1183695,28,3450,0
+leader_only,C,Iron Hills,46560,5646,0,2060790,46,6050,0
+full_corrected,B,Northern Longbeards,28045,2758,0,1006670,28,6715,0
+full_corrected,C,Northern Longbeards,54305,5642,0,2059330,54,13745,0
+no_magic_assassin_dragonknight,B,Northern Longbeards,28045,2758,0,1006670,28,6715,0
+no_magic_assassin_dragonknight,C,Northern Longbeards,54305,5642,0,2059330,54,13745,0
+leader_only,B,Northern Longbeards,28130,3243,0,1183695,28,3450,0
+leader_only,C,Northern Longbeards,45810,5642,0,2059330,45,6050,0
+full_corrected,B,Iron Hills Orcs,4360,720,0,264625,4,2250,0
+full_corrected,C,Iron Hills Orcs,10845,1728,0,664300,10,5450,0
+no_magic_assassin_dragonknight,B,Iron Hills Orcs,4350,936,0,345290,4,1625,0
+no_magic_assassin_dragonknight,C,Iron Hills Orcs,8320,1728,0,664300,8,3050,0
+leader_only,B,Iron Hills Orcs,4250,1224,0,450410,4,850,0
+leader_only,C,Iron Hills Orcs,6370,1728,0,664300,6,1250,0
+full_corrected,B,Northern mountain Orcs,22120,3528,0,1353055,22,11125,0
+full_corrected,C,Northern mountain Orcs,56795,9072,0,3501810,56,28650,0
+no_magic_assassin_dragonknight,B,Northern mountain Orcs,22040,4608,0,1777185,22,8150,0
+no_magic_assassin_dragonknight,C,Northern mountain Orcs,43320,9072,0,3501810,43,16050,0
+leader_only,B,Northern mountain Orcs,22160,6048,0,2334540,22,4400,0
+leader_only,C,Northern mountain Orcs,33145,9072,0,3501810,33,6600,0
+full_corrected,B,Rhûn,815005,51540,10356,60391440,815,395125,0
+full_corrected,C,Rhûn,2940340,186300,37260,217598400,2940,1425365,0
+no_magic_assassin_dragonknight,B,Rhûn,815090,73536,14688,85812960,815,245000,0
+no_magic_assassin_dragonknight,C,Rhûn,2065950,186300,37260,217598400,2065,621000,0
+leader_only,B,Rhûn,815010,87840,17568,102597120,815,146400,0
+leader_only,C,Rhûn,1728450,186300,37260,217598400,1728,310500,0
+full_corrected,B,Greenwood,497570,60978,0,22256970,497,128005,0
+full_corrected,C,Greenwood,722100,88514,0,32307610,722,186160,0
+no_magic_assassin_dragonknight,B,Greenwood,497570,60978,0,22256970,497,128005,0
+no_magic_assassin_dragonknight,C,Greenwood,722100,88514,0,32307610,722,186160,0
+leader_only,B,Greenwood,497615,70578,0,25760970,497,74950,0
+leader_only,C,Greenwood,623840,88514,0,32307610,623,94100,0
+full_corrected,B,Blue Mountains Dwarves,20245,2106,0,768690,20,4975,0
+full_corrected,C,Blue Mountains Dwarves,40930,4081,0,1489565,40,9820,0
+no_magic_assassin_dragonknight,B,Blue Mountains Dwarves,20245,2106,0,768690,20,4975,0
+no_magic_assassin_dragonknight,C,Blue Mountains Dwarves,40930,4081,0,1489565,40,9820,0
+leader_only,B,Blue Mountains Dwarves,20125,2337,0,853005,20,2500,0
+leader_only,C,Blue Mountains Dwarves,35085,4081,0,1489565,35,4400,0
+full_corrected,B,Calenardhon allies,10180,2352,0,858480,10,3450,0
+full_corrected,C,Calenardhon allies,17980,4104,0,1497960,17,6030,0
+no_magic_assassin_dragonknight,B,Calenardhon allies,10180,2352,0,858480,10,3450,0
+no_magic_assassin_dragonknight,C,Calenardhon allies,17980,4104,0,1497960,17,6030,0
+leader_only,B,Calenardhon allies,10310,2880,0,1051200,10,2200,0
+leader_only,C,Calenardhon allies,14825,4104,0,1497960,14,3150,0
+full_corrected,B,Dorwinion,111395,10056,504,5694000,111,54430,0
+full_corrected,C,Dorwinion,281925,25464,1272,14401440,281,137785,0
+no_magic_assassin_dragonknight,B,Dorwinion,111325,14256,720,8094240,111,34200,0
+no_magic_assassin_dragonknight,C,Dorwinion,198540,25464,1272,14401440,198,61000,0
+leader_only,B,Dorwinion,111445,17136,864,9723600,111,20550,0
+leader_only,C,Dorwinion,165365,25464,1272,14401440,165,30500,0
+full_corrected,B,Lower Anduin Men,96175,21912,0,7997880,96,31680,0
+full_corrected,C,Lower Anduin Men,169000,38520,0,14059800,168,55700,0
+no_magic_assassin_dragonknight,B,Lower Anduin Men,96175,21912,0,7997880,96,31680,0
+no_magic_assassin_dragonknight,C,Lower Anduin Men,169000,38520,0,14059800,168,55700,0
+leader_only,B,Lower Anduin Men,96295,26544,0,9688560,96,19800,0
+leader_only,C,Lower Anduin Men,139725,38520,0,14059800,139,28750,0
+full_corrected,B,Men of Anórien and Ithilien,53215,12144,0,4432560,53,17545,0
+full_corrected,C,Men of Anórien and Ithilien,93470,21312,0,7778880,93,30810,0
+no_magic_assassin_dragonknight,B,Men of Anórien and Ithilien,53215,12144,0,4432560,53,17545,0
+no_magic_assassin_dragonknight,C,Men of Anórien and Ithilien,93470,21312,0,7778880,93,30810,0
+leader_only,B,Men of Anórien and Ithilien,53190,14664,0,5352360,53,10950,0
+leader_only,C,Men of Anórien and Ithilien,77210,21312,0,7778880,77,15900,0
+full_corrected,B,Western coastal Men,34845,7968,0,2908320,34,11525,0
+full_corrected,C,Western coastal Men,61080,13944,0,5089560,61,20155,0
+no_magic_assassin_dragonknight,B,Western coastal Men,34845,7968,0,2908320,34,11525,0
+no_magic_assassin_dragonknight,C,Western coastal Men,61080,13944,0,5089560,61,20155,0
+leader_only,B,Western coastal Men,34870,9648,0,3521520,34,7200,0
+leader_only,C,Western coastal Men,50475,13944,0,5089560,50,10400,0
+full_corrected,B,Harondor Men,5260,1200,0,438000,5,1740,0
+full_corrected,C,Harondor Men,9350,2112,0,770880,9,3080,0
+no_magic_assassin_dragonknight,B,Harondor Men,5260,1200,0,438000,5,1740,0
+no_magic_assassin_dragonknight,C,Harondor Men,9350,2112,0,770880,9,3080,0
+leader_only,B,Harondor Men,5110,1416,0,516840,5,1050,0
+leader_only,C,Harondor Men,7645,2112,0,770880,7,1600,0
+full_corrected,B,Central Anduin frontier Men,280,72,0,26280,0,100,0
+full_corrected,C,Central Anduin frontier Men,280,72,0,26280,0,100,0
+no_magic_assassin_dragonknight,B,Central Anduin frontier Men,280,72,0,26280,0,100,0
+no_magic_assassin_dragonknight,C,Central Anduin frontier Men,280,72,0,26280,0,100,0
+leader_only,B,Central Anduin frontier Men,230,72,0,26280,0,50,0
+leader_only,C,Central Anduin frontier Men,230,72,0,26280,0,50,0
+full_corrected,B,Native peoples of future Umbar,34050,7776,0,2838240,34,11240,0
+full_corrected,C,Native peoples of future Umbar,60145,13704,0,5001960,60,19840,0
+no_magic_assassin_dragonknight,B,Native peoples of future Umbar,34050,7776,0,2838240,34,11240,0
+no_magic_assassin_dragonknight,C,Native peoples of future Umbar,60145,13704,0,5001960,60,19840,0
+leader_only,B,Native peoples of future Umbar,34210,9456,0,3451440,34,7050,0
+leader_only,C,Native peoples of future Umbar,49680,13704,0,5001960,49,10250,0
+full_corrected,B,Bruinen valley local inhabitants,2275,528,0,192720,2,770,0
+full_corrected,C,Bruinen valley local inhabitants,4125,984,0,359160,4,1385,0
+no_magic_assassin_dragonknight,B,Bruinen valley local inhabitants,2275,528,0,192720,2,770,0
+no_magic_assassin_dragonknight,C,Bruinen valley local inhabitants,4125,984,0,359160,4,1385,0
+leader_only,B,Bruinen valley local inhabitants,2365,672,0,245280,2,500,0
+leader_only,C,Bruinen valley local inhabitants,3390,984,0,359160,3,700,0

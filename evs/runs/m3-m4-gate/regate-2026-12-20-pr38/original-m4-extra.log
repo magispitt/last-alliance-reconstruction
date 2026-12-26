@@ -1,0 +1,5 @@
+PASS full mixed P02F formations: ordinary troops, embedded specialists and paired mounts reconciled with explicit muster evidence {"totals":{"personnel":14461,"creature":781,"hardware":0},"exceptions":["p02b-home-05-001: paired mounts are committed with their riders (cavalry muster confirmed)","p02b-home-06-003: paired mounts are committed with their riders (cavalry muster confirmed)"],"manifestComponents":17}
+PASS guided reserve-all with cavalry checkbox supplies actual muster evidence {"battle":"battle-1"}
+PASS explicit emergency garrison formation is included in siege battle and tagged reserves are not {"garrison":24,"exception":"Automatic roster request failed: same source must be in one participating group; merge first (two armies on one side share a troop source; merge them first or use the advanced request)"}
+{"PASS":3,"FAIL":0,"NOT TESTED":0}
+exit=0

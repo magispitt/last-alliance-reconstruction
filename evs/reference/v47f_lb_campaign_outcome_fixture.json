@@ -1,0 +1,302 @@
+{
+  "status": "SYNTHETIC accounting fixture, not a simulated battle; fixed invented terminal states for testing only",
+  "fixture": "Lindon vs Rhûn",
+  "results": [
+    {
+      "policy": "low",
+      "totals": [
+        {
+          "side": 0,
+          "input": 89692,
+          "permanent": 299,
+          "wounded": 1203,
+          "unrecovered": 0,
+          "fit": 88190
+        },
+        {
+          "side": 1,
+          "input": 186336,
+          "permanent": 6805,
+          "wounded": 14863,
+          "unrecovered": 8971,
+          "fit": 155697
+        }
+      ],
+      "outcome": {
+        "fieldPossession": 0,
+        "fieldStatus": "one army broke",
+        "sides": [
+          {
+            "side": 0,
+            "states": {
+              "fresh": [
+                "0:VHI-2",
+                "0:VHI-3",
+                "0:VHI-5",
+                "0:VHI-6",
+                "0:VHI-8",
+                "0:VHI-9",
+                "0:VAR-1",
+                "0:VAR-2",
+                "0:VAR-4",
+                "0:VHC-1"
+              ],
+              "spent": [
+                "0:VHI-1",
+                "0:VHI-4",
+                "0:VHI-7",
+                "0:VHI-10",
+                "0:VAR-3"
+              ],
+              "withdrawn": [],
+              "routed": [],
+              "shattered": []
+            },
+            "occupiedZones": [
+              7
+            ],
+            "undeployed": [],
+            "generals": [],
+            "armyBroke": false
+          },
+          {
+            "side": 1,
+            "states": {
+              "fresh": [],
+              "spent": [],
+              "withdrawn": [
+                "1:AAR-3",
+                "1:APH-2",
+                "1:APH-5",
+                "1:AHI-3",
+                "1:ACA-3",
+                "1:ALC-3"
+              ],
+              "routed": [
+                "1:AAR-2",
+                "1:APH-1",
+                "1:APH-4",
+                "1:AHI-2",
+                "1:ACA-2",
+                "1:ALC-2"
+              ],
+              "shattered": [
+                "1:AAR-1",
+                "1:AAR-4",
+                "1:APH-3",
+                "1:AHI-1",
+                "1:ACA-1",
+                "1:ALC-1"
+              ]
+            },
+            "occupiedZones": [],
+            "undeployed": [],
+            "generals": [],
+            "armyBroke": true
+          }
+        ],
+        "turn": 10
+      },
+      "unsupported": []
+    },
+    {
+      "policy": "medium",
+      "totals": [
+        {
+          "side": 0,
+          "input": 89692,
+          "permanent": 602,
+          "wounded": 2404,
+          "unrecovered": 0,
+          "fit": 86686
+        },
+        {
+          "side": 1,
+          "input": 186336,
+          "permanent": 16398,
+          "wounded": 23542,
+          "unrecovered": 14863,
+          "fit": 131533
+        }
+      ],
+      "outcome": {
+        "fieldPossession": 0,
+        "fieldStatus": "one army broke",
+        "sides": [
+          {
+            "side": 0,
+            "states": {
+              "fresh": [
+                "0:VHI-2",
+                "0:VHI-3",
+                "0:VHI-5",
+                "0:VHI-6",
+                "0:VHI-8",
+                "0:VHI-9",
+                "0:VAR-1",
+                "0:VAR-2",
+                "0:VAR-4",
+                "0:VHC-1"
+              ],
+              "spent": [
+                "0:VHI-1",
+                "0:VHI-4",
+                "0:VHI-7",
+                "0:VHI-10",
+                "0:VAR-3"
+              ],
+              "withdrawn": [],
+              "routed": [],
+              "shattered": []
+            },
+            "occupiedZones": [
+              7
+            ],
+            "undeployed": [],
+            "generals": [],
+            "armyBroke": false
+          },
+          {
+            "side": 1,
+            "states": {
+              "fresh": [],
+              "spent": [],
+              "withdrawn": [
+                "1:AAR-3",
+                "1:APH-2",
+                "1:APH-5",
+                "1:AHI-3",
+                "1:ACA-3",
+                "1:ALC-3"
+              ],
+              "routed": [
+                "1:AAR-2",
+                "1:APH-1",
+                "1:APH-4",
+                "1:AHI-2",
+                "1:ACA-2",
+                "1:ALC-2"
+              ],
+              "shattered": [
+                "1:AAR-1",
+                "1:AAR-4",
+                "1:APH-3",
+                "1:AHI-1",
+                "1:ACA-1",
+                "1:ALC-1"
+              ]
+            },
+            "occupiedZones": [],
+            "undeployed": [],
+            "generals": [],
+            "armyBroke": true
+          }
+        ],
+        "turn": 10
+      },
+      "unsupported": []
+    },
+    {
+      "policy": "high",
+      "totals": [
+        {
+          "side": 0,
+          "input": 89692,
+          "permanent": 1201,
+          "wounded": 3606,
+          "unrecovered": 0,
+          "fit": 84885
+        },
+        {
+          "side": 1,
+          "input": 186336,
+          "permanent": 28478,
+          "wounded": 30378,
+          "unrecovered": 26327,
+          "fit": 101153
+        }
+      ],
+      "outcome": {
+        "fieldPossession": 0,
+        "fieldStatus": "one army broke",
+        "sides": [
+          {
+            "side": 0,
+            "states": {
+              "fresh": [
+                "0:VHI-2",
+                "0:VHI-3",
+                "0:VHI-5",
+                "0:VHI-6",
+                "0:VHI-8",
+                "0:VHI-9",
+                "0:VAR-1",
+                "0:VAR-2",
+                "0:VAR-4",
+                "0:VHC-1"
+              ],
+              "spent": [
+                "0:VHI-1",
+                "0:VHI-4",
+                "0:VHI-7",
+                "0:VHI-10",
+                "0:VAR-3"
+              ],
+              "withdrawn": [],
+              "routed": [],
+              "shattered": []
+            },
+            "occupiedZones": [
+              7
+            ],
+            "undeployed": [],
+            "generals": [],
+            "armyBroke": false
+          },
+          {
+            "side": 1,
+            "states": {
+              "fresh": [],
+              "spent": [],
+              "withdrawn": [
+                "1:AAR-3",
+                "1:APH-2",
+                "1:APH-5",
+                "1:AHI-3",
+                "1:ACA-3",
+                "1:ALC-3"
+              ],
+              "routed": [
+                "1:AAR-2",
+                "1:APH-1",
+                "1:APH-4",
+                "1:AHI-2",
+                "1:ACA-2",
+                "1:ALC-2"
+              ],
+              "shattered": [
+                "1:AAR-1",
+                "1:AAR-4",
+                "1:APH-3",
+                "1:AHI-1",
+                "1:ACA-1",
+                "1:ALC-1"
+              ]
+            },
+            "occupiedZones": [],
+            "undeployed": [],
+            "generals": [],
+            "armyBroke": true
+          }
+        ],
+        "turn": 10
+      },
+      "unsupported": []
+    }
+  ],
+  "checks": [
+    "Exact allocated troop totals conserved for both sides under all three policies",
+    "No actual inventory changes; special crews/animals explicitly excluded",
+    "Victory point independent possession and withdrawal reporting"
+  ]
+}

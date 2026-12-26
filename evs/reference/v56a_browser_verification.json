@@ -1,0 +1,120 @@
+{
+  "version": "v56a",
+  "sourceCommit": "f1f7c7c97a7b1771a8ad2a19c067a853f0e88773",
+  "candidateCommit": "e50b462620ddb35d8d02089a50a1f5f464a3684e",
+  "execution": "Exact generated candidate files fetched from GitHub and executed in isolated V8 with explicit browser-style global; test-only harnesses loaded for adapted and workspace regression",
+  "checks": {
+    "workspaceSmoke": 7,
+    "actualOpeningProgression": 38,
+    "relief": 4,
+    "adaptedTactical": 73,
+    "combinedPlayerWorkspace": 9,
+    "total": 131,
+    "passed": true
+  },
+  "sourceFidelity": {
+    "runtimeModuleBodies": 18,
+    "testModuleBodies": 2,
+    "referenceInputs": 8,
+    "allGeneratedContentsMatched": true
+  },
+  "baselineComparisons": {
+    "opening": true,
+    "route": true,
+    "months": true,
+    "battles": true,
+    "final": true,
+    "relief": true
+  },
+  "opening": {
+    "hexes": 20679,
+    "sites": 72,
+    "groups": 31,
+    "cohorts": 1211,
+    "lots": 1865,
+    "orders": 135,
+    "active": 185475,
+    "food": 26830644
+  },
+  "referenceRows": 1213,
+  "openingWorkspaceJSONCharacters": 10099257,
+  "originalRoute": {
+    "edges": 67,
+    "cost": 211
+  },
+  "battles": [
+    {
+      "system": "SBG",
+      "day": 240,
+      "physicalCommitted": 16,
+      "dead": 2,
+      "wounded": 2
+    },
+    {
+      "system": "WotR",
+      "day": 240,
+      "physicalCommitted": 16,
+      "dead": 2,
+      "wounded": 2
+    },
+    {
+      "system": "LB",
+      "day": 240,
+      "physicalCommitted": 2500,
+      "nativeActions": 35,
+      "fieldLoser": 1,
+      "estimate": "explicit diagnostic medium; not adopted campaign rate"
+    }
+  ],
+  "final": {
+    "turn": 9,
+    "calendar": {
+      "year": 1693,
+      "month": 12,
+      "era": "S.A."
+    },
+    "food": {
+      "initial": 26830644,
+      "produced": 71720884,
+      "consumed": 49998330,
+      "discarded": 0
+    },
+    "site": "Mordor"
+  },
+  "relief": {
+    "turn": 85,
+    "calendar": {
+      "year": 1700,
+      "month": 4,
+      "era": "S.A."
+    },
+    "food": {
+      "initial": 26830644,
+      "produced": 494379964,
+      "consumed": 472991250,
+      "discarded": 0
+    },
+    "group": {
+      "id": "relief-test-force",
+      "owner": "Númenórean relief (1700)",
+      "hex": "21,36",
+      "capacity": 30000,
+      "stock": 0,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+        "need": 30000,
+        "deficit": 0,
+        "ratio": 0
+      }
+    }
+  },
+  "limitations": [
+    "Real browser DOM/launch/download and independent native Node parity unexecuted; runner scripts supplied",
+    "No full previous regression rerun",
+    "No CI, no live orders, no canonical source changes",
+    "Step 10–15 graphical features outstanding",
+    "Geography, mobilization, logistics remain provisional"
+  ]
+}

@@ -1,0 +1,17 @@
+PASS R1 reject altered total {"abs":0,"total":6}
+PASS R1 reject altered gain {"abs":0,"gain":0}
+PASS R1 reject altered level {"target":"p02b-home-25-002","abs":0,"level":3}
+PASS R1 reject calendar reordering {"first":6,"other":0}
+PASS R1 reject deletion of report-producing roll {"abs":0,"turn":0,"day":0,"observer":"Mordor","by":"p02b-home-27-006","target":"p02b-home-25-002","distance":8,"trigger":"entered range","roll":6,"mods":[{"value":1,"label":"observer on own ground"},{"value":-1,"label":"target in wetland"}],"total":6,"gain":2,"level":2,"report":"x8ght76vsqmc"}
+PASS R1 reject deletion of unsuccessful roll {"abs":0,"turn":0,"day":0,"observer":"Central Anduin frontier Men","by":"p02b-home-03-001","target":"p02b-home-25-001","distance":8,"trigger":"entered range","roll":1,"mods":[{"value":1,"label":"observer on own ground"},{"value":-1,"label":"target in wetland"}],"total":1,"gain":0,"level":null}
+PASS R1 reject forged report timestamp/level {"target":"p02b-home-05-001","level":3}
+PASS R1 reject forged report location/size {"target":"p02b-home-05-001","before":{"near":"74,23","within":6,"estimate":"68,29"},"after":{"hex":"133,14"},"size":"forged"}
+PASS R1 reject deletion of report itself {"target":"p02b-home-05-001","deleted":{"level":1,"label":"Contact","abs":8,"turn":0,"day":8,"owner":"Dunlending ancestors","by":"p02b-home-06-003","distance":5,"where":{"near":"74,23","within":6,"estimate":"68,29"},"size":"3,001-12,000"}}
+PASS R2 reports age from successive shared-calendar freezes {"cursor":10,"reports":11}
+PASS R3 split, move apart, return, merge: no split-only or merge-only refresh {"returnDay":5,"rolls":2,"group":"b-army"}
+PASS R4 multiple late idle/slow formations across two shared calendar freezes {"chosen":[{"id":"p02b-home-06-001","from":"81,11","to":"80,11","cost":3},{"id":"p02b-home-06-002","from":"81,11","to":"80,11","cost":3},{"id":"p02b-home-07-001","from":"76,19","to":"75,19","cost":2}],"freezes":[8,13,18],"month":1}
+PASS R4 merge preserves the latest elapsed clock {"day":12,"merged":12}
+PASS R5 same-day first sighting/contact committed and frozen on correct day {"variant":9,"day":3,"rolls":4}
+PASS R5 late arrival contact day uses elapsed clock not march-only cost {"day":11,"encounter":11}
+{"PASS":15,"FAIL":0,"NOT TESTED":0}
+exit=0

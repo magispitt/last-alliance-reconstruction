@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": {
+    "homeAnchor": 42,
+    "edges": 1720,
+    "links": 67,
+    "spurs": 119,
+    "components": 35,
+    "allHome": 118,
+    "poi": 134,
+    "engineRoute": 12
+  },
+  "deterministicRawSHA256": "91cc37cda411f367cbc9000befa26db8a9df3a2aebd9c1beca9cb5f3e7096ec1",
+  "syntheticFixture": "PASS",
+  "seconds": 5.741
+}

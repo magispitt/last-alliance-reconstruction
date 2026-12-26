@@ -1,0 +1,726 @@
+{
+  "schema": "LB-manual-session-v1",
+  "config": {
+    "startTurn": 2,
+    "units": [
+      {
+        "id": "a",
+        "side": 0,
+        "zone": 7,
+        "code": "AHI",
+        "facing": 2
+      },
+      {
+        "id": "b",
+        "side": 0,
+        "zone": 7,
+        "code": "AHI",
+        "facing": 2
+      },
+      {
+        "id": "c",
+        "side": 0,
+        "zone": 6,
+        "code": "AHI",
+        "facing": 2
+      },
+      {
+        "id": "d",
+        "side": 0,
+        "zone": 6,
+        "code": "AHI",
+        "facing": 2
+      },
+      {
+        "id": "e",
+        "side": 1,
+        "zone": 12,
+        "code": "AHI",
+        "facing": 0
+      },
+      {
+        "id": "f",
+        "side": 1,
+        "zone": 12,
+        "code": "AHI",
+        "facing": 0
+      },
+      {
+        "id": "g",
+        "side": 1,
+        "zone": 13,
+        "code": "AHI",
+        "facing": 0
+      },
+      {
+        "id": "h",
+        "side": 1,
+        "zone": 13,
+        "code": "AHI",
+        "facing": 0
+      }
+    ]
+  },
+  "journal": [
+    {
+      "command": {
+        "kind": "begin",
+        "roll": 6
+      },
+      "decisions": [],
+      "result": 7
+    },
+    {
+      "command": {
+        "kind": "activate",
+        "ids": [
+          "a",
+          "b"
+        ],
+        "actions": [
+          {
+            "kind": "attack"
+          }
+        ]
+      },
+      "decisions": [],
+      "result": {
+        "side": 0,
+        "ids": [
+          "a",
+          "b"
+        ],
+        "removals": [],
+        "cost": 2,
+        "zone": 7,
+        "facing": 2,
+        "moved": false,
+        "turned": false,
+        "attack": {
+          "from": 7,
+          "to": 12,
+          "discount": false,
+          "movedOrTurned": false
+        },
+        "exit": false,
+        "remainingMoves": [
+          0,
+          0
+        ],
+        "visits": [],
+        "deployed": false,
+        "mode": "normal"
+      }
+    },
+    {
+      "command": {
+        "kind": "attack"
+      },
+      "decisions": [
+        {
+          "prompt": {
+            "kind": "attacker",
+            "context": {
+              "side": 0,
+              "from": 7,
+              "to": 12,
+              "limit": 4,
+              "used": 0,
+              "commands": 5,
+              "defender": {
+                "id": "e",
+                "side": 1,
+                "zone": 12,
+                "code": "AHI",
+                "facing": 0,
+                "status": "fresh",
+                "activated": false,
+                "entered": -2,
+                "exposure": {
+                  "attacks": 0,
+                  "allOut": 0,
+                  "hitsReceived": 0,
+                  "hitsNegated": 0
+                }
+              },
+              "choices": [
+                {
+                  "id": "a",
+                  "code": "AHI",
+                  "status": "fresh",
+                  "halfWeight": false,
+                  "weight": 1,
+                  "helperIds": [],
+                  "mandatoryBonus": 0,
+                  "optionalBonusAffordable": true,
+                  "bonusCommands": 2
+                },
+                {
+                  "id": "b",
+                  "code": "AHI",
+                  "status": "fresh",
+                  "halfWeight": false,
+                  "weight": 1,
+                  "helperIds": [],
+                  "mandatoryBonus": 0,
+                  "optionalBonusAffordable": true,
+                  "bonusCommands": 2
+                }
+              ],
+              "performed": []
+            }
+          },
+          "answer": {
+            "id": "a"
+          }
+        },
+        {
+          "prompt": {
+            "kind": "die",
+            "context": {}
+          },
+          "answer": 5
+        },
+        {
+          "prompt": {
+            "kind": "die",
+            "context": {}
+          },
+          "answer": 5
+        },
+        {
+          "prompt": {
+            "kind": "allOut",
+            "context": {
+              "attacker": {
+                "id": "a",
+                "side": 0,
+                "zone": 7,
+                "code": "AHI",
+                "facing": 2,
+                "status": "fresh",
+                "activated": true,
+                "entered": -2,
+                "exposure": {
+                  "attacks": 0,
+                  "allOut": 0,
+                  "hitsReceived": 0,
+                  "hitsNegated": 0
+                }
+              },
+              "defender": {
+                "id": "e",
+                "side": 1,
+                "zone": 12,
+                "code": "AHI",
+                "facing": 0,
+                "status": "fresh",
+                "activated": false,
+                "entered": -2,
+                "exposure": {
+                  "attacks": 0,
+                  "allOut": 0,
+                  "hitsReceived": 0,
+                  "hitsNegated": 0
+                }
+              },
+              "dice": [
+                5,
+                5
+              ],
+              "result": {
+                "delta": 2,
+                "hits": 1,
+                "allOut": false
+              }
+            }
+          },
+          "answer": false
+        },
+        {
+          "prompt": {
+            "kind": "defender",
+            "context": {
+              "zone": 12,
+              "eligible": [
+                {
+                  "id": "e",
+                  "side": 1,
+                  "zone": 12,
+                  "code": "AHI",
+                  "facing": 0,
+                  "status": "spent",
+                  "activated": false,
+                  "entered": -2,
+                  "exposure": {
+                    "attacks": 0,
+                    "allOut": 0,
+                    "hitsReceived": 1,
+                    "hitsNegated": 0
+                  }
+                },
+                {
+                  "id": "f",
+                  "side": 1,
+                  "zone": 12,
+                  "code": "AHI",
+                  "facing": 0,
+                  "status": "fresh",
+                  "activated": false,
+                  "entered": -2,
+                  "exposure": {
+                    "attacks": 0,
+                    "allOut": 0,
+                    "hitsReceived": 0,
+                    "hitsNegated": 0
+                  }
+                }
+              ]
+            }
+          },
+          "answer": "e"
+        },
+        {
+          "prompt": {
+            "kind": "attacker",
+            "context": {
+              "side": 0,
+              "from": 7,
+              "to": 12,
+              "limit": 4,
+              "used": 1,
+              "commands": 5,
+              "defender": {
+                "id": "e",
+                "side": 1,
+                "zone": 12,
+                "code": "AHI",
+                "facing": 0,
+                "status": "spent",
+                "activated": false,
+                "entered": -2,
+                "exposure": {
+                  "attacks": 0,
+                  "allOut": 0,
+                  "hitsReceived": 1,
+                  "hitsNegated": 0
+                }
+              },
+              "choices": [
+                {
+                  "id": "b",
+                  "code": "AHI",
+                  "status": "fresh",
+                  "halfWeight": false,
+                  "weight": 1,
+                  "helperIds": [],
+                  "mandatoryBonus": 0,
+                  "optionalBonusAffordable": true,
+                  "bonusCommands": 2
+                }
+              ],
+              "performed": [
+                {
+                  "attacker": "a",
+                  "dice": [
+                    5,
+                    5
+                  ],
+                  "delta": 2,
+                  "hits": 1,
+                  "allOut": false,
+                  "shattered": [],
+                  "killedGenerals": []
+                }
+              ]
+            }
+          },
+          "answer": {
+            "id": "b"
+          }
+        },
+        {
+          "prompt": {
+            "kind": "die",
+            "context": {}
+          },
+          "answer": 1
+        },
+        {
+          "prompt": {
+            "kind": "die",
+            "context": {}
+          },
+          "answer": 1
+        },
+        {
+          "prompt": {
+            "kind": "allOut",
+            "context": {
+              "attacker": {
+                "id": "b",
+                "side": 0,
+                "zone": 7,
+                "code": "AHI",
+                "facing": 2,
+                "status": "fresh",
+                "activated": true,
+                "entered": -2,
+                "exposure": {
+                  "attacks": 0,
+                  "allOut": 0,
+                  "hitsReceived": 0,
+                  "hitsNegated": 0
+                }
+              },
+              "defender": {
+                "id": "e",
+                "side": 1,
+                "zone": 12,
+                "code": "AHI",
+                "facing": 0,
+                "status": "spent",
+                "activated": false,
+                "entered": -2,
+                "exposure": {
+                  "attacks": 0,
+                  "allOut": 0,
+                  "hitsReceived": 1,
+                  "hitsNegated": 0
+                }
+              },
+              "dice": [
+                1,
+                1
+              ],
+              "result": {
+                "delta": -7,
+                "hits": 0,
+                "allOut": false
+              }
+            }
+          },
+          "answer": false
+        }
+      ],
+      "result": [
+        {
+          "attacker": "a",
+          "dice": [
+            5,
+            5
+          ],
+          "delta": 2,
+          "hits": 1,
+          "allOut": false,
+          "shattered": [],
+          "killedGenerals": []
+        },
+        {
+          "attacker": "b",
+          "dice": [
+            1,
+            1
+          ],
+          "delta": -7,
+          "hits": 0,
+          "allOut": false,
+          "shattered": [],
+          "killedGenerals": []
+        }
+      ]
+    },
+    {
+      "command": {
+        "kind": "finish"
+      },
+      "decisions": [
+        {
+          "prompt": {
+            "kind": "lead",
+            "context": {
+              "zone": 6,
+              "eligible": [
+                {
+                  "id": "c",
+                  "side": 0,
+                  "zone": 6,
+                  "code": "AHI",
+                  "facing": 2,
+                  "status": "fresh",
+                  "activated": false,
+                  "entered": -2,
+                  "exposure": {
+                    "attacks": 0,
+                    "allOut": 0,
+                    "hitsReceived": 0,
+                    "hitsNegated": 0
+                  }
+                },
+                {
+                  "id": "d",
+                  "side": 0,
+                  "zone": 6,
+                  "code": "AHI",
+                  "facing": 2,
+                  "status": "fresh",
+                  "activated": false,
+                  "entered": -2,
+                  "exposure": {
+                    "attacks": 0,
+                    "allOut": 0,
+                    "hitsReceived": 0,
+                    "hitsNegated": 0
+                  }
+                }
+              ]
+            }
+          },
+          "answer": "c"
+        }
+      ],
+      "result": false
+    }
+  ],
+  "finalState": {
+    "turn": 2,
+    "side": 0,
+    "order": [
+      0,
+      1
+    ],
+    "scenarioOrder": [
+      0,
+      1
+    ],
+    "orderIndex": 1,
+    "serial": 1,
+    "phase": "ready",
+    "commands": 5,
+    "ended": false,
+    "fieldLoser": null,
+    "AL": 4,
+    "terrain": {},
+    "keyZones": [
+      7,
+      12
+    ],
+    "campZones": [
+      null,
+      null
+    ],
+    "campEver": [
+      false,
+      false
+    ],
+    "fatigued": [
+      false,
+      false
+    ],
+    "surprised": [
+      false,
+      false
+    ],
+    "wet": false,
+    "overcast": false,
+    "dust": false,
+    "units": [
+      {
+        "id": "a",
+        "side": 0,
+        "zone": 7,
+        "code": "AHI",
+        "facing": 2,
+        "status": "fresh",
+        "activated": true,
+        "entered": -2,
+        "exposure": {
+          "attacks": 1,
+          "allOut": 0,
+          "hitsReceived": 0,
+          "hitsNegated": 0
+        }
+      },
+      {
+        "id": "b",
+        "side": 0,
+        "zone": 7,
+        "code": "AHI",
+        "facing": 2,
+        "status": "fresh",
+        "activated": true,
+        "entered": -2,
+        "exposure": {
+          "attacks": 1,
+          "allOut": 0,
+          "hitsReceived": 0,
+          "hitsNegated": 0
+        }
+      },
+      {
+        "id": "c",
+        "side": 0,
+        "zone": 6,
+        "code": "AHI",
+        "facing": 2,
+        "status": "fresh",
+        "activated": false,
+        "entered": -2,
+        "exposure": {
+          "attacks": 0,
+          "allOut": 0,
+          "hitsReceived": 0,
+          "hitsNegated": 0
+        }
+      },
+      {
+        "id": "d",
+        "side": 0,
+        "zone": 6,
+        "code": "AHI",
+        "facing": 2,
+        "status": "fresh",
+        "activated": false,
+        "entered": -2,
+        "exposure": {
+          "attacks": 0,
+          "allOut": 0,
+          "hitsReceived": 0,
+          "hitsNegated": 0
+        }
+      },
+      {
+        "id": "e",
+        "side": 1,
+        "zone": 12,
+        "code": "AHI",
+        "facing": 0,
+        "status": "spent",
+        "activated": false,
+        "entered": -2,
+        "exposure": {
+          "attacks": 0,
+          "allOut": 0,
+          "hitsReceived": 1,
+          "hitsNegated": 0
+        }
+      },
+      {
+        "id": "f",
+        "side": 1,
+        "zone": 12,
+        "code": "AHI",
+        "facing": 0,
+        "status": "fresh",
+        "activated": false,
+        "entered": -2,
+        "exposure": {
+          "attacks": 0,
+          "allOut": 0,
+          "hitsReceived": 0,
+          "hitsNegated": 0
+        }
+      },
+      {
+        "id": "g",
+        "side": 1,
+        "zone": 13,
+        "code": "AHI",
+        "facing": 0,
+        "status": "fresh",
+        "activated": false,
+        "entered": -2,
+        "exposure": {
+          "attacks": 0,
+          "allOut": 0,
+          "hitsReceived": 0,
+          "hitsNegated": 0
+        }
+      },
+      {
+        "id": "h",
+        "side": 1,
+        "zone": 13,
+        "code": "AHI",
+        "facing": 0,
+        "status": "fresh",
+        "activated": false,
+        "entered": -2,
+        "exposure": {
+          "attacks": 0,
+          "allOut": 0,
+          "hitsReceived": 0,
+          "hitsNegated": 0
+        }
+      }
+    ],
+    "generals": [],
+    "leads": {
+      "6": "c",
+      "7": "a",
+      "12": "e",
+      "13": "g"
+    },
+    "history": [
+      {
+        "event": "attack",
+        "from": 7,
+        "to": 12,
+        "performed": [
+          {
+            "attacker": "a",
+            "dice": [
+              5,
+              5
+            ],
+            "delta": 2,
+            "hits": 1,
+            "allOut": false,
+            "shattered": [],
+            "killedGenerals": []
+          },
+          {
+            "attacker": "b",
+            "dice": [
+              1,
+              1
+            ],
+            "delta": -7,
+            "hits": 0,
+            "allOut": false,
+            "shattered": [],
+            "killedGenerals": []
+          }
+        ]
+      }
+    ],
+    "reversed": false,
+    "previousAttacks": [
+      7
+    ],
+    "blockedAttacks": [],
+    "previousSide": 0,
+    "startLeads": {
+      "6": "c",
+      "7": "a",
+      "12": "e",
+      "13": "g"
+    },
+    "initialBrilliant": [
+      false,
+      false
+    ],
+    "initial": [
+      12,
+      12
+    ],
+    "attackedZones": [
+      7
+    ],
+    "deployedWeight": [
+      0,
+      0
+    ],
+    "pending": null
+  }
+}

@@ -1,0 +1,15 @@
+Year,Month,Destination,Stock at orders,Enroute,Released
+1699,10,Mithlond,0,389760,0
+1699,10,Lond Daer,0,53730,0
+1699,11,Mithlond,389760,0,0
+1699,11,Lond Daer,53730,37170,0
+1699,12,Mithlond,389760,0,0
+1699,12,Lond Daer,90900,37170,0
+1700,1,Mithlond,389760,0,0
+1700,1,Lond Daer,128070,37170,0
+1700,2,Mithlond,389760,0,0
+1700,2,Lond Daer,165240,28980,0
+1700,3,Mithlond,389760,0,1
+1700,3,Lond Daer,194220,0,1
+1700,4,Mithlond,194880,0,1
+1700,4,Lond Daer,97110,0,1
