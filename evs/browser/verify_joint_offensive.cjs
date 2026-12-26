@@ -31,8 +31,20 @@ t("the distant ally sends a force of the size needed, not its whole army, and th
 t("a war an ally asked for comes before a nearer war of its own",()=>{
  const own=relate(relate(base,FAR,ORCS,"allied"),FAR,"Dorwinion","hostile"),e={kind:"diplomacy",action:"negotiate",evidence:"test",a:ORCS,b:FAR,request:"join-war",opponent:DWARVES,coercion:false,circumstances:[],method:"direct",dice:null,direct:"agreement",acceptCounteroffer:true,terms:"test",level:0,expires:null,changedCircumstance:""};
  e.result=D.preview(own.state,e);const goes=x=>G.list(G.hand(x,FAR,true),names).filter(y=>y.faction===FAR&&["road","gather","offensive"].includes(y.kind));
- const alone=goes(relate(own,FAR,DWARVES,"hostile")),asked=goes(E.order(own,e));
+ const alone=goes(own),asked=goes(E.order(own,e));
  assert.ok(alone.length&&!alone.some(y=>y.why.includes(DWARVES)||y.title.includes(goal)),JSON.stringify(alone.map(y=>y.title)));assert.ok(asked.length&&asked.every(y=>y.why.includes(DWARVES)||y.title.includes(goal)),JSON.stringify(asked.map(y=>y.title)))});
+t("allies at war with the same enemy share a target without being asked, and more goodwill makes a yes likelier",()=>{
+ const x=relate(relate(relate(base,FAR,ORCS,"allied"),FAR,"Dorwinion","hostile"),FAR,DWARVES,"hostile"),of=(w,f)=>G.sharedAim(w,f,names),a=of(x,ORCS),b=of(x,FAR);
+ assert.equal(a.leader,ORCS);assert.equal(b.leader,ORCS);assert.equal(a.hex,b.hex);assert.ok(a.follows);assert.equal(x.state.sites.find(d=>d.hex===a.hex).owner,DWARVES);
+ const yes=w=>{let n=0;for(let i=1;i<=300;i++)n+=of({...w,state:{...w.state,dice:i}},FAR).follows;return n/300};
+ let cold=x;for(let i=0;i<2;i++){const e={kind:"diplomacy",action:"incident",evidence:"test",a:FAR,b:ORCS,change:-2,note:"test"};e.result=D.preview(cold.state,e);cold=E.order(cold,e)}
+ assert.ok(Math.abs(yes(x)-33/36)<.06,yes(x));assert.ok(Math.abs(yes(cold)-15/36)<.1,yes(cold));
+ assert.equal(of(relate(base,FAR,ORCS,"allied"),FAR),null); // not in that war
+ const goes=w=>G.list(G.hand(w,FAR,true),names).filter(y=>y.faction===FAR&&["road","gather","offensive"].includes(y.kind)),seed=v=>{for(let i=1;;i++){const w={...x,state:{...x.state,dice:i}};if(of(w,FAR).follows===v)return w}};
+ const with1=seed(true),first=goes(with1)[0];assert.equal(first.aim,a.hex);assert.match(first.why,new RegExp(ORCS+" proposes this target"));
+ const no=goes(seed(false))[0];assert.ok(no&&!no.aim);assert.match(no.why,/does not follow/);
+ // Skipping it has the same effect as a refusal.
+ const after=goes(G.skip(G.hand(with1,FAR,true),first))[0];assert.ok(after&&!after.aim,JSON.stringify(after?.title));assert.match(after.why,/does not follow/)});
 t("they meet at the end of the road, the ally joins them there, and they strike as one force that has food",()=>{
  const seen=[];let end=null;
  for(let m=0;m<24&&!end;m++){const rows=G.list(w,names).filter(x=>x.kind!=="talk");seen.push(...rows);w=G.approveAll(w,names,rows).next;const q=P.run(w,{maxMonths:1,allowShort:true,idleMonth:true,watchFood:true});w=q.next;end=P.contacts(w)[0]??null}
