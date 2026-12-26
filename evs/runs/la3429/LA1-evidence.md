@@ -74,3 +74,5 @@ Enedwaith, Drúwaith Iaur and the southern Greenwood stay cut, because a text su
 **Greenwood and Lórinand.** The Elves of the two forests number as many as in 1693, plus the refugees. About 356,000 move from south to north with Oropher; those left in the south are Lórinand's by Angus's choice.
 
 **The Dunlendings and the Men of Eryn Vorn** are counted on their own land, like the Men of the Mountains. In 1693 the Dunlendings' 22,720 included people who now live in Arnor and on the Drúedain's land.
+
+**The Longbeards of Gundabad move with their people.** The register has 97,304 of them on land the Orcs hold in 3429. The map puts them in the eastern Grey Mountains, so their people and food go there; without that their 5,642 soldiers would have had food for 79.

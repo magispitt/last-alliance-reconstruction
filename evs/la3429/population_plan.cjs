@@ -21,6 +21,7 @@ const evidence={
  refugeeScenario:{mark:"guess",source:"refugees, recovery",reason:"Use only Eregion-origin cohorts inside Imladris and ruined Eregion as identifiable pool; illustrative survival 2.50/4.81, midpoint to 1, 1; Imladris share 1/4, 1/2, 3/4. English shock amplitude is not an Elven mortality measurement. Other survivors go to Lórinand, unlocated residual explicit; revise with quantitative or geographical evidence."},
  core:{mark:"derived",source:"recovery, settlers, realms",reason:"Analogical recovery scenarios: low 2.83/4.81, middle 1 (no unsupported net change), high 2.83/1.90. Not a measured Tolkien population or an extrapolated growth rate."},
  thin:{mark:"derived",source:"iceland, durness, highlands, grid",reason:"Cap carry-forward residents at 323 km² per hex times densities 50000/103000, 1208/570, 19/2.58998811 persons/km². Not a claim that all thin regions are identical; high may retain baseline. Map's thin designation is itself a reading."},
+ longbeards:{mark:"guess",source:"Tolkien, The Peoples of Middle-earth, Of Dwarves and Men (read through https://tolkiengateway.net/wiki/First_Sack_of_Gundabad); evs/reference/la3429_political_map.json",reason:"The register has the Longbeards at Gundabad, where they lived in 1693. The map gives Gundabad to the Orcs and the eastern Grey Mountains to the Longbeards, so they move there. That all of them lived to do so is a guess, in line with their unchanged army."},
  settledFrontier:{mark:"derived",source:"evs/runs/p01r/original-sector-analogues.csv, GO06 (Northeastern England, 1086 and 1290) and GO12; Broadberry et al., English medieval population, table 8B, p. 25 (read directly); Yorkshire's area from https://en.wikipedia.org/wiki/List_of_counties_of_England_by_area_in_1831",reason:"The register's people for these lands were estimated for a thinly settled 3429 frontier in the first place, so a further cap counts the thinness twice. Calenardhon has 6.6 persons/km2 against 24.1 in the rest of Gondor. Its own comparison, northern England, had 3.0 in Yorkshire after the devastation of 1069-70 (44,304 people in 1086) and 27 by 1290 (406,782). No text found says that Calenardhon or Harondor was emptier than this in 3429. Low is Yorkshire in 1086."},
  carry:{mark:"guess",source:"BRIEF §3; territorial register",reason:"No revised evidence in LA1 scope: retain 1693 register diagnostic. Change only with later regional evidence; not an adopted 3429 census."},
  residual:{mark:"guess",source:"recovery, forests, thin",reason:"Unlocated net demographic balance (growth, mortality, migration, or inaccurate original proxy), not a claim of specific deaths or destinations. Replace with evidence of quantitative population movements."},
@@ -40,6 +41,8 @@ const regionEvidence={
  harondor:["derived","settledFrontier, har, residual","Register kept at middle and high, as for Calenardhon. Low is Yorkshire after its devastation."],
  "south-greenwood":["derived","thin, green, relocation, residual","Sparse cap; removed Greenwood-origin share goes north, other balance unlocated."],
  dunland:["derived","relocation, forests","Baseline plus conditional Enedwaith migration; not a measured Dunland census."],
+ "orc-mountains":["guess","longbeards, carry","Register without the Longbeards, who left."],
+ "east-grey-mountains":["guess","longbeards","The Longbeards of Gundabad and the few on the register."],
  greenwood:["derived","relocation, green","Baseline plus conditional northward migration; not a measured northern density."]
 };
 function scenario(b,i){
@@ -57,6 +60,7 @@ function scenario(b,i){
   target(id,prior-removed,"thin, residual","Unlocated part of sparse-settlement adjustment; not silently removed.");
  }
  if(i===0)for(const id of ["calenardhon","harondor"])target(id,Math.min(p.get(id),U(regions.get(id).hexCount*323*frontier)),"settledFrontier, residual","Low case: a frontier still recovering from devastation.");
+ move("orc-mountains","east-grey-mountains",group("orc-mountains","Northern Longbeards"),"longbeards","The Longbeards driven from Gundabad live in the eastern Grey Mountains.");
  // Refugee population: source-group assignment is itself a territorial proxy, not proof of ethnicity.
  const pool=["imladris","eregion"].map(id=>[id,group(id,"Eregion")]);
  const menI=p.get("imladris")-pool[0][1],menE=p.get("eregion")-pool[1][1];
