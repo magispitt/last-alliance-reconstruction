@@ -27,7 +27,10 @@ function facts(w,a,b,request,foe,close=nearby(w,a,b,foe)){
  if(!foe||!["join-war","alliance"].includes(request)||!root.EVSCommand)return [];const s=w.state,ally=D.political(s,a,b)==="allied",fighting=D.political(s,b,foe)==="hostile";
  return [...(fighting?["shared-interest"]:[]),...(close||fighting?["shared-threat"]:ally?[]:["distant-war"]),...(ally&&close?["local-risk"]:[]),...(D.view(s).agreements.some(x=>x.status==="breached"&&[x.a,x.b].includes(a)&&[x.a,x.b].includes(b))?["prior-betrayal"]:[])]}
 // The chance of a yes, limited terms included: they take effect like any other agreement.
-function yes(modifier){let n=0;for(let x=1;x<=6;x++)for(let y=1;y<=6;y++)if(!D.diceOutcome(x+y+modifier).endsWith("refusal"))n++;return Math.round(n*100/36)+"%"}
+function yes(modifier,percent=100){let n=0;for(let x=1;x<=6;x++)for(let y=1;y<=6;y++)if(!D.diceOutcome(x+y+modifier).endsWith("refusal"))n++;return Math.round(n*percent/36)+"%"}
+const when=(s,turn)=>root.EVSPlay?.date(s,turn)??"month "+(turn+1);
+// What an ally's earlier refusal does to the chance, from D.patience.
+const refused=(s,p)=>p.refused===null?"":"Refused in "+when(s,p.refused)+(p.cleared?", but the enemy has come into its land since, so that no longer counts.":p.recovers===null?"; that no longer counts.":", which leaves "+p.percent+"% of the usual chance. It recovers by "+when(s,p.recovers)+".");
 // The engine keeps one live agreement of a kind per pair. An offered proposal has no effect in force, so a live
 // agreement of the same kind is a leftover (for example a peace since broken by war) and is closed first.
 function leftovers(s,a,b,request){
@@ -59,12 +62,17 @@ function create(panel,hooks){
   }catch(x){notice.textContent=x.message;return null}
  }
  function rollResult(){
-  return calculate(base.state,val("a"),val("b"),val("request"),checks.filter(c=>c.input.checked).map(c=>c.key),checked("coercion"),val("method"),[Number(val("die1")),Number(val("die2"))],val("direct"))
+  const r=calculate(base.state,val("a"),val("b"),val("request"),checks.filter(c=>c.input.checked).map(c=>c.key),checked("coercion"),val("method"),[Number(val("die1")),Number(val("die2"))],val("direct"));
+  // An ally who refused before: a yes also needs the second roll.
+  if(needsSecond()&&r.outcome&&!r.outcome.endsWith("refusal")){const n=second();if(n===null)r.outcome=null;else if(n>left().percent){r.outcome="refusal";r.tooSoon=true}}
+  return r
  }
- const rolled=()=>val("method")==="direct"||val("die1")!==""&&val("die2")!=="";
+ const left=()=>val("request")==="join-war"?D.patience(base.state,val("a"),val("b"),val("opponent")):null,needsSecond=()=>val("method")==="dice"&&(left()?.percent??100)<100;
+ const second=()=>{const n=Number(val("again"));return val("again")!==""&&Number.isInteger(n)&&n>=1&&n<=100?n:null};
+ const rolled=()=>val("method")==="direct"||val("die1")!==""&&val("die2")!==""&&(!needsSecond()||second()!==null);
  function build(){
   const r=rollResult(),request=val("request"),a=val("a"),b=val("b"),direct=val("method")==="direct",accepted=["agreement","enthusiastic-agreement"].includes(r.outcome)||r.outcome==="counteroffer",note=val("terms").trim(),what=label(request)+(request==="join-war"?" against "+val("opponent"):"");
-  return {kind:"diplomacy",action:"negotiate",reason:"Browser diplomacy: negotiate",evidence:"Referee: "+a+" proposed "+what.toLowerCase()+" to "+b+(direct?" (referee decision)":" (2D6)"),a,b,request,opponent:request==="join-war"?val("opponent")||null:null,coercion:checked("coercion"),circumstances:checks.filter(c=>c.input.checked).map(c=>c.key),method:val("method"),dice:direct?null:[Number(val("die1")),Number(val("die2"))],direct:direct?val("direct"):null,acceptCounteroffer:r.outcome==="counteroffer",terms:accepted?note||what+(r.outcome==="counteroffer"?", on limited terms":""):"",level:0,expires:null,changedCircumstance:val("changedCircumstance").trim()}
+  return {kind:"diplomacy",action:"negotiate",reason:"Browser diplomacy: negotiate",evidence:"Referee: "+a+" proposed "+what.toLowerCase()+" to "+b+(direct?" (referee decision)":" (2D6)"),a,b,request,opponent:request==="join-war"?val("opponent")||null:null,coercion:checked("coercion"),circumstances:checks.filter(c=>c.input.checked).map(c=>c.key),method:val("method"),dice:direct?null:[Number(val("die1")),Number(val("die2"))],direct:direct?val("direct"):null,acceptCounteroffer:r.outcome==="counteroffer",terms:accepted?note||what+(r.outcome==="counteroffer"?", on limited terms":""):"",level:0,expires:null,changedCircumstance:val("changedCircumstance").trim(),...(request==="join-war"?{again:{percent:left().percent,threat:left().threat,roll:needsSecond()?second():null}}:{})}
  }
  function submit(){
   if(!base||barred)return;const r=rollResult();
@@ -74,26 +82,26 @@ function create(panel,hooks){
  function roll(){
   if(!base||barred||rollButton.disabled)return;const r=rollResult();if(!r.validCirc){notice.textContent=PICK_THREE;return}
   if(repeated()&&!val("changedCircumstance").trim()){notice.textContent="This was proposed before. Say what has changed since, then roll.";return}
-  if(!rolled()){fields.die1.value=String(1+Math.floor(Math.random()*6));fields.die2.value=String(1+Math.floor(Math.random()*6))}
+  if(!rolled()){fields.die1.value=String(1+Math.floor(Math.random()*6));fields.die2.value=String(1+Math.floor(Math.random()*6));fields.again.value=String(1+Math.floor(Math.random()*100))}
   notice.textContent="";refreshOutcome();submit()
  }
- const repeated=()=>D.view(base.state).attempts.has(JSON.stringify([val("a"),val("b"),val("request"),val("request")==="join-war"?val("opponent")||null:null]));
+ const repeated=()=>val("request")!=="join-war"&&D.view(base.state).attempts.has(JSON.stringify([val("a"),val("b"),val("request"),val("request")==="join-war"?val("opponent")||null:null]));
  function refreshOutcome(){
   if(!base||!outcomeBox)return;const r=rollResult(),sum=r.modifier;outcomeBox.replaceChildren();
   if(!r.validCirc)outcomeBox.append(el("strong","Too many reasons"),el("p",PICK_THREE));
   else if(!r.outcome){
-   outcomeBox.append(el("strong",yes(sum)+" yes"))
-  }else outcomeBox.append(el("strong",({"outraged-refusal":"Outraged refusal (goodwill falls by 1)",refusal:"Refusal",counteroffer:"Yes, on limited terms",agreement:"Agreement","enthusiastic-agreement":"Enthusiastic agreement (goodwill rises by 1)"})[r.outcome]));
+   outcomeBox.append(el("strong",yes(sum,left()?.percent)+" yes"))
+  }else outcomeBox.append(el("strong",({"outraged-refusal":"Outraged refusal (goodwill falls by 1)",refusal:r.tooSoon?"Refusal: asked again too soon":"Refusal",counteroffer:"Yes, on limited terms",agreement:"Agreement","enthusiastic-agreement":"Enthusiastic agreement (goodwill rises by 1)"})[r.outcome]));
   if(r.validCirc&&val("method")==="dice"){
    outcomeBox.append(el("p",(r.total===null?"2D6 ":val("die1")+" + "+val("die2")+" ")+signed(sum)+(r.total===null?"":" = "+r.total)+" · "+r.entries.filter((x,i)=>x[1]||i<2).map(([k,n])=>k+" "+signed(n)).join(" · ")));
-   if(r.total===null)outcomeBox.append(el("p","6 or more is a yes.","dip-threshold"))
+   if(r.total===null)outcomeBox.append(el("p","6 or more is a yes"+(needsSecond()?", if a second roll of 1 to 100 is also "+left().percent+" or less":"")+".","dip-threshold"))
   }
   rollButton.textContent=rolled()?"Show the result":"Roll the dice";fields.changedCircumstance._row.hidden=!repeated()
  }
- const lastAsked=(s,a,b,request,opponent)=>D.view(s).attempts.get(JSON.stringify([a,b,request,request==="join-war"?opponent??null:null])),when=(s,e)=>root.EVSPlay?.date(s,e.turn)??"month "+(e.turn+1);
+ const lastAsked=(s,a,b,request,opponent)=>D.view(s).attempts.get(JSON.stringify([a,b,request,request==="join-war"?opponent??null:null]));
  function relationsList(s,a){
   const v=D.view(s),box=el("div",undefined,"dip-relations"),foe=enemiesOf(s,a).find(f=>outside(s,a,f).length),out=new Set(foe?outside(s,a,foe):[]),groups=[["At war",[]],["Allied",[]],["Passage or supplies",[]],[foe?"Allied, but not at war with "+realm(foe)+" (click to ask them to join)":"",[]]];
-  for(const f of s.factions)if(f!==a){const st=D.political(s,a,f),mine=permission(s,a,f),theirs=permission(s,f,a),has=p=>p&&(p.transit||p.supply);if(st==="hostile")groups[0][1].push([f,""]);else if(out.has(f)){const e=lastAsked(s,a,f,"join-war",foe);groups[3][1].push([f,e&&!e.result.agreement?"said no in "+when(s,e):""])}else if(st==="allied")groups[1][1].push([f,""]);else if(has(mine)||has(theirs)){const what=p=>[p.transit?"passage":"",p.supply?"supplies":""].filter(Boolean).join(" and ");groups[2][1].push([f,[has(mine)?"gives "+what(mine):"",has(theirs)?"gets "+what(theirs):""].filter(Boolean).join(", ")])}}
+  for(const f of s.factions)if(f!==a){const st=D.political(s,a,f),mine=permission(s,a,f),theirs=permission(s,f,a),has=p=>p&&(p.transit||p.supply);if(st==="hostile")groups[0][1].push([f,""]);else if(out.has(f)){const e=lastAsked(s,a,f,"join-war",foe);groups[3][1].push([f,e&&!e.result.agreement?"said no in "+when(s,e.turn):""])}else if(st==="allied")groups[1][1].push([f,""]);else if(has(mine)||has(theirs)){const what=p=>[p.transit?"passage":"",p.supply?"supplies":""].filter(Boolean).join(" and ");groups[2][1].push([f,[has(mine)?"gives "+what(mine):"",has(theirs)?"gets "+what(theirs):""].filter(Boolean).join(", ")])}}
   for(const [title,list] of groups){if(!list.length)continue;const p=el("div",undefined,"dip-relation");p.append(el("strong",title));for(const [f,note] of list){const g=v.attitude(a,f),b=btn(realm(f)+(note?" ("+note+")":""),()=>render({a,b:f,...(out.has(f)?{request:"join-war",opponent:foe}:{})}),"chip");b.title="Goodwill "+signed(g);b.disabled=wasLocked;p.append(b)}box.append(p)}
   if(!box.children.length)box.append(el("p","No wars, alliances or agreements.","subtle"));return box
  }
@@ -114,8 +122,8 @@ function create(panel,hooks){
   if(request==="join-war"){const foes=s.factions.filter(f=>f!==a&&f!==b),mine=foes.filter(f=>D.political(s,a,f)==="hostile"&&D.political(s,b,f)!=="hostile");select("opponent","Against",(mine.length?mine:foes).map(f=>[f,realm(f)]),retained("opponent")??wars.find(f=>D.political(s,b,f)!=="hostile")??"Mordor",anew)}
   const terms=request==="truce"?D.terms(s,a,b):"peace",foe=request==="join-war"?val("opponent"):wars.find(f=>f!==b),close=nearby(base,a,b,foe),known=facts(base,a,b,request,foe,close),last=lastAsked(s,a,b,request,foe),later=last&&s.turn-last.turn;barred=terms===null;
   body.append(el("p",barred?realm(a)+" and "+realm(b)+" can't make peace: Good and Evil do not negotiate. A people of Men can give in, but the Númenóreans, Elves, Dwarves, Orcs and Sauron never do.":effect(request,realm(a),realm(b),val("opponent")&&realm(val("opponent")),verb(b," goes"," go"))+(terms==="submission"?FEEDS(realm(a),realm(b)):""),"dip-effect"));
-  if(request==="join-war"&&known.length===0&&root.EVSCommand)body.append(el("p","No "+realm(foe)+" army is known near "+realm(b)+"'s lands. Once one is, a yes is likelier ("+yes(rollFor(s,a,b,request,facts(base,a,b,request,foe,true)))+").","subtle"));
-  if(last)body.append(el("p","You asked in "+when(s,last)+": "+(last.result.agreement?"yes.":"no. Ask again when something has changed. The other sides wait a year, or until they lose more land."),"subtle dip-last"));
+  if(request==="join-war"&&known.length===0&&root.EVSCommand)body.append(el("p","No "+realm(foe)+" army is known near "+realm(b)+"'s lands. Once one is, a yes is likelier ("+yes(rollFor(s,a,b,request,facts(base,a,b,request,foe,true)),D.patience(s,a,b,foe).percent)+").","subtle"));
+  if(last)body.append(el("p",request==="join-war"&&!last.result.agreement?refused(s,D.patience(s,a,b,foe)):"You asked in "+when(s,last.turn)+": "+(last.result.agreement?"yes.":"no. Ask again when something has changed. The other sides wait a year, or until they lose more land."),"subtle dip-last"));
   const news=!last?"":later>=(root.EVSEnvoys?.POLICY.againMonths??12)?later+" months have passed since.":close&&!last.circumstances.includes("shared-threat")?realm(foe)+" now threatens "+realm(b)+" too.":"";
   input("changedCircumstance","What has changed since?",retained("changedCircumstance")||news);
   const reasons=el("details",undefined,"dip-reasons"),picked=()=>checks.filter(c=>c.input.checked).length+(checked("coercion")?1:0),sum=el("summary"),title=()=>{sum.textContent="Reasons that change the odds"+(picked()?" ("+picked()+" chosen)":" (optional)")};reasons.append(sum);reasons.open=!!retained("reasonsOpen")||Object.keys(D.circumstances).some(k=>retained("circ:"+k)!==undefined&&retained("circ:"+k)!==known.includes(k))||!!retained("coercion");
@@ -130,6 +138,7 @@ function create(panel,hooks){
   select("method","How",[["dice","My own 2D6"],["direct","I decide"]],retained("method")??"dice",()=>render({...state(),ownOpen:true}),holder);
   if(val("method")==="direct")select("direct","Answer",["agreement","enthusiastic-agreement","counteroffer","refusal","outraged-refusal"].map(x=>[x,x.replaceAll("-"," ").replace(/^./,c=>c.toUpperCase())]),retained("direct"),null,holder);
   for(const [k,t] of [["die1","First die"],["die2","Second die"]]){const d=input(k,t,retained(k)??"","number",holder);d.min="1";d.max="6";d.step="1";d._row.hidden=val("method")==="direct"}
+  {const d=input("again","Second roll, 1 to 100",retained("again")??"","number",holder);d.min="1";d.max="100";d.step="1";d._row.hidden=!needsSecond()}
   input("terms","Terms or notes (optional)",retained("terms")??"","text",holder);
   const show=btn("Show the result",()=>submit());show.id="dip-preview";holder.append(show);own.hidden=barred;body.append(own);
   const change=el("div",undefined,"command-actions-row"),relation=(text,to,why)=>{const x=btn(text,()=>preview({kind:"relation",reason:"Browser diplomacy",a,b,relation:to,evidence:"Referee: "+why}));x.id="dip-"+to;change.append(x)};
@@ -143,7 +152,7 @@ function create(panel,hooks){
   record.replaceChildren();if(!shown)return;const s=shown.state,v=D.view(s),all=v.agreements.filter(a=>a.status==="active"),me=val("a"),live=all.filter(x=>x.a===me||x.b===me),rest=all.filter(x=>!live.includes(x)),fold=(title)=>{const d=el("details",undefined,"dip-fold");d.append(el("summary",title));record.append(d);return d};
   const name=a=>D.requests[a.type].label;
   record.append(el("h3",realm(me)+(realm(me).endsWith("s")?"'":"'s")+" agreements made in play ("+live.length+")"));if(!live.length)record.append(el("p","None yet. Alliances and rights from the opening are in the list at the top.","subtle"));
-  const draw=(list,into)=>{for(const a of list.slice().reverse()){let p=el("section",undefined,"dip-agreement");p.append(el("strong",realm(a.a)+" and "+realm(a.b)+": "+(PROPOSALS.includes(a.type)?label(a.type):name(a)+" (a record only)")),el("p","Since "+when(s,a)+(a.terms.startsWith(PROPOSALS.includes(a.type)?label(a.type):"\0")?a.terms.slice(label(a.type).length).replace(/^, /," · "):" · "+a.terms)+(a.opponent&&!a.terms.includes(a.opponent)?" · against "+a.opponent:"")+(a.reviewDue?" · REVIEW DUE":"")));
+  const draw=(list,into)=>{for(const a of list.slice().reverse()){let p=el("section",undefined,"dip-agreement");p.append(el("strong",realm(a.a)+" and "+realm(a.b)+": "+(PROPOSALS.includes(a.type)?label(a.type):name(a)+" (a record only)")),el("p","Since "+when(s,a.turn)+(a.terms.startsWith(PROPOSALS.includes(a.type)?label(a.type):"\0")?a.terms.slice(label(a.type).length).replace(/^, /," · "):" · "+a.terms)+(a.opponent&&!a.terms.includes(a.opponent)?" · against "+a.opponent:"")+(a.reviewDue?" · REVIEW DUE":"")));
    const end=(text,breach)=>{const x=btn(text,()=>preview({kind:"diplomacy",action:"end",agreement:a.id,breach,reason:"Browser diplomacy: end",evidence:"Referee: "+(breach?"agreement broken":"agreement ended")}));x.className="dip-end";return x},row=el("div",undefined,"command-actions-row");row.append(end("End it",false),end("Break it (goodwill falls by 2)",true));p.append(row);into.append(p)}};
   draw(live,record);if(rest.length)draw(rest,fold("Agreements between other sides ("+rest.length+")"));
   const notable=D.reviews(s).filter(r=>r.kind!=="border");if(notable.length){const d=fold("Worth a look ("+notable.length+")");for(const r of notable.slice(0,40))d.append(el("p",r.text))}
@@ -180,7 +189,7 @@ function describe(e){
  if(e.action==="incident")return "Goodwill between "+A+" and "+B+" changes."+(g===undefined?"":mood);
  if(e.action==="end")return "The agreement between "+A+" and "+B+(e.breach?" is broken.":" ends.");
  if(e.result.submission)return A+verb(e.a," submits"," submit")+" to "+B+", and the war between them ends. "+B+"'s armies may cross its land and draw food from its depots.";
- const yes=e.result.agreement;return B+(yes?verb(e.b," agrees"," agree")+" to ":verb(e.b," turns"," turn")+" down ")+A+(A.endsWith("s")?"'":"'s")+" proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,A,B,e.opponent&&realm(e.opponent),verb(e.b," goes"," go")):" Nothing changes between them."+(e.result.attitudeAfter<e.result.attitudeBefore?mood:""))
+ const yes=e.result.agreement;return B+(yes?verb(e.b," agrees"," agree")+" to ":verb(e.b," turns"," turn")+" down ")+A+(A.endsWith("s")?"'":"'s")+" proposal: "+label(e.request).toLowerCase()+"."+(yes?" "+effect(e.request,A,B,e.opponent&&realm(e.opponent),verb(e.b," goes"," go")):(e.result.tooSoon?" They were asked again too soon after their last refusal.":"")+" Nothing changes between them."+(e.result.attitudeAfter<e.result.attitudeBefore?mood:""))
 }
 // Allies are never drawn into a war automatically. For each war that begins between two states, these are the allies
 // of the faction attacked who are not yet fighting the attacker, one row per ally and attacker, for the referee to decide.
@@ -199,5 +208,5 @@ function allyCalls(before,after){
  return [...rows.values()]
 }
 function allyJoins(row){return {kind:"relation",reason:"Browser ally joins war",a:row.ally,b:row.attacker,relation:"hostile",evidence:"Referee: "+row.ally+" joins the war beside its ally "+row.targets.join(" and ")}}
-root.EVSDiplomacy=Object.freeze({enemiesOf,outside,facts,create,describe,calculate,label,leftovers,PROPOSALS,allyCalls,allyJoins});
+root.EVSDiplomacy=Object.freeze({refused,enemiesOf,outside,facts,create,describe,calculate,label,leftovers,PROPOSALS,allyCalls,allyJoins});
 })(globalThis);

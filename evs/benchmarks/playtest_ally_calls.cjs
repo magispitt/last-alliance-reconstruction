@@ -31,5 +31,13 @@ const {chromium}=require("playwright"),path=require("node:path"),assert=require(
  await box.getByRole("button",{name:"All of them join"}).click();if(process.argv[3])await pg.screenshot({path:process.argv[3]});await pg.click("#confirm");
  assert.equal(await status("Khazad-dûm","Dunlending ancestors"),"At war");await pg.click("#advance");await pg.waitForFunction(()=>document.querySelector("#advance").getAttribute("aria-busy")==="false",null,{timeout:120000});
  console.log("Attack previewed "+(forecast?"with a forecast":"for this month")+"; Continue then said: "+await pg.textContent("#status"));
+ // An ally who refuses to join a war is less likely to say yes when asked again; the panel says so beforehand.
+ const odds=async()=>parseInt(await pg.textContent(".dip-outcome strong"));
+ await pg.click("#ws-diplomacy");await pg.selectOption("#dip-a","Lindon");await pg.selectOption("#dip-b","Khazad-dûm");await pg.selectOption("#dip-request","join-war");await pg.selectOption("#dip-opponent","Mordor");
+ const first=await odds();await pg.click(".dip-own summary");await pg.fill("#dip-die1","2");await pg.fill("#dip-die2","2");await pg.click("#dip-preview");await pg.waitForSelector("#preview-tray:not([hidden])");await pg.click("#confirm");
+ await pg.selectOption("#dip-request","join-war");await pg.selectOption("#dip-opponent","Mordor");assert.ok(Math.abs(await odds()-first/2)<=1,"half the chance");
+ assert.match(await pg.textContent(".dip-last"),/Refused in .*50% of the usual chance\. It recovers by/);assert.match(await pg.textContent(".dip-threshold"),/second roll of 1 to 100 is also 50 or less/);
+ if(process.argv[4])await pg.locator("#dip-fields").screenshot({path:process.argv[4]});
+ await pg.click("#dip-roll");await pg.waitForSelector("#preview-tray:not([hidden])");assert.notEqual(await pg.inputValue("#dip-again"),"");await pg.click("#cancel");
  assert.deepEqual(errs,[]);console.log("PASS ally question in a real browser");await b.close()
 })().catch(e=>{console.error(e);process.exit(1)});

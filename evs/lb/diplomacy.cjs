@@ -30,6 +30,19 @@ function view(s){
  }
  return {agreements:[...agreements.values()].map(a=>({...a,reviewDue:a.status==="active"&&a.expires!==null&&s.turn>=a.expires})),attempts,notes,attitude:(a,b)=>a===b?2:score.get(pair(a,b))??({hostile:-2,allied:2,neutral:0})[political(s,a,b)]}
 }
+// An ally asked again to join the same war after a refusal (owner's rule, 2026-12-25; gameplay numbers, not history).
+// Each refusal halves the chance of a yes, and the penalty fades evenly over a year. An army of the enemy that has
+// come into the ally's land since clears it at once, and so does a yes. percent: what is left of the ordinary chance.
+const PATIENCE=Object.freeze({refusal:1/2,months:12});
+function patience(s,a,b,opponent){
+ const land=new Map(s.hexes.map(h=>[h.id,h.owner])),threat=s.groups.some(g=>g.owner===opponent&&land.get(g.hex)===b);let last=null,left=100;
+ const at=turn=>last?left+(100-left)*Math.min(1,(turn-last.turn)/PATIENCE.months):100;
+ for(const e of s.events)if(e.kind==="diplomacy"&&e.action==="negotiate"&&e.request==="join-war"&&e.a===a&&e.b===b&&e.opponent===opponent){
+  if(e.result.agreement){last=null;left=100;continue}
+  left=(e.again?.percent??at(e.turn))*PATIENCE.refusal;last=e}
+ const cleared=!!last&&threat&&!last.again?.threat,percent=cleared?100:Math.round(at(s.turn));
+ return {percent,threat,cleared,refused:last?.turn??null,recovers:last&&percent<100?last.turn+PATIENCE.months:null}
+}
 function diceOutcome(n){return n<=2?"outraged-refusal":n<=5?"refusal":n<=8?"counteroffer":n<=11?"agreement":"enthusiastic-agreement"}
 function preview(s,e){
  ok(e&&["negotiate","end","incident"].includes(e.action)&&txt(e.evidence),"Diplomacy requires action and explicit referee rationale");const v=view(s);
@@ -37,15 +50,18 @@ function preview(s,e){
  ok(s.factions.includes(e.a)&&s.factions.includes(e.b)&&e.a!==e.b,"Choose two distinct factions");let before=v.attitude(e.a,e.b);
  if(e.action==="incident"){ok([-2,-1,0,1,2].includes(e.change),"Incident change must be -2 to +2");return {attitudeBefore:before,attitudeAfter:clamp(before+e.change)}}
  ok(Object.hasOwn(requests,e.request)&&typeof e.coercion==="boolean"&&typeof e.acceptCounteroffer==="boolean","Invalid proposal");
- if(v.attempts.has(attemptKey(e)))ok(txt(e.changedCircumstance),"Repeat proposal requires a material changed circumstance");
+ // Proposals to join a war carry what is left of the ally's patience; those of older saves don't.
+ if(e.again!==undefined){const p=patience(s,e.a,e.b,e.opponent);ok(e.request==="join-war"&&e.again.percent===p.percent&&e.again.threat===p.threat,"The chance of a repeated proposal does not match the campaign");
+  ok(e.method!=="dice"||p.percent===100||Number.isInteger(e.again.roll)&&e.again.roll>=1&&e.again.roll<=100,"A repeated proposal needs a second roll, 1 to 100")}
+ else if(v.attempts.has(attemptKey(e)))ok(txt(e.changedCircumstance),"Repeat proposal requires a material changed circumstance");
  ok(Array.isArray(e.circumstances)&&new Set(e.circumstances).size===e.circumstances.length&&e.circumstances.every(k=>Object.hasOwn(circumstances,k))&&e.circumstances.length<=3,"Select at most three distinct circumstances");
  ok(!(e.circumstances.includes("shared-threat")&&e.circumstances.includes("credible-protection")),"Do not double-count threat and protection");
  ok(!e.circumstances.includes("overwhelming-force")||e.coercion,"Overwhelming force requires coercion");
  const asked=["truce","non-aggression","alliance"].includes(e.request)?terms(s,e.a,e.b):"peace";
  ok(asked!==null&&(asked==="peace"||e.request==="truce"),asked===null?"Good and Evil do not negotiate; only a people of Men, Númenóreans excepted, can submit":"This people can only submit: propose peace");
  const modifier=before+requests[e.request].mod+e.circumstances.reduce((n,k)=>n+circumstances[k],0)+(e.coercion?1:0);
- let outcome,total=null;
- if(e.method==="dice"){ok(Array.isArray(e.dice)&&e.dice.length===2&&e.dice.every(x=>Number.isInteger(x)&&x>=1&&x<=6),"Two explicit D6 results required");total=e.dice[0]+e.dice[1]+modifier;outcome=diceOutcome(total)}
+ let outcome,total=null,tooSoon=false;
+ if(e.method==="dice"){ok(Array.isArray(e.dice)&&e.dice.length===2&&e.dice.every(x=>Number.isInteger(x)&&x>=1&&x<=6),"Two explicit D6 results required");total=e.dice[0]+e.dice[1]+modifier;outcome=diceOutcome(total);if(!outcome.endsWith("refusal")&&e.again?.percent<100&&e.again.roll>e.again.percent){outcome="refusal";tooSoon=true}}
  else{ok(e.method==="direct"&&["outraged-refusal","refusal","counteroffer","agreement","enthusiastic-agreement"].includes(e.direct),"Choose a direct referee outcome");outcome=e.direct}
  const agreement=["agreement","enthusiastic-agreement"].includes(outcome)||outcome==="counteroffer"&&e.acceptCounteroffer;
  if(agreement){
@@ -56,7 +72,7 @@ function preview(s,e){
   if(["passage","supply"].includes(e.request))ok(political(s,e.a,e.b)!=="hostile","Negotiate a truce before granting access to an enemy");
  }
  let delta=outcome==="outraged-refusal"?-1:outcome==="enthusiastic-agreement"?1:0;if(e.coercion)delta--;
- return {outcome,modifier,total,agreement,attitudeBefore:before,attitudeAfter:clamp(before+delta),...(asked==="submission"&&agreement?{submission:true}:{})}
+ return {outcome,modifier,total,agreement,attitudeBefore:before,attitudeAfter:clamp(before+delta),...(asked==="submission"&&agreement?{submission:true}:{}),...(tooSoon?{tooSoon}:{})}
 }
 function apply(s,e,api){
  let result=preview(s,e);ok(JSON.stringify(result)===JSON.stringify(e.result),"Diplomacy result does not match recorded decision");
@@ -105,4 +121,4 @@ function reviews(s){
  if(s.turn>0&&s.turn%12===0)out.push({kind:"annual",text:"Annual diplomatic review; revisit only materially changed situations."});
  return out
 }
-module.exports={camp,terms,submitted,profile,requests,circumstances,attitudes,levels,political,view,diceOutcome,preview,apply,reviews,standing};
+module.exports={PATIENCE,patience,camp,terms,submitted,profile,requests,circumstances,attitudes,levels,political,view,diceOutcome,preview,apply,reviews,standing};

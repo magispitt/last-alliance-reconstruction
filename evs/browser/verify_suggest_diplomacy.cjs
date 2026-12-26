@@ -38,6 +38,25 @@ t("skipping hides it for six months, also after a save",()=>{
 t("an ally that stayed out is asked to join the war before any neighbour",()=>{
  const s=pressed.state,w=state(pressed,{relations:s.relations.map(r=>[r.a,r.b].includes("Khazad-dûm")&&[r.a,r.b].includes(M)?{...r,kind:"neutral"}:r)}),x=talk(w)[0];
  assert.deepEqual([x.request,x.b,x.opponent],["join-war","Khazad-dûm",M]);const a=dice(6,6,()=>G.approve(w,x,names));assert.equal(D.political(a.next.state,"Khazad-dûm",M),"hostile")});
+// An ally asked again after a refusal: proposals as the game records them, at a given month.
+const K="Khazad-dûm",peace=E.order(on,{kind:"relation",a:K,b:M,relation:"neutral",evidence:"test"}),left=(w,turn=w.state.turn)=>D.patience({...w.state,turn},A,K,M);
+const again=(w,more={})=>{const p=left(w),e={kind:"diplomacy",action:"negotiate",evidence:"test",a:A,b:K,request:"join-war",opponent:M,coercion:false,circumstances:[],method:"dice",dice:[6,6],direct:null,acceptCounteroffer:true,terms:"test",level:0,expires:null,changedCircumstance:"",again:{percent:p.percent,threat:p.threat,roll:p.percent<100?1:null},...more};e.result=D.preview(w.state,e);return e};
+const refuse=w=>E.order(w,again(w,{method:"direct",dice:null,direct:"refusal"}));
+t("each refusal to join a war halves the chance of a yes, which recovers evenly over a year",()=>{
+ const one=refuse(peace),two=refuse(one);assert.equal(left(peace).percent,100);assert.deepEqual([0,6,12,40].map(m=>left(one,m).percent),[50,75,100,100]);assert.deepEqual([0,6,12].map(m=>left(two,m).percent),[25,63,100]);
+ assert.equal(left(one).recovers,12);assert.equal(D.patience(one.state,"Lindon",K,M).percent,100,"others may ask");assert.equal(D.patience(one.state,A,K,"Rhûn").percent,100,"another war");
+ assert.equal(again(one,{again:{percent:50,threat:false,roll:50}}).result.agreement,true);const soon=again(one,{again:{percent:50,threat:false,roll:51}});assert.equal(soon.result.outcome,"refusal");assert.equal(soon.result.tooSoon,true);assert.match(root.EVSDiplomacy.describe(soon),/asked again too soon/);
+ assert.throws(()=>again(one,{again:{percent:100,threat:false,roll:null}}),/does not match/);assert.throws(()=>again(one,{again:{percent:50,threat:false,roll:null}}),/second roll/);
+ assert.equal(left(E.resume(E.save(two))).percent,25);
+ const yes=E.order(one,again(one));assert.equal(D.political(yes.state,K,M),"hostile");assert.equal(left(yes).percent,100)});
+t("an enemy army that comes into the ally's land clears it at once, one that was there already does not",()=>{
+ const land=peace.state.hexes.find(h=>h.owner===K).id,come=w=>state(w,{groups:w.state.groups.map(g=>g.id===foe?{...g,hex:land}:g)}),one=come(refuse(peace)),p=left(one);
+ assert.equal(p.percent,100);assert.equal(p.cleared,true);assert.match(root.EVSDiplomacy.refused(one.state,p),/no longer counts/);
+ const e=again(one,{method:"direct",dice:null,direct:"refusal"}),after=state(one,{events:[...one.state.events,{...e,turn:0}]});assert.equal(left(after).percent,50)});
+t("suggested orders ask a refused ally again once three quarters of the chance is back, and say so",()=>{
+ const refused=report(refuse(peace),A,near,"more than 100,000"),ask=m=>later({...refused,state:{...refused.state,factions:[A,K,M]}},m);
+ assert.notEqual(ask(5)?.request,"join-war");const x=ask(6);assert.deepEqual([x.request,x.b],["join-war",K]);assert.match(x.why,/Refused in .*75% of the usual chance\. It recovers by/);
+ const full=V.chance(refused.state,A,K,"join-war",x.circumstances);assert.ok(Math.abs(x.chance.yes-full.yes*.75)<1e-9)});
 t("distance is not held against an ally asked to join a war",()=>{
  const s=pressed.state,far="Iron Hills",w=state(pressed,{relations:[...s.relations.filter(r=>[r.a,r.b].every(f=>[A,M].includes(f))),{a:A,b:far,kind:"allied"}]}),x=talk(w)[0];
  assert.deepEqual([x.request,x.b],["join-war",far]);assert.ok(!x.circumstances.includes("distant-war"));assert.doesNotMatch(x.why,/far from its lands/);
