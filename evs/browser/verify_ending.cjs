@@ -49,4 +49,21 @@ t("a very long war keeps canon's years and its weightiest others",()=>{const fig
 t("the real opening ends nothing; the record of what was shown survives a save, an undo and older saves",()=>{const w=E.open("p02f-v5"),before=JSON.stringify(w.state);assert.equal(X.due(w),null);assert.equal(JSON.stringify(w.state),before);
  const m=X.mark(w,{kind:"peace",turn:0,since:0});assert.equal(m.state,w.state);assert.deepEqual(X.shown(w),[]);assert.deepEqual(X.shown(E.resume(E.serialize(m))),[{kind:"peace",turn:0,since:0}]);assert.throws(()=>X.mark(m,{kind:"peace",turn:0,since:0}),/Invalid record/);
  assert.deepEqual(X.tell(w.state,{kind:"peace",turn:0,since:0},names).rows.length,6)});
+// 3429: the real opening, with the towns, armies and battles that each rule reads set by hand.
+{const base=E.open("la3429-v1").state,A="Gondor",home=f=>base.sites.filter(d=>d.owner===f&&d.production>0),C=new Map(base.roster.cohorts.map(c=>[c.id,c])),only=k=>k?.kind??null;
+ const at=(turn,{take=[],move={},lots=l=>l,fights=[],sieges=[]}={})=>{const sites=base.sites.map(d=>({...d})),events=[];for(const [id,by,t] of take){const g=base.groups.find(g=>g.owner===by);events.push({id:"t"+id+t,kind:"capture-site",turn:t,site:id,group:g.id});sites.find(d=>d.id===id).owner=by}
+  return {state:{...base,turn,day:30*turn,phase:"orders",sites,sieges,events,groups:base.groups.map(g=>move[g.id]?{...g,hex:move[g.id]}:g),engagements:fights.map((f,i)=>({id:"f"+i,hex:f.hex,status:"settled",field:0,groups:[]})),roster:{...base.roster,lots:base.roster.lots.map(lots).filter(Boolean),battles:fights.map((f,i)=>({id:"f"+i,manifest:{day:30*f.turn},sides:f.sides,settlement:{components:[]}}))}}}};
+ const tower=of=>[["home-28",of,20]],few=l=>l.owner===M&&C.get(l.cohortId).domain==="personnel"?(l.quantity>100?{...l,quantity:Math.ceil(l.quantity/100)}:null):l,host=Object.fromEntries(base.groups.filter(g=>g.owner===A).map(g=>[g.id,base.sites.find(d=>d.id==="home-28").hex]));
+ t("3429: good wins when Barad-dûr has been lost for half a year and Mordor has fewer soldiers than stand in its land",()=>{
+  assert.equal(X.due(at(60)),null);assert.equal(only(X.due(at(26,{take:tower(A),move:host}))),null,"Mordor could still take it back");assert.equal(only(X.due(at(25,{take:tower(A),move:host,lots:few}))),null);
+  assert.deepEqual(X.due(at(26,{take:tower(A),move:host,lots:few})),{kind:"tower-falls",turn:26,since:20});assert.equal(only(X.due(at(26,{take:tower("Rhûn"),move:host,lots:few}))),null,"an ally of his holds it")});
+ const all=[...home(A),...home("Arnor")].map(d=>[d.id,M,30]),elf=base.groups.find(g=>g.owner==="Lindon"),bree=home("Arnor")[0].hex;
+ t("3429: Sauron wins when neither kingdom has a town and no Elves are out of their own lands",()=>{
+  assert.deepEqual(X.due(at(36,{take:all})),{kind:"kingdoms-fall",turn:36,since:30});assert.equal(only(X.due(at(35,{take:all}))),null);assert.equal(only(X.due(at(36,{take:all.slice(1)}))),null);
+  assert.equal(only(X.due(at(36,{take:all,move:{[elf.id]:bree}}))),null,"Elves still fight in Arnor");assert.equal(only(X.due(at(36,{take:all.map(([id,,t])=>[id,"Dunlendings",t])}))),null,"it is not Sauron who took them")});
+ t("3429: the war has died down three years after its last battle, siege or conquest",()=>{const fights=[{hex:"126,21",turn:10,sides:[[M],[A]]}];
+  assert.equal(X.due(at(45,{fights})),null);assert.deepEqual(X.due(at(46,{fights})),{kind:"dies-down",turn:46,since:10});assert.equal(X.due(at(60,{fights:[{...fights[0],sides:[["Rhûn"],["Northmen of Rhovanion"]]}]})),null,"a war elsewhere");
+  assert.equal(X.due(at(46,{fights,sieges:[{id:"z",status:"active",site:"minas-ithil",attacker:M}]})),null);
+  const c=X.tell(at(46,{fights}).state,{kind:"dies-down",turn:46,since:10},names);assert.equal(c.title,"The war has died down");assert.deepEqual(c.rows.map(r=>r.year).filter(y=>[3429,3441].includes(y)),[3429,3441]);assert.match(c.now,/last fought in month 10/);assert.equal(X.title(base,"tower-falls"),"Barad-dûr has fallen")});
+ E.open("p02f-v9")}
 console.log("PASS endings: "+n+" checks");

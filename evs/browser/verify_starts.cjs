@@ -7,7 +7,8 @@ const E=root.EVS,X=root.EVSEnding,{of,STARTS}=E.module("./starts.cjs");let n=0;c
 const w=E.open("p02f-v8"),s=w.state,other=year=>({...s,genesis:{...s.genesis,calendarStart:{year,month:3,era:"S.A."}}});
 t("a 1693 campaign and one without a calendar are of 1693; other years and ages are of none",()=>{
  assert.equal(of(s),STARTS[0]);assert.equal(of({genesis:{}}),STARTS[0]);assert.equal(of(other(3429)),STARTS[1]);assert.equal(of(other(3000)),null);assert.equal(of({genesis:{calendarStart:{year:1693,month:1,era:"T.A."}}}),null)});
-t("every people and settlement a starting point names is in its opening",()=>{const {ending,gwathlo,anchors}=of(s);
+t("every people and settlement the Last Alliance names is in its opening",()=>{const x=E.open("la3429-v1").state,{ending}=of(x);for(const f of [ending.enemy,...ending.elves,...ending.kingdoms,...ending.west])assert.ok(x.factions.includes(f),f);assert.equal(x.sites.find(d=>d.id===ending.tower).name,"Barad-dûr");E.open("p02f-v8")});
+t("every people and settlement 1693 names is in its opening",()=>{const {ending,gwathlo,anchors}=of(s);
  for(const f of [ending.enemy,...ending.elves,ending.gate,...ending.west,...gwathlo.flat()])assert.ok(s.factions.includes(f),f);for(const [id] of anchors)assert.ok(s.sites.some(d=>d.id===id),id)});
 t("a war of another year is not told the endings of 1693",()=>{const late={...other(3000),turn:120};
  assert.equal(X.due({state:late}),null);assert.equal(X.title(late,"peace"),"How the war ended")});
