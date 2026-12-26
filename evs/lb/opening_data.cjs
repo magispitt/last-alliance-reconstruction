@@ -2,6 +2,7 @@
 // An opening made from data alone. A starting point lists it as {id, data:"file.json", label}; nothing about it is code.
 // The file holds:
 //   assumption, calendarStart {year,month,era}, rules, relations, permissions, releaseTurn   as strategic_campaign.cjs takes them
+//   goodwill    [{a, b, value}]: neutrals who start as friends (+1, +2) or not (-1, -2); every other pair starts at 0
 //   grades      the rule for troop grades (troop_grades.cjs)
 //   slotCap     the most people, animals and engines in one army
 //   land        {map, regions, picks}: the shared hex map and a file that gives each land hex a region and a holder
@@ -28,6 +29,12 @@ function land(source,{map,regions,picks={}}){
  return {blocked:cells.blocked.map(([a,b,c,e])=>[S.hexId(a,b),S.hexId(c,e)]),hexes:cells.cells.map(([q,r,ext,t,shown,...x],i)=>{
   const n=of[i],drawn=cells.terrains[t],terrain=drawn!=="review"?drawn:n?cells.terrains[shown]:"water",grade=cells.mountainGrades[x.at(-1)];ok(!n||!sea.includes(terrain),"land in the sea at "+S.hexId(q,r));
   return {id:S.hexId(q,r),q,r,terrain,owner:n?holder[n-1]:null,...(n?{region:d.regions[n-1].id}:{}),...(grade?{mountainGrade:grade}:{})}})};
+}
+// Goodwill before the first month. War and alliance bring their own, so only neutrals can have it.
+function friends(D,factions){
+ const same=(x,y)=>x.a===y.a&&x.b===y.b||x.a===y.b&&x.b===y.a,all=D.goodwill??[];
+ for(const [i,x] of all.entries())ok(x.a!==x.b&&factions.includes(x.a)&&factions.includes(x.b)&&[-2,-1,1,2].includes(x.value)&&!all.slice(0,i).some(y=>same(x,y))&&!D.relations.some(r=>r.kind!=="neutral"&&same(x,r)),"bad goodwill between "+x.a+" and "+x.b);
+ return all.length?{goodwill:all}:{};
 }
 // Who stands where: every cohort of the roster shared out over the armies that hold its troop type.
 function deployment(cohorts,armies,rest){
@@ -56,8 +63,10 @@ function make(ledger,source,{id,data}){
  const {refs,parts,reserves}=deployment(cohorts,D.armies,f=>D.towns.find(t=>t.owner===f)?.id),rules=D.rules??{},food={personnel:rules.personFood??1,creature:rules.creatureFood??2,hardware:rules.hardwareFood??0};
  const all=D.armies.map((a,i)=>{const slots=sum(parts[i],p=>p[1]),dailySP=sum(parts[i],([r,n])=>n*food[by.get(refs[r][0]).domain]);ok(slots,a.id+" is empty");ok(a.garrison||slots<=D.slotCap,a.id+" holds "+slots+", more than "+D.slotCap);return {...a,parts:parts[i],slots,dailySP}}),armies=all.filter(a=>!a.garrison);
  const sites=D.towns.map(({id,name,owner,hex,fort=0,production=0,stock,capacity})=>{stock??=DAYS*sum(all.filter(a=>a.hex===hex),a=>a.dailySP);return {id,...(name?{name}:{}),owner,hex,fort,production,stock,capacity:capacity??stock+production,recruitCap:sum(reserves.filter(r=>r.site===id),r=>sum(r.parts,p=>p[1]))}});
- return {assumption:D.assumption,openingVersion:id,calendarStart:D.calendarStart,rules,hexes:ground.hexes,blocked:ground.blocked,sites,
-  factions:[...new Set([...ground.hexes.map(h=>h.owner),...cohorts.map(c=>c.faction),...D.relations.flatMap(r=>[r.a,r.b])])].filter(Boolean),relations:D.relations,permissions:D.permissions??[],releaseTurn:D.releaseTurn??{},
+ const factions=[...new Set([...ground.hexes.map(h=>h.owner),...cohorts.map(c=>c.faction),...D.relations.flatMap(r=>[r.a,r.b])])].filter(Boolean);
+ // An opening on the shared map is drawn with its rivers and names.
+ return {assumption:D.assumption,openingVersion:id,calendarStart:D.calendarStart,...(D.land?{geographyRevision:"v42-restored-v64a"}:{}),rules,hexes:ground.hexes,blocked:ground.blocked,sites,
+  factions,...friends(D,factions),relations:D.relations,permissions:D.permissions??[],releaseTurn:D.releaseTurn??{},
   roster:{...roster,openingDeployment:{refs,groups:armies.map(({id,owner,parts})=>({id,owner,parts})),fixed:all.filter(a=>a.garrison).map(a=>({site:towns.get(a.hex).id,owner:a.owner,parts:a.parts})),reserves}},
   p02e:{slotCap:D.slotCap,groups:armies.map(({id,owner,hex,slots,dailySP})=>({id,owner,hex,stock:DAYS*dailySP,capacity:DAYS*dailySP,slots,dailySP})),accounts:sites.filter(d=>d.production).map(d=>({site:d.id,owner:d.owner,monthlySP:d.production,firstIssueDebitSP:0}))}};
 }

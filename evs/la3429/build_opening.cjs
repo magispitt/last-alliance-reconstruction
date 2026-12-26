@@ -20,6 +20,8 @@ const RELATIONS=[
  ["Northern Longbeards","Mountain Orcs","hostile","reading","As in 1693; the Orcs drove them from Gundabad"],
  ["Iron Hills","Mountain Orcs","hostile","reading","As in 1693"]
 ];
+// Neutrals who start as friends: [a, b, value, mark, why].
+const GOODWILL=["Lindon","Imladris"].flatMap(a=>["Gondor","Arnor"].map(b=>[a,b,1,"decided","Friends since Elendil landed, but no alliance before 3430: Angus, 26 December 2026"]));
 // Who may cross and draw food on whose land without an alliance: [guest, host, mark, why].
 const PASSAGE=[
  ...["Gondor","Arnor"].map(a=>[a,"Dunlendings","reading","Both kingdoms kept the road and the bridge of Tharbad across Enedwaith (Unfinished Tales, through Tolkien Gateway)"]),
@@ -55,9 +57,9 @@ function build(){
  // as in 1693 (decided by Angus, after Tacitus, Agricola 22).
  const daily=t=>sum(armies.filter(a=>a.hex===t.hex),a=>sum(Object.entries(a.troops),([id,n])=>n*eats.get(a.owner+id))),year=t=>Math.round(12*RULES.monthDays*daily(t));
  return {schema:"LA3429-opening-v1",assumption:ASSUMPTION,calendarStart:{year:3429,month:3,era:"S.A."},grades:GRADES,slotCap:CAP,rules:RULES,
-  land:{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Harondor Men"}},towns:places.map(({id,name,owner,hex,fort,production})=>({id,...(name?{name}:{}),owner,hex,fort,production,...(fort?{capacity:Math.max(year({hex}),Math.round(60*daily({hex}))+production)}:{})})),
-  relations:RELATIONS.map(([a,b,kind])=>({a,b,kind})),permissions:PASSAGE.map(([actor,owner])=>({actor,owner,transit:true,supply:true})),armies,
-  evidence:{relations:RELATIONS.map(([a,b,kind,mark,why])=>({a,b,kind,mark,why})),passage:PASSAGE.map(([guest,host,mark,why])=>({guest,host,mark,why})),placement:"By the food of each town's land, as in 1693 (derived). Minas Ithil holds one full army instead of the 880 its share gives: a guess, for the city that watched Mordor; its land feeds 13,000. Heroes stand at their seats"}};
+  land:{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Harondor Men"}},towns:places.map(({id,name,owner,hex,fort,production})=>({id,...(name?{name}:/^home-/.test(id)?{name:owner+" "+id}:{}),owner,hex,fort,production,...(fort?{capacity:Math.max(year({hex}),Math.round(60*daily({hex}))+production)}:{})})),
+  relations:RELATIONS.map(([a,b,kind])=>({a,b,kind})),goodwill:GOODWILL.map(([a,b,value])=>({a,b,value})),permissions:PASSAGE.map(([actor,owner])=>({actor,owner,transit:true,supply:true})),armies,
+  evidence:{relations:RELATIONS.map(([a,b,kind,mark,why])=>({a,b,kind,mark,why})),goodwill:GOODWILL.map(([a,b,value,mark,why])=>({a,b,value,mark,why})),passage:PASSAGE.map(([guest,host,mark,why])=>({guest,host,mark,why})),placement:"By the food of each town's land, as in 1693 (derived). Minas Ithil holds one full army instead of the 860 its share gives: a guess, for the city that watched Mordor; its land feeds 13,000. Heroes stand at their seats"}};
 }
 const text=()=>JSON.stringify(build(),null,1)+"\n";
 module.exports={build,text,FILE};

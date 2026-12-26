@@ -158,7 +158,7 @@ function homeless(w,before,others){let next=w;const text=[],name=f=>root.EVSMapM
   if(x.ally){next=joinAlly(next,f,x.ally);text.push(name(f)+is(f," holds no town now; its"," hold no town now; their")+" armies join "+name(x.ally)+", which "+is(x.ally,"feeds and commands","feed and command")+" them.");continue}
   if(x.town&&!x.tried){next=C.add(next,{name:"Last stand: "+x.town.id,kind:"attack",ids:x.groups.map(g=>g.id),target:{type:"hex",id:x.town.hex},radius:0,autoLoad:true,suggested:true,anywhere:true});text.push(name(f)+is(f," holds no town and has no ally; its"," hold no town and have no ally; their")+" armies try to retake "+x.town.id+", whatever the odds.");continue}
   // Once the attempt has failed or no town can be reached, each army gives in when its food runs low.
-  for(const g of x.groups){const n=by(next.state.groups,g.id);if(!n||n.stock>=S().demand(next.state,n)*LAST_DAYS)continue;const r=giveIn(next,n);if(r){next=r.next;text.push(g.id+" of "+f+" surrenders to "+r.to.owner+" before it starves.")}}}
+  for(const g of x.groups){const n=by(next.state.groups,g.id);if(!n||n.stock>=S().demand(next.state,n)*LAST_DAYS)continue;const r=giveIn(next,n),army=root.EVSMapModel?.armyNames(next.state).get(g.id)??g.id+" of "+f;if(r){next=r.next;text.push(army+" surrenders to "+name(r.to.owner)+" before it starves.")}}}
  return {next,text}}
 // An army that falls back drops out of the attack it was part of. A suggested attack goes on with the armies that were not
 // beaten, and its side weighs next whether they are still enough; an order given by hand is paused for the player to decide.

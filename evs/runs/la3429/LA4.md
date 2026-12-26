@@ -4,7 +4,7 @@ Done by Claude on 26 December 2026. Data: `evs/la3429/opening.json`, made by `bu
 
 **Result.** The war opens in the engine: 178 armies in 102 towns, none above 10,000 people, animals and engines. Every town's own land feeds the armies that stand in it. No food was added.
 
-**Placement.** As in 1693, a people's army is shared over its towns by the food each one's land gives (derived). One exception: Minas Ithil holds a full army of 9,038 instead of about 880. This is a guess, for the city that watched Mordor; its land feeds 13,000. Heroes stand at their seats: Isildur and his sons at Minas Ithil, Anárion and Meneldil at Minas Anor, Elendil at Annúminas, Gil-galad and Círdan at Mithlond, Elrond and Glorfindel at Imladris, Sauron and the Nazgûl at Barad-dûr. The others stand in their people's largest town.
+**Placement.** As in 1693, a people's army is shared over its towns by the food each one's land gives (derived). One exception: Minas Ithil holds a full army of 9,038 instead of about 860. This is a guess, for the city that watched Mordor; its land feeds 13,000. Heroes stand at their seats: Isildur and his sons at Minas Ithil, Anárion and Meneldil at Minas Anor, Elendil at Annúminas, Gil-galad and Círdan at Mithlond, Elrond and Glorfindel at Imladris, Sauron and the Nazgûl at Barad-dûr. The others stand in their people's largest town.
 
 **Who is with whom**
 
@@ -19,7 +19,8 @@ Done by Claude on 26 December 2026. Data: `evs/la3429/opening.json`, made by `bu
 | Khazad-dûm allied to Lindon and Imladris, not at war | Reading. Angus wants it on call, not at war |
 | Men of the Mountains allied to Gondor, by their oath | Reading. They can refuse a call |
 | Mountain Orcs at war with the Northern Longbeards and the Iron Hills | Reading, as in 1693 |
-| Everyone else neutral, the Greenwood, Lórinand and Lindon towards Gondor too | Reading: the Alliance was made in 3430 |
+| Lindon and Imladris neutral towards Gondor and Arnor, but with +1 goodwill | Angus, 26 December 2026 |
+| Everyone else neutral, the Greenwood and Lórinand towards Gondor too | Reading: the Alliance was made in 3430 |
 | Passage: Gondor and Arnor through Dunland and Enedwaith; Arnor with Lindon and with Imladris; Lórinand with the Vales of Anduin | Reading (the road and bridge of Tharbad: Unfinished Tales) |
 
 **Marches** (days, if everyone on the way gives passage): Minas Ithil to Annúminas 199, Rhûn to the Morannon 154, Khand to southern Mordor 145, Near Harad to Minas Anor 86, Umbar to Pelargir 130, Lindon to Imladris 122. An army carries food for 60 days, so every one of these needs depots or friends on the way.

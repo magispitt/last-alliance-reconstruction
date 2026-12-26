@@ -145,6 +145,21 @@ function armySupply(w,S,relation){
  }
  return out
 }
+// The names of the realms on the map: one for each stretch of land a people holds when the campaign opens, at the hex
+// nearest its middle. The 1693 openings keep the names placed by hand on the recovered map.
+function realmLabels(hexes){
+ const left=new Map(hexes.filter(h=>h.owner!=null).map(h=>[h.id,h])),out=[];
+ for(const h of left.values()){
+  left.delete(h.id);const land=[h];for(const x of land)for(const [q,r] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]]){const y=left.get((x.q+q)+","+(x.r+r));if(y?.owner===h.owner){left.delete(y.id);land.push(y)}}
+  const q=land.reduce((n,x)=>n+x.q,0)/land.length,r=land.reduce((n,x)=>n+x.r,0)/land.length,far=x=>(x.q-q)**2+(x.r-r)**2+(x.q-q)*(x.r-r),mid=land.reduce((a,b)=>far(b)<far(a)?b:a);
+  out.push([h.owner,mid.q,mid.r,land.length])}
+ return out.filter(x=>x[3]>=8).sort((a,b)=>b[3]-a[3]);
+}
+const labelMemo=new WeakMap();
+function mapFor(genesis,recovered){
+ if(genesis.hexes.some(h=>h.archiveOwner!==undefined))return recovered;
+ if(!labelMemo.has(genesis))labelMemo.set(genesis,{...recovered,labels:realmLabels(genesis.hexes)});return labelMemo.get(genesis);
+}
 function make(w,S){
  const s=w.state,hexes=new Map(s.hexes.map(h=>[h.id,{...h,...point(h.q,h.r)}])),sites=new Map(s.sites.map(d=>[d.id,d])),groups=new Map(s.groups.map(g=>[g.id,g])),cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),byPlace=groupBy(s.roster.lots,l=>l.place),sitesAt=groupBy(s.sites,x=>x.hex),groupsAt=groupBy(s.groups,x=>x.hex);
  const openingOwners=new Map((s.genesis.hexes??[]).map(h=>[h.id,h.owner])),openingSites=new Map((s.genesis.sites??[]).map(d=>[d.id,d.owner]));
@@ -186,7 +201,7 @@ function make(w,S){
  const battles=new Set((s.engagements??[]).filter(b=>b.status==="reserved").map(b=>b.hex));
  let nameMemo=null,placeMemo=null;
  const armyName=id=>(nameMemo??=armyNames(s)).get(id)??id,placeName=hex=>(placeMemo??=hexNames(s,restored?hydro.points:[])).get(hex)??((h=>h?.owner?shortName[h.owner]??h.owner:"unowned land")(hexes.get(hex))+" "+hex);
- return {armyName,placeName,siteName:d=>placeName(d.hex),s,restored,mapData:restored?recovered:null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,battles,armySupply:id=>supply().get(id),calendar}
+ return {armyName,placeName,siteName:d=>placeName(d.hex),s,restored,mapData:restored?mapFor(s.genesis,recovered):null,hydro:restored?hydro:null,hexes,sites,groups,cohorts,sitesAt,groupsAt,owners,openingOwners,openingSites,changed,factionIndex,relation,diplomaticColor,permissions,tally,bounds,contacts,battles,armySupply:id=>supply().get(id),calendar}
 }
 // Display names only; orders, saves and records keep the engine IDs. Numbers follow the opening order of a
 // faction's formations, then creation order, and count merged or disbanded ones, so a name never shifts.
