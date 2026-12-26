@@ -401,6 +401,11 @@ function build(w,faction,names,planning=false){
    const goal=s.sites.filter(d=>rel(s,f,d.owner)==="hostile"&&((d.production??0)>0||d.fort>0)).map(d=>({d,far:far(d)})).sort((a,b)=>a.far-b.far||a.d.id.localeCompare(b.d.id))[0]?.d;if(!goal)return null;
    const side=s.factions.filter(x=>x===f||x===helper||rel(s,f,x)==="allied"&&rel(s,x,goal.owner)==="hostile"),there=s.sites.filter(d=>rel(s,f,d.owner)==="hostile"&&near(d.hex,goal.hex)<=POLICY.reliefHexes);
    return raise(s.sites.filter(d=>side.includes(d.owner)))<raise(there)*POLICY.odds?goal:null},
+  // The nearest enemy place of a people whose enemies' lands together raise more than it and its allies in that war can
+  // easily beat.
+  outweighed:f=>{const lands=s.sites.filter(d=>d.owner===f&&(d.production??0)>0),foes=s.sites.filter(d=>rel(s,f,d.owner)==="hostile");if(!lands.length||!foes.length)return null;
+   const far=d=>Math.min(...lands.map(h=>near(h.hex,d.hex))),goal=foes.map(d=>({d,far:far(d)})).sort((a,b)=>a.far-b.far||a.d.id.localeCompare(b.d.id))[0].d,side=s.factions.filter(x=>x===f||rel(s,f,x)==="allied"&&rel(s,x,goal.owner)==="hostile");
+   return raise(foes)*POLICY.jointOdds>raise(s.sites.filter(d=>side.includes(d.owner)))?goal:null},
   // Whether a people is at war with nobody it could not easily beat.
   unhurried:f=>raise(s.sites.filter(d=>rel(s,f,d.owner)==="hostile"))*POLICY.jointOdds<=raise(s.sites.filter(d=>d.owner===f))})??[];for(const x of talk)push(x);
  if(!all.length)return out;
