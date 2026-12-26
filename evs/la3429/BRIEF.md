@@ -22,7 +22,7 @@ The 1693 game stays as it is. This work produces data and evidence for a second 
 
 ## 2. Working army sizes
 
-`evs/la3429/army_sizes.json`, middle column: Gondor 77,700, Arnor 68,663, Umbar 13,771, Imladris 7,529, Greenwood 72,634, Lórinand 26,689, Harondor Men 3,877, Men of the Mountains 24,895, Dunlendings 9,754. Angus chose LA1's sizes provisionally on 25 December 2026. How they were found is in `evs/runs/la3429/LA1.md`.
+`evs/la3429/army_sizes.json`, middle column: Gondor 77,700, Arnor 68,663, Umbar 13,771, Imladris 7,529, Greenwood 72,634, Lórinand 26,689, Harondor Men 3,877, Men of the Mountains 24,895, Dunlendings 9,754. The troop lists are in `armies.json` (LA3). Angus chose LA1's sizes provisionally on 25 December 2026. How they were found is in `evs/runs/la3429/LA1.md`.
 
 ## 3. People and output
 

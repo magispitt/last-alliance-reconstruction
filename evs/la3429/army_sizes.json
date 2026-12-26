@@ -103,6 +103,70 @@
    "reason": "Men on its own land"
   },
   {
+   "people": "Hill-men of the North",
+   "residents": {
+    "low": 92982,
+    "middle": 92982,
+    "high": 92982
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 753,
+    "middle": 753,
+    "high": 753
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
+   "people": "Drúedain",
+   "residents": {
+    "low": 466404,
+    "middle": 736077,
+    "high": 1058923
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 3778,
+    "middle": 5962,
+    "high": 8577
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
+   "people": "Men of the Vales of Anduin",
+   "residents": {
+    "low": 549805,
+    "middle": 549805,
+    "high": 549805
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 4453,
+    "middle": 4453,
+    "high": 4453
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
+   "people": "Northmen of Rhovanion",
+   "residents": {
+    "low": 247496,
+    "middle": 247496,
+    "high": 247496
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 2005,
+    "middle": 2005,
+    "high": 2005
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
    "people": "Umbar",
    "residents": {
     "low": 1174738,

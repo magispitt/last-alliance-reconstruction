@@ -1,0 +1,479 @@
+{
+ "schema": "LA3429-armies-v1",
+ "status": "The middle army sizes; heroes and engine crews are inside them",
+ "notCommitted": "Forodwaith (about 74,000 people of its own) sends no army, as in 1693. Entwives and Fangorn have no soldiers",
+ "peoples": [
+  {
+   "people": "Gondor",
+   "troops": {
+    "fountain": 10787,
+    "num": 29341,
+    "numa": 13807,
+    "mil": 14886,
+    "milbow": 6688
+   },
+   "engines": {
+    "avenger": 190,
+    "treb": 95
+   },
+   "heroes": [
+    {
+     "name": "Isildur",
+     "general": "AC",
+     "note": "provisional",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135
+     },
+     "WotR": {
+      "profile": "Isildur",
+      "points": 85
+     },
+     "evidence": "At Minas Ithil when Sauron took it; escaped with his wife and sons (The Silmarillion, Of the Rings of Power and the Third Age, through Tolkien Gateway)"
+    },
+    {
+     "name": "Anárion",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135,
+      "notes": "Isildur as stand-in"
+     },
+     "WotR": {
+      "profile": "Isildur",
+      "points": 85,
+      "notes": "Isildur as stand-in"
+     },
+     "evidence": "Held Osgiliath and drove Sauron back towards the mountains (The Silmarillion, Of the Rings of Power and the Third Age, through Tolkien Gateway); born 3219",
+     "general": "IL",
+     "note": "held Osgiliath against Sauron; provisional"
+    },
+    {
+     "name": "Elendur",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135,
+      "notes": "Isildur as stand-in"
+     },
+     "WotR": {
+      "profile": "Faramir",
+      "points": 90,
+      "notes": "Faramir as stand-in"
+     },
+     "evidence": "Isildur's eldest son, born 3299 (Unfinished Tales, The Disaster of the Gladden Fields, through Tolkien Gateway)"
+    },
+    {
+     "name": "Aratan",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135,
+      "notes": "Isildur as stand-in"
+     },
+     "WotR": {
+      "profile": "Isildur",
+      "points": 85,
+      "notes": "Isildur as stand-in"
+     },
+     "evidence": "Isildur's second son, born 3339 (as above)"
+    },
+    {
+     "name": "Ciryon",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135,
+      "notes": "Isildur as stand-in"
+     },
+     "WotR": {
+      "profile": "Isildur",
+      "points": 85,
+      "notes": "Isildur as stand-in"
+     },
+     "evidence": "Isildur's third son, born 3379 (as above)"
+    },
+    {
+     "name": "Meneldil",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135,
+      "notes": "Isildur as stand-in"
+     },
+     "WotR": {
+      "profile": "Isildur",
+      "points": 85,
+      "notes": "Isildur as stand-in"
+     },
+     "evidence": "Anárion's son, born 3318; ruled Gondor after the war (Unfinished Tales, through Tolkien Gateway). No text says where he was in 3429"
+    }
+   ],
+   "mark": "guess",
+   "reason": "The shares of a Roman legion, decided by Angus: 1/7 veteran, 4/7 ordinary, 2/7 levy (evs/runs/la3429/army-quality.md)"
+  },
+  {
+   "people": "Arnor",
+   "troops": {
+    "fountain": 9533,
+    "num": 25930,
+    "numa": 12202,
+    "mil": 13155,
+    "milbow": 5910
+   },
+   "engines": {
+    "avenger": 168,
+    "treb": 84
+   },
+   "heroes": [
+    {
+     "name": "Elendil",
+     "general": "IC",
+     "note": "High King; led the Alliance with Gil-galad",
+     "SBG": {
+      "profile": "Elendil, High King of Gondor and Arnor",
+      "points": 200
+     },
+     "WotR": {
+      "profile": "Elendil",
+      "points": 225
+     },
+     "evidence": "High King at Annúminas until the Alliance marched (The Silmarillion, Of the Rings of Power and the Third Age, through Tolkien Gateway)"
+    }
+   ],
+   "mark": "guess",
+   "reason": "The shares of a Roman legion, decided by Angus: 1/7 veteran, 4/7 ordinary, 2/7 levy (evs/runs/la3429/army-quality.md)"
+  },
+  {
+   "people": "Umbar",
+   "troops": {
+    "fountain": 1911,
+    "num": 5199,
+    "numa": 2447,
+    "mil": 2638,
+    "milbow": 1185
+   },
+   "engines": {
+    "avenger": 34,
+    "treb": 17
+   },
+   "mark": "guess",
+   "reason": "A Númenórean realm over native coast people, like Gondor, so the same shares: 1/7 guards and 4/7 regulars trained in the Númenórean way, 2/7 native levy. How many were Black Númenóreans by birth no text says. Check: at Raphia in 217 BC another settler kingdom, Ptolemy's, had 20,000 Egyptians among 70,000 foot, also 2/7 (Polybius 5.65, through Wikipedia). No Corsairs: they are of the Third Age"
+  },
+  {
+   "people": "Imladris",
+   "troops": {
+    "he": 3556,
+    "ha": 2068,
+    "hc": 1087,
+    "westknight": 201,
+    "husc": 41,
+    "huscshield": 17,
+    "huscbow": 29,
+    "milbow": 160,
+    "mil": 355,
+    "rider": 11,
+    "out": 2
+   },
+   "heroes": [
+    {
+     "name": "Elrond",
+     "evidence": "Founded Rivendell in 1697 and held it (The Lord of the Rings, Appendix B, through Tolkien Gateway)"
+    },
+    {
+     "name": "Glorfindel",
+     "evidence": "A guess: he returned to Middle-earth about 1600 and lived at Rivendell later (The Peoples of Middle-earth, through Tolkien Gateway); no text places him in 3429"
+    }
+   ],
+   "mark": "derived",
+   "reason": "The refugees of Eregion in Eregion's mix, the Men of the valley in theirs"
+  },
+  {
+   "people": "Greenwood",
+   "troops": {
+    "wood": 33411,
+    "woodbow": 23242,
+    "woodbase": 14526,
+    "sent": 1453
+   },
+   "heroes": [
+    {
+     "name": "Oropher (Thranduil stand-in)",
+     "evidence": "King until he fell at Dagorlad in 3434 (Unfinished Tales, through Tolkien Gateway)"
+    },
+    {
+     "name": "Thranduil",
+     "evidence": "His son, who led the survivors home (as above)"
+    }
+   ],
+   "mark": "derived",
+   "reason": "The 1693 list of Greenwood at the new size"
+  },
+  {
+   "people": "Lórinand",
+   "troops": {
+    "gal": 800,
+    "galbow": 601,
+    "galbase": 401,
+    "galguard": 200,
+    "wood": 8145,
+    "woodbow": 5666,
+    "woodbase": 3541,
+    "sent": 354,
+    "galk": 21,
+    "galkbow": 43,
+    "he": 3557,
+    "ha": 2068,
+    "hc": 1087,
+    "westknight": 201
+   },
+   "heroes": [
+    {
+     "name": "Amdír",
+     "like": "Oropher (Thranduil stand-in)",
+     "general": "AL",
+     "note": "as Oropher; low confidence",
+     "evidence": "King until he fell at Dagorlad in 3434 (Unfinished Tales, through Tolkien Gateway)"
+    },
+    {
+     "name": "Amroth (Haldir stand-in)",
+     "evidence": "His son and heir (as above)"
+    },
+    {
+     "name": "Galadriel",
+     "evidence": "A guess. The Lord of the Rings has them in Lórien for \"years uncounted\"; Unfinished Tales has them leave for Belfalas in 1701"
+    },
+    {
+     "name": "Celeborn",
+     "evidence": "A guess. The Lord of the Rings has them in Lórien for \"years uncounted\"; Unfinished Tales has them leave for Belfalas in 1701"
+    }
+   ],
+   "mark": "derived",
+   "reason": "Its own Elves in their 1693 mix, the refugees of Eregion in Eregion's, the Elves of the southern forest in the Greenwood's"
+  },
+  {
+   "people": "Harondor Men",
+   "troops": {
+    "husc": 255,
+    "huscshield": 106,
+    "huscbow": 180,
+    "milbow": 1011,
+    "mil": 2238,
+    "rider": 72,
+    "out": 15
+   },
+   "mark": "derived",
+   "reason": "The 1693 list of Harondor Men at the new size"
+  },
+  {
+   "people": "Men of the Mountains",
+   "troops": {
+    "husc": 3994,
+    "wild": 7113,
+    "milbow": 6894,
+    "mil": 6894
+   },
+   "mark": "derived",
+   "reason": "The 1693 list of Hostile Mountain Men at the new size"
+  },
+  {
+   "people": "Dunlendings",
+   "troops": {
+    "husc": 1330,
+    "wild": 2369,
+    "milbow": 2296,
+    "mil": 2296,
+    "dunhorse": 1463
+   },
+   "mark": "derived",
+   "reason": "The 1693 list of Dunlending ancestors at the new size"
+  },
+  {
+   "people": "Men of Eryn Vorn",
+   "troops": {
+    "husc": 233,
+    "wild": 415,
+    "milbow": 402,
+    "mil": 402
+   },
+   "mark": "derived",
+   "reason": "The 1693 list of Men of Eryn Vorn at the new size"
+  },
+  {
+   "people": "Hill-men of the North",
+   "troops": {
+    "husc": 50,
+    "huscshield": 21,
+    "huscbow": 35,
+    "milbow": 196,
+    "mil": 434,
+    "rider": 14,
+    "out": 3
+   },
+   "mark": "derived",
+   "reason": "The 1693 list of Native Eriador Men at the new size"
+  },
+  {
+   "people": "Men of the Vales of Anduin",
+   "troops": {
+    "husc": 195,
+    "huscshield": 82,
+    "huscbow": 138,
+    "milbow": 774,
+    "mil": 1714,
+    "rider": 1443,
+    "out": 107
+   },
+   "mark": "derived",
+   "reason": "The 1693 list of Northmen at the new size"
+  },
+  {
+   "people": "Northmen of Rhovanion",
+   "troops": {
+    "husc": 88,
+    "huscshield": 37,
+    "huscbow": 62,
+    "milbow": 348,
+    "mil": 772,
+    "rider": 650,
+    "out": 48
+   },
+   "mark": "derived",
+   "reason": "The 1693 list of Northmen at the new size"
+  },
+  {
+   "people": "Drúedain",
+   "troops": {
+    "husc": 956,
+    "wild": 1703,
+    "milbow": 1652,
+    "mil": 1651
+   },
+   "mark": "guess",
+   "reason": "The people of the Drúedain's lands, most of them other Men of the woods and coast, in the mix of their neighbours of Eryn Vorn. The Drúedain themselves have no troop type of their own in the game: Wild Men stand in"
+  },
+  {
+   "people": "Iron Hills",
+   "troops": {
+    "dw": 1827,
+    "dw2h": 1827,
+    "dwa": 127,
+    "dwr": 575,
+    "dwrbase": 288,
+    "dwr2h": 288,
+    "khaz": 247,
+    "iron": 286,
+    "anc": 142,
+    "vault": 147
+   },
+   "engines": {
+    "dball": 3
+   },
+   "mark": "derived",
+   "reason": "The 1693 list with Erebor"
+  },
+  {
+   "people": "Lindon",
+   "as1693": true,
+   "heroes": [
+    {
+     "name": "Gil-galad",
+     "evidence": "High King in Lindon until 3441"
+    },
+    {
+     "name": "Círdan",
+     "evidence": "At the Grey Havens; at Gil-galad's side in 3441"
+    }
+   ],
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed, with the heroes of 3429"
+  },
+  {
+   "people": "Khazad-dûm",
+   "as1693": true,
+   "heroes": [
+    {
+     "name": "King of Khazad-dûm",
+     "like": "Durin III (Dáin stand-in)",
+     "general": "AL",
+     "note": "as Durin III; low confidence",
+     "evidence": "Durin's folk of Moria fought Sauron in the Alliance (The Silmarillion, Of the Rings of Power and the Third Age); no text by Tolkien names their king in 3429"
+    }
+   ],
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed, with the heroes of 3429"
+  },
+  {
+   "people": "Mordor",
+   "as1693": true,
+   "heroes": [
+    {
+     "name": "Sauron",
+     "evidence": "Back in Mordor since 3319"
+    },
+    {
+     "name": "Nazgûl",
+     "count": 9,
+     "SBG": {
+      "profile": "Ringwraith",
+      "points": 55
+     },
+     "WotR": {
+      "profile": "Ringwraith",
+      "points": 50,
+      "notes": "A ninth of the Twilight Ringwraiths"
+     },
+     "evidence": "First seen about 2251 (The Lord of the Rings, Appendix B, through Tolkien Gateway)"
+    }
+   ],
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed, with the heroes of 3429"
+  },
+  {
+   "people": "Near Harad",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Far Harad",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Rhûn",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Khand",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Dorwinion",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Northern Longbeards",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Blue Mountains Dwarves",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Mountain Orcs",
+   "as1693": [
+    "Northern mountain Orcs",
+    "Iron Hills Orcs"
+   ],
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  }
+ ]
+}
