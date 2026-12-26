@@ -67,6 +67,15 @@ t("nobody is asked to fight a people of its own side, not even by an ally",()=>{
  const ask=(enemy,kind)=>V.build({...base,state:{...s,factions:[F,enemy,...evil],relations:[{a:F,b:enemy,kind:"hostile"},...evil.map(b=>({a:F,b,kind}))]}},F,{foes:[{owner:enemy,hex,people:9999,might:9999}],names,guard:()=>0});
  for(const kind of ["neutral","allied"])assert.deepEqual(ask(M,kind),[],kind);
  const x=ask("Lindon","allied")[0];assert.equal(x?.request,"join-war");assert.ok(evil.includes(x.b))});
+t("a side its enemies outweigh asks an ally into the war at any distance, or a people of its side for an alliance",()=>{
+ const s=base.state,on=(f,enemy,friend,kind)=>state(G.hand(base,f,true),{relations:[{a:f,b:enemy,kind:"hostile"},{a:f,b:friend,kind}]}),far=(friend,enemy)=>Math.min(...s.sites.filter(d=>d.owner===friend).flatMap(d=>s.sites.filter(e=>e.owner===enemy).map(e=>C.distance(d.hex,e.hex))));
+ assert.ok(far("Khand","Lindon")>V.POLICY.callHexes);
+ const x=talk(on(M,"Lindon","Khand","allied"))[0];assert.deepEqual([x?.request,x?.b,x?.opponent],["join-war","Khand","Lindon"]);assert.ok(!x.circumstances.includes("distant-war"));
+ const y=V.build(on(M,"Lindon","Khand","neutral"),M,{foes:[],names,guard:()=>0,outweighed:()=>s.sites.find(d=>d.owner==="Lindon"),unhurried:()=>true})[0];assert.deepEqual([y?.request,y?.b],["alliance","Rhûn"],"the largest of its side");assert.ok(y.circumstances.includes("distant-war"));
+ // The same for the other side.
+ const z=talk(on(A,M,"Greenwood","allied"))[0];assert.deepEqual([z?.request,z?.b,z?.opponent],["join-war","Greenwood",M]);
+ // An ally with a hard war of its own is left alone.
+ const busy=on(M,"Lindon","Khand","allied");assert.notEqual(talk(state(busy,{relations:[...busy.state.relations,{a:"Khand",b:"Greenwood",kind:"hostile"}]}))[0]?.b,"Khand")});
 // Settlements in other hands, as a capture leaves them (test fixture, never saved).
 const take=(w,which,owner)=>{const hs=new Set(w.state.sites.filter(which).map(d=>d.hex));return state(w,{sites:w.state.sites.map(d=>hs.has(d.hex)?{...d,owner,production:0}:d),hexes:w.state.hexes.map(h=>hs.has(h.id)?{...h,owner}:h)})};
 const taken=take(on,d=>d.id===site.id,M);

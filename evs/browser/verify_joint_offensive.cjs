@@ -16,7 +16,9 @@ t("a people too weak to attack alone and a larger one with troops to spare find 
  const y=talk(base,FAR)[0];assert.equal(y.request,"alliance");assert.match(y.why,/larger and has troops to spare/);
  // When both follow their suggestions, only the larger one asks: its odds are better.
  assert.deepEqual(G.list(G.hand(G.hand(base,FAR,true),ORCS,true),names,{all:true}).filter(x=>x.kind==="talk").map(x=>x.faction),[FAR]);
- for(const f of ["Mordor","Lindon","Dorwinion"])assert.deepEqual(talk(base,f),[],f)});
+ for(const f of ["Lindon","Dorwinion"])assert.deepEqual(talk(base,f),[],f);
+ // Mordor can take the nearest enemy place, but its enemies together outweigh it.
+ const m=talk(base,"Mordor")[0];assert.deepEqual([m?.request,m?.b],["alliance","Khand"]);assert.match(m.why,/enemies of Mordor can together raise more troops/)});
 t("once allied, the weaker one asks it into the war; after that nothing more is asked",()=>{
  const w=relate(base,FAR,ORCS,"allied"),x=talk(w,ORCS)[0];assert.deepEqual([x.request,x.b,x.opponent],["join-war",FAR,DWARVES]);
  assert.deepEqual(talk(relate(w,FAR,DWARVES,"hostile"),ORCS),[])});
@@ -26,6 +28,11 @@ t("the distant ally sends a force of the size needed, not its whole army, and th
  const xs=G.list(w,names).filter(x=>x.faction===FAR),x=xs.find(x=>x.kind==="road");assert.ok(x,xs.map(x=>x.title).join());assert.match(x.why,new RegExp("^To help "+ORCS+" against "+DWARVES));
  const all=w.state.groups.filter(g=>g.owner===FAR).map(g=>g.id),sent=ready(w,x.ids);assert.ok(sent<ready(w,all)/3);
  assert.ok(!xs.some(x=>["gather","offensive","help"].includes(x.kind)))});
+t("a war an ally asked for comes before a nearer war of its own",()=>{
+ const own=relate(relate(base,FAR,ORCS,"allied"),FAR,"Dorwinion","hostile"),e={kind:"diplomacy",action:"negotiate",evidence:"test",a:ORCS,b:FAR,request:"join-war",opponent:DWARVES,coercion:false,circumstances:[],method:"direct",dice:null,direct:"agreement",acceptCounteroffer:true,terms:"test",level:0,expires:null,changedCircumstance:""};
+ e.result=D.preview(own.state,e);const goes=x=>G.list(G.hand(x,FAR,true),names).filter(y=>y.faction===FAR&&["road","gather","offensive"].includes(y.kind));
+ const alone=goes(relate(own,FAR,DWARVES,"hostile")),asked=goes(E.order(own,e));
+ assert.ok(alone.length&&!alone.some(y=>y.why.includes(DWARVES)||y.title.includes(goal)),JSON.stringify(alone.map(y=>y.title)));assert.ok(asked.length&&asked.every(y=>y.why.includes(DWARVES)||y.title.includes(goal)),JSON.stringify(asked.map(y=>y.title)))});
 t("they meet at the end of the road, the ally joins them there, and they strike as one force that has food",()=>{
  const seen=[];let end=null;
  for(let m=0;m<24&&!end;m++){const rows=G.list(w,names).filter(x=>x.kind!=="talk");seen.push(...rows);w=G.approveAll(w,names,rows).next;const q=P.run(w,{maxMonths:1,allowShort:true,idleMonth:true,watchFood:true});w=q.next;end=P.contacts(w)[0]??null}

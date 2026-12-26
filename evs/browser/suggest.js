@@ -401,6 +401,11 @@ function build(w,faction,names,planning=false){
    const goal=s.sites.filter(d=>rel(s,f,d.owner)==="hostile"&&((d.production??0)>0||d.fort>0)).map(d=>({d,far:far(d)})).sort((a,b)=>a.far-b.far||a.d.id.localeCompare(b.d.id))[0]?.d;if(!goal)return null;
    const side=s.factions.filter(x=>x===f||x===helper||rel(s,f,x)==="allied"&&rel(s,x,goal.owner)==="hostile"),there=s.sites.filter(d=>rel(s,f,d.owner)==="hostile"&&near(d.hex,goal.hex)<=POLICY.reliefHexes);
    return raise(s.sites.filter(d=>side.includes(d.owner)))<raise(there)*POLICY.odds?goal:null},
+  // The nearest enemy place of a people whose enemies' lands together raise more than it and its allies in that war can
+  // easily beat.
+  outweighed:f=>{const lands=s.sites.filter(d=>d.owner===f&&(d.production??0)>0),foes=s.sites.filter(d=>rel(s,f,d.owner)==="hostile");if(!lands.length||!foes.length)return null;
+   const far=d=>Math.min(...lands.map(h=>near(h.hex,d.hex))),goal=foes.map(d=>({d,far:far(d)})).sort((a,b)=>a.far-b.far||a.d.id.localeCompare(b.d.id))[0].d,side=s.factions.filter(x=>x===f||rel(s,f,x)==="allied"&&rel(s,x,goal.owner)==="hostile");
+   return raise(foes)*POLICY.jointOdds>raise(s.sites.filter(d=>side.includes(d.owner)))?goal:null},
   // Whether a people is at war with nobody it could not easily beat.
   unhurried:f=>raise(s.sites.filter(d=>rel(s,f,d.owner)==="hostile"))*POLICY.jointOdds<=raise(s.sites.filter(d=>d.owner===f))})??[];for(const x of talk)push(x);
  if(!all.length)return out;
@@ -704,20 +709,25 @@ function build(w,faction,names,planning=false){
     const orders=coming.map(a=>a.op);for(const a of coming)a.op=null;const {keep,spare}=staying(target);coming.forEach((a,i)=>{a.op=orders[i]});goalNow=target;
     const r=L.supplyRoad(w,[...coming,...all.filter(a=>!a.op&&a.hex===rally&&!keep.has(a.id))].map(a=>a.id),target,{avoid:shun,way:from.route,rights:from.passage,from:rally,planned});
     if(r?.legs>1&&r.depots.length&&r.outlook.months>=POLICY.gatherMonths)build(r,free().filter(a=>!a.op&&keep.has(a.id)&&spare.has(a.id)))}}
+  // A war an ally asked it to join comes before wars of its own.
+  const asked=new Set(E.module("./diplomacy.cjs").view(s).agreements.filter(x=>x.type==="join-war"&&x.status==="active"&&x.b===faction&&rel(s,faction,x.a)==="allied"&&rel(s,x.a,x.opponent)==="hostile").map(x=>x.opponent)),called=h=>s.sites.some(d=>d.hex===h&&asked.has(d.owner));
   if(!all.some(a=>a.op?.name?.startsWith(GATHER)||a.op?.name?.startsWith(REGROUP)))search:for(const st of sets){tried=0;
    // A captured settlement keeps its smallest army as a garrison.
    const here=st.armies.slice().sort((a,b)=>b.ready-a.ready||a.id.localeCompare(b.id));if(here.length>1&&!manned.has(st.hex)&&homes.some(d=>d.hex===st.hex)&&!homes.some(d=>d.hex===st.hex&&ancestral.has(d.id)))here.pop();
    // Places too strong for all the troops at hand are passed over, unless it joins an ally there: the next one may not be.
    const hand=power(free().filter(a=>!a.op||halted.has(a.id))),hard=h=>{const {foe}=defence(h);return !!foe&&foe.might*POLICY.odds>hand&&!jointFor(faction,h)};
-   const goals=places.filter(h=>h!==st.hex).sort((a,b)=>near(a,st.hex)-near(b,st.hex)||a.localeCompare(b)).filter(h=>!hard(h)).slice(0,3).map(hex=>({hex,way:way(s,faction,st.hex,hex)})).filter(x=>x.way).sort((a,b)=>a.way.route.cost-b.way.route.cost);
+   const goals=places.filter(h=>h!==st.hex).sort((a,b)=>called(b)-called(a)||near(a,st.hex)-near(b,st.hex)||a.localeCompare(b)).filter(h=>!hard(h)).slice(0,3).map(hex=>({hex,way:way(s,faction,st.hex,hex)})).filter(x=>x.way).sort((a,b)=>called(b.hex)-called(a.hex)||a.way.route.cost-b.way.route.cost);
    // Where the food at hand would not last at the goal, a town close by that yields much of what the force eats comes first.
    if(goals.length&&here.length>1){const g=goals[0],ids=here.map(a=>a.id),need=sum(here,a=>S().demand(s,a.g))*md,fed=L.outlook(w,ids,g.hex,{rights:g.way.passage,sites:planned}),own=hex=>sum(s.sites.filter(d=>d.hex===hex&&rel(s,faction,d.owner)==="hostile"),d=>d.production??0)*(s.military?.captured?.permille??0)/1000;
     if(fed&&fed.months<L.OUTLOOK_MONTHS&&own(g.hex)<need*POLICY.breadShare){const town=places.filter(h=>h!==g.hex&&h!==st.hex&&near(h,g.hex)<=s.rules.freightRange&&own(h)>=need*POLICY.breadShare&&sum(known.filter(f=>near(f.hex,h)<=2),f=>f.might)*POLICY.odds<=power(here)).sort((a,b)=>own(b)-own(a)||a.localeCompare(b))[0],r=town&&way(s,faction,st.hex,town);
      if(r)goals.splice(0,goals.length,{hex:town,way:r,bread:g.hex},...goals.filter(x=>x.hex!==town))}}
    const laying=planned;
+   let roadTo=false;
    for(const goal of goals){goalNow=goal.hex;
     // Only depots still to be built on the way there matter: one meant for another road or another force holds up nobody here.
     const planned=laying.filter(h=>goal.way.route.path.some(p=>near(p,h)<=POLICY.roadHexes));
+    // While the road to an ally's war is being built, nobody sets out for a war of its own.
+    if(called(goal.hex))roadTo||=planned.length>0;else if(roadTo)break;
     const {battle,foe}=defence(goal.hex),up=ground(w,goal.hex);
     const {keep,spare}=staying(goal.hex),force=here.filter(a=>!keep.has(a.id)),short=()=>!!foe&&foe.might*POLICY.odds>power(force);if(!force.length)continue;let n=sum(force,a=>a.ready),road=null,few=false;
     const lay=(ids,from,route)=>{const r=L.supplyRoad(w,ids,goal.hex,{avoid:shun,way:route.route,rights:route.passage,from,planned});return r?.depots.length&&r.outlook.months>=POLICY.gatherMonths?r:null};
