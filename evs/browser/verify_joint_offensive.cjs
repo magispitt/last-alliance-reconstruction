@@ -28,15 +28,15 @@ t("the distant ally sends a force of the size needed, not its whole army, and th
  const xs=G.list(w,names).filter(x=>x.faction===FAR),x=xs.find(x=>x.kind==="road");assert.ok(x,xs.map(x=>x.title).join());assert.match(x.why,new RegExp("^To help "+ORCS+" against "+DWARVES));
  const all=w.state.groups.filter(g=>g.owner===FAR).map(g=>g.id),sent=ready(w,x.ids);assert.ok(sent<ready(w,all)/3);
  assert.ok(!xs.some(x=>["gather","offensive","help"].includes(x.kind)))});
+const asks=(w,a,b,opponent)=>{const e={kind:"diplomacy",action:"negotiate",evidence:"test",a,b,request:"join-war",opponent,coercion:false,circumstances:[],method:"direct",dice:null,direct:"agreement",acceptCounteroffer:true,terms:"test",level:0,expires:null,changedCircumstance:""};e.result=D.preview(w.state,e);return E.order(w,e)};
 t("a war an ally asked for comes before a nearer war of its own",()=>{
- const own=relate(relate(base,FAR,ORCS,"allied"),FAR,"Dorwinion","hostile"),e={kind:"diplomacy",action:"negotiate",evidence:"test",a:ORCS,b:FAR,request:"join-war",opponent:DWARVES,coercion:false,circumstances:[],method:"direct",dice:null,direct:"agreement",acceptCounteroffer:true,terms:"test",level:0,expires:null,changedCircumstance:""};
- e.result=D.preview(own.state,e);const goes=x=>G.list(G.hand(x,FAR,true),names).filter(y=>y.faction===FAR&&["road","gather","offensive"].includes(y.kind));
- const alone=goes(own),asked=goes(E.order(own,e));
+ const own=relate(relate(base,FAR,ORCS,"allied"),FAR,"Dorwinion","hostile"),goes=x=>G.list(G.hand(x,FAR,true),names).filter(y=>y.faction===FAR&&["road","gather","offensive"].includes(y.kind)),alone=goes(own),asked=goes(asks(own,ORCS,FAR,DWARVES));
  assert.ok(alone.length&&!alone.some(y=>y.why.includes(DWARVES)||y.title.includes(goal)),JSON.stringify(alone.map(y=>y.title)));assert.ok(asked.length&&asked.every(y=>y.why.includes(DWARVES)||y.title.includes(goal)),JSON.stringify(asked.map(y=>y.title)))});
-t("allies at war with the same enemy share a target without being asked, and more goodwill makes a yes likelier",()=>{
- const x=relate(relate(relate(base,FAR,ORCS,"allied"),FAR,"Dorwinion","hostile"),FAR,DWARVES,"hostile"),of=(w,f)=>G.sharedAim(w,f,names),a=of(x,ORCS),b=of(x,FAR);
+t("allies at war with the same enemy share a target, proposed by the one who called or else the largest; goodwill makes a yes likelier",()=>{
+ const own=relate(relate(base,FAR,ORCS,"allied"),FAR,"Dorwinion","hostile"),x=asks(own,ORCS,FAR,DWARVES),of=(w,f)=>G.sharedAim(w,f,names),a=of(x,ORCS),b=of(x,FAR),big=relate(own,FAR,DWARVES,"hostile");
+ for(const f of [FAR,ORCS])assert.equal(of(big,f).leader,FAR);assert.equal(of(big,ORCS).hex,of(big,FAR).hex);
  assert.equal(a.leader,ORCS);assert.equal(b.leader,ORCS);assert.equal(a.hex,b.hex);assert.ok(a.follows);assert.equal(x.state.sites.find(d=>d.hex===a.hex).owner,DWARVES);
- const yes=w=>{let n=0;for(let i=1;i<=300;i++)n+=of({...w,state:{...w.state,dice:i}},FAR).follows;return n/300};
+ const like=D.view(x.state).attitude(FAR,ORCS);assert.equal(like,2);const yes=w=>{let n=0;for(let i=1;i<=300;i++)n+=of({...w,state:{...w.state,dice:i}},FAR).follows;return n/300};
  let cold=x;for(let i=0;i<2;i++){const e={kind:"diplomacy",action:"incident",evidence:"test",a:FAR,b:ORCS,change:-2,note:"test"};e.result=D.preview(cold.state,e);cold=E.order(cold,e)}
  assert.ok(Math.abs(yes(x)-33/36)<.06,yes(x));assert.ok(Math.abs(yes(cold)-15/36)<.1,yes(cold));
  assert.equal(of(relate(base,FAR,ORCS,"allied"),FAR),null); // not in that war

@@ -95,27 +95,28 @@ const sizeOf=x=>R().sizeOf(x);
 const marchesOn=(names,hostile,a)=>a.op?.target.type!=="hex"?null:a.op.kind==="attack"?a.op.target.id:hostile.find(h=>a.op.name===ROAD+"toward "+names.place(h)||a.op.name.startsWith(GATHER+names.place(h)+" at "))??null;
 const worthTaking=d=>(d.production??0)>0||d.fort>0||!!d.name;
 // Allies in the same war aim for one enemy place after another, so that their front and their roads stay joined. The one
-// who called the others in proposes it, else the one closest to the enemy: the place it is already marching on, else the
-// one nearest to the front, which is its own places and what its allies have taken. Only relations, distances and the
+// who called the others in proposes it, else the largest: the place it is already marching on, else what the
+// enemy has taken from others, else the one nearest to the front, which is the places of those in the war on their own account and what the others have taken. Only relations, distances and the
 // orders of allies count, so it works for any war. Each ally may refuse, more likely the less goodwill there is.
 function sharedAim(w,faction,names,refused=()=>false){
  const s=w.state,D=E.module("./diplomacy.cjs"),view=D.view(s),near=C.distance,ours=(f,x)=>f!==x&&rel(s,f,x)==="allied";
  const foesOf=f=>s.factions.filter(e=>rel(s,f,e)==="hostile"),common=(a,b)=>foesOf(a).filter(e=>rel(s,b,e)==="hostile"),targets=(f,es=foesOf(f))=>s.sites.filter(d=>es.includes(d.owner)&&worthTaking(d)),
-  gap=(f,es)=>{let m=Infinity;const to=targets(f,es);for(const a of s.sites)if(a.owner===f)for(const b of to)m=Math.min(m,near(a.hex,b.hex));return m},partners=f=>s.factions.filter(x=>ours(f,x)&&common(f,x).some(e=>targets(f,[e]).length));
- const lead=f=>{const call=view.agreements.filter(x=>x.type==="join-war"&&x.status==="active"&&x.b===f&&ours(f,x.a)&&rel(s,x.a,x.opponent)==="hostile"&&rel(s,f,x.opponent)==="hostile").sort((a,b)=>b.turn-a.turn||a.a.localeCompare(b.a))[0];if(call)return call.a;
-  return [f,...partners(f)].map(x=>({x,d:gap(x,x===f?foesOf(f):common(f,x))})).sort((a,b)=>a.d-b.d||a.x.localeCompare(b.x))[0].x};
- const met=new Set();let leader=faction;while(!met.has(leader)){met.add(leader);leader=lead(leader)}
- const others=partners(leader);if(leader!==faction&&!others.includes(faction)||!others.length)return null;
- // It proposes nothing it would not dare itself: a realm much larger than its own only to win back what it has lost.
- const first=new Map(s.genesis.sites.map(d=>[d.id,d.owner])),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),mine=yields(leader),goals=targets(leader).filter(d=>mine>=yields(d.owner)*POLICY.realmShare||first.get(d.id)===leader);if(!goals.length)return null;
- const hostile=goals.map(d=>d.hex),going=new Map();for(const a of forces(w,leader)){const h=marchesOn(names,hostile,a);if(h&&hostile.includes(h))going.set(h,(going.get(h)??0)+a.ready)}
- const front=s.sites.filter(d=>d.owner===leader||others.includes(d.owner)&&first.has(d.id)&&first.get(d.id)!==d.owner).map(d=>d.hex),off=h=>Math.min(Infinity,...front.map(f=>near(f,h)));
- const under=[...going].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]?.[0],hex=under??hostile.slice().sort((a,b)=>off(a)-off(b)||a.localeCompare(b))[0];
- if(!s.sites.some(d=>d.hex===hex&&rel(s,faction,d.owner)==="hostile"))return null;
+  partners=f=>s.factions.filter(x=>ours(f,x)&&common(f,x).some(e=>targets(f,[e]).length)),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),troops=f=>sum(forces(w,f),a=>a.ready+a.back),larger=(a,b)=>troops(b)-troops(a)||a.localeCompare(b);
+ const caller=f=>view.agreements.filter(x=>x.type==="join-war"&&x.status==="active"&&x.b===f&&ours(f,x.a)&&rel(s,x.a,x.opponent)==="hostile"&&rel(s,f,x.opponent)==="hostile").sort((a,b)=>b.turn-a.turn||a.a.localeCompare(b.a))[0]?.a??null;
+ const own=f=>[f,...partners(f)].filter(x=>!caller(x)).sort(larger); // those in this war on their own account
+ const met=new Set();let root=faction;while(!met.has(root)){met.add(root);root=caller(root)??own(root)[0]}
+ // It proposes nothing it would not dare itself: a realm much larger than its own only for what that enemy has taken from others.
+ const first=new Map(s.genesis.sites.map(d=>[d.id,d.owner])),lost=(f,d)=>first.has(d.id)&&first.get(d.id)!==d.owner&&rel(s,f,first.get(d.id))!=="hostile";
+ const propose=leader=>{const others=partners(leader);if(leader===faction?!others.length:!others.includes(faction))return null;
+  const mine=yields(leader),es=leader===faction?foesOf(leader).filter(e=>others.some(x=>rel(s,x,e)==="hostile")):common(leader,faction),goals=targets(leader,es).filter(d=>mine>=yields(d.owner)*POLICY.realmShare||lost(leader,d)).map(d=>d.hex);if(!goals.length)return null;
+  const going=new Map();for(const a of forces(w,leader)){const h=marchesOn(names,goals,a);if(h&&goals.includes(h))going.set(h,(going.get(h)??0)+a.ready)}
+  const front=s.sites.filter(d=>d.owner===leader||others.includes(d.owner)&&(!caller(d.owner)||first.has(d.id)&&first.get(d.id)!==d.owner)).map(d=>d.hex),off=h=>Math.min(Infinity,...front.map(f=>near(f,h))),held=h=>s.sites.some(d=>d.hex===h&&lost(leader,d));
+  return {leader,goals,off,hex:[...going].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]?.[0]??goals.sort((a,b)=>held(b)-held(a)||off(a)-off(b)||a.localeCompare(b))[0]}};
+ const plan=propose(root);if(!plan)return null;const {leader,hex,off,goals}=plan;
  // The answer belongs to the campaign's own dice, so that it stays the same however often the suggestions are worked out.
  let q=2166136261;for(const c of [s.dice??0,leader,faction,hex,Math.floor(s.turn/POLICY.aimMonths)].join("|"))q=Math.imul(q^c.codePointAt(0),16777619)>>>0;q=Math.imul(q^q>>>15,2246822507)>>>0;q=(q^q>>>13)>>>0;
  const goodwill=view.attitude(faction,leader),yes=leader===faction||(q%6+1)+(Math.floor(q/6)%6+1)+goodwill>=POLICY.aimYes;
- return {leader,hex,off,follows:yes&&!refused(hex),common:h=>hostile.includes(h)};
+ return {leader,hex,off,follows:yes&&!refused(hex),common:h=>goals.includes(h)};
 }
 // Strength, not head count, decides battles: what one soldier adds in Lost Battles when the computer plays both sides,
 // with an ordinary foot soldier as 1. WEIGHT is the measured worth of a counter of each kind next to a counter of
@@ -692,7 +693,8 @@ function build(w,faction,names,planning=false){
  if(!out.some(x=>x.relief)&&!all.some(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&!chasing.has(a.id))&&!out.some(x=>["attack","withdraw","regroup","defend","take"].includes(x.kind)&&!small(x)||x.request==="truce"&&!putOff(x))&&!foes.some(f=>homes.some(d=>d.owner===faction&&ancestral.has(d.id)&&near(d.hex,f.hex)<=POLICY.threatHexes&&power([...all,...friends].filter(a=>near(a.hex,d.hex)<=2))<f.might))){
   // A fortress its own side besieges already needs no second army.
   const invested=new Set(s.sieges.filter(z=>z.status==="active"&&rel(s,faction,z.attacker)==="allied"&&S().contacts(s).some(c=>c.hex===by(s.sites,z.site).hex)).map(z=>z.site));
-  const total=sum(all,a=>a.ready),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),mine=yields(faction),places=[...new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="hostile"&&!invested.has(d.id)&&(mine>=yields(d.owner)*POLICY.realmShare||ancestral.has(d.id))&&((d.production??0)>0||d.fort>0||d.name)).map(d=>d.hex))];let tried=0;
+  const aim=sharedAim(w,faction,names,h=>putOff({key:"aim:"+h}));
+  const total=sum(all,a=>a.ready),yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),mine=yields(faction),places=[...new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="hostile"&&!invested.has(d.id)&&(mine>=yields(d.owner)*POLICY.realmShare||ancestral.has(d.id)||aim?.follows&&d.hex===aim.hex)&&((d.production??0)>0||d.fort>0||d.name)).map(d=>d.hex))];let tried=0;
   // Each stack gets its own few tries, so a large force far away does not use them all up.
   const sets=campsOf(free().filter(a=>halted.size?halted.has(a.id):!a.op)),largest=sets[0],budget={left:POLICY.trials,lone:POLICY.loneTrials};
   // A supply road goes up step by step: each depot is built by an army that can get there on the food it carries,
@@ -743,7 +745,7 @@ function build(w,faction,names,planning=false){
     if(r?.legs>1&&r.depots.length&&r.outlook.months>=POLICY.gatherMonths)build(r,free().filter(a=>!a.op&&keep.has(a.id)&&spare.has(a.id)))}}
   // Allies share a target. First come enemy places from which an army threatens a town of its own; then that target; then
   // the others by their distance from the shared front, for whoever can't be fed or is not needed at the first; then the rest.
-  const aim=sharedAim(w,faction,names,h=>putOff({key:"aim:"+h})),menace=h=>known.some(f=>f.age<=POLICY.fledDays&&near(f.hex,h)<=POLICY.aboutHexes&&f.might>=everyone*POLICY.scoutShare&&s.sites.some(d=>d.hex===h&&d.owner===f.owner)&&towns.some(d=>near(d.hex,f.hex)<=POLICY.raidHexes)),
+  const menace=h=>known.some(f=>f.age<=POLICY.fledDays&&near(f.hex,h)<=POLICY.aboutHexes&&f.might>=everyone*POLICY.scoutShare&&s.sites.some(d=>d.hex===h&&d.owner===f.owner)&&towns.some(d=>near(d.hex,f.hex)<=POLICY.raidHexes)),
    order=h=>!aim?.follows?3:h===aim.hex?1:menace(h)?0:aim.common(h)?2:3,shared=h=>!!aim?.follows&&order(h)<2,before=out.length;
   if(!all.some(a=>a.op?.name?.startsWith(GATHER)||a.op?.name?.startsWith(REGROUP)))search:for(const st of sets){tried=0;
    // A captured settlement keeps its smallest army as a garrison.
