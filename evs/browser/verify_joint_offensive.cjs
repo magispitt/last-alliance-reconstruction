@@ -16,7 +16,9 @@ t("a people too weak to attack alone and a larger one with troops to spare find 
  const y=talk(base,FAR)[0];assert.equal(y.request,"alliance");assert.match(y.why,/larger and has troops to spare/);
  // When both follow their suggestions, only the larger one asks: its odds are better.
  assert.deepEqual(G.list(G.hand(G.hand(base,FAR,true),ORCS,true),names,{all:true}).filter(x=>x.kind==="talk").map(x=>x.faction),[FAR]);
- for(const f of ["Mordor","Lindon","Dorwinion"])assert.deepEqual(talk(base,f),[],f)});
+ for(const f of ["Lindon","Dorwinion"])assert.deepEqual(talk(base,f),[],f);
+ // Mordor can take the nearest enemy place, but its enemies together outweigh it.
+ const m=talk(base,"Mordor")[0];assert.deepEqual([m?.request,m?.b],["alliance","Khand"]);assert.match(m.why,/enemies of Mordor can together raise more troops/)});
 t("once allied, the weaker one asks it into the war; after that nothing more is asked",()=>{
  const w=relate(base,FAR,ORCS,"allied"),x=talk(w,ORCS)[0];assert.deepEqual([x.request,x.b,x.opponent],["join-war",FAR,DWARVES]);
  assert.deepEqual(talk(relate(w,FAR,DWARVES,"hostile"),ORCS),[])});
