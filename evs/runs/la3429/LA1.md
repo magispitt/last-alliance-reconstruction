@@ -1,26 +1,26 @@
-# LA1 — March S.A. 3429, draft for Angus (2026-12-24)
+# LA1: the land, people and army sizes of March S.A. 3429
 
-**Result:** 29 peoples, 39 regions, 26,053 distinct land hexes. The register's 26,659 cohort rows (23,225 hexes) join exactly: **53,494,036.945900** residents and **82,798,064.411500 tGVE/year**. No double count; 2,828 hexes have no registered cohort, not proven empty. See [full evidence, §1–2](LA1-evidence.md) for the reproduced six-row BRIEF table and quantified sector crosswalk (Gondor excludes mountain valleys and Harondor; Arnor includes native Eriador and forest origins; Umbar includes native Harad; Imladris's old IM01–02 proxies were not an Elven census). Old rounded army shares do not uniquely reconstruct the original denominators.
+Done by ChatGPT on 24 December 2026 (PR 194), checked and finished by Claude on 26 December. Data: `evs/la3429/people.json` and `army_sizes.json`. Evidence: [LA1-evidence.md](LA1-evidence.md); its section 5 has the changes of 26 December and overrules the sections before it.
 
-| People | Residents low / middle / high | Middle tGVE/year | Monthly SP | Working army → implied |
+**Result.** The project's register of people by hex joins the 3429 map exactly: 29 peoples, 39 regions, 26,053 land hexes, 53,494,037 residents. Nothing is counted twice.
+
+| People | Residents, middle (low to high) | Food a month | Soldiers (low to high) | Before |
 |---|---:|---:|---:|---:|
-| Gondor | 5,265,520 / 9,112,181 / 14,001,773 | 15,287,524 | 33,722,479 | 94,262 → 73,809 |
-| Arnor | 5,228,565 / 8,799,972 / 13,236,525 | 9,885,648 | 21,806,577 | 68,924 → 71,280 |
-| Umbar | 1,132,454 / 1,924,771 / 2,866,896 | 4,487,214 | 9,898,267 | 14,125 → 15,591 |
-| Imladris | 58,168 / 195,175 / 349,825 | 260,525 | 574,687 | 7,239 → 7,529* |
+| Gondor | 9,673,166 (5,581,000 to 14,001,773) | 35,123,278 | **77,700** (44,822 to 112,443) | 94,262 |
+| Arnor | 8,799,972 (5,228,565 to 13,236,525) | 21,806,577 | **68,663** (40,797 to 103,280) | 68,924 |
+| Umbar | 1,924,771 (1,132,454 to 2,866,896) | 9,898,267 | **13,771** (9,515 to 18,832) | 14,125 |
+| Imladris | 195,175 (58,168 to 349,825) | 574,687 | **7,529** (2,505 to 14,574) | 7,239 |
+| Greenwood | 1,465,639 | 2,856,185 | **72,634** (51,970 to 84,863) | 78,762 |
+| Lórinand | 600,721 | 1,214,731 | **26,689** (14,639 to 44,988) | 14,142 |
+| Harondor Men | 728,182 | 2,517,695 | **3,877** (2,170 to 3,877) | 3,861 |
+| Men of the Mountains | 3,073,507 | 7,208,792 | **24,895** | 14,980 |
+| Dunlendings | 1,204,207 | 2,896,359 | **9,754** (9,130 to 10,370) | 22,720 |
+| Men of Eryn Vorn | 179,253 | 352,330 | **1,452** | 4,783 |
 
-Derived, not approved. *Imladris: 119,192 Elves, 75,983 Men at middle; 6,913 Elves-only or 7,529 combined if Men muster at 0.81% (Elves 5.80%). Eregion refugees are textual evidence, their number/survival/division guesses. Working armies' personnel food/month: 2,827,860; 2,067,720; 423,750; 217,170 SP respectively. Animal quantities are absent; add 60 SP per animal per month. Output keeps regional per-person rates; SP is pooled before future depot rounding, not proof of physical delivery.
+The other peoples keep their 1693 sizes.
 
-| Thin region | Low / middle / high residents |
-|---|---:|
-| Enedwaith | 35,122 / 153,335 / 530,770 |
-| Drúwaith Iaur | 80,123 / 349,797 / 672,642 |
-| Calenardhon | 61,307 / 267,653 / 828,638 |
-| Harondor | 66,325 / 289,558 / 728,182 |
-| Southern Greenwood | 65,854 / 287,504 / 662,026 |
+**Why Gondor shrinks.** The older figure counted people who live on land the new map gives to the Men of the Mountains, Harondor and others. Gondor and the Men of the Mountains together change little: 102,595 now, 109,242 before.
 
-The historical analogues are documented in [evidence](LA1-evidence.md) and [marked parameters](../../la3429/population_plan.cjs). Middle moves ~559,410 from Enedwaith to Dunland, ~356,270 from southern to northern Greenwood; the Eregion refugee ledger conserves its identifiable pool with an explicit unlocated balance. Net middle unlocated demographic difference −1,988,959 (loss, migration or proxy error, not proven deaths). The applied density caps and refugee shares are the weakest numbers. Later Third Age plague was not backdated.
+**Weakest numbers.** How many Elves of Eregion survived and where they went (a guess, and the source of Imladris's army and of about 6,900 of Lórinand's soldiers). How many Elves left the southern Greenwood. How far Eriador recovered from the war of the 1690s.
 
-**Decisions:** Recommend middle as a provisional demographic starting point, not an exact census. Angus must approve the recovery envelope, thin-land caps and uncertain internal/unlocated movements, Imladris refugee division and eligibility of Men, and any consequent army changes. Harondor would imply 2,345 soldiers; Mountain-Men unchanged territorial proxy 24,895; both require separate review. No working sizes changed.
-
-**Check:** `LA3429_MAP_ROOT=../la3429-map node evs/la3429/verify_people.cjs` passed all baseline, scenario, range, SP, marking and territorial checks (map PR #188 at eb2000b). When that map merges, omit the environment override. No campaign tests or engine changes; no towns, depots or army lists.
+**Check:** `node evs/la3429/verify_people.cjs`.

@@ -57,3 +57,20 @@ An animal adds 60 SP/month; no 3429 animal quantities are approved yet, so the c
 ## 6. Army recommendation (not activated)
 
 Nearest whole person, at the BRIEF rates: Gondor 9,112,180.773333 × 0.0081 = **73,809** vs 94,262; Arnor 8,799,971.713125 × 0.0081 = **71,280** vs 68,924; Umbar 1,924,771.467610 × 0.0081 = **15,591** vs 14,125. Imladris 119,191.505160 Elves × 0.058 = **6,913** (Elves only); 75,983.200000 Men × 0.0081 contributes about 615; combined rounded total **7,529** vs working 7,239. (Rounded components need not sum to rounded total.) The Men can be counted only if Angus approves their eligibility at the same human share; no evidence of all serving Elrond. Harondor's separate sparse scenario would imply 2,345 vs 3,861, and the unchanged territorial Mountain-Men proxy implies 24,895 vs the setup note's 14,980; neither is an adopted revision. Recommend the middle demographic and corresponding military estimates as the draft starting point, not recalibration to match armies. Retain all working army sizes until Angus approves populations, the refugee and migration assumptions, and Imladris recruitment policy. No troop inventories, towns, depots, or 1693 changes.
+
+## 5. Changes of 26 December 2026 (Claude)
+
+**Calenardhon and Harondor keep the register's people.** The draft cut both to the density of Durness in northern Scotland in 1801 (2.1 persons per km²). Two faults:
+
+- *It counted the thinness twice.* The register's people for these lands were estimated for 3429 to begin with. The original sector GO06, "Calenardhon and upper Entwash", already says "early Gondor provincial settlement intensity uncertain" and uses a frontier share of ploughland, 4.6%. It gives 6.6 persons per km², against 24.1 in the rest of Gondor. That is a thinly settled land already.
+- *Durness is a poor match*: a far northern coast of rock and moor, against a grass plain crossed by the great road of a kingdom, with fortresses at both ends.
+
+A better parallel is the project's own comparison for this land, northern England. Yorkshire had 44,304 people in 1086, after the devastation of 1069 to 1070, and 406,782 in 1290 (Broadberry et al., table 8B, p. 25, read directly). On 14,850 km² (area of 1831) that is 3.0 and 27 persons per km². Calenardhon at 6.6 lies near the bottom of that range, 1,700 years after Sauron's army passed through. No text found calls it empty in 3429: Tolkien Gateway dates its losses to the plague of T.A. 1636 and after. Low is now Yorkshire in 1086; middle and high are the register. Effect: Gondor gains about 4,500 soldiers against the draft.
+
+Enedwaith, Drúwaith Iaur and the southern Greenwood stay cut, because a text supports each: the felled forests and driven-out people, the land without Númenórean settlement, and Oropher's move north. The density used there (2.1) is close to Yorkshire's 3.0 after its devastation.
+
+**No one serves in two armies.** The draft counted everyone on a realm's land for that realm, but the armies of Lindon, Mordor and Harad already count all their own people, wherever they live. Arnor's land holds 338,857 Elves of Lindon, Umbar's 648,374 Haradrim, Harondor's 166,827 people of Mordor and 82,675 Haradrim, Gondor's 80,545 people of Mordor. They are taken out of the new armies. In return Umbar's army counts the 423,760 people of Umbar on Far Harad's land, as in 1693. The food their land gives stays with the holder of the land.
+
+**Greenwood and Lórinand.** The Elves of the two forests number as many as in 1693, plus the refugees. About 356,000 move from south to north with Oropher; those left in the south are Lórinand's by Angus's choice.
+
+**The Dunlendings and the Men of Eryn Vorn** are counted on their own land, like the Men of the Mountains. In 1693 the Dunlendings' 22,720 included people who now live in Arnor and on the Drúedain's land.

@@ -27,3 +27,5 @@ for(const r of [...p.regions,...p.peoples,p.proposalTotals])for(const field of [
 const im=p.regions.find(r=>r.id==="imladris");
 for(const k of keys)assert.equal(U(im.ethnicity.elves[k])+U(im.ethnicity.men[k]),U(im.residents[k]));
 console.log("PASS: exact baseline and three balanced scenarios; 26,053 unique map hexes; all regions, peoples, output, SP and evidence marks.");
+const sizes=require("./build_sizes.cjs");assert.equal(fs.readFileSync(sizes.FILE,"utf8"),sizes.text(),"army_sizes.json is out of date");
+for(const r of sizes.build(p).peoples)assert(r.soldiers.middle>0&&r.reason,r.people);

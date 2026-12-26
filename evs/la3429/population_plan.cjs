@@ -1,6 +1,7 @@
 "use strict";
 // All scenarios are proposals, not a new opening. Integer micro-person ledger.
 const {SCALE}=require("./build_people.cjs");
+const YORKSHIRE_KM2=14850;
 const U=n=>Math.round(n*SCALE);
 const keys=["low","middle","high"];
 const evidence={
@@ -20,11 +21,12 @@ const evidence={
  refugeeScenario:{mark:"guess",source:"refugees, recovery",reason:"Use only Eregion-origin cohorts inside Imladris and ruined Eregion as identifiable pool; illustrative survival 2.50/4.81, midpoint to 1, 1; Imladris share 1/4, 1/2, 3/4. English shock amplitude is not an Elven mortality measurement. Other survivors go to Lórinand, unlocated residual explicit; revise with quantitative or geographical evidence."},
  core:{mark:"derived",source:"recovery, settlers, realms",reason:"Analogical recovery scenarios: low 2.83/4.81, middle 1 (no unsupported net change), high 2.83/1.90. Not a measured Tolkien population or an extrapolated growth rate."},
  thin:{mark:"derived",source:"iceland, durness, highlands, grid",reason:"Cap carry-forward residents at 323 km² per hex times densities 50000/103000, 1208/570, 19/2.58998811 persons/km². Not a claim that all thin regions are identical; high may retain baseline. Map's thin designation is itself a reading."},
+ settledFrontier:{mark:"derived",source:"evs/runs/p01r/original-sector-analogues.csv, GO06 (Northeastern England, 1086 and 1290) and GO12; Broadberry et al., English medieval population, table 8B, p. 25 (read directly); Yorkshire's area from https://en.wikipedia.org/wiki/List_of_counties_of_England_by_area_in_1831",reason:"The register's people for these lands were estimated for a thinly settled 3429 frontier in the first place, so a further cap counts the thinness twice. Calenardhon has 6.6 persons/km2 against 24.1 in the rest of Gondor. Its own comparison, northern England, had 3.0 in Yorkshire after the devastation of 1069-70 (44,304 people in 1086) and 27 by 1290 (406,782). No text found says that Calenardhon or Harondor was emptier than this in 3429. Low is Yorkshire in 1086."},
  carry:{mark:"guess",source:"BRIEF §3; territorial register",reason:"No revised evidence in LA1 scope: retain 1693 register diagnostic. Change only with later regional evidence; not an adopted 3429 census."},
  residual:{mark:"guess",source:"recovery, forests, thin",reason:"Unlocated net demographic balance (growth, mortality, migration, or inaccurate original proxy), not a claim of specific deaths or destinations. Replace with evidence of quantitative population movements."},
  relocation:{mark:"guess",source:"forests, green",reason:"All removed source-group share with a named migration direction is preserved in destination; unknown survival and exact recipient capacity. Revise if migration quantities or destination limits become available."}
 };
-const core=[2.83/4.81,1,2.83/1.90],forest=[1.90/4.81,2.83/4.81,1],density=[50000/103000,1208/570,19/2.58998811];
+const core=[2.83/4.81,1,2.83/1.90],forest=[1.90/4.81,2.83/4.81,1],density=[50000/103000,1208/570,19/2.58998811],frontier=44304/YORKSHIRE_KM2;
 const regionEvidence={
  imladris:["guess","refugees, refugeeScenario, thin","Separate local Men (sparse cap) from Eregion Elven refugee scenario. Density cap applies to Men only; refugee enclave may exceed it."],
  eregion:["guess","refugees, refugeeScenario, thin","Redistribute identified Eregion-origin Elves; remaining human-origin proxy sparse capped, with explicit residual."],
@@ -34,8 +36,8 @@ const regionEvidence={
  umbar:["derived","core","Older colonial and local population; same recovery envelope as Gondor and Arnor absent quantified differences."],
  enedwaith:["derived","thin, forests, relocation, residual","Sparse cap; removed Dunlending-origin share allocated to Dunland; other shortfall unlocated."],
  "druwaith-iaur":["derived","thin, dru, residual","Sparse cap; ethnic identity and destination unresolved; do not call all the proxy Drúedain."],
- calenardhon:["derived","thin, cal, residual","Sparse cap, not backdated Third Age plague; test retaining full register at high."],
- harondor:["derived","thin, har, residual","Sparse cap per map interpretation; neutral holder; no quantified migration evidence."],
+ calenardhon:["derived","settledFrontier, cal, residual","Register kept at middle and high: it was already estimated as a thin frontier. Low is Yorkshire after its devastation."],
+ harondor:["derived","settledFrontier, har, residual","Register kept at middle and high, as for Calenardhon. Low is Yorkshire after its devastation."],
  "south-greenwood":["derived","thin, green, relocation, residual","Sparse cap; removed Greenwood-origin share goes north, other balance unlocated."],
  dunland:["derived","relocation, forests","Baseline plus conditional Enedwaith migration; not a measured Dunland census."],
  greenwood:["derived","relocation, green","Baseline plus conditional northward migration; not a measured northern density."]
@@ -49,11 +51,12 @@ function scenario(b,i){
  for(const id of ["gondor","umbar"])target(id,Math.round(p.get(id)*core[i]),"core, residual","Net recovery scenario relative to baseline; settlement and native growth not separately counted.");
  const ar=group("arnor","Men of Eryn Vorn")+group("arnor","Dunlending ancestors");
  target("arnor",Math.round((p.get("arnor")-ar)*core[i]+ar*forest[i]),"core, forests, residual","Net forest stress and core recovery; location of other refugees unknown (Eryn Vorn refuge already has baseline residents).");
- for(const id of ["enedwaith","druwaith-iaur","calenardhon","harondor","south-greenwood"]){
+ for(const id of ["enedwaith","druwaith-iaur","south-greenwood"]){
   const prior=p.get(id),removed=prior-cap(id),dst=id==="enedwaith"?"dunland":id==="south-greenwood"?"greenwood":null;
   if(dst){const named=group(id,id==="enedwaith"?"Dunlending ancestors":"Greenwood");const moved=Math.round(removed*named/prior);move(id,dst,moved,"relocation",id==="enedwaith"?"Conditional eastward migration to Dunland.":"Conditional northward withdrawal.")}
   target(id,prior-removed,"thin, residual","Unlocated part of sparse-settlement adjustment; not silently removed.");
  }
+ if(i===0)for(const id of ["calenardhon","harondor"])target(id,Math.min(p.get(id),U(regions.get(id).hexCount*323*frontier)),"settledFrontier, residual","Low case: a frontier still recovering from devastation.");
  // Refugee population: source-group assignment is itself a territorial proxy, not proof of ethnicity.
  const pool=["imladris","eregion"].map(id=>[id,group(id,"Eregion")]);
  const menI=p.get("imladris")-pool[0][1],menE=p.get("eregion")-pool[1][1];
