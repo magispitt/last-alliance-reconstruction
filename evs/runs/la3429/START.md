@@ -8,7 +8,7 @@ Done by Claude on 26 December 2026. The start is `evs/lb/start_3429.cjs`; the pl
 
 **One year played in the page** as Gondor, with suggested orders on every side (a single war, so it says how the game runs, not who wins). There were no errors and no stops; it took five and a half minutes.
 
-- Gondor gathers at Minas Ithil and marches into Mordor in April. It wins the first battles, loses the later ones from July and has 52,395 of its 75,800 soldiers left in March 3430. Mordor has 136,570.
+- Gondor gathers at Minas Ithil and marches into Mordor in April. It wins the first battles, loses the later ones from July and has 52,395 of its 77,700 soldiers left in March 3430. Mordor has 136,570.
 - Near Harad joins Mordor in April and Far Harad in August. Harondor falls to them in the first months.
 - The Men of the Mountains join Gondor in September. Arnor is still not at war after a year.
 - Rhûn takes two towns in Rhovanion instead of marching to Mordor.
