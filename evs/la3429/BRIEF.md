@@ -1,6 +1,6 @@
 # The Last Alliance start (March S.A. 3429): brief for the data work
 
-Written 24 December 2026 for ChatGPT's steps LA1 to LA4. It holds what is settled, which files to use and the rules every step follows. The step itself is in the prompt.
+Written 24 December 2026 for the steps LA1 (people), LA2 (towns and depots), LA3 (armies) and LA4 (where the armies stand). It holds what is settled, which files to use and the rules every step follows. The step itself is in the prompt.
 
 The 1693 game stays as it is. This work produces data and evidence for a second starting point, not a playable one.
 
@@ -22,38 +22,17 @@ The 1693 game stays as it is. This work produces data and evidence for a second 
 
 ## 2. Working army sizes
 
-| People | Soldiers | Share of the population |
-|---|---:|---:|
-| Gondor | 94,262 | 0.81% |
-| Arnor | 68,924 | 0.81% |
-| Umbar | 14,125 | 0.81% |
-| Imladris | 7,239 | 5.80% |
-| Harondor Men | 3,861 | 0.81% |
+`evs/la3429/army_sizes.json`, middle column: Gondor 77,700, Arnor 68,663, Umbar 13,771, Imladris 7,529, Greenwood 72,634, Lórinand 26,689, Harondor Men 3,877, Men of the Mountains 24,895, Dunlendings 9,754. Angus chose LA1's sizes provisionally on 25 December 2026. How they were found is in `evs/runs/la3429/LA1.md`.
 
-These stand until Angus changes them. A step may recommend another figure, but never put it into use. "Thinly settled" on the map is a reading of the texts, not a measured population; where the evidence contradicts it, say so.
+## 3. People and output
 
-## 3. A mismatch that step LA1 has to explain
-
-The sizes above come from older population totals. Summing the project's people-by-hex register over the new map gives different people for the same names. This is a quick sum by Claude; reproduce it first.
-
-| People | Residents on their land | Yearly output (tGVE) | Soldiers at the same share |
-|---|---:|---:|---:|
-| Gondor (without Harondor) | 9,673,166 | 15,922,553 | about 78,000 |
-| Arnor | 9,230,063 | 10,368,801 | about 74,500 |
-| Umbar | 1,924,771 | 4,487,214 | about 15,500 |
-| Imladris | 237,055 | 316,428 | see below |
-| Harondor Men | 728,182 | 1,141,355 | about 5,900 |
-| Men of the Mountains | 3,073,507 | 3,267,986 | about 24,800 (the setup note has 14,980) |
-
-- The register places people where they lived in 1693. The map calls some land thinly settled where the register has many people: Enedwaith 783,152, Drúwaith Iaur 672,642, Calenardhon 828,638, Harondor 728,182, southern Greenwood 662,026.
-- The people on Imladris's land in the register are mostly Men and Elves of Eregion, so the Elves' share of 5.80% can't simply be applied to all of them.
-- Nothing yet accounts for the years between: the felling of the forests of Minhiriath and Enedwaith, the war of 1693 to 1701, the ruin of Eregion, the founding of Imladris, or the Exiles from Númenor.
+`evs/la3429/people.json`, middle scenario, by region of the map. Within a region each hex keeps its share of the register's output.
 
 ## 4. Files
 
 | What | Where |
 |---|---|
-| Land in 3429, a region and a holder for every hex | `evs/reference/la3429_political_map.json`; read it with `hexes(data,{harondor:"Harondor Men"})` in `evs/scripts/la3429_map.cjs`. If they are not on `research/evs-v43-composition` yet, take them from branch `claude/project-thread-tfucfs` (PR 188) |
+| Land in 3429, a region and a holder for every hex | `evs/reference/la3429_political_map.json`; read it with `hexes(data,{harondor:"Harondor Men"})` in `evs/scripts/la3429_map.cjs`. If they are not on `research/evs-v43-composition` yet, take them from branch `claude/project-thread-tfucfs` (PR 188, merged) |
 | The hex map itself | `evs/reference/v63a_recovered_map.json`, `v63a_recovered_hydrography.json` |
 | People and output by hex and source people | `evs/runs/p01r/reconciled/cohort-hex-register.csv.gz`, columns `population` and `value_tgve` |
 | The original 3429 sectors, with their historical comparisons | `evs/runs/p01r/original-faction-sector-crosswalk.csv`, `original-sector-analogues.csv` |
@@ -88,8 +67,7 @@ A historical comparison applied to Middle-earth is `derived`, never `source`. Gi
 
 ## 7. Working rules
 
-- Base branch `research/evs-v43-composition`. Work on one new branch, `research/la3429-peoples`, with one draft pull request into the base. Commit and push after each part, so that nothing is lost if usage runs out.
-- Write new files only in `evs/la3429/` and `evs/runs/la3429/`. Change no existing file. Claude's threads are working in `evs/browser/` and `evs/lb/`.
-- Do not merge.
+- Since 26 December 2026 Claude does this work, in small pull requests into `research/evs-v43-composition`.
+- Write files only in `evs/la3429/` and `evs/runs/la3429/`.
 - Checks are small Node scripts in `evs/la3429/` that run in under a minute without packages. Don't run the full test suite or play campaigns: nothing the game reads has changed.
 - End each step with a report of one page or less in `evs/runs/la3429/`: the result, the weakest numbers, and any choice Angus has to make, with a recommendation.

@@ -1,0 +1,292 @@
+{
+ "schema": "LA3429-army-sizes-v1",
+ "status": "Working sizes: the middle column. Angus chose LA1's sizes provisionally on 2026-12-25",
+ "shares": {
+  "men": 0.0081,
+  "elves": 0.058
+ },
+ "peoples": [
+  {
+   "people": "Gondor",
+   "residents": {
+    "low": 5533611,
+    "middle": 9592621,
+    "high": 13881804
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 44822,
+    "middle": 77700,
+    "high": 112443
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
+   "people": "Arnor",
+   "residents": {
+    "low": 5036612,
+    "middle": 8476904,
+    "high": 12750581
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 40797,
+    "middle": 68663,
+    "high": 103280
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
+   "people": "Harondor Men",
+   "residents": {
+    "low": 267957,
+    "middle": 478680,
+    "high": 478680
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 2170,
+    "middle": 3877,
+    "high": 3877
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
+   "people": "Men of the Mountains",
+   "residents": {
+    "low": 3073507,
+    "middle": 3073507,
+    "high": 3073507
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 24895,
+    "middle": 24895,
+    "high": 24895
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
+   "people": "Dunlendings",
+   "residents": {
+    "low": 1127136,
+    "middle": 1204207,
+    "high": 1280268
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 9130,
+    "middle": 9754,
+    "high": 10370
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
+   "people": "Men of Eryn Vorn",
+   "residents": {
+    "low": 179253,
+    "middle": 179253,
+    "high": 179253
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 1452,
+    "middle": 1452,
+    "high": 1452
+   },
+   "mark": "derived",
+   "reason": "Men on its own land"
+  },
+  {
+   "people": "Umbar",
+   "residents": {
+    "low": 1174738,
+    "middle": 1700157,
+    "high": 2324920
+   },
+   "share": 0.0081,
+   "soldiers": {
+    "low": 9515,
+    "middle": 13771,
+    "high": 18832
+   },
+   "mark": "derived",
+   "reason": "People of Umbar, wherever they live; the Haradrim on its land are in Harad's army"
+  },
+  {
+   "people": "Greenwood",
+   "residents": {
+    "low": 1463153,
+    "middle": 1252305,
+    "high": 896035
+   },
+   "share": 0.058,
+   "soldiers": {
+    "low": 84863,
+    "middle": 72634,
+    "high": 51970
+   },
+   "mark": "derived",
+   "reason": "Elves of the northern forest and those who moved there with Oropher"
+  },
+  {
+   "people": "Lórinand",
+   "residents": {
+    "low": 252401,
+    "middle": 460151,
+    "high": 775658
+   },
+   "share": 0.058,
+   "soldiers": {
+    "low": 14639,
+    "middle": 26689,
+    "high": 44988
+   },
+   "mark": "derived",
+   "reason": "Its own Elves, those left in the southern forest and the refugees of Eregion"
+  },
+  {
+   "people": "Imladris",
+   "residents": {
+    "low": 58168,
+    "middle": 195175,
+    "high": 349825
+   },
+   "share": null,
+   "soldiers": {
+    "low": 2505,
+    "middle": 7529,
+    "high": 14574
+   },
+   "of": {
+    "elves": {
+     "low": 40763,
+     "middle": 119192,
+     "high": 235285
+    },
+    "men": {
+     "low": 17404,
+     "middle": 75983,
+     "high": 114540
+    }
+   },
+   "mark": "guess",
+   "reason": "Refugees of Eregion with Elrond, and the Men of the valley"
+  },
+  {
+   "people": "Lindon",
+   "soldiers": {
+    "low": 89698,
+    "middle": 89698,
+    "high": 89698
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Khazad-dûm",
+   "soldiers": {
+    "low": 5577,
+    "middle": 5577,
+    "high": 5577
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Mordor",
+   "soldiers": {
+    "low": 152202,
+    "middle": 152202,
+    "high": 152202
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Harad",
+   "soldiers": {
+    "low": 99154,
+    "middle": 99154,
+    "high": 99154
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Rhûn",
+   "soldiers": {
+    "low": 186344,
+    "middle": 186344,
+    "high": 186344
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Khand",
+   "soldiers": {
+    "low": 119908,
+    "middle": 119908,
+    "high": 119908
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Dorwinion",
+   "soldiers": {
+    "low": 25484,
+    "middle": 25484,
+    "high": 25484
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Iron Hills",
+   "soldiers": {
+    "low": 5784,
+    "middle": 5784,
+    "high": 5784
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Northern Longbeards",
+   "soldiers": {
+    "low": 5642,
+    "middle": 5642,
+    "high": 5642
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Blue Mountains Dwarves",
+   "soldiers": {
+    "low": 4081,
+    "middle": 4081,
+    "high": 4081
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  },
+  {
+   "people": "Mountain Orcs",
+   "soldiers": {
+    "low": 10897,
+    "middle": 10897,
+    "high": 10897
+   },
+   "mark": "derived",
+   "reason": "Same as in the 1693 game"
+  }
+ ]
+}
