@@ -1,6 +1,6 @@
 # How much are the armies of S.A. 3429 worth? (2026-12-24)
 
-For the 3429 data work: use the mix in section 2 for Gondor and Arnor. It is a recommendation to Angus, not yet his decision.
+Angus chose the mix in section 2 for Gondor and Arnor on 25 December 2026. The army sizes here are older than LA1: the sizes and troop counts in use are in `evs/la3429/armies.json` and [LA3.md](LA3.md).
 
 Analysis only. Nothing in the game was changed. Marks: **Source** = a text or rulebook says it; **Derived** = worked out from the game's own data and rules; **Guess** = a choice with no source. Army sizes are the derived ones in last-alliance-3429-setup.md, with Harondor neutral (good 358,604, evil 582,630).
 
