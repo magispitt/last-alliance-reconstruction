@@ -31,7 +31,7 @@ const HEROES={
   {name:"Amdír",like:"Oropher (Thranduil stand-in)",general:"AL",note:"as Oropher; low confidence",evidence:`King until he fell at Dagorlad in 3434 (${UT}, through ${TG})`},{name:"Amroth (Haldir stand-in)",evidence:"His son and heir (as above)"},
   ...["Galadriel","Celeborn"].map(name=>({name,evidence:`A guess. The Lord of the Rings has them in Lórien for "years uncounted"; ${UT} has them leave for Belfalas in 1701`}))],
  "Khazad-dûm":[{name:"King of Khazad-dûm",like:"Durin III (Dáin stand-in)",general:"AL",note:"as Durin III; low confidence",evidence:`Durin's folk of Moria fought Sauron in the Alliance (${SIL}); no text by Tolkien names their king in 3429`}],
- Mordor:[{name:"Sauron",evidence:"Back in Mordor since 3319"},{name:"Nazgûl",count:9,SBG:{profile:"Ringwraith",points:55},WotR:{profile:"Ringwraith",points:50,notes:"A ninth of the Twilight Ringwraiths"},evidence:`First seen about 2251 (The Lord of the Rings, Appendix B, through ${TG})`}]
+ Mordor:[{name:"Sauron",evidence:"Back in Mordor since 3319"},{name:"Nazgûl",count:9,SBG:{profile:"Ringwraith",points:55,notes:"Price from memory: check it against the book"},WotR:{profile:"Ringwraith",points:50,notes:"A ninth of the Twilight Ringwraiths"},evidence:`First seen about 2251 (The Lord of the Rings, Appendix B, through ${TG})`}]
 };
 const people=[
  {people:"Gondor",how:"legion"},{people:"Arnor",how:"legion"},
