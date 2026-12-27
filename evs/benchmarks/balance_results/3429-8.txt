@@ -1,0 +1,5 @@
+{"start":"3429","seed":"8","end":{"kind":"stuck","why":"battle"},"turn":116,"tally":{"settled":409,"desk":16}}
+DONE {"kind":"stuck","why":"battle"} 116
+24
+STOP battle
+DONE {"kind":"stuck","why":"battle"} 116
