@@ -1,0 +1,15 @@
+{
+  "version": "v83v",
+  "entries": 44,
+  "bytes": 4426930,
+  "crc32": "a522868c",
+  "sha256": "0b06586de9a71a1725c3d4c5b84d3cbbe40f0eedf79360b7135ecfa6bb0a1c05",
+  "sourceCommit": "7a02be52f21bb302f07e3c0ccdf3333ab9c2c6d6",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83v-offline.zip 7a02be52f21bb302f07e3c0ccdf3333ab9c2c6d6",
+  "changes": "Suggested orders of every faction: outmatched armies join the main force and conquered depots are defended together (PR 221), as many gather as can be fed and a siege is left before a relief closes in (PR 223); a refused ally is less likely to say yes when asked again (PR 224); late months of long wars faster (PR 232); Continue no longer fails when a people loses its last town while its armies have orders (PR 233). The S.A. 3429 start is in the files but not offered (PRs 225 to 231)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83u save opens and plays on"
+  }
+}
