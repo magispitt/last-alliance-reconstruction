@@ -18,14 +18,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - id: name
-        run: echo "n=$(echo '${{ inputs.wars }}' | tr ':,' '--')" >> "$GITHUB_OUTPUT"
+        run: echo "n=$(echo '${{ inputs.wars }}' | tr ':,+' '---')" >> "$GITHUB_OUTPUT"
       - id: play
         run: |
-          wars='${{ inputs.wars }}'; start=${wars%%:*}; mkdir -p out
+          wars='${{ inputs.wars }}'; v=${wars#*+}; [ "$v" = "$wars" ] && v= ; wars=${wars%%+*}; start=${wars%%:*}; mkdir -p out
+          # A variant (after a +) is a change not merged yet, laid over the game for these wars only.
+          if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
-            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s 320 ${{ inputs.last }} &
+            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
           done; wait
-          left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s/log.txt | cut -c1-300; done
+          left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s$v/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s$v/log.txt | cut -c1-300; done
           echo "left=$left" >> "$GITHUB_OUTPUT"
       - if: always()
         uses: actions/upload-artifact@v4
@@ -45,18 +47,20 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - id: name
-        run: echo "n=$(echo '${{ inputs.wars }}' | tr ':,' '--')" >> "$GITHUB_OUTPUT"
+        run: echo "n=$(echo '${{ inputs.wars }}' | tr ':,+' '---')" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           name: wars-${{ steps.name.outputs.n }}-leg1
           path: out
       - id: play
         run: |
-          wars='${{ inputs.wars }}'; start=${wars%%:*}; mkdir -p out
+          wars='${{ inputs.wars }}'; v=${wars#*+}; [ "$v" = "$wars" ] && v= ; wars=${wars%%+*}; start=${wars%%:*}; mkdir -p out
+          # A variant (after a +) is a change not merged yet, laid over the game for these wars only.
+          if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
-            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s 320 ${{ inputs.last }} &
+            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
           done; wait
-          left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s/log.txt | cut -c1-300; done
+          left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s$v/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s$v/log.txt | cut -c1-300; done
           echo "left=$left" >> "$GITHUB_OUTPUT"
       - if: always()
         uses: actions/upload-artifact@v4
@@ -76,18 +80,20 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - id: name
-        run: echo "n=$(echo '${{ inputs.wars }}' | tr ':,' '--')" >> "$GITHUB_OUTPUT"
+        run: echo "n=$(echo '${{ inputs.wars }}' | tr ':,+' '---')" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           name: wars-${{ steps.name.outputs.n }}-leg2
           path: out
       - id: play
         run: |
-          wars='${{ inputs.wars }}'; start=${wars%%:*}; mkdir -p out
+          wars='${{ inputs.wars }}'; v=${wars#*+}; [ "$v" = "$wars" ] && v= ; wars=${wars%%+*}; start=${wars%%:*}; mkdir -p out
+          # A variant (after a +) is a change not merged yet, laid over the game for these wars only.
+          if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
-            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s 320 ${{ inputs.last }} &
+            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
           done; wait
-          left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s/log.txt | cut -c1-300; done
+          left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s$v/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s$v/log.txt | cut -c1-300; done
           echo "left=$left" >> "$GITHUB_OUTPUT"
       - if: always()
         uses: actions/upload-artifact@v4
