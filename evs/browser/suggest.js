@@ -430,7 +430,7 @@ function build(w,faction,names,planning=false){
  const garrison=new Set(),manned=new Set();
  // A small band stays at the depot it guards, and raiders where they lie in wait, while they have food and no enemy near is
  // too strong for them. Raiders eat what they carry and what they take, so those who find nothing go home in time.
- for(const a of free().filter(a=>BAND.test(a.id)&&!a.op&&(homes.some(d=>d.hex===a.hex)?/-post-/.test(a.id):/-raid-/.test(a.id))))if(!foes.some(f=>near(f.hex,a.hex)<=4&&f.might>=a.might*POLICY.odds)&&(a.g.stock>=S().demand(s,a.g)*POLICY.foodDays||S().trainSources(s,a.g).length)){garrison.add(a.id);used.add(a.id)}
+ for(const a of free().filter(a=>BAND.test(a.id)&&!a.op&&(homes.some(d=>d.hex===a.hex)?/-post-/.test(a.id):/-raid-/.test(a.id))))if(!foes.some(f=>near(f.hex,a.hex)<=4&&f.might>=a.might*POLICY.odds)&&(S().livesOff(s,a.g)!==null||a.g.stock>=S().demand(s,a.g)*POLICY.foodDays||S().trainSources(s,a.g).length)){garrison.add(a.id);used.add(a.id)}
  for(const d of s.sites.filter(d=>d.owner===faction&&(d.production??0)>0)){
   const here=free().filter(a=>a.hex===d.hex);if(!here.length||!(d.fort>0)&&foes.some(f=>near(f.hex,d.hex)<=4&&f.might>=(power(here)+beside(d.hex))*POLICY.odds))continue;
   const m=man(w,faction,d.id);if(!m)continue;manned.add(d.hex);if(m.settled){garrison.add(m.army.id);used.add(m.army.id);continue}

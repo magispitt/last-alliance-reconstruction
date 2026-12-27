@@ -23,6 +23,8 @@ function view(s){
  const first=new Map((s.genesis.goodwill??[]).map(x=>[pair(x.a,x.b),x.value])),score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];
  for(const e of s.events){
   if(e.kind==="relation")score.set(pair(e.a,e.b),e.relation==="hostile"?-2:e.relation==="allied"?2:0);
+  // A people at peace with raiders who live off it thinks a step less of theirs, once for every month of it.
+  if(e.kind==="end-month"&&e.robbed)for(const x of e.robbed)if(!x.war){const k=pair(x.by,x.of);score.set(k,clamp((score.get(k)??first.get(k)??0)-1))}
   if(e.kind!=="diplomacy")continue;
   if(e.action==="negotiate"){attempts.set(attemptKey(e),e);score.set(pair(e.a,e.b),e.result.attitudeAfter);if(e.result.agreement)agreements.set(e.id,{id:e.id,a:e.a,b:e.b,type:e.request,terms:e.terms,level:e.level,opponent:e.opponent??null,turn:e.turn,expires:e.expires??null,status:"active",...(e.result.submission?{submission:true}:{}),coerced:e.coercion,conditional:e.result.outcome==="counteroffer"})}
   else if(e.action==="end"){let a=agreements.get(e.agreement);if(a){a.status=e.breach?"breached":"ended";a.endedTurn=e.turn;score.set(pair(a.a,a.b),e.result.attitudeAfter)}}

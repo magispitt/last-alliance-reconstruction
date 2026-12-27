@@ -55,6 +55,9 @@ function combatReady(s,g){return groupLots(s,g.id).some(l=>canFight(s,l))}
 // all its enemy's side eats shuts its hex to trains, as every army does without this rule.
 const RAID_POLICY="supply-raids-2026-12-27",fit=(s,g)=>sum(groupLots(s,g.id).filter(l=>canFight(s,l)),l=>l.quantity);
 const inForce=(s,g)=>!s.raids||fit(s,g)>=s.raids.floor;
+// With raids.locals set, a band no larger than that which has eaten its own food lives off the people whose land it
+// stands on, never its own side's: raiders of Sauron's side on anyone's land, all others only on an enemy's.
+const livesOff=(s,g)=>{const men=s.raids?.locals?fit(s,g):0,owner=men>=s.raids?.floor&&men<=s.raids?.locals?H(s,g.hex).owner:null;return owner!==null&&!friendly(s,g.owner,owner)&&(hostile(s,g.owner,owner)||Dip.camp(g.owner)==="evil")?owner:null};
 const RAID_REACH=2; // hexes, 24 miles: about a day's march
 // Nobody in this army can fight: no soldier ready, only wounded, scattered and unarmed people.
 const fighters=(s,g)=>sum(groupLots(s,g.id).filter(l=>{const c=C(s,l.cohortId);return l.status==="ready"&&(c.kind==="ordinary"||!!c.roleStockId)}),l=>l.quantity);
@@ -169,7 +172,7 @@ function validate(s){
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(lotPackages(s.roster.lots).every(x=>pk.get(x)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(!lotPackages(s.roster.lots).length,"package lot without package record");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
- ok(s.raids===undefined||s.raids.policy===RAID_POLICY&&pos(s.raids.floor)&&pos(s.raids.perMan)&&nat(s.raids.taken)&&Array.isArray(s.raids.last)&&Array.isArray(s.raids.now),"invalid supply raid settings");
+ ok(s.raids===undefined||s.raids.policy===RAID_POLICY&&pos(s.raids.floor)&&pos(s.raids.perMan)&&nat(s.raids.taken)&&nat(s.raids.eaten)&&(s.raids.locals===undefined||pos(s.raids.locals))&&Array.isArray(s.raids.last)&&Array.isArray(s.raids.now),"invalid supply raid settings");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
@@ -399,6 +402,7 @@ function applyResourceBatch(s,events){
  let reach=trainMemo.get(s);if(!reach)trainMemo.set(s,reach=new Map());trainMemo.set(t,reach);return t
 }
 function applyOrder(s,ledger,refs,e){
+ let found=null; // what the order brings about and the journal keeps
  validate(s);ok(txt(e.id)&&txt(e.reason)&&e.turn===s.turn&&!hasEventId(s,e.id),"invalid or repeated strategic order");
  let t=cloneForOrder(s,e),seq=0,event=(kind,x={})=>{t.roster=U.apply(t.roster,ledger,refs,kind,{...x,id:key("strategy",e.id,seq++),day:t.day,reason:e.reason})};
  const getG=id=>{let g=G(t,id);ok(g&&!locked(t,g),"unknown or locked group");return g},getD=id=>{let d=D(t,id);ok(d,"unknown site");return d};
@@ -603,7 +607,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "supply-raids":{
   live();ok(e.policy===RAID_POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"supply raid settings need the policy, on or off, and the reason for them");if(!e.enabled){delete t.raids;break}
-  ok(pos(e.floor)&&e.floor<=10000&&pos(e.perMan)&&e.perMan<=100000,"supply raids need a smallest force and the rations each raider takes in a month");t.raids={policy:RAID_POLICY,floor:e.floor,perMan:e.perMan,taken:t.raids?.taken??0,last:[],now:t.raids?.now??[]};break
+  ok(pos(e.floor)&&e.floor<=10000&&pos(e.perMan)&&e.perMan<=100000&&(e.locals===undefined||nat(e.locals)),"supply raids need a smallest force and the rations each raider takes in a month, and may name the largest band that lives off the people around it");t.raids={policy:RAID_POLICY,floor:e.floor,perMan:e.perMan,...(e.locals?{locals:e.locals}:{}),taken:t.raids?.taken??0,eaten:t.raids?.eaten??0,last:[],now:t.raids?.now??[]};break
  }
  case "supply-trains":{
   live();ok(e.policy===TRAIN_POLICY&&nat(e.rangeKm)&&e.rangeKm<=400&&nat(e.lossPermillePer100km)&&e.lossPermillePer100km<=1000&&txt(e.evidence),"supply train settings need policy, range 0-400 km, loss per 100 km in permille and the owner's decision");
@@ -745,7 +749,7 @@ function applyOrder(s,ledger,refs,e){
   // replacement of lost horses or casualties.
   if(t.military){Military.issue(t,(d,owner)=>activeSite(t,d,owner));for(const d of t.sites)d.recruited=0}
   else for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
-  let attrition=[];
+  let attrition=[];const robbed=[];
   function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
   // Existing garrison/active reserves consume food too. Inactive population
   // is not a military ration charge. Site upkeep precedes automatic group draw.
@@ -754,6 +758,9 @@ function applyOrder(s,ledger,refs,e){
    const start=g.stock;if(d){let n=Math.min(Math.max(0,need-g.stock),d.stock);d.stock-=n;g.stock+=n}
    // A train feeds the month's rations directly, so the army's carried food stays in reserve for later marches.
    if(t.trains&&trainsReach(t,g)){let r=(t.raids?raidedDraw:trainDraw)(t,g,need-(g.stock-start),id=>D(t,id).stock,(id,n)=>{D(t,id).stock-=n});g.stock+=r.got;t.food.consumed+=r.lost;if(r.lost)t.trains.consumedByTrainsSP+=r.lost}
+   // They take what they lack and fill their bags, out of what the nearest settlement of that people has in store.
+   if(t.raids?.locals&&need+g.shortage>g.stock&&trainsReach(t,g)){const owner=livesOff(t,g),h=H(t,g.hex),d=owner===null?null:t.sites.filter(d=>d.owner===owner&&d.stock>0&&activeSite(t,d,owner)).sort((a,b)=>dist(H(t,a.hex),h)-dist(H(t,b.hex),h)||a.id.localeCompare(b.id))[0];
+    if(d){const n=Math.min(d.stock,need+g.shortage-g.stock+g.capacity);d.stock-=n;g.stock+=n;t.raids.eaten+=n;if(!robbed.some(x=>x.by===g.owner&&x.of===owner))robbed.push({by:g.owner,of:owner,war:hostile(t,g.owner,owner)})}}
    let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
@@ -762,12 +769,12 @@ function applyOrder(s,ledger,refs,e){
   }
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
   for(let z of t.sieges.filter(z=>z.status==="active"))z.months++;
-  t.day+=t.rules.monthDays;t.turn++;event("advance");if(t.raids){t.raids.last=t.raids.now;t.raids.now=[]}t.freight={};siegeCleanup();break
+  t.day+=t.rules.monthDays;t.turn++;event("advance");if(t.raids){t.raids.last=t.raids.now;t.raids.now=[]}t.freight={};siegeCleanup();if(robbed.length)found={robbed};break
  }
  default:throw Error("unknown strategic order "+e.kind);
  }
  trainMemo.delete(t); // the draft changed after its train sources were worked out
- if(e.kind!=="march")t.events.push(cp(e));completeJournal(t,s);validate(t);return t
+ if(e.kind!=="march")t.events.push(found?{...cp(e),...found}:cp(e));completeJournal(t,s);validate(t);return t
 }
 // Dijkstra route preview. Hostile forces/fortifications are terminal
 // destinations, not through routes. Freight uses explicit supply rights.
@@ -830,4 +837,4 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,raiders:fit,inForce,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,raiders:fit,inForce,livesOff,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};

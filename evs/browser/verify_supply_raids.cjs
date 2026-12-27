@@ -47,4 +47,18 @@ t("a full force still takes and burns a depot, and a month ends with the rule on
  assert.equal(o(w,{kind:"burn-depot",group:north,site:"fwd"}).state.sites.find(d=>d.id==="fwd").stock,0);assert.equal(o(w,{kind:"capture-site",group:north,site:"fwd"}).state.sites.find(d=>d.id==="fwd").owner,"Northmen");
  assert.ok(Array.isArray(o(rule(base),{kind:"end-month"}).state.raids.last))});
 t("49 can't, whatever the depot holds",()=>{const s=scene(49),g=G(s,north);assert.equal(S.inForce(s,g),false);assert.equal(S.inForce(scene(50),G(scene(50),north)),true)});
+// Raiders who live off the people around them: 300 fit Mordor or Eregion soldiers without food on somebody's land, far from any depot of theirs.
+const Dip=E.module("./diplomacy.cjs"),off0={kind:"supply-raids",policy:"supply-raids-2026-12-27",enabled:true,floor:50,perMan:800};
+const living=(who,owner,locals)=>{let w=o(base,{...off0,...(locals?{locals}:{})});const s=w.state,g=s.groups.filter(g=>g.owner===who).sort((a,b)=>S.raiders(s,b)-S.raiders(s,a))[0],sites=s.sites.filter(d=>d.owner===owner&&d.stock>1e5),
+ hex=s.hexes.filter(h=>h.owner===owner&&open(h)&&!s.groups.some(x=>x.hex===h.id)).sort((a,b)=>Math.min(...sites.map(d=>S.dist(at.get(d.hex),a)))-Math.min(...sites.map(d=>S.dist(at.get(d.hex),b))))[0].id;
+ let left=300;const moves=s.roster.lots.filter(l=>l.place==="group:"+g.id&&l.status==="ready"&&S.cohort(s,l.cohortId).kind==="ordinary").map(l=>{const q=Math.min(left,l.quantity);left-=q;return {lotId:l.id,quantity:q}}).filter(m=>m.quantity);
+ w=o(w,{kind:"split",group:g.id,newGroup:"foragers",capacity:5100,stock:0,moves});return {...w,state:{...w.state,groups:w.state.groups.map(x=>x.id==="foragers"?{...x,hex}:x)}}};
+const month=w=>{const r=o({...w,state:{...w.state,trains:{...w.state.trains,rangeKm:0,haulage:undefined}}},{kind:"end-month"}).state;return {s:r,g:r.groups.find(g=>g.id==="foragers"),robbed:r.events.at(-1).robbed??null}};
+const free=base.state.factions.find(f=>Dip.camp(f)!=="evil"&&!["Mordor","Eregion"].includes(f)&&["Mordor","Eregion"].every(x=>Dip.political(base.state,x,f)==="neutral")&&base.state.sites.some(d=>d.owner===f&&d.stock>1e5));
+t("without the switch nobody lives off the land: raiders without food go hungry",()=>{const r=month(living("Mordor",free,0));assert.ok(r.g.lastSupply.deficit>0);assert.equal(r.robbed,null)});
+t("Sauron's raiders live off a people that takes no side, which thinks less of them for it",()=>{const w=living("Mordor",free,300),r=month(w);assert.equal(r.g.lastSupply.deficit,0);assert.equal(r.g.stock,5100);assert.equal(r.s.raids.eaten,14100);
+ assert.deepEqual(r.robbed,[{by:"Mordor",of:free,war:false}]);assert.equal(Dip.view(r.s).attitude("Mordor",free),Math.max(-2,Dip.view(w.state).attitude("Mordor",free)-1))});
+t("raiders of the good side do so only on an enemy's land",()=>{assert.ok(month(living("Eregion",free,300)).g.lastSupply.deficit>0);const r=month(living("Eregion","Mordor",300));assert.equal(r.g.lastSupply.deficit,0);assert.equal(r.robbed[0].war,true)});
+t("a band larger than the switch allows doesn't",()=>assert.ok(month(living("Mordor",free,299)).g.lastSupply.deficit>0));
+t("a campaign with raids and robbed peoples saves and opens again",()=>{const w=o(o(base,{...off0,locals:300}),{kind:"end-month"});assert.equal(E.save(E.resume(E.save(w))),E.save(w))});
 console.log(n+" supply raid checks passed");
