@@ -55,7 +55,7 @@ try{for(;;){
  if(Date.now()-saved>1200000){save();saved=Date.now()}
  const was=w,t0=Date.now(),n=names(),handed=G.handed(w),of=near?handed.filter(f=>near.has(f)):null;near=null;
  const rows=G.list(w,n,of?{of}:{});if(rows.length){const a=G.approveAll(w,n,rows);w=a.next}
- const t1=Date.now(),ending=En.watcher(w),x=P.run(w,{maxMonths:1,allowShort:true,idleMonth:true,watchFood:true,others:()=>true,pause:(c,met)=>ending(c,met)??G.watcher(w,n)(c,met)});w=x.next;
+ const t1=Date.now(),ending=En.watcher(w),x=P.run(w,{budget:still>3?1000:120,maxMonths:1,allowShort:true,idleMonth:true,watchFood:true,others:()=>true,pause:(c,met)=>ending(c,met)??G.watcher(w,n)(c,met)});w=x.next;
  L("turn",w.state.turn,x.event.kind,"orders",rows.length,"ms",t1-t0,Date.now()-t1,(x.event.text??"").slice(0,160));
  if(!fights()){const c=P.waiting(w)[0],by=c&&w.state.groups.filter(g=>g.hex===c.hex).map(g=>[g.id,g.owner,g.command??""]);L("STOP battle",JSON.stringify({c,by,res:w.state.engagements.filter(e=>e.status==="reserved").length}));save();finish({kind:"stuck",why:"battle"});break}
  const e=En.due(w);if(e){finish(e);break}
