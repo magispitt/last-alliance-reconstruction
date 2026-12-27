@@ -212,8 +212,8 @@ const stacks=list=>{const m=new Map();for(const a of list){const x=m.get(a.hex)?
 function campsOf(list){const out=[];for(const st of stacks(list)){const x=out.find(x=>C.distance(x.hex,st.hex)<=POLICY.campHexes);if(x){x.armies.push(...st.armies);x.ready+=st.ready;x.men+=st.men;x.might=power(x.armies)}else out.push({...st,armies:st.armies.slice()})}return out.sort((a,b)=>b.ready-a.ready||a.hex.localeCompare(b.hex))}
 // Rights a march there would need, and the state with them granted (never committed).
 function way(s,faction,from,to){
- const passage=O.passageOwners(s,faction,from,to),granted={...s,permissions:[...s.permissions.filter(p=>!(p.actor===faction&&passage.includes(p.owner))),...passage.map(o=>({...s.permissions.find(p=>p.actor===faction&&p.owner===o),actor:faction,owner:o,transit:true,supply:true}))]};
  const open=S().route(s,faction,from,to);if(open?.edges)return {passage:[],route:open};
+ const passage=O.passageOwners(s,faction,from,to),granted={...s,permissions:[...s.permissions.filter(p=>!(p.actor===faction&&passage.includes(p.owner))),...passage.map(o=>({...s.permissions.find(p=>p.actor===faction&&p.owner===o),actor:faction,owner:o,transit:true,supply:true}))]};
  const r=S().route(granted,faction,from,to);return r?.edges?{passage,route:r}:null;
 }
 function draft(w,x){

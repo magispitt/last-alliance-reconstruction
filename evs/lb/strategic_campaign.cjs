@@ -51,7 +51,10 @@ function combatReady(s,g){return groupLots(s,g.id).some(l=>{let c=C(s,l.cohortId
 const fighters=(s,g)=>sum(groupLots(s,g.id).filter(l=>{const c=C(s,l.cohortId);return l.status==="ready"&&(c.kind==="ordinary"||!!c.roleStockId)}),l=>l.quantity);
 function calendar(s){let x=s.genesis.calendarStart;if(!x)return null;let n=x.month-1+s.turn;return {year:x.year+Math.floor(n/12),month:n%12+1,era:x.era??"S.A."}}
 // Armies of one people alone in a hex are never in contact, so only shared hexes are looked at closely.
-function contacts(s){const owner=new Map(),shared=new Set();for(const g of s.groups){const o=owner.get(g.hex);if(o===undefined)owner.set(g.hex,g.owner);else if(o!==g.owner)shared.add(g.hex)}if(!shared.size)return [];
+const met=recent(RECENT_STATES);
+// Kept for states whose last order is complete; within an order armies still move.
+function contacts(s){if(replaying||!journalMeta.has(s.events))return contactsNow(s);let k=met.get(s.groups);if(!k||k.roster!==s.roster||k.relations!==s.relations)met.set(s.groups,k={roster:s.roster,relations:s.relations,list:contactsNow(s)});return k.list.map(c=>({hex:c.hex,groups:c.groups.slice()}))}
+function contactsNow(s){const owner=new Map(),shared=new Set();for(const g of s.groups){const o=owner.get(g.hex);if(o===undefined)owner.set(g.hex,g.owner);else if(o!==g.owner)shared.add(g.hex)}if(!shared.size)return [];
  let by=new Map();for(let g of s.groups.filter(g=>shared.has(g.hex)&&present(s,g))){let a=by.get(g.hex)??[];a.push(g);by.set(g.hex,a)}return [...by].flatMap(([hex,gs])=>gs.some(g=>gs.some(h=>hostile(s,g.owner,h.owner)))?[{hex,groups:gs.map(g=>g.id)}]:[])}
 // Who holds a prisoner: the recorded custodian, or the other side of the battle when custody was left open.
 function captors(s,l){return l.custodian!=="unknown"?[l.custodian]:(s.roster.battles.find(b=>b.id===l.battleId)?.sides??[]).filter(x=>!x.includes(l.owner)).flat()}
@@ -727,18 +730,19 @@ function applyOrder(s,ledger,refs,e){
 // destinations, not through routes. Freight uses explicit supply rights.
 function route(s,actor,from,to,{freight=false}={}){
  validate(s);ok(s.factions.includes(actor)&&H(s,from)&&H(s,to),"unknown route endpoints");
- let hexIndex=ix(s.hexes),edgeKey=(a,b)=>[a,b].sort().join("|"),blocked=new Set(s.blocked.map(a=>edgeKey(...a))),roads=new Set(s.roads.map(a=>edgeKey(...a))),distances=new Map([[from,0]]),prev=new Map(),marked=blocked.size+roads.size>0,heap=[[0,from]],closed=new Set(),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+ // Blocked edges and impassable land are left out of the ground's neighbours already.
+ const ground=groundOf(s),land=s.hexes,size=land.length,best=new Float64Array(size).fill(Infinity),before=new Int32Array(size).fill(-1),closed=new Uint8Array(size),edgeKey=(a,b)=>[a,b].sort().join("|"),roads=s.roads.length?new Set(s.roads.map(a=>edgeKey(...a))):null,first=ground.at.get(from),heap=[[0,first]];best[first.i]=0;
  function push(x){heap.push(x);let i=heap.length-1;while(i){let p=(i-1)>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p;heap[i]=x}}
  function pop(){let a=heap[0],x=heap.pop();if(heap.length){let i=0;heap[0]=x;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=x[0])break;heap[i]=heap[j];i=j;heap[i]=x}}return a}
  // Rights depend on a hex's owner alone, and nothing moves during the search, so both are worked out once for it.
  const perOwner=f=>{const known=new Map();return o=>{let v=known.get(o);if(v===undefined){v=f(o);known.set(o,v)}return v}},foe=perOwner(o=>hostile(s,actor,o)),enter=perOwner(o=>access(s,actor,{owner:o},freight));
  const held=new Map(),standing=(id,x)=>{const a=held.get(id);if(a)a.push(x);else held.set(id,[x])};for(const g of s.groups)if(foe(g.owner))standing(g.hex,()=>present(s,g));for(const d of s.sites)if(foe(d.owner))standing(d.hex,()=>d.fort||defended(s,d));
- const contested=id=>!!held.get(id)?.some(f=>f());
- while(heap.length){let [cost,id]=pop();if(closed.has(id))continue;closed.add(id);if(id===to){let path=[id];while(path[0]!==from)path.unshift(prev.get(path[0]));return {path,cost,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
-  if(id!==from&&contested(id))continue;let h=hexIndex.get(id);
-  for(let [dq,dr] of deltas){let n=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!n||closed.has(n.id)||!enter(n.owner)||freight&&(contested(n.id)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===n.id)))continue;
-   if(s.rules.terrainCost[h.terrain]===null||s.rules.terrainCost[n.terrain]===null)continue;let k=marked?edgeKey(id,n.id):null;if(marked&&blocked.has(k))continue;let w=marked&&roads.has(k)?s.rules.roadCost:s.rules.terrainCost[n.terrain],d=cost+w;if(d<(distances.get(n.id)??Infinity)){distances.set(n.id,d);prev.set(n.id,id);push([d,n.id])}
-  }
+ const contested=id=>!!held.get(id)?.some(f=>f()),sieged=freight?new Set(s.sieges.filter(z=>z.status==="active").map(z=>D(s,z.site).hex)):null;
+ while(heap.length){const [spent,x]=pop();if(closed[x.i])continue;closed[x.i]=1;
+  if(x.id===to){const path=[];for(let i=x.i;i>=0;i=before[i])path.push(land[i].id);path.reverse();return {path,cost:spent,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
+  if(x!==first&&contested(x.id))continue;
+  for(const y of ground.next(x)){const h=land[y.i];if(closed[y.i]||!enter(h.owner)||freight&&(contested(y.id)||sieged.has(y.id)))continue;
+   const d=spent+(roads?.has(edgeKey(x.id,y.id))?s.rules.roadCost:s.rules.terrainCost[h.terrain]);if(d<best[y.i]){best[y.i]=d;before[y.i]=x.i;push([d,y])}}
  }return null
 }
 // Read-only access rules used by route(), exposed for route-option planners (P04): whether the
