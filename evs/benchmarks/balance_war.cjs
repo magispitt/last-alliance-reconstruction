@@ -1,7 +1,7 @@
 // One whole war with every side on suggested orders, in Node, for measuring balance. Not part of the game.
 // node balance_war.cjs <1693|3429> <seed> <folder> <minutes> <last month>   Goes on from <folder>/save.json when there is one.
 const fs=require("fs"),path=require("path"),[,,start,seed,dir,mins,END]=process.argv,B=process.env.BR||path.join(__dirname,"../browser"),r={};fs.mkdirSync(dir,{recursive:true});
-for(const n of ["runtime","engine-tactical","engine-campaign","data-ledger","data-opening","data-geography","data-map","data-hydro","data-prices","map_model","strategic_orders","diplomacy_ui","report_text","wotr_scenarios","battle_guide","campaign_command","logistics","campaign_play","suggest_diplomacy","suggest","war_report","chronicle","ending"])new Function("globalThis",fs.readFileSync(path.join(B,n+".js"),"utf8"))(r);
+for(const n of ["runtime","engine-tactical","engine-campaign","data-ledger","data-opening","data-geography","data-map","data-hydro","data-prices","map_model","strategic_orders","diplomacy_ui","report_text","wotr_scenarios","battle_guide","campaign_command","logistics","campaign_play","suggest_diplomacy","suggest","war_report","chronicle","ending"])new Function("globalThis",fs.readFileSync(path.join(B,n+".js"),"utf8").replace("return {render,estimate,unattended};","return {render,estimate,unattended,simulate};"))(r); // simulate: the computer's Lost Battles game, for fights at walls too
 const E=r.EVS,G=r.EVSSuggest,P=r.EVSPlay,S=E.context().S,Wr=r.EVSWars,En=r.EVSEnding,T0=Date.now(),F=n=>path.join(dir,n);
 const L=(...a)=>fs.appendFileSync(F("log.txt"),a.join(" ")+"\n"),out=o=>fs.appendFileSync(F("data.jsonl"),JSON.stringify(o)+"\n");
 if(fs.existsSync(F("done.json")))process.exit(0);
@@ -26,6 +26,7 @@ const strength=x=>{const cs=new Map(w.state.roster.cohorts.map(c=>[c.id,c])),gs=
 const tally={settled:0,desk:0};let near=null;
 function desk(){ // one press; false when nothing on the desk works
  const h=node("div"),bs=w.state.engagements.filter(e=>e.status==="reserved");guide.render(h,w,{battles:bs,activeId:active,contacts:P.waiting(w),location:null});
+ const held=all(h).find(x=>x.tag==="select"&&/held/.test(x.textContent));if(held&&held.value==="")held.value="none";
  const ns=all(h).filter(x=>x.tag==="button"),press=x=>{const was=w;try{x.click();return w!==was}catch(e){L("  desk error:",x.textContent,e.message.slice(0,200));return false}};
  const by=re=>ns.filter(x=>re.test(x.textContent)),quick=[...by(/^Let the computer/),...by(/^Estimate the result/),...by(/ falls back$/),...by(/^Record/),...by(/^Set up/)];if(quick.some(press))return true;
  return by(/^(Send .* back|Let |Lift the siege|Accept the surrender)|slip away$/).map(x=>[strength(x),x]).sort((a,b)=>a[0]-b[0]).some(([,x])=>press(x));
@@ -36,6 +37,7 @@ function fights(){
   for(const c of cs){hexes.add(c.hex);for(const g of c.groups??[])ids.add(g)}
   if(!bs.length){const c=cs[0],x=G.shutter(w,c.hex);if(x){const n=names(),row=G.list(w,n,{all:true}).find(y=>y.kind==="walls"&&y.to===c.hex);if(row){w=G.approve(w,row,n).next;continue}}
    const u=guide.unattended(w,c.hex,true);if(u&&u.next!==w){w=u.next;tally.settled++;L("  fight:",u.text.replace(/\n/g," ").slice(0,300));continue}}
+  if(!bs.length){let x=null;for(const f of [guide.simulate,guide.estimate])if(!x)try{x=f(w,cs[0].hex)}catch(e){L("  not settled:",e.message.slice(0,160))}if(x){w=x.next;tally.walls=(tally.walls??0)+1;L("  fight at walls or by a ruling:",x.text.replace(/\n/g," ").slice(0,300));continue}}
   tally.desk++;if(!desk())return false}
  return false}
 function snap(){const s=w.state,co=new Map(s.roster.cohorts.map(c=>[c.id,c])),men={},lost={},land={},towns={};
@@ -55,7 +57,7 @@ try{for(;;){
  const rows=G.list(w,n,of?{of}:{});if(rows.length){const a=G.approveAll(w,n,rows);w=a.next}
  const t1=Date.now(),ending=En.watcher(w),x=P.run(w,{maxMonths:1,allowShort:true,idleMonth:true,watchFood:true,others:()=>true,pause:(c,met)=>ending(c,met)??G.watcher(w,n)(c,met)});w=x.next;
  L("turn",w.state.turn,x.event.kind,"orders",rows.length,"ms",t1-t0,Date.now()-t1,(x.event.text??"").slice(0,160));
- if(!fights()){L("STOP battle");save();finish({kind:"stuck",why:"battle"});break}
+ if(!fights()){const c=P.waiting(w)[0],by=c&&w.state.groups.filter(g=>g.hex===c.hex).map(g=>[g.id,g.owner,g.command??""]);L("STOP battle",JSON.stringify({c,by,res:w.state.engagements.filter(e=>e.status==="reserved").length}));save();finish({kind:"stuck",why:"battle"});break}
  const e=En.due(w);if(e){finish(e);break}
  if(w.state.turn-lastSnap>=6){lastSnap=w.state.turn;out(snap())}
  still=w.state.turn===was.state.turn?still+1:0;if(still>60){finish({kind:"stuck",why:x.event.kind+": "+(x.event.text??"").slice(0,300)});break}
