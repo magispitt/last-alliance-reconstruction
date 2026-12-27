@@ -14,4 +14,11 @@ for(const [side,foe] of [["Gondor","Mordor"],["Mordor","Gondor"]])t("playing "+s
 t("a place without a name of its own is told by its place, not by its number in the files",()=>{
  const d=start.state.sites.find(d=>d.owner==="Harondor Men"),r={next:start,months:1,monthly:[],event:{kind:"townless",text:"Harondor holds no town and has no ally; its armies try to retake "+d.id+", whatever the odds."},to:"May S.A. 3429"};
  assert.match(d.id,/^la-/);assert.match(root.EVSReport.run(start,r,model),/try to retake Harondor depot 121,46, whatever the odds/)});
+t("while the force gathers at Minas Ithil, none of it goes over the border after a small enemy, but one who comes to the town is met",()=>{
+ const names={army:model.armyName,place:model.placeName},gather=G.list(G.hand(start,["Gondor"],true),names).find(x=>x.kind==="gather"),chases=x=>G.list(x,names).filter(r=>r.faction==="Gondor"&&r.kind==="attack");assert.ok(gather?.ids.length>=5,"the force comes together first");
+ const w=P.run(G.approveAll(G.hand(start,["Gondor"],true),names).next,{idleMonth:true,allowShort:true,maxMonths:1}).next,id="p02c-128,19-1",seen=w.recon.intel.Gondor[id];assert.ok(seen,"Mordor's small army over the border has been seen");
+ assert.deepEqual(chases(w).map(x=>x.title),[]);
+ // The same small army beside the town itself.
+ const at="125,22",owner=w.state.hexes.find(h=>h.id===at).owner,near={...w,state:{...w.state,groups:w.state.groups.map(g=>g.id===id?{...g,hex:at}:g)},recon:{...w.recon,intel:{...w.recon.intel,Gondor:{[id]:{...seen,where:{near:at,within:0,estimate:at}}}}}};assert.equal(owner,"Gondor");
+ assert.equal(chases(near).length,1,"an enemy beside the town is attacked")});
 console.log("PASS first months of 3429: "+n+" checks");
