@@ -462,7 +462,12 @@ function build(w,faction,names,planning=false){
  // An enemy force is not gone after where his armies close enough to help it are together stronger than its own side's there.
  const lured=hex=>{if(!hex)return false; // nothing is known of him now, or he is shut in
   const his=each.filter(f=>!shut.has(f.hex)&&near(f.hex,hex)<=POLICY.reliefHexes);return his.length>1&&power([...all,...friends].filter(a=>near(a.hex,hex)<=POLICY.reliefHexes))<together(s,his).might*POLICY.goOnOdds};
- for(const a of all)if(a.op?.kind==="attack"&&a.op.target.type==="group"&&lured(foes.find(f=>f.ids.includes(a.op.target.id))?.hex)){alone.set(a.id,a.op);a.op=null}
+ // While its force comes together, no part of it near the meeting place goes off by itself after an enemy who is on enemy
+ // land, or far from the towns and depots of its side.
+ const landOf=new Map(s.hexes.map(h=>[h.id,h.owner]));
+ const meeting=[...new Set(all.filter(a=>a.op?.name.startsWith(GATHER)&&a.op.target.id!==a.hex&&s.turn-a.op.createdTurn<=POLICY.stallMonths&&(a.op.createdTurn===s.turn||lately(s,a))).map(a=>a.op.target.id))];
+ const staysPut=(from,hex)=>meeting.some(h=>near(h,from)<=POLICY.supportHexes)&&(rel(s,faction,landOf.get(hex)??faction)==="hostile"||!homes.some(d=>near(d.hex,hex)<=POLICY.campHexes));
+ for(const a of all)if(a.op?.kind==="attack"&&a.op.target.type==="group"&&(hex=>lured(hex)||!!hex&&staysPut(a.hex,hex))(foes.find(f=>f.ids.includes(a.op.target.id))?.hex)){alone.set(a.id,a.op);a.op=null}
  // A town a reported enemy threatens, and who can defend it: those there or on their way, and as many more as it takes. Whoever
  // falls back this month counts where it goes to, not where it was.
  const heads=(a,d)=>{const x=out.find(x=>x.kind==="withdraw"&&x.ids.includes(a.id));return x?near(x.to,d.hex)<=2:near(a.hex,d.hex)<=2||a.op?.target?.id===d.hex};
@@ -485,7 +490,7 @@ function build(w,faction,names,planning=false){
   if(f.might<(st.might+beside(st.hex))*POLICY.odds&&take(st))continue;
   if(f.might<st.might*POLICY.odds&&awaited(st.hex))continue;
   const road=way(s,faction,st.hex,f.hex),fed=!!road&&!st.armies.some(a=>dead.get(a.id)?.target.id===f.first)&&st.armies.every(a=>a.g.stock>=S().demand(s,a.g)*road.route.cost);
-  if(fed&&power([...st.armies,...within(f.hex)])>=f.might*up.k*POLICY.odds&&f.age<=R().POLICY.refreshDays&&!lured(f.hex)){if(engaged)continue;
+  if(fed&&power([...st.armies,...within(f.hex)])>=f.might*up.k*POLICY.odds&&f.age<=R().POLICY.refreshDays&&!lured(f.hex)){if(engaged||staysPut(st.hex,f.hex))continue;
    // An army that has fallen back this month, beaten or because no battle was played, does not turn straight round.
    if(near(f.hex,st.hex)<=2&&st.armies.some(a=>fell.has(a.id)))continue;
    // As many as it takes to win clearly; the others stay with the main force.
@@ -570,7 +575,6 @@ function build(w,faction,names,planning=false){
   if(st.armies.every(a=>a.op?.name.startsWith(REGROUP)&&a.op.target.id!==a.hex&&a.op.target.id===st.armies[0].op.target.id)&&((r=>r?.edges?r.cost:Infinity)(S().route(s,faction,st.hex,st.armies[0].op.target.id)))<=back.cost)continue;
   push({kind:"food",key:"food:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Fall back to food at "+names.place(back.d.hex),why:who(st.armies)+" will run out of food where "+(st.armies.length>1?"they stand":"it stands")+". "+back.cost+" days' march."+HUNGRY})}
  // An army left on the land of a side that has made peace goes home. It needs that side's leave to cross its land.
- const landOf=new Map(s.hexes.map(h=>[h.id,h.owner]));
  for(const st of stacks(free().filter(a=>!a.op||a.op.kind==="attack"))){
   const owner=landOf.get(st.hex);if(!owner||!s.factions.includes(owner)||rel(s,faction,owner)!=="neutral"||s.permissions.some(p=>p.actor===faction&&p.owner===owner&&p.transit))continue;
   const back=homes.filter(d=>d.owner===faction&&safe(d.hex)).sort((a,b)=>near(a.hex,st.hex)-near(b.hex,st.hex)||a.id.localeCompare(b.id)).slice(0,3).map(d=>({d,way:way(s,faction,st.hex,d.hex)})).find(x=>x.way);if(!back)continue;

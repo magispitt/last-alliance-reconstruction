@@ -38,6 +38,6 @@ Claude played the page from March 3429 for 5 to 12 months as Gondor and as Mordo
 - The status line no longer opens with a far-off beaten army nobody plays.
 
 **Still open, not touched here**
-- The suggested orders sent Isildur's army out of Minas Ithil alone, with about 9,000 men or fewer, in three of the four games. In one it met 51,000 of Mordor in May 3429 and Isildur was killed.
+- The suggested orders sent Isildur's army out of Minas Ithil alone, with about 9,000 men or fewer, in three of the four games. In one it met 51,000 of Mordor in May 3429 and Isildur was killed. Fixed since: while a force comes together, the armies near the meeting place no longer go over the border after small enemies by themselves.
 - Arnor went to war in only one of the four games, by March 3430 and against Near Harad. Suggested orders never ask Lindon and Imladris.
 - No war from this start has reached an ending yet.
