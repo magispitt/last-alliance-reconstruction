@@ -500,10 +500,13 @@ const SBG_MOST=200;
   }finally{w=was}
  }
  const draw=seed=>{let t=(seed+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296};
+ // Defenders of a fortress whom the player leads choose for themselves whether to shut the gates. Those who give their own orders have
+ // shut them already if they meant to.
+ const holdout=(world,hex)=>{const P=root.EVSPlay,x=P.gates(world,hex),on=root.EVSSuggest?.handed(world)??[];return !!x&&!P.sallying(world,hex)&&!x.inside.every(g=>on.includes(g.owner))};
  // A fight between sides nobody plays, met while the campaign runs on. Null when it needs the player after all: a siege, a third side, or armies still facing each other after a battle.
  // Small ones are estimated and big ones fought by the computer in Lost Battles. Without estimates, only a meeting with a side that has nobody fit to fight is settled: there is nothing to play.
  function unattended(world,hex,estimates=true){
-  const P=root.EVSPlay,c=P.contacts(world).find(c=>c.hex===hex);if(!c||P.siegeStatus(world,hex)||P.gates(world,hex)&&!P.sallying(world,hex)||P.settledAt(world,c))return null;
+  const P=root.EVSPlay,c=P.contacts(world).find(c=>c.hex===hex);if(!c||P.siegeStatus(world,hex)||holdout(world,hex)||P.settledAt(world,c))return null;
   const was=w;try{w=world;if(lastSkirmish(c))return null;const e=P.encounter(world,hex);if(e.mixed.length)return null;
    const b=P.brief(world,hex,{system:"SBG",muster:true,request:false}),weak=unfit(b);
    if(weak!==null){const r=P.settleEncounter(world,hex,{override:{id:"no-battle"},reason:"Nobody fit to fight",back:weak});return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met, but "+sideName(b.sides.find(x=>x.side===weak).owners)+" had nobody fit to fight. "+moved(world,r.next),plain:true,caught:b.sides.find(x=>x.side===weak).owners}}

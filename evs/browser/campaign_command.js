@@ -208,7 +208,15 @@ function planFed(s,g,o){
  for(let i=1;i<p.length;i++){let c=f.tree.cost(p[i-1],p[i]);if(c+spent>budget)break;spent+=c;segment.push(p[i])}
  return {...f,foodDays,segment,spent,waypoint,legDays,trainHop,problem:segment.length?null:"Movement or carried food exhausted for this month."}
 }
-function eligibleFoot(s,d){let cs=new Map(s.roster.cohorts.map(c=>[c.id,c]));return s.roster.lots.filter(l=>{let c=cs.get(l.cohortId);return l.place==="site:"+d.id&&l.owner===d.owner&&l.status==="inactive"&&!l.package&&c?.domain==="personnel"&&c.kind==="ordinary"&&!c.roleStockId&&["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1))})}
+// Foot soldiers waiting at home, by settlement. The roster of a campaign is frozen, so its lots are gone through once.
+const foot=new WeakMap();
+function footAt(s){
+ const lots=s.roster.lots,known=foot.get(lots);if(known?.cohorts===s.roster.cohorts)return known.at;
+ const cs=new Map(s.roster.cohorts.map(c=>[c.id,c])),at=new Map();
+ for(const l of lots){if(l.status!=="inactive"||l.package||!l.place?.startsWith("site:"))continue;const c=cs.get(l.cohortId);if(c?.domain!=="personnel"||c.kind!=="ordinary"||c.roleStockId||!["HI","LI","AR","PH","LE","HO"].includes(c.code?.slice(1)))continue;const a=at.get(l.place);if(a)a.push(l);else at.set(l.place,[l])}
+ if(Object.isFrozen(lots))foot.set(lots,{cohorts:s.roster.cohorts,at});return at;
+}
+function eligibleFoot(s,d){return (footAt(s).get("site:"+d.id)??[]).filter(l=>l.owner===d.owner)}
 function reserveCapacity(s,d){return Math.max(0,Math.min(d.recruitCap-d.recruited,eligibleFoot(s,d).reduce((n,l)=>n+l.quantity,0)))}
 function mobilization(s,o,d){const lots=eligibleFoot(s,d),days=60*(o.deployment?s.rules.personFood:1),requested=o.deployment?.requests.find(q=>q.id===d.id)?.quantity??o.recruits,cap=Math.max(0,Math.min(requested,d.recruitCap-d.recruited,Math.floor(d.stock/days),lots.reduce((n,l)=>n+l.quantity,0)));return {lots,cap,days,requested}}
 function report(w,id=null){

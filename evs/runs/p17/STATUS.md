@@ -1,6 +1,15 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83u** — `evs/releases/EVS-v83u-offline.zip`
+**Current release: v83v** — `evs/releases/EVS-v83v-offline.zip`
+- sha256 `0b06586de9a71a1725c3d4c5b84d3cbbe40f0eedf79360b7135ecfa6bb0a1c05`
+- built from 7a02be5
+- Continue no longer fails when a people loses its last town while its armies still have orders.
+- A refused ally is less likely to say yes when asked again. Each refusal halves the chance, it recovers over a year, and at once when an enemy army enters its land. The Diplomacy tab shows the chance before you ask.
+- Suggested orders, every faction: outmatched armies join the main force, captured depots close together are defended by one army, as many gather for an attack as can be fed there, and besiegers leave before a stronger relief arrives.
+- Late months of long wars are faster.
+- The start of S.A. 3429 is in the files but hidden.
+
+**Previous release: v83u** — `evs/releases/EVS-v83u-offline.zip`
 - sha256 `d75e4337b3b0bb1acdef2c26382a9545a746d1d902f58996f2da4e7d4488e1dd`
 - built from a5c00ca
 - Two more dead ends late in long wars are gone. Riders who came home without their mounts stay out of battle, and a small band captured whole no longer keeps the armies beside it from falling back.

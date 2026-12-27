@@ -47,6 +47,36 @@ api={
 
 return api;
 })();
+globalThis.EVSModules["start_3429.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// The war of the Last Alliance, S.A. 3429: what belongs to this starting point and not to the game. Its land, peoples,
+// armies and first relations are worked out in evs/la3429; its reports are in evs/runs/la3429. Hidden from the player
+// until it plays through.
+api={
+ year:3429,hidden:true,
+ title:"War of the Last Alliance",age:"Second Age",
+ intro:"It is March, S.A. 3429. Sauron has come back to Mordor and is about to strike at Gondor. Isildur holds Minas Ithil and Anárion holds Minas Anor. Elendil rules Arnor in the north, and no alliance with Gil-galad has been made yet.",
+ // The 1693 tables give the prices of its troops, and lists the peoples and how many they are.
+ books:{...globalThis.EVSModules["start_1693.cjs"].books,lists:"la3429/armies.json"},
+ openings:[{id:"la3429-v1",data:"la3429/opening.json",label:"March 3429, before the attack on Minas Ithil"}],
+ ending:{
+  enemy:"Mordor",tower:"home-28",kingdoms:["Gondor","Arnor"],elves:["Lindon","Imladris","Lórinand","Greenwood"],words:{enemy:"Sauron",west:"the west"},
+  // The peoples of the Last Alliance, and Gondor's sworn allies in the mountains.
+  west:new Set(["Gondor","Arnor","Lindon","Imladris","Lórinand","Greenwood","Khazad-dûm","Men of the Mountains"]),
+  // Canon, from The Tale of Years (The Lord of the Rings, Appendix B).
+  canon:{3429:"Sauron attacks Gondor, takes Minas Ithil and burns the White Tree. Isildur escapes to Elendil in the north. Anárion holds Minas Anor and Osgiliath.",3430:"The Last Alliance of Elves and Men is made.",3431:"Gil-galad and Elendil march east to Imladris.",3434:"The host of the Alliance crosses the Misty Mountains. Sauron is beaten on Dagorlad, and the siege of Barad-dûr begins.",3440:"Anárion is slain.",3441:"Elendil and Gil-galad overthrow Sauron and perish. Isildur takes the One Ring. The Second Age ends."},
+  canonEnd:3441,
+  source:"Canon follows The Tale of Years in The Lord of the Rings.",
+  kinds:{
+   "tower-falls":{title:"Barad-dûr has fallen",now:when=>"Sauron lost the Dark Tower in "+when+", and he has no army left that could take it back.",canon:gap=>gap?"In canon this came in 3441, "+gap+".":"In canon it came in the same year."},
+   "kingdoms-fall":{title:"Sauron has conquered Gondor and Arnor",now:when=>"The kingdoms of Elendil have held no town since "+when+", and the Elves have been driven back to their own lands.",canon:()=>"In canon both kingdoms held out, and the Alliance overthrew Sauron in 3441."},
+   "dies-down":{title:"The war has died down",now:when=>"Sauron and the west last fought in "+when+". Both still stand.",canon:()=>"In canon the war went on until Sauron was overthrown in 3441."}}}
+};
+
+return api;
+})();
 globalThis.EVSModules["starts.cjs"] = (function(){
 "use strict";
 let api;
@@ -55,10 +85,11 @@ let api;
 // of the page, its books (peoples, troops, prices), its openings, the sides of the war, how it can end and what canon
 // says of it. Nothing here is saved.
 // A new war is its file, a line in STARTS and one in peoples.cjs for each new people. Its opening is a data file with the
-// land, towns, armies and first relations (opening_data.cjs); the 1693 openings are older and each has a module. The
-// browser gets a module from static_link.cjs and a data file from build_browser.cjs. A start with hidden:true loads and
-// plays, but is not offered to the player.
-const STARTS=[globalThis.EVSModules["start_1693.cjs"]];
+// land, towns, armies and first relations (opening_data.cjs), and its army lists are plain numbers in the file that
+// books.lists names (ledger_data.cjs); the 1693 openings are older and each has a module. The browser gets a module from
+// static_link.cjs and a data file from build_browser.cjs. A start with hidden:true loads and plays, but is not offered
+// to the player.
+const STARTS=[globalThis.EVSModules["start_1693.cjs"],globalThis.EVSModules["start_3429.cjs"]];
 // The starting point of a campaign is the one whose year its calendar begins in; one without a calendar is of 1693. Null
 // for a year that has none.
 function of(s){const c=s.genesis.calendarStart;return c?STARTS.find(x=>x.year===c.year&&(x.era??"S.A.")===(c.era??"S.A."))??null:STARTS[0]}
@@ -138,6 +169,19 @@ api={
  "Old Forest":{is:["Independent","Protect forest and local inhabitants; no expedition presumed","Forest destruction","Local protectors","Threat to woods"]},
  "Beyond mapped Middle-earth":{is:["Independent","Pursue individual interests outside mapped theatre","Uncertain","Case-specific","Exceptional encounter"]},
  "Harad trade network":{is:["Independent","Preserve local trade or asset availability","Disrupted trade","Beneficial trading partners","Disruption"]},
+ // S.A. 3429, the Last Alliance; the peoples both wars know stand above.
+ "Gondor":{is:["Good","Hold the south against Mordor","Mordor at its border","Arnor, faithful Númenóreans, Elves","Sauron's assaults"],colour:"Mainland Numenoreans"},
+ "Arnor":{is:["Good","Guard the north and the bond with Gondor","Loss of the southern kingdom","Gondor, Lindon, Imladris","Sauron's return"],colour:"Native Eriador Men"},
+ "Imladris":{is:["Good","Keep the valley as a refuge of the Eldar","Siege of the valley","Lindon, Arnor","Attack on Elven lands"],colour:"Eregion"},
+ "Umbar":{is:["Evil-leaning","Sea power and revenge on the Faithful","Subordination to Gondor","Sauron, the King's Men","Elendil's kingdoms"],colour:"#6d5576"},
+ "Dunlendings":{is:["Evil-leaning","Defend or recover ancestral lands","Númenórean encroachment","Opponents of encroachment","Displacement or exploitation"],men:true,colour:"Men of Minhiriath and Enedwaith"},
+ "Men of the Mountains":{is:["Neutral","Keep their valleys","War between Gondor and Mordor","Whoever is stronger","Service under oath"],men:true,colour:"White Mountains and Calenardhon"},
+ "Hill-men of the North":{is:["Neutral","Local independence","Outside control","Opportunistic partners","Territorial intrusion"],men:true,name:"Hill-men",colour:"#a08f86"},
+ "Drúedain":{is:["Independent","Protect homes and community","Displacement","Trusted local allies","Threat to refuge"],men:true,colour:"Druedain"},
+ "Men of the Vales of Anduin":{is:["Good-leaning","Independence and regional security","Foreign domination","Elves and Dwarves nearby","Raids"],men:true,name:"Vales of Anduin",colour:"#9ccf9a"},
+ "Northmen of Rhovanion":{is:["Good-leaning","Independence and regional security","Foreign domination","Defenders of autonomy","Raids"],men:true,name:"Rhovanion",colour:"Northmen"},
+ "Mountain Orcs":{is:["Evil-leaning","Expansion, plunder, survival","Dwarven retaliation","Mordor when useful","Regional conflict"],colour:"Northern Orcs"},
+ "Entwives":{is:["Independent","Preserve gardens","Destruction of cultivated land","Local protectors","Threat to gardens"],colour:"Entwives of the gardens and Dagorlad"},
  "Men of Minhiriath and Enedwaith":{men:true,name:"Minhiriath / Enedwaith"},
  "Native Men of the Southern Westlands":{men:true,name:"Southern Westlands"},
  "Druedain":{men:true,name:"Drúedain"},
@@ -1336,6 +1380,92 @@ api={spare,lightly,create,validate,partition,place,surrender,registerDraft,activ
 
 return api;
 })();
+globalThis.EVSModules["ledger_data.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// A war's army lists as plain numbers. A starting point names the file in books.lists, next to the 1693 ledger and price
+// tables, and this builds the ledger and prices the game reads. Without lists the 1693 ledger stands untouched.
+// The file holds:
+//   peoples     [{people:"Gondor", troops:{"num":35000}, engines:{"avenger":300}, heroes:["Elrond", {...}]}], or
+//               [{people:"Mordor", as1693:true}]   the 1693 list as it is; as1693:["one","other"] joins 1693 peoples under
+//               a new name, and heroes, if given, take the place of the named heroes of 1693
+//   troops      soldiers by troop id, with their captains, banner bearers and musicians in the number, not on top of it.
+//               A rider has one horse. A troop id has to be in the 1693 ledger; its role, name, prices and share of
+//               officers come from the largest 1693 army that has it.
+//               Its grade comes from the opening's grades rule (troop_grades.cjs)
+//   engines     engines by id; their crews are extra people (evs_tactical_manifest.cjs has the crew of each)
+//   heroes      a name, or {name, count, general, note, like, SBG, WotR}. general is a Lost Battles code such as "IC". A
+//               hero the price tables do not have is priced like one they have, or by SBG and WotR {profile, points, options}
+const T=globalThis.EVSModules["evs_tactical_manifest.cjs"],MOUNTED=["HC","LC","CA"],VALUE={B:18,I:12,A:6};
+const ok=(v,m)=>{if(!v)throw Error("Army lists: "+m)},sum=(a,f=x=>x)=>a.reduce((n,x)=>n+f(x),0),copy=x=>JSON.parse(JSON.stringify(x));
+const counts=x=>Object.entries(x??{}).map(([id,n])=>{ok(Number.isSafeInteger(n)&&n>0,id+" has to be a whole number above nothing");return [id,n]});
+const largest=(ledger,has,size)=>ledger.factions.filter(has).sort((a,b)=>size(b)-size(a))[0];
+// The price lines of a 1693 people's troop or hero, for another people and so many times as many.
+const priced=(refs,from,pools,name,share)=>refs.filter(r=>!r.independent&&r.faction===from&&pools.includes(r.pool)).map(r=>({...r,faction:name,maxItems:Math.max(1,Math.ceil(r.maxItems*share))}));
+const plain=heroes=>(heroes??[]).map(h=>typeof h==="string"?{name:h}:h);
+function heroes(ledger,refs,entry,row){
+ const list=[],prices=[],{people:name}=entry;
+ for(const h of plain(entry.heroes)){
+  const id="named:"+h.name,quantity=h.count??1,known="named:"+(h.like??h.name),like=ledger.factions.find(f=>f.heroes.some(x=>x.id===known));ok(like||h.SBG&&h.WotR,name+": no prices for "+h.name);
+  list.push({row:++row,pool:id,role:h.name,id,host:"",unit:"hero",quantity});
+  if(like)prices.push(...priced(refs,like.faction,[known],name,quantity).map(r=>({...r,pool:id,...(r.role?{role:h.name}:{})})));
+  else for(const system of ["SBG","WotR"])prices.push({table:system,system,faction:name,pool:id,profile:h[system].profile,options:h[system].options??"",unit:"hero",maxItems:quantity,points:h[system].points,priced:true,notes:h[system].notes??"",...(system==="SBG"?{role:h.name,dimensions:{personnel:1,creature:0,hardware:0}}:{host:"",size:1,primaryDomain:"personnel"})});
+ }
+ return {list,prices};
+}
+// A people of plain numbers.
+function people(ledger,refs,entry){
+ const {people:name}=entry,out={faction:name,sourceGroups:{},nativeAssets:[],specialAssets:[],heroes:[],attachments:[],groups:{},remainderPeople:[]},prices=[];let row=0;
+ for(const [id,n] of counts(entry.troops)){
+  const like=largest(ledger,f=>f.sourceGroups[id],f=>f.sourceGroups[id].quantity);ok(like,name+": no troop type "+id);
+  const g=like.sourceGroups[id],rows=new Set(g.sourceRows.map(r=>r.row??"remainder "+r.remainderRow)),officers=like.attachments.filter(a=>rows.has(a.source?a.source+" "+a.row:a.row)).map(a=>({...a,pool:a.pool??a.id})),sourceRows=[];let left=n;
+  for(const a of officers){const quantity=Math.round(a.quantity*n/g.quantity);if(!quantity)continue;ok((left-=quantity)>=0,name+": too few "+id+" for their officers");
+   out.attachments.push({row:++row,pool:a.pool,role:a.role,id,host:"",unit:"personnel",quantity});sourceRows.push({row,quantity})}
+  if(left)sourceRows.push({row:++row,quantity:left});
+  out.sourceGroups[id]={id,role:g.role,quantity:n,sourceRows,quality:{A:n}};out.groups["A"+g.role]=(out.groups["A"+g.role]??0)+n;
+  // A troop whose prices all stand under another id in a table (the Dunlending riders) gets them under its own.
+  const mine=priced(refs,like.faction,[...new Set([id,...officers.map(a=>a.pool)])],name,n/g.quantity),own=new Set(mine.filter(r=>r.pool===id).map(r=>r.system));
+  prices.push(...mine.map(r=>own.has(r.system)?r:{...r,pool:id}));
+ }
+ for(const [id,quantity] of counts(entry.engines)){
+  const has=f=>f.specialAssets.find(a=>a.id===id&&a.unit==="engine"),like=largest(ledger,has,f=>has(f).quantity);ok(like,name+": no engine "+id);
+  out.specialAssets.push({...has(like),row:++row,quantity});prices.push(...priced(refs,like.faction,[id],name,quantity/has(like).quantity));
+ }
+ const h=heroes(ledger,refs,entry,row);out.heroes=h.list;prices.push(...h.prices);
+ const ordinary=sum(Object.values(out.sourceGroups),g=>g.quantity),riders=sum(Object.values(out.sourceGroups).filter(g=>MOUNTED.includes(g.role)),g=>g.quantity),engines=sum(out.specialAssets,a=>a.quantity),crews=sum(out.specialAssets,a=>a.quantity*T.crewPer[a.id]),named=sum(out.heroes,x=>x.quantity);
+ ok(ordinary,name+" has no soldiers");
+ out.audit={...Object.fromEntries(Object.keys(ledger.auditSum).map(k=>[k,0])),grossPeople:ordinary+crews+named,ordinaryPeople:ordinary,namedHeroesAndChampions:named,otherPersonnelResidual:crews,grossAnimals:riders,mountedRiderSlots:riders,engines,grossEngines:engines};
+ return {people:out,prices};
+}
+// A people of the 1693 ledger, or several joined, with its own heroes if the file names them.
+function kept(ledger,refs,entry){
+ const names=entry.as1693===true?[entry.people]:entry.as1693,from=names.map(n=>ledger.factions.find(f=>f.faction===n));ok(from.every(Boolean)&&!entry.troops&&!entry.engines,"no 1693 list for "+entry.people);
+ const prices=refs.filter(r=>!r.independent&&names.includes(r.faction));if(entry.as1693===true&&!entry.heroes)return {people:from[0],prices,same:true};
+ const out={faction:entry.people,sourceGroups:{},audit:{},groups:{}},total=(a,b)=>{for(const [k,n] of Object.entries(b))a[k]=(a[k]??0)+n;return a};
+ for(const k of ["nativeAssets","specialAssets","heroes","attachments","remainderPeople"])out[k]=from.flatMap(f=>copy(f[k]));
+ for(const f of from){total(out.audit,f.audit);total(out.groups,f.groups);for(const g of Object.values(f.sourceGroups)){const o=out.sourceGroups[g.id];if(!o){out.sourceGroups[g.id]=copy(g);continue}
+  ok(o.role===g.role,"unlike "+g.id);o.quantity+=g.quantity;o.sourceRows.push(...copy(g.sourceRows));total(o.quality,g.quality)}}
+ if(!entry.heroes)return {people:out,prices:prices.map(r=>({...r,faction:entry.people}))};
+ const old=out.heroes.filter(h=>h.id.startsWith("named:")),h=heroes(ledger,refs,entry,100000),more=sum(h.list,x=>x.quantity)-sum(old,x=>x.quantity);
+ out.heroes=[...out.heroes.filter(x=>!old.includes(x)),...h.list];out.audit.namedHeroesAndChampions+=more;out.audit.grossPeople+=more;
+ return {people:out,prices:[...prices.filter(r=>!old.some(x=>x.pool===r.pool)).map(r=>({...r,faction:entry.people})),...h.prices]};
+}
+function make(ledger,refs,lists){
+ const factions=[],prices=[],line={},generals=copy(ledger.generals);ok(lists.peoples?.length,"no peoples");
+ for(const r of refs)line[r.table]=Math.max(line[r.table]??0,r.line);
+ for(const entry of lists.peoples){
+  ok(!factions.some(f=>f.faction===entry.people),entry.people+" is listed twice");
+  const x=(entry.as1693?kept:people)(ledger,refs,entry);factions.push(x.people);for(const r of x.prices)prices.push(x.same?r:{...r,line:++line[r.table]});
+  for(const h of plain(entry.heroes))if(h.general){ok(VALUE[h.general[0]],h.name+": unknown general "+h.general);ok(!generals.some(g=>g[0]===h.name),h.name+" is a general already");generals.push([h.name,h.general,VALUE[h.general[0]],h.note??""])}
+ }
+ // The creatures of single regions belong to 1693 until a war's own file can place them.
+ return {ledger:{...ledger,generals,factions,independent:[],auditSum:Object.fromEntries(Object.keys(ledger.auditSum).map(k=>[k,sum(factions,f=>f.audit[k]??0)]))},refs:prices};
+}
+api={make};
+
+return api;
+})();
 globalThis.EVSModules["diplomacy.cjs"] = (function(){
 "use strict";
 let api;
@@ -1361,7 +1491,7 @@ function terms(s,a,b){
 // Whether a people has submitted to another and still keeps to it.
 function submitted(s,a,b){return !!s.peaceTerms&&political(s,a,b)!=="hostile"&&view(s).agreements.some(x=>x.status==="active"&&x.submission&&x.a===a&&x.b===b)}
 function view(s){
- const score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];
+ const first=new Map((s.genesis.goodwill??[]).map(x=>[pair(x.a,x.b),x.value])),score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];
  for(const e of s.events){
   if(e.kind==="relation")score.set(pair(e.a,e.b),e.relation==="hostile"?-2:e.relation==="allied"?2:0);
   if(e.kind!=="diplomacy")continue;
@@ -1369,7 +1499,7 @@ function view(s){
   else if(e.action==="end"){let a=agreements.get(e.agreement);if(a){a.status=e.breach?"breached":"ended";a.endedTurn=e.turn;score.set(pair(a.a,a.b),e.result.attitudeAfter)}}
   else if(e.action==="incident"){score.set(pair(e.a,e.b),e.result.attitudeAfter);notes.push(e)}
  }
- return {agreements:[...agreements.values()].map(a=>({...a,reviewDue:a.status==="active"&&a.expires!==null&&s.turn>=a.expires})),attempts,notes,attitude:(a,b)=>a===b?2:score.get(pair(a,b))??({hostile:-2,allied:2,neutral:0})[political(s,a,b)]}
+ return {agreements:[...agreements.values()].map(a=>({...a,reviewDue:a.status==="active"&&a.expires!==null&&s.turn>=a.expires})),attempts,notes,attitude:(a,b)=>a===b?2:score.get(pair(a,b))??first.get(pair(a,b))??({hostile:-2,allied:2,neutral:0})[political(s,a,b)]}
 }
 // An ally asked again to join the same war after a refusal (owner's rule, 2026-12-25; gameplay numbers, not history).
 // Each refusal halves the chance of a yes, and the penalty fades evenly over a year. An army of the enemy that has
@@ -1614,7 +1744,10 @@ function combatReady(s,g){return groupLots(s,g.id).some(l=>{let c=C(s,l.cohortId
 const fighters=(s,g)=>sum(groupLots(s,g.id).filter(l=>{const c=C(s,l.cohortId);return l.status==="ready"&&(c.kind==="ordinary"||!!c.roleStockId)}),l=>l.quantity);
 function calendar(s){let x=s.genesis.calendarStart;if(!x)return null;let n=x.month-1+s.turn;return {year:x.year+Math.floor(n/12),month:n%12+1,era:x.era??"S.A."}}
 // Armies of one people alone in a hex are never in contact, so only shared hexes are looked at closely.
-function contacts(s){const owner=new Map(),shared=new Set();for(const g of s.groups){const o=owner.get(g.hex);if(o===undefined)owner.set(g.hex,g.owner);else if(o!==g.owner)shared.add(g.hex)}if(!shared.size)return [];
+const met=recent(RECENT_STATES);
+// Kept for states whose last order is complete; within an order armies still move.
+function contacts(s){if(replaying||!journalMeta.has(s.events))return contactsNow(s);let k=met.get(s.groups);if(!k||k.roster!==s.roster||k.relations!==s.relations)met.set(s.groups,k={roster:s.roster,relations:s.relations,list:contactsNow(s)});return k.list.map(c=>({hex:c.hex,groups:c.groups.slice()}))}
+function contactsNow(s){const owner=new Map(),shared=new Set();for(const g of s.groups){const o=owner.get(g.hex);if(o===undefined)owner.set(g.hex,g.owner);else if(o!==g.owner)shared.add(g.hex)}if(!shared.size)return [];
  let by=new Map();for(let g of s.groups.filter(g=>shared.has(g.hex)&&present(s,g))){let a=by.get(g.hex)??[];a.push(g);by.set(g.hex,a)}return [...by].flatMap(([hex,gs])=>gs.some(g=>gs.some(h=>hostile(s,g.owner,h.owner)))?[{hex,groups:gs.map(g=>g.id)}]:[])}
 // Who holds a prisoner: the recorded custodian, or the other side of the battle when custody was left open.
 function captors(s,l){return l.custodian!=="unknown"?[l.custodian]:(s.roster.battles.find(b=>b.id===l.battleId)?.sides??[]).filter(x=>!x.includes(l.owner)).flat()}
@@ -2290,18 +2423,19 @@ function applyOrder(s,ledger,refs,e){
 // destinations, not through routes. Freight uses explicit supply rights.
 function route(s,actor,from,to,{freight=false}={}){
  validate(s);ok(s.factions.includes(actor)&&H(s,from)&&H(s,to),"unknown route endpoints");
- let hexIndex=ix(s.hexes),edgeKey=(a,b)=>[a,b].sort().join("|"),blocked=new Set(s.blocked.map(a=>edgeKey(...a))),roads=new Set(s.roads.map(a=>edgeKey(...a))),distances=new Map([[from,0]]),prev=new Map(),marked=blocked.size+roads.size>0,heap=[[0,from]],closed=new Set(),deltas=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+ // Blocked edges and impassable land are left out of the ground's neighbours already.
+ const ground=groundOf(s),land=s.hexes,size=land.length,best=new Float64Array(size).fill(Infinity),before=new Int32Array(size).fill(-1),closed=new Uint8Array(size),edgeKey=(a,b)=>[a,b].sort().join("|"),roads=s.roads.length?new Set(s.roads.map(a=>edgeKey(...a))):null,first=ground.at.get(from),heap=[[0,first]];best[first.i]=0;
  function push(x){heap.push(x);let i=heap.length-1;while(i){let p=(i-1)>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p;heap[i]=x}}
  function pop(){let a=heap[0],x=heap.pop();if(heap.length){let i=0;heap[0]=x;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=x[0])break;heap[i]=heap[j];i=j;heap[i]=x}}return a}
  // Rights depend on a hex's owner alone, and nothing moves during the search, so both are worked out once for it.
  const perOwner=f=>{const known=new Map();return o=>{let v=known.get(o);if(v===undefined){v=f(o);known.set(o,v)}return v}},foe=perOwner(o=>hostile(s,actor,o)),enter=perOwner(o=>access(s,actor,{owner:o},freight));
  const held=new Map(),standing=(id,x)=>{const a=held.get(id);if(a)a.push(x);else held.set(id,[x])};for(const g of s.groups)if(foe(g.owner))standing(g.hex,()=>present(s,g));for(const d of s.sites)if(foe(d.owner))standing(d.hex,()=>d.fort||defended(s,d));
- const contested=id=>!!held.get(id)?.some(f=>f());
- while(heap.length){let [cost,id]=pop();if(closed.has(id))continue;closed.add(id);if(id===to){let path=[id];while(path[0]!==from)path.unshift(prev.get(path[0]));return {path,cost,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
-  if(id!==from&&contested(id))continue;let h=hexIndex.get(id);
-  for(let [dq,dr] of deltas){let n=hexIndex.get(hexId(h.q+dq,h.r+dr));if(!n||closed.has(n.id)||!enter(n.owner)||freight&&(contested(n.id)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===n.id)))continue;
-   if(s.rules.terrainCost[h.terrain]===null||s.rules.terrainCost[n.terrain]===null)continue;let k=marked?edgeKey(id,n.id):null;if(marked&&blocked.has(k))continue;let w=marked&&roads.has(k)?s.rules.roadCost:s.rules.terrainCost[n.terrain],d=cost+w;if(d<(distances.get(n.id)??Infinity)){distances.set(n.id,d);prev.set(n.id,id);push([d,n.id])}
-  }
+ const contested=id=>!!held.get(id)?.some(f=>f()),sieged=freight?new Set(s.sieges.filter(z=>z.status==="active").map(z=>D(s,z.site).hex)):null;
+ while(heap.length){const [spent,x]=pop();if(closed[x.i])continue;closed[x.i]=1;
+  if(x.id===to){const path=[];for(let i=x.i;i>=0;i=before[i])path.push(land[i].id);path.reverse();return {path,cost:spent,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
+  if(x!==first&&contested(x.id))continue;
+  for(const y of ground.next(x)){const h=land[y.i];if(closed[y.i]||!enter(h.owner)||freight&&(contested(y.id)||sieged.has(y.id)))continue;
+   const d=spent+(roads?.has(edgeKey(x.id,y.id))?s.rules.roadCost:s.rules.terrainCost[h.terrain]);if(d<best[y.i]){best[y.i]=d;before[y.i]=x.i;push([d,y])}}
  }return null
 }
 // Read-only access rules used by route(), exposed for route-option planners (P04): whether the
@@ -2356,6 +2490,7 @@ let api;
 // An opening made from data alone. A starting point lists it as {id, data:"file.json", label}; nothing about it is code.
 // The file holds:
 //   assumption, calendarStart {year,month,era}, rules, relations, permissions, releaseTurn   as strategic_campaign.cjs takes them
+//   goodwill    [{a, b, value}]: neutrals who start as friends (+1, +2) or not (-1, -2); every other pair starts at 0
 //   grades      the rule for troop grades (troop_grades.cjs)
 //   slotCap     the most people, animals and engines in one army
 //   land        {map, regions, picks}: the shared hex map and a file that gives each land hex a region and a holder
@@ -2383,13 +2518,19 @@ function land(source,{map,regions,picks={}}){
   const n=of[i],drawn=cells.terrains[t],terrain=drawn!=="review"?drawn:n?cells.terrains[shown]:"water",grade=cells.mountainGrades[x.at(-1)];ok(!n||!sea.includes(terrain),"land in the sea at "+S.hexId(q,r));
   return {id:S.hexId(q,r),q,r,terrain,owner:n?holder[n-1]:null,...(n?{region:d.regions[n-1].id}:{}),...(grade?{mountainGrade:grade}:{})}})};
 }
+// Goodwill before the first month. War and alliance bring their own, so only neutrals can have it.
+function friends(D,factions){
+ const same=(x,y)=>x.a===y.a&&x.b===y.b||x.a===y.b&&x.b===y.a,all=D.goodwill??[];
+ for(const [i,x] of all.entries())ok(x.a!==x.b&&factions.includes(x.a)&&factions.includes(x.b)&&[-2,-1,1,2].includes(x.value)&&!all.slice(0,i).some(y=>same(x,y))&&!D.relations.some(r=>r.kind!=="neutral"&&same(x,r)),"bad goodwill between "+x.a+" and "+x.b);
+ return all.length?{goodwill:all}:{};
+}
 // Who stands where: every cohort of the roster shared out over the armies that hold its troop type.
 function deployment(cohorts,armies,rest){
  const refs=[],parts=armies.map(()=>[]),reserves=new Map(),used=new Set(),place=(c,list)=>{refs.push([c.id,c.faction,c.quantity]);for(const [to,n] of list)if(n)to.push([refs.length-1,n]);used.add(c.id)};
  for(const f of new Set(cohorts.filter(c=>!c.conditional).map(c=>c.faction))){
   const mine=cohorts.filter(c=>c.faction===f&&!c.conditional),at=armies.map((a,i)=>[a,parts[i]]).filter(([a])=>a.owner===f);
   for(const id of new Set(at.flatMap(([a])=>Object.keys(a.troops)))){
-   const own=mine.filter(c=>(c.mountProfile??c.profile)===id),here=at.filter(([a])=>a.troops[id]),want=here.map(([a])=>a.troops[id]);
+   const own=mine.filter(c=>(c.mountProfile??c.profile)===id||id==="mum"&&c.profile==="mumcrew"),here=at.filter(([a])=>a.troops[id]),want=here.map(([a])=>a.troops[id]);
    const men=own.filter(c=>["ordinary","embedded","magic","hero"].includes(c.kind)).sort((a,b)=>a.quantity-b.quantity),things=own.filter(c=>c.domain!=="personnel"&&c.kind!=="pairedMount"),main=men.length?men:things,have=sum(main,c=>c.quantity);
    ok(have,f+" has no "+id);ok(sum(want)===have,f+" has "+have+" "+id+", but its armies hold "+sum(want));
    const room=[...want];for(const c of main)place(c,shares(c.quantity,room).map((n,i)=>{room[i]-=n;return [here[i][1],n]}));
@@ -2410,8 +2551,10 @@ function make(ledger,source,{id,data}){
  const {refs,parts,reserves}=deployment(cohorts,D.armies,f=>D.towns.find(t=>t.owner===f)?.id),rules=D.rules??{},food={personnel:rules.personFood??1,creature:rules.creatureFood??2,hardware:rules.hardwareFood??0};
  const all=D.armies.map((a,i)=>{const slots=sum(parts[i],p=>p[1]),dailySP=sum(parts[i],([r,n])=>n*food[by.get(refs[r][0]).domain]);ok(slots,a.id+" is empty");ok(a.garrison||slots<=D.slotCap,a.id+" holds "+slots+", more than "+D.slotCap);return {...a,parts:parts[i],slots,dailySP}}),armies=all.filter(a=>!a.garrison);
  const sites=D.towns.map(({id,name,owner,hex,fort=0,production=0,stock,capacity})=>{stock??=DAYS*sum(all.filter(a=>a.hex===hex),a=>a.dailySP);return {id,...(name?{name}:{}),owner,hex,fort,production,stock,capacity:capacity??stock+production,recruitCap:sum(reserves.filter(r=>r.site===id),r=>sum(r.parts,p=>p[1]))}});
- return {assumption:D.assumption,openingVersion:id,calendarStart:D.calendarStart,rules,hexes:ground.hexes,blocked:ground.blocked,sites,
-  factions:[...new Set([...ground.hexes.map(h=>h.owner),...cohorts.map(c=>c.faction),...D.relations.flatMap(r=>[r.a,r.b])])].filter(Boolean),relations:D.relations,permissions:D.permissions??[],releaseTurn:D.releaseTurn??{},
+ const factions=[...new Set([...ground.hexes.map(h=>h.owner),...cohorts.map(c=>c.faction),...D.relations.flatMap(r=>[r.a,r.b])])].filter(Boolean);
+ // An opening on the shared map is drawn with its rivers and names.
+ return {assumption:D.assumption,openingVersion:id,calendarStart:D.calendarStart,...(D.land?{geographyRevision:"v42-restored-v64a"}:{}),rules,hexes:ground.hexes,blocked:ground.blocked,sites,
+  factions,...friends(D,factions),relations:D.relations,permissions:D.permissions??[],releaseTurn:D.releaseTurn??{},
   roster:{...roster,openingDeployment:{refs,groups:armies.map(({id,owner,parts})=>({id,owner,parts})),fixed:all.filter(a=>a.garrison).map(a=>({site:towns.get(a.hex).id,owner:a.owner,parts:a.parts})),reserves}},
   p02e:{slotCap:D.slotCap,groups:armies.map(({id,owner,hex,slots,dailySP})=>({id,owner,hex,stock:DAYS*dailySP,capacity:DAYS*dailySP,slots,dailySP})),accounts:sites.filter(d=>d.production).map(d=>({site:d.id,owner:d.owner,monthlySP:d.production,firstIssueDebitSP:0}))}};
 }

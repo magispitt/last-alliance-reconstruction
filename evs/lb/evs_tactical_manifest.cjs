@@ -169,5 +169,5 @@ function disposition(state){
  ok(state.ended&&state.evsTactical,"completed adapted battle required");let m=state.evsTactical;
  return {assignments:m.assignments.map(a=>({...clone(a),tacticalStatus:a.target?(a.mode==="general"?state.generals.find(g=>g.id===a.target)?.status:state.units.find(u=>u.id===a.target)?.status)??null:null,assetFate:"unassessed",supportUsed:m.supports.filter(s=>s.allocationId===a.id).reduce((n,s)=>n+s.used,0)})),audit:clone(m.audit),pendingHandoffs:m.assignments.filter(a=>["encounter","siege"].includes(a.mode)).map(a=>clone(a)),note:"No deaths, injuries, crew losses, mount losses or campaign availability inferred."};
 }
-module.exports={catalog,effects,budget,prepare,disposition};
+module.exports={crewPer,catalog,effects,budget,prepare,disposition};
 if(require.main===module){const fs=require("node:fs"),ledger=require("../reference/v47a_lb_reconstruction.json");if(!process.argv[2])process.stdout.write(JSON.stringify(catalog(ledger),null,2)+"\n");else{let x=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));process.stdout.write(JSON.stringify(prepare(ledger,x.config,x.request),null,2)+"\n")}}

@@ -20,7 +20,7 @@ function terms(s,a,b){
 // Whether a people has submitted to another and still keeps to it.
 function submitted(s,a,b){return !!s.peaceTerms&&political(s,a,b)!=="hostile"&&view(s).agreements.some(x=>x.status==="active"&&x.submission&&x.a===a&&x.b===b)}
 function view(s){
- const score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];
+ const first=new Map((s.genesis.goodwill??[]).map(x=>[pair(x.a,x.b),x.value])),score=new Map(),agreements=new Map(),attempts=new Map(),notes=[];
  for(const e of s.events){
   if(e.kind==="relation")score.set(pair(e.a,e.b),e.relation==="hostile"?-2:e.relation==="allied"?2:0);
   if(e.kind!=="diplomacy")continue;
@@ -28,7 +28,7 @@ function view(s){
   else if(e.action==="end"){let a=agreements.get(e.agreement);if(a){a.status=e.breach?"breached":"ended";a.endedTurn=e.turn;score.set(pair(a.a,a.b),e.result.attitudeAfter)}}
   else if(e.action==="incident"){score.set(pair(e.a,e.b),e.result.attitudeAfter);notes.push(e)}
  }
- return {agreements:[...agreements.values()].map(a=>({...a,reviewDue:a.status==="active"&&a.expires!==null&&s.turn>=a.expires})),attempts,notes,attitude:(a,b)=>a===b?2:score.get(pair(a,b))??({hostile:-2,allied:2,neutral:0})[political(s,a,b)]}
+ return {agreements:[...agreements.values()].map(a=>({...a,reviewDue:a.status==="active"&&a.expires!==null&&s.turn>=a.expires})),attempts,notes,attitude:(a,b)=>a===b?2:score.get(pair(a,b))??first.get(pair(a,b))??({hostile:-2,allied:2,neutral:0})[political(s,a,b)]}
 }
 // An ally asked again to join the same war after a refusal (owner's rule, 2026-12-25; gameplay numbers, not history).
 // Each refusal halves the chance of a yes, and the penalty fades evenly over a year. An army of the enemy that has

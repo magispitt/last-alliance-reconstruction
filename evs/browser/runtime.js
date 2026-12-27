@@ -1,4 +1,4 @@
-/* EVS v83u: campaign facade over statically linked browser modules and local reference data. */
+/* EVS v83v: campaign facade over statically linked browser modules and local reference data. */
 (function(){
  "use strict";
  const modules=Object.create(null),data=Object.create(null);
@@ -25,7 +25,8 @@
   if(contexts.has(start?.books))return contexts.get(start.books);
   const C=modules["campaign_player.cjs"],S=modules["strategic_campaign.cjs"],P=modules["tabletop_roster.cjs"],O=modules["evs_opening_v64a.cjs"];
   if(!C||!S||!P||!O||!start)throw Error("Incomplete game bundle");
-  const {ledger:name,prices}=start.books,ledger=JSON.parse(source(name)),refs=P.references(Object.fromEntries(Object.entries(prices).map(([table,file])=>[table,source(file)])));
+  const {ledger:name,prices,lists}=start.books;let ledger=JSON.parse(source(name)),refs=P.references(Object.fromEntries(Object.entries(prices).map(([table,file])=>[table,source(file)])));
+  if(lists)({ledger,refs}=modules["ledger_data.cjs"].make(ledger,refs,JSON.parse(source(lists))));
   const context={C,S,P,O,ledger,refs,source};contexts.set(start.books,context);return context;
  }
  const enter=(start,x)=>{current=start;return x};
@@ -34,16 +35,29 @@
  function build(choice){const o=listed(choice);if(!o)throw Error("Unknown opening");const {ledger,refs}=init(starts().STARTS.find(x=>x.openings.includes(o)));return modules[o.module??"opening_data.cjs"].opening(ledger,refs,source,o)}
  // P17 compact saves name their opening and carry signatures instead of copying the whole map.
  // Two independent 32-bit FNV-1a passes: tamper-evident fingerprints, not a secret key.
- function sig(text){let a=0x811c9dc5,b=0x9747b28c;for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c^(i&255),16777619)}return (a>>>0).toString(36)+"-"+(b>>>0).toString(36)+"-"+text.length.toString(36)}
+ // Text in parts gives the same fingerprint as the whole.
+ function sig(text){let a=0x811c9dc5,b=0x9747b28c,n=0;for(const part of typeof text==="string"?[text]:text){for(let i=0;i<part.length;i++,n++){const c=part.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c^(n&255),16777619)}}return (a>>>0).toString(36)+"-"+(b>>>0).toString(36)+"-"+n.toString(36)}
  const geneses=new Map();
  function remember(choice,s){const g=s.genesis;geneses.set(choice,{genesis:g,sig:sig(JSON.stringify(g))})}
  function openingOf(choice){if(!geneses.has(choice))remember(choice,build(choice));return geneses.get(choice)}
  function open(selection){const choice=selection??globalThis.document?.getElementById("opening-choice")?.value??"v81a",s=build(choice);remember(choice,s);const start=startOf(s.genesis);return enter(start,init(start).C.create(s))}
+ // The orders and battles are most of a long campaign's text. They are frozen and stay in it, so each is written out
+ // once. pieces(o) is the text of JSON.stringify(o) in parts, which a fingerprint can read without joining them.
+ const texts=new WeakMap(),LISTS=new Set(["events","battles"]);
+ function entry(e){if(!e||typeof e!=="object"||!Object.isFrozen(e))return JSON.stringify(e)??"null";let t=texts.get(e);if(t===undefined)texts.set(e,t=JSON.stringify(e));return t}
+ function pieces(o,out=[]){
+  let sep="{";
+  for(const k of Object.keys(o)){const v=o[k];
+   if(LISTS.has(k)&&Array.isArray(v)){out.push(sep+JSON.stringify(k)+":[");v.forEach((e,i)=>{if(i)out.push(",");out.push(entry(e))});out.push("]")}
+   else if(k==="roster"&&v&&typeof v==="object"){out.push(sep+JSON.stringify(k)+":");pieces(v,out)}
+   else{const t=JSON.stringify(v);if(t===undefined)continue;out.push(sep+JSON.stringify(k)+":"+t)}
+   sep=","}
+  out.push(sep==="{"?"{}":"}");return out}
  // save(): the compact export file. serialize(): the whole workspace, for in-memory copies and checks.
  function save(w){
   const {state:s,schema,...rest}=w;if(schema!=="EVS-player-workspace-v1")return JSON.stringify(w);
   const choice=s.genesis.openingVersion??"v81a",gs=sig(JSON.stringify(s.genesis)),known=!!listed(choice)&&openingOf(choice).sig===gs;
-  return JSON.stringify({schema:"EVS-save-v2",opening:known?choice:null,genesisSig:gs,...(known?{}:{genesis:s.genesis}),events:s.events,stateSig:sig(JSON.stringify(s)),...rest});
+  return pieces({schema:"EVS-save-v2",opening:known?choice:null,genesisSig:gs,...(known?{}:{genesis:s.genesis}),events:s.events,stateSig:sig(pieces(s)),...rest}).join("");
  }
  function resume(document){
   let d=typeof document==="string"?JSON.parse(document.replace(/^\uFEFF/,"")):document,state;
@@ -71,5 +85,5 @@
  function order(w,input){const {C,S,ledger,refs}=own(w),R=modules["reconnaissance.cjs"];const conflict=globalThis.EVSLogistics?.orderConflicts?.(w,input);if(conflict)throw Error(conflict);if(!R)return C.order(w,ledger,refs,input);w=R.prime(w);if(input?.kind==="campaign-dice"){const next=C.order(w,ledger,refs,input);return {...next,recon:R.reseed(next.recon??w.recon,next.state)}}if(input?.kind!=="end-month")return C.order(w,ledger,refs,input);if(globalThis.EVSLogistics?.monthEnd)w=globalThis.EVSLogistics.monthEnd(w);const next=C.order(w,ledger,refs,input),m=R.month(w,S);return {...next,recon:R.startOf(m.recon,next.state)}}
  function resourceBatch(w,inputs){const {C,ledger,refs}=own(w);return C.resourceBatch(w,ledger,refs,inputs)}
  function runVerification(){const {ledger,refs}=init();return modules["verify_v55b.cjs"](moduleAPI,ledger,refs,source)}
- globalThis.EVS=Object.freeze({version:"v83u",open,resume,order,resourceBatch,serialize:w=>JSON.stringify(w),save,context:()=>init(),module:moduleAPI,runVerification});
+ globalThis.EVS=Object.freeze({version:"v83v",open,resume,order,resourceBatch,serialize:w=>JSON.stringify(w),save,context:()=>init(),module:moduleAPI,runVerification});
 })();
