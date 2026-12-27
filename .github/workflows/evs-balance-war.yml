@@ -1,0 +1,97 @@
+name: EVS balance war
+# Two wars at once. A runner stops after six hours, so each stretch goes on from the save of the one before.
+on:
+  workflow_call:
+    inputs:
+      wars: {type: string, required: true}
+      last: {type: string, required: true}
+permissions:
+  contents: read
+jobs:
+  leg1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      left: ${{ steps.play.outputs.left }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - id: name
+        run: echo "n=$(echo '${{ inputs.wars }}' | tr ':,' '--')" >> "$GITHUB_OUTPUT"
+      - id: play
+        run: |
+          wars='${{ inputs.wars }}'; start=${wars%%:*}; mkdir -p out
+          for s in $(echo "${wars#*:}" | tr ',' ' '); do
+            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s 320 ${{ inputs.last }} &
+          done; wait
+          left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s/log.txt | cut -c1-300; done
+          echo "left=$left" >> "$GITHUB_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wars-${{ steps.name.outputs.n }}-leg1
+          path: out
+          retention-days: 30
+  leg2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: leg1
+    if: needs.leg1.outputs.left != '0'
+    outputs:
+      left: ${{ steps.play.outputs.left }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - id: name
+        run: echo "n=$(echo '${{ inputs.wars }}' | tr ':,' '--')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: wars-${{ steps.name.outputs.n }}-leg1
+          path: out
+      - id: play
+        run: |
+          wars='${{ inputs.wars }}'; start=${wars%%:*}; mkdir -p out
+          for s in $(echo "${wars#*:}" | tr ',' ' '); do
+            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s 320 ${{ inputs.last }} &
+          done; wait
+          left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s/log.txt | cut -c1-300; done
+          echo "left=$left" >> "$GITHUB_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wars-${{ steps.name.outputs.n }}-leg2
+          path: out
+          retention-days: 30
+  leg3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: leg2
+    if: needs.leg2.outputs.left != '0'
+    outputs:
+      left: ${{ steps.play.outputs.left }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - id: name
+        run: echo "n=$(echo '${{ inputs.wars }}' | tr ':,' '--')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: wars-${{ steps.name.outputs.n }}-leg2
+          path: out
+      - id: play
+        run: |
+          wars='${{ inputs.wars }}'; start=${wars%%:*}; mkdir -p out
+          for s in $(echo "${wars#*:}" | tr ',' ' '); do
+            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s 320 ${{ inputs.last }} &
+          done; wait
+          left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s/log.txt | cut -c1-300; done
+          echo "left=$left" >> "$GITHUB_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wars-${{ steps.name.outputs.n }}-leg3
+          path: out
+          retention-days: 30

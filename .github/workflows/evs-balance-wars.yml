@@ -1,0 +1,30 @@
+name: EVS balance wars
+# Whole wars with every side on suggested orders. Starts when the list of wars changes.
+on:
+  push:
+    paths: ['evs/benchmarks/balance_wars.json']
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.x.outputs.jobs }}
+      last: ${{ steps.x.outputs.last }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: |
+          echo "jobs=$(jq -c .jobs evs/benchmarks/balance_wars.json)" >> "$GITHUB_OUTPUT"
+          echo "last=$(jq -c .last_month evs/benchmarks/balance_wars.json)" >> "$GITHUB_OUTPUT"
+  war:
+    needs: list
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        wars: ${{ fromJSON(needs.list.outputs.jobs) }}
+    uses: ./.github/workflows/evs-balance-war.yml
+    with:
+      wars: ${{ matrix.wars }}
+      last: ${{ needs.list.outputs.last }}
