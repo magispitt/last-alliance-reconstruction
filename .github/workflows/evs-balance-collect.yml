@@ -20,6 +20,7 @@ jobs:
             for leg in 1 2 3; do
               rm -rf /tmp/a; gh run download $run -D /tmp/a -p "*-leg$leg" || continue
               for d in $(find /tmp/a -name log.txt -exec dirname {} \;); do n=$(basename $d); gzip -9nc $d/data.jsonl > $O/$n.jsonl.gz
+                python3 evs/benchmarks/balance_extract.py $d/save.json $O/$n.talks.json.gz
                 { cat $d/done.json 2>/dev/null || true; echo; tail -n 1 $d/log.txt | cut -c1-200; grep -c 'desk error' $d/log.txt || true; grep -A6 '^ERROR\|^STOP' $d/log.txt | cut -c1-300 | head -40 || true; } > $O/$n.txt
               done
             done
