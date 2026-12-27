@@ -22,3 +22,22 @@ Agreed by Angus on 25 December 2026: as in 1693, the game notices that the war h
 - **Barad-dûr has fallen.** Sauron's side has been without the Dark Tower for six months, and Mordor has fewer soldiers under arms than its enemies have standing in its land. That is how the game reads "no army able to retake it".
 - **Sauron has conquered Gondor and Arnor.** Neither kingdom has held a town for six months, Sauron's side has some of them, and no army or town of the Elves is outside the lands Elves held at the start.
 - **The war has died down.** For three years Sauron's side and the peoples of the Alliance have fought no battle, taken no town from each other and held no siege, and both still have towns.
+
+## Played as a new player, 27 December 2026
+
+Claude played the page from March 3429 for 5 to 12 months as Gondor and as Mordor, each twice, once before and once after the fixes below. The other sides gave their own orders, and "Suggest orders for my side" was approved each month. No errors.
+
+**Fixed, for every start**
+- In March the campaign stopped three or four times for "Enemy spotted", because both armies stand along the same border. More armies of an enemy already told of that month, no larger than what is known, now go into the report without a stop.
+- Fortresses are named on the map as soon as it is near enough to tell them apart. Minas Ithil, Osgiliath and Minas Anor had no label at the zoom the game opens on.
+- Choosing the opening shows that war's title and first words before New campaign is pressed.
+- Intelligence opens on the side played, not on Lindon, and lists armies in order.
+- On the Supply map red now means short of food. Before, 47 of 102 towns were red in March 3429 only because their stores were less than a fifth full.
+- "Settle their battles without stopping" also covers a battle at a fortress whose defenders give their own orders and left the gates open.
+- A report wrote "try to retake la-121,46". It now writes "Harondor depot 121,46".
+- The status line no longer opens with a far-off beaten army nobody plays.
+
+**Still open, not touched here**
+- The suggested orders sent Isildur's army out of Minas Ithil alone, with about 9,000 men or fewer, in three of the four games. In one it met 51,000 of Mordor in May 3429 and Isildur was killed.
+- Arnor went to war in only one of the four games, by March 3430 and against Near Harad. Suggested orders never ask Lindon and Imladris.
+- No war from this start has reached an ending yet.
