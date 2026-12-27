@@ -41,6 +41,9 @@ t("a garrison that loses goes back inside, the siege goes on, and it cannot try 
  assert.ok(!has(show(lost),"siege-sally"));assert.ok(has(show(lost),"siege-storm"))});
 t("besiegers who lose fall back and the siege is over",()=>{
  const x=P.sally(weak,HEX).next,r=guide.unattended(x,HEX);assert.ok(r);assert.doesNotMatch(r.text,/back inside/);assert.equal(P.contacts(r.next).length,0);assert.ok(r.next.state.sieges.every(z=>z.status!=="active"));assert.equal(r.next.state.sites.find(d=>d.hex===HEX).owner,"Eregion")});
+t("defenders who give their own orders and leave the gates open fight on the way; the player's own are asked",()=>{
+ const x=weaken(put(w,mordor.slice(0,1),HEX),mordor.slice(0,1),.05);assert.ok(P.gates(x,HEX));assert.equal(G.shutter(x,HEX),null);assert.equal(guide.unattended(hand(x,"Mordor"),HEX),null);
+ const others=[...new Set(P.gates(x,HEX).inside.map(g=>g.owner))],r=guide.unattended(hand(x,"Mordor",...others),HEX);assert.ok(r);assert.equal(P.contacts(r.next).length,0);assert.equal(r.next.state.sites.find(d=>d.hex===HEX).owner,"Eregion")});
 t("the battle desk offers it to whoever holds the walls, not to a player who only besieges",()=>{
  assert.ok(has(show(strong),"siege-sally"));assert.ok(has(show(hand(strong,"Mordor")),"siege-sally"));assert.ok(!has(show(hand(strong,"Mordor")),"siege-storm"));assert.ok(!has(show(hand(strong,"Eregion")),"siege-sally"));assert.ok(has(show(hand(strong,"Eregion")),"siege-storm"));
  const b=show(strong).find(y=>y.id==="siege-sally");b.click();assert.ok(P.sallying(cur,HEX));assert.match(show(cur).map(y=>y.textContent).join("\n"),/comes out to fight the besiegers/)});

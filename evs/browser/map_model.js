@@ -252,7 +252,7 @@ function fill(m,h,mode,ref){
  return terrain[h.terrain]??terrain.review
 }
 function supply(d){return d.capacity>0?bound(d.stock/d.capacity,0,1):null}
-function supplyColor(d){if(d.lastSupply?.deficit>0||d.shortage>0)return "#e17460";const x=supply(d);return x===null?"#b4b6b3":x<.2?"#e17460":x<.55?"#e8ba63":"#78bf98"}
+function supplyColor(d){if(d.lastSupply?.deficit>0||d.shortage>0)return "#e17460";const x=supply(d);return x===null?"#b4b6b3":x<.2?"#e8ba63":"#78bf98"}
 function search(m,query,limit=80){
  let q=query.trim().toLowerCase();if(!q)return [];
  let out=[],add=(type,id,name,detail,hex)=>{if([id,name,detail].join(" ").toLowerCase().includes(q))out.push({type,id,name,detail,hex})};
