@@ -9,7 +9,7 @@ const W=root.EVSWars,Ch=root.EVSChronicle,S=()=>root.EVS.context().S;
 const plot=s=>root.EVS.module("./starts.cjs").of(s)?.ending??null;
 // Gameplay parameters: how many whole months each state must last. In test
 // wars Sauron often came back more than a year after a defeat, so while he still has most of his soldiers it takes longer.
-const UNBROKEN=60,LASTS=Object.freeze({"driven-out":24,prevails:6,peace:6});
+const UNBROKEN=60,LASTS=Object.freeze({"driven-out":24,prevails:6,peace:6,"tower-falls":6,"kingdoms-fall":6,"dies-down":36});
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),opening=s=>s.genesis.sites??[];
 // Who fights for Sauron: Mordor and its present allies.
 function camp(s){const SAURON=plot(s).enemy;return new Set([SAURON,...s.relations.filter(r=>r.kind==="allied"&&[r.a,r.b].includes(SAURON)).map(r=>r.a===SAURON?r.b:r.a)])}
@@ -60,11 +60,37 @@ function peace(s){
  if(s.relations.some(r=>{const f=other(r);return r.kind==="hostile"&&WEST.has(f)&&(s.genesis.releaseTurn?.[f]??0)<=s.turn&&(!townless(s,f)||present(s,f))}))return null;
  const made=W.relations(s).filter(r=>r.from==="hostile"&&WEST.has(other(r)));return made.length?made.at(-1).turn:null;
 }
-const FIND=[["prevails",prevails],["peace",peace],["driven-out",drivenOut]];
+// The war of the Last Alliance ends by three other rules (owner 2026-12-26).
+// Since when a settlement of the opening has been out of the hands of a side, or null while the side holds it.
+function lostSince(s,id,side){const d=s.sites.find(d=>d.id===id);if(!d||side.has(d.owner))return null;const c=W.captures(s).filter(c=>c.site===id&&side.has(c.from)&&!side.has(c.holder));return c.length?c.at(-1).turn:0}
+// Since when Sauron has lost the Dark Tower, while he has fewer soldiers under arms in all of Mordor's armies than his
+// enemies have in his land: no army of his can take it back.
+function towerFalls(s){
+ const {enemy:SAURON,tower}=plot(s),since=lostSince(s,tower,camp(s));if(since===null)return null;
+ const men=new Set(s.roster.cohorts.filter(c=>c.domain==="personnel").map(c=>c.id)),land=new Map((s.genesis.hexes??s.hexes).map(h=>[h.id,h.owner])),foes=new Set(s.relations.filter(r=>r.kind==="hostile"&&[r.a,r.b].includes(SAURON)).map(r=>r.a===SAURON?r.b:r.a));
+ const there=new Set([...s.groups.filter(g=>foes.has(g.owner)&&land.get(g.hex)===SAURON).map(g=>"group:"+g.id),...s.sites.filter(d=>foes.has(d.owner)&&land.get(d.hex)===SAURON).map(d=>"site:"+d.id)]);
+ const count=f=>sum(s.roster.lots.filter(l=>men.has(l.cohortId)&&ARMS.includes(l.status)&&f(l)),l=>l.quantity),his=count(l=>l.owner===SAURON);return !his||his<count(l=>foes.has(l.owner)&&there.has(l.place))?since:null;
+}
+// Since when the two kingdoms have held no town, some of them Sauron's side's, while no Elves stand or hold a town outside
+// the lands Elves held at the opening.
+function kingdomsFall(s){
+ const {kingdoms,elves}=plot(s),side=camp(s),land=new Map((s.genesis.hexes??s.hexes).map(h=>[h.id,h.owner])),first=new Map(opening(s).filter(d=>d.production>0&&kingdoms.includes(d.owner)).map(d=>[d.id,d.owner]));
+ if(!kingdoms.every(f=>townless(s,f))||!s.sites.some(d=>first.has(d.id)&&side.has(d.owner)))return null;
+ const abroad=x=>elves.includes(x.owner)&&!elves.includes(land.get(x.hex));if(s.groups.some(g=>abroad(g)&&S().present(s,g))||s.sites.some(d=>d.production>0&&abroad(d)))return null;
+ return Math.max(0,...W.captures(s).filter(c=>kingdoms.includes(c.from)&&s.sites.find(d=>d.id===c.site).production>0).map(c=>c.turn));
+}
+// Since when Sauron's side and the west have fought no battle, taken nothing from each other and besieged nothing, after
+// a war between them and with both still holding towns.
+function diesDown(s){
+ const {enemy:SAURON,west:WEST}=plot(s),side=camp(s),west=f=>WEST.has(f)&&!side.has(f),between=(a,b)=>a.some(f=>side.has(f))&&b.some(west)||a.some(west)&&b.some(f=>side.has(f)),owner=new Map(s.sites.map(d=>[d.id,d.owner]));
+ if(townless(s,SAURON)||![...WEST].some(f=>west(f)&&!townless(s,f))||s.sieges.some(z=>z.status==="active"&&between([z.attacker],[owner.get(z.site)])))return null;
+ const last=[...W.battles(s).filter(b=>between(b.sides[0],b.sides[1])),...W.captures(s).filter(c=>between([c.from],[c.by]))].map(x=>x.turn);return last.length?Math.max(...last):null;
+}
+const FIND=[["prevails",prevails],["peace",peace],["driven-out",drivenOut],["tower-falls",towerFalls],["kingdoms-fall",kingdomsFall],["dies-down",diesDown]];
 const shown=w=>w?.command?.endings??[];
 // The ending that has now come about and has not been shown yet: {kind, turn, since}, or null.
 function due(w){
- const s=w?.state,p=s&&plot(s);if(!p||s.phase!=="orders"||!s.factions.includes(p.enemy)||s.turn<Math.min(...Object.values(LASTS)))return null;const told=new Set(shown(w).map(x=>x.kind));
+ const s=w?.state,p=s&&plot(s);if(!p||s.phase!=="orders"||!s.factions.includes(p.enemy)||s.turn<Math.min(...Object.keys(p.kinds).map(k=>LASTS[k])))return null;const told=new Set(shown(w).map(x=>x.kind));
  for(const [kind,find] of FIND){if(!p.kinds[kind]||told.has(kind))continue;const since=find(s);if(since!==null&&s.turn-since>=(kind==="driven-out"&&!broken(s)?UNBROKEN:LASTS[kind])&&!(kind==="driven-out"&&coming(w)))return {kind,turn:s.turn,since}}
  return null;
 }

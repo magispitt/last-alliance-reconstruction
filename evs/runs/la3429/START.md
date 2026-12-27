@@ -15,4 +15,10 @@ Done by Claude on 26 December 2026. The start is `evs/lb/start_3429.cjs`; the pl
 
 Two lines of text were wrong and are fixed: a new campaign always said "S.A. 1693", and an army that surrendered was called by its number.
 
-The endings come next.
+## How the war can end
+
+Agreed by Angus on 25 December 2026: as in 1693, the game notices that the war has run its course, shows it beside canon, and play goes on. The rules are in `browser/ending.js`, the wording in `lb/start_3429.cjs`. The times and the exact tests are gameplay choices.
+
+- **Barad-dûr has fallen.** Sauron's side has been without the Dark Tower for six months, and Mordor has fewer soldiers under arms than its enemies have standing in its land. That is how the game reads "no army able to retake it".
+- **Sauron has conquered Gondor and Arnor.** Neither kingdom has held a town for six months, Sauron's side has some of them, and no army or town of the Elves is outside the lands Elves held at the start.
+- **The war has died down.** For three years Sauron's side and the peoples of the Alliance have fought no battle, taken no town from each other and held no siege, and both still have towns.
