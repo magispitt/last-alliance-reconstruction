@@ -55,12 +55,12 @@ t("a side facing an army too strong for it goes for a depot that army's food pas
  // Eregion has no report of the host: nothing to cut.
  assert.ok(!list({...front,recon:undefined},"Eregion").some(x=>x.kind==="cut"))});
 
-t("with the raid rule on, a small band goes for the depot and small guards for one's own; without it neither",()=>{
+t("with the raid rule on, a small band lies in wait on the road that feeds the enemy; without it neither",()=>{
  const raids=w=>{const x=E.order({...w,state:opening.state},{kind:"supply-raids",policy:"supply-raids-2026-12-27",enabled:true,floor:50,perMan:800,evidence:rule,reason:rule});return {...w,state:{...w.state,raids:x.state.raids}}};
  assert.ok(!list(front,"Eregion").some(x=>["raid","post"].includes(x.kind)));
  const fed=w=>({...w,state:{...w.state,groups:w.state.groups.map(g=>({...g,stock:g.capacity}))}});
- const rows=list(raids(fed(front)),"Eregion"),x=rows.find(x=>x.kind==="raid");assert.ok(x,JSON.stringify(rows.map(x=>x.title)));assert.ok(chain.includes(x.to));assert.ok(x.band>=100&&x.band<=300);
- const w=raids(fed(front)),next=G.approve(w,x,names).next,b=next.state.groups.find(g=>/-raid-1$/.test(g.id));assert.equal(S.raiders(next.state,b),x.band);assert.equal(C.data(next).operations.find(o=>o.members.some(m=>m.id===b.id)).target.id,x.to);
+ const rows=list(raids(fed(front)),"Eregion"),x=rows.find(x=>x.kind==="raid");assert.ok(x,JSON.stringify(rows.map(x=>x.title)));assert.ok(!front.state.sites.some(d=>d.hex===x.to));assert.ok(x.band>=100&&x.band<=300);
+ const w=raids(fed(front)),next=G.approve(w,x,names).next,b=next.state.groups.find(g=>/-raid-1$/.test(g.id));assert.equal(S.raiders(next.state,b),x.band);assert.equal(b.capacity,x.band*17);assert.equal(C.data(next).operations.find(o=>o.members.some(m=>m.id===b.id)).target.id,x.to);
  // The army it left has no order from this. One that marches already keeps its order.
  assert.equal(C.data(next).operations.filter(o=>o.members.some(m=>m.id===x.ids[0])).length,0);const all=G.approveAll(w,names,rows);assert.equal(all.approved,rows.length,all.summary);assert.equal(b.hex,next.state.groups.find(g=>g.id===x.ids[0]).hex)});
 
