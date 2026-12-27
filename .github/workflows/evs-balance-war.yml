@@ -23,7 +23,12 @@ jobs:
         run: |
           wars='${{ inputs.wars }}'; v=${wars#*+}; [ "$v" = "$wars" ] && v= ; wars=${wars%%+*}; start=${wars%%:*}; mkdir -p out
           # A variant (after a +) is a change not merged yet, laid over the game for these wars only.
-          if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi; v=${v:+-$v}
+          if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi
+          # The two trial rules for allies need the whole version they were written on: without them (+plain) and with them (+trials).
+          if [ "$v" = plain ] || [ "$v" = trials ]; then
+            git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"
+            if [ "$v" = trials ]; then export TRIALS=1; fi
+          fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
             node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
           done; wait
@@ -56,7 +61,12 @@ jobs:
         run: |
           wars='${{ inputs.wars }}'; v=${wars#*+}; [ "$v" = "$wars" ] && v= ; wars=${wars%%+*}; start=${wars%%:*}; mkdir -p out
           # A variant (after a +) is a change not merged yet, laid over the game for these wars only.
-          if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi; v=${v:+-$v}
+          if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi
+          # The two trial rules for allies need the whole version they were written on: without them (+plain) and with them (+trials).
+          if [ "$v" = plain ] || [ "$v" = trials ]; then
+            git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"
+            if [ "$v" = trials ]; then export TRIALS=1; fi
+          fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
             node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
           done; wait
@@ -89,7 +99,12 @@ jobs:
         run: |
           wars='${{ inputs.wars }}'; v=${wars#*+}; [ "$v" = "$wars" ] && v= ; wars=${wars%%+*}; start=${wars%%:*}; mkdir -p out
           # A variant (after a +) is a change not merged yet, laid over the game for these wars only.
-          if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi; v=${v:+-$v}
+          if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi
+          # The two trial rules for allies need the whole version they were written on: without them (+plain) and with them (+trials).
+          if [ "$v" = plain ] || [ "$v" = trials ]; then
+            git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"
+            if [ "$v" = trials ]; then export TRIALS=1; fi
+          fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
             node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
           done; wait
