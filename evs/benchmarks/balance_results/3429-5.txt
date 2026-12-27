@@ -1,5 +1,3 @@
-{"start":"3429","seed":"5","end":{"kind":"stuck","why":"battle"},"turn":7,"tally":{"settled":8,"desk":5}}
-DONE {"kind":"stuck","why":"battle"} 7
-2
-STOP battle
-DONE {"kind":"stuck","why":"battle"} 7
+{"start":"3429","seed":"5","end":{"kind":"dies-down","turn":149,"since":113},"turn":149,"tally":{"settled":253,"desk":1,"walls":9}}
+DONE {"kind":"dies-down","turn":149,"since":113} 149
+0
