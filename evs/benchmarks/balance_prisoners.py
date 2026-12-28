@@ -20,5 +20,5 @@ for e in events:
     elif k in ("retreat", "scatter") and e.get("to"):
         at[e["group"]] = e["to"]
     if k in ("overrun", "surrender-site", "capitulate", "siege", "lift", "capture-site", "scatter", "join-ally"):
-        out.append({"turn": e["turn"], "kind": k, "groups": e.get("groups") or [e.get("group")], "to": e.get("to"), "site": e.get("site"), "siege": e.get("siege"), "men": sum(m.get("quantity", 0) for m in e.get("moves", [])), "why": (e.get("evidence") or "")[:160]})
+        out.append({"turn": e["turn"], "kind": k, "groups": e.get("groups") or [e.get("group")], "to": e.get("to"), "site": e.get("site"), "siege": e.get("siege"), "men": sum(m.get("quantity", 0) for m in e.get("moves", [])), "why": (e.get("evidence") or e.get("reason") or "")[:160]})
 json.dump({"events": out, "parent": parent, "at": where}, open(sys.argv[2], "w"), ensure_ascii=False)
