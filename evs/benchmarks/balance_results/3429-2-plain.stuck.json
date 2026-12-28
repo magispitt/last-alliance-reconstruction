@@ -1,5 +1,57 @@
 {
  "turn": 86,
+ "advice": {
+  "factions": [
+   "Lindon",
+   "Blue Mountains Dwarves",
+   "Arnor",
+   "Men of Eryn Vorn",
+   "Drúedain",
+   "Dunlendings",
+   "Gondor",
+   "Hill-men of the North",
+   "Mountain Orcs",
+   "Imladris",
+   "Umbar",
+   "Men of the Mountains",
+   "Khazad-dûm",
+   "Lórinand",
+   "Men of the Vales of Anduin",
+   "Near Harad",
+   "Far Harad",
+   "Harondor Men",
+   "Greenwood",
+   "Northmen of Rhovanion",
+   "Mordor",
+   "Iron Hills",
+   "Northern Longbeards",
+   "Dorwinion",
+   "Rhûn",
+   "Khand"
+  ],
+  "skipped": [
+   {
+    "key": "Rhûn|dropped:82,24",
+    "turn": 85,
+    "until": 87
+   },
+   {
+    "key": "Near Harad|dropped:82,24",
+    "turn": 85,
+    "until": 87
+   },
+   {
+    "key": "Rhûn|dropped:home-20-1",
+    "turn": 86,
+    "until": 88
+   },
+   {
+    "key": "Dunlendings|dropped:84,44",
+    "turn": 86,
+    "until": 88
+   }
+  ]
+ },
  "contacts": [],
  "places": [
   {
