@@ -1,0 +1,43 @@
+name: EVS raid wars
+# Whole wars with and without the supply raid trial. Starts when the list of wars changes. Not to be merged.
+on:
+  push:
+    branches: ['claude/project-thread-wes5jm']
+    paths: ['evs/benchmarks/raid_wars.json']
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.x.outputs.jobs }}
+      last: ${{ steps.x.outputs.last }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: |
+          echo "jobs=$(jq -c .jobs evs/benchmarks/raid_wars.json)" >> "$GITHUB_OUTPUT"
+          echo "last=$(jq -c .last_month evs/benchmarks/raid_wars.json)" >> "$GITHUB_OUTPUT"
+  war:
+    needs: list
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        wars: ${{ fromJSON(needs.list.outputs.jobs) }}
+    uses: ./.github/workflows/evs-raid-war.yml
+    with:
+      wars: ${{ matrix.wars }}
+      id: ${{ strategy.job-index }}
+      last: ${{ needs.list.outputs.last }}
+  summary:
+    needs: war
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: all}
+      - run: python3 evs/benchmarks/raid_summary.py all 0
+      - run: python3 evs/benchmarks/raid_summary.py all 1
+      - run: python3 evs/benchmarks/raid_summary.py all 2
