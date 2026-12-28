@@ -563,6 +563,12 @@ function applyOrder(s,ledger,refs,e){
   live();ok(e.policy==="good-and-evil-2026-12-24"&&typeof e.enabled==="boolean"&&txt(e.evidence),"peace terms setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.peaceTerms=true;else delete t.peaceTerms;break
  }
+ // Trial (owner, 2026-12-27), absent = off: lostTowns, a town an enemy takes is a threat to the whole side of those who
+ // lost it; soldiers, suggested orders weigh a helper by the soldiers its lands raise as well as by their food.
+ case "ally-trials":{
+  live();ok(e.policy==="ally-trials-2026-12-27"&&typeof e.lostTowns==="boolean"&&typeof e.soldiers==="boolean"&&txt(e.evidence),"the trial rules for allies need the policy, each on or off, and the owner's decision");
+  if(e.lostTowns||e.soldiers)t.allyTrials={lostTowns:e.lostTowns,soldiers:e.soldiers};else delete t.allyTrials;break
+ }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break

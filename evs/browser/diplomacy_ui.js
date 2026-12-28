@@ -25,7 +25,7 @@ function nearby(w,a,b,foe){
 // The reasons that hold as things stand, ticked in advance. The same ones the suggested proposals count.
 function facts(w,a,b,request,foe,close=nearby(w,a,b,foe)){
  if(!foe||!["join-war","alliance"].includes(request)||!root.EVSCommand)return [];const s=w.state,ally=D.political(s,a,b)==="allied",fighting=D.political(s,b,foe)==="hostile";
- return [...(fighting?["shared-interest"]:[]),...(close||fighting?["shared-threat"]:ally?[]:["distant-war"]),...(ally&&close?["local-risk"]:[]),...(D.view(s).agreements.some(x=>x.status==="breached"&&[x.a,x.b].includes(a)&&[x.a,x.b].includes(b))?["prior-betrayal"]:[])]}
+ return [...(fighting?["shared-interest"]:[]),...(close||fighting||D.alarmed(s,b,foe)?["shared-threat"]:ally?[]:["distant-war"]),...(ally&&close?["local-risk"]:[]),...(D.view(s).agreements.some(x=>x.status==="breached"&&[x.a,x.b].includes(a)&&[x.a,x.b].includes(b))?["prior-betrayal"]:[])]}
 // The chance of a yes, limited terms included: they take effect like any other agreement.
 function yes(modifier,percent=100){let n=0;for(let x=1;x<=6;x++)for(let y=1;y<=6;y++)if(!D.diceOutcome(x+y+modifier).endsWith("refusal"))n++;return Math.round(n*percent/36)+"%"}
 const when=(s,turn)=>root.EVSPlay?.date(s,turn)??"month "+(turn+1);
