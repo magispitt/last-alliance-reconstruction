@@ -1,6 +1,16 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83v** — `evs/releases/EVS-v83v-offline.zip`
+**Current release: v83w** — `evs/releases/EVS-v83w-offline.zip`
+- sha256 `5f0a2ed3cb8e7883210f04b80517372681fd8455d7a2a1e9391948285bb898d6`
+- built from 415c8d2
+- Suggested orders, every faction: allies in the same war choose shared targets, an ally can be asked into a war at any distance, and both sides compete for neutral peoples.
+- No army goes over the border alone after a small enemy while its force is still gathering.
+- Continue stops once a month for sightings of the same enemy, and again only for a much larger force.
+- Fortresses are named on the map sooner, and red on the Supply map means short of food.
+- Four faults that could stop a long war are fixed.
+- The start of S.A. 3429 is in the files but hidden.
+
+**Previous release: v83v** — `evs/releases/EVS-v83v-offline.zip`
 - sha256 `0b06586de9a71a1725c3d4c5b84d3cbbe40f0eedf79360b7135ecfa6bb0a1c05`
 - built from 7a02be5
 - Continue no longer fails when a people loses its last town while its armies still have orders.

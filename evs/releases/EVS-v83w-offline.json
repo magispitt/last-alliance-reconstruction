@@ -1,0 +1,15 @@
+{
+  "version": "v83w",
+  "entries": 44,
+  "bytes": 4450337,
+  "crc32": "93b1c298",
+  "sha256": "5f0a2ed3cb8e7883210f04b80517372681fd8455d7a2a1e9391948285bb898d6",
+  "sourceCommit": "415c8d2d09e0d558d7cdb2ce5f1f8140e1685f42",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83w-offline.zip 415c8d2d09e0d558d7cdb2ce5f1f8140e1685f42",
+  "changes": "Suggested orders of every faction: allies share war targets and can be asked into a war at any distance, and both sides compete for neutrals (PR 229); no army goes over the border alone while its force gathers (PR 236). Fewer stops for sightings, fortress names on the map sooner, the Supply map shows red only for a shortage of food (PR 235). Four faults that stopped long wars (PR 238). The S.A. 3429 start is in the files but not offered",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83v save opens and plays on"
+  }
+}
