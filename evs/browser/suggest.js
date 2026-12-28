@@ -448,7 +448,7 @@ function build(w,faction,names,planning=false){
  // Armies only moving up for a war not yet declared can be called on when an enemy threatens a town of their own.
  const moving=all.some(a=>a.op?.name.startsWith(MUSTER));if(moving&&foes.some(f=>homes.some(d=>d.owner===faction&&held.has(d.hex)&&near(d.hex,f.hex)<=POLICY.threatHexes)))for(const a of all)if(a.op?.name.startsWith(MUSTER))a.op=null;
  const refuge=(st,ok)=>{let best=null;const need=sum(st.armies,a=>S().demand(s,a.g))*md;
-  for(const d of homes.filter(d=>d.hex!==st.hex&&safe(d.hex)&&d.stock+(d.production??0)>=need&&ok(d)).sort((a,b)=>near(a.hex,st.hex)-near(b.hex,st.hex)).slice(0,4)){const r=S().route(s,faction,st.hex,d.hex);if(r?.edges&&(!best||r.cost<best.cost))best={d,cost:r.cost}}return best};
+  for(const d of homes.filter(d=>d.hex!==st.hex&&safe(d.hex)&&S().spareFood(s,d)+(d.production??0)>=need&&ok(d)).sort((a,b)=>near(a.hex,st.hex)-near(b.hex,st.hex)).slice(0,4)){const r=S().route(s,faction,st.hex,d.hex);if(r?.edges&&(!best||r.cost<best.cost))best={d,cost:r.cost}}return best};
  const raise=ds=>sum(ds,d=>raises(s,d)*reputation(s,d.owner)); // the strength some lands can raise
  for(const x of atWalls(w,faction,names))push(x);
  // Diplomacy first: at most one proposal, and no new offensive while the faction asks for peace.

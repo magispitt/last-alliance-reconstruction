@@ -28,6 +28,11 @@ t("an army beaten before its own fortress goes back inside, and the siege begins
  assert.match(said.title,/Victory for Mordor/);assert.match(said.text,/The beaten army goes back inside the walls of .+, and the siege begins\./);
  const z=P.siegeStatus(cur,HEX);assert.ok(z.quiet);assert.ok(z.inside.length&&z.inside.every(g=>IN.includes(g.id)));assert.equal(cur.state.sites.find(d=>d.hex===HEX).owner,"Eregion");
  for(const f of ["Mordor","Eregion"])assert.equal(people(cur,f),people(x,f),"every soldier is accounted for");assert.equal(month(cur).state.turn,cur.state.turn+1)});
+t("an ally who is not at war with the attackers and stands by keeps nobody from going back inside",()=>{
+ const by="Lindon",id=w.state.groups.find(g=>g.owner===by).id;let x=E.order(w,{kind:"relation",a:by,b:"Eregion",relation:"allied",evidence:"fortress test",reason:"fortress test"});
+ x=put({...x,state:{...x.state,relations:x.state.relations.map(r=>[r.a,r.b].includes(by)&&[r.a,r.b].includes("Mordor")?{...r,kind:"neutral"}:r)}},[...mordor.slice(0,12),id],HEX);
+ const g=P.gates(x,HEX);assert.ok(g);assert.ok(g.inside.every(y=>IN.includes(y.id)));x=P.settleEncounter(x,HEX,{override:{id:"pitched-battle"},reason:"They meet before the walls"}).next;beaten(x);
+ assert.match(said.text,/goes back inside the walls/);const z=P.siegeStatus(cur,HEX);assert.ok(z.quiet);assert.ok(z.inside.every(y=>IN.includes(y.id)));assert.ok(z.attackers.every(y=>y.owner==="Mordor"));assert.equal(month(cur).state.turn,cur.state.turn+1)});
 t("only as many as the food lasts half a year for stay inside, the smallest army first and always one",()=>{
  const s=host.state,x=P.gates(host,HEX),eats=S.demand,food=stock=>P.holders(s,{...x.site,stock},x.inside),all=x.inside.reduce((n,g)=>n+eats(s,g),0);
  assert.equal(food(all*P.HOLD_DAYS).length,x.inside.length);const one=food(0);assert.equal(one.length,1);assert.ok(x.inside.every(g=>eats(s,g)>=eats(s,one[0])));

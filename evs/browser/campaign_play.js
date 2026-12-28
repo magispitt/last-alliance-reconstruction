@@ -23,8 +23,9 @@ function waiting(w){return S().waiting(w.state);}
 // Who could shut the gates here: a fortress whose own side stands in it facing an enemy, not yet besieged.
 function gates(w,hex){
  const s=w.state,d=s.sites.find(d=>d.hex===hex&&d.fort>0),c=contacts(w).find(c=>c.hex===hex);if(!d||!c||s.sieges.some(z=>z.site===d.id&&z.status==="active"))return null;
- const rel=(a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral",here=c.groups.map(id=>by(s.groups,id)),attackers=here.filter(g=>rel(g.owner,d.owner)==="hostile"),inside=here.filter(g=>rel(g.owner,d.owner)==="allied");
- return attackers.length&&inside.length&&inside.every(g=>attackers.every(a=>rel(a.owner,g.owner)==="hostile"))?{site:d,attackers,inside}:null;
+ const rel=(a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral",here=c.groups.map(id=>by(s.groups,id)),attackers=here.filter(g=>rel(g.owner,d.owner)==="hostile"),inside=here.filter(g=>rel(g.owner,d.owner)==="allied"&&attackers.every(a=>rel(a.owner,g.owner)==="hostile"));
+ // An ally of the fortress who is not at war with the attackers only stands by, and keeps nobody from shutting the gates.
+ return attackers.length&&inside.some(g=>g.owner===d.owner||!here.some(x=>x.owner===d.owner))?{site:d,attackers,inside}:null;
 }
 function shutGates(w,hex,reason="The defenders shut the gates"){
  editable(w);const x=gates(w,hex);assert(x,"No fortress here whose defenders can shut the gates");const s=w.state;let next=null,problem=null;
@@ -48,7 +49,7 @@ function closeGates(w,hex,reason,moved=[]){
 // They give in after one whole month without any food (a gameplay choice, not a historical figure).
 function siegeStatus(w,hex){
  const s=w.state,c=contacts(w).find(c=>c.hex===hex),z=s.sieges.find(z=>z.status==="active"&&z.groups&&by(s.sites,z.site).hex===hex);if(!c||!z)return null;
- const d=by(s.sites,z.site),foe=o=>s.relations.some(r=>r.kind==="hostile"&&(r.a===o&&r.b===z.attacker||r.b===o&&r.a===z.attacker)),here=c.groups.map(id=>by(s.groups,id)),inside=here.filter(g=>foe(g.owner)),attackers=here.filter(g=>!foe(g.owner)),daily=sum(inside,g=>S().demand(s,g));
+ const d=by(s.sites,z.site),foe=o=>s.relations.some(r=>r.kind==="hostile"&&(r.a===o&&r.b===z.attacker||r.b===o&&r.a===z.attacker)),here=c.groups.map(id=>by(s.groups,id)),inside=here.filter(g=>foe(g.owner)),attackers=here.filter(g=>g.owner===z.attacker||S().relation(s,g.owner,z.attacker)==="allied"),daily=sum(inside,g=>S().demand(s,g));
  return {siege:z,site:d,inside,attackers,quiet:S().heldBySiege(s,c),days:daily?Math.floor((d.stock+sum(inside,g=>g.stock))/daily):null,starving:z.months>0&&inside.length>0&&inside.every(g=>(g.lastSupply?.ratio??0)>=.99&&!(g.stock>0))};
 }
 const sieges=w=>w.state.sieges.filter(z=>z.status==="active"&&z.groups).map(z=>siegeStatus(w,by(w.state.sites,z.site).hex)).filter(Boolean);
