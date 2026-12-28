@@ -115,7 +115,7 @@
 .map-top .names-year input::placeholder{color:#a9b9b7}
 .map-top .modes{flex:1 1 360px;padding:0;border:0;gap:3px}
 .map-top .modes button{flex:1 1 auto;font-size:12px;padding:5px 8px;min-height:34px;background:#283a3e}
-.map-top .modes button[aria-pressed=true]{background:#cbae78;color:#162528}
+#war-choice{margin:10px 0;justify-content:flex-start}#war-choice button[aria-pressed=true],.map-top .modes button[aria-pressed=true]{background:#cbae78;color:#162528}
 .map-search{flex:1 1 170px;min-width:145px;position:relative;padding:0}
 .map-search input{margin:0;width:100%;max-width:100%;min-height:34px;border:1px solid #52666c;padding:6px 10px;background:#142226;border-radius:5px;color:var(--text)}
 .map-search input::placeholder{color:#a9b9b7}

@@ -1,6 +1,16 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83v** — `evs/releases/EVS-v83v-offline.zip`
+**Current release: v83w** — `evs/releases/EVS-v83w-offline.zip`
+- sha256 `6bd66c817c1deb6178b715e871bd3bf7f788f5b462bb4d98eca473699d6d44f9`
+- built from 7a89c07
+- Suggested orders, every faction: allies in the same war choose shared targets, an ally can be asked into a war at any distance, and both sides compete for neutral peoples.
+- No army goes over the border alone after a small enemy while its force is still gathering.
+- Continue stops once a month for sightings of the same enemy, and again only for a much larger force.
+- Fortresses are named on the map sooner, and red on the Supply map means short of food.
+- Four faults that could stop a long war are fixed.
+- The War of the Last Alliance (S.A. 3429) can be chosen on the first page, as an early version: Mordor is much the stronger side, and who is at war at the start will still change.
+
+**Previous release: v83v** — `evs/releases/EVS-v83v-offline.zip`
 - sha256 `0b06586de9a71a1725c3d4c5b84d3cbbe40f0eedf79360b7135ecfa6bb0a1c05`
 - built from 7a02be5
 - Continue no longer fails when a people loses its last town while its armies still have orders.

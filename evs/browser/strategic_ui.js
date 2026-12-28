@@ -407,11 +407,14 @@ function refresh(reset=false){
 }
 function perform(fn,reset=false){try{fn();refresh(reset)}catch(e){msg("Error: "+e.message);controls()}}
 // The war's own words, and the openings a new campaign can take: the newest of each war, then the older ones.
-function headline(start){if(!start)return;el("war-title").textContent=start.title;el("war-age").textContent=start.age;if(root.document)root.document.title="EVS — "+start.title;if(el("war-intro"))el("war-intro").textContent=start.intro}
+function headline(start){if(!start)return;el("war-title").textContent=start.title;el("war-age").textContent=start.age;if(root.document)root.document.title="EVS — "+start.title;if(el("war-intro"))el("war-intro").textContent=start.intro;if(el("war-note")){el("war-note").textContent=start.early??"";el("war-note").hidden=!start.early}}
 {const box=clear(el("opening-choice")),{offered}=E.module("./starts.cjs"),old=node("optgroup"),add=(to,o,text)=>{const x=node("option",text);x.value=o.id;to.append(x)},several=offered().length>1;old.label="Older openings";
- for(const x of offered()){const [first,...rest]=x.openings;add(box,first,(several?x.title+": ":"")+first.label);for(const o of rest)add(old,o,o.label)}if(old.children.length)box.append(old);box.value=offered()[0].openings[0].id;headline(offered()[0]);
+ for(const x of offered()){const [first,...rest]=x.openings;add(box,first,(several?x.title+(x.early?" (early version)":"")+": ":"")+first.label);for(const o of rest)add(old,o,o.label)}if(old.children.length)box.append(old);box.value=offered()[0].openings[0].id;headline(offered()[0]);
  // Before a campaign is open, the overview tells of the war that is chosen.
- box.addEventListener("change",()=>{if(!w)headline(E.module("./starts.cjs").STARTS.find(x=>x.openings.some(o=>o.id===box.value)))})}
+ const chosen=()=>E.module("./starts.cjs").STARTS.find(x=>x.openings.some(o=>o.id===box.value)),wars=el("war-choice"),marks=[];
+ const show=()=>{for(const [b,x] of marks)b.setAttribute("aria-pressed",String(x===chosen()))};
+ if(wars&&several){for(const x of offered()){const b=button(x.title+", "+(x.era??"S.A.")+" "+x.year,()=>{box.value=x.openings[0].id;headline(x);show()});marks.push([b,x]);wars.append(b)}wars.hidden=false;show()}
+ box.addEventListener("change",()=>{if(!w){headline(chosen());show()}})}
 // The year whose names the map shows: the campaign's own unless another is typed; the choice is kept in this browser.
 {const box=el("names-year"),KEY="evs-names-year",keep=x=>{try{x?globalThis.localStorage?.setItem(KEY,x):globalThis.localStorage?.removeItem(KEY)}catch{}};let was="";
  try{was=globalThis.localStorage?.getItem(KEY)??(globalThis.localStorage?.getItem("evs-later-names")==="1"?"T.A. 3018":"");globalThis.localStorage?.removeItem("evs-later-names")}catch{}

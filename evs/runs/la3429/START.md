@@ -1,6 +1,6 @@
 # The start of March S.A. 3429 in the game
 
-Done by Claude on 26 December 2026. The start is `evs/lb/start_3429.cjs`; the player is not offered it yet (`hidden:true`).
+Done by Claude on 26 December 2026. The start is `evs/lb/start_3429.cjs`; since 28 December 2026 the player can choose it, marked as an early version (`early` in that file), next to 1693 on the first page or under Campaign information.
 
 - It uses the data of LA1 to LA4 and has its own title, first words, peoples, sides and map colours. Realm names on the map are worked out from the land each people holds.
 - New for every start made from data: `goodwill` lets neutrals begin as friends or not. Lindon and Imladris begin at +1 towards Gondor and Arnor (Angus, 26 December 2026).
@@ -39,5 +39,6 @@ Claude played the page from March 3429 for 5 to 12 months as Gondor and as Mordo
 
 **Still open, not touched here**
 - The suggested orders sent Isildur's army out of Minas Ithil alone, with about 9,000 men or fewer, in three of the four games. In one it met 51,000 of Mordor in May 3429 and Isildur was killed. Fixed since: while a force comes together, the armies near the meeting place no longer go over the border after small enemies by themselves.
-- Arnor went to war in only one of the four games, by March 3430 and against Near Harad. Suggested orders never ask Lindon and Imladris.
-- No war from this start has reached an ending yet.
+- Arnor went to war in only one of the four games, by March 3430 and against Near Harad. Suggested orders never asked Lindon and Imladris then; since PR 229 they do.
+- Of ten wars played by the computer under the older rules one ended, by dying down, and Barad-dûr never fell. Mordor's side is much the stronger.
+- Who is at war at the start is still being worked on, so the opening will change. A campaign keeps the opening it began with.
