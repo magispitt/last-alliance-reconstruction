@@ -26,7 +26,7 @@ jobs:
           if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi
           # The two trial rules for allies need the whole version they were written on: without them (+plain) and with them (+trials).
           if [ "$v" = plain ] || [ "$v" = trials ]; then
-            git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"
+            git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_faults.patch"; export BR="$RUNNER_TEMP/engine/evs/browser"
             if [ "$v" = trials ]; then export TRIALS=1; fi
           fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
@@ -64,7 +64,7 @@ jobs:
           if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi
           # The two trial rules for allies need the whole version they were written on: without them (+plain) and with them (+trials).
           if [ "$v" = plain ] || [ "$v" = trials ]; then
-            git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"
+            git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_faults.patch"; export BR="$RUNNER_TEMP/engine/evs/browser"
             if [ "$v" = trials ]; then export TRIALS=1; fi
           fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
@@ -102,7 +102,7 @@ jobs:
           if [ -n "$v" ] && [ -f evs/benchmarks/balance_$v.patch ]; then git apply evs/benchmarks/balance_$v.patch; fi
           # The two trial rules for allies need the whole version they were written on: without them (+plain) and with them (+trials).
           if [ "$v" = plain ] || [ "$v" = trials ]; then
-            git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"
+            git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_faults.patch"; export BR="$RUNNER_TEMP/engine/evs/browser"
             if [ "$v" = trials ]; then export TRIALS=1; fi
           fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do

@@ -1,0 +1,49 @@
+diff --git a/evs/browser/campaign_play.js b/evs/browser/campaign_play.js
+index c84eb0b..10a570d 100644
+--- a/evs/browser/campaign_play.js
++++ b/evs/browser/campaign_play.js
+@@ -483,6 +483,8 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
+   if(!r.advanced&&watchFood&&/^Ration deficit/.test(r.stopReason??"")){event={kind:"shortage",ids:r.risk.map(x=>x.id).filter(id=>!known.has(id)&&!fed(id)),text:"Food would run out before the month ends."};break}
+   // Supply for many armies can take more steps than one preview allows. What is done stands, and the month goes on from there.
+   if(!r.advanced&&r.commands&&/^Logistics preview action limit/.test(r.stopReason??"")&&more++<20)continue;
++  // Where that gets no further, once more with the largest allowance (Advanced, Preview size: Large).
++  if(!r.advanced&&/^Logistics preview action limit/.test(r.stopReason??"")&&budget<1000){budget=1000;continue}
+   // An army before enemy walls must besiege them before the month can end. A side that gives its own orders does so now.
+   if(!r.advanced&&WALLS.test(r.stopReason??"")){const out=turnOut(cur);if(out!==cur){cur=out;continue}event=pause?.(cur)??{kind:"blocker",walls:true,text:"An army stands before an undefended enemy fortress and must besiege or take it, or march off, before the month can end."};break}
+   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
+diff --git a/evs/browser/engine-campaign.js b/evs/browser/engine-campaign.js
+index b3fc5ac..81fa5e7 100644
+--- a/evs/browser/engine-campaign.js
++++ b/evs/browser/engine-campaign.js
+@@ -2401,7 +2401,8 @@ function applyOrder(s,ledger,refs,e){
+  }
+  case "cancel-plan":live();event("cancel-plan",{planId:e.planId});break;
+  case "end-month":{
+-  live();ok(!t.engagements.some(x=>x.status==="reserved")&&contacts(t).every(c=>t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===c.hex))&&t.groups.every(g=>!present(t,g)||!t.sites.some(d=>d.hex===g.hex&&hostile(t,g.owner,d.owner)&&(d.fort||defended(t,d))&&!besieged(t,d.id))),"resolve battles and field contacts before month end");
++  // An army with nobody fit to fight can neither besiege nor take the place, so it holds up nothing.
++  live();ok(!t.engagements.some(x=>x.status==="reserved")&&contacts(t).every(c=>t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===c.hex))&&t.groups.every(g=>!combatReady(t,g)||!t.sites.some(d=>d.hex===g.hex&&hostile(t,g.owner,d.owner)&&(d.fort||defended(t,d))&&!besieged(t,d.id))),"resolve battles and field contacts before month end");
+   // Local production at unblocked depots. Group ration demand is based on
+   // current physical consumers; marching days already paid. No automatic
+   // replacement of lost horses or casualties.
+diff --git a/evs/browser/suggest.js b/evs/browser/suggest.js
+index 63b1e0c..3af0a00 100644
+--- a/evs/browser/suggest.js
++++ b/evs/browser/suggest.js
+@@ -860,7 +860,7 @@ function build(w,faction,names,planning=false){
+    if(aim.follows&&goalNow===aim.hex){x.aim=aim.hex;x.why+=aim.leader===faction?" Your allies are asked to march there too.":" "+aim.leader+" proposes this target to its allies."}
+    else if(aim.leader!==faction)x.why+=aim.follows?" "+aim.leader+" proposes "+name+", but this comes first or is the nearest that can be reached and fed.":" It does not follow "+aim.leader+"'s proposal to march on "+name+"."}
+   // Nowhere to go forward: bring the stuck armies home rather than leave them standing there.
+-  if(halted.size&&!out.some(x=>x.kind!=="talk"))for(const st of stacks(free().filter(a=>halted.has(a.id)&&a.op.target.type==="hex"))){const back=refuge(st,()=>true);if(back)push({kind:"return",key:"return:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Bring the offensive home to "+names.place(back.d.hex),why:who(st.armies)+" can't be fed any further forward. "+back.cost+" days' march."})}}
++  if(halted.size&&!out.some(x=>x.kind!=="talk"))for(const st of stacks(free().filter(a=>halted.has(a.id)&&a.op?.target.type==="hex"))){const back=refuge(st,()=>true);if(back)push({kind:"return",key:"return:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Bring the offensive home to "+names.place(back.d.hex),why:who(st.armies)+" can't be fed any further forward. "+back.cost+" days' march."})}}
+  // 5b. Those who could not march with the main force follow it, once there is food for both.
+  const lead=all.filter(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&a.op.target.type==="hex"&&!a.op.name.startsWith(WAVE));
+  if(lead.length&&!out.some(x=>["attack","withdraw","regroup","defend"].includes(x.kind)&&!small(x))&&!all.some(a=>a.op?.name.startsWith(GATHER)||a.op?.name.startsWith(WAVE))){
+@@ -961,7 +961,7 @@ function list(w,names,{all=false,of=handed(w),advice=false}={}){
+  if(!w||w.state.phase!=="orders")return [];const m=known(w),rows=of.flatMap(f=>{if(!m.has(f))m.set(f,build(w,f,names));return m.get(f)}).filter(x=>!x.unless||!handed(w).includes(x.unless)&&!of.includes(x.unless));
+  const skipped=new Set((w.command?.advice?.skipped??[]).filter(x=>x.turn===w.state.turn||x.until>w.state.turn).map(x=>x.key));
+  const shown=new Map(),open=x=>!skipped.has(x.faction+"|"+x.key);let room=root.EVSEnvoys?.room(w)??0,left=room-rows.filter(x=>x.kind==="talk"&&!x.court&&open(x)).length; // urgent proposals first
+- return all?rows:rows.filter(x=>{if(x.kind==="hold")return advice;if(skipped.has(x.faction+"|"+x.key)||skipped.has(P.droppedKey(x.faction,x.target??x.to)))return false;if(x.kind==="talk")return x.court?left>0&&!!left--:room-->0;const n=shown.get(x.faction)??0;shown.set(x.faction,n+1);return n<POLICY.limit});
++ return all?rows:rows.filter(x=>{if(x.kind==="hold")return advice;if(skipped.has(x.faction+"|"+x.key))return false;if(x.kind==="take")return true;if(skipped.has(P.droppedKey(x.faction,x.target??x.to)))return false;if(x.kind==="talk")return x.court?left>0&&!!left--:room-->0;const n=shown.get(x.faction)??0;shown.set(x.faction,n+1);return n<POLICY.limit});
+ }
+ // Whether list() is already worked out for this position (it can take several seconds when an offensive is tried out).
+ const waitingFor=(w,of=handed(w))=>of.filter(f=>!known(w).has(f));
