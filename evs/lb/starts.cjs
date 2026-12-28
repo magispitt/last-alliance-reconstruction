@@ -6,7 +6,7 @@
 // land, towns, armies and first relations (opening_data.cjs), and its army lists are plain numbers in the file that
 // books.lists names (ledger_data.cjs); the 1693 openings are older and each has a module. The browser gets a module from
 // static_link.cjs and a data file from build_browser.cjs. A start with hidden:true loads and plays, but is not offered
-// to the player.
+// to the player; one with early (a sentence or two) is offered with that warning.
 const STARTS=[require("./start_1693.cjs"),require("./start_3429.cjs")];
 // The starting point of a campaign is the one whose year its calendar begins in; one without a calendar is of 1693. Null
 // for a year that has none.
