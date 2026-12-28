@@ -1,0 +1,3 @@
+{"start":"1693","seed":"3","end":{"kind":"time"},"turn":180,"tally":{"settled":344,"desk":0,"walls":6}}
+DONE {"kind":"time"} 180
+0

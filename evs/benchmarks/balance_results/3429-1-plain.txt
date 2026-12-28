@@ -1,0 +1,26 @@
+
+    at Object.<anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:58:47)
+0
+ERROR TypeError: Cannot read properties of null (reading 'target')
+    at eval (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:865:112)
+    at Array.filter (<anonymous>)
+    at build (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:865:79)
+    at eval (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:963:102)
+    at Array.flatMap (<anonymous>)
+    at list (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:963:69)
+--
+ERROR TypeError: Cannot read properties of null (reading 'target')
+    at eval (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:865:112)
+    at Array.filter (<anonymous>)
+    at build (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:865:79)
+    at eval (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:963:102)
+    at Array.flatMap (<anonymous>)
+    at list (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:963:69)
+--
+ERROR TypeError: Cannot read properties of null (reading 'target')
+    at eval (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:865:112)
+    at Array.filter (<anonymous>)
+    at build (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:865:79)
+    at eval (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:963:102)
+    at Array.flatMap (<anonymous>)
+    at list (eval at <anonymous> (/home/runner/work/last-alliance-reconstruction/last-alliance-reconstruction/evs/benchmarks/balance_war.cjs:4:351), <anonymous>:963:69)
