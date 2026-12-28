@@ -23,7 +23,7 @@ jobs:
     needs: list
     strategy:
       fail-fast: false
-      max-parallel: 15
+      max-parallel: 9
       matrix:
         wars: ${{ fromJSON(needs.list.outputs.jobs) }}
     uses: ./.github/workflows/evs-raid-war.yml
@@ -39,9 +39,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {path: all/2-this}
-      # Wars an earlier run finished; where both have one, this run's counts.
-      - run: gh run download $(jq .also evs/benchmarks/raid_wars.json) -D all/1-earlier
-        env: {GH_TOKEN: '${{ github.token }}'}
       - run: python3 evs/benchmarks/raid_summary.py all 0
       - run: python3 evs/benchmarks/raid_summary.py all 1
       - run: python3 evs/benchmarks/raid_summary.py all 2

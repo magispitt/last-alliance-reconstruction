@@ -63,6 +63,11 @@ t("with the raid rule on, a small band lies in wait on the road that feeds the e
  const w=raids(fed(front)),next=G.approve(w,x,names).next,b=next.state.groups.find(g=>/-raid-1$/.test(g.id));assert.equal(S.raiders(next.state,b),x.band);assert.equal(b.capacity,x.band*17);assert.equal(C.data(next).operations.find(o=>o.members.some(m=>m.id===b.id)).target.id,x.to);
  // The army it left has no order from this. One that marches already keeps its order.
  assert.equal(C.data(next).operations.filter(o=>o.members.some(m=>m.id===x.ids[0])).length,0);const all=G.approveAll(w,names,rows);assert.equal(all.approved,rows.length,all.summary);assert.equal(b.hex,next.state.groups.find(g=>g.id===x.ids[0]).hex)});
+t("where the largest raid is named, one in force goes where most of a large enemy army's food passes, in the size that stops it",()=>{
+ const fed=w=>({...w,state:{...w.state,groups:w.state.groups.map(g=>({...g,stock:g.capacity}))}});
+ const raids=(w,most)=>{const x=E.order({...w,state:opening.state},{kind:"supply-raids",policy:"supply-raids-2026-12-27",enabled:true,floor:50,perMan:800,...(most?{most}:{}),evidence:rule,reason:rule});return {...w,state:{...w.state,raids:x.state.raids}}};
+ const west=place(front,Object.fromEntries(ids("Eregion").map(id=>[id,"68,27"])));
+ const force=most=>list(raids(fed(west),most),"Eregion").filter(x=>x.force);assert.deepEqual(force(0),[]);const x=force(5000);assert.equal(x.length,1);assert.equal(x[0].kind,"raid");assert.ok(x[0].band>=1000&&x[0].band<=5000,String(x[0].band));assert.match(x[0].why,/% of its food/)});
 
 t("the road is cut before a stand is made that would probably be lost; only allies close by count as help",()=>{
  const x=list(front,"Eregion"),cut=x.find(x=>x.kind==="cut");assert.ok(!x.some(x=>x.kind==="defend"&&x.ids.some(id=>cut.ids.includes(id))));

@@ -52,7 +52,9 @@ function combatReady(s,g){return groupLots(s,g.id).some(l=>canFight(s,l))}
 // unchanged. A force with fewer fit soldiers than raids.floor can't take or burn a place, stop a settlement's output
 // or bother a supply train. From the floor up, each fit soldier takes or spoils raids.perMan rations a month of the
 // food whose road comes within RAID_REACH of him, and the rest gets through (raidedDraw). Only a force that could stop
-// all its enemy's side eats shuts its hex to trains, as every army does without this rule.
+// all its enemy's side eats shuts its hex to trains, as every army does without this rule. raids.most: the largest force
+// that raids; more soldiers than that in one place are an army, which holds its hex and shuts it, but doesn't scatter along the roads.
+// Without it, a force that could stop all its enemy's side eats doesn't raid either.
 const RAID_POLICY="supply-raids-2026-12-27",fit=(s,g)=>sum(groupLots(s,g.id).filter(l=>canFight(s,l)),l=>l.quantity);
 const inForce=(s,g)=>!s.raids||fit(s,g)>=s.raids.floor;
 // With raids.locals set, a band no larger than that which has eaten its own food lives off the people whose land it
@@ -172,7 +174,7 @@ function validate(s){
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(lotPackages(s.roster.lots).every(x=>pk.get(x)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(!lotPackages(s.roster.lots).length,"package lot without package record");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
- ok(s.raids===undefined||s.raids.policy===RAID_POLICY&&pos(s.raids.floor)&&pos(s.raids.perMan)&&nat(s.raids.taken)&&nat(s.raids.eaten)&&(s.raids.locals===undefined||pos(s.raids.locals))&&Array.isArray(s.raids.last)&&Array.isArray(s.raids.now),"invalid supply raid settings");
+ ok(s.raids===undefined||s.raids.policy===RAID_POLICY&&pos(s.raids.floor)&&pos(s.raids.perMan)&&nat(s.raids.taken)&&nat(s.raids.eaten)&&(s.raids.locals===undefined||pos(s.raids.locals))&&(s.raids.most===undefined||pos(s.raids.most))&&Array.isArray(s.raids.last)&&Array.isArray(s.raids.now),"invalid supply raid settings");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
@@ -235,8 +237,8 @@ function trainSourcesNow(s,g,T,closed=null){
  // Trains in enemy land (T.enemyLand): a train may cross enemy-owned hexes where no enemy army stands and no
  // unbesieged enemy fortress or garrison holds the ground. Without it, trains never enter enemy land.
  const mayCross=h=>access(s,g.owner,h,true)||!!T.enemyLand&&hostile(s,g.owner,h.owner);
- // With the raid rule, trains risk the road past a band that can't stop all of them.
- const passable=hex=>{if(!s.raids)return false;const most=kept0("#most|"+g.owner,()=>sideEats(s,g.owner));return sum(s.groups.filter(b=>b.hex===hex&&hostile(s,g.owner,b.owner)&&present(s,b)),b=>fit(s,b))*s.raids.perMan<most};
+ // With the raid rule, trains risk the road past a band that can't stop all of them, or past raiders of any size where the largest is named.
+ const passable=hex=>{if(!s.raids)return false;if(s.raids.most)return sum(s.groups.filter(b=>b.hex===hex&&hostile(s,g.owner,b.owner)&&present(s,b)),b=>fit(s,b))<=s.raids.most;const most=kept0("#most|"+g.owner,()=>sideEats(s,g.owner));return sum(s.groups.filter(b=>b.hex===hex&&hostile(s,g.owner,b.owner)&&present(s,b)),b=>fit(s,b))*s.raids.perMan<most};
  // Where the trains cannot go in this state: enemy armies, sieges and held enemy ground.
  let shut=memo.get("#shut|"+g.owner+risk);if(!shut){shut=new Set([...[...X.owners].filter(([id,os])=>os.some(o=>hostile(s,g.owner,o))&&!passable(id)).map(([id])=>id),...X.siegeHexes,...(T.enemyLand?s.sites.filter(d=>hostile(s,g.owner,d.owner)&&(d.fort>0||defended(s,d))).map(d=>d.hex):[]),...(closed??[])]);memo.set("#shut|"+g.owner+risk,shut)}
  // Searches are shared between states with the same frozen map and ground, and the same peoples through whose land these
@@ -295,25 +297,29 @@ function trainDraw(s,g,gap,stockOf,debit){
 }
 // The rations everyone on this side needs in a month.
 const sideEats=(s,owner)=>sum(s.groups.filter(a=>friendly(s,owner,a.owner)),a=>demand(s,a))*s.rules.monthDays;
+// Whether the trains' shortest road from a source comes within RAID_REACH of a hex: is there a road as short that keeps
+// clear of it? The ends of the road are no detour.
+const roadPast=(t,g,hex)=>{const at=H(t,hex),home=H(t,g.hex);let clear=null;return x=>{const site=D(t,x.site);if(dist(H(t,site.hex),at)+dist(at,home)>x.hexes+2*RAID_REACH)return false;
+ clear??=new Map(trainSourcesNow(t,g,t.trains,t.hexes.filter(h=>dist(h,at)<=RAID_REACH&&h.id!==g.hex&&!t.sites.some(d=>d.hex===h.id)).map(h=>h.id)).map(y=>[y.site,y.hexes]));
+ return !(clear.get(x.site)<=x.hexes)}};
+// Of the food that the trains of an army (g: owner, hex) would bring in a month to cover need, how much passes a hex.
+// Settlements give what their land yields, the nearest first.
+function passing(s,g,hex,need){const on=roadPast(s,g,hex);let gap=need,past=0;for(const x of trainSources(s,g)){if(gap<=0)break;const n=Math.min(gap,D(s,x.site).production??0);if(!n)continue;gap-=n;if(x.hexes&&on(x))past+=n}return {past,fed:need-gap}}
 // What the trains bring past raiders. A band strikes the trains whose shortest road comes within RAID_REACH of it, unless
 // at least as many of the trains' side stand that close to it. Each band takes its share once a month (raids.now). A train
 // that the bands on its road could take whole doesn't set out: its food stays home, and they have done that much of their
-// month's work. raided: what would have arrived otherwise.
+// month's work. raided, and missed for each band: what would have arrived otherwise.
 function raidedDraw(t,g,gap,stockOf,debit){
  let got=0,lost=0,raided=0;if(gap<=0)return {got,lost,raided};
- const R=t.raids,most=sideEats(t,g.owner),home=H(t,g.hex),done=new Map();for(const x of R.now)done.set(x.band,(done.get(x.band)??0)+x.quantity);
+ const R=t.raids,home=H(t,g.hex),done=new Map();for(const x of R.now)done.set(x.band,(done.get(x.band)??0)+x.quantity);
  const near=(a,b)=>dist(H(t,a.hex),H(t,b.hex))<=RAID_REACH,bands=[];
  for(const b of t.groups){if(!hostile(t,g.owner,b.owner)||!present(t,b))continue;const men=fit(t,b),left=men*R.perMan-(done.get(b.id)??0);
-  if(men<R.floor||left<=0||men*R.perMan>=most||sum(t.groups.filter(a=>friendly(t,g.owner,a.owner)&&near(a,b)),a=>fit(t,a))>=men)continue;bands.push({b,left,at:H(t,b.hex),roads:null})}
- const strikes=(x,site)=>{if(dist(H(t,site.hex),x.at)+dist(x.at,home)>site.hexes+2*RAID_REACH)return false;
-  // Is there a road as short that keeps clear of the band? The ends of the road are no detour.
-  x.roads??=new Map(trainSourcesNow(t,g,t.trains,t.hexes.filter(h=>dist(h,x.at)<=RAID_REACH&&h.id!==g.hex&&!t.sites.some(d=>d.hex===h.id)).map(h=>h.id)).map(y=>[y.site,y.hexes]));
-  return !(x.roads.get(site.site)<=site.hexes)};
+  if(men<R.floor||left<=0||(R.most?sum(t.groups.filter(a=>a.hex===b.hex&&friendly(t,b.owner,a.owner)),a=>fit(t,a))>R.most:men*R.perMan>=sideEats(t,g.owner))||sum(t.groups.filter(a=>friendly(t,g.owner,a.owner)&&near(a,b)),a=>fit(t,a))>=men)continue;bands.push({b,left,on:roadPast(t,g,b.hex)})}
  for(const x of trainSources(t,g)){if(gap<=0)break;const keep=1e8-t.trains.lossPermillePer100km*x.hexes*t.trains.metresPerHex,have=stockOf(x.site);if(keep<=0||have<=0)continue;
-  const take=Math.min(have,Math.ceil(gap*1e8/keep)),there=x.hexes?bands.filter(b=>b.left>0&&strikes(b,{...x,hex:D(t,x.site).hex})):[],share=Math.min(take,sum(there,b=>b.left)),stopped=share===take&&share>0;let rest=share;
+  const take=Math.min(have,Math.ceil(gap*1e8/keep)),there=x.hexes?bands.filter(b=>b.left>0&&b.on(x)):[],share=Math.min(take,sum(there,b=>b.left)),stopped=share===take&&share>0;let rest=share;
   for(const y of there){const n=Math.min(rest,y.left);if(!n)continue;rest-=n;y.left-=n;
    if(!stopped){const booty=Math.min(n,Math.max(0,y.b.capacity-y.b.stock));y.b.stock+=booty;t.food.discarded+=n-booty;R.taken+=n}
-   R.now.push({band:y.b.id,from:g.id,site:x.site,quantity:n,...(stopped?{stopped:true}:{})})}
+   R.now.push({band:y.b.id,from:g.id,site:x.site,quantity:n,missed:Math.floor(n*keep/1e8),...(stopped?{stopped:true}:{})})}
   const missed=Math.min(gap,Math.floor(share*keep/1e8)),n=stopped?0:Math.min(gap-missed,Math.floor((take-share)*keep/1e8));
   if(!stopped)debit(x.site,take);gap-=n+missed;raided+=missed;got+=n;if(!stopped)lost+=take-share-n}
  return {got,lost,raided}
@@ -613,7 +619,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "supply-raids":{
   live();ok(e.policy===RAID_POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"supply raid settings need the policy, on or off, and the reason for them");if(!e.enabled){delete t.raids;break}
-  ok(pos(e.floor)&&e.floor<=10000&&pos(e.perMan)&&e.perMan<=100000&&(e.locals===undefined||nat(e.locals)),"supply raids need a smallest force and the rations each raider takes in a month, and may name the largest band that lives off the people around it");t.raids={policy:RAID_POLICY,floor:e.floor,perMan:e.perMan,...(e.locals?{locals:e.locals}:{}),taken:t.raids?.taken??0,eaten:t.raids?.eaten??0,last:[],now:t.raids?.now??[]};break
+  ok(pos(e.floor)&&e.floor<=10000&&pos(e.perMan)&&e.perMan<=100000&&(e.locals===undefined||nat(e.locals))&&(e.most===undefined||nat(e.most)&&(!e.most||e.most>=e.floor)),"supply raids need a smallest force and the rations each raider takes in a month, and may name the largest force that raids and the largest band that lives off the people around it");t.raids={policy:RAID_POLICY,floor:e.floor,perMan:e.perMan,...(e.most?{most:e.most}:{}),...(e.locals?{locals:e.locals}:{}),taken:t.raids?.taken??0,eaten:t.raids?.eaten??0,last:[],now:t.raids?.now??[]};break
  }
  case "supply-trains":{
   live();ok(e.policy===TRAIN_POLICY&&nat(e.rangeKm)&&e.rangeKm<=400&&nat(e.lossPermillePer100km)&&e.lossPermillePer100km<=1000&&txt(e.evidence),"supply train settings need policy, range 0-400 km, loss per 100 km in permille and the owner's decision");
@@ -844,4 +850,4 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,raiders:fit,inForce,livesOff,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,passing,raiders:fit,inForce,livesOff,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};

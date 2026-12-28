@@ -17,7 +17,20 @@ for p in sorted(glob.glob(sys.argv[1]+'/**/data.jsonl',recursive=True)): # a lat
     z=rows[-1];name=os.path.basename(d)
     snap=lambda q:{k:q.get(k) for k in('t','men','towns','raids','out')}|{'lost':{f:sum(v.values()) for f,v in q['lost'].items()}}
     at=[snap(min(rows,key=lambda q:abs(q['t']-m))) for m in(36,72)]+[snap(z)]
-    wars[name]={'end':z.get('end'),'at':at,'bands':z.get('bands'),'short':z.get('short'),'robbed':z.get('robbed'),'mordor':z['mordor'],
+    # Large armies fed by trains, by what raids took that month: months, their need, what they went without, what was
+    # taken, and how many went hungry or were falling back in that month or one of the next two.
+    big={}
+    q=d+'/roads.jsonl'
+    if os.path.exists(q):
+        R=[json.loads(l) for l in open(q)];later={}
+        for r in R:
+            for g in r[10]:later[g,r[0]]=(r[4]>0.1*max(1,r[3]),r[9])
+        for r in R:
+            k='force' if r[6]>0 else 'army' if r[11]>0 else 'small' if r[7]>0 else 'none';c=big.setdefault(k,[0]*7)
+            nx=[later.get((g,r[0]+i)) for g in r[10] for i in(0,1,2)];nx=[y for y in nx if y]
+            for i,v in enumerate((1,r[3],r[4],r[6]+r[7]+r[11],any(y[0] for y in nx),any(y[1] for y in nx),r[8])):c[i]+=v
+        big['each']=[[r[0],r[1],r[2],r[8],round((r[6])/max(1,r[3]),2),round(r[4]/max(1,r[3]),2),r[9]] for r in R if r[6]>0]
+    wars[name]={'end':z.get('end'),'big':big,'at':at,'bands':z.get('bands'),'short':z.get('short'),'robbed':z.get('robbed'),'mordor':z['mordor'],
         'battles':fights(z.get('battles',[]),name[:4]),'taken':z.get('taken'),
         'err':[l[:300] for l in open(d+'/log.txt') if l.startswith(('ERROR','STOP'))][:3]}
 # GitHub keeps ten notes a step, each up to 4096 characters: the second argument says which ten.

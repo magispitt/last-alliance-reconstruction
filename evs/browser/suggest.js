@@ -73,6 +73,9 @@ const POLICY=Object.freeze({
  bandFood:17,         // days of food raiders carry, having no wagons: what Julian's soldiers carried (Ammianus 17.9.2)
  bandHexes:4,         // a raid keeps this far from the army it robs, and from other bands
  bandShare:1/10,      // a band is no more than this share of the army it leaves, so the main forces stay whole
+ forceLeast:1000,     // a raid in force against the road that feeds a large army: thousands, as at Ilerda (49 BC), Domstadtl (1758) and Holly Springs (1862)
+ forceHost:10000,     // ... worth it against an army of at least this many
+ forceShare:1/4,      // ... and no more than this share of the army it leaves (about 1/7 to 1/4 in those cases)
  bandsOut:3,          // so many raiding bands, and as many guards and hunters, at once for each faction
  bandDays:30,         // a band goes no further than this, nor further than its food carries it there and back
  claims:Object.freeze(["evil"]), // sides that may be advised to attack peoples who take no part: Sauron, and those allied with him
@@ -340,7 +343,7 @@ function detach(s,g,size,label="garrison",reason="Suggested orders: a garrison s
  const capacity=Math.min(Math.floor(g.capacity*part),label==="raid"?take*POLICY.bandFood:Infinity),stock=Math.min(capacity,Math.max(g.stock-(g.capacity-capacity),Math.floor(g.stock*part)));let n=1;const name=g.id.replace(BAND,"")+"-"+label+"-";while(by(s.groups,name+n)||s.events.some(e=>e.newGroup===name+n))n++;
  return {size:take,order:{kind:"split",group:g.id,newGroup:name+n,capacity,stock,moves,reason}}}
 // A small band sent out to raid or to guard a depot.
-const BAND=/-(raid|post|hunt)-\d+$/,RAID="Raid the supply road at ",POST="Guard the depot at ",HUNT="Hunt the raiders at ";
+const BAND=/-(raid|post|hunt)-\d+$/,RAID="Raid the supply road at ",FORCE="Raid in force the supply road at ",POST="Guard the depot at ",HUNT="Hunt the raiders at ";
 // A town taken in the war keeps as many as it can feed by itself: the strongest army small enough, or else part of the
 // largest one there. Returns what that takes, or null where somebody stays already or the town feeds too few.
 function man(w,faction,site){
@@ -888,21 +891,34 @@ function build(w,faction,names,planning=false){
  // 5d. A net of small bands beside the main forces: some lie in wait where an enemy army's food passes, others guard the
  // depots its own armies depend on or go after raiders who have struck. The army a band leaves keeps its other orders.
  if(s.raids&&s.trains?.rangeKm){
-  const out3=k=>all.filter(a=>k.test(a.id)).length+out.filter(x=>x.band&&k.test("-"+x.kind+"-")).length,watched=hex=>all.some(a=>a.hex===hex||a.op?.target.id===hex)||out.some(x=>x.to===hex);
+  const large=a=>a.ready>=POLICY.forceLeast/2,out3=k=>all.filter(a=>k.test(a.id)&&!(large(a)&&/-raid-/.test(a.id))).length+out.filter(x=>x.band&&!x.force&&k.test("-"+x.kind+"-")).length,watched=hex=>all.some(a=>a.hex===hex||a.op?.target.id===hex)||out.some(x=>x.to===hex);
   // Who can go: a band of that kind with nothing to do, or part of an army large enough not to miss it. days: there, and for raiders back again.
-  const band=(kind,hex,least,most)=>{let best=null;for(const a of all){const old=a.id.includes("-"+kind+"-")&&!a.op&&!used.has(a.id),size=old?a.ready:Math.min(most,Math.floor(a.ready*POLICY.bandShare));if(BAND.test(a.id)&&!old||size<least||a.hex===hex||near(a.hex,hex)>POLICY.bandDays)continue;
+  const band=(kind,hex,least,most,share=POLICY.bandShare)=>{let best=null;for(const a of all){const old=a.id.includes("-"+kind+"-")&&!a.op&&!used.has(a.id)&&(kind!=="raid"||large(a)===least>=POLICY.forceLeast),size=old?a.ready:Math.min(most,Math.floor(a.ready*share));if(BAND.test(a.id)&&!old||size<(old?Math.min(least,POLICY.bandLeast):least)||a.hex===hex||near(a.hex,hex)>POLICY.bandDays)continue;
     const r=S().route(s,faction,a.hex,hex);if(!r?.edges||r.cost>POLICY.bandDays||r.cost*(kind==="raid"?2:1)>Math.min(kind==="raid"?POLICY.bandFood:Infinity,a.g.stock/Math.max(1,S().demand(s,a.g)))||best&&r.cost>=best.cost)continue;if(old||detach(s,a.g,size,kind)?.size===size)best={a,size,old,cost:r.cost}}return best};
   const send=(kind,hex,b,title,why,more={})=>{const had=used.has(b.a.id);push({kind,key:kind+":"+hex,ids:[b.a.id],...(b.old?{}:{band:b.size}),to:hex,...more,title:title+names.place(hex),why:(b.old?names.army(b.a.id)+" ("+fmt(b.size)+" ready)":fmt(b.size)+" soldiers of "+names.army(b.a.id))+why+" "+b.cost+" days' march."});if(!had&&!b.old)used.delete(b.a.id)};
-  // Whoever has lost food to raiders knows where it happened, though not how many they were.
+  // Whoever has lost food to raiders knows where it happened, and from what is missing how many they were at the least.
   if(out3(/-(post|hunt)-/)<POLICY.bandsOut)for(const x of s.raids.last){const robbed=by(s.groups,x.from),g=by(s.groups,x.band);if(!robbed||!g||rel(s,faction,robbed.owner)!=="allied"||rel(s,faction,g.owner)!=="hostile"||watched(g.hex))continue;
-   const b=band("hunt",g.hex,POLICY.huntMen,POLICY.huntMen);if(b){send("hunt",g.hex,b,HUNT," go after the "+g.owner+" band that robs the supply trains there.",{against:g.owner});break}}
-  if(out3(/-raid-/)<POLICY.bandsOut){let best=null,bare=null;
-   // The map without any army on it: the road does not give away where unreported ones stand.
-   const view=()=>bare??={...s,groups:[],engagements:[],sieges:[],roster:S().freeze({...s.roster,lots:s.roster.lots.filter(l=>!l.place?.startsWith("group:"))})};
+   const were=Math.ceil(sum(s.raids.last.filter(y=>y.band===x.band),y=>y.quantity)/s.raids.perMan),men=Math.max(POLICY.huntMen,Math.ceil(were*POLICY.odds)),b=band("hunt",g.hex,men,men,were>=POLICY.forceLeast/2?POLICY.forceShare:POLICY.bandShare);if(b){send("hunt",g.hex,b,HUNT," go after the "+g.owner+" band that robs the supply trains there.",{against:g.owner});break}}
+  // The map without any army on it: the road does not give away where unreported ones stand.
+  let bare=null;const view=()=>bare??={...s,groups:[],engagements:[],sieges:[],roster:S().freeze({...s.roster,lots:s.roster.lots.filter(l=>!l.place?.startsWith("group:"))})};
+  const roadTo=(f,from)=>S().lightly(()=>S().route(view(),f.owner,from,f.hex,{freight:true,trains:true}))?.path??[],lonely=(h,f)=>near(h,f.hex)>=POLICY.bandHexes&&!s.sites.some(d=>d.hex===h)&&!known.some(k=>near(k.hex,h)<=2);
+  // Now and then a raid in force, one at a time: on a road by which at least half the food of a large enemy army comes,
+  // with as many as it takes to stop that food.
+  if(s.raids.most>=POLICY.forceLeast&&!all.some(a=>/-raid-/.test(a.id)&&large(a)&&(a.op||used.has(a.id)))){let best=null;const from=all.filter(a=>!BAND.test(a.id)&&a.ready*POLICY.forceShare>=POLICY.forceLeast||/-raid-/.test(a.id)&&large(a));
+   for(const f of from.length?hosts(s,known.filter(f=>f.age<=POLICY.fledDays&&f.might>0)).filter(f=>f.people>=POLICY.forceHost).sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex)).slice(0,2):[]){
+    const who={owner:f.owner,hex:f.hex},need=f.people*md,spots=new Set();let gap=need;
+    for(const x of S().trainSources(view(),who)){if(gap<=0||spots.size>=6)break;const d=by(s.sites,x.site),n=d.production??0;if(!n)continue;gap-=n;if(x.hexes<=POLICY.bandHexes)continue;
+     const h=roadTo(f,d.hex).filter(h=>lonely(h,f)).map(h=>({h,far:Math.min(...from.map(a=>near(a.hex,h)))})).filter(y=>y.far*2<=POLICY.bandFood);
+     // The nearest point of that road, and the last before the army, where several roads have come together.
+     if(h.length){spots.add(h.at(-1).h);spots.add(h.sort((a,b)=>a.far-b.far||a.h.localeCompare(b.h))[0].h)}}
+    for(const h of spots){const {past}=S().passing(view(),who,h,need);if(past<need*POLICY.cutShare||best&&past<=best.past)continue;const men=Math.min(s.raids.most,Math.max(POLICY.forceLeast,Math.ceil(past/s.raids.perMan)));
+     const b=band("raid",h,POLICY.forceLeast,men,POLICY.forceShare);if(b)best={f,h,b,past,need}}}
+   if(best)send("raid",best.h,best.b,FORCE,", enough to stop "+(best.b.size*s.raids.perMan>=best.past?"all":"much")+" of what passes there, lie in wait on the road that brings "+best.f.owner+"'s force near "+names.place(best.f.hex)+", "+people(best.f.people)+", about "+Math.round(best.past/best.need*100)+"% of its food.",{against:best.f.owner,force:true})}
+  if(out3(/-raid-/)<POLICY.bandsOut){let best=null;
    for(const f of hosts(s,known.filter(f=>f.age<=POLICY.fledDays&&f.might>0)).sort((a,b)=>b.might-a.might||a.hex.localeCompare(b.hex)).slice(0,4)){const full=feeds(f.owner,f.hex);if(!full.n)continue;
     const yields=x=>(by(s.sites,x.site).production??0)/(1+x.hexes);
-    for(const x of full.from.filter(x=>x.hexes>POLICY.bandHexes&&yields(x)>0).sort((a,b)=>yields(b)-yields(a)||a.site.localeCompare(b.site)).slice(0,2)){const from=by(s.sites,x.site),road=S().lightly(()=>S().route(view(),f.owner,from.hex,f.hex,{freight:true,trains:true}))?.path??[];
-     const spots=road.filter(h=>near(h,f.hex)>=POLICY.bandHexes&&!s.sites.some(d=>d.hex===h)&&!known.some(k=>near(k.hex,h)<=2)&&!all.some(a=>/-raid-/.test(a.id)&&near(a.op?.target.id??a.hex,h)<POLICY.bandHexes)).map(h=>({h,far:Math.min(...all.map(a=>near(a.hex,h)))})).sort((a,b)=>a.far-b.far||a.h.localeCompare(b.h)).slice(0,2);
+    for(const x of full.from.filter(x=>x.hexes>POLICY.bandHexes&&yields(x)>0).sort((a,b)=>yields(b)-yields(a)||a.site.localeCompare(b.site)).slice(0,2)){const from=by(s.sites,x.site),road=roadTo(f,from.hex);
+     const spots=road.filter(h=>lonely(h,f)&&!out.some(x=>x.kind==="raid"&&near(x.to,h)<=POLICY.bandHexes)&&!all.some(a=>/-raid-/.test(a.id)&&near(a.op?.target.id??a.hex,h)<POLICY.bandHexes)).map(h=>({h,far:Math.min(...all.map(a=>near(a.hex,h)))})).sort((a,b)=>a.far-b.far||a.h.localeCompare(b.h)).slice(0,2);
      for(const {h} of spots){const b=band("raid",h,POLICY.bandLeast,POLICY.bandMost);if(b&&(!best||b.cost<best.b.cost))best={f,h,b,from}}}}
    if(best)send("raid",best.h,best.b,RAID," lie in wait there for the supply trains from "+names.place(best.from.hex)+" to "+best.f.owner+"'s force near "+names.place(best.f.hex)+", "+people(best.f.people)+". They can take food for about "+fmt(rough(best.b.size*s.raids.perMan/md))+" men a month and eat from it.",{against:best.f.owner})}
   if(out3(/-(post|hunt)-/)<POLICY.bandsOut){let best=null;const plain=d=>!d.fort&&!(d.production>0)&&!(d.recruitCap>0);
