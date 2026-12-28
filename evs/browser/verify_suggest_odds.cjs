@@ -16,7 +16,8 @@ t("a people's reputation comes from its whole establishment, so moving or losing
  const elf=G.reputation(base.state,"Lindon"),orc=G.reputation(base.state,"Mordor");assert.ok(elf>2&&orc<1);
  const w={...base,state:{...base.state,roster:{...base.state.roster,lots:base.state.roster.lots.filter(l=>l.place!=="group:p02b-home-20-001")}}};assert.equal(G.reputation(w.state,"Lindon"),elf)});
 // The same reported number of enemies beside the same army: Elves are too strong, hill tribes are not.
-const west="p02b-home-27-006",near="124,14",seen=(id,size,kind)=>{let w=at(G.hand(base,"Mordor",true),id,near);const o=army(w,id).owner,rs=w.state.relations;
+// Beside the army that garrisons the fortress stands another, free to go out.
+const west="p02b-home-28-001",near="124,14",seen=(id,size,kind)=>{let w=at(at(G.hand(base,"Mordor",true),id,near),west,army(base,"p02b-home-27-006").hex);const o=army(w,id).owner,rs=w.state.relations;
  w={...w,state:{...w.state,relations:[...rs.filter(r=>!([r.a,r.b].includes("Mordor")&&[r.a,r.b].includes(o))),{...rs[0],a:"Mordor",b:o,kind:"hostile"}]}};return G.list(report(w,"Mordor",id,{hex:near,size}),names)};
 t("the same number of enemies is attacked or avoided by what they are worth",()=>{
  const elves="p02b-home-20-001",hill=base.state.groups.find(g=>g.owner==="Dunlending ancestors").id;

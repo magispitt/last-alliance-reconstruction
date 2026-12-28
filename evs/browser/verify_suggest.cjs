@@ -38,18 +38,19 @@ t("skipping hides a suggestion for this month only, and saves keep the hand-over
  const w=first.reduce(G.skip,on);assert.deepEqual(G.list(w,names),[]);assert.equal(G.list(w,names,{all:true}).length,first.length);
  const back=E.resume(E.save(w));assert.deepEqual(G.handed(back),[F]);assert.deepEqual(G.list(back,names),[]);
  const later=E.order(w,{kind:"end-month",reason:"suggested orders regression"});assert.equal(G.list(later,names).length,first.length)});
-const foe="p02b-home-24-001",west="p02b-home-27-006";
+// Beside the army that garrisons the fortress stands another, free to go out.
+const foe="p02b-home-24-001",west="p02b-home-28-001",held=at(on,west,army(on,"p02b-home-27-006").hex);
 t("an army that has just fallen back is not sent straight at the same enemy again",()=>{
- const spot=on.state.groups.find(g=>g.id===west).hex,[q,r]=spot.split(",").map(Number),near=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]].map(([a,b])=>(q+a)+","+(r+b)).find(h=>on.state.hexes.some(x=>x.id===h));
- const w=report(at(on,foe,near),foe,{hex:near,size:"601-3,000"}),sent=v=>G.list(v,names).some(x=>x.kind==="attack"&&x.ids.includes(west)),back=id=>({...w,state:{...w.state,events:[...w.state.events,{id:"past-retreat",kind:"retreat",group:id,to:spot,turn:w.state.turn,reason:"suggestion regression"}]}});
+ const spot=held.state.groups.find(g=>g.id===west).hex,[q,r]=spot.split(",").map(Number),near=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]].map(([a,b])=>(q+a)+","+(r+b)).find(h=>on.state.hexes.some(x=>x.id===h));
+ const w=report(at(held,foe,near),foe,{hex:near,size:"600 or fewer"}),sent=v=>G.list(v,names).some(x=>x.kind==="attack"&&x.ids.includes(west)),back=id=>({...w,state:{...w.state,events:[...w.state.events,{id:"past-retreat",kind:"retreat",group:id,to:spot,turn:w.state.turn,reason:"suggestion regression"}]}});
  assert.ok(sent(w));assert.ok(!sent(back(west)));assert.ok(sent(back(foe)))});
 t("an outnumbered enemy reported close by is attacked; a much stronger one is avoided",()=>{
- const near="124,14";let w=report(at(on,foe,near),foe,{hex:near,size:"601-3,000"});let l=G.list(w,names),x=l.find(x=>x.kind==="attack");
+ const near="124,14";let w=report(at(held,foe,near),foe,{hex:near,size:"600 or fewer"});let l=G.list(w,names),x=l.find(x=>x.kind==="attack");
  assert.ok(x,JSON.stringify(l));assert.equal(x.target,foe);assert.deepEqual(x.ids,[west]);assert.ok(!l.some(x=>x.kind==="offensive"));
  const o=C.data(G.approve(w,x,names).next).operations[0];assert.deepEqual([o.kind,o.target.type,o.target.id],["attack","group",foe]);
- w=report(at(on,foe,near),foe,{hex:near,size:"12,001-36,000"});l=G.list(w,names);assert.ok(!l.some(x=>x.kind==="attack"));assert.ok(l.some(x=>x.kind==="withdraw"&&x.ids.includes(west)||x.kind==="defend"),JSON.stringify(l))});
+ w=report(at(held,foe,near),foe,{hex:near,size:"12,001-36,000"});l=G.list(w,names);assert.ok(!l.some(x=>x.kind==="attack"));assert.ok(l.some(x=>x.kind==="withdraw"&&x.ids.includes(west)||x.kind==="defend"),JSON.stringify(l))});
 t("armies from two places attack one enemy as one order, and no more go than are needed",()=>{
- const near="124,14",mates=on.state.groups.filter(g=>g.owner===F&&g.id!==west).slice(0,2).map(g=>g.id),two=mates.reduce((w,id)=>at(w,id,"127,14"),report(at(on,foe,near),foe,{hex:near,size:"601-3,000"})),l=G.list(two,names,{all:true}).filter(x=>x.kind==="attack"&&x.target===foe);
+ const near="124,14",mates=on.state.groups.filter(g=>g.owner===F&&g.id!==west&&g.hex!==army(held,west).hex).slice(0,2).map(g=>g.id),two=mates.reduce((w,id)=>at(w,id,"127,14"),report(at(held,foe,near),foe,{hex:near,size:"600 or fewer"})),l=G.list(two,names,{all:true}).filter(x=>x.kind==="attack"&&x.target===foe);
  assert.equal(l.length,1,JSON.stringify(G.list(two,names,{all:true}).map(x=>[x.kind,x.title,x.ids])));assert.ok(l[0].ids.length>1,JSON.stringify([l,two.state.groups.filter(g=>g.owner===F).map(g=>[g.id,g.hex])]));assert.equal(new Set(l[0].ids).size,l[0].ids.length);assert.match(l[0].why,/armies/);
  const o=C.data(G.approve(two,l[0],names).next).operations.filter(o=>!o.paused&&o.target.id===foe);assert.equal(o.length,1)});
 t("a threatened settlement is reinforced from the nearest idle armies",()=>{
@@ -76,7 +77,7 @@ t("what one faction has seen does not reach another",()=>{
  const hex="126,22",w=report(at(every,foe,hex),foe,{hex,size:"3,001-12,000"});assert.ok(G.list(w,names).some(x=>x.faction===F&&x.kind==="defend"));
  assert.deepEqual(G.list(w,names).filter(x=>x.faction!==F),all.filter(x=>x.faction!==F))});
 t("approve all gives every shown order in one preview; the work can be done in parts; skipping is per faction",()=>{
- const a=G.approveAll(every,names);assert.equal(a.approved,all.length);assert.match(a.summary,/Grants Mordor/);assert.ok(C.data(a.next).operations.length>=all.length);assert.equal(every.state.events.length,base.state.events.length);
+ const a=G.approveAll(every,names);assert.equal(a.approved,all.length);assert.match(a.summary,/Grants Mordor/);const left=all.filter(x=>x.kind==="garrison").length;assert.equal(a.next.state.events.filter(e=>e.kind==="split").length-every.state.events.filter(e=>e.kind==="split").length,left);assert.ok(C.data(a.next).operations.length>=all.length-left);assert.equal(every.state.events.length,base.state.events.length);
  const fresh=E.resume(E.save(every));assert.equal(G.ready(fresh),false);let k=0;while(!G.ready(fresh)&&k++<60)G.work(fresh,names,0);assert.equal(k,G.offered(base).length);assert.deepEqual(G.list(fresh,names),all);
  assert.deepEqual(G.list(G.skip(every,all[0]),names),all.slice(1))});
 console.log(n+" suggested-order checks passed");

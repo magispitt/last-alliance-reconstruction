@@ -17,7 +17,7 @@ const empty=(x,ids,site=false)=>{let gone=0;const none=g=>{gone+=g.stock;return 
 const host=put(w,mordor.slice(0,12),HEX),band=put(w,mordor.slice(0,1),HEX),hand=(x,...f)=>G.hand(x,f,true),walls=(x,f)=>G.list(x,names).find(r=>r.kind==="walls"&&r.faction===f);
 let shut;
 t("defenders who would be outmatched shut the gates",()=>{
- const x=walls(hand(host,"Eregion"),"Eregion");assert.equal(x?.act,"shutGates",JSON.stringify(x));assert.deepEqual(x.ids.slice().sort(),IN);
+ const x=walls(hand(host,"Eregion"),"Eregion");assert.equal(x?.act,"closeGates",JSON.stringify(x));assert.deepEqual(x.ids.slice().sort(),IN);
  shut=G.approve(hand(host,"Eregion"),x,names);assert.equal(shut.confirm,false);shut=shut.next;assert.equal(P.waiting(shut).length,0);assert.ok(P.siegeStatus(shut,HEX));assert.equal(walls(shut,"Eregion"),undefined)});
 const mine=f=>w.state.groups.filter(g=>g.owner===f).map(g=>g.id);
 for(const [a,relation] of [["Mordor","hostile"],["Eregion","allied"]])w=E.order(w,{kind:"relation",a,b:"Lindon",relation,evidence:"relief test"});
