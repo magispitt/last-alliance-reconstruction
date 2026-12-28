@@ -29,8 +29,8 @@ jobs:
             git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_faults.patch"; export BR="$RUNNER_TEMP/engine/evs/browser"
             if [ "$v" = trials ]; then export TRIALS=1; fi
           fi
-          # The same with a fifth of each storehouse kept for the garrison.
-          if [ "$v" = store ]; then git fetch -q --depth 1 origin e2afbe3eac1053d83046409f015de5d3df4641b6; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" FOOD=1; fi
+          # The same with a quarter of each storehouse kept for the garrison.
+          if [ "$v" = store ]; then git fetch -q --depth 1 origin 7a5657b0c0dc813a1552568d5dd0a6aa787f9b55; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" FOOD=1; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
           if [ "$v" = forts ]; then git fetch -q --depth 1 origin 4d6ce3aa5b5caf89c627ba198b70f936bccae633; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
@@ -71,8 +71,8 @@ jobs:
             git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_faults.patch"; export BR="$RUNNER_TEMP/engine/evs/browser"
             if [ "$v" = trials ]; then export TRIALS=1; fi
           fi
-          # The same with a fifth of each storehouse kept for the garrison.
-          if [ "$v" = store ]; then git fetch -q --depth 1 origin e2afbe3eac1053d83046409f015de5d3df4641b6; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" FOOD=1; fi
+          # The same with a quarter of each storehouse kept for the garrison.
+          if [ "$v" = store ]; then git fetch -q --depth 1 origin 7a5657b0c0dc813a1552568d5dd0a6aa787f9b55; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" FOOD=1; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
           if [ "$v" = forts ]; then git fetch -q --depth 1 origin 4d6ce3aa5b5caf89c627ba198b70f936bccae633; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
@@ -113,8 +113,8 @@ jobs:
             git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_faults.patch"; export BR="$RUNNER_TEMP/engine/evs/browser"
             if [ "$v" = trials ]; then export TRIALS=1; fi
           fi
-          # The same with a fifth of each storehouse kept for the garrison.
-          if [ "$v" = store ]; then git fetch -q --depth 1 origin e2afbe3eac1053d83046409f015de5d3df4641b6; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" FOOD=1; fi
+          # The same with a quarter of each storehouse kept for the garrison.
+          if [ "$v" = store ]; then git fetch -q --depth 1 origin 7a5657b0c0dc813a1552568d5dd0a6aa787f9b55; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" FOOD=1; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
           if [ "$v" = forts ]; then git fetch -q --depth 1 origin 4d6ce3aa5b5caf89c627ba198b70f936bccae633; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do

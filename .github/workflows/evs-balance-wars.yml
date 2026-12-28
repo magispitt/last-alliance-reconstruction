@@ -21,7 +21,7 @@ jobs:
     needs: list
     strategy:
       fail-fast: false
-      max-parallel: 9
+      max-parallel: 5
       matrix:
         wars: ${{ fromJSON(needs.list.outputs.jobs) }}
     uses: ./.github/workflows/evs-balance-war.yml
