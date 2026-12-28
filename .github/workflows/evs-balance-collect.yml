@@ -25,5 +25,11 @@ jobs:
               done
             done
           done
+          # Why a war stood still: the armies at enemy places, worked out from its save (the save itself stays out of the repository).
+          git fetch -q --depth 1 origin 6db14ab58e5af8211ea4aa26afb0749a40b97a40; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD
+          jq -r '.stuck // [] | .[] | "\(.run) \(.artifact) \(.war)"' evs/benchmarks/balance_collect.json | while read run artifact war; do
+            rm -rf /tmp/a; gh run download $run -D /tmp/a -n "$artifact"
+            BR="$RUNNER_TEMP/engine/evs/browser" node evs/benchmarks/balance_stuck.cjs "$(find /tmp/a -path "*$war/save.json")" $O/$war.stuck.json
+          done
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add $O; git diff --cached --quiet || { git commit -qm "Balance war results"; git push origin HEAD:claude/project-thread-bj6pva; }
