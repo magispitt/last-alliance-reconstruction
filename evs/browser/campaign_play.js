@@ -483,6 +483,8 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   if(!r.advanced&&watchFood&&/^Ration deficit/.test(r.stopReason??"")){event={kind:"shortage",ids:r.risk.map(x=>x.id).filter(id=>!known.has(id)&&!fed(id)),text:"Food would run out before the month ends."};break}
   // Supply for many armies can take more steps than one preview allows. What is done stands, and the month goes on from there.
   if(!r.advanced&&r.commands&&/^Logistics preview action limit/.test(r.stopReason??"")&&more++<20)continue;
+  // Where that gets no further, once more with the largest allowance (Advanced, Preview size: Large).
+  if(!r.advanced&&/^Logistics preview action limit/.test(r.stopReason??"")&&budget<1000){budget=1000;continue}
   // An army before enemy walls must besiege them before the month can end. A side that gives its own orders does so now.
   if(!r.advanced&&WALLS.test(r.stopReason??"")){const out=turnOut(cur);if(out!==cur){cur=out;continue}event=pause?.(cur)??{kind:"blocker",walls:true,text:"An army stands before an undefended enemy fortress and must besiege or take it, or march off, before the month can end."};break}
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}

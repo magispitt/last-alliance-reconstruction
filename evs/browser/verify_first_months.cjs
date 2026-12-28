@@ -21,4 +21,9 @@ t("while the force gathers at Minas Ithil, none of it goes over the border after
  // The same small army beside the town itself.
  const at="125,22",owner=w.state.hexes.find(h=>h.id===at).owner,near={...w,state:{...w.state,groups:w.state.groups.map(g=>g.id===id?{...g,hex:at}:g)},recon:{...w.recon,intel:{...w.recon.intel,Gondor:{[id]:{...seen,where:{near:at,within:0,estimate:at}}}}}};assert.equal(owner,"Gondor");
  assert.equal(chases(near).length,1,"an enemy beside the town is attacked")});
+t("armies left standing in a fortress that has changed hands besiege it, also after an order to go there was dropped",()=>{
+ const names={army:id=>id,place:h=>h},s=start.state,fort=s.sites.find(d=>d.id==="angrenost"),ids=s.groups.filter(g=>g.owner==="Rhûn").slice(0,3).map(g=>g.id),away=s.sites.find(d=>d.owner==="Gondor"&&d.hex!==fort.hex).hex;
+ let w=E.order(start,{kind:"relation",a:"Rhûn",b:"Gondor",relation:"hostile",evidence:"first months"});w={...w,state:{...w.state,groups:w.state.groups.map(g=>ids.includes(g.id)?{...g,hex:fort.hex}:g.hex===fort.hex?{...g,hex:away}:g)}};
+ w=root.EVSCommand.setAdvice(G.hand(w,["Rhûn"],true),a=>{a.skipped=[...a.skipped,{key:P.droppedKey("Rhûn",fort.hex),turn:0,until:2}]});const month=w=>P.run(w,{idleMonth:true,allowShort:true,maxMonths:1,others:()=>true}),stuck=month(w);assert.equal(stuck.event.walls,true);
+ const siege=G.list(stuck.next,names).find(x=>x.kind==="take");assert.ok(siege,"the siege is suggested");const on=month(G.approve(stuck.next,siege,names).next);assert.ok(!on.event.walls,on.event.text)});
 console.log("PASS first months of 3429: "+n+" checks");
