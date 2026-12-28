@@ -1,0 +1,20 @@
+name: EVS raid stuck
+# Looks into the save of a raid test war that stood still. Not to be merged.
+on:
+  push:
+    branches: ['claude/project-thread-wes5jm']
+    paths: ['evs/benchmarks/raid_stuck.cjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          for i in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52315229281/artifacts?per_page=100" --jq '.artifacts[].name'); do gh run download 52315229281 -n "$i" -D "all/$i" || true; done
+          f=$(find all -path '*1693-10-raids/save.json' | head -1); node --max-old-space-size=6500 evs/benchmarks/raid_stuck.cjs "$f"
+        env: {GH_TOKEN: '${{ github.token }}'}
