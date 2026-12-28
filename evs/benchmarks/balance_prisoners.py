@@ -4,11 +4,11 @@ events = json.load(open(sys.argv[1]))["events"]
 out, parent, at, where = [], {}, {}, {}
 turn = 0
 for e in events:
-    if e["turn"] > 60:
+    if e["turn"] > 180:
         break
     if e["turn"] != turn:
         turn = e["turn"]
-        if turn % 3 == 0:
+        if turn % 6 == 0:
             where[turn] = dict(at)
     k = e["kind"]
     if k == "split":
