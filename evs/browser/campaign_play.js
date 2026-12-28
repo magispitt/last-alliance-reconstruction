@@ -424,6 +424,14 @@ function turnOut(w){
   try{w=homeArmy(w,x,"garrison","The soldiers in the town come out to face the enemy")}catch{}}
  return w;
 }
+// An army of a side that gives its own orders, on its way somewhere else but unable to leave the enemy walls it stands
+// before (its siege was lifted, say), besieges them again: suggestions leave it alone while it has orders.
+function besiege(w,others){
+ const s=w.state,under=new Set(C.data(w).operations.filter(o=>!o.paused).flatMap(o=>o.members.map(m=>m.id)));if(others)for(const g of s.groups)if(under.has(g.id)&&others(g.owner)&&S().present(s,g))
+  for(const d of s.sites)if(d.hex===g.hex&&d.fort>0&&S().relation(s,g.owner,d.owner)==="hostile"&&!S().besieged(w.state,d.id))
+   try{w=E.order(w,{kind:"siege",group:g.id,site:d.id,siege:"siege-"+(w.state.events.length+1)+"-"+d.id,reason:"Held up before enemy walls"})}catch{}
+ return w;
+}
 function endMonth(w){
  w=tidied(homeArmies(releasePrisoners(w)));
  const close=x=>E.order(x,{kind:"end-month",reason:"Browser month preview after standing operations"}),plans=recoveryPlans(w),plain=close(w);if(!plans.length)return plain;
@@ -486,7 +494,7 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   // Where that gets no further, once more with the largest allowance (Advanced, Preview size: Large).
   if(!r.advanced&&/^Logistics preview action limit/.test(r.stopReason??"")&&budget<1000){budget=1000;continue}
   // An army before enemy walls must besiege them before the month can end. A side that gives its own orders does so now.
-  if(!r.advanced&&WALLS.test(r.stopReason??"")){const out=turnOut(cur);if(out!==cur){cur=out;continue}event=pause?.(cur)??{kind:"blocker",walls:true,text:"An army stands before an undefended enemy fortress and must besiege or take it, or march off, before the month can end."};break}
+  if(!r.advanced&&WALLS.test(r.stopReason??"")){let out=turnOut(cur);if(out===cur)out=besiege(cur,others);if(out!==cur){cur=out;continue}event=pause?.(cur)??{kind:"blocker",walls:true,text:"An army stands before an undefended enemy fortress and must besiege or take it, or march off, before the month can end."};break}
   if(!r.advanced){event={kind:/strategic decision/i.test(r.stopReason??"")?"decision":"blocker",text:r.stopReason??"The month could not advance."};break}
   months++;more=0;const won=towns();
   const gaveIn=sieges(cur).filter(x=>x.starving&&!others?.(x.siege.attacker)&&!siegeStatus(prevMonth,x.site.hex)?.starving);if(gaveIn.length){event={kind:"siege",hex:gaveIn[0].site.hex,text:"A starving garrison is ready to surrender."};break}
