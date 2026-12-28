@@ -67,6 +67,15 @@ t("nobody is asked to fight a people of its own side, not even by an ally",()=>{
  const ask=(enemy,kind)=>V.build({...base,state:{...s,factions:[F,enemy,...evil],relations:[{a:F,b:enemy,kind:"hostile"},...evil.map(b=>({a:F,b,kind}))]}},F,{foes:[{owner:enemy,hex,people:9999,might:9999}],names,guard:()=>0});
  for(const kind of ["neutral","allied"])assert.deepEqual(ask(M,kind),[],kind);
  const x=ask("Lindon","allied")[0];assert.equal(x?.request,"join-war");assert.ok(evil.includes(x.b))});
+t("a side its enemies outweigh asks an ally into the war at any distance, or a people of its side for an alliance",()=>{
+ const s=base.state,on=(f,enemy,friend,kind)=>state(G.hand(base,f,true),{relations:[{a:f,b:enemy,kind:"hostile"},{a:f,b:friend,kind}]}),far=(friend,enemy)=>Math.min(...s.sites.filter(d=>d.owner===friend).flatMap(d=>s.sites.filter(e=>e.owner===enemy).map(e=>C.distance(d.hex,e.hex))));
+ assert.ok(far("Khand","Lindon")>V.POLICY.callHexes);
+ const x=talk(on(M,"Lindon","Khand","allied"))[0];assert.deepEqual([x?.request,x?.b,x?.opponent],["join-war","Khand","Lindon"]);assert.ok(!x.circumstances.includes("distant-war"));
+ const y=V.build(on(M,"Lindon","Khand","neutral"),M,{foes:[],names,guard:()=>0,outweighed:()=>s.sites.find(d=>d.owner==="Lindon"),unhurried:()=>true})[0];assert.deepEqual([y?.request,y?.b],["alliance","Rhûn"],"the largest of its side");assert.ok(y.circumstances.includes("distant-war"));
+ // The same for the other side.
+ const z=talk(on(A,M,"Greenwood","allied"))[0];assert.deepEqual([z?.request,z?.b,z?.opponent],["join-war","Greenwood",M]);
+ // An ally with a hard war of its own is left alone.
+ const busy=on(M,"Lindon","Khand","allied");assert.notEqual(talk(state(busy,{relations:[...busy.state.relations,{a:"Khand",b:"Greenwood",kind:"hostile"}]}))[0]?.b,"Khand")});
 // Settlements in other hands, as a capture leaves them (test fixture, never saved).
 const take=(w,which,owner)=>{const hs=new Set(w.state.sites.filter(which).map(d=>d.hex));return state(w,{sites:w.state.sites.map(d=>hs.has(d.hex)?{...d,owner,production:0}:d),hexes:w.state.hexes.map(h=>hs.has(h.id)?{...h,owner}:h)})};
 const taken=take(on,d=>d.id===site.id,M);
@@ -90,4 +99,24 @@ t("after peace an army left on the other side's land is offered the way home, an
  const m=G.hand(a.next,M,true),home=G.list(m,names).find(x=>x.key==="leave:"+hex);assert.deepEqual(home.ids,[foe]);assert.ok(home.passage.includes(A));assert.equal(G.approve(m,home,names).confirm,true);
  const back=E.resume(E.save(dice(6,6,()=>G.approve(state(on,{}),ask,names)).next));assert.equal(D.political(back.state,A,ask.b),"allied");
  assert.notEqual(P.run(back,{maxMonths:1,idleMonth:true,allowShort:true}).months,0)});
+// Courting peoples that take no side, in campaigns with the peace terms.
+const terms=E.order(base,{kind:"peace-terms",policy:"good-and-evil-2026-12-24",enabled:true,evidence:"test"}),relate=(w,a,b,relation)=>E.order(w,{kind:"relation",a,b,relation,evidence:"test"}),
+ court=(w,f,extra={})=>V.build(w,f,{foes:[],names,guard:()=>0,...extra})[0],feed=(w,b,by)=>state(w,{permissions:[...w.state.permissions,{actor:by,owner:b,transit:true,supply:true}]}),keep=(w,...fs)=>state(w,{factions:w.state.factions.filter(f=>fs.includes(f))});
+t("a people at war courts the most valuable neutral in reach, and more so one that feeds the enemy; nobody does in older campaigns",()=>{
+ const f="Lindon",only=keep(terms,f,M,"Native Eriador Men","Blue Mountains Dwarves");assert.equal(court(keep(base,f,M,"Native Eriador Men"),f),undefined);
+ const x=court(only,f);assert.deepEqual([x.request,x.b,x.court],["alliance","Native Eriador Men",true]);assert.ok(!/draws food/.test(x.why));
+ assert.match(court(feed(only,"Native Eriador Men",M),f).why,/Mordor draws food from their land today/);
+ // Of two peoples alike in reach, the one the enemy feeds on comes first, although its land yields somewhat less.
+ const sites=terms.state.sites.map(d=>["Native Eriador Men","Blue Mountains Dwarves"].includes(d.owner)?{...d,production:0}:d),one=sites.find(d=>d.owner==="Native Eriador Men"),two=sites.find(d=>d.owner==="Blue Mountains Dwarves"),
+  pair=state(only,{sites:sites.map(d=>d===one?{...d,hex:two.hex,production:1000}:d===two?{...d,production:800}:d)});
+ assert.equal(court(pair,f).b,"Native Eriador Men");assert.equal(court(feed(pair,"Blue Mountains Dwarves",M),f).b,"Blue Mountains Dwarves")});
+t("Sauron's side asks a people of the other side for food, the good side asks nothing of his, and nobody courts a friend of the enemy",()=>{
+ const w=keep(terms,M,A,"Northmen"),x=court(w,M);assert.deepEqual([x?.request,x?.b],["supply","Northmen"]);assert.match(x.why,/no need to conquer/);
+ const yes=G.approve(G.hand(terms,M,true),x,names,"agreement").next;assert.ok(yes.state.permissions.find(p=>p.actor===M&&p.owner==="Northmen").supply);assert.equal(court(keep(feed(terms,"Northmen",M),M,A,"Northmen"),M),undefined);
+ assert.equal(court(keep(relate(terms,"Northmen",A,"allied"),M,A,"Northmen"),M),undefined);assert.equal(court(keep(terms,"Greenwood",M,"Khand"),"Greenwood"),undefined)});
+t("an ally already called into the war is asked against whoever holds the shared target",()=>{
+ const K="Khand",call=(w,opponent)=>{const e={kind:"diplomacy",action:"negotiate",evidence:"test",a:M,b:K,request:"join-war",opponent,coercion:false,circumstances:[],method:"direct",dice:null,direct:"agreement",acceptCounteroffer:true,terms:"test",level:0,expires:null,changedCircumstance:""};e.result=D.preview(w.state,e);return E.order(w,e)};
+ const w=call(relate(terms,M,K,"allied"),"Khazad-dûm"),age=w=>state(w,{events:w.state.events.map(e=>e.kind==="diplomacy"?{...e,turn:-9}:e)}),old=age(w),aim={leader:M,hex:site.hex,owner:A},x=court(old,M,{aim:f=>f===M?aim:null,unhurried:f=>f===K});
+ assert.deepEqual([x?.request,x?.b,x?.opponent],["join-war",K,A]);assert.match(x.why,/has already joined this war/);
+ assert.notEqual(court(age(relate(w,K,A,"hostile")),M,{aim:f=>f===M?aim:null,unhurried:f=>f===K})?.request,"join-war")});
 console.log(n+" suggested-diplomacy checks passed");

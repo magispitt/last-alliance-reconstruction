@@ -1501,12 +1501,18 @@ function view(s){
  }
  return {agreements:[...agreements.values()].map(a=>({...a,reviewDue:a.status==="active"&&a.expires!==null&&s.turn>=a.expires})),attempts,notes,attitude:(a,b)=>a===b?2:score.get(pair(a,b))??first.get(pair(a,b))??({hostile:-2,allied:2,neutral:0})[political(s,a,b)]}
 }
+// Trial setting (allyTrials.lostTowns): whether an enemy holds a town it took from a people of b's side, or from its ally.
+// Then b counts that enemy as a threat to itself, however far away. A supply depot is no town.
+function alarmed(s,b,enemy){
+ if(!s.allyTrials?.lostTowns||b===enemy||camp(b)!=="free"&&camp(b)===camp(enemy))return false;
+ const now=new Map(s.sites.map(d=>[d.id,d.owner]));
+ return s.genesis.sites.some(d=>(d.production??0)>0&&d.owner!==enemy&&now.get(d.id)===enemy&&(camp(b)!=="free"&&camp(d.owner)===camp(b)||political(s,b,d.owner)==="allied"))}
 // An ally asked again to join the same war after a refusal (owner's rule, 2026-12-25; gameplay numbers, not history).
 // Each refusal halves the chance of a yes, and the penalty fades evenly over a year. An army of the enemy that has
 // come into the ally's land since clears it at once, and so does a yes. percent: what is left of the ordinary chance.
 const PATIENCE=Object.freeze({refusal:1/2,months:12});
 function patience(s,a,b,opponent){
- const land=new Map(s.hexes.map(h=>[h.id,h.owner])),threat=s.groups.some(g=>g.owner===opponent&&land.get(g.hex)===b);let last=null,left=100;
+ const land=new Map(s.hexes.map(h=>[h.id,h.owner])),threat=s.groups.some(g=>g.owner===opponent&&land.get(g.hex)===b)||alarmed(s,b,opponent);let last=null,left=100;
  const at=turn=>last?left+(100-left)*Math.min(1,(turn-last.turn)/PATIENCE.months):100;
  for(const e of s.events)if(e.kind==="diplomacy"&&e.action==="negotiate"&&e.request==="join-war"&&e.a===a&&e.b===b&&e.opponent===opponent){
   if(e.result.agreement){last=null;left=100;continue}
@@ -1592,7 +1598,7 @@ function reviews(s){
  if(s.turn>0&&s.turn%12===0)out.push({kind:"annual",text:"Annual diplomatic review; revisit only materially changed situations."});
  return out
 }
-api={PATIENCE,patience,camp,terms,submitted,profile,requests,circumstances,attitudes,levels,political,view,diceOutcome,preview,apply,reviews,standing};
+api={PATIENCE,patience,alarmed,camp,terms,submitted,profile,requests,circumstances,attitudes,levels,political,view,diceOutcome,preview,apply,reviews,standing};
 
 return api;
 })();
@@ -2212,6 +2218,12 @@ function applyOrder(s,ledger,refs,e){
  case "peace-terms":{
   live();ok(e.policy==="good-and-evil-2026-12-24"&&typeof e.enabled==="boolean"&&txt(e.evidence),"peace terms setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.peaceTerms=true;else delete t.peaceTerms;break
+ }
+ // Trial (owner, 2026-12-27), absent = off: lostTowns, a town an enemy takes is a threat to the whole side of those who
+ // lost it; soldiers, suggested orders weigh a helper by the soldiers its lands raise as well as by their food.
+ case "ally-trials":{
+  live();ok(e.policy==="ally-trials-2026-12-27"&&typeof e.lostTowns==="boolean"&&typeof e.soldiers==="boolean"&&txt(e.evidence),"the trial rules for allies need the policy, each on or off, and the owner's decision");
+  if(e.lostTowns||e.soldiers)t.allyTrials={lostTowns:e.lostTowns,soldiers:e.soldiers};else delete t.allyTrials;break
  }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");

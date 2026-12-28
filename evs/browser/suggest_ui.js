@@ -41,7 +41,7 @@ function create(host,ctx){
  }
  // A proposal to a side you play waits for your own answer.
  function proposal(x){
-  const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row"),text={truce:x.submits?" offers to submit to "+x.b:" asks "+x.b+" for peace",alliance:" asks "+x.b+" for an alliance","join-war":" asks "+x.b+" to join the war against "+x.opponent}[x.request];c.append(node("strong",x.faction+text),node("p",x.why.replace(/ Odds: .*$/,"")),node("p","You play "+x.b+", so the answer is yours.","subtle"));
+  const c=node("article",undefined,"suggestion"),row=node("div",undefined,"command-actions-row"),text={truce:x.submits?" offers to submit to "+x.b:" asks "+x.b+" for peace",alliance:" asks "+x.b+" for an alliance",supply:" asks "+x.b+" to feed its armies","join-war":" asks "+x.b+" to join the war against "+x.opponent}[x.request];c.append(node("strong",x.faction+text),node("p",x.why.replace(/ Odds: .*$/,"")),node("p","You play "+x.b+", so the answer is yours.","subtle"));
   const say=(t,answer,cls)=>btn(t,()=>{const a=G.approve(w,x,names(),answer);ctx.preview(a.next,a.summary)},cls);row.append(say("Say yes","agreement","primary"),say("Say no","refusal"),btn("Answer later",()=>ctx.replace(G.skip(w,x),"Put off "+x.title,x.faction+" may ask again in some months.")),btn("Show on map",()=>ctx.inspect(x.to)));c.append(row);return c
  }
  function card(x,several=G.handed(w).length>1){
@@ -54,7 +54,7 @@ function create(host,ctx){
   if(x.kind==="talk")c.append(node("p","Approving rolls the dice and shows the answer before anything changes.","subtle"));
   row.append(btn("Approve",()=>{const a=G.approve(w,x,names());if(a.confirm)ctx.preview(a.next,a.summary);else ctx.replace(a.next,x.faction+": "+x.title,"Approved: "+x.title+". Continue carries it out.")},"primary"));
   if(!["take","walls","claim"].includes(x.kind))row.append(btn("Change",()=>x.kind==="talk"?ctx.talk(x):ctx.change(x.ids,x.to)));
-  row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,(x.kind==="talk"?"Skipped for some months: ":"Skipped for this month: ")+x.title+".")),btn("Show on map",()=>ctx.inspect(x.to)));
+  row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,(x.kind==="talk"?"Skipped for some months: ":"Skipped for this month: ")+x.title+"."+(x.aim?" "+x.faction+" now looks for a target of its own.":""))),btn("Show on map",()=>ctx.inspect(x.to)));
   c.append(row);return c
  }
  // Like a single Approve: at once, unless passage or an answer from another people needs a look first.
