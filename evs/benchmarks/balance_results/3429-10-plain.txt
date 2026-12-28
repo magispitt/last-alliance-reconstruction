@@ -1,3 +1,3 @@
 
-PAUSE 136
+turn 136 suggestion orders 4 ms 27403 127232 Near Harad suggests: Fall back to the main force at Gondor 120,14. Far Harad suggests: Fall back to the main force at Far Harad depot 115,37. Far Harad sug
 0
