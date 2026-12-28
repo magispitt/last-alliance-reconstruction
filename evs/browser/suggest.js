@@ -860,7 +860,7 @@ function build(w,faction,names,planning=false){
    if(aim.follows&&goalNow===aim.hex){x.aim=aim.hex;x.why+=aim.leader===faction?" Your allies are asked to march there too.":" "+aim.leader+" proposes this target to its allies."}
    else if(aim.leader!==faction)x.why+=aim.follows?" "+aim.leader+" proposes "+name+", but this comes first or is the nearest that can be reached and fed.":" It does not follow "+aim.leader+"'s proposal to march on "+name+"."}
   // Nowhere to go forward: bring the stuck armies home rather than leave them standing there.
-  if(halted.size&&!out.some(x=>x.kind!=="talk"))for(const st of stacks(free().filter(a=>halted.has(a.id)&&a.op.target.type==="hex"))){const back=refuge(st,()=>true);if(back)push({kind:"return",key:"return:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Bring the offensive home to "+names.place(back.d.hex),why:who(st.armies)+" can't be fed any further forward. "+back.cost+" days' march."})}}
+  if(halted.size&&!out.some(x=>x.kind!=="talk"))for(const st of stacks(free().filter(a=>halted.has(a.id)&&a.op?.target.type==="hex"))){const back=refuge(st,()=>true);if(back)push({kind:"return",key:"return:"+st.hex,ids:st.armies.map(a=>a.id),to:back.d.hex,title:"Bring the offensive home to "+names.place(back.d.hex),why:who(st.armies)+" can't be fed any further forward. "+back.cost+" days' march."})}}
  // 5b. Those who could not march with the main force follow it, once there is food for both.
  const lead=all.filter(a=>a.op?.kind==="attack"&&!halted.has(a.id)&&a.op.target.type==="hex"&&!a.op.name.startsWith(WAVE));
  if(lead.length&&!out.some(x=>["attack","withdraw","regroup","defend"].includes(x.kind)&&!small(x))&&!all.some(a=>a.op?.name.startsWith(GATHER)||a.op?.name.startsWith(WAVE))){
@@ -961,7 +961,9 @@ function list(w,names,{all=false,of=handed(w),advice=false}={}){
  if(!w||w.state.phase!=="orders")return [];const m=known(w),rows=of.flatMap(f=>{if(!m.has(f))m.set(f,build(w,f,names));return m.get(f)}).filter(x=>!x.unless||!handed(w).includes(x.unless)&&!of.includes(x.unless));
  const skipped=new Set((w.command?.advice?.skipped??[]).filter(x=>x.turn===w.state.turn||x.until>w.state.turn).map(x=>x.key));
  const shown=new Map(),open=x=>!skipped.has(x.faction+"|"+x.key);let room=root.EVSEnvoys?.room(w)??0,left=room-rows.filter(x=>x.kind==="talk"&&!x.court&&open(x)).length; // urgent proposals first
- return all?rows:rows.filter(x=>{if(x.kind==="hold")return advice;if(skipped.has(x.faction+"|"+x.key)||skipped.has(P.droppedKey(x.faction,x.target??x.to)))return false;if(x.kind==="talk")return x.court?left>0&&!!left--:room-->0;const n=shown.get(x.faction)??0;shown.set(x.faction,n+1);return n<POLICY.limit});
+ return all?rows:rows.filter(x=>{if(x.kind==="hold")return advice;if(skipped.has(x.faction+"|"+x.key))return false;
+  if(x.kind==="take")return true; // the month can't end before a fortress is besieged, so nothing else keeps this back
+  if(skipped.has(P.droppedKey(x.faction,x.target??x.to)))return false;if(x.kind==="talk")return x.court?left>0&&!!left--:room-->0;const n=shown.get(x.faction)??0;shown.set(x.faction,n+1);return n<POLICY.limit});
 }
 // Whether list() is already worked out for this position (it can take several seconds when an offensive is tried out).
 const waitingFor=(w,of=handed(w))=>of.filter(f=>!known(w).has(f));

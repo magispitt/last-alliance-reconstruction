@@ -702,7 +702,8 @@ function applyOrder(s,ledger,refs,e){
  }
  case "cancel-plan":live();event("cancel-plan",{planId:e.planId});break;
  case "end-month":{
-  live();ok(!t.engagements.some(x=>x.status==="reserved")&&contacts(t).every(c=>t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===c.hex))&&t.groups.every(g=>!present(t,g)||!t.sites.some(d=>d.hex===g.hex&&hostile(t,g.owner,d.owner)&&(d.fort||defended(t,d))&&!besieged(t,d.id))),"resolve battles and field contacts before month end");
+  // An army with nobody fit to fight can neither besiege nor take the place, so it holds up nothing.
+  live();ok(!t.engagements.some(x=>x.status==="reserved")&&contacts(t).every(c=>t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===c.hex))&&t.groups.every(g=>!combatReady(t,g)||!t.sites.some(d=>d.hex===g.hex&&hostile(t,g.owner,d.owner)&&(d.fort||defended(t,d))&&!besieged(t,d.id))),"resolve battles and field contacts before month end");
   // Local production at unblocked depots. Group ration demand is based on
   // current physical consumers; marching days already paid. No automatic
   // replacement of lost horses or casualties.
