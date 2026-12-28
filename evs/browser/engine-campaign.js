@@ -2438,8 +2438,8 @@ function applyOrder(s,ledger,refs,e){
  }
  case "cancel-plan":live();event("cancel-plan",{planId:e.planId});break;
  case "end-month":{
-  // An army with nobody fit to fight can neither besiege nor take the place, so it holds up nothing.
-  live();ok(!t.engagements.some(x=>x.status==="reserved")&&contacts(t).every(c=>t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===c.hex))&&t.groups.every(g=>!combatReady(t,g)||!t.sites.some(d=>d.hex===g.hex&&hostile(t,g.owner,d.owner)&&(d.fort||defended(t,d))&&!besieged(t,d.id))),"resolve battles and field contacts before month end");
+  // An army with nobody fit to fight (or, with raids on, fewer than their smallest force) can neither besiege nor take the place, so it holds up nothing.
+  live();ok(!t.engagements.some(x=>x.status==="reserved")&&contacts(t).every(c=>t.sieges.some(z=>z.status==="active"&&D(t,z.site).hex===c.hex))&&t.groups.every(g=>!combatReady(t,g)||!inForce(t,g)||!t.sites.some(d=>d.hex===g.hex&&hostile(t,g.owner,d.owner)&&(d.fort||defended(t,d))&&!besieged(t,d.id))),"resolve battles and field contacts before month end");
   // Local production at unblocked depots. Group ration demand is based on
   // current physical consumers; marching days already paid. No automatic
   // replacement of lost horses or casualties.
@@ -2454,9 +2454,9 @@ function applyOrder(s,ledger,refs,e){
    const start=g.stock;if(d){let n=Math.min(Math.max(0,need-g.stock),d.stock);d.stock-=n;g.stock+=n}
    // A train feeds the month's rations directly, so the army's carried food stays in reserve for later marches.
    if(t.trains&&trainsReach(t,g)){let r=(t.raids?raidedDraw:trainDraw)(t,g,need-(g.stock-start),id=>D(t,id).stock,(id,n)=>{D(t,id).stock-=n});g.stock+=r.got;t.food.consumed+=r.lost;if(r.lost)t.trains.consumedByTrainsSP+=r.lost}
-   // They take what they lack and fill their bags, out of what the nearest settlement of that people has in store.
+   // They take what the month needs and fill their bags (no more: hunger on a march is past), out of what the nearest settlement of that people has in store.
    if(t.raids?.locals&&need+g.shortage>g.stock&&trainsReach(t,g)){const owner=livesOff(t,g),h=H(t,g.hex),d=owner===null?null:t.sites.filter(d=>d.owner===owner&&d.stock>0&&activeSite(t,d,owner)).sort((a,b)=>dist(H(t,a.hex),h)-dist(H(t,b.hex),h)||a.id.localeCompare(b.id))[0];
-    if(d){const n=Math.min(d.stock,need+g.shortage-g.stock+g.capacity);d.stock-=n;g.stock+=n;t.raids.eaten+=n;if(!robbed.some(x=>x.by===g.owner&&x.of===owner))robbed.push({by:g.owner,of:owner,war:hostile(t,g.owner,owner)})}}
+    if(d){const n=Math.min(d.stock,Math.max(0,need-g.stock+g.capacity));d.stock-=n;g.stock+=n;t.raids.eaten+=n;if(!robbed.some(x=>x.by===g.owner&&x.of===owner))robbed.push({by:g.owner,of:owner,war:hostile(t,g.owner,owner)})}}
    let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
