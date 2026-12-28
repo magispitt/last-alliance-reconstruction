@@ -3525,7 +3525,9 @@ let api;
 "use strict";
 // Player workspace. Engine remains authoritative; drafts are not campaign changes.
 const S=globalThis.EVSModules["strategic_campaign.cjs"],U=globalThis.EVSModules["unified_roster.cjs"],K=globalThis.EVSModules["campaign_commitment.cjs"],P=globalThis.EVSModules["tabletop_roster.cjs"],F=globalThis.EVSModules["battle_fates.cjs"],B=globalThis.EVSModules["battle_components.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"];
-const cp=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ok=(v,m)=>{if(!v)throw Error(m)},find=(a,id)=>a.find(x=>x.id===id),nat=n=>Number.isSafeInteger(n)&&n>=0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+const cp=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+// Lists of a campaign state are frozen and long (tens of thousands of lots), so each is indexed once.
+const listed=new WeakMap(),find=(a,id)=>{let m=listed.get(a);if(!m){if(a.length<50||!Object.isFrozen(a))return a.find(x=>x.id===id);m=new Map();for(const x of a)if(!m.has(x.id))m.set(x.id,x);listed.set(a,m)}return m.get(id)};
 function create(state){S.validate(state);return {schema:"EVS-player-workspace-v1",state:cp(state),actor:null,drafts:[]}}
 function select(w,actor){ok(actor===null||w.state.factions.includes(actor),"unknown faction");return {...w,actor}}
 const lot=(s,id)=>find(s.roster.lots,id),group=(s,id)=>find(s.groups,id),site=(s,id)=>find(s.sites,id),ownerOf=(s,p)=>p?.startsWith("group:")?group(s,p.slice(6))?.owner:p?.startsWith("site:")?site(s,p.slice(5))?.owner:null;
