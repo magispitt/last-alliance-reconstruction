@@ -5,4 +5,4 @@ const E=r.EVS,S=E.context().S,w=E.resume(fs.readFileSync(from,"utf8")),s=w.state
 const army=g=>{const lots=s.roster.lots.filter(l=>l.place==="group:"+g.id),n={};for(const l of lots){const c=kinds.get(l.cohortId),k=[c.domain,c.kind,l.status].join("/");n[k]=(n[k]??0)+l.quantity}
  return {id:g.id,owner:g.owner,command:g.command,troops:n,group:g,operations:w.command.operations.filter(o=>o.members.some(m=>m.id===g.id)).map(o=>({name:o.name,kind:o.kind,target:o.target,paused:o.paused,createdTurn:o.createdTurn})),events:s.events.filter(e=>e.group===g.id).slice(-8)}};
 const places=s.sites.filter(d=>s.groups.some(g=>g.hex===d.hex&&S.present(s,g)&&S.relation(s,g.owner,d.owner)==="hostile"));
-fs.writeFileSync(to,JSON.stringify({turn:s.turn,contacts:S.contacts(s),places:places.map(d=>({site:d,sieges:s.sieges.filter(z=>z.site===d.id).slice(-2),armies:s.groups.filter(g=>g.hex===d.hex).map(army)}))},null,1));
+fs.writeFileSync(to,JSON.stringify({turn:s.turn,advice:w.command.advice,contacts:S.contacts(s),places:places.map(d=>({site:d,sieges:s.sieges.filter(z=>z.site===d.id).slice(-2),armies:s.groups.filter(g=>g.hex===d.hex).map(army)}))},null,1));
