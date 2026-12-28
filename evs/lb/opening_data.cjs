@@ -1,5 +1,6 @@
 "use strict";
 // An opening made from data alone. A starting point lists it as {id, data:"file.json", label}; nothing about it is code.
+// atWar [[a, b]] adds wars to those in the file, so that a later opening can share the file of an earlier one.
 // The file holds:
 //   assumption, calendarStart {year,month,era}, rules, relations, permissions, releaseTurn   as strategic_campaign.cjs takes them
 //   goodwill    [{a, b, value}]: neutrals who start as friends (+1, +2) or not (-1, -2); every other pair starts at 0
@@ -55,8 +56,8 @@ function deployment(cohorts,armies,rest){
   const site=rest(c.faction);ok(site,c.faction+" has no town for its "+c.profile);if(!reserves.has(site))reserves.set(site,{site,owner:c.faction,parts:[]});place(c,[[reserves.get(site).parts,c.quantity]])}
  return {refs,parts,reserves:[...reserves.values()]};
 }
-function make(ledger,source,{id,data}){
- const D=typeof data==="string"?JSON.parse(source(data)):data,ground=D.land?land(source,D.land):{hexes:D.hexes,blocked:D.blocked??[]},at=new Map(ground.hexes.map(h=>[h.id,h]));
+function make(ledger,source,{id,data,atWar=[]}){
+ const file=typeof data==="string"?JSON.parse(source(data)):data,D={...file,relations:[...file.relations,...atWar.map(([a,b])=>({a,b,kind:"hostile"}))]},ground=D.land?land(source,D.land):{hexes:D.hexes,blocked:D.blocked??[]},at=new Map(ground.hexes.map(h=>[h.id,h]));
  const roster={baseline:"inactive",assumption:D.assumption,day:0,...(D.grades?{grades:D.grades}:{})},cohorts=U.partition(ledger,roster),by=new Map(cohorts.map(c=>[c.id,c])),towns=new Map();
  for(const t of D.towns){const h=at.get(t.hex);ok(h&&!sea.includes(h.terrain),t.id+" is not on land");ok(h.owner===t.owner,t.id+" is "+t.owner+"'s, on land of "+h.owner);ok(!towns.has(t.hex),t.id+" shares its hex with "+towns.get(t.hex)?.id);towns.set(t.hex,t)}
  for(const a of D.armies){ok(at.get(a.hex)?.owner===a.owner,a.id+" does not stand on its own land");ok(!a.garrison||towns.has(a.hex),a.id+" has no town to hold")}
