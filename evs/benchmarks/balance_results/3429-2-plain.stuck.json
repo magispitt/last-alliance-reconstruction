@@ -1,0 +1,1392 @@
+{
+ "turn": 86,
+ "contacts": [],
+ "places": [
+  {
+   "site": {
+    "id": "angrenost",
+    "name": "Angrenost",
+    "owner": "Gondor",
+    "hex": "82,24",
+    "fort": 1,
+    "production": 124515,
+    "stock": 0,
+    "capacity": 139455,
+    "recruitCap": 0,
+    "recruited": 0,
+    "lastSupply": {
+     "need": 0,
+     "deficit": 0,
+     "ratio": 0
+    }
+   },
+   "sieges": [
+    {
+     "id": "siege-17748-angrenost",
+     "site": "angrenost",
+     "attacker": "Far Harad",
+     "months": 1,
+     "status": "captured"
+    },
+    {
+     "id": "siege-22337-angrenost",
+     "site": "angrenost",
+     "attacker": "Greenwood",
+     "months": 1,
+     "status": "captured"
+    }
+   ],
+   "armies": [
+    {
+     "id": "home-08-1",
+     "owner": "Greenwood",
+     "troops": {
+      "personnel/embedded/ready": 351,
+      "personnel/ordinary/captured": 2064,
+      "personnel/embedded/captured": 40,
+      "creature/beast/captured": 19,
+      "creature/giant/captured": 4,
+      "personnel/ordinary/dead": 76,
+      "personnel/ordinary/ready": 5431,
+      "personnel/ordinary/regrouping": 1350,
+      "personnel/ordinary/wounded": 120,
+      "personnel/hero/ready": 2
+     },
+     "group": {
+      "id": "home-08-1",
+      "owner": "Greenwood",
+      "hex": "82,24",
+      "stock": 282120,
+      "capacity": 438480,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+       "need": 169272,
+       "deficit": 0,
+       "ratio": 0
+      }
+     },
+     "operations": [],
+     "events": [
+      {
+       "kind": "march",
+       "group": "home-08-1",
+       "path": [
+        "82,21"
+       ],
+       "depart": 12,
+       "reason": "Campaign command op-623 (attack): Attack the enemy near Gondor 83,24",
+       "id": "order-21886",
+       "turn": 84,
+       "traversed": [
+        "82,21"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-08-1",
+       "path": [
+        "82,22"
+       ],
+       "depart": 20,
+       "reason": "Campaign command op-623 (attack): Attack the enemy near Gondor 83,24",
+       "id": "order-21960",
+       "turn": 84,
+       "traversed": [
+        "82,22"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "train-load",
+       "group": "home-08-1",
+       "quantity": 169812,
+       "reason": "Automated logistics: supply trains refill carried rations",
+       "id": "order-22049",
+       "turn": 85
+      },
+      {
+       "kind": "march",
+       "group": "home-08-1",
+       "path": [
+        "82,23"
+       ],
+       "depart": 7,
+       "reason": "Campaign command op-623 (attack): Attack the enemy near Gondor 83,24",
+       "id": "order-22238",
+       "turn": 85,
+       "traversed": [
+        "82,23"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-08-1",
+       "path": [
+        "82,24"
+       ],
+       "depart": 15,
+       "reason": "Campaign command op-623 (attack): Attack the enemy near Gondor 83,24",
+       "id": "order-22333",
+       "turn": 85,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "siege",
+       "group": "home-08-1",
+       "site": "angrenost",
+       "siege": "siege-22337-angrenost",
+       "reason": "Suggested orders: siege",
+       "id": "order-22337",
+       "turn": 85
+      },
+      {
+       "kind": "capture-site",
+       "group": "home-08-1",
+       "site": "angrenost",
+       "evidence": "Referee approved Greenwood's suggestion: no enemy force holds Angrenost",
+       "reason": "Suggested orders: capture",
+       "id": "order-22410",
+       "turn": 86,
+       "returnTo": "Gondor"
+      },
+      {
+       "kind": "load",
+       "group": "home-08-1",
+       "site": "angrenost",
+       "quantity": 126120,
+       "reason": "Automated logistics: provision army",
+       "id": "order-22413",
+       "turn": 86
+      }
+     ]
+    },
+    {
+     "id": "home-37-5",
+     "owner": "Rhûn",
+     "troops": {
+      "personnel/magic/ready": 8,
+      "personnel/embedded/ready": 365,
+      "personnel/ordinary/ready": 7500,
+      "creature/pairedMount/ready": 1574
+     },
+     "group": {
+      "id": "home-37-5",
+      "owner": "Rhûn",
+      "hex": "82,24",
+      "stock": 484924,
+      "capacity": 661260,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+       "need": 330630,
+       "deficit": 0,
+       "ratio": 0
+      }
+     },
+     "operations": [
+      {
+       "name": "March on Isengard",
+       "kind": "attack",
+       "target": {
+        "type": "hex",
+        "id": "82,24"
+       },
+       "paused": false,
+       "createdTurn": 69
+      }
+     ],
+     "events": [
+      {
+       "kind": "march",
+       "group": "home-37-5",
+       "path": [
+        "86,25"
+       ],
+       "depart": 23,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16607",
+       "turn": 71,
+       "traversed": [
+        "86,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-5",
+       "path": [
+        "85,26"
+       ],
+       "depart": 25,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16641",
+       "turn": 71,
+       "traversed": [
+        "85,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-5",
+       "path": [
+        "84,26"
+       ],
+       "depart": 27,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16684",
+       "turn": 71,
+       "traversed": [
+        "84,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "train-load",
+       "group": "home-37-5",
+       "quantity": 617176,
+       "reason": "Automated logistics: supply trains refill carried rations",
+       "id": "order-16811",
+       "turn": 72
+      },
+      {
+       "kind": "march",
+       "group": "home-37-5",
+       "path": [
+        "83,26"
+       ],
+       "depart": 2,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16854",
+       "turn": 72,
+       "traversed": [
+        "83,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-5",
+       "path": [
+        "83,25"
+       ],
+       "depart": 5,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16895",
+       "turn": 72,
+       "traversed": [
+        "83,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-5",
+       "path": [
+        "82,25"
+       ],
+       "depart": 7,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16988",
+       "turn": 72,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-5",
+       "path": [
+        "82,24"
+       ],
+       "depart": 4,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-17500",
+       "turn": 73,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      }
+     ]
+    },
+    {
+     "id": "home-37-6",
+     "owner": "Rhûn",
+     "troops": {
+      "personnel/magic/ready": 8,
+      "personnel/embedded/ready": 365,
+      "personnel/ordinary/ready": 7500,
+      "creature/pairedMount/ready": 1574
+     },
+     "group": {
+      "id": "home-37-6",
+      "owner": "Rhûn",
+      "hex": "82,24",
+      "stock": 484924,
+      "capacity": 661260,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+       "need": 330630,
+       "deficit": 0,
+       "ratio": 0
+      }
+     },
+     "operations": [
+      {
+       "name": "March on Isengard",
+       "kind": "attack",
+       "target": {
+        "type": "hex",
+        "id": "82,24"
+       },
+       "paused": false,
+       "createdTurn": 69
+      }
+     ],
+     "events": [
+      {
+       "kind": "march",
+       "group": "home-37-6",
+       "path": [
+        "86,25"
+       ],
+       "depart": 23,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16608",
+       "turn": 71,
+       "traversed": [
+        "86,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-6",
+       "path": [
+        "85,26"
+       ],
+       "depart": 25,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16642",
+       "turn": 71,
+       "traversed": [
+        "85,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-6",
+       "path": [
+        "84,26"
+       ],
+       "depart": 27,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16685",
+       "turn": 71,
+       "traversed": [
+        "84,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "train-load",
+       "group": "home-37-6",
+       "quantity": 617176,
+       "reason": "Automated logistics: supply trains refill carried rations",
+       "id": "order-16812",
+       "turn": 72
+      },
+      {
+       "kind": "march",
+       "group": "home-37-6",
+       "path": [
+        "83,26"
+       ],
+       "depart": 2,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16855",
+       "turn": 72,
+       "traversed": [
+        "83,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-6",
+       "path": [
+        "83,25"
+       ],
+       "depart": 5,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16896",
+       "turn": 72,
+       "traversed": [
+        "83,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-6",
+       "path": [
+        "82,25"
+       ],
+       "depart": 7,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16989",
+       "turn": 72,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-6",
+       "path": [
+        "82,24"
+       ],
+       "depart": 4,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-17501",
+       "turn": 73,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      }
+     ]
+    },
+    {
+     "id": "home-37-7",
+     "owner": "Rhûn",
+     "troops": {
+      "personnel/magic/ready": 8,
+      "personnel/embedded/ready": 365,
+      "personnel/ordinary/ready": 7500,
+      "creature/pairedMount/ready": 1574
+     },
+     "group": {
+      "id": "home-37-7",
+      "owner": "Rhûn",
+      "hex": "82,24",
+      "stock": 484924,
+      "capacity": 661260,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+       "need": 330630,
+       "deficit": 0,
+       "ratio": 0
+      }
+     },
+     "operations": [
+      {
+       "name": "March on Isengard",
+       "kind": "attack",
+       "target": {
+        "type": "hex",
+        "id": "82,24"
+       },
+       "paused": false,
+       "createdTurn": 69
+      }
+     ],
+     "events": [
+      {
+       "kind": "march",
+       "group": "home-37-7",
+       "path": [
+        "86,25"
+       ],
+       "depart": 23,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16609",
+       "turn": 71,
+       "traversed": [
+        "86,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-7",
+       "path": [
+        "85,26"
+       ],
+       "depart": 25,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16643",
+       "turn": 71,
+       "traversed": [
+        "85,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-7",
+       "path": [
+        "84,26"
+       ],
+       "depart": 27,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16686",
+       "turn": 71,
+       "traversed": [
+        "84,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "train-load",
+       "group": "home-37-7",
+       "quantity": 617176,
+       "reason": "Automated logistics: supply trains refill carried rations",
+       "id": "order-16813",
+       "turn": 72
+      },
+      {
+       "kind": "march",
+       "group": "home-37-7",
+       "path": [
+        "83,26"
+       ],
+       "depart": 2,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16856",
+       "turn": 72,
+       "traversed": [
+        "83,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-7",
+       "path": [
+        "83,25"
+       ],
+       "depart": 5,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16897",
+       "turn": 72,
+       "traversed": [
+        "83,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-7",
+       "path": [
+        "82,25"
+       ],
+       "depart": 7,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16990",
+       "turn": 72,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-7",
+       "path": [
+        "82,24"
+       ],
+       "depart": 4,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-17502",
+       "turn": 73,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      }
+     ]
+    },
+    {
+     "id": "home-37-8",
+     "owner": "Rhûn",
+     "troops": {
+      "personnel/magic/ready": 8,
+      "personnel/embedded/ready": 364,
+      "personnel/ordinary/ready": 7500,
+      "creature/pairedMount/ready": 1573
+     },
+     "group": {
+      "id": "home-37-8",
+      "owner": "Rhûn",
+      "hex": "82,24",
+      "stock": 484792,
+      "capacity": 661080,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+       "need": 330540,
+       "deficit": 0,
+       "ratio": 0
+      }
+     },
+     "operations": [
+      {
+       "name": "March on Isengard",
+       "kind": "attack",
+       "target": {
+        "type": "hex",
+        "id": "82,24"
+       },
+       "paused": false,
+       "createdTurn": 69
+      }
+     ],
+     "events": [
+      {
+       "kind": "march",
+       "group": "home-37-8",
+       "path": [
+        "86,25"
+       ],
+       "depart": 23,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16611",
+       "turn": 71,
+       "traversed": [
+        "86,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-8",
+       "path": [
+        "85,26"
+       ],
+       "depart": 25,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16645",
+       "turn": 71,
+       "traversed": [
+        "85,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-8",
+       "path": [
+        "84,26"
+       ],
+       "depart": 27,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16688",
+       "turn": 71,
+       "traversed": [
+        "84,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "train-load",
+       "group": "home-37-8",
+       "quantity": 617008,
+       "reason": "Automated logistics: supply trains refill carried rations",
+       "id": "order-16815",
+       "turn": 72
+      },
+      {
+       "kind": "march",
+       "group": "home-37-8",
+       "path": [
+        "83,26"
+       ],
+       "depart": 2,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16858",
+       "turn": 72,
+       "traversed": [
+        "83,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-8",
+       "path": [
+        "83,25"
+       ],
+       "depart": 5,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16899",
+       "turn": 72,
+       "traversed": [
+        "83,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-8",
+       "path": [
+        "82,25"
+       ],
+       "depart": 7,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16992",
+       "turn": 72,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-8",
+       "path": [
+        "82,24"
+       ],
+       "depart": 4,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-17504",
+       "turn": 73,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      }
+     ]
+    },
+    {
+     "id": "home-37-9",
+     "owner": "Rhûn",
+     "troops": {
+      "personnel/magic/ready": 8,
+      "personnel/embedded/ready": 363,
+      "personnel/ordinary/ready": 7501,
+      "creature/pairedMount/ready": 1573
+     },
+     "group": {
+      "id": "home-37-9",
+      "owner": "Rhûn",
+      "hex": "82,24",
+      "stock": 484792,
+      "capacity": 661080,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+       "need": 330540,
+       "deficit": 0,
+       "ratio": 0
+      }
+     },
+     "operations": [
+      {
+       "name": "March on Isengard",
+       "kind": "attack",
+       "target": {
+        "type": "hex",
+        "id": "82,24"
+       },
+       "paused": false,
+       "createdTurn": 69
+      }
+     ],
+     "events": [
+      {
+       "kind": "march",
+       "group": "home-37-9",
+       "path": [
+        "86,25"
+       ],
+       "depart": 23,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16612",
+       "turn": 71,
+       "traversed": [
+        "86,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-9",
+       "path": [
+        "85,26"
+       ],
+       "depart": 25,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16646",
+       "turn": 71,
+       "traversed": [
+        "85,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-9",
+       "path": [
+        "84,26"
+       ],
+       "depart": 27,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16689",
+       "turn": 71,
+       "traversed": [
+        "84,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "train-load",
+       "group": "home-37-9",
+       "quantity": 617008,
+       "reason": "Automated logistics: supply trains refill carried rations",
+       "id": "order-16816",
+       "turn": 72
+      },
+      {
+       "kind": "march",
+       "group": "home-37-9",
+       "path": [
+        "83,26"
+       ],
+       "depart": 2,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16859",
+       "turn": 72,
+       "traversed": [
+        "83,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-9",
+       "path": [
+        "83,25"
+       ],
+       "depart": 5,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16900",
+       "turn": 72,
+       "traversed": [
+        "83,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-9",
+       "path": [
+        "82,25"
+       ],
+       "depart": 7,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16993",
+       "turn": 72,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-9",
+       "path": [
+        "82,24"
+       ],
+       "depart": 4,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-17505",
+       "turn": 73,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      }
+     ]
+    },
+    {
+     "id": "home-37-12",
+     "owner": "Rhûn",
+     "troops": {
+      "personnel/magic/ready": 8,
+      "personnel/embedded/ready": 363,
+      "personnel/ordinary/ready": 7501,
+      "creature/pairedMount/ready": 1573
+     },
+     "group": {
+      "id": "home-37-12",
+      "owner": "Rhûn",
+      "hex": "82,24",
+      "stock": 462756,
+      "capacity": 661080,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+       "need": 330540,
+       "deficit": 0,
+       "ratio": 0
+      }
+     },
+     "operations": [
+      {
+       "name": "Gather for Tharbad at Isengard",
+       "kind": "reinforce",
+       "target": {
+        "type": "hex",
+        "id": "82,24"
+       },
+       "paused": true,
+       "createdTurn": 75
+      }
+     ],
+     "events": [
+      {
+       "kind": "march",
+       "group": "home-37-12",
+       "path": [
+        "85,25"
+       ],
+       "depart": 11,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-16984",
+       "turn": 72,
+       "traversed": [
+        "85,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-12",
+       "path": [
+        "84,25"
+       ],
+       "depart": 13,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-17022",
+       "turn": 72,
+       "traversed": [
+        "84,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-12",
+       "path": [
+        "83,25"
+       ],
+       "depart": 15,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-17054",
+       "turn": 72,
+       "traversed": [
+        "83,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-12",
+       "path": [
+        "82,25"
+       ],
+       "depart": 17,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-17136",
+       "turn": 72,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "train-load",
+       "group": "home-37-12",
+       "quantity": 528864,
+       "reason": "Automated logistics: supply trains refill carried rations",
+       "id": "order-17410",
+       "turn": 73
+      },
+      {
+       "kind": "march",
+       "group": "home-37-12",
+       "path": [
+        "82,24"
+       ],
+       "depart": 4,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-17496",
+       "turn": 73,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-12",
+       "path": [
+        "82,25"
+       ],
+       "depart": 17,
+       "reason": "Campaign command op-507 (attack): Attack the enemy near Gondor 82,29",
+       "id": "order-18408",
+       "turn": 75,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-12",
+       "path": [
+        "82,24"
+       ],
+       "depart": 23,
+       "reason": "Campaign command op-519 (reinforce): Gather for Tharbad at Isengard",
+       "id": "order-18437",
+       "turn": 75,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      }
+     ]
+    },
+    {
+     "id": "home-37-13",
+     "owner": "Rhûn",
+     "troops": {
+      "personnel/magic/ready": 8,
+      "personnel/embedded/ready": 363,
+      "personnel/ordinary/ready": 7501,
+      "creature/pairedMount/ready": 1573
+     },
+     "group": {
+      "id": "home-37-13",
+      "owner": "Rhûn",
+      "hex": "82,24",
+      "stock": 352576,
+      "capacity": 661080,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+       "need": 330540,
+       "deficit": 0,
+       "ratio": 0
+      }
+     },
+     "operations": [
+      {
+       "name": "Gather for Tharbad at Isengard",
+       "kind": "reinforce",
+       "target": {
+        "type": "hex",
+        "id": "82,24"
+       },
+       "paused": true,
+       "createdTurn": 75
+      }
+     ],
+     "events": [
+      {
+       "kind": "march",
+       "group": "home-37-13",
+       "path": [
+        "84,26"
+       ],
+       "depart": 27,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16687",
+       "turn": 71,
+       "traversed": [
+        "84,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "train-load",
+       "group": "home-37-13",
+       "quantity": 617008,
+       "reason": "Automated logistics: supply trains refill carried rations",
+       "id": "order-16814",
+       "turn": 72
+      },
+      {
+       "kind": "march",
+       "group": "home-37-13",
+       "path": [
+        "83,26"
+       ],
+       "depart": 2,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16857",
+       "turn": 72,
+       "traversed": [
+        "83,26"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-13",
+       "path": [
+        "83,25"
+       ],
+       "depart": 5,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16898",
+       "turn": 72,
+       "traversed": [
+        "83,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-13",
+       "path": [
+        "82,25"
+       ],
+       "depart": 7,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-16991",
+       "turn": 72,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-13",
+       "path": [
+        "82,24"
+       ],
+       "depart": 4,
+       "reason": "Campaign command op-438 (attack): March on Isengard",
+       "id": "order-17503",
+       "turn": 73,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-13",
+       "path": [
+        "82,25"
+       ],
+       "depart": 17,
+       "reason": "Campaign command op-507 (attack): Attack the enemy near Gondor 82,29",
+       "id": "order-18409",
+       "turn": 75,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-13",
+       "path": [
+        "82,24"
+       ],
+       "depart": 23,
+       "reason": "Campaign command op-519 (reinforce): Gather for Tharbad at Isengard",
+       "id": "order-18438",
+       "turn": 75,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      }
+     ]
+    },
+    {
+     "id": "home-37-15",
+     "owner": "Rhûn",
+     "troops": {
+      "personnel/ordinary/dead": 49,
+      "creature/pairedMount/dead": 7,
+      "creature/pairedMount/ready": 1566,
+      "personnel/ordinary/ready": 7452,
+      "personnel/magic/ready": 7,
+      "personnel/embedded/ready": 362
+     },
+     "group": {
+      "id": "home-37-15",
+      "owner": "Rhûn",
+      "hex": "82,24",
+      "stock": 328590,
+      "capacity": 660960,
+      "spent": 0,
+      "marchDays": 0,
+      "shortage": 0,
+      "lastSupply": {
+       "need": 328590,
+       "deficit": 0,
+       "ratio": 0
+      }
+     },
+     "operations": [
+      {
+       "name": "Gather for Tharbad at Isengard",
+       "kind": "reinforce",
+       "target": {
+        "type": "hex",
+        "id": "82,24"
+       },
+       "paused": true,
+       "createdTurn": 75
+      }
+     ],
+     "events": [
+      {
+       "kind": "march",
+       "group": "home-37-15",
+       "path": [
+        "85,25"
+       ],
+       "depart": 11,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-16985",
+       "turn": 72,
+       "traversed": [
+        "85,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-15",
+       "path": [
+        "84,25"
+       ],
+       "depart": 13,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-17023",
+       "turn": 72,
+       "traversed": [
+        "84,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-15",
+       "path": [
+        "83,25"
+       ],
+       "depart": 15,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-17055",
+       "turn": 72,
+       "traversed": [
+        "83,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-15",
+       "path": [
+        "82,25"
+       ],
+       "depart": 17,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-17137",
+       "turn": 72,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-15",
+       "path": [
+        "82,24"
+       ],
+       "depart": 4,
+       "reason": "Campaign command op-446 (attack): Follow the offensive to Isengard",
+       "id": "order-17497",
+       "turn": 73,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-15",
+       "path": [
+        "82,25"
+       ],
+       "depart": 17,
+       "reason": "Campaign command op-507 (attack): Attack the enemy near Gondor 82,29",
+       "id": "order-18407",
+       "turn": 75,
+       "traversed": [
+        "82,25"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "march",
+       "group": "home-37-15",
+       "path": [
+        "82,24"
+       ],
+       "depart": 23,
+       "reason": "Campaign command op-519 (reinforce): Gather for Tharbad at Isengard",
+       "id": "order-18439",
+       "turn": 75,
+       "traversed": [
+        "82,24"
+       ],
+       "halted": false
+      },
+      {
+       "kind": "load",
+       "group": "home-37-15",
+       "site": "angrenost",
+       "quantity": 87624,
+       "reason": "Automated logistics: provision army",
+       "id": "order-18473",
+       "turn": 76
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
