@@ -13,7 +13,7 @@ def fights(bs,start):
 wars={}
 for p in sorted(glob.glob(sys.argv[1]+'/**/data.jsonl',recursive=True)): # a later stretch replaces the earlier one
     d=os.path.dirname(p);rows=[json.loads(l) for l in open(p)]
-    if not rows:continue
+    if not rows or 'end' not in rows[-1]:continue # not finished
     z=rows[-1];name=os.path.basename(d)
     snap=lambda q:{k:q.get(k) for k in('t','men','towns','raids','out')}|{'lost':{f:sum(v.values()) for f,v in q['lost'].items()}}
     at=[snap(min(rows,key=lambda q:abs(q['t']-m))) for m in(36,72)]+[snap(z)]
