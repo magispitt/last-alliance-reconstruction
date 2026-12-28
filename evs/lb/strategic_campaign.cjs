@@ -269,12 +269,15 @@ function trainSourcesNow(s,g,T){
    for(const [d,k] of within(D(s,cur).hex))if(k<=room&&!done.has(d.id)){const m=n+k;if(m<(best.get(d.id)??Infinity)){best.set(d.id,m);later(d.id,m)}}}}
  const answer=[...best].map(([site,hexes])=>({site,hexes})).sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site));answers?.set(ask,answer);return answer
 }
-// Food for the garrison (garrisonFood; absent in older campaigns; owner 2026-12-28, every people): a fortress keeps a fifth
+// Food for the garrison (garrisonFood; absent in older campaigns; owner 2026-12-28, every people): a fortress keeps a quarter
 // of what its storehouse holds when full for its garrison. The room is a year's food for the troops it began with, as in
-// Agricola's forts (Tacitus, Agricola 22), so this feeds a fifth of them for a year; the fifth is a gameplay parameter.
+// Agricola's forts (Tacitus, Agricola 22), so this feeds a quarter of them for a year. A quarter
+// stayed on guard when armies marched out (owner 2026-12-28: sourced, not chosen): Alexander left 13,500 of 50,000 men
+// with Antipater, 27% (Diodorus 17.17); Hannibal left 26,200 of about 117,000 in Spain, 22%, or 42,000 of 133,000, 32%,
+// with those he sent to Africa (Livy 21.21-23). These were whole home armies, not the men of single fortresses.
 // The garrison is the owner's armies there, smallest first, as many as that feeds for a year, and at least one. Other
 // armies, supply trains and convoys get what is left over. Once the gates are shut everybody inside shares all of it.
-const GARRISON_SHARE=5,GARRISON_DAYS=360;
+const GARRISON_SHARE=4,GARRISON_DAYS=360;
 function garrisonFood(s,d,g=null){
  if(!s.garrisonFood||!(d?.fort>0)||besieged(s,d.id))return 0;
  const here=s.groups.filter(x=>x.hex===d.hex&&x.owner===d.owner).map(x=>({id:x.id,n:demand(s,x)})).filter(x=>x.n>0).sort((a,b)=>a.n-b.n||(a.id<b.id?-1:1));if(!here.length)return 0;

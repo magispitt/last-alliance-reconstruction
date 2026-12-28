@@ -17,7 +17,8 @@ const POLICY=Object.freeze({
  realmShare:1/2,      // no offensive into a realm whose land yields more than twice as much as the faction's own
  guardHexes:3,        // one army guards the depots of its side this close to its own
  guardShare:.1,       // at least this share of the ready troops guards the supply road and the towns
- postShare:1/5,       // the garrisons of its fortresses near the enemy together take up to this share of the ready troops
+ postShare:1/4,       // the garrisons of its fortresses near the enemy together take up to this share of the ready troops
+                      // (Diodorus 17.17 and Livy 21.21-23, see garrisonFood in strategic_campaign.cjs)
  postDays:360,        // ... each no larger than the food in store lasts for this long
  raidHexes:24,        // a known enemy this close to a settlement has to be guarded against
  mainShare:1/2,       // an offensive takes at least this share of the troops that need not stay

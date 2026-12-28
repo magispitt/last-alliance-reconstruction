@@ -1,5 +1,5 @@
 "use strict";
-// A fortress keeps a fifth of its storehouse for its garrison, its owner's smallest armies there (owner 2026-12-28, every people).
+// A fortress keeps a quarter of its storehouse for its garrison, its owner's smallest armies there (owner 2026-12-28, every people).
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
 for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","diplomacy_ui.js","campaign_command.js","logistics.js","campaign_play.js","suggest_diplomacy.js","suggest.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
 const E=root.EVS,P=root.EVSPlay,L=root.EVSLogistics,S=E.context().S,note={evidence:"garrison food test",reason:"garrison food test"};
@@ -7,7 +7,7 @@ let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)};
 const rule=(w,enabled=true)=>E.order(w,{kind:"garrison-food",policy:"garrison-food-2026-12-28",enabled,...note}),trains=w=>E.order(w,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,...note});
 const old=trains(E.open("la3429-v1")),on=rule(old),ITHIL="minas-ithil",site=w=>w.state.sites.find(d=>d.id===ITHIL),home=site(on).hex,army=(w,id)=>w.state.groups.find(g=>g.id===id);
 // Gondor's whole host stands at Minas Ithil, as when it gathers there; one small army is the garrison.
-const gondor=on.state.groups.filter(g=>g.owner==="Gondor"),low=gondor.slice().sort((a,b)=>S.demand(on.state,a)-S.demand(on.state,b)||a.id.localeCompare(b.id))[0].id,year=Math.floor(site(on).capacity/5);
+const gondor=on.state.groups.filter(g=>g.owner==="Gondor"),low=gondor.slice().sort((a,b)=>S.demand(on.state,a)-S.demand(on.state,b)||a.id.localeCompare(b.id))[0].id,year=Math.floor(site(on).capacity/4);
 const host=w=>({...w,state:{...w.state,groups:w.state.groups.map(g=>g.owner==="Gondor"?{...g,hex:home}:g)}});
 // Without food for a month the armies draw on whatever they can reach.
 const spent=w=>{let gone=0;const groups=w.state.groups.map(g=>g.owner==="Gondor"?(gone+=g.stock,{...g,stock:0}):g);return {...w,state:{...w.state,groups,food:{...w.state.food,discarded:w.state.food.discarded+gone}}}};
@@ -25,7 +25,7 @@ t("the garrison may use all of it, others, trains and convoys only what is left 
  assert.equal(S.spareFood(s,{...d,stock:5},big),0);const w=spent(host(on)),load=(id,quantity)=>E.order(w,{kind:"load",group:id,site:ITHIL,quantity,...note});
  if(site(w).stock<=year)assert.throws(()=>load(big.id,1),/kept for the garrison/);assert.equal(army(load(low,1000),low).stock,1000)});
 t("a small band that arrives neither shrinks the share nor takes the garrison's place",()=>{
- const s=host(on).state,d=site(on),need=g=>S.demand(s,g)*360,order=s.groups.filter(g=>g.owner==="Gondor"&&need(g)>0).sort((a,b)=>need(a)-need(b)||(a.id<b.id?-1:1)),two=order.slice(0,2),room=n=>({...d,capacity:5*n});
+ const s=host(on).state,d=site(on),need=g=>S.demand(s,g)*360,order=s.groups.filter(g=>g.owner==="Gondor"&&need(g)>0).sort((a,b)=>need(a)-need(b)||(a.id<b.id?-1:1)),two=order.slice(0,2),room=n=>({...d,capacity:4*n});
  assert.equal(S.garrisonFood(s,room(need(two[0])+need(two[1])),two[1]),0);assert.equal(S.garrisonFood(s,room(need(two[0])+need(two[1])-1),two[1]),need(two[0])+need(two[1])-1);assert.equal(S.garrisonFood(s,room(1),two[0]),0,"at least one army is the garrison")});
 t("nothing is kept in an open town, in a fortress nobody holds, or once the gates are shut",()=>{
  const s=host(on).state,open=s.sites.find(d=>!d.fort&&d.production>0&&s.groups.some(g=>g.hex===d.hex&&g.owner===d.owner)),empty=s.sites.find(d=>d.id==="osgiliath");assert.equal(S.garrisonFood(s,open),0);assert.equal(S.garrisonFood(s,empty),0);
