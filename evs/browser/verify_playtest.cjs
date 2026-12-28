@@ -63,4 +63,8 @@ t("an enemy army may be attacked on a third people's land, with passage",()=>{
  // Once the enemy has gone, an attacker standing on that ground has arrived and no longer holds up the campaign.
  const won={...p.next,state:{...p.next.state,groups:p.next.state.groups.map(g=>g.id===A?{...g,hex:spot}:g.id===foe?{...g,hex:"116,18"}:g)}};
  assert.ok(!P.run(won,{watchFood:true,idleMonth:true}).monthly.some(m=>(m.issues??[]).some(i=>/hostile relationship/.test(i))))});
+t("an army with nobody fit to fight before an undefended fortress doesn't hold up the month; one that can besiege it does",()=>{
+ const s=base.state,fort="76,19",g=A,kinds=new Map(s.roster.cohorts.map(c=>[c.id,c.domain])),away=s.sites.find(d=>d.owner==="Eregion"&&d.hex!==fort).hex;
+ const at=fit=>({...base,state:{...s,groups:s.groups.map(x=>x.id===g?{...x,hex:fort}:x.hex===fort?{...x,hex:away}:x),roster:{...s.roster,lots:s.roster.lots.map(l=>!fit&&l.place==="group:"+g&&l.status==="ready"&&kinds.get(l.cohortId)!=="hardware"?{...l,status:"regrouping"}:l)}}}),month=w=>P.run(w,{idleMonth:true,allowShort:true,maxMonths:1});
+ const fit=month(at(true)),unfit=month(at(false));assert.equal(fit.event.walls,true);assert.equal(fit.months,0);assert.equal(unfit.months,1,unfit.event.text)});
 console.log(n+" playtest checks passed");
