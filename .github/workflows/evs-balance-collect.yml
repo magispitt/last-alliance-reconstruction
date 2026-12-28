@@ -37,5 +37,10 @@ jobs:
             for d in $(find /tmp/a -name save.json -exec dirname {} \;); do n=$(basename $d); case $n in 3429-*-plain|3429-*-trials|1693-4-pr229) cp $d/save.json /tmp/k/$n.json;; esac; done
           done; done
           ls /tmp/k | sed 's/.json$//' | xargs -r -P 4 -I{} env BR="$RUNNER_TEMP/engine/evs/browser" node --max-old-space-size=3800 evs/benchmarks/balance_captures.cjs /tmp/k/{}.json $O/{}.captures.json || true
+          # Prisoners, sieges and army positions in the first five years, from the saves.
+          for run in $(jq -r '.prisoners // [] | .[]' evs/benchmarks/balance_collect.json); do for leg in 1 2 3; do
+            rm -rf /tmp/a; gh run download $run -D /tmp/a -p "wars-3429-*-leg$leg" || continue
+            for d in $(find /tmp/a -name save.json -exec dirname {} \;); do python3 evs/benchmarks/balance_prisoners.py $d/save.json $O/$(basename $d).prisoners.json; done
+          done; done
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add $O; git diff --cached --quiet || { git commit -qm "Balance war results"; git pull -q --rebase origin claude/project-thread-bj6pva; git push origin HEAD:claude/project-thread-bj6pva; }
