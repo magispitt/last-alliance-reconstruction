@@ -21,7 +21,7 @@ jobs:
       - id: play
         run: |
           IFS=: read start seeds v <<< '${{ inputs.wars }}'; mkdir -p out
-          case $v in small) export RAIDS=800 LOCALS=300;; force) export RAIDS=800 LOCALS=300 MOST=5000;; raids) export RAIDS=800;; locals) export RAIDS=800 LOCALS=300;; esac
+          case $v in hunger) export RAIDS=800 LOCALS=300 MOST=5000 HUNGER=120;; small) export RAIDS=800 LOCALS=300;; force) export RAIDS=800 LOCALS=300 MOST=5000;; raids) export RAIDS=800;; locals) export RAIDS=800 LOCALS=300;; esac
           for s in ${seeds//,/ }; do node --max-old-space-size=6500 evs/benchmarks/raid_war.cjs $start $s out/$start-$s-$v 310 ${{ inputs.last }} & done; wait
           left=0; for s in ${seeds//,/ }; do [ -f out/$start-$s-$v/done.json ] || left=$((left+1)); grep -A4 '^ERROR\|^STOP' out/$start-$s-$v/log.txt | cut -c1-300 | head -20 || true; tail -n 1 out/$start-$s-$v/log.txt | cut -c1-300; done
           echo "left=$left" >> "$GITHUB_OUTPUT"
@@ -44,7 +44,7 @@ jobs:
       - id: play
         run: |
           IFS=: read start seeds v <<< '${{ inputs.wars }}'; mkdir -p out
-          case $v in small) export RAIDS=800 LOCALS=300;; force) export RAIDS=800 LOCALS=300 MOST=5000;; raids) export RAIDS=800;; locals) export RAIDS=800 LOCALS=300;; esac
+          case $v in hunger) export RAIDS=800 LOCALS=300 MOST=5000 HUNGER=120;; small) export RAIDS=800 LOCALS=300;; force) export RAIDS=800 LOCALS=300 MOST=5000;; raids) export RAIDS=800;; locals) export RAIDS=800 LOCALS=300;; esac
           for s in ${seeds//,/ }; do node --max-old-space-size=6500 evs/benchmarks/raid_war.cjs $start $s out/$start-$s-$v 310 ${{ inputs.last }} & done; wait
           left=0; for s in ${seeds//,/ }; do [ -f out/$start-$s-$v/done.json ] || left=$((left+1)); grep -A4 '^ERROR\|^STOP' out/$start-$s-$v/log.txt | cut -c1-300 | head -20 || true; tail -n 1 out/$start-$s-$v/log.txt | cut -c1-300; done
           echo "left=$left" >> "$GITHUB_OUTPUT"

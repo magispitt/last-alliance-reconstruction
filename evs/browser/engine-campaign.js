@@ -1763,6 +1763,11 @@ const inForce=(s,g)=>!s.raids||fit(s,g)>=s.raids.floor;
 // With raids.locals set, a band no larger than that which has eaten its own food lives off the people whose land it
 // stands on, never its own side's: raiders of Sauron's side on anyone's land, all others only on an enemy's.
 const livesOff=(s,g)=>{const men=s.raids?.locals?fit(s,g):0,owner=men>=s.raids?.floor&&men<=s.raids?.locals?H(s,g.hex).owner:null;return owner!==null&&!friendly(s,g.owner,owner)&&(hostile(s,g.owner,owner)||Dip.camp(g.owner)==="evil")?owner:null};
+// Losses to hunger in the field (trial, 2026-12-28). Set by a journalled "hunger-losses" order; absent = off. An army that
+// went without any food for a month loses permille of its fit soldiers, on top of what a fed army loses, and in proportion
+// if it went without part of it. gone: how many in a thousand of these are lost for good (dead, or home); the rest
+// are scattered, and come back once fed. Garrisons keep the older figure (attritionPermille), as hungry marches do.
+const HUNGER_POLICY="hunger-losses-2026-12-28";
 const RAID_REACH=2; // hexes, 24 miles: about a day's march
 // Nobody in this army can fight: no soldier ready, only wounded, scattered and unarmed people.
 const fighters=(s,g)=>sum(groupLots(s,g.id).filter(l=>{const c=C(s,l.cohortId);return l.status==="ready"&&(c.kind==="ordinary"||!!c.roleStockId)}),l=>l.quantity);
@@ -1878,6 +1883,7 @@ function validate(s){
  else ok(!lotPackages(s.roster.lots).length,"package lot without package record");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
  ok(s.raids===undefined||s.raids.policy===RAID_POLICY&&pos(s.raids.floor)&&pos(s.raids.perMan)&&nat(s.raids.taken)&&nat(s.raids.eaten)&&(s.raids.locals===undefined||pos(s.raids.locals))&&(s.raids.most===undefined||pos(s.raids.most))&&Array.isArray(s.raids.last)&&Array.isArray(s.raids.now),"invalid supply raid settings");
+ ok(s.hunger===undefined||s.hunger.policy===HUNGER_POLICY&&pos(s.hunger.permille)&&s.hunger.permille<=1000&&nat(s.hunger.gone)&&s.hunger.gone<=1000,"invalid hunger setting");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
@@ -2320,6 +2326,10 @@ function applyOrder(s,ledger,refs,e){
   live();ok(t.military&&e.policy===Military.CAPTURED_POLICY&&nat(e.permille)&&e.permille<=1000&&txt(e.evidence),"captured settlement output needs an opening with settlement accounts, a share of 0-1000 per thousand and the owner's decision");
   Military.setCaptured(t,e.permille);break
  }
+ case "hunger-losses":{
+  live();ok(e.policy===HUNGER_POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"hunger losses need the policy, on or off, and the reason for them");if(!e.enabled){delete t.hunger;break}
+  ok(pos(e.permille)&&e.permille<=1000&&nat(e.gone)&&e.gone<=1000,"hunger losses need the share of fit soldiers lost in a month without food, and the share of these lost for good, both per thousand");t.hunger={policy:HUNGER_POLICY,permille:e.permille,gone:e.gone};break
+ }
  case "supply-raids":{
   live();ok(e.policy===RAID_POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"supply raid settings need the policy, on or off, and the reason for them");if(!e.enabled){delete t.raids;break}
   ok(pos(e.floor)&&e.floor<=10000&&pos(e.perMan)&&e.perMan<=100000&&(e.locals===undefined||nat(e.locals))&&(e.most===undefined||nat(e.most)&&(!e.most||e.most>=e.floor)),"supply raids need a smallest force and the rations each raider takes in a month, and may name the largest force that raids and the largest band that lives off the people around it");t.raids={policy:RAID_POLICY,floor:e.floor,perMan:e.perMan,...(e.most?{most:e.most}:{}),...(e.locals?{locals:e.locals}:{}),taken:t.raids?.taken??0,eaten:t.raids?.eaten??0,last:[],now:t.raids?.now??[]};break
@@ -2467,6 +2477,10 @@ function applyOrder(s,ledger,refs,e){
   else for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
   let attrition=[];const robbed=[];
   function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
+  // With the hunger rule every kind of soldier in the army loses its share, and nobody named is lost for good.
+  function starved(ls,share){for(const domain of ["personnel","creature"]){const a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),all=Math.floor(sum(a,l=>l.quantity)*share),part=a.map(l=>Math.floor(l.quantity*share));let left=all-sum(part,x=>x);
+   for(let i=0;i<a.length&&left;i++)if(part[i]<a[i].quantity){part[i]++;left--}
+   let owed=Math.floor(all*t.hunger.gone/1000);a.forEach((l,i)=>{const gone=C(t,l.cohortId).kind==="hero"?0:Math.min(owed,Math.ceil(part[i]*t.hunger.gone/1000));owed-=gone;if(gone)attrition.push({lotId:l.id,quantity:gone,to:"missing"});if(part[i]>gone)attrition.push({lotId:l.id,quantity:part[i]-gone,to:"regrouping"})})}}
   // Existing garrison/active reserves consume food too. Inactive population
   // is not a military ration charge. Site upkeep precedes automatic group draw.
   for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
@@ -2480,7 +2494,8 @@ function applyOrder(s,ledger,refs,e){
    let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
-   losses(groupLots(t,g.id),g.lastSupply.ratio+HUNGRY_MARCH_EXTRA*(g.hungry??0)/t.rules.monthDays);
+   const marched=HUNGRY_MARCH_EXTRA*(g.hungry??0)/t.rules.monthDays;
+   if(t.hunger)starved(groupLots(t,g.id),Math.min(1,(g.lastSupply.ratio*t.hunger.permille+marched*t.rules.attritionPermille)/1000));else losses(groupLots(t,g.id),g.lastSupply.ratio+marched);
    g.spent=0;g.marchDays=0;g.shortage=0;delete g.clock;delete g.hungry
   }
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
