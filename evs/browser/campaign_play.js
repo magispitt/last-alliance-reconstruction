@@ -557,13 +557,17 @@ function encounter(w,hex){
  const R=E.module("./reconnaissance.cjs"),X=E.module("./encounter_matrix.cjs"),s=w.state,here=s.groups.filter(g=>g.hex===hex&&S().present(s,g)).sort((a,b)=>a.id.localeCompare(b.id));
  const rel=(a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral";
  assert(here.length>=2,"No hostile contact at "+hex);let pair=null;for(const g of here){const o=here.find(x=>rel(g.owner,x.owner)==="hostile");if(o){pair=[g,o];break}}assert(pair,"No hostile contact at "+hex);const first=pair[0].owner,enemy=pair[1];
- const sideOf=g=>rel(g.owner,first)!=="hostile"&&rel(g.owner,enemy.owner)==="hostile"?0:rel(g.owner,enemy.owner)!=="hostile"&&rel(g.owner,first)==="hostile"?1:null;
+ // Who fights on which side: the two enemies who met, then everyone at war with somebody on one side and with nobody on the
+ // other, nor allied to somebody they would have to fight. A people at war with both sides needs a ruling; others look on.
+ const placed=new Map([[first,0],[enemy.owner,1]]),stands=(o,k,kind)=>[...placed].some(([x,side])=>side===k&&rel(o,x)===kind);
+ for(let more=true;more;){more=false;for(const {owner:o} of here)if(!placed.has(o)){const k=[0,1].find(k=>stands(o,1-k,"hostile")&&!stands(o,k,"hostile")&&!stands(o,1-k,"allied"));if(k!==undefined){placed.set(o,k);more=true}}}
+ const sideOf=g=>placed.get(g.owner)??null;
  const day=Math.max(...here.map(g=>g.clock??g.marchDays)),now=s.turn*s.rules.monthDays+day,m=R.month(w,S(),{untilDay:day}),view={...w,recon:m.recon};
  const sides=[0,1].map(k=>{const gs=here.filter(g=>sideOf(g)===k),others=here.filter(g=>sideOf(g)===1-k),owners=[...new Set(gs.map(g=>g.owner))];
   const stances=gs.map(g=>({id:g.id,...R.stance(view,g.id)})),known=others.map(o=>({id:o.id,report:owners.map(f=>view.recon.intel?.[f]?.[o.id]).filter(Boolean).sort((a,b)=>b.abs-a.abs)[0]??null}));
   const fresh=known.filter(x=>x.report&&now-x.report.abs<=R.POLICY.refreshDays),people=gs.reduce((n,g)=>n+R.profile(s,g,new Map(s.roster.cohorts.map(c=>[c.id,c]))).people,0);
   return {side:k,owners,groups:gs.map(g=>g.id),people,stances,stance:new Set(stances.map(x=>x.stance)).size===1?stances[0].stance:null,aware:fresh.length===others.length&&others.length>0?true:fresh.length?null:false,known}});
- const odd=here.filter(g=>sideOf(g)===null),neutral=odd.filter(g=>!here.some(x=>rel(g.owner,x.owner)==="hostile")).map(g=>g.id),mixed=odd.filter(g=>!neutral.includes(g.id)).map(g=>g.id),unresolved=[];
+ const odd=here.filter(g=>sideOf(g)===null),mixed=odd.filter(g=>[0,1].every(k=>stands(g.owner,k,"hostile"))).map(g=>g.id),neutral=odd.filter(g=>!mixed.includes(g.id)).map(g=>g.id),unresolved=[];
  for(const x of sides){if(x.stance===null)unresolved.push(`Side ${x.side} (${x.owners.join(", ")}) has mixed stances: ${x.stances.map(y=>y.id+" "+y.stance).join(", ")}`);if(x.aware===null)unresolved.push(`Side ${x.side} has current reports on only some of the opposing formations`)}
  if(mixed.length)unresolved.push("Formations hostile to both sides are present: "+mixed.join(", "));
  const result=unresolved.length?null:X.classify(sides.map(x=>({stance:x.stance,aware:x.aware})));
@@ -581,8 +585,12 @@ function encounterSummary(e){
 // and pauses its orders, so the two do not walk straight back into each other.
 // A side that slips away with nobody fit to fight does not get away whole: the strongest enemy army takes prisoners.
 function overrun(w,groups,others){
- const s=w.state,SS=S(),n=id=>SS.fighters(s,by(s.groups,id)),to=others.slice().sort((a,b)=>n(b)-n(a)||a.localeCompare(b))[0];if(!to||!n(to)||groups.some(n))return w;
- return E.order(w,{kind:"overrun",groups:groups.slice(),to,evidence:"Caught with nobody fit to fight",reason:"Caught with nobody fit to fight"});
+ const s=w.state,SS=S(),n=id=>SS.fighters(s,by(s.groups,id)),owner=id=>by(s.groups,id).owner,foe=(a,b)=>s.relations.some(r=>r.kind==="hostile"&&(r.a===owner(a)&&r.b===owner(b)||r.b===owner(a)&&r.a===owner(b)));
+ if(groups.some(n))return w;
+ const catchers=others.filter(n).sort((a,b)=>n(b)-n(a)||a.localeCompare(b)),caught=new Map();
+ for(const id of groups){const to=catchers.find(x=>foe(id,x));if(to)caught.set(to,[...(caught.get(to)??[]),id])}
+ for(const [to,ids] of caught)w=E.order(w,{kind:"overrun",groups:ids,to,evidence:"Caught with nobody fit to fight",reason:"Caught with nobody fit to fight"});
+ return w;
 }
 function settleEncounter(w,hex,{override=null,reason="",back:chosen=null}={}){
  editable(w);const X=E.module("./encounter_matrix.cjs"),e=encounter(w,hex);
