@@ -1,5 +1,38 @@
-{"start":"3429","seed":"4","end":{"kind":"stuck","why":"battle"},"turn":90,"tally":{"settled":195,"desk":1}}
+{"start":"3429","seed":"4","end":{"kind":"stuck","why":"battle"},"turn":90,"tally":{"settled":0,"desk":1}}
 DONE {"kind":"stuck","why":"battle"} 90
 0
 STOP battle {"c":{"hex":"115,23","groups":["la-52,49-1","la-115,23-1","la-67,41-1","home-09-1","p02c-133,13-1","la-147,-14-1","p02c-117,62-2","home-21-1"]},"by":[["la-52,49-1","Drúedain",""],["la-115,23-1","Drúedain",""],["la-67,41-1","Drúedain",""],["home-09-1","Greenwood",""],["p02c-133,13-1","Mor
-DONE {"kind":"stuck","why":"battle"} 90
+STOP battle {"c":{"hex":"115,23","groups":["la-52,49-1","la-115,23-1","la-67,41-1","home-09-1","p02c-133,13-1","la-147,-14-1","p02c-117,62-2","home-21-1"]},"by":[["la-52,49-1","Drúedain",""],["la-115,23-1","Drúedain",""],["la-67,41-1","Drúedain",""],["home-09-1","Greenwood",""],["p02c-133,13-1","Mor
+STOP sees h3: 1. Who is fighting at Drúedain depot 115,23
+STOP sees p: An open battle.
+STOP sees strong: Greenwood and Lórinand
+STOP sees span: Greenwood army 4 and Lórinand army 2: 9,823 soldiers, of mixed intentions, aware of the enemy.
+STOP sees strong: Near Harad and Mordor
+STOP sees span: Near Harad army 4 and Mordor army 7: 11,187 soldiers, looking for a fight, aware of the enemy.
+STOP sees p: 852 soldiers of Greenwood army 4 are wounded or scattered and stay out.
+STOP sees p: Could arrive later: Imladris army 1 (about 4 days), Gondor army 1 (about 6 days), Arnor army 2 (about 6 days) and Arnor army 3 (about 6 days).
+STOP sees p: Drúedain armies 1, 2 and 3 and Rhovanion army 4 is hostile to both sides. Decide who it fights for under More options first.
+STOP army la-52,49-1 Drúedain {"ready":2325}
+STOP army la-115,23-1 Drúedain {"ready":1658,"missing":179,"dead":190}
+STOP army la-67,41-1 Drúedain {"ready":1610}
+STOP army home-09-1 Greenwood {"missing":988,"dead":1228,"ready":5535,"regrouping":852}
+STOP army p02c-133,13-1 Mordor {"ready":5918,"dead":115}
+STOP army la-147,-14-1 Northmen of Rhovanion {"ready":30}
+STOP army p02c-117,62-2 Near Harad {"ready":7431}
+STOP army home-21-1 Lórinand {"ready":4341}
+STOP relation Drúedain Greenwood allied
+STOP relation Drúedain Mordor hostile
+STOP relation Drúedain Northmen of Rhovanion allied
+STOP relation Drúedain Near Harad neutral
+STOP relation Drúedain Lórinand allied
+STOP relation Greenwood Mordor hostile
+STOP relation Greenwood Northmen of Rhovanion allied
+STOP relation Greenwood Near Harad hostile
+STOP relation Greenwood Lórinand neutral
+STOP relation Mordor Northmen of Rhovanion hostile
+STOP relation Mordor Near Harad allied
+STOP relation Near Harad Northmen of Rhovanion neutral
+STOP relation Lórinand Mordor neutral
+STOP relation Lórinand Northmen of Rhovanion allied
+STOP relation Lórinand Near Harad hostile
+STOP sites [["la-115,23","Drúedain",0]] []
