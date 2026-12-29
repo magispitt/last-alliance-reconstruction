@@ -23,11 +23,11 @@ const ui={put,btn:(h,t,f)=>{const n=put(h,"button",t);n.click=f;return n},number
 const all=(n,o=[])=>{for(const c of n.children){o.push(c);all(c,o)}return o};let active=null;
 const guide=r.EVSBattleGuide.create(ui,{commit:(n,msg)=>{w=n;L("  desk:",msg)},open:id=>{active=id},names:()=>names().m,rerender(){}});
 const strength=x=>{const cs=new Map(w.state.roster.cohorts.map(c=>[c.id,c])),gs=new Map(w.state.groups.map(g=>[g.id,g])),hx=P.waiting(w)[0]?.hex;let v=0;for(const l of w.state.roster.lots)if(l.status==="ready"&&l.place?.startsWith("group:")){const g=gs.get(l.place.slice(6)),c=cs.get(l.cohortId);if(g?.hex===hx&&x.textContent.includes(g.owner)&&c?.domain==="personnel")v+=l.quantity*G.worth(c.code)}return v};
-const tally={settled:0,desk:0};let near=null;
+const tally={settled:0,desk:0},why=[];let near=null;
 function desk(){ // one press; false when nothing on the desk works
  const h=node("div"),bs=w.state.engagements.filter(e=>e.status==="reserved");guide.render(h,w,{battles:bs,activeId:active,contacts:P.waiting(w),location:null});
  const held=all(h).find(x=>x.tag==="select"&&/held/.test(x.textContent));if(held&&held.value==="")held.value="none";
- const ns=all(h).filter(x=>x.tag==="button"),press=x=>{const was=w;try{x.click();return w!==was}catch(e){L("  desk error:",x.textContent,e.message.slice(0,200));return false}};
+ const ns=all(h).filter(x=>x.tag==="button"),press=x=>{const was=w;try{x.click();return w!==was}catch(e){why.push(x.textContent.slice(0,80)+" => "+e.message.slice(0,180));L("  desk error:",x.textContent,e.message.slice(0,200));return false}};
  const by=re=>ns.filter(x=>re.test(x.textContent)),quick=[...by(/^Let the computer/),...by(/^Estimate the result/),...by(/ falls back$/),...by(/^Record/),...by(/^Set up/)];if(quick.some(press))return true;
  return by(/^(Send .* back|Let |Lift the siege|Accept the surrender)|slip away$/).map(x=>[strength(x),x]).sort((a,b)=>a[0]-b[0]).some(([,x])=>press(x));
 }
@@ -40,6 +40,11 @@ function fights(){
   if(!bs.length){let x=null;for(const f of [guide.simulate,guide.estimate])if(!x)try{x=f(w,cs[0].hex)}catch(e){L("  not settled:",e.message.slice(0,160))}if(x){w=x.next;tally.walls=(tally.walls??0)+1;L("  fight at walls or by a ruling:",x.text.replace(/\n/g," ").slice(0,300));continue}}
   tally.desk++;if(!desk())return false}
  return false}
+// What the desk offers and who stands there, when no press on it settles a contact.
+function stopped(c){const h=node("div");try{guide.render(h,w,{battles:w.state.engagements.filter(e=>e.status==="reserved"),activeId:active,contacts:P.waiting(w),location:null})}catch(e){L("STOP render",e.message.slice(0,250))}
+ for(const x of all(h).filter(x=>x.textContent&&x.tag!=="input").slice(0,25))L("STOP sees",x.tag+":",x.textContent.replace(/\n/g," ").slice(0,240));for(const x of [...new Set(why.slice(-8))])L("STOP tried",x);
+ const gs=w.state.groups.filter(g=>g.hex===c?.hex),fs1=[...new Set(gs.map(g=>g.owner))];for(const g of gs){const n={};for(const l of w.state.roster.lots)if(l.place==="group:"+g.id)n[l.status]=(n[l.status]??0)+l.quantity;L("STOP army",g.id,g.owner,JSON.stringify(n))}
+ for(const x of fs1)for(const y of fs1)if(x<y)L("STOP relation",x,y,S.relation(w.state,x,y));L("STOP sites",JSON.stringify(w.state.sites.filter(d=>d.hex===c?.hex).map(d=>[d.id,d.owner,d.fort])),JSON.stringify(w.state.sieges.filter(z=>z.status==="active"&&w.state.sites.some(d=>d.id===z.site&&d.hex===c?.hex))).slice(0,200))}
 function snap(){const s=w.state,co=new Map(s.roster.cohorts.map(c=>[c.id,c])),men={},lost={},land={},towns={};
  for(const l of s.roster.lots)if(co.get(l.cohortId)?.domain==="personnel"){const f=l.owner??co.get(l.cohortId).faction,t=["dead","captured","missing","disabled"].includes(l.status)?(lost[f]??={}):null;if(t)t[l.status]=(t[l.status]??0)+l.quantity;else if(["ready","wounded","regrouping","committed"].includes(l.status))men[f]=(men[f]??0)+l.quantity}
  for(const d of s.sites)if(d.production>0){land[d.owner]=(land[d.owner]??0)+d.production;towns[d.owner]=(towns[d.owner]??0)+1}
@@ -57,7 +62,7 @@ try{for(;;){
  const rows=G.list(w,n,of?{of}:{});if(rows.length){const a=G.approveAll(w,n,rows);w=a.next}
  const t1=Date.now(),ending=En.watcher(w),x=P.run(w,{budget:still>3?1000:120,maxMonths:1,allowShort:true,idleMonth:true,watchFood:true,others:()=>true,pause:(c,met)=>ending(c,met)??G.watcher(w,n)(c,met)});w=x.next;
  L("turn",w.state.turn,x.event.kind,"orders",rows.length,"ms",t1-t0,Date.now()-t1,(x.event.text??"").slice(0,160));
- if(!fights()){const c=P.waiting(w)[0],by=c&&w.state.groups.filter(g=>g.hex===c.hex).map(g=>[g.id,g.owner,g.command??""]);L("STOP battle",JSON.stringify({c,by,res:w.state.engagements.filter(e=>e.status==="reserved").length}));save();finish({kind:"stuck",why:"battle"});break}
+ if(!fights()){const c=P.waiting(w)[0],by=c&&w.state.groups.filter(g=>g.hex===c.hex).map(g=>[g.id,g.owner,g.command??""]);L("STOP battle",JSON.stringify({c,by,res:w.state.engagements.filter(e=>e.status==="reserved").length}));stopped(c);save();finish({kind:"stuck",why:"battle"});break}
  const e=En.due(w);if(e){finish(e);break}
  if(w.state.turn-lastSnap>=6){lastSnap=w.state.turn;out(snap())}
  still=w.state.turn===was.state.turn?still+1:0;if(still===30)L("STOP 30 times",JSON.stringify({contacts:S.contacts(w.state),sieges:w.state.sieges.filter(z=>z.status==="active"),walls:w.state.groups.flatMap(g=>S.present(w.state,g)?w.state.sites.filter(d=>d.hex===g.hex&&S.relation(w.state,g.owner,d.owner)==="hostile").map(d=>[g.id,g.owner,g.command??"",d.id,d.owner,d.fort,g.hex,w.command.operations.filter(o=>!o.paused&&o.members.some(m=>m.id===g.id)).map(o=>o.name)]):[])}));if(still>60){finish({kind:"stuck",why:x.event.kind+": "+(x.event.text??"").slice(0,300)});break}

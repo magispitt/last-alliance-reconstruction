@@ -35,8 +35,8 @@ jobs:
           case "$v" in none|men|rivers|both) git fetch -q --depth 1 origin 960c4f727754610fdee93457f4ab38633a5a31aa; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2;; esac
           case "$v" in men|both) export MEN=1;; esac; case "$v" in rivers|both) export RIVERS=1;; esac
           # Winter's own rule and sickness in camps (draft PR 242 on the base with the fortress fixes, so with food kept for garrisons); compare with "none2".
-          case "$v" in none2|winter|sickness) git fetch -q --depth 1 origin c5cdc39b2ddf10668ac5a07f8f7318af80b04d8b; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1;; esac
-          if [ "$v" = winter ]; then export WINTER=1; fi; if [ "$v" = sickness ]; then export SICK=1; fi
+          case "$v" in none2|men2|rivers2|winter|sickness) git fetch -q --depth 1 origin c5cdc39b2ddf10668ac5a07f8f7318af80b04d8b; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1;; esac
+          if [ "$v" = winter ]; then export WINTER=1; fi; if [ "$v" = sickness ]; then export SICK=1; fi; if [ "$v" = men2 ]; then export MEN=1; fi; if [ "$v" = rivers2 ]; then export RIVERS=1; fi
           # Armies with chariots or siege engines may go to an ally's war too (a patch, not merged), on the newer opening.
           if [ "$v" = chariots ]; then git fetch -q --depth 1 origin 327e6920aab7e9857f05972c364c5e3e83b16b2a; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_chariots_orders.patch"; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
@@ -85,8 +85,8 @@ jobs:
           case "$v" in none|men|rivers|both) git fetch -q --depth 1 origin 960c4f727754610fdee93457f4ab38633a5a31aa; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2;; esac
           case "$v" in men|both) export MEN=1;; esac; case "$v" in rivers|both) export RIVERS=1;; esac
           # Winter's own rule and sickness in camps (draft PR 242 on the base with the fortress fixes, so with food kept for garrisons); compare with "none2".
-          case "$v" in none2|winter|sickness) git fetch -q --depth 1 origin c5cdc39b2ddf10668ac5a07f8f7318af80b04d8b; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1;; esac
-          if [ "$v" = winter ]; then export WINTER=1; fi; if [ "$v" = sickness ]; then export SICK=1; fi
+          case "$v" in none2|men2|rivers2|winter|sickness) git fetch -q --depth 1 origin c5cdc39b2ddf10668ac5a07f8f7318af80b04d8b; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1;; esac
+          if [ "$v" = winter ]; then export WINTER=1; fi; if [ "$v" = sickness ]; then export SICK=1; fi; if [ "$v" = men2 ]; then export MEN=1; fi; if [ "$v" = rivers2 ]; then export RIVERS=1; fi
           # Armies with chariots or siege engines may go to an ally's war too (a patch, not merged), on the newer opening.
           if [ "$v" = chariots ]; then git fetch -q --depth 1 origin 327e6920aab7e9857f05972c364c5e3e83b16b2a; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_chariots_orders.patch"; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
@@ -135,8 +135,8 @@ jobs:
           case "$v" in none|men|rivers|both) git fetch -q --depth 1 origin 960c4f727754610fdee93457f4ab38633a5a31aa; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2;; esac
           case "$v" in men|both) export MEN=1;; esac; case "$v" in rivers|both) export RIVERS=1;; esac
           # Winter's own rule and sickness in camps (draft PR 242 on the base with the fortress fixes, so with food kept for garrisons); compare with "none2".
-          case "$v" in none2|winter|sickness) git fetch -q --depth 1 origin c5cdc39b2ddf10668ac5a07f8f7318af80b04d8b; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1;; esac
-          if [ "$v" = winter ]; then export WINTER=1; fi; if [ "$v" = sickness ]; then export SICK=1; fi
+          case "$v" in none2|men2|rivers2|winter|sickness) git fetch -q --depth 1 origin c5cdc39b2ddf10668ac5a07f8f7318af80b04d8b; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1;; esac
+          if [ "$v" = winter ]; then export WINTER=1; fi; if [ "$v" = sickness ]; then export SICK=1; fi; if [ "$v" = men2 ]; then export MEN=1; fi; if [ "$v" = rivers2 ]; then export RIVERS=1; fi
           # Armies with chariots or siege engines may go to an ally's war too (a patch, not merged), on the newer opening.
           if [ "$v" = chariots ]; then git fetch -q --depth 1 origin 327e6920aab7e9857f05972c364c5e3e83b16b2a; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_chariots_orders.patch"; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.

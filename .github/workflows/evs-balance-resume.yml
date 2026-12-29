@@ -34,6 +34,7 @@ jobs:
         run: |
           get() { jq -r ".$1 // empty" <<< "$WAR"; }
           war=$(get war); gh run download $(get run) -D /tmp/a -n "$(get artifact)"; mkdir -p out; cp -r "$(dirname $(find /tmp/a -path "*$war/save.json"))" out/$war
+          if [ -n "$(get again)" ]; then rm -f out/$war/done.json; fi # a war that stopped at something nothing settled: try that again
           git fetch -q --depth 1 origin $(get engine); git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD
           if [ -n "$(get patch)" ]; then git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/$(get patch)"; fi
           BR="$RUNNER_TEMP/engine/evs/browser" node --max-old-space-size=13000 evs/benchmarks/balance_war.cjs $(get start) $(get seed) out/$war 330 $(get last) 2> err.txt || echo "ERROR node ended with $?" >> out/$war/log.txt
