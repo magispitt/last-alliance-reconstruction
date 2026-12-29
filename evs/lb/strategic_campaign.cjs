@@ -55,7 +55,9 @@ function combatReady(s,g){return groupLots(s,g.id).some(l=>canFight(s,l))}
 // all its enemy's side eats shuts its hex to trains, as every army does without this rule. raids.most: the largest force
 // that raids; more soldiers than that in one place are an army, which holds its hex and shuts it, but doesn't scatter along the roads.
 // Without it, a force that could stop all its enemy's side eats doesn't raid either.
-const RAID_POLICY="supply-raids-2026-12-27",fit=(s,g)=>sum(groupLots(s,g.id).filter(l=>canFight(s,l)),l=>l.quantity);
+const RAID_POLICY="supply-raids-2026-12-27",fitNow=(s,g)=>sum(groupLots(s,g.id).filter(l=>canFight(s,l)),l=>l.quantity),fitOf=new WeakMap();
+// Asked for many armies again and again, so it is kept with a frozen list of soldiers.
+function fit(s,g){const a=s.roster.lots;if(!trustedFrozen.has(a)||!trustedFrozen.has(s.roster.cohorts))return fitNow(s,g);let k=fitOf.get(a);if(!k||k.cohorts!==s.roster.cohorts)fitOf.set(a,k={cohorts:s.roster.cohorts,men:new Map()});let n=k.men.get(g.id);if(n===undefined)k.men.set(g.id,n=fitNow(s,g));return n}
 const inForce=(s,g)=>!s.raids||fit(s,g)>=s.raids.floor;
 // With raids.locals set, a band no larger than that which has eaten its own food lives off the people whose land it
 // stands on, never its own side's: raiders of Sauron's side on anyone's land, all others only on an enemy's.
