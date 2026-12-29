@@ -31,6 +31,9 @@ jobs:
           fi
           # The same with a quarter of each storehouse kept for the garrison.
           if [ "$v" = store ]; then git fetch -q --depth 1 origin 7a5657b0c0dc813a1552568d5dd0a6aa787f9b55; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" FOOD=1; fi
+          # Lost soldiers slowly replaced and great rivers slow to cross (draft PR 242): neither, one or both, on the newer opening.
+          case "$v" in none|men|rivers|both) git fetch -q --depth 1 origin 960c4f727754610fdee93457f4ab38633a5a31aa; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2;; esac
+          case "$v" in men|both) export MEN=1;; esac; case "$v" in rivers|both) export RIVERS=1;; esac
           # The garrison change for fortresses (draft PR 240), a whole version again.
           if [ "$v" = forts ]; then git fetch -q --depth 1 origin 4d6ce3aa5b5caf89c627ba198b70f936bccae633; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
@@ -73,6 +76,9 @@ jobs:
           fi
           # The same with a quarter of each storehouse kept for the garrison.
           if [ "$v" = store ]; then git fetch -q --depth 1 origin 7a5657b0c0dc813a1552568d5dd0a6aa787f9b55; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" FOOD=1; fi
+          # Lost soldiers slowly replaced and great rivers slow to cross (draft PR 242): neither, one or both, on the newer opening.
+          case "$v" in none|men|rivers|both) git fetch -q --depth 1 origin 960c4f727754610fdee93457f4ab38633a5a31aa; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2;; esac
+          case "$v" in men|both) export MEN=1;; esac; case "$v" in rivers|both) export RIVERS=1;; esac
           # The garrison change for fortresses (draft PR 240), a whole version again.
           if [ "$v" = forts ]; then git fetch -q --depth 1 origin 4d6ce3aa5b5caf89c627ba198b70f936bccae633; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
@@ -115,6 +121,9 @@ jobs:
           fi
           # The same with a quarter of each storehouse kept for the garrison.
           if [ "$v" = store ]; then git fetch -q --depth 1 origin 7a5657b0c0dc813a1552568d5dd0a6aa787f9b55; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" FOOD=1; fi
+          # Lost soldiers slowly replaced and great rivers slow to cross (draft PR 242): neither, one or both, on the newer opening.
+          case "$v" in none|men|rivers|both) git fetch -q --depth 1 origin 960c4f727754610fdee93457f4ab38633a5a31aa; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2;; esac
+          case "$v" in men|both) export MEN=1;; esac; case "$v" in rivers|both) export RIVERS=1;; esac
           # The garrison change for fortresses (draft PR 240), a whole version again.
           if [ "$v" = forts ]; then git fetch -q --depth 1 origin 4d6ce3aa5b5caf89c627ba198b70f936bccae633; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
