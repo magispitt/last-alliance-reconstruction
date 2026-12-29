@@ -1,0 +1,3 @@
+{"start":"1693","seed":"5","end":{"kind":"driven-out","turn":60,"since":36},"turn":60,"tally":{"settled":73,"desk":0}}
+DONE {"kind":"driven-out","turn":60,"since":36} 60
+0
