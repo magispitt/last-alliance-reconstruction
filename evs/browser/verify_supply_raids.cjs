@@ -67,4 +67,7 @@ t("fewer than 50 before an undefended enemy fortress don't hold up the month, 50
  return {...w,state:{...s,sites:s.sites.map(x=>x===d?{...x,fort:1}:x),groups:s.groups.map(g=>g.id==="foragers"?{...g,hex:d.hex}:g)}}};
  const reason=n=>{try{month(at0(n));return ""}catch(e){return e.message}};assert.doesNotMatch(reason(49),/before month end/);assert.match(reason(50),/before month end/)});
 t("a campaign with raids and robbed peoples saves and opens again",()=>{const w=o(o(base,{...off0,locals:300}),{kind:"end-month"});assert.equal(E.save(E.resume(E.save(w))),E.save(w))});
+t("food kept for a fortress's garrison stays there, raiders or not",()=>{const s0=scene(100,{watch:false,stock:3e6}),s={...s0,garrisonFood:true,sites:s0.sites.map(d=>({...d,fort:2,capacity:1e7})),groups:s0.groups.map(g=>g.id===other?{...g,hex:line[0]}:g)};
+ const take=(f)=>{const x={...s,food:{...s.food},raids:{...s.raids,now:[]},groups:s.groups.map(g=>({...g}))};let left=x.sites[0].stock;const r=f(x,x.groups.find(g=>g.id===host),1e9,()=>left,(id,n)=>{left-=n});return [r.got,left]};
+ assert.equal(S.garrisonFood(s,s.sites[0]),2.5e6);assert.deepEqual(take(S.raidedDraw),take(S.trainDraw));assert.equal(take(S.raidedDraw)[1],2.5e6)});
 console.log(n+" supply raid checks passed");

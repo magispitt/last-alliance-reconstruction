@@ -182,9 +182,9 @@ t("a builder who does not get on holds up nobody, and the road goes on with a de
 t("troops who wait near the front are called back when an enemy comes near a town of their own",()=>{
  const x=list(atFront(12,Object.fromEntries(ids("Lindon").slice(0,3).map(id=>[id,"124,12"]))),F).find(x=>x.kind==="defend");assert.equal(x?.to,"126,13");assert.equal(x.ids.filter(id=>ids(F).slice(0,12).includes(id)).length,12)});
 t("a people that goes to an ally's help keeps a garrison in its chief fortress and does not follow month by month until nobody is left",()=>{
- const f="Lindon",haven="30,26",kinds=new Map(s.roster.cohorts.map(c=>[c.id,c.domain])),men=new Map(ids(f).map(id=>[id,s.roster.lots.filter(l=>l.place==="group:"+id&&l.status==="ready"&&kinds.get(l.cohortId)==="personnel").reduce((n,l)=>n+l.quantity,0)])),total=[...men.values()].reduce((a,b)=>a+b,0),gone=new Set(),smallest=armies(f).filter(g=>g.hex===haven).map(g=>g.id).sort((a,b)=>men.get(a)-men.get(b))[0];let w=opening;
+ const f="Lindon",haven="30,26",kinds=new Map(s.roster.cohorts.map(c=>[c.id,c.domain])),men=new Map(ids(f).map(id=>[id,s.roster.lots.filter(l=>l.place==="group:"+id&&l.status==="ready"&&kinds.get(l.cohortId)==="personnel").reduce((n,l)=>n+l.quantity,0)])),total=[...men.values()].reduce((a,b)=>a+b,0),gone=new Set();let w=opening;
  for(let i=0;i<5;i++){const x=list(w,f).find(x=>x.kind==="support");if(!x)break;for(const id of x.ids)gone.add(id);w=G.approve(w,x,names).next}
- assert.ok(gone.size);assert.ok(!gone.has(smallest),"the garrison stays");
+ assert.ok(gone.size);assert.ok(armies(f).some(g=>g.hex===haven&&!gone.has(g.id)),"a garrison stays");
  const left=[...men].filter(([id])=>!gone.has(id)).reduce((n,x)=>n+x[1],0);assert.ok(left>=total*.1&&left<=total*.25,left+" of "+total)});
 t("an enemy stronger than a part of a force meets the whole of it at one place, not one part after another",()=>{
  // Armies of Mordor at two depots a fortnight apart, the rest at home; Lindon's come close to the weaker one.

@@ -55,12 +55,16 @@ let api;
 // armies and first relations are worked out in evs/la3429; its reports are in evs/runs/la3429. early: what the
 // player is told of it before starting, as long as it is not finished.
 api={
- year:3429,early:"This is an early version. Mordor is much the stronger side, and who is at war at the start is still being changed. A campaign you start now keeps this opening.",
+ year:3429,early:"This is an early version. Mordor is much the stronger side. A campaign you start now keeps this opening.",
  title:"War of the Last Alliance",age:"Second Age",
- intro:"It is March, S.A. 3429. Sauron has come back to Mordor and is about to strike at Gondor. Isildur holds Minas Ithil and Anárion holds Minas Anor. Elendil rules Arnor in the north, and no alliance with Gil-galad has been made yet.",
+ intro:"It is March, S.A. 3429. Sauron has come back to Mordor and is about to strike at Gondor. Isildur holds Minas Ithil and Anárion holds Minas Anor. Elendil, High King of both kingdoms, goes to war from Arnor in the north. Mordor has yet to call in Harad, Umbar, Rhûn and Khand, and no alliance with Gil-galad has been made yet.",
  // The 1693 tables give the prices of its troops, and lists the peoples and how many they are.
  books:{...globalThis.EVSModules["start_1693.cjs"].books,lists:"la3429/armies.json"},
- openings:[{id:"la3429-v1",data:"la3429/opening.json",label:"March 3429, before the attack on Minas Ithil"}],
+ // The newest first. Elendil was High King of both realms and needed no asking (The Silmarillion), so Arnor is at war from
+ // the first day since v2 (Angus, 28 December 2026). Mordor's allies are not: it has to call them in.
+ openings:[
+  {id:"la3429-v2",data:"la3429/opening.json",atWar:[["Arnor","Mordor"]],label:"March 3429, before the attack on Minas Ithil"},
+  {id:"la3429-v1",data:"la3429/opening.json",label:"March 3429, with Arnor not yet at war"}],
  ending:{
   enemy:"Mordor",tower:"home-28",kingdoms:["Gondor","Arnor"],elves:["Lindon","Imladris","Lórinand","Greenwood"],words:{enemy:"Sauron",west:"the west"},
   // The peoples of the Last Alliance, and Gondor's sworn allies in the mountains.
@@ -1766,7 +1770,7 @@ const livesOff=(s,g)=>{const men=s.raids?.locals?fit(s,g):0,owner=men>=s.raids?.
 // Losses to hunger in the field (trial, 2026-12-28). Set by a journalled "hunger-losses" order; absent = off. An army that
 // went without any food for a month loses permille of its fit soldiers, on top of what a fed army loses, and in proportion
 // if it went without part of it. gone: how many in a thousand of these are lost for good (dead, or home); the rest
-// are scattered, and come back once fed. Garrisons keep the older figure (attritionPermille), as hungry marches do.
+// are scattered, and come back once fed. Garrisons and armies shut in a besieged fortress keep the older figure (attritionPermille), as hungry marches do.
 const HUNGER_POLICY="hunger-losses-2026-12-28";
 const RAID_REACH=2; // hexes, 24 miles: about a day's march
 // Nobody in this army can fight: no soldier ready, only wounded, scattered and unarmed people.
@@ -1997,10 +2001,26 @@ function trainSourcesNow(s,g,T,closed=null){
    for(const [d,k] of within(D(s,cur).hex))if(k<=room&&!done.has(d.id)){const m=n+k;if(m<(best.get(d.id)??Infinity)){best.set(d.id,m);later(d.id,m)}}}}
  const answer=[...best].map(([site,hexes])=>({site,hexes})).sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site));answers?.set(ask,answer);return answer
 }
+// Food for the garrison (garrisonFood; absent in older campaigns; owner 2026-12-28, every people): a fortress keeps a quarter
+// of what its storehouse holds when full for its garrison. The room is a year's food for the troops it began with, as in
+// Agricola's forts (Tacitus, Agricola 22), so this feeds a quarter of them for a year. A quarter
+// stayed on guard when armies marched out (owner 2026-12-28: sourced, not chosen): Alexander left 13,500 of 50,000 men
+// with Antipater, 27% (Diodorus 17.17); Hannibal left 26,200 of about 117,000 in Spain, 22%, or 42,000 of 133,000, 32%,
+// with those he sent to Africa (Livy 21.21-23). These were whole home armies, not the men of single fortresses.
+// The garrison is the owner's armies there, smallest first, as many as that feeds for a year, and at least one. Other
+// armies, supply trains and convoys get what is left over. Once the gates are shut everybody inside shares all of it.
+const GARRISON_SHARE=4,GARRISON_DAYS=360;
+function garrisonFood(s,d,g=null){
+ if(!s.garrisonFood||!(d?.fort>0)||besieged(s,d.id))return 0;
+ const here=s.groups.filter(x=>x.hex===d.hex&&x.owner===d.owner).map(x=>({id:x.id,n:demand(s,x)})).filter(x=>x.n>0).sort((a,b)=>a.n-b.n||(a.id<b.id?-1:1));if(!here.length)return 0;
+ const kept=Math.floor(d.capacity/GARRISON_SHARE);if(!g)return kept;let eats=0;
+ for(const [i,x] of here.entries()){eats+=x.n;if(i&&eats*GARRISON_DAYS>kept)break;if(x.id===g.id)return 0}return kept}
+// What an army (or, without one, a convoy) may take out of a storehouse.
+const spareFood=(s,d,g=null,stock=d.stock)=>Math.max(0,stock-garrisonFood(s,d,g));
 function trainDraw(s,g,gap,stockOf,debit){
  let got=0,lost=0;if(!s.trains||gap<=0)return {got,lost};
  // keep / 1e8 is the share delivered: 1 - (permille per 100 km / 1000) x (route metres / 100,000).
- for(const x of trainSources(s,g)){if(gap<=0)break;const keep=1e8-s.trains.lossPermillePer100km*x.hexes*s.trains.metresPerHex,have=stockOf(x.site);if(keep<=0||have<=0)continue;
+ for(const x of trainSources(s,g)){if(gap<=0)break;const keep=1e8-s.trains.lossPermillePer100km*x.hexes*s.trains.metresPerHex,have=spareFood(s,D(s,x.site),g,stockOf(x.site));if(keep<=0||have<=0)continue;
   const take=Math.min(have,Math.ceil(gap*1e8/keep)),n=Math.min(gap,Math.floor(take*keep/1e8));debit(x.site,take);gap-=n;got+=n;lost+=take-n}
  return {got,lost}
 }
@@ -2024,7 +2044,7 @@ function raidedDraw(t,g,gap,stockOf,debit){
  const near=(a,b)=>dist(H(t,a.hex),H(t,b.hex))<=RAID_REACH,bands=[];
  for(const b of t.groups){if(!hostile(t,g.owner,b.owner)||!present(t,b))continue;const men=fit(t,b),left=men*R.perMan-(done.get(b.id)??0);
   if(men<R.floor||left<=0||(R.most?sum(t.groups.filter(a=>a.hex===b.hex&&friendly(t,b.owner,a.owner)),a=>fit(t,a))>R.most:men*R.perMan>=sideEats(t,g.owner))||sum(t.groups.filter(a=>friendly(t,g.owner,a.owner)&&near(a,b)),a=>fit(t,a))>=men)continue;bands.push({b,left,on:roadPast(t,g,b.hex)})}
- for(const x of trainSources(t,g)){if(gap<=0)break;const keep=1e8-t.trains.lossPermillePer100km*x.hexes*t.trains.metresPerHex,have=stockOf(x.site);if(keep<=0||have<=0)continue;
+ for(const x of trainSources(t,g)){if(gap<=0)break;const keep=1e8-t.trains.lossPermillePer100km*x.hexes*t.trains.metresPerHex,have=spareFood(t,D(t,x.site),g,stockOf(x.site));if(keep<=0||have<=0)continue;
   const take=Math.min(have,Math.ceil(gap*1e8/keep)),there=x.hexes?bands.filter(b=>b.left>0&&b.on(x)):[],share=Math.min(take,sum(there,b=>b.left)),stopped=share===take&&share>0;let rest=share;
   for(const y of there){const n=Math.min(rest,y.left);if(!n)continue;rest-=n;y.left-=n;
    if(!stopped){const booty=Math.min(n,Math.max(0,y.b.capacity-y.b.stock));y.b.stock+=booty;t.food.discarded+=n-booty;R.taken+=n}
@@ -2087,7 +2107,7 @@ function applyResource(t,e,z){
  const live=()=>ok(t.phase==="orders","seal initial deployment first");
  switch(e.kind){
  case "load":{
-  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&supplyFriend(t,g.owner,d.owner)&&!z.contactHexes.has(g.hex)&&(!z.siegeSites.has(d.id)||g.owner===d.owner),"load requires friendly or explicitly supply-permitted local depot");stockTransfer(d,g,e.quantity);break
+  let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&supplyFriend(t,g.owner,d.owner)&&!z.contactHexes.has(g.hex)&&(!z.siegeSites.has(d.id)||g.owner===d.owner),"load requires friendly or explicitly supply-permitted local depot");ok(e.quantity<=spareFood(t,d,g)||e.quantity>d.stock,"this food is kept for the garrison");stockTransfer(d,g,e.quantity);break
  }
  case "unload":{
   let d=getD(e.site),g=getG(e.group);ok(g.hex===d.hex&&supplyFriend(t,g.owner,d.owner)&&!z.contactHexes.has(g.hex),"unload requires friendly or explicitly supply-permitted local depot");stockTransfer(g,d,e.quantity);break
@@ -2096,7 +2116,7 @@ function applyResource(t,e,z){
   live();let a=getD(e.from),b=getD(e.to);ok(a!==b&&supplyFriend(t,a.owner,b.owner)&&!z.siegeSites.has(a.id)&&!z.siegeSites.has(b.id)&&Array.isArray(e.path)&&e.path[0]===a.hex&&e.path.at(-1)===b.hex&&e.path.length>1&&e.path.length-1<=t.rules.freightRange&&new Set(e.path).size===e.path.length&&pos(e.quantity),"invalid supply route");
   for(let [i,h] of e.path.entries()){let x=H(t,h);ok(x&&access(t,a.owner,x,true)&&!(z.occupied.get(h)??[]).some(owner=>hostile(t,a.owner,owner))&&!z.siegeHexes.has(h),"blocked freight corridor");if(i){edge(t,e.path[i-1],h);let k=[e.path[i-1],h].sort().join("|");t.freight[k]=(t.freight[k]??0)+e.quantity;ok(t.freight[k]<=t.rules.edgeFreight,"shared edge freight capacity exceeded")}}
   // Train haulage: the train eats its share of the cargo on the way; the rest arrives.
-  const lost=haulLoss(t,e.quantity,e.path.length-1);ok(a.stock>=e.quantity,"insufficient food or storage");stockTransfer(a,b,e.quantity-lost);if(lost){a.stock-=lost;t.food.consumed+=lost;t.trains.consumedByTrainsSP+=lost}break
+  const lost=haulLoss(t,e.quantity,e.path.length-1);ok(a.stock>=e.quantity,"insufficient food or storage");ok(e.quantity<=spareFood(t,a),"this food is kept for the garrison");stockTransfer(a,b,e.quantity-lost);if(lost){a.stock-=lost;t.food.consumed+=lost;t.trains.consumedByTrainsSP+=lost}break
  }
  // Supply trains refill an army's carried reserve from depots in train range (owner 2026-12-21: "fill up the
  // reserve if it depletes"), nearest first, paying the same haulage loss as the monthly ration draw.
@@ -2283,6 +2303,10 @@ function applyOrder(s,ledger,refs,e){
  case "ally-trials":{
   live();ok(e.policy==="ally-trials-2026-12-27"&&typeof e.lostTowns==="boolean"&&typeof e.soldiers==="boolean"&&txt(e.evidence),"the trial rules for allies need the policy, each on or off, and the owner's decision");
   if(e.lostTowns||e.soldiers)t.allyTrials={lostTowns:e.lostTowns,soldiers:e.soldiers};else delete t.allyTrials;break
+ }
+ case "garrison-food":{
+  live();ok(e.policy==="garrison-food-2026-12-28"&&typeof e.enabled==="boolean"&&txt(e.evidence),"garrison food setting needs the policy, on or off, and the owner's decision");
+  if(e.enabled)t.garrisonFood=true;else delete t.garrisonFood;break
  }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
@@ -2485,17 +2509,17 @@ function applyOrder(s,ledger,refs,e){
   // is not a military ration charge. Site upkeep precedes automatic group draw.
   for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
   for(let g of t.groups){let need=demand(t,g)*(t.rules.monthDays-g.marchDays),d=t.sites.find(d=>d.hex===g.hex&&friendly(t,g.owner,d.owner)&&(!besieged(t,d.id)||g.owner===d.owner||siegeAt(t,d.hex).groups?.includes(g.id)&&hostile(t,g.owner,siegeAt(t,d.hex).attacker))&&(!contacts(t).some(c=>c.hex===g.hex)||besieged(t,d.id)));
-   const start=g.stock;if(d){let n=Math.min(Math.max(0,need-g.stock),d.stock);d.stock-=n;g.stock+=n}
+   const start=g.stock;if(d){let n=Math.min(Math.max(0,need-g.stock),spareFood(t,d,g));d.stock-=n;g.stock+=n}
    // A train feeds the month's rations directly, so the army's carried food stays in reserve for later marches.
    if(t.trains&&trainsReach(t,g)){let r=(t.raids?raidedDraw:trainDraw)(t,g,need-(g.stock-start),id=>D(t,id).stock,(id,n)=>{D(t,id).stock-=n});g.stock+=r.got;t.food.consumed+=r.lost;if(r.lost)t.trains.consumedByTrainsSP+=r.lost}
    // They take what the month needs and fill their bags (no more: hunger on a march is past), out of what the nearest settlement of that people has in store.
    if(t.raids?.locals&&need+g.shortage>g.stock&&trainsReach(t,g)){const owner=livesOff(t,g),h=H(t,g.hex),d=owner===null?null:t.sites.filter(d=>d.owner===owner&&d.stock>0&&activeSite(t,d,owner)).sort((a,b)=>dist(H(t,a.hex),h)-dist(H(t,b.hex),h)||a.id.localeCompare(b.id))[0];
-    if(d){const n=Math.min(d.stock,Math.max(0,need-g.stock+g.capacity));d.stock-=n;g.stock+=n;t.raids.eaten+=n;if(!robbed.some(x=>x.by===g.owner&&x.of===owner))robbed.push({by:g.owner,of:owner,war:hostile(t,g.owner,owner)})}}
+    if(d){const n=Math.min(spareFood(t,d,g),Math.max(0,need-g.stock+g.capacity));d.stock-=n;g.stock+=n;t.raids.eaten+=n;if(!robbed.some(x=>x.by===g.owner&&x.of===owner))robbed.push({by:g.owner,of:owner,war:hostile(t,g.owner,owner)})}}
    let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
    const marched=HUNGRY_MARCH_EXTRA*(g.hungry??0)/t.rules.monthDays;
-   if(t.hunger)starved(groupLots(t,g.id),Math.min(1,(g.lastSupply.ratio*t.hunger.permille+marched*t.rules.attritionPermille)/1000));else losses(groupLots(t,g.id),g.lastSupply.ratio+marched);
+   if(t.hunger&&!(d&&besieged(t,d.id)))starved(groupLots(t,g.id),Math.min(1,(g.lastSupply.ratio*t.hunger.permille+marched*t.rules.attritionPermille)/1000));else losses(groupLots(t,g.id),g.lastSupply.ratio+marched);
    g.spent=0;g.marchDays=0;g.shortage=0;delete g.clock;delete g.hungry
   }
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
@@ -2568,7 +2592,7 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,passing,raiders:fit,inForce,livesOff,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,passing,garrisonFood,spareFood,raiders:fit,inForce,livesOff,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
@@ -2577,6 +2601,7 @@ globalThis.EVSModules["opening_data.cjs"] = (function(){
 let api;
 "use strict";
 // An opening made from data alone. A starting point lists it as {id, data:"file.json", label}; nothing about it is code.
+// atWar [[a, b]] adds wars to those in the file, so that a later opening can share the file of an earlier one.
 // The file holds:
 //   assumption, calendarStart {year,month,era}, rules, relations, permissions, releaseTurn   as strategic_campaign.cjs takes them
 //   goodwill    [{a, b, value}]: neutrals who start as friends (+1, +2) or not (-1, -2); every other pair starts at 0
@@ -2632,8 +2657,8 @@ function deployment(cohorts,armies,rest){
   const site=rest(c.faction);ok(site,c.faction+" has no town for its "+c.profile);if(!reserves.has(site))reserves.set(site,{site,owner:c.faction,parts:[]});place(c,[[reserves.get(site).parts,c.quantity]])}
  return {refs,parts,reserves:[...reserves.values()]};
 }
-function make(ledger,source,{id,data}){
- const D=typeof data==="string"?JSON.parse(source(data)):data,ground=D.land?land(source,D.land):{hexes:D.hexes,blocked:D.blocked??[]},at=new Map(ground.hexes.map(h=>[h.id,h]));
+function make(ledger,source,{id,data,atWar=[]}){
+ const file=typeof data==="string"?JSON.parse(source(data)):data,D={...file,relations:[...file.relations,...atWar.map(([a,b])=>({a,b,kind:"hostile"}))]},ground=D.land?land(source,D.land):{hexes:D.hexes,blocked:D.blocked??[]},at=new Map(ground.hexes.map(h=>[h.id,h]));
  const roster={baseline:"inactive",assumption:D.assumption,day:0,...(D.grades?{grades:D.grades}:{})},cohorts=U.partition(ledger,roster),by=new Map(cohorts.map(c=>[c.id,c])),towns=new Map();
  for(const t of D.towns){const h=at.get(t.hex);ok(h&&!sea.includes(h.terrain),t.id+" is not on land");ok(h.owner===t.owner,t.id+" is "+t.owner+"'s, on land of "+h.owner);ok(!towns.has(t.hex),t.id+" shares its hex with "+towns.get(t.hex)?.id);towns.set(t.hex,t)}
  for(const a of D.armies){ok(at.get(a.hex)?.owner===a.owner,a.id+" does not stand on its own land");ok(!a.garrison||towns.has(a.hex),a.id+" has no town to hold")}
