@@ -1,0 +1,31 @@
+name: EVS balance resume
+# Goes on alone, with more memory, with a war whose process died, from its save. Keeps what Node wrote when it died.
+on:
+  push:
+    branches: ['claude/project-thread-bj6pva']
+    paths: ['evs/benchmarks/balance_resume.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          get() { jq -r ".$1" evs/benchmarks/balance_resume.json; }
+          war=$(get war); gh run download $(get run) -D /tmp/a -n "$(get artifact)"; mkdir -p out; cp -r "$(dirname $(find /tmp/a -path "*$war/save.json"))" out/$war
+          git fetch -q --depth 1 origin $(get engine); git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD
+          BR="$RUNNER_TEMP/engine/evs/browser" node --max-old-space-size=13000 evs/benchmarks/balance_war.cjs $(get start) $(get seed) out/$war 330 $(get last) 2> err.txt || echo "ERROR node ended with $?" >> out/$war/log.txt
+          tail -c 1500 err.txt; if [ -s err.txt ]; then { echo "ERROR output of Node:"; tail -c 1500 err.txt; } >> out/$war/log.txt; fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wars-resumed-leg1
+          path: out
+          retention-days: 30
