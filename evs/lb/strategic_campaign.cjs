@@ -1,6 +1,6 @@
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs"),Military=require("./economic_allocation_p02e.cjs"),Grades=require("./troop_grades.cjs");
+const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs"),Military=require("./economic_allocation_p02e.cjs"),Grades=require("./troop_grades.cjs"),Rivers=require("./great_rivers.cjs"),Raise=require("./replacements.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 // Gameplay parameter (owner choice, 2026-12): each day marched without food costs this many times the readiness an
@@ -159,6 +159,8 @@ function validate(s){
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&(s.food.landed===undefined||nat(s.food.landed))&&foodTotal(s)===s.food.initial+s.food.produced+(s.food.landed??0)-s.food.consumed-s.food.discarded,"supply not conserved");
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(lotPackages(s.roster.lots).every(x=>pk.get(x)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(!lotPackages(s.roster.lots).length,"package lot without package record");
+ ok(s.replacements===undefined||pos(s.replacements.permille)&&s.replacements.permille<=1000&&nat(s.replacements.raised),"invalid settings for new soldiers");
+ ok(s.rivers===undefined||pos(s.rivers.days)&&Array.isArray(s.rivers.edges),"invalid river settings");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
@@ -276,7 +278,11 @@ function trainDraw(s,g,gap,stockOf,debit){
   const take=Math.min(have,Math.ceil(gap*1e8/keep)),n=Math.min(gap,Math.floor(take*keep/1e8));debit(x.site,take);gap-=n;got+=n;lost+=take-n}
  return {got,lost}
 }
-function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain]}
+function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return (s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain])+ferry(s,a,b)}
+// Days more that a step over a great river takes away from a bridge (great_rivers.cjs); 0 where the rule is off.
+const riverEdges=new WeakMap();
+function riverSet(s){const E=s.rivers?.edges;if(!E)return null;let m=riverEdges.get(E);if(!m)riverEdges.set(E,m=new Set(E.map(x=>[...x].sort().join("|"))));return m}
+function ferry(s,a,b){const m=riverSet(s);return m?.has(a<b?a+"|"+b:b+"|"+a)?s.rivers.days:0}
 function locked(s,g){return s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))}
 function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===g.hex)||s.sites.some(d=>d.hex===g.hex&&(d.fort>0||defended(s,d))&&hostile(s,g.owner,d.owner))}
 // Food each depot will produce at the next month end, exactly as end-month issues it.
@@ -526,6 +532,15 @@ function applyOrder(s,ledger,refs,e){
   live();ok(e.policy==="ally-trials-2026-12-27"&&typeof e.lostTowns==="boolean"&&typeof e.soldiers==="boolean"&&txt(e.evidence),"the trial rules for allies need the policy, each on or off, and the owner's decision");
   if(e.lostTowns||e.soldiers)t.allyTrials={lostTowns:e.lostTowns,soldiers:e.soldiers};else delete t.allyTrials;break
  }
+ // Trials (2026-12-28), absent = off: new soldiers for the fallen each March, and great rivers as barriers.
+ case "replacements":{
+  live();ok(e.policy===Raise.POLICY&&typeof e.enabled==="boolean"&&(e.permille===undefined||pos(e.permille)&&e.permille<=1000)&&txt(e.evidence),"new soldiers need the policy, on or off, and the owner's decision");
+  if(e.enabled)t.replacements={permille:e.permille??Raise.PERMILLE,raised:t.replacements?.raised??0};else delete t.replacements;break
+ }
+ case "great-rivers":{
+  live();ok(e.policy===Rivers.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"great rivers need the policy, on or off, and the owner's decision");
+  if(e.enabled){ok(Array.isArray(e.edges)&&e.edges.length&&e.edges.every(x=>Array.isArray(x)&&x.length===2&&H(t,x[0])&&H(t,x[1])&&dist(H(t,x[0]),H(t,x[1]))===1),"great rivers need the steps that cross them");t.rivers={days:Rivers.DAYS,edges:cp(e.edges)}}else delete t.rivers;break
+ }
  case "forward-depots":{
   live();ok(e.policy==="forward-depots-2026-12-23"&&typeof e.enabled==="boolean"&&txt(e.evidence),"forward depots setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.forwardDepots=true;else delete t.forwardDepots;break
@@ -709,6 +724,13 @@ function applyOrder(s,ledger,refs,e){
   // replacement of lost horses or casualties.
   if(t.military){Military.issue(t,(d,owner)=>activeSite(t,d,owner));for(const d of t.sites)d.recruited=0}
   else for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
+  // Each March: they gather in the largest town of their own that their people still holds, or one where its army stands.
+  function newSoldiers(){
+   const moves=[];for(const f of t.factions){const own=t.genesis.sites.filter(d=>d.owner===f&&d.production>0),all=sum(own,d=>d.production);if(!all||!released(t,f))continue;
+    const held=own.map(d=>D(t,d.id)).filter(d=>d&&d.owner===f&&activeSite(t,d,f)),rows=Raise.due(t.roster,f,t.replacements.permille,sum(held,d=>t.genesis.sites.find(x=>x.id===d.id).production)/all);if(!rows.length)continue;
+    const army=d=>t.groups.some(g=>g.owner===f&&g.hex===d.hex&&present(t,g)),place=sitePlace(held.sort((a,b)=>army(b)-army(a)||b.production-a.production||(a.id<b.id?-1:1))[0].id);for(const r of rows)moves.push({...r,place})}
+   if(moves.length){event("raise",{moves,evidence:"New soldiers for the dead and missing"});t.replacements.raised+=sum(moves,m=>m.quantity)}
+  }
   let attrition=[];
   function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
   // Existing garrison/active reserves consume food too. Inactive population
@@ -726,7 +748,7 @@ function applyOrder(s,ledger,refs,e){
   }
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
   for(let z of t.sieges.filter(z=>z.status==="active"))z.months++;
-  t.day+=t.rules.monthDays;t.turn++;event("advance");t.freight={};siegeCleanup();break
+  t.day+=t.rules.monthDays;t.turn++;event("advance");if(t.replacements&&calendar(t)?.month===3)newSoldiers();t.freight={};siegeCleanup();break
  }
  default:throw Error("unknown strategic order "+e.kind);
  }
@@ -749,7 +771,7 @@ function route(s,actor,from,to,{freight=false}={}){
   if(x.id===to){const path=[];for(let i=x.i;i>=0;i=before[i])path.push(land[i].id);path.reverse();return {path,cost:spent,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
   if(x!==first&&contested(x.id))continue;
   for(const y of ground.next(x)){const h=land[y.i];if(closed[y.i]||!enter(h.owner)||freight&&(contested(y.id)||sieged.has(y.id)))continue;
-   const d=spent+(roads?.has(edgeKey(x.id,y.id))?s.rules.roadCost:s.rules.terrainCost[h.terrain]);if(d<best[y.i]){best[y.i]=d;before[y.i]=x.i;push([d,y])}}
+   const d=spent+(roads?.has(edgeKey(x.id,y.id))?s.rules.roadCost:s.rules.terrainCost[h.terrain])+(freight?0:ferry(s,x.id,y.id));if(d<best[y.i]){best[y.i]=d;before[y.i]=x.i;push([d,y])}}
  }return null
 }
 // Read-only access rules used by route(), exposed for route-option planners (P04): whether the
@@ -793,4 +815,4 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={ferry,recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
