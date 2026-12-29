@@ -1767,7 +1767,7 @@ const inForce=(s,g)=>!s.raids||fit(s,g)>=s.raids.floor;
 // With raids.locals set, a band no larger than that which has eaten its own food lives off the people whose land it
 // stands on, never its own side's: raiders of Sauron's side on anyone's land, all others only on an enemy's.
 const livesOff=(s,g)=>{const men=s.raids?.locals?fit(s,g):0,owner=men>=s.raids?.floor&&men<=s.raids?.locals?H(s,g.hex).owner:null;return owner!==null&&!friendly(s,g.owner,owner)&&(hostile(s,g.owner,owner)||Dip.camp(g.owner)==="evil")?owner:null};
-// Losses to hunger in the field (trial, 2026-12-28). Set by a journalled "hunger-losses" order; absent = off. An army that
+// Losses to hunger in the field (owner 2026-12-29, every people). Set by a journalled "hunger-losses" order; absent in older campaigns. An army that
 // went without any food for a month loses permille of its fit soldiers, on top of what a fed army loses, and in proportion
 // if it went without part of it. gone: how many in a thousand of these are lost for good (dead, or home); the rest
 // are scattered, and come back once fed. Garrisons and armies shut in a besieged fortress keep the older figure (attritionPermille), as hungry marches do.

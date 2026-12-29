@@ -1,5 +1,5 @@
 "use strict";
-// Losses to hunger in the field (trial, 2026-12-28; evidence in the project's notes/hunger-losses-evidence.md): an army
+// Losses to hunger in the field (owner 2026-12-29; evidence in the project's notes/hunger-losses-evidence.md): an army
 // without any food for a month loses 12% of its fit soldiers, half of them for good; without part of it, that part.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
 for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
