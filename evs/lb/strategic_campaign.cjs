@@ -1,6 +1,6 @@
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs"),Military=require("./economic_allocation_p02e.cjs"),Grades=require("./troop_grades.cjs"),Rivers=require("./great_rivers.cjs"),Raise=require("./replacements.cjs"),Winter=require("./winter.cjs");
+const U=require("./unified_roster.cjs"),Dip=require("./diplomacy.cjs"),Military=require("./economic_allocation_p02e.cjs"),Grades=require("./troop_grades.cjs"),Rivers=require("./great_rivers.cjs"),Raise=require("./replacements.cjs"),Winter=require("./winter.cjs"),Camps=require("./camp_sickness.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 // Gameplay parameter (owner choice, 2026-12): each day marched without food costs this many times the readiness an
@@ -160,6 +160,7 @@ function validate(s){
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(lotPackages(s.roster.lots).every(x=>pk.get(x)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(!lotPackages(s.roster.lots).length,"package lot without package record");
  ok(s.replacements===undefined||pos(s.replacements.permille)&&s.replacements.permille<=1000&&nat(s.replacements.raised),"invalid settings for new soldiers");
+ ok(s.camps===undefined||["sick","dead","crowd"].every(k=>pos(s.camps[k]))&&s.camps.sick<=1000&&s.camps.dead<=1000,"invalid camp settings");
  ok(s.winter===undefined||pos(s.winter.days)&&pos(s.winter.full)&&s.winter.days<=s.winter.full&&s.winter.full<=30&&s.rules.movement===(Winter.winter(calendar(s))?s.winter.days:s.winter.full),"invalid winter settings");
  ok(s.rivers===undefined||pos(s.rivers.days)&&Array.isArray(s.rivers.edges),"invalid river settings");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
@@ -280,6 +281,11 @@ function trainDraw(s,g,gap,stockOf,debit){
  return {got,lost}
 }
 function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return (s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain])+ferry(s,a,b)}
+// The armies in crowded camps (camp_sickness.cjs): they stood still all month, away from a town of their side.
+function camped(s){const towns=new Map(s.sites.filter(d=>d.fort>0||d.production>0).map(d=>[d.hex,d.owner]));
+ const at=new Map(),people=g=>sum(groupLots(s,g.id).filter(l=>["ready","regrouping","wounded"].includes(l.status)&&C(s,l.cohortId).domain==="personnel"),l=>l.quantity);
+ for(const g of s.groups){if(g.spent||g.marchDays)continue;const o=towns.get(g.hex);if(o!==undefined&&friendly(s,g.owner,o))continue;if(!at.has(g.hex))at.set(g.hex,[]);at.get(g.hex).push({g,n:people(g)})}
+ return [...at.values()].flatMap(gs=>gs.filter(x=>sum(gs.filter(y=>friendly(s,x.g.owner,y.g.owner)),y=>y.n)>=s.camps.crowd).map(x=>x.g.id))}
 // Every plan and march counts with rules.movement, so winter (winter.cjs) only sets that, at the turn of the month.
 function season(t){const n=Winter.winter(calendar(t))?t.winter.days:t.winter.full;if(t.rules.movement===n)return;t.rules={...t.rules,movement:n};for(const g of t.groups)if(g.spent>n)g.spent=n}
 // Days more that a step over a great river takes away from a bridge (great_rivers.cjs); 0 where the rule is off.
@@ -540,6 +546,10 @@ function applyOrder(s,ledger,refs,e){
   live();ok(e.policy===Raise.POLICY&&typeof e.enabled==="boolean"&&(e.permille===undefined||pos(e.permille)&&e.permille<=1000)&&txt(e.evidence),"new soldiers need the policy, on or off, and the owner's decision");
   if(e.enabled)t.replacements={permille:e.permille??Raise.PERMILLE,raised:t.replacements?.raised??0};else delete t.replacements;break
  }
+ case "camp-sickness":{
+  live();ok(e.policy===Camps.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"camp sickness needs the policy, on or off, and the owner's decision");
+  if(e.enabled)t.camps={sick:Camps.SICK,dead:Camps.DEAD,crowd:Camps.CROWD};else delete t.camps;break
+ }
  case "winter":{
   live();ok(e.policy===Winter.POLICY&&typeof e.enabled==="boolean"&&(e.days===undefined||pos(e.days)&&e.days<=t.rules.movement)&&txt(e.evidence),"winter needs the policy, on or off, and the owner's decision");ok(!e.enabled||calendar(t),"winter needs a calendar");
   if(e.enabled){t.winter={days:e.days??Winter.DAYS,full:t.winter?.full??t.rules.movement};season(t)}else if(t.winter){if(t.rules.movement!==t.winter.full)t.rules={...t.rules,movement:t.winter.full};delete t.winter}break
@@ -740,6 +750,7 @@ function applyOrder(s,ledger,refs,e){
   }
   let attrition=[];
   function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
+  const crowded=t.camps?camped(t):[];
   // Existing garrison/active reserves consume food too. Inactive population
   // is not a military ration charge. Site upkeep precedes automatic group draw.
   for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
@@ -754,6 +765,8 @@ function applyOrder(s,ledger,refs,e){
    g.spent=0;g.marchDays=0;g.shortage=0;delete g.clock;delete g.hungry
   }
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
+  const ill=crowded.flatMap(id=>Camps.ill(groupLots(t,id).filter(l=>l.status==="ready"&&C(t,l.cohortId).domain==="personnel"&&!["administrative","hero","magic"].includes(C(t,l.cohortId).kind)).map(lot=>({lot,faction:C(t,lot.cohortId).faction})),t.camps));
+  if(ill.length)event("move",{moves:ill,evidence:"Sickness in a crowded camp"});
   for(let z of t.sieges.filter(z=>z.status==="active"))z.months++;
   t.day+=t.rules.monthDays;t.turn++;if(t.winter)season(t);event("advance");if(t.replacements&&calendar(t)?.month===3)newSoldiers();t.freight={};siegeCleanup();break
  }
