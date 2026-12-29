@@ -679,7 +679,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "battle":{
   live();let m=U.buildManifest(Grades.forCampaign(ledger,t),e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
-  let gs=e.groups.map(getG);ok(gs.every(g=>released(t,g.owner)&&g.hex===m.location&&present(t,g)&&e.sides.flat().includes(g.owner))&&e.sides.every(a=>gs.some(g=>a.includes(g.owner)))&&e.sides[0].every(a=>e.sides[1].every(b=>hostile(t,a,b))),"battle groups must be co-located and opposing");
+  let gs=e.groups.map(getG);ok(gs.every(g=>released(t,g.owner)&&g.hex===m.location&&present(t,g)&&e.sides.flat().includes(g.owner))&&e.sides.every(a=>gs.some(g=>a.includes(g.owner)))&&e.sides.every((side,i)=>side.every(a=>e.sides[1-i].some(b=>hostile(t,a,b))&&!e.sides[1-i].some(b=>friendly(t,a,b)))),"battle groups must be co-located and opposing");
   let locations={},owners=e.owners??{};for(let c of m.components){let g=G(t,e.componentGroups?.[c.id]);ok(g&&gs.includes(g)&&g.owner===(owners[c.id]??c.faction)&&e.sides[c.side].includes(g.owner),"explicit component-to-local-group assignment required");locations[c.id]=groupPlace(g.id)}
   ok(Object.keys(e.componentGroups??{}).length===m.components.length&&gs.every(g=>Object.values(locations).includes(groupPlace(g.id))),"unused group or component assignment");
   event("reserve",{request:e.request,sides:e.sides,owners,locations,musterEvidence:e.musterEvidence??null,...(e.request.lotPicks?{lotPicks:e.request.lotPicks}:{})});
