@@ -712,7 +712,7 @@ function build(w,faction,names,planning=false){
    if(!jointFor(partner,h))continue;
    const to=gathering[0]?.a.op.target.id??h,{keep,spare}=staying(h),mine=[];
    for(const a of free().filter(a=>gathering.length&&!a.op&&near(a.hex,to)<=2))used.add(a.id); // waits for the others
-   for(const a of free().filter(a=>!a.op&&!a.hard&&(!keep.has(a.id)||spare.has(a.id))).sort((a,b)=>near(a.hex,to)-near(b.hex,to)||b.might-a.might||a.id.localeCompare(b.id))){const r=near(a.hex,to)<=2?null:way(s,faction,a.hex,to);if(!r||r.route.cost>POLICY.defendDays)continue;
+   for(const a of free().filter(a=>!a.op&&(!keep.has(a.id)||spare.has(a.id))).sort((a,b)=>near(a.hex,to)-near(b.hex,to)||b.might-a.might||a.id.localeCompare(b.id))){const r=near(a.hex,to)<=2?null:way(s,faction,a.hex,to);if(!r||r.route.cost>POLICY.defendDays)continue;
     if((L.outlook(w,[...mine,a].map(a=>a.id),to,{rights:r.passage})?.months??0)>=1)mine.push({...a,r})}
    if(!mine.length)continue;const passage=[...new Set(mine.flatMap(a=>a.r.passage))];
    if(gathering.length)push({kind:"gather",key:"gather:"+h+":"+to,ids:mine.map(a=>a.id),to,passage,title:GATHER+names.place(h)+" at "+names.place(to),why:who(mine)+" ("+troops(mine)+") join"+(mine.length>1?"":"s")+" "+partner+"'s force there, so that both march on "+names.place(h)+" together."});
@@ -723,7 +723,7 @@ function build(w,faction,names,planning=false){
  for(const z of besieged){
   const hex=z.site.hex,f=enemies(w,faction).find(f=>f.hex===hex&&f.owner===z.siege.attacker);if(!f||out.some(x=>x.kind==="attack"&&x.to===hex))continue;
   const need=f.might*ground(w,hex).k,going=a=>a.op?.kind==="attack"&&a.op.target.id===hex,{keep}=staying(hex),can=[];if(all.some(going))continue;
-  for(const st of stacks(idle().filter(a=>!keep.has(a.id)&&!a.hard&&a.might>0))){const r=way(s,faction,st.hex,hex);if(r&&r.route.cost<=POLICY.reliefDays)can.push({st,r})}
+  for(const st of stacks(idle().filter(a=>!keep.has(a.id)&&a.might>0))){const r=way(s,faction,st.hex,hex);if(r&&r.route.cost<=POLICY.reliefDays)can.push({st,r})}
   if(!can.length){if(z.site.owner===faction)out.push({kind:"hold",key:"besieged:"+hex,faction,ids:[],passage:[],to:hex,title:names.place(hex)+" can't be relieved now",why:cap(people(f.people))+" of "+f.owner+" besiege "+names.place(hex)+", which has food for about "+z.days+" days. None of your armies that could be spared is within "+POLICY.reliefDays+" days' march."});continue}
   const own=can.flatMap(x=>x.st.armies),garrison=within(hex),name=RALLY+names.place(hex),allies=friends.filter(a=>a.might>0&&rel(s,a.g.owner,z.siege.attacker)==="hostile"),coming=allies.filter(going),gathering=allies.filter(a=>a.op?.name.startsWith(name)),lone=a=>homes.some(d=>d.hex===a.hex&&d.owner===a.g.owner)&&!friends.some(b=>b!==a&&b.hex===a.hex&&b.g.owner===a.g.owner),spare=allies.filter(a=>!a.op&&!lone(a)&&near(a.hex,hex)<=POLICY.raidHexes); // the only army in a town of its own stays there
   const whose=xs=>[...new Set(xs.map(a=>a.g.owner))].join(" and "),sure=power([...own,...coming,...garrison]),together=sure+power([...gathering,...spare])*(1-POLICY.guardShare),them=t=>odds(t).replace("its favour","their favour").replace("against it","against them");
@@ -770,7 +770,7 @@ function build(w,faction,names,planning=false){
    const pick=sent.slice(),lay=()=>L.supplyRoad(w,pick.map(a=>a.id),goal.hex,{avoid:shun,way:goal.way.route,rights:goal.way.passage,from:st.hex,planned}),fed=r=>!!r&&r.short<=.05&&r.outlook.months>=POLICY.supportMonths;
    // Once its first army is near the goal, a force that is clearly stronger does not wait half a year for one more.
    const enough=raise*(sent.some(close)?POLICY.jointLate:POLICY.jointOdds);
-   for(const a of force.filter(a=>!a.hard&&a.might>0&&!sent.includes(a)).sort((a,b)=>eats(a)/a.might-eats(b)/b.might||b.might-a.might||a.id.localeCompare(b.id))){if(might(pick)>=enough&&pick.length>1)break;pick.push(a)}
+   for(const a of force.filter(a=>a.might>0&&!sent.includes(a)).sort((a,b)=>eats(a)/a.might-eats(b)/b.might||b.might-a.might||a.id.localeCompare(b.id))){if(might(pick)>=enough&&pick.length>1)break;pick.push(a)}
    if(!pick.length)return false; // nobody is fit to go
    let road=lay();while(pick.length>Math.max(1,sent.length)&&!fed(road)&&might(pick)-pick.at(-1).might>=raise*POLICY.odds){pick.pop();road=lay()}
    if(might(pick)<raise*POLICY.odds||!sent.length&&!fed(road))return false;
@@ -998,7 +998,7 @@ function build(w,faction,names,planning=false){
    yields=f=>sum(s.sites.filter(d=>d.owner===f),d=>d.production??0),strength=power(all),front=sharedAim(w,faction,names)?.hex,lands=s.sites.filter(d=>(d.production??0)>0&&rel(s,faction,d.owner)==="neutral"&&D().camp(d.owner)!==side&&said.has(d.owner)&&!feeds(d.owner,faction)),spareAll=sum(idle(),a=>a.ready);
   for(const st of campsOf(idle())){const first=new Map();for(const d of lands.slice().sort((a,b)=>near(a.hex,st.hex)-near(b.hex,st.hex)||a.id.localeCompare(b.id)))if(!first.has(d.owner))first.set(d.owner,d);
    let looked=0;for(const d of first.values()){if(looked>=POLICY.claimTries)break;
-    const {keep}=staying(d.hex),free2=st.armies.filter(a=>!keep.has(a.id)&&!a.hard&&a.might>0).sort((a,b)=>b.might-a.might||a.id.localeCompare(b.id)),friendly=s.factions.filter(f=>f===d.owner||rel(s,d.owner,f)==="allied"),
+    const {keep}=staying(d.hex),free2=st.armies.filter(a=>!keep.has(a.id)&&a.might>0).sort((a,b)=>b.might-a.might||a.id.localeCompare(b.id)),friendly=s.factions.filter(f=>f===d.owner||rel(s,d.owner,f)==="allied"),
      levy=sum(s.sites.filter(x=>x.owner===d.owner||friendly.includes(x.owner)&&near(x.hex,d.hex)<=POLICY.raidHexes),x=>likely(s,x.owner,raises(s,x))),need=levy*ground(w,d.hex).k*POLICY.claimOdds;if(!free2.length||power(free2)<need)continue;
     const worth=yields(d.owner)*(s.factions.some(e=>rel(s,faction,e)==="hostile"&&feeds(d.owner,e))?2:1)/Math.max(1,yields(faction))/Math.max(1e-9,need/Math.max(1,strength));if(worth<1&&!(front&&near(d.hex,front)<=POLICY.raidHexes))continue;
     looked++;const r=way(s,faction,st.hex,d.hex);if(!r)continue;
