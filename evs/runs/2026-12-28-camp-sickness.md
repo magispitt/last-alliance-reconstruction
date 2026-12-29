@@ -20,6 +20,8 @@ Left out because hunger, cold or desertion are mixed in: Metz 1552, Dundalk 1689
 ## Hunger
 Sickness applies whether or not the army ate. The separate hunger trial (PR 237) only adds what a hungry army loses beyond that. An army without food does not get its sick back until it eats.
 
+Agreed for when both rules are in one branch (not built yet): sickness takes its tenth less what hunger already took from that army that month, never below zero, so that nobody is counted twice. A fed camp then loses 10%, a half-fed one 10% and a starving one 12%. Whichever PR is merged second adds this, with a test.
+
 ## Not covered
 Crowded garrisons inside a fortress, neighbouring townspeople, seasons, and a line about the sick in the monthly report.
 
