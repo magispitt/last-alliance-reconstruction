@@ -55,12 +55,16 @@ let api;
 // armies and first relations are worked out in evs/la3429; its reports are in evs/runs/la3429. early: what the
 // player is told of it before starting, as long as it is not finished.
 api={
- year:3429,early:"This is an early version. Mordor is much the stronger side, and who is at war at the start is still being changed. A campaign you start now keeps this opening.",
+ year:3429,early:"This is an early version. Mordor is much the stronger side. A campaign you start now keeps this opening.",
  title:"War of the Last Alliance",age:"Second Age",
- intro:"It is March, S.A. 3429. Sauron has come back to Mordor and is about to strike at Gondor. Isildur holds Minas Ithil and Anárion holds Minas Anor. Elendil rules Arnor in the north, and no alliance with Gil-galad has been made yet.",
+ intro:"It is March, S.A. 3429. Sauron has come back to Mordor and is about to strike at Gondor. Isildur holds Minas Ithil and Anárion holds Minas Anor. Elendil, High King of both kingdoms, goes to war from Arnor in the north. Mordor has yet to call in Harad, Umbar, Rhûn and Khand, and no alliance with Gil-galad has been made yet.",
  // The 1693 tables give the prices of its troops, and lists the peoples and how many they are.
  books:{...globalThis.EVSModules["start_1693.cjs"].books,lists:"la3429/armies.json"},
- openings:[{id:"la3429-v1",data:"la3429/opening.json",label:"March 3429, before the attack on Minas Ithil"}],
+ // The newest first. Elendil was High King of both realms and needed no asking (The Silmarillion), so Arnor is at war from
+ // the first day since v2 (Angus, 28 December 2026). Mordor's allies are not: it has to call them in.
+ openings:[
+  {id:"la3429-v2",data:"la3429/opening.json",atWar:[["Arnor","Mordor"]],label:"March 3429, before the attack on Minas Ithil"},
+  {id:"la3429-v1",data:"la3429/opening.json",label:"March 3429, with Arnor not yet at war"}],
  ending:{
   enemy:"Mordor",tower:"home-28",kingdoms:["Gondor","Arnor"],elves:["Lindon","Imladris","Lórinand","Greenwood"],words:{enemy:"Sauron",west:"the west"},
   // The peoples of the Last Alliance, and Gondor's sworn allies in the mountains.
@@ -2501,6 +2505,7 @@ globalThis.EVSModules["opening_data.cjs"] = (function(){
 let api;
 "use strict";
 // An opening made from data alone. A starting point lists it as {id, data:"file.json", label}; nothing about it is code.
+// atWar [[a, b]] adds wars to those in the file, so that a later opening can share the file of an earlier one.
 // The file holds:
 //   assumption, calendarStart {year,month,era}, rules, relations, permissions, releaseTurn   as strategic_campaign.cjs takes them
 //   goodwill    [{a, b, value}]: neutrals who start as friends (+1, +2) or not (-1, -2); every other pair starts at 0
@@ -2556,8 +2561,8 @@ function deployment(cohorts,armies,rest){
   const site=rest(c.faction);ok(site,c.faction+" has no town for its "+c.profile);if(!reserves.has(site))reserves.set(site,{site,owner:c.faction,parts:[]});place(c,[[reserves.get(site).parts,c.quantity]])}
  return {refs,parts,reserves:[...reserves.values()]};
 }
-function make(ledger,source,{id,data}){
- const D=typeof data==="string"?JSON.parse(source(data)):data,ground=D.land?land(source,D.land):{hexes:D.hexes,blocked:D.blocked??[]},at=new Map(ground.hexes.map(h=>[h.id,h]));
+function make(ledger,source,{id,data,atWar=[]}){
+ const file=typeof data==="string"?JSON.parse(source(data)):data,D={...file,relations:[...file.relations,...atWar.map(([a,b])=>({a,b,kind:"hostile"}))]},ground=D.land?land(source,D.land):{hexes:D.hexes,blocked:D.blocked??[]},at=new Map(ground.hexes.map(h=>[h.id,h]));
  const roster={baseline:"inactive",assumption:D.assumption,day:0,...(D.grades?{grades:D.grades}:{})},cohorts=U.partition(ledger,roster),by=new Map(cohorts.map(c=>[c.id,c])),towns=new Map();
  for(const t of D.towns){const h=at.get(t.hex);ok(h&&!sea.includes(h.terrain),t.id+" is not on land");ok(h.owner===t.owner,t.id+" is "+t.owner+"'s, on land of "+h.owner);ok(!towns.has(t.hex),t.id+" shares its hex with "+towns.get(t.hex)?.id);towns.set(t.hex,t)}
  for(const a of D.armies){ok(at.get(a.hex)?.owner===a.owner,a.id+" does not stand on its own land");ok(!a.garrison||towns.has(a.hex),a.id+" has no town to hold")}

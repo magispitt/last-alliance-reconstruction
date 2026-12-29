@@ -11,9 +11,9 @@ Done by Claude on 26 December 2026. Data: `evs/la3429/opening.json`, made by `bu
 | Relation | Rests on |
 |---|---|
 | Gondor and Mordor at war, before the attack on Minas Ithil | Appendix B; opening chosen by Angus |
-| Gondor and Arnor allied, Arnor not at war | Angus |
+| Gondor and Arnor allied. Arnor not at war in la3429-v1, at war with Mordor from the first day since la3429-v2 | Angus, 24 and 28 December 2026. Elendil was High King of both realms (The Silmarillion; Appendix A) |
 | Harad, Rhûn and Khand on Sauron's side | Angus |
-| Umbar on Sauron's side; all of them allied to Mordor and to each other, but not yet at war with Gondor | Reading, the mirror of Arnor's case |
+| Umbar on Sauron's side; all of them allied to Mordor and to each other, but not yet at war with Gondor, so Mordor has to call them in | Reading, and Angus's wish of 28 December 2026. The Silmarillion has Sauron gather servants from the east and the south; it names neither Rhûn nor Khand |
 | Harondor neutral | Angus |
 | Lindon and Imladris allied | Unfinished Tales |
 | Khazad-dûm allied to Lindon and Imladris, not at war | Reading. Angus wants it on call, not at war |

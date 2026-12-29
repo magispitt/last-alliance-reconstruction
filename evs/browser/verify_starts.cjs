@@ -43,6 +43,11 @@ t("3429 opens and saves, is offered after 1693 as an early version, and every pe
  for(const f of s.factions)assert.ok(P[f]?.is||f==="Forodwaith",f);assert.equal(D.camp("Mordor"),"evil");for(const f of ["Gondor","Arnor","Lindon","Imladris"])assert.equal(D.camp(f),"good");
  assert.ok(m.restored);const labels=m.mapData.labels;assert.ok(labels.some(l=>l[0]==="Gondor"&&l[3]>1000)&&!labels.some(l=>l[0]==="Eregion"));for(const [f,q,r] of labels)assert.equal(m.hexes.get(q+","+r).owner,f);
  assert.ok(M.make(w,E.context().S).mapData.labels.some(l=>l[0]==="Eregion"));const saved=E.save(x);assert.equal(JSON.parse(saved).opening,"la3429-v1");assert.equal(E.save(E.resume(saved)),saved);E.open("p02f-v9")});
+t("Arnor is at war from the first day in the newest 3429 opening, Mordor's allies are not, and the first opening stays as it was",()=>{
+ const D=E.module("./diplomacy.cjs"),newest=STARTS[1].openings[0].id,at=(s,a,b)=>D.political(s,a,b),a=E.open("la3429-v1").state,b=E.open(newest).state;
+ assert.equal(newest,"la3429-v2");assert.equal(at(a,"Arnor","Mordor"),"neutral");assert.equal(at(b,"Arnor","Mordor"),"hostile");assert.equal(at(b,"Arnor","Gondor"),"allied");
+ for(const f of ["Near Harad","Far Harad","Umbar","Rhûn","Khand"])for(const g of ["Gondor","Arnor"]){assert.equal(at(b,f,"Mordor"),"allied");assert.equal(at(b,f,g),"neutral")}
+ assert.deepEqual(b.groups,a.groups);assert.deepEqual(b.sites,a.sites)});
 t("neutrals can start as friends: goodwill lasts until something happens between them, and fits only neutrals",()=>{
  let x=E.open("la3429-v1");const D=E.module("./diplomacy.cjs"),mood=(a,b)=>D.view(x.state).attitude(a,b);
  for(const a of ["Lindon","Imladris"])for(const b of ["Gondor","Arnor"]){assert.equal(mood(a,b),1);assert.equal(mood(b,a),1);assert.equal(D.political(x.state,a,b),"neutral")}
