@@ -43,9 +43,10 @@ t("troops already on their way count, and nobody is sent on a march of many mont
  assert.ok(xs.length);for(const x of xs)for(const id of x.ids)assert.ok(S.route(two.state,M,group(two,id).hex,x.to).cost<=G.POLICY.defendDays);
  assert.ok(xs.length<=1||xs[0].to!==xs[1].to,JSON.stringify(xs.map(x=>x.why)))});
 t("an army without the food to get there is not told to attack",()=>{
- const w=report(at(on,{[foe]:"124,14"}),M,foe,"124,14","121-600"),x=list(w).find(x=>x.kind==="attack");assert.ok(x);
- const bare={...w,state:{...w.state,food:{...w.state.food,consumed:w.state.food.consumed+group(w,west).stock},groups:w.state.groups.map(g=>g.id===west?{...g,stock:0}:g)}};
- assert.ok(!list(bare).some(x=>x.kind==="attack"&&x.ids.includes(west)))});
+ // Another army is the garrison of the fortress it stands in.
+ const w=report(at(on,{[foe]:"124,14",[group(on,a).id]:group(on,west).hex}),M,foe,"124,14","121-600"),x=list(w).find(x=>x.kind==="attack");assert.ok(x);
+ const bare={...w,state:{...w.state,food:{...w.state.food,consumed:w.state.food.consumed+x.ids.reduce((n,id)=>n+group(w,id).stock,0)},groups:w.state.groups.map(g=>x.ids.includes(g.id)?{...g,stock:0}:g)}};
+ assert.ok(!list(bare).some(y=>y.kind==="attack"&&y.ids.some(id=>x.ids.includes(id))))});
 t("a campaign with more than 500 unfinished depots can be loaded again",()=>{
  const building=base.state.hexes.slice(0,600).map(h=>({hex:h.id,group:a,owner:M,capacity:100000,need:30,days:1,startTurn:0,lastTurn:0,fromDay:0})),w={...base,logistics:{...base.logistics,building}};
  assert.equal(E.resume(E.save(w)).logistics.building.length,600)});

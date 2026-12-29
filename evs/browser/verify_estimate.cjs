@@ -93,4 +93,12 @@ t("a loser with nowhere to fall back is told apart from one still on the field",
  const say=root.EVSReport.changes(x,r.next,root.EVSMapModel.make(x,S)).join("\n");assert.match(say,/slip away to|surrenders to/);assert.doesNotMatch(say,/p02b|Order carried out/);
  // With no place of its own in reach its wounded and scattered are taken prisoner with the rest.
  const cut=guide.estimate({...x,state:{...x.state,rules:{...x.state.rules,movement:0}}},hex);assert.match(cut.back,/surrenders to/);assert.equal(P.contacts(cut.next).length,0)});
+t("a people at war with only one of the two enemies fights beside whoever faces them, and Continue does not stop",()=>{
+ // Eregion stands with Lindon and is at war with Mordor, but not with Rhûn, which stands with Mordor against Lindon.
+ const rel=(w,a,b,relation)=>E.order(w,{kind:"relation",a,b,relation,evidence:"estimate regression",reason:"estimate regression"}),want=[["Eregion","Lindon","allied"],["Eregion","Mordor","hostile"],["Eregion","Rhûn","neutral"],["Rhûn","Mordor","allied"],["Rhûn","Lindon","hostile"]];
+ const ruled=want.reduce((w,x)=>w.state.relations.find(r=>[r.a,r.b].sort().join()===[x[0],x[1]].sort().join())?.kind===x[2]?w:rel(w,...x),start),one=f=>ruled.state.groups.find(g=>g.owner===f).id,here=[mordor,lindon,one("Eregion"),one("Rhûn")];
+ const x={...ruled,state:JSON.parse(JSON.stringify(ruled.state))};for(const g of x.state.groups)if(here.includes(g.id))g.hex=hex;assert.ok(S.validate(x.state));
+ const e=P.encounter(x,hex),sides=e.sides.map(y=>[...y.owners].sort().join());assert.deepEqual(e.mixed,[]);assert.deepEqual(e.neutral,[]);assert.deepEqual(sides.sort(),["Eregion,Lindon","Mordor,Rhûn"]);
+ const r=guide.unattended(x,hex);assert.ok(r,"it waits for the player");assert.equal(P.contacts(r.next).length,0,"the losers fall back");
+ const both=rel(x,"Eregion","Rhûn","hostile"),odd=rel(both,"Eregion","Lindon","hostile");assert.deepEqual(P.encounter(both,hex).mixed,[]);assert.ok(P.encounter(odd,hex).mixed.length>0,"at war with both sides: a ruling")});
 console.log(n+" estimate checks passed");

@@ -23,8 +23,9 @@ function waiting(w){return S().waiting(w.state);}
 // Who could shut the gates here: a fortress whose own side stands in it facing an enemy, not yet besieged.
 function gates(w,hex){
  const s=w.state,d=s.sites.find(d=>d.hex===hex&&d.fort>0),c=contacts(w).find(c=>c.hex===hex);if(!d||!c||s.sieges.some(z=>z.site===d.id&&z.status==="active"))return null;
- const rel=(a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral",here=c.groups.map(id=>by(s.groups,id)),attackers=here.filter(g=>rel(g.owner,d.owner)==="hostile"),inside=here.filter(g=>rel(g.owner,d.owner)==="allied");
- return attackers.length&&inside.length&&inside.every(g=>attackers.every(a=>rel(a.owner,g.owner)==="hostile"))?{site:d,attackers,inside}:null;
+ const rel=(a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral",here=c.groups.map(id=>by(s.groups,id)),attackers=here.filter(g=>rel(g.owner,d.owner)==="hostile"),inside=here.filter(g=>rel(g.owner,d.owner)==="allied"&&attackers.every(a=>rel(a.owner,g.owner)==="hostile"));
+ // An ally of the fortress who is not at war with the attackers only stands by, and keeps nobody from shutting the gates.
+ return attackers.length&&inside.some(g=>g.owner===d.owner||!here.some(x=>x.owner===d.owner))?{site:d,attackers,inside}:null;
 }
 function shutGates(w,hex,reason="The defenders shut the gates"){
  editable(w);const x=gates(w,hex);assert(x,"No fortress here whose defenders can shut the gates");const s=w.state;let next=null,problem=null;
@@ -32,11 +33,23 @@ function shutGates(w,hex,reason="The defenders shut the gates"){
  if(!next)throw problem;const freed=C.release(next,[...x.attackers,...x.inside].map(g=>g.id));next=freed.next;for(const n of L.data(next).networks??[])if(freed.changed.includes(n.operation))next=L.cancelNetwork(next,n.id);
  return {next,...x};
 }
+// Only as many stay inside as the food there lasts for (owner 2026-12-28, every faction): the smallest armies first, and
+// at least one. The others fall back before the gates shut, or a whole field army would eat a year's food in weeks.
+const HOLD_DAYS=180; // gameplay parameter: half a year, time for a relief to come
+function holders(s,site,gs){
+ const list=gs.map(g=>({g,eats:S().demand(s,g)})).sort((a,b)=>a.eats-b.eats||a.g.id.localeCompare(b.g.id)),stay=[];let eats=0,food=site.stock;
+ for(const x of list){eats+=x.eats;food+=x.g.stock;if(stay.length&&food<eats*HOLD_DAYS)break;stay.push(x.g)}return stay;
+}
+function closeGates(w,hex,reason,moved=[]){
+ const x=gates(w,hex);assert(x,"No fortress here whose defenders can shut the gates");const stay=holders(w.state,x.site,x.inside),leave=x.inside.filter(g=>!stay.includes(g));
+ const out=leave.length?fallBack(w,leave.map(g=>g.id),gid=>"The gates of "+hex+" shut: "+gid+" steps back",moved):w;
+ return {...shutGates(out,hex,reason),stay:stay.map(g=>g.id),leave:leave.map(g=>g.id),moved};
+}
 // The siege in a hex: who is where, how long the defenders can eat, and whether they are ready to give in.
 // They give in after one whole month without any food (a gameplay choice, not a historical figure).
 function siegeStatus(w,hex){
  const s=w.state,c=contacts(w).find(c=>c.hex===hex),z=s.sieges.find(z=>z.status==="active"&&z.groups&&by(s.sites,z.site).hex===hex);if(!c||!z)return null;
- const d=by(s.sites,z.site),foe=o=>s.relations.some(r=>r.kind==="hostile"&&(r.a===o&&r.b===z.attacker||r.b===o&&r.a===z.attacker)),here=c.groups.map(id=>by(s.groups,id)),inside=here.filter(g=>foe(g.owner)),attackers=here.filter(g=>!foe(g.owner)),daily=sum(inside,g=>S().demand(s,g));
+ const d=by(s.sites,z.site),foe=o=>s.relations.some(r=>r.kind==="hostile"&&(r.a===o&&r.b===z.attacker||r.b===o&&r.a===z.attacker)),here=c.groups.map(id=>by(s.groups,id)),inside=here.filter(g=>foe(g.owner)),attackers=here.filter(g=>g.owner===z.attacker||S().relation(s,g.owner,z.attacker)==="allied"),daily=sum(inside,g=>S().demand(s,g));
  return {siege:z,site:d,inside,attackers,quiet:S().heldBySiege(s,c),days:daily?Math.floor((d.stock+sum(inside,g=>g.stock))/daily):null,starving:z.months>0&&inside.length>0&&inside.every(g=>(g.lastSupply?.ratio??0)>=.99&&!(g.stock>0))};
 }
 const sieges=w=>w.state.sieges.filter(z=>z.status==="active"&&z.groups).map(z=>siegeStatus(w,by(w.state.sites,z.site).hex)).filter(Boolean);
@@ -74,20 +87,21 @@ function sally(w,hex){
 }
 const sallying=(w,hex)=>!!gates(w,hex)&&ruledAs(w,hex,SALLY);
 const RELIEF="A relief army joined the garrison";
-// The besieged garrison that has come out here, by itself or beside a relief army, and whether the two joined into one
-// army. Not when the walls are stormed.
+// Who may go back inside after a battle here: the besieged garrison that has come out, by itself or beside a relief army,
+// and whether the two joined into one army; or an army that met the enemy before the walls of its own side's fortress
+// (owner 2026-12-28, every faction). Not when the walls are stormed.
 function cameOut(w,hex){
  const s=w.state,es=s.events;if(sallying(w,hex))return {garrison:gates(w,hex).inside.map(g=>g.id),joined:false};
- const z=s.sieges.filter(z=>z.groups&&by(s.sites,z.site).hex===hex&&z.status!=="captured").at(-1);if(!z||storming(w,hex))return null;
+ const z=s.sieges.filter(z=>z.groups&&by(s.sites,z.site).hex===hex&&z.status!=="captured").at(-1),met=()=>{const x=gates(w,hex);return x&&{garrison:x.inside.map(g=>g.id),joined:false,met:true}};if(storming(w,hex))return null;if(!z)return met();
  if(z.status==="active")return contacts(w).some(c=>c.hex===hex&&!S().heldBySiege(s,c))?{garrison:z.groups,joined:false}:null;
- const at=es.findLastIndex(e=>e.kind==="lift-siege"&&e.siege===z.id);return es[at]?.reason===RELIEF&&es[at].turn===s.turn?{garrison:z.groups,joined:true}:null;
+ const at=es.findLastIndex(e=>e.kind==="lift-siege"&&e.siege===z.id);return es[at]?.reason===RELIEF&&es[at].turn===s.turn?{garrison:z.groups,joined:true}:met();
 }
-// The beaten garrison is behind its walls again, and a relief army that fought beside it falls back. Null when nobody of
-// the garrison is among the losers.
+// The beaten garrison is behind its walls again, and a relief army that fought beside it falls back, as do those of an army
+// beaten before the walls whom the food inside can't keep. Null when nobody of the garrison is among the losers.
 function backInside(w,hex,losers,out){
  const mine=x=>x.state.groups.filter(g=>g.hex===hex&&S().present(x.state,g)&&losers.includes(g.owner)),moved=[];let next=w;
  if(!out)return null;if(out.joined)next=regroup(w,mine(w).map(g=>g.id)).next;
- const here=mine(next),inside=here.filter(g=>out.garrison.includes(g.id)),relief=here.filter(g=>!inside.includes(g));if(!inside.length||!next.state.sites.some(d=>d.hex===hex&&d.fort>0&&inside.every(g=>S().relation(next.state,g.owner,d.owner)==="allied")))return null;
+ const here=mine(next),may=here.filter(g=>out.garrison.includes(g.id)),site=out.met&&next.state.sites.find(d=>d.hex===hex&&d.fort>0),inside=site?holders(next.state,site,may):may,relief=here.filter(g=>!inside.includes(g));if(!inside.length||!next.state.sites.some(d=>d.hex===hex&&d.fort>0&&inside.every(g=>S().relation(next.state,g.owner,d.owner)==="allied")))return null;
  if(relief.length)next=fallBack(next,relief.map(g=>g.id),gid=>"After the battle at "+hex+": "+gid+" steps back",moved);
  if(gates(next,hex))next=shutGates(next,hex,BACK).next;return siegeStatus(next,hex)?.quiet?{next,inside:inside.map(g=>g.id),relief:relief.map(g=>g.id)}:null;
 }
@@ -543,13 +557,17 @@ function encounter(w,hex){
  const R=E.module("./reconnaissance.cjs"),X=E.module("./encounter_matrix.cjs"),s=w.state,here=s.groups.filter(g=>g.hex===hex&&S().present(s,g)).sort((a,b)=>a.id.localeCompare(b.id));
  const rel=(a,b)=>a===b?"allied":s.relations.find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a)?.kind??"neutral";
  assert(here.length>=2,"No hostile contact at "+hex);let pair=null;for(const g of here){const o=here.find(x=>rel(g.owner,x.owner)==="hostile");if(o){pair=[g,o];break}}assert(pair,"No hostile contact at "+hex);const first=pair[0].owner,enemy=pair[1];
- const sideOf=g=>rel(g.owner,first)!=="hostile"&&rel(g.owner,enemy.owner)==="hostile"?0:rel(g.owner,enemy.owner)!=="hostile"&&rel(g.owner,first)==="hostile"?1:null;
+ // Who fights on which side: the two enemies who met, then everyone at war with somebody on one side and with nobody on the
+ // other, nor allied to somebody they would have to fight. A people at war with both sides needs a ruling; others look on.
+ const placed=new Map([[first,0],[enemy.owner,1]]),stands=(o,k,kind)=>[...placed].some(([x,side])=>side===k&&rel(o,x)===kind);
+ for(let more=true;more;){more=false;for(const {owner:o} of here)if(!placed.has(o)){const k=[0,1].find(k=>stands(o,1-k,"hostile")&&!stands(o,k,"hostile")&&!stands(o,1-k,"allied"));if(k!==undefined){placed.set(o,k);more=true}}}
+ const sideOf=g=>placed.get(g.owner)??null;
  const day=Math.max(...here.map(g=>g.clock??g.marchDays)),now=s.turn*s.rules.monthDays+day,m=R.month(w,S(),{untilDay:day}),view={...w,recon:m.recon};
  const sides=[0,1].map(k=>{const gs=here.filter(g=>sideOf(g)===k),others=here.filter(g=>sideOf(g)===1-k),owners=[...new Set(gs.map(g=>g.owner))];
   const stances=gs.map(g=>({id:g.id,...R.stance(view,g.id)})),known=others.map(o=>({id:o.id,report:owners.map(f=>view.recon.intel?.[f]?.[o.id]).filter(Boolean).sort((a,b)=>b.abs-a.abs)[0]??null}));
   const fresh=known.filter(x=>x.report&&now-x.report.abs<=R.POLICY.refreshDays),people=gs.reduce((n,g)=>n+R.profile(s,g,new Map(s.roster.cohorts.map(c=>[c.id,c]))).people,0);
   return {side:k,owners,groups:gs.map(g=>g.id),people,stances,stance:new Set(stances.map(x=>x.stance)).size===1?stances[0].stance:null,aware:fresh.length===others.length&&others.length>0?true:fresh.length?null:false,known}});
- const odd=here.filter(g=>sideOf(g)===null),neutral=odd.filter(g=>!here.some(x=>rel(g.owner,x.owner)==="hostile")).map(g=>g.id),mixed=odd.filter(g=>!neutral.includes(g.id)).map(g=>g.id),unresolved=[];
+ const odd=here.filter(g=>sideOf(g)===null),mixed=odd.filter(g=>[0,1].every(k=>stands(g.owner,k,"hostile"))).map(g=>g.id),neutral=odd.filter(g=>!mixed.includes(g.id)).map(g=>g.id),unresolved=[];
  for(const x of sides){if(x.stance===null)unresolved.push(`Side ${x.side} (${x.owners.join(", ")}) has mixed stances: ${x.stances.map(y=>y.id+" "+y.stance).join(", ")}`);if(x.aware===null)unresolved.push(`Side ${x.side} has current reports on only some of the opposing formations`)}
  if(mixed.length)unresolved.push("Formations hostile to both sides are present: "+mixed.join(", "));
  const result=unresolved.length?null:X.classify(sides.map(x=>({stance:x.stance,aware:x.aware})));
@@ -567,8 +585,12 @@ function encounterSummary(e){
 // and pauses its orders, so the two do not walk straight back into each other.
 // A side that slips away with nobody fit to fight does not get away whole: the strongest enemy army takes prisoners.
 function overrun(w,groups,others){
- const s=w.state,SS=S(),n=id=>SS.fighters(s,by(s.groups,id)),to=others.slice().sort((a,b)=>n(b)-n(a)||a.localeCompare(b))[0];if(!to||!n(to)||groups.some(n))return w;
- return E.order(w,{kind:"overrun",groups:groups.slice(),to,evidence:"Caught with nobody fit to fight",reason:"Caught with nobody fit to fight"});
+ const s=w.state,SS=S(),n=id=>SS.fighters(s,by(s.groups,id)),owner=id=>by(s.groups,id).owner,foe=(a,b)=>s.relations.some(r=>r.kind==="hostile"&&(r.a===owner(a)&&r.b===owner(b)||r.b===owner(a)&&r.a===owner(b)));
+ if(groups.some(n))return w;
+ const catchers=others.filter(n).sort((a,b)=>n(b)-n(a)||a.localeCompare(b)),caught=new Map();
+ for(const id of groups){const to=catchers.find(x=>foe(id,x));if(to)caught.set(to,[...(caught.get(to)??[]),id])}
+ for(const [to,ids] of caught)w=E.order(w,{kind:"overrun",groups:ids,to,evidence:"Caught with nobody fit to fight",reason:"Caught with nobody fit to fight"});
+ return w;
 }
 function settleEncounter(w,hex,{override=null,reason="",back:chosen=null}={}){
  editable(w);const X=E.module("./encounter_matrix.cjs"),e=encounter(w,hex);
@@ -958,5 +980,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({toFood,rescuedText,ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,siegeStatus,sieges,acceptSurrender,liftSiege,leaveSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({toFood,rescuedText,ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,closeGates,holders,HOLD_DAYS,siegeStatus,sieges,acceptSurrender,liftSiege,leaveSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
