@@ -34,6 +34,8 @@ jobs:
           # Lost soldiers slowly replaced and great rivers slow to cross (draft PR 242): neither, one or both, on the newer opening.
           case "$v" in none|men|rivers|both) git fetch -q --depth 1 origin 960c4f727754610fdee93457f4ab38633a5a31aa; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2;; esac
           case "$v" in men|both) export MEN=1;; esac; case "$v" in rivers|both) export RIVERS=1;; esac
+          # Winter's own rule (draft PR 242, a later commit); compare with "none".
+          if [ "$v" = winter ]; then git fetch -q --depth 1 origin 48abc022aa261c712ecee96f84c06c14b07c1568; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 WINTER=1; fi
           # Armies with chariots or siege engines may go to an ally's war too (a patch, not merged), on the newer opening.
           if [ "$v" = chariots ]; then git fetch -q --depth 1 origin 327e6920aab7e9857f05972c364c5e3e83b16b2a; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_chariots_orders.patch"; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
@@ -81,6 +83,8 @@ jobs:
           # Lost soldiers slowly replaced and great rivers slow to cross (draft PR 242): neither, one or both, on the newer opening.
           case "$v" in none|men|rivers|both) git fetch -q --depth 1 origin 960c4f727754610fdee93457f4ab38633a5a31aa; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2;; esac
           case "$v" in men|both) export MEN=1;; esac; case "$v" in rivers|both) export RIVERS=1;; esac
+          # Winter's own rule (draft PR 242, a later commit); compare with "none".
+          if [ "$v" = winter ]; then git fetch -q --depth 1 origin 48abc022aa261c712ecee96f84c06c14b07c1568; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 WINTER=1; fi
           # Armies with chariots or siege engines may go to an ally's war too (a patch, not merged), on the newer opening.
           if [ "$v" = chariots ]; then git fetch -q --depth 1 origin 327e6920aab7e9857f05972c364c5e3e83b16b2a; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_chariots_orders.patch"; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
@@ -128,6 +132,8 @@ jobs:
           # Lost soldiers slowly replaced and great rivers slow to cross (draft PR 242): neither, one or both, on the newer opening.
           case "$v" in none|men|rivers|both) git fetch -q --depth 1 origin 960c4f727754610fdee93457f4ab38633a5a31aa; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2;; esac
           case "$v" in men|both) export MEN=1;; esac; case "$v" in rivers|both) export RIVERS=1;; esac
+          # Winter's own rule (draft PR 242, a later commit); compare with "none".
+          if [ "$v" = winter ]; then git fetch -q --depth 1 origin 48abc022aa261c712ecee96f84c06c14b07c1568; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 WINTER=1; fi
           # Armies with chariots or siege engines may go to an ally's war too (a patch, not merged), on the newer opening.
           if [ "$v" = chariots ]; then git fetch -q --depth 1 origin 327e6920aab7e9857f05972c364c5e3e83b16b2a; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_chariots_orders.patch"; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
