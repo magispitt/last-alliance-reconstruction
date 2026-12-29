@@ -152,16 +152,16 @@ function fullPath(s,g,o){
 let trainClaims=null;
 const siteIds=new WeakMap();
 function siteOf(s,id){let m=siteIds.get(s.sites);if(!m||m.size!==s.sites.length)siteIds.set(s.sites,m=new Map(s.sites.map(d=>[d.id,d])));return m.get(id)}
-function trainBase(s,d){return d.stock}
+function trainBase(s,d,g){return S().spareFood(s,d,g)}
 function claimedBy(siteId,except){let n=0;if(trainClaims)for(const [gid,m] of trainClaims)if(gid!==except)n+=m.get(siteId)??0;return n}
 function trainKeep(T,hexes){return Math.max(0,1e8-T.lossPermillePer100km*hexes*T.metresPerHex)/1e8}
 // A hex is train-fed when its depots in range, after haulage loss and other formations' claims, plus the
 // food still carried on arrival cover a full month's rations (the engine draws trains first, then carried food).
-function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h})){const d=siteOf(s,x.site);if(d)got+=Math.max(0,trainBase(s,d)-claimedBy(d.id,g.id))*trainKeep(T,x.hexes)}return got>=demand*s.rules.monthDays}
+function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h})){const d=siteOf(s,x.site);if(d)got+=Math.max(0,trainBase(s,d,g)-claimedBy(d.id,g.id))*trainKeep(T,x.hexes)}return got>=demand*s.rules.monthDays}
 // Record what a formation at hex h will draw from trains this month (nearest first, as the engine does).
 function claimTrains(s,g,h){if(!trainClaims||!s.trains?.rangeKm)return;const T=s.trains,m=new Map();let left=S().demand(s,g)*s.rules.monthDays;
  if(s.sites.some(d=>d.hex===h&&d.owner===g.owner))left=0;
- for(const x of S().trainSources(s,{...g,hex:h})){if(left<=0)break;const d=siteOf(s,x.site),k=trainKeep(T,x.hexes);if(!d||!k)continue;const take=Math.min(Math.max(0,trainBase(s,d)-claimedBy(d.id,g.id)),Math.ceil(left/k));if(take>0){m.set(d.id,take);left-=take*k}}
+ for(const x of S().trainSources(s,{...g,hex:h})){if(left<=0)break;const d=siteOf(s,x.site),k=trainKeep(T,x.hexes);if(!d||!k)continue;const take=Math.min(Math.max(0,trainBase(s,d,g)-claimedBy(d.id,g.id)),Math.ceil(left/k));if(take>0){m.set(d.id,take);left-=take*k}}
  trainClaims.set(g.id,m)}
 function trainTrim(s,g,p,cost){
  if(!s.trains?.rangeKm||p.problem||p.arrived||p.retreat||!p.segment?.length)return p;const demand=S().demand(s,g);if(!demand)return p;
@@ -253,7 +253,7 @@ function executeOnce(w,only=null,hooks=null,{stopOnContact=false,capOf=null,sinc
  // Every present formation first claims the train food it would draw where it stands now.
  trainClaims=w.state.trains?.rangeKm?new Map():null;if(trainClaims)for(const g of w.state.groups)if(S().present(w.state,g)&&S().demand(w.state,g))claimTrains(w.state,g,g.hex);
  function apply(o,e){current=E.order(current,{...e,reason:"Campaign command "+o.id+" ("+o.kind+"): "+o.name});commands++}
- function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(d.stock,g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
+ function local(o,id){let s=current.state,g=by(s.groups,id);if(!o.autoLoad||!g||g.stock>=g.capacity)return;let d=localDepot(s,g);if(!d)return;let n=Math.min(S().spareFood(s,d,g),g.capacity-g.stock);if(n>0){apply(o,{kind:"load",group:id,site:d.id,quantity:n});push(o,id,"Loaded "+n+" food at "+(d.name??d.id))}}
  // The armies of one attack that can all reach the target this month wait for the last of them one step short of it.
  const strike=new Map();if(capOf){const attacks=data(w).operations.filter(o=>!o.paused&&o.kind==="attack"&&o.radius===0&&(!only||o.id===only)),due=new Map();
   for(const o of attacks)if(o.members.length>1||(hunts(o)||joint(o))&&attacks.some(x=>x!==o&&together(w.state,x,o))){let last=0;
