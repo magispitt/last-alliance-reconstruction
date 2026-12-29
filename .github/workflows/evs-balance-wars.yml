@@ -11,17 +11,19 @@ jobs:
     outputs:
       jobs: ${{ steps.x.outputs.jobs }}
       last: ${{ steps.x.outputs.last }}
+      parallel: ${{ steps.x.outputs.parallel }}
     steps:
       - uses: actions/checkout@v4
       - id: x
         run: |
           echo "jobs=$(jq -c .jobs evs/benchmarks/balance_wars.json)" >> "$GITHUB_OUTPUT"
           echo "last=$(jq -c .last_month evs/benchmarks/balance_wars.json)" >> "$GITHUB_OUTPUT"
+          echo "parallel=$(jq -c '.parallel // 5' evs/benchmarks/balance_wars.json)" >> "$GITHUB_OUTPUT"
   war:
     needs: list
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: ${{ fromJSON(needs.list.outputs.parallel) }}
       matrix:
         wars: ${{ fromJSON(needs.list.outputs.jobs) }}
     uses: ./.github/workflows/evs-balance-war.yml
