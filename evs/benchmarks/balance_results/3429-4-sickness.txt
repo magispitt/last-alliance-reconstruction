@@ -1,0 +1,5 @@
+{"start":"3429","seed":"4","end":{"kind":"stuck","why":"battle"},"turn":90,"tally":{"settled":195,"desk":1}}
+DONE {"kind":"stuck","why":"battle"} 90
+0
+STOP battle {"c":{"hex":"115,23","groups":["la-52,49-1","la-115,23-1","la-67,41-1","home-09-1","p02c-133,13-1","la-147,-14-1","p02c-117,62-2","home-21-1"]},"by":[["la-52,49-1","Drúedain",""],["la-115,23-1","Drúedain",""],["la-67,41-1","Drúedain",""],["home-09-1","Greenwood",""],["p02c-133,13-1","Mor
+DONE {"kind":"stuck","why":"battle"} 90
