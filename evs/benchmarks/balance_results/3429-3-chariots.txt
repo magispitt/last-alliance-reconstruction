@@ -1,3 +1,3 @@
-
-  fight: The armies at Men of the Mountains 99,27 met but did not fight. Lindon army 4 falls back to Men of the Mountains depot 98,28 and its orders are paused.
+{"start":"3429","seed":"3","end":{"kind":"time"},"turn":102,"tally":{"settled":15,"desk":0}}
+DONE {"kind":"time"} 102
 3

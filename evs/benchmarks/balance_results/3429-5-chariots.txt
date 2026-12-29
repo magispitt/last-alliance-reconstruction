@@ -1,3 +1,3 @@
-
-  fight: A Warhammer fight at Gondor 116,15 (War of the Ring) was estimated, not played: Lindon and Greenwood with 7,026 models and 41,140 points against Mordor with 2,282 models and 10,515 points. Li
+{"start":"3429","seed":"5","end":{"kind":"time"},"turn":102,"tally":{"settled":10,"desk":0,"walls":2}}
+DONE {"kind":"time"} 102
 0
