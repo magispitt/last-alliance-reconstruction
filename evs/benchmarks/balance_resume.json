@@ -1,1 +1,41 @@
-{"run": 52349574959, "artifact": "wars-3429-5-6-arnor-leg3", "war": "3429-6-arnor", "start": "3429", "seed": 6, "last": 102, "engine": "27c1a32b37305acebcd14130a004b492a77925e7"}
+[
+ {
+  "run": 52430665800,
+  "artifact": "wars-3429-3-4-men-leg3",
+  "war": "3429-3-men",
+  "start": "3429",
+  "seed": 3,
+  "last": 102,
+  "engine": "960c4f727754610fdee93457f4ab38633a5a31aa"
+ },
+ {
+  "run": 52430665800,
+  "artifact": "wars-3429-1-2-chariots-leg3",
+  "war": "3429-2-chariots",
+  "start": "3429",
+  "seed": 2,
+  "last": 102,
+  "engine": "327e6920aab7e9857f05972c364c5e3e83b16b2a",
+  "patch": "balance_chariots_orders.patch"
+ },
+ {
+  "run": 52430665800,
+  "artifact": "wars-3429-3-4-chariots-leg3",
+  "war": "3429-3-chariots",
+  "start": "3429",
+  "seed": 3,
+  "last": 102,
+  "engine": "327e6920aab7e9857f05972c364c5e3e83b16b2a",
+  "patch": "balance_chariots_orders.patch"
+ },
+ {
+  "run": 52430665800,
+  "artifact": "wars-3429-5-6-chariots-leg3",
+  "war": "3429-5-chariots",
+  "start": "3429",
+  "seed": 5,
+  "last": 102,
+  "engine": "327e6920aab7e9857f05972c364c5e3e83b16b2a",
+  "patch": "balance_chariots_orders.patch"
+ }
+]

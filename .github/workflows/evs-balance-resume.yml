@@ -8,7 +8,20 @@ permissions:
   contents: read
   actions: read
 jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      wars: ${{ steps.x.outputs.wars }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: echo "wars=$(jq -c . evs/benchmarks/balance_resume.json)" >> "$GITHUB_OUTPUT"
   resume:
+    needs: list
+    strategy:
+      fail-fast: false
+      matrix:
+        war: ${{ fromJSON(needs.list.outputs.wars) }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -17,15 +30,17 @@ jobs:
         with: {node-version: '22'}
       - env:
           GH_TOKEN: ${{ github.token }}
+          WAR: ${{ toJSON(matrix.war) }}
         run: |
-          get() { jq -r ".$1" evs/benchmarks/balance_resume.json; }
+          get() { jq -r ".$1 // empty" <<< "$WAR"; }
           war=$(get war); gh run download $(get run) -D /tmp/a -n "$(get artifact)"; mkdir -p out; cp -r "$(dirname $(find /tmp/a -path "*$war/save.json"))" out/$war
           git fetch -q --depth 1 origin $(get engine); git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD
+          if [ -n "$(get patch)" ]; then git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/$(get patch)"; fi
           BR="$RUNNER_TEMP/engine/evs/browser" node --max-old-space-size=13000 evs/benchmarks/balance_war.cjs $(get start) $(get seed) out/$war 330 $(get last) 2> err.txt || echo "ERROR node ended with $?" >> out/$war/log.txt
           tail -c 1500 err.txt; if [ -s err.txt ]; then { echo "ERROR output of Node:"; tail -c 1500 err.txt; } >> out/$war/log.txt; fi
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wars-resumed-leg1
+          name: wars-resumed-${{ matrix.war.war }}-leg1
           path: out
           retention-days: 30
