@@ -1645,6 +1645,22 @@ api={DAYS,NAMES,FORDS,POLICY,crossings};
 
 return api;
 })();
+globalThis.EVSModules["winter.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// Winter slows campaigns (trial, 2026-12-28; off unless ordered, for every people). From December to February an army can
+// march on 20 days of the month instead of 30. It eats on all of them, so a winter march also needs more food for the way.
+//  Two thirds, from two sides: at 45 to 50 degrees north a day from December to February has 8.6 to 9.2 hours of light,
+//  against 12.9 to 13.1 in the rest of the year (0.66 to 0.71). And Sherman's army, which made 10 to 15 miles a day from
+//  Atlanta to the sea in November and December 1864, made 425 miles in 50 days (8.5 a day) through the Carolinas from
+//  1 February to 23 March 1865. Sieges, battles and trains go on as before.
+const DAYS=20,MONTHS=[12,1,2],POLICY="winter-2026-12-28";
+const winter=c=>!!c&&MONTHS.includes(c.month);
+api={DAYS,MONTHS,POLICY,winter};
+
+return api;
+})();
 globalThis.EVSModules["replacements.cjs"] = (function(){
 "use strict";
 let api;
@@ -1769,7 +1785,7 @@ globalThis.EVSModules["strategic_campaign.cjs"] = (function(){
 let api;
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"],Rivers=globalThis.EVSModules["great_rivers.cjs"],Raise=globalThis.EVSModules["replacements.cjs"];
+const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"],Rivers=globalThis.EVSModules["great_rivers.cjs"],Raise=globalThis.EVSModules["replacements.cjs"],Winter=globalThis.EVSModules["winter.cjs"];
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 // Gameplay parameter (owner choice, 2026-12): each day marched without food costs this many times the readiness an
@@ -1929,6 +1945,7 @@ function validate(s){
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(lotPackages(s.roster.lots).every(x=>pk.get(x)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(!lotPackages(s.roster.lots).length,"package lot without package record");
  ok(s.replacements===undefined||pos(s.replacements.permille)&&s.replacements.permille<=1000&&nat(s.replacements.raised),"invalid settings for new soldiers");
+ ok(s.winter===undefined||pos(s.winter.days)&&pos(s.winter.full)&&s.winter.days<=s.winter.full&&s.winter.full<=30&&s.rules.movement===(Winter.winter(calendar(s))?s.winter.days:s.winter.full),"invalid winter settings");
  ok(s.rivers===undefined||pos(s.rivers.days)&&Array.isArray(s.rivers.edges),"invalid river settings");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
@@ -2048,6 +2065,8 @@ function trainDraw(s,g,gap,stockOf,debit){
  return {got,lost}
 }
 function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return (s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain])+ferry(s,a,b)}
+// Every plan and march counts with rules.movement, so winter (winter.cjs) only sets that, at the turn of the month.
+function season(t){const n=Winter.winter(calendar(t))?t.winter.days:t.winter.full;if(t.rules.movement===n)return;t.rules={...t.rules,movement:n};for(const g of t.groups)if(g.spent>n)g.spent=n}
 // Days more that a step over a great river takes away from a bridge (great_rivers.cjs); 0 where the rule is off.
 const riverEdges=new WeakMap();
 function riverSet(s){const E=s.rivers?.edges;if(!E)return null;let m=riverEdges.get(E);if(!m)riverEdges.set(E,m=new Set(E.map(x=>[...x].sort().join("|"))));return m}
@@ -2306,6 +2325,10 @@ function applyOrder(s,ledger,refs,e){
   live();ok(e.policy===Raise.POLICY&&typeof e.enabled==="boolean"&&(e.permille===undefined||pos(e.permille)&&e.permille<=1000)&&txt(e.evidence),"new soldiers need the policy, on or off, and the owner's decision");
   if(e.enabled)t.replacements={permille:e.permille??Raise.PERMILLE,raised:t.replacements?.raised??0};else delete t.replacements;break
  }
+ case "winter":{
+  live();ok(e.policy===Winter.POLICY&&typeof e.enabled==="boolean"&&(e.days===undefined||pos(e.days)&&e.days<=t.rules.movement)&&txt(e.evidence),"winter needs the policy, on or off, and the owner's decision");ok(!e.enabled||calendar(t),"winter needs a calendar");
+  if(e.enabled){t.winter={days:e.days??Winter.DAYS,full:t.winter?.full??t.rules.movement};season(t)}else if(t.winter){if(t.rules.movement!==t.winter.full)t.rules={...t.rules,movement:t.winter.full};delete t.winter}break
+ }
  case "great-rivers":{
   live();ok(e.policy===Rivers.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"great rivers need the policy, on or off, and the owner's decision");
   if(e.enabled){ok(Array.isArray(e.edges)&&e.edges.length&&e.edges.every(x=>Array.isArray(x)&&x.length===2&&H(t,x[0])&&H(t,x[1])&&dist(H(t,x[0]),H(t,x[1]))===1),"great rivers need the steps that cross them");t.rivers={days:Rivers.DAYS,edges:cp(e.edges)}}else delete t.rivers;break
@@ -2517,7 +2540,7 @@ function applyOrder(s,ledger,refs,e){
   }
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
   for(let z of t.sieges.filter(z=>z.status==="active"))z.months++;
-  t.day+=t.rules.monthDays;t.turn++;event("advance");if(t.replacements&&calendar(t)?.month===3)newSoldiers();t.freight={};siegeCleanup();break
+  t.day+=t.rules.monthDays;t.turn++;if(t.winter)season(t);event("advance");if(t.replacements&&calendar(t)?.month===3)newSoldiers();t.freight={};siegeCleanup();break
  }
  default:throw Error("unknown strategic order "+e.kind);
  }
