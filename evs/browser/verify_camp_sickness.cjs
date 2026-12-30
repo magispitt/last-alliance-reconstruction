@@ -21,8 +21,17 @@ for(const [open,f] of [["p02f-v9","Mordor"],["la3429-v2","Rhûn"]])t(open+": a g
 t("armies at home, small bands, Elves and Dwarves stay well",()=>{
  const w=E.order(E.open("la3429-v2"),NEW);let h=w;for(let i=0;i<3;i++)h=end(h);assert.equal(dead(h),0);
  for(const [f,ok] of [["Lindon",n=>n>=10000],["Gondor",n=>n>500&&n<9000]]){const [,x]=camp(w,f,ok);assert.equal(dead(end(end(x))),0,f)}
- const D=E.module("./camp_sickness.cjs"),r={sick:100,dead:100};assert.deepEqual(D.ill([{lot:{id:"a",quantity:5000},faction:"Iron Hills"}],r),[]);
- const many=D.ill(Array.from({length:700},(_,i)=>({lot:{id:"l"+i,quantity:7},faction:"Gondor"})),r);assert.equal(sum(many,m=>m.quantity),490);assert.equal(sum(many.filter(m=>m.to==="dead"),m=>m.quantity),49)});
+ const D=E.module("./camp_sickness.cjs"),r={sick:100,dead:100},lots=Array.from({length:700},(_,i)=>({id:"l"+i,quantity:7}));
+ const many=D.ill(lots,r);assert.equal(sum(many,m=>m.quantity),490);assert.equal(sum(many.filter(m=>m.to==="dead"),m=>m.quantity),49);
+ // 4,900 left of 5,000 after hunger took 100: a tenth of 5,000, less the 100. Hunger above a tenth leaves nobody for sickness.
+ assert.equal(sum(D.ill(lots,r,100),m=>m.quantity),400);assert.deepEqual(D.ill(lots,r,600),[]);assert.deepEqual(D.ill([],r),[])});
+t("an army without food loses to hunger or to sickness, not to both",()=>{
+ const HUNGER={kind:"hunger-losses",policy:"hunger-losses-2026-12-28",enabled:true,permille:120,gone:500,...note};
+ const [ids,x]=camp(E.open("la3429-v2"),"Rhûn",n=>n>=10000);let h=end(E.order(x,HUNGER)),ready=0;
+ // It stands still until its bags are empty and a whole month goes by without food.
+ for(let i=0;i<12;i++){const before=all(h,ids,"ready"),a=end(h),b=end(E.order(h,NEW)),lost=before-all(a,ids,"ready"),both=before-all(b,ids,"ready");
+  assert.ok(Math.abs(both-Math.max(lost,before/10))<=ids.length*2,i+": "+both+" with sickness, "+lost+" to hunger, of "+before);if(lost>=before*.1){assert.equal(dead(b),dead(a));ready++}h=a;if(ready)break}
+ assert.ok(ready,"never without food")});
 t("the sick come back after a month with food, so that about a tenth is ill at any time",()=>{
  let w=L.configure(E.open("la3429-v2"),{enabled:true,build:true});w=E.order(w,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,...note});const [ids,x]=camp(E.order(w,NEW),"Rhûn",n=>n>=15000&&n<50000);w=x;const first=all(w,ids,"ready");
  for(let i=0;i<7;i++)w=P.run(w,{idleMonth:true,allowShort:true,maxMonths:1,others:()=>true}).next;

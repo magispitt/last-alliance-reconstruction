@@ -27,3 +27,9 @@ Crowded garrisons inside a fortress, neighbouring townspeople, seasons, and a li
 
 ## Checked
 `browser/verify_camp_sickness.cjs` (5 checks), and wars of 25 months (3429) and 16 months (1693) without errors. Full wars are still to come.
+
+## With the hunger losses (2026-12-30)
+
+The hunger losses (PR 237) take 12% of an army's fit soldiers in a month without food. An army can therefore not lose to both: sickness takes its tenth less what hunger has already taken from that army in the same month, never below zero, and a tenth of what sickness itself takes dies. Tested in `verify_camp_sickness.cjs`.
+
+Ten wars in each start, without the hunger losses: 33,000 (1693) and 43,000 (3429) more dead a war, with no clear change in who holds what.

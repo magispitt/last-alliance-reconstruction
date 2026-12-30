@@ -52,10 +52,18 @@ t("they meet at the end of the road, the ally joins them there, and they strike 
  assert.ok(end,"no battle");const here=w.state.groups.filter(g=>end.groups.includes(g.id)),hex=here[0].hex,mine=w.state.groups.filter(g=>g.owner===FAR&&g.hex===hex);assert.ok(C.distance(hex,goal)<=6,hex);
  assert.ok(mine.length>=3,mine.length+" armies");assert.ok(ready(w,mine.map(g=>g.id))>=25000);for(const g of mine)assert.ok(g.stock>0)});
 t("a people with nobody fit to go to an ally's distant war still gets its other suggestions",()=>{
- const f="Mordor",lots=new Map(base.state.roster.cohorts.filter(c=>c.domain==="hardware").map(c=>[c.id,c])),slow=new Set(base.state.roster.lots.filter(l=>lots.has(l.cohortId)&&l.place?.startsWith("group:")).map(l=>l.place.slice(6)));
- let x=war(f,ORCS,DWARVES);for(const r of base.state.relations.filter(r=>r.kind==="hostile"&&[r.a,r.b].includes(f)))x=relate(x,r.a,r.b,"neutral");x=G.hand(x,f,true);
- const others=x.state.groups.filter(g=>g.owner===f&&!slow.has(g.id)).map(g=>g.id),busy=C.add(x,{name:"Elsewhere",kind:"reinforce",ids:others,target:{type:"hex",id:"128,24"},radius:0,autoLoad:true,transportEvidence:"fixture"});
- assert.ok(x.state.groups.some(g=>g.owner===f&&slow.has(g.id)));assert.doesNotThrow(()=>G.list(busy,names))});
+ const f="Mordor",kinds=new Map(base.state.roster.cohorts.map(c=>[c.id,c.domain]));let x=war(f,ORCS,DWARVES);for(const r of base.state.relations.filter(r=>r.kind==="hostile"&&[r.a,r.b].includes(f)))x=relate(x,r.a,r.b,"neutral");x=G.hand(x,f,true);
+ const its=x.state.groups.filter(g=>g.owner===f).map(g=>g.id),tired=its[0],busy=C.add(x,{name:"Elsewhere",kind:"reinforce",ids:its.slice(1),target:{type:"hex",id:"128,24"},radius:0,autoLoad:true,transportEvidence:"fixture"});
+ const spent={...busy,state:{...busy.state,roster:{...busy.state.roster,lots:busy.state.roster.lots.map(l=>l.place==="group:"+tired&&l.status==="ready"&&kinds.get(l.cohortId)!=="hardware"?{...l,status:"regrouping"}:l)}}};
+ assert.equal(ready(spent,[tired]),0);assert.ok(ready(busy,[tired])>0);assert.doesNotThrow(()=>G.list(spent,names))});
+t("armies with chariots or siege engines go too: in 3429 every army of Khand has chariots",()=>{
+ const f="Khand";let x=L.configure(E.open("la3429-v1"),{enabled:true,build:true});if(!x.state.trains)x=E.order(x,{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,enemyLand:true,evidence:"joint offensive regression"});
+ const kinds=new Map(x.state.roster.cohorts.map(c=>[c.id,c.domain])),slow=new Set(x.state.roster.lots.filter(l=>kinds.get(l.cohortId)==="hardware"&&l.place?.startsWith("group:")).map(l=>l.place.slice(6)));
+ const its=x.state.groups.filter(g=>g.owner===f&&S.present(x.state,g));assert.ok(its.length>3&&its.every(g=>slow.has(g.id)));
+ x=G.hand(relate(relate(x,f,"Mordor","allied"),f,"Gondor","hostile"),f,true);
+ const row=G.list(x,names).find(y=>y.faction===f&&["road","gather","offensive"].includes(y.kind));assert.ok(row,"Khand stays at home");assert.match(row.why,/^To help .* against Gondor/);
+ x=G.approve(x,row,names).next;for(let i=0;i<8&&x.state.turn<2;i++){const q=P.run(x,{maxMonths:1,allowShort:true,idleMonth:true});x=q.next}
+ assert.ok(row.ids.some(id=>x.state.groups.find(g=>g.id===id)?.hex!==its.find(g=>g.id===id).hex),"nobody set out")});
 t("an undefended goal that nobody can be fed at does not stop the suggestions",()=>{
  // Here no supply road can ever feed anyone.
  const x=war(FAR,ORCS,DWARVES),empty={...x,state:{...x.state,sites:x.state.sites.map(d=>d.owner===DWARVES?{...d,recruitCap:0}:d)}};

@@ -1680,11 +1680,12 @@ let api;
 // Nothing is said of Orcs, so they are taken like Men.
 const POLICY="camp-sickness-2026-12-28",SICK=100,DEAD=100,CROWD=10000;
 const HARDY=["Lindon","Eregion","Lórinand","Greenwood","Imladris","Khazad-dûm","Blue Mountains Dwarves","Northern Longbeards","Iron Hills"];
-// The ill of one army: [{lotId, quantity, to}], shared evenly over its lots. rows: [{lot, faction}] of fit ordinary people.
-function ill(rows,rate){
- const out=[];let seen=0,sick=0,dead=0;
- for(const {lot,faction} of rows){if(HARDY.includes(faction))continue;seen+=lot.quantity;
-  const s=Math.floor(seen*rate.sick/1000)-sick;sick+=s;const d=Math.floor(sick*rate.dead/1000)-dead;dead+=d;
+// The ill of one army: [{lotId, quantity, to}], shared evenly over its lots, which are its fit soldiers who can fall ill.
+// taken: how many of them hunger has already laid low this month. Sickness only adds what is missing to its share.
+function ill(lots,rate,taken=0){
+ const out=[],all=lots.reduce((n,l)=>n+l.quantity,0),due=Math.max(0,Math.floor((all+taken)*rate.sick/1000)-taken);let seen=0,sick=0,dead=0;
+ for(const lot of lots){seen+=lot.quantity;
+  const s=Math.floor(seen*due/all)-sick;sick+=s;const d=Math.floor(sick*rate.dead/1000)-dead;dead+=d;
   if(d)out.push({lotId:lot.id,quantity:Math.min(d,s),to:"dead"});if(s>d)out.push({lotId:lot.id,quantity:s-d,to:"regrouping"})}
  return out;
 }
@@ -1863,6 +1864,11 @@ const siteLots=(s,id)=>lotsAt(s,sitePlace(id));
 const defended=(s,d)=>siteLots(s,d.id).some(l=>l.owner===d.owner&&l.status==="ready"&&!l.package&&["personnel","creature"].includes(C(s,l.cohortId).domain));
 function present(s,g){return groupLots(s,g.id).some(l=>aboard(l)&&l.status!=="captured")}
 function combatReady(s,g){return groupLots(s,g.id).some(l=>{let c=C(s,l.cohortId);return l.status==="ready"&&(c.domain==="personnel"&&!["crew","administrative","marauderCrew"].includes(c.kind)||c.domain==="creature"&&!["pairedMount","draft","mount"].includes(c.kind))})}
+// Losses to hunger in the field (owner 2026-12-29, every people). Set by a journalled "hunger-losses" order; absent in older campaigns. An army that
+// went without any food for a month loses permille of its fit soldiers, on top of what a fed army loses, and in proportion
+// if it went without part of it. gone: how many in a thousand of these are lost for good (dead, or home); the rest
+// are scattered, and come back once fed. Garrisons and armies shut in a besieged fortress keep the older figure (attritionPermille), as hungry marches do.
+const HUNGER_POLICY="hunger-losses-2026-12-28";
 // Nobody in this army can fight: no soldier ready, only wounded, scattered and unarmed people.
 const fighters=(s,g)=>sum(groupLots(s,g.id).filter(l=>{const c=C(s,l.cohortId);return l.status==="ready"&&(c.kind==="ordinary"||!!c.roleStockId)}),l=>l.quantity);
 function calendar(s){let x=s.genesis.calendarStart;if(!x)return null;let n=x.month-1+s.turn;return {year:x.year+Math.floor(n/12),month:n%12+1,era:x.era??"S.A."}}
@@ -1980,6 +1986,7 @@ function validate(s){
  ok(s.winter===undefined||pos(s.winter.days)&&pos(s.winter.full)&&s.winter.days<=s.winter.full&&s.winter.full<=30&&s.rules.movement===(Winter.winter(calendar(s))?s.winter.days:s.winter.full),"invalid winter settings");
  ok(s.rivers===undefined||pos(s.rivers.days)&&Array.isArray(s.rivers.edges),"invalid river settings");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
+ ok(s.hunger===undefined||s.hunger.policy===HUNGER_POLICY&&pos(s.hunger.permille)&&s.hunger.permille<=1000&&nat(s.hunger.gone)&&s.hunger.gone<=1000,"invalid hunger setting");
  if(s.genesis.p02e)Military.validate(s);else ok(!s.military,"unexpected military ledger");
  ok(journalFacts(s.events).lastTurn<=s.turn,"bad strategic journal");return true
 }
@@ -2436,6 +2443,10 @@ function applyOrder(s,ledger,refs,e){
   live();ok(t.military&&e.policy===Military.CAPTURED_POLICY&&nat(e.permille)&&e.permille<=1000&&txt(e.evidence),"captured settlement output needs an opening with settlement accounts, a share of 0-1000 per thousand and the owner's decision");
   Military.setCaptured(t,e.permille);break
  }
+ case "hunger-losses":{
+  live();ok(e.policy===HUNGER_POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"hunger losses need the policy, on or off, and the reason for them");if(!e.enabled){delete t.hunger;break}
+  ok(pos(e.permille)&&e.permille<=1000&&nat(e.gone)&&e.gone<=1000,"hunger losses need the share of fit soldiers lost in a month without food, and the share of these lost for good, both per thousand");t.hunger={policy:HUNGER_POLICY,permille:e.permille,gone:e.gone};break
+ }
  case "supply-trains":{
   live();ok(e.policy===TRAIN_POLICY&&nat(e.rangeKm)&&e.rangeKm<=400&&nat(e.lossPermillePer100km)&&e.lossPermillePer100km<=1000&&txt(e.evidence),"supply train settings need policy, range 0-400 km, loss per 100 km in permille and the owner's decision");
   ok(e.haulage===undefined||typeof e.haulage==="boolean","haulage must be true or false");ok(e.enemyLand===undefined||typeof e.enemyLand==="boolean","enemyLand must be true or false");
@@ -2527,7 +2538,7 @@ function applyOrder(s,ledger,refs,e){
  }
  case "battle":{
   live();let m=U.buildManifest(Grades.forCampaign(ledger,t),e.request),id=m.battleId;ok(m.day===t.day&&H(t,m.location)&&Array.isArray(e.sides)&&e.sides.length===2&&Array.isArray(e.groups)&&e.groups.length&&new Set(e.groups).size===e.groups.length,"battle must identify hex and participating groups");
-  let gs=e.groups.map(getG);ok(gs.every(g=>released(t,g.owner)&&g.hex===m.location&&present(t,g)&&e.sides.flat().includes(g.owner))&&e.sides.every(a=>gs.some(g=>a.includes(g.owner)))&&e.sides[0].every(a=>e.sides[1].every(b=>hostile(t,a,b))),"battle groups must be co-located and opposing");
+  let gs=e.groups.map(getG);ok(gs.every(g=>released(t,g.owner)&&g.hex===m.location&&present(t,g)&&e.sides.flat().includes(g.owner))&&e.sides.every(a=>gs.some(g=>a.includes(g.owner)))&&e.sides.every((side,i)=>side.every(a=>e.sides[1-i].some(b=>hostile(t,a,b))&&!e.sides[1-i].some(b=>friendly(t,a,b)))),"battle groups must be co-located and opposing");
   let locations={},owners=e.owners??{};for(let c of m.components){let g=G(t,e.componentGroups?.[c.id]);ok(g&&gs.includes(g)&&g.owner===(owners[c.id]??c.faction)&&e.sides[c.side].includes(g.owner),"explicit component-to-local-group assignment required");locations[c.id]=groupPlace(g.id)}
   ok(Object.keys(e.componentGroups??{}).length===m.components.length&&gs.every(g=>Object.values(locations).includes(groupPlace(g.id))),"unused group or component assignment");
   event("reserve",{request:e.request,sides:e.sides,owners,locations,musterEvidence:e.musterEvidence??null,...(e.request.lotPicks?{lotPicks:e.request.lotPicks}:{})});
@@ -2586,7 +2597,11 @@ function applyOrder(s,ledger,refs,e){
   }
   let attrition=[];
   function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
-  const crowded=t.camps?camped(t):[];
+  const crowded=t.camps?camped(t):[],able=id=>groupLots(t,id).filter(l=>l.status==="ready"&&C(t,l.cohortId).domain==="personnel"&&!["administrative","hero","magic"].includes(C(t,l.cohortId).kind)&&!Camps.HARDY.includes(C(t,l.cohortId).faction));
+  // With the hunger rule every kind of soldier in the army loses its share, and nobody named is lost for good.
+  function starved(ls,share){for(const domain of ["personnel","creature"]){const a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),all=Math.floor(sum(a,l=>l.quantity)*share),part=a.map(l=>Math.floor(l.quantity*share));let left=all-sum(part,x=>x);
+   for(let i=0;i<a.length&&left;i++)if(part[i]<a[i].quantity){part[i]++;left--}
+   let owed=Math.floor(all*t.hunger.gone/1000);a.forEach((l,i)=>{const gone=C(t,l.cohortId).kind==="hero"?0:Math.min(owed,Math.ceil(part[i]*t.hunger.gone/1000));owed-=gone;if(gone)attrition.push({lotId:l.id,quantity:gone,to:"missing"});if(part[i]>gone)attrition.push({lotId:l.id,quantity:part[i]-gone,to:"regrouping"})})}}
   // Existing garrison/active reserves consume food too. Inactive population
   // is not a military ration charge. Site upkeep precedes automatic group draw.
   for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
@@ -2597,11 +2612,15 @@ function applyOrder(s,ledger,refs,e){
    let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
-   losses(groupLots(t,g.id),g.lastSupply.ratio+HUNGRY_MARCH_EXTRA*(g.hungry??0)/t.rules.monthDays);
+   const marched=HUNGRY_MARCH_EXTRA*(g.hungry??0)/t.rules.monthDays;
+   if(t.hunger&&!(d&&besieged(t,d.id)))starved(groupLots(t,g.id),Math.min(1,(g.lastSupply.ratio*t.hunger.permille+marched*t.rules.attritionPermille)/1000));else losses(groupLots(t,g.id),g.lastSupply.ratio+marched);
    g.spent=0;g.marchDays=0;g.shortage=0;delete g.clock;delete g.hungry
   }
+  // What hunger took from an army this month counts towards its sick, so nobody is lost to both.
+  const hungry=new Map();for(const m of attrition)hungry.set(m.lotId,(hungry.get(m.lotId)??0)+m.quantity);
+  const taken=crowded.map(id=>sum(able(id),l=>hungry.get(l.id)??0));
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
-  const ill=crowded.flatMap(id=>Camps.ill(groupLots(t,id).filter(l=>l.status==="ready"&&C(t,l.cohortId).domain==="personnel"&&!["administrative","hero","magic"].includes(C(t,l.cohortId).kind)).map(lot=>({lot,faction:C(t,lot.cohortId).faction})),t.camps));
+  const ill=crowded.flatMap((id,i)=>Camps.ill(able(id),t.camps,taken[i]));
   if(ill.length)event("move",{moves:ill,evidence:"Sickness in a crowded camp"});
   for(let z of t.sieges.filter(z=>z.status==="active"))z.months++;
   t.day+=t.rules.monthDays;t.turn++;if(t.winter)season(t);event("advance");if(t.replacements&&calendar(t)?.month===3)newSoldiers();t.freight={};siegeCleanup();break
@@ -3652,7 +3671,9 @@ let api;
 "use strict";
 // Player workspace. Engine remains authoritative; drafts are not campaign changes.
 const S=globalThis.EVSModules["strategic_campaign.cjs"],U=globalThis.EVSModules["unified_roster.cjs"],K=globalThis.EVSModules["campaign_commitment.cjs"],P=globalThis.EVSModules["tabletop_roster.cjs"],F=globalThis.EVSModules["battle_fates.cjs"],B=globalThis.EVSModules["battle_components.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"];
-const cp=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ok=(v,m)=>{if(!v)throw Error(m)},find=(a,id)=>a.find(x=>x.id===id),nat=n=>Number.isSafeInteger(n)&&n>=0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+const cp=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+// Lists of a campaign state are frozen and long (tens of thousands of lots), so each is indexed once.
+const listed=new WeakMap(),find=(a,id)=>{let m=listed.get(a);if(!m){if(a.length<50||!Object.isFrozen(a))return a.find(x=>x.id===id);m=new Map();for(const x of a)if(!m.has(x.id))m.set(x.id,x);listed.set(a,m)}return m.get(id)};
 function create(state){S.validate(state);return {schema:"EVS-player-workspace-v1",state:cp(state),actor:null,drafts:[]}}
 function select(w,actor){ok(actor===null||w.state.factions.includes(actor),"unknown faction");return {...w,actor}}
 const lot=(s,id)=>find(s.roster.lots,id),group=(s,id)=>find(s.groups,id),site=(s,id)=>find(s.sites,id),ownerOf=(s,p)=>p?.startsWith("group:")?group(s,p.slice(6))?.owner:p?.startsWith("site:")?site(s,p.slice(5))?.owner:null;

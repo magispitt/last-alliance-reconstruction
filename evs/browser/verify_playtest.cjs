@@ -66,5 +66,9 @@ t("an enemy army may be attacked on a third people's land, with passage",()=>{
 t("an army with nobody fit to fight before an undefended fortress doesn't hold up the month; one that can besiege it does",()=>{
  const s=base.state,fort="76,19",g=A,kinds=new Map(s.roster.cohorts.map(c=>[c.id,c.domain])),away=s.sites.find(d=>d.owner==="Eregion"&&d.hex!==fort).hex;
  const at=fit=>({...base,state:{...s,groups:s.groups.map(x=>x.id===g?{...x,hex:fort}:x.hex===fort?{...x,hex:away}:x),roster:{...s.roster,lots:s.roster.lots.map(l=>!fit&&l.place==="group:"+g&&l.status==="ready"&&kinds.get(l.cohortId)!=="hardware"?{...l,status:"regrouping"}:l)}}}),month=w=>P.run(w,{idleMonth:true,allowShort:true,maxMonths:1});
- const fit=month(at(true)),unfit=month(at(false));assert.equal(fit.event.walls,true);assert.equal(fit.months,0);assert.equal(unfit.months,1,unfit.event.text)});
+ const fit=month(at(true)),unfit=month(at(false));assert.equal(fit.event.walls,true);assert.equal(fit.months,0);assert.equal(unfit.months,1,unfit.event.text);
+ // On its way elsewhere, but its days for the month are spent: a side that gives its own orders besieges the place, the player is asked.
+ const home=s.sites.find(d=>d.owner==="Mordor"&&d.production>0).hex,p=P.previewObjective(at(true),{scope:"faction:Mordor",ids:[g],sites:[],target:home,radius:0,kind:"march",transportEvidence:"regression"});assert.ok(p.next,p.summary+JSON.stringify(p.issues??p.stopReason??""));
+ const held={...p.next,state:{...p.next.state,groups:p.next.state.groups.map(x=>x.id===g?{...x,marchDays:s.rules.monthDays}:x)}},go=others=>P.run(held,{idleMonth:true,allowShort:true,maxMonths:1,others});
+ assert.equal(go(()=>false).event.walls,true);const on=go(()=>true);assert.equal(on.months,1,on.event.text);assert.ok(on.next.state.sieges.some(z=>z.attacker==="Mordor"&&z.site===s.sites.find(d=>d.hex===fort).id))});
 console.log(n+" playtest checks passed");

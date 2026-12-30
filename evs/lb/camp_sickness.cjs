@@ -14,11 +14,12 @@
 // Nothing is said of Orcs, so they are taken like Men.
 const POLICY="camp-sickness-2026-12-28",SICK=100,DEAD=100,CROWD=10000;
 const HARDY=["Lindon","Eregion","Lórinand","Greenwood","Imladris","Khazad-dûm","Blue Mountains Dwarves","Northern Longbeards","Iron Hills"];
-// The ill of one army: [{lotId, quantity, to}], shared evenly over its lots. rows: [{lot, faction}] of fit ordinary people.
-function ill(rows,rate){
- const out=[];let seen=0,sick=0,dead=0;
- for(const {lot,faction} of rows){if(HARDY.includes(faction))continue;seen+=lot.quantity;
-  const s=Math.floor(seen*rate.sick/1000)-sick;sick+=s;const d=Math.floor(sick*rate.dead/1000)-dead;dead+=d;
+// The ill of one army: [{lotId, quantity, to}], shared evenly over its lots, which are its fit soldiers who can fall ill.
+// taken: how many of them hunger has already laid low this month. Sickness only adds what is missing to its share.
+function ill(lots,rate,taken=0){
+ const out=[],all=lots.reduce((n,l)=>n+l.quantity,0),due=Math.max(0,Math.floor((all+taken)*rate.sick/1000)-taken);let seen=0,sick=0,dead=0;
+ for(const lot of lots){seen+=lot.quantity;
+  const s=Math.floor(seen*due/all)-sick;sick+=s;const d=Math.floor(sick*rate.dead/1000)-dead;dead+=d;
   if(d)out.push({lotId:lot.id,quantity:Math.min(d,s),to:"dead"});if(s>d)out.push({lotId:lot.id,quantity:s-d,to:"regrouping"})}
  return out;
 }
