@@ -321,8 +321,9 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
 }
 // Supply trains refill the carried reserve (owner 2026-12-21) from depots in train range, but never so far that
 // a month-end ration the depots already owe would go short: the refill shrinks until the forecast deficit stays put.
+// Raiders and scouts fill their packs once these are half empty, not every day.
 function trainRefill(w,g,want,x,results,issues){
- const s=w.state;want=Math.min(want,g.capacity-g.stock);if(want<=0||S().contacts(s).some(c=>c.hex===g.hex))return w;if(x.remaining<=0){x.stopped=true;return w}
+ const s=w.state;want=Math.min(want,g.capacity-g.stock);if(want<=0||g.light&&g.stock*2>g.capacity||S().contacts(s).some(c=>c.hex===g.hex))return w;if(x.remaining<=0){x.stopped=true;return w}
  const left=new Map(s.sites.map(d=>[d.id,d.stock]));let q=S().trainDraw(s,g,want,id=>left.get(id)??0,(id,n)=>left.set(id,left.get(id)-n)).got;if(q<=0)return w;
  const gap=v=>sum(projectedRisk(v),a=>a.gap),before=gap(w);
  for(let k=0;k<6&&q>0;k++){let v;try{v=E.order(w,{kind:"train-load",group:g.id,quantity:q,reason:"Automated logistics: supply trains refill carried rations"})}catch(e){issues.push(g.id+": "+e.message);return w}

@@ -428,7 +428,7 @@ function build(w,faction,names,planning=false){
  // An order carried out leaves its army free: it has fallen back, or the place it marched on is taken. An army that
  // built a depot guards it while an offensive is under way or the force it feeds is still abroad.
  const ours=new Set(s.sites.filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.hex)),pressing=all.some(a=>a.op?.kind==="attack"&&!(a.op.target.id===a.hex&&ours.has(a.hex))),held=new Set((s.genesis.sites??[]).filter(d=>rel(s,faction,d.owner)==="allied").map(d=>d.hex)),afield=all.some(a=>!a.op?.base&&!held.has(a.hex)),newest=lastStep(s,all.filter(a=>a.op?.base)),waits=a=>a.op.base&&(pressing||afield||s.turn-newest<POLICY.roadMonths);
- for(const a of all)if(a.op?.target.type==="hex"&&a.op.target.id===a.hex&&(a.op.base?!waits(a):a.op.kind!=="attack"||ours.has(a.hex)))a.op=null;
+ for(const a of all)if(a.op?.target.type==="hex"&&a.op.target.id===a.hex&&(a.op.base?!waits(a):a.op.kind!=="attack"||a.op.name.startsWith(HUNT)||ours.has(a.hex)))a.op=null;
  // One that has not come any nearer to a gathering, or to the place where it was to build a depot, for two months, perhaps
  // because the food on the way does not reach so far, holds up nobody else: the others would wait for it for ever.
  for(const a of all)if(a.op&&(a.op.base&&a.op.suggested?a.op.target.id!==a.hex:[GATHER,REGROUP].some(k=>a.op.name.startsWith(k)))&&s.turn-a.op.createdTurn>=POLICY.stallMonths&&!lately(s,a)){if(a.op.base)halt(w,faction,a.hex,a.op.target.id);a.op=null}
@@ -972,8 +972,9 @@ function build(w,faction,names,planning=false){
     if(near(a.hex,h)-sight>POLICY.bandFood||best&&near(a.hex,h)-sight>=best.cost)break;const r=S().lightly(()=>S().route(s,faction,a.hex,h)),to=r?.path?.findLast(x=>near(x,h)>=3&&near(x,h)<=sight&&!s.sites.some(d=>d.hex===x)&&!known.some(k=>near(k.hex,x)<=2));if(!to||to===a.hex)continue;
     const cost=days(a.hex,to);if(cost>Math.min(POLICY.bandFood,a.g.stock/Math.max(1,S().demand(s,a.g)))||best&&cost>=best.cost||!old&&detach(s,a.g,POLICY.scoutMen,"scout")?.size!==POLICY.scoutMen)continue;best={a,to,size:old?a.ready:POLICY.scoutMen,old,cost}}return best};
   while(open.length){const [h,why]=open.shift(),b=spy(h);if(!b)continue;send("scout",b.to,b,SCOUT," go there to see who is near "+names.place(h)+": "+why+".",{looks:h});for(let k=open.length-1;k>=0;k--)if(near(b.to,open[k][0])<=sight)open.splice(k,1)}
-  // Those left without a task go back into the army they stand with, or on their way to the nearest army or place of their own.
-  const rest=free().filter(a=>BAND.test(a.id)&&!a.op&&!garrison.has(a.id)),main=all.filter(a=>!BAND.test(a.id)),into=rest.map(a=>[a.id,main.find(m=>m.hex===a.hex)?.id]).filter(x=>x[1]),home=new Map();
+  // Those left without a task go back into the army they stand with, or join each other, or are on their way to the nearest army or place of
+  // their own.
+  const rest=free().filter(a=>BAND.test(a.id)&&!a.op&&!garrison.has(a.id)),main=all.filter(a=>!BAND.test(a.id)),into=rest.map((a,i)=>[a.id,(main.find(m=>m.hex===a.hex)??rest.find((b,k)=>k<i&&b.hex===a.hex&&!b.g.light===!a.g.light))?.id]).filter(x=>x[1]).reverse(),home=new Map();
   if(into.length)push({kind:"rejoin",key:"rejoin",ids:into.map(x=>x[0]),into,to:rest.find(a=>a.id===into[0][0]).hex,title:"Raiders and scouts rejoin their armies",why:"They have nothing left to do where they are."});
   for(const a of rest)if(!used.has(a.id)&&!homes.some(d=>d.hex===a.hex)){const to=[...new Set([...main.map(at),...homes.map(d=>d.hex)])].sort((x,y)=>near(x,a.hex)-near(y,a.hex)||x.localeCompare(y)).slice(0,3).find(h=>days(a.hex,h)<=POLICY.bandFood);if(to)home.set(to,[...(home.get(to)??[]),a.id])}
   for(const [to,ids] of home)push({kind:"rejoin",key:"rejoin:"+to,ids,to,title:"Raiders and scouts go back to "+names.place(to),why:"They have nothing left to do where they are."})}
