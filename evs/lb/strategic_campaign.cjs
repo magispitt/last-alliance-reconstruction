@@ -339,7 +339,7 @@ function raidedDraw(t,g,gap,stockOf,debit){
   const take=Math.min(have,Math.ceil(gap*1e8/keep)),there=x.hexes?bands.filter(b=>b.left>0&&b.on(x)):[],share=Math.min(take,sum(there,b=>b.left)),stopped=share===take&&share>0;let rest=share;
   for(const y of there){const n=Math.min(rest,y.left);if(!n)continue;rest-=n;y.left-=n;
    if(!stopped){const booty=Math.min(n,Math.max(0,y.b.capacity-y.b.stock));y.b.stock+=booty;t.food.discarded+=n-booty;R.taken+=n}
-   R.now.push({band:y.b.id,from:g.id,site:x.site,quantity:n,missed:Math.floor(n*keep/1e8),...(stopped?{stopped:true}:{})})}
+   R.now.push({band:y.b.id,hex:y.b.hex,from:g.id,site:x.site,quantity:n,missed:Math.floor(n*keep/1e8),...(stopped?{stopped:true}:{})})}
   const missed=Math.min(gap,Math.floor(share*keep/1e8)),n=stopped?0:Math.min(gap-missed,Math.floor((take-share)*keep/1e8));
   if(!stopped)debit(x.site,take);gap-=n+missed;raided+=missed;got+=n;if(!stopped)lost+=take-share-n}
  return {got,lost,raided}

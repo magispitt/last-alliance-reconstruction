@@ -88,6 +88,12 @@ t("scouts go where an enemy force was last seen more than a month ago, stop shor
  const off=Math.min(...cells.map(h=>C.distance(h,x.to)));assert.ok(off>=3&&off<=6,String(off));
  const next=G.approve(w,x,names).next,g=next.state.groups.find(g=>/-scout-1$/.test(g.id));assert.equal(S.raiders(next.state,g),20);assert.equal(g.light,true);assert.ok(!scouts(next).some(y=>y.looks===x.looks))});
 
+t("raiders left without a task go back into their army, or on their way to it",()=>{
+ const w=raiding(west),sent=G.approve(w,raidsOf(w)[0],names).next,band=sent.state.groups.find(g=>/-raid-1$/.test(g.id)).id,free=C.release(sent,[band]).next,row=w=>list(w,"Eregion").find(x=>x.kind==="rejoin");
+ // The enemy it was sent against is gone, so there is nothing to raid any more.
+ const calm={...free,recon:{...free.recon,intel:{}}},x=row(calm);assert.ok(x&&x.ids.includes(band));const next=G.approve(calm,x,names).next;assert.ok(!next.state.groups.some(g=>g.id===band));
+ const away=place(calm,{[band]:"66,28"}),y=row(away);assert.ok(y&&!y.into&&y.ids.includes(band)&&y.to!=="66,28");assert.ok(!row(sent))});
+
 t("the road is cut before a stand is made that would probably be lost; only allies close by count as help",()=>{
  const x=list(front,"Eregion"),cut=x.find(x=>x.kind==="cut");assert.ok(!x.some(x=>x.kind==="defend"&&x.ids.some(id=>cut.ids.includes(id))));
  const allies=hex=>list(place(front,Object.fromEntries(ids("Lindon").map(id=>[id,hex]))),"Eregion").some(x=>x.kind==="cut");
