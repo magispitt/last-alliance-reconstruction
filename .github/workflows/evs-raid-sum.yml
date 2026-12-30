@@ -1,0 +1,21 @@
+name: EVS raid summary
+# Figures from the wars finished so far in another run. Starts when the run named in raid_sum.txt changes. Not to be merged.
+on:
+  push:
+    branches: ['claude/project-thread-wes5jm']
+    paths: ['evs/benchmarks/raid_sum.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "run=$(head -1 evs/benchmarks/raid_sum.txt | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {path: all/2-this, run-id: '${{ steps.r.outputs.run }}', github-token: '${{ github.token }}'}
+      - run: python3 evs/benchmarks/raid_summary.py all 0
+      - run: python3 evs/benchmarks/raid_summary.py all 1
+      - run: python3 evs/benchmarks/raid_summary.py all 2
