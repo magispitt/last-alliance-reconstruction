@@ -55,7 +55,7 @@ t("a side facing an army too strong for it goes for a depot that army's food pas
  // Eregion has no report of the host: nothing to cut.
  assert.ok(!list({...front,recon:undefined},"Eregion").some(x=>x.kind==="cut"))});
 
-const raiding=(w,more={})=>{const x=E.order({...w,state:opening.state},{kind:"supply-raids",policy:"supply-raids-2026-12-27",enabled:true,floor:50,perMan:800,most:5000,evidence:rule,reason:rule});
+const raiding=(w,more={})=>{const x=E.order({...w,state:opening.state},{kind:"supply-raids",policy:"supply-raids-2026-12-30",enabled:true,floor:50,perMan:800,evidence:rule,reason:rule});
  return {...w,state:{...w.state,raids:x.state.raids,groups:w.state.groups.map(g=>({...g,stock:g.capacity})),...more}}},raidsOf=w=>list(w,"Eregion").filter(x=>x.kind==="raid"),
  stopped=x=>+x.why.match(/food for about ([\d,]+) men/)[1].replace(/,/g,"");
 const west=place(front,Object.fromEntries(ids("Eregion").map(id=>[id,"68,27"])));
@@ -79,6 +79,14 @@ t("the size of a raid follows from the food on the road, and it goes only where 
  const alone=place(west,Object.fromEntries(ids("Eregion").slice(1).map(id=>[id,"92,22"]))),close=seen(alone,"Eregion",{[ids(F)[0]]:"72,27"},"36,001-72,000"),free=men(raiding(alone)),kept=men(raiding(close));
  assert.ok(Math.max(...free)>Math.max(0,...kept),free+" "+kept);
 });
+
+t("raiders use all the food they carry on the way where their own side's trains come",()=>{
+ const far=place(west,Object.fromEntries(ids("Eregion").map(id=>[id,"64,29"]))),x=raidsOf(raiding(far))[0];assert.ok(x);const days=+x.why.match(/(\d+) days' march/)[1];assert.ok(days>17/2&&days<=17,x.why)});
+t("scouts go where an enemy force was last seen more than a month ago, stop short of it, and nobody goes where somebody watches",()=>{
+ const later=w=>({...w,recon:{...w.recon,cursor:Math.max(w.state.day,w.recon.cursor??0)+60}}),w=later(raiding(west)),scouts=w=>list(w,"Eregion").filter(x=>x.kind==="scout"),x=scouts(w)[0];
+ assert.deepEqual(scouts(raiding(west)),[]);assert.deepEqual(list(later(west),"Eregion").filter(x=>x.kind==="scout"),[]);assert.ok(x);assert.equal(x.band,20);assert.match(x.why,/last seen 60 days ago/);
+ const off=Math.min(...cells.map(h=>C.distance(h,x.to)));assert.ok(off>=3&&off<=6,String(off));
+ const next=G.approve(w,x,names).next,g=next.state.groups.find(g=>/-scout-1$/.test(g.id));assert.equal(S.raiders(next.state,g),20);assert.equal(g.light,true);assert.ok(!scouts(next).some(y=>y.looks===x.looks))});
 
 t("the road is cut before a stand is made that would probably be lost; only allies close by count as help",()=>{
  const x=list(front,"Eregion"),cut=x.find(x=>x.kind==="cut");assert.ok(!x.some(x=>x.kind==="defend"&&x.ids.some(id=>cut.ids.includes(id))));
