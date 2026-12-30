@@ -1,13 +1,11 @@
 [
  {
-  "run": 52460551148,
-  "artifact": "wars-3429-3-4-sickness-leg1",
-  "war": "3429-4-sickness",
+  "run": 52554532421,
+  "artifact": "wars-3429-8-9-men2-leg3",
+  "war": "3429-8-men2",
   "start": "3429",
-  "seed": 4,
+  "seed": 8,
   "last": 102,
-  "engine": "c5cdc39b2ddf10668ac5a07f8f7318af80b04d8b",
-  "patch": "balance_sides.patch",
-  "again": true
+  "engine": "c5cdc39b2ddf10668ac5a07f8f7318af80b04d8b"
  }
 ]
