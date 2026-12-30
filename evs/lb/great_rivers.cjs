@@ -1,5 +1,5 @@
 "use strict";
-// Great rivers as barriers (trial, 2026-12-28; off unless ordered, for every people). An army that steps over one of these
+// Great rivers as barriers (owner 2026-12-30: on in new campaigns, for every people). An army that steps over one of these
 // rivers away from a town or an old ford spends DAYS more there, to gather boats or build a bridge. At a town on the bank
 // (its own hex) there is a bridge or a ferry, so whoever holds the town holds the crossing. Trains and bands are not slowed.
 //  Seven days: Henry II took about a week over boats and a bridge on the Oder in 1005 (Thietmar, through D. Bachrach);

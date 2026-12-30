@@ -21,4 +21,6 @@ t("switched on or off in the middle of winter it holds at once, and an army that
  let w=to(E.open("la3429-v2"),1);w={...w,state:{...w.state,groups:w.state.groups.map((g,i)=>i?g:{...g,spent:25,marchDays:25})}};
  w=E.order(w,NEW);assert.equal(w.state.rules.movement,20);assert.equal(w.state.groups[0].spent,20);assert.equal(w.state.groups[0].marchDays,25);
  w=E.order(w,{...NEW,enabled:false});assert.equal(w.state.rules.movement,30);assert.equal(w.state.winter,undefined)});
+t("a new campaign on the page has winter, great rivers and camp sickness on, and no replacements",()=>{
+ const ui=fs.readFileSync(path.join(__dirname,"strategic_ui.js"),"utf8");for(const p of ["winter","camp-sickness"])assert.ok(ui.includes('kind:"'+p+'",policy:"'+p+'-2026-12-28",enabled:true'));assert.ok(ui.includes("EVSPlay.riverOrder(candidate)"));assert.ok(!ui.includes("replacements"))});
 console.log(n+" checks passed: winter");

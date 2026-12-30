@@ -1,5 +1,5 @@
 "use strict";
-// Crowded camps fall sick (trial, 2026-12-28; off unless ordered, for every people). Where CROWD people or more of one side
+// Crowded camps fall sick (owner 2026-12-30: on in new campaigns, for every people). Where CROWD people or more of one side
 // stand on a hex the whole month, away from a town of theirs, SICK thousandths of each army's fit soldiers fall ill. DEAD
 // thousandths of those die; the rest come back after a month with food, like scattered troops. Being fed doesn't help:
 // what hunger adds is a rule of its own.

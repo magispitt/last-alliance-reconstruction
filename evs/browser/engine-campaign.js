@@ -1620,7 +1620,7 @@ globalThis.EVSModules["great_rivers.cjs"] = (function(){
 "use strict";
 let api;
 "use strict";
-// Great rivers as barriers (trial, 2026-12-28; off unless ordered, for every people). An army that steps over one of these
+// Great rivers as barriers (owner 2026-12-30: on in new campaigns, for every people). An army that steps over one of these
 // rivers away from a town or an old ford spends DAYS more there, to gather boats or build a bridge. At a town on the bank
 // (its own hex) there is a bridge or a ferry, so whoever holds the town holds the crossing. Trains and bands are not slowed.
 //  Seven days: Henry II took about a week over boats and a bridge on the Oder in 1005 (Thietmar, through D. Bachrach);
@@ -1649,7 +1649,7 @@ globalThis.EVSModules["winter.cjs"] = (function(){
 "use strict";
 let api;
 "use strict";
-// Winter slows campaigns (trial, 2026-12-28; off unless ordered, for every people). From December to February an army can
+// Winter slows campaigns (owner 2026-12-30: on in new campaigns, for every people). From December to February an army can
 // march on 20 days of the month instead of 30. It eats on all of them, so a winter march also needs more food for the way.
 //  Two thirds, from two sides: at 45 to 50 degrees north a day from December to February has 8.6 to 9.2 hours of light,
 //  against 12.9 to 13.1 in the rest of the year (0.66 to 0.71). And Sherman's army, which made 10 to 15 miles a day from
@@ -1665,7 +1665,7 @@ globalThis.EVSModules["camp_sickness.cjs"] = (function(){
 "use strict";
 let api;
 "use strict";
-// Crowded camps fall sick (trial, 2026-12-28; off unless ordered, for every people). Where CROWD people or more of one side
+// Crowded camps fall sick (owner 2026-12-30: on in new campaigns, for every people). Where CROWD people or more of one side
 // stand on a hex the whole month, away from a town of theirs, SICK thousandths of each army's fit soldiers fall ill. DEAD
 // thousandths of those die; the rest come back after a month with food, like scattered troops. Being fed doesn't help:
 // what hunger adds is a rule of its own.
