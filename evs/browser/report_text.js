@@ -100,8 +100,9 @@ function whereabouts(b,observer,hex,n,known){
  const D=root.EVSCommand.distance,s=b.state,near=[...s.sites.filter(d=>d.owner===observer),...s.groups.filter(g=>g.owner===observer&&present(s,g))].map(x=>[x.hex,D(x.hex,hex)]).sort((x,y)=>x[1]-y[1])[0],far=near?near[1]:Infinity;
  return {far,text:!far?"at "+n.place(hex):!near||s.sites.some(d=>d.hex===hex)?(known?"at ":"near ")+n.place(hex):"about "+count(Math.max(10,Math.round(far*1.2)*10))+" miles from "+n.place(near[0])};
 }
-function sightings(a,b,model,quiet,told){
- const seen=(root.EVSPlay?.spotted?.(a,b)??[]).filter(x=>x.hostile&&x.first&&!quiet.has(x.observer)&&!told.has(x.target)),by=new Map(),n=names(b,model);for(const x of seen){const k=x.observer+"|"+x.owner;by.set(k,[...(by.get(k)??[]),x])}
+// out: enemies known before that have now set out from their own land.
+function sightings(a,b,model,quiet,told,out=[]){
+ const seen=(root.EVSPlay?.spotted?.(a,b)??[]).filter(x=>x.hostile&&(x.first||out.includes(x.target))&&!quiet.has(x.observer)&&!told.has(x.target)),by=new Map(),n=names(b,model);for(const x of seen){const k=x.observer+"|"+x.owner;by.set(k,[...(by.get(k)??[]),x])}
  return cap([...by.values()].map(xs=>{const away=x=>{const r=b.recon.intel[x.observer][x.target].where;return whereabouts(b,x.observer,r.hex??r.estimate??r.near,n,!!r.hex)};xs.sort((x,y)=>away(x).far-away(y).far);const x=xs[0],r=b.recon.intel[x.observer][x.target],at=away(x).text;
   return "Spotted by "+short(x.observer)+": "+(xs.length>1?xs.length+" "+short(x.owner)+" forces, the nearest ":x.level>=2?n.army(x.target)+" ":"one "+short(x.owner)+" force of "+r.size.replace("-"," to ")+" people ")+at+"."}),"sighting");
 }
@@ -184,7 +185,7 @@ function run(a,r,model){
  // An order the player approved for them is accounted for; one they gave without asking is not.
  lines.push(...dropped(r,n,id=>!!root.EVSSuggestUI?.unasked?.()&&quiet.has(b.state.groups.find(g=>g.id===id)?.owner)));
  const going=!r.months||k==="arrival"||k==="contact"?[]:underWay(b,model,quiet,busy);
- const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids),...hungry(b,model,a,quiet),...elsewhere,...going,...changes(a,b,model,{food:false,arrived,quiet,busy,foes,fell:(r.fights??[]).join(" "),told:k==="townless",sieges:k==="siege"||!r.months?[]:(root.EVSPlay.sieges?.(b)??[]).filter(x=>x.quiet&&!a.state.sieges.some(z=>z.id===x.siege.id)).map(x=>x.site.id)}));
+ const close=beside(a,b,model,quiet);lines.push(...close.lines,...sightings(a,b,model,quiet,close.ids,r.event.targets),...hungry(b,model,a,quiet),...elsewhere,...going,...changes(a,b,model,{food:false,arrived,quiet,busy,foes,fell:(r.fights??[]).join(" "),told:k==="townless",sieges:k==="siege"||!r.months?[]:(root.EVSPlay.sieges?.(b)??[]).filter(x=>x.quiet&&!a.state.sieges.some(z=>z.id===x.siege.id)).map(x=>x.site.id)}));
  // A landing is the reason the campaign stopped, so it is told first.
  if(k==="landing"){const sea=lines.filter(x=>/ landed at | attacks from the sea at /.test(x));lines.splice(0,lines.length,...sea,...lines.filter(x=>!sea.includes(x)))}
  lines.push(r.months?"It is now "+r.to+".":"It is still "+r.to+".");return [...new Set(lines)].join("\n");
