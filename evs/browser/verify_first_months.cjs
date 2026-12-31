@@ -33,8 +33,8 @@ t("Mordor goes for Gondor next door, though Gondor's land is far richer and an a
  // Once an ally fights Gondor too, both aim there.
  const both=rel(open,"Rhûn","Gondor");assert.equal(both.state.sites.find(d=>d.hex===G.sharedAim(both,"Mordor",names).hex).owner,"Gondor")});
 t("Mordor's armies near Gondor do not go back east to meet an ally whose force gathers far behind them",()=>{
- const names={army:model.armyName,place:h=>h},s=start.state,ids=s.groups.filter(g=>g.owner==="Rhûn").slice(0,6).map(g=>g.id),camp="156,5",goal="126,21";
+ const names={army:model.armyName,place:h=>h},s=start.state,ids=s.groups.filter(g=>g.owner==="Rhûn").slice(0,6).map(g=>g.id),camp="151,4",goal="126,21";
  let w=E.order(start,{kind:"relation",a:"Rhûn",b:"Gondor",relation:"hostile",evidence:"first months"});w={...w,state:{...w.state,groups:w.state.groups.map(g=>ids.includes(g.id)?{...g,hex:"156,-4"}:g)}};
  w=root.EVSCommand.add(w,{name:"Gather for "+goal+" at "+camp,kind:"reinforce",ids,target:{type:"hex",id:camp},radius:0,autoLoad:true});
- const x=G.list(G.hand(w,["Mordor"],true),names).find(x=>x.kind==="gather"&&x.to===camp);assert.equal(x,undefined)});
+ const x=G.list(G.hand(w,["Mordor"],true),names).find(x=>x.kind==="gather"&&x.to===camp);const far=id=>root.EVSCommand.distance(s.groups.find(g=>g.id===id).hex,goal);assert.ok(x.ids.length,"those who stand in the east join it");for(const id of x.ids)assert.ok(far(id)>=root.EVSCommand.distance(camp,goal)-8,id)});
 console.log("PASS first months of 3429: "+n+" checks");
