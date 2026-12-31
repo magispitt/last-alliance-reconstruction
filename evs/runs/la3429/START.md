@@ -1,6 +1,6 @@
 # The start of March S.A. 3429 in the game
 
-Done by Claude on 26 December 2026. The start is `evs/lb/start_3429.cjs`; since 28 December 2026 the player can choose it, marked as an early version (`early` in that file), next to 1693 on the first page or under Campaign information.
+Done by Claude on 26 December 2026. The start is `evs/lb/start_3429.cjs`; since 28 December 2026 the player can choose it next to 1693, until 31 December 2026 marked as an early version. on the first page or under Campaign information.
 
 - It uses the data of LA1 to LA4 and has its own title, first words, peoples, sides and map colours. Realm names on the map are worked out from the land each people holds.
 - New for every start made from data: `goodwill` lets neutrals begin as friends or not. Lindon and Imladris begin at +1 towards Gondor and Arnor (Angus, 26 December 2026).
@@ -37,8 +37,18 @@ Claude played the page from March 3429 for 5 to 12 months as Gondor and as Mordo
 - A report wrote "try to retake la-121,46". It now writes "Harondor depot 121,46".
 - The status line no longer opens with a far-off beaten army nobody plays.
 
-**Still open, not touched here**
-- The suggested orders sent Isildur's army out of Minas Ithil alone, with about 9,000 men or fewer, in three of the four games. In one it met 51,000 of Mordor in May 3429 and Isildur was killed. Fixed since: while a force comes together, the armies near the meeting place no longer go over the border after small enemies by themselves.
-- Arnor went to war in only one of the four games, by March 3430 and against Near Harad. Suggested orders never asked Lindon and Imladris then; since PR 229 they do.
-- Of ten wars played by the computer under the older rules one ended, by dying down, and Barad-dûr never fell. Mordor's side is much the stronger.
-- Who is at war at the start is still being worked on, so the opening will change. A campaign keeps the opening it began with.
+**Then still open, and what became of it**
+- Isildur's army went out of Minas Ithil alone, and he was killed in May 3429. Fixed 27 December: while a force comes together, the armies near the meeting place no longer go over the border after small enemies by themselves.
+- Arnor joined late, and Lindon and Imladris were never asked. Arnor is at war from the first day since opening la3429-v2, and allies ask each other since PR 229.
+
+## Played in the page for years, 31 December 2026
+
+Claude played one long war as Gondor and one as Mordor in the page, "Suggest orders for my side" approved each month and battles left to the computer. The Gondor war reached the middle of S.A. 3434, the Mordor war the summer of 3433. There were no page errors and no month that could not be ended. Each month took about two presses of Continue and on average 20 to 30 seconds of waiting, up to 80 at worst, with six wars running on the same four-core machine.
+
+**Fixed**
+- A garrison that came out of a besieged fortress the month after a battle there was taken for the old battle, and the month never ended (PR 248, every start).
+- Intelligence listed enemies in a narrow table with internal codes; it now tells of each army in plain sentences. A war is named after those it began with (PR 251, every start).
+- Barad-dûr stood 190 miles too far east, at its place in the 1693 data. The map's own mark is beside Mount Doom, and since opening la3429-v3 the Dark Tower stands there. Older campaigns keep the old place.
+- Mordor's suggested orders left Minas Ithil alone and sent its armies to an ally's war at Tharbad, 900 miles away, because Gondor's land yields 2.7 times what Mordor's does. A realm now also dares to attack one that raises no more soldiers than it does, and a strong enemy next door comes before a shared war far away.
+
+Three test wars of three years with the new orders (dice 1 to 3): Mordor takes Minas Ithil in two of them, and in the third loses its border fortress Cirith Dúath to Arnor. With the old orders, on the same dice, neither side has taken a town from the other after two years.

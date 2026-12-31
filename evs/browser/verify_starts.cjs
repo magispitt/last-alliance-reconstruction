@@ -38,8 +38,8 @@ t("the shared map and a file of regions give the land: the same ground as 1693, 
  assert.equal(g.hexes.length,old.hexes.length);for(const h of g.hexes){assert.equal(h.terrain,by.get(h.id).terrain,h.id);assert.equal(h.owner===null,["water","outside"].includes(h.terrain),h.id)}
  assert.deepEqual(g.blocked,old.blocked);assert.ok(g.hexes.some(h=>h.owner==="Harondor Men"));assert.throws(()=>O.land(read,{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Mordor"}}),/unknown choice/)});
 // The Last Alliance: its numbers are checked in la3429/verify_all.cjs, here only that the game knows all of it.
-t("3429 opens and saves, is offered after 1693 as an early version, and every people in it has a name, a side and a colour",()=>{
- const x=E.open("la3429-v1"),s=x.state,P=E.module("./peoples.cjs"),D=E.module("./diplomacy.cjs"),M=root.EVSMapModel,m=M.make(x,E.context().S);assert.equal(of(s),STARTS[1]);assert.deepEqual(E.module("./starts.cjs").offered(),STARTS.slice(0,2));assert.match(STARTS[1].early,/early version/);assert.ok(!STARTS[0].early);
+t("3429 opens and saves, is offered after 1693, and every people in it has a name, a side and a colour",()=>{
+ const x=E.open("la3429-v1"),s=x.state,P=E.module("./peoples.cjs"),D=E.module("./diplomacy.cjs"),M=root.EVSMapModel,m=M.make(x,E.context().S);assert.equal(of(s),STARTS[1]);assert.deepEqual(E.module("./starts.cjs").offered(),STARTS.slice(0,2));
  for(const f of s.factions)assert.ok(P[f]?.is||f==="Forodwaith",f);assert.equal(D.camp("Mordor"),"evil");for(const f of ["Gondor","Arnor","Lindon","Imladris"])assert.equal(D.camp(f),"good");
  assert.ok(m.restored);const labels=m.mapData.labels;assert.ok(labels.some(l=>l[0]==="Gondor"&&l[3]>1000)&&!labels.some(l=>l[0]==="Eregion"));for(const [f,q,r] of labels)assert.equal(m.hexes.get(q+","+r).owner,f);
  assert.ok(M.make(w,E.context().S).mapData.labels.some(l=>l[0]==="Eregion"));const saved=E.save(x);assert.equal(JSON.parse(saved).opening,"la3429-v1");assert.equal(E.save(E.resume(saved)),saved);E.open("p02f-v9")});
