@@ -84,7 +84,9 @@ Worked like 1693 and 3429 (`browser/ending.js`): the game notices, shows it besi
 - **The Witch-king has conquered Arnor:** Arthedain and Cardolan hold no town and the Elves are driven back to their own lands. In canon Cardolan fell in 1409 and Arthedain in 1974.
 - **The war has died down** for three years. That is nearest to what happened after 1409.
 
-@@WARS@@
+## Test wars
+
+Under way.
 
 ## Checks
 
