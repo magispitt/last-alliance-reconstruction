@@ -40,8 +40,9 @@ jobs:
           # New campaigns as they are on 2026-12-30 (food for garrisons, losses to hunger), without and with rivers, winter and camp sickness together.
           case "$v" in none3|three) git fetch -q --depth 1 origin 67e3992d27f22b49b5468f6fe3ab1d240263e493; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1 HUNGER=1;; esac
           if [ "$v" = three ]; then export RIVERS=1 WINTER=1 SICK=1; fi
-          # "three" with food by boat to besieged fortresses on the water (draft PR 246).
-          if [ "$v" = boats ]; then git fetch -q --depth 1 origin 3fa46782b6d9405d5d256f8d6e5fe2b4e030f283; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1 HUNGER=1 RIVERS=1 WINTER=1 SICK=1 BOATS=1; fi
+          # "three" with food by boat to besieged fortresses on the water, short rations in them, or both (draft PR 246).
+          case "$v" in boats|rations|boats-rations) git fetch -q --depth 1 origin b423b35774b0f4fe4ebe18bfccc91dcd79ffc208; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1 HUNGER=1 RIVERS=1 WINTER=1 SICK=1;; esac
+          case "$v" in boats*) export BOATS=1;; esac; case "$v" in *rations) export RATIONS=1;; esac
           # Armies with chariots or siege engines may go to an ally's war too (a patch, not merged), on the newer opening.
           if [ "$v" = chariots ]; then git fetch -q --depth 1 origin 327e6920aab7e9857f05972c364c5e3e83b16b2a; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_chariots_orders.patch"; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
@@ -95,8 +96,9 @@ jobs:
           # New campaigns as they are on 2026-12-30 (food for garrisons, losses to hunger), without and with rivers, winter and camp sickness together.
           case "$v" in none3|three) git fetch -q --depth 1 origin 67e3992d27f22b49b5468f6fe3ab1d240263e493; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1 HUNGER=1;; esac
           if [ "$v" = three ]; then export RIVERS=1 WINTER=1 SICK=1; fi
-          # "three" with food by boat to besieged fortresses on the water (draft PR 246).
-          if [ "$v" = boats ]; then git fetch -q --depth 1 origin 3fa46782b6d9405d5d256f8d6e5fe2b4e030f283; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1 HUNGER=1 RIVERS=1 WINTER=1 SICK=1 BOATS=1; fi
+          # "three" with food by boat to besieged fortresses on the water, short rations in them, or both (draft PR 246).
+          case "$v" in boats|rations|boats-rations) git fetch -q --depth 1 origin b423b35774b0f4fe4ebe18bfccc91dcd79ffc208; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1 HUNGER=1 RIVERS=1 WINTER=1 SICK=1;; esac
+          case "$v" in boats*) export BOATS=1;; esac; case "$v" in *rations) export RATIONS=1;; esac
           # Armies with chariots or siege engines may go to an ally's war too (a patch, not merged), on the newer opening.
           if [ "$v" = chariots ]; then git fetch -q --depth 1 origin 327e6920aab7e9857f05972c364c5e3e83b16b2a; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_chariots_orders.patch"; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
@@ -150,8 +152,9 @@ jobs:
           # New campaigns as they are on 2026-12-30 (food for garrisons, losses to hunger), without and with rivers, winter and camp sickness together.
           case "$v" in none3|three) git fetch -q --depth 1 origin 67e3992d27f22b49b5468f6fe3ab1d240263e493; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1 HUNGER=1;; esac
           if [ "$v" = three ]; then export RIVERS=1 WINTER=1 SICK=1; fi
-          # "three" with food by boat to besieged fortresses on the water (draft PR 246).
-          if [ "$v" = boats ]; then git fetch -q --depth 1 origin 3fa46782b6d9405d5d256f8d6e5fe2b4e030f283; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1 HUNGER=1 RIVERS=1 WINTER=1 SICK=1 BOATS=1; fi
+          # "three" with food by boat to besieged fortresses on the water, short rations in them, or both (draft PR 246).
+          case "$v" in boats|rations|boats-rations) git fetch -q --depth 1 origin b423b35774b0f4fe4ebe18bfccc91dcd79ffc208; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2 FOOD=1 HUNGER=1 RIVERS=1 WINTER=1 SICK=1;; esac
+          case "$v" in boats*) export BOATS=1;; esac; case "$v" in *rations) export RATIONS=1;; esac
           # Armies with chariots or siege engines may go to an ally's war too (a patch, not merged), on the newer opening.
           if [ "$v" = chariots ]; then git fetch -q --depth 1 origin 327e6920aab7e9857f05972c364c5e3e83b16b2a; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; git -C "$RUNNER_TEMP/engine" apply "$PWD/evs/benchmarks/balance_chariots_orders.patch"; export BR="$RUNNER_TEMP/engine/evs/browser" LA_OPENING=la3429-v2; fi
           # The garrison change for fortresses (draft PR 240), a whole version again.
