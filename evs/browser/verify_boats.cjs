@@ -2,8 +2,8 @@
 // Food by boat (trial, off unless ordered, the same for every people and both starts): a besieged fortress on the sea or on
 // the lower Anduin or Gwathló is fed from a port of its own side, until an enemy closes the river or holds a nearer port.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");const root={};
-for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","diplomacy_ui.js","campaign_command.js","logistics.js","campaign_play.js","report_text.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
-const E=root.EVS,P=root.EVSPlay,L=root.EVSLogistics,S=E.context().S,note={evidence:"trial",reason:"trial"};
+for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-opening.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","diplomacy_ui.js","campaign_command.js","logistics.js","campaign_play.js","suggest.js","report_text.js"])new Function("globalThis",fs.readFileSync(path.join(__dirname,n),"utf8"))(root);
+const E=root.EVS,P=root.EVSPlay,L=root.EVSLogistics,C=root.EVSCommand,S=E.context().S,note={evidence:"trial",reason:"trial"};
 let n=0;const t=(name,f)=>{f();n++;console.log("PASS "+name)},month=w=>E.order(w,{kind:"end-month",...note}),site=(w,id)=>w.state.sites.find(d=>d.id===id),army=(w,id)=>w.state.groups.find(g=>g.id===id),rule=(w,enabled=true)=>E.order(w,enabled?{...P.boatOrder(w),...note}:{kind:"food-by-boat",policy:"food-by-boat-2026-12-31",enabled:false,...note});
 const base=E.open("la3429-v2"),of=f=>base.state.groups.filter(g=>g.owner===f&&S.demand(base.state,g)>0).sort((a,b)=>S.demand(base.state,a)-S.demand(base.state,b)),own=of("Gondor")[0].id,foe=of("Mordor")[0].id,other=of("Mordor")[1].id;
 // One army of Gondor is shut in with nothing to eat, neither in its bags nor in the storehouse; everybody else is out of the way.
@@ -30,4 +30,15 @@ t("the forecast says the same as the month that follows",()=>{
 t("switched off again, kept in a save, and there for the 1693 war",()=>{
  const w=rule(base);assert.equal(rule(w,false).state.boats,undefined);assert.deepEqual(E.resume(E.save(month(w))).state.boats,w.state.boats);
  const old=rule(E.open("p02f-v9")).state.boats.ways;assert.ok(old.some(x=>x.a==="home-19"||x.b==="home-19"));assert.ok(old.every(x=>x.km<=1500))});
+// Suggested orders, for Mordor before Osgiliath and before Belfalas, with three of its larger armies at the walls.
+const G=root.EVSSuggest,names={army:id=>id,place:h=>base.state.sites.find(d=>d.hex===h)?.name??h},big=of("Mordor").slice(-3).map(g=>g.id);
+const siege=(id,on=true)=>{const w=shut(id,on?rule(base):base),hex=site(w,id).hex;const z={...w,state:{...w.state,groups:w.state.groups.map(g=>big.includes(g.id)?{...g,hex,stock:g.stock}:g)}};return z},said=(w,f="Mordor")=>G.list(w,names,{all:true,of:[f]});
+t("suggested orders close the river to a fortress fed by boat, keep the army there, and let it go after the siege",()=>{
+ const w=siege("osgiliath"),x=said(w).find(x=>x.kind==="close"),hex=site(w,"osgiliath").hex;assert.ok(x);assert.match(x.why,/Boats from Minas Anor, .*Pelargir/);
+ assert.ok(!said(siege("osgiliath",false)).some(x=>x.kind==="close"));assert.ok(!said(w).some(y=>y!==x&&y.ids.some(i=>x.ids.includes(i))));
+ let a=C.execute(G.approve(w,x,names).next).next??C.execute(G.approve(w,x,names).next);assert.equal(P.siegeStatus(a,hex).attackers.length,3);
+ a=a.state.phase==="orders"?a:month(a);assert.equal(army(a,x.ids[0]).hex,x.to);assert.deepEqual(ports(a,"osgiliath"),[]);
+ const later=said(a);assert.ok(!later.some(y=>y.kind==="close"||y.ids.includes(x.ids[0])),JSON.stringify(later.map(x=>x.title)));
+ const over={...a,state:{...a.state,sieges:a.state.sieges.map(z=>({...z,status:"lifted"}))}};assert.ok(said(over).some(y=>y.ids.includes(x.ids[0])))});
+t("where the food comes over the sea, the port that sends it comes first",()=>{const w=siege("belfalas"),x=said(w);assert.ok(!x.some(x=>x.kind==="close"));assert.ok(x.some(x=>/Pelargir/.test(x.title)&&/feed a besieged fortress/.test(x.why)));assert.ok(!said(siege("belfalas",false)).some(x=>/Pelargir/.test(x.title)))});
 console.log(n+" checks passed: food by boat");

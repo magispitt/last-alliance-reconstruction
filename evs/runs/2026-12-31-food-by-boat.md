@@ -14,4 +14,6 @@ Off unless ordered (`food-by-boat`, `EVSPlay.boatOrder(w)`), the same for every 
 
 **What it can touch.** 1693: Mithlond and the other havens of Lindon, Lond Daer, Tharbad. 3429: Osgiliath, Minas Anor, Belfalas, Pelargir, Tharbad, Mithlond. No new ports were needed: Pelargir is on the 3429 map.
 
-Suggested orders don't yet send an army to close a river. Tests: `browser/verify_boats.cjs`.
+**Suggested orders.** Besiegers of a fortress fed by boat are told to put an army on the river bank between it and its ports (the strongest of the nearest that can be spared, from the besiegers or close by). It stays there as long as the siege lasts. Where the food comes over the open sea, the port that sends it is the next place to attack. Hungry besiegers no longer wait for a garrison that the boats feed. A siege by a single army gets no such advice, because nobody can be spared.
+
+Tests: `browser/verify_boats.cjs`.
