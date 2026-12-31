@@ -166,14 +166,15 @@ function joinAlly(w,f,ally){let next=w;for(const g of w.state.groups.filter(g=>g
 function giveIn(w,g){const s=w.state,SS=S(),to=s.groups.filter(x=>SS.present(s,x)&&SS.relation(s,g.owner,x.owner)==="hostile").sort((a,b)=>C.distance(g.hex,a.hex)-C.distance(g.hex,b.hex)||a.id.localeCompare(b.id))[0];
  return to?{next:E.order(w,{kind:"capitulate",group:g.id,to:to.id,evidence:g.owner+" holds no town and its army is running out of food",reason:"Surrender before starving"}),to}:null}
 // Each month: factions on suggested orders act by themselves; a people the player runs is told once, when it loses its last town.
-function homeless(w,before,others){let next=w;const text=[],name=f=>root.EVSMapModel?.realm(f)??f,is=(f,one,many)=>root.EVSMapModel?.verb(f,one,many)??one;
+// stop: whether it concerns the side played (its own, its enemies and its allies). Others are only named in the report.
+function homeless(w,before,others){let next=w,stop=false;const played=others?[...new Set(w.state.groups.map(g=>g.owner))].filter(f=>!others(f)):null,concerns=(...fs)=>!played?.length||fs.some(f=>f&&played.some(p=>p===f||["hostile","allied"].includes(before.state.relations.find(r=>r.a===p&&r.b===f||r.a===f&&r.b===p)?.kind)));const text=[],say=(t,...fs)=>{text.push(t);stop||=concerns(...fs)},name=f=>root.EVSMapModel?.realm(f)??f,is=(f,one,many)=>root.EVSMapModel?.verb(f,one,many)??one;
  for(const f of w.state.factions){const x=townless(next,f);if(!x)continue;const auto=!!others?.(f),fresh=!S().townless(before.state,f);
-  if(!auto){if(fresh)text.push(name(f)+is(f," holds"," hold")+" no town now. "+(x.ally?is(f,"Its","Their")+" armies can join "+name(x.ally)+" (army panel).":x.town?is(f,"It has no ally: it","They have no ally: they")+" can try to retake "+x.town.id+", or surrender (army panel).":is(f,"It has no ally and no town to retake: its","They have no ally and no town to retake: their")+" armies can surrender (army panel)."));continue}
-  if(x.ally){next=joinAlly(next,f,x.ally);text.push(name(f)+is(f," holds no town now; its"," hold no town now; their")+" armies join "+name(x.ally)+", which "+is(x.ally,"feeds and commands","feed and command")+" them.");continue}
-  if(x.town&&!x.tried){next=C.add(C.release(next,x.groups.map(g=>g.id)).next,{name:"Last stand: "+x.town.id,kind:"attack",ids:x.groups.map(g=>g.id),target:{type:"hex",id:x.town.hex},radius:0,autoLoad:true,suggested:true,anywhere:true});text.push(name(f)+is(f," holds no town and has no ally; its"," hold no town and have no ally; their")+" armies try to retake "+x.town.id+", whatever the odds.");continue}
+  if(!auto){if(fresh)say(name(f)+is(f," holds"," hold")+" no town now. "+(x.ally?is(f,"Its","Their")+" armies can join "+name(x.ally)+" (army panel).":x.town?is(f,"It has no ally: it","They have no ally: they")+" can try to retake "+x.town.id+", or surrender (army panel).":is(f,"It has no ally and no town to retake: its","They have no ally and no town to retake: their")+" armies can surrender (army panel)."),f);continue}
+  if(x.ally){next=joinAlly(next,f,x.ally);say(name(f)+is(f," holds no town now; its"," hold no town now; their")+" armies join "+name(x.ally)+", which "+is(x.ally,"feeds and commands","feed and command")+" them.",f);continue}
+  if(x.town&&!x.tried){next=C.add(C.release(next,x.groups.map(g=>g.id)).next,{name:"Last stand: "+x.town.id,kind:"attack",ids:x.groups.map(g=>g.id),target:{type:"hex",id:x.town.hex},radius:0,autoLoad:true,suggested:true,anywhere:true});say(name(f)+is(f," holds no town and has no ally; its"," hold no town and have no ally; their")+" armies try to retake "+x.town.id+", whatever the odds.",f);continue}
   // Once the attempt has failed or no town can be reached, each army gives in when its food runs low.
-  for(const g of x.groups){const n=by(next.state.groups,g.id);if(!n||n.stock>=S().demand(next.state,n)*LAST_DAYS)continue;const r=giveIn(next,n),army=root.EVSMapModel?.armyNames(next.state).get(g.id)??g.id+" of "+f;if(r){next=r.next;text.push(army+" surrenders to "+name(r.to.owner)+" before it starves.")}}}
- return {next,text}}
+  for(const g of x.groups){const n=by(next.state.groups,g.id);if(!n||n.stock>=S().demand(next.state,n)*LAST_DAYS)continue;const r=giveIn(next,n),army=root.EVSMapModel?.armyNames(next.state).get(g.id)??g.id+" of "+f;if(r){next=r.next;say(army+" surrenders to "+name(r.to.owner)+" before it starves.",f)}}}
+ return {next,text,stop}}
 // An army that falls back drops out of the attack it was part of. A suggested attack goes on with the armies that were not
 // beaten, and its side weighs next whether they are still enough; an order given by hand is paused for the player to decide.
 function dropOut(w,gid,ids){let next=w;for(const o of C.data(w).operations.filter(o=>!o.paused&&o.members.some(m=>m.id===gid)))if(!(o.suggested&&o.members.some(m=>!ids.includes(m.id))))next=C.pause(next,o.id,true);else{
@@ -524,7 +525,7 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   for(const o of C.data(cur).operations.filter(o=>!o.paused))arrivedBefore.set(o.id,status(cur,o)?.arrived??0);
   const starved=watchFood&&!allowShort?cur.state.groups.filter(g=>g.lastSupply?.deficit>0&&!known.has(g.id)&&!fed(g.id)):[];if(starved.length){event={kind:"shortage",ids:starved.map(g=>g.id),text:"Went short of food: "+starved.slice(0,5).map(g=>g.id).join(", ")+(starved.length>5?` and ${starved.length-5} more`:"")+"."};break}
   event=landed(cur,before.state.events.length);if(event)break;
-  {const h=homeless(cur,before,others);cur=h.next;if(h.text.length){event={kind:"townless",text:h.text.join(" ")};break}}
+  {const h=homeless(cur,before,others);cur=h.next;if(h.stop){event={kind:"townless",text:h.text.join(" ")};break}}
   if(waitsOffshore(cur).length){event={kind:"landing",text:"The relief from overseas cannot land: the enemy holds every landing place. It waits offshore and lands as soon as one is free."};break}
   // A faction handed over to suggested orders has something new to propose.
   if(pause){event=pause(cur);if(event)break}
