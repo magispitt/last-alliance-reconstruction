@@ -55,6 +55,7 @@ function build(s){
   else if(LOST.includes(l.status)&&day.has(l.origin)&&day.get(l.origin)>=(from.get(l.owner)??Infinity)*month)add(lost,l.owner,l.quantity)}
  // Land is measured by what it yields, at the opening's figures; depots that yield nothing do not count.
  const taken=captures(s),worth=new Map(s.genesis.sites.map(d=>[d.id,d.production??0])),land=(f,turn)=>{const at=new Map(s.genesis.sites.map(d=>[d.id,d.owner]));for(const c of taken)if(turn===null||c.turn<turn)at.set(c.site,c.holder);return sum([...at].filter(([,o])=>o===f),([id])=>worth.get(id))};
+ const fromStart=new Set(s.genesis.relations.filter(r=>r.kind==="hostile").flatMap(r=>[r.a,r.b]));
  const seen=new Set(),out=[];
  for(const start of s.factions){
   if(seen.has(start)||!near.has(start))continue;
@@ -63,9 +64,9 @@ function build(s){
   for(const f of queue)seen.add(f);
   // Three realms each fighting the other two have no two sides, so everyone stands alone.
   const members=split?queue.map(f=>[f]):[0,1].map(i=>queue.filter(f=>side.get(f)===i)),inside=new Set(queue),first=Math.min(...queue.map(f=>from.get(f)));
-  // A side is named after whoever has been at war longest, the strongest of them first.
+  // A side is named after whoever has been at war longest, those of the opening before anyone who joined that month.
   const sides=members.map(fs=>{const then=sum(fs,f=>land(f,from.get(f))),now=sum(fs,f=>land(f,null)),here=fs.filter(f=>(s.genesis.releaseTurn?.[f]??0)<=s.turn);
-   return {realms:fs.slice().sort((a,b)=>from.get(a)-from.get(b)||(arms.get(b)??0)-(arms.get(a)??0)||a.localeCompare(b)),arms:sum(here,f=>arms.get(f)??0),lost:sum(fs,f=>lost.get(f)??0),land:then?(now-then)/then:0,gained:now-then}});
+   return {realms:fs.slice().sort((a,b)=>from.get(a)-from.get(b)||fromStart.has(b)-fromStart.has(a)||(arms.get(b)??0)-(arms.get(a)??0)||a.localeCompare(b)),arms:sum(here,f=>arms.get(f)??0),lost:sum(fs,f=>lost.get(f)??0),land:then?(now-then)/then:0,gained:now-then}});
   const fights=battles(s).filter(x=>x.sides.flat().every(f=>inside.has(f))&&x.turn>=Math.max(...x.sides.map(fs=>Math.min(...fs.map(f=>from.get(f))))));
   const falls=taken.filter(c=>inside.has(c.by)&&inside.has(c.from)&&c.turn>=Math.max(from.get(c.by),from.get(c.from))).map(c=>({kind:"capture",...c,worth:worth.get(c.site)??0}));
   // The heaviest battles and richest settlements, told in the order they happened.

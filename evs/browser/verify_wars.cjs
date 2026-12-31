@@ -37,7 +37,7 @@ t("land is the change in yield since each realm went to war",()=>{const w=W.wars
 t("events name the winner and the captor, even one merged away since",()=>{const w=W.wars(fixture())[0];assert.equal(w.battles,1);assert.equal(w.captures,3);
  assert.deepEqual(w.events.map(x=>W.eventText(x,names)).sort(),["month 1: A took hex c1 from C.","month 1: C beat A at hex 5,5. Lost 40 and 200 soldiers.","month 1: C took hex a2 from A.","month 3: D took hex a1 from A."])});
 t("a side is named after whoever has been at war longest, however large its later allies are",()=>{const s=fixture();s.roster.lots.find(l=>l.id==="8").quantity=5000;
- const w=W.wars(s)[0];assert.equal(side(w,"D").realms[0],"C");assert.equal(side(w,"A").realms[0],"A")});
+ s.events.find(e=>e.id==="5").turn=0;const w=W.wars(s)[0];assert.equal(side(w,"D").realms[0],"C");assert.equal(side(w,"A").realms[0],"A")});
 t("three realms each fighting the other two stand alone",()=>{const s=fixture();s.relations.push({a:"C",b:"D",kind:"hostile"});s.relations=s.relations.filter(r=>r.b!=="C"||r.a!=="B");assert.deepEqual(W.wars(s)[0].sides.map(x=>x.realms),[["A"],["C"],["D"]])});
 t("no wars, no entries",()=>{const s=fixture();s.relations=[];assert.deepEqual(W.wars(s),[])});
 t("the real opening has its wars, all quiet, and reading them changes nothing",()=>{const s=E.open("p02f-v4").state,before=JSON.stringify(s),all=W.wars(s);assert.equal(JSON.stringify(s),before);
