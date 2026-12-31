@@ -19,3 +19,4 @@ jobs:
       - run: python3 evs/benchmarks/raid_summary.py all 0
       - run: python3 evs/benchmarks/raid_summary.py all 1
       - run: python3 evs/benchmarks/raid_summary.py all 2
+      - run: python3 evs/benchmarks/raid_stops.py all
