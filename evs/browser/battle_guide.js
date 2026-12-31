@@ -182,7 +182,7 @@ const SBG_MOST=200;
  function besieging(host,hex,x){
   const P=root.EVSPlay,s=step(host,1,"The siege of "+place(hex)),names2=gs=>sideName([...new Set(gs.map(g=>g.owner))]),inside=names2(x.inside),out=names2(x.attackers);
   put(s,"p",armies(x.attackers.map(g=>g.id))+" "+(x.attackers.length>1?"besiege ":"besieges ")+armies(x.inside.map(g=>g.id))+", "+(x.siege.months?"for "+people(x.siege.months,"month","months")+" now.":"since this month."));
-  put(s,"p",x.starving?"The defenders have gone a whole month without food. They are ready to surrender.":x.days?"There is food inside for about "+people(x.days,"day","days")+".":"The food inside has run out. After a whole month without any, the defenders give in.");
+  put(s,"p",x.starving?"The defenders have gone a whole month without food. They are ready to surrender.":x.days?"There is food inside for about "+people(x.days,"day","days")+".":"The food inside has run out. After a whole month without any, the defenders give in.");if(x.boats.length)put(s,"p","Boats from "+place(w.state.sites.find(d=>d.id===x.boats[0]).hex)+" bring them food. An army beside the river between the two would stop that, where they come by river.");
   if(x.starving){const b=btn(s,"Accept the surrender",()=>{const r=P.acceptSurrender(w,hex);commit(r.next,place(hex)+" surrenders.",{title:place(hex)+" surrenders",text:people(r.taken)+" of "+inside+" become prisoners of "+out+", which now holds "+place(hex)+".",log:"Surrender of "+r.site.id})});b.id="siege-surrender";b.className="primary"}
   // The besieger decides, so a player who only holds the walls has nothing to press.
   const G=root.EVSSuggest,alone=new Set(G?.handed(w)??[]);

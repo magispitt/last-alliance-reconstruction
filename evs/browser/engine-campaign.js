@@ -1720,6 +1720,46 @@ api={POLICY,PERMILLE,FEW,FEW_CHILDREN,due};
 
 return api;
 })();
+globalThis.EVSModules["boats.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// Food by boat (trial, 2026-12-31; off unless ordered, for every people). A besieged fortress on water that ships can sail
+// is fed from a port of its own side on the same water, as Constantinople was in 717-18 and Lilybaeum in 250 BC. The boats bring
+// the month's rations, so what is stored inside lasts. An enemy stops them by holding the river between the two (an army or a
+// town within a hex of it), or a port on that water that lies nearer to the fortress than the one that sends the food.
+// Water: the sea; the Anduin below the Falls of Rauros, for tall ships came up from the sea to the quays of Osgiliath (The
+// Silmarillion); the Gwathló up to Tharbad (Unfinished Tales, "The Port of Lond Daer").
+//  20 of 1,000 are eaten per 100 km, a fifth of what a supply train takes: in Diocletian's edict a load costs 1 by sea, 5
+//  down a river, 10 up it and 52 by wagon (W. Scheidel). The rate up a river is taken for all of it.
+//  1,500 km: how far the boats come at most, a month at 50 km a day. NEAR: a town within two hexes counts as a port, since the
+//  map puts Pelargir that far from both the river and the sea. Both are gameplay choices.
+const POLICY="food-by-boat-2026-12-31",LOSS=20,REACH=1500,NEAR=2,RIVERS=["Anduin","Gwathló"],MOUTH=3,KM=19.312;
+const S3=Math.sqrt(3),dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],id=(q,r)=>q+","+r,qr=h=>h.split(",").map(Number),around=h=>{const [q,r]=qr(h);return dirs.map(([a,b])=>id(q+a,r+b))};
+const far=(a,b)=>{const [q,r]=qr(a),[u,v]=qr(b);return (Math.abs(q-u)+Math.abs(r-v)+Math.abs(q+r-u-v))/2};
+function hexAt(x,y){let q=x/1.5,r=y/S3-q/2,a=Math.round(q),b=Math.round(r),c=Math.round(-q-r);const p=Math.abs(a-q),s=Math.abs(b-r),t=Math.abs(c+q+r);if(p>s&&p>t)a=-b-c;else if(s>t)b=-a-c;return id(a,b)}
+// The ways between ports: [{a, b, km, banks}], banks being the hexes from which the river part of the way can be closed.
+function ways(rivers,hexes,ports){
+ // The sea is the largest stretch of water on the map.
+ const wet=new Set(hexes.filter(h=>h.terrain==="water").map(h=>h.id)),seen=new Set();let sea=[];
+ for(const w of wet){if(seen.has(w))continue;const body=[w];seen.add(w);for(const x of body)for(const y of around(x))if(wet.has(y)&&!seen.has(y)){seen.add(y);body.push(y)}if(body.length>sea.length)sea=body}
+ const next=new Map(sea.map(x=>[x,[]])),river=new Set(),join=(a,b)=>{if(a!==b){next.get(a).push(b);next.get(b).push(a)}},shore=new Set(sea.filter(x=>around(x).some(y=>!wet.has(y))));
+ for(const x of sea)for(const y of around(x))if(next.has(y))next.get(x).push(y);
+ for(const [name,,pts] of rivers){if(!RIVERS.includes(name))continue;const line=[];
+  for(let i=1;i<pts.length;i++){const [a,b]=[pts[i-1],pts[i]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*4));for(let k=0;k<=n;k++){const h=hexAt(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n);if(line.at(-1)!==h)line.push(h)}}
+  const mouth=[line[0],line.at(-1)].flatMap(e=>[...shore].map(x=>[far(e,x),e,x])).filter(x=>x[0]<=MOUTH).sort((a,b)=>a[0]-b[0])[0];if(!mouth)continue;
+  for(const h of line)if(!next.has(h)){next.set(h,[]);river.add(h)}for(let i=1;i<line.length;i++)join(line[i-1],line[i]);join(mouth[1],mouth[2])}
+ const quay=p=>[...next.keys()].filter(x=>far(x,p.hex)<=NEAR),at=ports.map(p=>[p,new Set(quay(p))]).filter(([,q])=>q.size),out=[];
+ for(let i=0;i<at.length;i++){const [p,from]=at[i],back=new Map([...from].map(x=>[x,null])),step=new Map([...from].map(x=>[x,0])),queue=[...from];
+  for(const x of queue)for(const y of next.get(x))if(!step.has(y)){step.set(y,step.get(x)+1);back.set(y,x);queue.push(y)}
+  for(const [q,quays] of at.slice(i+1)){const end=[...quays].filter(x=>step.has(x)).sort((a,b)=>step.get(a)-step.get(b))[0];if(end===undefined)continue;const km=Math.round(Math.max(1,step.get(end))*KM);if(km>REACH)continue;
+   const banks=new Set();for(let x=end;x!==null;x=back.get(x))if(river.has(x))for(const y of [x,...around(x)])banks.add(y);out.push({a:p.id,b:q.id,km,banks:[...banks].sort()})}}
+ return out;
+}
+api={POLICY,LOSS,REACH,NEAR,RIVERS,ways};
+
+return api;
+})();
 globalThis.EVSModules["economic_allocation_p02e.cjs"] = (function(){
 "use strict";
 let api;
@@ -1817,7 +1857,7 @@ globalThis.EVSModules["strategic_campaign.cjs"] = (function(){
 let api;
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"],Rivers=globalThis.EVSModules["great_rivers.cjs"],Raise=globalThis.EVSModules["replacements.cjs"],Winter=globalThis.EVSModules["winter.cjs"],Camps=globalThis.EVSModules["camp_sickness.cjs"];
+const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"],Rivers=globalThis.EVSModules["great_rivers.cjs"],Raise=globalThis.EVSModules["replacements.cjs"],Winter=globalThis.EVSModules["winter.cjs"],Camps=globalThis.EVSModules["camp_sickness.cjs"],Boats=globalThis.EVSModules["boats.cjs"];
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 // Gameplay parameter (owner choice, 2026-12): each day marched without food costs this many times the readiness an
@@ -1984,6 +2024,7 @@ function validate(s){
  ok(s.replacements===undefined||pos(s.replacements.permille)&&s.replacements.permille<=1000&&nat(s.replacements.raised),"invalid settings for new soldiers");
  ok(s.camps===undefined||["sick","dead","crowd"].every(k=>pos(s.camps[k]))&&s.camps.sick<=1000&&s.camps.dead<=1000,"invalid camp settings");
  ok(s.winter===undefined||pos(s.winter.days)&&pos(s.winter.full)&&s.winter.days<=s.winter.full&&s.winter.full<=30&&s.rules.movement===(Winter.winter(calendar(s))?s.winter.days:s.winter.full),"invalid winter settings");
+ ok(s.boats===undefined||pos(s.boats.loss)&&s.boats.loss<=1000&&Array.isArray(s.boats.ways),"invalid settings for food by boat");
  ok(s.rivers===undefined||pos(s.rivers.days)&&Array.isArray(s.rivers.edges),"invalid river settings");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
  ok(s.hunger===undefined||s.hunger.policy===HUNGER_POLICY&&pos(s.hunger.permille)&&s.hunger.permille<=1000&&nat(s.hunger.gone)&&s.hunger.gone<=1000,"invalid hunger setting");
@@ -2120,6 +2161,24 @@ function trainDraw(s,g,gap,stockOf,debit){
  return {got,lost}
 }
 function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return (s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain])+ferry(s,a,b)}
+// Food by boat (boats.cjs). The ports that can feed a besieged fortress now, the nearest first.
+function boatSources(s,site){
+ if(!s.boats)return [];const z=s.sieges.find(z=>z.site===site&&z.status==="active"),d=D(s,site);if(!z||!d)return [];
+ const foe=o=>o!==null&&(hostile(s,d.owner,o)||o===z.attacker),near=s.boats.ways.filter(w=>w.a===site||w.b===site).map(w=>({...w,from:D(s,w.a===site?w.b:w.a)})).filter(w=>w.from).sort((a,b)=>a.km-b.km||(a.from.id<b.from.id?-1:1)),out=[];if(!near.length)return out;
+ const armies=new Set(s.groups.filter(g=>foe(g.owner)&&present(s,g)).map(g=>g.hex)),towns=new Set(s.sites.filter(x=>foe(x.owner)&&(x.fort>0||x.production>0)).map(x=>x.hex));
+ for(const w of near){if(foe(w.from.owner))break;if(!supplyFriend(s,d.owner,w.from.owner)||!activeSite(s,w.from,w.from.owner))continue;
+  if(!w.banks.some(h=>h!==d.hex&&(armies.has(h)||towns.has(h))))out.push({site:w.from.id,km:w.km})}
+ return out}
+// What the boats bring at the end of a month: the rations of those inside that they don't carry themselves. stockOf: what
+// lies in a storehouse then, before anybody eats.
+function boatLoads(s,stockOf){
+ const out=[],left=new Map();if(!s.boats)return out;
+ for(const z of s.sieges){if(z.status!=="active")continue;const from=boatSources(s,z.site);if(!from.length)continue;const d=D(s,z.site),days=s.rules.monthDays;
+  let gap=lotDemand(s,siteLots(s,d.id))*days+sum(s.groups.filter(g=>g.hex===d.hex&&g.owner!==z.attacker&&!friendly(s,g.owner,z.attacker)&&friendly(s,g.owner,d.owner)&&(g.owner===d.owner||z.groups?.includes(g.id))),g=>Math.max(0,demand(s,g)*(days-g.marchDays)-g.stock));
+  for(const x of from){if(gap<=0)break;const keep=1e5-s.boats.loss*x.km,p=D(s,x.site);if(keep<=0)continue;
+   const have=left.get(p.id)??Math.max(0,spareFood(s,p,null,stockOf(p.id))-lotDemand(s,siteLots(s,p.id))*days),take=Math.min(have,Math.ceil(gap*1e5/keep)),got=Math.min(gap,Math.floor(take*keep/1e5));if(got<=0)continue;
+   left.set(p.id,have-take);gap-=got;out.push({site:d.id,from:p.id,take,got})}}
+ return out}
 // The armies in crowded camps (camp_sickness.cjs): they stood still all month, away from a town of their side.
 function camped(s){const towns=new Map(s.sites.filter(d=>d.fort>0||d.production>0).map(d=>[d.hex,d.owner]));
  const at=new Map(),people=g=>sum(groupLots(s,g.id).filter(l=>["ready","regrouping","wounded"].includes(l.status)&&C(s,l.cohortId).domain==="personnel"),l=>l.quantity);
@@ -2397,6 +2456,11 @@ function applyOrder(s,ledger,refs,e){
   live();ok(e.policy===Rivers.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"great rivers need the policy, on or off, and the owner's decision");
   if(e.enabled){ok(Array.isArray(e.edges)&&e.edges.length&&e.edges.every(x=>Array.isArray(x)&&x.length===2&&H(t,x[0])&&H(t,x[1])&&dist(H(t,x[0]),H(t,x[1]))===1),"great rivers need the steps that cross them");t.rivers={days:Rivers.DAYS,edges:cp(e.edges)}}else delete t.rivers;break
  }
+ // Trial (2026-12-31), absent = off: besieged ports are fed by boat.
+ case "food-by-boat":{
+  live();ok(e.policy===Boats.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"food by boat needs the policy, on or off, and the owner's decision");
+  if(e.enabled){ok(Array.isArray(e.ways)&&e.ways.every(w=>D(t,w.a)&&D(t,w.b)&&w.a!==w.b&&pos(w.km)&&Array.isArray(w.banks)),"food by boat needs the ways between the ports");t.boats={loss:Boats.LOSS,ways:cp(e.ways)}}else delete t.boats;break
+ }
  case "garrison-food":{
   live();ok(e.policy==="garrison-food-2026-12-28"&&typeof e.enabled==="boolean"&&txt(e.evidence),"garrison food setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.garrisonFood=true;else delete t.garrisonFood;break
@@ -2602,6 +2666,7 @@ function applyOrder(s,ledger,refs,e){
   function starved(ls,share){for(const domain of ["personnel","creature"]){const a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),all=Math.floor(sum(a,l=>l.quantity)*share),part=a.map(l=>Math.floor(l.quantity*share));let left=all-sum(part,x=>x);
    for(let i=0;i<a.length&&left;i++)if(part[i]<a[i].quantity){part[i]++;left--}
    let owed=Math.floor(all*t.hunger.gone/1000);a.forEach((l,i)=>{const gone=C(t,l.cohortId).kind==="hero"?0:Math.min(owed,Math.ceil(part[i]*t.hunger.gone/1000));owed-=gone;if(gone)attrition.push({lotId:l.id,quantity:gone,to:"missing"});if(part[i]>gone)attrition.push({lotId:l.id,quantity:part[i]-gone,to:"regrouping"})})}}
+  for(const x of boatLoads(t,id=>D(t,id).stock)){D(t,x.from).stock-=x.take;D(t,x.site).stock+=x.got;t.food.consumed+=x.take-x.got}
   // Existing garrison/active reserves consume food too. Inactive population
   // is not a military ration charge. Site upkeep precedes automatic group draw.
   for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
@@ -2690,7 +2755,7 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={ferry,recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,garrisonFood,spareFood,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={boatSources,boatLoads,ferry,recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,garrisonFood,spareFood,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
