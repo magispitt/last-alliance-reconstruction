@@ -978,7 +978,18 @@
    "kind": "allied"
   }
  ],
- "goodwill": [],
+ "goodwill": [
+  {
+   "a": "Gondor",
+   "b": "Arthedain",
+   "value": -1
+  },
+  {
+   "a": "Gondor",
+   "b": "Cardolan",
+   "value": -1
+  }
+ ],
  "permissions": [
   {
    "actor": "Imladris",
@@ -3455,7 +3466,22 @@
     "why": "The kings of Harad did homage to Gondor from 1050 on (The Lord of the Rings, Appendix A)"
    }
   ],
-  "goodwill": [],
+  "goodwill": [
+   {
+    "a": "Gondor",
+    "b": "Arthedain",
+    "value": -1,
+    "mark": "source",
+    "why": "Gondor and Arnor first took counsel together again about 1940, \"after long silence and estrangement\" (The Lord of the Rings, Appendix A); Gondor sent no help in 1409. That this is Unfriendly (-1) and not Hostile (-2) is a reading"
+   },
+   {
+    "a": "Gondor",
+    "b": "Cardolan",
+    "value": -1,
+    "mark": "source",
+    "why": "Gondor and Arnor first took counsel together again about 1940, \"after long silence and estrangement\" (The Lord of the Rings, Appendix A); Gondor sent no help in 1409. That this is Unfriendly (-1) and not Hostile (-2) is a reading"
+   }
+  ],
   "passage": [
    {
     "guest": "Imladris",

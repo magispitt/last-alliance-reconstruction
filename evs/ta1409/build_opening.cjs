@@ -16,6 +16,9 @@ const RELATIONS=[
  ["Gondor","Northmen of Rhovanion","allied","source","Valacar's queen was the daughter of Vidugavia, king of Rhovanion ("+A+")"],
  ["Gondor","Near Harad","allied","reading","The kings of Harad did homage to Gondor from 1050 on ("+A+")"]
 ];
+// Both ways: how readily either says yes to the other (lb/opening_data.cjs). Without it Gondor, five times the size of all Arnor,
+// offered the two kingdoms an alliance within months in three of three test wars.
+const GOODWILL=["Arthedain","Cardolan"].map(a=>["Gondor",a,-1,"source","Gondor and Arnor first took counsel together again about 1940, \"after long silence and estrangement\" ("+A+"); Gondor sent no help in 1409. That this is Unfriendly (-1) and not Hostile (-2) is a reading"]);
 const PASSAGE=[
  ...pairs(["Imladris","Lórinand","Khazad-dûm"]).filter(p=>p.includes("Khazad-dûm")).flatMap(([a,b])=>[[a,b],[b,a]]).map(([a,b])=>[a,b,"reading","The way over the mountains between Rivendell and Lórien leads past the gates of Khazad-dûm"]),
  ...["Imladris","Lórinand"].map(a=>[a,"Dunlendings","reading","The empty land of Eregion lies on the same way"]),
@@ -26,7 +29,7 @@ const SEATS={
  Lindon:{heroes:{"home-20":["Círdan"]}},Imladris:{heroes:{rivendell:["Elrond","Glorfindel"]}},Gondor:{heroes:{osgiliath:["Valacar","Eldacar"]}}
 };
 const WAR={dir:__dirname,people:"TA1409",assumption:"The war of Angmar and Arnor, March T.A. 1409: land, people, towns and armies worked out in evs/ta1409; every people is fully mustered at home. Tolkien gives no army sizes",start:{year:1409,month:3,era:"T.A."},
- land:{map:"v63a_recovered_map.json",regions:"ta1409_political_map.json"},relations:RELATIONS,goodwill:[],passage:PASSAGE,seats:SEATS,
+ land:{map:"v63a_recovered_map.json",regions:"ta1409_political_map.json"},relations:RELATIONS,goodwill:GOODWILL,passage:PASSAGE,seats:SEATS,
  placement:"By the food of each town's land, as in 1693 (derived). Amon Sûl holds 3,000 instead of the 480 its share gives: a guess, for the frontier the two kingdoms \"held in force\"; its land feeds 5,000. The king of Arthedain is there because he was slain there in 1409"};
 const text=()=>O.text(WAR),build=()=>O.build(WAR);
 module.exports={build,text,FILE};
