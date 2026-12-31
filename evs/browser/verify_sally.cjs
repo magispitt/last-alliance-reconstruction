@@ -32,6 +32,8 @@ t("a garrison that comes out ends the siege, and the campaign waits for an ordin
 t("outside its walls the garrison attacks and the besiegers stand",()=>{
  const side=x=>P.encounter(x,HEX).sides.find(y=>y.owners.includes("Eregion")).side,one=P.shutGates(put(put(w,[IN[1]],"30,26"),mordor.slice(0,1),HEX),HEX).next,x=P.sally(one,HEX).next,b=P.brief(x,HEX,{system:"LB",muster:true});assert.ok(b.request,b.exceptions.at(-1));assert.equal(b.scene.defender,1-side(x));assert.equal(b.scene.first,side(x));
  const m=P.stormWalls(one,HEX).next;assert.equal(P.brief(m,HEX,{system:"LB",muster:true}).scene.defender,side(m))});
+// Fought by the computer; Mordor holds the field, also when neither army broke.
+const beaten=(x,none)=>{show(x).find(y=>y.id==="battle-setup").click();if(!none)show(cur).find(y=>y.textContent==="Let the computer play it").click();const r=cur.state.engagements.find(e=>e.status==="reserved");if(!r)return;const ys=show(cur),held=ys.find(y=>y.tag==="select"&&/held the field/.test(y.textContent));if(held)held.value=none??String(cur.state.roster.battles.find(b=>b.id===r.id).sides.findIndex(s=>s.includes("Mordor")));ys.find(y=>y.id==="battle-record").click()};
 let lost=null;
 t("a garrison that loses goes back inside, the siege goes on, and it cannot try again the same month",()=>{
  const x=P.sally(strong,HEX).next,r=guide.unattended(x,HEX);assert.ok(r,"the computer can fight it");lost=r.next;assert.match(r.text,/goes back inside the walls of .+, and the siege goes on\./);
@@ -39,6 +41,9 @@ t("a garrison that loses goes back inside, the siege goes on, and it cannot try 
  for(const f of ["Mordor","Eregion"])assert.equal(people(lost,f),people(x,f),"every soldier is accounted for");
  assert.ok(!P.canSally(lost,HEX));const next=month(lost);assert.equal(next.state.turn,lost.state.turn+1);assert.ok(P.siegeStatus(next,HEX));
  assert.ok(!has(show(lost),"siege-sally"));assert.ok(has(show(lost),"siege-storm"))});
+t("the month after, the garrison can come out again and the walls can be stormed: each is a new battle",()=>{
+ let x=lost;for(let i=0;i<3&&!P.canSally(x,HEX);i++)x=month(x);const c=y=>P.contacts(y).find(c=>c.hex===HEX);
+ for(const y of [P.sally(x,HEX).next,P.stormWalls(x,HEX).next]){assert.equal(P.settledAt(y,c(y)),null);assert.ok(has(show(y),"battle-setup"),"the battle can be set up");beaten(y);assert.equal(cur.state.engagements.filter(e=>e.status==="settled").length,x.state.engagements.filter(e=>e.status==="settled").length+1)}});
 t("besiegers who lose fall back and the siege is over",()=>{
  const x=P.sally(weak,HEX).next,r=guide.unattended(x,HEX);assert.ok(r);assert.doesNotMatch(r.text,/back inside/);assert.equal(P.contacts(r.next).length,0);assert.ok(r.next.state.sieges.every(z=>z.status!=="active"));assert.equal(r.next.state.sites.find(d=>d.hex===HEX).owner,"Eregion")});
 t("defenders who give their own orders and leave the gates open fight on the way; the player's own are asked",()=>{
@@ -64,8 +69,6 @@ t("a relief army counts the garrison that will join it",()=>{
   for(const id of mordor.slice(0,m))(recon.intel.Eregion??={})[id]={level:1,label:"Contact",abs:recon.cursor,turn:x.state.turn,day:0,owner:"Mordor",by:RELIEF,distance:1,where:{hex:HEX},size:"3,001-12,000"};
   const y={...x,recon};assert.ok(G.enemies(y,"Eregion").some(e=>e.hex===HEX),"a garrison shut in does not hide its besiegers");const a=G.list(hand(y,"Eregion"),names,{all:true}).find(r=>r.kind==="attack"&&r.to===HEX);if(a)told.push(a.why)}
  assert.ok(told.some(y=>/The besieged garrison, [\d,]+ ready, joins in/.test(y)),JSON.stringify(told))});
-// Fought by the computer; Mordor holds the field, also when neither army broke.
-const beaten=(x,none)=>{show(x).find(y=>y.id==="battle-setup").click();if(!none)show(cur).find(y=>y.textContent==="Let the computer play it").click();const r=cur.state.engagements.find(e=>e.status==="reserved");if(!r)return;const ys=show(cur),held=ys.find(y=>y.tag==="select"&&/held the field/.test(y.textContent));if(held)held.value=none??String(cur.state.roster.battles.find(b=>b.id===r.id).sides.findIndex(s=>s.includes("Mordor")));ys.find(y=>y.id==="battle-record").click()};
 t("a garrison that loses beside a relief army goes back inside too, and only the relief falls back",()=>{
  const ally=w.state.groups.find(g=>g.owner==="Lindon"&&w.state.roster.lots.some(l=>l.place==="group:"+g.id&&l.status==="ready"&&l.quantity>500)).id;
  for(const id of [RELIEF,ally]){let x=put(strong,[id],HEX);assert.equal(P.waiting(x).length,1);assert.ok(P.cameOut(x,HEX));x=P.settleEncounter(x,HEX,{override:{id:"pitched-battle"},reason:"Relief arrives"}).next;
