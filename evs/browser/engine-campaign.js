@@ -63,7 +63,9 @@ api={
  // The newest first. Elendil was High King of both realms and needed no asking (The Silmarillion), so Arnor is at war from
  // the first day since v2 (Angus, 28 December 2026). Mordor's allies are not: it has to call them in.
  openings:[
-  {id:"la3429-v2",data:"la3429/opening.json",atWar:[["Arnor","Mordor"]],label:"March 3429, before the attack on Minas Ithil"},
+  // v3 has Barad-dûr where the map marks it, beside Mount Doom, and no longer 190 miles further east.
+  {id:"la3429-v3",data:"la3429/opening_v3.json",atWar:[["Arnor","Mordor"]],label:"March 3429, before the attack on Minas Ithil"},
+  {id:"la3429-v2",data:"la3429/opening.json",atWar:[["Arnor","Mordor"]],label:"March 3429, with Barad-dûr too far east"},
   {id:"la3429-v1",data:"la3429/opening.json",label:"March 3429, with Arnor not yet at war"}],
  ending:{
   enemy:"Mordor",tower:"home-28",kingdoms:["Gondor","Arnor"],elves:["Lindon","Imladris","Lórinand","Greenwood"],words:{enemy:"Sauron",west:"the west"},
