@@ -58,5 +58,5 @@ function build(){
  })};
 }
 const text=()=>JSON.stringify(build(),null,1)+"\n";
-module.exports={build,text,FILE,size};
+module.exports={build,text,FILE,size,list1693,spread,LEGION,ENGINES};
 if(require.main===module){fs.writeFileSync(FILE,text());for(const r of build().peoples)console.log(r.people,JSON.stringify(r.troops??r.as1693),JSON.stringify(r.engines??""),(r.heroes??[]).map(h=>h.name).join(", "))}

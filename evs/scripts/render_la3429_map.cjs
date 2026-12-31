@@ -1,8 +1,8 @@
 "use strict";
 // Draws the draft 3429 political map as a PNG. Needs Playwright with Chromium.
-//   node evs/scripts/render_la3429_map.cjs <west|all> out.png [harondor="Harondor Men"]
-const fs=require("node:fs"),L=require("./la3429_map.cjs"),{chromium}=require("playwright");
-const [view,out,...rest]=process.argv.slice(2),picks=Object.fromEntries(rest.map(x=>x.split("=")));
+//   node evs/scripts/render_la3429_map.cjs <west|all> out.png [harondor="Harondor Men"] [map=ta1409]
+const fs=require("node:fs"),{chromium}=require("playwright");
+const [view,out,...rest]=process.argv.slice(2),picks=Object.fromEntries(rest.map(x=>x.split("="))),L=require("./"+(picks.map??"la3429")+"_map.cjs"),D=L.DRAWING;delete picks.map;
 const VIEWS={west:{q:[3,180],row:[8,122],k:5.2,f:1},all:{q:[0,226],row:[2,149],k:4.1,f:1}},V=VIEWS[view];if(!V||!out)throw Error("Usage: west|all out.png");
 const data=JSON.parse(fs.readFileSync(L.FILE,"utf8")),map=L.read("v63a_recovered_map.json"),hydro=L.read("v63a_recovered_hydrography.json"),SQ=Math.sqrt(3),k=V.k;
 const X=q=>(q-V.q[0])*1.5*k,Y=row=>(row-V.row[0])*SQ*k,W=Math.round(X(V.q[1])),H=Math.round(Y(V.row[1])),LEG=150,hs=L.hexes(data,picks),at=new Map(hs.map(h=>[h.q+","+h.r,h])),info=new Map(data.regions.map(r=>[r.id,r]));
@@ -18,7 +18,7 @@ for(const h of hs){const x=X(h.q),y=Y(h.r+h.q/2);if(!inside(x,y))continue;const 
 const named=new Set(["Lune","Baranduin","Mitheithel","Bruinen","Gwathló","Glanduin","Isen","Limlight","Celebrant","Anduin","Entwash","Celduin","Poros","Harnen","Carnen","Gladden River"]);
 const rivers=hydro.rivers.filter(r=>named.has(r[0])).map(r=>"M"+r[2].map(([x,y])=>f(X(x/1.5))+" "+f(Y(y/SQ))).join("L")).join("");
 // [text, column, row, size, kind] kind: r realm, n neutral people, p place
-const LABELS=[["LINDON",16,30,25,"r"],["ARNOR",61,27,40,"r"],["IMLADRIS",92,46.3,13,"r"],["GREENWOOD",124,31,25,"r"],["LÓRINAND",125,48.6,21,"r"],["LÓRINAND",100.5,57.7,11,"r"],["KHAZAD-DÛM",92.5,50,13,"r"],["CALENARDHON",97,71,15,"n"],["GONDOR",99,91,27,"r"],["ITHILIEN",123.4,90.5,11,"n"],["Harondor Men",116,107,17,"n"],["MORDOR",150,85.5,36,"r"],
+const LABELS=D?D.labels(view):[["LINDON",16,30,25,"r"],["ARNOR",61,27,40,"r"],["IMLADRIS",92,46.3,13,"r"],["GREENWOOD",124,31,25,"r"],["LÓRINAND",125,48.6,21,"r"],["LÓRINAND",100.5,57.7,11,"r"],["KHAZAD-DÛM",92.5,50,13,"r"],["CALENARDHON",97,71,15,"n"],["GONDOR",99,91,27,"r"],["ITHILIEN",123.4,90.5,11,"n"],["Harondor Men",116,107,17,"n"],["MORDOR",150,85.5,36,"r"],
  ["MOUNTAIN ORCS",122,16,15,"r"],["Mountain",101,28.5,13,"r"],["Orcs",101,30.8,13,"r"],["Blue Mts",23,17.5,13,"n"],["Dwarves",23,19.8,13,"n"],["Eryn Vorn",37,62.5,12,"n"],["Dunlendings",73.5,54.6,13,"n"],["(old Eregion)",74,51.8,11,"n"],["Dunlendings",66,65,16,"n"],["Hill-men",82,18.6,14,"n"],["Drúedain",59.5,80.6,17,"n"],["Men of the Mountains",91.5,80.5,13,"n"],["Men of",105.5,34,12,"n"],["the Vales",105.5,36.2,12,"n"],["Men of",104.5,46.3,12,"n"],["the Vales",104.5,48.5,12,"n"],
  ["Fangorn",90.5,63.8,12,"n"],["Entwives",127,63.5,17,"n"],["Northmen",147,33.5,20,"n"],["Northmen",146,69.5,17,"n"],["Iron Hills Dwarves",154,26.6,12,"n"],["Longbeards",140,21.9,11,"n"],["Dorwinion",157,53,18,"n"],["Forodwaith",85,10.8,18,"n"],
  ["NEAR HARAD",146,113,24,"r"],["RHÛN",view==="all"?198:174.8,view==="all"?48:34,view==="all"?40:17,"r"],
@@ -33,8 +33,8 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H+LEG}
 <rect width="100%" height="100%" fill="#f7f3e8"/><g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="#cfdde6"/>${Object.entries(fill).map(([n,p])=>`<path d="${p.join("")}" fill="${data.peoples[n].colour}" stroke="${data.peoples[n].colour}" stroke-width=".7"/>`).join("")}
 <path d="${hatch.join("")}" fill="url(#h)"/><path d="${marks.join("")}" fill="none" stroke="#1b1b1b" stroke-opacity=".3" stroke-width=".9"/><path d="${rivers}" fill="none" stroke="#3b78b5" stroke-width="1.6" stroke-opacity=".85"/>
 <path d="${edges.same.join("")}" stroke="#5c6f7c" stroke-width="1" fill="none"/><path d="${edges.reading.join("")}" stroke="#fff" stroke-width="2" stroke-dasharray="3 2.4" fill="none"/><path d="${edges.source.join("")}" stroke="#111" stroke-width="3" stroke-linecap="round" fill="none"/>${text}</g>
-<g class="l"><text x="16" y="${H+34}" class="t">The political map in March S.A. 3429 (draft)</text>
-${sw(16,by("free"))}<text x="16" y="${H+102}">Peoples who fought Sauron</text>${sw(c2,by("sauron"))}<text x="${c2}" y="${H+102}">Sauron and his side</text>${sw(c3,by("neutral"))}<text x="${c3}" y="${H+102}">Everyone else</text>
+<g class="l"><text x="16" y="${H+34}" class="t">${D?.title??"The political map in March S.A. 3429 (draft)"}</text>
+${sw(16,by("free"))}<text x="16" y="${H+102}">${D?.legend[0]??"Peoples who fought Sauron"}</text>${sw(c2,by("sauron"))}<text x="${c2}" y="${H+102}">${D?.legend[1]??"Sauron and his side"}</text>${sw(c3,by("neutral"))}<text x="${c3}" y="${H+102}">${D?.legend[2]??"Everyone else"}</text>
 <path d="M16 ${H+127}h40" stroke="#111" stroke-width="3.4"/><text x="64" y="${H+133}">Border from a text</text><path d="M${c2} ${H+127}h40" stroke="#777" stroke-width="3" stroke-dasharray="5 4"/><text x="${c2+48}" y="${H+133}">My reading (white)</text><rect x="${c3}" y="${H+115}" width="40" height="22" fill="#6f9fd8"/><rect x="${c3}" y="${H+115}" width="40" height="22" fill="url(#h)"/><text x="${c3+48}" y="${H+133}">Striped: few people live there</text></g></svg>`;
 const css=`body{margin:0}text{font-family:"Liberation Serif",serif}.r{font-weight:bold;fill:#fff;stroke:#14181c;stroke-width:3.6px;paint-order:stroke;text-anchor:middle;letter-spacing:.06em}.n{font-weight:bold;fill:#1d1a14;stroke:#fffdf4;stroke-width:3.2px;paint-order:stroke;text-anchor:middle}.p{font:12.5px "Liberation Sans",sans-serif;fill:#111;stroke:#fff;stroke-width:2.8px;paint-order:stroke}.l text{font-size:19px;fill:#222}.l .t{font-size:27px;font-weight:bold}`;
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:W,height:H+LEG},deviceScaleFactor:2});await p.setContent(`<style>${css}</style>${svg}`);await p.screenshot({path:out});await b.close();console.log(out,W,H+LEG)})();
