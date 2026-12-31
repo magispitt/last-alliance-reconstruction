@@ -266,6 +266,16 @@ function alike(s){
  return [...by.values()].filter(a=>a.length>1)
 }
 const spare=s=>sum(alike(s),a=>a.length-1);
+// New soldiers take the places of the dead and missing (trial, 2026-12-28; strategic_campaign.cjs says how many). The
+// cohort grows by them and remembers how many joined it, so that its opening strength stays known.
+const opened=c=>c.quantity-(c.raised??0);
+function raise(s,e){
+ let t=begin(s,e,"raise");ok(Array.isArray(e.moves)&&e.moves.length&&new Set(e.moves.map(m=>m.cohortId)).size===e.moves.length&&txt(e.evidence),"explicit new soldiers required");
+ for(let [i,m] of e.moves.entries()){const at=t.cohorts.findIndex(c=>c.id===m.cohortId),c=t.cohorts[at];ok(c?.domain==="personnel"&&c.kind==="ordinary"&&!c.conditional&&pos(m.quantity)&&txt(m.place)&&serving(t,c.id)+m.quantity<=opened(c),"new soldiers can only fill places the dead and missing left");
+  t.cohorts[at]={...c,quantity:c.quantity+m.quantity,raised:(c.raised??0)+m.quantity};add(t,{id:key(e.id,i),cohortId:c.id,owner:c.faction,custodian:c.faction,status:"ready",quantity:m.quantity,origin:e.id,place:m.place,raised:true})}
+ return finish(t)
+}
+const LOST=["dead","missing"],serving=(s,id)=>sum(s.lots.filter(l=>l.cohortId===id&&!LOST.includes(l.status)),l=>l.quantity);
 function tidy(s,e){
  let t=begin(s,e,"tidy");for(const [first,...rest] of alike({...t,events:s.events}))for(const l of rest){first.quantity+=l.quantity;l.quantity=0}
  t.plans=t.plans.filter(p=>p.status==="pending");return finish(t)
@@ -287,6 +297,6 @@ function packageLots(s,e){
   debit(t,l,m.quantity);let n={...l,id:key(e.id,i),quantity:m.quantity,origin:e.id};apply(n);add(t,n);
  }return finish(t)
 }
-function apply(s,ledger,refs,kind,e){switch(kind){case "tidy":return tidy(s,e);case "package":return packageLots(s,e);case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
+function apply(s,ledger,refs,kind,e){switch(kind){case "tidy":return tidy(s,e);case "raise":return raise(s,e);case "package":return packageLots(s,e);case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
 function replay(ledger,refs,document){let s=create(ledger,document.genesis);for(let event of document.events)s=apply(s,ledger,refs,event.kind,event.input);ok(same(s,document),"campaign snapshot/journal mismatch");return s}
 module.exports={spare,lightly,create,validate,partition,place,surrender,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort,validateRosterRoles};

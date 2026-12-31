@@ -16,7 +16,7 @@ const edgeKey=(a,b)=>a<b?a+"|"+b:b+"|"+a;
 function graph(s){
  const ix=new Map(s.hexes.map(h=>[h.id,h])),blocked=new Set(s.blocked.map(([a,b])=>edgeKey(a,b))),roads=new Set(s.roads.map(([a,b])=>edgeKey(a,b)));
  const nbrs=id=>{const h=ix.get(id);return DELTAS.map(([dq,dr])=>ix.get(S.hexId(h.q+dq,h.r+dr))).filter(Boolean)};
- const cost=(a,b)=>{const k=edgeKey(a.id,b.id);if(blocked.has(k)||s.rules.terrainCost[a.terrain]==null||s.rules.terrainCost[b.terrain]==null)return null;return roads.has(k)?s.rules.roadCost:s.rules.terrainCost[b.terrain]};
+ const cost=(a,b)=>{const k=edgeKey(a.id,b.id);if(blocked.has(k)||s.rules.terrainCost[a.terrain]==null||s.rules.terrainCost[b.terrain]==null)return null;return (roads.has(k)?s.rules.roadCost:s.rules.terrainCost[b.terrain])+S.ferry(s,a.id,b.id)};
  return {ix,nbrs,cost};
 }
 // Dijkstra with an extra per-edge penalty (for diverse alternatives) and an optional price for
