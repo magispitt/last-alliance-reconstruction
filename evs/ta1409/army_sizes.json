@@ -90,12 +90,12 @@
   {
    "people": "Northmen of Rhovanion",
    "soldiers": {
-    "low": 2447,
-    "middle": 2447,
-    "high": 2447
+    "low": 5335,
+    "middle": 5335,
+    "high": 5335
    },
-   "mark": "derived",
-   "reason": "0.81% of the Men on its land, as in both older wars"
+   "mark": "guess",
+   "reason": "0.81% of everybody on its land. The register counts half of them with Dorwinion and Mordor, who hold none of it in 1409"
   },
   {
    "people": "Men of Núrn",

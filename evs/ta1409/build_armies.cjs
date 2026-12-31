@@ -17,8 +17,9 @@ const LEFT={
 function sizes(){
  const p=peopled(),region=id=>p.regions.find(r=>r.id===id),rows=[],of=name=>p.regions.filter(r=>r.people===name),three=f=>Object.fromEntries(KEYS.map((k,i)=>[k,Math.round(f(k,i))])),add=(people,f,mark,reason,more={})=>rows.push({people,soldiers:three(f),...more,mark,reason});
  const men=name=>k=>sum(of(name),r=>{const all=sum(Object.values(r.level3429)),not=sum(NOT_MEN,g=>r.level3429[g]??0);return r.scenarioValues[k].residents*(1-not/all)}),orcs=k=>r=>r.scenarioValues[k].residents;
- for(const name of ["Arthedain","Cardolan","Rhudaur","Gondor","Dunlendings","Men of Eryn Vorn","Drúedain","Men of the Vales of Anduin","Northmen of Rhovanion"])add(name,k=>men(name)(k)*MEN,"derived","0.81% of the Men on its land, as in both older wars");
+ for(const name of ["Arthedain","Cardolan","Rhudaur","Gondor","Dunlendings","Men of Eryn Vorn","Drúedain","Men of the Vales of Anduin"])add(name,k=>men(name)(k)*MEN,"derived","0.81% of the Men on its land, as in both older wars");
  // Nothing of the register tells who tilled Núrn after Sauron, so everybody there counts.
+ add("Northmen of Rhovanion",k=>sum(of("Northmen of Rhovanion"),orcs(k))*MEN,"guess","0.81% of everybody on its land. The register counts half of them with Dorwinion and Mordor, who hold none of it in 1409");
  add("Men of Núrn",k=>region("nurn").scenarioValues[k].residents*MEN,"guess","0.81% of everybody on its land");
  const angmar=of("Angmar"),hill=region("angmar");
  add("Angmar",k=>sum(angmar,orcs(k))*ORCS,"guess","4.36% of its people, the share of the Habsburg military frontier that both older wars use for Orcs: a land settled to make war. Men of the lowland and Orcs of the mountains alike",{of:{men:three(k=>orcs(k)(hill)*ORCS),orcs:three(k=>sum(angmar.filter(r=>r!==hill),orcs(k))*ORCS)}});

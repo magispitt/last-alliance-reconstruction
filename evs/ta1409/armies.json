@@ -357,13 +357,13 @@
   {
    "people": "Northmen of Rhovanion",
    "troops": {
-    "husc": 107,
-    "huscshield": 45,
-    "huscbow": 76,
-    "milbow": 425,
-    "mil": 942,
-    "rider": 793,
-    "out": 59
+    "husc": 234,
+    "huscshield": 98,
+    "huscbow": 166,
+    "milbow": 927,
+    "mil": 2053,
+    "rider": 1729,
+    "out": 128
    },
    "mark": "guess",
    "reason": "The 1693 list of Northmen at the new size"

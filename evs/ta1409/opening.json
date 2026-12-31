@@ -2178,13 +2178,13 @@
    "owner": "Northmen of Rhovanion",
    "hex": "146,-1",
    "troops": {
-    "husc": 34,
-    "huscshield": 14,
-    "huscbow": 24,
-    "milbow": 136,
-    "mil": 301,
-    "rider": 253,
-    "out": 19
+    "husc": 75,
+    "huscshield": 31,
+    "huscbow": 53,
+    "milbow": 296,
+    "mil": 655,
+    "rider": 552,
+    "out": 41
    }
   },
   {
@@ -2192,13 +2192,13 @@
    "owner": "Northmen of Rhovanion",
    "hex": "155,-38",
    "troops": {
-    "husc": 27,
-    "huscshield": 11,
-    "huscbow": 19,
-    "milbow": 107,
-    "mil": 237,
-    "rider": 200,
-    "out": 15
+    "husc": 59,
+    "huscshield": 25,
+    "huscbow": 42,
+    "milbow": 233,
+    "mil": 517,
+    "rider": 436,
+    "out": 32
    }
   },
   {
@@ -2206,13 +2206,13 @@
    "owner": "Northmen of Rhovanion",
    "hex": "131,9",
    "troops": {
-    "husc": 26,
-    "huscshield": 11,
-    "huscbow": 19,
-    "milbow": 105,
-    "mil": 234,
-    "rider": 197,
-    "out": 15
+    "husc": 58,
+    "huscshield": 24,
+    "huscbow": 41,
+    "milbow": 230,
+    "mil": 510,
+    "rider": 429,
+    "out": 32
    }
   },
   {
@@ -2220,13 +2220,13 @@
    "owner": "Northmen of Rhovanion",
    "hex": "137,-41",
    "troops": {
-    "husc": 9,
-    "huscshield": 4,
-    "huscbow": 6,
-    "milbow": 35,
-    "mil": 78,
-    "rider": 66,
-    "out": 5
+    "husc": 19,
+    "huscshield": 8,
+    "huscbow": 14,
+    "milbow": 77,
+    "mil": 170,
+    "rider": 143,
+    "out": 11
    }
   },
   {
@@ -2234,13 +2234,13 @@
    "owner": "Northmen of Rhovanion",
    "hex": "119,1",
    "troops": {
-    "husc": 4,
-    "huscshield": 2,
-    "huscbow": 3,
-    "milbow": 15,
-    "mil": 32,
-    "rider": 27,
-    "out": 2
+    "husc": 8,
+    "huscshield": 3,
+    "huscbow": 6,
+    "milbow": 32,
+    "mil": 70,
+    "rider": 59,
+    "out": 4
    }
   },
   {
@@ -2248,13 +2248,13 @@
    "owner": "Northmen of Rhovanion",
    "hex": "152,-45",
    "troops": {
-    "husc": 3,
-    "huscshield": 1,
-    "huscbow": 2,
-    "milbow": 11,
-    "mil": 24,
-    "rider": 20,
-    "out": 1
+    "husc": 6,
+    "huscshield": 3,
+    "huscbow": 4,
+    "milbow": 23,
+    "mil": 52,
+    "rider": 44,
+    "out": 3
    }
   },
   {
@@ -2262,13 +2262,13 @@
    "owner": "Northmen of Rhovanion",
    "hex": "136,-16",
    "troops": {
-    "husc": 2,
-    "huscshield": 1,
-    "huscbow": 2,
-    "milbow": 9,
-    "mil": 20,
-    "rider": 17,
-    "out": 1
+    "husc": 5,
+    "huscshield": 2,
+    "huscbow": 3,
+    "milbow": 20,
+    "mil": 44,
+    "rider": 37,
+    "out": 3
    }
   },
   {
@@ -2276,13 +2276,13 @@
    "owner": "Northmen of Rhovanion",
    "hex": "163,-57",
    "troops": {
-    "husc": 2,
-    "huscshield": 1,
-    "huscbow": 1,
-    "milbow": 7,
-    "mil": 16,
-    "rider": 13,
-    "out": 1
+    "husc": 4,
+    "huscshield": 2,
+    "huscbow": 3,
+    "milbow": 16,
+    "mil": 35,
+    "rider": 29,
+    "out": 2
    }
   },
   {
