@@ -1760,6 +1760,25 @@ api={POLICY,LOSS,REACH,NEAR,RIVERS,ways};
 
 return api;
 })();
+globalThis.EVSModules["short_rations.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// Short rations behind the walls (trial, 2026-12-31; off unless ordered, for every people). A garrison that has been shut
+// in for a whole month goes on half rations, so the rest of its food lasts twice as long, and the hunger puts part of it
+// out of action until it is fed in full again. Boats that get through (boats.cjs) bring full rations.
+//  When and how much: at Przemysl the first general cut came on 1 December 1914, 25 days after the siege began, and food
+//  for three months lasted four and a half. At Kut rations for 60 days lasted 147, with horses and the town's grain.
+//  Caesar on Alesia: "scarcely thirty days' corn", but a little longer "by a sparing distribution" (Gallic War 7.71).
+//  Half is a round middle of those, 1.5 to 2.45 times as long; horses are not eaten here.
+//  LOSS: of 1,000 fit soldiers with nothing to eat, 140 a month fall out, so 70 on half rations. At Przemysl a fifth had
+//  fallen out by the start of March, three months after the cut (72 in 1,000 a month), and 28,000 of 107,000 were invalids
+//  at the surrender on 22 March (78). Nobody dies of it here.
+const POLICY="short-rations-2026-12-31",AFTER=1,SHARE=500,LOSS=140;
+api={POLICY,AFTER,SHARE,LOSS};
+
+return api;
+})();
 globalThis.EVSModules["economic_allocation_p02e.cjs"] = (function(){
 "use strict";
 let api;
@@ -1857,7 +1876,7 @@ globalThis.EVSModules["strategic_campaign.cjs"] = (function(){
 let api;
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"],Rivers=globalThis.EVSModules["great_rivers.cjs"],Raise=globalThis.EVSModules["replacements.cjs"],Winter=globalThis.EVSModules["winter.cjs"],Camps=globalThis.EVSModules["camp_sickness.cjs"],Boats=globalThis.EVSModules["boats.cjs"];
+const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"],Rivers=globalThis.EVSModules["great_rivers.cjs"],Raise=globalThis.EVSModules["replacements.cjs"],Winter=globalThis.EVSModules["winter.cjs"],Camps=globalThis.EVSModules["camp_sickness.cjs"],Boats=globalThis.EVSModules["boats.cjs"],Short=globalThis.EVSModules["short_rations.cjs"];
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 // Gameplay parameter (owner choice, 2026-12): each day marched without food costs this many times the readiness an
@@ -2024,6 +2043,7 @@ function validate(s){
  ok(s.replacements===undefined||pos(s.replacements.permille)&&s.replacements.permille<=1000&&nat(s.replacements.raised),"invalid settings for new soldiers");
  ok(s.camps===undefined||["sick","dead","crowd"].every(k=>pos(s.camps[k]))&&s.camps.sick<=1000&&s.camps.dead<=1000,"invalid camp settings");
  ok(s.winter===undefined||pos(s.winter.days)&&pos(s.winter.full)&&s.winter.days<=s.winter.full&&s.winter.full<=30&&s.rules.movement===(Winter.winter(calendar(s))?s.winter.days:s.winter.full),"invalid winter settings");
+ ok(s.rations===undefined||pos(s.rations.share)&&s.rations.share<=1000&&pos(s.rations.loss)&&s.rations.loss<=1000,"invalid settings for short rations");
  ok(s.boats===undefined||pos(s.boats.loss)&&s.boats.loss<=1000&&Array.isArray(s.boats.ways),"invalid settings for food by boat");
  ok(s.rivers===undefined||pos(s.rivers.days)&&Array.isArray(s.rivers.edges),"invalid river settings");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
@@ -2179,6 +2199,8 @@ function boatLoads(s,stockOf){
    const have=left.get(p.id)??Math.max(0,spareFood(s,p,null,stockOf(p.id))-lotDemand(s,siteLots(s,p.id))*days),take=Math.min(have,Math.ceil(gap*1e5/keep)),got=Math.min(gap,Math.floor(take*keep/1e5));if(got<=0)continue;
    left.set(p.id,have-take);gap-=got;out.push({site:d.id,from:p.id,take,got})}}
  return out}
+// The share of its rations, in thousandths, that a shut-in garrison eats this month (short_rations.cjs).
+function rationShare(s,site){const z=s.rations&&s.sieges.find(z=>z.site===site&&z.status==="active");return z&&z.months>=Short.AFTER&&!boatSources(s,site).length?s.rations.share:1000}
 // The armies in crowded camps (camp_sickness.cjs): they stood still all month, away from a town of their side.
 function camped(s){const towns=new Map(s.sites.filter(d=>d.fort>0||d.production>0).map(d=>[d.hex,d.owner]));
  const at=new Map(),people=g=>sum(groupLots(s,g.id).filter(l=>["ready","regrouping","wounded"].includes(l.status)&&C(s,l.cohortId).domain==="personnel"),l=>l.quantity);
@@ -2456,6 +2478,11 @@ function applyOrder(s,ledger,refs,e){
   live();ok(e.policy===Rivers.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"great rivers need the policy, on or off, and the owner's decision");
   if(e.enabled){ok(Array.isArray(e.edges)&&e.edges.length&&e.edges.every(x=>Array.isArray(x)&&x.length===2&&H(t,x[0])&&H(t,x[1])&&dist(H(t,x[0]),H(t,x[1]))===1),"great rivers need the steps that cross them");t.rivers={days:Rivers.DAYS,edges:cp(e.edges)}}else delete t.rivers;break
  }
+ // Trial (2026-12-31), absent = off: shut-in garrisons go on half rations after a month.
+ case "short-rations":{
+  live();ok(e.policy===Short.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"short rations need the policy, on or off, and the owner's decision");
+  if(e.enabled)t.rations={share:Short.SHARE,loss:Short.LOSS};else delete t.rations;break
+ }
  // Trial (2026-12-31), absent = off: besieged ports are fed by boat.
  case "food-by-boat":{
   live();ok(e.policy===Boats.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"food by boat needs the policy, on or off, and the owner's decision");
@@ -2660,7 +2687,7 @@ function applyOrder(s,ledger,refs,e){
    if(moves.length){event("raise",{moves,evidence:"New soldiers for the dead and missing"});t.replacements.raised+=sum(moves,m=>m.quantity)}
   }
   let attrition=[];
-  function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
+  function losses(ls,ratio,permille=t.rules.attritionPermille){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*permille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
   const crowded=t.camps?camped(t):[],able=id=>groupLots(t,id).filter(l=>l.status==="ready"&&C(t,l.cohortId).domain==="personnel"&&!["administrative","hero","magic"].includes(C(t,l.cohortId).kind)&&!Camps.HARDY.includes(C(t,l.cohortId).faction));
   // With the hunger rule every kind of soldier in the army loses its share, and nobody named is lost for good.
   function starved(ls,share){for(const domain of ["personnel","creature"]){const a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),all=Math.floor(sum(a,l=>l.quantity)*share),part=a.map(l=>Math.floor(l.quantity*share));let left=all-sum(part,x=>x);
@@ -2669,16 +2696,17 @@ function applyOrder(s,ledger,refs,e){
   for(const x of boatLoads(t,id=>D(t,id).stock)){D(t,x.from).stock-=x.take;D(t,x.site).stock+=x.got;t.food.consumed+=x.take-x.got}
   // Existing garrison/active reserves consume food too. Inactive population
   // is not a military ration charge. Site upkeep precedes automatic group draw.
-  for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,deficit=consume(d,need);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio)}
+  for(let d of t.sites){let ls=siteLots(t,d.id),need=lotDemand(t,ls)*t.rules.monthDays,eat=Math.ceil(need*rationShare(t,d.id)/1000),deficit=need-eat+consume(d,eat);d.lastSupply={need,deficit,ratio:need?deficit/need:0};losses(ls,d.lastSupply.ratio,t.rations&&besieged(t,d.id)?t.rations.loss:undefined)}
   for(let g of t.groups){let need=demand(t,g)*(t.rules.monthDays-g.marchDays),d=t.sites.find(d=>d.hex===g.hex&&friendly(t,g.owner,d.owner)&&(!besieged(t,d.id)||g.owner===d.owner||siegeAt(t,d.hex).groups?.includes(g.id)&&hostile(t,g.owner,siegeAt(t,d.hex).attacker))&&(!contacts(t).some(c=>c.hex===g.hex)||besieged(t,d.id)));
-   const start=g.stock;if(d){let n=Math.min(Math.max(0,need-g.stock),spareFood(t,d,g));d.stock-=n;g.stock+=n}
+   const shut=!!d&&besieged(t,d.id),eat=shut?Math.ceil(need*rationShare(t,d.id)/1000):need; // on short rations it eats less than it needs
+   const start=g.stock;if(d){let n=Math.min(Math.max(0,eat-g.stock),spareFood(t,d,g));d.stock-=n;g.stock+=n}
    // A train feeds the month's rations directly, so the army's carried food stays in reserve for later marches.
    if(t.trains&&trainsReach(t,g)){let r=trainDraw(t,g,need-(g.stock-start),id=>D(t,id).stock,(id,n)=>{D(t,id).stock-=n});g.stock+=r.got;t.food.consumed+=r.lost;if(r.lost)t.trains.consumedByTrainsSP+=r.lost}
-   let deficit=consume(g,need)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
+   let deficit=need-eat+consume(g,eat)+g.shortage,den=Math.max(1,need+g.shortage);g.lastSupply={need,deficit,ratio:Math.min(1,deficit/den)};
    // Provisional nonfatal loss of readiness; one rounding per group/domain,
    // distributed deterministically across eligible lots (not per tiny lot).
    const marched=HUNGRY_MARCH_EXTRA*(g.hungry??0)/t.rules.monthDays;
-   if(t.hunger&&!(d&&besieged(t,d.id)))starved(groupLots(t,g.id),Math.min(1,(g.lastSupply.ratio*t.hunger.permille+marched*t.rules.attritionPermille)/1000));else losses(groupLots(t,g.id),g.lastSupply.ratio+marched);
+   if(shut&&t.rations)losses(groupLots(t,g.id),g.lastSupply.ratio,t.rations.loss);else if(t.hunger&&!shut)starved(groupLots(t,g.id),Math.min(1,(g.lastSupply.ratio*t.hunger.permille+marched*t.rules.attritionPermille)/1000));else losses(groupLots(t,g.id),g.lastSupply.ratio+marched);
    g.spent=0;g.marchDays=0;g.shortage=0;delete g.clock;delete g.hungry
   }
   // What hunger took from an army this month counts towards its sick, so nobody is lost to both.
@@ -2755,7 +2783,7 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={boatSources,boatLoads,ferry,recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,garrisonFood,spareFood,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={rationShare,boatSources,boatLoads,ferry,recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,garrisonFood,spareFood,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
