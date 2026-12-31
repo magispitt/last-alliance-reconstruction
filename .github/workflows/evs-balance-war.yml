@@ -45,7 +45,7 @@ jobs:
           # The garrison change for fortresses (draft PR 240), a whole version again.
           if [ "$v" = forts ]; then git fetch -q --depth 1 origin 4d6ce3aa5b5caf89c627ba198b70f936bccae633; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
-            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
+            node --max-old-space-size=$((13000/$(echo "${wars#*:}" | tr ',' ' ' | wc -w))) evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
           done; wait
           left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s$v/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s$v/log.txt | cut -c1-300; done
           echo "left=$left" >> "$GITHUB_OUTPUT"
@@ -98,7 +98,7 @@ jobs:
           # The garrison change for fortresses (draft PR 240), a whole version again.
           if [ "$v" = forts ]; then git fetch -q --depth 1 origin 4d6ce3aa5b5caf89c627ba198b70f936bccae633; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
-            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
+            node --max-old-space-size=$((13000/$(echo "${wars#*:}" | tr ',' ' ' | wc -w))) evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
           done; wait
           left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s$v/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s$v/log.txt | cut -c1-300; done
           echo "left=$left" >> "$GITHUB_OUTPUT"
@@ -151,7 +151,7 @@ jobs:
           # The garrison change for fortresses (draft PR 240), a whole version again.
           if [ "$v" = forts ]; then git fetch -q --depth 1 origin 4d6ce3aa5b5caf89c627ba198b70f936bccae633; git worktree add -q --detach "$RUNNER_TEMP/engine" FETCH_HEAD; export BR="$RUNNER_TEMP/engine/evs/browser"; fi; v=${v:+-$v}
           for s in $(echo "${wars#*:}" | tr ',' ' '); do
-            node --max-old-space-size=6500 evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
+            node --max-old-space-size=$((13000/$(echo "${wars#*:}" | tr ',' ' ' | wc -w))) evs/benchmarks/balance_war.cjs $start $s out/$start-$s$v 320 ${{ inputs.last }} &
           done; wait
           left=0; for s in $(echo "${wars#*:}" | tr ',' ' '); do [ -f out/$start-$s$v/done.json ] || left=$((left+1)); tail -n 2 out/$start-$s$v/log.txt | cut -c1-300; done
           echo "left=$left" >> "$GITHUB_OUTPUT"

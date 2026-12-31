@@ -1,1 +1,1 @@
-{"last_month": 102, "parallel": 5, "jobs": ["3429:1,2+three", "3429:1,2+none3", "1693:1,2+three", "1693:1,2+none3", "3429:3,4+three", "3429:3,4+none3", "1693:3,4+three", "1693:3,4+none3", "3429:5+three", "3429:5+none3", "1693:5+three", "1693:5+none3"]}
+{"last_month": 102, "parallel": 8, "jobs": ["3429:6+three", "3429:6+none3", "3429:7+three", "3429:7+none3", "3429:8+three", "3429:8+none3", "3429:9+three", "3429:9+none3", "3429:10+three", "3429:10+none3"]}
