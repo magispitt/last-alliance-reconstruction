@@ -25,12 +25,12 @@ const PASSAGE=[
  ["Lórinand","Men of the Vales of Anduin","reading","As in 3429"],["Men of the Vales of Anduin","Lórinand","reading","As in 3429"]
 ];
 const SEATS={
- Arthedain:{men:{"amon-sul":3000},heroes:{"amon-sul":["Arveleg I"],fornost:["Araphor"]}},Cardolan:{heroes:{"tyrn-gorthad":["The Prince of Cardolan"]}},Angmar:{heroes:{"carn-dum":["The Witch-king of Angmar"]}},
+ Arthedain:{men:{"amon-sul":3000},heroes:{"amon-sul":["Arveleg I"],fornost:["Araphor"]}},Cardolan:{heroes:{"tyrn-gorthad":["The Prince of Cardolan"]}},Angmar:{men:{"ar-88,-24":13500,"carn-dum":2000},heroes:{"carn-dum":["The Witch-king of Angmar"]}},
  Lindon:{heroes:{"home-20":["Círdan"]}},Imladris:{heroes:{rivendell:["Elrond","Glorfindel"]}},Gondor:{heroes:{osgiliath:["Valacar","Eldacar"]}}
 };
 const WAR={dir:__dirname,people:"TA1409",assumption:"The war of Angmar and Arnor, March T.A. 1409: land, people, towns and armies worked out in evs/ta1409; every people is fully mustered at home. Tolkien gives no army sizes",start:{year:1409,month:3,era:"T.A."},
  land:{map:"v63a_recovered_map.json",regions:"ta1409_political_map.json"},relations:RELATIONS,goodwill:GOODWILL,passage:PASSAGE,seats:SEATS,
- placement:"By the food of each town's land, as in 1693 (derived). Amon Sûl holds 3,000 instead of the 480 its share gives: a guess, for the frontier the two kingdoms \"held in force\"; its land feeds 5,000. The king of Arthedain is there because he was slain there in 1409"};
+ placement:"By the food of each town's land, as in 1693 (derived). Amon Sûl holds 3,000 instead of the 480 its share gives: a guess, for the frontier the two kingdoms \"held in force\"; its land feeds 5,000. The great host of 1409 already stands on the side of Arnor: 13,500 on the western slopes of the mountains and 2,000 at Carn Dûm, about what their land feeds, instead of 7,869 there and two thirds at Gundabad and beyond (a guess; Appendix B: \"The Witch-king of Angmar invades Arnor\"). The king of Arthedain is at Amon Sûl because he was slain there in 1409"};
 const text=()=>O.text(WAR),build=()=>O.build(WAR);
 module.exports={build,text,FILE};
 if(require.main===module)fs.writeFileSync(FILE,text());
