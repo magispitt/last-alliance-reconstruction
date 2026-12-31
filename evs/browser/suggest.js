@@ -965,7 +965,7 @@ function build(w,faction,names,planning=false){
   for(const a of all){const h=goalOf(a);if(h&&!BAND.test(a.id)&&!homes.some(d=>d.hex===h))want(h,"an army is on its way there")}
   for(const f of known)if(f.age>md&&(own.some(d=>near(d.hex,f.hex)<=POLICY.raidHexes)||all.some(a=>near(a.hex,f.hex)<=POLICY.raidHexes)))want(f.hex,f.owner+"'s force there, "+people(f.people)+", was last seen "+f.age+" days ago");
   const theirs=s.sites.filter(d=>rel(s,faction,d.owner)==="hostile"&&((d.production??0)>0||d.fort>0));
-  for(const d of own){const x=theirs.map(e=>({e,far:near(e.hex,d.hex)})).filter(x=>x.far<=POLICY.raidHexes).sort((a,b)=>a.far-b.far||a.e.id.localeCompare(b.e.id))[0];if(x)want(x.e.hex,"the enemy could come from there against "+names.place(d.hex))}
+  for(const d of own){const x=theirs.map(e=>({e,far:near(e.hex,d.hex)})).filter(x=>x.far<=POLICY.raidHexes).sort((a,b)=>a.far-b.far||a.e.id.localeCompare(b.e.id))[0];if(x&&![...ask.keys(),...all.filter(a=>/-scout-/.test(a.id)).map(at)].some(h=>near(h,x.e.hex)<=2*sight))want(x.e.hex,"the enemy could come from there against "+names.place(d.hex))}
   const eyes=[...all.filter(a=>!scouts.includes(a)).flatMap(a=>/-scout-/.test(a.id)&&a.op?[at(a)]:[a.hex])],open=[...ask].filter(([h])=>!eyes.some(e=>near(e,h)<=sight));
   for(const a of scouts){const i=open.findIndex(([h])=>near(a.hex,h)<=sight);if(i<0)used.delete(a.id);else{used.add(a.id);garrison.add(a.id);const h=a.hex;for(let k=open.length-1;k>=0;k--)if(near(h,open[k][0])<=sight)open.splice(k,1)}}
   const spy=h=>{let best=null;for(const a of all.slice().sort((a,b)=>near(a.hex,h)-near(b.hex,h)||a.id.localeCompare(b.id))){const old=/-scout-/.test(a.id);if(old?!scouts.includes(a)||used.has(a.id):BAND.test(a.id)||a.ready<POLICY.scoutMen*10)continue;

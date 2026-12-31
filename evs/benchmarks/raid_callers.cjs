@@ -1,0 +1,3 @@
+const fs=require("fs");const d=process.argv[2],F=process.argv[3],p=JSON.parse(fs.readFileSync(d+"/"+fs.readdirSync(d)[0]));const n=new Map(p.nodes.map(x=>[x.id,x])),par=new Map();for(const x of p.nodes)for(const c of x.children??[])par.set(c,x.id);const o={};
+p.samples.forEach((s,i)=>{const ch=[];for(let id=s;id;id=par.get(id)){const c=n.get(id).callFrame;ch.unshift(c.functionName+":"+c.lineNumber)}const k=ch.indexOf(F);if(k<0)return;const q=ch.slice(0,k).filter(x=>!/^(withMemo|lightly|kept|fromShared|trainSources|:20[5-9]\d|searched|run|runNow|execute|pause):?/.test(x)).slice(-4).join(" < ");o[q]=(o[q]??0)+p.timeDeltas[i]/1e6});
+console.log(F,Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>v.toFixed(1)+" "+k).join("\n  "))
