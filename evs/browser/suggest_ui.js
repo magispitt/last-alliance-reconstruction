@@ -104,7 +104,7 @@ function create(host,ctx){
   if(!every.length&&!alone)box.append(node("p","Nothing more to suggest this month."+(on.length>1?" Factions at peace, or with nothing in reach, keep their armies at home.":""),"subtle"));
   rest.append(chooser());host.append(box)
  }
- return {update:(next,disabled)=>{w=next;locked=!!disabled;render()}}
+ return {advised,update:(next,disabled)=>{w=next;locked=!!disabled;render()}}
 }
 root.EVSSuggestUI=Object.freeze({create,unasked,estimates,settle:()=>{try{root.localStorage.setItem(GUESS,"1")}catch{}}});
 })(globalThis);

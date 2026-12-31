@@ -507,6 +507,9 @@ function continueCampaign(chain=null){perform(()=>{
    going("It is "+r.to+". Nothing needs you yet, so the campaign goes on.");return}
   // Their new orders go out by themselves with the next Continue.
   kind="limit";r={...r,event:still??{...r.event,kind}}}}
+ // The pause after an idle season is there to think of something to do. While the suggestions the player asked for have nothing either, it is put off, up to a year.
+ if(auto&&kind==="limit"&&!settled&&r.months>=IDLE_MONTHS&&r.months<CHAIN_MONTHS&&steps<CHAIN_STEPS&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){
+  const own=suggest?.advised()??[];if(own.length&&!root.EVSSuggest.list(r.next,{army:model.armyName,place:model.placeName},{of:own}).some(x=>x.kind!=="hold")){going("It is "+r.to+". There is nothing to suggest for your side yet, so the campaign goes on.",{longest:Math.max(longest,Math.min(CHAIN_MONTHS,r.months+1))});return}}
  if(kind==="shortage"){const t=r.next.state.turn;warned={turn:t,ids:new Set([...(warned.turn===t?warned.ids:[]),...r.event.ids])}}
  report=null;const show=()=>{if(kind==="suggestion"){selection=null;map.setSelection(null)}if(kind==="shortage")setWorkspace("command","logistics");else if(["siege","lastfood"].includes(kind))setWorkspace("battles","battle");else if(["spotted","decision","blocker","suggestion"].includes(kind))setWorkspace("command","command")};
  if(changed&&el("preview-turns")?.checked){trial=r.next;pendingContact=r.contact??null;{const log=P.runSummary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,r,model),named(log));else tray(log)}show();msg("Check what happens, then confirm or cancel.");return}
