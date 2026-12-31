@@ -120,14 +120,15 @@ function rulingUnbroken(s,r){
  return true}
 // A contact whose hostile formations all fought a battle here that is now settled: the same encounter,
 // already resolved. It needs an after-the-battle decision, not a second automatic stop as a new contact.
-// Armies that have marched since that battle have come back for another.
+// Armies that have marched since that battle have come back for another, and so has a garrison that comes out or a
+// besieger who storms the walls: that is a new fight, chosen after the old one was settled.
 // Armies there with no enemy among the others are bystanders: they take no part in the meeting.
 function involved(s,c){const gs=c.groups.map(id=>by(s.groups,id)).filter(Boolean);return gs.filter(g=>gs.some(x=>S().relation(s,g.owner,x.owner)==="hostile")).map(g=>g.id)}
 function settledAt(w,c){
  // An army that stood by with nobody fit to fight was there too; one that has marched or fallen back since was not.
  const gs=new Set(involved(w.state,c)),es=w.state.events,at=c.hex,x=[...(w.state.engagements??[])].reverse().find(x=>x.hex===at&&x.status==="settled"&&[...gs].some(id=>x.groups.includes(id)));if(!x)return null;
  const owner=id=>by(w.state.groups,id)?.owner,sides=new Set(x.groups.map(owner));if(![...gs].every(id=>sides.has(owner(id))))return null;
- for(let i=es.length-1;i>=0;i--){if(es[i].kind==="settle"&&es[i].battleId===x.id)return x;if(["march","retreat","split","form","garrison"].includes(es[i].kind)&&(gs.has(es[i].group)||gs.has(es[i].newGroup)))return null}
+ for(let i=es.length-1;i>=0;i--){if(es[i].kind==="settle"&&es[i].battleId===x.id)return (w.recon?.encounters??[]).some(r=>r.hex===at&&r.eventIndex>i&&[STORM,SALLY].includes(r.reason))?null:x;if(["march","retreat","split","form","garrison"].includes(es[i].kind)&&(gs.has(es[i].group)||gs.has(es[i].newGroup)))return null}
  return [...gs].every(id=>x.groups.includes(id))?x:null;
 }
 // After the battle: the referee steps formations back to the nearest safe adjacent hex (real retreat
