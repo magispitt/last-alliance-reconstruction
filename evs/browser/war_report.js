@@ -63,8 +63,9 @@ function build(s){
   for(const f of queue)seen.add(f);
   // Three realms each fighting the other two have no two sides, so everyone stands alone.
   const members=split?queue.map(f=>[f]):[0,1].map(i=>queue.filter(f=>side.get(f)===i)),inside=new Set(queue),first=Math.min(...queue.map(f=>from.get(f)));
+  // A side is named after whoever has been at war longest, the strongest of them first.
   const sides=members.map(fs=>{const then=sum(fs,f=>land(f,from.get(f))),now=sum(fs,f=>land(f,null)),here=fs.filter(f=>(s.genesis.releaseTurn?.[f]??0)<=s.turn);
-   return {realms:fs.slice().sort((a,b)=>(arms.get(b)??0)-(arms.get(a)??0)||a.localeCompare(b)),arms:sum(here,f=>arms.get(f)??0),lost:sum(fs,f=>lost.get(f)??0),land:then?(now-then)/then:0,gained:now-then}});
+   return {realms:fs.slice().sort((a,b)=>from.get(a)-from.get(b)||(arms.get(b)??0)-(arms.get(a)??0)||a.localeCompare(b)),arms:sum(here,f=>arms.get(f)??0),lost:sum(fs,f=>lost.get(f)??0),land:then?(now-then)/then:0,gained:now-then}});
   const fights=battles(s).filter(x=>x.sides.flat().every(f=>inside.has(f))&&x.turn>=Math.max(...x.sides.map(fs=>Math.min(...fs.map(f=>from.get(f))))));
   const falls=taken.filter(c=>inside.has(c.by)&&inside.has(c.from)&&c.turn>=Math.max(from.get(c.by),from.get(c.from))).map(c=>({kind:"capture",...c,worth:worth.get(c.site)??0}));
   // The heaviest battles and richest settlements, told in the order they happened.
