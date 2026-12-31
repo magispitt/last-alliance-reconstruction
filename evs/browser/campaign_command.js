@@ -83,9 +83,9 @@ function blockedGroup(s,g,z){return s.engagements.some(e=>e.status==="reserved"&
 // Hex neighbours and march costs of one map, shared by every route search on it (the hex list is frozen).
 let grids=null;
 function grid(s,z){
- const trusted=S().trustedImmutable(s.hexes),sig=trusted?JSON.stringify([s.rules.terrainCost,s.rules.roadCost,s.roads,s.blocked]):null;grids??=S().recent(S().RECENT_MAPS);let m=trusted?grids.get(s.hexes):null;if(m?.sig===sig&&m)return m;
+ const trusted=S().trustedImmutable(s.hexes),sig=trusted?JSON.stringify([s.rules.terrainCost,s.rules.roadCost,s.roads,s.blocked,s.rivers??null]):null;grids??=S().recent(S().RECENT_MAPS);let m=trusted?grids.get(s.hexes):null;if(m?.sig===sig&&m)return m;
  const n=s.hexes.length,at=new Map(s.hexes.map((h,i)=>[h.id,i])),near=new Int32Array(n*6).fill(-1),step=new Float64Array(n*6),roads=new Set(s.roads.map(x=>key(...x))),owners=[...new Set(s.hexes.map(h=>h.owner))],own=new Map(owners.map((o,i)=>[o,i])),owner=Int32Array.from(s.hexes,h=>own.get(h.owner));
- for(let i=0;i<n;i++){const h=s.hexes[i];for(let d=0;d<6;d++){const j=at.get((h.q+dir[d][0])+","+(h.r+dir[d][1]));if(j===undefined)continue;const v=s.hexes[j],ed=key(h.id,v.id);if(z.imp(v)||z.blocked.has(ed))continue;near[i*6+d]=j;step[i*6+d]=roads.has(ed)?s.rules.roadCost:s.rules.terrainCost[v.terrain]}}
+ for(let i=0;i<n;i++){const h=s.hexes[i];for(let d=0;d<6;d++){const j=at.get((h.q+dir[d][0])+","+(h.r+dir[d][1]));if(j===undefined)continue;const v=s.hexes[j],ed=key(h.id,v.id);if(z.imp(v)||z.blocked.has(ed))continue;near[i*6+d]=j;step[i*6+d]=(roads.has(ed)?s.rules.roadCost:s.rules.terrainCost[v.terrain])+S().ferry(s,h.id,v.id)}}
  m={sig,at,near,step,owner,owners,roads,trees:new Map()};if(trusted)grids.set(s.hexes,m);return m;
 }
 // Cheapest march from the army's hex to every hex. The search runs only as far as it is asked about, and armies
@@ -99,7 +99,7 @@ function tree(s,g,z){
  function reach(target){while(!closed[target]&&cs.length){const i=pop();if(closed[i])continue;closed[i]=1;if(i!==start&&wall[i])continue;
   for(let e=i*6;e<i*6+6;e++){const j=G.near[e];if(j<0||closed[j]||denied[G.owner[j]])continue;const c=best[i]+G.step[e];if(c<best[j]){best[j]=c;prev[j]=i;push(c,j)}}}return closed[target]===1}
  const has=id=>{const i=G.at.get(id);return i!==undefined&&reach(i)};
- t={ds:{has,get:id=>has(id)?best[G.at.get(id)]:undefined},path:id=>{if(!has(id))return null;const a=[];for(let i=G.at.get(id);i>=0;i=prev[i])a.push(s.hexes[i].id);return a.reverse()},cost:(a,b)=>G.roads.has(key(a,b))?s.rules.roadCost:s.rules.terrainCost[z.ix.get(b).terrain]};
+ t={ds:{has,get:id=>has(id)?best[G.at.get(id)]:undefined},path:id=>{if(!has(id))return null;const a=[];for(let i=G.at.get(id);i>=0;i=prev[i])a.push(s.hexes[i].id);return a.reverse()},cost:(a,b)=>(G.roads.has(key(a,b))?s.rules.roadCost:s.rules.terrainCost[z.ix.get(b).terrain])+S().ferry(s,a,b)};
  if(G.trees.size>=64)G.trees.delete(G.trees.keys().next().value);G.trees.set(k,t);return t;
 }
 function timing(s,g,path,cost){let mp=g.spent,md=g.marchDays,days=0,months=0;for(let i=1;i<path.length;i++){let n=cost(path[i-1],path[i]);if(mp+n>s.rules.movement||md+n>s.rules.monthDays){days+=s.rules.monthDays-md;mp=0;md=0;months++}days+=n;mp+=n;md+=n}return {days,months,rest:s.rules.monthDays-md}}

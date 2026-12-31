@@ -1357,6 +1357,16 @@ function alike(s){
  return [...by.values()].filter(a=>a.length>1)
 }
 const spare=s=>sum(alike(s),a=>a.length-1);
+// New soldiers take the places of the dead and missing (trial, 2026-12-28; strategic_campaign.cjs says how many). The
+// cohort grows by them and remembers how many joined it, so that its opening strength stays known.
+const opened=c=>c.quantity-(c.raised??0);
+function raise(s,e){
+ let t=begin(s,e,"raise");ok(Array.isArray(e.moves)&&e.moves.length&&new Set(e.moves.map(m=>m.cohortId)).size===e.moves.length&&txt(e.evidence),"explicit new soldiers required");
+ for(let [i,m] of e.moves.entries()){const at=t.cohorts.findIndex(c=>c.id===m.cohortId),c=t.cohorts[at];ok(c?.domain==="personnel"&&c.kind==="ordinary"&&!c.conditional&&pos(m.quantity)&&txt(m.place)&&serving(t,c.id)+m.quantity<=opened(c),"new soldiers can only fill places the dead and missing left");
+  t.cohorts[at]={...c,quantity:c.quantity+m.quantity,raised:(c.raised??0)+m.quantity};add(t,{id:key(e.id,i),cohortId:c.id,owner:c.faction,custodian:c.faction,status:"ready",quantity:m.quantity,origin:e.id,place:m.place,raised:true})}
+ return finish(t)
+}
+const LOST=["dead","missing"],serving=(s,id)=>sum(s.lots.filter(l=>l.cohortId===id&&!LOST.includes(l.status)),l=>l.quantity);
 function tidy(s,e){
  let t=begin(s,e,"tidy");for(const [first,...rest] of alike({...t,events:s.events}))for(const l of rest){first.quantity+=l.quantity;l.quantity=0}
  t.plans=t.plans.filter(p=>p.status==="pending");return finish(t)
@@ -1378,7 +1388,7 @@ function packageLots(s,e){
   debit(t,l,m.quantity);let n={...l,id:key(e.id,i),quantity:m.quantity,origin:e.id};apply(n);add(t,n);
  }return finish(t)
 }
-function apply(s,ledger,refs,kind,e){switch(kind){case "tidy":return tidy(s,e);case "package":return packageLots(s,e);case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
+function apply(s,ledger,refs,kind,e){switch(kind){case "tidy":return tidy(s,e);case "raise":return raise(s,e);case "package":return packageLots(s,e);case "place":return place(s,e);case "surrender":return surrender(s,e);case "draft":return registerDraft(s,e);case "activate":return activate(s,e);case "reserve":return reserve(s,ledger,e);case "cancel":return cancel(s,e);case "settle":return settle(s,e,refs);case "move":return move(s,e);case "schedule":return schedule(s,e);case "cancel-plan":return cancelPlan(s,e);case "advance":return advance(s,e);default:throw Error("unknown campaign event "+kind)}}
 function replay(ledger,refs,document){let s=create(ledger,document.genesis);for(let event of document.events)s=apply(s,ledger,refs,event.kind,event.input);ok(same(s,document),"campaign snapshot/journal mismatch");return s}
 api={spare,lightly,create,validate,partition,place,surrender,registerDraft,activate,buildManifest,reserve,cancel,settle,move,schedule,cancelPlan,advance,inspect,availability,apply,replay,cid,componentCohort,validateRosterRoles};
 
@@ -1608,6 +1618,110 @@ api={PATIENCE,patience,alarmed,camp,terms,submitted,profile,requests,circumstanc
 
 return api;
 })();
+globalThis.EVSModules["great_rivers.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// Great rivers as barriers (owner 2026-12-30: on in new campaigns, for every people). An army that steps over one of these
+// rivers away from a town or an old ford spends DAYS more there, to gather boats or build a bridge. At a town on the bank
+// (its own hex) there is a bridge or a ferry, so whoever holds the town holds the crossing. Trains and bands are not slowed.
+//  Seven days: Henry II took about a week over boats and a bridge on the Oder in 1005 (Thietmar, through D. Bachrach);
+//  Caesar's bridge over the Rhine took ten (Gallic War 4.18). Which rivers count is a choice, from those that Tolkien
+//  makes a line or a border in these wars: Anduin (Osgiliath), Lune (the line of the Lhûn), Gwathló (Tharbad), Isen (the Fords).
+// The lines are the recovered map's own; it draws all of them as thin lines, whatever kind it calls them.
+const DAYS=7,NAMES=["Anduin","Lune","Gwathló","Isen"],POLICY="great-rivers-2026-12-28";
+const FORDS=["80,30","110,-18"]; // the Fords of Isen, and the ford of the Carrock (The Hobbit), as the map places them
+const dirs=[[1,0],[0,1],[1,-1]],S3=Math.sqrt(3),point=h=>[1.5*h.q,S3*(h.r+h.q/2)],side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])>0;
+// The steps between neighbouring land hexes that cross a great river an odd number of times, so that a bend is no barrier.
+function crossings(rivers,hexes,towns){
+ const at=new Map(hexes.map(h=>[h.id,h])),free=new Set([...towns,...FORDS]),land=h=>h&&!["water","outside","review"].includes(h.terrain),out=[],parts=[];
+ for(const [name,,pts] of rivers)if(NAMES.includes(name))for(let i=1;i<pts.length;i++)parts.push([pts[i-1],pts[i]]);
+ const cells=new Map(),cell=(x,y)=>Math.floor(x/4)+","+Math.floor(y/4);
+ for(const p of parts){const [[a,b],[c,d]]=p;for(let x=Math.floor(Math.min(a,c)/4)-1;x<=Math.floor(Math.max(a,c)/4)+1;x++)for(let y=Math.floor(Math.min(b,d)/4)-1;y<=Math.floor(Math.max(b,d)/4)+1;y++){const k=x+","+y,l=cells.get(k);if(l)l.push(p);else cells.set(k,[p])}}
+ for(const h of hexes){if(!land(h))continue;const a=point(h),near=cells.get(cell(...a));if(!near)continue;
+  for(const [dq,dr] of dirs){const y=at.get((h.q+dq)+","+(h.r+dr));if(!land(y)||free.has(h.id)||free.has(y.id))continue;const b=point(y);
+   if(near.filter(([p,q])=>side(a,b,p)!==side(a,b,q)&&side(p,q,a)!==side(p,q,b)).length%2)out.push([h.id,y.id])}}
+ return out;
+}
+api={DAYS,NAMES,FORDS,POLICY,crossings};
+
+return api;
+})();
+globalThis.EVSModules["winter.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// Winter slows campaigns (owner 2026-12-30: on in new campaigns, for every people). From December to February an army can
+// march on 20 days of the month instead of 30. It eats on all of them, so a winter march also needs more food for the way.
+//  Two thirds, from two sides: at 45 to 50 degrees north a day from December to February has 8.6 to 9.2 hours of light,
+//  against 12.9 to 13.1 in the rest of the year (0.66 to 0.71). And Sherman's army, which made 10 to 15 miles a day from
+//  Atlanta to the sea in November and December 1864, made 425 miles in 50 days (8.5 a day) through the Carolinas from
+//  1 February to 23 March 1865. Sieges, battles and trains go on as before.
+const DAYS=20,MONTHS=[12,1,2],POLICY="winter-2026-12-28";
+const winter=c=>!!c&&MONTHS.includes(c.month);
+api={DAYS,MONTHS,POLICY,winter};
+
+return api;
+})();
+globalThis.EVSModules["camp_sickness.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// Crowded camps fall sick (owner 2026-12-30: on in new campaigns, for every people). Where CROWD people or more of one side
+// stand on a hex the whole month, away from a town of theirs, SICK thousandths of each army's fit soldiers fall ill. DEAD
+// thousandths of those die; the rest come back after a month with food, like scattered troops. Being fed doesn't help:
+// what hunger adds is a rule of its own.
+//  100: at Harfleur in 1415 the lists show 1,330 sent home sick and 36 dead of about 11,300 in five weeks, a tenth a month
+//  (A. Curry; other historians think the dead were many more). In the Union army of 1861-62, 104 of 1,000 were sick at any
+//  time, which is also where a tenth a month settles when the sick are back in a month.
+//  100 (of the sick): so 1% of the army a month. Our choice, between the 36 on the lists and the thousands of the chronicles.
+//  The Union army lost 0.4% a month to disease and accident.
+//  10,000: the camps that we have numbers for are of that size or larger. An army that marches is left out: a surgeon in
+//  Mexico in 1846-47 counted far fewer sick on the march than in camp (Herrick).
+// Elves and Dwarves do not fall ill (Tolkien, The Peoples of Middle-earth, "The Making of Appendix A", for the Dwarves).
+// Nothing is said of Orcs, so they are taken like Men.
+const POLICY="camp-sickness-2026-12-28",SICK=100,DEAD=100,CROWD=10000;
+const HARDY=["Lindon","Eregion","Lórinand","Greenwood","Imladris","Khazad-dûm","Blue Mountains Dwarves","Northern Longbeards","Iron Hills"];
+// The ill of one army: [{lotId, quantity, to}], shared evenly over its lots, which are its fit soldiers who can fall ill.
+// taken: how many of them hunger has already laid low this month. Sickness only adds what is missing to its share.
+function ill(lots,rate,taken=0){
+ const out=[],all=lots.reduce((n,l)=>n+l.quantity,0),due=Math.max(0,Math.floor((all+taken)*rate.sick/1000)-taken);let seen=0,sick=0,dead=0;
+ for(const lot of lots){seen+=lot.quantity;
+  const s=Math.floor(seen*due/all)-sick;sick+=s;const d=Math.floor(sick*rate.dead/1000)-dead;dead+=d;
+  if(d)out.push({lotId:lot.id,quantity:Math.min(d,s),to:"dead"});if(s>d)out.push({lotId:lot.id,quantity:s-d,to:"regrouping"})}
+ return out;
+}
+api={POLICY,SICK,DEAD,CROWD,HARDY,ill};
+
+return api;
+})();
+globalThis.EVSModules["replacements.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// New soldiers for the fallen (trial, 2026-12-28; off unless ordered, for every people). Each March a people gets back up to
+// PERMILLE thousandths of its opening army, less the share of its own opening land that it no longer holds, and never more
+// than its dead and missing. Prisoners keep their places, since they may come home. Only foot is replaced: horses are not.
+//  40 a year: Rome replaced 278,891 dead in 6,543,340 man-years of service in the second century BC, 4.3% a year
+//  (Rosenstein, Rome at War; the division is ours), rounded down.
+//  Elves and Dwarves send 5.8% of their people to war at the start against 0.81% of Men. The same number of new soldiers
+//  a head is then 40 x 0.81 / 5.8 = 5.6 thousandths of their armies, rounded down since both have few children.
+const POLICY="replacements-2026-12-28",PERMILLE=40,FEW=5;
+const FEW_CHILDREN=["Lindon","Eregion","Lórinand","Greenwood","Imladris","Khazad-dûm","Blue Mountains Dwarves","Northern Longbeards","Iron Hills"];
+const MOUNTED=["HC","LC","CA","CH","EL"],ORDER="LAV"; // the lowest grade is filled first
+const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),base=c=>c.quantity-(c.raised??0);
+// One people's new soldiers this March: [{cohortId, quantity}].
+function due(roster,people,permille,share){
+ const mine=roster.cohorts.filter(c=>c.faction===people&&c.domain==="personnel"&&c.kind!=="hero"&&!c.conditional);if(!mine.length||share<=0)return [];
+ let left=Math.floor(sum(mine,base)*(FEW_CHILDREN.includes(people)?permille*FEW/PERMILLE:permille)/1000*share);if(!left)return [];
+ const serving=new Map();for(const l of roster.lots)if(l.status!=="dead"&&l.status!=="missing")serving.set(l.cohortId,(serving.get(l.cohortId)??0)+l.quantity);
+ const out=[];for(const c of mine.filter(c=>c.kind==="ordinary"&&!MOUNTED.includes(c.code?.slice(1))).sort((a,b)=>ORDER.indexOf(a.code[0])-ORDER.indexOf(b.code[0])||a.id.localeCompare(b.id))){const n=Math.min(left,base(c)-(serving.get(c.id)??0));if(n>0){out.push({cohortId:c.id,quantity:n});left-=n}if(!left)break}
+ return out;
+}
+api={POLICY,PERMILLE,FEW,FEW_CHILDREN,due};
+
+return api;
+})();
 globalThis.EVSModules["economic_allocation_p02e.cjs"] = (function(){
 "use strict";
 let api;
@@ -1705,7 +1819,7 @@ globalThis.EVSModules["strategic_campaign.cjs"] = (function(){
 let api;
 "use strict";
 // Strategic alpha: physical military assets exist only in unified_roster lots.
-const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"];
+const U=globalThis.EVSModules["unified_roster.cjs"],Dip=globalThis.EVSModules["diplomacy.cjs"],Military=globalThis.EVSModules["economic_allocation_p02e.cjs"],Grades=globalThis.EVSModules["troop_grades.cjs"],Rivers=globalThis.EVSModules["great_rivers.cjs"],Raise=globalThis.EVSModules["replacements.cjs"],Winter=globalThis.EVSModules["winter.cjs"],Camps=globalThis.EVSModules["camp_sickness.cjs"];
 const cp=x=>JSON.parse(JSON.stringify(x)),ok=(v,m)=>{if(!v)throw Error(m)},nat=n=>Number.isSafeInteger(n)&&n>=0,pos=n=>nat(n)&&n>0,txt=x=>typeof x==="string"&&x.trim().length>0,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),key=(...a)=>JSON.stringify(a);
 const terrain={open:2,forest:3,hills:3,wetland:4,mountain:6,tundra:3,desolation:4,water:null,review:null};
 // Gameplay parameter (owner choice, 2026-12): each day marched without food costs this many times the readiness an
@@ -1884,6 +1998,10 @@ function validate(s){
  ok(nat(s.food.initial)&&nat(s.food.produced)&&nat(s.food.consumed)&&nat(s.food.discarded)&&(s.food.landed===undefined||nat(s.food.landed))&&foodTotal(s)===s.food.initial+s.food.produced+(s.food.landed??0)-s.food.consumed-s.food.discarded,"supply not conserved");
  if(s.packages!==undefined){ok(Array.isArray(s.packages)&&new Set(s.packages.map(p=>p.id)).size===s.packages.length&&s.packages.every(p=>txt(p.id)&&p.policy===P03_POLICY&&siteBy.has(p.site)&&s.factions.includes(p.owner)&&nat(p.turn)&&p.eligibleTurn===p.turn+1&&["reserve","recalled"].includes(p.status)),"invalid reserve package");const pk=new Map(s.packages.map(p=>[p.id,p]));ok(lotPackages(s.roster.lots).every(x=>pk.get(x)?.status==="reserve"),"lot tagged to an unknown or recalled package")}
  else ok(!lotPackages(s.roster.lots).length,"package lot without package record");
+ ok(s.replacements===undefined||pos(s.replacements.permille)&&s.replacements.permille<=1000&&nat(s.replacements.raised),"invalid settings for new soldiers");
+ ok(s.camps===undefined||["sick","dead","crowd"].every(k=>pos(s.camps[k]))&&s.camps.sick<=1000&&s.camps.dead<=1000,"invalid camp settings");
+ ok(s.winter===undefined||pos(s.winter.days)&&pos(s.winter.full)&&s.winter.days<=s.winter.full&&s.winter.full<=30&&s.rules.movement===(Winter.winter(calendar(s))?s.winter.days:s.winter.full),"invalid winter settings");
+ ok(s.rivers===undefined||pos(s.rivers.days)&&Array.isArray(s.rivers.edges),"invalid river settings");
  ok(s.trains===undefined||s.trains.policy===TRAIN_POLICY&&nat(s.trains.rangeKm)&&s.trains.rangeKm<=400&&nat(s.trains.lossPermillePer100km)&&s.trains.lossPermillePer100km<=1000&&s.trains.metresPerHex===METRES_PER_HEX&&nat(s.trains.consumedByTrainsSP)&&(s.trains.haulage===undefined||s.trains.haulage===true&&s.rules.edgeFreight===HAUL_CAP)&&(s.trains.enemyLand===undefined||s.trains.enemyLand===true),"invalid supply train settings");
  ok(s.raids===undefined||s.raids.policy===RAID_POLICY&&pos(s.raids.floor)&&pos(s.raids.perMan)&&nat(s.raids.taken)&&nat(s.raids.eaten)&&Array.isArray(s.raids.last)&&Array.isArray(s.raids.now),"invalid supply raid settings");
  ok(s.hunger===undefined||s.hunger.policy===HUNGER_POLICY&&pos(s.hunger.permille)&&s.hunger.permille<=1000&&nat(s.hunger.gone)&&s.hunger.gone<=1000,"invalid hunger setting");
@@ -2049,7 +2167,18 @@ function raidedDraw(t,g,gap,stockOf,debit){
   if(!stopped)debit(x.site,take);gap-=n+missed;raided+=missed;got+=n;if(!stopped)lost+=take-share-n}
  return {got,lost,raided}
 }
-function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain]}
+function edge(s,a,b){let x=H(s,a),y=H(s,b),match=p=>p.includes(a)&&p.includes(b);ok(x&&y&&dist(x,y)===1&&!s.blocked.some(match)&&s.rules.terrainCost[x.terrain]!==null&&s.rules.terrainCost[y.terrain]!==null,"impassable or nonadjacent hex");return (s.roads.some(match)?s.rules.roadCost:s.rules.terrainCost[y.terrain])+ferry(s,a,b)}
+// The armies in crowded camps (camp_sickness.cjs): they stood still all month, away from a town of their side.
+function camped(s){const towns=new Map(s.sites.filter(d=>d.fort>0||d.production>0).map(d=>[d.hex,d.owner]));
+ const at=new Map(),people=g=>sum(groupLots(s,g.id).filter(l=>["ready","regrouping","wounded"].includes(l.status)&&C(s,l.cohortId).domain==="personnel"),l=>l.quantity);
+ for(const g of s.groups){if(g.spent||g.marchDays)continue;const o=towns.get(g.hex);if(o!==undefined&&friendly(s,g.owner,o))continue;if(!at.has(g.hex))at.set(g.hex,[]);at.get(g.hex).push({g,n:people(g)})}
+ return [...at.values()].flatMap(gs=>gs.filter(x=>sum(gs.filter(y=>friendly(s,x.g.owner,y.g.owner)),y=>y.n)>=s.camps.crowd).map(x=>x.g.id))}
+// Every plan and march counts with rules.movement, so winter (winter.cjs) only sets that, at the turn of the month.
+function season(t){const n=Winter.winter(calendar(t))?t.winter.days:t.winter.full;if(t.rules.movement===n)return;t.rules={...t.rules,movement:n};for(const g of t.groups)if(g.spent>n)g.spent=n}
+// Days more that a step over a great river takes away from a bridge (great_rivers.cjs); 0 where the rule is off.
+const riverEdges=new WeakMap();
+function riverSet(s){const E=s.rivers?.edges;if(!E)return null;let m=riverEdges.get(E);if(!m)riverEdges.set(E,m=new Set(E.map(x=>[...x].sort().join("|"))));return m}
+function ferry(s,a,b){const m=riverSet(s);return m?.has(a<b?a+"|"+b:b+"|"+a)?s.rivers.days:0}
 function locked(s,g){return s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id))}
 function localControl(s,g){return contacts(s).some(c=>c.hex===g.hex)||s.sieges.some(z=>z.status==="active"&&D(s,z.site).hex===g.hex)||s.sites.some(d=>d.hex===g.hex&&(d.fort>0||defended(s,d))&&hostile(s,g.owner,d.owner))}
 // Food each depot will produce at the next month end, exactly as end-month issues it.
@@ -2300,6 +2429,23 @@ function applyOrder(s,ledger,refs,e){
   live();ok(e.policy==="ally-trials-2026-12-27"&&typeof e.lostTowns==="boolean"&&typeof e.soldiers==="boolean"&&txt(e.evidence),"the trial rules for allies need the policy, each on or off, and the owner's decision");
   if(e.lostTowns||e.soldiers)t.allyTrials={lostTowns:e.lostTowns,soldiers:e.soldiers};else delete t.allyTrials;break
  }
+ // Trials (2026-12-28), absent = off: new soldiers for the fallen each March, and great rivers as barriers.
+ case "replacements":{
+  live();ok(e.policy===Raise.POLICY&&typeof e.enabled==="boolean"&&(e.permille===undefined||pos(e.permille)&&e.permille<=1000)&&txt(e.evidence),"new soldiers need the policy, on or off, and the owner's decision");
+  if(e.enabled)t.replacements={permille:e.permille??Raise.PERMILLE,raised:t.replacements?.raised??0};else delete t.replacements;break
+ }
+ case "camp-sickness":{
+  live();ok(e.policy===Camps.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"camp sickness needs the policy, on or off, and the owner's decision");
+  if(e.enabled)t.camps={sick:Camps.SICK,dead:Camps.DEAD,crowd:Camps.CROWD};else delete t.camps;break
+ }
+ case "winter":{
+  live();ok(e.policy===Winter.POLICY&&typeof e.enabled==="boolean"&&(e.days===undefined||pos(e.days)&&e.days<=t.rules.movement)&&txt(e.evidence),"winter needs the policy, on or off, and the owner's decision");ok(!e.enabled||calendar(t),"winter needs a calendar");
+  if(e.enabled){t.winter={days:e.days??Winter.DAYS,full:t.winter?.full??t.rules.movement};season(t)}else if(t.winter){if(t.rules.movement!==t.winter.full)t.rules={...t.rules,movement:t.winter.full};delete t.winter}break
+ }
+ case "great-rivers":{
+  live();ok(e.policy===Rivers.POLICY&&typeof e.enabled==="boolean"&&txt(e.evidence),"great rivers need the policy, on or off, and the owner's decision");
+  if(e.enabled){ok(Array.isArray(e.edges)&&e.edges.length&&e.edges.every(x=>Array.isArray(x)&&x.length===2&&H(t,x[0])&&H(t,x[1])&&dist(H(t,x[0]),H(t,x[1]))===1),"great rivers need the steps that cross them");t.rivers={days:Rivers.DAYS,edges:cp(e.edges)}}else delete t.rivers;break
+ }
  case "garrison-food":{
   live();ok(e.policy==="garrison-food-2026-12-28"&&typeof e.enabled==="boolean"&&txt(e.evidence),"garrison food setting needs the policy, on or off, and the owner's decision");
   if(e.enabled)t.garrisonFood=true;else delete t.garrisonFood;break
@@ -2495,8 +2641,16 @@ function applyOrder(s,ledger,refs,e){
   // replacement of lost horses or casualties.
   if(t.military){Military.issue(t,(d,owner)=>activeSite(t,d,owner));for(const d of t.sites)d.recruited=0}
   else for(let d of t.sites){if(!besieged(t,d.id)&&activeSite(t,d,d.owner)){let n=Math.min(d.production,d.capacity-d.stock);d.stock+=n;t.food.produced+=n}d.recruited=0}
+  // Each March: they gather in the largest town of their own that their people still holds, or one where its army stands.
+  function newSoldiers(){
+   const moves=[];for(const f of t.factions){const own=t.genesis.sites.filter(d=>d.owner===f&&d.production>0),all=sum(own,d=>d.production);if(!all||!released(t,f))continue;
+    const held=own.map(d=>D(t,d.id)).filter(d=>d&&d.owner===f&&activeSite(t,d,f)),rows=Raise.due(t.roster,f,t.replacements.permille,sum(held,d=>t.genesis.sites.find(x=>x.id===d.id).production)/all);if(!rows.length)continue;
+    const army=d=>t.groups.some(g=>g.owner===f&&g.hex===d.hex&&present(t,g)),place=sitePlace(held.sort((a,b)=>army(b)-army(a)||b.production-a.production||(a.id<b.id?-1:1))[0].id);for(const r of rows)moves.push({...r,place})}
+   if(moves.length){event("raise",{moves,evidence:"New soldiers for the dead and missing"});t.replacements.raised+=sum(moves,m=>m.quantity)}
+  }
   let attrition=[];const robbed=[];
   function losses(ls,ratio){for(let domain of ["personnel","creature"]){let a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),n=Math.floor(sum(a,l=>l.quantity)*t.rules.attritionPermille/1000*ratio);for(let l of a){let q=Math.min(n,l.quantity);if(q)attrition.push({lotId:l.id,quantity:q,to:"regrouping"});n-=q;if(!n)break}}}
+  const crowded=t.camps?camped(t):[],able=id=>groupLots(t,id).filter(l=>l.status==="ready"&&C(t,l.cohortId).domain==="personnel"&&!["administrative","hero","magic"].includes(C(t,l.cohortId).kind)&&!Camps.HARDY.includes(C(t,l.cohortId).faction));
   // With the hunger rule every kind of soldier in the army loses its share, and nobody named is lost for good.
   function starved(ls,share){for(const domain of ["personnel","creature"]){const a=ls.filter(l=>l.status==="ready"&&C(t,l.cohortId).domain===domain),all=Math.floor(sum(a,l=>l.quantity)*share),part=a.map(l=>Math.floor(l.quantity*share));let left=all-sum(part,x=>x);
    for(let i=0;i<a.length&&left;i++)if(part[i]<a[i].quantity){part[i]++;left--}
@@ -2518,9 +2672,14 @@ function applyOrder(s,ledger,refs,e){
    if(t.hunger&&!(d&&besieged(t,d.id)))starved(groupLots(t,g.id),Math.min(1,(g.lastSupply.ratio*t.hunger.permille+marched*t.rules.attritionPermille)/1000));else losses(groupLots(t,g.id),g.lastSupply.ratio+marched);
    g.spent=0;g.marchDays=0;g.shortage=0;delete g.clock;delete g.hungry
   }
+  // What hunger took from an army this month counts towards its sick, so nobody is lost to both.
+  const hungry=new Map();for(const m of attrition)hungry.set(m.lotId,(hungry.get(m.lotId)??0)+m.quantity);
+  const taken=crowded.map(id=>sum(able(id),l=>hungry.get(l.id)??0));
   if(attrition.length)event("move",{moves:attrition,evidence:"Provisional supply shortfall readiness loss"});
+  const ill=crowded.flatMap((id,i)=>Camps.ill(able(id),t.camps,taken[i]));
+  if(ill.length)event("move",{moves:ill,evidence:"Sickness in a crowded camp"});
   for(let z of t.sieges.filter(z=>z.status==="active"))z.months++;
-  t.day+=t.rules.monthDays;t.turn++;event("advance");if(t.raids){t.raids.last=t.raids.now;t.raids.now=[]}t.freight={};siegeCleanup();if(robbed.length)found={robbed};break
+  t.day+=t.rules.monthDays;t.turn++;if(t.winter)season(t);event("advance");if(t.raids){t.raids.last=t.raids.now;t.raids.now=[]}if(t.replacements&&calendar(t)?.month===3)newSoldiers();t.freight={};siegeCleanup();if(robbed.length)found={robbed};break
  }
  default:throw Error("unknown strategic order "+e.kind);
  }
@@ -2544,7 +2703,7 @@ function route(s,actor,from,to,{freight=false,trains=false}={}){
   if(x.id===to){const path=[];for(let i=x.i;i>=0;i=before[i])path.push(land[i].id);path.reverse();return {path,cost:spent,edges:path.length-1,nominalMiles:(path.length-1)*12,freight}}
   if(x!==first&&contested(x.id))continue;
   for(const y of ground.next(x)){const h=land[y.i];if(closed[y.i]||!enter(h.owner)||freight&&(contested(y.id)||sieged.has(y.id)))continue;
-   const d=spent+(roads?.has(edgeKey(x.id,y.id))?s.rules.roadCost:s.rules.terrainCost[h.terrain]);if(d<best[y.i]){best[y.i]=d;before[y.i]=x.i;push([d,y])}}
+   const d=spent+(roads?.has(edgeKey(x.id,y.id))?s.rules.roadCost:s.rules.terrainCost[h.terrain])+(freight?0:ferry(s,x.id,y.id));if(d<best[y.i]){best[y.i]=d;before[y.i]=x.i;push([d,y])}}
  }return null
 }
 // Read-only access rules used by route(), exposed for route-option planners (P04): whether the
@@ -2588,7 +2747,7 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-api={recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,passing,RAID_REACH,garrisonFood,spareFood,raiders:fit,inForce,livesOff,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+api={ferry,recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,passing,RAID_REACH,garrisonFood,spareFood,raiders:fit,inForce,livesOff,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
 
 return api;
 })();
@@ -2945,7 +3104,7 @@ const edgeKey=(a,b)=>a<b?a+"|"+b:b+"|"+a;
 function graph(s){
  const ix=new Map(s.hexes.map(h=>[h.id,h])),blocked=new Set(s.blocked.map(([a,b])=>edgeKey(a,b))),roads=new Set(s.roads.map(([a,b])=>edgeKey(a,b)));
  const nbrs=id=>{const h=ix.get(id);return DELTAS.map(([dq,dr])=>ix.get(S.hexId(h.q+dq,h.r+dr))).filter(Boolean)};
- const cost=(a,b)=>{const k=edgeKey(a.id,b.id);if(blocked.has(k)||s.rules.terrainCost[a.terrain]==null||s.rules.terrainCost[b.terrain]==null)return null;return roads.has(k)?s.rules.roadCost:s.rules.terrainCost[b.terrain]};
+ const cost=(a,b)=>{const k=edgeKey(a.id,b.id);if(blocked.has(k)||s.rules.terrainCost[a.terrain]==null||s.rules.terrainCost[b.terrain]==null)return null;return (roads.has(k)?s.rules.roadCost:s.rules.terrainCost[b.terrain])+S.ferry(s,a.id,b.id)};
  return {ix,nbrs,cost};
 }
 // Dijkstra with an extra per-edge penalty (for diverse alternatives) and an optional price for

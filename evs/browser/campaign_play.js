@@ -416,18 +416,18 @@ const SCRAPS=100; // so many lots to spare are worth an entry in the journal
 function tidied(w){return S().spareLots(w.state)>=SCRAPS?E.order(w,{kind:"tidy",reason:"Troops of one kind in one place are counted together"}):w}
 // Soldiers in a settlement who belong to no army: freed prisoners who came home, above all, once they are fit again.
 // (Troops an order disbanded into a town stay there.) They join an army of theirs that stands there, or form one of their own when there are enough of them.
-const HOME_ARMY=100,HOME_DAYS=60,HOME="Soldiers who had come home take the field again";
+const HOME_ARMY=100,HOME_DAYS=60,HOME="Soldiers who had come home take the field again",NEW="New soldiers take the field";
 function loose(w,ready){
  const s=w.state,cs=new Map(s.roster.cohorts.map(c=>[c.id,c])),sites=new Map(s.sites.map(d=>["site:"+d.id,d])),out=new Map();
- for(const l of s.roster.lots){const d=sites.get(l.place),c=cs.get(l.cohortId);if(!d||l.owner!==d.owner||l.package||!l.quantity||ready&&!l.battleId||!(ready?["ready"]:["ready","regrouping","wounded","damaged"]).includes(l.status)||c.domain==="nonfield"||c.kind==="administrative"||s.turn<(s.genesis.releaseTurn?.[d.owner]??0))continue;
+ for(const l of s.roster.lots){const d=sites.get(l.place),c=cs.get(l.cohortId);if(!d||l.owner!==d.owner||l.package||!l.quantity||ready&&!l.battleId&&!l.raised||!(ready?["ready"]:["ready","regrouping","wounded","damaged"]).includes(l.status)||c.domain==="nonfield"||c.kind==="administrative"||s.turn<(s.genesis.releaseTurn?.[d.owner]??0))continue;
   const x=out.get(d.id)??{site:d,moves:[],lots:[],men:0};x.moves.push({lotId:l.id,quantity:l.quantity});x.lots.push(l);if(["personnel","creature"].includes(c.domain))x.men+=l.quantity;out.set(d.id,x)}
  return [...out.values()].filter(x=>x.men);
 }
 const homeArmy=(w,x,kind,reason)=>{const daily=S().lotDemand(w.state,x.lots),capacity=daily*HOME_DAYS;return E.order(w,{kind,site:x.site.id,group:"home-army-"+(w.state.events.length+1),capacity,stock:Math.min(x.site.stock,capacity),moves:x.moves,reason})};
 function homeArmies(w){
  for(const x of loose(w,true)){const s=w.state,here=s.groups.filter(g=>g.hex===x.site.hex&&S().present(s,g));if(here.some(g=>S().relation(s,g.owner,x.site.owner)==="hostile")||S().besieged(s,x.site.id))continue;
-  const army=here.find(g=>g.owner===x.site.owner);if(!army&&x.men<HOME_ARMY)continue;
-  try{w=army?E.order(w,{kind:"transfer",from:"site:"+x.site.id,to:"group:"+army.id,moves:x.moves,reason:HOME}):homeArmy(w,x,"form",HOME)}catch{}}
+  const army=here.find(g=>g.owner===x.site.owner);if(!army&&x.men<HOME_ARMY)continue;const why=x.lots.every(l=>l.raised)?NEW:HOME;
+  try{w=army?E.order(w,{kind:"transfer",from:"site:"+x.site.id,to:"group:"+army.id,moves:x.moves,reason:why}):homeArmy(w,x,"form",why)}catch{}}
  return w;
 }
 // With an enemy army before the town and no army of their own there, they come out, however few: otherwise the enemy could neither
@@ -669,16 +669,19 @@ function lopsided(make,best,top){
   widest??=next;if(Math.min(...n(next))>=need)return Math.max(...n(next))>BOARD.crowd?widest:next}return best;
 }
 // Running water through a hex, from the archived river lines, and open water beside it: what the board's ground is made of.
-let waterMemo=null;const GWATHLO=new Set;
-function water(hex){
- if(!waterMemo){waterMemo=new Map();const near=Math.sqrt(3)/2,SQ=Math.sqrt(3);
+let waterMemo=null;const GWATHLO=new Set,GREAT=new Set;
+// Where the great rivers are barriers (trial), they are rivers on the board too, whatever the old map calls them.
+function water(hex,s=null){
+ if(!waterMemo){waterMemo=new Map();const greats=E.module("./great_rivers.cjs").NAMES,near=Math.sqrt(3)/2,SQ=Math.sqrt(3);
   for(const [name,kind,pts] of JSON.parse(E.context().source("v63a_recovered_hydrography.json")).rivers){const what=/^River/.test(kind)?"river":kind==="Stream"?"stream":null;if(!what)continue;
    for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by2]=pts[i],dx=bx-ax,dy=by2-ay,len=dx*dx+dy*dy||1;
     for(let q=Math.floor(Math.min(ax,bx)/1.5-1);q<=Math.ceil(Math.max(ax,bx)/1.5+1);q++)for(let r=Math.floor(Math.min(ay,by2)/SQ-q/2-1);r<=Math.ceil(Math.max(ay,by2)/SQ-q/2+1);r++){
-     const x=1.5*q,y=SQ*(r+q/2),t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/len)),d=Math.hypot(ax+t*dx-x,ay+t*dy-y),key=q+","+r;if(d>=near)continue;if(name==="Gwathló")GWATHLO.add(key);if(waterMemo.get(key)!=="river")waterMemo.set(key,what)}}}}
- return waterMemo.get(hex)??null;
+     const x=1.5*q,y=SQ*(r+q/2),t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/len)),d=Math.hypot(ax+t*dx-x,ay+t*dy-y),key=q+","+r;if(d>=near)continue;if(name==="Gwathló")GWATHLO.add(key);if(greats.includes(name))GREAT.add(key);if(waterMemo.get(key)!=="river")waterMemo.set(key,what)}}}}
+ return s?.rivers&&GREAT.has(hex)?"river":waterMemo.get(hex)??null;
 }
-const ground=(w,hex)=>({terrain:by(w.state.hexes,hex)?.terrain??"open",water:water(hex)});
+// The referee order that makes the great rivers barriers (trial): the steps that cross them, from the map's own lines.
+function riverOrder(w){const R=E.module("./great_rivers.cjs"),g=w.state.genesis;return {kind:"great-rivers",policy:R.POLICY,enabled:true,edges:R.crossings(JSON.parse(E.context().source("v63a_recovered_hydrography.json")).rivers,g.hexes,g.sites.filter(d=>d.fort>0||d.production>0).map(d=>d.hex))}}
+const ground=(w,hex)=>({terrain:by(w.state.hexes,hex)?.terrain??"open",water:water(hex,w.state)});
 // The campaign facts a Lost Battles scenario is made from (battle_scenario.cjs turns them into the board).
 // In a sally the besiegers stand and the garrison comes at them, with its fortress behind it.
 function battleScenario(w,hex,sides,specials,field){
@@ -690,7 +693,7 @@ function battleScenario(w,hex,sides,specials,field){
    const home=[...n].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0][0],key=x.side+"|"+id;let want=left&&can.has(id)?left.get(key)??0:Infinity;names[id]=root.EVSMapModel?.troopName?root.EVSMapModel.troopName(mine[0].c):id;
    for(const {l} of mine){if(l.place!==home){if(can.has(id)&&want>0)apart.push({side:x.side,stockId:mine[0].c.stockId,name:names[id],quantity:l.quantity,reason:"same source as another army's"});continue}const q=Math.min(want,l.quantity);if(q>0){lots.push({lotId:l.id,quantity:q,side:x.side});want-=q}}}}
  const beside=by2=>s.hexes.some(o=>o.terrain==="water"&&C.distance(o.id,hex)===by2),tired=x=>{const all=sum(x.groups,g=>sum(g.troops,t=>t.quantity)),hurt=sum(x.groups.filter(g=>g.shortage>0||by(s.groups,g.id).hungry>0),g=>sum(g.troops,t=>t.quantity));return hurt*2>all};
- return {apart,scenario:{names,lots,ground:{terrain:h?.terrain??"open",water:water(hex),coast:beside(1)},holder:holder!==null&&sallying(w,hex)?1-holder:holder,walls:!!site?.fort,seed:hex+"|"+s.turn,sides:sides.map(x=>({aware:x.aware,stance:x.stance,tired:tired(x),camp:holder===x.side?site.fort?"fortifiedCamp":"camp":null})),...field}};
+ return {apart,scenario:{names,lots,ground:{terrain:h?.terrain??"open",water:water(hex,s),coast:beside(1)},holder:holder!==null&&sallying(w,hex)?1-holder:holder,walls:!!site?.fort,seed:hex+"|"+s.turn,sides:sides.map(x=>({aware:x.aware,stance:x.stance,tired:tired(x),camp:holder===x.side?site.fort?"fortifiedCamp":"camp":null})),...field}};
 }
 // What a War of the Ring scenario is chosen from: the same facts the Lost Battles board is made of.
 // The Gwathló: one side of the campaign's war there against the other (lb/starts.cjs).
@@ -988,5 +991,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({toFood,rescuedText,ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,closeGates,holders,HOLD_DAYS,siegeStatus,sieges,acceptSurrender,liftSiege,leaveSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({riverOrder,toFood,rescuedText,ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,closeGates,holders,HOLD_DAYS,siegeStatus,sieges,acceptSurrender,liftSiege,leaveSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
