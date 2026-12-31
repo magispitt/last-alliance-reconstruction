@@ -1,11 +1,11 @@
 [
  {
-  "run": 52554532421,
-  "artifact": "wars-3429-8-9-men2-leg3",
-  "war": "3429-8-men2",
+  "run": 52770283427,
+  "artifact": "wars-3429-3-4-three-leg3",
+  "war": "3429-3-three",
   "start": "3429",
-  "seed": 8,
+  "seed": 3,
   "last": 102,
-  "engine": "c5cdc39b2ddf10668ac5a07f8f7318af80b04d8b"
+  "engine": "67e3992d27f22b49b5468f6fe3ab1d240263e493"
  }
 ]
