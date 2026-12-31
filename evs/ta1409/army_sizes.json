@@ -1,0 +1,273 @@
+{
+ "schema": "TA1409-army-sizes-v1",
+ "status": "The middle column is used. Tolkien gives no army sizes for this war",
+ "shares": {
+  "men": 0.0081,
+  "elves": 0.058,
+  "orcs": 0.0436
+ },
+ "peoples": [
+  {
+   "people": "Arthedain",
+   "soldiers": {
+    "low": 8664,
+    "middle": 11498,
+    "high": 17337
+   },
+   "mark": "derived",
+   "reason": "0.81% of the Men on its land, as in both older wars"
+  },
+  {
+   "people": "Cardolan",
+   "soldiers": {
+    "low": 5411,
+    "middle": 7215,
+    "high": 10822
+   },
+   "mark": "derived",
+   "reason": "0.81% of the Men on its land, as in both older wars"
+  },
+  {
+   "people": "Rhudaur",
+   "soldiers": {
+    "low": 2610,
+    "middle": 4517,
+    "high": 9034
+   },
+   "mark": "derived",
+   "reason": "0.81% of the Men on its land, as in both older wars"
+  },
+  {
+   "people": "Gondor",
+   "soldiers": {
+    "low": 69329,
+    "middle": 117410,
+    "high": 175216
+   },
+   "mark": "derived",
+   "reason": "0.81% of the Men on its land, as in both older wars"
+  },
+  {
+   "people": "Dunlendings",
+   "soldiers": {
+    "low": 8586,
+    "middle": 8586,
+    "high": 8586
+   },
+   "mark": "derived",
+   "reason": "0.81% of the Men on its land, as in both older wars"
+  },
+  {
+   "people": "Men of Eryn Vorn",
+   "soldiers": {
+    "low": 1452,
+    "middle": 1452,
+    "high": 1452
+   },
+   "mark": "derived",
+   "reason": "0.81% of the Men on its land, as in both older wars"
+  },
+  {
+   "people": "Drúedain",
+   "soldiers": {
+    "low": 5962,
+    "middle": 5962,
+    "high": 5962
+   },
+   "mark": "derived",
+   "reason": "0.81% of the Men on its land, as in both older wars"
+  },
+  {
+   "people": "Men of the Vales of Anduin",
+   "soldiers": {
+    "low": 3095,
+    "middle": 3095,
+    "high": 3095
+   },
+   "mark": "derived",
+   "reason": "0.81% of the Men on its land, as in both older wars"
+  },
+  {
+   "people": "Northmen of Rhovanion",
+   "soldiers": {
+    "low": 2447,
+    "middle": 2447,
+    "high": 2447
+   },
+   "mark": "derived",
+   "reason": "0.81% of the Men on its land, as in both older wars"
+  },
+  {
+   "people": "Men of Núrn",
+   "soldiers": {
+    "low": 964,
+    "middle": 1986,
+    "high": 4208
+   },
+   "mark": "guess",
+   "reason": "0.81% of everybody on its land"
+  },
+  {
+   "people": "Angmar",
+   "soldiers": {
+    "low": 14087,
+    "middle": 24381,
+    "high": 48763
+   },
+   "of": {
+    "men": {
+     "low": 4984,
+     "middle": 8626,
+     "high": 17253
+    },
+    "orcs": {
+     "low": 9103,
+     "middle": 15755,
+     "high": 31510
+    }
+   },
+   "mark": "guess",
+   "reason": "4.36% of its people, the share of the Habsburg military frontier that both older wars use for Orcs: a land settled to make war. Men of the lowland and Orcs of the mountains alike"
+  },
+  {
+   "people": "Dol Guldur",
+   "soldiers": {
+    "low": 2871,
+    "middle": 5915,
+    "high": 12535
+   },
+   "mark": "guess",
+   "reason": "4.36% of a thinly settled land. No text says how strong Dol Guldur was in 1409; the Wise took its lord for one of the Nazgûl"
+  },
+  {
+   "people": "Mountain Orcs",
+   "soldiers": {
+    "low": 8383,
+    "middle": 8383,
+    "high": 8383
+   },
+   "mark": "derived",
+   "reason": "The Orcs of the register who live outside Angmar, 4.36% as in 1693"
+  },
+  {
+   "people": "Greenwood",
+   "soldiers": {
+    "low": 24211,
+    "middle": 24211,
+    "high": 72634
+   },
+   "mark": "source",
+   "reason": "Barely a third of Greenwood's army came home (Unfinished Tales, Disaster of the Gladden Fields and History of Galadriel and Celeborn, through Tolkien Gateway). A long peace followed; high is full recovery"
+  },
+  {
+   "people": "Lórinand",
+   "soldiers": {
+    "low": 8896,
+    "middle": 13345,
+    "high": 26689
+   },
+   "mark": "source",
+   "reason": "Its king fell with more than half his army (Unfinished Tales, Disaster of the Gladden Fields and History of Galadriel and Celeborn, through Tolkien Gateway). High is full recovery"
+  },
+  {
+   "people": "Lindon",
+   "soldiers": {
+    "low": 14950,
+    "middle": 29899,
+    "high": 44849
+   },
+   "mark": "guess",
+   "reason": "No text gives Lindon's losses. A third, like Greenwood: its army fought at Dagorlad and through the siege, and many sailed West afterwards"
+  },
+  {
+   "people": "Imladris",
+   "soldiers": {
+    "low": 1255,
+    "middle": 2510,
+    "high": 3765
+   },
+   "mark": "guess",
+   "reason": "As Lindon. Elrond's people marched with Gil-galad"
+  },
+  {
+   "people": "Khazad-dûm",
+   "soldiers": {
+    "low": 5577,
+    "middle": 5577,
+    "high": 5577
+   },
+   "mark": "guess",
+   "reason": "As in 1693 and 3429; no text gives a reason to change it"
+  },
+  {
+   "people": "Blue Mountains Dwarves",
+   "soldiers": {
+    "low": 4081,
+    "middle": 4081,
+    "high": 4081
+   },
+   "mark": "guess",
+   "reason": "As in 1693 and 3429; no text gives a reason to change it"
+  },
+  {
+   "people": "Iron Hills",
+   "soldiers": {
+    "low": 5784,
+    "middle": 5784,
+    "high": 5784
+   },
+   "mark": "guess",
+   "reason": "As in 1693 and 3429; no text gives a reason to change it"
+  },
+  {
+   "people": "Northern Longbeards",
+   "soldiers": {
+    "low": 5642,
+    "middle": 5642,
+    "high": 5642
+   },
+   "mark": "guess",
+   "reason": "As in 1693 and 3429; no text gives a reason to change it"
+  },
+  {
+   "people": "Dorwinion",
+   "soldiers": {
+    "low": 25484,
+    "middle": 25484,
+    "high": 25484
+   },
+   "mark": "guess",
+   "reason": "As in 1693 and 3429; no text gives a reason to change it"
+  },
+  {
+   "people": "Rhûn",
+   "soldiers": {
+    "low": 186344,
+    "middle": 186344,
+    "high": 186344
+   },
+   "mark": "guess",
+   "reason": "As in 1693 and 3429; no text gives a reason to change it"
+  },
+  {
+   "people": "Khand",
+   "soldiers": {
+    "low": 119908,
+    "middle": 119908,
+    "high": 119908
+   },
+   "mark": "guess",
+   "reason": "As in 1693 and 3429; no text gives a reason to change it"
+  },
+  {
+   "people": "Harad",
+   "soldiers": {
+    "low": 99154,
+    "middle": 99154,
+    "high": 99154
+   },
+   "mark": "guess",
+   "reason": "As in 1693 and 3429"
+  }
+ ]
+}

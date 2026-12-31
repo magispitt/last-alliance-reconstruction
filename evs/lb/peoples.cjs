@@ -79,6 +79,13 @@ module.exports={
  "Northmen of Rhovanion":{is:["Good-leaning","Independence and regional security","Foreign domination","Defenders of autonomy","Raids"],men:true,name:"Rhovanion",colour:"Northmen"},
  "Mountain Orcs":{is:["Evil-leaning","Expansion, plunder, survival","Dwarven retaliation","Mordor when useful","Regional conflict"],colour:"Northern Orcs"},
  "Entwives":{is:["Independent","Preserve gardens","Destruction of cultivated land","Local protectors","Threat to gardens"],colour:"Entwives of the gardens and Dagorlad"},
+ // T.A. 1409, the war of Angmar and Arnor.
+ "Arthedain":{is:["Good","Hold the North and the claim to all Arnor","Loss of the frontier on the Weather Hills","Cardolan, Lindon, Imladris","Angmar's assaults"],colour:"#4f7cb8"},
+ "Cardolan":{is:["Good","Keep its land and princes","Invasion over the Hoarwell","Arthedain, Lindon","Angmar's assaults"],colour:"#8fb3dd"},
+ "Rhudaur":{is:["Evil-leaning","Rule of the Hill-men over the old kingdom","Return of the Dúnedain","Angmar","Claims of Arthedain"],men:true,colour:"#b5584c"},
+ "Angmar":{is:["Evil","Destroy the realms of the Dúnedain in the North","Defeat of the Witch-king's power","Willing or subordinate partners","Resistance to demands"],colour:"#7c2230"},
+ "Dol Guldur":{is:["Evil-leaning","Spread the shadow over the forest, unseen","Discovery by the Wise","Angmar, Orcs","Elves in the forest"],colour:"#6b4a3a"},
+ "Men of Núrn":{is:["Neutral","Live quietly on Sauron's old fields","Return of a lord in Mordor","Whoever leaves them alone","Conquest"],men:true,name:"Núrn",colour:"#d9cfc0"},
  "Men of Minhiriath and Enedwaith":{men:true,name:"Minhiriath / Enedwaith"},
  "Native Men of the Southern Westlands":{men:true,name:"Southern Westlands"},
  "Druedain":{men:true,name:"Drúedain"},

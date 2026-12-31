@@ -68,6 +68,7 @@ function regions(){
  const map=L.read("v63a_recovered_map.json"),{col}=L.rivers(L.read("v63a_recovered_hydrography.json")),at=new Map(L.hexes(JSON.parse(fs.readFileSync(L.FILE,"utf8"))).map(h=>[h.q+","+h.r,h.region]));
  const ROAD=41.5,WEATHER=68; // the East Road's row between the Brandywine and the Last Bridge, and the column just east of the Weather Hills
  const arnor=(q,row)=>{
+  if(Math.abs(q-57)<=1&&row>=ROAD&&row<ROAD+1)return "arthedain"; // Bree, at the meeting of the roads
   const hoarwell=row<56.3?col("Mitheithel",row):null,brandywine=col("Baranduin",row);
   if(row<ROAD?q>WEATHER:hoarwell!==null&&q>hoarwell)return "rhudaur";
   if(row>=ROAD&&q>(brandywine??(row<ROAD+4?52:34)))return "cardolan";

@@ -4,17 +4,18 @@ const fs=require("node:fs"),path=require("node:path");
 const {link}=require("./static_link.cjs");
 // Files of evs/reference, or of another folder of evs where the name has one.
 const data={
-  "data-opening.js":["p02e_genesis_input.json","p02f_restationing.json","p02f_restationing_v2.json","p02f_depots_v3.json","p02f_depots_v4.json","la3429/opening.json"],
+  "data-opening.js":["p02e_genesis_input.json","p02f_restationing.json","p02f_restationing_v2.json","p02f_depots_v3.json","p02f_depots_v4.json","la3429/opening.json","ta1409/opening.json"],
   "data-ledger.js": [
     "v47a_lb_reconstruction.json",
-    "la3429/armies.json"
+    "la3429/armies.json",
+    "ta1409/armies.json"
   ],
   "data-geography.js": [
     "v44e_idraluna_terrain_screen.csv",
     "v43g_site_mobilization.csv",
     "v43f_opening_reserve_candidates.csv"
   ],
-  "data-map.js": ["v63a_recovered_map.json","la3429_political_map.json"],
+  "data-map.js": ["v63a_recovered_map.json","la3429_political_map.json","ta1409_political_map.json"],
   "data-hydro.js": ["v63a_recovered_hydrography.json"],
   "data-prices.js": [
     "v46b_sbg_points_by_model.csv",
