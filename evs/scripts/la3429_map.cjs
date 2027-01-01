@@ -72,13 +72,19 @@ const SOURCED=[["lindon","arnor"],["arnor","imladris"],["arnor","eregion"],["arn
 const CHOICES={harondor:{region:"harondor",holders:["Harondor Men","Gondor"]}};
 const EREBOR=["136,-41","137,-42"]; // the two mountain hexes
 const ISLAND=["water","outside"];
-// Rivers are in map units; a hex centre is at x=1.5q, y=sqrt(3)(r+q/2). "row" below is r+q/2, "q" the column.
-function regions(map,hydro){
+// Where a river runs: col(name, row) gives the column it crosses a row at, rowOf(name, q) the row it crosses a column at;
+// null where it does neither.
+function rivers(hydro){
  const lines=n=>hydro.rivers.filter(r=>r[0]===n).map(r=>r[2].map(([x,y])=>[x/1.5,y/SQ]));
  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
  const cross=(names,v,i)=>{const out=[];for(const n of [].concat(names))for(const l of lines(n))for(let k=1;k<l.length;k++){const a=l[k-1],b=l[k];if((a[i]-v)*(b[i]-v)<=0&&a[i]!==b[i])out.push(a[1-i]+(v-a[i])*(b[1-i]-a[1-i])/(b[i]-a[i]))}return out.length?mean(out):null};
  const memo=new Map(),at=(names,v,i)=>{const k=names+"|"+v+"|"+i;if(!memo.has(k))memo.set(k,cross(names,v,i));return memo.get(k)};
  const col=(names,row)=>at(names,row,1),rowOf=(names,q)=>at(names,q,0);
+ return {col,rowOf};
+}
+// Rivers are in map units; a hex centre is at x=1.5q, y=sqrt(3)(r+q/2). "row" below is r+q/2, "q" the column.
+function regions(map,hydro){
+ const {col,rowOf}=rivers(hydro);
  // The Lune down to the gulf, then the east side of the Grey Havens and the foot of the mountains.
  const lune=row=>row<16.5?30:row<=37.4?col("Lune",row)??31:row<44?32.6:34;
  const greyflood=row=>row<56.3?col("Mitheithel",row):col("Gwathló",row)??48.5;
@@ -125,11 +131,14 @@ function regions(map,hydro){
    case "Native coastal Men of future Umbar":return "umbar";
    case "Fangorn Ents":return "fangorn";case "Dorwinion":return "dorwinion";case "Forodwaith":return "forodwaith";case "Khand":return "khand";case "Rhun":return "rhun"}
   throw Error("No 3429 region for "+was)});
- // A scrap of one or two hexes cut off by a river's bend goes to the region around it; islands stay.
+ return tidy(map,ids,["erebor"])
+}
+// A scrap of one or two hexes cut off by a river's bend goes to the region around it; islands stay.
+function tidy(map,ids,keep){
  const pos=new Map(map.cells.map((c,i)=>[c[0]+","+c[1],i])),around=i=>[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]].map(([a,b])=>pos.get((map.cells[i][0]+a)+","+(map.cells[i][1]+b))).filter(j=>j!==undefined&&ids[j]);
  const seen=new Set();
  ids.forEach((id,i)=>{if(!id||seen.has(i))return;const part=[i];seen.add(i);for(const x of part)for(const j of around(x))if(ids[j]===id&&!seen.has(j)){seen.add(j);part.push(j)}
-  if(part.length>2||id==="erebor")return;const n={};for(const x of part)for(const j of around(x))if(ids[j]!==id)n[ids[j]]=(n[ids[j]]??0)+1;const best=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];if(best)for(const x of part)ids[x]=best[0]});
+  if(part.length>2||keep.includes(id))return;const n={};for(const x of part)for(const j of around(x))if(ids[j]!==id)n[ids[j]]=(n[ids[j]]??0)+1;const best=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];if(best)for(const x of part)ids[x]=best[0]});
  return ids
 }
 function build(){
@@ -145,9 +154,10 @@ function hexes(data,picks={}){
  const out=[];let i=0;for(const [n,count] of data.runs)for(let k=0;k<count;k++,i++)if(n){const x=data.regions[n-1],[q,r]=map.cells[i];out.push({q,r,region:x.id,holder:holder.get(x.id)})}
  if(i!==map.cells.length)throw Error("Map and regions differ in length");return out
 }
-module.exports={build,hexes,read,FILE};
+const text=data=>JSON.stringify(data,null,1).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g,"[$1,$2]").replace(/(\[\d+,\d+\],)\s+(?=\[)/g,"$1")+"\n";
+module.exports={build,hexes,read,rivers,tidy,text,FILE};
 if(require.main===module){
- const text=JSON.stringify(build(),null,1).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g,"[$1,$2]").replace(/(\[\d+,\d+\],)\s+(?=\[)/g,"$1")+"\n";
- if(process.argv.includes("--check")){if(fs.readFileSync(FILE,"utf8")!==text)throw Error("la3429_political_map.json is out of date");console.log("Up to date")}
- else{fs.writeFileSync(FILE,text);console.log("Wrote "+FILE)}
+ const now=text(build());
+ if(process.argv.includes("--check")){if(fs.readFileSync(FILE,"utf8")!==now)throw Error("la3429_political_map.json is out of date");console.log("Up to date")}
+ else{fs.writeFileSync(FILE,now);console.log("Wrote "+FILE)}
 }

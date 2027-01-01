@@ -81,6 +81,34 @@ api={
 
 return api;
 })();
+globalThis.EVSModules["start_1409.cjs"] = (function(){
+"use strict";
+let api;
+"use strict";
+// The war of Angmar and Arnor, T.A. 1409: what belongs to this starting point and not to the game. Its land, peoples,
+// armies and first relations are worked out in evs/ta1409; its reports are in evs/runs/ta1409. hidden: the player is not
+// offered it until Angus has chosen the year, who is at war and the army sizes.
+api={
+ year:1409,era:"T.A.",hidden:true,
+ title:"War of Angmar and Arnor",age:"Third Age",
+ intro:"It is March, T.A. 1409. The Witch-king of Angmar is gathering a great host in the far north, and the Hill-men who rule Rhudaur do his bidding. King Arveleg of Arthedain and the last prince of Cardolan hold the frontier together, from the Weather Hills along the Road to the Hoarwell. Círdan, Elrond and the Elves of Lórien are their friends, but have not been called yet.",
+ books:{...globalThis.EVSModules["start_1693.cjs"].books,lists:"ta1409/armies.json"},
+ openings:[{id:"ta1409-v1",data:"ta1409/opening.json",label:"March 1409, before the invasion from Angmar"}],
+ ending:{
+  enemy:"Angmar",tower:"carn-dum",kingdoms:["Arthedain","Cardolan"],elves:["Lindon","Imladris","Lórinand","Greenwood"],words:{enemy:"the Witch-king",west:"the north"},
+  west:new Set(["Arthedain","Cardolan","Lindon","Imladris","Lórinand"]),
+  // Canon, from The Lord of the Rings, Appendices A and B.
+  canon:{1409:"The Witch-king invades Arnor. King Arveleg is slain at Amon Sûl and the tower is burnt. Cardolan is ravaged and its last prince falls. Araphor holds Fornost with Círdan's help. In time the Elves of Lindon, Rivendell and Lórien subdue Angmar for a while.",1974:"The Witch-king takes Fornost and ends the North-kingdom.",1975:"Eärnur of Gondor, Círdan and Glorfindel destroy Angmar. The Witch-king flees."},
+  canonEnd:1975,
+  source:"Canon follows Appendices A and B of The Lord of the Rings.",
+  kinds:{
+   "tower-falls":{title:"Carn Dûm has fallen",now:when=>"The Witch-king lost Carn Dûm in "+when+", and he has no army left that could take it back.",canon:gap=>gap?"In canon Angmar fell in 1975, "+gap+".":"In canon Angmar fell in the same year."},
+   "kingdoms-fall":{title:"The Witch-king has conquered Arnor",now:when=>"Arthedain and Cardolan have held no town since "+when+", and the Elves have been driven back to their own lands.",canon:()=>"In canon Cardolan fell in 1409, but Arthedain stood until 1974."},
+   "dies-down":{title:"The war has died down",now:when=>"The Witch-king and the north last fought in "+when+". Both still stand.",canon:()=>"In canon too the war of 1409 ended with neither side destroyed. Angmar was kept down for a time and came back."}}}
+};
+
+return api;
+})();
 globalThis.EVSModules["starts.cjs"] = (function(){
 "use strict";
 let api;
@@ -93,7 +121,7 @@ let api;
 // books.lists names (ledger_data.cjs); the 1693 openings are older and each has a module. The browser gets a module from
 // static_link.cjs and a data file from build_browser.cjs. A start with hidden:true loads and plays, but is not offered
 // to the player; one with early (a sentence or two) is offered with that warning.
-const STARTS=[globalThis.EVSModules["start_1693.cjs"],globalThis.EVSModules["start_3429.cjs"]];
+const STARTS=[globalThis.EVSModules["start_1693.cjs"],globalThis.EVSModules["start_3429.cjs"],globalThis.EVSModules["start_1409.cjs"]];
 // The starting point of a campaign is the one whose year its calendar begins in; one without a calendar is of 1693. Null
 // for a year that has none.
 function of(s){const c=s.genesis.calendarStart;return c?STARTS.find(x=>x.year===c.year&&(x.era??"S.A.")===(c.era??"S.A."))??null:STARTS[0]}
@@ -186,6 +214,13 @@ api={
  "Northmen of Rhovanion":{is:["Good-leaning","Independence and regional security","Foreign domination","Defenders of autonomy","Raids"],men:true,name:"Rhovanion",colour:"Northmen"},
  "Mountain Orcs":{is:["Evil-leaning","Expansion, plunder, survival","Dwarven retaliation","Mordor when useful","Regional conflict"],colour:"Northern Orcs"},
  "Entwives":{is:["Independent","Preserve gardens","Destruction of cultivated land","Local protectors","Threat to gardens"],colour:"Entwives of the gardens and Dagorlad"},
+ // T.A. 1409, the war of Angmar and Arnor.
+ "Arthedain":{is:["Good","Hold the North and the claim to all Arnor","Loss of the frontier on the Weather Hills","Cardolan, Lindon, Imladris","Angmar's assaults"],colour:"#4f7cb8"},
+ "Cardolan":{is:["Good","Keep its land and princes","Invasion over the Hoarwell","Arthedain, Lindon","Angmar's assaults"],colour:"#8fb3dd"},
+ "Rhudaur":{is:["Evil-leaning","Rule of the Hill-men over the old kingdom","Return of the Dúnedain","Angmar","Claims of Arthedain"],men:true,colour:"#b5584c"},
+ "Angmar":{is:["Evil","Destroy the realms of the Dúnedain in the North","Defeat of the Witch-king's power","Willing or subordinate partners","Resistance to demands"],colour:"#7c2230"},
+ "Dol Guldur":{is:["Evil-leaning","Spread the shadow over the forest, unseen","Discovery by the Wise","Angmar, Orcs","Elves in the forest"],colour:"#6b4a3a"},
+ "Men of Núrn":{is:["Neutral","Live quietly on Sauron's old fields","Return of a lord in Mordor","Whoever leaves them alone","Conquest"],men:true,name:"Núrn",colour:"#d9cfc0"},
  "Men of Minhiriath and Enedwaith":{men:true,name:"Minhiriath / Enedwaith"},
  "Native Men of the Southern Westlands":{men:true,name:"Southern Westlands"},
  "Druedain":{men:true,name:"Drúedain"},

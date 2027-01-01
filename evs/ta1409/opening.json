@@ -1,0 +1,3589 @@
+{
+ "schema": "TA1409-opening-v1",
+ "assumption": "The war of Angmar and Arnor, March T.A. 1409: land, people, towns and armies worked out in evs/ta1409; every people is fully mustered at home. Tolkien gives no army sizes",
+ "calendarStart": {
+  "year": 1409,
+  "month": 3,
+  "era": "T.A."
+ },
+ "grades": "one-grade-2026-12-23",
+ "slotCap": 10000,
+ "rules": {
+  "monthDays": 30,
+  "movement": 30,
+  "terrainCost": {
+   "open": 2,
+   "forest": 3,
+   "hills": 3,
+   "wetland": 4,
+   "mountain": 6,
+   "tundra": 3,
+   "desolation": 4,
+   "water": null,
+   "review": null,
+   "desert": 4,
+   "outside": null
+  },
+  "roadCost": 1,
+  "personFood": 1,
+  "creatureFood": 2,
+  "hardwareFood": 0,
+  "attritionPermille": 20,
+  "freightRange": 12,
+  "edgeFreight": 100000
+ },
+ "land": {
+  "map": "v63a_recovered_map.json",
+  "regions": "ta1409_political_map.json"
+ },
+ "towns": [
+  {
+   "id": "ar-103,-28",
+   "owner": "Angmar",
+   "hex": "103,-28",
+   "fort": 0,
+   "production": 515029
+  },
+  {
+   "id": "ar-88,-24",
+   "owner": "Angmar",
+   "hex": "88,-24",
+   "fort": 0,
+   "production": 904919
+  },
+  {
+   "id": "ar-98,-21",
+   "owner": "Angmar",
+   "hex": "98,-21",
+   "fort": 0,
+   "production": 40334
+  },
+  {
+   "id": "carn-dum",
+   "name": "Carn Dûm",
+   "owner": "Angmar",
+   "hex": "73,-23",
+   "fort": 1,
+   "production": 155963,
+   "capacity": 1593360
+  },
+  {
+   "id": "gundabad",
+   "name": "Gundabad",
+   "owner": "Angmar",
+   "hex": "98,-29",
+   "fort": 1,
+   "production": 1601534,
+   "capacity": 4911840
+  },
+  {
+   "id": "amon-sul",
+   "name": "Amon Sûl",
+   "owner": "Arthedain",
+   "hex": "67,7",
+   "fort": 1,
+   "production": 155126,
+   "capacity": 1113120
+  },
+  {
+   "id": "ar-36,37",
+   "owner": "Arthedain",
+   "hex": "36,37",
+   "fort": 0,
+   "production": 610962
+  },
+  {
+   "id": "ar-38,23",
+   "owner": "Arthedain",
+   "hex": "38,23",
+   "fort": 0,
+   "production": 784141
+  },
+  {
+   "id": "ar-47,-4",
+   "owner": "Arthedain",
+   "hex": "47,-4",
+   "fort": 0,
+   "production": 193049
+  },
+  {
+   "id": "ar-54,-5",
+   "owner": "Arthedain",
+   "hex": "54,-5",
+   "fort": 0,
+   "production": 734780
+  },
+  {
+   "id": "bree",
+   "name": "Bree",
+   "owner": "Arthedain",
+   "hex": "57,13",
+   "fort": 0,
+   "production": 337007
+  },
+  {
+   "id": "fornost",
+   "name": "Fornost",
+   "owner": "Arthedain",
+   "hex": "59,3",
+   "fort": 1,
+   "production": 1035821,
+   "capacity": 1177481
+  },
+  {
+   "id": "home-00",
+   "name": "Blue Mountains Dwarves home-00",
+   "owner": "Blue Mountains Dwarves",
+   "hex": "20,10",
+   "fort": 0,
+   "production": 290091
+  },
+  {
+   "id": "p02c-25,8",
+   "owner": "Blue Mountains Dwarves",
+   "hex": "25,8",
+   "fort": 0,
+   "production": 19611
+  },
+  {
+   "id": "ar-39,38",
+   "owner": "Cardolan",
+   "hex": "39,38",
+   "fort": 0,
+   "production": 274176
+  },
+  {
+   "id": "ar-68,13",
+   "owner": "Cardolan",
+   "hex": "68,13",
+   "fort": 0,
+   "production": 622081
+  },
+  {
+   "id": "tharbad",
+   "name": "Tharbad",
+   "owner": "Cardolan",
+   "hex": "63,25",
+   "fort": 1,
+   "production": 413578,
+   "capacity": 509400
+  },
+  {
+   "id": "tyrn-gorthad",
+   "name": "Tyrn Gorthad",
+   "owner": "Cardolan",
+   "hex": "56,16",
+   "fort": 1,
+   "production": 805923,
+   "capacity": 989640
+  },
+  {
+   "id": "ar-117,-10",
+   "owner": "Dol Guldur",
+   "hex": "117,-10",
+   "fort": 0,
+   "production": 68564
+  },
+  {
+   "id": "ar-129,-18",
+   "owner": "Dol Guldur",
+   "hex": "129,-18",
+   "fort": 0,
+   "production": 143475
+  },
+  {
+   "id": "dol-guldur",
+   "name": "Dol Guldur",
+   "owner": "Dol Guldur",
+   "hex": "115,-4",
+   "fort": 1,
+   "production": 25146,
+   "capacity": 254880
+  },
+  {
+   "id": "home-04",
+   "name": "Dorwinion home-04",
+   "owner": "Dorwinion",
+   "hex": "163,-30",
+   "fort": 0,
+   "production": 8593570
+  },
+  {
+   "id": "ar-115,23",
+   "owner": "Drúedain",
+   "hex": "115,23",
+   "fort": 0,
+   "production": 699213
+  },
+  {
+   "id": "ar-52,49",
+   "owner": "Drúedain",
+   "hex": "52,49",
+   "fort": 0,
+   "production": 801700
+  },
+  {
+   "id": "ar-67,41",
+   "owner": "Drúedain",
+   "hex": "67,41",
+   "fort": 0,
+   "production": 555055
+  },
+  {
+   "id": "ar-67,37",
+   "owner": "Dunlendings",
+   "hex": "67,37",
+   "fort": 0,
+   "production": 1003519
+  },
+  {
+   "id": "ar-69,28",
+   "owner": "Dunlendings",
+   "hex": "69,28",
+   "fort": 0,
+   "production": 1458563
+  },
+  {
+   "id": "ar-83,18",
+   "owner": "Dunlendings",
+   "hex": "83,18",
+   "fort": 0,
+   "production": 434276
+  },
+  {
+   "id": "home-12",
+   "name": "Far Harad home-12",
+   "owner": "Far Harad",
+   "hex": "125,67",
+   "fort": 0,
+   "production": 182705
+  },
+  {
+   "id": "home-13",
+   "name": "Far Harad home-13",
+   "owner": "Far Harad",
+   "hex": "159,50",
+   "fort": 0,
+   "production": 1466299
+  },
+  {
+   "id": "p02c-121,80",
+   "owner": "Far Harad",
+   "hex": "121,80",
+   "fort": 0,
+   "production": 3822433
+  },
+  {
+   "id": "p02c-125,74",
+   "owner": "Far Harad",
+   "hex": "125,74",
+   "fort": 0,
+   "production": 571742
+  },
+  {
+   "id": "p02c-132,66",
+   "owner": "Far Harad",
+   "hex": "132,66",
+   "fort": 0,
+   "production": 72373
+  },
+  {
+   "id": "p02c-140,62",
+   "owner": "Far Harad",
+   "hex": "140,62",
+   "fort": 0,
+   "production": 605053
+  },
+  {
+   "id": "p02c-148,57",
+   "owner": "Far Harad",
+   "hex": "148,57",
+   "fort": 0,
+   "production": 620792
+  },
+  {
+   "id": "p02c-156,52",
+   "owner": "Far Harad",
+   "hex": "156,52",
+   "fort": 0,
+   "production": 361193
+  },
+  {
+   "id": "aglarond",
+   "name": "Aglarond",
+   "owner": "Gondor",
+   "hex": "82,31",
+   "fort": 1,
+   "production": 642031,
+   "capacity": 723631
+  },
+  {
+   "id": "angrenost",
+   "name": "Angrenost",
+   "owner": "Gondor",
+   "hex": "82,24",
+   "fort": 1,
+   "production": 124515,
+   "capacity": 140595
+  },
+  {
+   "id": "ar-104,36",
+   "owner": "Gondor",
+   "hex": "104,36",
+   "fort": 0,
+   "production": 7181407
+  },
+  {
+   "id": "ar-105,19",
+   "owner": "Gondor",
+   "hex": "105,19",
+   "fort": 0,
+   "production": 5735869
+  },
+  {
+   "id": "ar-106,94",
+   "owner": "Gondor",
+   "hex": "106,94",
+   "fort": 0,
+   "production": 873825
+  },
+  {
+   "id": "ar-113,51",
+   "owner": "Gondor",
+   "hex": "113,51",
+   "fort": 0,
+   "production": 558905
+  },
+  {
+   "id": "ar-123,44",
+   "owner": "Gondor",
+   "hex": "123,44",
+   "fort": 0,
+   "production": 1410581
+  },
+  {
+   "id": "ar-125,26",
+   "owner": "Gondor",
+   "hex": "125,26",
+   "fort": 0,
+   "production": 2176043
+  },
+  {
+   "id": "ar-136,12",
+   "owner": "Gondor",
+   "hex": "136,12",
+   "fort": 0,
+   "production": 57185
+  },
+  {
+   "id": "ar-141,8",
+   "owner": "Gondor",
+   "hex": "141,8",
+   "fort": 0,
+   "production": 15670
+  },
+  {
+   "id": "ar-150,5",
+   "owner": "Gondor",
+   "hex": "150,5",
+   "fort": 0,
+   "production": 48254
+  },
+  {
+   "id": "ar-160,-2",
+   "owner": "Gondor",
+   "hex": "160,-2",
+   "fort": 0,
+   "production": 258759
+  },
+  {
+   "id": "ar-78,45",
+   "owner": "Gondor",
+   "hex": "78,45",
+   "fort": 0,
+   "production": 1091146
+  },
+  {
+   "id": "ar-83,103",
+   "owner": "Gondor",
+   "hex": "83,103",
+   "fort": 0,
+   "production": 871311
+  },
+  {
+   "id": "ar-85,42",
+   "owner": "Gondor",
+   "hex": "85,42",
+   "fort": 0,
+   "production": 6323618
+  },
+  {
+   "id": "ar-92,97",
+   "owner": "Gondor",
+   "hex": "92,97",
+   "fort": 0,
+   "production": 2867612
+  },
+  {
+   "id": "ar-95,36",
+   "owner": "Gondor",
+   "hex": "95,36",
+   "fort": 0,
+   "production": 3155291
+  },
+  {
+   "id": "ar-99,80",
+   "owner": "Gondor",
+   "hex": "99,80",
+   "fort": 0,
+   "production": 2180292
+  },
+  {
+   "id": "belfalas",
+   "name": "Stronghold of Belfalas",
+   "owner": "Gondor",
+   "hex": "88,51",
+   "fort": 1,
+   "production": 653153,
+   "capacity": 736133
+  },
+  {
+   "id": "minas-anor",
+   "name": "Minas Anor",
+   "owner": "Gondor",
+   "hex": "119,26",
+   "fort": 1,
+   "production": 2247132,
+   "capacity": 2533632
+  },
+  {
+   "id": "minas-ithil",
+   "name": "Minas Ithil",
+   "owner": "Gondor",
+   "hex": "126,21",
+   "fort": 1,
+   "production": 442147,
+   "capacity": 498247
+  },
+  {
+   "id": "morannon",
+   "name": "Towers of the Teeth",
+   "owner": "Gondor",
+   "hex": "126,13",
+   "fort": 1,
+   "production": 210708,
+   "capacity": 237588
+  },
+  {
+   "id": "osgiliath",
+   "name": "Osgiliath",
+   "owner": "Gondor",
+   "hex": "122,23",
+   "fort": 1,
+   "production": 4782485,
+   "capacity": 5391785
+  },
+  {
+   "id": "pelargir",
+   "name": "Pelargir",
+   "owner": "Gondor",
+   "hex": "113,38",
+   "fort": 0,
+   "production": 8283254
+  },
+  {
+   "id": "umbar",
+   "name": "Umbar",
+   "owner": "Gondor",
+   "hex": "104,85",
+   "fort": 1,
+   "production": 3105226,
+   "capacity": 3500746
+  },
+  {
+   "id": "home-08",
+   "name": "Greenwood home-08",
+   "owner": "Greenwood",
+   "hex": "120,-27",
+   "fort": 0,
+   "production": 1066906
+  },
+  {
+   "id": "home-09",
+   "name": "Greenwood home-09",
+   "owner": "Greenwood",
+   "hex": "126,-38",
+   "fort": 0,
+   "production": 677930
+  },
+  {
+   "id": "p02c-124,-22",
+   "owner": "Greenwood",
+   "hex": "124,-22",
+   "fort": 0,
+   "production": 247631
+  },
+  {
+   "id": "p02c-126,-37",
+   "owner": "Greenwood",
+   "hex": "126,-37",
+   "fort": 0,
+   "production": 136089
+  },
+  {
+   "id": "p02c-132,-35",
+   "owner": "Greenwood",
+   "hex": "132,-35",
+   "fort": 0,
+   "production": 526580
+  },
+  {
+   "id": "p02c-133,-27",
+   "owner": "Greenwood",
+   "hex": "133,-27",
+   "fort": 0,
+   "production": 201046
+  },
+  {
+   "id": "ar-89,-2",
+   "owner": "Imladris",
+   "hex": "89,-2",
+   "fort": 0,
+   "production": 323806
+  },
+  {
+   "id": "rivendell",
+   "name": "Imladris",
+   "owner": "Imladris",
+   "hex": "91,-5",
+   "fort": 1,
+   "production": 250880,
+   "capacity": 417240
+  },
+  {
+   "id": "home-15",
+   "name": "Iron Hills home-15",
+   "owner": "Iron Hills",
+   "hex": "150,-50",
+   "fort": 0,
+   "production": 369611
+  },
+  {
+   "id": "home-17",
+   "name": "Khand home-17",
+   "owner": "Khand",
+   "hex": "186,12",
+   "fort": 0,
+   "production": 6067349
+  },
+  {
+   "id": "p02c-193,5",
+   "owner": "Khand",
+   "hex": "193,5",
+   "fort": 0,
+   "production": 1164726
+  },
+  {
+   "id": "p02c-200,0",
+   "owner": "Khand",
+   "hex": "200,0",
+   "fort": 0,
+   "production": 14296097
+  },
+  {
+   "id": "home-18",
+   "name": "Khazad-dûm",
+   "owner": "Khazad-dûm",
+   "hex": "92,10",
+   "fort": 1,
+   "production": 429990,
+   "capacity": 2007000
+  },
+  {
+   "id": "home-19",
+   "name": "Lindon home-19",
+   "owner": "Lindon",
+   "hex": "22,36",
+   "fort": 0,
+   "production": 406557
+  },
+  {
+   "id": "home-20",
+   "name": "Mithlond",
+   "owner": "Lindon",
+   "hex": "30,26",
+   "fort": 1,
+   "production": 1545354,
+   "capacity": 5166000
+  },
+  {
+   "id": "p02c-12,36",
+   "owner": "Lindon",
+   "hex": "12,36",
+   "fort": 0,
+   "production": 77307
+  },
+  {
+   "id": "p02c-13,27",
+   "owner": "Lindon",
+   "hex": "13,27",
+   "fort": 0,
+   "production": 1127560
+  },
+  {
+   "id": "p02c-22,30",
+   "owner": "Lindon",
+   "hex": "22,30",
+   "fort": 0,
+   "production": 384332
+  },
+  {
+   "id": "home-21",
+   "name": "Lórinand home-21",
+   "owner": "Lórinand",
+   "hex": "99,4",
+   "fort": 0,
+   "production": 454688
+  },
+  {
+   "id": "home-22",
+   "name": "Lórinand home-22",
+   "owner": "Lórinand",
+   "hex": "103,1",
+   "fort": 0,
+   "production": 257372
+  },
+  {
+   "id": "ar-33,42",
+   "owner": "Men of Eryn Vorn",
+   "hex": "33,42",
+   "fort": 0,
+   "production": 352330
+  },
+  {
+   "id": "ar-135,26",
+   "owner": "Men of Núrn",
+   "hex": "135,26",
+   "fort": 0,
+   "production": 88340
+  },
+  {
+   "id": "ar-137,20",
+   "owner": "Men of Núrn",
+   "hex": "137,20",
+   "fort": 0,
+   "production": 14029
+  },
+  {
+   "id": "ar-137,31",
+   "owner": "Men of Núrn",
+   "hex": "137,31",
+   "fort": 0,
+   "production": 134471
+  },
+  {
+   "id": "ar-145,24",
+   "owner": "Men of Núrn",
+   "hex": "145,24",
+   "fort": 0,
+   "production": 277102
+  },
+  {
+   "id": "ar-153,24",
+   "owner": "Men of Núrn",
+   "hex": "153,24",
+   "fort": 0,
+   "production": 144572
+  },
+  {
+   "id": "ar-165,13",
+   "owner": "Men of Núrn",
+   "hex": "165,13",
+   "fort": 0,
+   "production": 168511
+  },
+  {
+   "id": "ar-168,11",
+   "owner": "Men of Núrn",
+   "hex": "168,11",
+   "fort": 0,
+   "production": 190618
+  },
+  {
+   "id": "ar-104,-23",
+   "owner": "Men of the Vales of Anduin",
+   "hex": "104,-23",
+   "fort": 0,
+   "production": 167763
+  },
+  {
+   "id": "ar-110,-13",
+   "owner": "Men of the Vales of Anduin",
+   "hex": "110,-13",
+   "fort": 0,
+   "production": 743853
+  },
+  {
+   "id": "home-16",
+   "name": "Mountain Orcs home-16",
+   "owner": "Mountain Orcs",
+   "hex": "135,-51",
+   "fort": 0,
+   "production": 104323
+  },
+  {
+   "id": "home-34",
+   "name": "Mountain Orcs home-34",
+   "owner": "Mountain Orcs",
+   "hex": "124,-46",
+   "fort": 0,
+   "production": 378747
+  },
+  {
+   "id": "home-11",
+   "name": "Near Harad home-11",
+   "owner": "Near Harad",
+   "hex": "103,71",
+   "fort": 0,
+   "production": 437753
+  },
+  {
+   "id": "p02c-110,71",
+   "owner": "Near Harad",
+   "hex": "110,71",
+   "fort": 0,
+   "production": 126725
+  },
+  {
+   "id": "p02c-117,62",
+   "owner": "Near Harad",
+   "hex": "117,62",
+   "fort": 0,
+   "production": 4526284
+  },
+  {
+   "id": "ar-139,-50",
+   "owner": "Northern Longbeards",
+   "hex": "139,-50",
+   "fort": 0,
+   "production": 253308
+  },
+  {
+   "id": "ar-119,1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "119,1",
+   "fort": 0,
+   "production": 125473
+  },
+  {
+   "id": "ar-131,9",
+   "owner": "Northmen of Rhovanion",
+   "hex": "131,9",
+   "fort": 0,
+   "production": 908377
+  },
+  {
+   "id": "ar-136,-16",
+   "owner": "Northmen of Rhovanion",
+   "hex": "136,-16",
+   "fort": 0,
+   "production": 78973
+  },
+  {
+   "id": "ar-137,-41",
+   "owner": "Northmen of Rhovanion",
+   "hex": "137,-41",
+   "fort": 0,
+   "production": 302759
+  },
+  {
+   "id": "ar-146,-1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "146,-1",
+   "fort": 0,
+   "production": 1168174
+  },
+  {
+   "id": "ar-152,-45",
+   "owner": "Northmen of Rhovanion",
+   "hex": "152,-45",
+   "fort": 0,
+   "production": 92565
+  },
+  {
+   "id": "ar-155,-38",
+   "owner": "Northmen of Rhovanion",
+   "hex": "155,-38",
+   "fort": 0,
+   "production": 921954
+  },
+  {
+   "id": "ar-163,-57",
+   "owner": "Northmen of Rhovanion",
+   "hex": "163,-57",
+   "fort": 0,
+   "production": 61998
+  },
+  {
+   "id": "ar-80,-7",
+   "owner": "Rhudaur",
+   "hex": "80,-7",
+   "fort": 0,
+   "production": 2054717
+  },
+  {
+   "id": "rhudaur-towers",
+   "name": "Towers in the Trollshaws",
+   "owner": "Rhudaur",
+   "hex": "84,-2",
+   "fort": 1,
+   "production": 1042216,
+   "capacity": 1232776
+  },
+  {
+   "id": "home-37",
+   "name": "Rhûn home-37",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "fort": 0,
+   "production": 18221635
+  },
+  {
+   "id": "home-38",
+   "name": "Rhûn home-38",
+   "owner": "Rhûn",
+   "hex": "201,-79",
+   "fort": 0,
+   "production": 1183377
+  },
+  {
+   "id": "p02c-196,-55",
+   "owner": "Rhûn",
+   "hex": "196,-55",
+   "fort": 0,
+   "production": 2936769
+  },
+  {
+   "id": "p02c-196,-67",
+   "owner": "Rhûn",
+   "hex": "196,-67",
+   "fort": 0,
+   "production": 3028621
+  }
+ ],
+ "relations": [
+  {
+   "a": "Arthedain",
+   "b": "Angmar",
+   "kind": "hostile"
+  },
+  {
+   "a": "Arthedain",
+   "b": "Rhudaur",
+   "kind": "hostile"
+  },
+  {
+   "a": "Cardolan",
+   "b": "Angmar",
+   "kind": "hostile"
+  },
+  {
+   "a": "Cardolan",
+   "b": "Rhudaur",
+   "kind": "hostile"
+  },
+  {
+   "a": "Arthedain",
+   "b": "Cardolan",
+   "kind": "allied"
+  },
+  {
+   "a": "Arthedain",
+   "b": "Lindon",
+   "kind": "allied"
+  },
+  {
+   "a": "Cardolan",
+   "b": "Lindon",
+   "kind": "allied"
+  },
+  {
+   "a": "Arthedain",
+   "b": "Imladris",
+   "kind": "allied"
+  },
+  {
+   "a": "Lindon",
+   "b": "Imladris",
+   "kind": "allied"
+  },
+  {
+   "a": "Imladris",
+   "b": "Lórinand",
+   "kind": "allied"
+  },
+  {
+   "a": "Angmar",
+   "b": "Rhudaur",
+   "kind": "allied"
+  },
+  {
+   "a": "Angmar",
+   "b": "Mountain Orcs",
+   "kind": "allied"
+  },
+  {
+   "a": "Angmar",
+   "b": "Dol Guldur",
+   "kind": "allied"
+  },
+  {
+   "a": "Rhudaur",
+   "b": "Mountain Orcs",
+   "kind": "allied"
+  },
+  {
+   "a": "Rhudaur",
+   "b": "Dol Guldur",
+   "kind": "allied"
+  },
+  {
+   "a": "Mountain Orcs",
+   "b": "Dol Guldur",
+   "kind": "allied"
+  },
+  {
+   "a": "Khazad-dûm",
+   "b": "Mountain Orcs",
+   "kind": "hostile"
+  },
+  {
+   "a": "Northern Longbeards",
+   "b": "Mountain Orcs",
+   "kind": "hostile"
+  },
+  {
+   "a": "Iron Hills",
+   "b": "Mountain Orcs",
+   "kind": "hostile"
+  },
+  {
+   "a": "Gondor",
+   "b": "Northmen of Rhovanion",
+   "kind": "allied"
+  },
+  {
+   "a": "Gondor",
+   "b": "Near Harad",
+   "kind": "allied"
+  }
+ ],
+ "goodwill": [
+  {
+   "a": "Gondor",
+   "b": "Arthedain",
+   "value": -1
+  },
+  {
+   "a": "Gondor",
+   "b": "Cardolan",
+   "value": -1
+  }
+ ],
+ "permissions": [
+  {
+   "actor": "Imladris",
+   "owner": "Khazad-dûm",
+   "transit": true,
+   "supply": true
+  },
+  {
+   "actor": "Khazad-dûm",
+   "owner": "Imladris",
+   "transit": true,
+   "supply": true
+  },
+  {
+   "actor": "Lórinand",
+   "owner": "Khazad-dûm",
+   "transit": true,
+   "supply": true
+  },
+  {
+   "actor": "Khazad-dûm",
+   "owner": "Lórinand",
+   "transit": true,
+   "supply": true
+  },
+  {
+   "actor": "Imladris",
+   "owner": "Dunlendings",
+   "transit": true,
+   "supply": true
+  },
+  {
+   "actor": "Lórinand",
+   "owner": "Dunlendings",
+   "transit": true,
+   "supply": true
+  },
+  {
+   "actor": "Lórinand",
+   "owner": "Men of the Vales of Anduin",
+   "transit": true,
+   "supply": true
+  },
+  {
+   "actor": "Men of the Vales of Anduin",
+   "owner": "Lórinand",
+   "transit": true,
+   "supply": true
+  }
+ ],
+ "armies": [
+  {
+   "id": "fornost-1",
+   "owner": "Arthedain",
+   "hex": "59,3",
+   "troops": {
+    "fountain": 327,
+    "num": 890,
+    "numa": 419,
+    "mil": 452,
+    "milbow": 203,
+    "avenger": 6,
+    "treb": 3,
+    "named:Araphor": 1
+   }
+  },
+  {
+   "id": "ar-38,23-1",
+   "owner": "Arthedain",
+   "hex": "38,23",
+   "troops": {
+    "fountain": 248,
+    "num": 674,
+    "numa": 317,
+    "mil": 342,
+    "milbow": 153,
+    "avenger": 4,
+    "treb": 2
+   }
+  },
+  {
+   "id": "ar-54,-5-1",
+   "owner": "Arthedain",
+   "hex": "54,-5",
+   "troops": {
+    "fountain": 232,
+    "num": 631,
+    "numa": 297,
+    "mil": 321,
+    "milbow": 144,
+    "avenger": 4,
+    "treb": 2
+   }
+  },
+  {
+   "id": "ar-36,37-1",
+   "owner": "Arthedain",
+   "hex": "36,37",
+   "troops": {
+    "fountain": 193,
+    "num": 525,
+    "numa": 247,
+    "mil": 266,
+    "milbow": 120,
+    "avenger": 3,
+    "treb": 2
+   }
+  },
+  {
+   "id": "bree-1",
+   "owner": "Arthedain",
+   "hex": "57,13",
+   "troops": {
+    "fountain": 107,
+    "num": 290,
+    "numa": 137,
+    "mil": 147,
+    "milbow": 66,
+    "avenger": 2,
+    "treb": 1
+   }
+  },
+  {
+   "id": "ar-47,-4-1",
+   "owner": "Arthedain",
+   "hex": "47,-4",
+   "troops": {
+    "fountain": 61,
+    "num": 166,
+    "numa": 78,
+    "mil": 84,
+    "milbow": 38,
+    "avenger": 1
+   }
+  },
+  {
+   "id": "amon-sul-1",
+   "owner": "Arthedain",
+   "hex": "67,7",
+   "troops": {
+    "fountain": 428,
+    "num": 1166,
+    "numa": 548,
+    "mil": 591,
+    "milbow": 266,
+    "avenger": 8,
+    "treb": 4,
+    "named:Arveleg I": 1
+   }
+  },
+  {
+   "id": "tyrn-gorthad-1",
+   "owner": "Cardolan",
+   "hex": "56,16",
+   "troops": {
+    "fountain": 381,
+    "num": 1037,
+    "numa": 488,
+    "mil": 526,
+    "milbow": 237,
+    "avenger": 7,
+    "treb": 3,
+    "named:The Prince of Cardolan": 1
+   }
+  },
+  {
+   "id": "ar-68,13-1",
+   "owner": "Cardolan",
+   "hex": "68,13",
+   "troops": {
+    "fountain": 294,
+    "num": 801,
+    "numa": 377,
+    "mil": 406,
+    "milbow": 183,
+    "avenger": 5,
+    "treb": 3
+   }
+  },
+  {
+   "id": "tharbad-1",
+   "owner": "Cardolan",
+   "hex": "63,25",
+   "troops": {
+    "fountain": 196,
+    "num": 532,
+    "numa": 250,
+    "mil": 270,
+    "milbow": 121,
+    "avenger": 4,
+    "treb": 2
+   }
+  },
+  {
+   "id": "ar-39,38-1",
+   "owner": "Cardolan",
+   "hex": "39,38",
+   "troops": {
+    "fountain": 130,
+    "num": 353,
+    "numa": 166,
+    "mil": 179,
+    "milbow": 80,
+    "avenger": 2,
+    "treb": 1
+   }
+  },
+  {
+   "id": "pelargir-1",
+   "owner": "Gondor",
+   "hex": "113,38",
+   "troops": {
+    "fountain": 1221,
+    "num": 3321,
+    "numa": 1563,
+    "mil": 1685,
+    "milbow": 757,
+    "avenger": 22,
+    "treb": 11
+   }
+  },
+  {
+   "id": "pelargir-2",
+   "owner": "Gondor",
+   "hex": "113,38",
+   "troops": {
+    "fountain": 1220,
+    "num": 3320,
+    "numa": 1562,
+    "mil": 1684,
+    "milbow": 757,
+    "avenger": 21,
+    "treb": 11
+   }
+  },
+  {
+   "id": "ar-104,36-1",
+   "owner": "Gondor",
+   "hex": "104,36",
+   "troops": {
+    "fountain": 1059,
+    "num": 2879,
+    "numa": 1355,
+    "mil": 1461,
+    "milbow": 656,
+    "avenger": 19,
+    "treb": 10
+   }
+  },
+  {
+   "id": "ar-104,36-2",
+   "owner": "Gondor",
+   "hex": "104,36",
+   "troops": {
+    "fountain": 1058,
+    "num": 2879,
+    "numa": 1354,
+    "mil": 1460,
+    "milbow": 656,
+    "avenger": 19,
+    "treb": 9
+   }
+  },
+  {
+   "id": "ar-85,42-1",
+   "owner": "Gondor",
+   "hex": "85,42",
+   "troops": {
+    "fountain": 932,
+    "num": 2535,
+    "numa": 1193,
+    "mil": 1286,
+    "milbow": 578,
+    "avenger": 17,
+    "treb": 8
+   }
+  },
+  {
+   "id": "ar-85,42-2",
+   "owner": "Gondor",
+   "hex": "85,42",
+   "troops": {
+    "fountain": 932,
+    "num": 2535,
+    "numa": 1193,
+    "mil": 1286,
+    "milbow": 578,
+    "avenger": 16,
+    "treb": 8
+   }
+  },
+  {
+   "id": "ar-105,19-1",
+   "owner": "Gondor",
+   "hex": "105,19",
+   "troops": {
+    "fountain": 846,
+    "num": 2300,
+    "numa": 1082,
+    "mil": 1167,
+    "milbow": 524,
+    "avenger": 15,
+    "treb": 8
+   }
+  },
+  {
+   "id": "ar-105,19-2",
+   "owner": "Gondor",
+   "hex": "105,19",
+   "troops": {
+    "fountain": 845,
+    "num": 2299,
+    "numa": 1082,
+    "mil": 1166,
+    "milbow": 524,
+    "avenger": 15,
+    "treb": 7
+   }
+  },
+  {
+   "id": "osgiliath-1",
+   "owner": "Gondor",
+   "hex": "122,23",
+   "troops": {
+    "fountain": 705,
+    "num": 1917,
+    "numa": 902,
+    "mil": 973,
+    "milbow": 437,
+    "avenger": 13,
+    "treb": 6,
+    "named:Valacar": 1,
+    "named:Eldacar": 1
+   }
+  },
+  {
+   "id": "osgiliath-2",
+   "owner": "Gondor",
+   "hex": "122,23",
+   "troops": {
+    "fountain": 705,
+    "num": 1917,
+    "numa": 902,
+    "mil": 972,
+    "milbow": 437,
+    "avenger": 12,
+    "treb": 6
+   }
+  },
+  {
+   "id": "ar-95,36-1",
+   "owner": "Gondor",
+   "hex": "95,36",
+   "troops": {
+    "fountain": 930,
+    "num": 2530,
+    "numa": 1190,
+    "mil": 1284,
+    "milbow": 577,
+    "avenger": 17,
+    "treb": 8
+   }
+  },
+  {
+   "id": "umbar-1",
+   "owner": "Gondor",
+   "hex": "104,85",
+   "troops": {
+    "fountain": 915,
+    "num": 2490,
+    "numa": 1172,
+    "mil": 1263,
+    "milbow": 568,
+    "avenger": 16,
+    "treb": 8
+   }
+  },
+  {
+   "id": "ar-92,97-1",
+   "owner": "Gondor",
+   "hex": "92,97",
+   "troops": {
+    "fountain": 845,
+    "num": 2299,
+    "numa": 1082,
+    "mil": 1167,
+    "milbow": 524,
+    "avenger": 15,
+    "treb": 7
+   }
+  },
+  {
+   "id": "minas-anor-1",
+   "owner": "Gondor",
+   "hex": "119,26",
+   "troops": {
+    "fountain": 662,
+    "num": 1802,
+    "numa": 848,
+    "mil": 914,
+    "milbow": 411,
+    "avenger": 12,
+    "treb": 6
+   }
+  },
+  {
+   "id": "ar-99,80-1",
+   "owner": "Gondor",
+   "hex": "99,80",
+   "troops": {
+    "fountain": 643,
+    "num": 1748,
+    "numa": 823,
+    "mil": 887,
+    "milbow": 398,
+    "avenger": 11,
+    "treb": 6
+   }
+  },
+  {
+   "id": "ar-125,26-1",
+   "owner": "Gondor",
+   "hex": "125,26",
+   "troops": {
+    "fountain": 641,
+    "num": 1745,
+    "numa": 821,
+    "mil": 885,
+    "milbow": 398,
+    "avenger": 11,
+    "treb": 6
+   }
+  },
+  {
+   "id": "ar-123,44-1",
+   "owner": "Gondor",
+   "hex": "123,44",
+   "troops": {
+    "fountain": 416,
+    "num": 1131,
+    "numa": 532,
+    "mil": 574,
+    "milbow": 258,
+    "avenger": 7,
+    "treb": 4
+   }
+  },
+  {
+   "id": "ar-78,45-1",
+   "owner": "Gondor",
+   "hex": "78,45",
+   "troops": {
+    "fountain": 322,
+    "num": 875,
+    "numa": 412,
+    "mil": 444,
+    "milbow": 199,
+    "avenger": 6,
+    "treb": 3
+   }
+  },
+  {
+   "id": "ar-106,94-1",
+   "owner": "Gondor",
+   "hex": "106,94",
+   "troops": {
+    "fountain": 258,
+    "num": 701,
+    "numa": 330,
+    "mil": 356,
+    "milbow": 160,
+    "avenger": 5,
+    "treb": 2
+   }
+  },
+  {
+   "id": "ar-83,103-1",
+   "owner": "Gondor",
+   "hex": "83,103",
+   "troops": {
+    "fountain": 257,
+    "num": 698,
+    "numa": 329,
+    "mil": 354,
+    "milbow": 159,
+    "avenger": 5,
+    "treb": 2
+   }
+  },
+  {
+   "id": "belfalas-1",
+   "owner": "Gondor",
+   "hex": "88,51",
+   "troops": {
+    "fountain": 192,
+    "num": 524,
+    "numa": 246,
+    "mil": 266,
+    "milbow": 119,
+    "avenger": 3,
+    "treb": 2
+   }
+  },
+  {
+   "id": "aglarond-1",
+   "owner": "Gondor",
+   "hex": "82,31",
+   "troops": {
+    "fountain": 189,
+    "num": 515,
+    "numa": 242,
+    "mil": 261,
+    "milbow": 117,
+    "avenger": 3,
+    "treb": 2
+   }
+  },
+  {
+   "id": "ar-113,51-1",
+   "owner": "Gondor",
+   "hex": "113,51",
+   "troops": {
+    "fountain": 165,
+    "num": 448,
+    "numa": 211,
+    "mil": 227,
+    "milbow": 102,
+    "avenger": 3,
+    "treb": 1
+   }
+  },
+  {
+   "id": "minas-ithil-1",
+   "owner": "Gondor",
+   "hex": "126,21",
+   "troops": {
+    "fountain": 130,
+    "num": 354,
+    "numa": 167,
+    "mil": 180,
+    "milbow": 81,
+    "avenger": 2,
+    "treb": 1
+   }
+  },
+  {
+   "id": "ar-160,-2-1",
+   "owner": "Gondor",
+   "hex": "160,-2",
+   "troops": {
+    "fountain": 76,
+    "num": 207,
+    "numa": 98,
+    "mil": 105,
+    "milbow": 47,
+    "avenger": 1,
+    "treb": 1
+   }
+  },
+  {
+   "id": "morannon-1",
+   "owner": "Gondor",
+   "hex": "126,13",
+   "troops": {
+    "fountain": 62,
+    "num": 169,
+    "numa": 79,
+    "mil": 86,
+    "milbow": 39,
+    "avenger": 1,
+    "treb": 1
+   }
+  },
+  {
+   "id": "angrenost-1",
+   "owner": "Gondor",
+   "hex": "82,24",
+   "troops": {
+    "fountain": 37,
+    "num": 100,
+    "numa": 47,
+    "mil": 51,
+    "milbow": 23,
+    "avenger": 1
+   }
+  },
+  {
+   "id": "ar-136,12-1",
+   "owner": "Gondor",
+   "hex": "136,12",
+   "troops": {
+    "fountain": 17,
+    "num": 46,
+    "numa": 22,
+    "mil": 23,
+    "milbow": 10
+   }
+  },
+  {
+   "id": "ar-150,5-1",
+   "owner": "Gondor",
+   "hex": "150,5",
+   "troops": {
+    "fountain": 14,
+    "num": 39,
+    "numa": 18,
+    "mil": 20,
+    "milbow": 9
+   }
+  },
+  {
+   "id": "ar-141,8-1",
+   "owner": "Gondor",
+   "hex": "141,8",
+   "troops": {
+    "fountain": 5,
+    "num": 12,
+    "numa": 6,
+    "mil": 6,
+    "milbow": 3
+   }
+  },
+  {
+   "id": "ar-80,-7-1",
+   "owner": "Rhudaur",
+   "hex": "80,-7",
+   "troops": {
+    "husc": 395,
+    "huscshield": 165,
+    "huscbow": 279,
+    "milbow": 1562,
+    "mil": 3459,
+    "rider": 111,
+    "out": 23
+   }
+  },
+  {
+   "id": "rhudaur-towers-1",
+   "owner": "Rhudaur",
+   "hex": "84,-2",
+   "troops": {
+    "husc": 200,
+    "huscshield": 83,
+    "huscbow": 142,
+    "milbow": 792,
+    "mil": 1755,
+    "rider": 57,
+    "out": 11
+   }
+  },
+  {
+   "id": "gundabad-1",
+   "owner": "Angmar",
+   "hex": "98,-29",
+   "troops": {
+    "gob": 1521,
+    "gobbow": 1329,
+    "gobbase": 694,
+    "prowler": 50,
+    "blackshield": 191,
+    "warg": 61,
+    "wargbase": 81,
+    "wargbow": 61,
+    "husc": 144,
+    "huscshield": 60,
+    "huscbow": 102,
+    "milbow": 569,
+    "mil": 1260,
+    "rider": 41,
+    "out": 8,
+    "siege": 14,
+    "cat": 3,
+    "ram": 1
+   }
+  },
+  {
+   "id": "gundabad-2",
+   "owner": "Angmar",
+   "hex": "98,-29",
+   "troops": {
+    "gob": 1520,
+    "gobbow": 1328,
+    "gobbase": 694,
+    "prowler": 49,
+    "blackshield": 190,
+    "warg": 61,
+    "wargbase": 81,
+    "wargbow": 61,
+    "husc": 144,
+    "huscshield": 60,
+    "huscbow": 102,
+    "milbow": 568,
+    "mil": 1259,
+    "rider": 41,
+    "out": 8,
+    "siege": 14,
+    "cat": 2
+   }
+  },
+  {
+   "id": "ar-88,-24-1",
+   "owner": "Angmar",
+   "hex": "88,-24",
+   "troops": {
+    "gob": 2218,
+    "gobbow": 1939,
+    "gobbase": 1013,
+    "prowler": 73,
+    "blackshield": 278,
+    "warg": 89,
+    "wargbase": 119,
+    "wargbow": 89,
+    "husc": 210,
+    "huscshield": 88,
+    "huscbow": 149,
+    "milbow": 830,
+    "mil": 1838,
+    "rider": 59,
+    "out": 12,
+    "siege": 21,
+    "cat": 4,
+    "ram": 1
+   }
+  },
+  {
+   "id": "ar-88,-24-2",
+   "owner": "Angmar",
+   "hex": "88,-24",
+   "troops": {
+    "gob": 2218,
+    "gobbow": 1939,
+    "gobbase": 1013,
+    "prowler": 72,
+    "blackshield": 278,
+    "warg": 89,
+    "wargbase": 119,
+    "wargbow": 89,
+    "husc": 210,
+    "huscshield": 87,
+    "huscbow": 149,
+    "milbow": 830,
+    "mil": 1838,
+    "rider": 59,
+    "out": 12,
+    "siege": 20,
+    "cat": 4,
+    "ram": 1
+   }
+  },
+  {
+   "id": "ar-88,-24-3",
+   "owner": "Angmar",
+   "hex": "88,-24",
+   "troops": {
+    "gob": 2217,
+    "gobbow": 1939,
+    "gobbase": 1012,
+    "prowler": 72,
+    "blackshield": 277,
+    "warg": 89,
+    "wargbase": 118,
+    "wargbow": 89,
+    "husc": 209,
+    "huscshield": 87,
+    "huscbow": 148,
+    "milbow": 829,
+    "mil": 1837,
+    "rider": 59,
+    "out": 12,
+    "siege": 20,
+    "cat": 3
+   }
+  },
+  {
+   "id": "ar-103,-28-1",
+   "owner": "Angmar",
+   "hex": "103,-28",
+   "troops": {
+    "gob": 978,
+    "gobbow": 855,
+    "gobbase": 446,
+    "prowler": 32,
+    "blackshield": 122,
+    "warg": 39,
+    "wargbase": 52,
+    "wargbow": 39,
+    "husc": 93,
+    "huscshield": 38,
+    "huscbow": 65,
+    "milbow": 366,
+    "mil": 810,
+    "rider": 26,
+    "out": 5,
+    "siege": 9,
+    "cat": 1
+   }
+  },
+  {
+   "id": "carn-dum-1",
+   "owner": "Angmar",
+   "hex": "73,-23",
+   "troops": {
+    "gob": 986,
+    "gobbow": 862,
+    "gobbase": 450,
+    "prowler": 32,
+    "blackshield": 123,
+    "warg": 40,
+    "wargbase": 53,
+    "wargbow": 40,
+    "husc": 93,
+    "huscshield": 39,
+    "huscbow": 66,
+    "milbow": 369,
+    "mil": 817,
+    "rider": 26,
+    "out": 5,
+    "siege": 9,
+    "cat": 2,
+    "named:The Witch-king of Angmar": 1
+   }
+  },
+  {
+   "id": "ar-98,-21-1",
+   "owner": "Angmar",
+   "hex": "98,-21",
+   "troops": {
+    "gob": 76,
+    "gobbow": 67,
+    "gobbase": 35,
+    "prowler": 2,
+    "blackshield": 10,
+    "warg": 3,
+    "wargbase": 4,
+    "wargbow": 3,
+    "husc": 7,
+    "huscshield": 3,
+    "huscbow": 5,
+    "milbow": 29,
+    "mil": 64,
+    "rider": 2,
+    "out": 1,
+    "siege": 1
+   }
+  },
+  {
+   "id": "ar-129,-18-1",
+   "owner": "Dol Guldur",
+   "hex": "129,-18",
+   "troops": {
+    "orcbow": 2075,
+    "orc": 601,
+    "orcbase": 303,
+    "orc2h": 369,
+    "warg": 69,
+    "wargbase": 91,
+    "wargbow": 69
+   }
+  },
+  {
+   "id": "ar-117,-10-1",
+   "owner": "Dol Guldur",
+   "hex": "117,-10",
+   "troops": {
+    "orcbow": 991,
+    "orc": 287,
+    "orcbase": 145,
+    "orc2h": 177,
+    "warg": 33,
+    "wargbase": 44,
+    "wargbow": 33
+   }
+  },
+  {
+   "id": "dol-guldur-1",
+   "owner": "Dol Guldur",
+   "hex": "115,-4",
+   "troops": {
+    "orcbow": 364,
+    "orc": 106,
+    "orcbase": 53,
+    "orc2h": 65,
+    "warg": 12,
+    "wargbase": 16,
+    "wargbow": 12
+   }
+  },
+  {
+   "id": "home-34-1",
+   "owner": "Mountain Orcs",
+   "hex": "124,-46",
+   "troops": {
+    "gob": 2641,
+    "gobbow": 2309,
+    "gobbase": 1206,
+    "prowler": 85,
+    "blackshield": 331
+   }
+  },
+  {
+   "id": "home-16-1",
+   "owner": "Mountain Orcs",
+   "hex": "135,-51",
+   "troops": {
+    "gob": 728,
+    "gobbow": 636,
+    "gobbase": 332,
+    "prowler": 24,
+    "blackshield": 91
+   }
+  },
+  {
+   "id": "home-20-1",
+   "owner": "Lindon",
+   "hex": "30,26",
+   "troops": {
+    "he": 3589,
+    "ha": 1955,
+    "hc": 654,
+    "westknight": 326,
+    "named:Círdan": 1
+   }
+  },
+  {
+   "id": "home-20-2",
+   "owner": "Lindon",
+   "hex": "30,26",
+   "troops": {
+    "he": 3589,
+    "ha": 1955,
+    "hc": 654,
+    "westknight": 325
+   }
+  },
+  {
+   "id": "p02c-13,27-1",
+   "owner": "Lindon",
+   "hex": "13,27",
+   "troops": {
+    "he": 5237,
+    "ha": 2853,
+    "hc": 955,
+    "westknight": 475
+   }
+  },
+  {
+   "id": "home-19-1",
+   "owner": "Lindon",
+   "hex": "22,36",
+   "troops": {
+    "he": 1889,
+    "ha": 1029,
+    "hc": 344,
+    "westknight": 171
+   }
+  },
+  {
+   "id": "p02c-22,30-1",
+   "owner": "Lindon",
+   "hex": "22,30",
+   "troops": {
+    "he": 1785,
+    "ha": 972,
+    "hc": 325,
+    "westknight": 162
+   }
+  },
+  {
+   "id": "p02c-12,36-1",
+   "owner": "Lindon",
+   "hex": "12,36",
+   "troops": {
+    "he": 359,
+    "ha": 196,
+    "hc": 66,
+    "westknight": 33
+   }
+  },
+  {
+   "id": "ar-89,-2-1",
+   "owner": "Imladris",
+   "hex": "89,-2",
+   "troops": {
+    "he": 668,
+    "ha": 388,
+    "hc": 204,
+    "westknight": 38,
+    "milbow": 30,
+    "mil": 66,
+    "husc": 7,
+    "huscshield": 3,
+    "huscbow": 6,
+    "rider": 2,
+    "out": 1
+   }
+  },
+  {
+   "id": "rivendell-1",
+   "owner": "Imladris",
+   "hex": "91,-5",
+   "troops": {
+    "he": 517,
+    "ha": 301,
+    "hc": 158,
+    "westknight": 29,
+    "milbow": 23,
+    "mil": 52,
+    "husc": 6,
+    "huscshield": 3,
+    "huscbow": 4,
+    "rider": 2,
+    "named:Elrond": 1,
+    "named:Glorfindel": 1
+   }
+  },
+  {
+   "id": "home-08-1",
+   "owner": "Greenwood",
+   "hex": "120,-27",
+   "troops": {
+    "wood": 4160,
+    "woodbow": 2894,
+    "woodbase": 1808,
+    "sent": 181,
+    "named:Thranduil": 1
+   }
+  },
+  {
+   "id": "home-09-1",
+   "owner": "Greenwood",
+   "hex": "126,-38",
+   "troops": {
+    "wood": 2643,
+    "woodbow": 1839,
+    "woodbase": 1149,
+    "sent": 115
+   }
+  },
+  {
+   "id": "p02c-132,-35-1",
+   "owner": "Greenwood",
+   "hex": "132,-35",
+   "troops": {
+    "wood": 2053,
+    "woodbow": 1428,
+    "woodbase": 893,
+    "sent": 89
+   }
+  },
+  {
+   "id": "p02c-124,-22-1",
+   "owner": "Greenwood",
+   "hex": "124,-22",
+   "troops": {
+    "wood": 966,
+    "woodbow": 672,
+    "woodbase": 420,
+    "sent": 42
+   }
+  },
+  {
+   "id": "p02c-133,-27-1",
+   "owner": "Greenwood",
+   "hex": "133,-27",
+   "troops": {
+    "wood": 784,
+    "woodbow": 545,
+    "woodbase": 341,
+    "sent": 34
+   }
+  },
+  {
+   "id": "p02c-126,-37-1",
+   "owner": "Greenwood",
+   "hex": "126,-37",
+   "troops": {
+    "wood": 531,
+    "woodbow": 369,
+    "woodbase": 231,
+    "sent": 23
+   }
+  },
+  {
+   "id": "home-21-1",
+   "owner": "Lórinand",
+   "hex": "99,4",
+   "troops": {
+    "gal": 255,
+    "galbow": 192,
+    "galbase": 128,
+    "galguard": 64,
+    "wood": 2600,
+    "woodbow": 1809,
+    "woodbase": 1130,
+    "sent": 113,
+    "he": 1135,
+    "ha": 660,
+    "hc": 347,
+    "westknight": 64,
+    "galk": 7,
+    "galkbow": 14,
+    "named:Amroth (Haldir stand-in)": 1,
+    "named:Galadriel": 1,
+    "named:Celeborn": 1
+   }
+  },
+  {
+   "id": "home-22-1",
+   "owner": "Lórinand",
+   "hex": "103,1",
+   "troops": {
+    "gal": 145,
+    "galbow": 108,
+    "galbase": 73,
+    "galguard": 36,
+    "wood": 1472,
+    "woodbow": 1024,
+    "woodbase": 640,
+    "sent": 64,
+    "he": 643,
+    "ha": 374,
+    "hc": 196,
+    "westknight": 37,
+    "galk": 4,
+    "galkbow": 8
+   }
+  },
+  {
+   "id": "ar-69,28-1",
+   "owner": "Dunlendings",
+   "hex": "69,28",
+   "troops": {
+    "husc": 590,
+    "milbow": 1018,
+    "mil": 1018,
+    "dunhorse": 649,
+    "wild": 1050
+   }
+  },
+  {
+   "id": "ar-67,37-1",
+   "owner": "Dunlendings",
+   "hex": "67,37",
+   "troops": {
+    "husc": 406,
+    "milbow": 700,
+    "mil": 700,
+    "dunhorse": 446,
+    "wild": 722
+   }
+  },
+  {
+   "id": "ar-83,18-1",
+   "owner": "Dunlendings",
+   "hex": "83,18",
+   "troops": {
+    "husc": 175,
+    "milbow": 303,
+    "mil": 303,
+    "dunhorse": 193,
+    "wild": 313
+   }
+  },
+  {
+   "id": "ar-33,42-1",
+   "owner": "Men of Eryn Vorn",
+   "hex": "33,42",
+   "troops": {
+    "husc": 233,
+    "milbow": 402,
+    "mil": 402,
+    "wild": 415
+   }
+  },
+  {
+   "id": "ar-52,49-1",
+   "owner": "Drúedain",
+   "hex": "52,49",
+   "troops": {
+    "husc": 373,
+    "milbow": 644,
+    "mil": 644,
+    "wild": 664
+   }
+  },
+  {
+   "id": "ar-115,23-1",
+   "owner": "Drúedain",
+   "hex": "115,23",
+   "troops": {
+    "husc": 325,
+    "milbow": 562,
+    "mil": 561,
+    "wild": 579
+   }
+  },
+  {
+   "id": "ar-67,41-1",
+   "owner": "Drúedain",
+   "hex": "67,41",
+   "troops": {
+    "husc": 258,
+    "milbow": 446,
+    "mil": 446,
+    "wild": 460
+   }
+  },
+  {
+   "id": "ar-110,-13-1",
+   "owner": "Men of the Vales of Anduin",
+   "hex": "110,-13",
+   "troops": {
+    "husc": 111,
+    "huscshield": 47,
+    "huscbow": 78,
+    "milbow": 439,
+    "mil": 972,
+    "rider": 818,
+    "out": 60
+   }
+  },
+  {
+   "id": "ar-104,-23-1",
+   "owner": "Men of the Vales of Anduin",
+   "hex": "104,-23",
+   "troops": {
+    "husc": 25,
+    "huscshield": 10,
+    "huscbow": 18,
+    "milbow": 99,
+    "mil": 219,
+    "rider": 185,
+    "out": 14
+   }
+  },
+  {
+   "id": "ar-146,-1-1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "146,-1",
+   "troops": {
+    "husc": 75,
+    "huscshield": 31,
+    "huscbow": 53,
+    "milbow": 296,
+    "mil": 655,
+    "rider": 552,
+    "out": 41
+   }
+  },
+  {
+   "id": "ar-155,-38-1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "155,-38",
+   "troops": {
+    "husc": 59,
+    "huscshield": 25,
+    "huscbow": 42,
+    "milbow": 233,
+    "mil": 517,
+    "rider": 436,
+    "out": 32
+   }
+  },
+  {
+   "id": "ar-131,9-1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "131,9",
+   "troops": {
+    "husc": 58,
+    "huscshield": 24,
+    "huscbow": 41,
+    "milbow": 230,
+    "mil": 510,
+    "rider": 429,
+    "out": 32
+   }
+  },
+  {
+   "id": "ar-137,-41-1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "137,-41",
+   "troops": {
+    "husc": 19,
+    "huscshield": 8,
+    "huscbow": 14,
+    "milbow": 77,
+    "mil": 170,
+    "rider": 143,
+    "out": 11
+   }
+  },
+  {
+   "id": "ar-119,1-1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "119,1",
+   "troops": {
+    "husc": 8,
+    "huscshield": 3,
+    "huscbow": 6,
+    "milbow": 32,
+    "mil": 70,
+    "rider": 59,
+    "out": 4
+   }
+  },
+  {
+   "id": "ar-152,-45-1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "152,-45",
+   "troops": {
+    "husc": 6,
+    "huscshield": 3,
+    "huscbow": 4,
+    "milbow": 23,
+    "mil": 52,
+    "rider": 44,
+    "out": 3
+   }
+  },
+  {
+   "id": "ar-136,-16-1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "136,-16",
+   "troops": {
+    "husc": 5,
+    "huscshield": 2,
+    "huscbow": 3,
+    "milbow": 20,
+    "mil": 44,
+    "rider": 37,
+    "out": 3
+   }
+  },
+  {
+   "id": "ar-163,-57-1",
+   "owner": "Northmen of Rhovanion",
+   "hex": "163,-57",
+   "troops": {
+    "husc": 4,
+    "huscshield": 2,
+    "huscbow": 3,
+    "milbow": 16,
+    "mil": 35,
+    "rider": 29,
+    "out": 2
+   }
+  },
+  {
+   "id": "ar-145,24-1",
+   "owner": "Men of Núrn",
+   "hex": "145,24",
+   "troops": {
+    "husc": 36,
+    "huscshield": 15,
+    "huscbow": 25,
+    "milbow": 141,
+    "mil": 312,
+    "rider": 10,
+    "out": 2
+   }
+  },
+  {
+   "id": "ar-168,11-1",
+   "owner": "Men of Núrn",
+   "hex": "168,11",
+   "troops": {
+    "husc": 24,
+    "huscshield": 10,
+    "huscbow": 17,
+    "milbow": 97,
+    "mil": 215,
+    "rider": 7,
+    "out": 1
+   }
+  },
+  {
+   "id": "ar-165,13-1",
+   "owner": "Men of Núrn",
+   "hex": "165,13",
+   "troops": {
+    "husc": 22,
+    "huscshield": 9,
+    "huscbow": 15,
+    "milbow": 86,
+    "mil": 190,
+    "rider": 6,
+    "out": 1
+   }
+  },
+  {
+   "id": "ar-153,24-1",
+   "owner": "Men of Núrn",
+   "hex": "153,24",
+   "troops": {
+    "husc": 19,
+    "huscshield": 8,
+    "huscbow": 13,
+    "milbow": 74,
+    "mil": 163,
+    "rider": 5,
+    "out": 1
+   }
+  },
+  {
+   "id": "ar-137,31-1",
+   "owner": "Men of Núrn",
+   "hex": "137,31",
+   "troops": {
+    "husc": 17,
+    "huscshield": 7,
+    "huscbow": 12,
+    "milbow": 68,
+    "mil": 151,
+    "rider": 5,
+    "out": 1
+   }
+  },
+  {
+   "id": "ar-135,26-1",
+   "owner": "Men of Núrn",
+   "hex": "135,26",
+   "troops": {
+    "husc": 11,
+    "huscshield": 5,
+    "huscbow": 8,
+    "milbow": 45,
+    "mil": 99,
+    "rider": 3,
+    "out": 1
+   }
+  },
+  {
+   "id": "ar-137,20-1",
+   "owner": "Men of Núrn",
+   "hex": "137,20",
+   "troops": {
+    "husc": 2,
+    "huscshield": 1,
+    "huscbow": 2,
+    "milbow": 7,
+    "mil": 16,
+    "rider": 1
+   }
+  },
+  {
+   "id": "home-18-1",
+   "owner": "Khazad-dûm",
+   "hex": "92,10",
+   "troops": {
+    "dw": 1544,
+    "dw2h": 1537,
+    "dwa": 508,
+    "dwr": 545,
+    "dwrbase": 273,
+    "dwr2h": 273,
+    "khaz": 235,
+    "iron": 263,
+    "anc": 131,
+    "vault": 144,
+    "dball": 12,
+    "king": 1,
+    "named:King of Khazad-dûm": 1
+   }
+  },
+  {
+   "id": "home-00-1",
+   "owner": "Blue Mountains Dwarves",
+   "hex": "20,10",
+   "troops": {
+    "dw": 1072,
+    "dw2h": 1061,
+    "dwa": 350,
+    "dwr": 377,
+    "dwrbase": 128,
+    "dwr2h": 188,
+    "ered": 60,
+    "khaz": 162,
+    "iron": 177,
+    "anc": 89,
+    "vault": 97,
+    "dball": 6,
+    "king": 2
+   }
+  },
+  {
+   "id": "p02c-25,8-1",
+   "owner": "Blue Mountains Dwarves",
+   "hex": "25,8",
+   "troops": {
+    "dw": 73,
+    "dw2h": 72,
+    "dwa": 24,
+    "dwr": 25,
+    "dwrbase": 9,
+    "dwr2h": 13,
+    "ered": 4,
+    "khaz": 11,
+    "iron": 12,
+    "anc": 6,
+    "vault": 7
+   }
+  },
+  {
+   "id": "ar-139,-50-1",
+   "owner": "Northern Longbeards",
+   "hex": "139,-50",
+   "troops": {
+    "dw": 1605,
+    "dw2h": 1604,
+    "dwa": 439,
+    "dwr": 555,
+    "dwrbase": 278,
+    "dwr2h": 277,
+    "khaz": 239,
+    "iron": 274,
+    "anc": 137,
+    "vault": 144,
+    "dball": 9
+   }
+  },
+  {
+   "id": "home-04-1",
+   "owner": "Dorwinion",
+   "hex": "163,-30",
+   "troops": {
+    "eastbow": 2452,
+    "east": 1635,
+    "eastbase": 4086,
+    "eastc": 320
+   }
+  },
+  {
+   "id": "home-04-2",
+   "owner": "Dorwinion",
+   "hex": "163,-30",
+   "troops": {
+    "eastbow": 2452,
+    "east": 1634,
+    "eastbase": 4086,
+    "eastc": 320
+   }
+  },
+  {
+   "id": "home-04-3",
+   "owner": "Dorwinion",
+   "hex": "163,-30",
+   "troops": {
+    "eastbow": 2451,
+    "east": 1634,
+    "eastbase": 4086,
+    "eastc": 320
+   }
+  },
+  {
+   "id": "home-37-1",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1970,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 709,
+    "rhun_light_candidate": 866
+   }
+  },
+  {
+   "id": "home-37-2",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1970,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 709,
+    "rhun_light_candidate": 866
+   }
+  },
+  {
+   "id": "home-37-3",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 709,
+    "rhun_light_candidate": 866
+   }
+  },
+  {
+   "id": "home-37-4",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 709,
+    "rhun_light_candidate": 866
+   }
+  },
+  {
+   "id": "home-37-5",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 866
+   }
+  },
+  {
+   "id": "home-37-6",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 866
+   }
+  },
+  {
+   "id": "home-37-7",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 866
+   }
+  },
+  {
+   "id": "home-37-8",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "home-37-9",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "home-37-10",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "home-37-11",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "home-37-12",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "home-37-13",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2598,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "home-37-14",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2597,
+    "eastbase": 1732,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "home-37-15",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2597,
+    "eastbase": 1731,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "home-37-16",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2597,
+    "eastbase": 1731,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "home-37-17",
+   "owner": "Rhûn",
+   "hex": "196,-43",
+   "troops": {
+    "eastbow": 1969,
+    "east": 2597,
+    "eastbase": 1731,
+    "eastc": 708,
+    "rhun_light_candidate": 865
+   }
+  },
+  {
+   "id": "p02c-196,-67-1",
+   "owner": "Rhûn",
+   "hex": "196,-67",
+   "troops": {
+    "eastbow": 1855,
+    "east": 2447,
+    "eastbase": 1632,
+    "eastc": 667,
+    "rhun_light_candidate": 815
+   }
+  },
+  {
+   "id": "p02c-196,-67-2",
+   "owner": "Rhûn",
+   "hex": "196,-67",
+   "troops": {
+    "eastbow": 1855,
+    "east": 2447,
+    "eastbase": 1631,
+    "eastc": 667,
+    "rhun_light_candidate": 815
+   }
+  },
+  {
+   "id": "p02c-196,-67-3",
+   "owner": "Rhûn",
+   "hex": "196,-67",
+   "troops": {
+    "eastbow": 1854,
+    "east": 2446,
+    "eastbase": 1631,
+    "eastc": 667,
+    "rhun_light_candidate": 815
+   }
+  },
+  {
+   "id": "p02c-196,-55-1",
+   "owner": "Rhûn",
+   "hex": "196,-55",
+   "troops": {
+    "eastbow": 1799,
+    "east": 2373,
+    "eastbase": 1582,
+    "eastc": 647,
+    "rhun_light_candidate": 791
+   }
+  },
+  {
+   "id": "p02c-196,-55-2",
+   "owner": "Rhûn",
+   "hex": "196,-55",
+   "troops": {
+    "eastbow": 1798,
+    "east": 2373,
+    "eastbase": 1582,
+    "eastc": 647,
+    "rhun_light_candidate": 790
+   }
+  },
+  {
+   "id": "p02c-196,-55-3",
+   "owner": "Rhûn",
+   "hex": "196,-55",
+   "troops": {
+    "eastbow": 1798,
+    "east": 2372,
+    "eastbase": 1581,
+    "eastc": 647,
+    "rhun_light_candidate": 790
+   }
+  },
+  {
+   "id": "home-38-1",
+   "owner": "Rhûn",
+   "hex": "201,-79",
+   "troops": {
+    "eastbow": 1087,
+    "east": 1434,
+    "eastbase": 956,
+    "eastc": 391,
+    "rhun_light_candidate": 478
+   }
+  },
+  {
+   "id": "home-38-2",
+   "owner": "Rhûn",
+   "hex": "201,-79",
+   "troops": {
+    "eastbow": 1087,
+    "east": 1434,
+    "eastbase": 956,
+    "eastc": 391,
+    "rhun_light_candidate": 478
+   }
+  },
+  {
+   "id": "p02c-200,0-1",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3481,
+    "khandbow": 1492,
+    "khandc": 2124,
+    "chariot": 71,
+    "chariotking": 1
+   }
+  },
+  {
+   "id": "p02c-200,0-2",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3481,
+    "khandbow": 1492,
+    "khandc": 2124,
+    "chariot": 71,
+    "chariotking": 1
+   }
+  },
+  {
+   "id": "p02c-200,0-3",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3481,
+    "khandbow": 1492,
+    "khandc": 2124,
+    "chariot": 71,
+    "chariotking": 1
+   }
+  },
+  {
+   "id": "p02c-200,0-4",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3481,
+    "khandbow": 1492,
+    "khandc": 2124,
+    "chariot": 71,
+    "chariotking": 1
+   }
+  },
+  {
+   "id": "p02c-200,0-5",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3481,
+    "khandbow": 1492,
+    "khandc": 2124,
+    "chariot": 70,
+    "chariotking": 1
+   }
+  },
+  {
+   "id": "p02c-200,0-6",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3481,
+    "khandbow": 1492,
+    "khandc": 2124,
+    "chariot": 70
+   }
+  },
+  {
+   "id": "p02c-200,0-7",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3481,
+    "khandbow": 1492,
+    "khandc": 2124,
+    "chariot": 70
+   }
+  },
+  {
+   "id": "p02c-200,0-8",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3481,
+    "khandbow": 1492,
+    "khandc": 2124,
+    "chariot": 70
+   }
+  },
+  {
+   "id": "p02c-200,0-9",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3481,
+    "khandbow": 1491,
+    "khandc": 2124,
+    "chariot": 70
+   }
+  },
+  {
+   "id": "p02c-200,0-10",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3480,
+    "khandbow": 1491,
+    "khandc": 2124,
+    "chariot": 70
+   }
+  },
+  {
+   "id": "p02c-200,0-11",
+   "owner": "Khand",
+   "hex": "200,0",
+   "troops": {
+    "khand": 3480,
+    "khandbow": 1491,
+    "khandc": 2124,
+    "chariot": 70
+   }
+  },
+  {
+   "id": "home-17-1",
+   "owner": "Khand",
+   "hex": "186,12",
+   "troops": {
+    "khand": 3250,
+    "khandbow": 1393,
+    "khandc": 1984,
+    "chariot": 66,
+    "chariotking": 1
+   }
+  },
+  {
+   "id": "home-17-2",
+   "owner": "Khand",
+   "hex": "186,12",
+   "troops": {
+    "khand": 3250,
+    "khandbow": 1393,
+    "khandc": 1983,
+    "chariot": 66,
+    "chariotking": 1
+   }
+  },
+  {
+   "id": "home-17-3",
+   "owner": "Khand",
+   "hex": "186,12",
+   "troops": {
+    "khand": 3250,
+    "khandbow": 1393,
+    "khandc": 1983,
+    "chariot": 66
+   }
+  },
+  {
+   "id": "home-17-4",
+   "owner": "Khand",
+   "hex": "186,12",
+   "troops": {
+    "khand": 3250,
+    "khandbow": 1393,
+    "khandc": 1983,
+    "chariot": 66
+   }
+  },
+  {
+   "id": "home-17-5",
+   "owner": "Khand",
+   "hex": "186,12",
+   "troops": {
+    "khand": 3250,
+    "khandbow": 1392,
+    "khandc": 1983,
+    "chariot": 65
+   }
+  },
+  {
+   "id": "p02c-193,5-1",
+   "owner": "Khand",
+   "hex": "193,5",
+   "troops": {
+    "khand": 3119,
+    "khandbow": 1337,
+    "khandc": 1904,
+    "chariot": 63,
+    "chariotking": 1
+   }
+  },
+  {
+   "id": "p02c-117,62-1",
+   "owner": "Near Harad",
+   "hex": "117,62",
+   "troops": {
+    "har": 3226,
+    "harbow": 1994,
+    "serp": 297,
+    "harc": 1143,
+    "harcbow": 568,
+    "serpc": 186,
+    "serpcbow": 2,
+    "watch": 333,
+    "watchbow": 83
+   }
+  },
+  {
+   "id": "p02c-117,62-2",
+   "owner": "Near Harad",
+   "hex": "117,62",
+   "troops": {
+    "har": 3226,
+    "harbow": 1994,
+    "serp": 297,
+    "harc": 1143,
+    "harcbow": 568,
+    "serpc": 186,
+    "serpcbow": 2,
+    "watch": 332,
+    "watchbow": 83
+   }
+  },
+  {
+   "id": "p02c-117,62-3",
+   "owner": "Near Harad",
+   "hex": "117,62",
+   "troops": {
+    "har": 3226,
+    "harbow": 1993,
+    "serp": 297,
+    "harc": 1143,
+    "harcbow": 568,
+    "serpc": 186,
+    "serpcbow": 2,
+    "watch": 332,
+    "watchbow": 83
+   }
+  },
+  {
+   "id": "p02c-117,62-4",
+   "owner": "Near Harad",
+   "hex": "117,62",
+   "troops": {
+    "har": 3226,
+    "harbow": 1993,
+    "serp": 296,
+    "harc": 1142,
+    "harcbow": 568,
+    "serpc": 186,
+    "serpcbow": 1,
+    "watch": 332,
+    "watchbow": 83
+   }
+  },
+  {
+   "id": "p02c-117,62-5",
+   "owner": "Near Harad",
+   "hex": "117,62",
+   "troops": {
+    "har": 3225,
+    "harbow": 1993,
+    "serp": 296,
+    "harc": 1142,
+    "harcbow": 567,
+    "serpc": 186,
+    "serpcbow": 1,
+    "watch": 332,
+    "watchbow": 83
+   }
+  },
+  {
+   "id": "home-11-1",
+   "owner": "Near Harad",
+   "hex": "103,71",
+   "troops": {
+    "har": 1560,
+    "harbow": 964,
+    "serp": 143,
+    "harc": 553,
+    "harcbow": 275,
+    "serpc": 90,
+    "serpcbow": 1,
+    "watch": 161,
+    "watchbow": 40
+   }
+  },
+  {
+   "id": "p02c-110,71-1",
+   "owner": "Near Harad",
+   "hex": "110,71",
+   "troops": {
+    "har": 452,
+    "harbow": 279,
+    "serp": 42,
+    "harc": 160,
+    "harcbow": 79,
+    "serpc": 26,
+    "watch": 46,
+    "watchbow": 12
+   }
+  },
+  {
+   "id": "p02c-121,80-1",
+   "owner": "Far Harad",
+   "hex": "121,80",
+   "troops": {
+    "mah": 3471,
+    "mahblow": 1488,
+    "harc": 695,
+    "harcbow": 345,
+    "serpc": 113,
+    "mahc": 271,
+    "mahcblow": 117,
+    "serpcbow": 1,
+    "half": 223,
+    "mum": 9
+   }
+  },
+  {
+   "id": "p02c-121,80-2",
+   "owner": "Far Harad",
+   "hex": "121,80",
+   "troops": {
+    "mah": 3470,
+    "mahblow": 1487,
+    "harc": 694,
+    "harcbow": 345,
+    "serpc": 113,
+    "mahc": 271,
+    "mahcblow": 116,
+    "serpcbow": 1,
+    "half": 223,
+    "mum": 9
+   }
+  },
+  {
+   "id": "p02c-121,80-3",
+   "owner": "Far Harad",
+   "hex": "121,80",
+   "troops": {
+    "mah": 3470,
+    "mahblow": 1487,
+    "harc": 694,
+    "harcbow": 345,
+    "serpc": 113,
+    "mahc": 271,
+    "mahcblow": 116,
+    "serpcbow": 1,
+    "half": 223,
+    "mum": 9
+   }
+  },
+  {
+   "id": "p02c-121,80-4",
+   "owner": "Far Harad",
+   "hex": "121,80",
+   "troops": {
+    "mah": 3470,
+    "mahblow": 1487,
+    "harc": 694,
+    "harcbow": 345,
+    "serpc": 113,
+    "mahc": 271,
+    "mahcblow": 116,
+    "serpcbow": 1,
+    "half": 222,
+    "mum": 9
+   }
+  },
+  {
+   "id": "home-13-1",
+   "owner": "Far Harad",
+   "hex": "159,50",
+   "troops": {
+    "mah": 2663,
+    "mahblow": 1141,
+    "harc": 533,
+    "harcbow": 265,
+    "serpc": 87,
+    "mahc": 208,
+    "mahcblow": 89,
+    "serpcbow": 1,
+    "half": 171,
+    "mum": 7
+   }
+  },
+  {
+   "id": "home-13-2",
+   "owner": "Far Harad",
+   "hex": "159,50",
+   "troops": {
+    "mah": 2662,
+    "mahblow": 1141,
+    "harc": 532,
+    "harcbow": 264,
+    "serpc": 86,
+    "mahc": 208,
+    "mahcblow": 89,
+    "half": 171,
+    "mum": 7
+   }
+  },
+  {
+   "id": "p02c-148,57-1",
+   "owner": "Far Harad",
+   "hex": "148,57",
+   "troops": {
+    "mah": 2254,
+    "mahblow": 966,
+    "harc": 451,
+    "harcbow": 224,
+    "serpc": 73,
+    "mahc": 176,
+    "mahcblow": 75,
+    "serpcbow": 1,
+    "half": 145,
+    "mum": 6
+   }
+  },
+  {
+   "id": "p02c-140,62-1",
+   "owner": "Far Harad",
+   "hex": "140,62",
+   "troops": {
+    "mah": 2197,
+    "mahblow": 942,
+    "harc": 439,
+    "harcbow": 219,
+    "serpc": 72,
+    "mahc": 172,
+    "mahcblow": 74,
+    "serpcbow": 1,
+    "half": 141,
+    "mum": 6
+   }
+  },
+  {
+   "id": "p02c-125,74-1",
+   "owner": "Far Harad",
+   "hex": "125,74",
+   "troops": {
+    "mah": 2076,
+    "mahblow": 890,
+    "harc": 415,
+    "harcbow": 206,
+    "serpc": 68,
+    "mahc": 162,
+    "mahcblow": 69,
+    "serpcbow": 1,
+    "half": 133,
+    "mum": 5
+   }
+  },
+  {
+   "id": "p02c-156,52-1",
+   "owner": "Far Harad",
+   "hex": "156,52",
+   "troops": {
+    "mah": 1312,
+    "mahblow": 562,
+    "harc": 262,
+    "harcbow": 130,
+    "serpc": 43,
+    "mahc": 102,
+    "mahcblow": 44,
+    "half": 84,
+    "mum": 3
+   }
+  },
+  {
+   "id": "home-12-1",
+   "owner": "Far Harad",
+   "hex": "125,67",
+   "troops": {
+    "mah": 663,
+    "mahblow": 284,
+    "harc": 133,
+    "harcbow": 66,
+    "serpc": 22,
+    "mahc": 52,
+    "mahcblow": 22,
+    "half": 42,
+    "mum": 2
+   }
+  },
+  {
+   "id": "p02c-132,66-1",
+   "owner": "Far Harad",
+   "hex": "132,66",
+   "troops": {
+    "mah": 263,
+    "mahblow": 113,
+    "harc": 53,
+    "harcbow": 26,
+    "serpc": 8,
+    "mahc": 20,
+    "mahcblow": 9,
+    "half": 17,
+    "mum": 1
+   }
+  },
+  {
+   "id": "home-15-1",
+   "owner": "Iron Hills",
+   "hex": "150,-50",
+   "troops": {
+    "dw": 1827,
+    "dw2h": 1827,
+    "dwa": 127,
+    "dwr": 575,
+    "dwrbase": 288,
+    "dwr2h": 288,
+    "khaz": 247,
+    "iron": 286,
+    "anc": 142,
+    "vault": 147,
+    "dball": 3
+   }
+  }
+ ],
+ "evidence": {
+  "relations": [
+   {
+    "a": "Arthedain",
+    "b": "Angmar",
+    "kind": "hostile",
+    "mark": "source",
+    "why": "Angmar invades Arnor in 1409 (Appendix B). The start is set in the spring before; no text gives the month"
+   },
+   {
+    "a": "Arthedain",
+    "b": "Rhudaur",
+    "kind": "hostile",
+    "mark": "reading",
+    "why": "Rhudaur was in league with Angmar in 1356 and subject to it by 1409 (The Lord of the Rings, Appendix A)"
+   },
+   {
+    "a": "Cardolan",
+    "b": "Angmar",
+    "kind": "hostile",
+    "mark": "source",
+    "why": "Angmar invades Arnor in 1409 (Appendix B). The start is set in the spring before; no text gives the month"
+   },
+   {
+    "a": "Cardolan",
+    "b": "Rhudaur",
+    "kind": "hostile",
+    "mark": "reading",
+    "why": "Rhudaur was in league with Angmar in 1356 and subject to it by 1409 (The Lord of the Rings, Appendix A)"
+   },
+   {
+    "a": "Arthedain",
+    "b": "Cardolan",
+    "kind": "allied",
+    "mark": "source",
+    "why": "After 1356 the two held the frontier along the Weather Hills, the Road and the lower Hoarwell together (The Lord of the Rings, Appendix A)"
+   },
+   {
+    "a": "Arthedain",
+    "b": "Lindon",
+    "kind": "allied",
+    "mark": "source",
+    "why": "Lindon helped Arveleg after 1356 and Círdan helped Araphor in 1409 (The Lord of the Rings, Appendix A). Not at war on the first day: it has to be asked"
+   },
+   {
+    "a": "Cardolan",
+    "b": "Lindon",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "Lindon helped both kingdoms after 1356"
+   },
+   {
+    "a": "Arthedain",
+    "b": "Imladris",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "Elrond was besieged about 1356 and brought help from Lórien after 1409 (The Lord of the Rings, Appendix A)"
+   },
+   {
+    "a": "Lindon",
+    "b": "Imladris",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "As in 3429"
+   },
+   {
+    "a": "Imladris",
+    "b": "Lórinand",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "Elrond brought help over the mountains out of Lórien (The Lord of the Rings, Appendix A)"
+   },
+   {
+    "a": "Angmar",
+    "b": "Rhudaur",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "In secret league before 1356, subject to Angmar in 1409 (The Lord of the Rings, Appendix A)"
+   },
+   {
+    "a": "Angmar",
+    "b": "Mountain Orcs",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "All serve Sauron or his servants, so they let each other through. Not at war with Arthedain and Cardolan on the first day: Angmar has to call them in"
+   },
+   {
+    "a": "Angmar",
+    "b": "Dol Guldur",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "All serve Sauron or his servants, so they let each other through. Not at war with Arthedain and Cardolan on the first day: Angmar has to call them in"
+   },
+   {
+    "a": "Rhudaur",
+    "b": "Mountain Orcs",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "All serve Sauron or his servants, so they let each other through. Not at war with Arthedain and Cardolan on the first day: Angmar has to call them in"
+   },
+   {
+    "a": "Rhudaur",
+    "b": "Dol Guldur",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "All serve Sauron or his servants, so they let each other through. Not at war with Arthedain and Cardolan on the first day: Angmar has to call them in"
+   },
+   {
+    "a": "Mountain Orcs",
+    "b": "Dol Guldur",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "All serve Sauron or his servants, so they let each other through. Not at war with Arthedain and Cardolan on the first day: Angmar has to call them in"
+   },
+   {
+    "a": "Khazad-dûm",
+    "b": "Mountain Orcs",
+    "kind": "hostile",
+    "mark": "source",
+    "why": "Orcs multiplied in the Misty Mountains about 1300 and attacked the Dwarves (Appendix B)"
+   },
+   {
+    "a": "Northern Longbeards",
+    "b": "Mountain Orcs",
+    "kind": "hostile",
+    "mark": "reading",
+    "why": "As in 3429"
+   },
+   {
+    "a": "Iron Hills",
+    "b": "Mountain Orcs",
+    "kind": "hostile",
+    "mark": "reading",
+    "why": "As in 3429"
+   },
+   {
+    "a": "Gondor",
+    "b": "Northmen of Rhovanion",
+    "kind": "allied",
+    "mark": "source",
+    "why": "Valacar's queen was the daughter of Vidugavia, king of Rhovanion (The Lord of the Rings, Appendix A)"
+   },
+   {
+    "a": "Gondor",
+    "b": "Near Harad",
+    "kind": "allied",
+    "mark": "reading",
+    "why": "The kings of Harad did homage to Gondor from 1050 on (The Lord of the Rings, Appendix A)"
+   }
+  ],
+  "goodwill": [
+   {
+    "a": "Gondor",
+    "b": "Arthedain",
+    "value": -1,
+    "mark": "source",
+    "why": "Gondor and Arnor first took counsel together again about 1940, \"after long silence and estrangement\" (The Lord of the Rings, Appendix A); Gondor sent no help in 1409. That this is Unfriendly (-1) and not Hostile (-2) is a reading"
+   },
+   {
+    "a": "Gondor",
+    "b": "Cardolan",
+    "value": -1,
+    "mark": "source",
+    "why": "Gondor and Arnor first took counsel together again about 1940, \"after long silence and estrangement\" (The Lord of the Rings, Appendix A); Gondor sent no help in 1409. That this is Unfriendly (-1) and not Hostile (-2) is a reading"
+   }
+  ],
+  "passage": [
+   {
+    "guest": "Imladris",
+    "host": "Khazad-dûm",
+    "mark": "reading",
+    "why": "The way over the mountains between Rivendell and Lórien leads past the gates of Khazad-dûm"
+   },
+   {
+    "guest": "Khazad-dûm",
+    "host": "Imladris",
+    "mark": "reading",
+    "why": "The way over the mountains between Rivendell and Lórien leads past the gates of Khazad-dûm"
+   },
+   {
+    "guest": "Lórinand",
+    "host": "Khazad-dûm",
+    "mark": "reading",
+    "why": "The way over the mountains between Rivendell and Lórien leads past the gates of Khazad-dûm"
+   },
+   {
+    "guest": "Khazad-dûm",
+    "host": "Lórinand",
+    "mark": "reading",
+    "why": "The way over the mountains between Rivendell and Lórien leads past the gates of Khazad-dûm"
+   },
+   {
+    "guest": "Imladris",
+    "host": "Dunlendings",
+    "mark": "reading",
+    "why": "The empty land of Eregion lies on the same way"
+   },
+   {
+    "guest": "Lórinand",
+    "host": "Dunlendings",
+    "mark": "reading",
+    "why": "The empty land of Eregion lies on the same way"
+   },
+   {
+    "guest": "Lórinand",
+    "host": "Men of the Vales of Anduin",
+    "mark": "reading",
+    "why": "As in 3429"
+   },
+   {
+    "guest": "Men of the Vales of Anduin",
+    "host": "Lórinand",
+    "mark": "reading",
+    "why": "As in 3429"
+   }
+  ],
+  "placement": "By the food of each town's land, as in 1693 (derived). Amon Sûl holds 3,000 instead of the 480 its share gives: a guess, for the frontier the two kingdoms \"held in force\"; its land feeds 5,000. The great host of 1409 already stands on the side of Arnor: 27,000 on the western slopes of the mountains and 4,000 at Carn Dûm, about what their land feeds, where shares by food leave two thirds at Gundabad and beyond (a guess; Appendix B: \"The Witch-king of Angmar invades Arnor\"). The king of Arthedain is at Amon Sûl because he was slain there in 1409"
+ }
+}

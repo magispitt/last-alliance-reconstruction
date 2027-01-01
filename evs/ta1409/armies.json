@@ -1,0 +1,463 @@
+{
+ "schema": "TA1409-armies-v1",
+ "status": "The army sizes in use; heroes and engine crews are inside them",
+ "notCommitted": "Forodwaith sends no army, as in 1693. Fangorn has no soldiers. The Hobbits of Bree and the Angle are counted among the people of Arthedain and Rhudaur",
+ "peoples": [
+  {
+   "people": "Arthedain",
+   "troops": {
+    "fountain": 1596,
+    "num": 4342,
+    "numa": 2043,
+    "mil": 2203,
+    "milbow": 990
+   },
+   "engines": {
+    "avenger": 28,
+    "treb": 14
+   },
+   "heroes": [
+    {
+     "name": "Arveleg I",
+     "general": "AC",
+     "note": "king of Arthedain; provisional",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135,
+      "notes": "Isildur as stand-in"
+     },
+     "WotR": {
+      "profile": "Isildur",
+      "points": 85,
+      "notes": "Isildur as stand-in"
+     },
+     "evidence": "Drove his enemies back from the Weather Hills after 1356; slain at Amon Sûl in 1409 (The Lord of the Rings, Appendix A, through Tolkien Gateway)"
+    },
+    {
+     "name": "Araphor",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135,
+      "notes": "Isildur as stand-in"
+     },
+     "WotR": {
+      "profile": "Faramir",
+      "points": 90,
+      "notes": "Faramir as stand-in"
+     },
+     "evidence": "His son, still young in 1409, who held Fornost and the North Downs with Círdan's help (as above)"
+    }
+   ],
+   "mark": "guess",
+   "reason": "The shares of a Roman legion, as decided by Angus for Gondor and Arnor in 3429"
+  },
+  {
+   "people": "Cardolan",
+   "troops": {
+    "fountain": 1001,
+    "num": 2723,
+    "numa": 1281,
+    "mil": 1381,
+    "milbow": 621
+   },
+   "engines": {
+    "avenger": 18,
+    "treb": 9
+   },
+   "heroes": [
+    {
+     "name": "The Prince of Cardolan",
+     "like": "Ciryatur",
+     "general": "AL",
+     "note": "last prince of Cardolan; provisional",
+     "evidence": "Slain in 1409 and buried at Tyrn Gorthad, \"some say\" (The Lord of the Rings, Appendix A). No text gives a name"
+    }
+   ],
+   "mark": "guess",
+   "reason": "The shares of a Roman legion, as decided by Angus for Gondor and Arnor in 3429"
+  },
+  {
+   "people": "Gondor",
+   "troops": {
+    "fountain": 16299,
+    "num": 44335,
+    "numa": 20863,
+    "mil": 22493,
+    "milbow": 10106
+   },
+   "engines": {
+    "avenger": 288,
+    "treb": 144
+   },
+   "heroes": [
+    {
+     "name": "Valacar",
+     "general": "AL",
+     "note": "king of Gondor; provisional",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135,
+      "notes": "Isildur as stand-in"
+     },
+     "WotR": {
+      "profile": "Isildur",
+      "points": 85,
+      "notes": "Isildur as stand-in"
+     },
+     "evidence": "King from 1366 to 1432 (The Lord of the Rings, Appendix A, through Tolkien Gateway)"
+    },
+    {
+     "name": "Eldacar",
+     "SBG": {
+      "profile": "Isildur",
+      "points": 135,
+      "notes": "Isildur as stand-in"
+     },
+     "WotR": {
+      "profile": "Faramir",
+      "points": 90,
+      "notes": "Faramir as stand-in"
+     },
+     "evidence": "His son by Vidumavi, king from 1432 (as above)"
+    }
+   ],
+   "mark": "guess",
+   "reason": "The shares of a Roman legion, as decided by Angus for Gondor and Arnor in 3429"
+  },
+  {
+   "people": "Rhudaur",
+   "troops": {
+    "husc": 595,
+    "huscshield": 248,
+    "huscbow": 421,
+    "milbow": 2354,
+    "mil": 5214,
+    "rider": 168,
+    "out": 34
+   },
+   "mark": "guess",
+   "reason": "Hill-men, in the 1693 mix of the Men of Eriador"
+  },
+  {
+   "people": "Angmar",
+   "troops": {
+    "gob": 11734,
+    "gobbow": 10258,
+    "gobbase": 5357,
+    "prowler": 382,
+    "blackshield": 1469,
+    "warg": 471,
+    "wargbase": 627,
+    "wargbow": 471,
+    "husc": 1110,
+    "huscshield": 462,
+    "huscbow": 786,
+    "milbow": 4390,
+    "mil": 9723,
+    "rider": 313,
+    "out": 63
+   },
+   "engines": {
+    "siege": 108,
+    "cat": 19,
+    "ram": 3
+   },
+   "heroes": [
+    {
+     "name": "The Witch-king of Angmar",
+     "general": "IC",
+     "note": "lord of Angmar; provisional",
+     "SBG": {
+      "profile": "The Witch-king of Angmar",
+      "points": 70,
+      "notes": "Price from memory: check it against the book"
+     },
+     "WotR": {
+      "profile": "The Witch-king of Angmar",
+      "points": 200,
+      "notes": "Rulebook 2009, p. 163: 125 and 75"
+     },
+     "evidence": "Lord of Angmar from about 1300 to 1975 (The Lord of the Rings, Appendix A and B, through Tolkien Gateway)"
+    }
+   ],
+   "mark": "guess",
+   "reason": "Orcs of the mountains in their 1693 mix with wolf-riders as in Mordor's army, and Hill-men; engines as many for each soldier as Mordor has. Trolls are left out: the plain army lists cannot hold them yet"
+  },
+  {
+   "people": "Dol Guldur",
+   "troops": {
+    "orcbow": 3430,
+    "orc": 994,
+    "orcbase": 501,
+    "orc2h": 611,
+    "warg": 114,
+    "wargbase": 151,
+    "wargbow": 114
+   },
+   "mark": "guess",
+   "reason": "Mordor's Orcs of 1693 without the garrisons of its gates"
+  },
+  {
+   "people": "Mountain Orcs",
+   "troops": {
+    "gob": 3369,
+    "gobbow": 2945,
+    "gobbase": 1538,
+    "prowler": 109,
+    "blackshield": 422
+   },
+   "mark": "derived",
+   "reason": "Their 1693 list at the new size"
+  },
+  {
+   "people": "Lindon",
+   "troops": {
+    "he": 16448,
+    "ha": 8960,
+    "hc": 2998,
+    "westknight": 1492
+   },
+   "heroes": [
+    {
+     "name": "Círdan",
+     "evidence": "Lord of the Havens; sent help in 1409"
+    }
+   ],
+   "mark": "derived",
+   "reason": "Its 1693 list at the new size"
+  },
+  {
+   "people": "Imladris",
+   "troops": {
+    "he": 1185,
+    "ha": 689,
+    "hc": 362,
+    "westknight": 67,
+    "husc": 13,
+    "huscshield": 6,
+    "huscbow": 10,
+    "milbow": 53,
+    "mil": 118,
+    "rider": 4,
+    "out": 1
+   },
+   "heroes": [
+    {
+     "name": "Elrond",
+     "evidence": "Besieged about 1356; brought help from Lórien over the mountains after 1409 (The Lord of the Rings, Appendix A, through Tolkien Gateway)"
+    },
+    {
+     "name": "Glorfindel",
+     "evidence": "At the battle of Fornost in 1975 (as above); that he lived at Rivendell in 1409 is a reading"
+    }
+   ],
+   "mark": "derived",
+   "reason": "Its 3429 list at the new size"
+  },
+  {
+   "people": "Greenwood",
+   "troops": {
+    "wood": 11137,
+    "woodbow": 7747,
+    "woodbase": 4842,
+    "sent": 484
+   },
+   "heroes": [
+    {
+     "name": "Thranduil",
+     "evidence": "King since Oropher fell in 3434 of the Second Age"
+    }
+   ],
+   "mark": "derived",
+   "reason": "Its 3429 list at the new size"
+  },
+  {
+   "people": "Lórinand",
+   "troops": {
+    "gal": 400,
+    "galbow": 300,
+    "galbase": 201,
+    "galguard": 100,
+    "wood": 4072,
+    "woodbow": 2833,
+    "woodbase": 1770,
+    "sent": 177,
+    "galk": 11,
+    "galkbow": 22,
+    "he": 1778,
+    "ha": 1034,
+    "hc": 543,
+    "westknight": 101
+   },
+   "heroes": [
+    {
+     "name": "Amroth (Haldir stand-in)",
+     "evidence": "King until 1981"
+    },
+    {
+     "name": "Galadriel",
+     "evidence": "A guess, as in 3429: no text says where they were in 1409"
+    },
+    {
+     "name": "Celeborn",
+     "evidence": "A guess, as in 3429: no text says where they were in 1409"
+    }
+   ],
+   "mark": "derived",
+   "reason": "Its 3429 list at the new size"
+  },
+  {
+   "people": "Dunlendings",
+   "troops": {
+    "husc": 1171,
+    "wild": 2085,
+    "milbow": 2021,
+    "mil": 2021,
+    "dunhorse": 1288
+   },
+   "mark": "guess",
+   "reason": "The 1693 list of Dunlending ancestors at the new size"
+  },
+  {
+   "people": "Men of Eryn Vorn",
+   "troops": {
+    "husc": 233,
+    "wild": 415,
+    "milbow": 402,
+    "mil": 402
+   },
+   "mark": "guess",
+   "reason": "The 1693 list of Men of Eryn Vorn at the new size"
+  },
+  {
+   "people": "Drúedain",
+   "troops": {
+    "husc": 956,
+    "wild": 1703,
+    "milbow": 1652,
+    "mil": 1651
+   },
+   "mark": "guess",
+   "reason": "The 1693 list of Men of Eryn Vorn at the new size"
+  },
+  {
+   "people": "Men of the Vales of Anduin",
+   "troops": {
+    "husc": 136,
+    "huscshield": 57,
+    "huscbow": 96,
+    "milbow": 538,
+    "mil": 1191,
+    "rider": 1003,
+    "out": 74
+   },
+   "mark": "guess",
+   "reason": "The 1693 list of Northmen at the new size"
+  },
+  {
+   "people": "Northmen of Rhovanion",
+   "troops": {
+    "husc": 234,
+    "huscshield": 98,
+    "huscbow": 166,
+    "milbow": 927,
+    "mil": 2053,
+    "rider": 1729,
+    "out": 128
+   },
+   "mark": "guess",
+   "reason": "The 1693 list of Northmen at the new size"
+  },
+  {
+   "people": "Men of Núrn",
+   "troops": {
+    "husc": 131,
+    "huscshield": 55,
+    "huscbow": 92,
+    "milbow": 518,
+    "mil": 1146,
+    "rider": 37,
+    "out": 7
+   },
+   "mark": "guess",
+   "reason": "The 1693 list of Harondor Men at the new size"
+  },
+  {
+   "people": "Khazad-dûm",
+   "as1693": true,
+   "heroes": [
+    {
+     "name": "King of Khazad-dûm",
+     "like": "Durin III (Dáin stand-in)",
+     "general": "AL",
+     "note": "as Durin III; low confidence",
+     "evidence": "No text names the king of 1409"
+    }
+   ],
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Blue Mountains Dwarves",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Northern Longbeards",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Dorwinion",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Rhûn",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Khand",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Near Harad",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Far Harad",
+   "as1693": true,
+   "mark": "derived",
+   "reason": "The 1693 army: its size has not changed"
+  },
+  {
+   "people": "Iron Hills",
+   "troops": {
+    "dw": 1827,
+    "dw2h": 1827,
+    "dwa": 127,
+    "dwr": 575,
+    "dwrbase": 288,
+    "dwr2h": 288,
+    "khaz": 247,
+    "iron": 286,
+    "anc": 142,
+    "vault": 147
+   },
+   "engines": {
+    "dball": 3
+   },
+   "mark": "derived",
+   "reason": "Its list of 3429"
+  }
+ ]
+}

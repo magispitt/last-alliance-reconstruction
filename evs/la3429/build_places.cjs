@@ -32,12 +32,16 @@ const SAME=["Lindon","Khazad-dûm","Mordor","Near Harad","Far Harad","Rhûn","Kh
 const NONE=["Entwives","Fangorn","Forodwaith"]; // peoples without towns in the 1693 game
 const NAMES={"home-20":"Mithlond","home-18":"Khazad-dûm","home-27":"Morannon","home-28":"Barad-dûr"}; // what stands on or beside these 1693 places
 const TAKEN=["home-10","p02d-dol-guldur"]; // the Greenwood's southern places, now Lórinand's
-function ground(){
- const map=M.read("v63a_recovered_map.json"),land=JSON.parse(fs.readFileSync(M.FILE,"utf8")),of=new Map(M.hexes(land,{harondor:"Harondor Men"}).map(x=>[x.q+","+x.r,x])),shut=new Set(map.blocked.flatMap(([a,b,c,d])=>[a+","+b+"|"+c+","+d,c+","+d+"|"+a+","+b])),cells=new Map();
+// Another war's towns come from this same work: it hands over what it does differently. land: the map file and its picks;
+// people: its people.json; keeps: which 1693 places stay, and new land's depots begin with prefix.
+const WAR={land:M.FILE,picks:{harondor:"Harondor Men"},people:()=>read("people.json"),towns:TOWNS,same:SAME,none:NONE,names:NAMES,prefix:"la-",schema:"LA3429-places-v1",status:"Working data for the 3429 start; the game does not read it yet",
+ keeps:(d,owner)=>[...SAME,"Lórinand"].includes(owner)&&(d.owner===owner||owner==="Mountain Orcs"&&/Orcs$/.test(d.owner))||TAKEN.includes(d.id)};
+function ground(war=WAR){
+ const map=M.read("v63a_recovered_map.json"),land=JSON.parse(fs.readFileSync(war.land,"utf8")),of=new Map(M.hexes(land,war.picks).map(x=>[x.q+","+x.r,x])),shut=new Set(map.blocked.flatMap(([a,b,c,d])=>[a+","+b+"|"+c+","+d,c+","+d+"|"+a+","+b])),cells=new Map();
  for(const [q,r,,t,shown] of map.cells){const id=q+","+r,x=of.get(id),terrain=map.terrains[t]==="review"?map.terrains[shown]:map.terrains[t];if(x)cells.set(id,{id,q,r,owner:x.holder,region:x.region,terrain,cost:COST[terrain]??null,p:0,v:0})}
  for(const c of cells.values())c.near=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]].map(([a,b])=>cells.get((c.q+a)+","+(c.r+b))).filter(n=>n&&n.owner===c.owner&&n.cost&&c.cost&&!shut.has(c.id+"|"+n.id));
- // Each hex keeps its share of its region's output, at the region's 3429 level.
- const people=read("people.json"),level=new Map(people.regions.map(r=>[r.id,r.scenarioValues.middle.outputTgve/r.baseline.outputTgve])),lines=zlib.gunzipSync(fs.readFileSync(path.join(__dirname,"../runs/p01r/reconciled/cohort-hex-register.csv.gz"))).toString("utf8").trimEnd().split("\n").map(l=>JSON.parse("["+l.trim()+"]")),head=lines.shift();
+ // Each hex keeps its share of its region's output, at the region's level in that year.
+ const people=war.people(),level=new Map(people.regions.map(r=>[r.id,r.scenarioValues[r.use??"middle"].outputTgve/r.baseline.outputTgve])),lines=zlib.gunzipSync(fs.readFileSync(path.join(__dirname,"../runs/p01r/reconciled/cohort-hex-register.csv.gz"))).toString("utf8").trimEnd().split("\n").map(l=>JSON.parse("["+l.trim()+"]")),head=lines.shift();
  for(const l of lines){const c=cells.get(l[head.indexOf("hex")]);c.v+=+l[head.indexOf("value_tgve")]*level.get(c.region)}
  return {cells,people};
 }
@@ -53,14 +57,14 @@ function nearest(places,cells){
  while(todo.length){let i=0;for(let k=1;k<todo.length;k++)if(todo[k][0]<todo[i][0])i=k;const [d,id]=todo.splice(i,1)[0];if(best.get(id)[0]!==d)continue;const c=cells.get(id);for(const x of c.near){const e=d+x.cost+c.cost;if(!best.has(x.id)||best.get(x.id)[0]>e){best.set(x.id,[e,best.get(id)[1]]);todo.push([e,x.id])}}}
  return best;
 }
-function build(){
- const {cells,people}=ground(),old=read("sites_1693.json"),places=[],unreached=[],lost=[];
- for(const [id,name,owner,hex,fort,mark,source,reason] of TOWNS)places.push({id,name,owner,hex,fort,mark,source,reason});
- for(const d of old){const c=cells.get(d.hex);if(!c||places.some(p=>p.hex===d.hex))continue;const same=[...SAME,"Lórinand"].includes(c.owner)&&(d.owner===c.owner||c.owner==="Mountain Orcs"&&/Orcs$/.test(d.owner));if(same||TAKEN.includes(d.id))places.push({id:d.id,...(NAMES[d.id]?{name:NAMES[d.id]}:{}),owner:c.owner,hex:d.hex,fort:d.fort,mark:"derived",source:"evs/la3429/sites_1693.json",reason:"Its place in the 1693 game"})}
+function build(war=WAR){
+ const {cells,people}=ground(war),{same:SAME,none:NONE,names:NAMES}=war,old=read("sites_1693.json"),places=[],unreached=[],lost=[];
+ for(const [id,name,owner,hex,fort,mark,source,reason] of war.towns)places.push({id,name,owner,hex,fort,mark,source,reason});
+ for(const d of old){const c=cells.get(d.hex);if(!c||places.some(p=>p.hex===d.hex))continue;if(war.keeps(d,c.owner))places.push({id:d.id,...(NAMES[d.id]?{name:NAMES[d.id]}:{}),owner:c.owner,hex:d.hex,fort:d.fort,mark:"derived",source:"evs/la3429/sites_1693.json",reason:"Its place in the 1693 game"})}
  for(const {people:owner} of people.peoples){if(NONE.includes(owner))continue;
   const own=[...cells.values()].filter(c=>c.owner===owner&&c.cost),settled=new Set(own.filter(c=>c.v).map(c=>c.id)),mine=()=>places.filter(p=>p.owner===owner),seen=new Set(mine().flatMap(p=>[...reach(cells.get(p.hex)).keys()])),fields=SAME.includes(owner)?[]:own.map(c=>[c,[...reach(c).keys()].filter(id=>settled.has(id))]);
   for(;;){let top=null,most=mine().length?SLIVER-1:0;for(const [c,r] of fields){const gain=r.reduce((n,id)=>n+(seen.has(id)?0:1),0);if(gain>most||gain===most&&top&&c.v>top[0].v){top=[c,r];most=gain}}
-   if(!top)break;for(const id of top[1])seen.add(id);places.push({id:"la-"+top[0].id,owner,hex:top[0].id,fort:0,mark:"guess",source:"none",reason:"Needed to cross "+most+" more settled hexes of its land"})}
+   if(!top)break;for(const id of top[1])seen.add(id);places.push({id:war.prefix+top[0].id,owner,hex:top[0].id,fort:0,mark:"guess",source:"none",reason:"Needed to cross "+most+" more settled hexes of its land"})}
   // Taking away what later picks made needless keeps the number down.
   for(const p of mine().filter(p=>p.mark==="guess")){const rest=new Set(mine().filter(x=>x!==p).flatMap(x=>[...reach(cells.get(x.hex)).keys()]));if(mine().length>1&&own.filter(c=>settled.has(c.id)&&!rest.has(c.id)&&seen.has(c.id)).length===0)places.splice(places.indexOf(p),1)}
   if(!SAME.includes(owner))unreached.push(...own.filter(c=>settled.has(c.id)&&!seen.has(c.id)).map(c=>c.id));
@@ -68,8 +72,8 @@ function build(){
   for(const p of mine())p.production=Math.floor(Math.floor((sum.get(p)??0)*0.0225/0.00085+1e-6)/12);
  }
  const gone={};for(const [o,v] of lost)gone[o]=(gone[o]??0)+v;
- return {schema:"LA3429-places-v1",status:"Working data for the 3429 start; the game does not read it yet",rules:{monthMarch:MOVE,terrain:COST,sliver:SLIVER},places:places.sort((a,b)=>a.owner.localeCompare(b.owner)||a.id.localeCompare(b.id)),beyondAMonth:unreached,outputWithoutPlaceTgve:Object.fromEntries(Object.entries(gone).map(([k,v])=>[k,Math.round(v)]))};
+ return {schema:war.schema,status:war.status,rules:{monthMarch:MOVE,terrain:COST,sliver:SLIVER},places:places.sort((a,b)=>a.owner.localeCompare(b.owner)||a.id.localeCompare(b.id)),beyondAMonth:unreached,outputWithoutPlaceTgve:Object.fromEntries(Object.entries(gone).map(([k,v])=>[k,Math.round(v)]))};
 }
-const text=()=>{const {places,...rest}=build();return JSON.stringify(rest,null,1).replace(/\n\}$/,",\n \"places\": [\n"+places.map(p=>"  "+JSON.stringify(p)).join(",\n")+"\n ]\n}\n")};
+const text=(war=WAR)=>{const {places,...rest}=build(war);return JSON.stringify(rest,null,1).replace(/\n\}$/,",\n \"places\": [\n"+places.map(p=>"  "+JSON.stringify(p)).join(",\n")+"\n ]\n}\n")};
 module.exports={build,text,FILE,ground,reach,TOWNS,SLIVER};
 if(require.main===module){fs.writeFileSync(FILE,text());const b=build(),n={};for(const p of b.places)(n[p.owner]??=[]).push((p.name??p.id)+(p.fort?"*":"")+" "+p.production);for(const [k,v] of Object.entries(n))console.log(k,v.length,v.join("; "));console.log("beyond a month:",b.beyondAMonth.length,"without place:",b.outputWithoutPlaceTgve)}

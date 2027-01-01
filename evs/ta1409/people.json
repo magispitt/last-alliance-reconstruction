@@ -1,0 +1,2286 @@
+{
+ "schema": "TA1409-people-v1",
+ "date": "March T.A. 1409",
+ "status": "Working figures for a hidden start; the middle column is used, or the one named by 'use'. Tolkien gives no populations",
+ "evidence": {
+  "britain": {
+   "mark": "derived",
+   "source": "https://en.wikipedia.org/wiki/Anglo-Saxon_settlement_of_Britain (read directly): 2 to 4 million people in the fourth century, \"possibly declining to 1 million\"",
+   "reason": "A realm that broke up into smaller kingdoms and lived with war for centuries, as Arnor did after 861. Its people dwindled (The Lord of the Rings, Appendix A), but no text says by how much. 1 of 4, 1 of 3 and 1 of 2 million are left."
+  },
+  "highlands": {
+   "mark": "derived",
+   "source": "Barry A. Vann, Glasgow thesis, p. 89, as in la3429/population_plan.cjs: 0 to 19 people a square mile in the Highlands in 1755; Durness 1801, 1,208 people on 570 km²",
+   "reason": "A poor, cold mountain land that could still raise armies. Low is Durness, middle half of 19 a square mile, high all of it. For Angmar and for Rhudaur, where the Dúnedain were few and the Hill-men ruled. The register has 1.7 people a km² in Angmar, from before the Witch-king filled the land with Men and Orcs."
+  },
+  "empty": {
+   "mark": "derived",
+   "source": "Iceland, about 50,000 people on 103,000 km², as in la3429/population_plan.cjs; Norway about 1300, 350,000 on 350,000 km² (https://en.wikipedia.org/wiki/Black_Death_in_Norway, after Benedictow 2004); Durness 1801",
+   "reason": "Land that a text calls deserted, desolate or shunned."
+  },
+  "growth": {
+   "mark": "derived",
+   "source": "la3429/population_plan.cjs, core: England 1086 to 1541 (Broadberry et al.)",
+   "reason": "Gondor near its height. The register is already a full medieval population, so the middle stays there; low and high are the 3429 range."
+  },
+  "carry": {
+   "mark": "guess",
+   "source": "la3429/people.json",
+   "reason": "No text gives a reason to change it, so it keeps its 3429 level."
+  }
+ },
+ "peoples": [
+  {
+   "people": "Arthedain",
+   "regions": [
+    "arthedain",
+    "shire"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 1137098,
+     "outputTgve": 1315192.159,
+     "monthlySupplyPoints": 2901158
+    },
+    "middle": {
+     "residents": 1509075,
+     "outputTgve": 1745736.366,
+     "monthlySupplyPoints": 3850888
+    },
+    "high": {
+     "residents": 2275467,
+     "outputTgve": 2631797.889,
+     "monthlySupplyPoints": 5805436
+    }
+   }
+  },
+  {
+   "people": "Cardolan",
+   "regions": [
+    "cardolan"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 676772,
+     "outputTgve": 719358.289,
+     "monthlySupplyPoints": 1586819
+    },
+    "middle": {
+     "residents": 902362,
+     "outputTgve": 959144.385,
+     "monthlySupplyPoints": 2115759
+    },
+    "high": {
+     "residents": 1353543,
+     "outputTgve": 1438716.578,
+     "monthlySupplyPoints": 3173639
+    }
+   }
+  },
+  {
+   "people": "Lindon",
+   "regions": [
+    "lindon",
+    "harlindon"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 1364707,
+     "outputTgve": 1605304.707,
+     "monthlySupplyPoints": 3541112
+    },
+    "middle": {
+     "residents": 1364707,
+     "outputTgve": 1605304.707,
+     "monthlySupplyPoints": 3541112
+    },
+    "high": {
+     "residents": 1364707,
+     "outputTgve": 1605304.707,
+     "monthlySupplyPoints": 3541112
+    }
+   }
+  },
+  {
+   "people": "Imladris",
+   "regions": [
+    "imladris"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 195175,
+     "outputTgve": 260524.963,
+     "monthlySupplyPoints": 574687
+    },
+    "middle": {
+     "residents": 195175,
+     "outputTgve": 260524.963,
+     "monthlySupplyPoints": 574687
+    },
+    "high": {
+     "residents": 195175,
+     "outputTgve": 260524.963,
+     "monthlySupplyPoints": 574687
+    }
+   }
+  },
+  {
+   "people": "Lórinand",
+   "regions": [
+    "lorinand",
+    "celebrant"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 313217,
+     "outputTgve": 322801.011,
+     "monthlySupplyPoints": 712060
+    },
+    "middle": {
+     "residents": 313217,
+     "outputTgve": 322801.011,
+     "monthlySupplyPoints": 712060
+    },
+    "high": {
+     "residents": 313217,
+     "outputTgve": 322801.011,
+     "monthlySupplyPoints": 712060
+    }
+   }
+  },
+  {
+   "people": "Angmar",
+   "regions": [
+    "angmar",
+    "angmar-mountains",
+    "angmar-east"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 323099,
+     "outputTgve": 421442.919,
+     "monthlySupplyPoints": 929652
+    },
+    "middle": {
+     "residents": 559204,
+     "outputTgve": 729411.352,
+     "monthlySupplyPoints": 1608994
+    },
+    "high": {
+     "residents": 1118408,
+     "outputTgve": 1458822.7040000001,
+     "monthlySupplyPoints": 3217990
+    }
+   }
+  },
+  {
+   "people": "Rhudaur",
+   "regions": [
+    "rhudaur"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 351166,
+     "outputTgve": 405588.634,
+     "monthlySupplyPoints": 894680
+    },
+    "middle": {
+     "residents": 607779,
+     "outputTgve": 701971.585,
+     "monthlySupplyPoints": 1548466
+    },
+    "high": {
+     "residents": 1215558,
+     "outputTgve": 1403943.169,
+     "monthlySupplyPoints": 3096933
+    }
+   }
+  },
+  {
+   "people": "Mountain Orcs",
+   "regions": [
+    "orc-mountains"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 228223,
+     "outputTgve": 239797.332,
+     "monthlySupplyPoints": 528964
+    },
+    "middle": {
+     "residents": 228223,
+     "outputTgve": 239797.332,
+     "monthlySupplyPoints": 528964
+    },
+    "high": {
+     "residents": 228223,
+     "outputTgve": 239797.332,
+     "monthlySupplyPoints": 528964
+    }
+   }
+  },
+  {
+   "people": "Dol Guldur",
+   "regions": [
+    "south-greenwood"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 65854,
+     "outputTgve": 52196.561,
+     "monthlySupplyPoints": 115139
+    },
+    "middle": {
+     "residents": 135660,
+     "outputTgve": 107524.917,
+     "monthlySupplyPoints": 237187
+    },
+    "high": {
+     "residents": 287504,
+     "outputTgve": 227877.367,
+     "monthlySupplyPoints": 502670
+    }
+   }
+  },
+  {
+   "people": "Gondor",
+   "regions": [
+    "gondor",
+    "mountain-men",
+    "calenardhon",
+    "emyn-muil",
+    "harondor",
+    "umbar",
+    "gorgoroth"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 9157541,
+     "outputTgve": 14851640.956999999,
+     "monthlySupplyPoints": 32760970
+    },
+    "middle": {
+     "residents": 15496213,
+     "outputTgve": 25067714.696000006,
+     "monthlySupplyPoints": 55296426
+    },
+    "high": {
+     "residents": 23135749,
+     "outputTgve": 37478914.54,
+     "monthlySupplyPoints": 82674073
+    }
+   }
+  },
+  {
+   "people": "Greenwood",
+   "regions": [
+    "greenwood"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 1465639,
+     "outputTgve": 1294803.91,
+     "monthlySupplyPoints": 2856185
+    },
+    "middle": {
+     "residents": 1465639,
+     "outputTgve": 1294803.91,
+     "monthlySupplyPoints": 2856185
+    },
+    "high": {
+     "residents": 1465639,
+     "outputTgve": 1294803.91,
+     "monthlySupplyPoints": 2856185
+    }
+   }
+  },
+  {
+   "people": "Khazad-dûm",
+   "regions": [
+    "khazad-dum"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 131742,
+     "outputTgve": 194929.01,
+     "monthlySupplyPoints": 429990
+    },
+    "middle": {
+     "residents": 131742,
+     "outputTgve": 194929.01,
+     "monthlySupplyPoints": 429990
+    },
+    "high": {
+     "residents": 131742,
+     "outputTgve": 194929.01,
+     "monthlySupplyPoints": 429990
+    }
+   }
+  },
+  {
+   "people": "Blue Mountains Dwarves",
+   "regions": [
+    "blue-mountains"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 96752,
+     "outputTgve": 140398.826,
+     "monthlySupplyPoints": 309703
+    },
+    "middle": {
+     "residents": 96752,
+     "outputTgve": 140398.826,
+     "monthlySupplyPoints": 309703
+    },
+    "high": {
+     "residents": 96752,
+     "outputTgve": 140398.826,
+     "monthlySupplyPoints": 309703
+    }
+   }
+  },
+  {
+   "people": "Iron Hills",
+   "regions": [
+    "iron-hills",
+    "erebor"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 100534,
+     "outputTgve": 167736.549,
+     "monthlySupplyPoints": 370006
+    },
+    "middle": {
+     "residents": 100534,
+     "outputTgve": 167736.549,
+     "monthlySupplyPoints": 370006
+    },
+    "high": {
+     "residents": 100534,
+     "outputTgve": 167736.549,
+     "monthlySupplyPoints": 370006
+    }
+   }
+  },
+  {
+   "people": "Northern Longbeards",
+   "regions": [
+    "east-grey-mountains"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 98220,
+     "outputTgve": 114832.96,
+     "monthlySupplyPoints": 253307
+    },
+    "middle": {
+     "residents": 98220,
+     "outputTgve": 114832.96,
+     "monthlySupplyPoints": 253307
+    },
+    "high": {
+     "residents": 98220,
+     "outputTgve": 114832.96,
+     "monthlySupplyPoints": 253307
+    }
+   }
+  },
+  {
+   "people": "Dunlendings",
+   "regions": [
+    "eregion",
+    "dunland",
+    "enedwaith"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 1204207,
+     "outputTgve": 1313016.458,
+     "monthlySupplyPoints": 2896359
+    },
+    "middle": {
+     "residents": 1204207,
+     "outputTgve": 1313016.458,
+     "monthlySupplyPoints": 2896359
+    },
+    "high": {
+     "residents": 1204207,
+     "outputTgve": 1313016.458,
+     "monthlySupplyPoints": 2896359
+    }
+   }
+  },
+  {
+   "people": "Men of Eryn Vorn",
+   "regions": [
+    "eryn-vorn"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 179253,
+     "outputTgve": 159723.007,
+     "monthlySupplyPoints": 352330
+    },
+    "middle": {
+     "residents": 179253,
+     "outputTgve": 159723.007,
+     "monthlySupplyPoints": 352330
+    },
+    "high": {
+     "residents": 179253,
+     "outputTgve": 159723.007,
+     "monthlySupplyPoints": 352330
+    }
+   }
+  },
+  {
+   "people": "Drúedain",
+   "regions": [
+    "enedwaith-coast",
+    "druwaith-iaur",
+    "druadan"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 736077,
+     "outputTgve": 932039.371,
+     "monthlySupplyPoints": 2055968
+    },
+    "middle": {
+     "residents": 736077,
+     "outputTgve": 932039.371,
+     "monthlySupplyPoints": 2055968
+    },
+    "high": {
+     "residents": 736077,
+     "outputTgve": 932039.371,
+     "monthlySupplyPoints": 2055968
+    }
+   }
+  },
+  {
+   "people": "Forodwaith",
+   "regions": [
+    "forodwaith"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 883970,
+     "outputTgve": 528697.648,
+     "monthlySupplyPoints": 1166244
+    },
+    "middle": {
+     "residents": 883970,
+     "outputTgve": 528697.648,
+     "monthlySupplyPoints": 1166244
+    },
+    "high": {
+     "residents": 883970,
+     "outputTgve": 528697.648,
+     "monthlySupplyPoints": 1166244
+    }
+   }
+  },
+  {
+   "people": "Fangorn",
+   "regions": [
+    "fangorn"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 10615,
+     "outputTgve": 8409.536,
+     "monthlySupplyPoints": 18550
+    },
+    "middle": {
+     "residents": 10615,
+     "outputTgve": 8409.536,
+     "monthlySupplyPoints": 18550
+    },
+    "high": {
+     "residents": 10615,
+     "outputTgve": 8409.536,
+     "monthlySupplyPoints": 18550
+    }
+   }
+  },
+  {
+   "people": "Men of the Vales of Anduin",
+   "regions": [
+    "vales"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 390149,
+     "outputTgve": 413266.425,
+     "monthlySupplyPoints": 911617
+    },
+    "middle": {
+     "residents": 390149,
+     "outputTgve": 413266.425,
+     "monthlySupplyPoints": 911617
+    },
+    "high": {
+     "residents": 390149,
+     "outputTgve": 413266.425,
+     "monthlySupplyPoints": 911617
+    }
+   }
+  },
+  {
+   "people": "Northmen of Rhovanion",
+   "regions": [
+    "rhovanion",
+    "gardens"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 658640,
+     "outputTgve": 1659325.321,
+     "monthlySupplyPoints": 3660275
+    },
+    "middle": {
+     "residents": 658640,
+     "outputTgve": 1659325.321,
+     "monthlySupplyPoints": 3660275
+    },
+    "high": {
+     "residents": 658640,
+     "outputTgve": 1659325.321,
+     "monthlySupplyPoints": 3660275
+    }
+   }
+  },
+  {
+   "people": "Dorwinion",
+   "regions": [
+    "dorwinion"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 2100578,
+     "outputTgve": 3895752.056,
+     "monthlySupplyPoints": 8593570
+    },
+    "middle": {
+     "residents": 2100578,
+     "outputTgve": 3895752.056,
+     "monthlySupplyPoints": 8593570
+    },
+    "high": {
+     "residents": 2100578,
+     "outputTgve": 3895752.056,
+     "monthlySupplyPoints": 8593570
+    }
+   }
+  },
+  {
+   "people": "Men of Núrn",
+   "regions": [
+    "nurn"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 119008,
+     "outputTgve": 223948.176,
+     "monthlySupplyPoints": 494003
+    },
+    "middle": {
+     "residents": 245157,
+     "outputTgve": 461333.242,
+     "monthlySupplyPoints": 1017646
+    },
+    "high": {
+     "residents": 519561,
+     "outputTgve": 977702.73,
+     "monthlySupplyPoints": 2156697
+    }
+   }
+  },
+  {
+   "people": "Near Harad",
+   "regions": [
+    "near-harad"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 1321810,
+     "outputTgve": 2314631.394,
+     "monthlySupplyPoints": 5105804
+    },
+    "middle": {
+     "residents": 1321810,
+     "outputTgve": 2314631.394,
+     "monthlySupplyPoints": 5105804
+    },
+    "high": {
+     "residents": 1321810,
+     "outputTgve": 2314631.394,
+     "monthlySupplyPoints": 5105804
+    }
+   }
+  },
+  {
+   "people": "Far Harad",
+   "regions": [
+    "far-harad"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 2393493,
+     "outputTgve": 3491842.423,
+     "monthlySupplyPoints": 7702593
+    },
+    "middle": {
+     "residents": 2393493,
+     "outputTgve": 3491842.423,
+     "monthlySupplyPoints": 7702593
+    },
+    "high": {
+     "residents": 2393493,
+     "outputTgve": 3491842.423,
+     "monthlySupplyPoints": 7702593
+    }
+   }
+  },
+  {
+   "people": "Khand",
+   "regions": [
+    "khand"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 4403725,
+     "outputTgve": 9759438.67,
+     "monthlySupplyPoints": 21528173
+    },
+    "middle": {
+     "residents": 4403725,
+     "outputTgve": 9759438.67,
+     "monthlySupplyPoints": 21528173
+    },
+    "high": {
+     "residents": 4403725,
+     "outputTgve": 9759438.67,
+     "monthlySupplyPoints": 21528173
+    }
+   }
+  },
+  {
+   "people": "Rhûn",
+   "regions": [
+    "rhun"
+   ],
+   "scenarioValues": {
+    "low": {
+     "residents": 6408909,
+     "outputTgve": 11501249.698,
+     "monthlySupplyPoints": 25370403
+    },
+    "middle": {
+     "residents": 6408909,
+     "outputTgve": 11501249.698,
+     "monthlySupplyPoints": 25370403
+    },
+    "high": {
+     "residents": 6408909,
+     "outputTgve": 11501249.698,
+     "monthlySupplyPoints": 25370403
+    }
+   }
+  }
+ ],
+ "regions": [
+  {
+   "id": "lindon",
+   "name": "Lindon west of the Lune",
+   "people": "Lindon",
+   "hexCount": 629,
+   "baseline": {
+    "residents": 1102034,
+    "outputTgve": 1243901.7375999999
+   },
+   "level3429": {
+    "Lindon": 1102034
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 1102034,
+     "outputTgve": 1243901.738,
+     "monthlySupplyPoints": 2743900
+    },
+    "middle": {
+     "residents": 1102034,
+     "outputTgve": 1243901.738,
+     "monthlySupplyPoints": 2743900
+    },
+    "high": {
+     "residents": 1102034,
+     "outputTgve": 1243901.738,
+     "monthlySupplyPoints": 2743900
+    }
+   },
+   "perKm2": 5.4,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "harlindon",
+   "name": "Harlindon",
+   "people": "Lindon",
+   "hexCount": 235,
+   "baseline": {
+    "residents": 262673,
+    "outputTgve": 361402.9689999999
+   },
+   "level3429": {
+    "Dunlending ancestors": 186820,
+    "Lindon": 75852
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 262673,
+     "outputTgve": 361402.969,
+     "monthlySupplyPoints": 797212
+    },
+    "middle": {
+     "residents": 262673,
+     "outputTgve": 361402.969,
+     "monthlySupplyPoints": 797212
+    },
+    "high": {
+     "residents": 262673,
+     "outputTgve": 361402.969,
+     "monthlySupplyPoints": 797212
+    }
+   },
+   "perKm2": 3.5,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "blue-mountains",
+   "name": "Northern Blue Mountains",
+   "people": "Blue Mountains Dwarves",
+   "hexCount": 80,
+   "baseline": {
+    "residents": 96752,
+    "outputTgve": 140398.82598600019
+   },
+   "level3429": {
+    "Blue Mountains Dwarves": 70373,
+    "Lindon": 26379
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 96752,
+     "outputTgve": 140398.826,
+     "monthlySupplyPoints": 309703
+    },
+    "middle": {
+     "residents": 96752,
+     "outputTgve": 140398.826,
+     "monthlySupplyPoints": 309703
+    },
+    "high": {
+     "residents": 96752,
+     "outputTgve": 140398.826,
+     "monthlySupplyPoints": 309703
+    }
+   },
+   "perKm2": 3.7,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "arthedain",
+   "name": "Arthedain",
+   "people": "Arthedain",
+   "hexCount": 1118,
+   "baseline": {
+    "residents": 4681885,
+    "outputTgve": 5419040.103999974
+   },
+   "level3429": {
+    "Native Eriador Men": 3803957,
+    "Dunlending ancestors": 352663,
+    "Lindon": 264758,
+    "Men of Eryn Vorn": 42346
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 1115931,
+     "outputTgve": 1291632.622,
+     "monthlySupplyPoints": 2849189
+    },
+    "middle": {
+     "residents": 1487908,
+     "outputTgve": 1722176.829,
+     "monthlySupplyPoints": 3798919
+    },
+    "high": {
+     "residents": 2231862,
+     "outputTgve": 2583265.243,
+     "monthlySupplyPoints": 5698379
+    }
+   },
+   "perKm2": 4.1,
+   "evidence": "britain",
+   "mark": "derived"
+  },
+  {
+   "id": "shire",
+   "name": "The empty land between the Brandywine and the Far Downs",
+   "people": "Arthedain",
+   "hexCount": 135,
+   "baseline": {
+    "residents": 998613,
+    "outputTgve": 1111462.6098000007
+   },
+   "level3429": {
+    "Native Eriador Men": 893771,
+    "Lindon": 58310
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 21167,
+     "outputTgve": 23559.537,
+     "monthlySupplyPoints": 51969
+    },
+    "middle": {
+     "residents": 21167,
+     "outputTgve": 23559.537,
+     "monthlySupplyPoints": 51969
+    },
+    "high": {
+     "residents": 43605,
+     "outputTgve": 48532.646,
+     "monthlySupplyPoints": 107057
+    }
+   },
+   "perKm2": 0.5,
+   "evidence": "empty",
+   "mark": "derived"
+  },
+  {
+   "id": "cardolan",
+   "name": "Cardolan",
+   "people": "Cardolan",
+   "hexCount": 544,
+   "baseline": {
+    "residents": 2839393,
+    "outputTgve": 3018065.161496997
+   },
+   "level3429": {
+    "Native Eriador Men": 2022547,
+    "Men of Eryn Vorn": 465585,
+    "Dunlending ancestors": 135537,
+    "Mainland Numenoreans": 48523,
+    "Eregion": 34895
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 676772,
+     "outputTgve": 719358.289,
+     "monthlySupplyPoints": 1586819
+    },
+    "middle": {
+     "residents": 902362,
+     "outputTgve": 959144.385,
+     "monthlySupplyPoints": 2115759
+    },
+    "high": {
+     "residents": 1353543,
+     "outputTgve": 1438716.578,
+     "monthlySupplyPoints": 3173639
+    }
+   },
+   "perKm2": 5.1,
+   "evidence": "britain",
+   "mark": "derived"
+  },
+  {
+   "id": "rhudaur",
+   "name": "Rhudaur",
+   "people": "Rhudaur",
+   "use": "high",
+   "hexCount": 513,
+   "baseline": {
+    "residents": 710172,
+    "outputTgve": 820232.928324995
+   },
+   "level3429": {
+    "Native Eriador Men": 579668,
+    "Eregion": 55874,
+    "Bruinen valley local inhabitants": 40967,
+    "Northmen": 572
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 351166,
+     "outputTgve": 405588.634,
+     "monthlySupplyPoints": 894680
+    },
+    "middle": {
+     "residents": 607779,
+     "outputTgve": 701971.585,
+     "monthlySupplyPoints": 1548466
+    },
+    "high": {
+     "residents": 1215558,
+     "outputTgve": 1403943.169,
+     "monthlySupplyPoints": 3096933
+    }
+   },
+   "perKm2": 3.7,
+   "evidence": "highlands",
+   "mark": "derived"
+  },
+  {
+   "id": "eryn-vorn",
+   "name": "Eryn Vorn",
+   "people": "Men of Eryn Vorn",
+   "hexCount": 48,
+   "baseline": {
+    "residents": 179253,
+    "outputTgve": 159723.00699999998
+   },
+   "level3429": {
+    "Dunlending ancestors": 148343,
+    "Men of Eryn Vorn": 30910
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 179253,
+     "outputTgve": 159723.007,
+     "monthlySupplyPoints": 352330
+    },
+    "middle": {
+     "residents": 179253,
+     "outputTgve": 159723.007,
+     "monthlySupplyPoints": 352330
+    },
+    "high": {
+     "residents": 179253,
+     "outputTgve": 159723.007,
+     "monthlySupplyPoints": 352330
+    }
+   },
+   "perKm2": 11.6,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "angmar",
+   "name": "Angmar west of the mountains",
+   "people": "Angmar",
+   "use": "high",
+   "hexCount": 167,
+   "baseline": {
+    "residents": 92982,
+    "outputTgve": 107978.935716
+   },
+   "level3429": {
+    "Native Eriador Men": 89358,
+    "Northmen": 3625
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 114317,
+     "outputTgve": 132754.503,
+     "monthlySupplyPoints": 292840
+    },
+    "middle": {
+     "residents": 197854,
+     "outputTgve": 229764.547,
+     "monthlySupplyPoints": 506833
+    },
+    "high": {
+     "residents": 395708,
+     "outputTgve": 459529.093,
+     "monthlySupplyPoints": 1013667
+    }
+   },
+   "perKm2": 3.7,
+   "evidence": "highlands",
+   "mark": "derived"
+  },
+  {
+   "id": "angmar-mountains",
+   "name": "The northern Misty Mountains and Gundabad",
+   "people": "Angmar",
+   "use": "high",
+   "hexCount": 222,
+   "baseline": {
+    "residents": 124645,
+    "outputTgve": 186973.5453629991
+   },
+   "level3429": {
+    "Northern Longbeards": 74836,
+    "Northmen": 14781,
+    "Native Eriador Men": 6246
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 151966,
+     "outputTgve": 227957.475,
+     "monthlySupplyPoints": 502847
+    },
+    "middle": {
+     "residents": 263015,
+     "outputTgve": 394536.87,
+     "monthlySupplyPoints": 870301
+    },
+    "high": {
+     "residents": 526031,
+     "outputTgve": 789073.74,
+     "monthlySupplyPoints": 1740603
+    }
+   },
+   "perKm2": 3.7,
+   "evidence": "highlands",
+   "mark": "derived"
+  },
+  {
+   "id": "angmar-east",
+   "name": "The upper Vales of Anduin",
+   "people": "Angmar",
+   "use": "high",
+   "hexCount": 83,
+   "baseline": {
+    "residents": 167646,
+    "outputTgve": 179196.62919900008
+   },
+   "level3429": {
+    "Northmen": 167646
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 56816,
+     "outputTgve": 60730.941,
+     "monthlySupplyPoints": 133965
+    },
+    "middle": {
+     "residents": 98335,
+     "outputTgve": 105109.935,
+     "monthlySupplyPoints": 231860
+    },
+    "high": {
+     "residents": 196669,
+     "outputTgve": 210219.871,
+     "monthlySupplyPoints": 463720
+    }
+   },
+   "perKm2": 3.7,
+   "evidence": "highlands",
+   "mark": "derived"
+  },
+  {
+   "id": "orc-mountains",
+   "name": "The Misty Mountains round the High Pass, and the Grey Mountains",
+   "people": "Mountain Orcs",
+   "hexCount": 327,
+   "baseline": {
+    "residents": 296745,
+    "outputTgve": 311794.7481299972
+   },
+   "level3429": {
+    "Northern mountain Orcs": 160797,
+    "Northmen": 34696,
+    "Iron Hills Orcs": 31475,
+    "Native Eriador Men": 988,
+    "Bruinen valley local inhabitants": 267
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 228223,
+     "outputTgve": 239797.332,
+     "monthlySupplyPoints": 528964
+    },
+    "middle": {
+     "residents": 228223,
+     "outputTgve": 239797.332,
+     "monthlySupplyPoints": 528964
+    },
+    "high": {
+     "residents": 228223,
+     "outputTgve": 239797.332,
+     "monthlySupplyPoints": 528964
+    }
+   },
+   "perKm2": 2.2,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "east-grey-mountains",
+   "name": "Eastern Grey Mountains",
+   "people": "Northern Longbeards",
+   "hexCount": 13,
+   "baseline": {
+    "residents": 915,
+    "outputTgve": 1070.0628349999997
+   },
+   "level3429": {
+    "Northmen": 98220
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 98220,
+     "outputTgve": 114832.96,
+     "monthlySupplyPoints": 253307
+    },
+    "middle": {
+     "residents": 98220,
+     "outputTgve": 114832.96,
+     "monthlySupplyPoints": 253307
+    },
+    "high": {
+     "residents": 98220,
+     "outputTgve": 114832.96,
+     "monthlySupplyPoints": 253307
+    }
+   },
+   "perKm2": 23.4,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "iron-hills",
+   "name": "Iron Hills",
+   "people": "Iron Hills",
+   "hexCount": 67,
+   "baseline": {
+    "residents": 100383,
+    "outputTgve": 167557.14809099952
+   },
+   "level3429": {
+    "Iron Hills": 97369,
+    "Northmen": 3013
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 100383,
+     "outputTgve": 167557.148,
+     "monthlySupplyPoints": 369611
+    },
+    "middle": {
+     "residents": 100383,
+     "outputTgve": 167557.148,
+     "monthlySupplyPoints": 369611
+    },
+    "high": {
+     "residents": 100383,
+     "outputTgve": 167557.148,
+     "monthlySupplyPoints": 369611
+    }
+   },
+   "perKm2": 4.6,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "erebor",
+   "name": "Erebor, the mountain",
+   "people": "Iron Hills",
+   "hexCount": 2,
+   "baseline": {
+    "residents": 151,
+    "outputTgve": 179.40095300000002
+   },
+   "level3429": {
+    "Northmen": 151
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 151,
+     "outputTgve": 179.401,
+     "monthlySupplyPoints": 395
+    },
+    "middle": {
+     "residents": 151,
+     "outputTgve": 179.401,
+     "monthlySupplyPoints": 395
+    },
+    "high": {
+     "residents": 151,
+     "outputTgve": 179.401,
+     "monthlySupplyPoints": 395
+    }
+   },
+   "perKm2": 0.2,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "imladris",
+   "name": "East of the Bruinen, down to the ridge of Hollin",
+   "people": "Imladris",
+   "hexCount": 111,
+   "baseline": {
+    "residents": 237055,
+    "outputTgve": 316427.999103
+   },
+   "level3429": {
+    "Eregion": 100871,
+    "Bruinen valley local inhabitants": 65004,
+    "Native Eriador Men": 28287,
+    "Northmen": 1013
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 195175,
+     "outputTgve": 260524.963,
+     "monthlySupplyPoints": 574687
+    },
+    "middle": {
+     "residents": 195175,
+     "outputTgve": 260524.963,
+     "monthlySupplyPoints": 574687
+    },
+    "high": {
+     "residents": 195175,
+     "outputTgve": 260524.963,
+     "monthlySupplyPoints": 574687
+    }
+   },
+   "perKm2": 5.4,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "eregion",
+   "name": "Eregion",
+   "people": "Dunlendings",
+   "hexCount": 121,
+   "baseline": {
+    "residents": 307895,
+    "outputTgve": 363927.80399999954
+   },
+   "level3429": {
+    "Eregion": 51435,
+    "Native Eriador Men": 25943,
+    "Dunlending ancestors": 5450
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 82829,
+     "outputTgve": 97902.362,
+     "monthlySupplyPoints": 215961
+    },
+    "middle": {
+     "residents": 82829,
+     "outputTgve": 97902.362,
+     "monthlySupplyPoints": 215961
+    },
+    "high": {
+     "residents": 82829,
+     "outputTgve": 97902.362,
+     "monthlySupplyPoints": 215961
+    }
+   },
+   "perKm2": 2.1,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "dunland",
+   "name": "Dunland",
+   "people": "Dunlendings",
+   "hexCount": 156,
+   "baseline": {
+    "residents": 408634,
+    "outputTgve": 441343.1860000001
+   },
+   "level3429": {
+    "Dunlending ancestors": 773181,
+    "Eregion": 89005,
+    "Calenardhon allies": 52929,
+    "White Mountains and Calenardhon": 52929
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 968043,
+     "outputTgve": 1045530.867,
+     "monthlySupplyPoints": 2306318
+    },
+    "middle": {
+     "residents": 968043,
+     "outputTgve": 1045530.867,
+     "monthlySupplyPoints": 2306318
+    },
+    "high": {
+     "residents": 968043,
+     "outputTgve": 1045530.867,
+     "monthlySupplyPoints": 2306318
+    }
+   },
+   "perKm2": 19.2,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "enedwaith",
+   "name": "Enedwaith",
+   "people": "Dunlendings",
+   "hexCount": 224,
+   "baseline": {
+    "residents": 783152,
+    "outputTgve": 866135.9849999999
+   },
+   "level3429": {
+    "Dunlending ancestors": 136194,
+    "Native Eriador Men": 12707,
+    "Eregion": 3776,
+    "Men of Eryn Vorn": 659
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 153335,
+     "outputTgve": 169583.229,
+     "monthlySupplyPoints": 374080
+    },
+    "middle": {
+     "residents": 153335,
+     "outputTgve": 169583.229,
+     "monthlySupplyPoints": 374080
+    },
+    "high": {
+     "residents": 153335,
+     "outputTgve": 169583.229,
+     "monthlySupplyPoints": 374080
+    }
+   },
+   "perKm2": 2.1,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "enedwaith-coast",
+   "name": "Coast of Enedwaith",
+   "people": "Drúedain",
+   "hexCount": 54,
+   "baseline": {
+    "residents": 206269,
+    "outputTgve": 189366.08099999995
+   },
+   "level3429": {
+    "Dunlending ancestors": 180343,
+    "Men of Eryn Vorn": 25927
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 206269,
+     "outputTgve": 189366.081,
+     "monthlySupplyPoints": 417719
+    },
+    "middle": {
+     "residents": 206269,
+     "outputTgve": 189366.081,
+     "monthlySupplyPoints": 417719
+    },
+    "high": {
+     "residents": 206269,
+     "outputTgve": 189366.081,
+     "monthlySupplyPoints": 417719
+    }
+   },
+   "perKm2": 11.8,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "druwaith-iaur",
+   "name": "Drúwaith Iaur and Andrast",
+   "people": "Drúedain",
+   "hexCount": 511,
+   "baseline": {
+    "residents": 672642,
+    "outputTgve": 818593.6860000015
+   },
+   "level3429": {
+    "Dunlending ancestors": 349571,
+    "Western coastal Men": 225
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 349797,
+     "outputTgve": 425696.537,
+     "monthlySupplyPoints": 939036
+    },
+    "middle": {
+     "residents": 349797,
+     "outputTgve": 425696.537,
+     "monthlySupplyPoints": 939036
+    },
+    "high": {
+     "residents": 349797,
+     "outputTgve": 425696.537,
+     "monthlySupplyPoints": 939036
+    }
+   },
+   "perKm2": 2.1,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "druadan",
+   "name": "Drúadan Forest",
+   "people": "Drúedain",
+   "hexCount": 19,
+   "baseline": {
+    "residents": 180011,
+    "outputTgve": 316976.7529000001
+   },
+   "level3429": {
+    "Men of Anorien and Ithilien": 139701,
+    "Lower Anduin Men": 40311
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 180011,
+     "outputTgve": 316976.753,
+     "monthlySupplyPoints": 699213
+    },
+    "middle": {
+     "residents": 180011,
+     "outputTgve": 316976.753,
+     "monthlySupplyPoints": 699213
+    },
+    "high": {
+     "residents": 180011,
+     "outputTgve": 316976.753,
+     "monthlySupplyPoints": 699213
+    }
+   },
+   "perKm2": 29.3,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "gondor",
+   "name": "Gondor",
+   "people": "Gondor",
+   "hexCount": 1138,
+   "baseline": {
+    "residents": 8843392,
+    "outputTgve": 14983271.386200974
+   },
+   "level3429": {
+    "Lower Anduin Men": 4493198,
+    "Men of Anorien and Ithilien": 1936148,
+    "Western coastal Men": 1645044,
+    "White Mountains and Calenardhon": 605682,
+    "Mordor": 80545,
+    "Dunlending ancestors": 26415,
+    "Calenardhon allies": 22232,
+    "Harondor Men": 20412,
+    "Central Anduin frontier Men": 13715
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 5203077,
+     "outputTgve": 8815521.418,
+     "monthlySupplyPoints": 19446003
+    },
+    "middle": {
+     "residents": 8843392,
+     "outputTgve": 14983271.386,
+     "monthlySupplyPoints": 33051333
+    },
+    "high": {
+     "residents": 13171999,
+     "outputTgve": 22317188.433,
+     "monthlySupplyPoints": 49229092
+    }
+   },
+   "perKm2": 24.1,
+   "evidence": "growth",
+   "mark": "derived"
+  },
+  {
+   "id": "mountain-men",
+   "name": "Valleys of the White Mountains",
+   "people": "Gondor",
+   "hexCount": 276,
+   "baseline": {
+    "residents": 3073507,
+    "outputTgve": 3267985.936499999
+   },
+   "level3429": {
+    "White Mountains and Calenardhon": 2956285,
+    "Western coastal Men": 85472,
+    "Dunlending ancestors": 14458,
+    "Men of Anorien and Ithilien": 9326,
+    "Calenardhon allies": 6983,
+    "Lower Anduin Men": 983
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 1808321,
+     "outputTgve": 1922744.324,
+     "monthlySupplyPoints": 4241347
+    },
+    "middle": {
+     "residents": 3073507,
+     "outputTgve": 3267985.936,
+     "monthlySupplyPoints": 7208792
+    },
+    "high": {
+     "residents": 4577907,
+     "outputTgve": 4867579.053,
+     "monthlySupplyPoints": 10737306
+    }
+   },
+   "perKm2": 34.5,
+   "evidence": "growth",
+   "mark": "derived"
+  },
+  {
+   "id": "calenardhon",
+   "name": "Calenardhon",
+   "people": "Gondor",
+   "hexCount": 391,
+   "baseline": {
+    "residents": 828638,
+    "outputTgve": 938008.5065999972
+   },
+   "level3429": {
+    "White Mountains and Calenardhon": 415897,
+    "Calenardhon allies": 376724,
+    "Dunlending ancestors": 33671,
+    "Central Anduin frontier Men": 2346
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 487535,
+     "outputTgve": 551884.423,
+     "monthlySupplyPoints": 1217392
+    },
+    "middle": {
+     "residents": 828638,
+     "outputTgve": 938008.507,
+     "monthlySupplyPoints": 2069136
+    },
+    "high": {
+     "residents": 1234234,
+     "outputTgve": 1397138.986,
+     "monthlySupplyPoints": 3081924
+    }
+   },
+   "perKm2": 6.6,
+   "evidence": "growth",
+   "mark": "derived"
+  },
+  {
+   "id": "emyn-muil",
+   "name": "Emyn Muil",
+   "people": "Gondor",
+   "hexCount": 59,
+   "baseline": {
+    "residents": 1137,
+    "outputTgve": 1272.988
+   },
+   "level3429": {
+    "Calenardhon allies": 568,
+    "White Mountains and Calenardhon": 568
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 1137,
+     "outputTgve": 1272.988,
+     "monthlySupplyPoints": 2808
+    },
+    "middle": {
+     "residents": 1137,
+     "outputTgve": 1272.988,
+     "monthlySupplyPoints": 2808
+    },
+    "high": {
+     "residents": 1137,
+     "outputTgve": 1272.988,
+     "monthlySupplyPoints": 2808
+    }
+   },
+   "perKm2": 0.1,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "harondor",
+   "name": "Harondor",
+   "people": "Gondor",
+   "hexCount": 423,
+   "baseline": {
+    "residents": 728182,
+    "outputTgve": 1141355.4054970003
+   },
+   "level3429": {
+    "Lower Anduin Men": 243737,
+    "Harondor Men": 234942,
+    "Mordor": 166827,
+    "Harad": 82675
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 428431,
+     "outputTgve": 671525.114,
+     "monthlySupplyPoints": 1481305
+    },
+    "middle": {
+     "residents": 728182,
+     "outputTgve": 1141355.405,
+     "monthlySupplyPoints": 2517695
+    },
+    "high": {
+     "residents": 1084608,
+     "outputTgve": 1700018.841,
+     "monthlySupplyPoints": 3750041
+    }
+   },
+   "perKm2": 5.3,
+   "evidence": "growth",
+   "mark": "derived"
+  },
+  {
+   "id": "umbar",
+   "name": "Umbar",
+   "people": "Gondor",
+   "hexCount": 490,
+   "baseline": {
+    "residents": 1924771,
+    "outputTgve": 4487214.463933999
+   },
+   "level3429": {
+    "Native coastal Men of future Umbar": 1276398,
+    "Harad": 648374
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 1132454,
+     "outputTgve": 2640086.68,
+     "monthlySupplyPoints": 5823720
+    },
+    "middle": {
+     "residents": 1924771,
+     "outputTgve": 4487214.464,
+     "monthlySupplyPoints": 9898267
+    },
+    "high": {
+     "residents": 2866896,
+     "outputTgve": 6683587.859,
+     "monthlySupplyPoints": 14743208
+    }
+   },
+   "perKm2": 12.2,
+   "evidence": "growth",
+   "mark": "derived"
+  },
+  {
+   "id": "gorgoroth",
+   "name": "Gorgoroth and the gates of Mordor",
+   "people": "Gondor",
+   "hexCount": 616,
+   "baseline": {
+    "residents": 514040,
+    "outputTgve": 1323098.4533999795
+   },
+   "level3429": {
+    "Men of Anorien and Ithilien": 393090,
+    "Mordor": 120950
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 96586,
+     "outputTgve": 248606.01,
+     "monthlySupplyPoints": 548395
+    },
+    "middle": {
+     "residents": 96586,
+     "outputTgve": 248606.01,
+     "monthlySupplyPoints": 548395
+    },
+    "high": {
+     "residents": 198968,
+     "outputTgve": 512128.38,
+     "monthlySupplyPoints": 1129694
+    }
+   },
+   "perKm2": 0.5,
+   "evidence": "empty",
+   "mark": "derived"
+  },
+  {
+   "id": "nurn",
+   "name": "Núrn",
+   "people": "Men of Núrn",
+   "hexCount": 759,
+   "baseline": {
+    "residents": 2461419,
+    "outputTgve": 4631865.81180001
+   },
+   "level3429": {
+    "Mordor": 2381787,
+    "Men of Anorien and Ithilien": 64801,
+    "Khand": 14830
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 119008,
+     "outputTgve": 223948.176,
+     "monthlySupplyPoints": 494003
+    },
+    "middle": {
+     "residents": 245157,
+     "outputTgve": 461333.242,
+     "monthlySupplyPoints": 1017646
+    },
+    "high": {
+     "residents": 519561,
+     "outputTgve": 977702.73,
+     "monthlySupplyPoints": 2156697
+    }
+   },
+   "perKm2": 1,
+   "evidence": "empty",
+   "mark": "derived"
+  },
+  {
+   "id": "khazad-dum",
+   "name": "Central Misty Mountains",
+   "people": "Khazad-dûm",
+   "hexCount": 178,
+   "baseline": {
+    "residents": 131742,
+    "outputTgve": 194929.0099129999
+   },
+   "level3429": {
+    "Khazad-dum": 96181,
+    "Eregion": 18524,
+    "Northmen": 7888,
+    "Calenardhon allies": 2883,
+    "White Mountains and Calenardhon": 2883,
+    "Bruinen valley local inhabitants": 2566,
+    "Lorinand": 597,
+    "Native Eriador Men": 220
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 131742,
+     "outputTgve": 194929.01,
+     "monthlySupplyPoints": 429990
+    },
+    "middle": {
+     "residents": 131742,
+     "outputTgve": 194929.01,
+     "monthlySupplyPoints": 429990
+    },
+    "high": {
+     "residents": 131742,
+     "outputTgve": 194929.01,
+     "monthlySupplyPoints": 429990
+    }
+   },
+   "perKm2": 2.3,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "lorinand",
+   "name": "Lórinand",
+   "people": "Lórinand",
+   "hexCount": 40,
+   "baseline": {
+    "residents": 72419,
+    "outputTgve": 68589.168723
+   },
+   "level3429": {
+    "Lorinand": 177431,
+    "Calenardhon allies": 5259,
+    "White Mountains and Calenardhon": 5259,
+    "Northmen": 3663
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 191611,
+     "outputTgve": 181476.94,
+     "monthlySupplyPoints": 400316
+    },
+    "middle": {
+     "residents": 191611,
+     "outputTgve": 181476.94,
+     "monthlySupplyPoints": 400316
+    },
+    "high": {
+     "residents": 191611,
+     "outputTgve": 181476.94,
+     "monthlySupplyPoints": 400316
+    }
+   },
+   "perKm2": 14.8,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "celebrant",
+   "name": "Field of Celebrant",
+   "people": "Lórinand",
+   "hexCount": 50,
+   "baseline": {
+    "residents": 121606,
+    "outputTgve": 141324.0708159999
+   },
+   "level3429": {
+    "Calenardhon allies": 59784,
+    "White Mountains and Calenardhon": 59784,
+    "Northmen": 1632,
+    "Lorinand": 407
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 121606,
+     "outputTgve": 141324.071,
+     "monthlySupplyPoints": 311744
+    },
+    "middle": {
+     "residents": 121606,
+     "outputTgve": 141324.071,
+     "monthlySupplyPoints": 311744
+    },
+    "high": {
+     "residents": 121606,
+     "outputTgve": 141324.071,
+     "monthlySupplyPoints": 311744
+    }
+   },
+   "perKm2": 7.5,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "south-greenwood",
+   "name": "Mirkwood south of the old Dwarf-road",
+   "people": "Dol Guldur",
+   "hexCount": 420,
+   "baseline": {
+    "residents": 662026,
+    "outputTgve": 524725.8650430007
+   },
+   "level3429": {
+    "Greenwood": 273493,
+    "Northmen": 14011
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 65854,
+     "outputTgve": 52196.561,
+     "monthlySupplyPoints": 115139
+    },
+    "middle": {
+     "residents": 135660,
+     "outputTgve": 107524.917,
+     "monthlySupplyPoints": 237187
+    },
+    "high": {
+     "residents": 287504,
+     "outputTgve": 227877.367,
+     "monthlySupplyPoints": 502670
+    }
+   },
+   "perKm2": 1,
+   "evidence": "empty",
+   "mark": "derived"
+  },
+  {
+   "id": "greenwood",
+   "name": "Greenwood north of the Dwarf-road",
+   "people": "Greenwood",
+   "hexCount": 598,
+   "baseline": {
+    "residents": 1109369,
+    "outputTgve": 980060.8660139993
+   },
+   "level3429": {
+    "Greenwood": 1183793,
+    "Northmen": 281846
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 1465639,
+     "outputTgve": 1294803.91,
+     "monthlySupplyPoints": 2856185
+    },
+    "middle": {
+     "residents": 1465639,
+     "outputTgve": 1294803.91,
+     "monthlySupplyPoints": 2856185
+    },
+    "high": {
+     "residents": 1465639,
+     "outputTgve": 1294803.91,
+     "monthlySupplyPoints": 2856185
+    }
+   },
+   "perKm2": 7.6,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "vales",
+   "name": "Vales of Anduin",
+   "people": "Men of the Vales of Anduin",
+   "hexCount": 215,
+   "baseline": {
+    "residents": 390149,
+    "outputTgve": 413266.42510800075
+   },
+   "level3429": {
+    "Northmen": 382159,
+    "Lorinand": 7283,
+    "Greenwood": 707
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 390149,
+     "outputTgve": 413266.425,
+     "monthlySupplyPoints": 911617
+    },
+    "middle": {
+     "residents": 390149,
+     "outputTgve": 413266.425,
+     "monthlySupplyPoints": 911617
+    },
+    "high": {
+     "residents": 390149,
+     "outputTgve": 413266.425,
+     "monthlySupplyPoints": 911617
+    }
+   },
+   "perKm2": 5.6,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "rhovanion",
+   "name": "Rhovanion",
+   "people": "Northmen of Rhovanion",
+   "hexCount": 1157,
+   "baseline": {
+    "residents": 603411,
+    "outputTgve": 1593619.813407971
+   },
+   "level3429": {
+    "Dorwinion": 195747,
+    "Mordor": 160074,
+    "Northmen": 148372,
+    "Men of Anorien and Ithilien": 99123,
+    "Greenwood": 94
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 603411,
+     "outputTgve": 1593619.813,
+     "monthlySupplyPoints": 3515337
+    },
+    "middle": {
+     "residents": 603411,
+     "outputTgve": 1593619.813,
+     "monthlySupplyPoints": 3515337
+    },
+    "high": {
+     "residents": 603411,
+     "outputTgve": 1593619.813,
+     "monthlySupplyPoints": 3515337
+    }
+   },
+   "perKm2": 1.6,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "gardens",
+   "name": "The Brown Lands",
+   "people": "Northmen of Rhovanion",
+   "hexCount": 319,
+   "baseline": {
+    "residents": 55229,
+    "outputTgve": 65705.50846400003
+   },
+   "level3429": {
+    "Northmen": 29512,
+    "Calenardhon allies": 12544,
+    "White Mountains and Calenardhon": 12544,
+    "Mordor": 449,
+    "Lorinand": 180
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 55229,
+     "outputTgve": 65705.508,
+     "monthlySupplyPoints": 144938
+    },
+    "middle": {
+     "residents": 55229,
+     "outputTgve": 65705.508,
+     "monthlySupplyPoints": 144938
+    },
+    "high": {
+     "residents": 55229,
+     "outputTgve": 65705.508,
+     "monthlySupplyPoints": 144938
+    }
+   },
+   "perKm2": 0.5,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "fangorn",
+   "name": "Fangorn",
+   "people": "Fangorn",
+   "hexCount": 69,
+   "baseline": {
+    "residents": 10615,
+    "outputTgve": 8409.536
+   },
+   "level3429": {
+    "Calenardhon allies": 5308,
+    "White Mountains and Calenardhon": 5308
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 10615,
+     "outputTgve": 8409.536,
+     "monthlySupplyPoints": 18550
+    },
+    "middle": {
+     "residents": 10615,
+     "outputTgve": 8409.536,
+     "monthlySupplyPoints": 18550
+    },
+    "high": {
+     "residents": 10615,
+     "outputTgve": 8409.536,
+     "monthlySupplyPoints": 18550
+    }
+   },
+   "perKm2": 0.5,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "dorwinion",
+   "name": "Dorwinion",
+   "people": "Dorwinion",
+   "hexCount": 485,
+   "baseline": {
+    "residents": 2100578,
+    "outputTgve": 3895752.0561949816
+   },
+   "level3429": {
+    "Dorwinion": 2072409,
+    "Northmen": 28169
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 2100578,
+     "outputTgve": 3895752.056,
+     "monthlySupplyPoints": 8593570
+    },
+    "middle": {
+     "residents": 2100578,
+     "outputTgve": 3895752.056,
+     "monthlySupplyPoints": 8593570
+    },
+    "high": {
+     "residents": 2100578,
+     "outputTgve": 3895752.056,
+     "monthlySupplyPoints": 8593570
+    }
+   },
+   "perKm2": 13.4,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "forodwaith",
+   "name": "Forodwaith",
+   "people": "Forodwaith",
+   "hexCount": 3439,
+   "baseline": {
+    "residents": 883970,
+    "outputTgve": 528697.6479329966
+   },
+   "level3429": {
+    "Rhun": 806595,
+    "Northmen": 73649,
+    "Lindon": 3727
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 883970,
+     "outputTgve": 528697.648,
+     "monthlySupplyPoints": 1166244
+    },
+    "middle": {
+     "residents": 883970,
+     "outputTgve": 528697.648,
+     "monthlySupplyPoints": 1166244
+    },
+    "high": {
+     "residents": 883970,
+     "outputTgve": 528697.648,
+     "monthlySupplyPoints": 1166244
+    }
+   },
+   "perKm2": 0.8,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "near-harad",
+   "name": "Near Harad",
+   "people": "Near Harad",
+   "hexCount": 1455,
+   "baseline": {
+    "residents": 1321810,
+    "outputTgve": 2314631.393548036
+   },
+   "level3429": {
+    "Harad": 1143166,
+    "Mordor": 151460,
+    "Khand": 19779,
+    "Harondor Men": 7405
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 1321810,
+     "outputTgve": 2314631.394,
+     "monthlySupplyPoints": 5105804
+    },
+    "middle": {
+     "residents": 1321810,
+     "outputTgve": 2314631.394,
+     "monthlySupplyPoints": 5105804
+    },
+    "high": {
+     "residents": 1321810,
+     "outputTgve": 2314631.394,
+     "monthlySupplyPoints": 5105804
+    }
+   },
+   "perKm2": 2.8,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "far-harad",
+   "name": "Far Harad",
+   "people": "Far Harad",
+   "hexCount": 2071,
+   "baseline": {
+    "residents": 2393493,
+    "outputTgve": 3491842.4231750253
+   },
+   "level3429": {
+    "Harad": 1555943,
+    "Native coastal Men of future Umbar": 423760,
+    "Khand": 413790
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 2393493,
+     "outputTgve": 3491842.423,
+     "monthlySupplyPoints": 7702593
+    },
+    "middle": {
+     "residents": 2393493,
+     "outputTgve": 3491842.423,
+     "monthlySupplyPoints": 7702593
+    },
+    "high": {
+     "residents": 2393493,
+     "outputTgve": 3491842.423,
+     "monthlySupplyPoints": 7702593
+    }
+   },
+   "perKm2": 3.6,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "khand",
+   "name": "Khand",
+   "people": "Khand",
+   "hexCount": 2783,
+   "baseline": {
+    "residents": 4403725,
+    "outputTgve": 9759438.669639079
+   },
+   "level3429": {
+    "Khand": 3739433,
+    "Rhun": 426788,
+    "Mordor": 204662,
+    "Harad": 32841
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 4403725,
+     "outputTgve": 9759438.67,
+     "monthlySupplyPoints": 21528173
+    },
+    "middle": {
+     "residents": 4403725,
+     "outputTgve": 9759438.67,
+     "monthlySupplyPoints": 21528173
+    },
+    "high": {
+     "residents": 4403725,
+     "outputTgve": 9759438.67,
+     "monthlySupplyPoints": 21528173
+    }
+   },
+   "perKm2": 4.9,
+   "evidence": "carry",
+   "mark": "guess"
+  },
+  {
+   "id": "rhun",
+   "name": "Rhûn",
+   "people": "Rhûn",
+   "hexCount": 3243,
+   "baseline": {
+    "residents": 6408909,
+    "outputTgve": 11501249.698090883
+   },
+   "level3429": {
+    "Rhun": 5274754,
+    "Dorwinion": 891016,
+    "Mordor": 225200,
+    "Northmen": 17939
+   },
+   "scenarioValues": {
+    "low": {
+     "residents": 6408909,
+     "outputTgve": 11501249.698,
+     "monthlySupplyPoints": 25370403
+    },
+    "middle": {
+     "residents": 6408909,
+     "outputTgve": 11501249.698,
+     "monthlySupplyPoints": 25370403
+    },
+    "high": {
+     "residents": 6408909,
+     "outputTgve": 11501249.698,
+     "monthlySupplyPoints": 25370403
+    }
+   },
+   "perKm2": 6.1,
+   "evidence": "carry",
+   "mark": "guess"
+  }
+ ]
+}

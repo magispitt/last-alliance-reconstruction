@@ -33,8 +33,11 @@ const SEATS={
  Gondor:{men:{"minas-ithil":9000},heroes:{"minas-ithil":["Isildur","Elendur","Aratan","Ciryon"],"minas-anor":["Anárion","Meneldil"]}},
  Arnor:{heroes:{annuminas:["Elendil"]}},Mordor:{heroes:{"home-28":["Sauron","Nazgûl"]}},Imladris:{heroes:{rivendell:["Elrond","Glorfindel"]}},Lindon:{heroes:{"home-20":["Gil-galad","Círdan"]}}
 };
-function build(){
- const old=JSON.parse(fs.readFileSync(path.join(__dirname,"../reference/v47a_lb_reconstruction.json"))),{ledger}=L.make(old,[],{peoples:load("armies.json").peoples.map(p=>({...p,...(p.heroes?{heroes:p.heroes.map(({name,count})=>({name,count,SBG:{},WotR:{}}))}:{})}))});
+const WAR={dir:__dirname,people:"LA3429",assumption:ASSUMPTION,start:{year:3429,month:3,era:"S.A."},land:{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Harondor Men"}},relations:RELATIONS,goodwill:GOODWILL,passage:PASSAGE,seats:SEATS,
+ placement:"By the food of each town's land, as in 1693 (derived). Minas Ithil holds one full army instead of the 860 its share gives: a guess, for the city that watched Mordor; its land feeds 13,000. Heroes stand at their seats"};
+// Another war hands over its own folder and relations in the shape of WAR.
+function build(war=WAR){
+ const load=f=>JSON.parse(fs.readFileSync(path.join(war.dir,f))),{relations:RELATIONS,goodwill:GOODWILL,passage:PASSAGE,seats:SEATS,assumption:ASSUMPTION}=war,old=JSON.parse(fs.readFileSync(path.join(__dirname,"../reference/v47a_lb_reconstruction.json"))),{ledger}=L.make(old,[],{peoples:load("armies.json").peoples.map(p=>({...p,...(p.heroes?{heroes:p.heroes.map(({name,count})=>({name,count,SBG:{},WotR:{}}))}:{})}))});
  const cohorts=U.partition(ledger,{baseline:"inactive",assumption:ASSUMPTION,grades:GRADES}),places=load("places.json").places,armies=[],eats=new Map();
  for(const {faction} of ledger.factions){
   const towns=places.filter(p=>p.owner===faction).sort((a,b)=>b.production-a.production),food=towns.map(t=>t.production),seats=SEATS[faction]??{},kinds=new Map();
@@ -56,11 +59,11 @@ function build(){
  // A town opens with 60 days of food and room for that and a month's harvest. A fortress can store a year for its troops,
  // as in 1693 (decided by Angus, after Tacitus, Agricola 22).
  const daily=t=>sum(armies.filter(a=>a.hex===t.hex),a=>sum(Object.entries(a.troops),([id,n])=>n*eats.get(a.owner+id))),year=t=>Math.round(12*RULES.monthDays*daily(t));
- return {schema:"LA3429-opening-v1",assumption:ASSUMPTION,calendarStart:{year:3429,month:3,era:"S.A."},grades:GRADES,slotCap:CAP,rules:RULES,
-  land:{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Harondor Men"}},towns:places.map(({id,name,owner,hex,fort,production})=>({id,...(name?{name}:/^home-/.test(id)?{name:owner+" "+id}:{}),owner,hex,fort,production,...(fort?{capacity:Math.max(year({hex}),Math.round(60*daily({hex}))+production)}:{})})),
+ return {schema:war.people+"-opening-v1",assumption:ASSUMPTION,calendarStart:war.start,grades:GRADES,slotCap:CAP,rules:RULES,
+  land:war.land,towns:places.map(({id,name,owner,hex,fort,production})=>({id,...(name?{name}:/^home-/.test(id)?{name:owner+" "+id}:{}),owner,hex,fort,production,...(fort?{capacity:Math.max(year({hex}),Math.round(60*daily({hex}))+production)}:{})})),
   relations:RELATIONS.map(([a,b,kind])=>({a,b,kind})),goodwill:GOODWILL.map(([a,b,value])=>({a,b,value})),permissions:PASSAGE.map(([actor,owner])=>({actor,owner,transit:true,supply:true})),armies,
-  evidence:{relations:RELATIONS.map(([a,b,kind,mark,why])=>({a,b,kind,mark,why})),goodwill:GOODWILL.map(([a,b,value,mark,why])=>({a,b,value,mark,why})),passage:PASSAGE.map(([guest,host,mark,why])=>({guest,host,mark,why})),placement:"By the food of each town's land, as in 1693 (derived). Minas Ithil holds one full army instead of the 860 its share gives: a guess, for the city that watched Mordor; its land feeds 13,000. Heroes stand at their seats"}};
+  evidence:{relations:RELATIONS.map(([a,b,kind,mark,why])=>({a,b,kind,mark,why})),goodwill:GOODWILL.map(([a,b,value,mark,why])=>({a,b,value,mark,why})),passage:PASSAGE.map(([guest,host,mark,why])=>({guest,host,mark,why})),placement:war.placement}};
 }
-const text=()=>JSON.stringify(build(),null,1)+"\n";
+const text=(war=WAR)=>JSON.stringify(build(war),null,1)+"\n";
 module.exports={build,text,FILE};
 if(require.main===module)fs.writeFileSync(FILE,text());
