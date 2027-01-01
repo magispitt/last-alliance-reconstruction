@@ -106,7 +106,7 @@ What to know before offering it:
 - Lindon and Rivendell go to war in the first half-year, and Lórien usually in the first year. In canon they came too, Lórien after the king's death.
 - Gondor still joins in most wars, between months 18 and 42, because the computer sees a shared enemy. In canon it stayed out.
 - Arthedain's suggested orders send single armies of 1,000 to 2,700 men into Angmar against ten times their number. That is a matter for the suggestions, not for this start.
-- Peoples far away join for reasons of their own: Near Harad, Rhûn and Khand went to war with Lindon or Rivendell in several wars without marching there.
+- Peoples far away join for reasons of their own: Near Harad, Rhûn or Khand went to war with Lindon or Rivendell in most wars.
 - No war has run to the end of ten years, and nobody has played the start by hand.
 
 ## Checks
