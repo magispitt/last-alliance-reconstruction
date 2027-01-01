@@ -15,6 +15,10 @@ t("an enemy called in comes first, with who asked and the food lost",()=>{
  const next=E.order(before,e),text=R.run(before,{next,months:0,monthly:[],event:{kind:"war",foes:[[ALLY,ME]]},fights:["Rhûn beat Iron Hills."],to:"May S.A. 1694"},null).split("\n");
  assert.equal(text[0],"Khazad-dûm is now at war with Mordor, called in by Eregion. Mordor can no longer draw food from its depots.");assert.equal(text[1],"Look to the towns within their reach, then continue.");
  assert.equal(text.filter(x=>/Khazad-dûm/.test(x)).length,1)});
+t("a report opens with why the campaign stopped; other peoples' battles follow, the player's own come first",()=>{
+ const G=root.EVSSuggest,x=G.hand(w,G.offered(w).filter(f=>f!==ME),true),tell=fights=>R.run(x,{next:x,months:3,monthly:[],event:{kind:"limit",text:""},fights,to:"May S.A. 1694"},null).split("\n");
+ assert.deepEqual(tell(["Rhûn beat Iron Hills."]),["3 months passed. None of your armies has orders.","Rhûn beat Iron Hills.","It is now May S.A. 1694."]);
+ assert.deepEqual(tell(["Rhûn beat Iron Hills.","Mordor beat Eregion."]).slice(0,3),["Mordor beat Eregion.","3 months passed. None of your armies has orders.","Rhûn beat Iron Hills."])});
 t("what only sides nobody plays have spotted does not stop the campaign",()=>{
  const P=root.EVSPlay,x=war(w,"Khazad-dûm","Lórinand"),seen=P.advance(x);assert.ok(seen.spotted.length&&!seen.commands);
  const r=P.run(x,{maxMonths:1,idleMonth:true,others:f=>f!==ME});assert.equal(r.event.kind==="spotted",false);assert.equal(r.months,1);

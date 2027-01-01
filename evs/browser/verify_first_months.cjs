@@ -11,6 +11,15 @@ for(const [side,foe] of [["Gondor","Mordor"],["Mordor","Gondor"]])t("playing "+s
  for(let i=0;i<12&&w.state.turn===start.state.turn;i++){const was=largest(w),r=P.run(w,{idleMonth:true,allowShort:true,maxMonths:1,others:f=>on.has(f)});w=r.next;if(r.event.kind==="contact")break;if(r.event.kind==="spotted"&&!r.months)stops.push([was,largest(w)])}
  assert.ok(stops.length>=1,"the first sighting stops the month");for(const [was,now] of stops.slice(1))assert.ok(now>was*1.5,"stopped for "+now+" after "+was);
  assert.ok(R.reports(w,side).filter(q=>q.owner===foe).length>stops.length,"the others are still reported")});
+t("in the page, enemies seen in their own land stop nothing unless they are near one of your towns or armies",()=>{
+ const side="Gondor",w=G.hand(start,G.offered(start).filter(f=>f!==side),true),on=new Set(G.handed(w)),dist=root.EVSCommand.distance;
+ const spots=ignoreHome=>{let x=w;const out=[];for(let i=0;i<8&&x.state.turn<start.state.turn+2;i++){const r=P.run(x,{idleMonth:true,allowShort:true,maxMonths:1,others:f=>on.has(f),ignoreHome}),was=x;x=r.next;if(r.event.kind==="contact")break;if(r.event.kind==="spotted")out.push(P.spotted(was,x).filter(y=>y.observer===side&&y.hostile&&y.first).map(y=>x.state.groups.find(g=>g.id===y.target)))}return {x,out}};
+ const all=spots(false),less=spots(true);assert.ok(less.out.length<=all.out.length);assert.ok(all.out.length);
+ const near=(s,g)=>s.hexes.find(h=>h.id===g.hex).owner!==g.owner||[...s.sites,...s.groups].some(y=>y.owner===side&&dist(y.hex,g.hex)<=4);
+ for(const gs of less.out)assert.ok(gs.some(g=>near(less.x.state,g)),gs.map(g=>g.id+" "+g.hex).join())
+ // One known to be at home is told of once it comes out.
+ const id="p02c-128,19-1",at=(x,hex)=>({...x,state:{...x.state,groups:x.state.groups.map(g=>g.id===id?{...g,hex}:g)}}),land=start.state.hexes.filter(h=>h.owner==="Mordor"&&![...start.state.sites,...start.state.groups].some(y=>y.owner===side&&dist(y.hex,h.id)<=4)).sort((a,b)=>dist(a.id,"125,22")-dist(b.id,"125,22"))[0].id;
+ assert.equal(P.atHome(at(start,land),{target:id,observer:side}),true);assert.equal(P.atHome(at(start,"125,22"),{target:id,observer:side}),false)});
 t("a place without a name of its own is told by its place, not by its number in the files",()=>{
  const d=start.state.sites.find(d=>d.owner==="Harondor Men"),r={next:start,months:1,monthly:[],event:{kind:"townless",text:"Harondor holds no town and has no ally; its armies try to retake "+d.id+", whatever the odds."},to:"May S.A. 3429"};
  assert.match(d.id,/^la-/);assert.match(root.EVSReport.run(start,r,model),/try to retake Harondor depot 121,46, whatever the odds/)});
