@@ -1,8 +1,8 @@
 """Versions of the fortress rules side by side, to one month: python3 -I fortcmp.py <1693|3429> <month> variants... ("old" = no variant)"""
 import json,gzip,sys,os,collections as C,statistics as S
 st,cap=sys.argv[1],int(sys.argv[2]);A='evs/benchmarks/balance_analysis/';G=json.load(open(A+('geo3.json' if st=='3429' else 'geo.json')))
-CIT={'3429':{'osgiliath':'Osgiliath','minas-anor':'Minas Anor','minas-ithil':'Minas Ithil'},'1693':{'home-06':'Ost-in-Edhil','home-18':'Khazad-dûm','home-20':'Grey Havens'}}[st]
-HEX={'osgiliath':'122,23','minas-anor':'119,26','minas-ithil':'126,21','home-06':'76,19','home-18':'92,10','home-20':'30,26'}
+CIT={'3429':{'osgiliath':'Osgiliath','minas-anor':'Minas Anor','minas-ithil':'Minas Ithil','belfalas':'Belfalas'},'1693':{'home-06':'Ost-in-Edhil','home-18':'Khazad-dûm','home-20':'Grey Havens'}}[st]
+HEX={'osgiliath':'122,23','minas-anor':'119,26','minas-ithil':'126,21','belfalas':'88,51','home-06':'76,19','home-18':'92,10','home-20':'30,26'}
 P=['Gondor','Arnor','Lindon','Mordor','Rhûn'] if st=='3429' else ['Lindon','Eregion','Khazad-dûm','Mordor','Khand']
 for v in sys.argv[3:]:
     sfx='' if v=='old' else '-'+v;fell=C.defaultdict(C.Counter);held=C.defaultdict(list);first=C.defaultdict(list);back=[];prs=C.defaultdict(list);bat=[];ts=[];stv=C.defaultdict(list);still=[];end=[];allf=C.Counter();n=0;big=[]
