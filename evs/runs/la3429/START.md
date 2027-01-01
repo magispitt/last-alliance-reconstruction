@@ -1,6 +1,6 @@
 # The start of March S.A. 3429 in the game
 
-Done by Claude on 26 December 2026. The start is `evs/lb/start_3429.cjs`; since 28 December 2026 the player can choose it next to 1693, until 31 December 2026 marked as an early version. on the first page or under Campaign information.
+Done by Claude on 26 December 2026. The start is `evs/lb/start_3429.cjs`; since 28 December 2026 the player can choose it next to 1693 (until 31 December 2026 marked as an early version) on the first page or under Campaign information.
 
 - It uses the data of LA1 to LA4 and has its own title, first words, peoples, sides and map colours. Realm names on the map are worked out from the land each people holds.
 - New for every start made from data: `goodwill` lets neutrals begin as friends or not. Lindon and Imladris begin at +1 towards Gondor and Arnor (Angus, 26 December 2026).
@@ -43,7 +43,7 @@ Claude played the page from March 3429 for 5 to 12 months as Gondor and as Mordo
 
 ## Played in the page for years, 31 December 2026
 
-Claude played one long war as Gondor and one as Mordor in the page, "Suggest orders for my side" approved each month and battles left to the computer. The Gondor war reached the summer of S.A. 3436. In the Mordor war the west took Barad-dûr in December 3434 and the ending came up in June 3435, six years before canon's. There were no page errors and no month that could not be ended. Each month took about two presses of Continue. Waiting for a month grew from a few seconds to half a minute or more by 3435, with other wars running on the same four-core machine; since then two late months take 72 seconds instead of 112.
+Claude played one long war as Gondor and one as Mordor in the page, "Suggest orders for my side" approved each month and battles left to the computer. The Gondor war reached the summer of S.A. 3436. In the Mordor war the west took Barad-dûr in December 3434, seven years before canon's date, and the ending came up in June 3435. There were no page errors and no month that could not be ended. Each month took about two presses of Continue. Waiting for a month grew from a few seconds to half a minute or more by 3435, with other wars running on the same four-core machine; since then two late months take 72 seconds instead of 112.
 
 **Fixed**
 - A garrison that came out of a besieged fortress the month after a battle there was taken for the old battle, and the month never ended (PR 248, every start).
