@@ -46,6 +46,16 @@ t("the month after, the garrison can come out again and the walls can be stormed
  for(const y of [P.sally(x,HEX).next,P.stormWalls(x,HEX).next]){assert.equal(P.settledAt(y,c(y)),null);assert.ok(has(show(y),"battle-setup"),"the battle can be set up");beaten(y);assert.equal(cur.state.engagements.filter(e=>e.status==="settled").length,x.state.engagements.filter(e=>e.status==="settled").length+1)}});
 t("besiegers who lose fall back and the siege is over",()=>{
  const x=P.sally(weak,HEX).next,r=guide.unattended(x,HEX);assert.ok(r);assert.doesNotMatch(r.text,/back inside/);assert.equal(P.contacts(r.next).length,0);assert.ok(r.next.state.sieges.every(z=>z.status!=="active"));assert.equal(r.next.state.sites.find(d=>d.hex===HEX).owner,"Eregion")});
+// Found in a 3429 war: Rhovanion stood beside the Northern Longbeards with only hurt soldiers, so the same armies had to fight three times in one day.
+t("a people beside the beaten side with nobody fit to fight falls back with it, and nobody has to fight twice",()=>{
+ const FIELD=NEAR,friend=w.state.groups.find(g=>g.owner==="Lindon"&&S.combatReady(w.state,g)).id,foe=mordor.slice(0,8);
+ const x0=E.order(E.order(w,{kind:"relation",a:"Mordor",b:"Lindon",relation:"hostile",evidence:"test"}),{kind:"relation",a:"Eregion",b:"Lindon",relation:"allied",evidence:"test"});
+ let x=put(x0,[...foe,IN[0],friend],FIELD);assert.ok(!x.state.sites.some(d=>d.hex===FIELD));
+ x={...x,state:{...x.state,roster:{...x.state.roster,lots:x.state.roster.lots.map(l=>l.place==="group:"+friend&&l.status==="ready"&&co.get(l.cohortId).domain!=="hardware"?{...l,status:"regrouping"}:l)}}};
+ const R=E.module("./reconnaissance.cjs");for(const id of [...foe,IN[0]])x=R.posture(x,id,{stance:"offensive"});
+ assert.ok(!S.combatReady(x.state,x.state.groups.find(g=>g.id===friend)));
+ const r=guide.unattended(x,FIELD);assert.ok(r);assert.doesNotMatch(r.text,/could not fall back/);assert.equal(P.contacts(r.next).filter(c=>c.hex===FIELD).length,0);
+ assert.ok(r.next.state.groups.filter(g=>foe.includes(g.id)).every(g=>g.hex===FIELD));assert.notEqual(r.next.state.groups.find(g=>g.id===friend).hex,FIELD)});
 t("defenders who give their own orders and leave the gates open fight on the way; the player's own are asked",()=>{
  const x=weaken(put(w,mordor.slice(0,1),HEX),mordor.slice(0,1),.05);assert.ok(P.gates(x,HEX));assert.equal(G.shutter(x,HEX),null);assert.equal(guide.unattended(hand(x,"Mordor"),HEX),null);
  const others=[...new Set(P.gates(x,HEX).inside.map(g=>g.owner))],r=guide.unattended(hand(x,"Mordor",...others),HEX);assert.ok(r);assert.equal(P.contacts(r.next).length,0);assert.equal(r.next.state.sites.find(d=>d.hex===HEX).owner,"Eregion")});
