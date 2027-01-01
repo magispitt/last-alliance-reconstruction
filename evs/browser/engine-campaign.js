@@ -2064,9 +2064,10 @@ function trainSourcesNow(s,g,T){
  const rights=kept("#rights|"+g.owner,()=>{const ground=kept("#ground",()=>groundOf(s)),granted=trustedFrozen.has(s.permissions),pacts=kept("#pacts",()=>JSON.stringify([s.relations,s.factions,!!T.enemyLand])),ask=ground.key+"|"+g.owner+"|"+pacts;
   let by=granted?rightsOf.get(s.permissions):null;if(granted&&!by)rightsOf.set(s.permissions,by=new Map());const before=by?.get(ask);if(before)return before;
   const cross=new Set([...s.factions,null].filter(o=>mayCross({owner:o}))),friends=new Set(s.factions.filter(o=>supplyFriend(s,g.owner,o))),text=ground.key+"|"+JSON.stringify([[...cross],[...friends]]);let sig=facts.get(text);if(!sig)facts.set(text,sig="n"+(++factNo));const r={ground,cross,friends,sig};by?.set(ask,r);return r}),{ground,cross,sig}=rights;
+ const shutBy=kept("#shutBy|"+g.owner,()=>[...shut].sort());
  const none=new Set(),unhindered=(from,limit)=>searched(g.owner+"|"+from+"|"+limit+"|"+sig,from,limit,()=>bfsNow(from,limit,none)),bfs=(from,limit)=>{const key=g.owner+"|"+from+"|"+limit;return kept(key,()=>{
-  const free=unhindered(from,limit),near=[];for(const h of shut)if(h!==from&&free.has(h))near.push(h);
-  return near.length?searched(key+"|"+sig+"|"+near.sort().join("|"),from,limit,()=>bfsNow(from,limit,shut)):free})};
+  const free=unhindered(from,limit),near=shutBy.filter(h=>h!==from&&free.has(h));
+  return near.length?searched(key+"|"+sig+"|"+near.join("|"),from,limit,()=>bfsNow(from,limit,shut)):free})};
  const fromShared=(key,make)=>{let v=shared?.get(key);if(!v){v=make();shared?.set(key,v)}return v};
  const searched=(key,from,limit,make)=>fromShared(key,()=>{const old=shared?.older,v=old?.from.get(key);if(!v)return make();const at=H(s,from);return old.moved.some(h=>dist(at,h)<=limit)?make():v});
  const bfsNow=(from,limit,shut)=>{const no=++searchNo,seen=new Map([[from,0]]),first=ground.at.get(from),queue=[first],far=[0];first.seen=no;
@@ -2083,18 +2084,18 @@ function trainSourcesNow(s,g,T){
  // come. It is kept with the list of open settlements, so a month's orders do not work it out again after every step.
  let answers=null,ask="";if(shared&&T.haulage){
   let all=reached.get(open);if(!all)reached.set(open,all=new Map());const who=g.owner+"|"+sig+"|"+far;
-  const facing=kept("#facing|"+g.owner,()=>{const hs=s.sites.filter(d=>friend(d.owner)).map(d=>d.hex),from=fromShared("#from|"+who+"|"+hs.join("|"),()=>{const all=new Set();for(const h of hs)for(const x of unhindered(h,far).keys())all.add(x);return all});return [...shut].filter(h=>from.has(h)).sort().join(",")}),mine=unhindered(g.hex,far);
-  ask=[who,g.hex,reach,s.rules.freightRange,T.lossPermillePer100km,T.metresPerHex,facing,open.has(g.hex)?"":[...shut].filter(h=>mine.has(h)).sort().join(",")].join("|");
+  const facing=kept("#facing|"+g.owner,()=>{const hs=s.sites.filter(d=>friend(d.owner)).map(d=>d.hex),from=fromShared("#from|"+who+"|"+hs.join("|"),()=>{const all=new Set();for(const h of hs)for(const x of unhindered(h,far).keys())all.add(x);return all});return shutBy.filter(h=>from.has(h)).join(",")}),mine=open.has(g.hex)?null:unhindered(g.hex,far);
+  ask=[who,g.hex,reach,s.rules.freightRange,T.lossPermillePer100km,T.metresPerHex,facing,mine===null?"":shutBy.filter(h=>mine.has(h)).join(",")].join("|");
   answers=all;const known=all.get(ask);if(known)return known;if(all.size>3000)all.clear()}
- for(const [d,n] of within(g.hex))if(n<=reach)best.set(d.id,n);
+ const begin=[];for(const x of within(g.hex))if(x[1]<=reach){best.set(x[0].id,x[1]);begin.push(x)}
  // Train haulage (owner 2026-12-21): intermediate depots extend the network. Food may come from any depot
  // linked to a depot in direct range by depot-to-depot legs of at most freightRange hexes; the train's loss
  // is charged on the whole route length. Routes that would eat all the cargo are not offered.
- if(T.haulage){const maxHexes=Math.floor((1e8-1)/Math.max(1,T.lossPermillePer100km*T.metresPerHex)),done=new Set(),wait=[],later=(id,n)=>{(wait[n]??=[]).push(id)};for(const [id,n] of best)later(id,n);
+ if(T.haulage){const maxHexes=Math.floor((1e8-1)/Math.max(1,T.lossPermillePer100km*T.metresPerHex)),done=new Set(),wait=[],later=(d,n)=>{(wait[n]??=[]).push(d)};for(const [d,n] of begin)later(d,n);
   // Nearest first; a depot reached again by a shorter way is dealt with there, and passed over later.
-  for(let n=0;n<wait.length;n++)for(let i=0;i<(wait[n]?.length??0);i++){const cur=wait[n][i];if(done.has(cur))continue;done.add(cur);
+  for(let n=0;n<wait.length;n++)for(let i=0;i<(wait[n]?.length??0);i++){const cur=wait[n][i];if(done.has(cur.id))continue;done.add(cur.id);
    const room=Math.min(s.rules.freightRange,maxHexes-n);if(room<1)continue;
-   for(const [d,k] of within(D(s,cur).hex))if(k<=room&&!done.has(d.id)){const m=n+k;if(m<(best.get(d.id)??Infinity)){best.set(d.id,m);later(d.id,m)}}}}
+   for(const [d,k] of within(cur.hex))if(k<=room&&!done.has(d.id)){const m=n+k;if(m<(best.get(d.id)??Infinity)){best.set(d.id,m);later(d,m)}}}}
  const answer=[...best].map(([site,hexes])=>({site,hexes})).sort((a,b)=>a.hexes-b.hexes||a.site.localeCompare(b.site));answers?.set(ask,answer);return answer
 }
 // Food for the garrison (garrisonFood; absent in older campaigns; owner 2026-12-28, every people): a fortress keeps a quarter

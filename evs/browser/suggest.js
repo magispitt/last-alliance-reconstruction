@@ -239,14 +239,21 @@ function afterBattle(s,faction,foes){
 const lands=new WeakMap();
 function firstOwner(s,hex){let m=lands.get(s.genesis);if(!m)lands.set(s.genesis,m=new Map(s.genesis.hexes.map(h=>[h.id,h.owner])));return m.get(hex)??null}
 const WAVE="Follow the offensive to ",RELIEVE="March to the relief of ",RALLY="Gather to relieve ",GATHER="Gather for ",ROAD="Supply road ",MUSTER="Move up toward ",MARCH="March on ",REGROUP="Regroup for ";
-// besieged: also the armies in a contact, for those who have to decide at the walls of a fortress.
-function forces(w,faction,besieged=false){
- const s=w.state,cohorts=new Map(s.roster.cohorts.map(c=>[c.id,c])),ready=new Map(),men=new Map(),beasts=new Map(),lead=new Map(),hard=new Set(),back=new Map();
- for(const l of s.roster.lots){if(!l.place?.startsWith("group:"))continue;const id=l.place.slice(6),c=cohorts.get(l.cohortId);
+// What every army has: its fit soldiers, leaders, beasts and engines. The same for whoever asks, and the roster of a
+// campaign is frozen, so its lots are gone through once.
+const headcounts=new WeakMap();
+function headcount(roster){
+ const known=headcounts.get(roster);if(known)return known;
+ const cohorts=new Map(roster.cohorts.map(c=>[c.id,c])),ready=new Map(),men=new Map(),beasts=new Map(),lead=new Map(),hard=new Set(),back=new Map();
+ for(const l of roster.lots){if(!l.place?.startsWith("group:"))continue;const id=l.place.slice(6),c=cohorts.get(l.cohortId);
   if(c?.domain==="personnel"&&l.status==="ready"){ready.set(id,(ready.get(id)??0)+l.quantity);men.set(id,(men.get(id)??0)+l.quantity*fights(c));const g=c.kind==="hero"&&leads(c.stockId);if(g&&g.bonus>(lead.get(id)?.bonus??0))lead.set(id,g)}
   if(c?.domain==="personnel"&&l.status==="regrouping")back.set(id,(back.get(id)??0)+l.quantity*fights(c)); // scattered, soon back
   if(CREATURE[c?.kind]&&l.status==="ready"){const b=beasts.get(id)??{};b[c.kind]=(b[c.kind]??0)+l.quantity;beasts.set(id,b)}
   if(c?.domain==="hardware"&&!["inactive","dead","destroyed","missing","unassessed"].includes(l.status))hard.add(id)}
+ const got={ready,men,beasts,lead,hard,back};if(S().trustedImmutable(roster))headcounts.set(roster,got);return got}
+// besieged: also the armies in a contact, for those who have to decide at the walls of a fortress.
+function forces(w,faction,besieged=false){
+ const s=w.state,{ready,men,beasts,lead,hard,back}=headcount(s.roster);
  const ops=new Map();for(const o of C.data(w).operations)if(!o.paused&&o.kind!=="mobilize")for(const m of o.members)ops.set(m.id,o);
  // A contact or a reserved battle is the battle desk's business.
  const held=new Set(besieged?[]:[...S().contacts(s).flatMap(c=>c.groups),...s.engagements.filter(e=>e.status==="reserved").flatMap(e=>e.groups)]);
