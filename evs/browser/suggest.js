@@ -36,6 +36,7 @@ const POLICY=Object.freeze({
  campHexes:2,         // armies this close to each other set out together
  gatherMonths:3,      // forces gather only where they can be fed for this long
  siegeOdds:2,         // besiegers who stay behind are at least this much stronger than the garrison if it comes out
+ stormOdds:4,         // ... and storm the walls of a hungry one only with this advantage (B. Bachrach: 4 to 1 or more without siege engines)
  siegeLoss:.15,       // besiegers whose food runs out hold on if the fortress gives in before hunger takes this share of them
  foodDays:15,         // an army with less food than this and no depot falls back
  supportHexes:20,     // an ally this much closer to the enemy gets help sent
@@ -375,12 +376,19 @@ function atWalls(w,faction,names){
   if(z.starving)add("acceptSurrender",c.hex,z.attackers,z.site.owner,"Accept the surrender of "+names.place(c.hex),"The defenders have gone a whole month without food.");
   else{const river=closeRiver(w,faction,z,names),x=hungrySiege(w,faction,river?{...z,boats:[]}:z),at=names.place(c.hex),go=river?.order?{armies:[]}:spareBesiegers(w,z,x),rescue=breaksSiege(w,z);
    if(rescue){add("liftSiege",c.hex,z.attackers,z.site.owner,"Lift the siege of "+at,rescue.owner+"'s force near "+names.place(rescue.hex)+", about "+fmt(rough(rescue.people))+" men, and the garrison would together outmatch the besiegers. Fall back before they are caught between the two.");continue}
+   const weak=feeble(w,z);if(weak){add("assault",c.hex,z.attackers,z.site.owner,"Storm the walls of "+at,"After "+z.siege.months+" months hunger has left the garrison only "+fmt(rough(weak.fit))+" men fit to fight, and more than that are too weak. "+fmt(sum(weak.ours,a=>a.ready))+" ready stand before the walls. If they fail, they fall back and the siege is over.");continue}
    if(river?.order)out.push(river.order);
    if(go.armies.length)add("leaveSiege",c.hex,go.armies,z.site.owner,"Send "+(go.armies.length>1?go.armies.length+" armies":names.army(go.armies[0].id))+" away from the siege of "+at,(x?x.why+" ":"")+fmt(sum(go.stay,a=>a.ready))+" ready stay and keep the siege, enough against the garrison of "+fmt(rough(sum(go.inside,a=>a.ready)))+(go.near?" and "+go.near.owner+"'s force near "+names.place(go.near.hex):"")+". "+fmt(sum(go.armies,a=>a.ready))+" ready are free for something else"+(x?", and fewer mouths have to be fed outside the walls":"")+".");
    if(go.armies.length||!x)continue;
    if(x.hold)out.push({kind:"hold",hungry:true,key:"hold:"+c.hex,ids:z.attackers.map(g=>g.id),to:c.hex,against:z.site.owner,title:"Hold on at "+at,why:x.why+" Hold on: "+(x.loss>=.005?"until then about "+Math.max(1,Math.round(x.loss*100))+"% of the besiegers drop out from hunger and come back once they are fed":"hardly anyone drops out from hunger until then")+". Falling back would give the siege up."+(x.over?" But beware: "+x.over.owner+"'s force near "+names.place(x.over.hex)+", about "+fmt(rough(x.over.people))+" men, is strong enough to break the siege.":"")});
    else add("liftSiege",c.hex,z.attackers,z.site.owner,"Lift the siege of "+at,x.why+(x.fed?"":" By then about "+Math.round(x.loss*100)+"% of the besiegers would have dropped out from hunger.")+" Fall back now"+(x.carried>0?", while they still carry food for about "+x.carried+" days.":"."))}}
  return out}
+// A garrison on short rations of which more men have fallen out than are still fit, and which the besiegers outmatch by
+// far, can no longer hold its walls. So Sulla took Athens in 86 BC, from "feeble defenders" (Appian, Mithridatic Wars 38).
+function feeble(w,z){
+ const s=w.state;if(!s.rations||!z.short||S().contacts(s).some(c=>c.hex===z.site.hex&&root.EVSPlay.settledAt(w,c)))return null;
+ const places=new Set(["site:"+z.site.id,...z.inside.map(g=>"group:"+g.id)]),n=st=>sum(s.roster.lots.filter(l=>places.has(l.place)&&l.status===st&&S().cohort(s,l.cohortId).domain==="personnel"),l=>l.quantity),fit=n("ready");
+ const ours=besiegedAt(w,z.attackers);return fit<n("regrouping")&&power(ours)>=power(besiegedAt(w,z.inside))*ground(w,z.site.hex).k*POLICY.stormOdds?{fit,ours}:null}
 // Which of the besiegers can leave: those who stay must beat the garrison if it comes out, also together with the strongest
 // enemy force reported close by. Worked out for all besiegers at once, so that two allies do not both count on the other.
 function spareBesiegers(w,z,hungry){ // hungry: what hungrySiege says of them all

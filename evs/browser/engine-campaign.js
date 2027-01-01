@@ -1968,7 +1968,8 @@ function rescue(s,e){const lots=rescued(s,e);if(!lots.length)return [];const to=
 // A siege with defenders inside records who faced each other when the gates shut. That meeting is settled for now:
 // it no longer waits for a battle, until an enemy of the besieger who was not there (a relief army) arrives.
 const siegeAt=(s,hex)=>s.sieges.find(z=>z.status==="active"&&D(s,z.site).hex===hex);
-function heldBySiege(s,c){const z=siegeAt(s,c.hex);return !!z?.groups&&c.groups.every(id=>z.groups.includes(id)||!hostile(s,G(s,id).owner,z.attacker))}
+function heldBySiege(s,c){const z=siegeAt(s,c.hex);return !!z?.groups&&z.storm!==s.turn&&c.groups.every(id=>z.groups.includes(id)||!hostile(s,G(s,id).owner,z.attacker))}
+// A siege whose walls are stormed this month (order "storm") is a battle to be fought like any other.
 const waiting=s=>contacts(s).filter(c=>!heldBySiege(s,c));
 // Supply trains reach an army unless it faces an enemy. A besieger's camp is reached; the besieged are cut off.
 function trainsReach(s,g,cs=contacts(s)){const c=cs.find(c=>c.hex===g.hex);if(!c)return true;const z=siegeAt(s,g.hex);return !!z&&heldBySiege(s,c)&&!hostile(s,g.owner,z.attacker)}
@@ -2585,6 +2586,10 @@ function applyOrder(s,ledger,refs,e){
   live();let g=getG(e.group),d=getD(e.site);ok(g.hex===d.hex&&combatReady(t,g)&&d.fort>0&&hostile(t,g.owner,d.owner)&&!besieged(t,d.id)&&txt(e.siege)&&!find(t.sieges,e.siege),"invalid siege");
   {const c=contacts(t).find(c=>c.hex===d.hex);t.sieges.push({id:e.siege,site:d.id,attacker:g.owner,months:0,status:"active",...(c?{groups:c.groups.slice()}:{})})}break
  }
+ // The besiegers of a garrison on short rations (short_rations.cjs) storm its walls this month.
+ case "storm":{
+  live();const z=find(t.sieges,e.siege);ok(t.rations&&z?.status==="active"&&z.groups&&e.actor===z.attacker&&txt(e.evidence),"only the besiegers of a garrison on short rations storm its walls by this order");z.storm=t.turn;break
+ }
  case "lift-siege":{
   live();let z=find(t.sieges,e.siege);ok(z?.status==="active"&&e.actor===z.attacker&&!t.engagements.some(x=>x.status==="reserved"&&x.hex===D(t,z.site).hex),"invalid lift");z.status="lifted";break
  }
@@ -2643,7 +2648,7 @@ function applyOrder(s,ledger,refs,e){
   let captured=t.roster.lots.filter(l=>l.battleId===x.id&&l.status==="captured"),moves=[];
   ok(Object.keys(e.capturePlaces??{}).every(id=>captured.some(l=>l.componentId===id&&l.custodian!=="unknown")),"unused capture destination");
   for(let l of captured){let dest=e.capturePlaces?.[l.componentId];if(l.custodian==="unknown")dest=fieldPlace(x.hex);let p=location(t,dest);ok(p&&p.hex===x.hex&&(l.custodian==="unknown"?dest===fieldPlace(x.hex):p.owner===l.custodian),"captives require local explicit custody destination");moves.push({lotId:l.id,quantity:l.quantity,place:dest})}
-  place(moves.filter(m=>L(t,m.lotId).place!==m.place));x.status="settled";x.field=e.settlement.scopes.find(z=>z.id==="main").fieldPossession;free();siegeCleanup();break
+  place(moves.filter(m=>L(t,m.lotId).place!==m.place));x.status="settled";x.field=e.settlement.scopes.find(z=>z.id==="main").fieldPossession;for(const z of t.sieges)if(D(t,z.site)?.hex===x.hex)delete z.storm;free();siegeCleanup();break
  }
  case "disposition":{
   live();ok(txt(e.evidence)&&Array.isArray(e.moves)&&e.moves.length,"explicit disposition required");
