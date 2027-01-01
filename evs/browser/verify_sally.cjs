@@ -51,6 +51,8 @@ t("defenders who give their own orders and leave the gates open fight on the way
  const others=[...new Set(P.gates(x,HEX).inside.map(g=>g.owner))],r=guide.unattended(hand(x,"Mordor",...others),HEX);assert.ok(r);assert.equal(P.contacts(r.next).length,0);assert.equal(r.next.state.sites.find(d=>d.hex===HEX).owner,"Eregion")});
 t("the battle desk offers it to whoever holds the walls, not to a player who only besieges",()=>{
  assert.ok(has(show(strong),"siege-sally"));assert.ok(has(show(hand(strong,"Mordor")),"siege-sally"));assert.ok(!has(show(hand(strong,"Mordor")),"siege-storm"));assert.ok(!has(show(hand(strong,"Eregion")),"siege-sally"));assert.ok(has(show(hand(strong,"Eregion")),"siege-storm"));
+ // Somebody else's siege is theirs to decide.
+ const others=show(hand(strong,"Mordor","Eregion"));for(const id of ["siege-storm","siege-lift","siege-sally"])assert.ok(!has(others,id),id);
  const b=show(strong).find(y=>y.id==="siege-sally");b.click();assert.ok(P.sallying(cur,HEX));assert.match(show(cur).map(y=>y.textContent).join("\n"),/comes out to fight the besiegers/)});
 t("the battle desk lets the player send some of the besiegers away",()=>{
  const xs=show(strong),box=xs.find(y=>y.id==="siege-part"),first=all(box).find(y=>y.tag==="input");first.checked=true;all(box).find(y=>y.id==="siege-leave").click();
