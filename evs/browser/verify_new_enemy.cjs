@@ -23,6 +23,11 @@ t("what only sides nobody plays have spotted does not stop the campaign",()=>{
  const P=root.EVSPlay,x=war(w,"Khazad-dûm","Lórinand"),seen=P.advance(x);assert.ok(seen.spotted.length&&!seen.commands);
  const r=P.run(x,{maxMonths:1,idleMonth:true,others:f=>f!==ME});assert.equal(r.event.kind==="spotted",false);assert.equal(r.months,1);
  assert.equal(P.run(x,{maxMonths:1,idleMonth:true}).event.kind,"spotted")});
+t("an enemy spotted still far off does not stop the campaign while nothing is suggested against it",()=>{
+ const P=root.EVSPlay,who="Lórinand",x=war(w,who,"Khazad-dûm"),run=settled=>P.run(x,{maxMonths:1,idleMonth:true,others:f=>f!==who,settled});
+ const r=run(null);assert.equal(r.event.kind,"spotted");const seen=P.advance(x).spotted.filter(y=>y.observer===who);assert.ok(seen.length);assert.ok(seen.every(y=>P.farOff(x,y)));assert.notEqual(run(()=>true).event.kind,"spotted");
+ const near={observer:who,target:seen[0].target},to=x.state.groups.find(g=>g.owner===who).hex;assert.ok(!P.farOff({...x,state:{...x.state,groups:x.state.groups.map(g=>g.id===near.target?{...g,hex:to}:g)}},near),"one beside an army is not far off");
+ assert.equal(run(()=>false).event.kind,"spotted")});
 t("a far-off people called in against the player is told in the next report, above the other news",()=>{
  const G=root.EVSSuggest,x=G.hand(w,G.offered(w).filter(f=>f!==ME),true),e={kind:"diplomacy",action:"negotiate",reason:"test",evidence:"test",a:"Eregion",b:ALLY,request:"join-war",opponent:ME,coercion:false,circumstances:[],method:"direct",dice:null,direct:"agreement",acceptCounteroffer:false,terms:"Join the war",level:0,expires:null,changedCircumstance:""};e.result=D.preview(x.state,e);
  const text=R.run(x,{next:E.order(x,e),months:2,monthly:[],event:{kind:"limit",text:""},fights:["Rhûn beat Iron Hills."],to:"May S.A. 1694"},null).split("\n");

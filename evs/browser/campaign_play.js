@@ -297,7 +297,10 @@ function toldThisMonth(w,x,ignoreHome=false){const R=E.module("./reconnaissance.
 // An enemy in its own land is where it belongs. It stops the side played only from this near one of its towns or armies,
 // or when it sets out.
 const AT_HOME=Object.freeze({hexes:4}); // gameplay parameter, about 50 miles
-function atHome(w,x){const s=w.state,g=by(s.groups,x.target);return !!g&&s.hexes.find(h=>h.id===g.hex)?.owner===g.owner&&![...s.sites,...s.groups].some(y=>y.owner===x.observer&&y.hex&&C.distance(y.hex,g.hex)<=AT_HOME.hexes)}
+const beyond=(s,x,hex)=>![...s.sites,...s.groups].some(y=>y.owner===x.observer&&y.hex&&C.distance(y.hex,hex)<=AT_HOME.hexes);
+// An enemy on the move, but still over four hexes from every town and army of the observer.
+function farOff(w,x){const g=by(w.state.groups,x.target);return !!g&&beyond(w.state,x,g.hex)}
+function atHome(w,x){const s=w.state,g=by(s.groups,x.target);return !!g&&s.hexes.find(h=>h.id===g.hex)?.owner===g.owner&&beyond(s,x,g.hex)}
 const news=(w,before,x)=>x.first&&x.hostile&&!expected(w,x)&&!alreadySeen(before,x);
 function advance(w,{passes=3,budget=120,untilDay=null,allowShort=false,trail={}}={}){
  editable(w);assert(Number.isSafeInteger(passes)&&passes>=1&&passes<=5,"Invalid preview pass limit");
@@ -497,6 +500,8 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
  const late=carry?null:land(w);if(late){cur=prevMonth=late;event=landed(late,w.state.events.length)}
  const began=Date.now(),passed=()=>!!carry?.passed||months>0,rest=()=>restAfter!==null&&Date.now()-began>=restAfter?{kind:"rest",text:"The campaign goes on."}:null;
  const passing=new Set(),sameMonth=()=>warned&&cur.state.turn===w.state.turn;const monthly=[],arrivedBefore=carry?.arrivedBefore??new Map(C.data(w).operations.filter(o=>!o.paused).map(o=>[o.id,status(w,o)?.arrived??0]));
+ // Enemies still far off are no reason to stop while nothing is suggested against them (page only); the next report names them.
+ const distant=xs=>!!settled&&xs.every(x=>farOff(cur,x))&&settled(cur);
  const towns=()=>{const was=cur;for(const o of C.data(cur).operations.filter(o=>!o.paused&&!o.members.every(m=>others?.(m.owner))))cur=takeTown(cur,o);return cur===was?[]:["The army took the town."]};
  while(!event){
   towns();cur=turnOut(cur);const active=C.data(cur).operations.filter(o=>!o.paused);if(!active.length&&(!idleMonth||passed())){event={kind:"idle",text:idleMonth?(w.command?.operations?.some(o=>!o.paused)?"Every order is complete.":"A month passed. No orders are under way."):"No active orders remain."};break}
@@ -512,6 +517,7 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   if(r.settled){event={kind:"contact",hex:r.settled.hex,groups:r.settled.groups,text:"The last battle at "+r.settled.hex+" is over, but both sides are still there. Choose what happens next on the battle desk."};break}
   // What only sides nobody plays have spotted stops nothing, whether or not anyone moved before it; nor does an enemy at home, or more of one told of this month.
   if(!r.advanced&&r.spotted?.length&&(r.commands||cur!==from&&more++<20)&&r.spotted.every(x=>others?.(x.observer)||others&&(ignoreHome&&atHome(cur,x)||w.state.turn===cur.state.turn&&toldThisMonth(w,x,ignoreHome)))){event=pause?.(cur)??rest();if(event)break;continue}
+  if(!r.advanced&&r.spotted?.length&&(r.commands||cur!==from&&more++<20)&&distant(r.spotted.filter(x=>!others?.(x.observer)))){event=pause?.(cur)??rest();if(event)break;continue}
   if(!r.advanced&&r.spotted?.length){event={kind:"spotted",day:r.spottedDay,text:r.stopReason};break}
   // One warning a month is enough while nothing is suggested against the hunger (page only): Continue went on with it once.
   if(!r.advanced&&watchFood&&/^Ration deficit/.test(r.stopReason??"")&&sameMonth()&&r.risk.some(x=>!passing.has(x.id)&&!known.has(x.id)&&!fed(x.id))&&settled?.(cur)){r.risk.forEach(x=>passing.add(x.id));continue}
@@ -529,7 +535,7 @@ function run(w,{maxMonths=12,budget=120,allowShort=false,idleMonth=false,watchFo
   const low=x=>!!x&&x.days!==null&&x.days<30,last=others?sieges(cur).filter(x=>low(x)&&x.quiet&&x.inside.some(g=>!others(g.owner))&&!low(siegeStatus(prevMonth,x.site.hex))):[];if(last.length){event={kind:"lastfood",hex:last[0].site.hex,text:"A besieged garrison has less than a month of food left."};break}
   // P10: a side first spotting a hostile formation may want to change orders or stance.
   const seen=spotted(prevMonth,cur),before=prevMonth;monthly.at(-1).intel=seen;prevMonth=cur;
-  const f=seen.filter(x=>!others?.(x.observer)&&(ignoreHome?!atHome(cur,x)&&(news(cur,before,x)||x.hostile&&!x.first&&!expected(cur,x)&&atHome(before,x)):news(cur,before,x)));if(f.length){event={kind:"spotted",text:f.slice(0,6).map(x=>x.text).join(" ")+(f.length>6?` And ${f.length-6} more.`:"")+" Review orders and stance before continuing.",targets:f.map(x=>x.target)};break}
+  const f=seen.filter(x=>!others?.(x.observer)&&(ignoreHome?!atHome(cur,x)&&(news(cur,before,x)||x.hostile&&!x.first&&!expected(cur,x)&&atHome(before,x)):news(cur,before,x)));if(f.length&&!distant(f)){event={kind:"spotted",text:f.slice(0,6).map(x=>x.text).join(" ")+(f.length>6?` And ${f.length-6} more.`:"")+" Review orders and stance before continuing.",targets:f.map(x=>x.target)};break}
   const running=new Set(C.data(before).operations.filter(o=>!o.paused).map(o=>o.id)),mine=o=>!o.members.every(m=>others?.(m.owner)),ended=C.data(cur).operations.filter(o=>o.paused&&running.has(o.id));
   const done=ended.length&&!ended.some(mine)?[]:r.results.filter(x=>/expedition completed/.test(x));
   const arrived=C.data(cur).operations.filter(o=>!o.paused).map(o=>({o,p:status(cur,o)})).filter(({o,p})=>p&&p.arrived===p.total&&p.total>0&&(arrivedBefore.get(o.id)??0)<p.total);
@@ -1006,5 +1012,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({atHome,riverOrder,toFood,rescuedText,beaten,ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,closeGates,holders,HOLD_DAYS,siegeStatus,sieges,acceptSurrender,liftSiege,leaveSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({atHome,farOff,riverOrder,toFood,rescuedText,beaten,ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,closeGates,holders,HOLD_DAYS,siegeStatus,sieges,acceptSurrender,liftSiege,leaveSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);
