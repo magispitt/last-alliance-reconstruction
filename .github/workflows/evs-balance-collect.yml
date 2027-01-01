@@ -37,6 +37,13 @@ jobs:
             for d in $(find /tmp/a -name save.json -exec dirname {} \;); do n=$(basename $d); case $n in 3429-*-plain|3429-*-trials|1693-4-pr229) cp $d/save.json /tmp/k/$n.json;; esac; done
           done; done
           ls /tmp/k | sed 's/.json$//' | xargs -r -P 4 -I{} env BR="$RUNNER_TEMP/engine/evs/browser" node --max-old-space-size=3800 evs/benchmarks/balance_captures.cjs /tmp/k/{}.json $O/{}.captures.json || true
+          # How long sieges lasted, from the saves, each opened by the version it was played on.
+          jq -r '.sieges // [] | .[] | "\(.run) \(.engine) \(.match)"' evs/benchmarks/balance_collect.json | while read run engine match; do
+            E="$RUNNER_TEMP/e-$engine"; [ -d "$E" ] || { git fetch -q --depth 1 origin $engine; git worktree add -q --detach "$E" FETCH_HEAD; }
+            rm -rf /tmp/z; mkdir -p /tmp/z; for leg in 1 2 3; do rm -rf /tmp/a; gh run download $run -D /tmp/a -p "wars-*-leg$leg" || continue
+              for d in $(find /tmp/a -name save.json -exec dirname {} \;); do n=$(basename $d); if [[ "$n" =~ $match ]]; then cp $d/save.json /tmp/z/$n.json; fi; done; done
+            ls /tmp/z | sed 's/.json$//' | xargs -r -P 4 -I{} env BR="$E/evs/browser" timeout 900 node --max-old-space-size=3800 evs/benchmarks/balance_sieges.cjs /tmp/z/{}.json $O/{}.sieges.json || true
+          done
           # Prisoners, sieges and army positions in the first five years, from the saves.
           for run in $(jq -r '.prisoners // [] | .[]' evs/benchmarks/balance_collect.json); do for leg in 1 2 3; do
             rm -rf /tmp/a; gh run download $run -D /tmp/a -p "wars-*-leg$leg" || continue

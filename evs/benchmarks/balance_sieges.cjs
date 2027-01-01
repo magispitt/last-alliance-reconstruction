@@ -1,0 +1,5 @@
+// How long every siege in a balance war lasted and how it ended, from its save: BR=<browser folder> node balance_sieges.cjs save.json out.json
+const fs=require("fs"),path=require("path"),[,,from,to]=process.argv,B=process.env.BR||path.join(__dirname,"../browser"),r={};
+for(const n of ["runtime","engine-tactical","engine-campaign","data-ledger","data-opening","data-geography","data-map","data-hydro","data-prices","map_model","strategic_orders","diplomacy_ui","report_text","wotr_scenarios","battle_guide","campaign_command","logistics","campaign_play","suggest_diplomacy","suggest","war_report","chronicle","ending"])new Function("globalThis",fs.readFileSync(path.join(B,n+".js"),"utf8"))(r);
+const s=r.EVS.resume(fs.readFileSync(from,"utf8")).state;
+fs.writeFileSync(to,JSON.stringify({turn:s.turn,sieges:s.sieges.map(({id,site,attacker,status,months})=>({id,site,attacker,status,months})),forts:s.sites.filter(d=>d.fort>0).map(d=>[d.id,d.hex,d.owner,s.genesis.sites.find(x=>x.id===d.id)?.owner??null])}));
