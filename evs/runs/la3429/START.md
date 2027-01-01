@@ -43,11 +43,12 @@ Claude played the page from March 3429 for 5 to 12 months as Gondor and as Mordo
 
 ## Played in the page for years, 31 December 2026
 
-Claude played one long war as Gondor and one as Mordor in the page, "Suggest orders for my side" approved each month and battles left to the computer. The Gondor war reached the middle of S.A. 3434, the Mordor war the summer of 3433. There were no page errors and no month that could not be ended. Each month took about two presses of Continue and on average 20 to 30 seconds of waiting, up to 80 at worst, with six wars running on the same four-core machine.
+Claude played one long war as Gondor and one as Mordor in the page, "Suggest orders for my side" approved each month and battles left to the computer. The Gondor war reached the summer of S.A. 3436. In the Mordor war the west took Barad-dûr in December 3434 and the ending came up in June 3435, six years before canon's. There were no page errors and no month that could not be ended. Each month took about two presses of Continue. Waiting for a month grew from a few seconds to half a minute or more by 3435, with other wars running on the same four-core machine; since then two late months take 72 seconds instead of 112.
 
 **Fixed**
 - A garrison that came out of a besieged fortress the month after a battle there was taken for the old battle, and the month never ended (PR 248, every start).
 - Intelligence listed enemies in a narrow table with internal codes; it now tells of each army in plain sentences. A war is named after those it began with (PR 251, every start).
+- The ending's table of years left out the fall of Barad-dûr when a richer town fell in the same year.
 - Barad-dûr stood 190 miles too far east, at its place in the 1693 data. The map's own mark is beside Mount Doom, and since opening la3429-v3 the Dark Tower stands there. Older campaigns keep the old place.
 - Mordor's suggested orders left Minas Ithil alone and sent its armies to an ally's war at Tharbad, 900 miles away, because Gondor's land yields 2.7 times what Mordor's does. A realm now also dares to attack one that raises no more soldiers than it does, and a strong enemy next door comes before a shared war far away.
 
