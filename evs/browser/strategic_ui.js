@@ -475,6 +475,8 @@ const concerned=(at,hex,ids)=>new Set(at.state.groups.filter(g=>ids.includes(g.i
 const lostTowns=(a,b,theirs)=>{const now=new Map(b.sites.map(d=>[d.id,d.owner]));return a.sites.filter(d=>d.owner&&!theirs(d.owner)&&now.get(d.id)!==d.owner).map(d=>d.id)};
 // Wars the others' new orders have just brought to a side played by hand: that too is told at once, before anyone marches.
 const newWars=(a,b,theirs)=>{const at=(s,x,y)=>s.relations.some(r=>r.kind==="hostile"&&(r.a===x&&r.b===y||r.a===y&&r.b===x));return b.relations.filter(r=>r.kind==="hostile"&&!at(a,r.a,r.b)&&(!theirs(r.a)||!theirs(r.b))).map(r=>theirs(r.a)?[r.a,r.b]:[r.b,r.a])};
+// A new enemy too far off to reach anyone for weeks, whose food was not being used, can wait for the next report.
+const nearWar=s=>([foe,mine])=>s.permissions.some(p=>p.actor===mine&&p.owner===foe&&p.supply)||[...s.sites,...s.groups].some(x=>x.owner===foe&&x.hex&&[...s.sites,...s.groups].some(y=>y.owner===mine&&y.hex&&root.EVSCommand.distance(x.hex,y.hex)<=NEWS_HEXES));
 // What stops the campaign at a month's end: an ending of the war, or something new the other sides want to do.
 // Orders that nobody has marched on for a season count as none: the army waits for something that may never come.
 function standing(from){
@@ -483,14 +485,16 @@ function standing(from){
   return {kind:"limit",still:IDLE_MONTHS,text:"None of your armies has marched for "+IDLE_MONTHS+" months."}};
 }
 function watching(at,from=null,left=null){const all=[root.EVSEnding?.watcher(at),root.EVSSuggest?.watcher(at,{army:model.armyName,place:model.placeName},left),from===null?null:standing(from)].filter(Boolean);return all.length?(cur,met)=>{for(const f of all){const e=f(cur,met);if(e)return e}return null}:null}
+// The suggestions the player asked for have nothing new for the player's own side.
+const content=at=>{const own=suggest?.advised()??[];return own.length>0&&!root.EVSSuggest.list(at,{army:model.armyName,place:model.placeName},{of:own}).some(x=>x.kind!=="hold")};
 // The armies the player was last told are running short, this month: pressing Continue again goes on with them.
 let warned={turn:-1,ids:new Set()};
 function continueCampaign(chain=null){perform(()=>{
  if(!w||trial||busy)throw Error("Confirm or cancel the plan below the map first.");
  const auto=askless(),began=w,first=chain?.from??w,longest=chain?.longest??span(),carry=chain?.carry??null;let asked=chain?.asked??[],left=null;
  if(auto&&!carry){const t=theirOrders(w,chain?.near);asked=chain?.near?[...new Set([...asked,...t.forYou])]:t.forYou;hear(t.forYou,w.state.turn);left=t.open;if(t.rows.length){const done=root.EVSSuggest.approveAll(w,t.names,t.rows);w=done.next;if(done.approved<t.rows.length)left=null}}
- const at=w;w=began;const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120;const gone=lostTowns(began.state,at.state,suggesting()),foes=auto?newWars(began.state,at.state,suggesting()):[];
- let stopFor=chain?.pause??null;let r=gone.length||foes.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:gone.length?{kind:"loss",sites:gone,foes,text:"A settlement was lost."}:{kind:"war",foes,text:"A new war has begun."}}:P.run(at,{budget,maxMonths:el("advance-span")?.value==="1"?1:longest-(chain?.months??0),idleMonth:true,watchFood:true,told:id=>warned.turn===began.state.turn&&warned.ids.has(id),others:suggesting(),ignoreHome:askless(),pause:chain?.pause??(stopFor=watching(at,auto?first.state.turn:null,left)),restAfter:canRest()?REST_MS:null,carry});
+ const at=w;w=began;const P=root.EVSPlay,budget=Number(el("preview-budget")?.value)===1000?1000:120;const gone=lostTowns(began.state,at.state,suggesting()),foes=auto?newWars(began.state,at.state,suggesting()).filter(nearWar(at.state)):[];
+ let stopFor=chain?.pause??null;let r=gone.length||foes.length?{next:at,months:0,commands:0,monthly:[],contact:null,from:P.date(at.state,at.state.turn),to:P.date(at.state,at.state.turn),event:gone.length?{kind:"loss",sites:gone,foes,text:"A settlement was lost."}:{kind:"war",foes,text:"A new war has begun."}}:P.run(at,{budget,maxMonths:el("advance-span")?.value==="1"?1:longest-(chain?.months??0),idleMonth:true,watchFood:true,told:id=>warned.turn===began.state.turn&&warned.ids.has(id),others:suggesting(),ignoreHome:askless(),settled:askless()?content:null,warned:warned.turn===began.state.turn,pause:chain?.pause??(stopFor=watching(at,auto?first.state.turn:null,left)),restAfter:canRest()?REST_MS:null,carry});
  if(chain)r={...r,from:chain.start,months:chain.months+r.months,monthly:[...chain.monthly,...r.monthly]};
  // Each estimated fight has its own step back: Undo returns to the two armies facing each other.
  const met=r.contact,settled=smallFight(r),caught=!!settled?.caught?.some(f=>!suggesting()(f)),steps=(chain?.steps??0)+(carry?0:1);let begun=!!chain;
@@ -509,7 +513,7 @@ function continueCampaign(chain=null){perform(()=>{
   kind="limit";r={...r,event:still??{...r.event,kind}}}}
  // The pause after an idle season is there to think of something to do. While the suggestions the player asked for have nothing either, it is put off, up to a year.
  if(auto&&kind==="limit"&&!settled&&r.months>=IDLE_MONTHS&&r.months<CHAIN_MONTHS&&steps<CHAIN_STEPS&&el("advance-span")?.value!=="1"&&typeof root.setTimeout==="function"){
-  const own=suggest?.advised()??[];if(own.length&&!root.EVSSuggest.list(r.next,{army:model.armyName,place:model.placeName},{of:own}).some(x=>x.kind!=="hold")){going("It is "+r.to+". There is nothing to suggest for your side yet, so the campaign goes on.",{longest:Math.max(longest,Math.min(CHAIN_MONTHS,r.months+1))});return}}
+  if(content(r.next)){going("It is "+r.to+". There is nothing to suggest for your side yet, so the campaign goes on.",{longest:Math.max(longest,Math.min(CHAIN_MONTHS,r.months+1))});return}}
  if(kind==="shortage"){const t=r.next.state.turn;warned={turn:t,ids:new Set([...(warned.turn===t?warned.ids:[]),...r.event.ids])}}
  report=null;const show=()=>{if(kind==="suggestion"){selection=null;map.setSelection(null)}if(kind==="shortage")setWorkspace("command","logistics");else if(["siege","lastfood"].includes(kind))setWorkspace("battles","battle");else if(["spotted","decision","blocker","suggestion"].includes(kind))setWorkspace("command","command")};
  if(changed&&el("preview-turns")?.checked){trial=r.next;pendingContact=r.contact??null;{const log=P.runSummary(w,r);if(root.EVSReport)tray(root.EVSReport.run(w,r,model),named(log));else tray(log)}show();msg("Check what happens, then confirm or cancel.");return}

@@ -23,4 +23,19 @@ t("what only sides nobody plays have spotted does not stop the campaign",()=>{
  const P=root.EVSPlay,x=war(w,"Khazad-dûm","Lórinand"),seen=P.advance(x);assert.ok(seen.spotted.length&&!seen.commands);
  const r=P.run(x,{maxMonths:1,idleMonth:true,others:f=>f!==ME});assert.equal(r.event.kind==="spotted",false);assert.equal(r.months,1);
  assert.equal(P.run(x,{maxMonths:1,idleMonth:true}).event.kind,"spotted")});
+t("a far-off people called in against the player is told in the next report, above the other news",()=>{
+ const G=root.EVSSuggest,x=G.hand(w,G.offered(w).filter(f=>f!==ME),true),e={kind:"diplomacy",action:"negotiate",reason:"test",evidence:"test",a:"Eregion",b:ALLY,request:"join-war",opponent:ME,coercion:false,circumstances:[],method:"direct",dice:null,direct:"agreement",acceptCounteroffer:false,terms:"Join the war",level:0,expires:null,changedCircumstance:""};e.result=D.preview(x.state,e);
+ const text=R.run(x,{next:E.order(x,e),months:2,monthly:[],event:{kind:"limit",text:""},fights:["Rhûn beat Iron Hills."],to:"May S.A. 1694"},null).split("\n");
+ assert.deepEqual(text.slice(1,3),["Khazad-dûm is now at war with Mordor, called in by Eregion.","Rhûn beat Iron Hills."]);assert.equal(text.filter(x=>/Khazad-dûm/.test(x)).length,1)});
+t("an army that has carried out a suggested order does not stop the campaign while nothing more is suggested",()=>{
+ const P=root.EVSPlay,C=root.EVSCommand,x0=root.EVSLogistics.configure(E.open("p02f-v9"),{enabled:true,build:true}),id="p02b-home-27-006",go=suggested=>C.add(x0,{name:"March to Mount Doom",kind:"reinforce",ids:[id],target:{type:"hex",id:"133,14"},radius:0,autoLoad:true,...(suggested?{suggested}:{})});
+ const run=(x,settled)=>P.run(x,{maxMonths:3,idleMonth:true,others:f=>f!==ME,ignoreHome:true,settled}).event.kind;let asked=0;
+ assert.equal(run(go(true),null),"arrival");assert.equal(run(go(true),()=>false),"arrival");
+ assert.notEqual(run(go(true),()=>{asked++;return true}),"arrival");assert.ok(asked);
+ assert.equal(run(go(false),()=>true),"arrival","the player's own order is always answered")});
+t("the end of an agreement names both sides; one replaced by a new agreement is not told",()=>{
+ const deal=(x,more)=>{const e={kind:"diplomacy",reason:"test",evidence:"test",...more};e.result=D.preview(x.state,e);return E.order(x,e)};
+ const x=deal(w,{action:"negotiate",a:ME,b:"Khand",request:"alliance",opponent:null,coercion:false,circumstances:[],method:"direct",dice:null,direct:"agreement",acceptCounteroffer:false,terms:"Alliance",level:0,expires:null,changedCircumstance:""});
+ const agreement=x.state.events.at(-1).id,end=evidence=>R.order(x,deal(x,{action:"end",agreement,breach:false,evidence}));
+ assert.match(end("test"),/The agreement between Mordor and Khand ends\./);assert.doesNotMatch(end("Referee: superseded by a new proposal"),/agreement|undefined/)});
 console.log(n+" new enemy checks passed");
