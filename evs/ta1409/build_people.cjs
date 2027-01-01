@@ -3,6 +3,9 @@
 // of people by hex at its 3429 level (la3429/people.json, middle) and changes only where LEVEL says why. low, middle and
 // high belong together: they are three readings of the same evidence.
 const fs=require("node:fs"),path=require("node:path"),zlib=require("node:zlib"),M=require("../scripts/ta1409_map.cjs"),{sp}=require("../la3429/build_people.cjs");
+// Which of the three columns the game uses where it is not the middle: a choice for Angus, 1 January 2027. The appendices
+// give Angmar a host that overran two kingdoms; its high number is the upper end of the Highlands of 1755.
+const USE={Angmar:"high",Rhudaur:"high"};
 const FILE=path.join(__dirname,"people.json"),KEYS=["low","middle","high"],HEX_KM2=323,WIKI="https://en.wikipedia.org/wiki/";
 const EVIDENCE={
  britain:{mark:"derived",source:WIKI+"Anglo-Saxon_settlement_of_Britain (read directly): 2 to 4 million people in the fourth century, \"possibly declining to 1 million\"",reason:"A realm that broke up into smaller kingdoms and lived with war for centuries, as Arnor did after 861. Its people dwindled (The Lord of the Rings, Appendix A), but no text says by how much. 1 of 4, 1 of 3 and 1 of 2 million are left."},
@@ -26,10 +29,10 @@ function build(){
  for(const l of lines){const hex=l[ix("hex")],r=regions.get(at.get(hex)),o=was.get(hex),k=o.scenarioValues.middle.residents/o.baseline.residents,p=+l[ix("population")],v=+l[ix("value_tgve")];r.base.p+=p;r.base.v+=v;r.p+=p*k;r.v+=v*k;const g=l[ix("source_group")];r.groups[g]=(r.groups[g]??0)+p*k}
  const row=(p,v)=>({residents:Math.round(p),outputTgve:Math.round(v*1000)/1000,monthlySupplyPoints:sp(Math.round(v*1e6)).monthly});
  const out=[...regions.values()].map(r=>{const [why,rule]=LEVEL[r.id]??["carry",share(1,1,1)],km2=r.hexCount*HEX_KM2,k=KEYS.map((_,i)=>rule.times?rule.times[i]:rule.perKm2?rule.perKm2[i]*km2/r.p:Math.min(1,rule.cap[i]*km2/r.p));
-  return {id:r.id,name:r.name,people:r.people,hexCount:r.hexCount,baseline:{residents:Math.round(r.base.p),outputTgve:r.base.v},level3429:Object.fromEntries(Object.entries(r.groups).filter(([,n])=>n>=.5).sort((a,b)=>b[1]-a[1]).map(([g,n])=>[g,Math.round(n)])),scenarioValues:Object.fromEntries(KEYS.map((key,i)=>[key,row(r.p*k[i],r.v*k[i])])),perKm2:Math.round(r.p*k[1]/km2*10)/10,evidence:why,mark:EVIDENCE[why].mark}});
+  return {id:r.id,name:r.name,people:r.people,...(USE[r.people]?{use:USE[r.people]}:{}),hexCount:r.hexCount,baseline:{residents:Math.round(r.base.p),outputTgve:r.base.v},level3429:Object.fromEntries(Object.entries(r.groups).filter(([,n])=>n>=.5).sort((a,b)=>b[1]-a[1]).map(([g,n])=>[g,Math.round(n)])),scenarioValues:Object.fromEntries(KEYS.map((key,i)=>[key,row(r.p*k[i],r.v*k[i])])),perKm2:Math.round(r.p*k[1]/km2*10)/10,evidence:why,mark:EVIDENCE[why].mark}});
  const peoples=Object.keys(data.peoples).map(name=>({people:name,regions:out.filter(r=>r.people===name).map(r=>r.id),scenarioValues:Object.fromEntries(KEYS.map(key=>[key,Object.fromEntries(["residents","outputTgve","monthlySupplyPoints"].map(f=>[f,out.filter(r=>r.people===name).reduce((n,r)=>n+r.scenarioValues[key][f],0)]))]))}));
- return {schema:"TA1409-people-v1",date:"March T.A. 1409",status:"Working figures for a hidden start; the middle column is used. Tolkien gives no populations",evidence:EVIDENCE,peoples,regions:out};
+ return {schema:"TA1409-people-v1",date:"March T.A. 1409",status:"Working figures for a hidden start; the middle column is used, or the one named by 'use'. Tolkien gives no populations",evidence:EVIDENCE,peoples,regions:out};
 }
 const text=()=>JSON.stringify(build(),null,1)+"\n";
-module.exports={build,text,FILE,KEYS};
+module.exports={build,text,FILE,KEYS,USE};
 if(require.main===module){fs.writeFileSync(FILE,text());for(const r of build().regions)console.log(r.id.padEnd(20),r.people.padEnd(24),r.hexCount,KEYS.map(k=>r.scenarioValues[k].residents).join(" "),r.perKm2,r.scenarioValues.middle.monthlySupplyPoints,r.evidence)}

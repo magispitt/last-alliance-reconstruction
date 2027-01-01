@@ -7,7 +7,7 @@ fresh(P.FILE,P.text());fresh(A.SIZES,A.text(A.sizes));fresh(A.FILE,A.text(A.buil
 // People: the regions hold everybody the register has, and low <= middle <= high.
 const people=P.build();assert.ok(Math.abs(sum(people.regions,r=>r.baseline.residents)-53494037)<50);for(const r of people.regions){const [a,b,c]=P.KEYS.map(k=>r.scenarioValues[k].residents);assert.ok(a>0&&a<=b&&b<=c,r.id)}
 // Armies: every army adds up to its size, with a horse for every rider and a price in both games for every troop and hero.
-const start=STARTS.find(x=>x.year===1409),lists=A.build(),refs=R.references(Object.fromEntries(Object.entries(start.books.prices).map(([t,f])=>[t,read(f)]))),x=L.make(JSON.parse(read(start.books.ledger)),refs,lists),size=new Map(A.sizes().peoples.map(r=>[r.people,r.soldiers.middle]));
+const start=STARTS.find(x=>x.year===1409),lists=A.build(),refs=R.references(Object.fromEntries(Object.entries(start.books.prices).map(([t,f])=>[t,read(f)]))),x=L.make(JSON.parse(read(start.books.ledger)),refs,lists),size=new Map(A.sizes().peoples.map(r=>[r.people,r.soldiers[r.use??"middle"]]));
 const cohorts=U.partition(x.ledger,{baseline:"ready",assumption:"Check",grades:"one-grade-2026-12-23"}),mounted=c=>/[HLC][CA]$/.test(c.code??"");
 for(const {faction:name} of x.ledger.factions){const mine=cohorts.filter(c=>c.faction===name),men=sum(mine.filter(c=>c.domain==="personnel"),c=>c.quantity),want=size.get(name),e=lists.peoples.find(p=>p.people===name);assert.ok(["source","derived","guess"].includes(e.mark)&&e.reason,name);
  if(e.troops)assert.equal(men,want,name);else if(want)assert.ok(Math.abs(men-want)<=want*.01,name+": "+men+" for "+want);

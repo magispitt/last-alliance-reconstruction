@@ -42,21 +42,21 @@
    "owner": "Angmar",
    "hex": "103,-28",
    "fort": 0,
-   "production": 257514
+   "production": 515029
   },
   {
    "id": "ar-88,-24",
    "owner": "Angmar",
    "hex": "88,-24",
    "fort": 0,
-   "production": 452459
+   "production": 904919
   },
   {
    "id": "ar-98,-21",
    "owner": "Angmar",
    "hex": "98,-21",
    "fort": 0,
-   "production": 20167
+   "production": 40334
   },
   {
    "id": "carn-dum",
@@ -64,8 +64,8 @@
    "owner": "Angmar",
    "hex": "73,-23",
    "fort": 1,
-   "production": 77981,
-   "capacity": 798480
+   "production": 155963,
+   "capacity": 1593360
   },
   {
    "id": "gundabad",
@@ -73,8 +73,8 @@
    "owner": "Angmar",
    "hex": "98,-29",
    "fort": 1,
-   "production": 800767,
-   "capacity": 2455920
+   "production": 1601534,
+   "capacity": 4911840
   },
   {
    "id": "amon-sul",
@@ -829,7 +829,7 @@
    "owner": "Rhudaur",
    "hex": "80,-7",
    "fort": 0,
-   "production": 1027358
+   "production": 2054717
   },
   {
    "id": "rhudaur-towers",
@@ -837,8 +837,8 @@
    "owner": "Rhudaur",
    "hex": "84,-2",
    "fort": 1,
-   "production": 521108,
-   "capacity": 616388
+   "production": 1042216,
+   "capacity": 1232776
   },
   {
    "id": "home-37",
@@ -1617,13 +1617,13 @@
    "owner": "Rhudaur",
    "hex": "80,-7",
    "troops": {
-    "husc": 197,
-    "huscshield": 82,
-    "huscbow": 140,
-    "milbow": 781,
-    "mil": 1730,
-    "rider": 56,
-    "out": 11
+    "husc": 395,
+    "huscshield": 165,
+    "huscbow": 279,
+    "milbow": 1562,
+    "mil": 3459,
+    "rider": 111,
+    "out": 23
    }
   },
   {
@@ -1631,13 +1631,13 @@
    "owner": "Rhudaur",
    "hex": "84,-2",
    "troops": {
-    "husc": 100,
-    "huscshield": 42,
-    "huscbow": 71,
-    "milbow": 396,
-    "mil": 877,
-    "rider": 28,
-    "out": 6
+    "husc": 200,
+    "huscshield": 83,
+    "huscbow": 142,
+    "milbow": 792,
+    "mil": 1755,
+    "rider": 57,
+    "out": 11
    }
   },
   {
@@ -1645,19 +1645,44 @@
    "owner": "Angmar",
    "hex": "98,-29",
    "troops": {
-    "gob": 1520,
+    "gob": 1521,
     "gobbow": 1329,
     "gobbase": 694,
     "prowler": 50,
-    "blackshield": 190,
+    "blackshield": 191,
     "warg": 61,
-    "wargbase": 82,
+    "wargbase": 81,
     "wargbow": 61,
-    "husc": 143,
+    "husc": 144,
     "huscshield": 60,
     "huscbow": 102,
     "milbow": 569,
     "mil": 1260,
+    "rider": 41,
+    "out": 8,
+    "siege": 14,
+    "cat": 3,
+    "ram": 1
+   }
+  },
+  {
+   "id": "gundabad-2",
+   "owner": "Angmar",
+   "hex": "98,-29",
+   "troops": {
+    "gob": 1520,
+    "gobbow": 1328,
+    "gobbase": 694,
+    "prowler": 49,
+    "blackshield": 190,
+    "warg": 61,
+    "wargbase": 81,
+    "wargbow": 61,
+    "husc": 144,
+    "huscshield": 60,
+    "huscbow": 102,
+    "milbow": 568,
+    "mil": 1259,
     "rider": 41,
     "out": 8,
     "siege": 14,
@@ -1669,23 +1694,23 @@
    "owner": "Angmar",
    "hex": "88,-24",
    "troops": {
-    "gob": 1664,
-    "gobbow": 1454,
-    "gobbase": 760,
-    "prowler": 54,
-    "blackshield": 208,
-    "warg": 67,
-    "wargbase": 89,
-    "wargbow": 67,
-    "husc": 158,
-    "huscshield": 66,
-    "huscbow": 112,
-    "milbow": 623,
-    "mil": 1378,
-    "rider": 45,
-    "out": 9,
-    "siege": 16,
-    "cat": 3,
+    "gob": 2218,
+    "gobbow": 1939,
+    "gobbase": 1013,
+    "prowler": 73,
+    "blackshield": 278,
+    "warg": 89,
+    "wargbase": 119,
+    "wargbow": 89,
+    "husc": 210,
+    "huscshield": 88,
+    "huscbow": 149,
+    "milbow": 830,
+    "mil": 1838,
+    "rider": 59,
+    "out": 12,
+    "siege": 21,
+    "cat": 4,
     "ram": 1
    }
   },
@@ -1694,22 +1719,47 @@
    "owner": "Angmar",
    "hex": "88,-24",
    "troops": {
-    "gob": 1663,
-    "gobbow": 1454,
-    "gobbase": 759,
-    "prowler": 54,
-    "blackshield": 208,
-    "warg": 66,
-    "wargbase": 89,
-    "wargbow": 66,
-    "husc": 157,
-    "huscshield": 65,
-    "huscbow": 111,
-    "milbow": 622,
-    "mil": 1378,
-    "rider": 44,
-    "out": 9,
-    "siege": 15,
+    "gob": 2218,
+    "gobbow": 1939,
+    "gobbase": 1013,
+    "prowler": 72,
+    "blackshield": 278,
+    "warg": 89,
+    "wargbase": 119,
+    "wargbow": 89,
+    "husc": 210,
+    "huscshield": 87,
+    "huscbow": 149,
+    "milbow": 830,
+    "mil": 1838,
+    "rider": 59,
+    "out": 12,
+    "siege": 20,
+    "cat": 4,
+    "ram": 1
+   }
+  },
+  {
+   "id": "ar-88,-24-3",
+   "owner": "Angmar",
+   "hex": "88,-24",
+   "troops": {
+    "gob": 2217,
+    "gobbow": 1939,
+    "gobbase": 1012,
+    "prowler": 72,
+    "blackshield": 277,
+    "warg": 89,
+    "wargbase": 118,
+    "wargbow": 89,
+    "husc": 209,
+    "huscshield": 87,
+    "huscbow": 148,
+    "milbow": 829,
+    "mil": 1837,
+    "rider": 59,
+    "out": 12,
+    "siege": 20,
     "cat": 3
    }
   },
@@ -1718,22 +1768,22 @@
    "owner": "Angmar",
    "hex": "103,-28",
    "troops": {
-    "gob": 489,
-    "gobbow": 427,
-    "gobbase": 223,
-    "prowler": 16,
-    "blackshield": 61,
-    "warg": 20,
-    "wargbase": 26,
-    "wargbow": 20,
-    "husc": 46,
-    "huscshield": 19,
-    "huscbow": 33,
-    "milbow": 183,
-    "mil": 405,
-    "rider": 13,
-    "out": 2,
-    "siege": 4,
+    "gob": 978,
+    "gobbow": 855,
+    "gobbase": 446,
+    "prowler": 32,
+    "blackshield": 122,
+    "warg": 39,
+    "wargbase": 52,
+    "wargbow": 39,
+    "husc": 93,
+    "huscshield": 38,
+    "huscbow": 65,
+    "milbow": 366,
+    "mil": 810,
+    "rider": 26,
+    "out": 5,
+    "siege": 9,
     "cat": 1
    }
   },
@@ -1742,23 +1792,23 @@
    "owner": "Angmar",
    "hex": "73,-23",
    "troops": {
-    "gob": 493,
-    "gobbow": 431,
-    "gobbase": 225,
-    "prowler": 16,
-    "blackshield": 62,
-    "warg": 20,
-    "wargbase": 26,
-    "wargbow": 20,
-    "husc": 47,
-    "huscshield": 19,
-    "huscbow": 33,
-    "milbow": 184,
-    "mil": 408,
-    "rider": 13,
-    "out": 3,
-    "siege": 5,
-    "cat": 1,
+    "gob": 986,
+    "gobbow": 862,
+    "gobbase": 450,
+    "prowler": 32,
+    "blackshield": 123,
+    "warg": 40,
+    "wargbase": 53,
+    "wargbow": 40,
+    "husc": 93,
+    "huscshield": 39,
+    "huscbow": 66,
+    "milbow": 369,
+    "mil": 817,
+    "rider": 26,
+    "out": 5,
+    "siege": 9,
+    "cat": 2,
     "named:The Witch-king of Angmar": 1
    }
   },
@@ -1767,20 +1817,22 @@
    "owner": "Angmar",
    "hex": "98,-21",
    "troops": {
-    "gob": 38,
-    "gobbow": 34,
-    "gobbase": 18,
-    "prowler": 1,
-    "blackshield": 5,
-    "warg": 1,
-    "wargbase": 2,
-    "wargbow": 1,
-    "husc": 4,
-    "huscshield": 2,
-    "huscbow": 2,
-    "milbow": 14,
-    "mil": 32,
-    "rider": 1
+    "gob": 76,
+    "gobbow": 67,
+    "gobbase": 35,
+    "prowler": 2,
+    "blackshield": 10,
+    "warg": 3,
+    "wargbase": 4,
+    "wargbow": 3,
+    "husc": 7,
+    "huscshield": 3,
+    "huscbow": 5,
+    "milbow": 29,
+    "mil": 64,
+    "rider": 2,
+    "out": 1,
+    "siege": 1
    }
   },
   {
@@ -3532,6 +3584,6 @@
     "why": "As in 3429"
    }
   ],
-  "placement": "By the food of each town's land, as in 1693 (derived). Amon Sûl holds 3,000 instead of the 480 its share gives: a guess, for the frontier the two kingdoms \"held in force\"; its land feeds 5,000. The great host of 1409 already stands on the side of Arnor: 13,500 on the western slopes of the mountains and 2,000 at Carn Dûm, about what their land feeds, instead of 7,869 there and two thirds at Gundabad and beyond (a guess; Appendix B: \"The Witch-king of Angmar invades Arnor\"). The king of Arthedain is at Amon Sûl because he was slain there in 1409"
+  "placement": "By the food of each town's land, as in 1693 (derived). Amon Sûl holds 3,000 instead of the 480 its share gives: a guess, for the frontier the two kingdoms \"held in force\"; its land feeds 5,000. The great host of 1409 already stands on the side of Arnor: 27,000 on the western slopes of the mountains and 4,000 at Carn Dûm, about what their land feeds, where shares by food leave two thirds at Gundabad and beyond (a guess; Appendix B: \"The Witch-king of Angmar invades Arnor\"). The king of Arthedain is at Amon Sûl because he was slain there in 1409"
  }
 }

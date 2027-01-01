@@ -1,7 +1,7 @@
 {
  "schema": "TA1409-people-v1",
  "date": "March T.A. 1409",
- "status": "Working figures for a hidden start; the middle column is used. Tolkien gives no populations",
+ "status": "Working figures for a hidden start; the middle column is used, or the one named by 'use'. Tolkien gives no populations",
  "evidence": {
   "britain": {
    "mark": "derived",
@@ -905,6 +905,7 @@
    "id": "rhudaur",
    "name": "Rhudaur",
    "people": "Rhudaur",
+   "use": "high",
    "hexCount": 513,
    "baseline": {
     "residents": 710172,
@@ -975,6 +976,7 @@
    "id": "angmar",
    "name": "Angmar west of the mountains",
    "people": "Angmar",
+   "use": "high",
    "hexCount": 167,
    "baseline": {
     "residents": 92982,
@@ -1009,6 +1011,7 @@
    "id": "angmar-mountains",
    "name": "The northern Misty Mountains and Gundabad",
    "people": "Angmar",
+   "use": "high",
    "hexCount": 222,
    "baseline": {
     "residents": 124645,
@@ -1044,6 +1047,7 @@
    "id": "angmar-east",
    "name": "The upper Vales of Anduin",
    "people": "Angmar",
+   "use": "high",
    "hexCount": 83,
    "baseline": {
     "residents": 167646,

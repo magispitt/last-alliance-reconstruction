@@ -1,6 +1,6 @@
 {
  "schema": "TA1409-armies-v1",
- "status": "The middle army sizes; heroes and engine crews are inside them",
+ "status": "The army sizes in use; heroes and engine crews are inside them",
  "notCommitted": "Forodwaith sends no army, as in 1693. Fangorn has no soldiers. The Hobbits of Bree and the Angle are counted among the people of Arthedain and Rhudaur",
  "peoples": [
   {
@@ -127,13 +127,13 @@
   {
    "people": "Rhudaur",
    "troops": {
-    "husc": 297,
-    "huscshield": 124,
-    "huscbow": 211,
-    "milbow": 1177,
-    "mil": 2607,
-    "rider": 84,
-    "out": 17
+    "husc": 595,
+    "huscshield": 248,
+    "huscbow": 421,
+    "milbow": 2354,
+    "mil": 5214,
+    "rider": 168,
+    "out": 34
    },
    "mark": "guess",
    "reason": "Hill-men, in the 1693 mix of the Men of Eriador"
@@ -141,26 +141,26 @@
   {
    "people": "Angmar",
    "troops": {
-    "gob": 5867,
-    "gobbow": 5129,
-    "gobbase": 2679,
-    "prowler": 191,
-    "blackshield": 734,
-    "warg": 235,
-    "wargbase": 314,
-    "wargbow": 235,
-    "husc": 555,
-    "huscshield": 231,
-    "huscbow": 393,
-    "milbow": 2195,
-    "mil": 4861,
-    "rider": 157,
-    "out": 31
+    "gob": 11734,
+    "gobbow": 10258,
+    "gobbase": 5357,
+    "prowler": 382,
+    "blackshield": 1469,
+    "warg": 471,
+    "wargbase": 627,
+    "wargbow": 471,
+    "husc": 1110,
+    "huscshield": 462,
+    "huscbow": 786,
+    "milbow": 4390,
+    "mil": 9723,
+    "rider": 313,
+    "out": 63
    },
    "engines": {
-    "siege": 54,
-    "cat": 10,
-    "ram": 1
+    "siege": 108,
+    "cat": 19,
+    "ram": 3
    },
    "heroes": [
     {

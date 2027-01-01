@@ -1,6 +1,6 @@
 {
  "schema": "TA1409-army-sizes-v1",
- "status": "The middle column is used. Tolkien gives no army sizes for this war",
+ "status": "The middle column is used, or the one named by 'use'. Tolkien gives no army sizes for this war",
  "shares": {
   "men": 0.0081,
   "elves": 0.058,
@@ -34,6 +34,7 @@
     "middle": 4517,
     "high": 9034
    },
+   "use": "high",
    "mark": "derived",
    "reason": "0.81% of the Men on its land, as in both older wars"
   },
@@ -114,6 +115,7 @@
     "middle": 24381,
     "high": 48763
    },
+   "use": "high",
    "of": {
     "men": {
      "low": 4984,

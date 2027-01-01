@@ -41,7 +41,7 @@ function ground(war=WAR){
  for(const [q,r,,t,shown] of map.cells){const id=q+","+r,x=of.get(id),terrain=map.terrains[t]==="review"?map.terrains[shown]:map.terrains[t];if(x)cells.set(id,{id,q,r,owner:x.holder,region:x.region,terrain,cost:COST[terrain]??null,p:0,v:0})}
  for(const c of cells.values())c.near=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]].map(([a,b])=>cells.get((c.q+a)+","+(c.r+b))).filter(n=>n&&n.owner===c.owner&&n.cost&&c.cost&&!shut.has(c.id+"|"+n.id));
  // Each hex keeps its share of its region's output, at the region's level in that year.
- const people=war.people(),level=new Map(people.regions.map(r=>[r.id,r.scenarioValues.middle.outputTgve/r.baseline.outputTgve])),lines=zlib.gunzipSync(fs.readFileSync(path.join(__dirname,"../runs/p01r/reconciled/cohort-hex-register.csv.gz"))).toString("utf8").trimEnd().split("\n").map(l=>JSON.parse("["+l.trim()+"]")),head=lines.shift();
+ const people=war.people(),level=new Map(people.regions.map(r=>[r.id,r.scenarioValues[r.use??"middle"].outputTgve/r.baseline.outputTgve])),lines=zlib.gunzipSync(fs.readFileSync(path.join(__dirname,"../runs/p01r/reconciled/cohort-hex-register.csv.gz"))).toString("utf8").trimEnd().split("\n").map(l=>JSON.parse("["+l.trim()+"]")),head=lines.shift();
  for(const l of lines){const c=cells.get(l[head.indexOf("hex")]);c.v+=+l[head.indexOf("value_tgve")]*level.get(c.region)}
  return {cells,people};
 }

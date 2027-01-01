@@ -35,16 +35,16 @@ Script `scripts/ta1409_map.cjs`, data `reference/ta1409_political_map.json`, 44 
 | Land | Change from 3429 | Why |
 |---|---|---|
 | Arthedain, Cardolan | A third left (a quarter to a half) | Their people dwindled (source), by how much is not told. Roman Britain fell from 2 to 4 million to perhaps 1 (derived) |
-| Rhudaur, Angmar | 3.7 people a km² (2.1 to 7.3) | The Scottish Highlands in 1755 and 1801: poor hill land that still raised armies (derived) |
+| Rhudaur, Angmar | 7.3 people a km² (2.1 to 7.3) | The Scottish Highlands in 1755 and 1801: poor hill land that still raised armies (derived) |
 | Gondor | Level (0.59 to 1.49 times) | Near its height; the figure is already a full medieval population (derived) |
 | Lands called empty | 0.5 to 2.1 a km² | Iceland, Norway about 1300, Durness (derived) |
 | The rest | Unchanged | No text gives a reason (guess) |
 
-Arthedain has 1,509,000 people, Cardolan 902,000, Rhudaur 608,000, Angmar 559,000, Lindon 1,365,000, Gondor 15,496,000.
+Arthedain has 1,509,000 people, Cardolan 902,000, Rhudaur 1,215,000, Angmar 1,118,000, Lindon 1,365,000, Gondor 15,496,000.
 
 ## Army sizes
 
-`ta1409/army_sizes.json`; the middle is used. These are the most a people could send, as in the other wars. **No text gives any number for this war.**
+`ta1409/army_sizes.json`. The bold number is used: the middle, except for Angmar and Rhudaur. These are the most a people could send, as in the other wars. **No text gives any number for this war.**
 
 | People | Low | Middle | High | Mark |
 |---|---:|---:|---:|---|
@@ -53,8 +53,8 @@ Arthedain has 1,509,000 people, Cardolan 902,000, Rhudaur 608,000, Angmar 559,00
 | Lindon | 14,950 | **29,899** | 44,849 | guess: a third of 3429 |
 | Imladris | 1,255 | **2,510** | 3,765 | guess: a third of 3429 |
 | Lórinand | 8,896 | **13,345** | 26,689 | source: more than half its army fell in 3434 |
-| Angmar | 14,087 | **24,381** | 48,763 | guess: 4.36% of its people, the Habsburg military frontier, as for Orcs in the other wars; 8,626 Men and 15,755 Orcs |
-| Rhudaur | 2,610 | **4,517** | 9,034 | derived: 0.81% |
+| Angmar | 14,087 | 24,381 | **48,763** | guess: 4.36% of its people, the Habsburg military frontier, as for Orcs in the other wars; 17,253 Men and 31,510 Orcs |
+| Rhudaur | 2,610 | 4,517 | **9,034** | derived: 0.81% |
 | Mountain Orcs | 8,383 | **8,383** | 8,383 | derived, as in 1693 |
 | Dol Guldur | 2,871 | **5,915** | 12,535 | guess |
 | Gondor | 69,329 | **117,410** | 175,216 | derived: 0.81%, with Umbar and the mountain valleys |
@@ -62,9 +62,11 @@ Arthedain has 1,509,000 people, Cardolan 902,000, Rhudaur 608,000, Angmar 559,00
 
 Of the rest: Rhûn 186,344, Khand 119,908, Harad 99,154, Dorwinion 25,484 and the Dwarves are as in 1693; Dunlendings 8,586, Drúedain 5,962, Northmen of Rhovanion 5,335, Vales of Anduin 3,095, Núrn 1,986, Eryn Vorn 1,452.
 
-On the first day the two kingdoms have 18,713 soldiers against 28,898 of Angmar and Rhudaur. With everybody each side can call in, it is 64,467 against 43,196.
+On the first day the two kingdoms have 18,713 soldiers against 57,797 of Angmar and Rhudaur. With everybody each side can call in, it is 64,467 against 72,095.
 
-**The weakest numbers**, in order: Angmar (the whole army rests on one density and one share), Lindon (no text tells its losses), Dol Guldur. Angmar at its high number would have 48,763.
+**Why the high number for Angmar.** It is the upper end of the Highlands of 1755 (19 people a square mile), so still inside the evidence. The appendices give Angmar a great host that broke two kingdoms at once in 1409, and at the middle number it has hardly more men than they have with Lindon's first army. The choice was made from the texts, after the middle number had been tried (see Test wars).
+
+**The weakest numbers**, in order: Angmar (the whole army rests on one density and one share), Lindon (no text tells its losses), Dol Guldur. Angmar's range is the widest of all: 14,087 to 48,763.
 
 Make-up: Arthedain, Cardolan and Gondor have the legion shares of 3429. Angmar has mountain Orcs with wolf-riders and Hill-men; its trolls are left out because the plain army lists cannot hold them yet. The Witch-king costs 200 points in War of the Ring (rulebook 2009, p. 163, 125 and 75); his Strategy Battle Game price, 70, is from memory and has to be checked.
 
@@ -74,7 +76,9 @@ Make-up: Arthedain, Cardolan and Gondor have the legion shares of 3429. Angmar h
 - **Allied, to be called in:** Lindon to both kingdoms, Imladris to Arthedain and Lindon, Lórinand to Imladris. On the other side Angmar, Rhudaur, the Mountain Orcs and Dol Guldur are all allied.
 - **Gondor** is neutral and cool towards both kingdoms (-1, Unfriendly). Appendix A: the two realms took counsel together again only about 1940, "after long silence and estrangement". Without this Gondor offered them an alliance within ten months in three of three test wars.
 - **Elsewhere:** the Dwarves of Khazad-dûm, the Grey Mountains and the Iron Hills are at war with the Mountain Orcs; Gondor is allied with Rhovanion and Near Harad.
-- King Arveleg stands at Amon Sûl with 3,000 men (guess), Araphor at Fornost, the Witch-king at Carn Dûm. All 163 armies are fed by their own land.
+- King Arveleg stands at Amon Sûl with 3,000 men (guess), Araphor at Fornost, the Witch-king at Carn Dûm.
+- Angmar's host stands on Arnor's side of the mountains: 27,000 on the western slopes and 4,000 at Carn Dûm, what their land feeds (guess). Shared out by food alone, two thirds would stand at Gundabad and beyond, and they marched east against the Dwarves of the Grey Mountains in test wars instead of against Arnor.
+- All 165 armies are fed by their own land.
 
 ## How the war can end
 
