@@ -35,4 +35,15 @@ t("armies left standing in a fortress that has changed hands besiege it, also af
  let w=E.order(start,{kind:"relation",a:"Rhûn",b:"Gondor",relation:"hostile",evidence:"first months"});w={...w,state:{...w.state,groups:w.state.groups.map(g=>ids.includes(g.id)?{...g,hex:fort.hex}:g.hex===fort.hex?{...g,hex:away}:g)}};
  w=root.EVSCommand.setAdvice(G.hand(w,["Rhûn"],true),a=>{a.skipped=[...a.skipped,{key:P.droppedKey("Rhûn",fort.hex),turn:0,until:2}]});const month=w=>P.run(w,{idleMonth:true,allowShort:true,maxMonths:1,others:()=>true}),stuck=month(w);assert.equal(stuck.event.walls,true);
  const siege=G.list(stuck.next,names).find(x=>x.kind==="take");assert.ok(siege,"the siege is suggested");const on=month(G.approve(stuck.next,siege,names).next);assert.ok(!on.event.walls,on.event.text)});
+t("Mordor goes for Gondor next door, though Gondor's land is far richer and an ally of Mordor fights only Arnor",()=>{
+ const names={army:model.armyName,place:h=>h},rel=(w,a,b,relation="hostile")=>E.order(w,{kind:"relation",a,b,relation,evidence:"first months"}),open=rel(E.order(L.configure(E.open(E.module("./starts.cjs").STARTS[1].openings[0].id),{enabled:true,build:true}),{kind:"supply-trains",policy:"supply-trains-2026-12-20",rangeKm:100,lossPermillePer100km:100,haulage:true,enemyLand:true,evidence:"first months"}),"Umbar","Arnor");
+ const goal=w=>G.list(G.hand(w,["Mordor"],true),names).find(x=>x.kind==="gather"),of=(w,x)=>w.state.sites.find(d=>d.hex===x.goal)?.owner;
+ assert.equal(of(open,goal(open)),"Gondor");assert.equal(goal(open).goal,"126,21");assert.equal(G.sharedAim(open,"Mordor",names),null,"the shared war against Arnor waits");
+ // Once an ally fights Gondor too, both aim there.
+ const both=rel(open,"Rhûn","Gondor");assert.equal(both.state.sites.find(d=>d.hex===G.sharedAim(both,"Mordor",names).hex).owner,"Gondor")});
+t("Mordor's armies near Gondor do not go back east to meet an ally whose force gathers far behind them",()=>{
+ const names={army:model.armyName,place:h=>h},s=start.state,ids=s.groups.filter(g=>g.owner==="Rhûn").slice(0,6).map(g=>g.id),camp="151,4",goal="126,21";
+ let w=E.order(start,{kind:"relation",a:"Rhûn",b:"Gondor",relation:"hostile",evidence:"first months"});w={...w,state:{...w.state,groups:w.state.groups.map(g=>ids.includes(g.id)?{...g,hex:"156,-4"}:g)}};
+ w=root.EVSCommand.add(w,{name:"Gather for "+goal+" at "+camp,kind:"reinforce",ids,target:{type:"hex",id:camp},radius:0,autoLoad:true});
+ const x=G.list(G.hand(w,["Mordor"],true),names).find(x=>x.kind==="gather"&&x.to===camp);const far=id=>root.EVSCommand.distance(s.groups.find(g=>g.id===id).hex,goal);assert.ok(x.ids.length,"those who stand in the east join it");for(const id of x.ids)assert.ok(far(id)>=root.EVSCommand.distance(camp,goal)-8,id)});
 console.log("PASS first months of 3429: "+n+" checks");

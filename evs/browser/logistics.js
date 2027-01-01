@@ -131,6 +131,15 @@ const room=d=>d.capacity-d.stock,through=d=>Math.max(room(d),d.stock);
 function chainCapacity(s,z,chain,available){let q=available,counts=new Map();for(let k=0;k<chain.length;k++){let l=chain[k],target=z.byId.get(l.to);q=Math.min(q,k<chain.length-1?through(target):room(target));for(let i=1;i<l.path.length;i++){let e=edge(l.path[i-1],l.path[i]);counts.set(e,(counts.get(e)??0)+1)}}
  for(let [k,count] of counts)q=Math.min(q,Math.floor((s.rules.edgeFreight-(s.freight[k]??0))/count));return Math.max(0,q)
 }
+// Every depot from which at least one unit of food could come to this one, by way of any others. Most searches for a chain
+// end with nothing, once for each of four sizes of load: where no donor is among these, there is nothing to search for.
+const linkedTo=new WeakMap();
+function linked(s,z,target){
+ let memo=linkedTo.get(s);if(!memo)linkedTo.set(s,memo=new Map());let found=memo.get(target);if(found)return found;
+ found=new Set([target]);for(const id of found){const d=z.byId.get(id),trees=new Map();
+  for(const a of nearbySites(s,z,d)){if(found.has(a.id)||through(a)<1||!z.friendly(a.owner,d.owner)||!z.clear(a.owner,d.hex)||!z.clear(a.owner,a.hex)||C.distance(a.hex,d.hex)>s.rules.freightRange)continue;
+   let t=trees.get(a.owner);if(!t)trees.set(a.owner,t=bfs(s,z,a.owner,d.hex,1));if(a.hex!==d.hex&&t.hops.has(a.hex))found.add(a.id)}}
+ memo.set(target,found);return found}
 // Find a directed, stocked, legally connected chain. A relay has to exist and have
 // enough free storage; every leg gets the source owner's actual permissions.
 function findChain(w,target,allowed,quantity,except=null,sourceId=null,urgent=false){
@@ -139,6 +148,7 @@ function findChain(w,target,allowed,quantity,except=null,sourceId=null,urgent=fa
    let q=donorStock(w,z,d,except,urgent);if(q>0)donors.set(d.id,q);
  }
  if(!donors.size)return null;
+ const near=linked(s,z,target);if(![...donors.keys()].some(id=>near.has(id)))return null;
  let top=Math.min(quantity,dest.capacity-dest.stock,s.rules.edgeFreight,Math.max(...donors.values())),levels=[top,Math.floor(top/2),Math.floor(top/8),1].filter((n,i,a)=>n>0&&a.indexOf(n)===i);
  // Reverse search only from the destination/reachable relay nodes. Each reverse tree
  // uses the prospective source owner's rights; paths are reversed before commitment.

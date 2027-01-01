@@ -38,16 +38,19 @@ t("the shared map and a file of regions give the land: the same ground as 1693, 
  assert.equal(g.hexes.length,old.hexes.length);for(const h of g.hexes){assert.equal(h.terrain,by.get(h.id).terrain,h.id);assert.equal(h.owner===null,["water","outside"].includes(h.terrain),h.id)}
  assert.deepEqual(g.blocked,old.blocked);assert.ok(g.hexes.some(h=>h.owner==="Harondor Men"));assert.throws(()=>O.land(read,{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Mordor"}}),/unknown choice/)});
 // The Last Alliance: its numbers are checked in la3429/verify_all.cjs, here only that the game knows all of it.
-t("3429 opens and saves, is offered after 1693 as an early version, and every people in it has a name, a side and a colour",()=>{
- const x=E.open("la3429-v1"),s=x.state,P=E.module("./peoples.cjs"),D=E.module("./diplomacy.cjs"),M=root.EVSMapModel,m=M.make(x,E.context().S);assert.equal(of(s),STARTS[1]);assert.deepEqual(E.module("./starts.cjs").offered(),STARTS.slice(0,2));assert.match(STARTS[1].early,/early version/);assert.ok(!STARTS[0].early);
+t("3429 opens and saves, is offered after 1693, and every people in it has a name, a side and a colour",()=>{
+ const x=E.open("la3429-v1"),s=x.state,P=E.module("./peoples.cjs"),D=E.module("./diplomacy.cjs"),M=root.EVSMapModel,m=M.make(x,E.context().S);assert.equal(of(s),STARTS[1]);assert.deepEqual(E.module("./starts.cjs").offered(),STARTS.slice(0,2));
  for(const f of s.factions)assert.ok(P[f]?.is||f==="Forodwaith",f);assert.equal(D.camp("Mordor"),"evil");for(const f of ["Gondor","Arnor","Lindon","Imladris"])assert.equal(D.camp(f),"good");
  assert.ok(m.restored);const labels=m.mapData.labels;assert.ok(labels.some(l=>l[0]==="Gondor"&&l[3]>1000)&&!labels.some(l=>l[0]==="Eregion"));for(const [f,q,r] of labels)assert.equal(m.hexes.get(q+","+r).owner,f);
  assert.ok(M.make(w,E.context().S).mapData.labels.some(l=>l[0]==="Eregion"));const saved=E.save(x);assert.equal(JSON.parse(saved).opening,"la3429-v1");assert.equal(E.save(E.resume(saved)),saved);E.open("p02f-v9")});
 t("Arnor is at war from the first day in the newest 3429 opening, Mordor's allies are not, and the first opening stays as it was",()=>{
  const D=E.module("./diplomacy.cjs"),newest=STARTS[1].openings[0].id,at=(s,a,b)=>D.political(s,a,b),a=E.open("la3429-v1").state,b=E.open(newest).state;
- assert.equal(newest,"la3429-v2");assert.equal(at(a,"Arnor","Mordor"),"neutral");assert.equal(at(b,"Arnor","Mordor"),"hostile");assert.equal(at(b,"Arnor","Gondor"),"allied");
+ assert.equal(newest,"la3429-v3");assert.equal(at(a,"Arnor","Mordor"),"neutral");assert.equal(at(b,"Arnor","Mordor"),"hostile");assert.equal(at(b,"Arnor","Gondor"),"allied");
  for(const f of ["Near Harad","Far Harad","Umbar","Rhûn","Khand"])for(const g of ["Gondor","Arnor"]){assert.equal(at(b,f,"Mordor"),"allied");assert.equal(at(b,f,g),"neutral")}
- assert.deepEqual(b.groups,a.groups);assert.deepEqual(b.sites,a.sites)});
+ const b2=E.open("la3429-v2").state;assert.deepEqual(b2.groups,a.groups);assert.deepEqual(b2.sites,a.sites);
+ // v3 moves the Dark Tower to where the map marks it; the soldiers and the food of Mordor stay the same.
+ const tower=s=>s.sites.find(d=>d.id===STARTS[1].ending.tower);assert.equal(tower(b).hex,"135,13");assert.equal(tower(b).fort,1);assert.equal(tower(b2).hex,"151,4");
+ const men=s=>s.roster.lots.reduce((n,l)=>n+(l.owner==="Mordor"?l.quantity:0),0),food=s=>s.sites.reduce((n,d)=>n+(d.owner==="Mordor"?d.production:0),0);assert.equal(men(b),men(b2));assert.ok(Math.abs(food(b)-food(b2))<12)});
 t("neutrals can start as friends: goodwill lasts until something happens between them, and fits only neutrals",()=>{
  let x=E.open("la3429-v1");const D=E.module("./diplomacy.cjs"),mood=(a,b)=>D.view(x.state).attitude(a,b);
  for(const a of ["Lindon","Imladris"])for(const b of ["Gondor","Arnor"]){assert.equal(mood(a,b),1);assert.equal(mood(b,a),1);assert.equal(D.political(x.state,a,b),"neutral")}

@@ -4,9 +4,10 @@ const fs=require("node:fs"),path=require("node:path"),assert=require("node:asser
 for(const f of ["people","places","armies"])require("./verify_"+f+".cjs");
 const B=require("./build_opening.cjs"),L=require("../lb/ledger_data.cjs"),O=require("../lb/opening_data.cjs"),S=require("../lb/strategic_campaign.cjs"),P=require("../lb/tabletop_roster.cjs"),{STARTS}=require("../lb/starts.cjs");
 const read=n=>fs.readFileSync(path.join(__dirname,"../reference",n),"utf8"),books=STARTS[0].books,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
-assert.equal(fs.readFileSync(B.FILE,"utf8"),B.text(),"opening.json is out of date");
+assert.equal(fs.readFileSync(B.FILE,"utf8"),B.text(),"opening_v3.json is out of date");
+assert.equal(require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(__dirname,"opening.json"))).digest("hex"),"365729167df49cebc8e413a185b10f04bfb3cc350819bc982dd98bba5c9cdd59","opening.json belongs to campaigns begun with v1 and v2; make a new opening instead");
 const data=JSON.parse(fs.readFileSync(B.FILE)),x=L.make(JSON.parse(read(books.ledger)),P.references(Object.fromEntries(Object.entries(books.prices).map(([t,f])=>[t,read(f)]))),JSON.parse(fs.readFileSync(path.join(__dirname,"armies.json"))));
-const s=O.opening(x.ledger,x.refs,read,{id:"la3429-v1",data}),eats=g=>S.demand(s,g),hungry=[];
+const s=O.opening(x.ledger,x.refs,read,{id:"la3429-v3",data}),eats=g=>S.demand(s,g),hungry=[];
 // Each town feeds the armies that stand in it from its own land.
 for(const d of s.sites){const need=30*sum(s.groups.filter(g=>g.hex===d.hex),eats);if(need>d.production)hungry.push((d.name??d.id)+" of "+d.owner+": eats "+need+", gets "+d.production)}
 const slots=g=>data.armies.find(a=>a.id===g.id)&&sum(s.roster.lots.filter(l=>l.place==="group:"+g.id),l=>l.quantity);
