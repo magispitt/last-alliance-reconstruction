@@ -182,7 +182,7 @@ const SBG_MOST=200;
  function besieging(host,hex,x){
   const P=root.EVSPlay,s=step(host,1,"The siege of "+place(hex)),names2=gs=>sideName([...new Set(gs.map(g=>g.owner))]),inside=names2(x.inside),out=names2(x.attackers);
   put(s,"p",armies(x.attackers.map(g=>g.id))+" "+(x.attackers.length>1?"besiege ":"besieges ")+armies(x.inside.map(g=>g.id))+", "+(x.siege.months?"for "+people(x.siege.months,"month","months")+" now.":"since this month."));
-  put(s,"p",x.starving?"The defenders have gone a whole month without food. They are ready to surrender.":x.days?"There is food inside for about "+people(x.days,"day","days")+".":"The food inside has run out. After a whole month without any, the defenders give in.");
+  put(s,"p",x.starving?"The defenders have gone a whole month without food. They are ready to surrender.":x.days?(x.short?"They are on half rations. ":"")+"There is food inside for about "+people(x.days,"day","days")+".":"The food inside has run out. After a whole month without any, the defenders give in.");if(x.boats.length)put(s,"p","Boats from "+place(w.state.sites.find(d=>d.id===x.boats[0]).hex)+" bring them food. An army beside the river between the two would stop that, where they come by river.");
   if(x.starving){const b=btn(s,"Accept the surrender",()=>{const r=P.acceptSurrender(w,hex);commit(r.next,place(hex)+" surrenders.",{title:place(hex)+" surrenders",text:people(r.taken)+" of "+inside+" become prisoners of "+out+", which now holds "+place(hex)+".",log:"Surrender of "+r.site.id})});b.id="siege-surrender";b.className="primary"}
   // The besieger decides, so a player who only holds the walls, or only looks on, has nothing to press.
   const G=root.EVSSuggest,alone=new Set(G?.handed(w)??[]);
@@ -506,7 +506,7 @@ const SBG_MOST=200;
  // A fight between sides nobody plays, met while the campaign runs on. Null when it needs the player after all: a siege, a third side, or armies still facing each other after a battle.
  // Small ones are estimated and big ones fought by the computer in Lost Battles. Without estimates, only a meeting with a side that has nobody fit to fight is settled: there is nothing to play.
  function unattended(world,hex,estimates=true){
-  const P=root.EVSPlay,c=P.contacts(world).find(c=>c.hex===hex);if(!c||P.siegeStatus(world,hex)||holdout(world,hex)||P.settledAt(world,c))return null;
+  const P=root.EVSPlay,c=P.contacts(world).find(c=>c.hex===hex);if(!c||P.siegeStatus(world,hex)&&!P.storming(world,hex)||holdout(world,hex)||P.settledAt(world,c))return null;
   const was=w;try{w=world;if(lastSkirmish(c))return null;const e=P.encounter(world,hex);if(e.mixed.length)return null;
    const b=P.brief(world,hex,{system:"SBG",muster:true,request:false}),weak=unfit(b);
    if(weak!==null){const r=P.settleEncounter(world,hex,{override:{id:"no-battle"},reason:"Nobody fit to fight",back:weak});return P.contacts(r.next).some(c=>c.hex===hex)?null:{next:r.next,text:"The armies at "+place(hex)+" met, but "+sideName(b.sides.find(x=>x.side===weak).owners)+" had nobody fit to fight. "+moved(world,r.next),plain:true,caught:b.sides.find(x=>x.side===weak).owners}}

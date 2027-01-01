@@ -45,12 +45,15 @@ function closeGates(w,hex,reason,moved=[]){
  const out=leave.length?fallBack(w,leave.map(g=>g.id),gid=>"The gates of "+hex+" shut: "+gid+" steps back",moved):w;
  return {...shutGates(out,hex,reason),stay:stay.map(g=>g.id),leave:leave.map(g=>g.id),moved};
 }
+// How many days that food lasts, where a garrison goes on short rations after its first month shut in.
+function eatsFor(s,z,full){
+ if(!s.rations)return Math.floor(full);const B=E.module("./short_rations.cjs"),first=Math.max(0,B.AFTER-z.months)*s.rules.monthDays;return Math.floor(Math.min(full,first)+Math.max(0,full-first)*1000/s.rations.share)}
 // The siege in a hex: who is where, how long the defenders can eat, and whether they are ready to give in.
 // They give in after one whole month without any food (a gameplay choice, not a historical figure).
 function siegeStatus(w,hex){
  const s=w.state,c=contacts(w).find(c=>c.hex===hex),z=s.sieges.find(z=>z.status==="active"&&z.groups&&by(s.sites,z.site).hex===hex);if(!c||!z)return null;
- const d=by(s.sites,z.site),foe=o=>s.relations.some(r=>r.kind==="hostile"&&(r.a===o&&r.b===z.attacker||r.b===o&&r.a===z.attacker)),here=c.groups.map(id=>by(s.groups,id)),inside=here.filter(g=>foe(g.owner)),attackers=here.filter(g=>g.owner===z.attacker||S().relation(s,g.owner,z.attacker)==="allied"),daily=sum(inside,g=>S().demand(s,g));
- return {siege:z,site:d,inside,attackers,quiet:S().heldBySiege(s,c),days:daily?Math.floor((d.stock+sum(inside,g=>g.stock))/daily):null,starving:z.months>0&&inside.length>0&&inside.every(g=>(g.lastSupply?.ratio??0)>=.99&&!(g.stock>0))};
+ const d=by(s.sites,z.site),foe=o=>s.relations.some(r=>r.kind==="hostile"&&(r.a===o&&r.b===z.attacker||r.b===o&&r.a===z.attacker)),here=c.groups.map(id=>by(s.groups,id)),inside=here.filter(g=>foe(g.owner)),attackers=here.filter(g=>g.owner===z.attacker||S().relation(s,g.owner,z.attacker)==="allied"),daily=sum(inside,g=>S().demand(s,g)),food=d.stock+sum(inside,g=>g.stock);
+ return {siege:z,site:d,inside,attackers,quiet:S().heldBySiege(s,c),boats:S().boatSources(s,d.id).map(x=>x.site),short:S().rationShare(s,d.id)<1000,days:daily?eatsFor(s,z,food/daily):null,starving:z.months>0&&inside.length>0&&inside.every(g=>(g.lastSupply?.ratio??0)>=.99&&!(g.stock>0))};
 }
 const sieges=w=>w.state.sieges.filter(z=>z.status==="active"&&z.groups).map(z=>siegeStatus(w,by(w.state.sites,z.site).hex)).filter(Boolean);
 function acceptSurrender(w,hex){
@@ -74,6 +77,8 @@ function leaveSiege(w,hex,ids){
 // Storming is the besiegers' choice to fight, recorded as this month's ruling, so nobody's old orders turn it into no battle.
 const STORM="The besiegers storm the walls";
 function stormWalls(w,hex){editable(w);assert(siegeStatus(w,hex),"No siege here");return storming(w,hex)?{next:w}:settleEncounter(w,hex,{override:{id:"pitched-battle"},reason:STORM})}
+// The same by suggested orders: the battle is then fought like any other that armies meet in.
+function assault(w,hex){const x=siegeStatus(w,hex);assert(x?.quiet,"No siege here");return stormWalls(E.order(w,{kind:"storm",siege:x.siege.id,actor:x.siege.attacker,evidence:STORM,reason:STORM}),hex)}
 const ruledAs=(w,hex,why)=>contacts(w).some(x=>x.hex===hex)&&brief(w,hex,{request:false}).encounter?.explanation==="Referee override: "+why;
 const storming=(w,hex)=>ruledAs(w,hex,STORM);
 // A sally (owner 2026-12-23, every faction): the garrison comes out and fights the besiegers. That ends the siege, so it
@@ -702,6 +707,9 @@ function water(hex,s=null){
 }
 // The referee order that makes the great rivers barriers (trial): the steps that cross them, from the map's own lines.
 function riverOrder(w){const R=E.module("./great_rivers.cjs"),g=w.state.genesis;return {kind:"great-rivers",policy:R.POLICY,enabled:true,edges:R.crossings(JSON.parse(E.context().source("v63a_recovered_hydrography.json")).rivers,g.hexes,g.sites.filter(d=>d.fort>0||d.production>0).map(d=>d.hex))}}
+// The same for food by boat (trial): the ways between the ports, from the map's own sea and rivers.
+function rationOrder(){return {kind:"short-rations",policy:E.module("./short_rations.cjs").POLICY,enabled:true}}
+function boatOrder(w){const B=E.module("./boats.cjs"),g=w.state.genesis;return {kind:"food-by-boat",policy:B.POLICY,enabled:true,ways:B.ways(JSON.parse(E.context().source("v63a_recovered_hydrography.json")).rivers,g.hexes,g.sites.filter(d=>d.fort>0||d.production>0))}}
 const ground=(w,hex)=>({terrain:by(w.state.hexes,hex)?.terrain??"open",water:water(hex,w.state)});
 // The campaign facts a Lost Battles scenario is made from (battle_scenario.cjs turns them into the board).
 // In a sally the besiegers stand and the garrison comes at them, with its fortress behind it.
@@ -1012,5 +1020,5 @@ function aidQuote(w,{from,to,quantity,reserveDays=30,committedSP:extra=0,authori
  return {order:e,canCommit:!!r.next,issue:r.error,donor:a.owner,recipient:b.owner,donorSP:a.stock,existingCommitmentsSP:committed,protectedSP,availableSP:Math.max(0,a.stock-protectedSP),recipientRoomSP:b.capacity-b.stock,edges:path?path.length-1:null}
 }
 function aid(w,args){editable(w);const q=aidQuote(w,args);assert(q.canCommit,q.issue??"Aid not possible");return {next:E.order(w,q.order),quote:q}}
-root.EVSPlay=Object.freeze({atHome,farOff,riverOrder,toFood,rescuedText,beaten,ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,closeGates,holders,HOLD_DAYS,siegeStatus,sieges,acceptSurrender,liftSiege,leaveSiege,stormWalls,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
+root.EVSPlay=Object.freeze({atHome,farOff,riverOrder,boatOrder,rationOrder,toFood,rescuedText,beaten,ground,fieldFacts,townless,homeless,joinAlly,giveIn,refuge,flee,LAST_DAYS,involved,waiting,gates,shutGates,closeGates,holders,HOLD_DAYS,siegeStatus,sieges,acceptSurrender,liftSiege,leaveSiege,stormWalls,assault,storming,SALLY,BACK,RELIEF,canSally,sally,sallying,cameOut,backInside,needsRuling,droppedKey,joinFor,regroup,AUTO,recovering,homecoming,date,recallMarch,scopeFactions,afterBattle,settledAt,standDownQuote,standDown,reserves,recall,aidQuote,aid,fieldable,brief,briefText,packetContext,OBJECTIVES,encounter,encounterSummary,settleEncounter,respond,spotted,eligible,scopes,reserveSites,contacts,draft,draftExpedition,prepareNetwork,status,advance,run,runSummary,summary,forecast,forecastSummary,previewObjective});
 })(globalThis);

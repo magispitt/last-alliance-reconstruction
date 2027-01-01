@@ -53,7 +53,7 @@ function create(host,ctx){
    else{const d=node("details",undefined,"subtle");d.append(node("summary","Needs passage and supplies through "+x.passage.length+" lands. "+ruling),node("p",lands+"."));c.append(d)}}
   if(x.kind==="talk")c.append(node("p","Approving rolls the dice and shows the answer before anything changes.","subtle"));
   row.append(btn("Approve",()=>{const a=G.approve(w,x,names());if(a.confirm)ctx.preview(a.next,a.summary);else ctx.replace(a.next,x.faction+": "+x.title,"Approved: "+x.title+". Continue carries it out.")},"primary"));
-  if(!["take","walls","claim"].includes(x.kind))row.append(btn("Change",()=>x.kind==="talk"?ctx.talk(x):ctx.change(x.ids,x.to)));
+  if(!["take","walls","claim"].includes(x.kind)&&!x.leave)row.append(btn("Change",()=>x.kind==="talk"?ctx.talk(x):ctx.change(x.ids,x.to)));
   row.append(btn("Skip",()=>ctx.replace(G.skip(w,x),"Skip "+x.title,(x.kind==="talk"?"Skipped for some months: ":"Skipped for this month: ")+x.title+"."+(x.aim?" "+x.faction+" now looks for a target of its own.":""))),btn("Show on map",()=>ctx.inspect(x.to)));
   c.append(row);return c
  }
