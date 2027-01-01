@@ -1,5 +1,5 @@
 "use strict";
-// Supply raids (trial, 2026-12-27; evidence in the project's notes/raid-size-evidence.md): fewer than 50 fit soldiers
+// Supply raids (on in new campaigns since 2027-01-01; evidence in the project's notes/raid-size-evidence.md): fewer than 50 fit soldiers
 // can't take a place, burn a depot, stop a town's output or bother a train. From 50 up each takes or spoils 800 rations a
 // month of the food whose road comes within two hexes of him, unless as many guards are near. The rest gets through.
 // Raiders go without wagons (light), in any number; every other force is an army, which shuts its hex but doesn't raid.
@@ -75,4 +75,6 @@ t("a campaign with raids and robbed peoples saves and opens again",()=>{const w=
 t("food kept for a fortress's garrison stays there, raiders or not",()=>{const s0=scene(100,{watch:false,stock:3e6}),s={...s0,garrisonFood:true,sites:s0.sites.map(d=>({...d,fort:2,capacity:1e7})),groups:s0.groups.map(g=>g.id===other?{...g,hex:line[0]}:g)};
  const take=(f)=>{const x={...s,food:{...s.food},raids:{...s.raids,now:[]},groups:s.groups.map(g=>({...g}))};let left=x.sites[0].stock;const r=f(x,x.groups.find(g=>g.id===host),1e9,()=>left,(id,n)=>{left-=n});return [r.got,left]};
  assert.equal(S.garrisonFood(s,s.sites[0]),2.5e6);assert.deepEqual(take(S.raidedDraw),take(S.trainDraw));assert.equal(take(S.raidedDraw)[1],2.5e6)});
+t("a new campaign on the page has raids on, with the numbers the setting uses",()=>{const f=x=>fs.readFileSync(path.join(__dirname,x),"utf8");
+ assert.ok(f("strategic_ui.js").includes('kind:"supply-raids",policy:"supply-raids-2026-12-30",enabled:true,floor:50,perMan:400'));assert.ok(f("strategic_orders.js").includes('e.policy="supply-raids-2026-12-30";e.enabled=quantity("enabled")===1;if(e.enabled){e.floor=50;e.perMan=400}'))});
 console.log(n+" supply raid checks passed");

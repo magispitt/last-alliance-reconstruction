@@ -48,7 +48,7 @@ const defended=(s,d)=>siteLots(s,d.id).some(l=>l.owner===d.owner&&l.status==="re
 function present(s,g){return groupLots(s,g.id).some(l=>aboard(l)&&l.status!=="captured")}
 const canFight=(s,l)=>{let c=C(s,l.cohortId);return l.status==="ready"&&(c.domain==="personnel"&&!["crew","administrative","marauderCrew"].includes(c.kind)||c.domain==="creature"&&!["pairedMount","draft","mount"].includes(c.kind))};
 function combatReady(s,g){return groupLots(s,g.id).some(l=>canFight(s,l))}
-// Supply raids (trial, 2026-12-27). Set by a journalled "supply-raids" order; absent = off, so older saves replay
+// Supply raids (owner 2027-01-01: on in new campaigns). Set by a journalled "supply-raids" order; absent = off, so older saves replay
 // unchanged. A force with fewer fit soldiers than raids.floor can't take or burn a place, stop a settlement's output
 // or bother a supply train. From the floor up, each fit soldier takes or spoils raids.perMan rations a month of the
 // food whose road comes within RAID_REACH of him, and the rest gets through (raidedDraw). Raiders are soldiers sent out
@@ -928,4 +928,4 @@ function journal(ledger,refs,genesis,events,{careful=true,fits=null}={}){
  replayPrefix=snapshot.length<=64000000?{snapshot,count:s.events.length,ledgerKey,refsKey}:null;return s
 }
 function view(s){validate(s);return {turn:s.turn,day:s.day,calendar:calendar(s),phase:s.phase,food:cp(s.food),groups:s.groups.map(g=>({...cp(g),dailyDemand:demand(s,g),assets:groupLots(s,g.id).map(l=>({...cp(l),profile:C(s,l.cohortId).profile,kind:C(s,l.cohortId).kind}))})),sites:cp(s.sites),contacts:contacts(s),sieges:cp(s.sieges),engagements:cp(s.engagements)}}
-module.exports={ferry,recent,lotDemand,besieged,RECENT_MAPS,fighters,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,passing,RAID_REACH,garrisonFood,spareFood,raiders:fit,inForce,livesOff,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};
+module.exports={ferry,recent,lotDemand,besieged,RECENT_MAPS,fighters,combatReady,spareLots:s=>U.spare(s.roster),groupLots,cohort:C,lightly,townless,freeze:deepFreeze,freedFor,landings,waiting,heldBySiege,trainsReach,captors,relation,issueForecast,trainSources,trainDraw,raidedDraw,passing,RAID_REACH,garrisonFood,spareFood,raiders:fit,inForce,livesOff,homeward,rescue,create,validate,apply,applyResourceBatch,hasEventId,trustedImmutable,replay,journal,view,contacts,present,route,routeRules,calendar,constructionFriend,screenMap,hexId,dist,edge,demand,defaults,groupPlace,sitePlace,fieldPlace};

@@ -14,6 +14,8 @@ t("only the hunger of armies the player runs stops the campaign",()=>{
  // Told once, the same armies don't stop it again, and the event names only those it hasn't told of.
  assert.ok(r.event.ids.length);const again=P.run(r.next,{maxMonths:1,watchFood:true,idleMonth:true,told:id=>r.event.ids.includes(id)});assert.equal(again.months,1);assert.notEqual(again.event.kind,"shortage");
  const rest=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true,told:id=>id!==r.event.ids[0]});assert.deepEqual(rest.event.ids,[r.event.ids[0]]);
+ // A second warning in the same month stops only while something is suggested.
+ const second=ok=>P.run(base,{maxMonths:1,watchFood:true,idleMonth:true,told:id=>id!==r.event.ids[0],warned:true,settled:()=>ok});assert.equal(second(false).event.kind,"shortage");assert.equal(second(true).months,1);assert.notEqual(second(true).event.kind,"shortage");
  const all=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true,others:()=>true});assert.equal(all.months,1);assert.notEqual(all.event.kind,"shortage");
  const none=P.run(base,{maxMonths:1,watchFood:true,idleMonth:true,others:()=>false});assert.equal(none.event.kind,r.event.kind);assert.equal(none.months,r.months)});
 const C=root.EVSCommand,evidence="regression",at=(w,moves)=>({...w,state:{...w.state,groups:w.state.groups.map(g=>moves[g.id]?{...g,hex:moves[g.id]}:g)}});
