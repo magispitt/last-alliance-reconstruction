@@ -74,7 +74,7 @@ Make-up: Arthedain, Cardolan and Gondor have the legion shares of 3429. Angmar h
 
 - **At war:** Arthedain and Cardolan against Angmar (source) and Rhudaur (reading).
 - **Allied, to be called in:** Lindon to both kingdoms, Imladris to Arthedain and Lindon, Lórinand to Imladris. On the other side Angmar, Rhudaur, the Mountain Orcs and Dol Guldur are all allied.
-- **Gondor** is neutral and cool towards both kingdoms (-1, Unfriendly). Appendix A: the two realms took counsel together again only about 1940, "after long silence and estrangement". Without this Gondor offered them an alliance within ten months in three of three test wars.
+- **Gondor** is neutral and cool towards both kingdoms (-1, Unfriendly). Appendix A: the two realms took counsel together again only about 1940, "after long silence and estrangement". Without this Gondor offered them an alliance within ten months in three of three test wars; with it, it joins later.
 - **Elsewhere:** the Dwarves of Khazad-dûm, the Grey Mountains and the Iron Hills are at war with the Mountain Orcs; Gondor is allied with Rhovanion and Near Harad.
 - King Arveleg stands at Amon Sûl with 3,000 men (guess), Araphor at Fornost, the Witch-king at Carn Dûm.
 - Angmar's host stands on Arnor's side of the mountains: 27,000 on the western slopes and 4,000 at Carn Dûm, what their land feeds (guess). Shared out by food alone, two thirds would stand at Gundabad and beyond, and they marched east against the Dwarves of the Grey Mountains in test wars instead of against Arnor.
@@ -90,7 +90,24 @@ Worked like 1693 and 3429 (`browser/ending.js`): the game notices, shows it besi
 
 ## Test wars
 
-Under way.
+Played by the computer on 31 December 2026, with suggested orders on every side and the rules of a new campaign. They are few, so they show how the start plays and what is wrong with it, not who is likelier to win. None crashed or stopped.
+
+| Start | Wars | What happened |
+|---|---|---|
+| Middle sizes, Gondor neutral | 3, to months 27 to 51 | Gondor offered Arnor an alliance within ten months and was at war with Angmar by months 12 to 30, once with 62,000 men |
+| The same, Gondor cool | 3, to months 35 to 54 | Gondor was not at war with Angmar. Angmar's army gathered at Gundabad and marched east. Carn Dûm fell in one, month 35 |
+| The same, the host on Arnor's side | 3, one stopped after month 24 | Angmar besieged Amon Sûl and Tharbad in the first year, and Lindon drove it back. Carn Dûm fell in both others, months 45 and 56 |
+| **High sizes for Angmar and Rhudaur, the host on Arnor's side (used)** | 4, to months 24 to 48 | No ending yet. In the three that passed three years Angmar still has 31,000 to 43,000 men and holds 3 to 5 towns (it starts with 5). Arthedain is down from 11,498 to between 6,500 and 9,000, and in one war Cardolan lost two of its four towns. Fornost and Amon Sûl are attacked but hold |
+
+High sizes with only 13,500 of the host on Arnor's side were tried in three wars as well: between the last two rows.
+
+What to know before offering it:
+
+- Lindon and Rivendell go to war in the first half-year, and Lórien usually in the first year. In canon they came too, Lórien after the king's death.
+- Gondor still joins in most wars, between months 18 and 42, because the computer sees a shared enemy. In canon it stayed out.
+- Arthedain's suggested orders send single armies of 1,000 to 2,700 men into Angmar against ten times their number. That is a matter for the suggestions, not for this start.
+- Peoples far away join for reasons of their own: Near Harad, Rhûn and Khand went to war with Lindon or Rivendell in several wars without marching there.
+- No war has run to the end of ten years, and nobody has played the start by hand.
 
 ## Checks
 
