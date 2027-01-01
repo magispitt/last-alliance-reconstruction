@@ -5,7 +5,7 @@ exports.maps=c=>{const {MAPS,N,D,n}=c,V=[["south","Map 1 · Gondor and Mordor",[
  const rows=[...MAPS.LINKS].map(l=>{const f=x=>x.code?`<b>${x.code}</b> ${x.name}`:x.name;return [f(l.a),f(l.b),l.days+(l.river?" ≈":""),l.a]}).sort((a,b)=>(a[3].code??"0").localeCompare(b[3].code??"0","en",{numeric:true}));
  return `<section id="maps" class="part"><h2>Part 4 · Maps</h2>
 <p class="lead">The number on a line is marching days. Blue dashes cross a great river, and the wait is counted in. Squares are fortresses, circles towns and depots, the cross open ground.</p>
-<p class="small">The land is the hex map of the engine, 12 miles to a hex, by way of the Idraluna map. Borders and holders in 3429 are partly from Tolkien's texts and partly our reading. Barad-dûr stands further east here than on Tolkien's map, because the engine's town does; the start is being looked at.</p>
+<p class="small">The land is the hex map of the engine, 12 miles to a hex, by way of the Idraluna map. Borders and holders in 3429 are partly from Tolkien's texts and partly our reading.</p>
 <figure class="sheetmap"><h3>The whole war</h3>${MAPS.overlay("whole",c.pics.whole,{links:false,realms:all,small:.85,title:"Middle-earth in March 3429"})}</figure>
 ${V.map(([v,t,realms])=>`<figure class="sheetmap"><h3>${t}</h3><div class="pan">${MAPS.overlay(v,c.pics[v],{title:t,realms,small:v==="south"?1.12:v==="harad"?1.05:1})}</div></figure>`).join("")}
 <h3>All lines</h3><p class="small">${rows.length} lines. ≈ crosses a great river, wait included. Two places without a line are reached by way of others.</p>

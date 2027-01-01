@@ -3,7 +3,7 @@
 module.exports=c=>{const {D,N,TR,MAPS,n,k,H,T,O,table,price}=c,S=D.state,site=id=>S.sites.find(d=>d.id===id)??(()=>{throw Error("No place "+id)})(),name=id=>{const x=N.site.get(id);return x.code+" "+x.name},at=ids=>S.groups.filter(g=>ids.some(id=>site(id).hex===g.hex));
  const line=(who,ids)=>{const o=TR.force(at(ids));return [who,ids.map(name).join(", "),at(ids).length,n(o.people),n(o.eats),n(o.strength)]};
  const heads=["Side","Where","Armies","Soldiers","Eats","Strength"];
- const west1=["minas-ithil","osgiliath","minas-anor"],east1=["home-28","home-27","p02c-128,19","p02c-128,24","p02c-133,13"];
+ const west1=["minas-ithil","osgiliath","minas-anor"],east1=["home-28","home-27","p02c-128,19","p02c-128,24","p02c-133,24","p02c-145,15"];
  // Dagorlad: shares of whole peoples, dealt into Lost Battles counters.
  const West=["Lindon","Greenwood","Lórinand","Imladris","Khazad-dûm","Gondor","Arnor"],all=f=>TR.force(S.groups.filter(g=>g.owner===f));
  const deal=(list)=>{const m={},o={people:0,strength:0};for(const [f,share] of list){const a=all(f),q=share>1?share/a.people:share;o.people+=a.people*q;for(const t of a.types.values()){let code=t.code,x=t.n;if(t.kind==="soldiers"){}else if(TR.BEAST[t.kind]){code="AHI";x*=TR.BEAST[t.kind].worth}else continue;m[code]=(m[code]??0)+x*q}}o.strength=Object.entries(m).reduce((a,[code,x])=>a+x*TR.worth(code),0);o.m=m;return o};
@@ -11,7 +11,7 @@ module.exports=c=>{const {D,N,TR,MAPS,n,k,H,T,O,table,price}=c,S=D.state,site=id
  const even=[deal(West.map(f=>[f,.5])),deal([["Mordor",.75],["Rhûn",70000]])],strong=deal(West.map(f=>[f,.75])),K=counters(...even),words=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([x,q])=>q+" "+x).join(", ");
  const tests=c.tests,K2=counters(strong,even[1]);for(const [x,y] of [[K,tests.even],[K2,tests.strong]])if(words(x.a)!==y.counters[0]||words(x.b)!==y.counters[1])c.warn("Scenario 3: the counters differ from the ones in the 400 test battles; run dagorlad_test.cjs again. Now "+words(x.a)+" | "+words(x.b));
  // Three years on: the survivors of the even battle, by the engine's own loss table.
- const R=c.rate,after=[even[0].people*(1-R.spent.dead),(even[1].people-70000)*(1-R.routed.dead-R.routed.missing)],tower=site("home-28"),full=tower.capacity/30,years=7;
+ const R=c.rate,after=[even[0].people*(1-R.spent.dead),(even[1].people-70000)*(1-R.routed.dead-R.routed.missing)],tower=site("home-28"),full=tower.capacity/30,years=7,guard=TR.force(at(["home-28"])).people;
  const way=(a,b)=>Math.round(D.march(a).cost.get(b)),dag=MAPS.FIELDS[0].hex;
  const p=(sys,f,pool)=>price(sys,f,pool),tot=xs=>xs.reduce((a,x)=>a+x[1]*x[2],0),list=xs=>table(["Models","Number","Points each"],xs,"nums")+`<p class="small">Together ${n(tot(xs))} points.</p>`;
  const A1=[["Isildur",1,p("SBG","Gondor","named:Isildur")],["Captains, his three sons",3,p("SBG","Gondor","num:Captain")],["Númenórean warriors with shields",12,p("SBG","Gondor","num")],["Númenórean archers",8,p("SBG","Gondor","numa")]],A2=[["Orc captains",2,p("SBG","Mordor","orc:Captain")],["Orc warriors with shields",24,p("SBG","Mordor","orc")],["Orc archers",12,p("SBG","Mordor","orcbow")],["Warg riders",6,p("SBG","Mordor","warg")]];
@@ -25,10 +25,10 @@ ${table(["Scenario","When","Players","Learn"],[["1. The taking of Minas Ithil","
 <p class="small">March to October 3429 · two players · map 1 · one evening</p>
 <p>${T} Sauron struck at Gondor before it was ready. He took Minas Ithil and burned the White Tree. Isildur escaped down the river with a seedling of the Tree. Anárion held Osgiliath and for a while drove Sauron back.</p>
 ${table(heads,[line("Gondor",west1),line("Mordor",east1)],"stack")}
-<p class="small">These are the real armies of the opening, but only those near the front. ${O} Copy each army from its faction sheet: soldiers divide evenly between the armies of a place.</p>
+<p class="small">These are the real armies of the opening, but only those near the front, and the host of Núrnen for Sauron. ${O} Copy each army from its faction sheet: soldiers divide evenly between the armies of a place.</p>
 <ul><li>Nobody else takes part. Leave out talking (section 10).</li>
 <li>Mordor marches first in March. After that both sides write their orders at the same time.</li>
-<li>From Minas Anor and Osgiliath, Gondor can reach the city within the month. The host of Barad-dûr needs ${way(tower.hex,site("minas-ithil").hex)} days.</li></ul>
+<li>From Minas Anor and Osgiliath, Gondor can reach the city within the month. Sauron himself needs ${way(tower.hex,site("minas-ithil").hex)} days from Barad-dûr, and the host of Núrnen ${way(site("p02c-145,15").hex,site("minas-ithil").hex)}.</li></ul>
 ${table(["At the end of October","Compared with Tolkien"],[["Sauron holds Minas Ithil and Osgiliath","Sauron does better"],["Sauron holds only Minas Ithil","As it was"],["Sauron holds neither","Gondor does better"]])}</article>
 
 <article class="scn" id="s2"><h3>2. The kingdoms alone</h3>
@@ -58,7 +58,8 @@ ${table(["","The Last Alliance","Sauron"],[["Who came","Half of each: "+West.joi
 ${table(["","The Last Alliance","Sauron"],[["Soldiers",k(after[0])+", as "+Math.ceil(after[0]/D.opening.slotCap)+" armies at Dagorlad",k(after[1])+", in Mordor's towns as you like"],["Holds","Osgiliath, Minas Anor and the rest of Gondor, and depots at Dagorlad","Everything in Mordor. Barad-dûr starts full"]],"stack")}
 <p class="small">These are the two armies of scenario 3 after Sauron's defeat there, by the loss table of section 8. The men of Rhûn have gone home. ${O}</p>
 <ul><li>The tower is ${way(dag,tower.hex)} marching days from Dagorlad. Everything the camp eats has to follow it there, or come from Mordor's own fields at half harvest.</li>
-<li><b>The sum behind the siege.</b> Full, Barad-dûr holds food for ${k(full)} soldiers for one month. A garrison of ten thousand lives on that for ${Math.round(full/10000)} months. To last seven years, as in Tolkien, it can have no more than about <b>${n(Math.floor(full/(12*years)/100)*100)}</b> soldiers. The Sauron player chooses.</li>
+<li><b>The sum behind the siege.</b> Full, Barad-dûr holds food for ${k(full)} soldiers for one month. The ${n(guard)} who stand there in 3429 live on that for ${Math.floor(full/guard)} months. To last seven years, as in Tolkien, there could be only about <b>${n(Math.floor(full/(12*years)/10)*10)}</b>.</li>
+<li><b>Deep vaults.</b> So for this scenario a garrison of up to ${n(guard)} never goes hungry. Anyone above that eats from the stores. ${O} For a harder war for Sauron, leave this rule out, as the engine does: then he must break the ring and bring food in from Núrn.</li>
 <li>Sauron may come out in any month (section 9). Here, unlike there, nobody gets back in: if he loses that fight, the tower falls. ${O}</li>
 <li>If the Alliance leaves the siege for three months running, it has failed.</li></ul>
 ${table(["The tower falls","Compared with Tolkien"],[["Before 3441","The Alliance does better"],["In 3441","As it was"],["Later, or never","Sauron does better"]])}</article>
@@ -70,7 +71,7 @@ ${table(["The tower falls","Compared with Tolkien"],[["Before 3441","The Allianc
 <li><b>More players:</b> split them as Gondor; Arnor; the Elves and Khazad-dûm; Mordor; Harad and Umbar; Rhûn and Khand. A seventh person can be referee and speak for the neutrals.</li>
 <li><b>At war on the first day:</b> Gondor and Arnor against Mordor. Everyone else has to be asked. Harad, Umbar, Rhûn and Khand are Mordor's allies, but it must call them in.</li>
 <li><b>The end</b> is in section 11.</li></ul>
-<p>In ten wars the computer played against itself, Minas Anor first fell in the 57th month, by the middle one of the ten. Mordor is much the stronger side at the start, so give Mordor to the newest player. ${O}</p>
+<p>In ten wars the computer played against itself on an earlier version of this start, Minas Anor first fell in the 57th month, by the middle one of the ten. Mordor is much the stronger side at the start, so give Mordor to the newest player. ${O}</p>
 <h4>What happened in Tolkien</h4>
 ${table(["Year","Event"],Object.entries(D.start.ending.canon).map(([y,t])=>[y,t]))}</article>
 

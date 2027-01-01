@@ -7,7 +7,7 @@ const json=f=>JSON.parse(fs.readFileSync(R+f,"utf8")),read=n=>fs.readFileSync(R+
 const x=L.make(JSON.parse(read(b.ledger)),P.references(Object.fromEntries(Object.entries(b.prices).map(([t,f])=>[t,read(f)]))),JSON.parse(src(b.lists)));
 const state=O.opening(x.ledger,x.refs,src,start.openings[0]),refs=x.refs;
 const cohort=new Map(state.roster.cohorts.map(c=>[c.id,c])),hexes=new Map(state.hexes.map(h=>[h.id,h]));
-const sizes=json("la3429/army_sizes.json"),armies=json("la3429/armies.json"),opening=json("la3429/opening.json"),places=json("la3429/places.json"),political=json("reference/la3429_political_map.json"),recovered=json("reference/v63a_recovered_map.json"),hydro=json("reference/v63a_recovered_hydrography.json");
+const sizes=json("la3429/army_sizes.json"),armies=json("la3429/armies.json"),opening=json(start.openings[0].data),places=json("la3429/places.json"),political=json("reference/la3429_political_map.json"),recovered=json("reference/v63a_recovered_map.json"),hydro=json("reference/v63a_recovered_hydrography.json");
 const dist=(a,c)=>{const [q,r]=a.split(",").map(Number),[u,v]=c.split(",").map(Number);return Math.max(Math.abs(q-u),Math.abs(r-v),Math.abs(q+r-u-v))};
 // Marching days from one hex, by the engine's own costs: days to enter each hex, seven more over a great river away from
 // a town or ford, no step over a blocked edge.
