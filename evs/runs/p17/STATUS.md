@@ -1,6 +1,18 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83w** — `evs/releases/EVS-v83w-offline.zip`
+**Current release: v83x** — `evs/releases/EVS-v83x-offline.zip`
+- sha256 `422ca2b2454dbf1b71f84166660a70f5b4ec96b751c9c10fda0f0533324294d9`
+- built from 3a88c04
+- New campaigns, every faction: an army without food in the field loses 12% of its soldiers a month instead of 2%.
+- New campaigns: great rivers, winter and camp sickness, each with a switch under Advanced.
+- Fewer clicks: one button approves your side's suggested orders and continues, the campaign stops less often for things that don't concern your side, and reports open with why it stopped.
+- A garrison that comes out again no longer locks the campaign.
+- Fortresses hold longer: a beaten army goes back inside, fortresses near the enemy keep a garrison, and (new campaigns) a quarter of the stores is kept for it.
+- Armies with chariots or siege engines go to an ally's distant war too.
+- A people at war with one side of a battle fights on the other.
+- The War of the Last Alliance (S.A. 3429, still an early version) opens with Arnor at war beside Gondor.
+
+**Previous release: v83w** — `evs/releases/EVS-v83w-offline.zip`
 - sha256 `6bd66c817c1deb6178b715e871bd3bf7f788f5b462bb4d98eca473699d6d44f9`
 - built from 7a89c07
 - Suggested orders, every faction: allies in the same war choose shared targets, an ally can be asked into a war at any distance, and both sides compete for neutral peoples.

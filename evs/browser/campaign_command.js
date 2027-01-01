@@ -153,7 +153,10 @@ let trainClaims=null;
 const siteIds=new WeakMap();
 function siteOf(s,id){let m=siteIds.get(s.sites);if(!m||m.size!==s.sites.length)siteIds.set(s.sites,m=new Map(s.sites.map(d=>[d.id,d])));return m.get(id)}
 function trainBase(s,d,g){return S().spareFood(s,d,g)}
-function claimedBy(siteId,except){let n=0;if(trainClaims)for(const [gid,m] of trainClaims)if(gid!==except)n+=m.get(siteId)??0;return n}
+// What all of them count on together is kept beside the list, by depot: it is asked for at every hex of every march.
+const claimSums=new WeakMap();
+function claimedBy(siteId,except){return trainClaims?(claimSums.get(trainClaims)?.get(siteId)??0)-(trainClaims.get(except)?.get(siteId)??0):0}
+function setClaim(id,m){let sums=claimSums.get(trainClaims);if(!sums)claimSums.set(trainClaims,sums=new Map());for(const [k,n] of trainClaims.get(id)??[])sums.set(k,sums.get(k)-n);for(const [k,n] of m)sums.set(k,(sums.get(k)??0)+n);trainClaims.set(id,m)}
 function trainKeep(T,hexes){return Math.max(0,1e8-T.lossPermillePer100km*hexes*T.metresPerHex)/1e8}
 // A hex is train-fed when its depots in range, after haulage loss and other formations' claims, plus the
 // food still carried on arrival cover a full month's rations (the engine draws trains first, then carried food).
@@ -162,7 +165,7 @@ function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let 
 function claimTrains(s,g,h){if(!trainClaims||!s.trains?.rangeKm)return;const T=s.trains,m=new Map();let left=S().demand(s,g)*s.rules.monthDays;
  if(s.sites.some(d=>d.hex===h&&d.owner===g.owner))left=0;
  for(const x of S().trainSources(s,{...g,hex:h})){if(left<=0)break;const d=siteOf(s,x.site),k=trainKeep(T,x.hexes);if(!d||!k)continue;const take=Math.min(Math.max(0,trainBase(s,d,g)-claimedBy(d.id,g.id)),Math.ceil(left/k));if(take>0){m.set(d.id,take);left-=take*k}}
- trainClaims.set(g.id,m)}
+ setClaim(g.id,m)}
 function trainTrim(s,g,p,cost){
  if(!s.trains?.rangeKm||p.problem||p.arrived||p.retreat||!p.segment?.length)return p;const demand=S().demand(s,g);if(!demand)return p;
  const carry=Math.floor(g.stock/demand),at=[g.hex,...p.segment];let spent=0;const steps=[];for(let i=1;i<at.length;i++){spent+=cost(at[i-1],at[i]);steps.push(spent)}

@@ -11,7 +11,21 @@ function create(host,ctx){
  const btn=(text,fn,disabled=false)=>{const b=node("button",text);b.type="button";b.disabled=disabled;b.addEventListener("click",()=>{try{fn()}catch(e){ctx.message("Intelligence: "+e.message)}});return b};
  function select(label,values,current,change,disabled=false){const l=node("label",undefined,"command-field"),x=node("select");x.setAttribute("aria-label",label);x.disabled=disabled;for(const [v,t] of values){const o=node("option",t);o.value=v;x.append(o)}x.value=values.some(v=>v[0]===current)?current:values[0]?.[0]??"";x.addEventListener("change",()=>change(x.value));l.append(node("span",label),x);return l}
  const name=(id,other)=>ctx.armyName?.(id)??other??id;
- function where(x){return x.where.hex?"at "+x.where.hex:(x.where.estimate?"around "+x.where.estimate+", ":"")+"within "+x.where.within+" hexes of "+x.where.near}
+ const place=hex=>ctx.placeName?.(hex)??hex,miles=n=>n*12,plural=(n,one,many)=>n.toLocaleString("en-CA")+" "+(n===1?one:many),list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
+ // One hex is 12 miles across. An army not seen from close by is only roughly placed.
+ function where(x){return x.where.hex?"at "+place(x.where.hex):x.where.estimate?"about "+miles(x.where.within)+" miles from "+place(x.where.near)+", near "+place(x.where.estimate):"within "+miles(x.where.within)+" miles of "+place(x.where.near)}
+ // The soldiers of a report by troop name, the largest first, then who leads them. Reports name a troop by its codes
+ // (reconnaissance.cjs), so its name is looked up among the troops of its people.
+ function rosterText(s,x){
+  const names=new Map(),M=root.EVSMapModel,bare=t=>t.replace(/\s*\[[^\]]*\]/g,"").replace(/ · .*$/,"").replace(/ — .*$/,"").replace(" existing support crew"," crew").trim(),rank={Captain:["captain","captains"],"Banner bearer":["banner bearer","banner bearers"],Musician:["musician","musicians"]};
+  for(const c of s.roster.cohorts){const label=c.label&&!/remainder/i.test(c.label)?c.label:"",key=(label?label+" - ":"")+(c.profile??c.kind)+" "+(c.code??c.kind);if(!names.has(key)||c.faction===x.owner)names.set(key,{c,label})}
+  const troops=new Map(),leaders=new Map(),heroes=[],add=(m,k,n)=>m.set(k,(m.get(k)??0)+n);
+  for(const r of x.roster){const found=names.get(r.name);if(!found){add(troops,bare(r.name),r.quantity);continue}
+   const {c,label}=found;if(c.kind==="hero")heroes.push(bare(label||r.name));else if(rank[label])add(leaders,label,r.quantity);else add(troops,bare(M?.troopName?M.troopName(c):r.name),r.quantity)}
+  const most=m=>[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const all=most(troops),few=all.length>8?all.slice(0,7):all,rest=all.slice(few.length);
+  return few.map(([k,n])=>n.toLocaleString("en-CA")+" "+k).join(", ")+(rest.length?", and "+rest.reduce((t,[,n])=>t+n,0).toLocaleString("en-CA")+" of "+rest.length+" other kinds":"")+(leaders.size?". With "+list(most(leaders).map(([k,n])=>plural(n,...rank[k]))):"")+(heroes.length?". Led by "+list(heroes):"");
+ }
  // The side with something to answer: whoever last saw an enemy, else the selected army's side, else the side played.
  // With a side played, only its own sightings count.
  function newest(){const mine=ctx.played?.()??[];let best=null;for(const [f,known] of Object.entries(w.recon?.intel??{}))if(!mine.length||mine.includes(f))for(const x of Object.values(known))if(w.state.relations.some(r=>r.kind==="hostile"&&(r.a===f&&r.b===x.owner||r.a===x.owner&&r.b===f))&&(!best||x.abs>best.abs))best={side:f,abs:x.abs};return best}
@@ -19,20 +33,19 @@ function create(host,ctx){
   const box=node("section",undefined,"command-editor");box.append(node("h3","What "+faction+" knows"));
   const rows=R().reports(w,faction);
   if(!rows.length){box.append(node("p","No reports. Enemy and neutral armies are spotted when they come within scouting range (2 to 8 hexes, by size).","subtle"));return box}
-  const table=node("table","","intel-table");const head=node("tr");for(const h of ["Army","Owner","Level","Last report","Where","Size"])head.append(node("th",h));table.append(head);
-  for(const x of rows){const tr=node("tr");tr.id="intel-"+x.id;
-   tr.append(node("td",x.level>=2?name(x.id,x.name):"Unidentified army"),node("td",x.owner),node("td",x.label),node("td",date(s,x.turn,x.day)+(x.stale?" (stale, "+x.ageDays+" days old)":"")),node("td",where(x)),node("td",x.size));
-   table.append(tr);
-   if(x.types||x.roster||x.note){const d=node("tr"),td=node("td");td.colSpan=6;td.className="subtle";
-    td.textContent=[x.types?"Seen: "+x.types.join(", "):"",x.roster?"Roster: "+x.roster.map(r=>r.quantity.toLocaleString("en-CA")+" "+r.name).join("; "):"",x.note??""].filter(Boolean).join(". ");d.append(td);table.append(d)}
-   const act=node("tr"),td=node("td");td.colSpan=6;td.append(btn("Show on map",()=>ctx.inspect({type:"hex",id:x.where.hex??x.where.estimate??x.where.near})));
+  for(const x of rows){const card=node("section",undefined,"command-card intel-report"),seen=x.level>=2;card.id="intel-"+x.id;
+   card.append(node("strong",(seen?name(x.id,x.name):"Army not identified yet")+(seen&&name(x.id,x.name).includes(x.owner)?"":" ("+x.owner+")")),
+    node("p",x.owner+" has "+x.size.replace("-"," to ")+" soldiers "+where(x)+", "+date(s,x.turn,x.day)+(x.stale?". Old news: "+x.ageDays+" days ago":"")+"."));
+   const told=[x.roster?rosterText(s,x):x.types?"Seen: "+x.types.join(", "):"",x.note?"Creatures are not counted in its size":""].filter(Boolean);
+   if(told.length)card.append(node("p",told.join(". ")+".","subtle"));
+   const td=node("div",undefined,"command-actions-row");td.append(btn("Show on map",()=>ctx.inspect({type:"hex",id:x.where.hex??x.where.estimate??x.where.near})));
    // P11: the referee answers a sighting for the observing side with ordinary orders.
    if(w.actor===null&&root.EVSPlay?.respond){const at=x.where.hex??x.where.estimate??x.where.near,own=s.groups.filter(g=>g.owner===faction&&E.context().S.present(s,g)).sort((a,b)=>root.EVSCommand.distance(a.hex,at)-root.EVSCommand.distance(b.hex,at)||a.id.localeCompare(b.id));
-    if(own.length){const pick=select("Respond with",own.map(g=>[g.id,name(g.id,g.name)+" ("+root.EVSCommand.distance(g.hex,at)+" hexes)"]),choice[x.id]??own[0].id,v=>{choice[x.id]=v},locked);pick.querySelector?.("select")?.setAttribute("id","intel-respond-"+x.id);td.append(pick);
+    if(own.length){const pick=select("Respond with",own.map(g=>[g.id,name(g.id,g.name)+" ("+(root.EVSCommand.distance(g.hex,at)?"about "+miles(root.EVSCommand.distance(g.hex,at))+" miles away":"there")+")"]),choice[x.id]??own[0].id,v=>{choice[x.id]=v},locked);pick.querySelector?.("select")?.setAttribute("id","intel-respond-"+x.id);td.append(pick);
      for(const [c,label] of [["intercept","Intercept"],["evade","Evade"],["hold","Hold"]])td.append(btn(label,()=>{const r=root.EVSPlay.respond(w,{group:choice[x.id]??own[0].id,target:x.id,choice:c});ctx.replace(r.next,r.summary)},locked||c==="intercept"&&x.stale))}}
-   act.append(td);table.append(act);
+   card.append(td);box.append(card);
   }
-  box.append(table);return box;
+  return box;
  }
  function postureEditor(s){
   const box=node("section",undefined,"command-editor");box.append(node("h3","Army stance, scouts and screens"));
@@ -59,7 +72,8 @@ function create(host,ctx){
   host.replaceChildren();if(!w){host.append(node("p","No campaign loaded.","subtle"));return}
   const s=w.state,referee=w.actor===null;
   if(preview)host.append(node("p","Showing the plan you have not confirmed yet.","subtle"));
-  host.append(node("p","Spotting rolls use one D6 with modifiers: 4+ learns one level, 6+ two (Contact, Identified, Observed). Rolls happen when an army comes within range, closes in, or after 7 days in range. "+(referee?"You can look at any side.":"You see only your own reports."),"subtle"));
+  const how=node("details");how.append(node("summary","How armies are spotted"),node("p","One D6 with modifiers is rolled when an army comes within scouting range (2 to 8 hexes of 12 miles, by its size), when it comes closer, and after 7 days in range. A 4 or more learns one level, a 6 or more two: its people and rough size, then which army it is, then its troops.","subtle"));host.append(how);
+  if(!referee)host.append(node("p","You see only your own reports.","subtle"));
   const factions=s.factions.filter(f=>s.groups.some(g=>g.owner===f));
   if(referee){const seen=newest(),own=s.groups.find(g=>g.id===ctx.selectedArmy?.())?.owner;const mine=(ctx.played?.()??[]).join();if(chosen<(seen?.abs??0)||!factions.includes(side)||mine!==playing)side=factions.includes(seen?.side)?seen.side:factions.includes(own)?own:ctx.played?.()[0]??factions[0]??null;playing=mine;host.append(select("Side",factions.map(f=>[f,f]),side,v=>{side=v;chosen=newest()?.abs??0;render()}))}else side=w.actor;
   if(side)host.append(reportList(s,side));
