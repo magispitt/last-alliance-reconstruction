@@ -1,0 +1,14 @@
+// Battles behind scenario 3: node dagorlad_test.cjs <path to evs> <d50|d70> <battles> <offset>. Lost Battles, open plain, no generals,
+// computer on both sides. d50: half of the seven western peoples; d70: three quarters. Results are kept in tests.json.
+const [,,R,name,N,OFF="0"]=process.argv,fs=require("fs"),B=R+"/lb/",A=require(B+"tactical_ai.cjs"),V=require(B+"battle_scenario.cjs"),K=require(B+"campaign_commitment.cjs"),U=require(B+"unified_roster.cjs"),L=require(B+"ledger_data.cjs");
+const T={giant:10,beast:.8,mumak:47,chariot:2},WE={VHI:2.4,VAR:2.6,VPH:2.4,VLI:2,VHC:3.4,VLC:2.4,VCA:4.8,AHI:1,AAR:1.1,APH:1,ALI:.72,ACA:2.14,AHC:1.04,ALC:.82,LLI:.17,LHI:.275,LAR:.275};
+const {ledger}=L.make(JSON.parse(fs.readFileSync(R+"/reference/v47a_lb_reconstruction.json")),[],JSON.parse(fs.readFileSync(R+"/la3429/armies.json"),(k,v)=>k==="heroes"?undefined:v)),co=U.partition(ledger,{baseline:"ready",assumption:"x",grades:"one-grade-2026-12-23"});
+const F=(f,n)=>{const o={},mine=co.filter(c=>c.faction===f),all=mine.filter(c=>c.domain==="personnel").reduce((a,c)=>a+c.quantity,0),k=n?n/all:1;for(const c of mine){if(c.kind==="ordinary"&&!c.roleStockId)o[c.code]=(o[c.code]??0)+c.quantity*k;if(T[c.kind])o.AHI=(o.AHI??0)+c.quantity*T[c.kind]*k}return o};
+const plus=(...os)=>{const o={};for(const x of os)for(const c in x)o[c]=(o[c]??0)+x[c];return o},good=k=>scale(plus(...["Lindon","Greenwood","Lórinand","Imladris","Khazad-dûm","Gondor","Arnor"].map(f=>F(f))),k),scale=(o,k)=>Object.fromEntries(Object.entries(o).map(([a,b])=>[a,b*k]));
+const cases={d70:()=>[good(.75),plus(scale(F("Mordor"),.75),F("Rhûn",70000))],d70f:()=>[good(.75),plus(F("Mordor"),F("Rhûn",70000))],d50:()=>[good(.5),plus(scale(F("Mordor"),.75),F("Rhûn",70000))],gondor:()=>[F("Gondor"),F("Mordor")],both:()=>[plus(F("Gondor"),F("Arnor")),F("Mordor")],north:()=>[good(),plus(F("Mordor"),F("Rhûn",70000))],dor:()=>[good(),plus(F("Mordor"),F("Rhûn",124000))]},[g,e]=cases[name]();
+const val=o=>Math.round(Object.entries(o).reduce((a,[c,n])=>a+n*WE[c],0)),cnt=(o,M)=>Object.entries(o).flatMap(([c,n])=>Array(Math.round(n/K.nominal(c,M))).fill(c));let M=1;while(Math.max(cnt(g,M).length,cnt(e,M).length)>24)M++;
+const G=cnt(g,M),X=cnt(e,M),r={good:0,evil:0,none:0};
+for(let i=+OFF;i<+OFF+ +N;i++){const s=i%2,f=(i>>1)%2,un=[...G.map((code,k)=>({id:s+":g"+k,code,side:s,zone:null,facing:null})),...X.map((code,k)=>({id:(1-s)+":e"+k,code,side:1-s,zone:null,facing:null}))];
+ const p=A.play({startTurn:1,AL:4,order:[f,1-f],terrain:V.battlefield({ground:{},defender:null,seed:"q"+i}).terrain,units:un},7000+i*37,{sides:[{},{}]}),l=p.score.fieldLoser??p.state.fieldLoser??null;r[l===null?"none":l===s?"evil":"good"]++}
+console.log(JSON.stringify({name,OFF,strG:val(g),strE:val(e),M,cG:G.length,cE:X.length,...r}));
+console.log(G.join(" "),"|",X.join(" "))
