@@ -103,11 +103,12 @@ function lead(s,x,names){
 const LATER=12; // years after canon's war that the table has room for
 // Each year in at most three sentences: a landing, war or peace in the west, the richest conquest, the heaviest battle.
 function years(s,x,names){
- const {enemy:SAURON,west:WEST,canon:CANON,words}=plot(s),main=i=>i.who?.some(f=>f===SAURON||WEST.has(f)),by=new Map();
+ const {enemy:SAURON,west:WEST,canon:CANON,words,tower}=plot(s),main=i=>i.who?.some(f=>f===SAURON||WEST.has(f)),by=new Map();
  for(const [turn,xs] of Ch.items(s,names))if(turn<x.turn)for(const i of xs)if(i.kind&&main(i)){const y=year(s,turn);by.set(y,[...(by.get(y)??[]),{...i,turn}])}
  const end=year(s,x.turn),rows=[];
  for(const y of new Set([...by.keys(),...Object.keys(CANON).map(Number)])){const xs=by.get(y)??[],best=k=>xs.filter(i=>i.kind===k).sort((a,b)=>(b.weight??0)-(a.weight??0))[0];
-  const told=[best("landing"),best("relation"),best("capture"),best("battle")].filter(Boolean).slice(0,3).sort((a,b)=>a.turn-b.turn||a.step-b.step),more=sum(xs.filter(i=>i.kind==="battle"&&!told.includes(i)),()=>1);
+  // The fall that ended the war is told whatever else was taken that year.
+  const fall=x.kind==="tower-falls"&&xs.find(i=>i.turn===x.since&&i.sites?.includes(tower)),told=[fall?null:best("landing"),best("relation"),fall||best("capture"),best("battle")].filter(Boolean).slice(0,3).sort((a,b)=>a.turn-b.turn||a.step-b.step),more=sum(xs.filter(i=>i.kind==="battle"&&!told.includes(i)),()=>1);
   const text=told.map(i=>i.text).join(" ")+(more?(told.length?" ":"")+"There "+(more===1?"was ":"were ")+W.plural(more,told.some(i=>i.kind==="battle")?"other battle":"battle")+".":"");
   rows.push({year:y,here:text||(y>end?"":"A quiet year in "+words.west+"."),canon:CANON[y]??"",weight:sum(xs,i=>i.kind==="battle"?i.weight:0)+(best("capture")||best("landing")||best("relation")?1e6:0)})}
  const later=rows.filter(r=>!r.canon),keep=new Set(later.slice().sort((a,b)=>b.weight-a.weight||a.year-b.year).slice(0,LATER));

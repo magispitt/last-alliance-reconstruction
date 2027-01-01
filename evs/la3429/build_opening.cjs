@@ -3,7 +3,9 @@
 // the form lb/opening_data.cjs reads. As in 1693, a people's army is shared out over its towns by the food each one's
 // land gives, in armies of at most 10,000 people, animals and engines. SEATS has the exceptions a text gives.
 const fs=require("node:fs"),path=require("node:path"),L=require("../lb/ledger_data.cjs"),U=require("../lb/unified_roster.cjs"),{shares}=require("../lb/opening_data.cjs");
-const FILE=path.join(__dirname,"opening.json"),CAP=10000,GRADES="one-grade-2026-12-23",sum=(a,f=x=>x)=>a.reduce((n,x)=>n+f(x),0),load=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f)));
+// opening.json belongs to the openings v1 and v2 and stays as it is, for the campaigns begun with them. The newest is
+// opening_v3.json, with Barad-dûr where the map marks it.
+const FILE=path.join(__dirname,"opening_v3.json"),CAP=10000,GRADES="one-grade-2026-12-23",sum=(a,f=x=>x)=>a.reduce((n,x)=>n+f(x),0),load=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f)));
 const ASSUMPTION="The Last Alliance, March S.A. 3429: land, people, towns and armies worked out in evs/la3429; every people is fully mustered at home. Tolkien gives no army sizes";
 // The 1693 rules of marching and eating.
 const RULES=load("../reference/p02e_genesis_input.json").rules;
@@ -31,7 +33,7 @@ const PASSAGE=[
 // Where a text puts people in 3429. men: at least so many soldiers stand there; the rest are shared out as usual.
 const SEATS={
  Gondor:{men:{"minas-ithil":9000},heroes:{"minas-ithil":["Isildur","Elendur","Aratan","Ciryon"],"minas-anor":["Anárion","Meneldil"]}},
- Arnor:{heroes:{annuminas:["Elendil"]}},Mordor:{heroes:{"home-28":["Sauron","Nazgûl"]}},Imladris:{heroes:{rivendell:["Elrond","Glorfindel"]}},Lindon:{heroes:{"home-20":["Gil-galad","Círdan"]}}
+ Arnor:{heroes:{annuminas:["Elendil"]}},Mordor:{men:{"home-28":3600},heroes:{"home-28":["Sauron","Nazgûl"]}},Imladris:{heroes:{rivendell:["Elrond","Glorfindel"]}},Lindon:{heroes:{"home-20":["Gil-galad","Círdan"]}}
 };
 function build(){
  const old=JSON.parse(fs.readFileSync(path.join(__dirname,"../reference/v47a_lb_reconstruction.json"))),{ledger}=L.make(old,[],{peoples:load("armies.json").peoples.map(p=>({...p,...(p.heroes?{heroes:p.heroes.map(({name,count})=>({name,count,SBG:{},WotR:{}}))}:{})}))});
@@ -59,7 +61,7 @@ function build(){
  return {schema:"LA3429-opening-v1",assumption:ASSUMPTION,calendarStart:{year:3429,month:3,era:"S.A."},grades:GRADES,slotCap:CAP,rules:RULES,
   land:{map:"v63a_recovered_map.json",regions:"la3429_political_map.json",picks:{harondor:"Harondor Men"}},towns:places.map(({id,name,owner,hex,fort,production})=>({id,...(name?{name}:/^home-/.test(id)?{name:owner+" "+id}:{}),owner,hex,fort,production,...(fort?{capacity:Math.max(year({hex}),Math.round(60*daily({hex}))+production)}:{})})),
   relations:RELATIONS.map(([a,b,kind])=>({a,b,kind})),goodwill:GOODWILL.map(([a,b,value])=>({a,b,value})),permissions:PASSAGE.map(([actor,owner])=>({actor,owner,transit:true,supply:true})),armies,
-  evidence:{relations:RELATIONS.map(([a,b,kind,mark,why])=>({a,b,kind,mark,why})),goodwill:GOODWILL.map(([a,b,value,mark,why])=>({a,b,value,mark,why})),passage:PASSAGE.map(([guest,host,mark,why])=>({guest,host,mark,why})),placement:"By the food of each town's land, as in 1693 (derived). Minas Ithil holds one full army instead of the 860 its share gives: a guess, for the city that watched Mordor; its land feeds 13,000. Heroes stand at their seats"}};
+  evidence:{relations:RELATIONS.map(([a,b,kind,mark,why])=>({a,b,kind,mark,why})),goodwill:GOODWILL.map(([a,b,value,mark,why])=>({a,b,value,mark,why})),passage:PASSAGE.map(([guest,host,mark,why])=>({guest,host,mark,why})),placement:"By the food of each town's land, as in 1693 (derived). Minas Ithil holds one full army instead of the 860 its share gives: a guess, for the city that watched Mordor; its land feeds 13,000. Barad-dûr holds 3,600, about as many as the poor land around it feeds, instead of the 1,425 its share gives: a guess. Heroes stand at their seats"}};
 }
 const text=()=>JSON.stringify(build(),null,1)+"\n";
 module.exports={build,text,FILE};

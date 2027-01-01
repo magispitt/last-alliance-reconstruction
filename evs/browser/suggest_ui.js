@@ -6,7 +6,7 @@ const G=root.EVSSuggest;
 // Remembered in this browser, like the hints: whether the sides nobody plays act without asking.
 const KEY="evs-others-act",GUESS="evs-estimate-fights",ticked=key=>{try{return root.localStorage?.getItem(key)==="1"}catch{return false}},unasked=()=>ticked(KEY),estimates=()=>ticked(GUESS);
 function create(host,ctx){
- let w=null,locked=true,waiting=false,choosing=false,reading=false,settled="",asked=false;
+ let w=null,locked=true,waiting=false,choosing=false,reading=false,settled="",asked=false,how=false;
  // Sides the player has kept, and those among them that asked for suggestions (until hidden again).
  const played=()=>{const on=G.handed(w);return on.length?G.offered(w).filter(f=>!on.includes(f)):[]},advised=()=>asked?played():[],wanted=()=>[...advised(),...G.handed(w)];
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
@@ -58,8 +58,9 @@ function create(host,ctx){
   c.append(row);return c
  }
  // Like a single Approve: at once, unless passage or an answer from another people needs a look first.
- function approveAll(rows){const a=G.approveAll(w,names(),rows);if(rows.some(x=>x.passage.length||x.kind==="talk")){ctx.preview(a.next,a.summary);return}
-  const left=/^Left out: .*/m.exec(a.summary)?.[0];ctx.replace(a.next,"Approve suggested orders","Approved "+a.approved+(a.approved===1?" order":" orders")+". Continue carries "+(a.approved===1?"it":"them")+" out."+(left?" "+left:""))}
+ // onward: the campaign then continues, once a look has been confirmed.
+ function approveAll(rows,onward=false){const a=G.approveAll(w,names(),rows);if(rows.some(x=>x.passage.length||x.kind==="talk")){ctx.preview(a.next,a.summary,onward);return}
+  const left=/^Left out: .*/m.exec(a.summary)?.[0];ctx.replace(a.next,"Approve suggested orders","Approved "+a.approved+(a.approved===1?" order":" orders")+". Continue carries "+(a.approved===1?"it":"them")+" out."+(left?" "+left:""));if(onward)ctx.advance()}
  const askButton=cls=>{const b=btn("Suggest orders for my side",()=>{asked=true;if(ctx.selectedArmy())ctx.show();else render()},cls);b.id="suggest-mine";b.title="Lists what your own armies could do this month. Nothing happens until you approve an order.";return b};
  const sorted=rows=>{const toYou=rows.filter(x=>x.kind==="talk"&&G.answers(w,x.b));return [toYou,rows.filter(x=>!toYou.includes(x))]};
  // The player's own side: suggestions only when asked for, then after every month until hidden. Each one waits for approval.
@@ -72,7 +73,11 @@ function create(host,ctx){
   const [toYou,rows]=sorted(G.list(w,names(),{of:own,advice:true})),n=toYou.length+rows.length;
   if(army){if(!n)return;box.append(btn(n+(n===1?" suggestion":" suggestions")+" for your side. See "+(n===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
   const head=node("div",undefined,"army-head");head.append(node("h3","Suggestions for "+title(own)),btn("Hide",()=>{asked=false;render()}));box.append(head);
-  const orders=rows.filter(x=>x.kind!=="hold");if(orders.length>1){const go=btn("Approve all "+orders.length,()=>approveAll(orders));go.id="suggest-mine-all";box.append(go)}
+  const orders=rows.filter(x=>x.kind!=="hold");const bar=node("div",undefined,"command-actions-row");
+  if(orders.length>1){const go=btn("Approve all "+orders.length,()=>approveAll(orders));go.id="suggest-mine-all";bar.append(go)}
+  // With nothing else to answer, the ordinary month is one click.
+  if(orders.length&&!toYou.length&&unasked()&&G.handed(w).length&&!G.list(w,names()).some(x=>x.kind==="talk"&&G.answers(w,x.b))){const go=btn(orders.length>1?"Approve all "+orders.length+" and continue":"Approve and continue",()=>approveAll(orders,true),"primary");go.id="suggest-mine-go";go.title="Gives these orders and carries out the month, as Continue does.";bar.append(go)}
+  if(bar.children.length)box.append(bar)
   for(const x of toYou)box.append(proposal(x));for(const x of rows)box.append(card(x,own.length>1));
   if(!n)box.append(node("p","Nothing to suggest for your side this month.","subtle"));host.append(box)
  }
@@ -87,16 +92,19 @@ function create(host,ctx){
   if(ctx.selectedArmy()){const n=alone?0:rows.length,text=[toYou.length?(toYou.length===1?"A proposal waits":toYou.length+" proposals wait")+" for your answer":"",n?n+(n===1?" suggested order":" suggested orders"):""].filter(Boolean).join(". ");if(!text)return;box.append(btn(text+". See "+(toYou.length+n===1?"it":"them"),()=>ctx.show(),"link"));host.append(box);return}
   head.append(node("h3",name+verb),side());box.append(head);for(const x of toYou)box.append(proposal(x));
   const orders=rows.filter(x=>x.kind!=="hold");if(!alone&&(orders.length>1||orders.length&&on.length>1&&on.length<G.offered(w).length)){const go=btn(orders.length>1?"Approve all "+orders.length:"Approve 1 order",()=>approveAll(orders),"primary");go.id="suggest-all";box.append(go)}
+  // Once the other sides neither ask nor stop the campaign, how they act is settled and folds away.
+  let into=box;if(alone&&estimates()){into=node("details",undefined,"suggest-others");into.id="suggest-how";into.open=how;into.addEventListener("toggle",()=>{how=into.open});into.append(node("summary","How they act"));box.append(into)}
+  const rest=into;
   // Playing a side: the others' plans stay folded, so your own armies come first and their moves can stay a surprise.
-  const tick=(id,key,text)=>{const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.id=id;i.checked=ticked(key);i.disabled=locked;i.addEventListener("change",()=>{try{root.localStorage.setItem(key,i.checked?"1":"0")}catch{}ctx.message(said(key));render()});l.append(i,node("span",text));box.append(l);return l};
+  const tick=(id,key,text)=>{const l=node("label",undefined,"command-check"),i=node("input");i.type="checkbox";i.id=id;i.checked=ticked(key);i.disabled=locked;i.addEventListener("change",()=>{try{root.localStorage.setItem(key,i.checked?"1":"0")}catch{}ctx.message(said(key));render()});l.append(i,node("span",text));rest.append(l);return l};
   if(on.length<G.offered(w).length)tick("suggest-unasked",KEY,"Carry out their orders without asking");
   tick("suggest-estimate",GUESS,"Settle their battles without stopping").title="Battles between sides nobody plays. The computer fights the big ones in Lost Battles and estimates the small Warhammer fights. The report lists each one, and Undo goes back to the last so that you can play it.";
-  let into=box;if(rows.length&&on.length>1&&on.length<G.offered(w).length){into=node("details",undefined,"suggest-others");into.open=reading;into.addEventListener("toggle",()=>{reading=into.open});into.append(node("summary",rows.length===1?"Read the order":"Read the "+rows.length+" orders"));box.append(into)}
+  if(rows.length&&on.length>1&&on.length<G.offered(w).length){into=node("details",undefined,"suggest-others");into.open=reading;into.addEventListener("toggle",()=>{reading=into.open});into.append(node("summary",rows.length===1?"Read the order":"Read the "+rows.length+" orders"));rest.append(into)}
   for(const x of rows)into.append(card(x));
-  if(!every.length)box.append(node("p","Nothing more to suggest this month."+(on.length>1?" Factions at peace, or with nothing in reach, keep their armies at home.":""),"subtle"));
-  box.append(chooser());host.append(box)
+  if(!every.length&&!alone)box.append(node("p","Nothing more to suggest this month."+(on.length>1?" Factions at peace, or with nothing in reach, keep their armies at home.":""),"subtle"));
+  rest.append(chooser());host.append(box)
  }
- return {update:(next,disabled)=>{w=next;locked=!!disabled;render()}}
+ return {advised,update:(next,disabled)=>{w=next;locked=!!disabled;render()}}
 }
 root.EVSSuggestUI=Object.freeze({create,unasked,estimates,settle:()=>{try{root.localStorage.setItem(GUESS,"1")}catch{}}});
 })(globalThis);

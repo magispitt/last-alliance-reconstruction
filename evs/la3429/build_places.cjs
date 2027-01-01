@@ -27,11 +27,14 @@ const TOWNS=[
  ["bree","Bree","Arnor","57,13",0,"source","The Lord of the Rings, Prologue and At the Sign of the Prancing Pony; "+TG+"Bree","Older than Arnor"],
  ["rivendell","Imladris","Imladris","91,-5",1,"source","The Lord of the Rings, Appendix B, 1697; "+TG+"Rivendell","Elrond's refuge, which withstood a siege in the war of 1693"],
  ["umbar","Umbar","Umbar","104,85",1,"source","The Lord of the Rings, Appendix B, 2280; "+TG+"Umbar","Great fortress and haven of Númenor"],
- ["gundabad","Gundabad","Mountain Orcs","98,-29",1,"source","The Peoples of Middle-earth, Of Dwarves and Men; "+TG+"First_Sack_of_Gundabad","Taken by Orcs soon after 1697; that they still held it in 3429 is a reading"]];
+ ["gundabad","Gundabad","Mountain Orcs","98,-29",1,"source","The Peoples of Middle-earth, Of Dwarves and Men; "+TG+"First_Sack_of_Gundabad","Taken by Orcs soon after 1697; that they still held it in 3429 is a reading"],
+ ["home-28","Barad-dûr","Mordor","135,13",1,"source","The Lord of the Rings, Appendix B, 1600; "+TG+"Barad-dûr","On the spur of the Ered Lithui in Gorgoroth, beside Mount Doom, where the map marks it. Openings before v3 had it at 151,4, the 1693 home of the eastern Ered Lithui, about 190 miles too far east"]];
 const SAME=["Lindon","Khazad-dûm","Mordor","Near Harad","Far Harad","Rhûn","Khand","Dorwinion","Iron Hills","Blue Mountains Dwarves","Mountain Orcs","Greenwood"]; // keep their 1693 places
 const NONE=["Entwives","Fangorn","Forodwaith"]; // peoples without towns in the 1693 game
-const NAMES={"home-20":"Mithlond","home-18":"Khazad-dûm","home-27":"Morannon","home-28":"Barad-dûr"}; // what stands on or beside these 1693 places
+const NAMES={"home-20":"Mithlond","home-18":"Khazad-dûm","home-27":"Morannon"}; // what stands on or beside these 1693 places
 const TAKEN=["home-10","p02d-dol-guldur"]; // the Greenwood's southern places, now Lórinand's
+// The 1693 place that was called Barad-dûr is a plain town here, and the Dark Tower does the work of the two depots beside it.
+const RENAMED={"home-28":"la-151,4"},REPLACED=["p02c-133,13","p02c-136,14"];
 function ground(){
  const map=M.read("v63a_recovered_map.json"),land=JSON.parse(fs.readFileSync(M.FILE,"utf8")),of=new Map(M.hexes(land,{harondor:"Harondor Men"}).map(x=>[x.q+","+x.r,x])),shut=new Set(map.blocked.flatMap(([a,b,c,d])=>[a+","+b+"|"+c+","+d,c+","+d+"|"+a+","+b])),cells=new Map();
  for(const [q,r,,t,shown] of map.cells){const id=q+","+r,x=of.get(id),terrain=map.terrains[t]==="review"?map.terrains[shown]:map.terrains[t];if(x)cells.set(id,{id,q,r,owner:x.holder,region:x.region,terrain,cost:COST[terrain]??null,p:0,v:0})}
@@ -56,7 +59,7 @@ function nearest(places,cells){
 function build(){
  const {cells,people}=ground(),old=read("sites_1693.json"),places=[],unreached=[],lost=[];
  for(const [id,name,owner,hex,fort,mark,source,reason] of TOWNS)places.push({id,name,owner,hex,fort,mark,source,reason});
- for(const d of old){const c=cells.get(d.hex);if(!c||places.some(p=>p.hex===d.hex))continue;const same=[...SAME,"Lórinand"].includes(c.owner)&&(d.owner===c.owner||c.owner==="Mountain Orcs"&&/Orcs$/.test(d.owner));if(same||TAKEN.includes(d.id))places.push({id:d.id,...(NAMES[d.id]?{name:NAMES[d.id]}:{}),owner:c.owner,hex:d.hex,fort:d.fort,mark:"derived",source:"evs/la3429/sites_1693.json",reason:"Its place in the 1693 game"})}
+ for(const d of old){const c=cells.get(d.hex);if(!c||REPLACED.includes(d.id)||places.some(p=>p.hex===d.hex))continue;const same=[...SAME,"Lórinand"].includes(c.owner)&&(d.owner===c.owner||c.owner==="Mountain Orcs"&&/Orcs$/.test(d.owner));if(same||TAKEN.includes(d.id))places.push({id:RENAMED[d.id]??d.id,...(NAMES[d.id]?{name:NAMES[d.id]}:{}),owner:c.owner,hex:d.hex,fort:RENAMED[d.id]?0:d.fort,mark:"derived",source:"evs/la3429/sites_1693.json",reason:"Its place in the 1693 game"})}
  for(const {people:owner} of people.peoples){if(NONE.includes(owner))continue;
   const own=[...cells.values()].filter(c=>c.owner===owner&&c.cost),settled=new Set(own.filter(c=>c.v).map(c=>c.id)),mine=()=>places.filter(p=>p.owner===owner),seen=new Set(mine().flatMap(p=>[...reach(cells.get(p.hex)).keys()])),fields=SAME.includes(owner)?[]:own.map(c=>[c,[...reach(c).keys()].filter(id=>settled.has(id))]);
   for(;;){let top=null,most=mine().length?SLIVER-1:0;for(const [c,r] of fields){const gain=r.reduce((n,id)=>n+(seen.has(id)?0:1),0);if(gain>most||gain===most&&top&&c.v>top[0].v){top=[c,r];most=gain}}

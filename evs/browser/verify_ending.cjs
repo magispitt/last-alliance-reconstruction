@@ -56,7 +56,9 @@ t("the real opening ends nothing; the record of what was shown survives a save, 
  const tower=of=>[["home-28",of,20]],few=l=>l.owner===M&&C.get(l.cohortId).domain==="personnel"?(l.quantity>100?{...l,quantity:Math.ceil(l.quantity/100)}:null):l,host=Object.fromEntries(base.groups.filter(g=>g.owner===A).map(g=>[g.id,base.sites.find(d=>d.id==="home-28").hex]));
  t("3429: good wins when Barad-dûr has been lost for half a year and Mordor has fewer soldiers than stand in its land",()=>{
   assert.equal(X.due(at(60)),null);assert.equal(only(X.due(at(26,{take:tower(A),move:host}))),null,"Mordor could still take it back");assert.equal(only(X.due(at(25,{take:tower(A),move:host,lots:few}))),null);
-  assert.deepEqual(X.due(at(26,{take:tower(A),move:host,lots:few})),{kind:"tower-falls",turn:26,since:20});assert.equal(only(X.due(at(26,{take:tower("Rhûn"),move:host,lots:few}))),null,"an ally of his holds it")});
+  assert.deepEqual(X.due(at(26,{take:tower(A),move:host,lots:few})),{kind:"tower-falls",turn:26,since:20});assert.equal(only(X.due(at(26,{take:tower("Rhûn"),move:host,lots:few}))),null,"an ally of his holds it");
+  // Its fall is told in its year, though a richer town was taken in the same year.
+  const rich=home(M).filter(d=>d.id!=="home-28").sort((a,b)=>b.production-a.production)[0].id,c=X.tell(at(26,{take:[[rich,A,18],...tower(A)],move:host,lots:few}).state,{kind:"tower-falls",turn:26,since:20},{...names,place:h=>h===base.sites.find(d=>d.id==="home-28").hex?"Barad-dûr":"elsewhere"});assert.match(c.rows.find(r=>r.year===3430).here,/took Barad-dûr/)});
  const all=[...home(A),...home("Arnor")].map(d=>[d.id,M,30]),elf=base.groups.find(g=>g.owner==="Lindon"),bree=home("Arnor")[0].hex;
  t("3429: Sauron wins when neither kingdom has a town and no Elves are out of their own lands",()=>{
   assert.deepEqual(X.due(at(36,{take:all})),{kind:"kingdoms-fall",turn:36,since:30});assert.equal(only(X.due(at(35,{take:all}))),null);assert.equal(only(X.due(at(36,{take:all.slice(1)}))),null);
