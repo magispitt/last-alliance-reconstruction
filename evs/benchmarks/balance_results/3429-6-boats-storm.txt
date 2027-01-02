@@ -1,0 +1,3 @@
+{"start":"3429","seed":"6","end":{"kind":"tower-falls","turn":77,"since":71},"turn":77,"tally":{"settled":193,"desk":0,"walls":1}}
+DONE {"kind":"tower-falls","turn":77,"since":71} 77
+0
