@@ -1,6 +1,15 @@
 # P17 final status (Claude lane, 2026-12-21)
 
-**Current release: v83x** — `evs/releases/EVS-v83x-offline.zip`
+**Current release: v83y** — `evs/releases/EVS-v83y-offline.zip`
+- sha256 `926c3e3add159314aa5902b34af5cb5fed285592eb808697709595214cbff5cd`
+- built from d93cba1
+- The War of the Last Alliance (S.A. 3429) is no longer marked as an early version. In new campaigns Barad-dûr stands beside Mount Doom; older saves keep the old place.
+- Suggested orders, every faction: a strong enemy next door comes before a shared war far away.
+- Late months in 3429 take about a third less waiting.
+- The campaign stops less often: arrivals, far-off enemies and repeated food warnings wait for the next report while nothing new is suggested.
+- The same armies no longer fight several times in a day when a beaten ally stands beside them.
+
+**Previous release: v83x** — `evs/releases/EVS-v83x-offline.zip`
 - sha256 `422ca2b2454dbf1b71f84166660a70f5b4ec96b751c9c10fda0f0533324294d9`
 - built from 3a88c04
 - New campaigns, every faction: an army without food in the field loses 12% of its soldiers a month instead of 2%.

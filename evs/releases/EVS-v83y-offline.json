@@ -1,0 +1,15 @@
+{
+  "version": "v83y",
+  "entries": 44,
+  "bytes": 4575877,
+  "crc32": "10343f4b",
+  "sha256": "926c3e3add159314aa5902b34af5cb5fed285592eb808697709595214cbff5cd",
+  "sourceCommit": "d93cba16024e957c5095729fd6c1b8d8eb46d2b8",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83y-offline.zip d93cba16024e957c5095729fd6c1b8d8eb46d2b8",
+  "changes": "The War of the Last Alliance is no longer an early version: new campaigns have Barad-dûr beside Mount Doom (opening la3429-v3), suggested orders go for a strong enemy next door before a shared war far away, and late months take about a third less waiting (PR 252). Fewer stops with suggestions open and nothing new suggested: arrivals, far-off enemies and repeated food warnings wait for the next report; a beaten people with nobody fit falls back with its allies, so the same armies do not fight several times in a day (PR 253)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83x save opens and plays on"
+  }
+}

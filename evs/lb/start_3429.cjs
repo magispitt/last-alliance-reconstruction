@@ -1,17 +1,18 @@
 "use strict";
 // The war of the Last Alliance, S.A. 3429: what belongs to this starting point and not to the game. Its land, peoples,
-// armies and first relations are worked out in evs/la3429; its reports are in evs/runs/la3429. early: what the
-// player is told of it before starting, as long as it is not finished.
+// armies and first relations are worked out in evs/la3429; its reports are in evs/runs/la3429.
 module.exports={
- year:3429,early:"This is an early version. Mordor is much the stronger side. A campaign you start now keeps this opening.",
+ year:3429,
  title:"War of the Last Alliance",age:"Second Age",
- intro:"It is March, S.A. 3429. Sauron has come back to Mordor and is about to strike at Gondor. Isildur holds Minas Ithil and Anárion holds Minas Anor. Elendil, High King of both kingdoms, goes to war from Arnor in the north. Mordor has yet to call in Harad, Umbar, Rhûn and Khand, and no alliance with Gil-galad has been made yet.",
+ intro:"It is March, S.A. 3429. Sauron has come back to Mordor and is about to strike at Gondor. Isildur holds Minas Ithil and Anárion holds Minas Anor. Elendil, High King of both kingdoms, goes to war from Arnor in the north. Mordor has yet to call in Harad, Umbar, Rhûn and Khand, and no alliance with Gil-galad has been made yet. With those allies his side is much the stronger.",
  // The 1693 tables give the prices of its troops, and lists the peoples and how many they are.
  books:{...require("./start_1693.cjs").books,lists:"la3429/armies.json"},
  // The newest first. Elendil was High King of both realms and needed no asking (The Silmarillion), so Arnor is at war from
  // the first day since v2 (Angus, 28 December 2026). Mordor's allies are not: it has to call them in.
  openings:[
-  {id:"la3429-v2",data:"la3429/opening.json",atWar:[["Arnor","Mordor"]],label:"March 3429, before the attack on Minas Ithil"},
+  // v3 has Barad-dûr where the map marks it, beside Mount Doom, and no longer 190 miles further east.
+  {id:"la3429-v3",data:"la3429/opening_v3.json",atWar:[["Arnor","Mordor"]],label:"March 3429, before the attack on Minas Ithil"},
+  {id:"la3429-v2",data:"la3429/opening.json",atWar:[["Arnor","Mordor"]],label:"March 3429, with Barad-dûr too far east"},
   {id:"la3429-v1",data:"la3429/opening.json",label:"March 3429, with Arnor not yet at war"}],
  ending:{
   enemy:"Mordor",tower:"home-28",kingdoms:["Gondor","Arnor"],elves:["Lindon","Imladris","Lórinand","Greenwood"],words:{enemy:"Sauron",west:"the west"},
