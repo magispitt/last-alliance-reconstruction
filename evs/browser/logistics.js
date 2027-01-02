@@ -215,7 +215,10 @@ function monthEnd(w){
    cur={...v,logistics:{...cur.logistics,building:cur.logistics.building.filter(x=>x.hex!==b.hex)}}}catch{/* stays pending; the next logistics pass reports why */}}
  return cur;
 }
+// Raiding parties, their hunters, depot guards and scouts build no depots on their way.
+const BAND=/-(raid|post|hunt|scout)-\d+$/;
 function ensureRelay(w,g,x,results,issues){
+ if(BAND.test(g.id))return w;
  let s=w.state,z=index(s),p=data(w);if(z.sites.has(g.hex)||!p.build||!z.canBuild(g.owner,z.hex.get(g.hex)?.owner)||!z.clear(g.owner,g.hex)||!z.landClear(g.owner,g.hex)||s.engagements.some(e=>e.status==="reserved"&&e.groups.includes(g.id)))return w;
  if(x.remaining<=0){x.stopped=true;return w}
  const job=(p.building??[]).find(b=>b.hex===g.hex);
@@ -331,8 +334,9 @@ function service(w,o,id,x,results,issues,minimum=false,goalOverride=null,urgent=
 }
 // Supply trains refill the carried reserve (owner 2026-12-21) from depots in train range, but never so far that
 // a month-end ration the depots already owe would go short: the refill shrinks until the forecast deficit stays put.
+// Raiders and scouts fill their packs only at a depot.
 function trainRefill(w,g,want,x,results,issues){
- const s=w.state;want=Math.min(want,g.capacity-g.stock);if(want<=0||S().contacts(s).some(c=>c.hex===g.hex))return w;if(x.remaining<=0){x.stopped=true;return w}
+ const s=w.state;want=Math.min(want,g.capacity-g.stock);if(want<=0||g.light||S().contacts(s).some(c=>c.hex===g.hex))return w;if(x.remaining<=0){x.stopped=true;return w}
  const left=new Map(s.sites.map(d=>[d.id,d.stock]));let q=S().trainDraw(s,g,want,id=>left.get(id)??0,(id,n)=>left.set(id,left.get(id)-n)).got;if(q<=0)return w;
  const gap=v=>sum(projectedRisk(v),a=>a.gap),before=gap(w);
  for(let k=0;k<6&&q>0;k++){let v;try{v=E.order(w,{kind:"train-load",group:g.id,quantity:q,reason:"Automated logistics: supply trains refill carried rations"})}catch(e){issues.push(g.id+": "+e.message);return w}
@@ -347,6 +351,7 @@ function finiteCarry(s,g,p,thereOnly=false){
  return g.stock>=S().demand(s,g)*(thereOnly?t:t+md-used);
 }
 function adjust(w,o,g,p,x){
+ if(BAND.test(g.id))return p;
  if(o.infrastructureReady)return infrastructureLeg(w,o,g,p,x);if(o.constructionProject)return constructionLeg(w,o,g,p,x);
  const cfg=data(w);if(!cfg.enabled||!cfg.build||o.autoLoad===false||!p.path||!p.tree||p.arrived||p.retreat||p.contact||p.problem&&!p.problem.startsWith("Supply gap"))return p;
  // A supply-train hop already found a fed hex within carried food; relay berths are not needed.

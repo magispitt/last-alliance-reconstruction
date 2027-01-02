@@ -55,6 +55,45 @@ t("a side facing an army too strong for it goes for a depot that army's food pas
  // Eregion has no report of the host: nothing to cut.
  assert.ok(!list({...front,recon:undefined},"Eregion").some(x=>x.kind==="cut"))});
 
+const raiding=(w,more={})=>{const x=E.order({...w,state:opening.state},{kind:"supply-raids",policy:"supply-raids-2026-12-30",enabled:true,floor:50,perMan:800,evidence:rule,reason:rule});
+ return {...w,state:{...w.state,raids:x.state.raids,groups:w.state.groups.map(g=>({...g,stock:g.capacity})),...more}}},raidsOf=w=>list(w,"Eregion").filter(x=>x.kind==="raid"),
+ stopped=x=>+x.why.match(/food for about ([\d,]+) men/)[1].replace(/,/g,"");
+const west=place(front,Object.fromEntries(ids("Eregion").map(id=>[id,"68,27"])));
+t("with the raid rule on, raiders lie in wait on the road that feeds the enemy, as many as it takes to stop what passes; without it nobody does",()=>{
+ assert.ok(!list(west,"Eregion").some(x=>["raid","post"].includes(x.kind)));
+ const w=raiding(west),rows=list(w,"Eregion"),x=rows.find(x=>x.kind==="raid");assert.ok(x,JSON.stringify(rows.map(x=>x.title)));assert.ok(!front.state.sites.some(d=>d.hex===x.to));
+ // A raider stops the food of about 27 men, and no more go than there is food to stop.
+ assert.ok(x.band>=56&&Math.abs(stopped(x)*30/800-x.band)<=Math.max(5,x.band*.06),x.band+" "+x.why);
+ const next=G.approve(w,x,names).next,b=next.state.groups.find(g=>/-raid-1$/.test(g.id));assert.equal(S.raiders(next.state,b),x.band);assert.equal(b.capacity,x.band*17);assert.equal(C.data(next).operations.find(o=>o.members.some(m=>m.id===b.id)).target.id,x.to);
+ // The army it left has no order from this. One that marches already keeps its order.
+ assert.equal(C.data(next).operations.filter(o=>o.members.some(m=>m.id===x.ids[0])).length,0);const all=G.approveAll(w,names,rows);assert.equal(all.approved,rows.length,all.summary);assert.equal(b.hex,next.state.groups.find(g=>g.id===x.ids[0]).hex);
+ // Nobody goes a second time for food that a raid already stops.
+ assert.ok(!raidsOf(next).some(y=>y.to===x.to))});
+t("the size of a raid follows from the food on the road, and it goes only where that is worth the men risked",()=>{
+ // The same road with a tenth of the enemy on it: fewer men go.
+ const few=raiding({...west,state:{...west.state,groups:west.state.groups.map(g=>host.slice(1).includes(g.id)?{...g,hex:"140,23"}:g)},recon:seen({...west,recon:undefined},"Eregion",{[host[0]]:there[host[0]]},"36,001-72,000").recon}),men=w=>raidsOf(w).map(x=>x.band);
+ const less=men(few),more=men(raiding(west));assert.ok(less.length&&more.length);assert.ok(Math.max(...more)>Math.max(...less),less+" "+more);
+ // Where hunger would cost the enemy next to nothing, nobody is risked for it.
+ assert.deepEqual(men(raiding(west,{hunger:{policy:"hunger-losses-2026-12-28",permille:3,gone:500}})),[]);
+ // An army keeps what it needs to stand against an enemy close to it.
+ const alone=place(west,Object.fromEntries(ids("Eregion").slice(1).map(id=>[id,"92,22"]))),close=seen(alone,"Eregion",{[ids(F)[0]]:"72,27"},"36,001-72,000"),free=men(raiding(alone)),kept=men(raiding(close));
+ assert.ok(Math.max(...free)>Math.max(0,...kept),free+" "+kept);
+});
+
+t("raiders use all the food they carry on the way where their own side's trains come",()=>{
+ const far=place(west,Object.fromEntries(ids("Eregion").map(id=>[id,"64,29"]))),x=raidsOf(raiding(far))[0];assert.ok(x);const days=+x.why.match(/(\d+) days' march/)[1];assert.ok(days>17/2&&days<=17,x.why)});
+t("scouts go where an enemy force was last seen more than a month ago, stop short of it, and nobody goes where somebody watches",()=>{
+ const later=w=>({...w,recon:{...w.recon,cursor:Math.max(w.state.day,w.recon.cursor??0)+60}}),w=later(raiding(west)),scouts=w=>list(w,"Eregion").filter(x=>x.kind==="scout"),x=scouts(w)[0];
+ assert.deepEqual(scouts(raiding(west)),[]);assert.deepEqual(list(later(west),"Eregion").filter(x=>x.kind==="scout"),[]);assert.ok(x);assert.equal(x.band,20);assert.match(x.why,/last seen 60 days ago/);
+ const off=Math.min(...cells.map(h=>C.distance(h,x.to)));assert.ok(off>=3&&off<=6,String(off));
+ const next=G.approve(w,x,names).next,g=next.state.groups.find(g=>/-scout-1$/.test(g.id));assert.equal(S.raiders(next.state,g),20);assert.equal(g.light,true);assert.ok(!scouts(next).some(y=>y.looks===x.looks))});
+
+t("raiders left without a task go back into their army, or on their way to it",()=>{
+ const w=raiding(west),sent=G.approve(w,raidsOf(w)[0],names).next,band=sent.state.groups.find(g=>/-raid-1$/.test(g.id)).id,free=C.release(sent,[band]).next,row=w=>list(w,"Eregion").find(x=>x.kind==="rejoin");
+ // The enemy it was sent against is gone, so there is nothing to raid any more.
+ const calm={...free,recon:{...free.recon,intel:{}}},x=row(calm);assert.ok(x&&x.ids.includes(band));const next=G.approve(calm,x,names).next;assert.ok(!next.state.groups.some(g=>g.id===band));
+ const away=place(calm,{[band]:"66,28"}),y=row(away);assert.ok(y&&!y.into&&y.ids.includes(band)&&y.to!=="66,28");assert.ok(!row(sent))});
+
 t("the road is cut before a stand is made that would probably be lost; only allies close by count as help",()=>{
  const x=list(front,"Eregion"),cut=x.find(x=>x.kind==="cut");assert.ok(!x.some(x=>x.kind==="defend"&&x.ids.some(id=>cut.ids.includes(id))));
  const allies=hex=>list(place(front,Object.fromEntries(ids("Lindon").map(id=>[id,hex]))),"Eregion").some(x=>x.kind==="cut");

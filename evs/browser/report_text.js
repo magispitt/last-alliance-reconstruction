@@ -58,6 +58,7 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
   else if(e.kind==="capitulate"){if(!told)other.push(had.army(e.group)+" surrenders to "+had.army(e.to)+". Its soldiers are prisoners until their captors are beaten, or peace comes.")}
   else if(e.kind==="join-ally"){const f=before.get(e.group)?.owner;if(!told&&f)other.push(e.ally?"The armies of "+short(f)+" join "+short(e.ally)+", which feeds and commands them.":"The armies of "+short(f)+" are their own again.")}
   else if(e.kind==="capture-site"&&e.returnTo)other.push(n.army(e.group)+" freed "+n.place(sites.get(e.site)?.hex)+". It goes back to "+short(e.returnTo)+", who held it when the war began.");
+  else if(e.kind==="end-month"&&e.robbed)for(const x of e.robbed)other.push("Raiders of "+short(x.by)+" lived off the land of "+short(x.of)+(x.war?".":", who are not at war with them and think less of them for it."));
   else if(e.kind==="lift-siege"||e.kind==="siege"&&e.reason===root.EVSPlay.BACK){const at=n.place(sites.get(e.site??s.sieges.find(z=>z.id===e.siege)?.site)?.hex);other.push(e.kind==="siege"?"The beaten garrison of "+at+" went back inside the walls, and the siege goes on.":e.reason===root.EVSPlay.SALLY?"The garrison of "+at+" came out to fight the besiegers.":e.reason===root.EVSPlay.RELIEF?"The garrison of "+at+" fought beside the relief army.":"The siege of "+at+" is over.")}
   else if(e.kind==="siege"&&sieges.includes(e.site))continue;
   else if(DONE[e.kind]&&!["capture-site","surrender-site"].includes(e.kind)&&quiet.has(before.get(e.group??e.newGroup)?.owner??s.groups.find(g=>g.id===(e.newGroup??e.group))?.owner))continue;
@@ -65,7 +66,7 @@ function changes(a,b,model,{fell="",food=true,arrived=[],quiet=new Set(),busy=[]
   else if(e.kind==="form"&&/^New soldiers/.test(e.reason??""))other.push(n.army(e.group)+" was raised at "+n.place(sites.get(e.site)?.hex)+" from new soldiers.");
   else if(e.kind==="form"&&/had come home/.test(e.reason??""))other.push(n.army(e.group)+" was formed at "+n.place(sites.get(e.site)?.hex)+" from soldiers who had come home.");
   else if(DONE[e.kind])other.push(n.army(e.newGroup??e.group)+" "+DONE[e.kind]+(["capture-site","surrender-site"].includes(e.kind)?" "+had.place(sites.get(e.site)?.hex):"")+".");
-  else if(!["end-month","supply-trains","hunger-losses","captured-output","campaign-dice","peace-terms","garrison-food","ally-trials","replacements","great-rivers","winter","camp-sickness","tidy","battle","settle","schedule","repatriate","overrun"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
+  else if(!["end-month","supply-trains","supply-raids","hunger-losses","captured-output","campaign-dice","peace-terms","garrison-food","ally-trials","replacements","great-rivers","winter","camp-sickness","tidy","battle","settle","schedule","repatriate","overrun"].includes(e.kind))other.push("Order carried out: "+e.kind.replaceAll("-"," ")+".");
  }
  // A people driven from its last settlement has nowhere left to draw food or recruits: that comes first.
  const holders=x=>new Set(x.state.sites.map(d=>d.owner)),still=holders(b);for(const f of holders(a))if(f&&!still.has(f))out.push(short(f)+root.EVSMapModel.verb(f," has"," have")+" lost the last of "+root.EVSMapModel.verb(f,"its","their")+" settlements.");

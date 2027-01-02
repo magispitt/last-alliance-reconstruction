@@ -161,13 +161,14 @@ function trainKeep(T,hexes){return Math.max(0,1e8-T.lossPermillePer100km*hexes*T
 // A hex is train-fed when its depots in range, after haulage loss and other formations' claims, plus the
 // food still carried on arrival cover a full month's rations (the engine draws trains first, then carried food).
 function trainFed(s,g,h,leftDays=0){const demand=S().demand(s,g),T=s.trains;let got=Math.max(0,leftDays)*demand;for(const x of S().trainSources(s,{...g,hex:h})){const d=siteOf(s,x.site);if(d)got+=Math.max(0,trainBase(s,d,g)-claimedBy(d.id,g.id))*trainKeep(T,x.hexes)}return got>=demand*s.rules.monthDays}
-// Record what a formation at hex h will draw from trains this month (nearest first, as the engine does).
-function claimTrains(s,g,h){if(!trainClaims||!s.trains?.rangeKm)return;const T=s.trains,m=new Map();let left=S().demand(s,g)*s.rules.monthDays;
+// Record what a formation at hex h will draw from trains this month (nearest first, as the engine does). Raiders and scouts (light) march on
+// what they carry and count on no trains.
+function claimTrains(s,g,h){if(!trainClaims||!s.trains?.rangeKm||g.light)return;const T=s.trains,m=new Map();let left=S().demand(s,g)*s.rules.monthDays;
  if(s.sites.some(d=>d.hex===h&&d.owner===g.owner))left=0;
  for(const x of S().trainSources(s,{...g,hex:h})){if(left<=0)break;const d=siteOf(s,x.site),k=trainKeep(T,x.hexes);if(!d||!k)continue;const take=Math.min(Math.max(0,trainBase(s,d,g)-claimedBy(d.id,g.id)),Math.ceil(left/k));if(take>0){m.set(d.id,take);left-=take*k}}
  setClaim(g.id,m)}
 function trainTrim(s,g,p,cost){
- if(!s.trains?.rangeKm||p.problem||p.arrived||p.retreat||!p.segment?.length)return p;const demand=S().demand(s,g);if(!demand)return p;
+ if(!s.trains?.rangeKm||g.light||p.problem||p.arrived||p.retreat||!p.segment?.length)return p;const demand=S().demand(s,g);if(!demand)return p;
  const carry=Math.floor(g.stock/demand),at=[g.hex,...p.segment];let spent=0;const steps=[];for(let i=1;i<at.length;i++){spent+=cost(at[i-1],at[i]);steps.push(spent)}
  // A leg that ends at its own staging depot is provisioned there by the logistics service.
  if(carry-steps.at(-1)>=s.rules.monthDays||at.at(-1)===p.waypoint&&s.sites.some(d=>d.hex===p.waypoint&&d.owner===g.owner)||trainFed(s,g,at.at(-1),carry-steps.at(-1)))return p;
@@ -194,7 +195,7 @@ function planFed(s,g,o){
  if(!demand)return {...f,problem:"No physical ration-consuming group",foodDays};
  if(!txt(o.transportEvidence)&&S().groupLots(s,g.id).some(l=>!["inactive","dead","destroyed","missing","unassessed"].includes(l.status)&&S().cohort(s,l.cohortId)?.domain==="hardware"))return {...f,problem:"Hardware transport needs explicit evidence in Advanced Orders",foodDays};
  const trained=!!s.trains?.rangeKm,fedMemo=new Map(),fed=(h,left)=>{const k=h+"|"+left;if(!fedMemo.has(k))fedMemo.set(k,trainFed(s,g,h,left));return fedMemo.get(k)};
- const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(d&&o.autoLoad?0:lands(o)&&f.months===0||o.base?f.rest:Math.max(f.rest,15)); // an attack that lands this month needs this month's food, no more; so does an army that builds its own depot there
+ const d=s.sites.find(d=>d.hex===f.stage&&supply(s,g.owner,d.owner)&&d.stock>=demand*f.rest),need=f.days+(g.light||d&&o.autoLoad?0:lands(o)&&f.months===0||o.base?f.rest:Math.max(f.rest,15)); // an attack that lands this month needs this month's food, no more; so does an army that builds its own depot there
  let p=f.path,waypoint=f.stage,legDays=f.days,trainHop=false;
  if(need>foodDays){
   if(!o.autoLoad)return {...f,problem:"Carried food insufficient for a provisioned leg; enable local resupply or load in Advanced Orders.",foodDays};

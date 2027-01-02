@@ -376,7 +376,7 @@ function releasePrisoners(w){const moves=homecoming(w);return moves.length?E.ord
 // proportion the armies brought it, so losses fall on both alike; food goes by who has to eat it. Nothing is made or
 // lost, and an army with no survivors is not brought back.
 const APART=["ready","regrouping","wounded","damaged","disabled"];
-function muster(s,id){const g=by(s.groups,id),troops={};for(const l of s.roster.lots)if(l.place==="group:"+id&&l.owner===g.owner&&!l.package&&APART.includes(l.status))troops[l.cohortId]=(troops[l.cohortId]??0)+l.quantity;return {capacity:g.capacity,troops}}
+function muster(s,id){const g=by(s.groups,id),troops={};for(const l of s.roster.lots)if(l.place==="group:"+id&&l.owner===g.owner&&!l.package&&APART.includes(l.status))troops[l.cohortId]=(troops[l.cohortId]??0)+l.quantity;return {capacity:g.capacity,troops,...(g.light?{light:true}:{})}}
 // Merge one army into another for a battle, keeping a record of both and of the order the first was carrying out.
 // A garrison that fights beside its relief is no longer shut in, so the siege is over.
 function relieved(w,id,into,hex){
@@ -402,7 +402,7 @@ function regroup(w,parting=null){
    run.set(l.cohortId,was+l.quantity);all+=l.quantity*ration;eats+=quantity*ration;if(quantity)moves.push({lotId:l.id,quantity})}
   if(!moves.length||!eats||eats===all)continue;
   const capacity=Math.min(g.capacity,Math.max(1,Math.round(g.capacity*a.capacity/Math.max(1,a.capacity+b.capacity)))),stock=Math.max(g.stock-(g.capacity-capacity),Math.min(capacity,Math.floor(g.stock*eats/all)));
-  try{next=E.order(next,{kind:"split",group:g.id,newGroup:e.group,capacity,stock,moves,...(parting?{parting:true}:{}),reason:"Separate again after fighting as one army"})}catch{continue}
+  try{next=E.order(next,{kind:"split",group:g.id,newGroup:e.group,capacity,stock,moves,...(parting?{parting:true}:{}),...(a.light&&s.raids?{light:true}:{}),reason:"Separate again after fighting as one army"})}catch{continue}
   const o=e.joined.operation&&by(C.data(next).operations,e.joined.operation);if(o&&o.members.some(m=>m.id===g.id))next=C.rejoin(next,o.id,e.group);
   parted.push({id:e.group,from:g.id});
  }
