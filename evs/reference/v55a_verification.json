@@ -1,0 +1,190 @@
+{
+  "checks": [
+    "actual March SA1693 opening",
+    "source inventories conserved",
+    "all physical lots located and inactive conditional pools",
+    "42 inherited homes and two relief sites",
+    "exactly conserved delayed relief personnel",
+    "relief blocked before March1700",
+    "war armies have usable local ordinary stock",
+    "detachment did not create food or troops",
+    "route from actual western Mordor to actual Eregion",
+    "route remains open turn 0",
+    "route remains open turn 1",
+    "route remains open turn 2",
+    "route remains open turn 3",
+    "route remains open turn 4",
+    "route remains open turn 5",
+    "route remains open turn 6",
+    "route remains open turn 7",
+    "actual historical-anchor contact reached",
+    "unresolved contact prevents month advancement",
+    "one complete contested siege month",
+    "SBG result posts once",
+    "SBG duplicate settlement rejected",
+    "WotR result posts once",
+    "WotR duplicate settlement rejected",
+    "defender has retreat route",
+    "contact cleared by physical retreat",
+    "capture changes settlement control without creating or transferring reserve troops",
+    "campaign still conserved after conquest",
+    "all diagnostic casualties retained",
+    "opening exact save/replay",
+    "progressed campaign exact save/replay"
+  ],
+  "opening": {
+    "hexes": 20679,
+    "sites": 72,
+    "groups": 31,
+    "cohorts": 1211,
+    "lots": 1865,
+    "orders": 135,
+    "active": 185475,
+    "food": 26830644
+  },
+  "originalRoute": {
+    "edges": 67,
+    "cost": 211
+  },
+  "months": [
+    {
+      "turn": 1,
+      "calendar": {
+        "year": 1693,
+        "month": 4,
+        "era": "S.A."
+      },
+      "hex": "124,21",
+      "stock": 672000,
+      "deficit": 0,
+      "food": 5564250
+    },
+    {
+      "turn": 2,
+      "calendar": {
+        "year": 1693,
+        "month": 5,
+        "era": "S.A."
+      },
+      "hex": "116,28",
+      "stock": 624000,
+      "deficit": 0,
+      "food": 11128500
+    },
+    {
+      "turn": 3,
+      "calendar": {
+        "year": 1693,
+        "month": 6,
+        "era": "S.A."
+      },
+      "hex": "112,27",
+      "stock": 576000,
+      "deficit": 0,
+      "food": 16692750
+    },
+    {
+      "turn": 4,
+      "calendar": {
+        "year": 1693,
+        "month": 7,
+        "era": "S.A."
+      },
+      "hex": "107,25",
+      "stock": 528000,
+      "deficit": 0,
+      "food": 22257000
+    },
+    {
+      "turn": 5,
+      "calendar": {
+        "year": 1693,
+        "month": 8,
+        "era": "S.A."
+      },
+      "hex": "93,24",
+      "stock": 480000,
+      "deficit": 0,
+      "food": 27821250
+    },
+    {
+      "turn": 6,
+      "calendar": {
+        "year": 1693,
+        "month": 9,
+        "era": "S.A."
+      },
+      "hex": "88,18",
+      "stock": 432000,
+      "deficit": 0,
+      "food": 33385500
+    },
+    {
+      "turn": 7,
+      "calendar": {
+        "year": 1693,
+        "month": 10,
+        "era": "S.A."
+      },
+      "hex": "81,18",
+      "stock": 384000,
+      "deficit": 0,
+      "food": 38949750
+    },
+    {
+      "turn": 8,
+      "calendar": {
+        "year": 1693,
+        "month": 11,
+        "era": "S.A."
+      },
+      "hex": "76,19",
+      "stock": 336000,
+      "deficit": 0,
+      "food": 44514000
+    },
+    {
+      "turn": 9,
+      "calendar": {
+        "year": 1693,
+        "month": 12,
+        "era": "S.A."
+      },
+      "hex": "76,19",
+      "stock": 288060,
+      "deficit": 70050,
+      "food": 50008080
+    }
+  ],
+  "battles": [
+    {
+      "system": "SBG",
+      "day": 240,
+      "physicalCommitted": 16,
+      "dead": 2,
+      "wounded": 2
+    },
+    {
+      "system": "WotR",
+      "day": 240,
+      "physicalCommitted": 16,
+      "dead": 2,
+      "wounded": 2
+    }
+  ],
+  "final": {
+    "turn": 9,
+    "calendar": {
+      "year": 1693,
+      "month": 12,
+      "era": "S.A."
+    },
+    "food": {
+      "initial": 26830644,
+      "produced": 71720884,
+      "consumed": 50008080,
+      "discarded": 0
+    },
+    "site": "Mordor"
+  }
+}

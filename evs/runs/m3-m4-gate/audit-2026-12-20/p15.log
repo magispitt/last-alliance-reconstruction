@@ -1,0 +1,6 @@
+PASS totals per side and domain
+PASS largest remainder never exceeds a capacity and sums exactly
+PASS referee totals become explicit per-component reports; survivors take the chosen status
+PASS bad input is rejected: more losses than engaged, fractions, missing domain
+PASS unassessed survivors are left out, not lost
+5 battle_result tests passed

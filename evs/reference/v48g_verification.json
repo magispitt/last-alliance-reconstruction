@@ -1,0 +1,69 @@
+{
+  "status": "491 representative checks passed in constituent JS batches; eight roster validations and 20 additional smoke games separate.",
+  "counts": {
+    "manual": 31,
+    "audit": 32,
+    "sequential": 11,
+    "edge": 6,
+    "movementMorale": 6,
+    "deploymentGeneral": 39,
+    "combatMorale": 12,
+    "benchmark": 51,
+    "sourceReplay": 60,
+    "setupMorale": 13,
+    "manualSession": 11,
+    "console": 4,
+    "scenarioIsolation": 4,
+    "appendix": 86,
+    "ratios": 125
+  },
+  "total": 491,
+  "rosters": [
+    [
+      "Marathon",
+      63,
+      59
+    ],
+    [
+      "Delium",
+      65,
+      54
+    ],
+    [
+      "Nemea",
+      57,
+      63
+    ],
+    [
+      "1st Mantinea",
+      51,
+      64
+    ],
+    [
+      "2nd Coronea",
+      51,
+      64
+    ],
+    [
+      "Cynoscephalae",
+      65,
+      53
+    ],
+    [
+      "Bagradas",
+      84,
+      72
+    ],
+    [
+      "Cannae",
+      70,
+      84
+    ]
+  ],
+  "cannaeInterimVP": [
+    59,
+    44
+  ],
+  "cynoscephalaeSmoke": "v48g_cynoscephalae_smoke.json",
+  "notes": "Consolidated runner not executed as one process; constituent checks ran against final corresponding source. No full historical batch rerun or CI."
+}

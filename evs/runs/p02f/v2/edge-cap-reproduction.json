@@ -1,0 +1,81 @@
+{
+  "version": "p02f-v2",
+  "actual": {
+    "id": "Eregion/72,21/concentrate/76,19",
+    "owner": "Eregion",
+    "component": "72,21",
+    "kind": "concentration",
+    "poi": true,
+    "target": "76,19",
+    "months": 3,
+    "pass": false,
+    "unmetSP": 209350,
+    "edgeLimited": 1,
+    "capacityLimited": 0,
+    "shortSites": "home-06",
+    "first": {
+      "month": 3,
+      "site": "home-06",
+      "needSP": 891420,
+      "availableSP": 682070,
+      "shortSP": 209350,
+      "edgeLimited": 1,
+      "capacityLimited": 0,
+      "saturatedEdges": "80,12|81,11;79,13|80,12;78,14|79,13;77,15|78,14;76,16|77,15;76,16|76,17;76,17|76,18;76,18|76,19"
+    }
+  },
+  "edgeRelaxed": {
+    "id": "Eregion/72,21/concentrate/76,19",
+    "owner": "Eregion",
+    "component": "72,21",
+    "kind": "concentration",
+    "poi": true,
+    "target": "76,19",
+    "months": 3,
+    "pass": true,
+    "unmetSP": 0,
+    "edgeLimited": 0,
+    "capacityLimited": 0,
+    "shortSites": "",
+    "first": null
+  },
+  "storageRelaxed": {
+    "id": "Eregion/72,21/concentrate/76,19",
+    "owner": "Eregion",
+    "component": "72,21",
+    "kind": "concentration",
+    "poi": true,
+    "target": "76,19",
+    "months": 3,
+    "pass": false,
+    "unmetSP": 209350,
+    "edgeLimited": 1,
+    "capacityLimited": 0,
+    "shortSites": "home-06",
+    "first": {
+      "month": 3,
+      "site": "home-06",
+      "needSP": 891420,
+      "availableSP": 682070,
+      "shortSP": 209350,
+      "edgeLimited": 1,
+      "capacityLimited": 0,
+      "saturatedEdges": "80,12|81,11;79,13|80,12;78,14|79,13;77,15|78,14;76,16|77,15;76,16|76,17;76,17|76,18;76,18|76,19"
+    }
+  },
+  "bothRelaxed": {
+    "id": "Eregion/72,21/concentrate/76,19",
+    "owner": "Eregion",
+    "component": "72,21",
+    "kind": "concentration",
+    "poi": true,
+    "target": "76,19",
+    "months": 3,
+    "pass": true,
+    "unmetSP": 0,
+    "edgeLimited": 0,
+    "capacityLimited": 0,
+    "shortSites": "",
+    "first": null
+  }
+}

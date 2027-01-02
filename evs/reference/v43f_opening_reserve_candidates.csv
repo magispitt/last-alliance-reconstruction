@@ -1,0 +1,81 @@
+Region,Existing column ID,Home hex,Home depot,Ordinary formations,Ordinary personnel,Ordinary formation points,Daily SP
+Lindon,EVS-Lindon-01,I2026-C030-R041,home-20,394,15788,166030,24368
+Lindon,EVS-Lindon-02,I2026-C030-R041,home-20,393,15740,165570,24320
+Lindon,EVS-Lindon-03,I2026-C022-R047,home-19,397,15844,167170,24688
+Lindon,EVS-Lindon-04,I2026-C030-R041,home-20,396,15832,166770,24544
+Lindon,EVS-Lindon-05,I2026-C030-R041,home-20,393,15740,165570,24320
+Lindon,EVS-Lindon-06,I2026-C030-R041,home-20,269,10748,113270,16688
+Eregion,EVS-Eregion-01,I2026-C076-R057,home-06,301,12392,125350,16352
+Eregion,EVS-Eregion-02,I2026-C076-R057,home-06,299,12332,124520,16160
+Eregion,EVS-Eregion-03,I2026-C081-R052,home-07,82,3356,34180,4544
+Lórinand,EVS-Lorinand-01,I2026-C099-R054,home-21,88,3944,33170,4736
+Lórinand,EVS-Lorinand-02,I2026-C103-R053,home-22,9,432,3390,432
+Khazad-dûm,EVS-Khazad-dum-01,I2026-C092-R056,home-18,127,5576,42890,5576
+Mainland Númenóreans,EVS-Mainland-Numenoreans-01,I2026-C045-R068,home-24,56,2673,14720,2673
+Native Eriador Men,EVS-Native-Eriador-Men-01,I2026-C064-R056,home-31,242,16152,65375,16152
+Native Eriador Men,EVS-Native-Eriador-Men-02,I2026-C046-R052,home-29,240,16056,64905,16056
+Native Eriador Men,EVS-Native-Eriador-Men-03,I2026-C051-R045,home-30,240,16056,64905,16056
+Native Eriador Men,EVS-Native-Eriador-Men-04,I2026-C051-R045,home-30,237,15864,64110,15864
+Northmen,EVS-Northmen-01,I2026-C105-R030,home-35,260,8694,85600,42024
+Northmen,EVS-Northmen-02,I2026-C157-R033,home-36,24,804,7850,3840
+Mordor,EVS-Mordor-01,I2026-C151-R080,home-28,680,33669,179990,40650
+Mordor,EVS-Mordor-02,I2026-C126-R076,home-27,690,34041,182295,41176
+Mordor,EVS-Mordor-03,I2026-C151-R080,home-28,683,33813,180580,40794
+Mordor,EVS-Mordor-04,I2026-C151-R080,home-28,678,33657,179650,40638
+Mordor,EVS-Mordor-05,I2026-C151-R080,home-28,24,1200,6480,1498
+Mordor,EVS-Mordor-06,I2026-C126-R076,home-27,311,15387,82200,18618
+Harad,EVS-Harad-01,EXT-Q+103-R+122,home-11,449,13604,126690,50540
+Harad,EVS-Harad-02,EXT-Q+159-R+124,home-13,442,13320,124700,50100
+Harad,EVS-Harad-03,EXT-Q+159-R+124,home-13,439,13284,123890,49668
+Harad,EVS-Harad-04,EXT-Q+125-R+121,home-12,448,13556,126410,50492
+Harad,EVS-Harad-05,EXT-Q+125-R+121,home-12,446,13436,125750,50372
+Harad,EVS-Harad-06,EXT-Q+125-R+121,home-12,443,13344,125000,50148
+Harad,EVS-Harad-07,EXT-Q+125-R+121,home-12,292,8891,82490,32837
+Harad,EVS-Harad-08,EXT-Q+125-R+121,home-12,290,8867,81945,32549
+Khand,EVS-Khand-01,I2026-C186-R105,home-17,1684,34664,370050,154080
+Khand,EVS-Khand-02,I2026-C186-R105,home-17,1677,34564,368550,153408
+Khand,EVS-Khand-03,I2026-C186-R105,home-17,1675,34468,368050,153312
+Khand,EVS-Khand-04,I2026-C186-R105,home-17,786,16204,172800,71952
+Dunlending ancestors,EVS-Dunlending-ancestors-01,I2026-C066-R064,home-05,164,11256,39665,11256
+Dunlending ancestors,EVS-Dunlending-ancestors-02,I2026-C066-R064,home-05,167,11448,40460,11448
+Men of Eryn Vorn,EVS-Men-of-Eryn-Vorn-01,I2026-C039-R062,home-26,70,4776,16930,4776
+Hostile Mountain Men,EVS-White-Mountains-and-Calenardhon-01,I2026-C079-R067,home-40,134,9168,30240,9168
+Hostile Mountain Men,EVS-White-Mountains-and-Calenardhon-02,I2026-C095-R083,home-41,128,8808,28840,8808
+Iron Hills,EVS-Iron-Hills-01,I2026-C150-R025,home-15,129,5646,43400,5646
+Northern Longbeards,EVS-Northern-Longbeards-01,I2026-C098-R020,home-33,128,5642,42755,5642
+Iron Hills Orcs,EVS-Iron-Hills-Orcs-01,I2026-C135-R017,home-16,27,1584,7060,1676
+Iron Hills Orcs,EVS-Iron-Hills-Orcs-02,I2026-C135-R017,home-16,0,0,0,0
+Iron Hills Orcs,EVS-Iron-Hills-Orcs-03,I2026-C135-R017,home-16,0,0,0,0
+Iron Hills Orcs,EVS-Iron-Hills-Orcs-04,I2026-C135-R017,home-16,2,144,610,144
+Northern mountain Orcs,EVS-Northern-mountain-Orcs-01,I2026-C124-R016,home-34,130,7848,34875,8288
+Northern mountain Orcs,EVS-Northern-mountain-Orcs-02,I2026-C124-R016,home-34,0,0,0,0
+Northern mountain Orcs,EVS-Northern-mountain-Orcs-03,I2026-C124-R016,home-34,6,360,1555,365
+Northern mountain Orcs,EVS-Northern-mountain-Orcs-04,I2026-C124-R016,home-34,14,864,3875,941
+Rhûn,EVS-Rhun-01,EXT-Q+201-R+021,home-38,879,26388,254910,84336
+Rhûn,EVS-Rhun-02,EXT-Q+201-R+021,home-38,879,26388,254910,84336
+Rhûn,EVS-Rhun-03,EXT-Q+201-R+021,home-38,872,26160,252890,83712
+Rhûn,EVS-Rhun-04,EXT-Q+196-R+055,home-37,773,23172,224150,74256
+Rhûn,EVS-Rhun-05,EXT-Q+196-R+055,home-37,777,23292,225330,74640
+Rhûn,EVS-Rhun-06,EXT-Q+196-R+055,home-37,776,23280,225020,74496
+Rhûn,EVS-Rhun-07,EXT-Q+196-R+055,home-37,776,23280,225020,74496
+Rhûn,EVS-Rhun-08,EXT-Q+201-R+021,home-38,478,14376,138640,45792
+Greenwood,EVS-Greenwood-01,I2026-C126-R025,home-09,312,14688,111750,14688
+Greenwood,EVS-Greenwood-02,I2026-C126-R025,home-09,314,14768,112405,14768
+Greenwood,EVS-Greenwood-03,I2026-C120-R033,home-08,312,14688,111750,14688
+Greenwood,EVS-Greenwood-04,I2026-C129-R043,home-10,312,14688,111750,14688
+Greenwood,EVS-Greenwood-05,I2026-C126-R025,home-09,312,14688,111750,14688
+Greenwood,EVS-Greenwood-06,I2026-C120-R033,home-08,311,14640,111410,14640
+Blue Mountains Dwarves,EVS-Blue-Mountains-Dwarves-01,I2026-C020-R020,home-00,94,4081,31445,4081
+Calenardhon allies,EVS-Calenardhon-allies-01,I2026-C103-R066,home-02,62,4104,16685,4104
+Dorwinion,EVS-Dorwinion-01,I2026-C163-R052,home-04,562,23556,168070,36096
+Dorwinion,EVS-Dorwinion-02,I2026-C163-R052,home-04,46,1920,13750,2976
+Lower Anduin Men,EVS-Lower-Anduin-Men-01,I2026-C109-R092,home-23,193,12912,52195,12912
+Lower Anduin Men,EVS-Lower-Anduin-Men-02,I2026-C109-R092,home-23,193,12912,52195,12912
+Lower Anduin Men,EVS-Lower-Anduin-Men-03,I2026-C109-R092,home-23,190,12720,51400,12720
+Men of Anórien and Ithilien,EVS-Men-of-Anorien-and-Ithilien-01,I2026-C118-R077,home-25,161,10776,43550,10776
+Men of Anórien and Ithilien,EVS-Men-of-Anorien-and-Ithilien-02,I2026-C118-R077,home-25,157,10536,42520,10536
+Western coastal Men,EVS-Western-coastal-Men-01,I2026-C089-R092,home-39,208,13944,56305,13944
+Harondor Men,EVS-Harondor-Men-01,I2026-C117-R104,home-14,31,2112,8455,2112
+Central Anduin frontier Men,EVS-Central-Anduin-frontier-Men-01,I2026-C112-R072,home-03,1,72,280,72
+Native peoples of future Umbar,EVS-Native-coastal-Men-of-future-Umbar-01,EXT-Q+104-R+138,home-32,205,13704,55420,13704
+Bruinen valley local inhabitants,EVS-Bruinen-valley-local-inhabitants-01,I2026-C092-R041,home-01,15,984,4020,984

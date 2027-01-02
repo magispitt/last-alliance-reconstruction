@@ -1,0 +1,15 @@
+{
+  "version": "v83q",
+  "entries": 44,
+  "bytes": 4232317,
+  "crc32": "f1f9b686",
+  "sha256": "11a23b5fc21ceb27c89be3b5c62f4cda69701c643da73bc7e99353a4501d4907",
+  "sourceCommit": "1ea1652fa04aa148172b15890432367d9d2c7aa4",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83q-offline.zip 1ea1652fa04aa148172b15890432367d9d2c7aa4",
+  "changes": "Calling in allies is easier to find and read, one line for each battle elsewhere (PR 197); a new war is told first and says what it brings, no empty stops for sightings (PR 198); the map can show the place names of any year (PR 199); a large force regroups near the front after a partial defeat (PR 201); each war's texts, openings and peoples stand in their own files, with no change to play (PRs 200, 202)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83p save opens and plays on"
+  }
+}

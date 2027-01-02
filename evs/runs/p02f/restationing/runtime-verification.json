@@ -1,0 +1,62 @@
+{
+  "idle": [
+    {
+      "month": 1,
+      "groups": 0,
+      "deficitSP": 0,
+      "owners": ""
+    },
+    {
+      "month": 2,
+      "groups": 0,
+      "deficitSP": 0,
+      "owners": ""
+    },
+    {
+      "month": 3,
+      "groups": 0,
+      "deficitSP": 0,
+      "owners": ""
+    },
+    {
+      "month": 4,
+      "groups": 0,
+      "deficitSP": 0,
+      "owners": ""
+    },
+    {
+      "month": 5,
+      "groups": 0,
+      "deficitSP": 0,
+      "owners": ""
+    },
+    {
+      "month": 6,
+      "groups": 0,
+      "deficitSP": 0,
+      "owners": ""
+    }
+  ],
+  "coverage": {
+    "requests": 191,
+    "alreadyAtTarget": 0,
+    "pairs": 191,
+    "timed": 148,
+    "instant": 168,
+    "passage": 20,
+    "selfBuildStarves": 23,
+    "otherFailures": 0
+  },
+  "pairedCoverage": {
+    "requests": 162,
+    "alreadyAtTarget": 6,
+    "pairs": 156,
+    "timed": 118,
+    "instant": 133,
+    "passage": 20,
+    "selfBuildStarves": 18,
+    "otherFailures": 0
+  },
+  "genesis": "PASS",
+  "oldReplay": "PASS"
+}

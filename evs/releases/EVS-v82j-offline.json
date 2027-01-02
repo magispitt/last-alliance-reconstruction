@@ -1,0 +1,15 @@
+{
+  "version": "v82j",
+  "entries": 37,
+  "bytes": 3758017,
+  "crc32": "55838ea5",
+  "sha256": "0e031f2f879c2338ff521a10b41a5885eba09de30b51d031f65f4341608b01f5",
+  "sourceCommit": "ff90430e90627533cbbb6ebf9ca13639d9a8f4fb",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82j-offline.zip ff90430e90627533cbbb6ebf9ca13639d9a8f4fb",
+  "changes": "Prisoners come home after a peace (PR 77) and fixes from a 34-month war run on suggested orders (PR 78)",
+  "acceptance": {
+    "fullSuite": "86/86 on PR 78 with PR 77 merged in, whose tree is packaged here with only the version changed",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82i save opens and plays on"
+  }
+}

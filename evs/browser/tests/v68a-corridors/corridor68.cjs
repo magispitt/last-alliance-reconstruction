@@ -1,0 +1,15 @@
+const {E,C,L,S}=require('./setup68.cjs'),fs=require('fs');
+const w=require('/tmp/open68-rights.json'),s=w.state,coal=C.data(w).coalitions,side=f=>coal.find(c=>c.factions.includes(f))?.id,by=(a,id)=>a.find(x=>x.id===id),dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+let H=s.hexes.filter(h=>s.rules.terrainCost[h.terrain]!=null&&h.owner),ix=new Map(H.map((h,i)=>[h.id,i])),blocked=new Set(s.blocked.map(a=>a.slice().sort().join('|'))),adj=H.map(h=>dirs.map(([q,r])=>ix.get((h.q+q)+','+(h.r+r))).filter(i=>i!==undefined&&!blocked.has([h.id,H[i].id].sort().join('|'))));
+const permit=new Set(s.permissions.filter(p=>p.supply).map(p=>p.actor+'|'+p.owner)),relation=new Map(s.relations.flatMap(r=>[[r.a+'|'+r.b,r.kind],[r.b+'|'+r.a,r.kind]])),friendly=(a,b)=>a===b||relation.get(a+'|'+b)==='allied'||relation.get(a+'|'+b)!=='hostile'&&permit.has(a+'|'+b);
+const sites=new Map(s.sites.map(d=>[d.hex,d])),builders=new Set(s.groups.map(g=>g.owner)),occupants=new Map();for(let g of s.groups){let x=occupants.get(g.hex)??[];x.push(g.owner);occupants.set(g.hex,x)}
+function route(d,goal,radius,sc,mode){let start=ix.get(d.hex),opposite=k=>side(k)&&side(k)!==sc,eligible=h=>!opposite(h.owner)&&(sites.has(h.id)||mode==='all'||mode==='builders'&&builders.has(h.owner));
+ let sink=h=>C.distance(h.id,goal)<=radius&&eligible(h)&&coal.find(c=>c.id===sc).factions.some(f=>friendly(f,h.owner));
+ let q=[start],prev=new Map([[start,null]]),dist=new Map([[start,0]]),maxReach=Infinity,closest=null;
+ for(let a=0;a<q.length;a++){let p=q[a],h=H[p],dd=C.distance(h.id,goal);if(dd<maxReach){maxReach=dd;closest=h.id}if(sink(h)){let line=[];for(let i=p;i!==null;i=prev.get(i))line.unshift({hex:H[i].id,owner:H[i].owner,existing:sites.get(H[i].id)?.id??null,builders:builders.has(H[i].owner)});return {line,legs:line.length-1,visited:q.length,newDepots:line.filter(x=>!x.existing).length,withoutBuilder:line.filter(x=>!x.existing&&!x.builders).length}}
+ let visited=new Set([p]),buf=[p],depth=[0];for(let j=0;j<buf.length;j++){if(depth[j]>=s.rules.freightRange)continue;for(let i of adj[buf[j]]){if(visited.has(i))continue;let x=H[i];if(opposite(x.owner)||!friendly(h.owner,x.owner)||(occupants.get(x.id)??[]).some(f=>relation.get(h.owner+'|'+f)==='hostile'))continue;visited.add(i);buf.push(i);depth.push(depth[j]+1);if(eligible(x)&&!prev.has(i)){prev.set(i,p);dist.set(i,dist.get(p)+1);q.push(i)}}}
+ }
+ return {line:null,visited:q.length,closest,maxReach}
+}
+let jobs=[['home-20','76,19',2,'good'],['home-31','76,19',2,'good'],['home-08','98,-29',2,'good'],['home-09','98,-29',2,'good'],['home-36','98,-29',2,'good'],['home-27','76,19',8,'evil'],['home-28','76,19',8,'evil'],['home-17','76,19',8,'evil'],['home-37','98,-29',5,'evil'],['home-38','98,-29',5,'evil']];
+let result=[];for(let [id,goal,r,sc] of jobs)for(let mode of ['existing','builders','all']){let x=route(by(s.sites,id),goal,r,sc,mode);let row={id,goal,r,sc,mode,...x};result.push(row);console.log(JSON.stringify(row));fs.writeFileSync('/tmp/corridor68.json',JSON.stringify(result,null,2))}

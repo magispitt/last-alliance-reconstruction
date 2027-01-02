@@ -1,0 +1,10 @@
+PASS B4 SBG exact multiple same-source lot picks for both sides, cancel/replay {"system":"SBG","sides":[{"side":0,"committed":10,"unselected":38,"picks":[["[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-10\\\",0]\",0]",6]]},{"side":1,"committed":10,"unselected":38,"picks":[["[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-14\\\",0]\",0]",6]]}]}
+PASS B4 WotR exact multiple same-source lot picks for both sides, cancel/replay {"system":"WotR","sides":[{"side":0,"committed":10,"unselected":38,"picks":[["[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-10\\\",0]\",0]",6]]},{"side":1,"committed":10,"unselected":38,"picks":[["[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-14\\\",0]\",0]",6]]}]}
+PASS B4 guided picks overdraw of same lot rejected even across duplicate picks {"lot":"[\"[\\\"strategy\\\",\\\"order-10\\\",0]\",0]","available":11,"requested":12}
+PASS B4 guided wrong side pick rejected, invalid lot id rejected {"hold":true}
+PASS B4 canonical request overdraw cannot silently clamp explicitly named quantity {"detail":{"lotId":"[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]","requested":58},"error":"designated lot [\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0] is missing, not ready or smaller than the named quantity"}
+PASS B4 canonical request unknown picked lot cannot silently substitute another lot {"detail":{"lotId":"missing-lot","quantity":4},"error":"designated lot missing-lot is missing, not ready or smaller than the named quantity"}
+PASS B4 canonical duplicate overdraw must reject instead of prioritizing then ignoring excess {"detail":{"lotId":"[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]","requested":104},"error":"designated lot [\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0] is missing, not ready or smaller than the named quantity"}
+PASS B4 legacy input without lotPicks uses old source allocation and replay remains byte-exact {"committed":20,"legacySourceFirst":true}
+{"PASS":8,"FAIL":0,"NOT TESTED":0}
+exit=0

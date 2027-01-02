@@ -1,0 +1,237 @@
+[
+  {
+    "name": "approved range bands and exact 27 matrix lookup cells including unilateral orientation",
+    "status": "PASS",
+    "detail": {
+      "cells": 27,
+      "noBattle": 13,
+      "ranges": [
+        [
+          120,
+          2
+        ],
+        [
+          600,
+          4
+        ],
+        [
+          3000,
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "name": "P02F v2 train-enabled first sighting stops exactly on day 8, no monthly payment, directional deterministic reports",
+    "status": "PASS",
+    "detail": {
+      "day": 8,
+      "rolls": 22,
+      "a": "70,28",
+      "b": "74,23",
+      "report": {
+        "near": "74,23",
+        "within": 6,
+        "estimate": "68,29"
+      }
+    }
+  },
+  {
+    "name": "adversarial: a modified logged roll is refused on import, not trusted as history",
+    "status": "PASS",
+    "detail": {
+      "original": 2,
+      "forged": 3
+    }
+  },
+  {
+    "name": "report clock uses actual interrupted march day, not month-start day",
+    "status": "PASS",
+    "detail": {
+      "age": 0
+    }
+  },
+  {
+    "name": "a same-concentration split alone cannot create a new roll before seven-day refresh",
+    "status": "PASS",
+    "detail": {
+      "rollsBefore": 2,
+      "rollsAfter": 2
+    }
+  },
+  {
+    "name": "idle army ordered after sighting cannot reclaim the eight elapsed calendar days",
+    "status": "PASS",
+    "detail": {
+      "cursor": 8,
+      "afterDay": 9,
+      "spent": 0,
+      "hex": "76,19"
+    }
+  },
+  {
+    "name": "actual P02F v2 hold response and shared movement",
+    "status": "PASS",
+    "detail": {
+      "event": "limit",
+      "hex": "74,23",
+      "month": 1,
+      "days": 0
+    }
+  },
+  {
+    "name": "actual P02F v2 evade response and shared movement",
+    "status": "PASS",
+    "detail": {
+      "event": "arrival",
+      "hex": "74,17",
+      "month": 1,
+      "days": 0
+    }
+  },
+  {
+    "name": "actual P02F v2 intercept response and shared movement",
+    "status": "PASS",
+    "detail": {
+      "event": "contact",
+      "hex": "74,24",
+      "month": 0,
+      "days": 10
+    }
+  },
+  {
+    "name": "earlier spotting must stop advance even when full-month speculative march reaches contact",
+    "status": "PASS",
+    "detail": {
+      "event": {
+        "kind": "spotted",
+        "day": 8,
+        "text": "Enemy spotted on march day 8: Dunlending ancestors (p02b-home-05-001) saw p02b-home-06-003 of Eregion; Eregion (p02b-home-06-003) saw p02b-home-05-001 of Dunlending ancestors; Eregion (p02b-home-06-003) saw p02b-home-05-002 of Dunlending ancestors. Choose to intercept, evade, hold or carry on."
+      },
+      "pass": true
+    }
+  },
+  {
+    "name": "all 27 cells exercised through physical contact and natural dice, not synthetic awareness edits",
+    "status": "PASS",
+    "detail": {
+      "tried": 3,
+      "cells": 27,
+      "variants": {
+        "unilateralAware": 0,
+        "mutualUnaware": 1,
+        "mutualAware": 2
+      }
+    }
+  },
+  {
+    "name": "No battle steps evasive side back with actual lawful retreat, pauses order, records and replays",
+    "status": "PASS",
+    "detail": {
+      "hex": "1,0",
+      "turn": 0,
+      "day": 3,
+      "sides": [
+        {
+          "owners": [
+            "Eregion"
+          ],
+          "groups": [
+            "a-army"
+          ],
+          "stance": "evasive",
+          "aware": false,
+          "people": 48
+        },
+        {
+          "owners": [
+            "Mordor"
+          ],
+          "groups": [
+            "b-army"
+          ],
+          "stance": "defensive",
+          "aware": false,
+          "people": 48
+        }
+      ],
+      "matrix": {
+        "table": "mutualUnaware",
+        "rowSide": 0,
+        "id": "no-battle"
+      },
+      "class": "no-battle",
+      "system": null,
+      "resolution": "separated"
+    }
+  },
+  {
+    "name": "referee override is authoritative in subsequent battle brief and persists on resume",
+    "status": "PASS",
+    "detail": {
+      "hex": "1,0",
+      "turn": 0,
+      "day": 3,
+      "sides": [
+        {
+          "owners": [
+            "Eregion"
+          ],
+          "groups": [
+            "a-army"
+          ],
+          "stance": "offensive",
+          "aware": false,
+          "people": 48
+        },
+        {
+          "owners": [
+            "Mordor"
+          ],
+          "groups": [
+            "b-army"
+          ],
+          "stance": "offensive",
+          "aware": false,
+          "people": 48
+        }
+      ],
+      "matrix": {
+        "table": "mutualUnaware",
+        "rowSide": 0,
+        "id": "meeting-engagement"
+      },
+      "class": "ambush",
+      "system": "WotR",
+      "override": {
+        "id": "ambush",
+        "system": "WotR"
+      },
+      "reason": "Referee confirmed ambush",
+      "resolution": "battle"
+    }
+  },
+  {
+    "name": "size, cavalry, screen, own-ground and concealment modifiers use physical evidence",
+    "status": "PASS",
+    "detail": {
+      "rolls": 8,
+      "modifiers": [
+        "scouting order",
+        "observer on own ground",
+        "target in wetland",
+        "target screened"
+      ]
+    }
+  },
+  {
+    "name": "actual mounted-scout majority and small target modifiers; no foot-only scouting or screen bonus",
+    "status": "PASS",
+    "detail": {
+      "mounted": 20,
+      "rolls": 3,
+      "smallReportRolls": 0,
+      "tinySmallRolls": 2
+    }
+  }
+]

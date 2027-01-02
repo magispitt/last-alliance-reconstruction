@@ -1,0 +1,135 @@
+{
+  "status": "Current-engine recheck of archived outputs",
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "cd860f6ce9811981b8d592597325eab7c079f989",
+    "campaign_outcome.cjs": "af0864861b59f8253e44fdae1ba5dc0433b6ae56",
+    "historical_pilot.cjs": "c07d4718018e61e535d85c3751658a3be84858dc",
+    "historical_fixtures.cjs": "c8be153cc73f888039153afbaceb7c188ba3b166",
+    "sequential_historical_trials.cjs": "f9eb403576853730f24000f899218db38fee20e0"
+  },
+  "runs": 480,
+  "exact": true,
+  "rosters": [
+    {
+      "name": "Marathon",
+      "FV": [
+        63,
+        59
+      ]
+    },
+    {
+      "name": "Delium",
+      "FV": [
+        65,
+        54
+      ]
+    },
+    {
+      "name": "Nemea",
+      "FV": [
+        57,
+        63
+      ]
+    }
+  ],
+  "summary": [
+    [
+      "Marathon",
+      "cautious",
+      [
+        [
+          34,
+          5,
+          1
+        ],
+        [
+          35,
+          5,
+          0
+        ]
+      ]
+    ],
+    [
+      "Marathon",
+      "aggressive",
+      [
+        [
+          36,
+          2,
+          2
+        ],
+        [
+          37,
+          1,
+          2
+        ]
+      ]
+    ],
+    [
+      "Delium",
+      "cautious",
+      [
+        [
+          25,
+          13,
+          2
+        ],
+        [
+          19,
+          16,
+          5
+        ]
+      ]
+    ],
+    [
+      "Delium",
+      "aggressive",
+      [
+        [
+          28,
+          8,
+          4
+        ],
+        [
+          21,
+          15,
+          4
+        ]
+      ]
+    ],
+    [
+      "Nemea",
+      "cautious",
+      [
+        [
+          6,
+          14,
+          20
+        ],
+        [
+          5,
+          15,
+          20
+        ]
+      ]
+    ],
+    [
+      "Nemea",
+      "aggressive",
+      [
+        [
+          6,
+          23,
+          11
+        ],
+        [
+          2,
+          24,
+          14
+        ]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "sourceCommit": "55490317311cda66051c9ca50e021741966beea5",
+  "zipBlob": "054a259d34bb915f0a80262a141251d1fb83ff7d",
+  "archive": {
+    "entries": 26,
+    "bytes": 2758486,
+    "crc32": "3e1e8ba7"
+  },
+  "manifest": {
+    "version": "v70a",
+    "sourceCommit": "55490317311cda66051c9ca50e021741966beea5",
+    "entry": "index.html",
+    "diagnostics": "verify.html",
+    "format": "ZIP32 stored, UTF-8",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 7812,
+        "crc32": "ea446d4b"
+      },
+      {
+        "name": "strategic.css",
+        "bytes": 32528,
+        "crc32": "23e07087"
+      },
+      {
+        "name": "runtime.js",
+        "bytes": 2715,
+        "crc32": "bccb0d06"
+      },
+      {
+        "name": "engine-tactical.js",
+        "bytes": 82892,
+        "crc32": "a6cd4a2e"
+      },
+      {
+        "name": "engine-campaign.js",
+        "bytes": 195992,
+        "crc32": "e94a7c7e"
+      },
+      {
+        "name": "data-ledger.js",
+        "bytes": 351385,
+        "crc32": "d4ac5690"
+      },
+      {
+        "name": "data-geography.js",
+        "bytes": 289914,
+        "crc32": "67056150"
+      },
+      {
+        "name": "data-map.js",
+        "bytes": 897329,
+        "crc32": "13ece2d2"
+      },
+      {
+        "name": "data-hydro.js",
+        "bytes": 273888,
+        "crc32": "c695b046"
+      },
+      {
+        "name": "data-prices.js",
+        "bytes": 302675,
+        "crc32": "a0c76f6d"
+      },
+      {
+        "name": "map_model.js",
+        "bytes": 10479,
+        "crc32": "9d526c0e"
+      },
+      {
+        "name": "map_view.js",
+        "bytes": 11118,
+        "crc32": "c989c2dd"
+      },
+      {
+        "name": "strategic_orders.js",
+        "bytes": 32638,
+        "crc32": "f9c6f5b6"
+      },
+      {
+        "name": "diplomacy_ui.js",
+        "bytes": 15363,
+        "crc32": "da9d17da"
+      },
+      {
+        "name": "battle_ui.js",
+        "bytes": 25103,
+        "crc32": "7a33aeba"
+      },
+      {
+        "name": "management_ui.js",
+        "bytes": 24884,
+        "crc32": "47b4e14e"
+      },
+      {
+        "name": "campaign_command.js",
+        "bytes": 17986,
+        "crc32": "7bbe2e82"
+      },
+      {
+        "name": "logistics.js",
+        "bytes": 70033,
+        "crc32": "a0927aa3"
+      },
+      {
+        "name": "command_ui.js",
+        "bytes": 12416,
+        "crc32": "65c637a6"
+      },
+      {
+        "name": "logistics_ui.js",
+        "bytes": 16978,
+        "crc32": "5bcc493c"
+      },
+      {
+        "name": "strategic_ui.js",
+        "bytes": 32083,
+        "crc32": "cbacf5cb"
+      },
+      {
+        "name": "verify.html",
+        "bytes": 1698,
+        "crc32": "375bfe4a"
+      },
+      {
+        "name": "verification.js",
+        "bytes": 13789,
+        "crc32": "8e22c93f"
+      },
+      {
+        "name": "README.md",
+        "bytes": 24830,
+        "crc32": "7f76bc49"
+      },
+      {
+        "name": "QUICK_START.txt",
+        "bytes": 6721,
+        "crc32": "62feb6db"
+      }
+    ]
+  },
+  "tests": {
+    "legacyEngine": 23,
+    "commissioning": 17,
+    "localSurvey": 5,
+    "mockedUI": 60,
+    "coalitionWaitingMonths": 5,
+    "coalitionWaitingPersonnel": 150423,
+    "unauthorizedCombatMarches": 0,
+    "fullCoalitionArrivalAcceptance": false
+  },
+  "runReport": "evs/runs/2026-12-16-v70a-infrastructure-first-deployment.md"
+}

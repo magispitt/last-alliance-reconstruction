@@ -1,0 +1,27 @@
+{
+  "version": "EVS-v72a",
+  "turn": 64,
+  "actualMonthsSinceTurn43": 21,
+  "coalitionPersonnel": 150423,
+  "arrived": 52825,
+  "missingEndpoints": 30,
+  "physicalSites": 747,
+  "lastSupplyDeficits": 0,
+  "files": [
+    {
+      "name": "deploy72-next-save.json",
+      "bytes": 26308523,
+      "sha256": "eee998eb8460f1382f2db1df9b1e894807b20837bcc87daac84eaefe8c9d7fe3"
+    },
+    {
+      "name": "deployment-scenario.json",
+      "bytes": 4918,
+      "sha256": "54aaadee04c7e80b82b5406def7d0e6c839178603534a5cd3ee94e2dfe9e4287"
+    },
+    {
+      "name": "EVS-v72a-deployment-turn64-checkpoint.zip",
+      "bytes": 1226647,
+      "sha256": "863981acc9bc79343e2683631d8a582d41f7e8cfbc4da4eb4c0adc956fce6b53"
+    }
+  ]
+}

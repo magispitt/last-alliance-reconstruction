@@ -1,0 +1,44 @@
+{
+  "status": "831 representative checks passed in constituent JS batches; injected IO, not actual Node terminal/OS or CI",
+  "priorRerun": 787,
+  "player": 26,
+  "playerMenu": 9,
+  "playerLB": 9,
+  "total": 831,
+  "cannaeInterimVP": [
+    59,
+    44
+  ],
+  "sourceBlobs": {
+    "ledger": "86fe28c0704e5ade96d6d24785cf32ae1676ad32",
+    "strategy": "9789d2400d8692d0e67aa9c5a8c297a6c0a91d15",
+    "unifiedRoster": "1261755ad19c11b600720bf494b6ace8575d5e69",
+    "player": "d0de976d70a43fcdac80773b778507505f3e9407",
+    "menu": "22b064f3b871e18ee8264b656005b8e33dbb5a34",
+    "requestEditor": "b6dbb1cb918438b95afe9a96c11ea358b0bc0beb",
+    "launcher": "08d375d2b13339cc844b7a05816875c99ca289cb",
+    "lbMenu": "32c4ff45464fc5fc0002a21c4f211616278cf2fc",
+    "playerTests": "370a80ff3f77bd1ac34225633cc96b70ee97c6b7",
+    "menuTests": "0521817cdd162ac65a97a714eeb1cccdbfea520c",
+    "lbTests": "aa7784b9c27261b205f51102a3921927d14a12db"
+  },
+  "menuExample": {
+    "faction": "Lindon",
+    "firstMarch": "1,0",
+    "midBattle": "reserved",
+    "finalBattle": "settled",
+    "points": [
+      80,
+      48
+    ],
+    "orders": 10
+  },
+  "lbExample": {
+    "manualActions": 4,
+    "fullActions": 19,
+    "firstSystem": "WotR",
+    "secondSystem": "LB",
+    "field": 0
+  },
+  "limitations": "Local terminal hotseat with all information visible, advanced schema editor/import, no exhaustive human usability or OS terminal integration testing, no new historical opening or balance coefficients. Current source ledger and strategic mechanics unchanged."
+}

@@ -1,0 +1,7 @@
+const fs=require("fs"),assert=require("assert"),{E,C,L,S}=require("./setup71.cjs");let w=JSON.parse(fs.readFileSync("work/opening69.json")),s=w.state,g=s.groups.find(g=>g.id==="army-home-06");
+w=L.configure(w,{enabled:true,build:true,infrastructureFirst:true});w=C.add(w,{kind:"assemble",name:"Eregion local production network",ids:[g.id],target:{type:"hex",id:"81,11"},radius:0,autoLoad:true});let o=w.command.operations.at(-1),plan=L.planOperationNetwork(w,o.id);assert.equal(plan.routed,plan.operationDemand);assert.equal(plan.assignments[0].hex,"81,11");assert(plan.lines.every(l=>l.legs.length===0));console.log("PASS generated whole-army operation survey",plan.operationDemand,plan.lines.length);assert(plan.marchRoutes.some(r=>r.id===g.id&&r.stops.at(-1)==="81,11"));console.log("PASS operation survey also maps actual field-army marching stops");
+assert.throws(()=>L.scheduleParallel(w,{...plan,assignments:[{id:"fake",hex:"81,11"}]}));console.log("PASS rejects wrong member in approval");
+w=L.scheduleParallel(w,plan);let r=L.run(w,{operations:false,budget:1000});assert(r.next.logistics.networks[0].activated);assert(L.deploymentStatus(r.next,o).ready);console.log("PASS local recurring production clears zero-freight network after commissioning");
+let v=L.cancelNetwork(r.next,r.next.logistics.networks[0].id);assert(!L.deploymentStatus(v,o).ready);
+console.log("PASS local cancellation revokes clearance");
+

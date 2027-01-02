@@ -1,0 +1,15 @@
+{
+  "version": "v83d",
+  "entries": 42,
+  "bytes": 4078383,
+  "crc32": "ddb0068f",
+  "sha256": "fdeab2ab7bd02ea6785b39ac466290955282579e1cbf5bd48fa833ba2562c41d",
+  "sourceCommit": "178e3f05fd9789d6562993430f3f9e599da918b9",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83d-offline.zip 178e3f05fd9789d6562993430f3f9e599da918b9",
+  "changes": "Fortress gates and food stores, caught armies, distant allies, faster long wars (PRs 150, 152 to 156)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83c save opens and plays on"
+  }
+}

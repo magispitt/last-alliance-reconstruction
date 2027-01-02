@@ -1,0 +1,107 @@
+{
+  "status": "Current-engine recheck of archived outputs",
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "cd860f6ce9811981b8d592597325eab7c079f989",
+    "campaign_outcome.cjs": "af0864861b59f8253e44fdae1ba5dc0433b6ae56",
+    "historical_pilot.cjs": "c07d4718018e61e535d85c3751658a3be84858dc",
+    "historical_elephants.cjs": "0c592725262e1f850ac0a88d14270add4da00ac8",
+    "historical_cannae.cjs": "a9d9add439cafc8cbdc6f607c28808601a259830",
+    "bagradas_trials.cjs": "076909c96d167b632a7eef8dec35ef22b4873ca9",
+    "sequential_historical_trials.cjs": "f9eb403576853730f24000f899218db38fee20e0"
+  },
+  "runs": 320,
+  "exact": {
+    "bagradas": true,
+    "cannae": true
+  },
+  "rosters": [
+    {
+      "name": "Bagradas",
+      "FV": [
+        84,
+        72
+      ]
+    },
+    {
+      "name": "Cannae",
+      "FV": [
+        70,
+        84
+      ]
+    }
+  ],
+  "summary": {
+    "bagradas": [
+      [
+        "cautious",
+        false,
+        [
+          5,
+          2,
+          33
+        ]
+      ],
+      [
+        "cautious",
+        true,
+        [
+          6,
+          2,
+          32
+        ]
+      ],
+      [
+        "aggressive",
+        false,
+        [
+          14,
+          4,
+          22
+        ]
+      ],
+      [
+        "aggressive",
+        true,
+        [
+          19,
+          4,
+          17
+        ]
+      ]
+    ],
+    "cannae": [
+      [
+        "cautious",
+        [
+          [
+            1,
+            14,
+            25
+          ],
+          [
+            1,
+            12,
+            27
+          ]
+        ]
+      ],
+      [
+        "aggressive",
+        [
+          [
+            6,
+            25,
+            9
+          ],
+          [
+            9,
+            21,
+            10
+          ]
+        ]
+      ]
+    ]
+  }
+}

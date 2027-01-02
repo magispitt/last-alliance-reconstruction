@@ -1,0 +1,15 @@
+{
+  "version": "v83g",
+  "entries": 43,
+  "bytes": 4116939,
+  "crc32": "a183a9ba",
+  "sha256": "83bd395566da94f7645be52cb8a7f4fccef5c5cd539939fe95c4a0bd1bf968ca",
+  "sourceCommit": "897ddd60cdf66fee8bc7820feeefbd546875e571",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83g-offline.zip 897ddd60cdf66fee8bc7820feeefbd546875e571",
+  "changes": "Long wars: the order list no longer fills up, faster months and faster opening of saves, and Continue shows the month it has come to (PR 165)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83f save opens and plays on"
+  }
+}

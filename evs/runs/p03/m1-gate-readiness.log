@@ -1,0 +1,40 @@
+PASS actual full activation and paid stationary month {"formations":144,"upkeepSP":38619180}
+PASS Near Harad selects already-active provisioned expedition >=18k (not route proof) {"owner":"Near Harad","activePersonnel":44028,"groups":["p02b-home-11-004","p02b-home-11-005"],"selectedPersonnel":19914,"carriedSP":1205160,"monthlyDemandSP":602580,"site":"p02c-117,62","siteRecruitCap":0,"locatedEligibleReserveSites":0}
+PASS Far Harad selects already-active provisioned expedition >=18k (not route proof) {"owner":"Far Harad","activePersonnel":55117,"groups":["p02b-home-12-004","p02b-home-12-005"],"selectedPersonnel":19198,"carriedSP":1176240,"monthlyDemandSP":588120,"site":"p02c-121,80","siteRecruitCap":0,"locatedEligibleReserveSites":0}
+PASS combined Harad selection and cancelled draft immutable {}
+PASS Dwarven economic issue covers local army {"site":"home-00","monthlyIssueSP":202033,"monthlyDemandSP":122370}
+node:assert:604
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /unknown strategic order/. Input:
+
+'Error: unknown demobilisation policy'
+
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/scripts/verify_p03_readiness.cjs:36:8)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: Error: unknown demobilisation policy
+      at ok (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/scripts/verify_p03_readiness.cjs:6:268), <anonymous>:1122:66)
+      at applyOrder (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/scripts/verify_p03_readiness.cjs:6:268), <anonymous>:1336:10)
+      at Object.apply (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/scripts/verify_p03_readiness.cjs:6:268), <anonymous>:1232:98)
+      at Object.order (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/scripts/verify_p03_readiness.cjs:6:268), <anonymous>:2424:29)
+      at order (/workspace/scratch/e8f75160a586/repo/evs/scripts/verify_p03_readiness.cjs:10:517)
+      at /workspace/scratch/e8f75160a586/repo/evs/scripts/verify_p03_readiness.cjs:36:19
+      at getActual (node:assert:611:5)
+      at strict.throws (node:assert:759:24)
+      at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/scripts/verify_p03_readiness.cjs:36:8)
+      at Module._compile (node:internal/modules/cjs/loader:1941:14),
+  expected: /unknown strategic order/,
+  operator: 'throws',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

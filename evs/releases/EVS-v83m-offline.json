@@ -1,0 +1,15 @@
+{
+  "version": "v83m",
+  "entries": 43,
+  "bytes": 4143674,
+  "crc32": "6cd3a707",
+  "sha256": "c49d6fd9145e5694e36b6df7102489c93142109249f9b3f55f88dbe54184e6d7",
+  "sourceCommit": "429cc83cd52e968b0e5200333704736156b610dd",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83m-offline.zip 429cc83cd52e968b0e5200333704736156b610dd",
+  "changes": "Long saves open faster and late months run faster, with the same results for the same dice (PR 175)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83l save opens and plays on"
+  }
+}

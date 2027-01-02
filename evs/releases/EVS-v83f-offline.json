@@ -1,0 +1,15 @@
+{
+  "version": "v83f",
+  "entries": 43,
+  "bytes": 4110955,
+  "crc32": "95bfef27",
+  "sha256": "cc137c964181243167a85865239f075e65782d5cb29f0e88d6009f9e0e9e7a7a",
+  "sourceCommit": "76141da91414969f037efd92f57e8c07f9c1416f",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83f-offline.zip 76141da91414969f037efd92f57e8c07f9c1416f",
+  "changes": "Besieged garrisons can come out and fight, War of the Ring general battles from the 2009 rulebook (PRs 161, 162, 164 and the release PR)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83e save opens and plays on"
+  }
+}

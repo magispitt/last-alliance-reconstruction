@@ -1,0 +1,7 @@
+const fs=require("fs"),assert=require("assert"),{E,C,L,S}=require("./setup69.cjs");let w=JSON.parse(fs.readFileSync("work/opening69.json")),s=w.state;
+w=L.configure(w,{enabled:true,build:true});let pair;
+outer:for(let a of s.sites.filter(d=>d.production>=10000))for(let b of s.sites.filter(d=>d.owner===a.owner&&d.id!==a.id)){let r=L.route(s,a.id,b.id);if(r?.path?.length>1){pair=[a,b,r];break outer}}
+assert(pair,"same-owner direct route");let [a,b]=pair;let plan=L.planNetwork(w,{sources:[{id:a.id,quantity:10000}],targets:[{hex:b.hex,quantity:10000}]});assert.equal(plan.routed,10000);assert(plan.lines.every(l=>l.missing.length===0));plan.autofreight=true;
+w=L.scheduleParallel(w,plan);assert.equal(w.logistics.networks.length,1);let r=L.run(w,{operations:false});assert(r.next.logistics.networks[0].activated);assert(r.next.logistics.policies.every(p=>p.paths));S.validate(r.next.state);
+assert.equal(E.serialize(E.resume(E.serialize(r.next))),E.serialize(r.next));console.log("PASS fixed-path network approval, activation, and authoritative replay",a.id,b.id,plan.routed,r.commands);
+let v=C.add(w,{kind:"assemble",name:"Operation survey test",ids:[s.groups.find(g=>g.owner===a.owner).id],target:{type:"hex",id:b.hex},radius:1,autoLoad:true});let op=L.planOperationNetwork(v,v.command.operations.at(-1).id);assert(op.operationDemand>0);console.log("PASS regional network survey",op.operationDemand,op.routed,op.issue);

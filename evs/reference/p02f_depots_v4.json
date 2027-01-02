@@ -1,0 +1,19 @@
+{
+ "schema": "EVS-P02F-depots-v4",
+ "openingVersion": "p02f-v4",
+ "base": "p02f-v2",
+ "decision": "Angus 2026-12-22: each faction should traverse its territory with as few supply hubs as necessary. v3 added 69 free depots where controlled-POI screens built one. With border disputes settled (see the v4 opening), the 120 screens were rerun with construction off: with no free depots 119/120 pass; only Native Eriador Men 31,35 -> 85,-13 needs one, so v4 keeps that single hub.",
+ "source": "reference/p02f_depots_v3.json; minimised by rerunning evs/runs/p16/gate/opening-network-only.cjs on all 120 screens (runs/p16/poi120-2026-12-21/poi120-v4-no-construction.jsonl)",
+ "gameplayParameters": "Pre-existing at the opening: no build cost, no stock, no production. Capacity = the largest capacity among the v3 depots within 5 hexes of it. Not a historical source. Home and P02C depots keep their stock, production and economy; they are where each faction issues its food, so they stay.",
+ "depots": [
+  {
+   "id": "p02f4-85,-13",
+   "owner": "Native Eriador Men",
+   "hex": "85,-13",
+   "capacitySP": 1400000,
+   "screens": [
+    "Native Eriador Men/31,35/concentrate/85,-13"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,473 @@
+{
+  "status": "Self-play/profile diagnostic smoke tests; no historical predictive claim.",
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "534f163cc713aeafd2a1aa1f56784a5fc25ebc7d",
+    "campaign_outcome.cjs": "af0864861b59f8253e44fdae1ba5dc0433b6ae56",
+    "tactical_ai.cjs": "5151170f742e0173c195f9b0e7d5c3787fd1ce52",
+    "historical_pilot.cjs": "6d6573ea75960f2b932454be0b3e1d0d714efa0a",
+    "historical_fixtures.cjs": "c8be153cc73f888039153afbaceb7c188ba3b166",
+    "historical_holdouts.cjs": "bae11891467a7172b9ee8a67570b933c4ee8970f",
+    "historical_mixed_arms.cjs": "0f6ebcce13cf83c244ef6566ff16525e53745037",
+    "historical_elephants.cjs": "0c592725262e1f850ac0a88d14270add4da00ac8",
+    "historical_cannae.cjs": "a9d9add439cafc8cbdc6f607c28808601a259830"
+  },
+  "counts": {
+    "completed": 24,
+    "unresolved": 3,
+    "errors": 0
+  },
+  "trials": [
+    {
+      "fixture": "Marathon",
+      "seed": 3012027,
+      "styles": [
+        "balanced",
+        "balanced"
+      ],
+      "field": 0,
+      "score": [
+        84,
+        60
+      ],
+      "actions": 33,
+      "attacks": 71,
+      "turns": 9
+    },
+    {
+      "fixture": "Marathon",
+      "seed": 3122027,
+      "styles": [
+        "cautious",
+        "aggressive"
+      ],
+      "field": 1,
+      "score": [
+        52,
+        106
+      ],
+      "actions": 37,
+      "attacks": 100,
+      "turns": 10
+    },
+    {
+      "fixture": "Marathon",
+      "seed": 3122027,
+      "styles": [
+        "aggressive",
+        "cautious"
+      ],
+      "field": 1,
+      "score": [
+        47,
+        107
+      ],
+      "actions": 48,
+      "attacks": 98,
+      "turns": 14
+    },
+    {
+      "fixture": "Delium",
+      "seed": 3012027,
+      "styles": [
+        "balanced",
+        "balanced"
+      ],
+      "field": 0,
+      "score": [
+        88,
+        89
+      ],
+      "actions": 58,
+      "attacks": 66,
+      "turns": 13
+    },
+    {
+      "fixture": "Delium",
+      "seed": 3122027,
+      "styles": [
+        "cautious",
+        "aggressive"
+      ],
+      "field": 0,
+      "score": [
+        82,
+        67
+      ],
+      "actions": 34,
+      "attacks": 48,
+      "turns": 7
+    },
+    {
+      "fixture": "Delium",
+      "seed": 3122027,
+      "styles": [
+        "aggressive",
+        "cautious"
+      ],
+      "field": 0,
+      "score": [
+        74,
+        58
+      ],
+      "actions": 29,
+      "attacks": 27,
+      "turns": 7
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 3012027,
+      "styles": [
+        "balanced",
+        "balanced"
+      ],
+      "field": 1,
+      "score": [
+        89,
+        87
+      ],
+      "actions": 40,
+      "attacks": 59,
+      "turns": 12
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 3122027,
+      "styles": [
+        "cautious",
+        "aggressive"
+      ],
+      "field": 1,
+      "score": [
+        94,
+        83
+      ],
+      "actions": 35,
+      "attacks": 64,
+      "turns": 14
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 3122027,
+      "styles": [
+        "aggressive",
+        "cautious"
+      ],
+      "field": 1,
+      "score": [
+        105,
+        87
+      ],
+      "actions": 46,
+      "attacks": 61,
+      "turns": 14
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 3012027,
+      "styles": [
+        "balanced",
+        "balanced"
+      ],
+      "field": 1,
+      "score": [
+        118,
+        78
+      ],
+      "actions": 39,
+      "attacks": 91,
+      "turns": 16
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 3122027,
+      "styles": [
+        "cautious",
+        "aggressive"
+      ],
+      "field": 1,
+      "score": [
+        68,
+        83
+      ],
+      "actions": 35,
+      "attacks": 38,
+      "turns": 10
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 3122027,
+      "styles": [
+        "aggressive",
+        "cautious"
+      ],
+      "field": 1,
+      "score": [
+        65,
+        78
+      ],
+      "actions": 21,
+      "attacks": 45,
+      "turns": 6
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 3012027,
+      "styles": [
+        "balanced",
+        "balanced"
+      ],
+      "field": 1,
+      "score": [
+        71,
+        77
+      ],
+      "actions": 31,
+      "attacks": 49,
+      "turns": 8
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 3122027,
+      "styles": [
+        "cautious",
+        "aggressive"
+      ],
+      "field": 1,
+      "score": [
+        48,
+        71
+      ],
+      "actions": 23,
+      "attacks": 39,
+      "turns": 6
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 3122027,
+      "styles": [
+        "aggressive",
+        "cautious"
+      ],
+      "field": 1,
+      "score": [
+        57,
+        74
+      ],
+      "actions": 24,
+      "attacks": 42,
+      "turns": 6
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 3012027,
+      "styles": [
+        "balanced",
+        "balanced"
+      ],
+      "field": 0,
+      "score": [
+        103,
+        98
+      ],
+      "actions": 51,
+      "attacks": 44,
+      "turns": 11
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 3122027,
+      "styles": [
+        "cautious",
+        "aggressive"
+      ],
+      "field": 1,
+      "score": [
+        55,
+        147
+      ],
+      "actions": 68,
+      "attacks": 79,
+      "turns": 18
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 3122027,
+      "styles": [
+        "aggressive",
+        "cautious"
+      ],
+      "field": null,
+      "score": [
+        79,
+        139
+      ],
+      "actions": 62,
+      "attacks": 91,
+      "turns": 18
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 3012027,
+      "styles": [
+        "balanced",
+        "balanced"
+      ],
+      "field": 0,
+      "score": [
+        93,
+        54
+      ],
+      "actions": 26,
+      "attacks": 35,
+      "turns": 5
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 3122027,
+      "styles": [
+        "cautious",
+        "aggressive"
+      ],
+      "field": 0,
+      "score": [
+        102,
+        72
+      ],
+      "actions": 42,
+      "attacks": 68,
+      "turns": 9
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 3122027,
+      "styles": [
+        "aggressive",
+        "cautious"
+      ],
+      "field": 0,
+      "score": [
+        105,
+        99
+      ],
+      "actions": 66,
+      "attacks": 111,
+      "turns": 15
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 3012027,
+      "styles": [
+        "balanced",
+        "balanced"
+      ],
+      "field": 0,
+      "score": [
+        143,
+        58
+      ],
+      "actions": 60,
+      "attacks": 80,
+      "turns": 12
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 3122027,
+      "styles": [
+        "cautious",
+        "aggressive"
+      ],
+      "field": null,
+      "score": [
+        131,
+        78
+      ],
+      "actions": 62,
+      "attacks": 88,
+      "turns": 18
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 3122027,
+      "styles": [
+        "aggressive",
+        "cautious"
+      ],
+      "field": null,
+      "score": [
+        128,
+        59
+      ],
+      "actions": 75,
+      "attacks": 107,
+      "turns": 18
+    }
+  ],
+  "legacySmoke": [
+    {
+      "fixture": "Marathon",
+      "field": 0,
+      "score": [
+        73,
+        38
+      ]
+    },
+    {
+      "fixture": "Delium",
+      "field": 0,
+      "score": [
+        77,
+        63
+      ]
+    },
+    {
+      "fixture": "Nemea",
+      "field": 1,
+      "score": [
+        48,
+        84
+      ]
+    },
+    {
+      "fixture": "1st Mantinea",
+      "field": 0,
+      "score": [
+        130,
+        67
+      ]
+    },
+    {
+      "fixture": "2nd Coronea",
+      "field": 1,
+      "score": [
+        60,
+        71
+      ]
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "field": null,
+      "score": [
+        104,
+        104
+      ]
+    },
+    {
+      "fixture": "Bagradas",
+      "field": 0,
+      "score": [
+        93,
+        51
+      ]
+    },
+    {
+      "fixture": "Cannae",
+      "field": 1,
+      "score": [
+        83,
+        88
+      ]
+    }
+  ]
+}

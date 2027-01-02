@@ -1,0 +1,612 @@
+{
+  "status": "Synthetic end-to-end battle and invented partial report. No live inventory changes.",
+  "prepared": {
+    "battleId": "synthetic-1",
+    "scale": {
+      "M": 1
+    },
+    "allocation": {
+      "battleId": "synthetic-1",
+      "M": 1,
+      "extrapolated": false,
+      "rounding": "strict",
+      "maxDistortion": 0.2,
+      "units": [
+        {
+          "id": "0:VHI:1",
+          "code": "VHI",
+          "side": 0,
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "0:VHI:2",
+          "code": "VHI",
+          "side": 0,
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "0:VHI:3",
+          "code": "VHI",
+          "side": 0,
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "0:VHI:4",
+          "code": "VHI",
+          "side": 0,
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "1:AHI:1",
+          "code": "AHI",
+          "side": 1,
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "1:AHI:2",
+          "code": "AHI",
+          "side": 1,
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "1:AHI:3",
+          "code": "AHI",
+          "side": 1,
+          "zone": null,
+          "facing": null
+        },
+        {
+          "id": "1:AHI:4",
+          "code": "AHI",
+          "side": 1,
+          "zone": null,
+          "facing": null
+        }
+      ],
+      "membership": {
+        "0:VHI:1": {
+          "code": "VHI",
+          "capacity": 250,
+          "members": [
+            {
+              "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+              "faction": "Lindon",
+              "profile": "he",
+              "quantity": 250
+            }
+          ],
+          "nominal": 250,
+          "ratio": 1
+        },
+        "0:VHI:2": {
+          "code": "VHI",
+          "capacity": 250,
+          "members": [
+            {
+              "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+              "faction": "Lindon",
+              "profile": "he",
+              "quantity": 250
+            }
+          ],
+          "nominal": 250,
+          "ratio": 1
+        },
+        "0:VHI:3": {
+          "code": "VHI",
+          "capacity": 250,
+          "members": [
+            {
+              "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+              "faction": "Lindon",
+              "profile": "he",
+              "quantity": 250
+            }
+          ],
+          "nominal": 250,
+          "ratio": 1
+        },
+        "0:VHI:4": {
+          "code": "VHI",
+          "capacity": 250,
+          "members": [
+            {
+              "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+              "faction": "Lindon",
+              "profile": "he",
+              "quantity": 250
+            }
+          ],
+          "nominal": 250,
+          "ratio": 1
+        },
+        "1:AHI:1": {
+          "code": "AHI",
+          "capacity": 500,
+          "members": [
+            {
+              "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+              "faction": "Mordor",
+              "profile": "mor",
+              "quantity": 500
+            }
+          ],
+          "nominal": 500,
+          "ratio": 1
+        },
+        "1:AHI:2": {
+          "code": "AHI",
+          "capacity": 500,
+          "members": [
+            {
+              "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+              "faction": "Mordor",
+              "profile": "mor",
+              "quantity": 500
+            }
+          ],
+          "nominal": 500,
+          "ratio": 1
+        },
+        "1:AHI:3": {
+          "code": "AHI",
+          "capacity": 500,
+          "members": [
+            {
+              "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+              "faction": "Mordor",
+              "profile": "mor",
+              "quantity": 500
+            }
+          ],
+          "nominal": 500,
+          "ratio": 1
+        },
+        "1:AHI:4": {
+          "code": "AHI",
+          "capacity": 500,
+          "members": [
+            {
+              "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+              "faction": "Mordor",
+              "profile": "mor",
+              "quantity": 500
+            }
+          ],
+          "nominal": 500,
+          "ratio": 1
+        }
+      },
+      "reserves": [],
+      "audit": [
+        {
+          "side": 0,
+          "code": "VHI",
+          "committed": 1000,
+          "allocated": 1000,
+          "unrepresented": 0,
+          "nominal": 250,
+          "rounded": false
+        },
+        {
+          "side": 1,
+          "code": "AHI",
+          "committed": 2000,
+          "allocated": 2000,
+          "unrepresented": 0,
+          "nominal": 500,
+          "rounded": false
+        }
+      ],
+      "sides": [
+        {
+          "side": 0,
+          "units": 4,
+          "weighted": 4,
+          "FV": 16
+        },
+        {
+          "side": 1,
+          "units": 4,
+          "weighted": 4,
+          "FV": 12
+        }
+      ],
+      "eligible": true,
+      "notes": [
+        "Counter rounding per troop class, not globally optimized. Compatible allied personnel may share a counter; faction provenance retained.",
+        "Unrepresented committed troops are not deployed automatically or classified as casualties.",
+        "Mounted personnel require confirmed mounts at commitment; no animal ledger yet."
+      ]
+    },
+    "config": {
+      "units": [
+        {
+          "id": "0:VHI:1",
+          "code": "VHI",
+          "side": 0,
+          "zone": 7,
+          "facing": 2
+        },
+        {
+          "id": "0:VHI:2",
+          "code": "VHI",
+          "side": 0,
+          "zone": 7,
+          "facing": 2
+        },
+        {
+          "id": "0:VHI:3",
+          "code": "VHI",
+          "side": 0,
+          "zone": 7,
+          "facing": 2
+        },
+        {
+          "id": "0:VHI:4",
+          "code": "VHI",
+          "side": 0,
+          "zone": 7,
+          "facing": 2
+        },
+        {
+          "id": "1:AHI:1",
+          "code": "AHI",
+          "side": 1,
+          "zone": 12,
+          "facing": 0
+        },
+        {
+          "id": "1:AHI:2",
+          "code": "AHI",
+          "side": 1,
+          "zone": 12,
+          "facing": 0
+        },
+        {
+          "id": "1:AHI:3",
+          "code": "AHI",
+          "side": 1,
+          "zone": 12,
+          "facing": 0
+        },
+        {
+          "id": "1:AHI:4",
+          "code": "AHI",
+          "side": 1,
+          "zone": 12,
+          "facing": 0
+        }
+      ],
+      "AL": 4,
+      "terrain": {},
+      "startTurn": 2,
+      "order": [
+        0,
+        1
+      ],
+      "generals": []
+    },
+    "notes": [
+      "Ordinary personnel only; no general or special asset mobilisation inferred.",
+      "Placement is scenario input; the native game validates legal stacking and terrain."
+    ]
+  },
+  "seed": 123456789,
+  "policy": "aggressive",
+  "outcome": {
+    "fieldPossession": 1,
+    "fieldStatus": "one army broke",
+    "sides": [
+      {
+        "side": 0,
+        "states": {
+          "fresh": [],
+          "spent": [],
+          "withdrawn": [],
+          "routed": [
+            "0:VHI:3",
+            "0:VHI:4"
+          ],
+          "shattered": [
+            "0:VHI:1",
+            "0:VHI:2"
+          ]
+        },
+        "exposure": [
+          {
+            "id": "0:VHI:1",
+            "status": "shattered",
+            "attacks": 2,
+            "allOut": 1,
+            "hitsReceived": 1,
+            "hitsNegated": 0
+          },
+          {
+            "id": "0:VHI:2",
+            "status": "shattered",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 2,
+            "hitsNegated": 0
+          },
+          {
+            "id": "0:VHI:3",
+            "status": "routed",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 1,
+            "hitsNegated": 0
+          },
+          {
+            "id": "0:VHI:4",
+            "status": "routed",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 1,
+            "hitsNegated": 0
+          }
+        ],
+        "departures": [
+          {
+            "id": "0:VHI:1",
+            "status": "shattered",
+            "cause": "combat-shatter",
+            "turn": 3,
+            "actingSide": 1,
+            "serial": 4,
+            "zone": 7,
+            "wasSpent": true,
+            "encircled": false,
+            "adjacentEnemyMounted": []
+          },
+          {
+            "id": "0:VHI:2",
+            "status": "shattered",
+            "cause": "combat-shatter",
+            "turn": 3,
+            "actingSide": 1,
+            "serial": 4,
+            "zone": 7,
+            "wasSpent": true,
+            "encircled": false,
+            "adjacentEnemyMounted": []
+          },
+          {
+            "id": "0:VHI:3",
+            "status": "routed",
+            "cause": "army-break",
+            "turn": 3,
+            "actingSide": 1,
+            "serial": 4,
+            "zone": 7,
+            "wasSpent": true,
+            "encircled": false,
+            "adjacentEnemyMounted": []
+          },
+          {
+            "id": "0:VHI:4",
+            "status": "routed",
+            "cause": "army-break",
+            "turn": 3,
+            "actingSide": 1,
+            "serial": 4,
+            "zone": 7,
+            "wasSpent": true,
+            "encircled": false,
+            "adjacentEnemyMounted": []
+          }
+        ],
+        "occupiedZones": [],
+        "undeployed": [],
+        "generals": [],
+        "armyBroke": true
+      },
+      {
+        "side": 1,
+        "states": {
+          "fresh": [
+            "1:AHI:2"
+          ],
+          "spent": [
+            "1:AHI:1",
+            "1:AHI:3",
+            "1:AHI:4"
+          ],
+          "withdrawn": [],
+          "routed": [],
+          "shattered": []
+        },
+        "exposure": [
+          {
+            "id": "1:AHI:1",
+            "status": "spent",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 1,
+            "hitsNegated": 0
+          },
+          {
+            "id": "1:AHI:2",
+            "status": "fresh",
+            "attacks": 2,
+            "allOut": 0,
+            "hitsReceived": 0,
+            "hitsNegated": 0
+          },
+          {
+            "id": "1:AHI:3",
+            "status": "spent",
+            "attacks": 2,
+            "allOut": 1,
+            "hitsReceived": 0,
+            "hitsNegated": 0
+          },
+          {
+            "id": "1:AHI:4",
+            "status": "spent",
+            "attacks": 2,
+            "allOut": 1,
+            "hitsReceived": 0,
+            "hitsNegated": 0
+          }
+        ],
+        "departures": [],
+        "occupiedZones": [
+          12
+        ],
+        "undeployed": [],
+        "generals": [],
+        "armyBroke": false
+      }
+    ],
+    "turn": 3
+  },
+  "assessment": {
+    "battleId": "synthetic-1",
+    "eventId": "e2e",
+    "day": 1,
+    "fieldPossession": 1,
+    "fieldStatus": "one army broke",
+    "details": [
+      {
+        "counter": "0:VHI:1",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "kind": "counter",
+        "terminalStatus": "shattered",
+        "counts": {
+          "dead": 5,
+          "wounded": 10,
+          "regrouping": 20
+        },
+        "unassessed": 215
+      },
+      {
+        "counter": "0:VHI:2",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "kind": "counter",
+        "terminalStatus": "shattered",
+        "counts": {},
+        "unassessed": 250
+      },
+      {
+        "counter": "0:VHI:3",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "kind": "counter",
+        "terminalStatus": "routed",
+        "counts": {},
+        "unassessed": 250
+      },
+      {
+        "counter": "0:VHI:4",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "kind": "counter",
+        "terminalStatus": "routed",
+        "counts": {},
+        "unassessed": 250
+      },
+      {
+        "counter": "1:AHI:1",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "kind": "counter",
+        "terminalStatus": "spent",
+        "counts": {},
+        "unassessed": 500
+      },
+      {
+        "counter": "1:AHI:2",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "kind": "counter",
+        "terminalStatus": "fresh",
+        "counts": {},
+        "unassessed": 500
+      },
+      {
+        "counter": "1:AHI:3",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "kind": "counter",
+        "terminalStatus": "spent",
+        "counts": {},
+        "unassessed": 500
+      },
+      {
+        "counter": "1:AHI:4",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "kind": "counter",
+        "terminalStatus": "spent",
+        "counts": {},
+        "unassessed": 500
+      }
+    ],
+    "reports": [
+      {
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "counts": {
+          "dead": 5,
+          "wounded": 10,
+          "regrouping": 20
+        }
+      },
+      {
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "counts": {}
+      }
+    ],
+    "notes": [
+      "Assessments supplied explicitly; no tactical terminal status implies a medical disposition.",
+      "Field possession does not itself change strategic territory."
+    ]
+  },
+  "checks": [
+    "actual terminal pilot contains all eight counters",
+    "exact 3000 assessed or unassessed",
+    "no automatic return from terminal status",
+    "settled state conserved",
+    "incomplete counter reports rejected",
+    "cannot post same battle twice"
+  ],
+  "postStocks": [
+    {
+      "id": "[\"Lindon\",\"he\",\"VHI\"]",
+      "counts": {
+        "ready": 48344,
+        "committed": 0,
+        "regrouping": 20,
+        "wounded": 10,
+        "captured": 0,
+        "missing": 0,
+        "unassessed": 965,
+        "disabled": 0,
+        "dead": 5
+      }
+    },
+    {
+      "id": "[\"Mordor\",\"mor\",\"AHI\"]",
+      "counts": {
+        "ready": 26211,
+        "committed": 0,
+        "regrouping": 0,
+        "wounded": 0,
+        "captured": 0,
+        "missing": 0,
+        "unassessed": 2000,
+        "disabled": 0,
+        "dead": 0
+      }
+    }
+  ]
+}

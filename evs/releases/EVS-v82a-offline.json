@@ -1,0 +1,30 @@
+{
+  "version": "v82a",
+  "entries": 30,
+  "bytes": 3559203,
+  "crc32": "0904644d",
+  "sha256": "899368d7ff4e8e8800629955218737b0245a0cc3f6dbafb3c418d3ad09975b45",
+  "sourceCommit": "5252885652bd30661003e1db005683ab5b1c23c6",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82a-offline.zip 5252885652bd30661003e1db005683ab5b1c23c6",
+  "acceptance": {
+    "fullSuite": "73/73 (PR 52 head, identical engine)",
+    "ci": "17/17 checks incl. browser smoke and budget on PR 52",
+    "p16": "13/13 pass on 5252885 including offline Chromium file:// test",
+    "offlineChecks": [
+      "Extracted offline release boots from disk in real Chromium",
+      "P02F v3 opening with supply trains starts",
+      "Forecast shows an arrival for the Mordor march",
+      "Army reaches Mount Doom through the page's own controls",
+      "Exported save reopens in a fresh page and replays byte for byte",
+      "No network request left the machine",
+      "No uncaught page errors"
+    ],
+    "poi120V3": "120/120 haulage and 120/120 construction-off (runs/p16/poi120-2026-12-21, PR 50; no rule change since)",
+    "paired162V3": "forecast = actual on every line (PR 50; no rule change since)"
+  },
+  "limits": [
+    "First import after page load ~2 s (rebuilds the opening, then replays)",
+    "Month advance 0.4-1.3 s on a 6-month P02F v3 campaign",
+    "Supply train terrain/forage tiers and river/sea transport not built"
+  ]
+}

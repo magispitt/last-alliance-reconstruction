@@ -1,0 +1,195 @@
+{
+  "tried": 3,
+  "cells": [
+    {
+      "table": "mutualAware",
+      "row": "offensive",
+      "column": "offensive",
+      "id": "pitched-battle",
+      "variant": 2
+    },
+    {
+      "table": "mutualAware",
+      "row": "offensive",
+      "column": "defensive",
+      "id": "pitched-battle",
+      "variant": 2
+    },
+    {
+      "table": "mutualAware",
+      "row": "offensive",
+      "column": "evasive",
+      "id": "rearguard-action",
+      "variant": 2
+    },
+    {
+      "table": "mutualAware",
+      "row": "defensive",
+      "column": "offensive",
+      "id": "pitched-battle",
+      "variant": 2
+    },
+    {
+      "table": "mutualAware",
+      "row": "defensive",
+      "column": "defensive",
+      "id": "no-battle",
+      "variant": 2
+    },
+    {
+      "table": "mutualAware",
+      "row": "defensive",
+      "column": "evasive",
+      "id": "no-battle",
+      "variant": 2
+    },
+    {
+      "table": "mutualAware",
+      "row": "evasive",
+      "column": "offensive",
+      "id": "rearguard-action",
+      "variant": 2
+    },
+    {
+      "table": "mutualAware",
+      "row": "evasive",
+      "column": "defensive",
+      "id": "no-battle",
+      "variant": 2
+    },
+    {
+      "table": "mutualAware",
+      "row": "evasive",
+      "column": "evasive",
+      "id": "no-battle",
+      "variant": 2
+    },
+    {
+      "table": "mutualUnaware",
+      "row": "offensive",
+      "column": "offensive",
+      "id": "meeting-engagement",
+      "variant": 1
+    },
+    {
+      "table": "mutualUnaware",
+      "row": "offensive",
+      "column": "defensive",
+      "id": "meeting-engagement",
+      "variant": 1
+    },
+    {
+      "table": "mutualUnaware",
+      "row": "offensive",
+      "column": "evasive",
+      "id": "skirmish",
+      "variant": 1
+    },
+    {
+      "table": "mutualUnaware",
+      "row": "defensive",
+      "column": "offensive",
+      "id": "meeting-engagement",
+      "variant": 1
+    },
+    {
+      "table": "mutualUnaware",
+      "row": "defensive",
+      "column": "defensive",
+      "id": "no-battle",
+      "variant": 1
+    },
+    {
+      "table": "mutualUnaware",
+      "row": "defensive",
+      "column": "evasive",
+      "id": "no-battle",
+      "variant": 1
+    },
+    {
+      "table": "mutualUnaware",
+      "row": "evasive",
+      "column": "offensive",
+      "id": "skirmish",
+      "variant": 1
+    },
+    {
+      "table": "mutualUnaware",
+      "row": "evasive",
+      "column": "defensive",
+      "id": "no-battle",
+      "variant": 1
+    },
+    {
+      "table": "mutualUnaware",
+      "row": "evasive",
+      "column": "evasive",
+      "id": "no-battle",
+      "variant": 1
+    },
+    {
+      "table": "unilateralAware",
+      "row": "offensive",
+      "column": "offensive",
+      "id": "deep-envelopment",
+      "variant": 0
+    },
+    {
+      "table": "unilateralAware",
+      "row": "offensive",
+      "column": "defensive",
+      "id": "envelopment",
+      "variant": 0
+    },
+    {
+      "table": "unilateralAware",
+      "row": "offensive",
+      "column": "evasive",
+      "id": "rearguard-envelopment",
+      "variant": 0
+    },
+    {
+      "table": "unilateralAware",
+      "row": "defensive",
+      "column": "offensive",
+      "id": "ambush",
+      "variant": 0
+    },
+    {
+      "table": "unilateralAware",
+      "row": "defensive",
+      "column": "defensive",
+      "id": "no-battle",
+      "variant": 0
+    },
+    {
+      "table": "unilateralAware",
+      "row": "defensive",
+      "column": "evasive",
+      "id": "no-battle",
+      "variant": 0
+    },
+    {
+      "table": "unilateralAware",
+      "row": "evasive",
+      "column": "offensive",
+      "id": "no-battle",
+      "variant": 0
+    },
+    {
+      "table": "unilateralAware",
+      "row": "evasive",
+      "column": "defensive",
+      "id": "no-battle",
+      "variant": 0
+    },
+    {
+      "table": "unilateralAware",
+      "row": "evasive",
+      "column": "evasive",
+      "id": "no-battle",
+      "variant": 0
+    }
+  ],
+  "unreached": []
+}

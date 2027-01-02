@@ -1,0 +1,15 @@
+{
+  "version": "v82m",
+  "entries": 40,
+  "bytes": 3778330,
+  "crc32": "42cdfc36",
+  "sha256": "80efd0c45fb7a92477b8e55219267212d05842b8394371e47a011eb1c4193dae",
+  "sourceCommit": "5e31a3c4e43b10fd4d548371ffe02025068d1f78",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82m-offline.zip 5e31a3c4e43b10fd4d548371ffe02025068d1f78",
+  "changes": "Plainer words across the interface (PR 86); campaign chronicle with print and save (PR 87)",
+  "acceptance": {
+    "fullSuite": "passed in CI on PR 87, which includes PR 86",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82l save opens and plays on"
+  }
+}

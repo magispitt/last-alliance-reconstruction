@@ -1,0 +1,81 @@
+ids,page,base_company,leader,banner,musician,other,special,notes
+he,121,55,50,35,15,0,0,
+ha,121,60,50,35,15,0,0,
+hc,122,60,50,35,15,0,0,
+westknight westknightbow galk galkbow,122,50,50,35,15,0,0,
+gal galbow,120,50,50,35,15,0,100,Stormcaller
+galbase,120,45,50,35,15,0,100,Stormcaller
+wood woodbow,121,45,50,35,15,0,0,
+woodbase,121,40,50,35,15,0,0,
+sent,122,50,50,35,0,0,0,
+galguard,123,70,50,35,15,0,100,Stormcaller
+dw dw2h,132,40,50,35,15,25,0,Shieldbearer
+dwa,132,35,50,35,15,25,0,Shieldbearer
+dwr dwr2h,133,40,50,0,15,0,0,
+dwrbase,133,35,50,0,15,0,0,
+khaz iron,133,50,50,35,15,25,0,Shieldbearer
+vault,134,70,0,0,0,0,0,
+dball,134,60,0,0,0,0,0,
+anc,135,60,50,35,15,25,0,Shieldbearer
+ered,135,60,50,35,15,0,0,
+king,135,175,0,0,0,0,0,Standalone champion
+num,95,25,50,35,15,0,0,
+numa,95,30,50,35,15,0,0,
+fountain,98,35,50,35,15,0,0,
+avenger,98,50,0,0,0,0,0,
+treb,98,100,0,0,0,0,0,
+mil,110,20,50,35,15,0,0,
+milbow,111,20,50,35,15,0,0,
+husc huscshield huscbow,172,25,50,35,0,0,0,
+rider,110,30,50,35,15,0,0,
+out,111,35,0,35,15,0,0,
+orc orcbow orc2h,154,20,50,35,15,25,100,Taskmaster and shaman
+orcbase,154,15,50,35,15,25,100,Taskmaster and shaman
+mor,154,25,50,35,15,25,100,Taskmaster and shaman
+morbase,154,20,50,35,15,25,100,Taskmaster and shaman
+track,154,30,0,0,0,0,0,
+warg wargbow,155,25,50,35,15,25,100,Taskmaster and shaman
+wargbase,155,20,50,35,15,25,100,Taskmaster and shaman
+stalk,155,35,0,0,0,0,0,
+troll,156,100,0,0,0,0,0,
+tdrum,156,150,0,0,0,0,0,Standalone drummer
+tchief,156,200,0,0,0,0,0,Standalone chieftain
+cat,157,100,0,0,0,0,0,
+siege,158,50,0,0,0,0,0,
+ram,158,40,0,0,0,0,0,
+har,192,25,50,35,15,25,50,Taskmaster and Hasharin
+harbow,192,30,50,35,15,25,50,Taskmaster and Hasharin
+harc,192,25,50,35,0,0,0,
+harcbow,192,30,50,35,0,0,0,
+serp,193,30,50,35,15,0,50,Hasharin
+serpc,193,30,50,35,15,0,0,
+serpcbow,193,35,50,35,15,0,0,
+watch,195,35,0,0,0,0,0,
+watchbow,195,40,0,0,0,0,0,
+half,196,100,0,0,0,0,0,
+halfbase,196,95,0,0,0,0,0,
+mah mahc,196,30,50,35,15,0,0,
+mahblow mahcblow,196,35,50,35,15,0,0,
+mum,198,250,0,0,0,0,0,Thirteen crew printed
+khand khandbow khandc,194,25,50,35,15,0,0,
+chariot,198,100,0,0,0,0,0,
+chariotking,198,150,0,0,0,0,0,King upgrade retained separately
+wild,172,15,0,0,0,0,0,
+gob gobbow,182,20,50,0,0,75,100,Goblin drum is one paid upgrade not one known person
+gobbase,182,15,50,0,0,75,100,Goblin drum
+prowler,183,20,50,0,0,75,100,Goblin drum
+blackshield,185,20,50,0,0,75,100,Goblin drum
+pack,182,20,50,0,0,0,0,Warg chieftain not human
+spider bats,183,35,0,0,0,0,0,
+queen,184,145,0,0,0,0,0,
+cave,184,75,0,0,0,0,0,
+giant,184,250,0,0,0,0,0,
+brood,185,40,0,0,0,0,0,
+drake,185,160,0,0,0,0,0,
+dragon,186,400,0,0,0,0,0,
+dragonmagic,186,475,0,0,0,0,0,Magic upgrade retained separately
+balrog,187,500,0,0,0,0,0,
+east,194,35,50,35,15,0,135,War priest and Dragon Knight
+eastbase,194,30,50,35,15,0,135,War priest and Dragon Knight
+eastbow,195,35,50,35,15,0,100,War priest
+eastc,195,35,50,35,15,0,135,War priest and Dragon Knight

@@ -1,0 +1,23 @@
+FAIL B3 genuine three-way contact refuses even a guided reservation without ruling AssertionError [ERR_ASSERTION]: unruled three-way contact ACTUALLY reserved {"groups":["0-third","a-army"],"personnel":96,"excluded":["Formations hostile to both sides are present: b-army"]}
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr38/battle-edge.cjs:7:2
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr38/battle-edge.cjs:3:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL B4 explicit lot pick commits that lot, not interchangeable unselected same-source lot AssertionError [ERR_ASSERTION]: selected ["[\"strategy\",\"order-9\",0]",0] but reserved [["[\"[\\\"strategy\\\",\\\"order-2\\\",0]\",0]",4]]
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr38/battle-edge.cjs:16:2
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr38/battle-edge.cjs:9:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+{"PASS":0,"FAIL":2,"NOT TESTED":0}

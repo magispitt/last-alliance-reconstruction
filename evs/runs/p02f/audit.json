@@ -1,0 +1,203 @@
+{
+  "snapshot": "989b25ebb7909524cf4ffbbdb1e51a56625e1d08",
+  "recheckedHead": "7462ed670dc67f174e77b5e8abbd099eeb40d0c4",
+  "genesis": {
+    "validated": true,
+    "deterministic": true,
+    "roundTrip": true,
+    "ready": {
+      "personnel": 1041952,
+      "creature": 122677,
+      "hardware": 1623
+    },
+    "noEarly": true,
+    "inputDepotsMatch": true,
+    "inputGroupsMatch": true,
+    "permissionsMatch": true,
+    "depotStock": 77238360,
+    "armyStock": 77235480,
+    "issue": 171111636,
+    "groups": 142,
+    "sites": 131,
+    "capacity": 257612646,
+    "edge": 100000,
+    "replay6": true
+  },
+  "crossRegister": {
+    "factions": 30,
+    "allP02BPersonnel": true,
+    "P02DvsActualPersonnel": true,
+    "siteCount": 101,
+    "groupCount": 142,
+    "issue": 171111636,
+    "rations": 38619180,
+    "depotStock": 77238360,
+    "carry": 77235480,
+    "capacity": 257612646,
+    "mismatchP02A": [
+      [
+        "Lórinand",
+        "135677",
+        241884
+      ],
+      [
+        "Native peoples of future Umbar",
+        "6914758",
+        9200203
+      ]
+    ],
+    "negativeRationMargins": [],
+    "negativeFirstIssueMargins": []
+  },
+  "oldReplay": {
+    "oldGenesisEqual": true,
+    "oldJournalReplayEqual": true,
+    "oldStateEqual": true,
+    "oldFreshWorkspaceEqual": false
+  },
+  "latest": {
+    "timed": 119,
+    "lines": 162,
+    "sameAllLineResults": true,
+    "unchanged": true,
+    "deficits": [
+      0,
+      0,
+      0,
+      0,
+      674420,
+      4492984
+    ],
+    "stationaryReplay": true
+  },
+  "monthly": [
+    {
+      "month": 1,
+      "groups": 0,
+      "sites": 0,
+      "deficitSP": 0,
+      "owners": "",
+      "unconvertedSP": 0,
+      "issuedSP": 171111636,
+      "convertedSP": 169421076,
+      "consumedSP": 38619180,
+      "purchaseSP": 1690560,
+      "valid": true,
+      "conserved": true
+    },
+    {
+      "month": 2,
+      "groups": 0,
+      "sites": 0,
+      "deficitSP": 0,
+      "owners": "",
+      "unconvertedSP": 161807599,
+      "issuedSP": 342223272,
+      "convertedSP": 178725113,
+      "consumedSP": 77238360,
+      "purchaseSP": 1690560,
+      "valid": true,
+      "conserved": true
+    },
+    {
+      "month": 3,
+      "groups": 0,
+      "sites": 0,
+      "deficitSP": 0,
+      "owners": "",
+      "unconvertedSP": 332039924,
+      "issuedSP": 513334908,
+      "convertedSP": 179604424,
+      "consumedSP": 115857540,
+      "purchaseSP": 1690560,
+      "valid": true,
+      "conserved": true
+    },
+    {
+      "month": 4,
+      "groups": 0,
+      "sites": 0,
+      "deficitSP": 0,
+      "owners": "",
+      "unconvertedSP": 467149909,
+      "issuedSP": 684446544,
+      "convertedSP": 215606075,
+      "consumedSP": 154476720,
+      "purchaseSP": 1690560,
+      "valid": true,
+      "conserved": true
+    },
+    {
+      "month": 5,
+      "groups": 3,
+      "sites": 0,
+      "deficitSP": 674420,
+      "owners": "Far Harad",
+      "unconvertedSP": 607364062,
+      "issuedSP": 855558180,
+      "convertedSP": 246503558,
+      "consumedSP": 192421480,
+      "purchaseSP": 1690560,
+      "valid": true,
+      "conserved": true
+    },
+    {
+      "month": 6,
+      "groups": 16,
+      "sites": 0,
+      "deficitSP": 4492984,
+      "owners": "Near Harad;Far Harad;Mordor;Rhûn",
+      "unconvertedSP": 748076640,
+      "issuedSP": 1026669816,
+      "convertedSP": 276902616,
+      "consumedSP": 226547676,
+      "purchaseSP": 1690560,
+      "valid": true,
+      "conserved": true
+    }
+  ],
+  "blockedSites": [
+    {
+      "owner": "Near Harad",
+      "id": "home-11",
+      "hex": "103,71",
+      "monthlyDemand": 1961280,
+      "issue": 436158,
+      "localGap": 1525122,
+      "deficit": 1305612,
+      "credit": 0
+    },
+    {
+      "owner": "Far Harad",
+      "id": "home-12",
+      "hex": "125,67",
+      "monthlyDemand": 1647840,
+      "issue": 194684,
+      "localGap": 1453156,
+      "deficit": 1453156,
+      "credit": 0
+    },
+    {
+      "owner": "Mordor",
+      "id": "home-27",
+      "hex": "126,13",
+      "monthlyDemand": 1642530,
+      "issue": 373119,
+      "localGap": 1269411,
+      "deficit": 1047306,
+      "credit": 0
+    },
+    {
+      "owner": "Rhûn",
+      "id": "home-38",
+      "hex": "201,-79",
+      "monthlyDemand": 3918480,
+      "issue": 1191675,
+      "localGap": 2726805,
+      "deficit": 686910,
+      "credit": 0
+    }
+  ],
+  "fullNodeSuite": "not run: execution environment unavailable",
+  "reportedPriorTests": "65/65, PR #26"
+}

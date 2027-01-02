@@ -1,0 +1,186 @@
+[
+  {
+    "name": "B4 canonical missing lot held",
+    "status": "PASS",
+    "detail": {
+      "detail": {
+        "lotId": "absent",
+        "quantity": 4
+      },
+      "error": "designated lot absent is missing, not ready or smaller than the named quantity"
+    }
+  },
+  {
+    "name": "B4 canonical unready same-source lot held",
+    "status": "PASS",
+    "detail": {
+      "detail": {
+        "pick": {
+          "lotId": "[\"baseline\",\"[\\\"[\\\\\\\"Eregion\\\\\\\",\\\\\\\"he\\\\\\\",\\\\\\\"VHI\\\\\\\"]\\\",null]\"]",
+          "quantity": 4
+        },
+        "status": "inactive"
+      },
+      "error": "designated lot [\"baseline\",\"[\\\"[\\\\\\\"Eregion\\\\\\\",\\\\\\\"he\\\\\\\",\\\\\\\"VHI\\\\\\\"]\\\",null]\"] is missing, not ready or smaller than the named quantity"
+    }
+  },
+  {
+    "name": "B4 canonical oversized lot held",
+    "status": "PASS",
+    "detail": {
+      "detail": {
+        "lotId": "[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",
+        "quantity": 9
+      },
+      "error": "designated lot [\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0] is missing, not ready or smaller than the named quantity"
+    }
+  },
+  {
+    "name": "B4 canonical duplicate overdraw held",
+    "status": "PASS",
+    "detail": {
+      "detail": [
+        {
+          "lotId": "[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",
+          "quantity": 4
+        },
+        {
+          "lotId": "[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",
+          "quantity": 8
+        }
+      ],
+      "error": "designated lot [\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0] is missing, not ready or smaller than the named quantity"
+    }
+  },
+  {
+    "name": "B4 canonical non-overdraw duplicate quantities debit exactly aggregate",
+    "status": "PASS",
+    "detail": {
+      "original": {
+        "lotId": "[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",
+        "quantity": 4
+      },
+      "duplicate": {
+        "lotId": "[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",
+        "quantity": 3
+      },
+      "allocated": [
+        [
+          "[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",
+          4
+        ],
+        [
+          "[\"[\\\"strategy\\\",\\\"order-14\\\",0]\",0]",
+          6
+        ],
+        [
+          "[\"[\\\"strategy\\\",\\\"order-17\\\",0]\",0]",
+          4
+        ],
+        [
+          "[\"[\\\"strategy\\\",\\\"order-18\\\",0]\",0]",
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "name": "B4 canonical correct same-source ready lot at wrong location held",
+    "status": "PASS",
+    "detail": {
+      "detail": {
+        "pick": {
+          "lotId": "[\"[\\\"strategy\\\",\\\"order-12\\\",0]\",0]",
+          "quantity": 4
+        },
+        "place": "group:away"
+      },
+      "error": "designated lots do not cover [\"Eregion\",\"he\",\"VHI\"]: 4 more needed; designate them or use a source-only request"
+    }
+  },
+  {
+    "name": "B4 canonical ready foreign-owner lot in contact hex held",
+    "status": "PASS",
+    "detail": {
+      "detail": {
+        "pick": {
+          "lotId": "[\"[\\\"strategy\\\",\\\"order-8\\\",0]\",0]",
+          "quantity": 4
+        },
+        "owner": "Dunlending ancestors",
+        "place": "group:0-third"
+      },
+      "error": "designated lots do not cover [\"Eregion\",\"he\",\"VHI\"]: 4 more needed; designate them or use a source-only request"
+    }
+  },
+  {
+    "name": "B4 canonical named source short of its component by one held",
+    "status": "PASS",
+    "detail": {
+      "detail": {
+        "lotId": "[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",
+        "quantity": 3
+      },
+      "error": "designated lots do not cover [\"Eregion\",\"he\",\"VHI\"]: 1 more needed; designate them or use a source-only request"
+    }
+  },
+  {
+    "name": "B4 canonical surplus quantity of otherwise matching source held",
+    "status": "PASS",
+    "detail": {
+      "detail": {
+        "lotId": "[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",
+        "quantity": 5
+      },
+      "error": "designated lots not used exactly: a named lot quantity matches no component of this battle"
+    }
+  },
+  {
+    "name": "B4 canonical entirely missing ordinary source cannot use silent implicit substitution",
+    "status": "FAIL",
+    "detail": "accepted invalid designation {\"detail\":{\"omitted\":[{\"side\":0,\"lotId\":\"[\\\"[\\\\\\\"strategy\\\\\\\",\\\\\\\"order-13\\\\\\\",0]\\\",0]\",\"quantity\":4},{\"side\":0,\"lotId\":\"[\\\"[\\\\\\\"strategy\\\\\\\",\\\\\\\"order-14\\\\\\\",0]\\\",0]\",\"quantity\":6}],\"remaining\":[{\"lotId\":\"[\\\"[\\\\\\\"strategy\\\\\\\",\\\\\\\"order-17\\\\\\\",0]\\\",0]\",\"quantity\":4},{\"lotId\":\"[\\\"[\\\\\\\"strategy\\\\\\\",\\\\\\\"order-18\\\\\\\",0]\\\",0]\",\"quantity\":6}]},\"allocations\":[{\"component\":\"[\\\"ordinary\\\",null,\\\"[\\\\\\\"Eregion\\\\\\\",\\\\\\\"he\\\\\\\",\\\\\\\"VHI\\\\\\\"]\\\",0]\",\"lots\":[[\"[\\\"[\\\\\\\"strategy\\\\\\\",\\\\\\\"order-2\\\\\\\",0]\\\",0]\",10]]},{\"component\":\"[\\\"ordinary\\\",null,\\\"[\\\\\\\"Mordor\\\\\\\",\\\\\\\"orcbow\\\\\\\",\\\\\\\"ALI\\\\\\\"]\\\",1]\",\"lots\":[[\"[\\\"[\\\\\\\"strategy\\\\\\\",\\\\\\\"order-17\\\\\\\",0]\\\",0]\",4],[\"[\\\"[\\\\\\\"strategy\\\\\\\",\\\\\\\"order-18\\\\\\\",0]\\\",0]\",6]]}]}"
+  },
+  {
+    "name": "B4 legacy request absent lotPicks stays source-first and byte-exact",
+    "status": "PASS",
+    "detail": {
+      "sources": [
+        [
+          [
+            "[\"[\\\"strategy\\\",\\\"order-2\\\",0]\",0]",
+            10
+          ]
+        ],
+        [
+          [
+            "[\"[\\\"strategy\\\",\\\"order-5\\\",0]\",0]",
+            10
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "B4 named otherwise eligible ordinary lot in assigned group matching no selected component held",
+    "status": "PASS",
+    "detail": {
+      "detail": {
+        "extra": "[\"p02e\",1680,196]",
+        "cohort": "[\"[\\\"Dunlending ancestors\\\",\\\"mil\\\",\\\"ALI\\\"]\",null]",
+        "place": "group:p02b-home-05-001",
+        "owner": "Dunlending ancestors"
+      },
+      "error": "designated lots not used exactly: a named lot quantity matches no component of this battle"
+    }
+  },
+  {
+    "name": "B4 P02F v2 mixed 14,461-person guided request keeps implicit paired mounts and exact selected lots",
+    "status": "PASS",
+    "detail": {
+      "people": 14461,
+      "mounts": 781,
+      "explicitPicks": 17,
+      "implicitMountLots": 3
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "evs-campaign",
+  "private": true,
+  "description": "War of the Elves and Sauron browser campaign engine (no runtime dependencies)",
+  "scripts": {
+    "test": "node run_tests.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

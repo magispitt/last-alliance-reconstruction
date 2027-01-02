@@ -1,0 +1,120 @@
+{
+  "schema": "EVS-p02d-domestic-opening-resource-candidate-v1",
+  "manifestBytes": 7924238,
+  "manifestGzipBytes": 427311,
+  "manifestSHA256": "a41b0cf0b138f9991009e48f2f6a117a7a0596032e8e164a7c2effc85668c5bd",
+  "manifestGzipSHA256": "29ffb708e710783f3adc1343a8ad9337bf2df6c861f60ac7fdf91c42d35f0d2d",
+  "scenarioEvidenceBytes": 9441822,
+  "scenarioEvidenceGzipBytes": 289727,
+  "scenarioEvidenceSHA256": "2e8e0c73e88982c4bff3d5d9931713e2480bbc84e1f519ac785d8e332728a663",
+  "scenarioEvidenceGzipSHA256": "acdad3ebdc343987f4954b1e779c4984fdad4e0733555c2113a4464d4a5bc26d",
+  "proposedNodes": 100,
+  "sourceRecords": 26659,
+  "sourceScopes": {
+    "prior-issued": {
+      "records": 22907,
+      "valueMicro": 76486403025440,
+      "populationMicro": 48836355336679
+    },
+    "included-unissued": {
+      "records": 302,
+      "valueMicro": 1308184273737,
+      "populationMicro": 713383513817
+    },
+    "withheld": {
+      "records": 3407,
+      "valueMicro": 4955329574362,
+      "populationMicro": 3880161781404
+    },
+    "new-local-issue-proposed": {
+      "records": 43,
+      "valueMicro": 48147537961,
+      "populationMicro": 64136314000
+    }
+  },
+  "oldMonthlySP": 168719984,
+  "proposedMonthlySP": 168826191,
+  "purchaseSensitivity": {
+    "twoHorse": {
+      "teamSize": 2,
+      "quantity": 2348,
+      "proposedSPPerAnimal": 720,
+      "firstIssueDebitSP": 1690560,
+      "upkeepMonthlySP": 140880
+    },
+    "fourHorse": {
+      "quantity": 4696,
+      "proposedSPPerAnimal": 720,
+      "firstIssueDebitSP": 3381120,
+      "monthlyRationsSP": 5989800,
+      "recurringRationMarginSP": 14978173,
+      "firstIssueMarginSP": 11597053
+    },
+    "maxAffordableSPPerAnimalAtTwoHorse": 6439,
+    "maxAffordableSPPerAnimalAtFourHorse": 3189
+  },
+  "optionalUmbar": {
+    "owner": "Native peoples of future Umbar",
+    "component": "100,71",
+    "hex": "91,91",
+    "sourceId": "EXT-Q+091-R+136",
+    "placement": "highest included economic value on a passable own unoccupied hex; optional only; no authorised military node created",
+    "valueMicro": 1036068709649,
+    "populationMicro": 520619041201,
+    "proposedMonthlySP": 2285445,
+    "mainRegionValueMicro": 3134690729221,
+    "mainRegionPopulationMicro": 1278694226102,
+    "personnelTotal": 13704,
+    "valueSharePersonnel": [
+      10300,
+      3404
+    ],
+    "populationSharePersonnel": [
+      9739,
+      3965
+    ],
+    "order": [
+      "main home component",
+      "isolated component"
+    ],
+    "status": "owner decision needed; excluded from both sized variants"
+  },
+  "variants": [
+    {
+      "basis": "valueMicro",
+      "formations": 141,
+      "activeMobilePersonnel": 1041952,
+      "mobileCreatures": 122653,
+      "activeMobileHardware": 1623,
+      "monthlyRationsSP": 38619180,
+      "carriedSP": 77235480,
+      "openingDepotStockSP": 373064453,
+      "depotCapacitySP": 551957285,
+      "finiteScenarios": 203,
+      "steadyTargets": 190,
+      "steadyFailures": 126,
+      "controlledPoiHexes": 120,
+      "controlledPoiSteadyFailures": 89,
+      "regionsRationDeficits": 0,
+      "totalFirstIssueDebitSP": 1690560
+    },
+    {
+      "basis": "populationMicro",
+      "formations": 141,
+      "activeMobilePersonnel": 1041952,
+      "mobileCreatures": 122653,
+      "activeMobileHardware": 1623,
+      "monthlyRationsSP": 38619180,
+      "carriedSP": 77235480,
+      "openingDepotStockSP": 372898605,
+      "depotCapacitySP": 551640054,
+      "finiteScenarios": 203,
+      "steadyTargets": 190,
+      "steadyFailures": 125,
+      "controlledPoiHexes": 120,
+      "controlledPoiSteadyFailures": 89,
+      "regionsRationDeficits": 0,
+      "totalFirstIssueDebitSP": 1690560
+    }
+  ]
+}

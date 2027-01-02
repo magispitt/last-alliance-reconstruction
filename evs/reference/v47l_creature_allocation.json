@@ -1,0 +1,302 @@
+{
+  "status": "Synthetic allocation example, no actual mobilization",
+  "stockCount": 24,
+  "stocks": [
+    {
+      "id": "military:Mordor:772:werewolf",
+      "faction": "Mordor",
+      "profile": "werewolf",
+      "sourceRow": 772,
+      "kind": "beast",
+      "quantity": 24,
+      "conditional": false
+    },
+    {
+      "id": "military:Mordor:833:troll",
+      "faction": "Mordor",
+      "profile": "troll",
+      "sourceRow": 833,
+      "kind": "giant",
+      "quantity": 6,
+      "conditional": false
+    },
+    {
+      "id": "military:Mordor:834:troll",
+      "faction": "Mordor",
+      "profile": "troll",
+      "sourceRow": 834,
+      "kind": "giant",
+      "quantity": 344,
+      "conditional": false
+    },
+    {
+      "id": "military:Mordor:835:tchief",
+      "faction": "Mordor",
+      "profile": "tchief",
+      "sourceRow": 835,
+      "kind": "giant",
+      "quantity": 1,
+      "conditional": false
+    },
+    {
+      "id": "military:Mordor:836:tchief",
+      "faction": "Mordor",
+      "profile": "tchief",
+      "sourceRow": 836,
+      "kind": "giant",
+      "quantity": 38,
+      "conditional": false
+    },
+    {
+      "id": "military:Mordor:837:tdrum",
+      "faction": "Mordor",
+      "profile": "tdrum",
+      "sourceRow": 837,
+      "kind": "giant",
+      "quantity": 4,
+      "conditional": false
+    },
+    {
+      "id": "military:Northern mountain Orcs:785:pack",
+      "faction": "Northern mountain Orcs",
+      "profile": "pack",
+      "sourceRow": 785,
+      "kind": "beast",
+      "quantity": 11,
+      "conditional": false
+    },
+    {
+      "id": "military:Northern mountain Orcs:786:pack",
+      "faction": "Northern mountain Orcs",
+      "profile": "pack",
+      "sourceRow": 786,
+      "kind": "beast",
+      "quantity": 84,
+      "conditional": false
+    },
+    {
+      "id": "military:Northern mountain Orcs:787:pack",
+      "faction": "Northern mountain Orcs",
+      "profile": "pack",
+      "sourceRow": 787,
+      "kind": "beast",
+      "quantity": 11,
+      "conditional": false
+    },
+    {
+      "id": "military:Northern mountain Orcs:839:cave",
+      "faction": "Northern mountain Orcs",
+      "profile": "cave",
+      "sourceRow": 839,
+      "kind": "giant",
+      "quantity": 32,
+      "conditional": false
+    },
+    {
+      "id": "military:Iron Hills Orcs:799:pack",
+      "faction": "Iron Hills Orcs",
+      "profile": "pack",
+      "sourceRow": 799,
+      "kind": "beast",
+      "quantity": 2,
+      "conditional": false
+    },
+    {
+      "id": "military:Iron Hills Orcs:800:pack",
+      "faction": "Iron Hills Orcs",
+      "profile": "pack",
+      "sourceRow": 800,
+      "kind": "beast",
+      "quantity": 14,
+      "conditional": false
+    },
+    {
+      "id": "military:Iron Hills Orcs:801:pack",
+      "faction": "Iron Hills Orcs",
+      "profile": "pack",
+      "sourceRow": 801,
+      "kind": "beast",
+      "quantity": 2,
+      "conditional": false
+    },
+    {
+      "id": "military:Iron Hills Orcs:840:cave",
+      "faction": "Iron Hills Orcs",
+      "profile": "cave",
+      "sourceRow": 840,
+      "kind": "giant",
+      "quantity": 6,
+      "conditional": false
+    },
+    {
+      "id": "independent:3",
+      "faction": "Fangorn",
+      "profile": "Ents",
+      "sourceRow": 3,
+      "kind": "giant",
+      "quantity": 53,
+      "conditional": true
+    },
+    {
+      "id": "independent:4",
+      "faction": "Western woods",
+      "profile": "Ents",
+      "sourceRow": 4,
+      "kind": "giant",
+      "quantity": 296,
+      "conditional": true
+    },
+    {
+      "id": "independent:5",
+      "faction": "Gardens east of Anduin",
+      "profile": "Entwives",
+      "sourceRow": 5,
+      "kind": "giant",
+      "quantity": 350,
+      "conditional": true
+    },
+    {
+      "id": "independent:12",
+      "faction": "Western Ephel Dúath",
+      "profile": "Ordinary giant spiders",
+      "sourceRow": 12,
+      "kind": "beast",
+      "quantity": 369,
+      "conditional": true
+    },
+    {
+      "id": "independent:15",
+      "faction": "Northern Greenwood",
+      "profile": "Ordinary giant spiders",
+      "sourceRow": 15,
+      "kind": "beast",
+      "quantity": 2768,
+      "conditional": true
+    },
+    {
+      "id": "independent:18",
+      "faction": "Southern Greenwood",
+      "profile": "Ordinary giant spiders",
+      "sourceRow": 18,
+      "kind": "beast",
+      "quantity": 2353,
+      "conditional": true
+    },
+    {
+      "id": "independent:21",
+      "faction": "Northern Misty Mountains",
+      "profile": "Stone Giants",
+      "sourceRow": 21,
+      "kind": "giant",
+      "quantity": 6,
+      "conditional": true
+    },
+    {
+      "id": "independent:22",
+      "faction": "Central/southern Misty Mountains",
+      "profile": "Stone Giants",
+      "sourceRow": 22,
+      "kind": "giant",
+      "quantity": 4,
+      "conditional": true
+    },
+    {
+      "id": "independent:34",
+      "faction": "Northern Misty Mountains",
+      "profile": "Wild Trolls / Stone-troll analogue",
+      "sourceRow": 34,
+      "kind": "giant",
+      "quantity": 9,
+      "conditional": true
+    },
+    {
+      "id": "independent:35",
+      "faction": "Central/southern Misty Mountains",
+      "profile": "Wild Trolls / Stone-troll analogue",
+      "sourceRow": 35,
+      "kind": "giant",
+      "quantity": 11,
+      "conditional": true
+    }
+  ],
+  "manifest": {
+    "status": "Explicit research manifest; source stocks preserved; no live inventory mutation or inferred co-location. Unrepresented is not casualty or withdrawal.",
+    "M": 4,
+    "independent": [
+      {
+        "stockId": "military:Mordor:834:troll",
+        "sourceRow": 834,
+        "profile": "troll",
+        "faction": "Mordor",
+        "quantity": 200,
+        "kind": "giant",
+        "side": 0,
+        "M": 4,
+        "perM": 50,
+        "unitId": "giants",
+        "code": "AHI"
+      }
+    ],
+    "experimentalSupport": [
+      {
+        "stockId": "military:Mordor:834:troll",
+        "sourceRow": 834,
+        "profile": "troll",
+        "faction": "Mordor",
+        "quantity": 100,
+        "kind": "giant",
+        "side": 0,
+        "M": 4,
+        "perM": 50,
+        "id": "military:Mordor:834:troll:host",
+        "host": "host",
+        "chargesPerEquivalent": 4,
+        "commandCost": 0
+      }
+    ],
+    "audit": [
+      {
+        "stockId": "military:Mordor:834:troll",
+        "sourceQuantity": 344,
+        "committed": 344,
+        "assigned": 300,
+        "committedUnrepresented": 44,
+        "notCommitted": 0,
+        "locationEvidence": "Hypothetical test: entire stock in one engagement, not a historical deployment."
+      }
+    ]
+  },
+  "dispositions": [
+    {
+      "stockId": "military:Mordor:834:troll",
+      "sourceRow": 834,
+      "profile": "troll",
+      "mode": "independent",
+      "host": "giants",
+      "hostStatus": "fresh",
+      "quantity": 200,
+      "creatureFate": "unassessed",
+      "supportUsed": null
+    },
+    {
+      "stockId": "military:Mordor:834:troll",
+      "sourceRow": 834,
+      "profile": "troll",
+      "mode": "attachment",
+      "host": "host",
+      "hostStatus": "shattered",
+      "quantity": 100,
+      "creatureFate": "unassessed",
+      "supportUsed": null
+    }
+  ],
+  "checks": [
+    "344 stock split exactly",
+    "independent and support disjoint",
+    "reject repeated source stock",
+    "reject overdraw",
+    "reject undersize full counter",
+    "reject unconfirmed independent stock",
+    "creatures not presumed dead with shattered host"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "status": "646 representative checks passed in constituent JS batches; 160 historical diagnostic games, no execution errors.",
+  "priorNativeAIAdaptation": 585,
+  "battleFates": 54,
+  "cliDispatch": 7,
+  "total": 646,
+  "cannaeInterimVP": [
+    59,
+    44
+  ],
+  "historicalDiagnostics": {
+    "balanced": {
+      "games": 80,
+      "matchingHistoricalWinner": 60,
+      "unresolved": 1,
+      "errors": 0,
+      "rates": {
+        "fresh": 0,
+        "spent": 0.01,
+        "withdrawn": 0.005,
+        "routed": 0.12,
+        "shattered": 0.2
+      }
+    },
+    "aggressive": {
+      "games": 80,
+      "matchingHistoricalWinner": 61,
+      "unresolved": 0,
+      "errors": 0,
+      "rates": {
+        "fresh": 0,
+        "spent": 0.01,
+        "withdrawn": 0.005,
+        "routed": 0.14,
+        "shattered": 0.14
+      }
+    },
+    "files": [
+      "v51a_fatality_balanced.json",
+      "v51a_fatality_aggressive.json"
+    ]
+  },
+  "sourceBlobs": {
+    "battle_components": "2facdd95200dedb342d0e2405f24fea3edc1dee5",
+    "tabletop_roster": "26eaf838124c2534ae0615428251974224b7375d",
+    "battle_fates": "d2701e28e280168eec57dc7bb547afc3f8100d15",
+    "battle_fates_tests": "b38bb7cd324bf325dddadbda711a067cc8c774da",
+    "battle_cli": "991b9aa25c559569df5586b76e6f5d3523816cc7",
+    "battle_cli_tests": "b4fc528ad5e95cffa62dbcc74461e9e87a7beb03",
+    "ledger": "86fe28c0704e5ade96d6d24785cf32ae1676ad32"
+  },
+  "syntheticAdaptedTotals": {
+    "personnel": 3356,
+    "creature": 136,
+    "hardware": 10,
+    "nonfield": 0
+  },
+  "syntheticSBGPoints": [
+    124,
+    30
+  ],
+  "limitations": "No new primary-source audit, no universal casualty or healing rates, no full legal tabletop list builder, no persistent campaign settlement. Node/CI not run; constituent JS checks and diagnostics executed."
+}

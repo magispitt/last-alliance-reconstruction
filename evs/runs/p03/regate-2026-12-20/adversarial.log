@@ -1,0 +1,7 @@
+PASS real surrendered mount: capture holds recall, local release holds until recovery, then both return {"capturedMount":"[\"[\\\"strategy\\\",\\\"order-11\\\",0]\",0]","recoveredMount":"[\"recovery\",\"test-mount-recovery\"]","people":1,"mounts":1,"carrySP":180}
+PASS actual active freight prevents forged low commitment; paused freight releases aid {"commitmentSP":61680,"pausedCommitmentSP":0,"aidDeliveredSP":1000,"resumedCommitmentSP":61680}
+PASS unfinished relay builder cannot stand down even when its operation is paused {"builder":"p02b-home-11-002","hex":"104,71","project":"build-1","operation":"op-1","pausedHold":true,"removedThenStandDown":true}
+PASS all-foot reserve can be partially recalled twice, with no duplication {"first":1,"remaining":47,"carrySP":2880}
+PASS real pending relay berth is protected even before recurring freight activation {"pendingBerthSP":30000,"aidSP":1000,"routeEdges":8,"protectedAfterAidSP":30000}
+PASS approved supply trains coexist with paid whole-package stand-down and recall {"rangeKm":100,"monthlyReliefSP":236340,"recallSP":482160}
+{"pass":6,"fail":0,"notTested":0}

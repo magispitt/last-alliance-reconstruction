@@ -1,0 +1,36 @@
+Region,Scenario,Bolt engines,Stone engines,Rams,Other engines,Total engines,Baseline crew proxy,Extra crew at 10 per bolt engine,Extra crew at 11 per bolt engine,Total crew at 10,Total crew at 11
+Blue Mountains Dwarves,v42 A,15,0,0,0,15,45,105,120,150,165
+Blue Mountains Dwarves,v42 B,3,0,0,0,3,9,21,24,30,33
+Blue Mountains Dwarves,v42 C,6,0,0,0,6,18,42,48,60,66
+Blue Mountains Dwarves,v43b B,3,0,0,0,3,9,21,24,30,33
+Blue Mountains Dwarves,v43b C,6,0,0,0,6,18,42,48,60,66
+Iron Hills,v42 A,24,0,0,0,24,72,168,192,240,264
+Iron Hills,v42 B,3,0,0,0,3,9,21,24,30,33
+Iron Hills,v42 C,9,0,0,0,9,27,63,72,90,99
+Iron Hills,v43b B,3,0,0,0,3,9,21,24,30,33
+Iron Hills,v43b C,9,0,0,0,9,27,63,72,90,99
+Khazad-dûm,v42 A,24,0,0,0,24,72,168,192,240,264
+Khazad-dûm,v42 B,3,0,0,0,3,9,21,24,30,33
+Khazad-dûm,v42 C,9,0,0,0,9,27,63,72,90,99
+Khazad-dûm,v43b B,3,0,0,0,3,9,21,24,30,33
+Khazad-dûm,v43b C,9,0,0,0,9,27,63,72,90,99
+Mainland Númenóreans,v42 A,24,12,0,0,36,108,168,192,276,300
+Mainland Númenóreans,v42 B,6,0,0,0,6,18,42,48,60,66
+Mainland Númenóreans,v42 C,24,3,0,0,27,81,168,192,249,273
+Mainland Númenóreans,v43b B,0,0,0,0,0,0,0,0,0,0
+Mainland Númenóreans,v43b C,6,21,0,0,27,81,42,48,123,129
+Mordor,v42 A,285,282,95,0,662,1986,1995,2280,3981,4266
+Mordor,v42 B,36,27,10,0,73,219,252,288,471,507
+Mordor,v42 C,105,78,30,0,213,639,735,840,1374,1479
+Mordor,v43b B,36,24,10,0,70,210,252,288,462,498
+Mordor,v43b C,105,78,30,0,213,639,735,840,1374,1479
+Northern Longbeards,v42 A,21,0,0,0,21,63,147,168,210,231
+Northern Longbeards,v42 B,3,0,0,0,3,9,21,24,30,33
+Northern Longbeards,v42 C,9,0,0,0,9,27,63,72,90,99
+Northern Longbeards,v43b B,3,0,0,0,3,9,21,24,30,33
+Northern Longbeards,v43b C,9,0,0,0,9,27,63,72,90,99
+Numenorean relief expedition,v42 A,264,132,0,0,396,1188,1848,2112,3036,3300
+Numenorean relief expedition,v42 B,264,132,0,0,396,1188,1848,2112,3036,3300
+Numenorean relief expedition,v42 C,264,132,0,0,396,1188,1848,2112,3036,3300
+Numenorean relief expedition,v43b B,264,132,0,0,396,1188,1848,2112,3036,3300
+Numenorean relief expedition,v43b C,264,132,0,0,396,1188,1848,2112,3036,3300

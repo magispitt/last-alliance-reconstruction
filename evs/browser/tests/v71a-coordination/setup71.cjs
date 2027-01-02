@@ -1,0 +1,2 @@
+const fs=require("fs"),path=require("path");const dir=path.join(__dirname,"../..");for(const n of ["runtime.js","engine-tactical.js","engine-campaign.js","data-ledger.js","data-geography.js","data-map.js","data-hydro.js","data-prices.js","map_model.js","strategic_orders.js","campaign_command.js","logistics.js"])require(path.join(dir,n));module.exports={E:global.EVS,C:global.EVSCommand,L:global.EVSLogistics,S:global.EVS.context().S};
+

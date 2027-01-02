@@ -1,0 +1,127 @@
+[
+  {
+    "name": "R1 new journal existing successful rows have a report digest and unmodified save replays",
+    "status": "PASS",
+    "detail": {
+      "rows": 22,
+      "digest": "1mvpjr18c0uzt"
+    }
+  },
+  {
+    "name": "R1 delete failed row",
+    "status": "PASS",
+    "detail": {
+      "index": 0,
+      "pair": [
+        "Central Anduin frontier Men",
+        "p02b-home-25-001"
+      ],
+      "day": 0
+    }
+  },
+  {
+    "name": "R1 insert duplicate or forged row",
+    "status": "PASS",
+    "detail": {
+      "insertAt": 1
+    }
+  },
+  {
+    "name": "R1 rearrange different pairs on SAME calendar day",
+    "status": "PASS",
+    "detail": {
+      "indices": [
+        0,
+        1
+      ],
+      "day": 0
+    }
+  },
+  {
+    "name": "R1 edit valid-looking report estimate/owner with no row edits",
+    "status": "PASS",
+    "detail": {
+      "target": "p02b-home-05-001",
+      "where": {
+        "hex": "133,14"
+      },
+      "owner": "Mordor"
+    }
+  },
+  {
+    "name": "R1 delete successful report",
+    "status": "PASS",
+    "detail": {
+      "target": "p02b-home-05-001"
+    }
+  },
+  {
+    "name": "R1 genuine legacy journal from PR38 loads byte-exact and remains usable",
+    "status": "PASS",
+    "detail": {
+      "legacyRows": 10,
+      "turn": 1
+    }
+  },
+  {
+    "name": "R1 generate >5,000 genuine rolls, trim over two checkpoints, keep replay and conservation",
+    "status": "PASS",
+    "detail": {
+      "factions": 19,
+      "checkpoints": [
+        {
+          "turn": 4,
+          "retained": 5000,
+          "count": 544,
+          "lastAbs": 7,
+          "digest": "1sns4y01wyaxmf"
+        },
+        {
+          "turn": 5,
+          "retained": 5000,
+          "count": 1768,
+          "lastAbs": 35,
+          "digest": "rvvthv1gwfs36"
+        }
+      ],
+      "stale": {
+        "observer": "Blue Mountains Dwarves",
+        "target": "g0",
+        "abs": 0
+      },
+      "total": 6768
+    }
+  },
+  {
+    "name": "R1 reject removed retained row after trim",
+    "status": "PASS",
+    "detail": {
+      "index": 777,
+      "abs": 56
+    }
+  },
+  {
+    "name": "R1 reject report changed for pair whose last successful roll remains retained",
+    "status": "PASS",
+    "detail": {
+      "observer": "Northern Longbeards",
+      "target": "g10",
+      "abs": 84
+    }
+  },
+  {
+    "name": "R1 reject forged stale report whose producing roll was trimmed",
+    "status": "FAIL",
+    "detail": "Missing expected exception: accepted {\"observer\":\"Blue Mountains Dwarves\",\"target\":\"g0\",\"abs\":0}"
+  },
+  {
+    "name": "R1 reject deletion of stale report whose producing roll was trimmed",
+    "status": "FAIL",
+    "detail": "Missing expected exception: accepted {\"observer\":\"Blue Mountains Dwarves\",\"target\":\"g0\",\"abs\":0}"
+  },
+  {
+    "name": "R1 reject changed trim checkpoint count without changing chain",
+    "status": "FAIL",
+    "detail": "Missing expected exception: accepted {\"old\":1768,\"forged\":1769}"
+  }
+]

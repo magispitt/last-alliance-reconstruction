@@ -1,0 +1,22 @@
+{
+  "status": "585 representative checks in separate JS batches; 48 recorded synthetic games with no execution errors.",
+  "priorNativeAI": 512,
+  "adaptation": 73,
+  "total": 585,
+  "cannaeInterimVP": [
+    59,
+    44
+  ],
+  "catalogRecords": 693,
+  "derivedCrewRecords": 13,
+  "benchmark": {
+    "games": 48,
+    "adapted": 32,
+    "withheldControls": 16,
+    "errors": 0,
+    "chargesUsed": 205,
+    "ordinaryCommands": 141,
+    "source": "v50a_tactical_benchmark.json"
+  },
+  "limitations": "Provisional custom LB abstraction; not historical/lore or tabletop balance calibration; no local Node or CI run asserted; persistent asset settlement and full cross-system roster generation pending."
+}

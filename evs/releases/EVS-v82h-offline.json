@@ -1,0 +1,15 @@
+{
+  "version": "v82h",
+  "entries": 35,
+  "bytes": 3726569,
+  "crc32": "5eaae3c7",
+  "sha256": "9feed949e4989c9bd97273bf6eea13d15994915c4eac933eed14fc1d0d61eae5",
+  "sourceCommit": "45fed5971321a6650bd23bb0a000d98486cc06a0",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82h-offline.zip 45fed5971321a6650bd23bb0a000d98486cc06a0",
+  "changes": "Test war fixes (PRs 67, 70), attacks kept fed and faster march planning (PR 68), suggested orders for every faction (PR 69), one stop per sighted enemy force (PR 71)",
+  "acceptance": {
+    "fullSuite": "81/81 locally before merging PR 71, 11 related scripts after; full suite rerun by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "ally calls on the packaged source; step-8 smoke, autosave and a War of the Ring battle before merging PR 71"
+  }
+}

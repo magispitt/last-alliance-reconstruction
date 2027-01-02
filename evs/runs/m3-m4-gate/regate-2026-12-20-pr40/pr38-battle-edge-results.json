@@ -1,0 +1,17 @@
+[
+  {
+    "name": "B3 genuine three-way contact refuses even a guided reservation without ruling",
+    "status": "PASS",
+    "detail": {
+      "held": true
+    }
+  },
+  {
+    "name": "B4 explicit lot pick commits that lot, not interchangeable unselected same-source lot",
+    "status": "PASS",
+    "detail": {
+      "selected": "[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]",
+      "quantity": 4
+    }
+  }
+]

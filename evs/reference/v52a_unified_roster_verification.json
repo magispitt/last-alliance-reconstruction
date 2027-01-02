@@ -1,0 +1,45 @@
+{
+  "status": "709 representative checks passed in constituent JS batches; no local Node/CI execution asserted",
+  "priorRerun": 646,
+  "newUnifiedRoster": 56,
+  "newCLI": 7,
+  "total": 709,
+  "cannaeInterimVP": [
+    59,
+    44
+  ],
+  "roster": {
+    "factions": 31,
+    "cohorts": 1211,
+    "ordinaryRoleCohorts": 769,
+    "mountProfileCohorts": 41,
+    "roleSourceRows": 560,
+    "embeddedPeople": 46097,
+    "factionPersonnel": 1051733,
+    "ordinaryPersonnel": 1044097,
+    "factionAnimals": 120329,
+    "mountedSlots": 119675,
+    "engines": 485,
+    "chariots": 1174,
+    "conditionalIndependentCreatures": 7160,
+    "nonfield": 5962
+  },
+  "sourceBlobs": {
+    "ledger": "86fe28c0704e5ade96d6d24785cf32ae1676ad32",
+    "unifiedRoster": "12ce625e5d55b914f34bcf48556d072056254b19",
+    "unifiedTests": "98330e3adbe1b011f550d0630898d532bb2fbd1c",
+    "cli": "0e6f8728bd2a69551adcc794719faa9c898df3dd",
+    "cliTests": "98e680fa1add6fdd9733da2dbda626f4190f7936",
+    "tacticalManifest": "96ff96f0015777aba0df1da30c9b995823a40f54",
+    "battleComponents": "5f53d286d2476bd8506c6afd27ec037f28a7a20b",
+    "tabletopRoster": "dcfdf384af333c9108356cf6e02b02797ea2e195"
+  },
+  "syntheticExample": {
+    "events": 10,
+    "elfReady": 47389,
+    "elfDead": 2,
+    "elfWounded": 1,
+    "mountDead": 1
+  },
+  "limitations": "Provisional role-quality partition, pooled ordinary profile equipment, explicit manual mobilization/muster, no geography/recruitment/army-group logistics or automatic legal tabletop lists. Source ledger unchanged; one alias corrected in tactical catalog. CLI injected dispatch tests; no local filesystem or CI run."
+}

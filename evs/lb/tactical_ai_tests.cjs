@@ -1,0 +1,32 @@
+"use strict";
+function tests(C,B,G,A,S,T,cli,fixture){
+ const checks=[],ok=(n,v)=>{if(!v)throw Error(n);checks.push(n)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),u=(id,side,zone,code="AHI",facing=side?0:2,status="fresh")=>({id,side,zone,code,facing:zone===null?null:facing,status});
+ let cfg={startTurn:2,AL:3,units:[u("a",0,7),u("b",0,7),u("c",0,6),u("d",0,6),u("e",1,12),u("f",1,12),u("g",1,13),u("h",1,13)]};
+ let s=G.create(cfg);G.begin(s,6);let before=JSON.stringify(s),q=A.select(s);ok("select deterministic and nonmutating",eq(q,A.select(s))&&before===JSON.stringify(s));
+ let c=q.command;ok("selected attack or manoeuvre is legal",c.kind==="activate"&&!!G.activate(s,c.ids,c.actions,c.options));
+ let result=A.takeTurn(s,A.dice(42));ok("AI completes active turn",s.ended||s.phase==="ready");ok("AI turn respects native validation",G.validate(s));
+ let deployed={...cfg,startTurn:1,units:cfg.units.map(v=>({...v,zone:null,facing:null}))};s=G.create(deployed);G.begin(s,6);q=A.select(s);ok("AI deploys reserves",q.command.kind==="activate"&&q.command.actions[0].kind==="deploy");
+ let flank={...cfg,units:[u("a",0,2,"VHC",1),u("b",0,6),u("c",0,6),u("d",0,6),u("e",1,12),u("f",1,12),u("g",1,13),u("h",1,13)]};s=G.create(flank);G.begin(s,6);result=A.takeTurn(s,A.dice(7));ok("mixed mobile group manoeuvre legal",G.validate(s)&&result.actions>0);
+ let withdraw={...cfg,units:cfg.units.map(v=>v.side===0?{...v,zone:2,facing:0}:v)};
+ s=G.create(withdraw);G.begin(s,6);q=A.select(s,{style:"withdraw"});ok("ordered withdrawal chooses legal exit",q.command.kind==="activate"&&q.command.actions.some(a=>a.kind==="exit"));
+ let brilliant=G.create({...cfg,startTurn:3,generals:[{id:"G",side:1,code:"BC",zone:12}]});ok("brilliant eligible reversal side",A.reversalSide(brilliant)===1);brilliant.turn=5;ok("AI elects late legal initiative reversal",A.wantsReverse(brilliant,1));G.begin(brilliant,6,1,A.beginOptions(brilliant,1));ok("native accepts AI reversal",brilliant.side===1&&brilliant.reversed);
+ let dust=G.create({...cfg,dust:true,generals:[{id:"aG",side:0,code:"IC",zone:6},{id:"bG",side:0,code:"AC",zone:7},{id:"cG",side:1,code:"IC",zone:12},{id:"dG",side:1,code:"AC",zone:13}]});
+ G.begin(dust,6,6,A.beginOptions(dust,0,6));ok("dust reversal chooses exemption for actual side",dust.side===1&&dust.generals.find(g=>g.id==="cG").activationLeft===4);
+ let session=S.create(cfg),die=A.dice(123),opt={aiSides:[0,1],die};let count=T.auto(session,opt);ok("AI versus AI reaches terminal state",count>0&&session.state.ended);let saved=S.exportSession(session);ok("AI journal exact replay",eq(S.exportSession(S.replay(saved)),saved));
+ let again=S.create(cfg);T.auto(again,{aiSides:[0,1],die:A.dice(123)});ok("same seed reproduces full automated journal",eq(saved,S.exportSession(again)));
+ let human=S.create(cfg),humanCalls=0;let humanOpt={aiSides:[0],die:()=>4,human:(p,s,side)=>{humanCalls++;ok("human receives only owned decision",side===1&&T.owner(p,s)===1);return A.answer(s,p)}};
+ T.apply(human,{kind:"begin",roll:6,weatherRoll:1},humanOpt);T.apply(human,{kind:"activate",ids:["a","b"],actions:[{kind:"attack"}]},humanOpt);T.apply(human,{kind:"attack"},humanOpt);
+ ok("human defense prompt routed during AI attack",humanCalls>0);
+ T.auto(human,humanOpt);ok("automation stops at human turn",human.state.ended||human.state.phase==="ready"&&human.state.order[human.state.orderIndex]===1);
+ let humanOnly=S.create(cfg);ok("no AI command on human turn",T.next(humanOnly,{aiSides:[1],die:()=>{throw Error("must not roll")}})===null);
+ let isolation=S.create(cfg);S.apply(isolation,{kind:"begin",roll:6});S.apply(isolation,{kind:"activate",ids:["a","b"],actions:[{kind:"attack"}]});
+ let changed=false;S.apply(isolation,{kind:"attack"},(p,s)=>{let answer=p.kind==="die"?4:A.answer(s,p);s.commands=999;s.units[0].id="corrupted";changed=true;return answer});
+ ok("provider gets independent live state snapshot",changed&&isolation.state.commands!==999&&isolation.state.units[0].id==="a");
+ let lines=['{"kind":"auto"}','{"kind":"save","path":"save.json"}','{"kind":"quit"}'],writes=[],doc;let consoleGame=S.create(cfg);
+ cli(S,T,A,consoleGame,{read:()=>lines.shift()??null,write:t=>writes.push(t),save:(p,d)=>{doc=d},die:A.dice(321)},{aiSides:[0,1]});
+ ok("CLI auto/save/quit works with injected IO",consoleGame.state.ended&&doc&&eq(S.exportSession(S.replay(doc)),doc)&&!writes.some(t=>t.startsWith("Rejected:")));
+ let x=A.play(fixture,1234),y=A.play(fixture,1234);ok("historical seeded direct play reproducible",eq(x,y));
+ return checks;
+}
+module.exports=tests;
+if(require.main===module)process.stdout.write(JSON.stringify(tests(require("./native_core.cjs"),require("./native_board.cjs"),require("./native_game.cjs"),require("./tactical_ai.cjs"),require("./manual_session.cjs"),require("./tactical_session.cjs"),require("./tactical_cli.cjs"),require("./historical_cannae.cjs")[0]),null,2)+"\n");

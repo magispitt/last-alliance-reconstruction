@@ -1,0 +1,574 @@
+{
+  "status": "Synthetic, no historical deployments",
+  "snapshot": {
+    "schema": "ME1990-LB-contact-v1",
+    "settingId": "EVS-SA1693-1701",
+    "year": 1693,
+    "month": 1,
+    "battleId": "EVS-SYNTHETIC-01",
+    "actor": "Good-test",
+    "destination": "TEST-B",
+    "resolver": "LB",
+    "units": [
+      {
+        "unitId": "L1",
+        "bannerId": "Lindon-A",
+        "faction": "Lindon",
+        "tile": "TEST-A",
+        "side": 0,
+        "sp": 2
+      },
+      {
+        "unitId": "L2",
+        "bannerId": "Lindon-A",
+        "faction": "Lindon",
+        "tile": "TEST-A",
+        "side": 0,
+        "sp": 3
+      },
+      {
+        "unitId": "M1",
+        "bannerId": "Mordor-B",
+        "faction": "Mordor",
+        "tile": "TEST-B",
+        "side": 1,
+        "sp": 8
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "unitId": "L1",
+      "tile": "TEST-A",
+      "locationEvidence": "Synthetic co-location solely for interface regression",
+      "members": [
+        {
+          "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+          "quantity": 125
+        }
+      ]
+    },
+    {
+      "unitId": "L2",
+      "tile": "TEST-A",
+      "locationEvidence": "Synthetic co-location solely for interface regression",
+      "members": [
+        {
+          "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+          "quantity": 875
+        }
+      ]
+    },
+    {
+      "unitId": "M1",
+      "tile": "TEST-B",
+      "locationEvidence": "Synthetic co-location solely for interface regression",
+      "members": [
+        {
+          "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+          "quantity": 2000
+        }
+      ]
+    }
+  ],
+  "exchange": {
+    "binding": {
+      "snapshot": {
+        "schema": "ME1990-LB-contact-v1",
+        "settingId": "EVS-SA1693-1701",
+        "year": 1693,
+        "month": 1,
+        "battleId": "EVS-SYNTHETIC-01",
+        "actor": "Good-test",
+        "destination": "TEST-B",
+        "resolver": "LB",
+        "units": [
+          {
+            "unitId": "L1",
+            "bannerId": "Lindon-A",
+            "faction": "Lindon",
+            "tile": "TEST-A",
+            "side": 0,
+            "sp": 2
+          },
+          {
+            "unitId": "L2",
+            "bannerId": "Lindon-A",
+            "faction": "Lindon",
+            "tile": "TEST-A",
+            "side": 0,
+            "sp": 3
+          },
+          {
+            "unitId": "M1",
+            "bannerId": "Mordor-B",
+            "faction": "Mordor",
+            "tile": "TEST-B",
+            "side": 1,
+            "sp": 8
+          }
+        ]
+      },
+      "bindings": [
+        {
+          "unitId": "L1",
+          "tile": "TEST-A",
+          "locationEvidence": "Synthetic co-location solely for interface regression",
+          "members": [
+            {
+              "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+              "quantity": 125
+            }
+          ]
+        },
+        {
+          "unitId": "L2",
+          "tile": "TEST-A",
+          "locationEvidence": "Synthetic co-location solely for interface regression",
+          "members": [
+            {
+              "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+              "quantity": 875
+            }
+          ]
+        },
+        {
+          "unitId": "M1",
+          "tile": "TEST-B",
+          "locationEvidence": "Synthetic co-location solely for interface regression",
+          "members": [
+            {
+              "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+              "quantity": 2000
+            }
+          ]
+        }
+      ],
+      "slices": [
+        {
+          "unitId": "L1",
+          "bannerId": "Lindon-A",
+          "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+          "quantity": 125,
+          "side": 0,
+          "tile": "TEST-A"
+        },
+        {
+          "unitId": "L2",
+          "bannerId": "Lindon-A",
+          "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+          "quantity": 875,
+          "side": 0,
+          "tile": "TEST-A"
+        },
+        {
+          "unitId": "M1",
+          "bannerId": "Mordor-B",
+          "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+          "quantity": 2000,
+          "side": 1,
+          "tile": "TEST-B"
+        }
+      ],
+      "reason": "Synthetic exchange",
+      "day": 0,
+      "settingId": "EVS-SA1693-1701",
+      "monthBounds": [
+        0,
+        29
+      ]
+    },
+    "prepared": {
+      "battleId": "EVS-SYNTHETIC-01",
+      "scale": {
+        "M": 1
+      },
+      "allocation": {
+        "battleId": "EVS-SYNTHETIC-01",
+        "M": 1,
+        "extrapolated": false,
+        "rounding": "strict",
+        "maxDistortion": 0.2,
+        "units": [
+          {
+            "id": "0:VHI:1",
+            "code": "VHI",
+            "side": 0,
+            "zone": null,
+            "facing": null
+          },
+          {
+            "id": "0:VHI:2",
+            "code": "VHI",
+            "side": 0,
+            "zone": null,
+            "facing": null
+          },
+          {
+            "id": "0:VHI:3",
+            "code": "VHI",
+            "side": 0,
+            "zone": null,
+            "facing": null
+          },
+          {
+            "id": "0:VHI:4",
+            "code": "VHI",
+            "side": 0,
+            "zone": null,
+            "facing": null
+          },
+          {
+            "id": "1:AHI:1",
+            "code": "AHI",
+            "side": 1,
+            "zone": null,
+            "facing": null
+          },
+          {
+            "id": "1:AHI:2",
+            "code": "AHI",
+            "side": 1,
+            "zone": null,
+            "facing": null
+          },
+          {
+            "id": "1:AHI:3",
+            "code": "AHI",
+            "side": 1,
+            "zone": null,
+            "facing": null
+          },
+          {
+            "id": "1:AHI:4",
+            "code": "AHI",
+            "side": 1,
+            "zone": null,
+            "facing": null
+          }
+        ],
+        "membership": {
+          "0:VHI:1": {
+            "code": "VHI",
+            "capacity": 250,
+            "members": [
+              {
+                "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+                "faction": "Lindon",
+                "profile": "he",
+                "quantity": 250
+              }
+            ],
+            "nominal": 250,
+            "ratio": 1
+          },
+          "0:VHI:2": {
+            "code": "VHI",
+            "capacity": 250,
+            "members": [
+              {
+                "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+                "faction": "Lindon",
+                "profile": "he",
+                "quantity": 250
+              }
+            ],
+            "nominal": 250,
+            "ratio": 1
+          },
+          "0:VHI:3": {
+            "code": "VHI",
+            "capacity": 250,
+            "members": [
+              {
+                "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+                "faction": "Lindon",
+                "profile": "he",
+                "quantity": 250
+              }
+            ],
+            "nominal": 250,
+            "ratio": 1
+          },
+          "0:VHI:4": {
+            "code": "VHI",
+            "capacity": 250,
+            "members": [
+              {
+                "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+                "faction": "Lindon",
+                "profile": "he",
+                "quantity": 250
+              }
+            ],
+            "nominal": 250,
+            "ratio": 1
+          },
+          "1:AHI:1": {
+            "code": "AHI",
+            "capacity": 500,
+            "members": [
+              {
+                "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+                "faction": "Mordor",
+                "profile": "mor",
+                "quantity": 500
+              }
+            ],
+            "nominal": 500,
+            "ratio": 1
+          },
+          "1:AHI:2": {
+            "code": "AHI",
+            "capacity": 500,
+            "members": [
+              {
+                "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+                "faction": "Mordor",
+                "profile": "mor",
+                "quantity": 500
+              }
+            ],
+            "nominal": 500,
+            "ratio": 1
+          },
+          "1:AHI:3": {
+            "code": "AHI",
+            "capacity": 500,
+            "members": [
+              {
+                "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+                "faction": "Mordor",
+                "profile": "mor",
+                "quantity": 500
+              }
+            ],
+            "nominal": 500,
+            "ratio": 1
+          },
+          "1:AHI:4": {
+            "code": "AHI",
+            "capacity": 500,
+            "members": [
+              {
+                "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+                "faction": "Mordor",
+                "profile": "mor",
+                "quantity": 500
+              }
+            ],
+            "nominal": 500,
+            "ratio": 1
+          }
+        },
+        "reserves": [],
+        "audit": [
+          {
+            "side": 0,
+            "code": "VHI",
+            "committed": 1000,
+            "allocated": 1000,
+            "unrepresented": 0,
+            "nominal": 250,
+            "rounded": false
+          },
+          {
+            "side": 1,
+            "code": "AHI",
+            "committed": 2000,
+            "allocated": 2000,
+            "unrepresented": 0,
+            "nominal": 500,
+            "rounded": false
+          }
+        ],
+        "sides": [
+          {
+            "side": 0,
+            "units": 4,
+            "weighted": 4,
+            "FV": 16
+          },
+          {
+            "side": 1,
+            "units": 4,
+            "weighted": 4,
+            "FV": 12
+          }
+        ],
+        "eligible": true,
+        "notes": [
+          "Counter rounding per troop class, not globally optimized. Compatible allied personnel may share a counter; faction provenance retained.",
+          "Unrepresented committed troops are not deployed automatically or classified as casualties.",
+          "Mounted personnel require confirmed mounts at commitment; no animal ledger yet."
+        ]
+      },
+      "config": {
+        "units": [
+          {
+            "id": "0:VHI:1",
+            "code": "VHI",
+            "side": 0,
+            "zone": 7,
+            "facing": 2
+          },
+          {
+            "id": "0:VHI:2",
+            "code": "VHI",
+            "side": 0,
+            "zone": 7,
+            "facing": 2
+          },
+          {
+            "id": "0:VHI:3",
+            "code": "VHI",
+            "side": 0,
+            "zone": 7,
+            "facing": 2
+          },
+          {
+            "id": "0:VHI:4",
+            "code": "VHI",
+            "side": 0,
+            "zone": 7,
+            "facing": 2
+          },
+          {
+            "id": "1:AHI:1",
+            "code": "AHI",
+            "side": 1,
+            "zone": 12,
+            "facing": 0
+          },
+          {
+            "id": "1:AHI:2",
+            "code": "AHI",
+            "side": 1,
+            "zone": 12,
+            "facing": 0
+          },
+          {
+            "id": "1:AHI:3",
+            "code": "AHI",
+            "side": 1,
+            "zone": 12,
+            "facing": 0
+          },
+          {
+            "id": "1:AHI:4",
+            "code": "AHI",
+            "side": 1,
+            "zone": 12,
+            "facing": 0
+          }
+        ],
+        "AL": 4,
+        "terrain": {},
+        "startTurn": 2,
+        "order": [
+          0,
+          1
+        ],
+        "generals": []
+      },
+      "notes": [
+        "Ordinary personnel only; no general or special asset mobilisation inferred.",
+        "Placement is scenario input; the native game validates legal stacking and terrain."
+      ]
+    },
+    "parts": [
+      {
+        "id": "slice-1",
+        "unitId": "L1",
+        "bannerId": "Lindon-A",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 125,
+        "counter": "0:VHI:1",
+        "kind": "counter"
+      },
+      {
+        "id": "slice-2",
+        "unitId": "L2",
+        "bannerId": "Lindon-A",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 125,
+        "counter": "0:VHI:1",
+        "kind": "counter"
+      },
+      {
+        "id": "slice-3",
+        "unitId": "L2",
+        "bannerId": "Lindon-A",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "counter": "0:VHI:2",
+        "kind": "counter"
+      },
+      {
+        "id": "slice-4",
+        "unitId": "L2",
+        "bannerId": "Lindon-A",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "counter": "0:VHI:3",
+        "kind": "counter"
+      },
+      {
+        "id": "slice-5",
+        "unitId": "L2",
+        "bannerId": "Lindon-A",
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 250,
+        "counter": "0:VHI:4",
+        "kind": "counter"
+      },
+      {
+        "id": "slice-6",
+        "unitId": "M1",
+        "bannerId": "Mordor-B",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "counter": "1:AHI:1",
+        "kind": "counter"
+      },
+      {
+        "id": "slice-7",
+        "unitId": "M1",
+        "bannerId": "Mordor-B",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "counter": "1:AHI:2",
+        "kind": "counter"
+      },
+      {
+        "id": "slice-8",
+        "unitId": "M1",
+        "bannerId": "Mordor-B",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "counter": "1:AHI:3",
+        "kind": "counter"
+      },
+      {
+        "id": "slice-9",
+        "unitId": "M1",
+        "bannerId": "Mordor-B",
+        "stockId": "[\"Mordor\",\"mor\",\"AHI\"]",
+        "quantity": 500,
+        "counter": "1:AHI:4",
+        "kind": "counter"
+      }
+    ]
+  },
+  "checks": [
+    "exact 3000 personnel",
+    "same first counter split",
+    "wrong epoch",
+    "relief too early",
+    "dated relief requires confirmation",
+    "dated and confirmed relief permitted",
+    "chronological day inconsistent with year",
+    "wrong origin",
+    "binding tamper"
+  ]
+}

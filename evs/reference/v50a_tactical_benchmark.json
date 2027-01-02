@@ -1,0 +1,1702 @@
+{
+  "status": "Synthetic diagnostic comparisons; no lore, casualty or balance calibration claim.",
+  "summary": [
+    {
+      "fixture": "Native special packages",
+      "mode": "adapted",
+      "games": 8,
+      "errors": 0,
+      "field": [
+        6,
+        1,
+        1
+      ],
+      "supportUsed": 0,
+      "commandCost": 0
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "mode": "adapted",
+      "games": 8,
+      "errors": 0,
+      "field": [
+        2,
+        6,
+        0
+      ],
+      "supportUsed": 111,
+      "commandCost": 82
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "mode": "support-withheld",
+      "games": 8,
+      "errors": 0,
+      "field": [
+        4,
+        4,
+        0
+      ],
+      "supportUsed": 0,
+      "commandCost": 0
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "mode": "adapted",
+      "games": 8,
+      "errors": 0,
+      "field": [
+        4,
+        3,
+        1
+      ],
+      "supportUsed": 94,
+      "commandCost": 59
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "mode": "support-withheld",
+      "games": 8,
+      "errors": 0,
+      "field": [
+        4,
+        3,
+        1
+      ],
+      "supportUsed": 0,
+      "commandCost": 0
+    },
+    {
+      "fixture": "Conditional encounter and siege handoffs",
+      "mode": "adapted",
+      "games": 8,
+      "errors": 0,
+      "field": [
+        4,
+        4,
+        0
+      ],
+      "supportUsed": 0,
+      "commandCost": 0
+    }
+  ],
+  "rows": [
+    {
+      "fixture": "Native special packages",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 1234,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        40,
+        28
+      ],
+      "actions": 27,
+      "attacks": 61,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Native special packages",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 12345,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        40,
+        42
+      ],
+      "actions": 33,
+      "attacks": 65,
+      "turns": 15,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Native special packages",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 20261212,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        40,
+        24
+      ],
+      "actions": 23,
+      "attacks": 52,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Native special packages",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 8675309,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        42,
+        36
+      ],
+      "actions": 27,
+      "attacks": 61,
+      "turns": 13,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Native special packages",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 1234,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        44,
+        42
+      ],
+      "actions": 26,
+      "attacks": 59,
+      "turns": 14,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Native special packages",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 12345,
+      "mode": "adapted",
+      "field": null,
+      "score": [
+        37,
+        37
+      ],
+      "actions": 31,
+      "attacks": 63,
+      "turns": 18,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Native special packages",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 20261212,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        21,
+        45
+      ],
+      "actions": 24,
+      "attacks": 55,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Native special packages",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 8675309,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        44,
+        39
+      ],
+      "actions": 25,
+      "attacks": 54,
+      "turns": 12,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 1234,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        39,
+        21
+      ],
+      "actions": 17,
+      "attacks": 44,
+      "turns": 9,
+      "support": [
+        {
+          "id": "ent-support",
+          "kind": "giant",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "eagles",
+          "kind": "flyer",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "warg-pack",
+          "kind": "beast",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "spider-queens",
+          "kind": "eliteBeast",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "bats",
+          "kind": "swarm",
+          "budget": 2,
+          "used": 2
+        },
+        {
+          "id": "balrog",
+          "kind": "unique",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "dragon",
+          "kind": "dragon",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "magic-dragon",
+          "kind": "magicDragon",
+          "budget": 2,
+          "used": 2
+        }
+      ],
+      "commandCost": 11
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 1234,
+      "mode": "support-withheld",
+      "field": 0,
+      "score": [
+        40,
+        24
+      ],
+      "actions": 28,
+      "attacks": 67,
+      "turns": 11,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 12345,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        30,
+        42
+      ],
+      "actions": 24,
+      "attacks": 59,
+      "turns": 10,
+      "support": [
+        {
+          "id": "ent-support",
+          "kind": "giant",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "eagles",
+          "kind": "flyer",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "warg-pack",
+          "kind": "beast",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "spider-queens",
+          "kind": "eliteBeast",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "bats",
+          "kind": "swarm",
+          "budget": 2,
+          "used": 2
+        },
+        {
+          "id": "balrog",
+          "kind": "unique",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "dragon",
+          "kind": "dragon",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "magic-dragon",
+          "kind": "magicDragon",
+          "budget": 2,
+          "used": 2
+        }
+      ],
+      "commandCost": 12
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 12345,
+      "mode": "support-withheld",
+      "field": 1,
+      "score": [
+        24,
+        42
+      ],
+      "actions": 18,
+      "attacks": 45,
+      "turns": 8,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 20261212,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        40,
+        27
+      ],
+      "actions": 19,
+      "attacks": 52,
+      "turns": 9,
+      "support": [
+        {
+          "id": "ent-support",
+          "kind": "giant",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "eagles",
+          "kind": "flyer",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "warg-pack",
+          "kind": "beast",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "spider-queens",
+          "kind": "eliteBeast",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "bats",
+          "kind": "swarm",
+          "budget": 2,
+          "used": 2
+        },
+        {
+          "id": "balrog",
+          "kind": "unique",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "dragon",
+          "kind": "dragon",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "magic-dragon",
+          "kind": "magicDragon",
+          "budget": 2,
+          "used": 2
+        }
+      ],
+      "commandCost": 11
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 20261212,
+      "mode": "support-withheld",
+      "field": 0,
+      "score": [
+        42,
+        24
+      ],
+      "actions": 24,
+      "attacks": 59,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 8675309,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        27,
+        42
+      ],
+      "actions": 22,
+      "attacks": 54,
+      "turns": 10,
+      "support": [
+        {
+          "id": "ent-support",
+          "kind": "giant",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "eagles",
+          "kind": "flyer",
+          "budget": 4,
+          "used": 0
+        },
+        {
+          "id": "warg-pack",
+          "kind": "beast",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "spider-queens",
+          "kind": "eliteBeast",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "bats",
+          "kind": "swarm",
+          "budget": 2,
+          "used": 2
+        },
+        {
+          "id": "balrog",
+          "kind": "unique",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "dragon",
+          "kind": "dragon",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "magic-dragon",
+          "kind": "magicDragon",
+          "budget": 2,
+          "used": 2
+        }
+      ],
+      "commandCost": 10
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 8675309,
+      "mode": "support-withheld",
+      "field": 0,
+      "score": [
+        42,
+        24
+      ],
+      "actions": 24,
+      "attacks": 59,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 1234,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        21,
+        40
+      ],
+      "actions": 15,
+      "attacks": 36,
+      "turns": 7,
+      "support": [
+        {
+          "id": "ent-support",
+          "kind": "giant",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "eagles",
+          "kind": "flyer",
+          "budget": 4,
+          "used": 1
+        },
+        {
+          "id": "warg-pack",
+          "kind": "beast",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "spider-queens",
+          "kind": "eliteBeast",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "bats",
+          "kind": "swarm",
+          "budget": 2,
+          "used": 2
+        },
+        {
+          "id": "balrog",
+          "kind": "unique",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "dragon",
+          "kind": "dragon",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "magic-dragon",
+          "kind": "magicDragon",
+          "budget": 2,
+          "used": 2
+        }
+      ],
+      "commandCost": 10
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 1234,
+      "mode": "support-withheld",
+      "field": 1,
+      "score": [
+        24,
+        40
+      ],
+      "actions": 28,
+      "attacks": 67,
+      "turns": 11,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 12345,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        21,
+        41
+      ],
+      "actions": 12,
+      "attacks": 35,
+      "turns": 7,
+      "support": [
+        {
+          "id": "ent-support",
+          "kind": "giant",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "eagles",
+          "kind": "flyer",
+          "budget": 4,
+          "used": 1
+        },
+        {
+          "id": "warg-pack",
+          "kind": "beast",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "spider-queens",
+          "kind": "eliteBeast",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "bats",
+          "kind": "swarm",
+          "budget": 2,
+          "used": 2
+        },
+        {
+          "id": "balrog",
+          "kind": "unique",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "dragon",
+          "kind": "dragon",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "magic-dragon",
+          "kind": "magicDragon",
+          "budget": 2,
+          "used": 2
+        }
+      ],
+      "commandCost": 9
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 12345,
+      "mode": "support-withheld",
+      "field": 0,
+      "score": [
+        42,
+        24
+      ],
+      "actions": 18,
+      "attacks": 45,
+      "turns": 8,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 20261212,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        27,
+        44
+      ],
+      "actions": 19,
+      "attacks": 51,
+      "turns": 9,
+      "support": [
+        {
+          "id": "ent-support",
+          "kind": "giant",
+          "budget": 4,
+          "used": 1
+        },
+        {
+          "id": "eagles",
+          "kind": "flyer",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "warg-pack",
+          "kind": "beast",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "spider-queens",
+          "kind": "eliteBeast",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "bats",
+          "kind": "swarm",
+          "budget": 2,
+          "used": 2
+        },
+        {
+          "id": "balrog",
+          "kind": "unique",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "dragon",
+          "kind": "dragon",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "magic-dragon",
+          "kind": "magicDragon",
+          "budget": 2,
+          "used": 2
+        }
+      ],
+      "commandCost": 11
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 20261212,
+      "mode": "support-withheld",
+      "field": 1,
+      "score": [
+        24,
+        42
+      ],
+      "actions": 24,
+      "attacks": 59,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 8675309,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        36,
+        44
+      ],
+      "actions": 28,
+      "attacks": 60,
+      "turns": 13,
+      "support": [
+        {
+          "id": "ent-support",
+          "kind": "giant",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "eagles",
+          "kind": "flyer",
+          "budget": 4,
+          "used": 1
+        },
+        {
+          "id": "warg-pack",
+          "kind": "beast",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "spider-queens",
+          "kind": "eliteBeast",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "bats",
+          "kind": "swarm",
+          "budget": 2,
+          "used": 2
+        },
+        {
+          "id": "balrog",
+          "kind": "unique",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "dragon",
+          "kind": "dragon",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "magic-dragon",
+          "kind": "magicDragon",
+          "budget": 2,
+          "used": 2
+        }
+      ],
+      "commandCost": 8
+    },
+    {
+      "fixture": "Attached monsters and flying support",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 8675309,
+      "mode": "support-withheld",
+      "field": 1,
+      "score": [
+        24,
+        42
+      ],
+      "actions": 24,
+      "attacks": 59,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 1234,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        72,
+        18
+      ],
+      "actions": 24,
+      "attacks": 55,
+      "turns": 10,
+      "support": [
+        {
+          "id": "ballista",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "catapults",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "casters",
+          "kind": "magic",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "elrond:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "sauron:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "champion",
+          "kind": "heroCombat",
+          "budget": 1,
+          "used": 1
+        }
+      ],
+      "commandCost": 9
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 1234,
+      "mode": "support-withheld",
+      "field": 0,
+      "score": [
+        72,
+        24
+      ],
+      "actions": 24,
+      "attacks": 55,
+      "turns": 10,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 12345,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        74,
+        30
+      ],
+      "actions": 22,
+      "attacks": 49,
+      "turns": 10,
+      "support": [
+        {
+          "id": "ballista",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "catapults",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "casters",
+          "kind": "magic",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "elrond:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "sauron:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "champion",
+          "kind": "heroCombat",
+          "budget": 1,
+          "used": 1
+        }
+      ],
+      "commandCost": 5
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 12345,
+      "mode": "support-withheld",
+      "field": 0,
+      "score": [
+        74,
+        24
+      ],
+      "actions": 17,
+      "attacks": 42,
+      "turns": 8,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 20261212,
+      "mode": "adapted",
+      "field": null,
+      "score": [
+        69,
+        37
+      ],
+      "actions": 39,
+      "attacks": 85,
+      "turns": 18,
+      "support": [
+        {
+          "id": "ballista",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "catapults",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "casters",
+          "kind": "magic",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "elrond:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "sauron:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "champion",
+          "kind": "heroCombat",
+          "budget": 1,
+          "used": 1
+        }
+      ],
+      "commandCost": 7
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 20261212,
+      "mode": "support-withheld",
+      "field": null,
+      "score": [
+        69,
+        37
+      ],
+      "actions": 39,
+      "attacks": 85,
+      "turns": 18,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 8675309,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        70,
+        24
+      ],
+      "actions": 18,
+      "attacks": 44,
+      "turns": 8,
+      "support": [
+        {
+          "id": "ballista",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "catapults",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "casters",
+          "kind": "magic",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "elrond:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "sauron:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "champion",
+          "kind": "heroCombat",
+          "budget": 1,
+          "used": 1
+        }
+      ],
+      "commandCost": 8
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 8675309,
+      "mode": "support-withheld",
+      "field": 0,
+      "score": [
+        70,
+        24
+      ],
+      "actions": 18,
+      "attacks": 44,
+      "turns": 8,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 1234,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        36,
+        56
+      ],
+      "actions": 29,
+      "attacks": 66,
+      "turns": 11,
+      "support": [
+        {
+          "id": "ballista",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "catapults",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "casters",
+          "kind": "magic",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "elrond:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "sauron:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "champion",
+          "kind": "heroCombat",
+          "budget": 1,
+          "used": 1
+        }
+      ],
+      "commandCost": 8
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 1234,
+      "mode": "support-withheld",
+      "field": 1,
+      "score": [
+        36,
+        56
+      ],
+      "actions": 29,
+      "attacks": 66,
+      "turns": 11,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 12345,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        36,
+        56
+      ],
+      "actions": 16,
+      "attacks": 42,
+      "turns": 7,
+      "support": [
+        {
+          "id": "ballista",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "catapults",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "casters",
+          "kind": "magic",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "elrond:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "sauron:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "champion",
+          "kind": "heroCombat",
+          "budget": 1,
+          "used": 1
+        }
+      ],
+      "commandCost": 6
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 12345,
+      "mode": "support-withheld",
+      "field": 1,
+      "score": [
+        36,
+        56
+      ],
+      "actions": 16,
+      "attacks": 42,
+      "turns": 7,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 20261212,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        74,
+        36
+      ],
+      "actions": 33,
+      "attacks": 81,
+      "turns": 12,
+      "support": [
+        {
+          "id": "ballista",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 2
+        },
+        {
+          "id": "catapults",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "casters",
+          "kind": "magic",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "elrond:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "sauron:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "champion",
+          "kind": "heroCombat",
+          "budget": 1,
+          "used": 1
+        }
+      ],
+      "commandCost": 8
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 20261212,
+      "mode": "support-withheld",
+      "field": 0,
+      "score": [
+        74,
+        36
+      ],
+      "actions": 33,
+      "attacks": 81,
+      "turns": 12,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 8675309,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        36,
+        56
+      ],
+      "actions": 19,
+      "attacks": 48,
+      "turns": 7,
+      "support": [
+        {
+          "id": "ballista",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 3
+        },
+        {
+          "id": "catapults",
+          "kind": "artillery",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "casters",
+          "kind": "magic",
+          "budget": 4,
+          "used": 4
+        },
+        {
+          "id": "elrond:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 0
+        },
+        {
+          "id": "sauron:magic",
+          "kind": "heroMagic",
+          "budget": 1,
+          "used": 1
+        },
+        {
+          "id": "champion",
+          "kind": "heroCombat",
+          "budget": 1,
+          "used": 1
+        }
+      ],
+      "commandCost": 8
+    },
+    {
+      "fixture": "Artillery, heroes and magic",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 8675309,
+      "mode": "support-withheld",
+      "field": 1,
+      "score": [
+        36,
+        56
+      ],
+      "actions": 19,
+      "attacks": 48,
+      "turns": 7,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Conditional encounter and siege handoffs",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 1234,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        40,
+        24
+      ],
+      "actions": 28,
+      "attacks": 67,
+      "turns": 11,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Conditional encounter and siege handoffs",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 12345,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        24,
+        42
+      ],
+      "actions": 18,
+      "attacks": 45,
+      "turns": 8,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Conditional encounter and siege handoffs",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 20261212,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        42,
+        24
+      ],
+      "actions": 24,
+      "attacks": 59,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Conditional encounter and siege handoffs",
+      "order": [
+        0,
+        1
+      ],
+      "seed": 8675309,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        42,
+        24
+      ],
+      "actions": 24,
+      "attacks": 59,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Conditional encounter and siege handoffs",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 1234,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        24,
+        40
+      ],
+      "actions": 28,
+      "attacks": 67,
+      "turns": 11,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Conditional encounter and siege handoffs",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 12345,
+      "mode": "adapted",
+      "field": 0,
+      "score": [
+        42,
+        24
+      ],
+      "actions": 18,
+      "attacks": 45,
+      "turns": 8,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Conditional encounter and siege handoffs",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 20261212,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        24,
+        42
+      ],
+      "actions": 24,
+      "attacks": 59,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    },
+    {
+      "fixture": "Conditional encounter and siege handoffs",
+      "order": [
+        1,
+        0
+      ],
+      "seed": 8675309,
+      "mode": "adapted",
+      "field": 1,
+      "score": [
+        24,
+        42
+      ],
+      "actions": 24,
+      "attacks": 59,
+      "turns": 9,
+      "support": [],
+      "commandCost": 0
+    }
+  ],
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "f29383571a3da10df84b1e61b92dfb0bdb987fb4",
+    "native_troop_ratio.cjs": "023bef0ada68fe8a0f9aa3fdfa8f6d78cb4455b4",
+    "campaign_outcome.cjs": "ed302e28bf1bae993fab91dd5797238d060a2790",
+    "manual_session.cjs": "f337e55c5431561c57827018dbe965b764967f21",
+    "tactical_ai.cjs": "f53fd8a32e0d7d966d63a63cb1095bcae355bc62",
+    "tactical_session.cjs": "98301c4fdef532675ed17a56726db2d2041a711d",
+    "tactical_cli.cjs": "d93c45c95b6c3f76f55f11439d19a3346ffa85bb",
+    "evs_tactical_manifest.cjs": "8e66b8dd81649bb89623e80267cc559759498b87",
+    "evs_tactical_rules.cjs": "83fa150e3c5dc9e6ffec6beb7c64ac058a348c9f",
+    "evs_tactical_fixtures.cjs": "758d188c537850a8c95fff23cae744b6651a68af",
+    "evs_tactical_tests.cjs": "bd26db96967bcf61a0c54b11c5aecc13f05e9f31",
+    "evs_tactical_benchmark.cjs": "57fe6d4defc9851b072d6538e7957da8a1e8be04",
+    "ledger": "86fe28c0704e5ade96d6d24785cf32ae1676ad32"
+  }
+}

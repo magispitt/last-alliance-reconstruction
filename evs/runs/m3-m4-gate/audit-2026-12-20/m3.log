@@ -1,0 +1,90 @@
+PASS approved range bands and exact 27 matrix lookup cells including unilateral orientation {"cells":27,"noBattle":13,"ranges":[[120,2],[600,4],[3000,6]]}
+PASS P02F v2 train-enabled first sighting stops exactly on day 8, no monthly payment, directional deterministic reports {"day":8,"rolls":22,"a":"70,28","b":"74,23","report":{"near":"74,23","within":6,"estimate":"68,29"}}
+FAIL adversarial: a modified logged roll is refused on import, not trusted as history AssertionError [ERR_ASSERTION]: Missing expected exception: import accepted altered die 2 -> 3
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:24:9
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:22:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL report clock uses actual interrupted march day, not month-start day AssertionError [ERR_ASSERTION]: negative report age at a mid-month stop: -8
+
+-8 !== 0
+
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:27:79
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:26:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL a same-concentration split alone cannot create a new roll before seven-day refresh AssertionError [ERR_ASSERTION]: one unchanged target presence receives a new roll solely for child ID: {"abs":1,"turn":0,"day":1,"observer":"Eregion","by":"a-army","target":"same-presence-child","distance":1,"trigger":"entered range","roll":5,"mods":[{"value":1,"label":"observer on own ground"},{"value":-1,"label":"target in forest"},{"value":-1,"label":"small target"}],"total":4,"gain":1,"level":1}
+
+1 !== 0
+
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:31:112
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:29:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL idle army ordered after sighting cannot reclaim the eight elapsed calendar days AssertionError [ERR_ASSERTION]: at cursor 8, one elapsed day available, but idle army marched 8 days to 74,17
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:36:86
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:33:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS actual P02F v2 hold response and shared movement {"event":"limit","hex":"74,23","month":1,"days":0}
+PASS actual P02F v2 evade response and shared movement {"event":"arrival","hex":"74,17","month":1,"days":0}
+PASS actual P02F v2 intercept response and shared movement {"event":"contact","hex":"74,24","month":0,"days":10}
+FAIL earlier spotting must stop advance even when full-month speculative march reaches contact AssertionError [ERR_ASSERTION]: contact at day 16 skipped successful earlier sighting {"abs":8,"turn":0,"day":8,"observer":"Dunlending ancestors","by":"p02b-home-05-001","target":"p02b-home-06-003","distance":5,"trigger":"closed to 6 hexes","roll":6,"mods":[],"total":6,"gain":2,"level":2}
+
+6 !== 0
+
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:49:222
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS all 27 cells exercised through physical contact and natural dice, not synthetic awareness edits {"tried":3,"cells":27,"variants":{"unilateralAware":0,"mutualUnaware":1,"mutualAware":2}}
+PASS No battle steps evasive side back with actual lawful retreat, pauses order, records and replays {"hex":"1,0","turn":0,"day":3,"sides":[{"owners":["Eregion"],"groups":["a-army"],"stance":"evasive","aware":false,"people":48},{"owners":["Mordor"],"groups":["b-army"],"stance":"defensive","aware":false,"people":48}],"matrix":{"table":"mutualUnaware","rowSide":0,"id":"no-battle"},"class":"no-battle","system":null,"resolution":"separated"}
+FAIL referee override is authoritative in subsequent battle brief and persists on resume AssertionError [ERR_ASSERTION]: brief ignores recorded class; got meeting-engagement
++ actual - expected
+
++ 'meeting-engagement'
+- 'ambush'
+
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:67:39
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m3.cjs:63:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+PASS size, cavalry, screen, own-ground and concealment modifiers use physical evidence {"rolls":8,"modifiers":["scouting order","observer on own ground","target in wetland","target screened"]}
+PASS actual mounted-scout majority and small target modifiers; no foot-only scouting or screen bonus {"mounted":20,"rolls":3,"smallReportRolls":0,"tinySmallRolls":2}
+{"PASS":9,"FAIL":6,"NOT TESTED":0}

@@ -1,0 +1,15 @@
+{
+  "version": "v83x",
+  "entries": 44,
+  "bytes": 4491459,
+  "crc32": "229223df",
+  "sha256": "422ca2b2454dbf1b71f84166660a70f5b4ec96b751c9c10fda0f0533324294d9",
+  "sourceCommit": "3a88c04b3375f48c99ee5b2e12d110f092efcd52",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83x-offline.zip 3a88c04b3375f48c99ee5b2e12d110f092efcd52",
+  "changes": "New campaigns: starving armies in the field lose 12% a month (PR 237); beaten armies go back into their fortress, garrisons near the enemy and a quarter of the stores kept for them (PR 240); great rivers, winter and camp sickness (PR 242). Every faction: armies with chariots or siege engines go to far-off wars (PR 243); a people at war with one side of a battle fights on the other (PR 244). S.A. 3429 opens with Arnor at war (PR 241). A siege no longer locks the campaign (PR 248). Fewer clicks and stops: approve all and continue in one, no stops for others' affairs or enemies at home, reports open with why the campaign stopped (PR 247). Intelligence in plain sentences (PR 251)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83w save opens and plays on"
+  }
+}

@@ -1,0 +1,1792 @@
+{
+  "status": "Verification, not historical outcome validation. Casualty fixture uses invented terminal states.",
+  "checked": [
+    "Marathon side 0 exact roster and FV",
+    "Marathon side 1 exact roster and FV",
+    "Delium side 0 exact roster and FV",
+    "Delium side 1 exact roster and FV",
+    "Nemea side 0 exact roster and FV",
+    "Nemea side 1 exact roster and FV",
+    "Marathon cautious complete runs",
+    "Marathon aggressive complete runs",
+    "Delium cautious complete runs",
+    "Delium aggressive complete runs",
+    "Nemea cautious complete runs",
+    "Nemea aggressive complete runs",
+    "low conserves both personnel inventories",
+    "low general lost distinct from killed",
+    "medium conserves both personnel inventories",
+    "medium general lost distinct from killed",
+    "high conserves both personnel inventories",
+    "high general lost distinct from killed",
+    "no victory point input used to assign field possession",
+    "animal packages not counted as human casualties"
+  ],
+  "manualChecks": [
+    "initial FV",
+    "command acquisition",
+    "pending attack",
+    "two shattered",
+    "field termination",
+    "all unit records retained",
+    "all-out spent",
+    "score",
+    "group moved",
+    "cannot reactivate",
+    "turn sequence",
+    "deploy and advance from camp",
+    "invalid general rejected",
+    "unsupported scythed chariot explicit",
+    "general FV",
+    "activation exemption",
+    "separate mandatory attack exemption",
+    "mandatory successful rally twice",
+    "rally death triggers morale",
+    "commander redeploy",
+    "commander cannot reactivate",
+    "failed action restores state",
+    "initiative reversal",
+    "close shave recorded",
+    "close shave suppresses exemption",
+    "close shave bonuses restored, rally ban persists",
+    "adjacent generals single exemption",
+    "guard double exemption"
+  ],
+  "results": [
+    {
+      "scenario": "Marathon",
+      "policy": "cautious",
+      "success": 12,
+      "errors": [],
+      "field": [
+        11,
+        1,
+        0
+      ],
+      "meanActions": 31.166666666666668,
+      "sample": {
+        "outcome": {
+          "fieldPossession": 0,
+          "fieldStatus": "one army broke",
+          "sides": [
+            {
+              "side": 0,
+              "states": {
+                "fresh": [
+                  "0-1-AHO-1",
+                  "0-1-AHO-2",
+                  "0-1-AHO-3",
+                  "0-1-AHO-4",
+                  "0-1-AHO-5",
+                  "0-1-AHO-6",
+                  "0-1-AHO-7",
+                  "0-2-AHO-1",
+                  "0-2-AHO-2",
+                  "0-2-AHO-3",
+                  "0-2-AHO-4",
+                  "0-3-AHO-1",
+                  "0-3-AHO-2",
+                  "0-3-AHO-3",
+                  "0-3-AHO-4",
+                  "0-3-AHO-5",
+                  "0-3-AHO-6",
+                  "0-3-AHO-7"
+                ],
+                "spent": [
+                  "0-6-AHO-1",
+                  "0-8-AHO-1"
+                ],
+                "withdrawn": [],
+                "routed": [],
+                "shattered": []
+              },
+              "occupiedZones": [
+                6,
+                7,
+                8,
+                11,
+                13
+              ],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Callimachus",
+                  "status": "active",
+                  "reason": null
+                }
+              ],
+              "armyBroke": false
+            },
+            {
+              "side": 1,
+              "states": {
+                "fresh": [],
+                "spent": [],
+                "withdrawn": [
+                  "1-15-AHC-1",
+                  "1-16-LAR-2",
+                  "1-16-LAR-3",
+                  "1-16-LAR-4",
+                  "1-16-LAR-5",
+                  "1-16-LAR-6",
+                  "1-17-AAR-1",
+                  "1-17-AAR-2",
+                  "1-17-AAR-3",
+                  "1-17-AAR-4",
+                  "1-17-AAR-5",
+                  "1-17-LAR-1",
+                  "1-17-LAR-2",
+                  "1-17-LAR-3",
+                  "1-18-LAR-1",
+                  "1-18-LAR-2",
+                  "1-18-LAR-3",
+                  "1-18-LAR-4",
+                  "1-18-LHO-1",
+                  "1-18-LHO-2",
+                  "1-19-LHC-1",
+                  "1-12-AAR-1"
+                ],
+                "routed": [],
+                "shattered": [
+                  "1-16-LAR-1"
+                ]
+              },
+              "occupiedZones": [],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Datis",
+                  "status": "lost",
+                  "reason": "all units in zone removed"
+                },
+                {
+                  "id": "Artaphernes",
+                  "status": "lost",
+                  "reason": "all units in zone removed"
+                }
+              ],
+              "armyBroke": true
+            }
+          ],
+          "turn": 3
+        },
+        "actions": 13,
+        "turns": 3,
+        "rejectedCandidates": 104,
+        "trace": [
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 5,
+            "hits": 0
+          },
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 18,
+            "to": 13,
+            "attacks": 5,
+            "hits": 1
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 4,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 11,
+            "to": 16,
+            "attacks": 1,
+            "hits": 2
+          }
+        ],
+        "score": [
+          61,
+          14
+        ],
+        "initialFV": [
+          63,
+          59
+        ]
+      }
+    },
+    {
+      "scenario": "Marathon",
+      "policy": "aggressive",
+      "success": 12,
+      "errors": [],
+      "field": [
+        11,
+        0,
+        1
+      ],
+      "meanActions": 28.416666666666668,
+      "sample": {
+        "outcome": {
+          "fieldPossession": 0,
+          "fieldStatus": "one army broke",
+          "sides": [
+            {
+              "side": 0,
+              "states": {
+                "fresh": [
+                  "0-1-AHO-3",
+                  "0-1-AHO-4",
+                  "0-1-AHO-6",
+                  "0-1-AHO-7",
+                  "0-3-AHO-2",
+                  "0-3-AHO-3",
+                  "0-3-AHO-4",
+                  "0-3-AHO-5",
+                  "0-3-AHO-6",
+                  "0-3-AHO-7"
+                ],
+                "spent": [
+                  "0-1-AHO-1",
+                  "0-1-AHO-2",
+                  "0-1-AHO-5",
+                  "0-2-AHO-3",
+                  "0-2-AHO-4",
+                  "0-3-AHO-1"
+                ],
+                "withdrawn": [],
+                "routed": [],
+                "shattered": [
+                  "0-2-AHO-1",
+                  "0-2-AHO-2",
+                  "0-6-AHO-1",
+                  "0-8-AHO-1"
+                ]
+              },
+              "occupiedZones": [
+                6,
+                7,
+                8
+              ],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Callimachus",
+                  "status": "active",
+                  "reason": null
+                }
+              ],
+              "armyBroke": false
+            },
+            {
+              "side": 1,
+              "states": {
+                "fresh": [],
+                "spent": [],
+                "withdrawn": [
+                  "1-17-LAR-2",
+                  "1-17-LAR-3",
+                  "1-18-LHO-1",
+                  "1-18-LHO-2",
+                  "1-12-AAR-1"
+                ],
+                "routed": [
+                  "1-16-LAR-1",
+                  "1-16-LAR-3",
+                  "1-17-AAR-1",
+                  "1-17-AAR-2",
+                  "1-17-AAR-3",
+                  "1-17-AAR-4",
+                  "1-17-AAR-5",
+                  "1-17-LAR-1",
+                  "1-18-LAR-3"
+                ],
+                "shattered": [
+                  "1-15-AHC-1",
+                  "1-16-LAR-2",
+                  "1-16-LAR-4",
+                  "1-16-LAR-5",
+                  "1-16-LAR-6",
+                  "1-18-LAR-1",
+                  "1-18-LAR-2",
+                  "1-18-LAR-4",
+                  "1-19-LHC-1"
+                ]
+              },
+              "occupiedZones": [],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Datis",
+                  "status": "lost",
+                  "reason": "all units in zone removed"
+                },
+                {
+                  "id": "Artaphernes",
+                  "status": "lost",
+                  "reason": "army broke"
+                }
+              ],
+              "armyBroke": true
+            }
+          ],
+          "turn": 7
+        },
+        "actions": 30,
+        "turns": 11,
+        "rejectedCandidates": 255,
+        "trace": [
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 18,
+            "to": 13,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 4,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 6,
+            "to": 11,
+            "attacks": 5,
+            "hits": 5
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 1,
+            "hits": 2
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 5,
+            "hits": 2
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 11,
+            "to": 6,
+            "attacks": 1,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 2,
+            "hits": 4
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 4,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 6,
+            "to": 11,
+            "attacks": 1,
+            "hits": 2
+          },
+          {
+            "turn": 5,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 5,
+            "hits": 2
+          },
+          {
+            "turn": 6,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 6,
+            "side": 0,
+            "from": 6,
+            "to": 5,
+            "attacks": 2,
+            "hits": 2
+          },
+          {
+            "turn": 6,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 5,
+            "hits": 1
+          },
+          {
+            "turn": 7,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 2,
+            "hits": 0
+          },
+          {
+            "turn": 7,
+            "side": 0,
+            "from": 8,
+            "to": 9,
+            "attacks": 1,
+            "hits": 2
+          }
+        ],
+        "score": [
+          87,
+          50
+        ],
+        "initialFV": [
+          63,
+          59
+        ]
+      }
+    },
+    {
+      "scenario": "Delium",
+      "policy": "cautious",
+      "success": 12,
+      "errors": [],
+      "field": [
+        8,
+        4,
+        0
+      ],
+      "meanActions": 37.083333333333336,
+      "sample": {
+        "outcome": {
+          "fieldPossession": 0,
+          "fieldStatus": "one army broke",
+          "sides": [
+            {
+              "side": 0,
+              "states": {
+                "fresh": [
+                  "0-2-AHO-3",
+                  "0-2-AHO-4"
+                ],
+                "spent": [
+                  "0-0-AHC-1",
+                  "0-0-AHC-2",
+                  "0-1-AHO-1",
+                  "0-1-AHO-2",
+                  "0-1-AHO-3",
+                  "0-1-AHO-4",
+                  "0-1-AHO-5",
+                  "0-1-AHO-6",
+                  "0-2-AHO-1",
+                  "0-2-AHO-2",
+                  "0-3-AHO-1",
+                  "0-3-AHO-2",
+                  "0-3-AHO-3",
+                  "0-3-AHO-4",
+                  "0-3-LLI-1",
+                  "0-4-AHC-1",
+                  "0-4-AHC-2",
+                  "0-6-ALI-1"
+                ],
+                "withdrawn": [],
+                "routed": [],
+                "shattered": []
+              },
+              "occupiedZones": [
+                5,
+                7,
+                8,
+                9,
+                11
+              ],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Pagondas",
+                  "status": "active",
+                  "reason": null
+                }
+              ],
+              "armyBroke": false
+            },
+            {
+              "side": 1,
+              "states": {
+                "fresh": [],
+                "spent": [],
+                "withdrawn": [
+                  "1-19-AHC-1",
+                  "1-19-AHC-2"
+                ],
+                "routed": [
+                  "1-16-AHO-4",
+                  "1-17-AHO-1",
+                  "1-17-AHO-2",
+                  "1-17-AHO-3",
+                  "1-17-AHO-4",
+                  "1-17-AHO-5",
+                  "1-18-AHO-4",
+                  "1-18-AHO-5"
+                ],
+                "shattered": [
+                  "1-15-AHC-1",
+                  "1-16-AHO-1",
+                  "1-16-AHO-2",
+                  "1-16-AHO-3",
+                  "1-18-AHO-1",
+                  "1-18-AHO-2",
+                  "1-18-AHO-3"
+                ]
+              },
+              "occupiedZones": [],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Hippocrates",
+                  "status": "killed",
+                  "reason": "failed rally"
+                }
+              ],
+              "armyBroke": true
+            }
+          ],
+          "turn": 6
+        },
+        "actions": 39,
+        "turns": 9,
+        "rejectedCandidates": 207,
+        "trace": [
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 3,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 11,
+            "to": 16,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 5,
+            "to": 10,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 13,
+            "to": 8,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 10,
+            "to": 5,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 14,
+            "to": 9,
+            "attacks": 1,
+            "hits": 2
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 11,
+            "to": 16,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 3,
+            "hits": 5
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 9,
+            "to": 14,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 5,
+            "to": 10,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 3,
+            "hits": 0
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 13,
+            "to": 8,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 10,
+            "to": 5,
+            "attacks": 1,
+            "hits": 2
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 14,
+            "to": 9,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 11,
+            "to": 16,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 2,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 9,
+            "to": 14,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 5,
+            "to": 10,
+            "attacks": 1,
+            "hits": 2
+          },
+          {
+            "turn": 5,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 6,
+            "side": 0,
+            "from": 11,
+            "to": 16,
+            "attacks": 1,
+            "hits": 2
+          }
+        ],
+        "score": [
+          86,
+          75
+        ],
+        "initialFV": [
+          65,
+          54
+        ]
+      }
+    },
+    {
+      "scenario": "Delium",
+      "policy": "aggressive",
+      "success": 12,
+      "errors": [],
+      "field": [
+        8,
+        4,
+        0
+      ],
+      "meanActions": 27.75,
+      "sample": {
+        "outcome": {
+          "fieldPossession": 0,
+          "fieldStatus": "one army broke",
+          "sides": [
+            {
+              "side": 0,
+              "states": {
+                "fresh": [
+                  "0-0-AHC-2",
+                  "0-1-AHO-3",
+                  "0-1-AHO-4",
+                  "0-1-AHO-5",
+                  "0-1-AHO-6",
+                  "0-2-AHO-3",
+                  "0-2-AHO-4",
+                  "0-3-AHO-4",
+                  "0-4-AHC-1",
+                  "0-4-AHC-2"
+                ],
+                "spent": [
+                  "0-0-AHC-1",
+                  "0-1-AHO-1",
+                  "0-1-AHO-2",
+                  "0-2-AHO-1",
+                  "0-2-AHO-2",
+                  "0-3-AHO-1",
+                  "0-3-AHO-2",
+                  "0-3-AHO-3",
+                  "0-3-LLI-1",
+                  "0-6-ALI-1"
+                ],
+                "withdrawn": [],
+                "routed": [],
+                "shattered": []
+              },
+              "occupiedZones": [
+                4,
+                5,
+                8,
+                12,
+                16
+              ],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Pagondas",
+                  "status": "active",
+                  "reason": null
+                }
+              ],
+              "armyBroke": false
+            },
+            {
+              "side": 1,
+              "states": {
+                "fresh": [],
+                "spent": [],
+                "withdrawn": [
+                  "1-19-AHC-1",
+                  "1-19-AHC-2"
+                ],
+                "routed": [
+                  "1-16-AHO-3",
+                  "1-16-AHO-4",
+                  "1-17-AHO-2",
+                  "1-17-AHO-3",
+                  "1-17-AHO-4",
+                  "1-17-AHO-5",
+                  "1-18-AHO-2",
+                  "1-18-AHO-3",
+                  "1-18-AHO-4",
+                  "1-18-AHO-5"
+                ],
+                "shattered": [
+                  "1-15-AHC-1",
+                  "1-16-AHO-1",
+                  "1-16-AHO-2",
+                  "1-17-AHO-1",
+                  "1-18-AHO-1"
+                ]
+              },
+              "occupiedZones": [],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Hippocrates",
+                  "status": "killed",
+                  "reason": "failed rally"
+                }
+              ],
+              "armyBroke": true
+            }
+          ],
+          "turn": 7
+        },
+        "actions": 26,
+        "turns": 11,
+        "rejectedCandidates": 261,
+        "trace": [
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 3,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 11,
+            "to": 16,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 11,
+            "to": 16,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 5,
+            "to": 10,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 11,
+            "to": 16,
+            "attacks": 3,
+            "hits": 5
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 5,
+            "to": 10,
+            "attacks": 1,
+            "hits": 2
+          },
+          {
+            "turn": 6,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 6,
+            "side": 0,
+            "from": 12,
+            "to": 13,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 6,
+            "side": 1,
+            "from": 13,
+            "to": 8,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 7,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 2,
+            "hits": 3
+          }
+        ],
+        "score": [
+          82,
+          51
+        ],
+        "initialFV": [
+          65,
+          54
+        ]
+      }
+    },
+    {
+      "scenario": "Nemea",
+      "policy": "cautious",
+      "success": 12,
+      "errors": [],
+      "field": [
+        1,
+        5,
+        6
+      ],
+      "meanActions": 37.333333333333336,
+      "sample": {
+        "outcome": {
+          "fieldPossession": null,
+          "fieldStatus": "contested or unresolved; adjudicate retreat separately",
+          "sides": [
+            {
+              "side": 0,
+              "states": {
+                "fresh": [
+                  "0-1-AHO-8",
+                  "0-1-AHO-9"
+                ],
+                "spent": [
+                  "0-0-ALI-1",
+                  "0-1-AHO-1",
+                  "0-1-AHO-2",
+                  "0-1-AHO-3",
+                  "0-1-AHO-4",
+                  "0-1-AHO-5",
+                  "0-1-AHO-6",
+                  "0-1-AHO-7"
+                ],
+                "withdrawn": [],
+                "routed": [
+                  "0-2-AHO-3",
+                  "0-2-AHO-4",
+                  "0-2-AHO-5",
+                  "0-3-AHO-2",
+                  "0-3-AHC-1"
+                ],
+                "shattered": [
+                  "0-0-AHC-1",
+                  "0-2-AHO-1",
+                  "0-2-AHO-2",
+                  "0-3-AHO-1"
+                ]
+              },
+              "occupiedZones": [
+                16,
+                19
+              ],
+              "undeployed": [],
+              "generals": [],
+              "armyBroke": false
+            },
+            {
+              "side": 1,
+              "states": {
+                "fresh": [
+                  "1-13-VHO-5",
+                  "1-13-VHO-6",
+                  "1-13-AHO-1"
+                ],
+                "spent": [
+                  "1-13-VHO-1",
+                  "1-13-VHO-2",
+                  "1-13-VHO-3",
+                  "1-13-VHO-4"
+                ],
+                "withdrawn": [],
+                "routed": [
+                  "1-16-AHO-4",
+                  "1-16-ALI-1",
+                  "1-17-AHO-2",
+                  "1-17-AHO-3",
+                  "1-17-AHO-4"
+                ],
+                "shattered": [
+                  "1-12-AHO-1",
+                  "1-14-AHC-1",
+                  "1-16-AHO-1",
+                  "1-16-AHO-2",
+                  "1-16-AHO-3",
+                  "1-17-AHO-1"
+                ]
+              },
+              "occupiedZones": [
+                13
+              ],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Aristodemus",
+                  "status": "killed",
+                  "reason": "failed rally"
+                }
+              ],
+              "armyBroke": false
+            }
+          ],
+          "turn": 10
+        },
+        "actions": 46,
+        "turns": 18,
+        "rejectedCandidates": 268,
+        "trace": [
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 13,
+            "to": 8,
+            "attacks": 6,
+            "hits": 0
+          },
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 1,
+            "hits": 2
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 6,
+            "to": 11,
+            "attacks": 3,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 0
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 13,
+            "to": 8,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 11,
+            "to": 6,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 6,
+            "to": 11,
+            "attacks": 3,
+            "hits": 4
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 11,
+            "to": 6,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 8,
+            "to": 7,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 6,
+            "to": 11,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 5,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 5,
+            "side": 1,
+            "from": 12,
+            "to": 7,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 1,
+            "from": 11,
+            "to": 6,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 1,
+            "from": 8,
+            "to": 7,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 6,
+            "side": 0,
+            "from": 6,
+            "to": 11,
+            "attacks": 1,
+            "hits": 2
+          },
+          {
+            "turn": 6,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 6,
+            "side": 1,
+            "from": 8,
+            "to": 7,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 7,
+            "side": 0,
+            "from": 7,
+            "to": 8,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 7,
+            "side": 1,
+            "from": 8,
+            "to": 7,
+            "attacks": 1,
+            "hits": 0
+          },
+          {
+            "turn": 8,
+            "side": 0,
+            "from": 7,
+            "to": 8,
+            "attacks": 3,
+            "hits": 0
+          },
+          {
+            "turn": 8,
+            "side": 1,
+            "from": 8,
+            "to": 7,
+            "attacks": 1,
+            "hits": 1
+          },
+          {
+            "turn": 8,
+            "side": 1,
+            "from": 13,
+            "to": 18,
+            "attacks": 5,
+            "hits": 1
+          },
+          {
+            "turn": 9,
+            "side": 0,
+            "from": 7,
+            "to": 8,
+            "attacks": 1,
+            "hits": 1
+          },
+          {
+            "turn": 9,
+            "side": 1,
+            "from": 13,
+            "to": 18,
+            "attacks": 5,
+            "hits": 2
+          },
+          {
+            "turn": 10,
+            "side": 1,
+            "from": 13,
+            "to": 8,
+            "attacks": 1,
+            "hits": 1
+          }
+        ],
+        "score": [
+          95,
+          68
+        ],
+        "initialFV": [
+          57,
+          63
+        ]
+      }
+    },
+    {
+      "scenario": "Nemea",
+      "policy": "aggressive",
+      "success": 12,
+      "errors": [],
+      "field": [
+        0,
+        9,
+        3
+      ],
+      "meanActions": 26.833333333333332,
+      "sample": {
+        "outcome": {
+          "fieldPossession": 1,
+          "fieldStatus": "one army broke",
+          "sides": [
+            {
+              "side": 0,
+              "states": {
+                "fresh": [],
+                "spent": [],
+                "withdrawn": [
+                  "0-0-AHC-1",
+                  "0-0-ALI-1",
+                  "0-1-AHO-2",
+                  "0-1-AHO-3",
+                  "0-1-AHO-4",
+                  "0-1-AHO-5",
+                  "0-1-AHO-6",
+                  "0-1-AHO-7",
+                  "0-1-AHO-8",
+                  "0-1-AHO-9"
+                ],
+                "routed": [
+                  "0-1-AHO-1",
+                  "0-2-AHO-3",
+                  "0-2-AHO-4",
+                  "0-2-AHO-5"
+                ],
+                "shattered": [
+                  "0-2-AHO-1",
+                  "0-2-AHO-2",
+                  "0-3-AHO-1",
+                  "0-3-AHO-2",
+                  "0-3-AHC-1"
+                ]
+              },
+              "occupiedZones": [],
+              "undeployed": [],
+              "generals": [],
+              "armyBroke": true
+            },
+            {
+              "side": 1,
+              "states": {
+                "fresh": [
+                  "1-13-VHO-6",
+                  "1-13-AHO-1",
+                  "1-14-AHC-1",
+                  "1-16-AHO-4",
+                  "1-16-ALI-1",
+                  "1-17-AHO-2",
+                  "1-17-AHO-3",
+                  "1-17-AHO-4"
+                ],
+                "spent": [
+                  "1-13-VHO-1",
+                  "1-13-VHO-2",
+                  "1-13-VHO-3",
+                  "1-13-VHO-4",
+                  "1-13-VHO-5",
+                  "1-16-AHO-1",
+                  "1-16-AHO-2",
+                  "1-16-AHO-3",
+                  "1-17-AHO-1"
+                ],
+                "withdrawn": [],
+                "routed": [],
+                "shattered": [
+                  "1-12-AHO-1"
+                ]
+              },
+              "occupiedZones": [
+                9,
+                13,
+                16,
+                17
+              ],
+              "undeployed": [],
+              "generals": [
+                {
+                  "id": "Aristodemus",
+                  "status": "killed",
+                  "reason": "failed rally"
+                }
+              ],
+              "armyBroke": false
+            }
+          ],
+          "turn": 6
+        },
+        "actions": 20,
+        "turns": 10,
+        "rejectedCandidates": 181,
+        "trace": [
+          {
+            "turn": 2,
+            "side": 1,
+            "from": 13,
+            "to": 8,
+            "attacks": 6,
+            "hits": 2
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 2,
+            "hits": 1
+          },
+          {
+            "turn": 3,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 3,
+            "side": 1,
+            "from": 13,
+            "to": 8,
+            "attacks": 5,
+            "hits": 1
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 8,
+            "to": 13,
+            "attacks": 3,
+            "hits": 2
+          },
+          {
+            "turn": 4,
+            "side": 0,
+            "from": 7,
+            "to": 12,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 4,
+            "side": 1,
+            "from": 13,
+            "to": 8,
+            "attacks": 4,
+            "hits": 4
+          },
+          {
+            "turn": 5,
+            "side": 1,
+            "from": 16,
+            "to": 11,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 1,
+            "from": 17,
+            "to": 12,
+            "attacks": 3,
+            "hits": 1
+          },
+          {
+            "turn": 5,
+            "side": 1,
+            "from": 13,
+            "to": 12,
+            "attacks": 1,
+            "hits": 1
+          },
+          {
+            "turn": 6,
+            "side": 0,
+            "from": 11,
+            "to": 16,
+            "attacks": 3,
+            "hits": 3
+          },
+          {
+            "turn": 6,
+            "side": 0,
+            "from": 12,
+            "to": 17,
+            "attacks": 1,
+            "hits": 1
+          },
+          {
+            "turn": 6,
+            "side": 1,
+            "from": 13,
+            "to": 12,
+            "attacks": 3,
+            "hits": 5
+          }
+        ],
+        "score": [
+          56,
+          76
+        ],
+        "initialFV": [
+          57,
+          63
+        ]
+      }
+    }
+  ],
+  "casualtyTotals": [
+    {
+      "policy": "low",
+      "totals": [
+        {
+          "side": 0,
+          "input": 89692,
+          "permanent": 299,
+          "wounded": 1203,
+          "unrecovered": 0,
+          "fit": 88190
+        },
+        {
+          "side": 1,
+          "input": 186336,
+          "permanent": 6805,
+          "wounded": 14863,
+          "unrecovered": 8971,
+          "fit": 155697
+        }
+      ]
+    },
+    {
+      "policy": "medium",
+      "totals": [
+        {
+          "side": 0,
+          "input": 89692,
+          "permanent": 602,
+          "wounded": 2404,
+          "unrecovered": 0,
+          "fit": 86686
+        },
+        {
+          "side": 1,
+          "input": 186336,
+          "permanent": 16398,
+          "wounded": 23542,
+          "unrecovered": 14863,
+          "fit": 131533
+        }
+      ]
+    },
+    {
+      "policy": "high",
+      "totals": [
+        {
+          "side": 0,
+          "input": 89692,
+          "permanent": 1201,
+          "wounded": 3606,
+          "unrecovered": 0,
+          "fit": 84885
+        },
+        {
+          "side": 1,
+          "input": 186336,
+          "permanent": 28478,
+          "wounded": 30378,
+          "unrecovered": 26327,
+          "fit": 101153
+        }
+      ]
+    }
+  ],
+  "baselineBenchmarkChecks": [
+    "Marathon Athenians FV",
+    "Marathon Persians FV",
+    "Delium Thebans FV",
+    "Delium Athenians FV",
+    "Nemea Allies FV",
+    "Nemea Spartans FV",
+    "ALE FV distinction",
+    "veteran cataphract",
+    "fresh LI lead",
+    "two veteran activation",
+    "tie requires all-out",
+    "mandatory hoplite all-out",
+    "elephant +3 automatic double",
+    "LI screen",
+    "spent cannot all-out",
+    "LC target restriction",
+    "command costs",
+    "levy morale",
+    "lowest die",
+    "victory handicap",
+    "pre-battle break",
+    "frontal attack",
+    "no movement into enemy",
+    "rough cavalry costs 2",
+    "cataphract rough costs 1",
+    "LI free turn",
+    "free camp deployment",
+    "no attack while deploying",
+    "mounted lateral deployment from left rear",
+    "no outer rear initial deployment",
+    "rough stacking limit",
+    "inspired leader close shave",
+    "mandatory guard rally",
+    "commander cannot rally fresh",
+    "commander rally death",
+    "leader guard bonus",
+    "v47d crosscheck VHI LHI",
+    "v47d crosscheck LHI VHI",
+    "v47d crosscheck VHI AHI",
+    "v47d crosscheck AHI VHI",
+    "v47d crosscheck VAR ALI",
+    "v47d crosscheck ALI VAR",
+    "v47d crosscheck APH VHI",
+    "v47d crosscheck VHI APH",
+    "v47d crosscheck ALC AHI",
+    "v47d crosscheck AHI ALC",
+    "v47d crosscheck IEL AHI",
+    "v47d crosscheck AHI IEL",
+    "v47d crosscheck ACA AHI",
+    "v47d crosscheck AHI ACA",
+    "seeded results reproducible"
+  ],
+  "sourceBlobs": {
+    "native_core.cjs": "40ee0cc1ba51abfd4492050f893f3646fc7ef6cb",
+    "native_board.cjs": "562175c89a50af2df5a1ea31128a1748f83a6f5a",
+    "native_game.cjs": "825a9402df834f1fce8f45abb9dacfcb44373d92",
+    "benchmark.cjs": "3e277a3fb8a325ee3082f997cfbcd598053ee904",
+    "manual_tests.cjs": "f973f13b5bed42eb26192bde858d9016a142c150",
+    "historical_fixtures.cjs": "c8be153cc73f888039153afbaceb7c188ba3b166",
+    "campaign_outcome.cjs": "e7ab797a3d2342d0c999cae4f1371364114ba82e",
+    "historical_pilot.cjs": "175173e28656d95391fd3c4b12848a15f6e939c5"
+  },
+  "runnerCommit": "67447f286047853333b8161ac96e2be2cdc8a2a4"
+}

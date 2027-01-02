@@ -1,0 +1,15 @@
+{
+  "version": "v82s",
+  "entries": 40,
+  "bytes": 3849315,
+  "crc32": "4c00f664",
+  "sha256": "d9b297213bde8385a39c6c2cc06c62c6384fa2189c0121a0461a2ef00a880f1b",
+  "sourceCommit": "2f34657476d78429ec3f03334799494b33476436",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82s-offline.zip 2f34657476d78429ec3f03334799494b33476436",
+  "changes": "Skirmish follow-up choices (PR 105), default points limits (PR 106), a small side drops the battle to a smaller game instead of a minimum share (PR 108), stronger suggested offensives, freed towns return to their owner, contested relief landing (PRs 103, 107)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82r save opens and plays on; a skirmish, a second skirmish and a Lost Battles main battle played in sequence before release (PR 105)"
+  }
+}

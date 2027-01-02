@@ -1,0 +1,14 @@
+PASS full mixed P02F formations: ordinary troops, embedded specialists and paired mounts reconciled with explicit muster evidence {"totals":{"personnel":14461,"creature":781,"hardware":0},"exceptions":["p02b-home-05-001: 1 special asset line(s) not auto-committed (Mounts for Dunlending Horsemen [dunhorse]); add them under Special assets if they fight","p02b-home-06-003: 2 special asset line(s) not auto-committed (Mounts for Rivendell Knight analogue (bow, lance, shield) [westknight], Mounts for Rivendell Knight analogue (bow, lance, shield) [westknight]); add them under Special assets if they fight"],"manifestComponents":17}
+FAIL guided reserve-all with cavalry checkbox supplies actual muster evidence Error: current rider/package muster required
+    at ok (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:657:66)
+    at reserve (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:787:2)
+    at Object.apply (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:893:258)
+    at event (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:1293:64)
+    at applyOrder (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:1485:3)
+    at Object.apply (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:1256:98)
+    at order (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:2459:29)
+    at Object.battleOrder (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:2494:12)
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/m4-extra.cjs:16:17
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+PASS explicit emergency garrison formation is included in siege battle and tagged reserves are not {"garrison":24,"exception":"Automatic roster request failed: same source must be in one participating group; merge first (two armies on one side share a troop source; merge them first or use the advanced request)"}
+{"PASS":2,"FAIL":1,"NOT TESTED":0}

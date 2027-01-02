@@ -1,0 +1,150 @@
+{
+  "schema": "EVS-P09-recovered-encounter-matrix-v1",
+  "status": "source-transcription; not engine activation; owner approval pending",
+  "source": {
+    "file": "Autarch-Domains-at-War-Campaigns.pdf",
+    "libraryFileId": "libfile_e572c6e6943c81919fa6777327c90656",
+    "pageInLibrary": 66,
+    "printedPage": 67,
+    "extractedLines": "3988–4068; stance definitions 3175–3207; battle condition 3987",
+    "projectConfirmation": {
+      "file": "Pasted text(8).txt",
+      "libraryFileId": "libfile_1441c26b6a408191aa3a67e343b1a400",
+      "lines": "2861–2907; 3034–3059",
+      "note": "Project notes identify D@W as matrix origin and map encounter classes to systems; no alternative full matrix found."
+    }
+  },
+  "stanceOrder": [
+    "offensive",
+    "defensive",
+    "evasive"
+  ],
+  "indexRule": {
+    "mutual": "A/B arbitrary (symmetric)",
+    "unilateral": "A aware and B unaware; reorder operands before lookup"
+  },
+  "matrix": {
+    "mutualAware": [
+      [
+        "pitched-battle",
+        "pitched-battle",
+        "rearguard-action"
+      ],
+      [
+        "pitched-battle",
+        "no-battle",
+        "no-battle"
+      ],
+      [
+        "rearguard-action",
+        "no-battle",
+        "no-battle"
+      ]
+    ],
+    "mutualUnaware": [
+      [
+        "meeting-engagement",
+        "meeting-engagement",
+        "skirmish"
+      ],
+      [
+        "meeting-engagement",
+        "no-battle",
+        "no-battle"
+      ],
+      [
+        "skirmish",
+        "no-battle",
+        "no-battle"
+      ]
+    ],
+    "unilateralAware": [
+      [
+        "deep-envelopment",
+        "envelopment",
+        "rearguard-envelopment"
+      ],
+      [
+        "ambush",
+        "no-battle",
+        "no-battle"
+      ],
+      [
+        "no-battle",
+        "no-battle",
+        "no-battle"
+      ]
+    ]
+  },
+  "classes": {
+    "no-battle": {
+      "system": null,
+      "participants": "none",
+      "surprised": null
+    },
+    "pitched-battle": {
+      "system": "LB",
+      "participants": "all vs all",
+      "surprised": null
+    },
+    "deep-envelopment": {
+      "system": "LB",
+      "participants": "all vs all",
+      "surprised": "unaware"
+    },
+    "rearguard-action": {
+      "system": "WotR",
+      "participants": "offensive all vs evasive rearguard",
+      "surprised": null
+    },
+    "envelopment": {
+      "system": "WotR",
+      "participants": "all vs all",
+      "surprised": "unaware"
+    },
+    "ambush": {
+      "system": "WotR",
+      "participants": "all vs all",
+      "surprised": "unaware"
+    },
+    "meeting-engagement": {
+      "system": "SBG",
+      "participants": "vanguard vs vanguard",
+      "surprised": null
+    },
+    "rearguard-envelopment": {
+      "system": "SBG",
+      "participants": "aware all vs unaware rearguard",
+      "surprised": "unaware"
+    },
+    "skirmish": {
+      "system": "BC",
+      "participants": "offensive vanguard vs evasive rearguard",
+      "surprised": null,
+      "availability": "optional; integration not approved; no BC generator currently"
+    }
+  },
+  "thresholds": {
+    "source": "Pasted text(8).txt lines 3040–3059; current campaign_commitment.cjs lines 31–50",
+    "LB": {
+      "perSideMinimumWeightedCounters": 3,
+      "levyWeight": 0.5,
+      "otherOrdinaryCounterWeight": 1,
+      "sharedScale": true,
+      "aboveM8": "extrapolated"
+    },
+    "WotR": {
+      "provisionalMaximumPointsPerSide": 10000
+    },
+    "SBG": {
+      "provisionalMaximumPointsPerSide": 1500,
+      "provisionalMaximumModelsPerSide": 100
+    },
+    "BC": {
+      "normalMaximumModelsPerSide": 15,
+      "optional": true
+    },
+    "note": "Table limits are provisional practical presentation limits, not thresholds for the actual physical army or permission to discard troops. Legacy July 750+ WotR points / 4 companies (both sides), lower side <750 SBG or abstract and >3:1 abstract recommendation archived separately; no automatic precedence approved."
+  },
+  "referenceHead": "9fc91e8682a6d89631780ec509bb50db0e05a489"
+}

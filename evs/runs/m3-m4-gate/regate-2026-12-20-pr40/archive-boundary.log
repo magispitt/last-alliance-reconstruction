@@ -1,0 +1,24 @@
+PASS R1 four successive genuine trims, archived reports remain valid and active reports supersede them {"factions":19,"checkpoints":[{"turn":4,"count":544,"lastAbs":7,"reportPairs":242,"check":"alc8651dlhpww"},{"turn":5,"count":1768,"lastAbs":35,"reportPairs":324,"check":"q6igfdd4u638"},{"turn":6,"count":2992,"lastAbs":63,"reportPairs":326,"check":"1uy9ff6152oy7u"},{"turn":7,"count":4522,"lastAbs":98,"reportPairs":326,"check":"fwusik150031a"}],"total":9522,"stale":{"pair":"Blue Mountains Dwarves|g0","abs":0},"superseded":{"observer":"Blue Mountains Dwarves","target":"g1","older":77,"archived":77,"newer":210}}
+PASS R1 superseded report cannot roll back to a genuine older report {"f":"Blue Mountains Dwarves","id":"g1","older":77,"newer":210}
+PASS R1 archived-only report cannot be deleted "g0"
+PASS R1 archived-only report cannot be made current or altered {"target":"g0","abs":210}
+PASS R1 checkpoint rejects independent edit of count "count"
+PASS R1 checkpoint rejects independent edit of digest "digest"
+PASS R1 checkpoint rejects independent edit of levels "levels"
+PASS R1 checkpoint rejects independent edit of lastAbs "lastAbs"
+PASS R1 checkpoint rejects independent edit of reports "reports"
+PASS R1 checkpoint rejects independent edit of check "check"
+PASS R1 checkpoint rejects removed stored report digest and missing checkpoint checksum "deleted check"
+PASS R1 historical digest-less PR38 save loads and continues unchanged {"rows":10,"turn":1}
+FAIL R1 genuine PR39 already-trimmed digest save remains loadable (intermediate development format) Error: Reconnaissance journal checkpoint mismatch
+    at ok (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:1622:30)
+    at Object.validate (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:1668:21)
+    at Object.resume (eval at <anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:4:282), <anonymous>:39:518)
+    at replay (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:9:74)
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/archive-boundary.cjs:51:137
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr40/archive-boundary.cjs:50:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+{"PASS":12,"FAIL":1,"NOT TESTED":0}

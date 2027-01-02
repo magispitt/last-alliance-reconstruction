@@ -1,0 +1,15 @@
+{
+  "version": "v83e",
+  "entries": 42,
+  "bytes": 4086187,
+  "crc32": "ddfbdf65",
+  "sha256": "fb75d52d2d1993f804b47dd9a0b45e24087ff272b5935fdfd5c4f6485e25acdc",
+  "sourceCommit": "49bd979af14872708d4b303517cdbb058a53eee6",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83e-offline.zip 49bd979af14872708d4b303517cdbb058a53eee6",
+  "changes": "Fewer stops in battles and sieges, two dead ends fixed, one tick for battles between unplayed sides (PR 158 and the release PR)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83d save opens and plays on"
+  }
+}

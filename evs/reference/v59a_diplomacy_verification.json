@@ -1,0 +1,38 @@
+{
+  "version": "v59a",
+  "baseline": "70b8a06e572567dcdb8c5f406a0740d423d5ec34",
+  "verifiedCandidate": "0dfa387fa95c963439eb9798ab3c7b54d2902a97",
+  "execution": "V8 exact GitHub candidate source and packaged engine; browser-shaped stub DOM/canvas; actual source-priced opening and synthetic local core scenario",
+  "checks": {
+    "browserPrior": 91,
+    "browserDiplomacy": 19,
+    "browserTotal": 110,
+    "diplomacyCore": 40,
+    "progression": 38,
+    "relief": 4,
+    "total": 192,
+    "passed": true
+  },
+  "profileIDs": 59,
+  "proposalTypes": 11,
+  "participationLevels": 6,
+  "goodwillLevels": 5,
+  "coreEvents": 22,
+  "coreAgreements": 7,
+  "baselineParity": {
+    "opening": true,
+    "route": true,
+    "months": true,
+    "battles": true,
+    "final": true,
+    "relief": true
+  },
+  "mockedCanvasFills": 4622,
+  "limitations": [
+    "Actual browser launch/render/download/performance and independent Node parity not executed",
+    "Full prior suite not rerun; not every treaty permutation tested",
+    "Terms, material-change evidence, participation, defence, tribute and occupation adjudicated by referee; no automatic resource transfer or diplomatic AI",
+    "Existing allied rights unchanged; explicit neutral supply enables manual transfers only",
+    "No raw assets, inventory changes, live orders, CI or main/frozen changes"
+  ]
+}

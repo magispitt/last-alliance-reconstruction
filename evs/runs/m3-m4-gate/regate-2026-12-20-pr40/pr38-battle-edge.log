@@ -1,0 +1,4 @@
+PASS B3 genuine three-way contact refuses even a guided reservation without ruling {"held":true}
+PASS B4 explicit lot pick commits that lot, not interchangeable unselected same-source lot {"selected":"[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]","quantity":4}
+{"PASS":2,"FAIL":0,"NOT TESTED":0}
+exit=0

@@ -1,0 +1,41 @@
+radius_miles,edge_loaded_pack_cap,destination,actor,requirement_t,allocated_t,unmet_t,cost_tgve,ton_miles,scope
+144,uncapped,Blue Mountains Dwarves,Blue Mountains Dwarves,7133.171925,2712.481108,4420.690817,3562.974864,255148.12677,fixed shortest paths; annual comparator not executed commercial contracts
+144,uncapped,Harad,Harad,295481.195161,0,295481.195161,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+144,uncapped,Iron Hills,Longbeard Dwarves,12447.908969,9532.345662,2915.563307,12941.95505,1022882.816245,fixed shortest paths; annual comparator not executed commercial contracts
+144,uncapped,Iron Hills Orcs,Northern Orcs,19154.439,0,19154.439,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+144,uncapped,Khazad-dum,Longbeard Dwarves,12295.92782,1476.164643,10819.763177,2094.59124,185527.979238,fixed shortest paths; annual comparator not executed commercial contracts
+144,uncapped,Lorinand,Lorinand,1945.571408,1401.713916,543.857492,1917.916182,154860.67965,fixed shortest paths; annual comparator not executed commercial contracts
+144,uncapped,Northern Longbeards,Longbeard Dwarves,12439.602682,3623.520062,8816.08262,4867.034207,373054.243634,fixed shortest paths; annual comparator not executed commercial contracts
+144,uncapped,Northern mountain Orcs,Northern Orcs,97854.243642,0,97854.243642,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+288,uncapped,Blue Mountains Dwarves,Blue Mountains Dwarves,7133.171925,7133.171925,0.0,11322.44687,1256782.483571,fixed shortest paths; annual comparator not executed commercial contracts
+288,uncapped,Harad,Harad,295481.195161,0,295481.195161,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+288,uncapped,Iron Hills,Longbeard Dwarves,12447.908969,12447.908969,0.0,17409.739292,1488549.096877,fixed shortest paths; annual comparator not executed commercial contracts
+288,uncapped,Iron Hills Orcs,Northern Orcs,19154.439,0,19154.439,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+288,uncapped,Khazad-dum,Longbeard Dwarves,12295.92782,12095.175826,200.751993,21416.372959,2796359.139872,fixed shortest paths; annual comparator not executed commercial contracts
+288,uncapped,Lorinand,Lorinand,1945.571408,1945.571408,0.0,3092.57906,344102.295512,fixed shortest paths; annual comparator not executed commercial contracts
+288,uncapped,Northern Longbeards,Longbeard Dwarves,12439.602682,9793.900392,2645.70229,15618.577852,1747403.238095,fixed shortest paths; annual comparator not executed commercial contracts
+288,uncapped,Northern mountain Orcs,Northern Orcs,97854.243642,0,97854.243642,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+576,uncapped,Blue Mountains Dwarves,Blue Mountains Dwarves,7133.171925,7133.171925,0.0,11322.44687,1256782.483571,fixed shortest paths; annual comparator not executed commercial contracts
+576,uncapped,Harad,Harad,295481.195161,21716.96878,273764.226381,53928.862724,9663568.183205,fixed shortest paths; annual comparator not executed commercial contracts
+576,uncapped,Iron Hills,Longbeard Dwarves,12447.908969,12447.908969,0.0,17409.739292,1488549.096877,fixed shortest paths; annual comparator not executed commercial contracts
+576,uncapped,Iron Hills Orcs,Northern Orcs,19154.439,0,19154.439,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+576,uncapped,Khazad-dum,Longbeard Dwarves,12295.92782,12295.92782,0.0,22092.845045,2939075.167599,fixed shortest paths; annual comparator not executed commercial contracts
+576,uncapped,Lorinand,Lorinand,1945.571408,1945.571408,0.0,2807.957974,258715.969844,fixed shortest paths; annual comparator not executed commercial contracts
+576,uncapped,Northern Longbeards,Longbeard Dwarves,12439.602682,12439.602682,0.0,21018.959688,2573807.101777,fixed shortest paths; annual comparator not executed commercial contracts
+576,uncapped,Northern mountain Orcs,Northern Orcs,97854.243642,0,97854.243642,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+288,100,Blue Mountains Dwarves,Blue Mountains Dwarves,7133.171925,6068.479348,1064.692577,9672.414718,1081180.610892,fixed shortest paths; annual comparator not executed commercial contracts
+288,100,Harad,Harad,295481.195161,0,295481.195161,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+288,100,Iron Hills,Longbeard Dwarves,12447.908969,6492.346363,5955.562605,8755.448291,678930.578283,fixed shortest paths; annual comparator not executed commercial contracts
+288,100,Iron Hills Orcs,Northern Orcs,19154.439,0,19154.439,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+288,100,Khazad-dum,Longbeard Dwarves,12295.92782,6171.806327,6124.121493,10192.3383,1206159.59196,fixed shortest paths; annual comparator not executed commercial contracts
+288,100,Lorinand,Lorinand,1945.571408,1945.571408,0.0,3362.307133,425020.717438,fixed shortest paths; annual comparator not executed commercial contracts
+288,100,Northern Longbeards,Longbeard Dwarves,12439.602682,6033.291505,6406.311178,8906.245165,861886.098188,fixed shortest paths; annual comparator not executed commercial contracts
+288,100,Northern mountain Orcs,Northern Orcs,97854.243642,0,97854.243642,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+288,250,Blue Mountains Dwarves,Blue Mountains Dwarves,7133.171925,7133.171925,0.0,11322.44687,1256782.483571,fixed shortest paths; annual comparator not executed commercial contracts
+288,250,Harad,Harad,295481.195161,0,295481.195161,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+288,250,Iron Hills,Longbeard Dwarves,12447.908969,12447.908969,0.0,17865.324255,1625224.585784,fixed shortest paths; annual comparator not executed commercial contracts
+288,250,Iron Hills Orcs,Northern Orcs,19154.439,0,19154.439,0,0,fixed shortest paths; annual comparator not executed commercial contracts
+288,250,Khazad-dum,Longbeard Dwarves,12295.92782,9771.806327,2524.121493,16984.291653,2163745.597872,fixed shortest paths; annual comparator not executed commercial contracts
+288,250,Lorinand,Lorinand,1945.571408,1945.571408,0.0,3403.650729,437423.796234,fixed shortest paths; annual comparator not executed commercial contracts
+288,250,Northern Longbeards,Longbeard Dwarves,12439.602682,9633.291505,2806.311178,15397.965255,1729402.125044,fixed shortest paths; annual comparator not executed commercial contracts
+288,250,Northern mountain Orcs,Northern Orcs,97854.243642,0,97854.243642,0,0,fixed shortest paths; annual comparator not executed commercial contracts

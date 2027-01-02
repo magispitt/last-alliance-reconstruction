@@ -1,0 +1,25 @@
+{
+  "version": "v82b",
+  "entries": 30,
+  "bytes": 3560024,
+  "crc32": "b32a97f8",
+  "sha256": "32c4492ad93ee188396924f792dc2c1fa060d1463a5be9645ffe513a80e212e3",
+  "sourceCommit": "e2f207f8937eb37492387fec75d82233b6455191",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82b-offline.zip e2f207f8937eb37492387fec75d82233b6455191",
+  "fixes": "ChatGPT M5 gate a8db059 items 1-4 (PR 54)",
+  "acceptance": {
+    "fullSuite": "73/73 on PR 54",
+    "ci": "17/17 checks incl. browser smoke and budget on PR 54",
+    "offlineChromium": "8/8 on e2f207f: raw compact file reimported in a fresh file:// page, re-export byte-exact, no network",
+    "offlineChecks": [
+      "Extracted offline release boots from disk in real Chromium",
+      "P02F v3 opening with supply trains starts",
+      "Forecast shows an arrival for the Mordor march",
+      "Army reaches Mount Doom through the page's own controls",
+      "Export is a compact save that names its opening and omits the map",
+      "Compact save file reopens in a fresh page and re-exports byte for byte",
+      "No network request left the machine",
+      "No uncaught page errors"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v83o",
+  "entries": 44,
+  "bytes": 4180573,
+  "crc32": "84bfd33e",
+  "sha256": "64fc8c16bd1ecaf5a2cf0112e65fe441296eec86b7dc64074858f607e5936e0e",
+  "sourceCommit": "aecc153e43b27c3123926942de79a1bbb7fc11a0",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83o-offline.zip aecc153e43b27c3123926942de79a1bbb7fc11a0",
+  "changes": "A setup sheet for War of the Ring and Strategy Battle Game with engines and their crews on the table and one figure for soldiers lost (PRs 184 and this one); some armies can leave a siege (PR 180); dated map names (PR 181); suggested diplomacy never asks a people to fight its own side (PR 183)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83n save opens and plays on"
+  }
+}

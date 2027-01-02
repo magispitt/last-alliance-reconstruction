@@ -1,0 +1,5 @@
+"use strict";
+function trials(pilot,f,N=40){let cases=[];for(let policy of ["cautious","aggressive"])for(let sequential of [false,true]){let runs=[];for(let i=1;i<=N;i++){try{let r=pilot.play(f,Math.imul(i,2654435761)>>>0,policy,{sequential});runs.push({seed:i,field:r.outcome.fieldPossession,turns:r.turns,initialFV:r.initialFV,states:r.outcome.sides.map(s=>Object.fromEntries(Object.entries(s.states).map(([k,v])=>[k,v.length]))),elephants:r.outcome.sides[0].exposure.filter(e=>e.id.includes("AEL")),attacks:r.trace.reduce((n,t)=>n+t.attacks,0)})}catch(e){runs.push({seed:i,error:String(e)})}}
+let good=runs.filter(r=>!r.error);cases.push({policy,sequential,field:[0,1,null].map(k=>good.filter(r=>r.field===k).length),meanAttacks:good.reduce((n,r)=>n+r.attacks,0)/good.length,errors:runs.filter(r=>r.error),runs})}return cases}
+if(require.main===module)process.stdout.write(JSON.stringify(trials(require("./historical_pilot.cjs"),require("./historical_elephants.cjs")[0],40),null,2)+"\n");
+module.exports=trials;

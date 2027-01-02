@@ -1,0 +1,31 @@
+[
+  {
+    "name": "full mixed P02F formations: ordinary troops, embedded specialists and paired mounts reconciled with explicit muster evidence",
+    "status": "PASS",
+    "detail": {
+      "totals": {
+        "personnel": 14461,
+        "creature": 781,
+        "hardware": 0
+      },
+      "exceptions": [
+        "p02b-home-05-001: 1 special asset line(s) not auto-committed (Mounts for Dunlending Horsemen [dunhorse]); add them under Special assets if they fight",
+        "p02b-home-06-003: 2 special asset line(s) not auto-committed (Mounts for Rivendell Knight analogue (bow, lance, shield) [westknight], Mounts for Rivendell Knight analogue (bow, lance, shield) [westknight]); add them under Special assets if they fight"
+      ],
+      "manifestComponents": 17
+    }
+  },
+  {
+    "name": "guided reserve-all with cavalry checkbox supplies actual muster evidence",
+    "status": "FAIL",
+    "detail": "current rider/package muster required"
+  },
+  {
+    "name": "explicit emergency garrison formation is included in siege battle and tagged reserves are not",
+    "status": "PASS",
+    "detail": {
+      "garrison": 24,
+      "exception": "Automatic roster request failed: same source must be in one participating group; merge first (two armies on one side share a troop source; merge them first or use the advanced request)"
+    }
+  }
+]

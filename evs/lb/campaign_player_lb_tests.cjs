@@ -1,0 +1,30 @@
+"use strict";
+function tests(req,ledger,files){
+ const C=req("./campaign_player.cjs"),S=req("./strategic_campaign.cjs"),P=req("./tabletop_roster.cjs"),F=req("./battle_fates.cjs"),play=req("./campaign_lb_menu.cjs"),refs=P.references(files);
+ const checks=[],ok=(n,v)=>{if(!v)throw Error(n);checks.push(n)},bad=(n,f)=>{let b=false;try{f()}catch{b=true}ok(n,b)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ let w=C.create(S.create(ledger,{assumption:"Synthetic player LB",factions:["Lindon","Mordor"],roster:{baseline:"ready",assumption:"Artificial readiness"},hexes:[{id:"0,0",q:0,r:0,terrain:"open",owner:"Lindon"},{id:"1,0",q:1,r:0,terrain:"open",owner:"Mordor"}],sites:[{id:"A",hex:"0,0",owner:"Lindon",stock:150000,capacity:200000,production:0,recruitCap:0,fort:0},{id:"B",hex:"1,0",owner:"Mordor",stock:150000,capacity:200000,production:0,recruitCap:0,fort:0}],relations:[{a:"Lindon",b:"Mordor",kind:"hostile"}]})),go=e=>{w=C.order(w,ledger,refs,e)},lot=(f,p,code,place)=>C.lots(w,{place,status:"ready"}).find(l=>l.cohort.faction===f&&l.cohort.profile===p&&l.cohort.code===code&&!l.cohort.roleStockId),select=(g,q,side)=>({lotId:C.lots(w,{place:"group:"+g,status:"ready"})[0].id,quantity:q,side});
+ for(let [f,p,code,site,group,n] of [["Lindon","he","VHI","A","good",1020],["Mordor","orc","AHI","B","evil",2020]]){
+  go({kind:"deploy",site,evidence:"synthetic",moves:[{lotId:lot(f,p,code,"unplaced").id,quantity:n}]});go({kind:"form",site,group,capacity:100000,stock:80000,moves:[{lotId:lot(f,p,code,"site:"+site).id,quantity:n}]})
+ }
+ go({kind:"seal"});go({kind:"march",group:"good",path:["1,0"]});
+ let wr=C.tabletopRequest(w,ledger,"WotR","wotr","1,0",[select("good",8,0),select("evil",8,1)]);w=C.startDraft(C.battleOrder(w,ledger,refs,wr.request,wr.groups,wr.componentGroups).trial,"wotr");
+ let plan=wr.manifest.components.map((c,i)=>({id:"company"+i,items:1,reference:{table:"WotR",line:refs.find(r=>r.system==="WotR"&&r.faction===c.faction&&r.pool===c.profile&&r.size===8).line},members:[{componentId:c.id,quantity:8}]})),apply=(id,a)=>{w=C.draft(w,id,a,refs)};
+ apply("wotr",{kind:"pack",scope:"main",plan});apply("wotr",{kind:"tabletop",scope:"main",event:{fieldPossession:null,fieldStatus:"Unresolved synthetic",reports:plan.map(l=>({lineId:l.id,componentId:l.members[0].componentId,counts:{ready:7,dead:1},evidence:"synthetic"}))}});apply("wotr",{kind:"reserves"});apply("wotr",{kind:"finalize"});w=C.settle(w,ledger,refs,"wotr",{},{});
+ ok("workspace WotR company posting precedes LB",w.state.engagements[0].status==="settled"&&C.lots(w,{place:"group:good",status:"dead"}).some(l=>l.quantity===1));
+ let sel=(g,n,side)=>{let left=n,out=[];for(let l of C.lots(w,{place:"group:"+g,status:"ready"})){let q=Math.min(left,l.quantity);if(q)out.push({lotId:l.id,quantity:q,side});left-=q;if(!left)break}return out},selected=[...sel("good",1000,0),...sel("evil",2000,1)],base=C.ordinaryRequest(w,ledger,"LB","lb","1,0",selected),p=C.ordinaryRequest(w,ledger,"LB","lb","1,0",selected,{config:{startTurn:2,AL:3,units:base.allocation.units.map(u=>({...u,zone:u.side?12:7,facing:u.side?0:2}))}});
+ w=C.startDraft(C.battleOrder(w,ledger,refs,p.request,p.groups,p.componentGroups).trial,"lb");ok("guided LB uses actual counter membership",p.allocation.eligible&&p.manifest.components.length===8);
+ let {M,A,Q}=C.tactical(p.manifest.config),session=M.create(p.manifest.config),orders=["Begin turn","Activate units","Resolve pending attack","Finish turn","Back to campaign"],actions=["attack"],output=[],ui={pick:(title,a)=>{let v=title==="Tactical order"?orders.shift():title==="Add action"?actions.shift():a[0];if(!a.includes(v))throw Error("unexpected choice "+title+" "+v);return v},num:(p,d)=>d,yes:p=>p==="Execute activation"||p==="Add co-located unit",say:x=>output.push(typeof x==="string"?x:JSON.stringify(x))};
+ play(M,Q,A,session,{ended:()=>!orders.length},{aiSides:[],die:()=>4},ui);
+ ok("human LB menu executes command roll, activation and attack",session.journal.some(e=>e.command.kind==="begin")&&session.journal.some(e=>e.command.kind==="activate")&&session.journal.some(e=>e.command.kind==="attack")&&!output.some(x=>x.startsWith("Rejected")));
+ apply("lb",{kind:"transcript",document:M.exportSession(session)});ok("partial LB tactical journal retained in workspace",w.drafts[0].transcript.journal.length>=3&&!w.drafts[0].transcript.finalState.ended);
+ ok("mid-LB save/replay reconstructs tactical position",eq(C.replay(ledger,refs,w),w));
+ bad("altered tactical transcript rejected",()=>{let d=JSON.parse(JSON.stringify(w.drafts[0].transcript));d.finalState.turn++;C.draft(w,"lb",{kind:"transcript",document:d},refs)});
+ let resumed=M.replay(w.drafts[0].transcript);Q.auto(resumed,{aiSides:[0,1],die:A.dice(4321)});
+ apply("lb",{kind:"transcript",document:M.exportSession(resumed)});bad("no estimated casualties without explicit approval",()=>C.draft(w,"lb",{kind:"LB",event:{estimatePolicy:F.policy("medium")}},refs));
+ apply("lb",{kind:"LB",event:{estimatePolicy:F.policy("medium"),acceptEstimatedFates:true}});apply("lb",{kind:"reserves"});apply("lb",{kind:"finalize"});w=C.settle(w,ledger,refs,"lb",{},{});
+ ok("native AI continuation and explicitly accepted LB settlement persist",w.state.engagements.every(x=>x.status==="settled")&&w.drafts.length===0&&C.lots(w,{place:"group:good",status:"dead"}).reduce((n,l)=>n+l.quantity,0)>=1);
+ ok("combined WotR and LB player workspace exact replay",eq(C.replay(ledger,refs,w),w));
+ return {checks,example:{manualActions:session.journal.length,fullActions:resumed.journal.length,engagements:w.state.engagements}};
+}
+module.exports=tests;
+if(require.main===module){const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../reference"),read=n=>fs.readFileSync(path.join(root,n),"utf8");process.stdout.write(JSON.stringify(tests(require,JSON.parse(read("v47a_lb_reconstruction.json")),{SBG:read("v46b_sbg_points_by_model.csv"),WotR:read("v46a_wotr_points_by_profile.csv"),SBGIndependent:read("v46b_sbg_independent_points.csv"),WotRIndependent:read("v46a_wotr_independent_points.csv")}),null,2)+"\n")}

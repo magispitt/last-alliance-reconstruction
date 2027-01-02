@@ -1,0 +1,62 @@
+{
+  "status": "787 representative checks passed in constituent JS batches; no local Node or CI run asserted",
+  "priorRerun": 709,
+  "strategy": 63,
+  "strategicBattles": 4,
+  "mapCLI": 11,
+  "total": 787,
+  "cannaeInterimVP": [
+    59,
+    44
+  ],
+  "map": {
+    "cells": 20616,
+    "counts": {
+      "water": 3948,
+      "mountain": 1863,
+      "review": 218,
+      "open": 10248,
+      "forest": 1467,
+      "hills": 885,
+      "wetland": 105,
+      "tundra": 1643,
+      "desolation": 239
+    },
+    "diagnosticRoute": {
+      "from": "80,-27",
+      "to": "120,0",
+      "edges": 69,
+      "cost": 165,
+      "nominalMiles": 828
+    }
+  },
+  "syntheticCampaign": {
+    "turns": 2,
+    "day": 60,
+    "foodInitial": 46000,
+    "produced": 11000,
+    "consumed": 11970,
+    "remaining": 45030,
+    "siegeMonths": 1,
+    "fortOwner": "Lindon",
+    "inactiveDefenderStock": 20
+  },
+  "syntheticMultiSystem": {
+    "WotRThenLB": true,
+    "goodDead": 131,
+    "evilDead": 31,
+    "goodReady": 19,
+    "evilReady": 519
+  },
+  "sourceBlobs": {
+    "ledger": "86fe28c0704e5ade96d6d24785cf32ae1676ad32",
+    "terrainScreen": "c577341068e8f1fc84e35f18e56733d90cb8a68a",
+    "strategy": "9789d2400d8692d0e67aa9c5a8c297a6c0a91d15",
+    "strategyTests": "587618499850c2b0cc2ec5196777cc3fbad6b6fb",
+    "strategicBattleTests": "4ad1c777c24b19cb78f9874a5528154e5795ad4b",
+    "mapCliTests": "da419b70875ca2123562841e496f7ab90c20260b",
+    "cli": "79b4a18e92d5574e3c3162f0f587b694446384f5",
+    "unifiedRoster": "c1249f09f32b4bfec994b3ab5e087fc509a94b41"
+  },
+  "limitations": "Configurable provisional land logistics, finite existing reserves only, no actual historical ownership/deployment, naval transport, seasonal/civilian economy, independent wagon capacity, detailed siege assault, or polished interface. TA raster registration candidate, source historical inventories unchanged. File workflow dispatch tested with injected IO, not actual OS writes."
+}

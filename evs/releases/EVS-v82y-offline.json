@@ -1,0 +1,15 @@
+{
+  "version": "v82y",
+  "entries": 40,
+  "bytes": 3944115,
+  "crc32": "f0d69c2e",
+  "sha256": "742ab52b8d148e96231631a7ece87b83d9c37e711fe5e3ee6fb9ba672dc49ad1",
+  "sourceCommit": "1194bd353eefcbfeefca62f23cb7786eb444d536",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82y-offline.zip 1194bd353eefcbfeefca62f23cb7786eb444d536",
+  "changes": "Peoples with no town left and cornered armies (PR 131); cornered armies with wounded slip away after a battle, and the report tells it in plain words",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82x save opens and plays on"
+  }
+}

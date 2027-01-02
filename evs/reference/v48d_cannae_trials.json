@@ -1,0 +1,4823 @@
+{
+  "status": "Same corrected engine, matched seeds, batch vs sequential heuristic; not historical calibration.",
+  "N": 40,
+  "results": [
+    {
+      "scenario": "Cannae",
+      "policy": "cautious",
+      "cases": [
+        {
+          "sequential": false,
+          "field": [
+            1,
+            14,
+            25
+          ],
+          "meanAttacks": 156.55,
+          "errors": [],
+          "runs": [
+            {
+              "seed": 1,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 149,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 10,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 5,
+                  "spent": 13,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 2,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 134,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 10,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 6,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 3,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 150,
+              "hits": 41,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 8,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 4,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 4,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 167,
+              "hits": 44,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 7,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 5,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 133,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 8,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 9,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 6,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 163,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 7,
+                  "spent": 5,
+                  "withdrawn": 1,
+                  "routed": 1,
+                  "shattered": 4
+                },
+                {
+                  "fresh": 3,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 7,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 160,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 3,
+                  "withdrawn": 1,
+                  "routed": 6,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 7,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 8,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 142,
+              "hits": 45,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 3,
+                  "withdrawn": 1,
+                  "routed": 6,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 4,
+                  "spent": 3,
+                  "withdrawn": 1,
+                  "routed": 4,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 9,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 182,
+              "hits": 40,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 5,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 4,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 10,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 140,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 6,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 7,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 11,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 133,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 5,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 6,
+                  "spent": 2,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 7
+                }
+              ]
+            },
+            {
+              "seed": 12,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 167,
+              "hits": 36,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 12,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 7,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 13,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 153,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 10,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 11,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 14,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 162,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 7,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 15,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 172,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 7,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 16,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 134,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 10,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 7,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 17,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 185,
+              "hits": 42,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 9,
+                  "withdrawn": 1,
+                  "routed": 1,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 2,
+                  "spent": 14,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 18,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 165,
+              "hits": 41,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 7,
+                  "withdrawn": 1,
+                  "routed": 0,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 4,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 19,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 164,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 8,
+                  "withdrawn": 2,
+                  "routed": 3,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 10,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 20,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 17,
+              "attacks": 153,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 6,
+                  "spent": 2,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 10,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 21,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 156,
+              "hits": 42,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 3,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 22,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 186,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 4,
+                  "spent": 6,
+                  "withdrawn": 2,
+                  "routed": 4,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 23,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 126,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 10,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 8,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 24,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 158,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 5,
+                  "spent": 7,
+                  "withdrawn": 1,
+                  "routed": 1,
+                  "shattered": 4
+                },
+                {
+                  "fresh": 3,
+                  "spent": 4,
+                  "withdrawn": 4,
+                  "routed": 2,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 25,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 146,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 7,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 8,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 26,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 165,
+              "hits": 45,
+              "states": [
+                {
+                  "fresh": 1,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 3,
+                  "spent": 4,
+                  "withdrawn": 1,
+                  "routed": 4,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 27,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 146,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 6,
+                  "withdrawn": 2,
+                  "routed": 5,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 6,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 28,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 170,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 5,
+                  "routed": 3,
+                  "shattered": 10
+                },
+                {
+                  "fresh": 5,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 29,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 154,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 9,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 9,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 30,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 165,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 6,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 4,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 31,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 141,
+              "hits": 36,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 11,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 9,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 32,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 151,
+              "hits": 43,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 7,
+                  "spent": 5,
+                  "withdrawn": 1,
+                  "routed": 0,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 33,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 176,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 6,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 5,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 34,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 157,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 8,
+                  "withdrawn": 1,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 8,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 35,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 173,
+              "hits": 28,
+              "states": [
+                {
+                  "fresh": 6,
+                  "spent": 6,
+                  "withdrawn": 1,
+                  "routed": 0,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 8,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 36,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 167,
+              "hits": 40,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 4,
+                  "spent": 6,
+                  "withdrawn": 1,
+                  "routed": 2,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 37,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 151,
+              "hits": 40,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 8,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 9,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 38,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 165,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 8,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 39,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 175,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 5,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 0,
+                  "spent": 17,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 40,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 12,
+              "attacks": 126,
+              "hits": 25,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 8,
+                  "routed": 4,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 9,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequential": true,
+          "field": [
+            1,
+            12,
+            27
+          ],
+          "meanAttacks": 158.575,
+          "errors": [],
+          "runs": [
+            {
+              "seed": 1,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 182,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 5,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 5,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 2,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 150,
+              "hits": 41,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 11,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 5,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 3,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 161,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 4,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 5,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 4,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 144,
+              "hits": 36,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 9,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 10,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 5,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 166,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 6,
+                  "withdrawn": 1,
+                  "routed": 1,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 8,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 6,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 11,
+              "attacks": 114,
+              "hits": 29,
+              "states": [
+                {
+                  "fresh": 8,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 1
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 7,
+                  "routed": 4,
+                  "shattered": 7
+                }
+              ]
+            },
+            {
+              "seed": 7,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 170,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 10,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 10,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 8,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 140,
+              "hits": 43,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 9,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 6,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 9,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 145,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 6,
+                  "shattered": 10
+                },
+                {
+                  "fresh": 9,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 10,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 141,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 9,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 8,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 11,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 12,
+              "attacks": 130,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 4,
+                  "routed": 9,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 7,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 12,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 182,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 11,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 9,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 13,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 201,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 4,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 9,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 14,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 166,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 8,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 6,
+                  "spent": 4,
+                  "withdrawn": 1,
+                  "routed": 3,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 15,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 172,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 6,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 6,
+                  "spent": 5,
+                  "withdrawn": 1,
+                  "routed": 2,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 16,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 137,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 8,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 5,
+                  "spent": 2,
+                  "withdrawn": 2,
+                  "routed": 2,
+                  "shattered": 7
+                }
+              ]
+            },
+            {
+              "seed": 17,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 176,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 1,
+                  "spent": 5,
+                  "withdrawn": 1,
+                  "routed": 5,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 9,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 18,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 147,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 8,
+                  "withdrawn": 1,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 3,
+                  "spent": 1,
+                  "withdrawn": 4,
+                  "routed": 6,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 19,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 154,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 4,
+                  "routed": 5,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 8,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 20,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 147,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 6,
+                  "withdrawn": 1,
+                  "routed": 5,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 8,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 21,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 149,
+              "hits": 36,
+              "states": [
+                {
+                  "fresh": 6,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 3,
+                  "spent": 3,
+                  "withdrawn": 2,
+                  "routed": 4,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 22,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 169,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 4,
+                  "spent": 3,
+                  "withdrawn": 2,
+                  "routed": 4,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 23,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 130,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 10,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 8,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 24,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 161,
+              "hits": 28,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 6,
+                  "routed": 6,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 10,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 25,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 177,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 2,
+                  "withdrawn": 0,
+                  "routed": 5,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 8,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 26,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 169,
+              "hits": 43,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 7,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 27,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 162,
+              "hits": 42,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 5,
+                  "spent": 3,
+                  "withdrawn": 0,
+                  "routed": 4,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 28,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 156,
+              "hits": 30,
+              "states": [
+                {
+                  "fresh": 1,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 6,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 11,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 29,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 159,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 9,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 8,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 30,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 156,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 4,
+                  "withdrawn": 2,
+                  "routed": 4,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 8,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 31,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 146,
+              "hits": 42,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 4,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 7,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 32,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 152,
+              "hits": 40,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 6,
+                  "spent": 5,
+                  "withdrawn": 1,
+                  "routed": 1,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 33,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 177,
+              "hits": 41,
+              "states": [
+                {
+                  "fresh": 1,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 3,
+                  "spent": 13,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 34,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 148,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 1,
+                  "spent": 5,
+                  "withdrawn": 1,
+                  "routed": 5,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 10,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 35,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 173,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 1,
+                  "spent": 9,
+                  "withdrawn": 1,
+                  "routed": 1,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 10,
+                  "spent": 3,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 36,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 147,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 1,
+                  "withdrawn": 1,
+                  "routed": 6,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 8,
+                  "spent": 5,
+                  "withdrawn": 1,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 37,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 159,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 6,
+                  "withdrawn": 1,
+                  "routed": 3,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 8,
+                  "spent": 2,
+                  "withdrawn": 1,
+                  "routed": 3,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 38,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 185,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 8,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 39,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 151,
+              "hits": 42,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 4,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 40,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 192,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 7,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "Cannae",
+      "policy": "aggressive",
+      "cases": [
+        {
+          "sequential": false,
+          "field": [
+            6,
+            25,
+            9
+          ],
+          "meanAttacks": 72.3,
+          "errors": [],
+          "runs": [
+            {
+              "seed": 1,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 10,
+              "attacks": 56,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 7,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 5,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 2,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 12,
+              "attacks": 43,
+              "hits": 29,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 5,
+                  "shattered": 10
+                },
+                {
+                  "fresh": 5,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 3,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 79,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 8,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 1,
+                  "spent": 13,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 4,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 69,
+              "hits": 36,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 8,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 4,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 5,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 95,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 8,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 3,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 6,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 12,
+              "attacks": 49,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 9,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 5,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 7,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 93,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 1,
+                  "spent": 2,
+                  "withdrawn": 2,
+                  "routed": 4,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 2,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 7,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 8,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 80,
+              "hits": 46,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 4,
+                  "shattered": 12
+                },
+                {
+                  "fresh": 1,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 9,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 12,
+              "attacks": 54,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 7,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 5,
+                  "spent": 7,
+                  "withdrawn": 1,
+                  "routed": 4,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 10,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 12,
+              "attacks": 47,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 4,
+                  "routed": 5,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 9,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 11,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 64,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 10,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 7,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 12,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 84,
+              "hits": 29,
+              "states": [
+                {
+                  "fresh": 5,
+                  "spent": 7,
+                  "withdrawn": 1,
+                  "routed": 0,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 4,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 7,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 13,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 86,
+              "hits": 29,
+              "states": [
+                {
+                  "fresh": 5,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 2
+                },
+                {
+                  "fresh": 1,
+                  "spent": 3,
+                  "withdrawn": 1,
+                  "routed": 8,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 14,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 77,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 7,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 4,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 15,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 91,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 5,
+                  "withdrawn": 1,
+                  "routed": 2,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 5,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 16,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 70,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 9,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 5,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 17,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 17,
+              "attacks": 73,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 4,
+                  "routed": 8,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 18,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 12,
+              "attacks": 64,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 10,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 6,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 19,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 75,
+              "hits": 41,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 9,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 5,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 20,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 11,
+              "attacks": 63,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 8,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 2
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 7,
+                  "shattered": 9
+                }
+              ]
+            },
+            {
+              "seed": 21,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 9,
+              "attacks": 37,
+              "hits": 22,
+              "states": [
+                {
+                  "fresh": 7,
+                  "spent": 8,
+                  "withdrawn": 1,
+                  "routed": 0,
+                  "shattered": 2
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 6,
+                  "routed": 7,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 22,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 88,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 9,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 1,
+                  "spent": 15,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 23,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 7,
+              "attacks": 21,
+              "hits": 18,
+              "states": [
+                {
+                  "fresh": 12,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 7,
+                  "routed": 8,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 24,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 94,
+              "hits": 27,
+              "states": [
+                {
+                  "fresh": 8,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 6,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 25,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 111,
+              "hits": 43,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 8,
+                  "withdrawn": 1,
+                  "routed": 2,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 5,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 26,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 12,
+              "attacks": 48,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 8,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 5,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 27,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 76,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 10,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 7,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 28,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 10,
+              "attacks": 53,
+              "hits": 31,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 10,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 7,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 29,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 100,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 7,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 30,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 10,
+              "attacks": 58,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 5,
+                  "shattered": 11
+                },
+                {
+                  "fresh": 5,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 31,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 71,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 8,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 5,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 32,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 81,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 7,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 3,
+                  "spent": 13,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 33,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 63,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 6,
+                  "shattered": 10
+                },
+                {
+                  "fresh": 4,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 34,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 91,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 10,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 3,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 35,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 77,
+              "hits": 39,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 7,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 6,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 36,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 86,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 7,
+                  "shattered": 11
+                },
+                {
+                  "fresh": 3,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 37,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 15,
+              "attacks": 74,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 1,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 4,
+                  "routed": 8,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 38,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 17,
+              "attacks": 82,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 13,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 5,
+                  "routed": 8,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 39,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 85,
+              "hits": 42,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 4,
+                  "withdrawn": 1,
+                  "routed": 3,
+                  "shattered": 10
+                },
+                {
+                  "fresh": 2,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 6,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 40,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 84,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 3,
+                  "spent": 2,
+                  "withdrawn": 0,
+                  "routed": 10,
+                  "shattered": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequential": true,
+          "field": [
+            9,
+            21,
+            10
+          ],
+          "meanAttacks": 75.775,
+          "errors": [],
+          "runs": [
+            {
+              "seed": 1,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 80,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 5,
+                  "withdrawn": 1,
+                  "routed": 2,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 2,
+                  "spent": 2,
+                  "withdrawn": 4,
+                  "routed": 5,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 2,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 66,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 6,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 5,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 3,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 13,
+              "attacks": 77,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 6,
+                  "withdrawn": 1,
+                  "routed": 2,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 5,
+                  "routed": 9,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 4,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 85,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 10,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 4,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 5,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 88,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 10,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 3,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 6,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 12,
+              "attacks": 56,
+              "hits": 31,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 8,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 7,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 7,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 70,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 5,
+                  "routed": 5,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 4,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 6,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 8,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 70,
+              "hits": 40,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 7,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 3,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 9,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 92,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 3,
+                  "withdrawn": 0,
+                  "routed": 9,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 5,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 10,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 54,
+              "hits": 36,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 4,
+                  "routed": 4,
+                  "shattered": 10
+                },
+                {
+                  "fresh": 7,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 11,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 76,
+              "hits": 38,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 6,
+                  "shattered": 10
+                },
+                {
+                  "fresh": 8,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 12,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 15,
+              "attacks": 90,
+              "hits": 40,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 9,
+                  "withdrawn": 1,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 8,
+                  "shattered": 8
+                }
+              ]
+            },
+            {
+              "seed": 13,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 87,
+              "hits": 28,
+              "states": [
+                {
+                  "fresh": 5,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 2
+                },
+                {
+                  "fresh": 1,
+                  "spent": 3,
+                  "withdrawn": 1,
+                  "routed": 8,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 14,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 71,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 7,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 6,
+                  "spent": 10,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 15,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 101,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 3,
+                  "withdrawn": 1,
+                  "routed": 6,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 5,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 1
+                }
+              ]
+            },
+            {
+              "seed": 16,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 71,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 6,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 6,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 17,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 95,
+              "hits": 42,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 10,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 3,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 18,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 8,
+              "attacks": 46,
+              "hits": 28,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 10,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 8,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 19,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 11,
+              "attacks": 50,
+              "hits": 31,
+              "states": [
+                {
+                  "fresh": 6,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 4,
+                  "routed": 8,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 20,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 9,
+              "attacks": 52,
+              "hits": 29,
+              "states": [
+                {
+                  "fresh": 10,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 2
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 10,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 21,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 9,
+              "attacks": 37,
+              "hits": 22,
+              "states": [
+                {
+                  "fresh": 7,
+                  "spent": 8,
+                  "withdrawn": 1,
+                  "routed": 0,
+                  "shattered": 2
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 6,
+                  "routed": 7,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 22,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 88,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 8,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 3,
+                  "spent": 15,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 23,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 7,
+              "attacks": 21,
+              "hits": 18,
+              "states": [
+                {
+                  "fresh": 12,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 7,
+                  "routed": 8,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 24,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 94,
+              "hits": 28,
+              "states": [
+                {
+                  "fresh": 7,
+                  "spent": 5,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 5,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 25,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 104,
+              "hits": 37,
+              "states": [
+                {
+                  "fresh": 1,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 3,
+                  "shattered": 5
+                },
+                {
+                  "fresh": 3,
+                  "spent": 4,
+                  "withdrawn": 1,
+                  "routed": 5,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 26,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 65,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 8,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 6,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 27,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 95,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 8,
+                  "shattered": 7
+                },
+                {
+                  "fresh": 5,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 28,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 74,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 2,
+                  "routed": 8,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 8,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 29,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 106,
+              "hits": 40,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 9,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 1,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 30,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 91,
+              "hits": 44,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 4,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 10
+                },
+                {
+                  "fresh": 2,
+                  "spent": 5,
+                  "withdrawn": 2,
+                  "routed": 5,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 31,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 76,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 1,
+                  "routed": 9,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 6,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 32,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 91,
+              "hits": 35,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 6,
+                  "withdrawn": 3,
+                  "routed": 1,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 5,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 33,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 15,
+              "attacks": 63,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 8,
+                  "withdrawn": 0,
+                  "routed": 2,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 4,
+                  "routed": 7,
+                  "shattered": 7
+                }
+              ]
+            },
+            {
+              "seed": 34,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 75,
+              "hits": 32,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 3,
+                  "routed": 7,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 3,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 3
+                }
+              ]
+            },
+            {
+              "seed": 35,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 11,
+              "attacks": 58,
+              "hits": 30,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 7,
+                  "withdrawn": 1,
+                  "routed": 0,
+                  "shattered": 6
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 8,
+                  "routed": 6,
+                  "shattered": 4
+                }
+              ]
+            },
+            {
+              "seed": 36,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 16,
+              "attacks": 94,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 10,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 7,
+                  "spent": 9,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 2
+                }
+              ]
+            },
+            {
+              "seed": 37,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 95,
+              "hits": 43,
+              "states": [
+                {
+                  "fresh": 2,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 10
+                },
+                {
+                  "fresh": 4,
+                  "spent": 7,
+                  "withdrawn": 0,
+                  "routed": 1,
+                  "shattered": 6
+                }
+              ]
+            },
+            {
+              "seed": 38,
+              "field": 0,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 17,
+              "attacks": 81,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 4,
+                  "spent": 11,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 3
+                },
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 6,
+                  "routed": 7,
+                  "shattered": 5
+                }
+              ]
+            },
+            {
+              "seed": 39,
+              "field": 1,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 14,
+              "attacks": 62,
+              "hits": 34,
+              "states": [
+                {
+                  "fresh": 0,
+                  "spent": 0,
+                  "withdrawn": 0,
+                  "routed": 10,
+                  "shattered": 8
+                },
+                {
+                  "fresh": 6,
+                  "spent": 12,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 0
+                }
+              ]
+            },
+            {
+              "seed": 40,
+              "field": null,
+              "initialFV": [
+                70,
+                84
+              ],
+              "turns": 18,
+              "attacks": 84,
+              "hits": 33,
+              "states": [
+                {
+                  "fresh": 3,
+                  "spent": 6,
+                  "withdrawn": 0,
+                  "routed": 0,
+                  "shattered": 9
+                },
+                {
+                  "fresh": 2,
+                  "spent": 2,
+                  "withdrawn": 1,
+                  "routed": 10,
+                  "shattered": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "policy": "cautious",
+      "cases": [
+        {
+          "sequential": false,
+          "field": [
+            1,
+            14,
+            25
+          ],
+          "meanAttacks": 156.55
+        },
+        {
+          "sequential": true,
+          "field": [
+            1,
+            12,
+            27
+          ],
+          "meanAttacks": 158.575
+        }
+      ]
+    },
+    {
+      "policy": "aggressive",
+      "cases": [
+        {
+          "sequential": false,
+          "field": [
+            6,
+            25,
+            9
+          ],
+          "meanAttacks": 72.3
+        },
+        {
+          "sequential": true,
+          "field": [
+            9,
+            21,
+            10
+          ],
+          "meanAttacks": 75.775
+        }
+      ]
+    }
+  ],
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "cd860f6ce9811981b8d592597325eab7c079f989",
+    "campaign_outcome.cjs": "af0864861b59f8253e44fdae1ba5dc0433b6ae56",
+    "historical_pilot.cjs": "c07d4718018e61e535d85c3751658a3be84858dc",
+    "cannae_source_replay.cjs": "4432ff84d2a86b8e3b57f739bd6892c56a4cf31e",
+    "sequential_historical_trials.cjs": "f9eb403576853730f24000f899218db38fee20e0"
+  },
+  "fixture": {
+    "name": "Cannae",
+    "M": 8,
+    "AL": 3,
+    "zoneWidth": 800,
+    "expected": [
+      70,
+      84
+    ],
+    "historicalWinner": 1,
+    "source": "Lost Battles pp77–83, figures 3–4 and 33; opening source replay deployed all 36 counters, with historical map orientation, general guard assignments and lead selections explicitly reconstructed. Terrain includes river flank and Punic rear hill; camps outside board.",
+    "config": {
+      "startTurn": 2,
+      "order": [
+        0,
+        1
+      ],
+      "AL": 3,
+      "keyZones": [
+        7,
+        12
+      ],
+      "campZones": [
+        null,
+        null
+      ],
+      "terrain": {
+        "0": [
+          "river"
+        ],
+        "5": [
+          "river"
+        ],
+        "10": [
+          "river"
+        ],
+        "15": [
+          "river"
+        ],
+        "19": [
+          "hill"
+        ]
+      },
+      "units": [
+        {
+          "id": "R-leg-1",
+          "side": 0,
+          "code": "ALE",
+          "zone": 1,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-2",
+          "side": 0,
+          "code": "ALE",
+          "zone": 1,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-3",
+          "side": 0,
+          "code": "ALE",
+          "zone": 1,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-4",
+          "side": 0,
+          "code": "ALE",
+          "zone": 2,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-5",
+          "side": 0,
+          "code": "ALE",
+          "zone": 2,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-6",
+          "side": 0,
+          "code": "ALE",
+          "zone": 2,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-7",
+          "side": 0,
+          "code": "ALE",
+          "zone": 2,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-8",
+          "side": 0,
+          "code": "ALE",
+          "zone": 2,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-9",
+          "side": 0,
+          "code": "ALE",
+          "zone": 2,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-10",
+          "side": 0,
+          "code": "ALE",
+          "zone": 3,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-11",
+          "side": 0,
+          "code": "ALE",
+          "zone": 3,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-leg-12",
+          "side": 0,
+          "code": "ALE",
+          "zone": 3,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-sk-1",
+          "side": 0,
+          "code": "ALI",
+          "zone": 7,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-lev-1",
+          "side": 0,
+          "code": "LLI",
+          "zone": 6,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-lev-2",
+          "side": 0,
+          "code": "LLI",
+          "zone": 8,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-horse-1",
+          "side": 0,
+          "code": "AHC",
+          "zone": 5,
+          "facing": 2,
+          "status": "fresh"
+        },
+        {
+          "id": "R-horse-2",
+          "side": 0,
+          "code": "AHC",
+          "zone": 4,
+          "facing": 1,
+          "status": "fresh"
+        },
+        {
+          "id": "R-horse-3",
+          "side": 0,
+          "code": "AHC",
+          "zone": 4,
+          "facing": 1,
+          "status": "fresh"
+        },
+        {
+          "id": "C-vhi-1",
+          "side": 1,
+          "code": "VHI",
+          "zone": 16,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-vhi-2",
+          "side": 1,
+          "code": "VHI",
+          "zone": 16,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-vhi-3",
+          "side": 1,
+          "code": "VHI",
+          "zone": 18,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-vhi-4",
+          "side": 1,
+          "code": "VHI",
+          "zone": 18,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-hi-1",
+          "side": 1,
+          "code": "AHI",
+          "zone": 12,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-hi-2",
+          "side": 1,
+          "code": "AHI",
+          "zone": 16,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-hi-3",
+          "side": 1,
+          "code": "AHI",
+          "zone": 16,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-hi-4",
+          "side": 1,
+          "code": "AHI",
+          "zone": 17,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-hi-5",
+          "side": 1,
+          "code": "AHI",
+          "zone": 17,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-hi-6",
+          "side": 1,
+          "code": "AHI",
+          "zone": 18,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-li-1",
+          "side": 1,
+          "code": "ALI",
+          "zone": 12,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-li-2",
+          "side": 1,
+          "code": "ALI",
+          "zone": 18,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-vhc-1",
+          "side": 1,
+          "code": "VHC",
+          "zone": 10,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-vhc-2",
+          "side": 1,
+          "code": "VHC",
+          "zone": 10,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-hc-1",
+          "side": 1,
+          "code": "AHC",
+          "zone": 10,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-hc-2",
+          "side": 1,
+          "code": "AHC",
+          "zone": 15,
+          "facing": 3,
+          "status": "fresh"
+        },
+        {
+          "id": "C-lc-1",
+          "side": 1,
+          "code": "ALC",
+          "zone": 14,
+          "facing": 0,
+          "status": "fresh"
+        },
+        {
+          "id": "C-lc-2",
+          "side": 1,
+          "code": "ALC",
+          "zone": 14,
+          "facing": 0,
+          "status": "fresh"
+        }
+      ],
+      "generals": [
+        {
+          "id": "Paullus",
+          "side": 0,
+          "code": "UC",
+          "zone": 1
+        },
+        {
+          "id": "Varro",
+          "side": 0,
+          "code": "UL",
+          "guardId": "R-horse-2"
+        },
+        {
+          "id": "Hannibal",
+          "side": 1,
+          "code": "BC",
+          "zone": 17
+        },
+        {
+          "id": "Hasdrubal",
+          "side": 1,
+          "code": "AL",
+          "guardId": "C-vhc-1"
+        }
+      ],
+      "initialLeads": {
+        "1": "R-leg-1",
+        "2": "R-leg-4",
+        "3": "R-leg-10",
+        "4": "R-horse-2",
+        "5": "R-horse-1",
+        "6": "R-lev-1",
+        "7": "R-sk-1",
+        "8": "R-lev-2",
+        "10": "C-hc-1",
+        "12": "C-li-1",
+        "14": "C-lc-1",
+        "15": "C-hc-2",
+        "16": "C-vhi-1",
+        "17": "C-hi-4",
+        "18": "C-vhi-3"
+      }
+    },
+    "figure": 33,
+    "sourcePage": 183
+  }
+}

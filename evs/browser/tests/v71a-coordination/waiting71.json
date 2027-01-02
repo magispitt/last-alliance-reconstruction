@@ -1,0 +1,52 @@
+[
+  {
+    "turn": 1,
+    "forces": 150423,
+    "world": 185475,
+    "commands": 35,
+    "marches": 0,
+    "groups": 66,
+    "risk": [],
+    "seconds": 1.704
+  },
+  {
+    "turn": 2,
+    "forces": 150423,
+    "world": 185475,
+    "commands": 58,
+    "marches": 0,
+    "groups": 66,
+    "risk": [],
+    "seconds": 1.72
+  },
+  {
+    "turn": 3,
+    "forces": 150423,
+    "world": 185475,
+    "commands": 58,
+    "marches": 0,
+    "groups": 66,
+    "risk": [],
+    "seconds": 1.758
+  },
+  {
+    "turn": 4,
+    "forces": 150423,
+    "world": 185475,
+    "commands": 58,
+    "marches": 0,
+    "groups": 66,
+    "risk": [],
+    "seconds": 1.592
+  },
+  {
+    "turn": 5,
+    "forces": 150423,
+    "world": 185475,
+    "commands": 58,
+    "marches": 0,
+    "groups": 66,
+    "risk": [],
+    "seconds": 1.603
+  }
+]

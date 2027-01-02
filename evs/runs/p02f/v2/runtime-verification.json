@@ -1,0 +1,59 @@
+{
+  "genesis": "PASS",
+  "oldReplay": "PASS",
+  "openingSha256": "bb0c6f7b6184f3d8207b5687feb1056d99fd544c3add6b65204d8251c3dee9ac",
+  "idle": [
+    {
+      "month": 1,
+      "groups": 0,
+      "deficitSP": 0
+    },
+    {
+      "month": 2,
+      "groups": 0,
+      "deficitSP": 0
+    },
+    {
+      "month": 3,
+      "groups": 0,
+      "deficitSP": 0
+    },
+    {
+      "month": 4,
+      "groups": 0,
+      "deficitSP": 0
+    },
+    {
+      "month": 5,
+      "groups": 0,
+      "deficitSP": 0
+    },
+    {
+      "month": 6,
+      "groups": 0,
+      "deficitSP": 0
+    }
+  ],
+  "paired": {
+    "requests": 162,
+    "alreadyAtTarget": 8,
+    "pairs": 154,
+    "timed": 116,
+    "instant": 131,
+    "passage": 20,
+    "selfBuildStarves": 18,
+    "otherFailures": 0,
+    "splitRepresentatives": 6
+  },
+  "supplement": {
+    "requests": 6,
+    "alreadyAtTarget": 1,
+    "pairs": 5,
+    "timed": 5,
+    "instant": 5,
+    "passage": 0,
+    "selfBuildStarves": 0,
+    "otherFailures": 0,
+    "splitRepresentatives": 6
+  }
+}

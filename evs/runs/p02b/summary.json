@@ -1,0 +1,49 @@
+{
+  "factions": 30,
+  "formations": 139,
+  "sourceLots": 1865,
+  "sourceCohorts": 1211,
+  "referencePersonnel": 1042000,
+  "activePersonnel": 1041952,
+  "mobilePersonnel": 1039604,
+  "activeHomeSupport": 2348,
+  "activeCreatures": 120329,
+  "mobileCreatures": 120305,
+  "activeHomeCreatures": 24,
+  "pairedMounts": 119675,
+  "activeHardware": 449,
+  "heldChariots": 1174,
+  "minimumDraftMissing": 2348,
+  "dailySP": 1282610,
+  "monthlySP": 38478300,
+  "allocation": 168719984,
+  "mobileCarry60dSP": 76812840,
+  "largestPhysicalSlots": 10000,
+  "crossAnchorLotPieces": 13,
+  "crossAnchorQuantity": 23,
+  "reserveScopes": {
+    "delayed": {
+      "personnel": 9733,
+      "creature": 0,
+      "hardware": 36,
+      "nonfield": 0
+    },
+    "administrative": {
+      "personnel": 48,
+      "creature": 0,
+      "hardware": 0,
+      "nonfield": 0
+    },
+    "conditional": {
+      "personnel": 0,
+      "creature": 7160,
+      "hardware": 0,
+      "nonfield": 5962
+    }
+  },
+  "manifestBytes": 767346,
+  "gzipBytes": 51798,
+  "manifestSha256": "557ef5933e7cbcb7c220ff125816392f9328052ec786020b385ad74d93a51ace",
+  "gzipSha256": "e6367acb862dbaf48c3b8b9ec16a3d60b0902e43d522817867dae3e6321dc2bd",
+  "sourceSha256": "ff3340ad8137ceb6766fe7736a3b8bdd5f6b33905fb7e69febd0108f0b55d33c"
+}

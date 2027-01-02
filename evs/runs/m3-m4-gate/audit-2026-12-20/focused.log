@@ -1,0 +1,108 @@
+=== browser/verify_p10_spotting.cjs ===
+PASS range comes from the target's size: 2, 4, 6 or 8 hexes at the 120, 600 and 3,000 boundaries
+PASS the month is checked day by day from the start positions: Eregion first sights the Dunland army on day 6 at 7 hexes
+PASS each roll is one D6 plus the listed modifiers; 4+ gains one level, 6+ two, never above Observed
+PASS only the observing side learns anything, and exact positions only from an adjacent hex
+PASS dice are deterministic and logged: the same month gives the same rolls, and saves keep them
+PASS a save made mid-month without the month's start positions checks only the month-end positions
+PASS stance follows the order unless the referee sets one; scouts and screens need mounted troops
+PASS Run to next event stops when a side first spots a hostile formation
+8 P10 spotting checks passed
+EXIT 0
+=== browser/verify_p11_interception.cjs ===
+PASS the month freezes on the march day of the first sighting; nobody moves further and the month is not paid
+PASS carrying on resumes from that day: the next sighting stops on day 10, then the month completes with the same rolls as an uninterrupted month
+PASS a side can only intercept what it has a report on
+PASS evade: the spotted-on side withdraws away from the last report and no battle happens
+PASS intercept: the aware side marches on the spotted army and they meet on the shared calendar
+PASS hold: the formation stops where it is and stands on the defensive
+PASS detected enemies need not fight: with no new orders the two armies pass without contact
+7 P11 interception checks passed
+EXIT 0
+=== browser/verify_p12_encounters.cjs ===
+PASS all 27 cells and every class's default ruleset match the transcribed DAW matrix
+PASS unilateral awareness: the aware side is always the row, whichever side it is
+PASS an interception that both sides saw coming is a pitched battle, fought with Lost Battles by default
+PASS stances set by the referee change the class: offensive against evasive is a rearguard action (WotR)
+PASS a side with no current report on the enemy counts as unaware
+PASS two defensive armies do not fight: No battle steps the second side back, pauses its orders and leaves no contact
+PASS the evasive side is the one that steps back
+PASS a referee override needs a reason and is recorded with it; save and resume keep the record
+PASS a classification needs every formation on a side to share one stance; otherwise the referee rules
+9 P12 encounter checks passed
+EXIT 0
+=== browser/verify_p13_brief.cjs ===
+PASS the actual Dunland interception produces a brief with both forces, context, objectives and a ready roster request
+PASS reserving the brief's request commits every ready troop of both armies in one engine-validated battle
+PASS the ruleset can be switched: an SBG request is built from the same participants
+PASS an allied formation nearby is a possible reinforcement with arrival days, not a participant
+PASS three armies in one hex: both allied formations join their side; mixed stances are flagged for the referee
+PASS one troop source split across two armies on a side is an exception, not a silent merge
+PASS bystanders on neither side are listed, never involved
+PASS No battle gives no reservation
+PASS setup sheets carry the brief: encounter, objectives, each side's stance and awareness, reinforcements (P14 polish)
+9 P13 brief checks passed
+EXIT 0
+=== browser/verify_p10_construction.cjs ===
+PASS build time: 30 days per round of modules, 40 builders per module working at once
+PASS a relay is started, not founded, when its builder arrives; it is founded once the builder has stood 30 days on the site
+PASS only days on the site count, and a formation that stays on a finished site gets its depot at month end
+3 construction-time checks passed
+EXIT 0
+=== browser/verify_battles.cjs ===
+{
+  "checks": [
+    "synthetic local contact uses actual conserved source cohorts",
+    "battle desk renders local contact",
+    "referee authorization enforced",
+    "commit defaults to every available troop",
+    "SBG reservation preview",
+    "reservation preview leaves export unchanged",
+    "reservation cancellation leaves original workspace",
+    "commit defaults to every available troop",
+    "SBG reservation preview",
+    "SBG draft and exact reservation created",
+    "SBG auto roster builds validated source-priced lines",
+    "SBG source-priced roster preview",
+    "SBG roster retained",
+    "SBG setup packet previews both sides at 1:1",
+    "SBG points target picks a shared scale",
+    "SBG setup CSV and JSON packet downloaded",
+    "SBG casualties explicitly assessed",
+    "SBG settlement preview leaves reserved battle in saved workspace",
+    "SBG settlement posts once and removes draft",
+    "SBG casualty ledger conserved",
+    "commit defaults to every available troop",
+    "WotR reservation preview",
+    "WotR draft and exact reservation created",
+    "WotR auto roster builds validated source-priced lines",
+    "WotR source-priced roster preview",
+    "WotR roster retained",
+    "WotR setup packet previews both sides at 1:1",
+    "WotR points target picks a shared scale",
+    "WotR setup CSV and JSON packet downloaded",
+    "WotR casualties explicitly assessed",
+    "WotR settlement preview leaves reserved battle in saved workspace",
+    "WotR settlement posts once and removes draft",
+    "WotR casualty ledger conserved",
+    "commit defaults to every available troop",
+    "SBG reservation preview",
+    "P15 quick result shows engaged totals per side",
+    "P15 quick result previews one settlement without touching the saved campaign",
+    "P15 quick result settles once with exact casualties, captives and regrouping survivors",
+    "P15 survivors are free for further strategic orders",
+    "commit defaults to every available troop",
+    "guided native counter configuration validates",
+    "LB reservation preview",
+    "LB displays 20 native board zones",
+    "manual native command journaled",
+    "manual native deployment validated and journaled",
+    "unfinished LB battle resumes from workspace",
+    "both AI sides execute terminal native transcript",
+    "LB settlement posts to same ledger",
+    "all three browser outcomes replay exactly"
+  ],
+  "paintCalls": 200,
+  "nativeActions": 70
+}
+EXIT 0

@@ -1,0 +1,21 @@
+{
+  "before": {
+    "scenarios": 204,
+    "failed": 119,
+    "poi": 120,
+    "poiFailed": 71,
+    "capacityLimitedScenarios": 0,
+    "underflowDepots": 50
+  },
+  "after": {
+    "scenarios": 204,
+    "failed": 120,
+    "poi": 120,
+    "poiFailed": 73,
+    "capacityLimitedScenarios": 10,
+    "underflowDepots": 51
+  },
+  "baselineExactUnmetParity": true,
+  "poiImproved": 3,
+  "poiRegressed": 5
+}

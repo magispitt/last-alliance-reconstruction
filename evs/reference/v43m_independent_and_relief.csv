@@ -1,0 +1,12 @@
+Inventory,Profile ID,Profile name,Model slots,Engine count,Personnel proxy,Status
+Entwives,independent,Ent analogue,342,0,0,Independent population proxy not committed army
+Fangorn,independent,Ent,24,0,0,Independent population proxy not committed army
+Drúedain,independent,Drúedain Warband Woses analogue,16,0,16,Conditional local warband
+Forodwaith,independent,Northern Hunters Oathsworn Bowmen analogue,8,0,8,Conditional local warband
+Great Eagles,independent,Great Eagle,0,0,0,Independent conditional 0-19 inherited range not fielded
+Numenorean relief,num,Numenorean Warriors,3168,0,3168,Delayed inherited inventory
+Numenorean relief,numa,Numenorean Archers,3216,0,3216,Delayed inherited inventory
+Numenorean relief,fountain,Elite Numenorean guard analogue,2160,0,2160,Delayed inherited inventory
+Numenorean relief,avenger,Avenger Bolt Thrower,0,264,792,Old three crew proxy conditional artillery quantity
+Numenorean relief,treb,Battlecry Trebuchet analogue,0,132,396,Old three crew proxy conditional artillery quantity
+Numenorean relief,ciryatur,Ciryatur,1,0,1,Unique delayed commander

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": {
+    "sourceRows": 26659,
+    "sourceParents": 43,
+    "depots": 100,
+    "variants": 2,
+    "formationPackages": 3817,
+    "sourceLots": 3732,
+    "scenarios": 406,
+    "monthlyTurns": 2846,
+    "marches": 17184,
+    "edgeChecks": 165833,
+    "freightOrders": 4663,
+    "distinctEngineEdges": 1504,
+    "protectedCarryChecks": 26158,
+    "steadyTargets": 380,
+    "regionalChecks": 12
+  },
+  "canonicalManifestSHA256": "a41b0cf0b138f9991009e48f2f6a117a7a0596032e8e164a7c2effc85668c5bd",
+  "canonicalScenarioEvidenceSHA256": "2e8e0c73e88982c4bff3d5d9931713e2480bbc84e1f519ac785d8e332728a663",
+  "sharedEdgeFixture": "PASS",
+  "deterministicRegeneration": "PASS",
+  "seconds": 11.677,
+  "scope": "finite scenario artifact replay; not live engine genesis, actual march acceptance or global max-flow proof"
+}

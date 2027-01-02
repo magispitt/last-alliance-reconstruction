@@ -1,0 +1,15 @@
+{
+  "version": "v83n",
+  "entries": 43,
+  "bytes": 4155716,
+  "crc32": "32b5261a",
+  "sha256": "423fa3b960fd97013d3a13bcb074ed3c8af9f6952cce96d52bbaf694473a960b",
+  "sourceCommit": "c909b9265b98c02026cc7f83a876b2d46298a4d7",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83n-offline.zip c909b9265b98c02026cc7f83a876b2d46298a4d7",
+  "changes": "New campaigns land the Númenórean relief at 26,133 people (PR 178); the map uses the names of the campaign's own year, with a tick for later names",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83m save opens and plays on"
+  }
+}

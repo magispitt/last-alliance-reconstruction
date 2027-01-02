@@ -1,0 +1,13 @@
+# LB v0.48f — completed published Cannae refight (2026-12-12)
+
+Source: owner-uploaded Lost Battles, printed pp83–86 and Figs5–6 (uploaded PDF pages 114–117 and 85–86, one-based). The accessible upload ends at printed p119, so Appendix 1 (pp227–246) cannot yet be inspected in this upload. Earlier appendix audit retained unchanged. No rule changes in v48f.
+
+The v48d replay had mis-transcribed the Spanish veterans' destination on Punic turn 3: they had turned to face forward in the Roman right rear rather than continuing into the central rear facing sideways. Corrected to central rear, retaining the Celtic cavalry in the right rear. This matters to the published Roman centre attack modifier and later manoeuvre. Also chose the average Punic HI as the right centre lead at end of Punic turn 3, consistent with the final score; individual counter choice is reconstructed.
+
+Extended the scripted fixture through the remaining Roman half of turn 3 and both halves of turn 4. Checked the published command totals, aggregate combat results, morale and lead restrictions, retirement and advance, and interim VP. The final state is not terminal; Sabin explicitly stops after turn 4. Published interim VP matches exactly: Romans 59, Carthaginians 44. Roman scoring: 25 spent, 6 shattered, 28 handicap. Punic scoring: 26 spent/routed/lost-general, 2 additional routing, 16 shattered. No further turns invented.
+
+Some rolls, lead choices, attack order and particular counter identities are omitted in the book and reconstructed in code. Two Celtic single-unit activations (one inferred miss) reconcile the published command expenditure. These are compatible witness choices, not independently predicted outcomes or uniquely reconstructed historical dice. Published sums are decomposed into valid pairs. This is a source-based executable consistency test of a tabletop worked example, not proof of historical accuracy or an independently predicted battle result.
+
+Validation: replay now 60 checks (+23), 55 activations and 46 individual attacks; previous verification runner passes 276 checks and the four scenario isolation checks pass separately, total 280. Ran in JS tool runtime using current repository source in two batches due to connector call limit; no local Node or CI verification. No changes to native engine, historic rosters, tactical AI or campaign state; no batch historical reruns. Current 46 checked, 11 partial, 3 cross-reference audit unchanged. Continue Appendix 1 clause audit once source pages available.
+
+Reproduce: node evs/lb/cannae_source_replay.cjs; node evs/lb/verify_v48e.cjs (now dynamically includes 60 replay checks).

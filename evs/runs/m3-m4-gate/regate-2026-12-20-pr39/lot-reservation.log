@@ -1,0 +1,39 @@
+PASS B4 SBG exact multiple same-source lot picks for both sides, cancel/replay {"system":"SBG","sides":[{"side":0,"committed":10,"unselected":38,"picks":[["[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-10\\\",0]\",0]",6]]},{"side":1,"committed":10,"unselected":38,"picks":[["[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-14\\\",0]\",0]",6]]}]}
+PASS B4 WotR exact multiple same-source lot picks for both sides, cancel/replay {"system":"WotR","sides":[{"side":0,"committed":10,"unselected":38,"picks":[["[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-10\\\",0]\",0]",6]]},{"side":1,"committed":10,"unselected":38,"picks":[["[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-14\\\",0]\",0]",6]]}]}
+PASS B4 guided picks overdraw of same lot rejected even across duplicate picks {"lot":"[\"[\\\"strategy\\\",\\\"order-10\\\",0]\",0]","available":11,"requested":12}
+PASS B4 guided wrong side pick rejected, invalid lot id rejected {"hold":true}
+FAIL B4 canonical request overdraw cannot silently clamp explicitly named quantity AssertionError [ERR_ASSERTION]: invalid canonical lotPicks actually reserved: {"detail":{"lotId":"[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]","requested":58},"debited":[["[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]",8],["[\"[\\\"strategy\\\",\\\"order-10\\\",0]\",0]",2],["[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-14\\\",0]\",0]",6]]}
+    at rejectCanonical (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/lot-reservation.cjs:34:9)
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/lot-reservation.cjs:36:91
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/lot-reservation.cjs:36:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+FAIL B4 canonical request unknown picked lot cannot silently substitute another lot AssertionError [ERR_ASSERTION]: invalid canonical lotPicks actually reserved: {"detail":{"lotId":"missing-lot","quantity":4},"debited":[["[\"[\\\"strategy\\\",\\\"order-10\\\",0]\",0]",6],["[\"[\\\"strategy\\\",\\\"order-2\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-14\\\",0]\",0]",6]]}
+    at rejectCanonical (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/lot-reservation.cjs:34:9)
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/lot-reservation.cjs:37:92
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/lot-reservation.cjs:37:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+FAIL B4 canonical duplicate overdraw must reject instead of prioritizing then ignoring excess AssertionError [ERR_ASSERTION]: invalid canonical lotPicks actually reserved: {"detail":{"lotId":"[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]","requested":104},"debited":[["[\"[\\\"strategy\\\",\\\"order-9\\\",0]\",0]",8],["[\"[\\\"strategy\\\",\\\"order-10\\\",0]\",0]",2],["[\"[\\\"strategy\\\",\\\"order-13\\\",0]\",0]",4],["[\"[\\\"strategy\\\",\\\"order-14\\\",0]\",0]",6]]}
+    at rejectCanonical (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/lot-reservation.cjs:34:9)
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/lot-reservation.cjs:38:102
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/lot-reservation.cjs:38:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+PASS B4 legacy input without lotPicks uses old source allocation and replay remains byte-exact {"committed":20,"legacySourceFirst":true}
+{"PASS":5,"FAIL":3,"NOT TESTED":0}

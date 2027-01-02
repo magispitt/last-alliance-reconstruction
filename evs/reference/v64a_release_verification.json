@@ -1,0 +1,53 @@
+{
+  "version": "v64a",
+  "sourceCommit": "50f7c242f98a65b9674931980cbe66d05fb4a0fe",
+  "zip": "EVS-v64a-offline.zip",
+  "bytes": 2572828,
+  "entries": 22,
+  "crc32": "e8705859",
+  "gitBlob": "47a4b1779db0ee58af281899ed29adcdf117d8c6",
+  "verified": "Local ZIP entry, manifest byte and CRC verification; uploaded Git object SHA matches independently computed local Git object SHA",
+  "actualBrowser": "Not certified",
+  "staticBrowserEngineV8": "Full opening, route and month passed",
+  "independentNode": "Not executed",
+  "status": "passed",
+  "staticOpeningOptions": true,
+  "cells": 31128,
+  "promoted": 659,
+  "passable": 26053,
+  "review": 0,
+  "counts": {
+    "open": 24,
+    "hills": 6,
+    "mountain": 23,
+    "desolation": 34,
+    "forest": 20,
+    "tundra": 552
+  },
+  "claims": {
+    "Lindon": 5,
+    "Native Eriador Men": 29,
+    "Longbeard Dwarves": 11,
+    "Hostile Mountain Men": 5,
+    "Native Men of the Southern Westlands": 16,
+    "Lórinand": 5,
+    "Greenwood": 14,
+    "Northmen": 2,
+    "Entwives of the gardens and Dagorlad": 1,
+    "Druedain": 2,
+    "Forodwaith": 552,
+    "Mordor": 17
+  },
+  "clusters": 74,
+  "newLandEdges": 2406,
+  "largestCluster": 552,
+  "blocked": 41,
+  "fullOpening": true,
+  "checkedDirectEdges": 659,
+  "route": {
+    "from": "22,36",
+    "to": "21,36",
+    "cost": 2
+  },
+  "monthAdvance": true
+}

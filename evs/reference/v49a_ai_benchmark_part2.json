@@ -1,0 +1,440 @@
+{
+  "status": "Paired side, 4 seeds, aggressive legacy sequential baseline; no historical predictive claim.",
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "534f163cc713aeafd2a1aa1f56784a5fc25ebc7d",
+    "campaign_outcome.cjs": "af0864861b59f8253e44fdae1ba5dc0433b6ae56",
+    "tactical_ai.cjs": "5151170f742e0173c195f9b0e7d5c3787fd1ce52",
+    "historical_pilot.cjs": "6d6573ea75960f2b932454be0b3e1d0d714efa0a",
+    "historical_fixtures.cjs": "c8be153cc73f888039153afbaceb7c188ba3b166",
+    "historical_holdouts.cjs": "bae11891467a7172b9ee8a67570b933c4ee8970f",
+    "historical_mixed_arms.cjs": "0f6ebcce13cf83c244ef6566ff16525e53745037",
+    "historical_elephants.cjs": "0c592725262e1f850ac0a88d14270add4da00ac8",
+    "historical_cannae.cjs": "a9d9add439cafc8cbdc6f607c28808601a259830"
+  },
+  "counts": {
+    "wins": 15,
+    "losses": 10,
+    "unresolved": 7,
+    "errors": 0
+  },
+  "trials": [
+    {
+      "fixture": "2nd Coronea",
+      "seed": 12345,
+      "side": 0,
+      "field": 1,
+      "score": [
+        75,
+        86
+      ],
+      "actions": 24,
+      "attacks": 46,
+      "turns": 10
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 12345,
+      "side": 1,
+      "field": 1,
+      "score": [
+        62,
+        80
+      ],
+      "actions": 18,
+      "attacks": 34,
+      "turns": 6
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 20261212,
+      "side": 0,
+      "field": 1,
+      "score": [
+        100,
+        81
+      ],
+      "actions": 32,
+      "attacks": 59,
+      "turns": 10
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 20261212,
+      "side": 1,
+      "field": 1,
+      "score": [
+        72,
+        82
+      ],
+      "actions": 29,
+      "attacks": 53,
+      "turns": 10
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 8675309,
+      "side": 0,
+      "field": 1,
+      "score": [
+        67,
+        83
+      ],
+      "actions": 25,
+      "attacks": 54,
+      "turns": 8
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 8675309,
+      "side": 1,
+      "field": 1,
+      "score": [
+        87,
+        78
+      ],
+      "actions": 30,
+      "attacks": 39,
+      "turns": 12
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 11939,
+      "side": 0,
+      "field": 0,
+      "score": [
+        116,
+        62
+      ],
+      "actions": 33,
+      "attacks": 50,
+      "turns": 13
+    },
+    {
+      "fixture": "2nd Coronea",
+      "seed": 11939,
+      "side": 1,
+      "field": 1,
+      "score": [
+        72,
+        84
+      ],
+      "actions": 28,
+      "attacks": 55,
+      "turns": 10
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 12345,
+      "side": 0,
+      "field": null,
+      "score": [
+        86,
+        121
+      ],
+      "actions": 53,
+      "attacks": 83,
+      "turns": 18
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 12345,
+      "side": 1,
+      "field": null,
+      "score": [
+        99,
+        134
+      ],
+      "actions": 59,
+      "attacks": 77,
+      "turns": 18
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 20261212,
+      "side": 0,
+      "field": 1,
+      "score": [
+        85,
+        152
+      ],
+      "actions": 58,
+      "attacks": 72,
+      "turns": 18
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 20261212,
+      "side": 1,
+      "field": 0,
+      "score": [
+        109,
+        109
+      ],
+      "actions": 61,
+      "attacks": 79,
+      "turns": 15
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 8675309,
+      "side": 0,
+      "field": 0,
+      "score": [
+        108,
+        91
+      ],
+      "actions": 56,
+      "attacks": 59,
+      "turns": 15
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 8675309,
+      "side": 1,
+      "field": null,
+      "score": [
+        96,
+        120
+      ],
+      "actions": 48,
+      "attacks": 53,
+      "turns": 18
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 11939,
+      "side": 0,
+      "field": null,
+      "score": [
+        88,
+        105
+      ],
+      "actions": 70,
+      "attacks": 78,
+      "turns": 18
+    },
+    {
+      "fixture": "Cynoscephalae",
+      "seed": 11939,
+      "side": 1,
+      "field": null,
+      "score": [
+        73,
+        127
+      ],
+      "actions": 65,
+      "attacks": 85,
+      "turns": 18
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 12345,
+      "side": 0,
+      "field": 0,
+      "score": [
+        90,
+        90
+      ],
+      "actions": 55,
+      "attacks": 77,
+      "turns": 13
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 12345,
+      "side": 1,
+      "field": 1,
+      "score": [
+        54,
+        135
+      ],
+      "actions": 53,
+      "attacks": 85,
+      "turns": 14
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 20261212,
+      "side": 0,
+      "field": 0,
+      "score": [
+        97,
+        84
+      ],
+      "actions": 54,
+      "attacks": 72,
+      "turns": 13
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 20261212,
+      "side": 1,
+      "field": 0,
+      "score": [
+        110,
+        88
+      ],
+      "actions": 45,
+      "attacks": 91,
+      "turns": 13
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 8675309,
+      "side": 0,
+      "field": 0,
+      "score": [
+        88,
+        75
+      ],
+      "actions": 35,
+      "attacks": 41,
+      "turns": 7
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 8675309,
+      "side": 1,
+      "field": 0,
+      "score": [
+        104,
+        104
+      ],
+      "actions": 57,
+      "attacks": 81,
+      "turns": 15
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 11939,
+      "side": 0,
+      "field": 0,
+      "score": [
+        101,
+        100
+      ],
+      "actions": 62,
+      "attacks": 95,
+      "turns": 17
+    },
+    {
+      "fixture": "Bagradas",
+      "seed": 11939,
+      "side": 1,
+      "field": null,
+      "score": [
+        86,
+        81
+      ],
+      "actions": 58,
+      "attacks": 116,
+      "turns": 18
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 12345,
+      "side": 0,
+      "field": 0,
+      "score": [
+        138,
+        67
+      ],
+      "actions": 54,
+      "attacks": 103,
+      "turns": 13
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 12345,
+      "side": 1,
+      "field": 1,
+      "score": [
+        85,
+        88
+      ],
+      "actions": 53,
+      "attacks": 84,
+      "turns": 11
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 20261212,
+      "side": 0,
+      "field": 1,
+      "score": [
+        85,
+        91
+      ],
+      "actions": 61,
+      "attacks": 103,
+      "turns": 14
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 20261212,
+      "side": 1,
+      "field": 1,
+      "score": [
+        90,
+        101
+      ],
+      "actions": 63,
+      "attacks": 98,
+      "turns": 15
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 8675309,
+      "side": 0,
+      "field": 1,
+      "score": [
+        58,
+        82
+      ],
+      "actions": 41,
+      "attacks": 59,
+      "turns": 8
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 8675309,
+      "side": 1,
+      "field": 1,
+      "score": [
+        72,
+        91
+      ],
+      "actions": 36,
+      "attacks": 55,
+      "turns": 9
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 11939,
+      "side": 0,
+      "field": 1,
+      "score": [
+        122,
+        94
+      ],
+      "actions": 66,
+      "attacks": 103,
+      "turns": 18
+    },
+    {
+      "fixture": "Cannae",
+      "seed": 11939,
+      "side": 1,
+      "field": null,
+      "score": [
+        115,
+        73
+      ],
+      "actions": 72,
+      "attacks": 110,
+      "turns": 18
+    }
+  ]
+}

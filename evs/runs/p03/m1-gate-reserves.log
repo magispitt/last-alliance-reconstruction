@@ -1,0 +1,9 @@
+PASS Near Harad: whole formation stands down; personnel inactive, animals stay fed with the package, carried SP returns exactly
+PASS one paid month later: the only saving is the stood-down personnel ration; animals still eat at the depot
+PASS recall is refused before the month, then forms a new army with the same physical stock and a 60-day carry
+PASS Far Harad partial: 1,000 foot split from a mixed formation stand down whole; the rest keeps its riders and mounts
+PASS Khand chariots stand down and recall as one package; a partial chariot selection is refused
+PASS Greenwood: a full depot refuses the stand-down; after freight makes room, a zero-recruit-cap depot recalls (cap is the package, not recruitCap)
+PASS holds: marched this month, wounded stock, active operation, duplicate package, package lots barred from recruit/form, over-slot recall
+PASS allied aid: donor authorisation, protected donor reserve, single use, revoked rights hold; delivery is conserved freight
+8 P03 reserve checks passed

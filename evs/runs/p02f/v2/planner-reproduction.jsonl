@@ -1,0 +1,66 @@
+{
+  "req": {
+    "actor": "Northmen",
+    "from": "105,-23",
+    "to": "157,-46",
+    "groups": [
+      "p02d-valueMicro-home-35-001"
+    ]
+  },
+  "timedBest": false,
+  "instantBest": false,
+  "blockers": [
+    {
+      "kind": "passage",
+      "options": [
+        [
+          "Greenwood"
+        ],
+        [
+          "Native Men of the Southern Westlands"
+        ],
+        [
+          "Longbeard Dwarves",
+          "Northern Orcs"
+        ]
+      ],
+      "text": "No lawful route. Passage needed from Greenwood, or Native Men of the Southern Westlands, or Longbeard Dwarves + Northern Orcs"
+    }
+  ],
+  "problems": []
+}
+{
+  "req": {
+    "actor": "Far Harad",
+    "from": "159,50",
+    "to": "132,66",
+    "groups": [
+      "p02b-home-12-001"
+    ]
+  },
+  "timedBest": false,
+  "instantBest": true,
+  "blockers": [
+    {
+      "kind": "unsupplied",
+      "text": "No lawful candidate can be supplied: self-build-starves"
+    }
+  ],
+  "problems": [
+    {
+      "kind": "self-build-starves",
+      "hex": "144,60",
+      "text": "No spare formation can build the relay at 144,60; the army would have to build it and wait there, eating 254,370 rations a month, more than the 100,000 a month freight can bring"
+    },
+    {
+      "kind": "self-build-starves",
+      "hex": "136,65",
+      "text": "No spare formation can build the relay at 136,65; the army would have to build it and wait there, eating 254,370 rations a month, more than the 100,000 a month freight can bring"
+    },
+    {
+      "kind": "self-build-starves",
+      "hex": "136,66",
+      "text": "No spare formation can build the relay at 136,66; the army would have to build it and wait there, eating 254,370 rations a month, more than the 100,000 a month freight can bring"
+    }
+  ]
+}

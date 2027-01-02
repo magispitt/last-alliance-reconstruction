@@ -1,0 +1,7 @@
+Front,Side,Phase,Region,Home hex,Total points incl heroes,Model slots incl heroes,Personnel proxies incl heroes,Engines,30 day provisions SP,Common formations,Rare formations,Common companies,Rare companies,Unique heroes,Formation counts
+Eregion,Good,Initial garrison,Eregion,I2026-C076-R057,6630,602,602,0,25980,10,5,60,24,Celeborn:175;Celebrimbor:215,he:6;ha:4;hc:3;westknight:1;westknightbow:1
+Eregion,Good,Relief,Lindon,I2026-C030-R041,3195,321,321,0,9630,6,1,36,4,Elrond:215,he:4;ha:2;hc:1
+Eregion,Evil,Invasion detachment,Mordor,I2026-C126-R076,9590,1768,1807,7,58980,28,7,231,13,Sauron:500,orc:8;orcbow:6;mor:5;orcbase:3;orc2h:2;track:2;warg:1;wargbow:1;troll:2;tchief:1;cat:1;ram:1;siege:1;stalk:1
+Gundabad,Good,Initial garrison,Northern Longbeards,I2026-C098-R020,8305,1064,1094,3,32820,19,6,114,22,,dw:8;dw2h:4;dwa:3;dwr:2;dwrbase:1;dwr2h:1;khaz:2;iron:1;vault:1;anc:1;dball:1
+Gundabad,Good,Delayed relief,Iron Hills,I2026-C150-R025,1400,192,192,0,5760,4,0,24,0,,dw:3;dwr:1
+Gundabad,Evil,Northern Orc assault,Northern mountain Orcs,I2026-C124-R016,9455,2182,2160,0,67560,29,6,261,22,,gob:12;gobbow:9;gobbase:5;prowler:2;blackshield:2;pack:1;cave:4

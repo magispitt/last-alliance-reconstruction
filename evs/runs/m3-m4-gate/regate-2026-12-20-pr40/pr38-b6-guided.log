@@ -1,0 +1,4 @@
+PASS B6 actual browser Reserve all participants checkbox, unchecked hold and checked preview {"counts":{"personnel":14461,"creature":781,"hardware":0},"unchecked":"Battle rejected: No automatic reservation: Automatic roster request failed: invalid local ordinary commitment","evidence":"Referee confirmed actual paired mounts with their riders at 74,24 on campaign day 0 (guided battle brief)"}
+PASS B6 special package and cavalry: explicit crew/draught evidence and independent current muster {"special":["chariot"],"creatures":10,"hardware":1,"explicitEvidence":"Referee confirmed ready chariot, crew and its two draught animals"}
+{"PASS":2,"FAIL":0,"NOT TESTED":0}
+exit=0

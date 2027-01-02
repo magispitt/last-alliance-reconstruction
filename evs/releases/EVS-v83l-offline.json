@@ -1,0 +1,15 @@
+{
+  "version": "v83l",
+  "entries": 43,
+  "bytes": 4139307,
+  "crc32": "3e88d299",
+  "sha256": "e317dfbe6e0b3b6b4eac94804bf7bb534ce9477776ef82885ffb55f48363e119",
+  "sourceCommit": "0ef18e3400eb1a3c332862d508aee60519c819da",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v83l-offline.zip 0ef18e3400eb1a3c332862d508aee60519c819da",
+  "changes": "Suggested orders have allies gather and march to relieve a besieged fortress (PR 173)",
+  "acceptance": {
+    "fullSuite": "run by CI on the release PR",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls, one side and autosave on the packaged source; a v83k save opens and plays on"
+  }
+}

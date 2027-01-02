@@ -1,0 +1,56 @@
+{
+  "checks": 33,
+  "passed": true,
+  "sourcePriced": [
+    "SBG",
+    "WotR"
+  ],
+  "sourceFiles": [
+    "v46b_sbg_points_by_model.csv",
+    "v46a_wotr_points_by_profile.csv",
+    "v46b_sbg_independent_points.csv",
+    "v46a_wotr_independent_points.csv"
+  ],
+  "opening": {
+    "hexes": 20679,
+    "sites": 72,
+    "groups": 31,
+    "cohorts": 1211,
+    "lots": 1865,
+    "orders": 135,
+    "active": 185475,
+    "food": 26830644
+  },
+  "battles": [
+    {
+      "system": "SBG",
+      "day": 240,
+      "physicalCommitted": 16,
+      "dead": 2,
+      "wounded": 2
+    },
+    {
+      "system": "WotR",
+      "day": 240,
+      "physicalCommitted": 16,
+      "dead": 2,
+      "wounded": 2
+    }
+  ],
+  "final": {
+    "turn": 9,
+    "calendar": {
+      "year": 1693,
+      "month": 12,
+      "era": "S.A."
+    },
+    "food": {
+      "initial": 26830644,
+      "produced": 71720884,
+      "consumed": 50008080,
+      "discarded": 0
+    },
+    "site": "Mordor"
+  },
+  "execution": "Connector JavaScript; exact current v55a verification module; no CI or local OS terminal."
+}

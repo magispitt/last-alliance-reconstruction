@@ -1,0 +1,440 @@
+{
+  "status": "Paired side, 4 seeds, aggressive legacy sequential baseline; no historical predictive claim.",
+  "sourceBlobs": {
+    "native_core.cjs": "6280804c90b4f9280b5a7f18e44ae43822c4da2b",
+    "native_board.cjs": "7bc3780fbaa33761701c8aef7ca36191aa94b6ea",
+    "native_game.cjs": "534f163cc713aeafd2a1aa1f56784a5fc25ebc7d",
+    "campaign_outcome.cjs": "af0864861b59f8253e44fdae1ba5dc0433b6ae56",
+    "tactical_ai.cjs": "5151170f742e0173c195f9b0e7d5c3787fd1ce52",
+    "historical_pilot.cjs": "6d6573ea75960f2b932454be0b3e1d0d714efa0a",
+    "historical_fixtures.cjs": "c8be153cc73f888039153afbaceb7c188ba3b166",
+    "historical_holdouts.cjs": "bae11891467a7172b9ee8a67570b933c4ee8970f",
+    "historical_mixed_arms.cjs": "0f6ebcce13cf83c244ef6566ff16525e53745037",
+    "historical_elephants.cjs": "0c592725262e1f850ac0a88d14270add4da00ac8",
+    "historical_cannae.cjs": "a9d9add439cafc8cbdc6f607c28808601a259830"
+  },
+  "counts": {
+    "wins": 21,
+    "losses": 7,
+    "unresolved": 4,
+    "errors": 0
+  },
+  "trials": [
+    {
+      "fixture": "Marathon",
+      "seed": 12345,
+      "side": 0,
+      "field": 0,
+      "score": [
+        75,
+        44
+      ],
+      "actions": 22,
+      "attacks": 40,
+      "turns": 7
+    },
+    {
+      "fixture": "Marathon",
+      "seed": 12345,
+      "side": 1,
+      "field": 0,
+      "score": [
+        93,
+        75
+      ],
+      "actions": 36,
+      "attacks": 74,
+      "turns": 13
+    },
+    {
+      "fixture": "Marathon",
+      "seed": 20261212,
+      "side": 0,
+      "field": 0,
+      "score": [
+        72,
+        50
+      ],
+      "actions": 26,
+      "attacks": 43,
+      "turns": 9
+    },
+    {
+      "fixture": "Marathon",
+      "seed": 20261212,
+      "side": 1,
+      "field": 1,
+      "score": [
+        60,
+        103
+      ],
+      "actions": 48,
+      "attacks": 97,
+      "turns": 16
+    },
+    {
+      "fixture": "Marathon",
+      "seed": 8675309,
+      "side": 0,
+      "field": 0,
+      "score": [
+        88,
+        71
+      ],
+      "actions": 33,
+      "attacks": 54,
+      "turns": 11
+    },
+    {
+      "fixture": "Marathon",
+      "seed": 8675309,
+      "side": 1,
+      "field": 1,
+      "score": [
+        72,
+        101
+      ],
+      "actions": 34,
+      "attacks": 61,
+      "turns": 10
+    },
+    {
+      "fixture": "Marathon",
+      "seed": 11939,
+      "side": 0,
+      "field": 0,
+      "score": [
+        75,
+        47
+      ],
+      "actions": 22,
+      "attacks": 40,
+      "turns": 7
+    },
+    {
+      "fixture": "Marathon",
+      "seed": 11939,
+      "side": 1,
+      "field": null,
+      "score": [
+        79,
+        103
+      ],
+      "actions": 49,
+      "attacks": 118,
+      "turns": 18
+    },
+    {
+      "fixture": "Delium",
+      "seed": 12345,
+      "side": 0,
+      "field": 0,
+      "score": [
+        77,
+        66
+      ],
+      "actions": 25,
+      "attacks": 29,
+      "turns": 7
+    },
+    {
+      "fixture": "Delium",
+      "seed": 12345,
+      "side": 1,
+      "field": 0,
+      "score": [
+        82,
+        61
+      ],
+      "actions": 30,
+      "attacks": 39,
+      "turns": 9
+    },
+    {
+      "fixture": "Delium",
+      "seed": 20261212,
+      "side": 0,
+      "field": 0,
+      "score": [
+        75,
+        58
+      ],
+      "actions": 36,
+      "attacks": 39,
+      "turns": 9
+    },
+    {
+      "fixture": "Delium",
+      "seed": 20261212,
+      "side": 1,
+      "field": 0,
+      "score": [
+        82,
+        74
+      ],
+      "actions": 33,
+      "attacks": 50,
+      "turns": 9
+    },
+    {
+      "fixture": "Delium",
+      "seed": 8675309,
+      "side": 0,
+      "field": 0,
+      "score": [
+        76,
+        49
+      ],
+      "actions": 39,
+      "attacks": 38,
+      "turns": 9
+    },
+    {
+      "fixture": "Delium",
+      "seed": 8675309,
+      "side": 1,
+      "field": 0,
+      "score": [
+        75,
+        64
+      ],
+      "actions": 28,
+      "attacks": 40,
+      "turns": 7
+    },
+    {
+      "fixture": "Delium",
+      "seed": 11939,
+      "side": 0,
+      "field": 0,
+      "score": [
+        79,
+        67
+      ],
+      "actions": 54,
+      "attacks": 57,
+      "turns": 15
+    },
+    {
+      "fixture": "Delium",
+      "seed": 11939,
+      "side": 1,
+      "field": 1,
+      "score": [
+        39,
+        112
+      ],
+      "actions": 27,
+      "attacks": 40,
+      "turns": 6
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 12345,
+      "side": 0,
+      "field": 0,
+      "score": [
+        105,
+        70
+      ],
+      "actions": 27,
+      "attacks": 43,
+      "turns": 9
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 12345,
+      "side": 1,
+      "field": 1,
+      "score": [
+        53,
+        82
+      ],
+      "actions": 22,
+      "attacks": 30,
+      "turns": 8
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 20261212,
+      "side": 0,
+      "field": 1,
+      "score": [
+        60,
+        79
+      ],
+      "actions": 23,
+      "attacks": 39,
+      "turns": 8
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 20261212,
+      "side": 1,
+      "field": 1,
+      "score": [
+        82,
+        88
+      ],
+      "actions": 38,
+      "attacks": 66,
+      "turns": 14
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 8675309,
+      "side": 0,
+      "field": null,
+      "score": [
+        97,
+        69
+      ],
+      "actions": 35,
+      "attacks": 57,
+      "turns": 18
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 8675309,
+      "side": 1,
+      "field": 1,
+      "score": [
+        52,
+        78
+      ],
+      "actions": 18,
+      "attacks": 31,
+      "turns": 6
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 11939,
+      "side": 0,
+      "field": 1,
+      "score": [
+        61,
+        80
+      ],
+      "actions": 25,
+      "attacks": 51,
+      "turns": 8
+    },
+    {
+      "fixture": "Nemea",
+      "seed": 11939,
+      "side": 1,
+      "field": 1,
+      "score": [
+        86,
+        86
+      ],
+      "actions": 33,
+      "attacks": 57,
+      "turns": 12
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 12345,
+      "side": 0,
+      "field": 0,
+      "score": [
+        129,
+        68
+      ],
+      "actions": 25,
+      "attacks": 45,
+      "turns": 11
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 12345,
+      "side": 1,
+      "field": 1,
+      "score": [
+        72,
+        78
+      ],
+      "actions": 28,
+      "attacks": 43,
+      "turns": 8
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 20261212,
+      "side": 0,
+      "field": null,
+      "score": [
+        116,
+        55
+      ],
+      "actions": 42,
+      "attacks": 55,
+      "turns": 18
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 20261212,
+      "side": 1,
+      "field": 1,
+      "score": [
+        74,
+        85
+      ],
+      "actions": 27,
+      "attacks": 65,
+      "turns": 10
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 8675309,
+      "side": 0,
+      "field": 1,
+      "score": [
+        69,
+        79
+      ],
+      "actions": 31,
+      "attacks": 48,
+      "turns": 10
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 8675309,
+      "side": 1,
+      "field": 1,
+      "score": [
+        58,
+        72
+      ],
+      "actions": 14,
+      "attacks": 19,
+      "turns": 4
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 11939,
+      "side": 0,
+      "field": null,
+      "score": [
+        105,
+        78
+      ],
+      "actions": 40,
+      "attacks": 56,
+      "turns": 18
+    },
+    {
+      "fixture": "1st Mantinea",
+      "seed": 11939,
+      "side": 1,
+      "field": 1,
+      "score": [
+        81,
+        84
+      ],
+      "actions": 30,
+      "attacks": 52,
+      "turns": 10
+    }
+  ]
+}

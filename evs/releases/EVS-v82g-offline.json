@@ -1,0 +1,15 @@
+{
+  "version": "v82g",
+  "entries": 35,
+  "bytes": 3683343,
+  "crc32": "44ca34e4",
+  "sha256": "618ce30e407075596fa125bfae9fdf546d78e19cc5283177381c0dce57693f83",
+  "sourceCommit": "d3817adff36cfd73774851f27e21cd050a8e5fb7",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82g-offline.zip d3817adff36cfd73774851f27e21cd050a8e5fb7",
+  "changes": "Autosave and three map views (PR 63), suggested orders for Mordor (PR 62), joint attacks arrive together (PR 64), automatic recovery of scattered and wounded troops (PR 65)",
+  "acceptance": {
+    "fullSuite": "78/78 locally before merging PR 64; full suite passed in CI on PR 65, whose tree is the one packaged",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "autosave and ally calls pass on the packaged source; step-8 smoke passed before merging PR 64"
+  }
+}

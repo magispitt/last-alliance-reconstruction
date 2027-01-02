@@ -1,0 +1,148 @@
+{
+  "checks": [
+    "Unapproved network holds combat army at its base",
+    "Preparation can advance without a starvation hold",
+    "Surveyed relay legs also fit monthly marching distance",
+    "Blueprint persists operation and whole-army berth",
+    "Missing physical relays block clearance",
+    "No field march before physical construction turn 0",
+    "No field march before physical construction turn 1",
+    "Physical freight commissioning clears prior construction hold",
+    "Paused freight before departure holds field army",
+    "Revoked supply rights close a previously commissioned corridor",
+    "Revoked corridor prevents field march",
+    "Commissioned network releases combat army and reaches objective",
+    "Five actual fed campaign months from arrival",
+    "Policy delivery journal proves commissioning",
+    "Paused policy revokes readiness",
+    "Cancel clears authorization and preserves physical data",
+    "Save and replay exact"
+  ],
+  "history": [
+    {
+      "turn": 0,
+      "hex": "105,-23",
+      "stock": 37200,
+      "before": "2 physical relay endpoints remain to be built.",
+      "after": "1 physical relay endpoints remain to be built.",
+      "active": false,
+      "done": [
+        [
+          1,
+          2
+        ]
+      ],
+      "risk": [],
+      "orders": 4,
+      "issues": [
+        "Northmen to Gundabad infrastructure-first - army-home-35: 2 physical relay endpoints remain to be built."
+      ]
+    },
+    {
+      "turn": 1,
+      "hex": "105,-23",
+      "stock": 37200,
+      "before": "1 physical relay endpoints remain to be built.",
+      "after": "Awaiting recurring freight activation.",
+      "active": false,
+      "done": [
+        [
+          2,
+          2
+        ]
+      ],
+      "risk": [],
+      "orders": 7,
+      "issues": [
+        "Northmen to Gundabad infrastructure-first - army-home-35: 1 physical relay endpoints remain to be built."
+      ]
+    },
+    {
+      "turn": 2,
+      "hex": "98,-29",
+      "stock": 37200,
+      "before": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "after": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "active": true,
+      "done": [
+        [
+          2,
+          2
+        ]
+      ],
+      "risk": [],
+      "orders": 2,
+      "issues": []
+    },
+    {
+      "turn": 3,
+      "hex": "98,-29",
+      "stock": 37200,
+      "before": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "after": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "active": true,
+      "done": [
+        [
+          2,
+          2
+        ]
+      ],
+      "risk": [],
+      "orders": 6,
+      "issues": []
+    },
+    {
+      "turn": 4,
+      "hex": "98,-29",
+      "stock": 37200,
+      "before": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "after": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "active": true,
+      "done": [
+        [
+          2,
+          2
+        ]
+      ],
+      "risk": [],
+      "orders": 6,
+      "issues": []
+    },
+    {
+      "turn": 5,
+      "hex": "98,-29",
+      "stock": 37200,
+      "before": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "after": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "active": true,
+      "done": [
+        [
+          2,
+          2
+        ]
+      ],
+      "risk": [],
+      "orders": 6,
+      "issues": []
+    },
+    {
+      "turn": 6,
+      "hex": "98,-29",
+      "stock": 37200,
+      "before": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "after": "Commissioned: physical relays, recurring deliveries, whole-army buffers and legal monthly marching stops verified.",
+      "active": true,
+      "done": [
+        [
+          2,
+          2
+        ]
+      ],
+      "risk": [],
+      "orders": 6,
+      "issues": []
+    }
+  ],
+  "arrivalTurn": 2,
+  "final": 7
+}

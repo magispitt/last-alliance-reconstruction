@@ -1,0 +1,343 @@
+{
+  "base": "p02f-v2",
+  "checks": [
+    {
+      "name": "actual full activation and paid stationary month",
+      "formations": 144,
+      "upkeepSP": 38619180
+    },
+    {
+      "name": "Near Harad selects already-active provisioned expedition >=18k (not route proof)",
+      "owner": "Near Harad",
+      "activePersonnel": 44028,
+      "groups": [
+        "p02b-home-11-004",
+        "p02b-home-11-005"
+      ],
+      "selectedPersonnel": 19914,
+      "carriedSP": 1205160,
+      "monthlyDemandSP": 602580,
+      "site": "p02c-117,62",
+      "siteRecruitCap": 0,
+      "locatedEligibleReserveSites": 0
+    },
+    {
+      "name": "Far Harad selects already-active provisioned expedition >=18k (not route proof)",
+      "owner": "Far Harad",
+      "activePersonnel": 55117,
+      "groups": [
+        "p02b-home-12-004",
+        "p02b-home-12-005"
+      ],
+      "selectedPersonnel": 19198,
+      "carriedSP": 1176240,
+      "monthlyDemandSP": 588120,
+      "site": "p02c-121,80",
+      "siteRecruitCap": 0,
+      "locatedEligibleReserveSites": 0
+    },
+    {
+      "name": "combined Harad selection and cancelled draft immutable"
+    },
+    {
+      "name": "Dwarven economic issue covers local army",
+      "site": "home-00",
+      "monthlyIssueSP": 202033,
+      "monthlyDemandSP": 122370
+    },
+    {
+      "name": "actual disband preserves ready status and upkeep; new demobilize order missing",
+      "group": "p02b-home-11-002",
+      "people": 7878,
+      "creatures": 79,
+      "monthlyUpkeepStillSP": 241080,
+      "proposedReliefIfAnimalsRemainMilitarySP": 236340,
+      "globalUpkeepSP": 38619180
+    },
+    {
+      "name": "whole Khand package quote and split/overflow refusals",
+      "chariotPackage": {
+        "people": 2348,
+        "animals": 2348,
+        "hardware": 1174
+      },
+      "zeroCapSite": "p02c-124,-22",
+      "storageRequiredSP": 241320,
+      "roomSP": 0
+    },
+    {
+      "name": "partial transfer is not demobilisation; overdraw rejected",
+      "group": "p02b-home-08-002",
+      "selected": 100,
+      "quotedMonthlyReliefSP": 3000
+    },
+    {
+      "name": "delayed and conditional reserve quote refuses unapproved stock",
+      "delayed": "Númenórean relief (1700)",
+      "releaseTurn": 84,
+      "locatedConditionalFixture": true
+    },
+    {
+      "name": "actual lawful cross-faction aid, donor protection quotation, refusal, inadequate storage/funds, paid month and replay",
+      "authority": "QUOTE_ONLY",
+      "from": "home-01",
+      "to": "p02c-84,-6",
+      "donor": "Bruinen valley local inhabitants",
+      "recipient": "Native Eriador Men",
+      "quantity": 1000,
+      "protectedSP": 0,
+      "availableSP": 61680,
+      "recipientRoomSP": 751432,
+      "blockers": [],
+      "physicalValid": true,
+      "physicalAfter": {
+        "donorStock": 60680,
+        "recipientStock": 1000
+      },
+      "path": [
+        "92,-5",
+        "91,-5",
+        "90,-5",
+        "90,-6",
+        "90,-7",
+        "89,-7",
+        "88,-7",
+        "87,-7",
+        "86,-7",
+        "85,-7",
+        "84,-6"
+      ],
+      "fullWorldDeficitSP": 0
+    },
+    {
+      "name": "exact old opening and paid save replay; p02f-v2 input immutable"
+    }
+  ],
+  "harad": [
+    {
+      "owner": "Near Harad",
+      "activePersonnel": 44028,
+      "groups": [
+        "p02b-home-11-004",
+        "p02b-home-11-005"
+      ],
+      "selectedPersonnel": 19914,
+      "carriedSP": 1205160,
+      "monthlyDemandSP": 602580,
+      "site": "p02c-117,62",
+      "siteRecruitCap": 0,
+      "locatedEligibleReserveSites": 0
+    },
+    {
+      "owner": "Far Harad",
+      "activePersonnel": 55117,
+      "groups": [
+        "p02b-home-12-004",
+        "p02b-home-12-005"
+      ],
+      "selectedPersonnel": 19198,
+      "carriedSP": 1176240,
+      "monthlyDemandSP": 588120,
+      "site": "p02c-121,80",
+      "siteRecruitCap": 0,
+      "locatedEligibleReserveSites": 0
+    }
+  ],
+  "quotes": [
+    {
+      "authority": "PROPOSAL_ONLY",
+      "group": "p02b-home-11-002",
+      "site": "home-11",
+      "full": true,
+      "moves": [
+        {
+          "lotId": "[\"p02e\",598,414]",
+          "quantity": 3
+        },
+        {
+          "lotId": "[\"p02e\",604,415]",
+          "quantity": 256
+        },
+        {
+          "lotId": "[\"p02e\",624,416]",
+          "quantity": 15
+        },
+        {
+          "lotId": "[\"p02e\",1110,417]",
+          "quantity": 70
+        },
+        {
+          "lotId": "[\"p02e\",625,418]",
+          "quantity": 55
+        },
+        {
+          "lotId": "[\"p02e\",630,419]",
+          "quantity": 9
+        },
+        {
+          "lotId": "[\"p02e\",1112,420]",
+          "quantity": 9
+        },
+        {
+          "lotId": "[\"p02e\",997,421]",
+          "quantity": 7540
+        }
+      ],
+      "personnel": 7878,
+      "creatures": 79,
+      "hardware": 0,
+      "slots": 7957,
+      "dailySP": 8036,
+      "returnSP": 482160,
+      "siteRoomSP": 3876558,
+      "remainingStockSP": 0,
+      "remainingCapacitySP": 0,
+      "monthlyAllInactiveReliefSP": 241080,
+      "monthlyReliefIfAnimalsRemainMilitarySP": 236340,
+      "blockers": [],
+      "secure": true
+    },
+    {
+      "authority": "PROPOSAL_ONLY",
+      "group": "p02b-home-08-003",
+      "site": "p02c-124,-22",
+      "full": true,
+      "moves": [
+        {
+          "lotId": "[\"p02e\",1252,301]",
+          "quantity": 1
+        },
+        {
+          "lotId": "[\"p02e\",1255,302]",
+          "quantity": 34
+        },
+        {
+          "lotId": "[\"p02e\",1257,303]",
+          "quantity": 71
+        },
+        {
+          "lotId": "[\"p02e\",1259,304]",
+          "quantity": 63
+        },
+        {
+          "lotId": "[\"p02e\",1264,305]",
+          "quantity": 15
+        },
+        {
+          "lotId": "[\"p02e\",1265,306]",
+          "quantity": 1
+        },
+        {
+          "lotId": "[\"p02e\",1266,307]",
+          "quantity": 1
+        },
+        {
+          "lotId": "[\"p02e\",1267,308]",
+          "quantity": 8
+        },
+        {
+          "lotId": "[\"p02e\",1268,309]",
+          "quantity": 8
+        },
+        {
+          "lotId": "[\"p02e\",1245,310]",
+          "quantity": 145
+        },
+        {
+          "lotId": "[\"p02e\",1249,311]",
+          "quantity": 34
+        },
+        {
+          "lotId": "[\"p02e\",1273,312]",
+          "quantity": 3546
+        },
+        {
+          "lotId": "[\"p02e\",1694,313]",
+          "quantity": 95
+        }
+      ],
+      "personnel": 4022,
+      "creatures": 0,
+      "hardware": 0,
+      "slots": 4022,
+      "dailySP": 4022,
+      "returnSP": 241320,
+      "siteRoomSP": 0,
+      "remainingStockSP": 0,
+      "remainingCapacitySP": 0,
+      "monthlyAllInactiveReliefSP": 120660,
+      "monthlyReliefIfAnimalsRemainMilitarySP": 120660,
+      "blockers": [
+        "storage"
+      ],
+      "secure": true
+    },
+    {
+      "authority": "PROPOSAL_ONLY",
+      "group": "p02d-khand-chariots",
+      "site": "home-17",
+      "full": true,
+      "moves": [
+        {
+          "lotId": "[\"p02e\",1104,1692]",
+          "quantity": 1166
+        },
+        {
+          "lotId": "[\"p02e\",1106,1693]",
+          "quantity": 2332
+        },
+        {
+          "lotId": "[\"p02e\",1865,1694]",
+          "quantity": 2348
+        },
+        {
+          "lotId": "[\"p02e\",1105,1695]",
+          "quantity": 8
+        },
+        {
+          "lotId": "[\"p02e\",1107,1696]",
+          "quantity": 16
+        }
+      ],
+      "personnel": 2348,
+      "creatures": 2348,
+      "hardware": 1174,
+      "slots": 5870,
+      "dailySP": 7044,
+      "returnSP": 422640,
+      "siteRoomSP": 6083120,
+      "remainingStockSP": 0,
+      "remainingCapacitySP": 0,
+      "monthlyAllInactiveReliefSP": 211320,
+      "monthlyReliefIfAnimalsRemainMilitarySP": 70440,
+      "blockers": [],
+      "secure": true
+    },
+    {
+      "authority": "PROPOSAL_ONLY",
+      "group": "p02b-home-08-002",
+      "site": "home-08",
+      "full": false,
+      "moves": [
+        {
+          "lotId": "[\"p02e\",1269,296]",
+          "quantity": 100
+        }
+      ],
+      "personnel": 100,
+      "creatures": 0,
+      "hardware": 0,
+      "slots": 100,
+      "dailySP": 100,
+      "returnSP": 6000,
+      "siteRoomSP": 1445706,
+      "remainingStockSP": 575880,
+      "remainingCapacitySP": 575880,
+      "monthlyAllInactiveReliefSP": 3000,
+      "monthlyReliefIfAnimalsRemainMilitarySP": 3000,
+      "blockers": [],
+      "secure": true
+    }
+  ],
+  "gate": "BLOCKED: true demobilization and compatible remobilization require new journal orders and owner decisions; donor approval/protection integration outstanding"
+}

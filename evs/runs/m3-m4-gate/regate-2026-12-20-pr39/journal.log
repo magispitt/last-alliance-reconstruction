@@ -1,0 +1,44 @@
+PASS R1 new journal existing successful rows have a report digest and unmodified save replays {"rows":22,"digest":"1mvpjr18c0uzt"}
+PASS R1 delete failed row {"index":0,"pair":["Central Anduin frontier Men","p02b-home-25-001"],"day":0}
+PASS R1 insert duplicate or forged row {"insertAt":1}
+PASS R1 rearrange different pairs on SAME calendar day {"indices":[0,1],"day":0}
+PASS R1 edit valid-looking report estimate/owner with no row edits {"target":"p02b-home-05-001","where":{"hex":"133,14"},"owner":"Mordor"}
+PASS R1 delete successful report {"target":"p02b-home-05-001"}
+PASS R1 genuine legacy journal from PR38 loads byte-exact and remains usable {"legacyRows":10,"turn":1}
+PASS R1 generate >5,000 genuine rolls, trim over two checkpoints, keep replay and conservation {"factions":19,"checkpoints":[{"turn":4,"retained":5000,"count":544,"lastAbs":7,"digest":"1sns4y01wyaxmf"},{"turn":5,"retained":5000,"count":1768,"lastAbs":35,"digest":"rvvthv1gwfs36"}],"stale":{"observer":"Blue Mountains Dwarves","target":"g0","abs":0},"total":6768}
+PASS R1 reject removed retained row after trim {"index":777,"abs":56}
+PASS R1 reject report changed for pair whose last successful roll remains retained {"observer":"Northern Longbeards","target":"g10","abs":84}
+FAIL R1 reject forged stale report whose producing roll was trimmed AssertionError [ERR_ASSERTION]: Missing expected exception: accepted {"observer":"Blue Mountains Dwarves","target":"g0","abs":0}
+    at reject (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/journal.cjs:4:152)
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/journal.cjs:42:102
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/journal.cjs:42:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+FAIL R1 reject deletion of stale report whose producing roll was trimmed AssertionError [ERR_ASSERTION]: Missing expected exception: accepted {"observer":"Blue Mountains Dwarves","target":"g0","abs":0}
+    at reject (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/journal.cjs:4:152)
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/journal.cjs:43:107
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/journal.cjs:43:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+FAIL R1 reject changed trim checkpoint count without changing chain AssertionError [ERR_ASSERTION]: Missing expected exception: accepted {"old":1768,"forged":1769}
+    at reject (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/journal.cjs:4:152)
+    at /workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/journal.cjs:44:102
+    at check (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/common.cjs:12:73)
+    at Object.<anonymous> (/workspace/scratch/e8f75160a586/repo/evs/runs/m3-m4-gate/regate-2026-12-20-pr39/journal.cjs:44:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+{"PASS":10,"FAIL":3,"NOT TESTED":0}

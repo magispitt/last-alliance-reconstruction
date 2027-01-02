@@ -1,0 +1,12 @@
+PASS actual full activation and paid stationary month {"formations":144,"upkeepSP":38619180}
+PASS Near Harad selects already-active provisioned expedition >=18k (not route proof) {"owner":"Near Harad","activePersonnel":44028,"groups":["p02b-home-11-004","p02b-home-11-005"],"selectedPersonnel":19914,"carriedSP":1205160,"monthlyDemandSP":602580,"site":"p02c-117,62","siteRecruitCap":0,"locatedEligibleReserveSites":0}
+PASS Far Harad selects already-active provisioned expedition >=18k (not route proof) {"owner":"Far Harad","activePersonnel":55117,"groups":["p02b-home-12-004","p02b-home-12-005"],"selectedPersonnel":19198,"carriedSP":1176240,"monthlyDemandSP":588120,"site":"p02c-121,80","siteRecruitCap":0,"locatedEligibleReserveSites":0}
+PASS combined Harad selection and cancelled draft immutable {}
+PASS Dwarven economic issue covers local army {"site":"home-00","monthlyIssueSP":202033,"monthlyDemandSP":122370}
+PASS legacy disband preserves ready status and upkeep; not demobilization {"group":"p02b-home-11-002","people":7878,"creatures":79,"monthlyUpkeepStillSP":241080,"proposedReliefIfAnimalsRemainMilitarySP":236340,"globalUpkeepSP":38619180}
+PASS actual approved demobilization, paid relief with animals fed, 60-day recall and conserved replay {"policy":"p03-owner-2026-12-20","group":"p02b-home-11-002","people":7878,"animals":79,"exactReturnSP":482160,"monthlyReliefSP":236340,"recallSP":482160}
+PASS whole Khand package quote and split/overflow refusals {"chariotPackage":{"people":2348,"animals":2348,"hardware":1174},"zeroCapSite":"p02c-124,-22","storageRequiredSP":241320,"roomSP":0}
+PASS partial transfer is not demobilisation; overdraw rejected {"group":"p02b-home-08-002","selected":100,"quotedMonthlyReliefSP":3000}
+PASS delayed and conditional reserve quote refuses unapproved stock {"delayed":"Númenórean relief (1700)","releaseTurn":84,"locatedConditionalFixture":true}
+PASS actual lawful cross-faction aid, donor protection quotation, refusal, inadequate storage/funds, paid month and replay {"quote":{"authority":"QUOTE_ONLY","from":"home-01","to":"p02c-84,-6","donor":"Bruinen valley local inhabitants","recipient":"Native Eriador Men","quantity":1000,"protectedSP":0,"availableSP":61680,"recipientRoomSP":751432,"blockers":[],"physicalValid":true,"physicalAfter":{"donorStock":60680,"recipientStock":1000}},"actualOrder":"aid","path":["92,-5","91,-5","90,-5","90,-6","90,-7","89,-7","88,-7","87,-7","86,-7","85,-7","84,-6"],"fullWorldDeficitSP":0}
+PASS exact old opening and paid save replay; p02f-v2 input immutable {}

@@ -1,0 +1,2404 @@
+{
+  "status": "Research alternatives only. Native elephant and chariot ratios from Sabin pp25–26. Indian elephant quality is analogy, not biological equivalence; crew ratios from EVS. Giant/beast densities entirely hypothetical, independent stocks not mobilized. No force inventory edits.",
+  "results": [
+    {
+      "name": "Far Harad Mûmakil",
+      "code": "IEL",
+      "quantity": 73,
+      "crew": 949,
+      "scale": [
+        {
+          "M": 1,
+          "nominal": 10,
+          "quantity": 73,
+          "equivalentCounters": 7.3,
+          "equivalentFV": 29.2,
+          "strictCounters": 7,
+          "strictReserve": 3,
+          "nearestCounters": 7,
+          "nearestFV": 28,
+          "meanAssetsPerRoundedCounter": 10.428571428571429,
+          "roundedSizeRatio": 1.042857142857143,
+          "zeroRounded": false
+        },
+        {
+          "M": 1.5,
+          "nominal": 15,
+          "quantity": 73,
+          "equivalentCounters": 4.866666666666666,
+          "equivalentFV": 19.466666666666665,
+          "strictCounters": 4,
+          "strictReserve": 13,
+          "nearestCounters": 5,
+          "nearestFV": 20,
+          "meanAssetsPerRoundedCounter": 14.6,
+          "roundedSizeRatio": 0.9733333333333333,
+          "zeroRounded": false
+        },
+        {
+          "M": 2,
+          "nominal": 20,
+          "quantity": 73,
+          "equivalentCounters": 3.65,
+          "equivalentFV": 14.6,
+          "strictCounters": 3,
+          "strictReserve": 13,
+          "nearestCounters": 4,
+          "nearestFV": 16,
+          "meanAssetsPerRoundedCounter": 18.25,
+          "roundedSizeRatio": 0.9125,
+          "zeroRounded": false
+        },
+        {
+          "M": 2.5,
+          "nominal": 25,
+          "quantity": 73,
+          "equivalentCounters": 2.92,
+          "equivalentFV": 11.68,
+          "strictCounters": 2,
+          "strictReserve": 23,
+          "nearestCounters": 3,
+          "nearestFV": 12,
+          "meanAssetsPerRoundedCounter": 24.333333333333332,
+          "roundedSizeRatio": 0.9733333333333333,
+          "zeroRounded": false
+        },
+        {
+          "M": 3,
+          "nominal": 30,
+          "quantity": 73,
+          "equivalentCounters": 2.433333333333333,
+          "equivalentFV": 9.733333333333333,
+          "strictCounters": 2,
+          "strictReserve": 13,
+          "nearestCounters": 2,
+          "nearestFV": 8,
+          "meanAssetsPerRoundedCounter": 36.5,
+          "roundedSizeRatio": 1.2166666666666666,
+          "zeroRounded": false
+        },
+        {
+          "M": 4,
+          "nominal": 40,
+          "quantity": 73,
+          "equivalentCounters": 1.825,
+          "equivalentFV": 7.3,
+          "strictCounters": 1,
+          "strictReserve": 33,
+          "nearestCounters": 2,
+          "nearestFV": 8,
+          "meanAssetsPerRoundedCounter": 36.5,
+          "roundedSizeRatio": 0.9125,
+          "zeroRounded": false
+        },
+        {
+          "M": 6,
+          "nominal": 60,
+          "quantity": 73,
+          "equivalentCounters": 1.2166666666666666,
+          "equivalentFV": 4.866666666666666,
+          "strictCounters": 1,
+          "strictReserve": 13,
+          "nearestCounters": 1,
+          "nearestFV": 4,
+          "meanAssetsPerRoundedCounter": 73,
+          "roundedSizeRatio": 1.2166666666666666,
+          "zeroRounded": false
+        },
+        {
+          "M": 8,
+          "nominal": 80,
+          "quantity": 73,
+          "equivalentCounters": 0.9125,
+          "equivalentFV": 3.65,
+          "strictCounters": 0,
+          "strictReserve": 73,
+          "nearestCounters": 1,
+          "nearestFV": 4,
+          "meanAssetsPerRoundedCounter": 73,
+          "roundedSizeRatio": 0.9125,
+          "zeroRounded": false
+        },
+        {
+          "M": 12,
+          "nominal": 120,
+          "quantity": 73,
+          "equivalentCounters": 0.6083333333333333,
+          "equivalentFV": 2.433333333333333,
+          "strictCounters": 0,
+          "strictReserve": 73,
+          "nearestCounters": 1,
+          "nearestFV": 4,
+          "meanAssetsPerRoundedCounter": 73,
+          "roundedSizeRatio": 0.6083333333333333,
+          "zeroRounded": false
+        },
+        {
+          "M": 16,
+          "nominal": 160,
+          "quantity": 73,
+          "equivalentCounters": 0.45625,
+          "equivalentFV": 1.825,
+          "strictCounters": 0,
+          "strictReserve": 73,
+          "nearestCounters": 0,
+          "nearestFV": 0,
+          "meanAssetsPerRoundedCounter": null,
+          "roundedSizeRatio": null,
+          "zeroRounded": true
+        },
+        {
+          "M": 20,
+          "nominal": 200,
+          "quantity": 73,
+          "equivalentCounters": 0.365,
+          "equivalentFV": 1.46,
+          "strictCounters": 0,
+          "strictReserve": 73,
+          "nearestCounters": 0,
+          "nearestFV": 0,
+          "meanAssetsPerRoundedCounter": null,
+          "roundedSizeRatio": null,
+          "zeroRounded": true
+        },
+        {
+          "M": 24,
+          "nominal": 240,
+          "quantity": 73,
+          "equivalentCounters": 0.30416666666666664,
+          "equivalentFV": 1.2166666666666666,
+          "strictCounters": 0,
+          "strictReserve": 73,
+          "nearestCounters": 0,
+          "nearestFV": 0,
+          "meanAssetsPerRoundedCounter": null,
+          "roundedSizeRatio": null,
+          "zeroRounded": true
+        },
+        {
+          "M": 32,
+          "nominal": 320,
+          "quantity": 73,
+          "equivalentCounters": 0.228125,
+          "equivalentFV": 0.9125,
+          "strictCounters": 0,
+          "strictReserve": 73,
+          "nearestCounters": 0,
+          "nearestFV": 0,
+          "meanAssetsPerRoundedCounter": null,
+          "roundedSizeRatio": null,
+          "zeroRounded": true
+        }
+      ],
+      "packets": [
+        {
+          "scale": {
+            "M": 1,
+            "nominal": 10,
+            "quantity": 73,
+            "equivalentCounters": 7.3,
+            "equivalentFV": 29.2,
+            "strictCounters": 7,
+            "strictReserve": 3,
+            "nearestCounters": 7,
+            "nearestFV": 28,
+            "meanAssetsPerRoundedCounter": 10.428571428571429,
+            "roundedSizeRatio": 1.042857142857143,
+            "zeroRounded": false
+          },
+          "rounding": "floor",
+          "counters": [
+            {
+              "id": "IEL-1",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 827,
+                  "profile": "mum",
+                  "assets": 1,
+                  "crew": 13
+                },
+                {
+                  "sourceRow": 828,
+                  "profile": "mum",
+                  "assets": 6,
+                  "crew": 78
+                },
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 3,
+                  "crew": 39
+                }
+              ]
+            },
+            {
+              "id": "IEL-2",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            },
+            {
+              "id": "IEL-3",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            },
+            {
+              "id": "IEL-4",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            },
+            {
+              "id": "IEL-5",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            },
+            {
+              "id": "IEL-6",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            },
+            {
+              "id": "IEL-7",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            }
+          ],
+          "reserve": [
+            {
+              "sourceRow": 829,
+              "profile": "mum",
+              "assets": 3,
+              "crew": 39
+            }
+          ],
+          "assets": 73,
+          "crew": 949
+        },
+        {
+          "scale": {
+            "M": 1,
+            "nominal": 10,
+            "quantity": 73,
+            "equivalentCounters": 7.3,
+            "equivalentFV": 29.2,
+            "strictCounters": 7,
+            "strictReserve": 3,
+            "nearestCounters": 7,
+            "nearestFV": 28,
+            "meanAssetsPerRoundedCounter": 10.428571428571429,
+            "roundedSizeRatio": 1.042857142857143,
+            "zeroRounded": false
+          },
+          "rounding": "nearest",
+          "counters": [
+            {
+              "id": "IEL-1",
+              "code": "IEL",
+              "assets": 11,
+              "crew": 143,
+              "members": [
+                {
+                  "sourceRow": 827,
+                  "profile": "mum",
+                  "assets": 1,
+                  "crew": 13
+                },
+                {
+                  "sourceRow": 828,
+                  "profile": "mum",
+                  "assets": 6,
+                  "crew": 78
+                },
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 4,
+                  "crew": 52
+                }
+              ]
+            },
+            {
+              "id": "IEL-2",
+              "code": "IEL",
+              "assets": 11,
+              "crew": 143,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 11,
+                  "crew": 143
+                }
+              ]
+            },
+            {
+              "id": "IEL-3",
+              "code": "IEL",
+              "assets": 11,
+              "crew": 143,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 11,
+                  "crew": 143
+                }
+              ]
+            },
+            {
+              "id": "IEL-4",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            },
+            {
+              "id": "IEL-5",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            },
+            {
+              "id": "IEL-6",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            },
+            {
+              "id": "IEL-7",
+              "code": "IEL",
+              "assets": 10,
+              "crew": 130,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 10,
+                  "crew": 130
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "assets": 73,
+          "crew": 949
+        },
+        {
+          "scale": {
+            "M": 4,
+            "nominal": 40,
+            "quantity": 73,
+            "equivalentCounters": 1.825,
+            "equivalentFV": 7.3,
+            "strictCounters": 1,
+            "strictReserve": 33,
+            "nearestCounters": 2,
+            "nearestFV": 8,
+            "meanAssetsPerRoundedCounter": 36.5,
+            "roundedSizeRatio": 0.9125,
+            "zeroRounded": false
+          },
+          "rounding": "floor",
+          "counters": [
+            {
+              "id": "IEL-1",
+              "code": "IEL",
+              "assets": 40,
+              "crew": 520,
+              "members": [
+                {
+                  "sourceRow": 827,
+                  "profile": "mum",
+                  "assets": 1,
+                  "crew": 13
+                },
+                {
+                  "sourceRow": 828,
+                  "profile": "mum",
+                  "assets": 6,
+                  "crew": 78
+                },
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 33,
+                  "crew": 429
+                }
+              ]
+            }
+          ],
+          "reserve": [
+            {
+              "sourceRow": 829,
+              "profile": "mum",
+              "assets": 33,
+              "crew": 429
+            }
+          ],
+          "assets": 73,
+          "crew": 949
+        },
+        {
+          "scale": {
+            "M": 4,
+            "nominal": 40,
+            "quantity": 73,
+            "equivalentCounters": 1.825,
+            "equivalentFV": 7.3,
+            "strictCounters": 1,
+            "strictReserve": 33,
+            "nearestCounters": 2,
+            "nearestFV": 8,
+            "meanAssetsPerRoundedCounter": 36.5,
+            "roundedSizeRatio": 0.9125,
+            "zeroRounded": false
+          },
+          "rounding": "nearest",
+          "counters": [
+            {
+              "id": "IEL-1",
+              "code": "IEL",
+              "assets": 37,
+              "crew": 481,
+              "members": [
+                {
+                  "sourceRow": 827,
+                  "profile": "mum",
+                  "assets": 1,
+                  "crew": 13
+                },
+                {
+                  "sourceRow": 828,
+                  "profile": "mum",
+                  "assets": 6,
+                  "crew": 78
+                },
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 30,
+                  "crew": 390
+                }
+              ]
+            },
+            {
+              "id": "IEL-2",
+              "code": "IEL",
+              "assets": 36,
+              "crew": 468,
+              "members": [
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 36,
+                  "crew": 468
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "assets": 73,
+          "crew": 949
+        },
+        {
+          "scale": {
+            "M": 8,
+            "nominal": 80,
+            "quantity": 73,
+            "equivalentCounters": 0.9125,
+            "equivalentFV": 3.65,
+            "strictCounters": 0,
+            "strictReserve": 73,
+            "nearestCounters": 1,
+            "nearestFV": 4,
+            "meanAssetsPerRoundedCounter": 73,
+            "roundedSizeRatio": 0.9125,
+            "zeroRounded": false
+          },
+          "rounding": "floor",
+          "counters": [],
+          "reserve": [
+            {
+              "sourceRow": 827,
+              "profile": "mum",
+              "assets": 1,
+              "crew": 13
+            },
+            {
+              "sourceRow": 828,
+              "profile": "mum",
+              "assets": 6,
+              "crew": 78
+            },
+            {
+              "sourceRow": 829,
+              "profile": "mum",
+              "assets": 66,
+              "crew": 858
+            }
+          ],
+          "assets": 73,
+          "crew": 949
+        },
+        {
+          "scale": {
+            "M": 8,
+            "nominal": 80,
+            "quantity": 73,
+            "equivalentCounters": 0.9125,
+            "equivalentFV": 3.65,
+            "strictCounters": 0,
+            "strictReserve": 73,
+            "nearestCounters": 1,
+            "nearestFV": 4,
+            "meanAssetsPerRoundedCounter": 73,
+            "roundedSizeRatio": 0.9125,
+            "zeroRounded": false
+          },
+          "rounding": "nearest",
+          "counters": [
+            {
+              "id": "IEL-1",
+              "code": "IEL",
+              "assets": 73,
+              "crew": 949,
+              "members": [
+                {
+                  "sourceRow": 827,
+                  "profile": "mum",
+                  "assets": 1,
+                  "crew": 13
+                },
+                {
+                  "sourceRow": 828,
+                  "profile": "mum",
+                  "assets": 6,
+                  "crew": 78
+                },
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 66,
+                  "crew": 858
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "assets": 73,
+          "crew": 949
+        },
+        {
+          "scale": {
+            "M": 12,
+            "nominal": 120,
+            "quantity": 73,
+            "equivalentCounters": 0.6083333333333333,
+            "equivalentFV": 2.433333333333333,
+            "strictCounters": 0,
+            "strictReserve": 73,
+            "nearestCounters": 1,
+            "nearestFV": 4,
+            "meanAssetsPerRoundedCounter": 73,
+            "roundedSizeRatio": 0.6083333333333333,
+            "zeroRounded": false
+          },
+          "rounding": "floor",
+          "counters": [],
+          "reserve": [
+            {
+              "sourceRow": 827,
+              "profile": "mum",
+              "assets": 1,
+              "crew": 13
+            },
+            {
+              "sourceRow": 828,
+              "profile": "mum",
+              "assets": 6,
+              "crew": 78
+            },
+            {
+              "sourceRow": 829,
+              "profile": "mum",
+              "assets": 66,
+              "crew": 858
+            }
+          ],
+          "assets": 73,
+          "crew": 949
+        },
+        {
+          "scale": {
+            "M": 12,
+            "nominal": 120,
+            "quantity": 73,
+            "equivalentCounters": 0.6083333333333333,
+            "equivalentFV": 2.433333333333333,
+            "strictCounters": 0,
+            "strictReserve": 73,
+            "nearestCounters": 1,
+            "nearestFV": 4,
+            "meanAssetsPerRoundedCounter": 73,
+            "roundedSizeRatio": 0.6083333333333333,
+            "zeroRounded": false
+          },
+          "rounding": "nearest",
+          "counters": [
+            {
+              "id": "IEL-1",
+              "code": "IEL",
+              "assets": 73,
+              "crew": 949,
+              "members": [
+                {
+                  "sourceRow": 827,
+                  "profile": "mum",
+                  "assets": 1,
+                  "crew": 13
+                },
+                {
+                  "sourceRow": 828,
+                  "profile": "mum",
+                  "assets": 6,
+                  "crew": 78
+                },
+                {
+                  "sourceRow": 829,
+                  "profile": "mum",
+                  "assets": 66,
+                  "crew": 858
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "assets": 73,
+          "crew": 949
+        },
+        {
+          "scale": {
+            "M": 24,
+            "nominal": 240,
+            "quantity": 73,
+            "equivalentCounters": 0.30416666666666664,
+            "equivalentFV": 1.2166666666666666,
+            "strictCounters": 0,
+            "strictReserve": 73,
+            "nearestCounters": 0,
+            "nearestFV": 0,
+            "meanAssetsPerRoundedCounter": null,
+            "roundedSizeRatio": null,
+            "zeroRounded": true
+          },
+          "rounding": "floor",
+          "counters": [],
+          "reserve": [
+            {
+              "sourceRow": 827,
+              "profile": "mum",
+              "assets": 1,
+              "crew": 13
+            },
+            {
+              "sourceRow": 828,
+              "profile": "mum",
+              "assets": 6,
+              "crew": 78
+            },
+            {
+              "sourceRow": 829,
+              "profile": "mum",
+              "assets": 66,
+              "crew": 858
+            }
+          ],
+          "assets": 73,
+          "crew": 949
+        },
+        {
+          "scale": {
+            "M": 24,
+            "nominal": 240,
+            "quantity": 73,
+            "equivalentCounters": 0.30416666666666664,
+            "equivalentFV": 1.2166666666666666,
+            "strictCounters": 0,
+            "strictReserve": 73,
+            "nearestCounters": 0,
+            "nearestFV": 0,
+            "meanAssetsPerRoundedCounter": null,
+            "roundedSizeRatio": null,
+            "zeroRounded": true
+          },
+          "rounding": "nearest",
+          "counters": [],
+          "reserve": [
+            {
+              "sourceRow": 827,
+              "profile": "mum",
+              "assets": 1,
+              "crew": 13
+            },
+            {
+              "sourceRow": 828,
+              "profile": "mum",
+              "assets": 6,
+              "crew": 78
+            },
+            {
+              "sourceRow": 829,
+              "profile": "mum",
+              "assets": 66,
+              "crew": 858
+            }
+          ],
+          "assets": 73,
+          "crew": 949
+        }
+      ]
+    },
+    {
+      "name": "Khand chariots",
+      "code": "ACH",
+      "quantity": 1174,
+      "crew": 2348,
+      "scale": [
+        {
+          "M": 1,
+          "nominal": 100,
+          "quantity": 1174,
+          "equivalentCounters": 11.74,
+          "equivalentFV": 35.22,
+          "strictCounters": 11,
+          "strictReserve": 74,
+          "nearestCounters": 12,
+          "nearestFV": 36,
+          "meanAssetsPerRoundedCounter": 97.83333333333333,
+          "roundedSizeRatio": 0.9783333333333333,
+          "zeroRounded": false
+        },
+        {
+          "M": 1.5,
+          "nominal": 150,
+          "quantity": 1174,
+          "equivalentCounters": 7.826666666666667,
+          "equivalentFV": 23.48,
+          "strictCounters": 7,
+          "strictReserve": 124,
+          "nearestCounters": 8,
+          "nearestFV": 24,
+          "meanAssetsPerRoundedCounter": 146.75,
+          "roundedSizeRatio": 0.9783333333333334,
+          "zeroRounded": false
+        },
+        {
+          "M": 2,
+          "nominal": 200,
+          "quantity": 1174,
+          "equivalentCounters": 5.87,
+          "equivalentFV": 17.61,
+          "strictCounters": 5,
+          "strictReserve": 174,
+          "nearestCounters": 6,
+          "nearestFV": 18,
+          "meanAssetsPerRoundedCounter": 195.66666666666666,
+          "roundedSizeRatio": 0.9783333333333333,
+          "zeroRounded": false
+        },
+        {
+          "M": 2.5,
+          "nominal": 250,
+          "quantity": 1174,
+          "equivalentCounters": 4.696,
+          "equivalentFV": 14.088,
+          "strictCounters": 4,
+          "strictReserve": 174,
+          "nearestCounters": 5,
+          "nearestFV": 15,
+          "meanAssetsPerRoundedCounter": 234.8,
+          "roundedSizeRatio": 0.9392,
+          "zeroRounded": false
+        },
+        {
+          "M": 3,
+          "nominal": 300,
+          "quantity": 1174,
+          "equivalentCounters": 3.9133333333333336,
+          "equivalentFV": 11.74,
+          "strictCounters": 3,
+          "strictReserve": 274,
+          "nearestCounters": 4,
+          "nearestFV": 12,
+          "meanAssetsPerRoundedCounter": 293.5,
+          "roundedSizeRatio": 0.9783333333333334,
+          "zeroRounded": false
+        },
+        {
+          "M": 4,
+          "nominal": 400,
+          "quantity": 1174,
+          "equivalentCounters": 2.935,
+          "equivalentFV": 8.805,
+          "strictCounters": 2,
+          "strictReserve": 374,
+          "nearestCounters": 3,
+          "nearestFV": 9,
+          "meanAssetsPerRoundedCounter": 391.3333333333333,
+          "roundedSizeRatio": 0.9783333333333333,
+          "zeroRounded": false
+        },
+        {
+          "M": 6,
+          "nominal": 600,
+          "quantity": 1174,
+          "equivalentCounters": 1.9566666666666668,
+          "equivalentFV": 5.87,
+          "strictCounters": 1,
+          "strictReserve": 574,
+          "nearestCounters": 2,
+          "nearestFV": 6,
+          "meanAssetsPerRoundedCounter": 587,
+          "roundedSizeRatio": 0.9783333333333334,
+          "zeroRounded": false
+        },
+        {
+          "M": 8,
+          "nominal": 800,
+          "quantity": 1174,
+          "equivalentCounters": 1.4675,
+          "equivalentFV": 4.4025,
+          "strictCounters": 1,
+          "strictReserve": 374,
+          "nearestCounters": 1,
+          "nearestFV": 3,
+          "meanAssetsPerRoundedCounter": 1174,
+          "roundedSizeRatio": 1.4675,
+          "zeroRounded": false
+        },
+        {
+          "M": 12,
+          "nominal": 1200,
+          "quantity": 1174,
+          "equivalentCounters": 0.9783333333333334,
+          "equivalentFV": 2.935,
+          "strictCounters": 0,
+          "strictReserve": 1174,
+          "nearestCounters": 1,
+          "nearestFV": 3,
+          "meanAssetsPerRoundedCounter": 1174,
+          "roundedSizeRatio": 0.9783333333333334,
+          "zeroRounded": false
+        },
+        {
+          "M": 16,
+          "nominal": 1600,
+          "quantity": 1174,
+          "equivalentCounters": 0.73375,
+          "equivalentFV": 2.20125,
+          "strictCounters": 0,
+          "strictReserve": 1174,
+          "nearestCounters": 1,
+          "nearestFV": 3,
+          "meanAssetsPerRoundedCounter": 1174,
+          "roundedSizeRatio": 0.73375,
+          "zeroRounded": false
+        },
+        {
+          "M": 20,
+          "nominal": 2000,
+          "quantity": 1174,
+          "equivalentCounters": 0.587,
+          "equivalentFV": 1.761,
+          "strictCounters": 0,
+          "strictReserve": 1174,
+          "nearestCounters": 1,
+          "nearestFV": 3,
+          "meanAssetsPerRoundedCounter": 1174,
+          "roundedSizeRatio": 0.587,
+          "zeroRounded": false
+        },
+        {
+          "M": 24,
+          "nominal": 2400,
+          "quantity": 1174,
+          "equivalentCounters": 0.4891666666666667,
+          "equivalentFV": 1.4675,
+          "strictCounters": 0,
+          "strictReserve": 1174,
+          "nearestCounters": 0,
+          "nearestFV": 0,
+          "meanAssetsPerRoundedCounter": null,
+          "roundedSizeRatio": null,
+          "zeroRounded": true
+        },
+        {
+          "M": 32,
+          "nominal": 3200,
+          "quantity": 1174,
+          "equivalentCounters": 0.366875,
+          "equivalentFV": 1.100625,
+          "strictCounters": 0,
+          "strictReserve": 1174,
+          "nearestCounters": 0,
+          "nearestFV": 0,
+          "meanAssetsPerRoundedCounter": null,
+          "roundedSizeRatio": null,
+          "zeroRounded": true
+        }
+      ],
+      "packets": [
+        {
+          "scale": {
+            "M": 1,
+            "nominal": 100,
+            "quantity": 1174,
+            "equivalentCounters": 11.74,
+            "equivalentFV": 35.22,
+            "strictCounters": 11,
+            "strictReserve": 74,
+            "nearestCounters": 12,
+            "nearestFV": 36,
+            "meanAssetsPerRoundedCounter": 97.83333333333333,
+            "roundedSizeRatio": 0.9783333333333333,
+            "zeroRounded": false
+          },
+          "rounding": "floor",
+          "counters": [
+            {
+              "id": "ACH-1",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-2",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-3",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-4",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-5",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-6",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-7",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-8",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-9",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-10",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            },
+            {
+              "id": "ACH-11",
+              "code": "ACH",
+              "assets": 100,
+              "crew": 200,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 100,
+                  "crew": 200
+                }
+              ]
+            }
+          ],
+          "reserve": [
+            {
+              "sourceRow": 824,
+              "profile": "chariot",
+              "assets": 66,
+              "crew": 132
+            },
+            {
+              "sourceRow": 825,
+              "profile": "chariotking",
+              "assets": 8,
+              "crew": 16
+            }
+          ],
+          "assets": 1174,
+          "crew": 2348
+        },
+        {
+          "scale": {
+            "M": 1,
+            "nominal": 100,
+            "quantity": 1174,
+            "equivalentCounters": 11.74,
+            "equivalentFV": 35.22,
+            "strictCounters": 11,
+            "strictReserve": 74,
+            "nearestCounters": 12,
+            "nearestFV": 36,
+            "meanAssetsPerRoundedCounter": 97.83333333333333,
+            "roundedSizeRatio": 0.9783333333333333,
+            "zeroRounded": false
+          },
+          "rounding": "nearest",
+          "counters": [
+            {
+              "id": "ACH-1",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-2",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-3",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-4",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-5",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-6",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-7",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-8",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-9",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-10",
+              "code": "ACH",
+              "assets": 98,
+              "crew": 196,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 98,
+                  "crew": 196
+                }
+              ]
+            },
+            {
+              "id": "ACH-11",
+              "code": "ACH",
+              "assets": 97,
+              "crew": 194,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 97,
+                  "crew": 194
+                }
+              ]
+            },
+            {
+              "id": "ACH-12",
+              "code": "ACH",
+              "assets": 97,
+              "crew": 194,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 89,
+                  "crew": 178
+                },
+                {
+                  "sourceRow": 825,
+                  "profile": "chariotking",
+                  "assets": 8,
+                  "crew": 16
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "assets": 1174,
+          "crew": 2348
+        },
+        {
+          "scale": {
+            "M": 4,
+            "nominal": 400,
+            "quantity": 1174,
+            "equivalentCounters": 2.935,
+            "equivalentFV": 8.805,
+            "strictCounters": 2,
+            "strictReserve": 374,
+            "nearestCounters": 3,
+            "nearestFV": 9,
+            "meanAssetsPerRoundedCounter": 391.3333333333333,
+            "roundedSizeRatio": 0.9783333333333333,
+            "zeroRounded": false
+          },
+          "rounding": "floor",
+          "counters": [
+            {
+              "id": "ACH-1",
+              "code": "ACH",
+              "assets": 400,
+              "crew": 800,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 400,
+                  "crew": 800
+                }
+              ]
+            },
+            {
+              "id": "ACH-2",
+              "code": "ACH",
+              "assets": 400,
+              "crew": 800,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 400,
+                  "crew": 800
+                }
+              ]
+            }
+          ],
+          "reserve": [
+            {
+              "sourceRow": 824,
+              "profile": "chariot",
+              "assets": 366,
+              "crew": 732
+            },
+            {
+              "sourceRow": 825,
+              "profile": "chariotking",
+              "assets": 8,
+              "crew": 16
+            }
+          ],
+          "assets": 1174,
+          "crew": 2348
+        },
+        {
+          "scale": {
+            "M": 4,
+            "nominal": 400,
+            "quantity": 1174,
+            "equivalentCounters": 2.935,
+            "equivalentFV": 8.805,
+            "strictCounters": 2,
+            "strictReserve": 374,
+            "nearestCounters": 3,
+            "nearestFV": 9,
+            "meanAssetsPerRoundedCounter": 391.3333333333333,
+            "roundedSizeRatio": 0.9783333333333333,
+            "zeroRounded": false
+          },
+          "rounding": "nearest",
+          "counters": [
+            {
+              "id": "ACH-1",
+              "code": "ACH",
+              "assets": 392,
+              "crew": 784,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 392,
+                  "crew": 784
+                }
+              ]
+            },
+            {
+              "id": "ACH-2",
+              "code": "ACH",
+              "assets": 391,
+              "crew": 782,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 391,
+                  "crew": 782
+                }
+              ]
+            },
+            {
+              "id": "ACH-3",
+              "code": "ACH",
+              "assets": 391,
+              "crew": 782,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 383,
+                  "crew": 766
+                },
+                {
+                  "sourceRow": 825,
+                  "profile": "chariotking",
+                  "assets": 8,
+                  "crew": 16
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "assets": 1174,
+          "crew": 2348
+        },
+        {
+          "scale": {
+            "M": 8,
+            "nominal": 800,
+            "quantity": 1174,
+            "equivalentCounters": 1.4675,
+            "equivalentFV": 4.4025,
+            "strictCounters": 1,
+            "strictReserve": 374,
+            "nearestCounters": 1,
+            "nearestFV": 3,
+            "meanAssetsPerRoundedCounter": 1174,
+            "roundedSizeRatio": 1.4675,
+            "zeroRounded": false
+          },
+          "rounding": "floor",
+          "counters": [
+            {
+              "id": "ACH-1",
+              "code": "ACH",
+              "assets": 800,
+              "crew": 1600,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 800,
+                  "crew": 1600
+                }
+              ]
+            }
+          ],
+          "reserve": [
+            {
+              "sourceRow": 824,
+              "profile": "chariot",
+              "assets": 366,
+              "crew": 732
+            },
+            {
+              "sourceRow": 825,
+              "profile": "chariotking",
+              "assets": 8,
+              "crew": 16
+            }
+          ],
+          "assets": 1174,
+          "crew": 2348
+        },
+        {
+          "scale": {
+            "M": 8,
+            "nominal": 800,
+            "quantity": 1174,
+            "equivalentCounters": 1.4675,
+            "equivalentFV": 4.4025,
+            "strictCounters": 1,
+            "strictReserve": 374,
+            "nearestCounters": 1,
+            "nearestFV": 3,
+            "meanAssetsPerRoundedCounter": 1174,
+            "roundedSizeRatio": 1.4675,
+            "zeroRounded": false
+          },
+          "rounding": "nearest",
+          "counters": [
+            {
+              "id": "ACH-1",
+              "code": "ACH",
+              "assets": 1174,
+              "crew": 2348,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 1166,
+                  "crew": 2332
+                },
+                {
+                  "sourceRow": 825,
+                  "profile": "chariotking",
+                  "assets": 8,
+                  "crew": 16
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "assets": 1174,
+          "crew": 2348
+        },
+        {
+          "scale": {
+            "M": 12,
+            "nominal": 1200,
+            "quantity": 1174,
+            "equivalentCounters": 0.9783333333333334,
+            "equivalentFV": 2.935,
+            "strictCounters": 0,
+            "strictReserve": 1174,
+            "nearestCounters": 1,
+            "nearestFV": 3,
+            "meanAssetsPerRoundedCounter": 1174,
+            "roundedSizeRatio": 0.9783333333333334,
+            "zeroRounded": false
+          },
+          "rounding": "floor",
+          "counters": [],
+          "reserve": [
+            {
+              "sourceRow": 824,
+              "profile": "chariot",
+              "assets": 1166,
+              "crew": 2332
+            },
+            {
+              "sourceRow": 825,
+              "profile": "chariotking",
+              "assets": 8,
+              "crew": 16
+            }
+          ],
+          "assets": 1174,
+          "crew": 2348
+        },
+        {
+          "scale": {
+            "M": 12,
+            "nominal": 1200,
+            "quantity": 1174,
+            "equivalentCounters": 0.9783333333333334,
+            "equivalentFV": 2.935,
+            "strictCounters": 0,
+            "strictReserve": 1174,
+            "nearestCounters": 1,
+            "nearestFV": 3,
+            "meanAssetsPerRoundedCounter": 1174,
+            "roundedSizeRatio": 0.9783333333333334,
+            "zeroRounded": false
+          },
+          "rounding": "nearest",
+          "counters": [
+            {
+              "id": "ACH-1",
+              "code": "ACH",
+              "assets": 1174,
+              "crew": 2348,
+              "members": [
+                {
+                  "sourceRow": 824,
+                  "profile": "chariot",
+                  "assets": 1166,
+                  "crew": 2332
+                },
+                {
+                  "sourceRow": 825,
+                  "profile": "chariotking",
+                  "assets": 8,
+                  "crew": 16
+                }
+              ]
+            }
+          ],
+          "reserve": [],
+          "assets": 1174,
+          "crew": 2348
+        },
+        {
+          "scale": {
+            "M": 24,
+            "nominal": 2400,
+            "quantity": 1174,
+            "equivalentCounters": 0.4891666666666667,
+            "equivalentFV": 1.4675,
+            "strictCounters": 0,
+            "strictReserve": 1174,
+            "nearestCounters": 0,
+            "nearestFV": 0,
+            "meanAssetsPerRoundedCounter": null,
+            "roundedSizeRatio": null,
+            "zeroRounded": true
+          },
+          "rounding": "floor",
+          "counters": [],
+          "reserve": [
+            {
+              "sourceRow": 824,
+              "profile": "chariot",
+              "assets": 1166,
+              "crew": 2332
+            },
+            {
+              "sourceRow": 825,
+              "profile": "chariotking",
+              "assets": 8,
+              "crew": 16
+            }
+          ],
+          "assets": 1174,
+          "crew": 2348
+        },
+        {
+          "scale": {
+            "M": 24,
+            "nominal": 2400,
+            "quantity": 1174,
+            "equivalentCounters": 0.4891666666666667,
+            "equivalentFV": 1.4675,
+            "strictCounters": 0,
+            "strictReserve": 1174,
+            "nearestCounters": 0,
+            "nearestFV": 0,
+            "meanAssetsPerRoundedCounter": null,
+            "roundedSizeRatio": null,
+            "zeroRounded": true
+          },
+          "rounding": "nearest",
+          "counters": [],
+          "reserve": [
+            {
+              "sourceRow": 824,
+              "profile": "chariot",
+              "assets": 1166,
+              "crew": 2332
+            },
+            {
+              "sourceRow": 825,
+              "profile": "chariotking",
+              "assets": 8,
+              "crew": 16
+            }
+          ],
+          "assets": 1174,
+          "crew": 2348
+        }
+      ]
+    }
+  ],
+  "experimental": [
+    {
+      "name": "Mordor military trolls (incl chiefs/drummers)",
+      "quantity": 393,
+      "unit": "giant",
+      "perM": 50,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 3.93,
+          "central": 7.86,
+          "strong": 15.72
+        },
+        {
+          "M": 4,
+          "weak": 0.9825,
+          "central": 1.965,
+          "strong": 3.93
+        },
+        {
+          "M": 8,
+          "weak": 0.49125,
+          "central": 0.9825,
+          "strong": 1.965
+        },
+        {
+          "M": 24,
+          "weak": 0.16375,
+          "central": 0.3275,
+          "strong": 0.655
+        }
+      ]
+    },
+    {
+      "name": "Northern mountain Orc cave trolls",
+      "quantity": 32,
+      "unit": "giant",
+      "perM": 50,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.32,
+          "central": 0.64,
+          "strong": 1.28
+        },
+        {
+          "M": 4,
+          "weak": 0.08,
+          "central": 0.16,
+          "strong": 0.32
+        },
+        {
+          "M": 8,
+          "weak": 0.04,
+          "central": 0.08,
+          "strong": 0.16
+        },
+        {
+          "M": 24,
+          "weak": 0.013333333333333334,
+          "central": 0.02666666666666667,
+          "strong": 0.05333333333333334
+        }
+      ]
+    },
+    {
+      "name": "Iron Hills Orc cave trolls",
+      "quantity": 6,
+      "unit": "giant",
+      "perM": 50,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.06,
+          "central": 0.12,
+          "strong": 0.24
+        },
+        {
+          "M": 4,
+          "weak": 0.015,
+          "central": 0.03,
+          "strong": 0.06
+        },
+        {
+          "M": 8,
+          "weak": 0.0075,
+          "central": 0.015,
+          "strong": 0.03
+        },
+        {
+          "M": 24,
+          "weak": 0.0025,
+          "central": 0.005,
+          "strong": 0.01
+        }
+      ]
+    },
+    {
+      "name": "Mordor werewolves",
+      "quantity": 24,
+      "unit": "beast",
+      "perM": 250,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.048,
+          "central": 0.096,
+          "strong": 0.192
+        },
+        {
+          "M": 4,
+          "weak": 0.012,
+          "central": 0.024,
+          "strong": 0.048
+        },
+        {
+          "M": 8,
+          "weak": 0.006,
+          "central": 0.012,
+          "strong": 0.024
+        },
+        {
+          "M": 24,
+          "weak": 0.002,
+          "central": 0.004,
+          "strong": 0.008
+        }
+      ]
+    },
+    {
+      "name": "Northern mountain Orc riderless packs",
+      "quantity": 106,
+      "unit": "beast",
+      "perM": 250,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.212,
+          "central": 0.424,
+          "strong": 0.848
+        },
+        {
+          "M": 4,
+          "weak": 0.053,
+          "central": 0.106,
+          "strong": 0.212
+        },
+        {
+          "M": 8,
+          "weak": 0.0265,
+          "central": 0.053,
+          "strong": 0.106
+        },
+        {
+          "M": 24,
+          "weak": 0.008833333333333334,
+          "central": 0.017666666666666667,
+          "strong": 0.035333333333333335
+        }
+      ]
+    },
+    {
+      "name": "Iron Hills Orc riderless packs",
+      "quantity": 18,
+      "unit": "beast",
+      "perM": 250,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.036,
+          "central": 0.072,
+          "strong": 0.144
+        },
+        {
+          "M": 4,
+          "weak": 0.009,
+          "central": 0.018,
+          "strong": 0.036
+        },
+        {
+          "M": 8,
+          "weak": 0.0045,
+          "central": 0.009,
+          "strong": 0.018
+        },
+        {
+          "M": 24,
+          "weak": 0.0015,
+          "central": 0.003,
+          "strong": 0.006
+        }
+      ]
+    },
+    {
+      "name": "Fangorn — Treebeard",
+      "quantity": 1,
+      "unit": "giant",
+      "perM": 50,
+      "conditional": true,
+      "sourceRow": 2,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.01,
+          "central": 0.02,
+          "strong": 0.04
+        },
+        {
+          "M": 4,
+          "weak": 0.0025,
+          "central": 0.005,
+          "strong": 0.01
+        },
+        {
+          "M": 8,
+          "weak": 0.00125,
+          "central": 0.0025,
+          "strong": 0.005
+        },
+        {
+          "M": 24,
+          "weak": 0.0004166666666666667,
+          "central": 0.0008333333333333334,
+          "strong": 0.0016666666666666668
+        }
+      ]
+    },
+    {
+      "name": "Fangorn — Ents",
+      "quantity": 53,
+      "unit": "giant",
+      "perM": 50,
+      "conditional": true,
+      "sourceRow": 3,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.53,
+          "central": 1.06,
+          "strong": 2.12
+        },
+        {
+          "M": 4,
+          "weak": 0.1325,
+          "central": 0.265,
+          "strong": 0.53
+        },
+        {
+          "M": 8,
+          "weak": 0.06625,
+          "central": 0.1325,
+          "strong": 0.265
+        },
+        {
+          "M": 24,
+          "weak": 0.022083333333333333,
+          "central": 0.04416666666666667,
+          "strong": 0.08833333333333333
+        }
+      ]
+    },
+    {
+      "name": "Western woods — Ents",
+      "quantity": 296,
+      "unit": "giant",
+      "perM": 50,
+      "conditional": true,
+      "sourceRow": 4,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 2.96,
+          "central": 5.92,
+          "strong": 11.84
+        },
+        {
+          "M": 4,
+          "weak": 0.74,
+          "central": 1.48,
+          "strong": 2.96
+        },
+        {
+          "M": 8,
+          "weak": 0.37,
+          "central": 0.74,
+          "strong": 1.48
+        },
+        {
+          "M": 24,
+          "weak": 0.12333333333333334,
+          "central": 0.24666666666666667,
+          "strong": 0.49333333333333335
+        }
+      ]
+    },
+    {
+      "name": "Gardens east of Anduin — Entwives",
+      "quantity": 350,
+      "unit": "giant",
+      "perM": 50,
+      "conditional": true,
+      "sourceRow": 5,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 3.5,
+          "central": 7,
+          "strong": 14
+        },
+        {
+          "M": 4,
+          "weak": 0.875,
+          "central": 1.75,
+          "strong": 3.5
+        },
+        {
+          "M": 8,
+          "weak": 0.4375,
+          "central": 0.875,
+          "strong": 1.75
+        },
+        {
+          "M": 24,
+          "weak": 0.14583333333333334,
+          "central": 0.2916666666666667,
+          "strong": 0.5833333333333334
+        }
+      ]
+    },
+    {
+      "name": "Western Ephel Dúath — Ordinary giant spiders",
+      "quantity": 369,
+      "unit": "beast",
+      "perM": 250,
+      "conditional": true,
+      "sourceRow": 12,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.738,
+          "central": 1.476,
+          "strong": 2.952
+        },
+        {
+          "M": 4,
+          "weak": 0.1845,
+          "central": 0.369,
+          "strong": 0.738
+        },
+        {
+          "M": 8,
+          "weak": 0.09225,
+          "central": 0.1845,
+          "strong": 0.369
+        },
+        {
+          "M": 24,
+          "weak": 0.03075,
+          "central": 0.0615,
+          "strong": 0.123
+        }
+      ]
+    },
+    {
+      "name": "Northern Greenwood — Ordinary giant spiders",
+      "quantity": 2768,
+      "unit": "beast",
+      "perM": 250,
+      "conditional": true,
+      "sourceRow": 15,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 5.536,
+          "central": 11.072,
+          "strong": 22.144
+        },
+        {
+          "M": 4,
+          "weak": 1.384,
+          "central": 2.768,
+          "strong": 5.536
+        },
+        {
+          "M": 8,
+          "weak": 0.692,
+          "central": 1.384,
+          "strong": 2.768
+        },
+        {
+          "M": 24,
+          "weak": 0.23066666666666666,
+          "central": 0.4613333333333333,
+          "strong": 0.9226666666666666
+        }
+      ]
+    },
+    {
+      "name": "Southern Greenwood — Ordinary giant spiders",
+      "quantity": 2353,
+      "unit": "beast",
+      "perM": 250,
+      "conditional": true,
+      "sourceRow": 18,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 4.706,
+          "central": 9.412,
+          "strong": 18.824
+        },
+        {
+          "M": 4,
+          "weak": 1.1765,
+          "central": 2.353,
+          "strong": 4.706
+        },
+        {
+          "M": 8,
+          "weak": 0.58825,
+          "central": 1.1765,
+          "strong": 2.353
+        },
+        {
+          "M": 24,
+          "weak": 0.19608333333333333,
+          "central": 0.39216666666666666,
+          "strong": 0.7843333333333333
+        }
+      ]
+    },
+    {
+      "name": "Northern Misty Mountains — Stone Giants",
+      "quantity": 6,
+      "unit": "giant",
+      "perM": 50,
+      "conditional": true,
+      "sourceRow": 21,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.06,
+          "central": 0.12,
+          "strong": 0.24
+        },
+        {
+          "M": 4,
+          "weak": 0.015,
+          "central": 0.03,
+          "strong": 0.06
+        },
+        {
+          "M": 8,
+          "weak": 0.0075,
+          "central": 0.015,
+          "strong": 0.03
+        },
+        {
+          "M": 24,
+          "weak": 0.0025,
+          "central": 0.005,
+          "strong": 0.01
+        }
+      ]
+    },
+    {
+      "name": "Central/southern Misty Mountains — Stone Giants",
+      "quantity": 4,
+      "unit": "giant",
+      "perM": 50,
+      "conditional": true,
+      "sourceRow": 22,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.04,
+          "central": 0.08,
+          "strong": 0.16
+        },
+        {
+          "M": 4,
+          "weak": 0.01,
+          "central": 0.02,
+          "strong": 0.04
+        },
+        {
+          "M": 8,
+          "weak": 0.005,
+          "central": 0.01,
+          "strong": 0.02
+        },
+        {
+          "M": 24,
+          "weak": 0.0016666666666666668,
+          "central": 0.0033333333333333335,
+          "strong": 0.006666666666666667
+        }
+      ]
+    },
+    {
+      "name": "Northern Misty Mountains — Wild Trolls / Stone-troll analogue",
+      "quantity": 9,
+      "unit": "giant",
+      "perM": 50,
+      "conditional": true,
+      "sourceRow": 34,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.09,
+          "central": 0.18,
+          "strong": 0.36
+        },
+        {
+          "M": 4,
+          "weak": 0.0225,
+          "central": 0.045,
+          "strong": 0.09
+        },
+        {
+          "M": 8,
+          "weak": 0.01125,
+          "central": 0.0225,
+          "strong": 0.045
+        },
+        {
+          "M": 24,
+          "weak": 0.00375,
+          "central": 0.0075,
+          "strong": 0.015
+        }
+      ]
+    },
+    {
+      "name": "Central/southern Misty Mountains — Wild Trolls / Stone-troll analogue",
+      "quantity": 11,
+      "unit": "giant",
+      "perM": 50,
+      "conditional": true,
+      "sourceRow": 35,
+      "scale": [
+        {
+          "M": 1,
+          "weak": 0.11,
+          "central": 0.22,
+          "strong": 0.44
+        },
+        {
+          "M": 4,
+          "weak": 0.0275,
+          "central": 0.055,
+          "strong": 0.11
+        },
+        {
+          "M": 8,
+          "weak": 0.01375,
+          "central": 0.0275,
+          "strong": 0.055
+        },
+        {
+          "M": 24,
+          "weak": 0.004583333333333333,
+          "central": 0.009166666666666667,
+          "strong": 0.018333333333333333
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Floor packet reserves are unallocated assets, not casualties or proof of nondeployment. Nearest option can overstate or understate FV; size ratio makes distortion visible.",
+    "5M elephant alternative requires 50 dedicated escort infantry per animal, which must be removed from their existing counters; no escorts invented.",
+    "50M four-horse chariot sensitivity is legitimate only if vehicle team evidence supports it; no horses inferred.",
+    "Never add these packet FVs a second time to v47a native totals."
+  ],
+  "checks": [
+    "Far Harad Mûmakil M1 floor assets",
+    "crew conservation",
+    "Far Harad Mûmakil M1 nearest assets",
+    "crew conservation",
+    "Far Harad Mûmakil M4 floor assets",
+    "crew conservation",
+    "Far Harad Mûmakil M4 nearest assets",
+    "crew conservation",
+    "Far Harad Mûmakil M8 floor assets",
+    "crew conservation",
+    "Far Harad Mûmakil M8 nearest assets",
+    "crew conservation",
+    "Far Harad Mûmakil M12 floor assets",
+    "crew conservation",
+    "Far Harad Mûmakil M12 nearest assets",
+    "crew conservation",
+    "Far Harad Mûmakil M24 floor assets",
+    "crew conservation",
+    "Far Harad Mûmakil M24 nearest assets",
+    "crew conservation",
+    "Khand chariots M1 floor assets",
+    "crew conservation",
+    "Khand chariots M1 nearest assets",
+    "crew conservation",
+    "Khand chariots M4 floor assets",
+    "crew conservation",
+    "Khand chariots M4 nearest assets",
+    "crew conservation",
+    "Khand chariots M8 floor assets",
+    "crew conservation",
+    "Khand chariots M8 nearest assets",
+    "crew conservation",
+    "Khand chariots M12 floor assets",
+    "crew conservation",
+    "Khand chariots M12 nearest assets",
+    "crew conservation",
+    "Khand chariots M24 floor assets",
+    "crew conservation",
+    "Khand chariots M24 nearest assets",
+    "crew conservation",
+    "M24 all Mûmak retained off-counter",
+    "M8 nearest Mûmak exactly 73 and 949 crew"
+  ]
+}

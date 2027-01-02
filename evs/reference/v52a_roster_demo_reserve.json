@@ -1,0 +1,32 @@
+{
+  "kind": "reserve",
+  "id": "demo-reserve",
+  "day": 0,
+  "reason": "Artificial source-compatible SBG demonstration",
+  "sides": [
+    [
+      "Lindon"
+    ],
+    [
+      "Mordor"
+    ]
+  ],
+  "request": {
+    "system": "SBG",
+    "id": "demo-sbg",
+    "day": 0,
+    "location": "Synthetic field (not mapped)",
+    "ordinary": [
+      {
+        "stockId": "[\"Lindon\",\"he\",\"VHI\"]",
+        "quantity": 8,
+        "side": 0
+      },
+      {
+        "stockId": "[\"Mordor\",\"orc\",\"AHI\"]",
+        "quantity": 5,
+        "side": 1
+      }
+    ]
+  }
+}

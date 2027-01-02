@@ -1,0 +1,15 @@
+{
+  "version": "v82i",
+  "entries": 37,
+  "bytes": 3749616,
+  "crc32": "7fa5430a",
+  "sha256": "0668229b841d5b099e95df47b47fa1281ab811da0b96106600610ecb5191e075",
+  "sourceCommit": "938dea8b6b11da2162e26f75f31b3bba85adfacd",
+  "builtWith": "node evs/browser/package_release.cjs evs/releases/EVS-v82i-offline.zip 938dea8b6b11da2162e26f75f31b3bba85adfacd",
+  "changes": "War overview on the campaign page (PR 75) and suggested diplomacy for handed-over factions (PR 74)",
+  "acceptance": {
+    "fullSuite": "passed in CI on PR 75, whose tree is packaged here with only the version changed",
+    "offlineChromium": "8/8 on the packaged source",
+    "otherBrowserPlaytests": "step-8 smoke, ally calls and autosave on the packaged source; a v82h save opens and plays on"
+  }
+}

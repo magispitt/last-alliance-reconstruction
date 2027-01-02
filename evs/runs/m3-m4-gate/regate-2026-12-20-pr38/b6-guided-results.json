@@ -1,0 +1,27 @@
+[
+  {
+    "name": "B6 actual browser Reserve all participants checkbox, unchecked hold and checked preview",
+    "status": "PASS",
+    "detail": {
+      "counts": {
+        "personnel": 14461,
+        "creature": 781,
+        "hardware": 0
+      },
+      "unchecked": "Battle rejected: No automatic reservation: Automatic roster request failed: invalid local ordinary commitment",
+      "evidence": "Referee confirmed actual paired mounts with their riders at 74,24 on campaign day 0 (guided battle brief)"
+    }
+  },
+  {
+    "name": "B6 special package and cavalry: explicit crew/draught evidence and independent current muster",
+    "status": "PASS",
+    "detail": {
+      "special": [
+        "chariot"
+      ],
+      "creatures": 10,
+      "hardware": 1,
+      "explicitEvidence": "Referee confirmed ready chariot, crew and its two draught animals"
+    }
+  }
+]

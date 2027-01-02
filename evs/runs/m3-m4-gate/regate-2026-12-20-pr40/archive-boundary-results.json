@@ -1,0 +1,122 @@
+[
+  {
+    "name": "R1 four successive genuine trims, archived reports remain valid and active reports supersede them",
+    "status": "PASS",
+    "detail": {
+      "factions": 19,
+      "checkpoints": [
+        {
+          "turn": 4,
+          "count": 544,
+          "lastAbs": 7,
+          "reportPairs": 242,
+          "check": "alc8651dlhpww"
+        },
+        {
+          "turn": 5,
+          "count": 1768,
+          "lastAbs": 35,
+          "reportPairs": 324,
+          "check": "q6igfdd4u638"
+        },
+        {
+          "turn": 6,
+          "count": 2992,
+          "lastAbs": 63,
+          "reportPairs": 326,
+          "check": "1uy9ff6152oy7u"
+        },
+        {
+          "turn": 7,
+          "count": 4522,
+          "lastAbs": 98,
+          "reportPairs": 326,
+          "check": "fwusik150031a"
+        }
+      ],
+      "total": 9522,
+      "stale": {
+        "pair": "Blue Mountains Dwarves|g0",
+        "abs": 0
+      },
+      "superseded": {
+        "observer": "Blue Mountains Dwarves",
+        "target": "g1",
+        "older": 77,
+        "archived": 77,
+        "newer": 210
+      }
+    }
+  },
+  {
+    "name": "R1 superseded report cannot roll back to a genuine older report",
+    "status": "PASS",
+    "detail": {
+      "f": "Blue Mountains Dwarves",
+      "id": "g1",
+      "older": 77,
+      "newer": 210
+    }
+  },
+  {
+    "name": "R1 archived-only report cannot be deleted",
+    "status": "PASS",
+    "detail": "g0"
+  },
+  {
+    "name": "R1 archived-only report cannot be made current or altered",
+    "status": "PASS",
+    "detail": {
+      "target": "g0",
+      "abs": 210
+    }
+  },
+  {
+    "name": "R1 checkpoint rejects independent edit of count",
+    "status": "PASS",
+    "detail": "count"
+  },
+  {
+    "name": "R1 checkpoint rejects independent edit of digest",
+    "status": "PASS",
+    "detail": "digest"
+  },
+  {
+    "name": "R1 checkpoint rejects independent edit of levels",
+    "status": "PASS",
+    "detail": "levels"
+  },
+  {
+    "name": "R1 checkpoint rejects independent edit of lastAbs",
+    "status": "PASS",
+    "detail": "lastAbs"
+  },
+  {
+    "name": "R1 checkpoint rejects independent edit of reports",
+    "status": "PASS",
+    "detail": "reports"
+  },
+  {
+    "name": "R1 checkpoint rejects independent edit of check",
+    "status": "PASS",
+    "detail": "check"
+  },
+  {
+    "name": "R1 checkpoint rejects removed stored report digest and missing checkpoint checksum",
+    "status": "PASS",
+    "detail": "deleted check"
+  },
+  {
+    "name": "R1 historical digest-less PR38 save loads and continues unchanged",
+    "status": "PASS",
+    "detail": {
+      "rows": 10,
+      "turn": 1
+    }
+  },
+  {
+    "name": "R1 genuine PR39 already-trimmed digest save remains loadable (intermediate development format)",
+    "status": "FAIL",
+    "detail": "Reconnaissance journal checkpoint mismatch"
+  }
+]

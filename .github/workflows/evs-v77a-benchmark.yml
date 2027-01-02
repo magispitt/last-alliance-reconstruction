@@ -1,0 +1,32 @@
+name: EVS v77a checkpoint benchmark
+on:
+  push:
+    paths:
+      - 'evs/benchmarks/benchmark_v77a.cjs'
+      - '.github/workflows/evs-v77a-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact archived inputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/evs-v76a" "$RUNNER_TEMP/turn61" "$RUNNER_TEMP/turn107"
+          unzip -q evs/releases/EVS-v76a-offline.zip -d "$RUNNER_TEMP/evs-v76a"
+          unzip -q evs/runs/checkpoints/EVS-v72a-deployment-turn61-checkpoint.zip -d "$RUNNER_TEMP/turn61"
+          unzip -q evs/runs/checkpoints/EVS-v75a-deployment-turn107-complete.zip -d "$RUNNER_TEMP/turn107"
+          echo "e51de37996eebcba442f9ef67403a447a7390dab2e9412cb552c0a4eea066346  $RUNNER_TEMP/turn61/deploy72-next-save.json" | sha256sum -c -
+          echo "aae8399377d775d3f77746f96895fbfb1e6e0e3a9d682ba1a7a1a80bc84f612f  $RUNNER_TEMP/turn107/deploy81-next-save.json" | sha256sum -c -
+      - name: Compare exact checkpoint outputs and runtime
+        run: node evs/benchmarks/benchmark_v77a.cjs "$RUNNER_TEMP/evs-v76a" evs/browser "$RUNNER_TEMP/turn61/deploy72-next-save.json" "$RUNNER_TEMP/turn107/deploy81-next-save.json" "$RUNNER_TEMP/v77a-results.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v77a-benchmark-results
+          path: ${{ runner.temp }}/v77a-results.json
